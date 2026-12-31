@@ -352,7 +352,7 @@ registerScenes({
   // PRE: cards_table with a living opponent | WRITES: cards_tell by choice | DEATH: none
   // IMAGE: REUSE the opponent's official portrait
   cards_hand: {
-    get image() { const who = cardsAcross(); return who ? `images/${who}.jpg` : "images/corridor_variant_3.jpg"; },
+    get image() { const who = cardsAcross(); return who ? `images/${who}.jpg` : "images/galley.jpg"; },
     onEnter: () => { if (!cardsAcross() || cardsOver()) return "cards_table"; },
     text: () => {
       const who = cardsAcross();
@@ -384,7 +384,7 @@ registerScenes({
   // PRE: a called hand | WRITES: none on entry; small trust or affinity by choice | DEATH: none
   // IMAGE: REUSE the opponent's official portrait
   cards_show: {
-    get image() { const who = cardsAcross(); return who ? `images/${who}.jpg` : "images/corridor_variant_3.jpg"; },
+    get image() { const who = cardsAcross(); return who ? `images/${who}.jpg` : "images/galley.jpg"; },
     onEnter: () => { if (!cardsAcross()) return "cards_table"; },
     text: () => {
       const who = cardsAcross();
@@ -418,7 +418,8 @@ registerScenes({
       const warm = CARD_PRIVATE[who] ? { affinity: { [who]: 4 } } : {};
       return [
         { text: "Deal again.", next: "act3_spine_next", ...warm, reply: [`Nobody wins the second game either. You bring the deck back to the galley at the start of the shift, a little out of order, and Tomas counts it, and says nothing, and washes his hands.`] },
-        { text: "Find your clothes. Most of them.", next: "act3_spine_next", ...warm, reply: [`You make it back down the corridor with one sock. It turns up two days later in the ship's laundry, folded, on top.`] }
+        { text: "Find your clothes. Most of them.", next: "act3_spine_next", ...warm, reply: [`You make it back down the corridor with one sock. It turns up two days later in the ship's laundry, folded, on top.`] },
+        ...leadOffer("cards_private")
       ];
     }
   }

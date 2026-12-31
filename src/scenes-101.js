@@ -35,24 +35,24 @@ const CRISIS_WAYS = {
   baths: { due: () => ROOMS_CRISIS_WAY.due(), get breath() { return ROOMS_CRISIS_WAY.breath; }, get custody() { return ROOMS_CRISIS_WAY.custody; } },
   left: {
     due: () => anyLeftBehind(),
-    breath: { line: () => `${CRISIS_WAYS.before.due() ? "" : "Nobody has offered to go into the trunks. "}They are all looking at you, quite politely. You sent nobody for ${crewFirstName(leftFirst())}. They would like to see who you mean to send for this.`,
-      choice: { text: "Go into the trunks yourself. Send nobody.", next: "breath_alone", effects: { integrity: -2, supplies: -3 }, lean: { living: 1 } } },
+    breath: { line: () => `They're all looking at you, quite politely. You sent nobody for ${crewFirstName(leftFirst())}. They'd like to see who you mean to send for this.`,
+      choice: { text: "Go into the pipes yourself. Send nobody.", next: "breath_alone", effects: { integrity: -2, supplies: -3 }, lean: { living: 1 } } },
     custody: { line: () => `There is a suit laid out by the outer lock. It's yours. Nobody says who put it there. The ship has already seen what happens to people you leave outside.`,
-      choice: { text: "Go outside and cut the junction yourself.", next: "custody_alone", effects: { integrity: -2, supplies: -1 }, lean: { living: 1 } } }
+      choice: { text: "Go outside and cut it yourself. Send nobody.", next: "custody_alone", effects: { integrity: -2, supplies: -1 }, lean: { living: 1 } } }
   },
   dawn: {
     due: () => isAlive("vess") && !!state.flags.dawn_end,
-    breath: { line: () => `"You're trying to clean the whole ship," says Vess. "I never did. I had one good room and I kept it good. Everything else I opened to outside until whatever it was had died." She thinks about it. "You'd all have to fit in the room."`,
-      choice: { text: "Do it Vess's way. Everybody in one room, and open the loop to space.", next: "breath_oneroom", alive: "vess", effects: { integrity: -4, cohesion: 2 } } },
-    custody: { line: () => `"When she ran hot I boiled the bath," says Vess. "Then I opened a window. It takes the heat with it. You only get to do it once per bath."`,
+    breath: { line: () => `Vess: You're trying to clean the whole ship. I never did. I kept one good room, and I opened the rest to outside until whatever it was had died. You'd all have to fit in the room.`,
+      choice: { text: "Do it Vess's way. Everybody in one room, and the rest open to space.", next: "breath_oneroom", alive: "vess", effects: { integrity: -4, cohesion: 2 } } },
+    custody: { line: () => `Vess: When she ran hot I boiled the bath. Then I opened a window. It takes the heat with it. You only get to do it once per bath.`,
       choice: { text: "Do it Vess's way. Boil the water, and let it go.", next: "custody_steam", alive: "vess", effects: { supplies: -8 }, lean: { future: 1 } } }
   },
   tug: {
     due: () => ["berthed", "stripped", "answered"].includes(state.flags.tug),
     breath: { line: () => `Somebody has written two numbers on the board, and it isn't anybody's shift total. "4 hours. 7 days." It's what the two on the tug were given, and what they made of it.`,
-      choice: { text: "Do what the two on the tug did. Live off the suit tanks, and bleed them by hand.", next: "breath_bled", effects: { supplies: -5, cohesion: 1 }, lean: { living: 1 } } },
+      choice: { text: "Live off the suit tanks. It's what the two on the tug did.", next: "breath_bled", effects: { supplies: -5, cohesion: 1 }, lean: { living: 1 } } },
     custody: { line: () => `Somebody has written on the deck by the hatch, in chalk. "A little, by hand, every hour, in shifts." It's how the two on the tug got a week out of four hours. It ought to work on heat.`,
-      choice: { text: "Do what the two on the tug did. Give every room a little of the heat, by hand, in shifts.", next: "custody_shares", effects: { supplies: -3, integrity: -2, cohesion: 1 }, lean: { living: 1 } } }
+      choice: { text: "Give every room a little heat. Carry it by hand, in shifts.", next: "custody_shares", effects: { supplies: -3, integrity: -2, cohesion: 1 }, lean: { living: 1 } } }
   }
 };
 
@@ -114,9 +114,9 @@ It should take four people a shift. It takes you three days. You come out to sle
   },
 
   // PRE: breath_hub, Vess living, Dawnbreak seen | WRITES: breath_answer; small affinity by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   breath_oneroom: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { state.flags.breath_answer = "oneroom"; },
     text: () => {
       let t = `It's the galley, because the galley has a tap.

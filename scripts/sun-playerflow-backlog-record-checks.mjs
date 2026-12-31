@@ -33,16 +33,6 @@ const KEYS = { 1: "sunsplitter_backlog_v1", 2: "sunsplitter_backlog_v1_slot2", 3
 
 // Shared helpers, installed once per runtime as globalThis.__bl.
 function vmSetup(keys) {
-  const choicesEl = document.getElementById("choices");
-  if (!choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", {
-      configurable: true,
-      get: () => html,
-      set: value => { html = String(value); choicesEl.children.length = 0; }
-    });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   window.confirm = () => true;
   const unescape = s => s.replace(/&quot;/g, "\"").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
   globalThis.__bl = {
@@ -50,7 +40,7 @@ function vmSetup(keys) {
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
-    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, ""), // SUN-SELA-CARD-01: a drawing, and Sela's card, aren't in the backlog
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, "").replace(/<div class="scene-head"[^]*?<\/div>/, ""), // SUN-SELA-CARD-01, SUN-PLAIN-STORY-01: a drawing, Sela's card and the heading aren't in the backlog
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${rememberedTextHtml(entry.t, entry.m)}</div>`,
     // The reply paragraphs #story printed, back to text.
@@ -123,7 +113,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
           if (last.c !== null) fail(step, id, "the screen on display already has an order");
           if (B.view(last) !== B.story()) fail(step, id, "recorded text does not render to what #story showed");
           const printed = B.printedReplies();
-          if (JSON.stringify(printed) !== JSON.stringify(last.r || [])) fail(step, id, "recorded replies differ from the printed reply lines");
+          if (JSON.stringify(printed) !== JSON.stringify((last.r || []).flatMap(line => line.split(/\n\n+/)))) fail(step, id, "recorded replies differ from the printed reply lines");
         }
         if (step === resumeAt) {
           // Continue mid-run: the in-memory run is dropped and the slot is loaded back.
@@ -147,7 +137,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const toldNext = [], reallyFold = foldScreen;
         foldScreen = (id, exit) => {
           const words = scenes[id].text;
-          if (FOLDED_SCREENS.has(id)) toldNext.push(...String(typeof words === "function" ? words() : words).split(/\n\n+/).filter(part => part.trim()));
+          if (FOLDED_SCREENS.has(id)) toldNext.push(...tightText(id, String(typeof words === "function" ? words() : words)).split(/\n\n+/).filter(part => part.trim()));
           reallyFold(id, exit);
         };
         B.click(btn);

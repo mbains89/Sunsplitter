@@ -31,6 +31,8 @@ const REVEAL_SETTLE_MS = 350; // a burst of taps/keys that finished the reveal c
 let textPaceSession = null; // survives a session when storage is blocked
 let sceneReveal = null; // { blocks, shown } while paragraphs are still waiting
 let revealSettledAt = -Infinity;
+let choicePressedAt = 0; // when the finger or the mouse last went down (0: never yet)
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("pointerdown", () => { choicePressedAt = Date.now(); }, true);
 
 function parseSemanticVersion(value) {
   if (typeof value !== "string") return null;
@@ -102,7 +104,8 @@ function revisitTone() {
   syncShipRemembersLine("tone-remembers", shipRemembersToneLine());
 }
 
-// SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". Default OFF.
+// SUN-PRICE-TAGS-01 — reader setting "Show costs on choices". SUN-COSTS-SHOWN-01 (L-106, Manraj 2026-12-30): ON
+// until the reader turns it off.
 // Presentation only: never serialized into run state or save data, and it never
 // changes what a choice does. Disabled choices keep their honest reason either way.
 // Once the reader toggles it this session, that value wins over storage, so a
@@ -110,14 +113,14 @@ function revisitTone() {
 let showCostsSessionValue = null;
 
 // SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
-const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third"];
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third", "posts"];
 
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
   try {
-    return localStorage.getItem(SHOW_COSTS_KEY) === "1";
+    return localStorage.getItem(SHOW_COSTS_KEY) !== "0";
   } catch (e) {
-    return false;
+    return true;
   }
 }
 
@@ -144,7 +147,7 @@ function syncShowCostsControls() {
   const chip = document.getElementById("show-costs-chip");
   if (chip) {
     chip.textContent = on
-      ? "On · choices show their resource changes"
+      ? "On · every choice says what it costs and what it gives"
       : "Off · choices show no costs · locked choices still say why";
   }
 }
@@ -286,8 +289,7 @@ const STATUS_PULSE_IDS = {
   survivors: "stat-survivors",
   integrity: "stat-integrity",
   cohesion: "stat-cohesion",
-  supplies: "stat-supplies",
-  embryos: "stat-embryos"
+  supplies: "stat-supplies"
 };
 const STATUS_PULSE_MS = 1200;
 const statusPulseTimers = {};
@@ -311,13 +313,13 @@ function pulseChangedStatus(before) {
     const el = document.getElementById(id);
     if (!el || !el.classList) continue;
     changed.push(key);
-    el.classList.remove("stat-pulse");
+    el.classList.remove("stat-pulse", "stat-up", "stat-down");
     void el.offsetWidth; // restart the one-shot highlight when the same value changes again
-    el.classList.add("stat-pulse");
+    el.classList.add("stat-pulse", after[key] > before[key] ? "stat-up" : "stat-down");
     if (statusPulseTimers[key]) clearTimeout(statusPulseTimers[key]);
     statusPulseTimers[key] = setTimeout(() => {
       statusPulseTimers[key] = null;
-      el.classList.remove("stat-pulse");
+      el.classList.remove("stat-pulse", "stat-up", "stat-down");
     }, STATUS_PULSE_MS);
   }
   return changed;
@@ -354,6 +356,13 @@ function lastCourseMarks(slot) {
 function lastLives(slot) {
   return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
 }
+// SUN-OWN-STORY-01 (L-107): the four who had a story of their own in that run, and then the four from the run before it.
+function lastOwn(slot) {
+  const last = lastRuns(slot).find(flags => isOwnDraw(flags.own));
+  if (!last) return null;
+  const told = Object.values(OWN_STORIES).flat().filter(key => last[ownFlag(key)]), was = isOwnList(last.own_was) ? last.own_was.split("-") : [];
+  return [...told, ...was.filter(key => !told.includes(key))].slice(0, OWN_DRAW * 2).join("-");
+}
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {
   return lastRunFlag(slot, `${place}_trouble`, key => Object.prototype.hasOwnProperty.call(RESCUE_TROUBLES[place].draws, key));
@@ -376,7 +385,7 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -417,6 +426,7 @@ function beginFreshCampaign(opts) {
   const lastSecret = lastSecretHolder(slot); // SUN-CREW-SECRET-01: read before the reset and the first write
   const lastMarks = lastCourseMarks(slot);
   const lastStories = lastLives(slot);
+  const lastOwns = lastOwn(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
   const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = nextTelling(lastTelling);
@@ -445,6 +455,7 @@ function beginFreshCampaign(opts) {
     if (lastHour) state.flags.hour_was = lastHour;
     if (lastMarks) state.flags.course_was = lastMarks;
     if (lastStories) state.flags.lives_was = lastStories;
+    if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
@@ -460,6 +471,7 @@ function beginFreshCampaign(opts) {
   if (opts.terms) applyRunTerms(opts.terms); // SUN-RUN-TERMS-01
   if (opts.unsigned) state.flags.first = "unsigned"; // SUN-ONE-EVENING-01
   if (opts.commander) applyCommanderTokens(opts.commander); // SUN-REVIEW-SAVES-01: all of it is in the first save
+  setHabits(opts.habits); // SUN-TWO-HABITS-01
   setBefore(opts.before); // SUN-COMMANDER-PAST-01: last, so that the ship it draws is the same whoever you were
   // SUN-SECOND-TAB-GUARD-01: a new run replaces the slot on purpose (newRun), even one another tab
   // saved over, and gives it back to this tab.
@@ -502,9 +514,9 @@ function playAgain(sameShip) {
   // Ending / What Remains: start a fresh campaign in memory.
   // Leave the completed slot on disk so Continue can still load it.
   // SUN-PLAY-AGAIN-NAME-01: the same Commander plays again, so the callsign, seal and oath carry over.
-  // SUN-COMMANDER-PAST-01: and so does who the Commander was.
-  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past } } = state;
-  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past })) return;
+  // SUN-COMMANDER-PAST-01, SUN-TWO-HABITS-01: and so do who the Commander was, and what they're like.
+  const { commanderCallsign, commanderSeal, commanderOath, flags: { before: past, habits } } = state;
+  if (!beginFreshCampaign({ persist: false, preserveCompletedSlotUntilChoice: true, again: sameShip === true, before: past, habits })) return;
   applyCommanderTokens({ commanderCallsign, commanderSeal, commanderOath });
   showCinematic("intro");
 }
@@ -752,7 +764,7 @@ function takePendingChoiceReplyLines() {
 }
 
 function choiceReplyHtml(lines) {
-  return (lines || []).map(text => `<p class="choice-reply">${String(text).replace(/\n/g, "<br>")}</p>`).join("");
+  return (lines || []).flatMap(text => String(text).split(/\n\n+/)).map(text => `<p class="choice-reply">${text.replace(/\n/g, "<br>")}</p>`).join("");
 }
 
 // SUN-TIGHT-RUN-01: screens that only finish what the last order started, with one button to leave by. On a run begun
@@ -771,7 +783,7 @@ const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_lat
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {
   if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
-  const list = scenes[id].choices, open = nightChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
+  const list = scenes[id].choices, open = nightChoices(id, habitChoices(id, typeof list === "function" ? list() : list)).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
   if (only && id.startsWith("observation_nightshift_") && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
@@ -781,7 +793,7 @@ function foldedExit(id) {
 
 function foldScreen(id, exit) {
   if (FOLDED_SCREENS.has(id)) {
-    const text = scenes[id].text, told = beforeText(id, String(typeof text === "function" ? text() : text || ""));
+    const text = scenes[id].text, told = beforeText(id, tightText(id, String(typeof text === "function" ? text() : text || "")));
     pendingChoiceReply = [...(pendingChoiceReply || []), ...choiceReplyLines(told.split(/\n\n+/))];
   }
   if (exit.flag) Object.assign(state.flags, exit.flag);
@@ -793,28 +805,76 @@ function foldScreen(id, exit) {
 // another screen says, or only sets the scene. Nothing an order changed is on the list unless it is said elsewhere too.
 const SPARE_PARAGRAPHS = {
   // SUN-SHORTER-SCREENS-01: the limits leave room for the answer to the last order, which stands above the text.
-  time_pass: [150, ["goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
+  time_pass: [5, ["There's a new yellow circle farther down", "There's another yellow circle by the ladder", "forty paces on from the last one", "People stop at the bay on their way", "Amara has put up a sign that says", "say good morning to one plant each", "The bay smells of wet cardboard", "Everything's still running. Mira has told you", "goes knock, now and then", "part of the ship knocks", "Half the ship's still dark", "Half the lights are off",
     "is on the list every morning", "Mira has labeled it TEMPORARY", "a few private lockers with food in them", "The rations are holding out.", "The rationing works.",
     "a knock, some nights, in the dark part of the ship", "The lights that you had cut have stayed cut", "Nobody has gone hungry on your rations",
     "put your planet up on the galley screen", "ball of tape on a string", "The planet's numbers keep coming in", "The plants aren't dead", "The plants are holding on", "The lights work, on every deck", "All the lights are on",
     "Rourke has been moved to somewhere colder", "Rourke isn't in medbay any more", "Somebody has moved Rourke to a colder part",
     "four hundred and twenty-six days", "a list of suggestions by the galley door", "still on course for the planet with no sun", "They leave a little gap in the conversation", "who's going to have a birthday on the way", "They've stopped asking you where",
     "are the only ones on the ship that nobody has had to do twice", "The seals that Mira did first", "which seals you had done before anything else", "a leaf in a cup", "left another leaf on", "leaves you notes on the engineering hatch", "leave you notes on the engineering hatch", "taped to the engineering hatch"]],
-  aftermath: [150, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
-    "It had to be the whole ring", "He doesn't say that he's sorry", "of the bunks", "empty bunk", "The air still tastes of metal", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early"]],
-  vault_sacrifice: [150, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "tell the ones in the glass", "It takes her three goes to say it"]],
-  faction_split: [300, ["Elias checks the seals at the same hours", "Elias still does his round of the seals", "The lower ring is still shut", "The lower ring stays shut",
-    "The ones who have shared a bed", "have been in the same bed", "from whichever is hot", "Mira doesn't sit.", "on both of the kettles", "have a yellow circle on the lid", "is on the shelf between them", "exactly halfway between the two",
-    "to do the seals, on the minute", "has a small notebook out", "the long way round to supper", "The ones who've slept in each other's bunks", "has brought her own stool", "so that they'd be the same size", "are on the shelf in the middle"]],
-  act2_tether_sighting: [260, ["The annex was built to carry seeds", "It was built to keep the seeds alive", "He has been keeping a garden for people who could not see it"]]
+  // SUN-KEY-SCENES-01: the scenes that are conversations. What somebody says about the choice stays, and so does anything about a promise.
+  aftermath: [7, ["a fraction longer than on anyone else", "you'd looked for", "before you asked after anybody else",
+    "It had to be the whole ring", "of the bunks", "empty bunk", "The tin of sweets goes round", "the tin of sweets from the galley shelf", "tin of sweets is still in her locker", "He gives it back four minutes early",
+    "his cross in both hands", "with his cross shut", "the last eleven seconds", "the same metallic knock", "at the back of your throat", "in the back of your throat", "tastes of pennies", "her pigment stick", "It's a long time before Amara looks up",
+    "They listen to you. God knows why", "She isn't thanking you.", "People come to you without being ordered", "People wait for orders. They do not", "People watch you more carefully than before", "They come and find you, one after another",
+    "Nobody comes up to you. They wait to be told", "somebody has just stopped looking at you", "People keep turning up at your door", "They stop what they're doing when you come in", "they do it a little too well", "No one picks it up for a long time", "a woman she knew who kept goats on a roof"]],
+  vault_sacrifice: [110, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "I am quite warm enough", "It takes her three goes to say it", "There isn't a clean one", "talk about at supper", "who the passengers are", "We were the escort"]],
+  lamp_on: [150, ["stops outside engineering first", "still goes past engineering", "the long way round, past engineering", "She looks along the blanket", "She looks at the boots", "they've been polished", "has been counting exits"]],
+  vault_voice: [110, ["Amara brought it", "People come down here", "It's getting visitors", "pair of pliers"]],
+  act2_tether_sighting: [6, ["for people who haven't been born", "who'll need somebody to show them how to grow", "so that everybody aboard could be warm", "to keep everyone aboard warm", "to keep everybody warm", "One of them's suits", "Suit prep takes an hour", "I want one of them for the suits", "seeds through the death of a world", "for people who could not see it", "I can treat thin", "half blind from the lamps", "half blind, and about half", "the whole time.", "ever since.", "a way to knock", "anything to walk on", "over a fire exit", "nobody had looked behind you"]],
+  act2_tether_dock: [7, ["He gets hold of your sleeve.", "It's soil.", "you can smell soil", "for a moment nobody goes in", "whether there's going to be a list", "He is the one who looks away"]],
+  act2_tether_manifest: [130, ["It's all written down", "stock count by Friday", "off a manifest", "before the stock list does"]],
+  vess_signal: [130, ["ear against our wall", "She has our number", "what we're short of", "taking the noise off that channel"]],
+  vess_boarding: [5, ["because the vault has the power", "as if it were somebody that she knew", "stops in it for a second with her eyes shut", "puts one hand out into it", "You're feeding something", "The warm air has got to her", "Is it all right?", "something hot", "gives her a cup", "She coughs, and tells you what time", "She has it back at once", "She puts it right"]],
+  priority_planet: [110, ["That's a prognosis"]],
+  // SUN-FEWER-TAPS-01: the small scenes keep their words, and these paragraphs are left out. To put one back, take it off its list.
+  // The number is how many paragraphs the screen may have before anything goes.
+  sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "That's everybody. Nobody has asked", "Anybody can count to twenty-three",
+    "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
+    "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
+  final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
+  act3_vault_face: [6, ["Then she waits, about as long", "he goes dark red", "He turns the tablet round", "She has her finger next to the line", "She moves the lamp, and shifts along"]],
+  act3_crisis_declare: [6, ["This is what making do looks", "Nobody is surprised about the", "had nothing in hand from that day to this", "now she's sitting on it", "with a pump in her arms"]],
+  hands_up: [8, ["So we thought hands", "we thought that we knew how", "One's nothing. One's a treat", "I did six winters like this", "I have painted a sun over my bunk", "in two coats, love", "I had every key on Dawnbreak", "I've nothing against a lock", "I am asked what it is for", "I always asked why", "I would like to be able to ask why", "I've carried out forty of them"]],
+  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "He's done it in ink"]],
+  dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
+  aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
+  rob: [9, ["You wait for the rest of it", "You ask him if he'd say that again"]],
+  lander_crowd: [9, ["I'm not putting it down there", "so he writes STILL UP", "that gives it away"]],
+  blue: [7, ["She turns the lid round again.", "whether to tell you the rest"]],
+  packs_gone: [8, ["Nobody says anything."]],
+  tug_radio: [6, ["The ship believes it."]],
+  // The two mornings after the late crisis, which stand under the answer to it: what became of it, whoever was hurt, and one thing more.
+  breath_after: [4, ["just because they can", "waits, and goes on.", "It was too quiet, and there was too much room", "People have started keeping a seat for", "They've stopped asking you where you stand", "Nobody talks about who came aboard last", "they stop if Tomas comes in"]],
+  custody_after: [4, ["People have started keeping a seat for", "The pipes tick all night", "Nobody puts a hand on it", "at about the height of a hand"]],
+  turn_light: [7, ["The panels have all turned themselves down", "she is furious about the blanket"]],
+  offshift_vess: [7, ["with all her weight on one elbow", "kept alive past its design life", "It lives in berth fourteen"]],
+  ten_minutes: [10, ["Everybody waits for the rest of it"]],
+  ifme: [9, ["people have been standing in front of that bit of wall"]],
+  minutes: [10, ["You ask her what it's a club for"]],
+  act3_reckoning_briefing: [6, ["His voice is steadier than his hands"]],
+  turn_who: [9, ["Nobody made them, and everybody knows them"]],
+  turn_count: [8, ["there is only the sound of the fans"]],
+  rounds: [10, ["You can see him wanting to use it", "She checks what I've checked"]],
+  chess_table: [7, ["You go over what you've got"]],
+  half_second: [8, ["Tonight he looks in, and counts two"]],
+  reckon_confess: [7, ["It takes about ten seconds"]],
+  // SUN-LATE-ALARMS-TALK-01: what goes first is what doesn't bear on the order.
+  act3_lethal_mira_board: [145, ["half a second out"]],
+  act3_lethal_elias_order: [130, ["taped up on the outer lock", "clean square of paint on the outer lock"]]
 };
+
+// SUN-FEWER-TAPS-01: on a screen that has this many paragraphs, a small answer (src/small-answers.js) waits for one with room.
+const SCREEN_ROOM = 9;
+const screenHasRoom = raw => String(raw).split(/\n\n+/).filter(p => p.trim()).length < SCREEN_ROOM;
 
 function tightText(id, raw) {
   if (!Object.prototype.hasOwnProperty.call(SPARE_PARAGRAPHS, id) || !eventOrderDrawn("act1")) return raw;
   const [limit, spare] = SPARE_PARAGRAPHS[id];
-  let kept = String(raw).split(/\n\n+/);
+  let kept = String(raw).split(/\n\n+/).filter(p => p.trim());
+  const size = () => limit < 20 ? kept.length : kept.join(" ").split(/\s+/).length; // SUN-FEWER-TAPS-01: a small limit counts paragraphs
   for (const words of spare) {
-    if (kept.join(" ").split(/\s+/).length <= limit) break;
+    if (size() <= limit) break;
     kept = kept.filter(paragraph => !paragraph.includes(words));
   }
   return kept.join("\n\n");
@@ -847,7 +907,7 @@ function showScene(id, opts) {
   opts = opts || {};
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
-  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id)))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes
+  if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = postsHandoff(laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes; SUN-POSTS-01: the slate, once the crisis has its answer
   state.scene = id;
   if (commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
@@ -935,7 +995,7 @@ function showScene(id, opts) {
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume) {
@@ -947,7 +1007,7 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = nightChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))); // SUN-BUTTON-ORDER-01
+  const choiceList = nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -959,6 +1019,7 @@ function showScene(id, opts) {
     const btn = document.createElement("button");
     btn.className = "choice-btn" + (gated ? " disabled" : "");
     btn.type = "button";
+    btn.__ssChoice = c;
     const renderedChoiceNumber = choicesEl.children.length + 1;
     if (renderedChoiceNumber <= 9) btn.setAttribute("aria-keyshortcuts", String(renderedChoiceNumber));
     const tagHtml = formatTagHtml(c.tag);
@@ -970,10 +1031,10 @@ function showScene(id, opts) {
       btn.innerHTML = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>` +
         (reason ? `<span class="choice-reason">${escapeHtml(reason)}</span>` : "");
     } else {
-      // SUN-PRICE-TAGS-01: enabled choices read as orders; their resource changes
-      // show only when the reader turns on "Show costs on choices".
+      // SUN-PRICE-TAGS-01: enabled choices read as orders. Their resource changes
+      // show unless the reader has turned off "Show costs on choices".
       const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
-      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects);
+      const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects, id === "final_choice" && c.flag && c.flag.final === "hold");
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
       btn.innerHTML = labelHtml + (showCosts ? effectsHtml : "");
@@ -982,7 +1043,8 @@ function showScene(id, opts) {
         const pointerClick = event && event.detail > 0;
         const now = Date.now();
         // SUN-PACED-REVEAL-01: the tap or key that revealed the choices cannot also commit one.
-        if (now - revealSettledAt < REVEAL_SETTLE_MS) return;
+        // Nor can a press that began before they were there, however long it's held.
+        if ((pointerClick && choicePressedAt || now) - revealSettledAt < REVEAL_SETTLE_MS) return;
         // Native keyboard/programmatic clicks have detail 0. Pointer bursts
         // must finish before a new scene can accept another pointer choice.
         if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400)) return;
@@ -999,13 +1061,19 @@ function showScene(id, opts) {
     const shortcuts = enabledChoices[0].getAttribute("aria-keyshortcuts");
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
+  paintFreeTime(); // SUN-FREE-TIME-01, src/free-time.js
+  turnOrders(); // SUN-THE-TURN-01, src/turn.js
+  drawConversation(turnHeld); // SUN-CONVERSATION-01, src/conversation.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
+  holdDraw(id); // SUN-HOLD-IT-01
+  postsDraw(id); // SUN-POSTS-01
 
   renderStatus();
 
   // SUN-PACED-REVEAL-01: hold later paragraphs and the choices until the player
   // reads on. Resume and re-render paths always arrive whole.
   beginSceneReveal(opts);
+  if (!turnHeld) turnBegins(""); // SUN-THE-TURN-01, src/turn.js
 
   // A choice replaces the focused button. Move the reading cursor to the new
   // passage without disturbing the explicit scroll reset above.
@@ -1031,10 +1099,7 @@ function readTextPace() {
 
 function syncTextPaceControls() {
   const paced = readTextPace() === "paced";
-  for (const id of ["btn-text-pace", "meta-text-pace"]) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = paced ? "Text: paced" : "Text: instant";
-  }
+  for (const id of ["btn-text-pace", "meta-text-pace"]) paintSetting(id, paced ? "Text: paced" : "Text: instant");
   const chip = document.getElementById("text-pace-chip");
   if (chip) {
     chip.textContent = paced
@@ -1130,17 +1195,14 @@ function applyReaderType() {
 function syncReaderTypeControls() {
   const size = readTextSize();
   const spacing = readLineSpacing();
-  const sizeBtn = document.getElementById("btn-text-size");
-  if (sizeBtn) sizeBtn.textContent = `Size: ${size}`;
+  paintSetting("btn-text-size", `Size: ${size}`);
   const sizeChip = document.getElementById("text-size-chip");
   if (sizeChip) sizeChip.textContent = TEXT_SIZE_CHIPS[size];
-  const spacingBtn = document.getElementById("btn-line-spacing");
-  if (spacingBtn) spacingBtn.textContent = `Spacing: ${spacing}`;
+  paintSetting("btn-line-spacing", `Spacing: ${spacing}`);
   const spacingChip = document.getElementById("line-spacing-chip");
   if (spacingChip) spacingChip.textContent = LINE_SPACING_CHIPS[spacing];
   const font = readReadingFont();
-  const fontBtn = document.getElementById("btn-reading-font");
-  if (fontBtn) fontBtn.textContent = `Font: ${READING_FONT_NAMES[font]}`;
+  paintSetting("btn-reading-font", `Font: ${READING_FONT_NAMES[font]}`);
   const fontChip = document.getElementById("reading-font-chip");
   if (fontChip) fontChip.textContent = READING_FONT_CHIPS[font];
 }
@@ -1148,8 +1210,9 @@ function syncReaderTypeControls() {
 function readerTypeChanged() {
   applyReaderType();
   syncReaderTypeControls();
-  // Larger lines need more room under a sticky Read on (watchRevealRoom).
+  // Larger lines need more room under a sticky Read on (watchRevealRoom), and other pages (src/turn.js).
   refreshRevealRoom();
+  turnAgain();
 }
 
 function setTextSize(step) {
@@ -1222,6 +1285,7 @@ function setSceneRevealChrome(pending) {
   const controls = document.getElementById("reveal-controls");
   const main = document.getElementById("main");
   if (choicesEl) choicesEl.classList.toggle("reveal-pending", pending);
+  for (const board of ["hold-it", "posts-board"].map(id => document.getElementById(id))) if (board) board.classList.toggle("reveal-pending", pending);
   if (controls) controls.classList.toggle("hidden", !pending);
   if (main) main.classList.toggle("reveal-active", pending);
   // SUN-READER-TYPE-01: a new scene's text sets the line height the sticky threshold uses.
@@ -1258,8 +1322,9 @@ function beginSceneReveal(opts) {
   sayRevealed([]);
   const rerender = (opts.resume || opts.skipOnEnter) && !opts.firstView;
   const blocks = rerender ? [] : sceneRevealBlocks();
+  dimBlocksRead(blocks); // SUN-DIM-READ-01
   const shown = sceneRevealThrough(blocks, 1);
-  if (readTextPace() !== "paced" || blocks.length < 2 || shown >= blocks.length || sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
+  if (readTextPace() !== "paced" || freeTimeOn() || blocks.length < 2 || shown >= blocks.length || !turnOn() && sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
     noteBlocksRead(blocks);
     return false;
   }
@@ -1295,7 +1360,7 @@ function revealScrollTarget(v) {
 function scrollRevealedIntoView(block, keepChoice) {
   const main = document.getElementById("main");
   const controls = document.getElementById("reveal-controls");
-  if (!block || !main || typeof block.getBoundingClientRect !== "function" || typeof main.getBoundingClientRect !== "function") return;
+  if (!block || !main || turnOn() || typeof block.getBoundingClientRect !== "function" || typeof main.getBoundingClientRect !== "function") return;
   try {
     const offset = main.scrollTop - main.getBoundingClientRect().top - (main.clientTop || 0);
     const box = block.getBoundingClientRect();
@@ -1366,7 +1431,7 @@ function showRevealBlock(block) {
 // reader said nothing. It is read out through its own quiet line (#reveal-announcer, never on screen).
 function sayRevealed(blocks) {
   const line = document.getElementById("reveal-announcer");
-  if (line) line.textContent = blocks.map(block => block.textContent || "").join(" ");
+  if (line) line.textContent = blocks.map(block => { const name = block.querySelector?.(".speaker"); return name ? `${name.textContent}: ${block.querySelector(".line").textContent}` : block.textContent || ""; }).join(" ");
 }
 
 // source: "story-key" (Space/Enter/→ in the passage), "control-key" (keyboard on Read on /
@@ -1374,6 +1439,7 @@ function sayRevealed(blocks) {
 function advanceSceneReveal(source) {
   const reveal = sceneReveal;
   if (!reveal) return false;
+  if (turnPages) return turnNext(source); // SUN-THE-TURN-01, src/turn.js
   const block = reveal.blocks[reveal.shown];
   if (block) {
     const shown = sceneRevealThrough(reveal.blocks, reveal.shown + 1);
@@ -1438,6 +1504,7 @@ function readOnFromControl(event) {
 
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
+  turnShowWhole();
   return finishSceneReveal(revealSourceFromEvent(event));
 }
 
@@ -1518,7 +1585,7 @@ function refreshRevealRoom() {
     const main = document.getElementById("main");
     if (!main || typeof main.addEventListener !== "function") return;
     main.addEventListener("click", event => {
-      if (!sceneReveal || event.defaultPrevented) return;
+      if (!sceneReveal || turnPages || event.defaultPrevented) return; // on a phone the tap belongs to src/turn.js: two listeners would turn two pages
       const game = document.getElementById("game-screen");
       if (!game || game.classList.contains("hidden")) return;
       if (keyboardTargetIsInteractive(event.target)) return;
@@ -1598,7 +1665,7 @@ function handleGameplayKeydown(event) {
     return false;
   }
 
-  const buttons = gameplayChoiceButtons();
+  const buttons = gameplayChoiceButtons().filter(btn => !btn.classList?.contains("on-a-page"));
   if (/^[1-9]$/.test(event.key || "")) {
     return activateGameplayChoice(buttons[Number(event.key) - 1], event);
   }
@@ -1721,8 +1788,9 @@ function meetsRequirements(req) {
   return true;
 }
 
-function formatEffectsHtml(effects) {
-  if (!effects || typeof effects !== "object") return "";
+// vault: the last order, for the planet, says what the ship still carries to it.
+function formatEffectsHtml(effects, vault) {
+  if (!effects || typeof effects !== "object") { if (!vault) return ""; effects = {}; }
   const labels = {
     integrity: "Hull",
     cohesion: "Cohesion",
@@ -1746,18 +1814,20 @@ function formatEffectsHtml(effects) {
     const applied = Math.max(lo, Math.min(hi, cur + v)) - cur;
     if (applied === 0) {
       // Attempted change is fully blocked by floor/ceiling — do not look free or applied
-      if (v < 0) parts.push(`<span class="effect-con">${labels[k]} already at floor</span>`);
-      else parts.push(`<span class="effect-pro">${labels[k]} already at ceiling</span>`);
+      if (v < 0) parts.push(`<span class="effect-con">${labels[k]} can't go lower</span>`);
+      else parts.push(`<span class="effect-pro">${labels[k]} can't go higher now</span>`);
       continue;
     }
     const cls = applied > 0 ? "effect-pro" : "effect-con";
     const sign = applied > 0 ? "+" : "";
     // Show the real applied delta (honest); if clamp truncated, note it
     let note = "";
-    if (applied !== v) note = " (clamped)";
+    if (applied !== v) note = v < 0 ? " (all that's left)" : " (all it can take)";
+    if (k === "embryos") note += ` (now ${cur}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
     parts.push(`<span class="${cls}">${sign}${applied} ${labels[k]}${note}</span>`);
   }
-  return parts.length ? ` <span class="choice-effects">[${parts.join(" ")}]</span>` : "";
+  if (vault) parts.push(`<span>${state.embryos}% of the embryos are alive</span>`);
+  return parts.length ? ` <span class="choice-effects">${parts.join(" ")}</span>` : "";
 }
 
 // SUN-PRICE-TAGS-01: flipping the reader setting repaints the enabled buttons in
@@ -1774,7 +1844,7 @@ function refreshChoiceCostLabels() {
 function formatTagHtml(tag) {
   if (!tag || typeof tag !== "string") return "";
   const allowed = { private: "private", bond: "bond" };
-  const label = allowed[tag];
+  const label = allowed[tag] || (HABITS[tag] ? HABITS[tag].name.toLowerCase() : ""); // SUN-TWO-HABITS-01
   if (!label) return "";
   return ` <span class="choice-tag">[${label}]</span>`;
 }
@@ -2089,8 +2159,8 @@ const PLATE_FACES = {
   "images/vess_signal_3.jpg": ["vess"],
   // SUN-MEDBAY-EMPTY-01 (story call 8, 2026-12-22): the man in both plates reads as Elias (short dark
   // hair, stubble, build, against images/elias.jpg). Neither may show once he is dead.
-  // SUN-ART-REVIEW-01: transmission.jpg is a new picture, Mira at the signal and Elias behind her.
-  "images/transmission.jpg": ["mira", "elias"],
+  // SUN-GPT-PICTURES-04: Jiro brings the news, so it is Jiro and his tablet. Without him it is the empty corridor.
+  "images/transmission.jpg": ["jiro"],
   "images/bulkhead.jpg": ["elias"],
   // SUN-NEW-PICTURES-01: the pictures approved on 2026-12-26 that show somebody, checked against the portraits.
   "images/elias_waiting_hatch.jpg": ["elias"],
@@ -2168,6 +2238,8 @@ const PLATE_FACES = {
   "images/opening_listen.jpg": ["mira"],
   "images/opening_seeds.jpg": ["tomas"],
   "images/opening_blister.jpg": ["jiro"],
+  "images/opening_hatch.jpg": ["lena"], // SUN-OPENING-PICTURES-03
+  "images/mend_sela.jpg": ["sela"], "images/evening_sela.jpg": ["sela"], // SUN-GPT-PICTURES-01
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2263,6 +2335,7 @@ function toggleCrewPanel() {
   } else if (toggle && typeof toggle.focus === "function") {
     toggle.focus();
   }
+  if (opening) closeStatPanel(); // SUN-TOP-BAR-01
   closeCrewSheet();
 }
 
@@ -2320,12 +2393,13 @@ function paintCrewPanel(selectedKey) {
   const chips = order.map(k => {
     if (!crew[k]) return "";
     const dead = !isAlive(k);
-    const name = crewFirstName(k);
+    const name = crewFirstName(k), word = crewWordFor(k); // SUN-YOU-AND-THEM-01
+    const trust = !dead && Number.isFinite(state.trust?.[k]) ? state.trust[k] : null, line = crewRowLine(k); // SUN-TOP-BAR-01
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}" aria-pressed="${selectedKey === k ? "true" : "false"}">${name}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${trust === null ? "" : `, trust ${trust} of 100`}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${trust === null ? "" : `<span class="crew-chip-trust" style="--level:${trust}%">Trust ${trust}</span>`}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2350,14 +2424,14 @@ function paintCrewPanel(selectedKey) {
     // SUN-CREW-MARK-WORDS-01 (decision 35): the marks come back as words (crewMarkWords in state.js),
     // living members only; a member with no worded mark gets no extra line.
     const between = !dead ? crewMarkWords(selectedKey) : "";
-    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || "None recorded")}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
+    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || (dead ? "None" : "None so far"))}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
   } else {
     detail = `<div class="crew-detail dim" role="status">Tap a name for trust, romance, and condition.</div>`;
   }
 
   const livingN = order.filter(k => crew[k] && isAlive(k)).length;
   const listedN = order.filter(k => crew[k]).length;
-  const countLine = `<div class="crew-count" role="status">Crew · ${livingN} living / ${listedN} listed</div>`;
+  const countLine = `<div class="crew-count" role="status">${livingN} aboard${listedN > livingN ? `, ${listedN - livingN} lost` : ""}</div>`;
   el.innerHTML = `${countLine}<div class="crew-chips">${chips}</div>${detail}`;
   const pickedKey = crewPanelDefaultPaint ? null : selectedKey;
   // Opening the board paints the first living member by default (#543); that paint must not jump-scroll.
@@ -2378,7 +2452,7 @@ function paintCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot(), from = state.scene;
+  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene, still = turnStill();
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2400,11 +2474,17 @@ function makeChoice(choice) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): the order given closes the screen it was given on.
   backlogRecordOrder(state.scene, choice.text);
+  backlogRecordMoves("n", statusBefore, state.scene); // SUN-TOP-BAR-01
+  const afterOrder = statusPulseSnapshot();
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
-  showScene(choice.next);
+  turnHeld = still || true;
+  try { showScene(choice.next); } finally { turnHeld = false; }
+  backlogRecordMoves("w", afterOrder, state.scene);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
+  noteChoiceMade(made); // SUN-WHAT-CHANGED-01
+  turnBegins(still); // SUN-THE-TURN-01, src/turn.js
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
@@ -2417,7 +2497,6 @@ function makeChoice(choice) {
   let savedWhileBackgrounded = false;
   const resetBackgroundSave = () => { savedWhileBackgrounded = false; };
   const saveIfPlaying = () => {
-    pauseCinematicForBackground();
     if (!savedWhileBackgrounded && !preserveCompletedSlotUntilChoice) {
       try {
         const game = document.getElementById("game-screen");

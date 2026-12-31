@@ -34,21 +34,21 @@ registerScenes({
   cut_out: {
     get text() {
       const mira = isAlive("mira");
-      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has warped, so it won't come away clean. It has to be taken out a strip at a time, and every strip screams.`;
+      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has to come out a strip at a time, and every strip screams.`;
       if (!ringBothInside()) return `${t}\n\nThey come out alive.`;
-      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray, and the edges are still orange. Amara has Sela by the back of the collar, and she's pushing.\n\n"Take her," says Amara. "She's half the size of me. She'll go through it like a letter."\n\n"She has breathed more of it than I have," says Sela. "She is not telling you that." Her lips are gray. "I can wait. I am good at it."`;
+      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take her. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
       if (isAlive("jiro")) t += `\n\nJiro is behind them both, holding the lamp. Nobody has had to ask him to go last.`;
-      t += `\n\nThere's room for one. In another minute there'll be room for two, if they have another minute.`;
+      t += `\n\n${mira ? `Mira: There's room for one. In another minute there's room for two, if they've got another minute. Who's first?` : `There's room for one. In another minute there'll be room for two, if they have another minute. Who's first?`}`;
       return t;
     },
     get choices() {
       if (!ringBothInside()) return [{ text: "Send them to triage. The cut is already paid.", next: "aftermath" }];
       return [
-        { text: "\"Sela. Now.\"", next: "aftermath", flag: { ring: "sela" }, trust: { amara: 6 }, affinity: { sela: 2 },
+        { text: "\"Get Sela out first.\"", next: "aftermath", flag: { ring: "sela" }, trust: { amara: 6 }, affinity: { sela: 2 },
           reply: [`Sela comes through with her arms over her head, the way you'd dive, and leaves a sleeve behind. Then she turns round and puts both hands back into the hole. She gets hold of Amara's wrist, and she keeps hold of it until the rest of the metal goes.`] },
-        { text: "\"Amara. Now.\"", next: "aftermath", flag: { ring: "amara" }, trust: { sela: 6 }, affinity: { amara: 2 },
+        { text: "\"Get Amara out first.\"", next: "aftermath", flag: { ring: "amara" }, trust: { sela: 6 }, affinity: { amara: 2 },
           reply: [`Amara calls you something you haven't been called since school, and she comes. It takes two people to pull. Then there is only Sela in there, for as long as it takes to cut one more strip. When it falls, she's standing in the middle of the floor with her eyes shut. She's counting.`] },
-        { text: "\"Nobody yet. Cut it wide, and bring them both.\"", next: "aftermath", effects: { integrity: -2 }, flag: { ring: "both" }, trust: { amara: 3, sela: 3 },
+        { text: "\"Cut a bigger hole, and bring them both.\"", next: "aftermath", effects: { integrity: -2 }, flag: { ring: "both" }, trust: { amara: 3, sela: 3 },
           reply: [`${isAlive("mira") ? "Mira goes" : "The torch goes"} straight through a frame that was holding up the deck above. It takes a minute and ten. When they come they come together, with their arms round each other, and it's a while before anybody can see which of them is hurt.`] }
       ];
     }
@@ -65,18 +65,18 @@ registerScenes({
       // SUN-RING-VOICES-01: she had asked to be told.
       let t = (state.flags.said_wall === "asked"
         ? `You say it to them first. It takes five words. Then you give the order.\n\nThe section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
-        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${names.join(". ")}.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
+        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${inWords(names)} are dead.\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
       if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
-      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there. "It wants writing up," he says, after a while. "I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}"`;
+      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there.\n\nElias: I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}\n\nElias: It wants writing up, Commander. What do I write?`;
       else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
       return t;
     },
     choices: [
-      { text: "Put it down as what it was. Your order, your name, and theirs.", next: "aftermath", flag: { ring: "named" }, trust: { lena: 6, mira: 4 },
+      { text: "Write the truth in the log. You gave the order.", next: "aftermath", flag: { ring: "named" }, trust: { lena: 6, mira: 4 },
         reply: [`You write it yourself. It takes four lines.`, { who: "elias", text: `Elias reads it over your shoulder. He doesn't tell you that it's a mistake. "Two L's in Vale?" he says. There aren't, and you fix it.` }] },
-      { text: "A pressure failure. Let it say that.", next: "aftermath", effects: { cohesion: 3 }, flag: { ring: "fault" }, trust: { elias: 5, lena: -6, mira: -4 },
+      { text: "Write that it was an accident.", next: "aftermath", effects: { cohesion: 3 }, flag: { ring: "fault" }, trust: { elias: 5, lena: -6, mira: -4 },
         reply: [{ who: "elias", text: `Elias has the neatest handwriting on the ship. By the time that he has finished, it isn't anybody's fault.` }, { who: "lena", text: `Lena signs where he shows her. She presses so hard that the pen goes through.` }] },
-      { text: "Not yet. When it's safe in there, you're going in for them.", next: "aftermath", effects: { supplies: -2 }, flag: { ring: "carried" }, trust: { lena: 3, mira: 3 }, lean: { living: 1 },
+      { text: "Write nothing yet. Go in and bring out their bodies.", next: "aftermath", effects: { supplies: -2 }, flag: { ring: "carried" }, trust: { lena: 3, mira: 3 }, lean: { living: 1 },
         reply: [`It's four hours before the door will open. They're just inside it. Amara has got her arms round Sela, and she has put her own back to the vent.`, `It takes you two trips. You don't let anybody help.`] }
     ],
     onEnter: () => {
@@ -95,17 +95,17 @@ registerScenes({
     get text() {
       let t = `You go yourself.\n\n${isAlive("mira") && isAlive("elias") ? `Mira talks you through it, and Elias takes the other bar.` : `You find a bar, and something to lean on.`} There's a service hatch at the back of the section. It opens about a foot, and stops. You go in on your stomach.\n\n`;
       if (!ringBothInside()) return `${t}You get them out. The ones who were behind the bulkhead are breathing.`;
-      t += `Inside, you can't see your own hands. You find Sela by walking into her. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.`;
+      t += `Inside, you can't see your own hands. You find Sela by walking into her. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.\n\nWho wears the mask?`;
       return t;
     },
     get choices() {
       if (!ringBothInside()) return [{ text: "Get up. The crew needs to see you upright.", next: "aftermath" }];
       return [
-        { text: "Put it on Sela.", next: "aftermath", flag: { ring: "mask_sela" }, trust: { sela: 8 }, affinity: { sela: 4 },
+        { text: "Give Sela your mask.", next: "aftermath", flag: { ring: "mask_sela" }, trust: { sela: 8 }, affinity: { sela: 4 },
           reply: [`She shakes her head, and you put it on her anyway. It's a long eleven meters. You do the first eight with your eyes shut. You don't remember the last three.`, { who: "elias", text: `Elias does. He had you by the belt.` }] },
-        { text: "Put it on Amara.", next: "aftermath", flag: { ring: "mask_amara" }, trust: { amara: 8 }, affinity: { amara: 4 },
+        { text: "Give Amara your mask.", next: "aftermath", flag: { ring: "mask_amara" }, trust: { amara: 8 }, affinity: { amara: 4 },
           reply: [`She stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so. "Pull," she says. "Pull. Pull."`] },
-        { text: "Keep it on. Somebody has to be able to lift.", next: "aftermath", flag: { ring: "mask_kept" }, trust: { mira: 4, elias: 4 },
+        { text: "Keep it on. You need it to carry them out.", next: "aftermath", flag: { ring: "mask_kept" }, trust: { mira: 4, elias: 4 },
           reply: [`You get Amara over one shoulder, and you take Sela by the hand. You don't look at their faces. They're both looking at the mask. It takes ninety seconds, and all three of you come out of the hatch, and you're the only one who can stand up.`] }
       ];
     }

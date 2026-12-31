@@ -14,7 +14,7 @@ BEFORE.bench = {
       text: "Bunks made up for thousands. Six hundred and eleven people came to ask you for one. You had a folding table, in a school gym, and a bell. They had four minutes each." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "You said yes to three of them. On the last day somebody offered you a berth of your own. You didn't ask whose it had been." },
-    { art: "images/onboarding_background.jpg", alt: "An empty corridor in red alarm light, one wall broken through.",
+    { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table. You think that you can hear a bell, and you open your eyes." }
   ],
 
@@ -59,7 +59,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
   },
 
   event: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_2.jpg",
     text: () => `It starts with a blanket. ${isAlive("amara") && isAlive("elias") ? "Amara says that it's hers, and Elias says that it's the ship's." : "One of them says that it's theirs, and another says that it's the ship's."} They've both come to your cabin about it, and there's a queue behind them.
 
 By the evening there's a table in the corridor. You didn't put it there. It has one chair on your side and one on the other. In the middle, on a folded cloth, there's a bell. It has come off the galley timer.

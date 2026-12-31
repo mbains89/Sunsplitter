@@ -15,13 +15,14 @@ import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-const ROUTE = ["circle_count", "circle_brush", "circle_table", "circle_evening", "circle_evening_hour", "circle_log"];
+const ROUTE = ["circle_count", "circle_brush", "circle_table", "circle_evening", "circle_evening_hour", "lead_tonight", "circle_log"];
 const PLATES = {
+  get lead_tonight() { return this.circle_evening_hour; }, // SUN-WHO-LEADS-01: the hour's own
   circle_count: "images/quiet_sela.jpg",
   circle_brush: "images/sun_drawing_adult.jpg",
   circle_table: "images/hydroponics.jpg",
   circle_evening: "images/corridor_variant_2.jpg",
-  circle_evening_hour: ["images/art_r2_empty_berths.jpg", "images/rear_vess.jpg", "images/pursuit_mira.jpg", "images/amara_tomas_2.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
+  circle_evening_hour: ["images/art_r2_empty_berths.jpg", "images/rear_vess.jpg", "images/pursuit_mira.jpg", "images/evening_sela.jpg", "images/amara_tomas_2.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
   circle_log: "images/observation_bridge_alt_3.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
@@ -216,7 +217,7 @@ assert.equal(partners.stranger, "circle_log");
 const saves = run((route) => {
   const L = globalThis.__yc, out = [];
   for (const stop of route) {
-    L.start({ stats: { supplies: 30 }, romance: ["lena"], flags: { circle_evening: "lena", circle_rule: "none", circle_hand: "paint", circle_table: "said" } });
+    L.start({ stats: { supplies: 30 }, romance: ["lena"], flags: { circle_evening: "lena", lead_from: "circle_evening_hour", circle_rule: "none", circle_hand: "paint", circle_table: "said" } });
     showScene(stop);
     if (!persistSave()) { out.push([stop, "not saved"]); continue; }
     const before = JSON.stringify(state), html = L.text();

@@ -38,66 +38,69 @@ function monthsWho() {
   return [...first, ...rest].slice(0, 6).sort((a, b) => trust(b) - trust(a));
 }
 
+// The button, what the two of you did, and how it came out.
 const MONTHS_WITH = {
   lena: ["Lena. She was teaching you to stitch.",
-    `She starts you on a boot. "That's dreadful," says Lena. "He'll live, but he won't thank you." You do forty, and she unpicks thirty-nine.\n\nBy the end of the second month you can do it in the dark. She makes you do it in the dark.`,
-    `"Good," says Lena. She has had her eyes shut for some time, and she's been sitting down for all of this, and she'd like you not to mention it. "That's two of us who can."`],
+    `Lena: That's a boot. That's dreadful. He'll live, but he won't thank you.\n\nYou do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
+    `Lena: Good. That's two of us who can.\n\nShe has been sitting down for all of this, and she'd like you not to mention it.`],
   elias: ["Elias. He was teaching you to fall over.",
-    `He puts a mattress down by the aft lock. "Everybody wants to learn how to hit," says Elias. "Nobody learns how to fall." So you fall over every evening, for an hour. You do it forward, and backward, and off a box. He counts the bruises and writes the number down, so that you can see it getting smaller.\n\nIn the last week he pushes you in the queue for supper, when you aren't expecting it. You go down, and you come up again, and you've still got the bowl.`,
-    `"That's it," says Elias. "That's all I know." He looks so pleased that two people ask him what's wrong.`],
+    `Elias: Everybody wants to learn how to hit. Nobody learns how to fall.\n\nSo you fall over every evening, for an hour, off a box. In the last week he pushes you in the queue for supper. You go down, and you come up again, and you've still got the bowl.`,
+    `Elias: That's it. That's all I know.\n\nHe looks so pleased that two people ask him what's wrong.`],
   mira: ["Mira. You held the torch.",
-    `She's going through the ship from one end to the other, with the deck plates up. She wants somebody who'll hold the light still and not talk, and it turns out that you're good at it. You see a great deal of the soles of her boots.\n\nIn about the seventh week she starts to say what she's doing. She says it to the pipe. "That's the return. That one's only tired. That one's my fault."`,
-    `On the last night she puts back the last plate, and then she doesn't get up. "You never asked how long it would take," says Mira. "Everybody asks me that. I'd have had to tell you that I was making it last."`],
+    `She's going through the ship from one end to the other, with the deck plates up. She wants somebody who'll hold the light still and not talk. In about the seventh week she starts to say what she's doing.\n\nMira: That one's only tired. That one's my fault.`,
+    `Mira: You never asked how long it would take. Everybody asks me that. I'd have had to tell you that I was making it last.`],
   tomas: ["Tomas. You read to him.",
-    `His eyes aren't right for print yet. There are other books aboard, but he wants the manual for the air pumps, because nobody can have told him how it ends. So you do ten pages every night, after supper. He listens with his eyes shut. He'd like to know if the valve's going to be all right.\n\nBy the third month there are people sitting on the floor.`,
-    `"You've left out a diagram," says Tomas. "Go back. I want to know what it looks like when it's working." You go back, and you tell him.`],
+    `His eyes aren't right for print yet. He wants the manual for the air pumps, because nobody can have told him how it ends. So you do ten pages every night, after supper. By the third month there are people sitting on the floor.`,
+    `Tomas: You've left out a diagram. Go back. I want to know what it looks like when it's working.\n\nYou go back, and you tell him.`],
   amara: ["Amara. You did her washing-up.",
-    `She cooks, and you wash, and she tells you about people you'll never meet, and who owes them what. She thinks that you're a terrible washer. "But you stay till the end," says Amara, "and there's many a good one doesn't."`,
-    `On the last night she gets out her ledger, and draws a line under your name. "That's you straight, love," she says. You ask her what it was that you owed her. "Not a thing," says Amara. "I couldn't think how else to get you in out of the corridor."`],
+    `Amara: You're a terrible washer, love. But you stay till the end, and there's many a good one doesn't.\n\nOn the last night she gets out her ledger, and draws a line under your name. You ask her what it was that you owed her.`,
+    `Amara: Not a thing. I couldn't think how else to get you in out of the corridor.`],
   sela: ["Sela. She wanted to learn to cheat at cards.",
-    () => `${isAlive("amara") ? `"Amara does it, and everybody is fond of her," says Sela.` : `"People are always fond of the one who does it," says Sela.`} "I would like to know how it feels." You teach her for an hour every night, and she's terrible. She puts the card up her sleeve, and then she looks at the sleeve. "I am going to cheat now," she says. "You may want to look somewhere else."\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
-    `Sela pushes all fourteen of them back across the table. "I only wanted to know that I could," she says. She's pink. "It is extremely enjoyable. I do not think that I should do it again."`],
+    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nShe's terrible. She puts the card up her sleeve, and then she looks at the sleeve. In the twelfth week she takes fourteen biscuits off you, and you never see how.`,
+    `Sela: You may have them back. I only wanted to know that I could. It is extremely enjoyable. I do not think that I should do it again.`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
-    `He was nineteen days in a chair, so now he walks. He does the spine, up and back, for two hours every evening, and after the first week he lets you come. He hardly says anything. "Mind the rails," he says once, and there aren't any rails. A few nights later he stops to let somebody go by, and there isn't anybody.\n\nHe has got the whole road in his head, from the place where he learned to fly to his mother's. He's been doing a bit of it every night.`,
-    `On the ninetieth night he stops halfway along, outside the laundry. "It's this one," says Jiro. "With the blue gate." The two of you stand and look at the laundry. You ask him how far it was. "I never counted it," says Jiro. "She used to leave the light on."`],
+    `He was nineteen days in a chair, so now he walks. He does the spine for two hours every evening, and he hardly says anything. He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the ninetieth he stops outside the laundry.`,
+    `Jiro: It's this one. With the blue gate.\n\nThe two of you stand and look at the laundry. You ask him how far it was.\n\nJiro: I never counted it. She used to leave the light on.`],
   vess: ["Vess. She was practicing small talk.",
-    `She has only had a wall to talk to for six years, and she'd like to get it right. She has written the subjects on cards. "Twenty minutes," says Vess. "Subject, weather. Go."\n\nThere isn't any weather, you tell her. "No," says Vess. "It's been like that all week." You say that it was very good. She writes down that it was very good.`,
-    `By the end she can do queues, and other people's cooking, and knees. One night you've had your twenty minutes, and she has put the cards away, and it's an hour before either of you notices that you're still there. "That wasn't on a card," says Vess.`]
+    `Vess: Twenty minutes. Subject, weather. Go.\n\nYou tell her that there isn't any weather.\n\nVess: No. It's been like that all week.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
+    `Vess: That wasn't on a card.`]
 };
 
 function monthsText() {
   const f = state.flags, jiro = isAlive("jiro"), lena = isAlive("lena"), elias = isAlive("elias");
   let t = inTelling(
-    `It's the quiet that wakes you up.
+    `It's the quiet that wakes you up. There has been something every night since the pad, and tonight there isn't. There isn't the next night, either.
 
-There has been something every night since the pad, and tonight there isn't. There isn't the next night, either. You carry a torch about with you for most of a week. Then you begin to feel silly, and you put it back.
+You don't see the time go. You see that your cuffs have worn through. There's a dip in the deck outside the galley, where people stand and wait for the kettle.
 
-You don't see the time go. You see that your cuffs have worn through. There's a dip in the deck outside the galley, where people stand and wait for the kettle. Somebody says "this time last month," and everybody has to stop and think about that.
+${jiro ? `You: How long has it been?
 
-${jiro ? `"Ninety-one days," says Jiro, when you ask him. He doesn't have to look it up.` : `You look it up in the log, in the end. It has been ninety-one days.`}`,
-    `Nothing happens.
+Jiro: Ninety-one days. You could have asked me yesterday, and it would have been ninety.` : `You look it up in the log, in the end. It has been ninety-one days.`}`,
+    `Nothing happens. You lie there that night and wait for it. After about a week you notice that you've been taking your boots off.
 
-You lie there that night and wait for it. You do the same the next night. After about a week you notice that you've been taking your boots off.
+${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count.
 
-${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. You stop seeing it. Then one day you stand there and count, and there are ninety-one.
+${jiro ? `Jiro: It's ninety-one. You've done the third row twice.` : `There are ninety-one.`}
 
-Everybody's hair has grown. ${lena ? `Lena cuts it on Thursdays, with the scissors from the trauma kit, and they all come out the same. ` : ``}What comes up in the trays gets eaten, and there's about enough. They've all told each other everything by now. So they've started on each other's stories, and they tell them better.`,
-    `For ninety-one days you don't give an order that matters.
+${lena ? `Lena cuts everybody's hair on Thursdays, with the scissors from the trauma kit. They all come out the same.` : `Everybody's hair has grown, and nobody will let anybody else near it with the scissors.`}`,
+    `For ninety-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
 
-You give plenty of the other sort. Whose turn is it. Is that a smell. The trays come up, and get eaten, and come up. There's a joke about a valve that nobody could ever explain to a stranger, and by now it only takes the one word. Everybody has got a chair. They'd be very nice about it if you sat in the wrong one, and they'd stand there until you'd noticed.${elias ? `
+There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word. Everybody has got a chair.${elias ? `
 
-Elias has sat down in a room that had a door behind him. He did it for a whole supper. Nobody said a word, in case he heard himself.` : ``}`);
+Elias sat down for a whole supper with a door behind him. Nobody said a word, in case he heard himself.` : ``}${jiro ? `
+
+Jiro: I have us at the end of the quiet part. That isn't a forecast. I just don't like the look of it.` : ``}`);
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
-There's a strip of paper on the inside of the medicine cabinet, with a hundred and twenty boxes on it. She crosses one off every morning, before anybody's up. The first ninety are drawn in ink, and the rest are in pencil. Yesterday she got to the pencil.`;
-  return `${t}\n\nWhen you think about it afterward, it's mostly one person.`;
+There's a strip of paper inside the medicine cabinet, with a hundred and twenty boxes on it. Lena crosses one off every morning. Yesterday she got to the last thirty.`;
+  return `${t}\n\nWhen you think about it afterward, it's mostly one person. Who was it?`;
 }
 
 // The alarm that each of them has, and what the two of you did all that time. In front of the last paragraph. Text only.
 const MONTHS_ALARMS = {
-  act3_lethal_lena_clock: ["lena", `"You can do a stitch now," says Lena. "I saw to that first."`],
-  act3_lethal_tomas_cost: ["tomas", `"There are eleven pages left," says Tomas. He means the manual. "You're not to read on without me."`],
-  act3_lethal_elias_order: ["elias", `"If that door goes, you fall the way I showed you," says Elias. "Don't put your hand out."`],
+  act3_lethal_lena_clock: ["lena", `Lena: You can do a stitch now. I saw to that first.`],
+  act3_lethal_tomas_cost: ["tomas", `Tomas: There are eleven pages left in the manual. You're not to read on without me.`],
+  act3_lethal_elias_order: ["elias", `Elias: If that door goes, you fall the way I showed you. Don't put your hand out.`],
   act3_lethal_mira_board: ["mira", `You've got the torch in your hand. You brought it without thinking. Mira moves it up a bit, and keeps her hand there.`]
 };
 function monthsAlarmText(id, text) {
@@ -212,7 +215,7 @@ It says who has got the galley, and who has got the filters. He's put everybody 
 There are forty-two of them. ${nightName(a)} has fetched an eraser, and put it down on the ledge, and gone away again. That was this morning. Everybody has been past it since.
 
 It's ten to midnight.${lamp}`;
-      return `At four in the morning you're awake, and you don't know why.
+      return `You're awake in the dark, and you don't know why.
 
 Then you do. Every night since the pad, at four in the morning, somebody has come along the row and tried the handle of your door. He never opened it. It went down, and it came up. You'd thought for months that it annoyed you.
 

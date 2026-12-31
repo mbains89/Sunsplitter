@@ -27,15 +27,12 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
   line-height: calc(1.4 * var(--reader-leading));
 }
 
-/* SUN-REVIEW-GPT-SCREENS-01: the crew sheet and the line under the crew list are read, not glanced at. */
+/* SUN-REVIEW-GPT-SCREENS-01: the crew sheet is read, not glanced at. */
 #crew-sheet-role,
 #crew-sheet-facts,
+#crew-sheet-now .choice-btn,
 #crew-sheet-bio {
-  font-size: calc(0.82rem * var(--reader-size));
-}
-
-.crew-detail {
-  font-size: calc(0.78rem * var(--reader-size));
+  font-size: calc(1rem * var(--reader-size));
 }
 
 .choice-reason {
@@ -52,6 +49,11 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
   line-height: calc(1.75 * var(--reader-leading));
 }
 
+/* SUN-DIM-READ-01: a paragraph read before, on a later run (src/read-before.js). A little darker, and still easy to read. */
+html:not([data-dim-read]) .scene-text > p.read-before {
+  color: #949ba6;
+}
+
 /* What somebody aboard answers on the crew board, and the page about them under it (SUN-SEND-A-SHIP-02). */
 #crew-sheet-answer {
   font-size: calc(1rem * var(--reader-size));
@@ -63,20 +65,13 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
 }
 
 .cinematic-caption {
-  font-size: calc(1.1rem * var(--reader-size));
-  line-height: calc(1.7 * var(--reader-leading));
+  font-size: calc(1.0625rem * var(--reader-size));
+  line-height: calc(1.45 * var(--reader-leading));
 }
 
-/* Title: Size, Spacing and Font sit in the "Reader settings" group under Text pace, each chip above
-   its button, laid out like the text-pace chip (css/paced-reveal.css). */
-.reader-settings-actions .text-size-chip,
-.reader-settings-actions .line-spacing-chip,
-.reader-settings-actions .reading-font-chip,
-.reader-settings-actions .sound-chip,
-.reader-settings-actions .voices-chip {
-  flex: 1 0 100%;
-  margin: 0;
-  text-align: center;
+#settings-sample {
+  font-size: calc(1.0625rem * var(--reader-size));
+  line-height: calc(1.45 * var(--reader-leading));
 }
 
 /* SUN-READER-FONT-01 — reader setting "Font" (Wave 2 design, WS6 §6-8, T3; D3(a), 2026-11-25):

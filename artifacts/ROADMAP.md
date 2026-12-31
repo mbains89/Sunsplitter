@@ -140,7 +140,8 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - No other choice key is added, and a scene still contains only `text | choices | onEnter | image`.
 - The engine stays thin. No TypeScript, framework, bundler, or component rewrite before 1.0, and no mechanical split of `src/state.js` before 1.0.
 - **L-043 (2026-11-11, confirmed 2026-11-14), engine split:** `src/engine.js` may be split into several plain script files. `index.html` loads them as classic scripts; there is still no bundler and no build step.
-- **L-101 (2026-12-30), a light copy for the live site:** the files that go to the live site may be a copy of the repository's own without the comments and the spaces that lines begin with, made by `scripts/build-live-copy.mjs` with nothing to install. The repository still runs exactly as it is written, and nobody needs the copy to work on the game or to play it. The copy changes no name, string, picture or file list, and still involves no bundler.
+- **L-101 (2026-12-30), a light copy for the live site:** the files that go to the live site may be a copy of the repository's own without the comments and the spaces that lines begin with, made by `scripts/build-live-copy.mjs` with nothing to install. The repository still runs exactly as it is written, and nobody needs the copy to work on the game or to play it. The copy changes no name, string or picture.
+- **L-102 (2026-12-30), one script file on the live site:** the same copy may also put the scripts of `src/` one after the other into one file, in the order that `index.html` loads them. That is all it does: no module system, no renaming, nothing left out. In the repository they stay separate files, and "no bundler" stands there.
   - The tooling reads the engine as `src/engine.js` plus any `src/engine-<part>.js` that `index.html` loads: the headless harness, the checks that read engine text, and the repo guards. Part files take that name.
   - This is the separate approval the §16 register named, and it covers `src/engine.js` only. A split of `src/state.js` stays deferred until after 1.0 or a separate approval.
 - No combat loop, mining, inventory, crafting, quest log, skill tree, visible gameplay dashboard, or new management system.
@@ -151,14 +152,22 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 ### UI and save model
 
 - Mobile-first remains the primary composition through 0.35. PC at 0.36 is a second composition of the same build, not a port.
-- Art stays pinned while scene text scrolls below or beside it according to active composition.
+- The picture stays still. On a phone held upright the words stand on it (L-110); elsewhere the text scrolls beside or below it.
 - Choices remain stacked, legible, and touch/keyboard safe. There is no platform-specific story branch.
 - Primary interface is scene text, context, choices, and minimal utilities—not a conventional HUD, dashboard, notification layer, or quest surface.
 - Disabled choices disclose an honest reason. They do not disappear in ways that falsify cost or causality.
-- **L-058 (2026-11-06), costs after the order (D14):** enabled choices carry no cost tags by default; the cost shows after the order on the existing status bar.
-  - A reader setting on the title and in the meta bar restores the tags.
+- **L-106 (2026-12-30), costs on the button (replaces the default of L-058, 2026-11-06):** every open choice says what it costs and what it gives the ship. Whose trust it moves is told only after the order.
+  - A reader setting on the title and in the meta bar takes the tags off.
   - Disabled choices keep their honest reason, and a trust lock names a living, recovered person or no one.
   - Nothing is clamped or hidden after the fact (L-021).
+- **L-110 (2026-12-30), the turn (`src/turn.js`, `src/conversation.js`):** on a phone held upright a scene is read on its picture, a line or two to a tap, and its buttons come last. No word of a scene is left out.
+  - "Picture only" takes the words off the picture at any time. "Show all" and "Read back" have the whole text.
+  - Whoever speaks is named, with their face, wherever that's certain. A name that isn't certain isn't shown.
+  - `asks: () => [{ who, say, answer }]` holds up to two questions. They cost nothing, decide nothing, and wait behind one "Ask" button.
+  - The top bar shows crew, hull, cohesion and supplies. The embryos show on a choice that costs them, and in the Menu.
+  - One typeface, one gold button to a screen, and each reader setting in one place (Settings, from the title or the Menu).
+- **L-111 (2026-12-30), free time (`src/free-time.js`):** when nothing needs the Commander, everybody's face is on the screen, all the same size. A tap opens somebody's page, with what the two of you can do now. `HANGOUTS` holds what can be done at any time, and `ownReady` brings their own story there.
+- **L-112 (2026-12-31), the menus of the top bar (`src/top-bar.js`):** crew, hull, cohesion and supplies each open with a tap, one at a time, and a tap beside the open one only closes it. Hull, cohesion and supplies list what moved them, newest first, and the list always comes to the number. Crew has a row for each person. No menu says what a number does to an ending.
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
   - Resume, re-render and Continue show the scene whole. Choices appear after the last paragraph.
   - The plate may push in slowly inside its frame, only within the crop Muse has cleared, and never under reduced motion.
@@ -582,7 +591,7 @@ Work allowed now:
 
 ### Playtest response (post-0.35, pre-0.36)
 
-Not a version mint. Does **not** open 0.36. Owner Sun Playtest closed 2026-09-03; ordered follow-ups are listed in `artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md`. Current ticket on the version lane: `SUN-PLAYTEST-ART-EVENT-AUDIT-01` (audit + in-tree retargets + Grok briefs). Pack note `SUN-ART-BODY-REFERENCE-01` is documented in that plan; the audit PR does not generate `body_ref` bytes or wire them. Style bible draft `artifacts/SUN_ART_STYLE_BIBLE.md` must be owner-approved before grok.com event or body_ref chats; generation is offloaded off Grok Bot / Cursor. ART-R2 broad binary campaign remains held; Grok briefs are instructions, not wiring authority.
+Not a version mint. Does **not** open 0.36. Owner Sun Playtest closed 2026-09-03; its follow-ups are done, and the plan, the art audit and the Grok briefs are in git's history. Style bible draft `artifacts/SUN_ART_STYLE_BIBLE.md` must be owner-approved before grok.com event or body_ref chats; generation is offloaded off Grok Bot / Cursor. ART-R2 broad binary campaign remains held; Grok briefs are instructions, not wiring authority.
 
 **Hard holds:** PR 45/46; do not mint 0.36; no certify; last certified `0.28.1d`; NO-PUBLISH; live Netlify pin `a91a26d` (no PIN-02 remint); L-025–L-028 not reopened here.
 
@@ -652,7 +661,7 @@ Rules that bind every wave:
 
 - **Save slots (L-052).** Each slot holds its own run and autosaves. Slots are named `Slot N · callsign`, with no typed names. New run defaults to the first empty slot, and has no default when all three are full. A slot can be deleted after a confirm. When storage is blocked, play is allowed without saving, behind a sticky notice and with no Continue. An in-run Menu holds a way back to the title, which saves first. L-052 covers exactly these storage keys: `sunsplitter_save_v3` (with `_staging` and `_backup`) and `sunsplitter_save_v2` (legacy, read-only) for slot 1; `sunsplitter_save_v3_slot2` and `sunsplitter_save_v3_slot3`, each with `_staging` and `_backup`; and the pointer `sunsplitter_save_current_v1`.
 - **Backlog and reader settings.** The backlog is L-062. On phones, Save and Load move from the bar into an in-run Menu; the bar keeps the save line, Text, Costs and Menu. The reading font is OpenDyslexic, named as such, with no claim that it helps. The backlog is in-run only in Wave 2. On 2026-12-24 Manraj opened it once more, after the ending: What Remains can show the finished run from its first screen (SUN-READ-RUN-01). Today's text size stays the default, and the unused larger desktop size rule is deleted.
-- **Gallery and memory board (L-054).** The board's crisis path is the Act 3 one, and its tether fork is the catch (slow or hard). A hard call's outcome reads "came back" or "did not come back". The gallery shows no count. It keeps plates of crew who died in a later run, and leaves out the ART-R2 people-free fallbacks. The export does not carry memory. The board offers "Forget this ship" from the title. It shows one unnamed marker per fork. A per-run list of hard-call scene ids (the trail) lives inside the L-054 namespace. The tone-screen line stays. SUN-SHELF-01 (2026-12-25, a design call that Manraj can reverse) adds one fact to the kept set: the small objects that finished runs left behind, shown on the board as a shelf. It is not an inventory: it is never shown or read inside a run. SUN-LOG-LINE-01 (2026-12-25, a design call that Manraj can reverse) adds one more: a line of up to a hundred characters that the player may write on What Remains after a finished run. The next run prints it at the command log, in the place of the written entry (L-065). It is never sent anywhere, and "Forget this ship" clears it.
+- **Gallery and memory board (L-054).** The board's crisis path is the Act 3 one, and its tether fork is the catch (slow or hard). A hard call's outcome reads "came back" or "did not come back". The gallery shows no count. It keeps plates of crew who died in a later run, and leaves out the ART-R2 people-free fallbacks. The export does not carry memory. The board offers "Forget this ship" from the title. It shows one unnamed marker per fork. A per-run list of hard-call scene ids (the trail) lives inside the L-054 namespace. The tone-screen line stays. SUN-SHELF-01 (2026-12-25, a design call that Manraj can reverse) adds one fact to the kept set: the small objects that finished runs left behind, shown on the board as a shelf. It is not an inventory: it is never shown or read inside a run. SUN-LOG-LINE-01 (2026-12-25, a design call that Manraj can reverse) adds one more: a line of up to a hundred characters that the player may write on What Remains after a finished run. The next run prints it at the command log, in the place of the written entry (L-065). It is never sent anywhere, and "Forget this ship" clears it. SUN-AFTER-THE-RUN-01 (2026-12-30, after Manraj's "Go") gives these pages the calm look: What Remains is a few short pages with the same words, turned with the bar at the bottom; an ending reached has its picture on the board; and a row of faces in the gallery shows one person's pictures, with a face only for somebody who is in a picture already seen.
 
 **Exit (gate 2):** three to five strangers play; P0 findings closed and retested; P1s triaged. Recruiting is the first tools spend (D8).
 
@@ -888,6 +897,7 @@ Manraj, 2026-12-28 23:13 UTC: "we need more guy bonding time I think", and yes t
 - **Vess has a game for two that she played by herself for six years** (`src/scenes-140.js`), in every run where she isn't the partner. After the late crisis she has worked out how the other side cheated.
 - They come to the player between other scenes and have no price. Nobody can die, no romance starts or shuts, and no ending's gate, title or meaning changes. A run is about three screens longer out of 156, over 36 whole runs at phone size.
 - To take a story out: take its lines out of `LIVES_BEATS` in that file.
+- **Earlier** (SUN-MEN-EARLY-01, 2026-12-30). Manraj, from a run past halfway on the live version: "very limited guy bonding time". The second story waits on the way into the corridor, before any door, and three one-screen scenes about a stuck sofa (`src/scenes-147.js`) start in the first days with Elias, go on with Tomas's or Jiro's first night aboard, and end with all of them. They take no corridor hour, because counting one made the rarest private hours rarer. To take them out: take their lines out of `LIVES_BEATS` in `src/scenes-144.js`.
 
 ### Tenser numbers, 2026-12-26 (L-082)
 
@@ -941,6 +951,23 @@ Manraj picked it as the next build, 2026-12-28 23:13 UTC: "your romances get tes
 - **She may not ask.** The evening after somebody dies at an alarm (`night_after`) has one more answer: go home with her, and let the rest manage. If the Commander stays with the crew, the next time she goes in first, and says so on the channel.
 - **Later**: the corridor after the crisis, her last moment, the last order (with a rule, she's told before the others) and What Remains all know how it went.
 - **Length**: it has the place of the quarrel and the making up (L-050) in two runs out of three, and the third keeps those. With several partners, the second one is who goes in the first one's place. No private scene or picture changes, nobody can die of it, and no ending's gate, title or meaning changes. To take it out: make `pressRun` return false.
+
+### Ideas from other games, 2026-12-30 (L-103 to L-105)
+
+Manraj asked what makes similar games fun, and picked eight of nine ideas, 2026-12-30 09:55 UTC: "Build it: Everyone to their posts, What they hold against you, A note while you were away, Let them talk, Hold it shut, Two habits, Who leads tonight, Show me what's new. No: You remember this". Each is its own ticket, and each can come out without the others.
+
+- **Hold it shut** (SUN-HOLD-IT-01, `src/hold-it.js`). Three moments can be held: the winch while somebody rides the line to the annex (`act2_tether_hand_<name>`, every run), Amara's joint (`water_joint`), and the flap or the wheel when the Commander takes the hour themselves (`press_in`, new). The thumb stays on a pad while four or five short lines go by. Letting go gives a moment to take hold again, and then it's an answer: the rider brings it in alone, the trays go under the leak, or she does the last twenty minutes. Always the scene's own buttons as well. A call or another app doesn't count as letting go. To take one out: take its line out of `HOLDS`.
+- **Two habits** (SUN-TWO-HABITS-01, `src/habits.js`, L-104). Six to choose from on the Commander form, two at most: light sleeper, good with your hands, never forgets a name, terrible liar, has to know, jokes at the wrong moment. Thirty buttons in all, each in a scene that was there already, with the habit's name in front. What a button does is copied from the scene's own order (`as`), so nothing about balance or the branches changes. What Remains says which two. To take one out: take its line out of `HABITS`, and its row out of the form.
+- **Everyone to their posts** (SUN-POSTS-01, `src/scenes-144.js`, L-105). One scene, `posts`, between the answer to the late crisis and the work itself, in a run with four people or more. A slate with four places: the crawl space, the wheel, the count and the door. One or two of the crew have put themselves down already, for the place that they shouldn't have. Tap a place to rub it out, tap a name to send somebody; what they say to it gives them away. An empty place goes to whoever shouts first. Then all four are told at once. Whoever is hurt is seen again when the crisis is over, and in What Remains. It is one more screen in a run. Nobody dies of it: Manraj, 2026-12-30, "No, but they can get hurt" (decision card).
+
+### The crew at the heart of it, 2026-12-30 (L-107)
+
+Manraj, 2026-12-30 11:07 UTC: "What else can we do to make the characters personalities more memorable and make the characters more compelling. I want the characters to be at the heart of the story". Offered a run built around two of the crew, Manraj chose at 11:16 UTC: "No, keep all eight equal".
+
+- **One thing without asking** (SUN-OWN-STORY-01, `src/scenes-145.js` and `146.js`). Each of the eight does something that nobody told them to, and it's about what they want (`src/crew-word.js`, `want`). You answer, and some weeks later you see what your answer did. Seventeen short scenes: at most 80 words before the buttons, and an order first on each button.
+- **Equal turns.** Somebody came to you by themselves four times in a run before this, and still does. The draw (`drawOwn`, `src/state.js`) gives a run four people and the next run the other four, so everybody has the same share over any two runs. Whoever has two stories gets the one they haven't had lately. Runs are the same length.
+- **To start one by tapping somebody**: `ownReady(who)` says whether somebody has something for you, and which scene it is. It is there for free time (SUN-THE-TURN).
+- **Whose alarm it is** (SUN-WHOSE-ALARM-01, L-109, `src/scenes-148.js`). An emergency that is one person's own mistake, and they say so while it's going on. Lena, Elias, Mira and Tomas had one each. Now Amara, Jiro, Sela and Vess do. A run has one of the four at most, in the place of a quieter story of the same person's, so runs are the same length. Some weeks later you see what it did to them. Nobody can die in one.
 
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
@@ -1034,6 +1061,7 @@ Manraj asked for new romance scenes that Grok can make pictures for, and ruled t
 
 - **An hour out with each of them** (SUN-FIRST-DATES-01, `src/scenes-128.js`): Lena cuts your hair, Mira makes a sky out of a filter drum, Amara hangs a swing in the cargo well, Sela draws you, and Vess throws washers at your hatch. It takes one of the corridor's hours.
 - **Everybody's whole story.** The first partner's plays by itself, as before. The others' are doors in the corridor and on the late watch, two at a time at most, so only a player who wants them has a longer run.
+- **An evening in the baths with each of them** (SUN-BATHS-ROMANCE-01, `src/hangouts-baths.js`), on her own page in free time once the baths are open: a short talk, then the private hour under the showers as it was, a new one, or just company. Each takes one of the corridor's hours.
 - **Two people who are together can ask you in,** both of them, to your face. A no closes nothing else.
 - **The bed that they built,** for two partners or more; the last night before landing, at the lamp and on the way back can be spent with all of them; and the closing lines of the endings name everybody.
 - No private hour is changed, no meter is added, and nobody can die in any of it. The six scenes have pictures from the game until the new ones are made and approved.
@@ -1169,7 +1197,7 @@ Playtest **bugs** (softlock, dead speech, save loss, unpaid cost, broken image, 
 | 0.33 | Named playtest active at `685d400`; bugs stay here; ART-R2 held |
 | 0.34 | Phone a11y/perf matrix passes |
 | 0.35 | Private package + private itch path proven; no publication |
-| Playtest response | Post-0.35 / pre-0.36 version-lane follow-ups; see `SUN_PLAYTEST_RESPONSE_PLAN.md`; 0.36 not opened |
+| Playtest response | Post-0.35 / pre-0.36 version-lane follow-ups, done; 0.36 not opened |
 | 0.36 | Same browser game works on PC without phone regression; paint on tip, not certified |
 | 0.37 | Wave 1 Deeper Crew: romance arcs, callbacks, friction, per-crew epilogues; gate 1 = Manraj's run plus one stranger's full read |
 | 0.38 | Wave 2 Replay Tools: backlog, three slots, gallery, memory board, remembered endings, reader settings; gate 2 = 3–5 stranger playtest |
@@ -1181,6 +1209,6 @@ Playtest **bugs** (softlock, dead speech, save loss, unpaid cost, broken image, 
 | 0.44 | Frozen RC survives rehearsal |
 | 1.0 | Owner-authorized public release at exact verified identity |
 
-**Current next action:** Wave 1, 0.37 Deeper Crew (§14A), starting with `SUN-ROMANCE-ARC-01` (Lena). The earlier instruction stands for version paint: `SUN_PLAYTEST_RESPONSE_PLAN.md` is history, and the paint rule is unchanged. Do not mint or open 0.36 as a certified version; wave paint moves only when Manraj names it.
+**Current next action:** Wave 1, 0.37 Deeper Crew (§14A), starting with `SUN-ROMANCE-ARC-01` (Lena). The earlier instruction stands for version paint: the playtest response plan is history, and the paint rule is unchanged. Do not mint or open 0.36 as a certified version; wave paint moves only when Manraj names it.
 
 **Hard holds that survive every later version in this file:** leave PR 45/46; ART-R2 held; no certify; last certified `0.28.1d`; no auto-Netlify; no main close-out; no leftover drain.

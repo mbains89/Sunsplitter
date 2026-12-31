@@ -4,7 +4,9 @@
 //   3. it's always carried, everybody alive is counted once, and people who trust the Commander keep their hands down;
 //   4. every answer pays what it says, sends the run on and survives Continue, with nothing left as well;
 //   5. what comes of it is there four nights later, or not at all when too few are left, and has its line at the last order and in the ending;
-//   6. nobody dead is named, and Sela never shortens a word.
+//   6. SUN-VOTE-REASONS-01: what they bring up is something the Commander did in this run, no two of them bring up the same thing,
+//      and every line can be got;
+//   7. nobody dead is named, and Sela never shortens a word.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -42,6 +44,19 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const [k, v] of Object.entries(c.flag)) { if (state.flags[k] !== v) r.errors.push(name + ": no " + k); } if (!reload() || Object.entries(c.flag).some(([k, v]) => state.flags[k] !== v)) r.errors.push(name + ": lost on Continue"); };
   for (const stats of [{}, { integrity: 1, cohesion: 0, supplies: 0 }]) for (const round of [1, 2, 3]) for (let n = 0; n < 3; n++) { play(CALL, "hands_up", n, { stats, round }, "vote " + round + n);
     for (const vote_how of Object.keys(HANDS_END)) play(LATE, "hands_after", n, { stats, round, flags: { quarrel_for: "half", vote: "warm", vote_how } }, "after " + vote_how + n); }
+  // What they bring up. Every speaker, for and against, over runs that differ in what was done.
+  const heard = new Set(), rnd = seededRandom(7), one = list => list[Math.floor(rnd() * list.length)], rows = Object.values(HANDS_PAST).flatMap(side => Object.values(side).flat());
+  for (let i = 0; i < 6000; i++) {
+    const crisis = one(["vent", "cut", "self"]), burn = one(["stale", "extra", "verified"]), seed = one(["manifest_lie", "manifest_exposed"]);
+    start({ dead: crisis === "vent" ? ["amara", "sela"] : [], flags: { crisis, ring: one({ vent: ["named", "fault", "carried"], cut: ["sela", "amara", "both"], self: ["mask_sela", "mask_amara", "mask_kept"] }[crisis]), rourke: one(["stopped", "stayed", "tried", "ignored"]), leadership: one(["together", "hard", "watch"]),
+      stores: one(["seize", "ignore", "vote"]), power: one(["cut", "burn", "risk"]), priority: one(["repairs", "ration", "planet"]), said_mass: one(["fine", "much", undefined]), [seed]: true, margin_committed: true, ...(burn === "stale" ? { burn_unverified: true } : burn === "extra" ? { margin_spent_extra: true } : {}) } });
+    for (const who of ALL) state.trust[who] = one([20, 60, 95]);
+    const motion = handsMotion(), { up, down } = handsVoters(motion), spoken = handsSpoken(motion, up, down), lines = [...spoken.up, spoken.down], about = lines.map(t => (rows.find(row => row[2] === t) || [])[0]).filter(Boolean);
+    if (new Set(about).size !== about.length) r.errors.push("two bring up " + about.join()); if (!lines.every(t => !t || value(scenes.hands_up.text).includes(t))) r.errors.push("not on the screen");
+    lines.forEach(t => heard.add(t));
+  }
+  r.never = rows.map(row => row[2]).filter(t => !heard.has(t)); r.past = rows.length;
+  start({ flags: { rourke: "stopped" } }); r.lena = handsSpoken("warm", ["elias", "lena", "mira"], []).up; delete state.flags.rourke; r.plain = handsSpoken("warm", ["elias", "lena", "mira"], []).up.join() === HANDS_UP.warm.lena + "," + HANDS_UP.warm.mira;
   start({ stats: { integrity: 1, cohesion: 0, supplies: 0 } }); show(CALL); r.open = document.getElementById("choices").children.filter(b => !b.disabled).length;
   start({ dead: ALL.slice(2), flags: { vote: "warm", vote_how: "live" } }); r.few = show(LATE);
   return r;
@@ -52,11 +67,13 @@ assert.deepEqual(out.due, { call: true, "too early": false, "after the crisis": 
 assert.deepEqual(out.motions, { first: "warm", second: "keys", third: "aloud", "cold ring": "cold", "second without Elias": "aloud" });
 assert.ok(out.open >= 1); assert.notEqual(out.few, "hands_after");
 for (const { trust, motion, all, up, down, right } of out.counts) { const at = `${motion}, trust ${trust}: ${up} of ${all}`; assert.ok(right && up + down === all && up > all / 2, at); if (trust === 100) assert.equal(down, Math.floor((all - 1) / 2), at); if (!trust) assert.equal(down, 0, at); }
+assert.deepEqual(out.never, [], "a line that nobody can get");
+assert.match(out.lena[0], /that first day/); assert.doesNotMatch(out.lena[1], /that first day|said to stop/); assert.ok(out.plain, "with nothing to bring up, they talk about the order");
 const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
 for (const { at, dead, all } of out.rows) {
   assert.ok(all.trim() || at.startsWith("last"), `${at} without ${dead}: nothing`); assert.doesNotMatch(all, /undefined|\[object|\bNaN\b|\bnull\b|\u2014/, `${at} without ${dead}`);
   for (const who of dead) assert.ok(!all.includes(NAMES[who]), `${at}: ${who} is dead`);
-  for (const [line] of all.matchAll(/"[^"]*"(?=,? says Sela)|(?<=says Sela\. )"[^"]*"/g)) assert.doesNotMatch(line, /\w'(t|m|s|re|ve|ll|d)\b/, `Sela shortens: ${line}`);
+  for (const [line] of all.matchAll(/"[^"]*"(?=,? says Sela)|(?<=says Sela\. )"[^"]*"|(?<=^Sela: ).*$/gm)) assert.doesNotMatch(line, /\w'(t|m|s|re|ve|ll|d)\b/, `Sela shortens: ${line}`);
 }
 assert.equal(new Set(out.ends.filter(e => e.line).map(e => e.vote_end)).size, 9);
 if (process.argv.includes("--print")) for (const { at, dead, all } of out.rows) console.log(`\n=== ${at} without ${dead}\n${all}`);

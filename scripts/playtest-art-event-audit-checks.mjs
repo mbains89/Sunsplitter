@@ -1,95 +1,12 @@
 import { ROOT } from "./verify/shared.mjs";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { readEngineSource } from "./simulate.mjs";
 
-// SUN-PLAYTEST-ART-EVENT-AUDIT-01. Audit table + one in-tree retarget +
-// Grok brief stubs. No new image bytes. No ART-R2 binary campaign.
+// SUN-PLAYTEST-ART-EVENT-AUDIT-01: the pictures that a playtest had moved stay where Manraj put them, and seven of them stay as
+// they are. The table and the briefs that went with it are in git's history.
 
-const AUDIT_PATH = "artifacts/SUN_PLAYTEST_ART_EVENT_AUDIT_01.md";
-const BRIEFS_PATH = "artifacts/GROK_BRIEFS_PLAYTEST_ART_EVENT_AUDIT_01.md";
-const PLAN_PATH = "artifacts/SUN_PLAYTEST_RESPONSE_PLAN.md";
-const ROADMAP_PATH = "artifacts/ROADMAP.md";
-const STYLE_BIBLE_PATH = "artifacts/SUN_ART_STYLE_BIBLE.md";
-const STANDING_RULE_NEEDLES = [
-  "Unique plate per event beat — never official portrait as stand-in.",
-  "Identity refs: official face + bodysuit",
-  "Style bible paragraph",
-  "Full event prose / beat verb",
-  "Body + facial language",
-  "Ban neutral portrait pose",
-  "PASS/HOLD/REJECT"
-];
-const IDENTITY_LOCK_NEEDLES = [
-  "### Portrait identity-lock (standing)",
-  "official **bodysuit portrait path**",
-  "same face geometry, age, skin, hairline, eye shape, scars/marks",
-  "No beautify, no age shift, no ethnicity swap",
-  "Bodysuit silhouette matches that reference unless this beat explicitly changes clothes",
-  "Must appear:",
-  "Must not:",
-  '"generic crew."',
-  "thumbnail size",
-  "Sole face reference path:"
-];
-const PLAN_NEEDLES = [
-  "Not a version mint",
-  "Does not open 0.36",
-  "Art–event match",
-  "SUN-ART-BODY-REFERENCE-01",
-  "Style bible lock",
-  "grok.com",
-  "SUN_ART_STYLE_BIBLE.md",
-  "Grok plate batch",
-  "Crew count + flex name buttons + full-screen crew character sheet",
-  "Art double-click minimize restore",
-  "Title white-space + rotating ship background",
-  "Intro slides back button + intro art",
-  "Tutorial covers 5 top fields",
-  "Amara romance trigger repro",
-  "Crew conflict events",
-  "Light commander creation",
-  "Ending cinematic art",
-  "LANDED ON VERSION LANE",
-  "Last certified remains `0.28.1d`",
-  "NO-PUBLISH",
-  "a91a26d"
-];
-const BODY_REF_IDS = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-const BODY_REF_NEEDLES = [
-  "SUN-ART-BODY-REFERENCE-01",
-  "No commander body plate",
-  "body_ref_<id>_front.jpg",
-  "body_ref_<id>_back.jpg",
-  "vess.jpg` only",
-  "underwear"
-];
-const ROADMAP_NEEDLES = [
-  "### Playtest response (post-0.35, pre-0.36)",
-  "SUN_PLAYTEST_RESPONSE_PLAN.md",
-  "SUN-ART-BODY-REFERENCE-01",
-  "SUN_ART_STYLE_BIBLE.md",
-  "Do not mint or open 0.36"
-];
-const STYLE_BIBLE_NEEDLES = [
-  "## Medium",
-  "## Lighting",
-  "## Palette",
-  "## Lens",
-  "## Sharpness / grain",
-  "## Ban list",
-  "## How to attach style anchors (grok.com)",
-  "784×1168",
-  "Do not generate plates in Cursor"
-];
-const GROK_STUBS = [
-  "romance_lena_1", "romance_mira_1", "romance_amara_1",
-  "pursuit_lena", "pursuit_amara", "prom_make_lena_ag",
-  "bond_tomas", "hold_bolts_again", "warmth_meal", "vess_boarding",
-  "past_leak", "ending_landfall",
-  "cinematic_intro_1", "cinematic_intro_2", "cinematic_intro_3"
-];
 // romance_lena_1.jpg is the landed HITL living map (MEASURE_LIVE_VS_HITL_88 + OWNER).
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
@@ -98,10 +15,10 @@ const FACE_REVEAL = [
 const LOCKED_HASHES = {
   // Stage zip intentionally refreshed these HITL bytes — pin tip hashes, do not revert JPEGs.
   "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
-  "images/mira.jpg": "92eb569e8aec269c43c175d0082c22f27bc0a385f588f28aaa4d515790ac0bf2",
+  "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
-  "images/observation_bridge_alt_2.jpg": "bd39f540276e44b9c5c8d26da9f7e7fe7b8f5e19d6e15861ca4de07485bb8a55",
-  "images/vess.jpg": "a25799e8ae9663cbb91c4fe950fa937abc589d95d9f9015ab89d3c187fc5bcdf",
+  "images/observation_bridge_alt_2.jpg": "b8bf94152ecc5275d751c2695930a48374d0c96679dd447f876620574531e456",
+  "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961",
   "images/vess_boarding.jpg": "cdf5b87d92ba8a5cdf3c606f53eb6114b498f7ee40f1dc97db094dcbecd58b06",
   "images/corridor_variant.jpg": "6878b95f603fc7addcd5108c5c98f5317200923003ede04e6f8812d4d839886f"
 };
@@ -116,11 +33,6 @@ function sourceErrors() {
   const engineSource = readEngineSource(ROOT);
   const bondSource = readFileSync(resolve(ROOT, "src/scenes-30.js"), "utf8");
   const livingCastSource = readFileSync(resolve(ROOT, "src/scenes-55.js"), "utf8");
-  const audit = readFileSync(resolve(ROOT, AUDIT_PATH), "utf8");
-  const briefs = readFileSync(resolve(ROOT, BRIEFS_PATH), "utf8");
-  const plan = readFileSync(resolve(ROOT, PLAN_PATH), "utf8");
-  const roadmap = readFileSync(resolve(ROOT, ROADMAP_PATH), "utf8");
-  const styleBible = readFileSync(resolve(ROOT, STYLE_BIBLE_PATH), "utf8");
 
   if (!/bond_mira:\s+"images\/quiet_mira\.jpg"/.test(stateSource)) {
     errors.push("state.js bond_mira is not quiet_mira.jpg");
@@ -153,122 +65,16 @@ function sourceErrors() {
   if (!livingCastSource.includes('requireLivingCast("warmth_meal", ["tomas"], "act3_spine_next")')) {
     errors.push("warmth_meal Tomas living-cast drifted");
   }
-  if (!engineSource.includes('setManagedImageSource(img, "images/onboarding_background.jpg")')) {
+  if (!engineSource.includes('setManagedImageSource(img, currentEndingArt || "images/onboarding_background.jpg")')) {
     errors.push("intro cinematic bookend plate drifted");
   }
-  if (!engineSource.includes('"Landfall": () => ["images/ending_landfall_ice.jpg"')) {
+  if (!engineSource.includes('"Landfall": "images/ending_landfall_ice.jpg"')) {
     errors.push("Landfall ending art selection drifted");
   }
   for (const plate of FACE_REVEAL) {
     if (stateSource.includes(`"${plate}"`) || stateSource.includes(`'${plate}'`) || engineSource.includes(`"${plate}"`) || bondSource.includes(`image: "${plate}"`)) {
       errors.push(`runtime still wires face-revealing plate ${plate}`);
     }
-  }
-
-  for (const needle of STANDING_RULE_NEEDLES) {
-    if (!audit.includes(needle)) errors.push(`audit missing standing-rule needle: ${needle}`);
-    if (!briefs.includes(needle)) errors.push(`briefs template missing standing-rule needle: ${needle}`);
-  }
-  const AUDIT_IDENTITY_LOCK_NEEDLES = IDENTITY_LOCK_NEEDLES.filter((needle) => (
-    needle !== "Must appear:" && needle !== "Must not:" && needle !== "Sole face reference path:"
-  ));
-  for (const needle of AUDIT_IDENTITY_LOCK_NEEDLES) {
-    if (!audit.includes(needle)) errors.push(`audit missing identity-lock needle: ${needle}`);
-    if (!briefs.includes(needle)) errors.push(`briefs template missing identity-lock needle: ${needle}`);
-  }
-  if (!audit.includes("SUN_PLAYTEST_RESPONSE_PLAN.md")) {
-    errors.push("audit missing playtest-response plan pointer");
-  }
-  for (const needle of PLAN_NEEDLES) {
-    if (!plan.includes(needle)) errors.push(`playtest response plan missing needle: ${needle}`);
-  }
-  for (const needle of ROADMAP_NEEDLES) {
-    if (!roadmap.includes(needle)) errors.push(`ROADMAP missing playtest-response needle: ${needle}`);
-  }
-  for (const needle of STYLE_BIBLE_NEEDLES) {
-    if (!styleBible.includes(needle)) errors.push(`style bible missing needle: ${needle}`);
-  }
-  if (!plan.includes("body_ref front/back pack comes **after** that style lock")) {
-    errors.push("plan missing style-lock-before-body_ref rule");
-  }
-  if (!audit.includes("SUN_ART_STYLE_BIBLE.md")) {
-    errors.push("audit missing style-bible pointer");
-  }
-  for (const needle of BODY_REF_NEEDLES) {
-    if (!audit.includes(needle) && !plan.includes(needle)) {
-      errors.push(`audit/plan missing body-ref pack needle: ${needle}`);
-    }
-  }
-  for (const id of BODY_REF_IDS) {
-    for (const side of ["front", "back"]) {
-      const planned = `images/body_ref_${id}_${side}.jpg`;
-      if (!plan.includes(planned)) errors.push(`plan missing living-cast body_ref path: ${planned}`);
-    }
-    if (new RegExp(`images/body_ref_${id}\\.jpg`).test(plan)) {
-      errors.push(`plan still uses singular body_ref_${id}.jpg; front and back required`);
-    }
-  }
-  if (!audit.includes("Pack note: SUN-ART-BODY-REFERENCE-01")) {
-    errors.push("audit missing SUN-ART-BODY-REFERENCE-01 pack note");
-  }
-  if (!plan.includes("## SUN-ART-BODY-REFERENCE-01 — living cast IDs")) {
-    errors.push("plan missing living-cast body_ref ID table");
-  }
-  if (plan.includes("body_ref_rourke") || audit.includes("body_ref_commander") || plan.includes("body_ref_commander")) {
-    errors.push("body_ref pack must not include Commander or Rourke");
-  }
-  if (stateSource.includes("body_ref_") || engineSource.includes("body_ref_") || bondSource.includes("body_ref_")) {
-    errors.push("runtime wired a body_ref path; packing note forbids scene wiring");
-  }
-  for (const name of readdirSync(resolve(ROOT, "images"))) {
-    if (name.startsWith("body_ref_")) errors.push(`images tree contains ${name}; this ticket must not generate body_ref bytes`);
-  }
-  const stubBlocks = briefs.split("## Stub: ").slice(1);
-  if (stubBlocks.length !== GROK_STUBS.length) {
-    errors.push(`expected ${GROK_STUBS.length} Grok stubs, found ${stubBlocks.length}`);
-  }
-  for (const id of GROK_STUBS) {
-    const heading = `## Stub: ${id}`;
-    if (!briefs.includes(heading)) errors.push(`missing Grok stub ${id}`);
-  }
-  for (const [index, block] of stubBlocks.entries()) {
-    for (const needle of STANDING_RULE_NEEDLES) {
-      if (!block.includes(needle)) {
-        errors.push(`stub ${GROK_STUBS[index] || index} missing standing-rule needle: ${needle}`);
-      }
-    }
-    if (!block.includes("body_ref front/back: NOT_APPROVED") && !block.includes("body_ref front/back: **NOT_APPROVED**")) {
-      // stubs use "body_ref front/back: NOT_APPROVED"
-      if (!/body_ref front\/back:\s*NOT_APPROVED/.test(block)) {
-        errors.push(`stub ${GROK_STUBS[index] || index} missing body_ref NOT_APPROVED slot`);
-      }
-    }
-    if (!block.includes("**Body + facial language**")) {
-      errors.push(`stub ${GROK_STUBS[index] || index} missing body + facial language section`);
-    }
-    if (!block.includes("**Full event prose")) {
-      errors.push(`stub ${GROK_STUBS[index] || index} missing full event prose`);
-    }
-    for (const needle of IDENTITY_LOCK_NEEDLES) {
-      if (!block.includes(needle)) {
-        errors.push(`stub ${GROK_STUBS[index] || index} missing identity-lock needle: ${needle}`);
-      }
-    }
-    if (!/Sole face reference path:\s*none|images\/bodysuit_/.test(block)) {
-      errors.push(`stub ${GROK_STUBS[index] || index} missing bodysuit sole-face path or explicit none`);
-    }
-  }
-  if (!audit.includes("| `bond_mira`") || !audit.includes("**RETARGET_IN_TREE**")) {
-    errors.push("audit table missing bond_mira RETARGET_IN_TREE row");
-  }
-  if (!audit.includes("| `prom_r_amara`") || !audit.includes("**ALREADY_OK**")) {
-    errors.push("audit table missing prom_r_amara ALREADY_OK row");
-  }
-  if (!audit.includes("Amara romance non-trigger")) {
-    errors.push("audit missing parked Amara romance-gate finding");
-  }
-  if (briefs.includes("## Stub: bond_mira") || briefs.includes("## Stub: prom_r_amara")) {
-    errors.push("Grok stubs must not include RETARGET/ALREADY_OK rows");
   }
 
   for (const [image, expected] of Object.entries(LOCKED_HASHES)) {

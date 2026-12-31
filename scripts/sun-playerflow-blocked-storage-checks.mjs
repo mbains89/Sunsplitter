@@ -35,8 +35,8 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const NOTICE = "Can't save in this browser · progress won't be kept";
-const MENU_CHIP = "Can't save or load in this browser · leaving loses unsaved progress";
-const QUESTION_RE = /^Can't save in this browser · unsaved progress will be lost · Return to title anyway\?$/;
+const MENU_CHIP = "Can't save or load in this browser. Leaving loses this run";
+const QUESTION_RE = /^This browser can't save, so this run will be lost\. Leave anyway\?$/;
 const CHOICES = 30;
 const TONE_KEY = "sunsplitter_tone_ack_v1";
 
@@ -113,12 +113,6 @@ const PRELUDE = `
     savedRunsDescribedBy: __attr("btn-saved-runs", "aria-describedby"),
     status: __text("title-save-status"), off: typeof savingIsOff === "function" ? savingIsOff() : null
   });
-  const __choicesEl = document.getElementById("choices");
-  if (!__choicesEl.__clears) {
-    let html = __choicesEl.innerHTML;
-    Object.defineProperty(__choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); __choicesEl.children.length = 0; } });
-    __choicesEl.__clears = true;
-  }
   const __enabled = c => c && choiceIsOpen(c);
   let __seed = 20261125;
   const __rnd = () => { __seed = (Math.imul(__seed, 1103515245) + 12345) & 0x7fffffff; return __seed / 0x7fffffff; };
@@ -208,12 +202,8 @@ function blockedModeCase(mode, errors) {
       o.afterBackground = __bar();
       // The Menu.
       o.menuOpened = openMenuSheet();
-      o.menu = { saveDisabled: document.getElementById("menu-save").disabled === true, loadDisabled: document.getElementById("menu-load").disabled === true,
-        saveDescribedBy: __attr("menu-save", "aria-describedby"), loadDescribedBy: __attr("menu-load", "aria-describedby"), chip: __text("menu-return-title-chip"),
+      o.menu = { runsDisabled: document.getElementById("menu-saved-runs").disabled === true, save: __shown("menu-save"), load: __shown("menu-load"), chip: __text("menu-return-title-chip"),
         returnDisabled: document.getElementById("menu-return-title").disabled === true };
-      o.menuSave = menuSaveGame();
-      o.menuLoad = menuLoadGame();
-      o.menuStillOpen = menuSheetOpen();
       const asked = [];
       window.confirm = message => { asked.push(message); return false; };
       o.stay = menuReturnToTitle();
@@ -248,9 +238,9 @@ function blockedModeCase(mode, errors) {
   if (t.savedRunsDisabled === readable || t.savedRunsDescribedBy !== "title-save-chip") fail(`Saved runs should be ${readable ? "enabled read-only" : "disabled"} with the chip as its reason (disabled ${t.savedRunsDisabled}, ${t.savedRunsDescribedBy})`);
   if (r.dialog.load !== true || r.dialog.import !== true || r.dialog.loadDescribedBy !== "export-import-chip" || r.dialog.chip !== NOTICE) fail(`Saved runs is not read-only: ${JSON.stringify(r.dialog)}`);
   if (t.status) fail(`the title status line repeats or adds "${t.status}"`);
-  const defaults = { pace: "paced", size: "standard", spacing: "standard", costs: false, nudity: false };
+  const defaults = { pace: "paced", size: "standard", spacing: "standard", costs: true, nudity: false };
   if (JSON.stringify(r.settings) !== JSON.stringify(defaults)) fail(`reader settings did not read their defaults: ${JSON.stringify(r.settings)}`);
-  const changed = { size: "large", spacing: "relaxed", costs: true, nudity: true };
+  const changed = { size: "large", spacing: "relaxed", costs: false, nudity: true };
   if (JSON.stringify(r.changed) !== JSON.stringify(changed) || JSON.stringify(r.changedRead) !== JSON.stringify(changed)) {
     fail(`a reader setting did not change for the session: ${JSON.stringify(r.changed)} / ${JSON.stringify(r.changedRead)}`);
   }
@@ -268,10 +258,8 @@ function blockedModeCase(mode, errors) {
   if (lost >= 0) fail(`after choice ${lost + 1} the bar reads "${r.play.bars[lost].text}" (visible ${r.play.bars[lost].visible})`);
   if (r.afterBackground.text !== NOTICE || !r.afterBackground.visible) fail(`after a background save the bar reads "${r.afterBackground.text}"`);
   if (!r.menuOpened) fail("the Menu did not open");
-  if (!r.menu.saveDisabled || !r.menu.loadDisabled || r.menu.returnDisabled) fail(`Menu: Save/Load/Return to title disabled = ${r.menu.saveDisabled}/${r.menu.loadDisabled}/${r.menu.returnDisabled}`);
-  if (r.menu.saveDescribedBy !== "menu-return-title-chip" || r.menu.loadDescribedBy !== "menu-return-title-chip") fail("Menu: Save and Load are not described by the line under them");
+  if (!r.menu.runsDisabled || r.menu.save || r.menu.load || r.menu.returnDisabled) fail(`Menu: want Saved runs off, no Save or Load, and Leave to title on (${JSON.stringify(r.menu)})`);
   if (r.menu.chip !== MENU_CHIP) fail(`Menu: the line under the run actions reads "${r.menu.chip}"`);
-  if (r.menuSave !== false || r.menuLoad !== false || !r.menuStillOpen) fail(`Menu: Save or Load acted with saving off (${r.menuSave}, ${r.menuLoad}, open ${r.menuStillOpen})`);
   if (r.stay !== false || !r.stayed.open || !r.stayed.game) fail(`Menu: Cancel on Return to title left the run (${JSON.stringify(r.stayed)})`);
   if (r.leave !== true || r.asked.length !== 2 || !QUESTION_RE.test(r.asked[0])) fail(`Menu: Return to title did not ask, then leave (${r.leave}, ${JSON.stringify(r.asked)})`);
   const ta = r.titleAfter;
@@ -466,8 +454,7 @@ function workingCase(errors) {
     o.play = __play(3);
     o.saved = !!localStorage.getItem(SAVE_KEY);
     openMenuSheet();
-    o.menu = { save: document.getElementById("menu-save").disabled, load: document.getElementById("menu-load").disabled,
-      saveDescribedBy: __attr("menu-save", "aria-describedby"), chip: __text("menu-return-title-chip") };
+    o.menu = { runsDisabled: document.getElementById("menu-saved-runs").disabled === true, save: __shown("menu-save"), load: __shown("menu-load"), chip: __text("menu-return-title-chip") };
     o.left = menuReturnToTitle();
     o.after = __title();
     return o;
@@ -475,7 +462,7 @@ function workingCase(errors) {
   if (r.title.off || r.title.savedRunsDisabled || r.title.savedRunsDescribedBy !== null || r.title.chipShown) fail(`the title changed with storage working (${JSON.stringify(r.title)})`);
   if (!r.started || r.play.threw || r.play.made < 3 || !r.saved) fail(`a saved run did not start and save (${JSON.stringify(r.play)})`);
   if (r.play.bars.some(bar => bar.text === NOTICE)) fail("the saving-off line showed with storage working");
-  if (r.menu.save || r.menu.load || r.menu.saveDescribedBy !== null || r.menu.chip !== "Saves first · Continue on the title picks up here") fail(`the Menu changed with storage working (${JSON.stringify(r.menu)})`);
+  if (r.menu.runsDisabled || r.menu.save || r.menu.load || r.menu.chip !== "Saves first") fail(`the Menu changed with storage working (${JSON.stringify(r.menu)})`);
   if (!r.left || !r.after.resume || r.after.off || r.after.chip === NOTICE) fail(`Return to title did not save and offer Continue (${JSON.stringify(r.after)})`);
 }
 
@@ -530,7 +517,7 @@ const VIEW = () => {
     barOverActions: !!(barRect && actions && (() => { const a = actions.getBoundingClientRect(); return barRect.r > a.left + 0.5 && barRect.x < a.right - 0.5 && barRect.b > a.top + 0.5 && barRect.y < a.bottom - 0.5; })()),
     metaOverflow: (() => { const m = document.getElementById("meta"); return m ? m.scrollWidth - m.clientWidth : 0; })(),
     enabled: [...document.querySelectorAll("#choices .choice-btn")].map((b, i) => (!b.disabled ? i : -1)).filter(i => i >= 0),
-    menuSave: !!(document.getElementById("menu-save") || {}).disabled, menuLoad: !!(document.getElementById("menu-load") || {}).disabled,
+    menuRuns: document.getElementById("menu-saved-runs").disabled,
     menuChip: (document.getElementById("menu-return-title-chip") || {}).textContent || ""
   };
 };
@@ -639,7 +626,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       await page.click("#btn-menu");
       await page.waitForFunction(() => document.getElementById("menu-sheet").classList.contains("visible"));
       const menu = await page.evaluate(VIEW);
-      if (!menu.menuSave || !menu.menuLoad) fail(`Menu: Save/Load disabled = ${menu.menuSave}/${menu.menuLoad}`);
+      if (!menu.menuRuns) fail("Menu: Saved runs can be opened with saving off");
       if (menu.menuChip !== MENU_CHIP) fail(`Menu: the line reads "${menu.menuChip}"`);
       let asked = "";
       page.once("dialog", dialog => { asked = dialog.message(); dialog.accept(); });

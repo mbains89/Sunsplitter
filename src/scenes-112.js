@@ -15,7 +15,7 @@ BEFORE.yard = {
       text: "Four thousand people built her. For eleven weeks you kept every one of them on the wrong side of the gate, in the rain, until somebody agreed to talk about the air filters." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "On the last night they offered you a chair. It was the one on the bridge. You called it off at six in the morning, on your own. Nobody voted. By nine they were all back at work." },
-    { art: "images/onboarding_background.jpg", alt: "An empty corridor in red alarm light, one wall broken through.",
+    { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. You know who wired them, and how tired they were. In the medical bay, a man is dying on the next table, and you open your eyes." }
   ],
 
@@ -109,7 +109,7 @@ They're outside in the corridor, and they've brought a flask.${beforeCrew({
 
   breath: {
     answer: "sitdown", image: "images/corridor_variant_2.jpg",
-    line: () => isAlive("mira") ? `Mira has stopped with the chalk in her hand. "It lives on what we breathe out when we work," she says. "If nobody worked, it would starve." Then they all turn round, and look at you.`
+    line: () => isAlive("mira") ? `Mira: It lives on what we breathe out when we work. If nobody worked, it would starve.\n\nThen they all turn round, and look at you.`
       : `It lives on what people breathe out when they work. If nobody worked, it would starve. They've all seen that at the same moment, and they've all turned round to look at you.`,
     choice: { text: "Down tools. Everybody, and everything, for three days.", effects: { integrity: -5, cohesion: 3 }, lean: { living: 1 } },
     text: () => `You've never called one against a mold before.

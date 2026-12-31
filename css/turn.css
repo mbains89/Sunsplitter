@@ -1,0 +1,157 @@
+/* Sunsplitter — turn.css
+   How a screen plays: conversations (src/conversation.js), pages on a phone (src/turn.js) and free time (src/free-time.js). */
+
+/* SUN-CONVERSATION-01: who says it, and what they say. What they do meanwhile is quieter. The face is there when they aren't in the picture. */
+.scene-text p.spoken:has(> img) { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-content: start; }
+.scene-text p.spoken > img { grid-row: 1 / span 2; width: 40px; height: auto; border-radius: 6px; }
+.scene-text .speaker { display: block; font: 600 0.92em/1.3 var(--font-ui); color: var(--gold); }
+.scene-text p.spoken > .line { display: block; color: var(--bright); }
+.scene-text p.spoken > .line i { font-style: normal; color: var(--dim); }
+.scene-text p.spoken[data-who="you"] .speaker, .scene-text .chose .speaker { color: var(--you); }
+.scene-text .chose .speaker { text-decoration: none; }
+#choice-question { flex-basis: 100%; margin: 0; color: var(--bright); font: 600 calc(1rem * var(--reader-size, 1))/1.35 var(--font-ui); }
+#asks { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-bottom: 8px; }
+#asks p { margin: 0; color: var(--dim); font: 400 calc(0.94rem * var(--reader-size, 1))/1.35 var(--font-ui); }
+#asks button { min-height: 44px; padding: 9px 14px; border: 1px solid #8a95a3; border-radius: 8px; background: var(--bg); color: var(--bright); font: 400 calc(1rem * var(--reader-size, 1))/1.25 var(--font-ui); text-align: left; cursor: pointer; touch-action: manipulation; }
+#asks button.asked { border-color: #48515d; color: #8f98a4; }
+#asks button.asked::after { content: " \2713"; }
+/* A button says the order first. */
+#choices .choice-label > b, #choices .choice-order, #crew-sheet-now .choice-btn > b { font-weight: 600; color: var(--bright); }
+
+/* SUN-THE-TURN-01: a screen on a phone, a page at a time. The picture and the words share one cell between the two bars. */
+#story :is(.turn-past, .turn-ahead) { display: none; }
+#app.turning { display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); }
+#app.turning > * { grid-column: 1; }
+#app.turning > #status { grid-row: 1; }
+#app.turning > :is(#main, #crew-panel, #stat-panel) { grid-row: 2; }
+#app.turning > :is(#crew-panel, #stat-panel) { z-index: 3; align-self: start; max-height: 88%; }
+#app.turning > #turn-bar { grid-row: 3; }
+#app.turning > #meta { grid-row: 4; }
+#app.turning:not(.turn-over) { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+#app.turning:not(.turn-over) > #scene-image-wrap { grid-row: 2; justify-self: center; }
+#app.turning:not(.turn-over) > #main { grid-row: 3; }
+#app.turning:not(.turn-over) > :is(#crew-panel, #stat-panel) { grid-row: 2 / span 2; }
+#app.turning:not(.turn-over) > #turn-bar { grid-row: 4; }
+#app.turning:not(.turn-over) > #meta { grid-row: 5; }
+#scene-image-wrap.turn-sized, #scene-image-wrap.intimate.turn-sized { max-height: var(--turn-picture); width: calc(var(--turn-picture) * 784 / 1168); }
+#turn-still { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: saturate(0.82) contrast(1.06); }
+#main.turn { padding: 12px 14px; -webkit-tap-highlight-color: transparent; } /* a tap reads on: nothing should flash over the picture */
+#main.turn #story { margin-bottom: 10px; padding-top: 4px; }
+#main.turn .scene-head { margin: 0 0 8px; padding: 0; border: 0; }
+#main.turn .scene-title { display: none; }
+#main.turn .scene-place { margin: 0; font-size: 0.88em; letter-spacing: 0; color: var(--dim); }
+#main.turn .scene-text { line-height: calc(1.5 * var(--reader-leading, 1)); }
+#main.turn .scene-text p { margin-top: 0; margin-bottom: 0.7em; }
+#main.turn .scene-text p:last-child, #main.turn .scene-text #choice-made { margin-bottom: 10px; }
+#app.turning:not(.turn-over) .scene-text .choice-reply { margin-bottom: 0; padding: 8px 0; border: 0; background: none; }
+#main.turn .blessing { display: none; }
+#main.turn #choices { margin-top: auto; }
+#main.turn #choices { gap: 7px; margin-bottom: 0; padding-bottom: 0; }
+#main.turn #choices > button { min-height: 46px; margin: 0; padding: 9px 14px; border-radius: 8px; line-height: calc(1.25 * var(--reader-leading, 1)); }
+#main.turn #choices .choice-label { display: inline; }
+#main.turn #choices .choice-label > b { display: inline; }
+#main.turn #choices .choice-effects { display: block; margin: 2px 0 0; }
+#main.turn #choices .choice-effects > span { display: inline-block; }
+#main.turn #hold-line { min-height: 3em; }
+#main.turn #hold-pad { min-height: 88px; }
+/* What can be asked waits behind the button in the bar. While it is up, the orders wait. */
+#app.turning:not(.turn-asks) #asks, #app.turn-asks #choices > :not(#asks) { display: none; }
+#app.turn-asks :is(#hold-it, #posts-board) { display: none; }
+#asks:has(> .asked:not([data-card])) p { display: none; }
+/* Many buttons, or long ones: closer together, so that they're all in sight. */
+#main.turn-tight .scene-text { line-height: calc(1.4 * var(--reader-leading, 1)); }
+#main.turn-tight #choices { gap: 5px; }
+#main.turn-tight #choices > button { padding: 6px 12px; line-height: calc(1.2 * var(--reader-leading, 1)); }
+#main.turn-tight #choices:has(> .turn-half) { display: grid; grid-template-columns: 1fr 1fr; }
+#main.turn-tight #choices:has(> .turn-half) > :not(.turn-half) { grid-column: 1 / -1; }
+#main.turn-tight #choices .choice-label { font-size: 0.94em; }
+#main.turn-tightest #choices .choice-effects { display: inline-block; margin: 0 0 0 4px; }
+#main.turn-tightest #choices > button { padding-block: 4px; min-height: 44px; }
+
+/* On the picture. */
+#app.turn-over > #scene-image-wrap { grid-row: 2; isolation: isolate; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; box-shadow: none; background: none; aspect-ratio: auto; transition: none; }
+#app.turn-over #scene-image, #app.turn-over #turn-still { width: 100%; height: 100%; object-fit: contain; object-position: top; animation: none; }
+#app.turn-over #turn-still { background: var(--bg); }
+#app.turn-over #plate-open { display: none; }
+#app.turn-over > #scene-image-wrap.picture-covered::after { top: 10px; bottom: auto; }
+#app.turn-over > #main { z-index: 1; padding: 0 14px; background: none; overscroll-behavior: contain; scrollbar-width: none; }
+#app.turn-over > #main::-webkit-scrollbar { display: none; }
+#app.turn-over #game-screen { position: relative; min-height: 100%; max-width: 600px; margin: 0 auto; padding: 8px 0 10px; justify-content: flex-end; }
+#app.turn-over #main #story { margin: 0; padding: 0; cursor: pointer; }
+#app.turn-over #main #choices { margin-top: 12px; }
+#app.turn-over #main .scene-text { display: flex; flex-direction: column; align-items: flex-start; font-size: calc(1.06rem * var(--reader-size, 1)); line-height: calc(1.36 * var(--reader-leading, 1)); }
+#app.turn-over .scene-text > p, #app.turn-over .scene-text > #choice-made { flex: none; max-width: 94%; margin: 0 0 7px; padding: 9px 14px 10px; border: 0; border-radius: 14px; background: var(--bubble); color: #d3d8de; transition: opacity 0.18s; }
+#app.turn-over .scene-text > p.spoken { color: var(--bright); }
+#app.turn-over .scene-text > :last-child { margin-bottom: 0; }
+#app.turn-over .scene-text > :is([data-who="you"], #choice-made) { align-self: flex-end; }
+#app.turn-over #choice-made .moved { gap: 0 12px; margin-top: 3px; font-weight: 600; }
+#app.turn-over #choice-made .moved > span { padding: 0; }
+#app.turn-over #choice-made .moved button { margin: -9px 0; }
+#app.turn-over #choice-made .moved b { text-decoration: none; }
+/* A tap there reads on, as anywhere: a name opens a page only once there is nothing more to read, and never while it's out of sight. */
+#main.turn.reveal-active #choice-made button, #app.turn-over:not(.turn-back, .turn-whole) .turn-past button { pointer-events: none; }
+#main.turn.reveal-active #choice-made b { text-decoration: none; }
+#app.turn-over .scene-text > .turn-question { max-width: 100%; font-weight: 600; color: #fff; }
+#app.turn-over .scene-text > .turn-question.spoken { font-weight: 400; }
+#app.turn-over .scene-text > .scene-head { flex: none; margin: 0 0 7px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); }
+#app.turn-over .scene-text > .turn-past { display: block; opacity: 0; }
+#app.turn-over .scene-text > .turn-past.spoken:has(> img) { display: grid; }
+#app.turn-over:is(.turn-back, .turn-whole) .scene-text > * { opacity: 1; }
+#app.turn-over #choices > button { background: var(--choice); border-color: transparent; }
+#app.turn-over #choices > button.disabled { background: #171c22f7; }
+#app.turn-over #choice-question { padding: 5px 12px 6px; border-radius: 8px; background: var(--bubble); }
+#app.turn-over #asks { margin: 0; }
+#app.turn-over #asks p { padding: 4px 10px; border-radius: 8px; background: var(--bubble); color: #d5dae0; }
+#app.turn-over #asks button { background: #0d1014f0; }
+#app.turn-over :is(#hold-it, #posts-board) { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bubble); }
+#app.turn-over #choices-more { bottom: 0; }
+#main.turn .scene-text p.reveal-fade, #app.turn-over #choices.reveal-fade { animation: turn-up 0.16s ease-out; }
+@keyframes turn-up { from { opacity: 0; transform: translateY(6px); } }
+
+/* Her card, as a page to read. */
+#app.turn-card > #scene-image-wrap, #app.turn-card :is(.scene-text, #choices, #hold-it) { display: none; }
+#app.turn-card #main.turn .blessing { display: block; margin: 0; }
+#app.turn-card #game-screen { justify-content: flex-start; }
+
+/* The bar under it. */
+#turn-bar { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-height: 56px; padding: 4px 8px; border-top: 1px solid var(--border); background: var(--bg); }
+#turn-bar button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: #d5dae0; font: 400 0.97rem/1.2 var(--font-ui); letter-spacing: 0; text-transform: none; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.12s, filter 0.12s; }
+#turn-bar button:active { transform: scale(0.985); filter: brightness(0.85); transition-duration: 0.08s; }
+#turn-bar #turn-picture { margin-right: auto; }
+#turn-bar .turn-gone { visibility: hidden; }
+#turn-bar #turn-ask { box-shadow: inset 0 0 0 1px #8a95a3; color: var(--bright); }
+#turn-bar #turn-ask.asked { box-shadow: inset 0 0 0 1px #48515d; color: #8f98a4; }
+#turn-bar :is(#turn-ask.turn-gold, #reveal-next) { background: var(--gold); color: #17110a; font-weight: 600; box-shadow: none; }
+#turn-bar #reveal-controls { position: static; flex-direction: row-reverse; gap: 4px; margin: 0; padding: 0; background: none; box-shadow: none; }
+#turn-bar #reveal-next { min-width: 104px; padding: 0 16px; }
+#turn-bar.turn-wait #reveal-controls { visibility: hidden; }
+@media (max-width: 359px) { #turn-bar { padding-inline: 4px; } #turn-bar button { padding: 0 8px; } #turn-bar #reveal-next { min-width: 88px; } }
+@media (max-width: 300px) { #turn-bar { gap: 0; } #turn-bar button { padding: 0 6px; font-size: 0.82rem; } #turn-bar #reveal-next { min-width: 72px; padding: 0 10px; } }
+
+/* On a phone held upright the line at the very bottom is only there when a save has gone wrong. The rest of it is in the menu. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  #meta:not(:has(.save-status.visible.error)), #meta :is(.meta-actions, .save-hint) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main.turn .scene-text p.reveal-fade, #app.turn-over #choices.reveal-fade { animation: none; }
+  #app.turn-over .scene-text > * { transition: none !important; }
+}
+
+/* SUN-FREE-TIME-01: everybody aboard, to be picked by face (.faces and .face are in css/crew-sheet.css). */
+#app.free-time #scene-image-wrap, #app.free-time .scene-text > p.free-past, #app.free-time .scene-head, #free-time.reveal-hidden, #choices .on-a-page { display: none; }
+#free-time { margin-bottom: 20px; }
+#free-time h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--bright); }
+#free-time p { margin: 2px 0 0; color: var(--dim); }
+#free-time .faces { margin-top: 12px; }
+#free-time .face em { font-style: normal; }
+#free-time .face-now span { color: var(--gold); }
+#free-time .face:not(.face-now) :is(img, i) { opacity: 0.45; }
+/* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
+#app.free-time #main.turn #game-screen { display: flex; flex-direction: column; }
+#app.free-time #main.turn #story { display: contents; }
+#app.free-time #main.turn #free-time { order: 1; margin-bottom: 16px; }
+#app.free-time #main.turn #choices { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0; }
+#app.free-time #main.turn #choices > * { grid-column: 1 / -1; }
+#app.free-time #main.turn #choices > .free-aboard { grid-column: auto; text-align: center; }
+#app.free-time #main.turn .free-more { display: none; }
+#app.free-time #main.turn .scene-text { order: 3; margin-top: 16px; color: var(--dim); }

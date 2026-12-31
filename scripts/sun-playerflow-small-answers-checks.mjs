@@ -35,9 +35,9 @@ for (const { id, value, text, who, at } of table.lines) {
 }
 
 // B.
-const played = run(`
+const playFrom = first => run(`
   const wrong = [], count = { answered: 0, said: 0, runs: 0 }, seen = {};
-  for (let seed = 1; seed <= 80; seed++) {
+  for (let seed = ${first}; seed < ${first} + 80; seed++) {
     const rnd = seededRandom(seed * 7927);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd;
     beginFreshCampaign({ persist: false }); if (seed % 2) state.flags.telling = "a"; cancelCinematic(); // both tellings: some answers belong to one of them
@@ -64,10 +64,13 @@ const played = run(`
     }
     count.runs++; count.answered += answered.size; count.said += said.length;
   }
-  return { wrong, count, seen: Object.keys(seen).length, all: SMALL_IDS.length };`);
+  return { wrong, count, seen: Object.keys(seen), all: SMALL_IDS.length };`);
+const played = playFrom(1), met = new Set(played.seen);
 assert.deepEqual(played.wrong, []);
 assert.ok(played.count.said / played.count.answered > .7, `only ${played.count.said} of ${played.count.answered} answers were remembered`);
-assert.ok(played.seen >= played.all - 6, `only ${played.seen} of ${played.all} questions came up`);
+// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more.
+if (met.size < played.all - 6) { const more = playFrom(81); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
+assert.ok(met.size >= played.all - 6, `only ${met.size} of ${played.all} questions came up`);
 
 // C.
 const kept = run(`

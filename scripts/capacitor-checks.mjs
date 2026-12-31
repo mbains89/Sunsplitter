@@ -6,11 +6,11 @@ export function capacitorChecks(runtime) {
   const check = (label, source) => {
     try {
       assert.equal(runtime.evaluate(`(() => {
-        const label = "Burn the drive-repair capacitors. Everybody keeps their lights.";
+        const label = "Use the drive's spare parts. Everybody keeps their lights.";
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const story = () => document.getElementById("story").innerHTML;
-        const burnButton = () => gameplayChoiceButtons().find(b => b.innerHTML.includes("capacitors."));
+        const burnButton = () => gameplayChoiceButtons().find(b => b.innerHTML.includes("Use the drive"));
         ${source}
         return true;
       })()`, 30_000), true);
@@ -48,8 +48,8 @@ export function capacitorChecks(runtime) {
       next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 },
       flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }
     }), "burn mechanics changed");
-    expect(choices[0].text === "Go and tell Sela yourself. Then turn it off." &&
-      choices[2].text === "Ask Mira to find a third way, even if it's riskier." &&
+    expect(choices[0].text === "Turn off the lamps, and tell Sela yourself." &&
+      choices[2].text === "Ask Mira for another way, even if it's risky." &&
       choices[2].alive === "mira", "neighbor or living gate changed");
     const random = Math.random;
     try {

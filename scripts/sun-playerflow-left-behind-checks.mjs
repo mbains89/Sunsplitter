@@ -91,12 +91,12 @@ const weight = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return r;
 })())`, 30_000));
 assert.deepEqual(weight, { prices: [[-7], [-12, -12], [-12, -12], [0], [-7]], nobody: 100, first: true, one: 88, stays: 88, tag: weight.tag, second: true, two: 76, three: 64, low: 40, vent: true, vented: 88, older: 95 });
-assert.match(weight.tag, /Cohesion already at ceiling/);
+assert.match(weight.tag, /Cohesion can't go higher now/);
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.walks, { tomas: [true, 3], jiro: [true, 6], vess: [true, 6] });
 assert.ok(out.left >= out.runs, `only ${out.left} people left behind in ${out.runs} runs`);
 assert.ok(Object.keys(out.ends).length >= 4, JSON.stringify(out.ends));
-assert.doesNotMatch(out.none, /You left|the last time somebody was/);
+assert.doesNotMatch(out.none, /You left|the last time (that )?somebody was/);
 assert.match(out.all, /You left Tomas on the annex, Jiro in the blister and Vess on her ship\./);
 assert.match(out.rumor, /no late arrivals to point it at/); assert.match(out.rumor, /Nobody aboard will be treated/); assert.match(out.rumor, /nothing on the other end of it/);
 console.log(`PASS sun-playerflow-left-behind (${out.runs} seeded runs, ${out.left} people left behind, ${Object.keys(out.ends).length} endings)`);

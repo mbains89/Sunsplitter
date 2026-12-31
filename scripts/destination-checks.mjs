@@ -57,32 +57,37 @@ function exerciseDestination(fixtures, mode) {
       "setup lost committed-course truth");
     // SUN-DIET-MEMORY-FOLD-01: the folded ship_memory_payoff text opens the first arrival only; the
     // aborted-burn return has already collected those debts.
-    expect(html().includes("You walk the ship once, before the last order.") === (state.flags.patch !== "aborted"),
+    expect(html().includes("There is one order left to give, and it settles where the ship goes.") === (state.flags.patch !== "aborted"),
       "memory preamble printed on the wrong arrival");
     // SUN-RECAP-HONESTY-01: from 0.25 the run has met the B-four breach, and the preamble says so.
     const memoryLines = { proper_seal: "Deck 4's proper seal still holds.", jury_rig: "Deck 4's thin patch has already let go once, at B-four.",
       open_wound: "Deck 4 has already opened once, along the seam that was never finished." };
     const memoryLine = memoryLines[state.flags.ship_memory] || "Nothing on Deck 4 is complaining, for once.";
-    expect(html().includes(memoryLine) === (state.flags.patch !== "aborted"), "memory preamble lost the Deck 4 state");
+    // SUN-SHORT-HUBS-01: the order itself names Deck 4 only when a turn would try it; the form's look back always does.
+    expect(lastOrderLooksBack().includes(memoryLine), "the look back lost the Deck 4 state");
+    const atRisk = { jury_rig: "Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.",
+      open_wound: "Deck 4 was never sealed. A long burn will find the soft place." };
+    for (const [memory, line] of Object.entries(atRisk)) expect(html().includes(line) === (state.flags.patch !== "aborted" && state.flags.ship_memory === memory),
+      "the last order lost the Deck 4 warning");
     const hold = choices.find(c => c.flag && c.flag.final === "hold");
     const oldLabels = {
-      jiro: "Hold course for the rogue planet. We finish what we started.",
-      mira: "Hold course. Mira can keep the drive honest.",
-      rough: "Hold course anyway. You're short of the hands you need, and it will be a rougher ride."
+      jiro: "Keep going to the planet.",
+      mira: "Keep going to the planet. Mira can nurse the drive.",
+      rough: "Keep going to the planet anyway. You're short of hands, and it'll be rough."
     };
     const newLabels = {
-      jiro: "Set course for the rogue planet.",
-      mira: "Set course for the rogue planet. Mira can keep the drive honest.",
-      rough: "Set course for the rogue planet anyway. You're short of the hands you need, and it will be a rougher ride."
+      jiro: "Set a course for the planet.",
+      mira: "Set a course for the planet. Mira can nurse the drive.",
+      rough: "Set a course for the planet anyway. You're short of hands, and it'll be rough."
     };
     // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): an aborted hard burn closes Hold.
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
     else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()], "course label contradicts setup");
     const comfort = choices.find(c => c.flag && c.flag.final === "comfort");
     if (!relationshipDebtors().some(k => k === "amara" || k === "tomas"))
-      expect(comfort.text === (committed ? "Abandon the destination." : "Leave the destination unset.") +
-        " Spend the remaining fuel on speed and comfort.", "comfort label invents an existing destination");
-    else expect(comfort.text === "Spend the remaining fuel on comfort anyway. Some of them won't thank you for it.",
+      expect(comfort.text === (committed ? "Give up on the planet." : "Don't go anywhere.") +
+        " Use the fuel to live well.", "comfort label invents an existing destination");
+    else expect(comfort.text === "Use the fuel to live well anyway. Some won't thank you.",
       "existing debt wording changed");
     expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable final exit");
   };
@@ -101,17 +106,17 @@ function exerciseDestination(fixtures, mode) {
       fixture(f);
       if (mode === "route") {
         resetRunState(); display("status");
-        if (f.opening === "ration") click("Ration everything, from now.");
-        else if (f.opening === "repairs") click("The air and the hull.");
+        if (f.opening === "ration") click("Ration the food first.");
+        else if (f.opening === "repairs") click("Mend the ship first");
         else {
-          click("We need a destination.");
-          click(f.planet === "committed" ? "Set course. We go there" : "Not yet. Stabilize");
+          click("Find us somewhere to go first.");
+          click(f.planet === "committed" ? "Set course for it." : "Not yet. Mend");
         }
         const planet = state.flags.planet;
         // Controlled milestone contexts; actual relevant buttons, not a full playthrough.
-        display("transmission"); click("Log it, and hold course.");
+        display("transmission"); click("Don't go. Stay on course.");
         expect(state.flags.planet === planet && state.flags.signal === "ignore", "signal invented destination");
-        display("act3_reckoning_cut"); click("Briefing. One hour.");
+        display("act3_reckoning_cut"); click("In an hour.");
         expect(state.flags.planet === planet && isAlive("jiro"), "recovery changed destination");
         // SUN-DIET-MEMORY-FOLD-01: the doctrine order now opens the final orders directly, with the
         // retired ship_memory_payoff text as the preamble.
@@ -141,7 +146,7 @@ function exerciseDestination(fixtures, mode) {
               "aborted burn lost destination history");
             try { checkLabels(); }
             catch (error) { errors.push(JSON.stringify(f) + ": " + error.message); }
-            click("Keep them alive one day at a time.");
+            click("Keep them alive, a day at a time.");
           }
         }
         if (state.scene === "order_out") makeChoice(scenes.order_out.choices[0]); // SUN-LAST-ORDER-01

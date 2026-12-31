@@ -106,7 +106,7 @@ function shareOpen(who) {
 // The hours of the corridor's seven that these take: one for the date with whoever this run's story is about, one for each time you're asked.
 function arcHours() {
   const f = state.flags;
-  return (CLOSE_PARTNERS.some(who => f[`date_${who}`]) ? 1 : 0) + Object.keys(ARC_SHARES).filter(who => f[`share_${who}`]).length + hisHours() + bandTaken(); // SUN-HIS-OWN-STORY-01, SUN-IN-ON-IT-01
+  return (CLOSE_PARTNERS.some(who => f[`date_${who}`]) ? 1 : 0) + Object.keys(ARC_SHARES).filter(who => f[`share_${who}`]).length + hisHours() + bandTaken() + hangoutsDone().length; // SUN-HIS-OWN-STORY-01, SUN-IN-ON-IT-01
 }
 
 // The doors, two at most, and whoever has had the least of you first. They aren't hours of the corridor's own, except where arcHours says.
@@ -192,7 +192,7 @@ function nightAllNames() { return whatRemainsJoinNames(landfallPartners().filter
 // SUN-NIGHT-PICTURES-01: whose picture it is, on each of those three nights. Everybody else keeps the empty bunks.
 const NIGHT_PLATES = {
   landfall: { vess: "images/afterglow_vess.jpg", sela: "images/pursuit_sela.jpg", amara: "images/night_amara.jpg", amara_tomas: "images/amara_tomas_afterglow.jpg" },
-  circle: { vess: "images/rear_vess.jpg", mira: "images/pursuit_mira.jpg", amara_tomas: "images/amara_tomas_2.jpg" },
+  circle: { vess: "images/rear_vess.jpg", mira: "images/pursuit_mira.jpg", sela: "images/evening_sela.jpg", amara_tomas: "images/amara_tomas_2.jpg" },
   turn: { vess: "images/afterglow_vess.jpg", amara_tomas: "images/amara_tomas_intimate.jpg" }
 };
 function nightPlate(where, value) {

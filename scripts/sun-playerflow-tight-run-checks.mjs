@@ -92,7 +92,7 @@ assert.ok(Object.keys(runs.seen).length >= 14, `most of the list is met: ${Objec
 const long = run(`
   const out = [];
   for (const [id, [limit, spare]] of Object.entries(SPARE_PARAGRAPHS)) {
-    const body = Array(limit).fill("word").join(" "), lines = spare.map((words, i) => "p" + i + " " + words + " q");
+    const body = limit < 20 ? Array(limit - 1).fill("word").join("\\n\\n") : Array(limit).fill("word").join(" "), lines = spare.map((words, i) => "p" + i + " " + words + " q");
     beginFreshCampaign({});
     const full = [body, ...lines, "THE END."].join("\\n\\n");
     out.push([id, tightText(id, full) === [body, "THE END."].join("\\n\\n"), tightText(id, lines.slice(0, 2).join("\\n\\n")) === lines.slice(0, 2).join("\\n\\n")]);

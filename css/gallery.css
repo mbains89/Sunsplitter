@@ -1,34 +1,104 @@
-/* SUN-GALLERY-01 (L-054, design §3) — the title's Gallery: plates the ship memory recorded as seen.
-   Phone: 2 columns with 16px gutters (about 157×234 per tile at 360px wide), 6 a page.
-   From 600px wide: 4 columns in a centred column, 12 a page (src/ship-gallery.js matches the
-   same breakpoint). Every tile keeps the plates' 784×1168 frame and shows the whole picture
-   (object-fit: contain), so nothing is cropped. Columns are minmax(0, 1fr) and nothing has a
-   fixed width, so the grid can never push the page sideways.
-   The viewer covers the window and is bound by height; the picture is never cropped there either.
-   A picture covered by "Cover nudity in pictures" keeps the engine's blur (img.nudity-covered in
+/* SUN-GALLERY-01 (L-054, design §3), SUN-AFTER-THE-RUN-01: the title's Gallery, the plates the ship memory recorded as seen.
+   Phone: 2 columns, 6 a page. From 600px wide: 4 columns, 12 a page (src/ship-gallery.js matches the same breakpoint).
+   Every tile keeps the plates' 784×1168 frame and shows the whole picture (object-fit: contain), so nothing is cropped, in the
+   viewer neither. A picture covered by "Cover nudity in pictures" keeps the engine's blur (img.nudity-covered in
    css/paced-reveal.css) and carries the same short label the scene picture uses. */
 
 #gallery-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 14px;
-  width: 100%;
-  min-width: 0;
-  padding: 16px 0 calc(16px + var(--safe-bottom, 0px));
+  padding-top: 4px;
 }
 
 #gallery-screen .ending-title {
   margin-bottom: 0;
 }
 
+#gallery-screen > .set-group:not(:has(> :not(.hidden))) {
+  display: none;
+}
+
+/* One line of faces, pushed sideways with a finger where they don't all fit. */
+.gallery-people {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin: 0 -12px;
+  padding: 3px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery-person {
+  flex: none;
+  width: 56px;
+  padding: 0 0 2px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 400 0.8rem/1.3 var(--font-ui);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.gallery-person img,
+.gallery-person i {
+  display: block;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+.gallery-person i::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 14px;
+  border-radius: 3px;
+  background: linear-gradient(var(--dim), var(--dim)) 0 0 / 9px 9px no-repeat, linear-gradient(var(--dim), var(--dim)) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(var(--dim), var(--dim)) 0 100% / 9px 9px no-repeat, linear-gradient(var(--dim), var(--dim)) 100% 100% / 9px 9px no-repeat;
+}
+
+.gallery-person i {
+  overflow: hidden;
+}
+
+.gallery-person b {
+  font-weight: inherit;
+}
+
+.gallery-person[aria-pressed="true"] {
+  color: var(--bright);
+  font-weight: 600;
+}
+
+.gallery-person:focus-visible {
+  outline: none;
+}
+
+.gallery-person:focus-visible :is(img, i) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.gallery-person[aria-pressed="true"] :is(img, i) {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
 .gallery-grid {
   list-style: none;
-  margin: 0;
+  margin: 0 0 14px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
   width: 100%;
   min-width: 0;
 }
@@ -42,19 +112,15 @@
   width: 100%;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--border);
-  background: #050608;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-.gallery-tile:hover {
-  border-color: var(--accent);
-}
-
 .gallery-tile:focus-visible {
-  border-color: var(--focus);
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -64,6 +130,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 784 / 1168;
+  border-radius: 14px;
   overflow: hidden;
 }
 
@@ -86,11 +153,10 @@
   max-width: calc(100% - 12px);
   padding: 4px 8px;
   border: 1px solid var(--border);
-  background: rgba(8, 9, 11, 0.86);
+  background: rgba(12, 15, 19, 0.86);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.04em;
   line-height: 1.3;
   text-align: center;
   pointer-events: none;
@@ -108,25 +174,8 @@
 
 .gallery-pager {
   display: flex;
-  gap: 12px;
-  width: 100%;
-  max-width: 320px;
-}
-
-.gallery-pager:not(:has(.btn:not(.hidden))) {
-  display: none;
-}
-
-.gallery-pager .btn {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
-#gallery-back {
-  width: 100%;
-  max-width: 320px;
+  gap: 8px;
+  margin-left: auto;
 }
 
 #gallery-viewer {
@@ -169,7 +218,6 @@
   min-width: 0;
   padding-left: 6px;
   padding-right: 6px;
-  letter-spacing: 0.06em;
 }
 
 .gallery-viewer-actions .btn:disabled {
@@ -184,29 +232,23 @@
 }
 
 @media (min-width: 600px) {
+  .gallery-people {
+    gap: 4px;
+  }
+
   .gallery-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 680px;
   }
 }
 
-/* SUN-READ-AGAIN-01: private hours and endings, to read again. One column, the story's own width. */
-#hours-screen {
-  width: 100%;
-  max-width: 560px;
-  min-width: 0;
-  margin: 0 auto;
-  padding: 16px 0 calc(16px + var(--safe-bottom, 0px));
-}
-
+/* SUN-READ-AGAIN-01: private hours and endings, to read again. */
 #hours-index,
 #hours-reader {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
   min-width: 0;
+  padding-top: 4px;
 }
 
 #hours-index.hidden,
@@ -215,8 +257,12 @@
 }
 
 #hours-screen .ending-title {
-  margin-bottom: 0;
-  text-align: center;
+  margin-bottom: 4px;
+}
+
+#hours-screen .ending-next-hint {
+  margin: 0 0 18px;
+  color: var(--dim);
 }
 
 #hours-list,
@@ -226,21 +272,7 @@
 }
 
 .hours-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   margin-bottom: 22px;
-}
-
-.hours-group .ending-subheading {
-  margin: 0;
-}
-
-.hours-entry {
-  width: 100%;
-  min-height: 48px;
-  margin: 0;
-  white-space: normal;
 }
 
 .hours-picture {
@@ -248,7 +280,8 @@
   position: relative;
   width: min(100%, 300px);
   aspect-ratio: 784 / 1168;
-  margin: 0 auto 18px;
+  margin: 14px auto 18px;
+  border-radius: 14px;
   overflow: hidden;
 }
 
@@ -270,5 +303,5 @@
 .hours-order {
   margin: 18px 0;
   padding-left: 12px;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--you);
 }

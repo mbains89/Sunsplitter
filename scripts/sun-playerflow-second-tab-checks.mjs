@@ -68,12 +68,6 @@ const expect = (ok, message) => { if (!ok) fail(message); return ok; };
 // In each realm: a seeded picker over the choices a player could press, one choice step (an ending
 // starts the next run the way Play Again does, without its cinematic), and a quick read of the bar.
 const TAB_HELPERS = seed => `(() => {
-  const choicesEl = document.getElementById("choices");
-  if (choicesEl && !choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   let seed = ${seed};
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   const enabled = c => c && choiceIsOpen(c);
@@ -382,7 +376,8 @@ function realmChecks() {
   expect(SLOT1.every(key => store.get(key) === null), `${label}: A's next choice wrote the emptied slot back`);
   expect(bar(A).error && bar(A).text === `Slot 1 was deleted in another tab · not saving here · Save in Menu to keep this run there`,
     `${label}: A shows ${JSON.stringify(bar(A))}`);
-  expect(A.evaluate("saveGame()") === true && store.get("sunsplitter_save_v3") === seen(A, 1), `${label}: A's Save did not write the run back`);
+  expect(A.evaluate(`openMenuSheet() && !document.getElementById("menu-save").classList.contains("hidden") && document.getElementById("menu-load").classList.contains("hidden")`), `${label}: the Menu doesn't offer Save`);
+  expect(A.evaluate("menuSaveGame()") === true && store.get("sunsplitter_save_v3") === seen(A, 1), `${label}: A's Save did not write the run back`);
   // A store cleared in another tab is not a delete: the emptied slot stays free, as before.
   label = "store cleared in another tab";
   store.reset();
@@ -592,7 +587,10 @@ async function browserChecks(requireBrowser) {
     };
     await A.evaluate("__tabStep()");
     await A.evaluate(() => window.dispatchEvent(new Event("pagehide")));
-    await menu("menu-save");
+    await A.click("#btn-menu"); // its run is still there, so there is nothing to save again: only Load
+    expect(await A.isHidden("#menu-save") && await A.isVisible("#menu-load"), `${label}: the Menu doesn't offer the other tab's run`);
+    await A.click("#menu-close");
+    await settle();
     const asked = [];
     const answer = accept => dialog => { asked.push(dialog.message()); return accept ? dialog.accept() : dialog.dismiss(); };
     const dismiss = answer(false);

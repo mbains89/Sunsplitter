@@ -78,7 +78,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/mira_thermal_cut.jpg": ["mira"],
     "images/medical_bay.jpg": ["lena", "elias", "rourke"],
     "images/lena.jpg": ["lena"],
-    "images/transmission.jpg": ["mira", "elias"],
+    "images/transmission.jpg": ["jiro"],
     "images/bulkhead.jpg": ["elias"]
   };
   for (const [plate, faces] of Object.entries(AUDIT_FACES)) {
@@ -132,10 +132,11 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim.jpg") fallbackErrors.push("act3_lethal_lena_clock with Lena and Jiro aboard lost medbay_dim.jpg");
   state.dead.push("jiro");
   if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act3_lethal_lena_clock without Jiro did not use the empty treatment bay");
-  resetRunState();
-  if (resolveSceneImage("transmission", scenes.transmission) !== "images/transmission.jpg") fallbackErrors.push("transmission with Elias alive lost its plate");
-  state.dead.push("elias");
-  if (resolveSceneImage("transmission", scenes.transmission) === "images/transmission.jpg") fallbackErrors.push("transmission still shows a dead Elias");
+  // SUN-GPT-PICTURES-04: Jiro brings the news, so the plate is Jiro and his tablet.
+  resetRunState(); state.recovered.jiro = true;
+  if (resolveSceneImage("transmission", scenes.transmission) !== "images/transmission.jpg") fallbackErrors.push("transmission with Jiro aboard lost its plate");
+  state.dead.push("jiro");
+  if (resolveSceneImage("transmission", scenes.transmission) === "images/transmission.jpg") fallbackErrors.push("transmission still shows a dead Jiro");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("lena");
   if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/art_r2_empty_berths.jpg") fallbackErrors.push("vess_boarding without Lena did not use the berths fallback");
   resetRunState(); state.recovered.jiro = state.recovered.vess = true;
@@ -193,11 +194,11 @@ const LATE_SIX = {
   "images/rear_mira.jpg": ["CzOb5", "c4df40109b15ae35e32f7d2f846d9d709ed4a16d52a03756a31c58ba536511b5"],
   "images/rear_amara.jpg": ["wT0pe", "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737"],
   "images/rear_sela.jpg": ["SJDX2", "4ba2d86b4d035f24daeeb5e8499d64d05a54d52ce577734004256f2ae3ff52f0"],
-  "images/priority_ration.jpg": ["8flOC", "a28de1fc350cc81d3e97edf8ac5af439db5e9b2e52ae8c3d2be1ccb61827b8aa"],
+  "images/priority_ration.jpg": ["remade with GPT, picked 2026-12-30 (was 8flOC)", "04f61363e3cdea0b2abd40379ec24f4e51e6226500c95ca5633afaec741402f0"],
   "images/berths_manifest.jpg": ["njQ5P", "ffce19f18e485345d23c684be17ef850470f85d4bac57fb4bf7bd619e632a2ba"]
 };
 for (const [file, [card, sha]] of Object.entries(LATE_SIX)) {
-  assert.equal(digest(file), sha, `${file} is not approved Grok card ${card}`);
+  assert.equal(digest(file), sha, `${file} is not the approved picture ${card}`);
   assert.ok(result.faced.includes(file), `${file} (card ${card}) is not face-gated`);
 }
 console.log(`PASS sun-playerflow-plate-faces: ${result.checked} scene/roster renders, no absent crew on shared plates`);

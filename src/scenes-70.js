@@ -90,9 +90,9 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
   },
 
   // PRE: tug_lamps with a living companion | WRITES: none on entry | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // IMAGE: REUSE images/tug_one_lamp.jpg (people-free)
   tug_cabin: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/tug_one_lamp.jpg",
     onEnter: () => { if (!tugCompanion()) return "vault_voice"; },
     text: () => {
       const who = tugCompanion();

@@ -71,6 +71,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       screens++; if (!html().startsWith('<svg class="deck-plan"')) say(at, "no drawing"); names(at, text() + " " + roomsPlanHtml().replace(/<[^>]+>/g, " "));
       const all = list(), can = all.filter(open), rooms = all.filter(c => /^room_/.test(c.next));
       if (!can.length) { say(at, "nothing can be afforded"); break; }
+      const taps = [...roomsPlanHtml().matchAll(/data-go="(-?\\d+)".*?deck-name"[^>]*>([^<]*)</g)]; // SUN-MAP-LOOK-01: a shut room in the drawing leads to its own button
+      if (taps.length !== rooms.length || taps.some(([, go, label]) => !all[go] || !all[go].text.includes(ROOMS[ROOM_KEYS.find(key => ROOMS[key].label === label)].order))) say(at, "a room in the drawing leads to another room's button");
       if (rooms.length !== roomsOffered().length || new Set(rooms.map(c => c.text)).size !== rooms.length) say(at, "the list and the drawing differ");
       if (stop === 1 && roomsOffered().includes("lathe") !== /It won't keep/.test(rooms.map(c => c.text).join())) say(at, "the frost isn't mentioned");
       const c = can[picks[stop] % can.length]; resumes(at + " repair " + (stop + 1)); const fixed = roomsFixed().length; pick(c);
@@ -154,8 +156,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const line = roomsEndingLine(title), at = title + " " + fixed; if (/undefined|null|=>/.test(line + roomsFinalLine() + whatRemainsRoomsFact() + roomsQuietLine())) say(at, "broken text");
     if ((title !== "Landfall" || fixed) && !line) say(at, "says nothing"); if (!roomsFinalLine() || !/shut/.test(whatRemainsRoomsFact()) || !!roomsQuietLine() !== !!fixed) say(at, "final order, What Remains or the Quiet Ship");
   }
-  return { errors: [...new Set(errors)].slice(0, 40), pictures: [...pictures], screens };
+  return { errors: [...new Set(errors)].slice(0, 40), pictures: [...pictures], drawn: ["ship_plan", "room_shut", "room_none", ...ROOM_KEYS.map(key => "frost_" + key)], screens };
 })())`, 300_000));
 assert.deepEqual(out.errors, []);
-for (const picture of out.pictures) assert.ok(existsSync(resolve(root, picture)), `${picture} is not in the tree`);
+for (const picture of [...out.pictures, ...out.drawn.map(name => `images/map_${name}.webp`)]) assert.ok(existsSync(resolve(root, picture)), `${picture} is not in the tree`);
 console.log(`PASS sun-playerflow-rebuild-ship (${out.screens} screens, ${out.pictures.length} pictures)`);

@@ -22,10 +22,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const reload = at => { const seen = text().replace(/\\s+/g, " "), raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); document.getElementById("choices").children = [];
     if (!resumeGame()) errors.push(at + ": Continue failed"); const now = text().replace(/\\s+/g, " "); if (!seen.includes(now.trim())) errors.push(at + ": Continue changed the screen"); };
   const r = { orders: {} };
-  for (const [k, m] of [["chase", "Change course enough"], ["ignore", "Log it, and hold"], ["study", "Have Mira try"]]) { start(); show("transmission"); take(m); r.orders[k] = [state.scene, state.flags.signal]; }
+  for (const [k, m] of [["chase", "Go and look for whoever"], ["ignore", "Don't go. Stay on"], ["study", "Stay on course, and have Mira"]]) { start(); show("transmission"); take(m); r.orders[k] = [state.scene, state.flags.signal]; }
   for (const heard of [false, true]) for (const dead of [[], ["amara", "sela"]]) for (const who of WHO.filter(w => !dead.includes(w))) for (const order of ["Bring them across", "Strip the tug", "Answer them"]) for (const place of ["In hydroponics", "On the common table", "Beside your own bunk"]) {
     const at = [who, dead.length, order, place].join("/");
-    start({ dead }); if (heard) state.past_known_by.elias = true; show("transmission"); take("Change course enough");
+    start({ dead }); if (heard) state.past_known_by.elias = true; show("transmission"); take("Go and look for whoever");
     const look = () => { for (const w of dead) if (text().includes(crew[w].first)) errors.push(at + ": " + w + " is dead and named on " + state.scene); if (enabled() !== list().length) errors.push(at + ": a dead button on " + state.scene); };
     look(); if (list().length !== 6 - dead.length) errors.push(at + ": " + list().length + " offers"); reload(at);
     take("Go across with " + crew[who].first); look(); if (!text().includes(crew[who].first)) errors.push(at + ": alone on the tug"); reload(at);

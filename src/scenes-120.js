@@ -18,15 +18,15 @@
 //   effects, trust, affinity and lean. The flags of the rooms themselves are listed in src/state.js.
 // DEATH EXPOSURE: none. A room is one more way out of a deadly order or a crisis; it never takes one away.
 // DEAD SPEECH/APPEARANCE: every line is gated by isAlive. Tomas, Jiro and Vess are not aboard at the first two repairs.
-// IMAGE: none on rooms_plan, which shows a drawing of the ship (roomsPlanHtml). Wanted: a plate for each room.
+// IMAGE: none on rooms_plan, which shows the ship cut open (roomsPlanHtml, images/map_ship_plan.webp). Wanted: a plate for each room.
 // ═════════════════════════════════════════════════════════════════
 
-// name: in the middle of a sentence. order and hint: the button. label: the drawing, on one line or two. warm: which end
+// name: in the middle of a sentence. order and hint: the button. label and use: the drawing, what it is called there and what it is for. warm: which end
 // of the ship it belongs to. cost: what the repair takes. seen: the corridor afterward. hint and seen: one for each round (byRound). after, land and quiet: the endings.
 // shut: the ending of a run that never opened it.
 const ROOMS = {
   surgery: {
-    name: "the operating room", label: ["Operating", "room"], cost: { supplies: -6 }, warm: true, trust: { lena: 4 },
+    name: "the operating room", label: "Operating room", use: "For the badly hurt", cost: { supplies: -6 }, warm: true, trust: { lena: 4 },
     order: "The operating room.", hint: ["For when somebody has hours, and not days.", "Somewhere to mend what can only be bandaged now.", "The next bad day may need a table and a lamp."],
     seen: [`There are shoes in a row outside the operating room, and there's a quarrel going on about whose are whose.`,
       `Somebody has swept the corridor outside the operating room, and then swept it again. People have started to lower their voices there.`,
@@ -38,7 +38,7 @@ const ROOMS = {
       : `The door marked OPERATING ROOM is still shut. Nobody has needed it yet. They all say "yet."`
   },
   baths: {
-    name: "the baths", label: ["The baths"], cost: { supplies: -3, integrity: -2 }, warm: true, affinity: { amara: 3 },
+    name: "the baths", label: "The baths", use: "Warm water, rest", cost: { supplies: -3, integrity: -2 }, warm: true, affinity: { amara: 3 },
     order: "The baths.", hint: ["A great deal of water, if the ship ever runs hot, or foul.", "Warm water, and enough of it to cool the ship down.", "Everybody could be clean at the same time. The water has other uses."],
     seen: [`There are wet footprints all the way along the spine. Nobody has complained about them.`,
       `There are towels hanging up all along the spine. You have to walk with one hand in front of you.`,
@@ -50,7 +50,7 @@ const ROOMS = {
     shut: () => `Behind one of the shut doors there's supposed to be a swimming bath. Some nights people say that they can hear it.`
   },
   kitchen: {
-    name: "the big kitchen", label: ["The big", "kitchen"], cost: { integrity: -3, supplies: -2 }, warm: true, affinity: { amara: 3 },
+    name: "the big kitchen", label: "The big kitchen", use: "Meals together", cost: { integrity: -3, supplies: -2 }, warm: true, affinity: { amara: 3 },
     order: "The big kitchen.", hint: ["One table, long enough for everybody.", "An oven that can do more than one loaf.", "Somewhere to eat that isn't standing up."],
     seen: [`You can smell bread from the bridge. It makes it very hard to give an order.`,
       `There's flour on the handrails. You can follow it forward, all the way from the big kitchen to your own door.`,
@@ -63,7 +63,7 @@ const ROOMS = {
     shut: () => `The big kitchen is still shut. Somebody has written a menu on the door. It changes every day.`
   },
   cinema: {
-    name: "the cinema", label: ["The cinema"], cost: { supplies: -4 }, warm: true, affinity: { sela: 3 },
+    name: "the cinema", label: "The cinema", use: "Time off", cost: { supplies: -4 }, warm: true, affinity: { sela: 3 },
     order: "The cinema.", hint: ["Somewhere to sit that isn't work.", "Two hours when nobody looks at a gauge.", "Somewhere dark that's meant to be dark."],
     seen: [`Somebody has cut a ticket window in the side of a crate. There aren't any tickets. You're asked for one all the same.`,
       `People have started to have their own seats in the cinema. Nobody has written it down, and nobody gets it wrong.`,
@@ -77,7 +77,7 @@ const ROOMS = {
     shut: () => `The cinema is still shut. There's a poster on the door for something that was coming soon.`
   },
   lathe: {
-    name: "the machine shop", label: ["Machine", "shop"], cost: { supplies: -5 }, warm: false, trust: { mira: 3 },
+    name: "the machine shop", label: "Machine shop", use: "Makes spare parts", cost: { supplies: -5 }, warm: false, trust: { mira: 3 },
     order: "The machine shop.", hint: ["Whatever breaks, you could make another one.", "Spare parts that you don't have to go and find.", "It can make nearly anything, if it's given a drawing."],
     seen: [`The lathe has been running all night. It has got into people's dreams as the sea.`,
       `There's a bowl of brass shavings on the galley table. Somebody thought that they were pretty.`,
@@ -89,7 +89,7 @@ const ROOMS = {
       : `The machine shop is still shut. ${isAlive("mira") ? "Mira pats the door when she goes by, as you would a horse." : "Things that break are put outside it, in a row."}`
   },
   suits: {
-    name: "the suit room", label: ["Suit", "room"], cost: { supplies: -4 }, warm: false, trust: { elias: 3 },
+    name: "the suit room", label: "Suit room", use: "Longer walks outside", cost: { supplies: -4 }, warm: false, trust: { elias: 3 },
     order: "The suit room.", hint: ["Suits with an hour of air in them, and not nine minutes.", "An hour outside, for anybody who has to go.", "The suits that you've got are good for nine minutes. These are good for sixty."],
     seen: [`There's a new sort of footstep on the hull. It isn't in any hurry.`,
       `Somebody went outside last night for a loose panel, and took their time. They say that you can see the whole ship from there.`,
@@ -102,7 +102,7 @@ const ROOMS = {
       : `The suit room is still shut. The old suits hang on the hooks outside. They're good for nine minutes, if you don't talk.`
   },
   archive: {
-    name: "the records room", label: ["Records", "room"], cost: { integrity: -3 }, warm: false, affinity: { mira: 2 },
+    name: "the records room", label: "Records room", use: "Old ship drawings", cost: { integrity: -3 }, warm: false, affinity: { mira: 2 },
     order: "The records room.", hint: ["Drawings of the ship, as she was really built.", "What's behind every wall, if somebody wrote it down.", "The ship doesn't match her own map. This might say why."],
     seen: [`Somebody has moved a wall by two feet, on the drawing in the corridor. They've initialed it. It was always there.`,
       `There's a new door in the corridor. It's as old as the ship. Somebody found it on a drawing, and it's a cupboard.`,
@@ -159,108 +159,80 @@ function roomsNext() {
 }
 
 // ─── The three times of asking ───
-// SUN-THIRD-RUN-01: told three ways, one to a round (runRound, src/second-telling.js), so that a third run has its own.
+// SUN-THIRD-RUN-01: told three ways, one to a round (runRound, src/tellings.js), so that a third run has its own.
 
+// SUN-SHORT-HUBS-01: what it is, and what there is to do it with. The drawing shows which doors were never rooms.
+// SUN-CREW-TALKS-01: [what comes first, the question over the buttons]. The frost, one voice and the closet go between the two.
 const ROOMS_TOLD = {
   // First: before the vault fault, with one room's worth of parts.
   first: {
-    2: () => {
-      let t = `There is a drawing of the ship on the wall outside engineering, and somebody has been coloring it in.
-
-You live in about a third of it. The rest was shut on the day that you left. An empty room wants as much heating as a full one, and there were two hundred and fourteen berths, and you.
-
-`;
-      t += isAlive("mira") ? `Seven of the doors have a cross on them. "Five of those are rooms," says Mira. "The other two are only doors. The money ran out. There's a wall behind them, and the wall's been painted."
-
-She has put the parts out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. "That opens one," she says. "I counted twice, because I knew that you'd ask."`
-        : `Seven of the doors have a cross on them. Five of those are rooms. The other two are only doors. The money ran out, and there's a wall behind them, and the wall has been painted.
-
-The parts are out on the deck, in a row: a heater, a motor for a door, and forty meters of pipe. That opens one.`;
-      return t;
-    },
-    1: () => {
-      let t = `Behind a panel in the spine there are seven light switches in a row, each with a label. Five of them do something.
-
-${isAlive("mira") ? `"That's most of the ship," says Mira. "We shut it on the first day, to keep the heat in. These two were never built. There's a label, and there's a wire, and then there's a wall."` : `That's most of the ship. It was shut on the first day, to keep the heat in, and people have stopped thinking of it as rooms. The other two were never built. There's a label, and there's a wire, and then there's a wall.`}
-
-To open one of them you would need a heater, a motor for the door, and a great deal of pipe. You have one of each.`;
-      return t;
-    },
-    3: () => {
-      let t = `There's a key on a hook in engineering, with a tag on it that says REST OF SHIP. Behind it there's a drawing, with seven doors marked.
-
-`;
-      t += isAlive("mira") ? `"It does all of them," says Mira. "Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it. We shut them on the first day, to keep the heat in. Nobody has asked me for this since."
-
-What a room wants is a heater, a motor for its door, and forty meters of pipe. She has written down what's in the stores next to that, on the back of her glove. "It comes to one," she says. "I could make it look like more, if I wrote smaller."`
-        : `It does all of them. Five have a room behind them. The other two have a wall behind them, and somebody has put a handle on it. They were shut on the first day, to keep the heat in, and nobody has asked for the key since.
-
-What a room wants is a heater, a motor for its door, and forty meters of pipe. Somebody has written down what's in the stores next to that. It comes to one.`;
-      return t;
-    }
+    2: () => [`This is a drawing of the ship. You live in about a third of it. The rest was shut on the day that you left, to save the heat.`,
+      isAlive("mira") ? `Mira: I've got the parts to open one room. I counted twice, because I knew that you'd ask. Which one?` : `There are parts to open one of the rooms again. Which one?`],
+    1: () => [`Behind a panel in the spine there's a row of light switches, for the part of the ship that's shut. It's five rooms. Nobody has been in them since the first day.`,
+      isAlive("mira") ? `Mira: I've got a heater, a motor and forty meters of pipe. That opens one of them. Which?` : `A heater, a motor and forty meters of pipe would open one of them, and that's what you've got. Which?`],
+    3: () => [`There's a key on a hook in engineering, with a tag that says REST OF SHIP. It's for five rooms that were shut so that the others would be warm.`,
+      isAlive("mira") ? `Mira: What's in the stores comes to one. I could make it look like more, if I wrote smaller. Which one?` : `Somebody has worked out what's in the stores. It comes to one room. Which is it to be?`]
   },
   // Second: the next watch.
   second: {
-    2: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The parts that you gave to the hull are doing it good. You can't see that from here. What you can see is five shut doors.`}
+    2: () => [roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The parts that you gave to the hull are doing it good. You can't see that from here. What you can see is five shut doors.`,
+      isAlive("mira") ? `Mira: I can do one more. I was keeping this for something terrible. I'd rather have the room. Which door?` : `There are parts for one more. They were being kept for something terrible, and it hasn't come. Which door?`],
+    1: () => [`${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Nobody has said anything about the five doors. They've only started walking past them more slowly.`}
 
-There's enough for one more. ${isAlive("mira") ? `"These are the parts that I was keeping for something terrible," says Mira. "I've been through my list of terrible things. I'd rather have the room."` : `They're the parts that were being kept for something terrible. It hasn't come yet, and the parts are here.`}`,
-    1: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Nobody has said anything about the five doors. They've only started walking past them more slowly.`}
-
-${isAlive("mira") ? `Mira has taken the heater out of her own cabin. She has it under one arm. "I was too warm," she says. There's ice on her collar. "That makes one more."` : `Somebody has left a heater on the deck outside engineering, with a blanket folded on top of it. There isn't a note. That makes one more.`}`,
-    3: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The five doors are still shut. Somebody has oiled the hinges, all the same.`}
-
-${isAlive("mira") ? `"I've had the heater out of the crate store," says Mira. "It's only crates in there. I put a thermometer in with them, and none of them has complained." She sets it down on the deck, next to a motor and a coil of pipe. "So it's one more."` : `Crates don't mind the cold, so somebody has taken the heater out of the crate store. It's on the deck outside engineering, next to a motor and a coil of pipe. That's another room.`}`
+${isAlive("mira") ? `Mira has taken the heater out of her own cabin. There's ice on her collar.` : `Somebody has left a heater outside engineering, with a blanket folded on top of it.`}`,
+      isAlive("mira") ? `Mira: I was too warm. That makes one more. Which do you want?` : `That makes one more. Which do you want?`],
+    3: () => [roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The five doors are still shut. Somebody has oiled the hinges, all the same.`,
+      isAlive("mira") ? `Mira: I've had the heater out of the crate store. None of the crates has complained. So which room's next?` : `Crates don't mind the cold, so somebody has taken the heater out of their store. Which room's next?`]
   },
   // Third: with one rescue behind the ship.
   third: {
-    2: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `There are five shut doors in the spine, and by now everybody has a favorite.`}
+    2: () => [roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `There are five shut doors in the spine, and by now everybody has a favorite.`,
+      isAlive("mira") ? `Mira: The rescue left me parts for one more. After this there isn't anything to find. Where do they go?` : `The rescue has left parts for one more room. After that there isn't anything to find. Where do they go?`],
+    1: () => [roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Somebody has knocked on all five of the shut doors, on the way past, for luck.`,
+      isAlive("mira") ? `Mira: I've got good news, and it's small. One more room. That's all there'll ever be. What are you pointing at?` : `There's a heap of fittings on the bench. It's one more room, and there won't be another heap. Which is the last one?`],
+    3: () => [`${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Somebody has hung a coat on the handle of one of the shut doors. Nobody has moved it.`}
 
-A rescue leaves things over. There are brackets, and a length of pipe, and a motor that nobody remembers bringing. ${isAlive("mira") ? `Mira has put them out in a row again. "One more," she says. "After this there isn't anything to find. I've looked inside the walls."` : `Somebody has put them out in a row on the deck, with the smallest at the front. It comes to one more room, and after that there isn't anything left to find.`}`,
-    1: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Somebody has knocked on all five of the shut doors, on the way past, for luck.`}
-
-${isAlive("mira") ? `"I've got good news, and it's small," says Mira. She turns out her pockets on the bench. It's fittings, mostly, from the last job. She pushes them into a heap, and then she pushes the heap toward you. "One. That's all there'll ever be. I'd like you to know that before you point at anything."` : `The last job has left a heap of fittings on the bench in engineering. Everybody who goes by adds to it, out of their pockets. It comes to one more room. There won't be another heap.`}`,
-    3: () => `${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Somebody has hung a coat on the handle of one of the shut doors. Nobody has moved it.`}
-
-${isAlive("mira") ? `Mira has taken the old cargo hoist to pieces. "It hasn't lifted anything since we left," she says. "This is a motor. This is most of a heater. It's one more room, and then I've got nothing left to take apart that we aren't using."` : `The old cargo hoist hasn't lifted anything since you left, and now it's in pieces on the deck. There's a motor in it, and most of a heater. That's enough for one more room. After that there's nothing left to take apart that isn't in use.`}`
+${isAlive("mira") ? `Mira has taken the old cargo hoist to pieces.` : `The old cargo hoist is in pieces on the deck.`}`,
+      isAlive("mira") ? `Mira: It's one more room, and then I've got nothing left to take apart. Which is it?` : `That's enough for one more room, and then there's nothing left to take apart. Which is it?`]
   }
 };
 
-// Who has a finger on the drawing. At most two, so that the screen stays short.
+// Who has a finger on the drawing. One of them, so that the screen stays short.
 function roomsVoices() {
   const open = roomsOffered(), lines = [], stop = roomsStop();
   if (stop === 0) {
-    if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`Lena looks at one of the doors, and then she looks at you. She doesn't say anything, for some time.`, `"I've operated on a galley table," says Lena. "It was before this ship. I didn't like the light."`, `"I'll tell you which one I want after you've picked," says Lena. "I don't want you to be kind about it."`]));
-    if (open.includes("kitchen") && isAlive("amara")) lines.push(byRound([`Amara has put her finger on the big kitchen, and she's leaving it there.`, `"There's a proper oven behind that one," says Amara. "I'm not saying a word. I'm only standing near it."`, `"If it's the kitchen, I'll wash up for a week," says Amara. "If it's not, I'll do it anyway, and you'll hear about it."`]));
-    else if (isAlive("amara")) lines.push(byRound([`"I'd no idea there was so much of it," says Amara. "It's like finding out that your aunt's got a west wing."`, `"All that," says Amara, "and we've been taking turns at the one sink."`, `"It's like a tin with the label off," says Amara. "You'd want to give it a shake first."`]));
-    if (isAlive("elias")) lines.push(byRound([`"Or none," says Elias. "That's forty meters of pipe the hull could use."`, `"The hull has four bad seams," says Elias. "That pipe would do one of them."`, `"If it's none of them, say so," says Elias. "I'll have the pipe welded by the end of the watch."`]));
+    if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`Lena looks at one of the doors, and then she looks at you. She doesn't say anything, for some time.`, `Lena: I've operated on a galley table. It was before this ship. I didn't like the light.`, `Lena: I'll tell you which one I want after you've picked. I don't want you to be kind about it.`]));
+    if (open.includes("kitchen") && isAlive("amara")) lines.push(byRound([`Amara has put her finger on the big kitchen, and she's leaving it there.`, `Amara: There's a proper oven behind that one. I'm not saying a word. I'm only standing near it.`, `Amara: If it's the kitchen, I'll wash up for a week. If it's not, I'll do it anyway, and you'll hear about it.`]));
+    else if (isAlive("amara")) lines.push(byRound([`Amara: I'd no idea there was so much of it. It's like finding out that your aunt's got a west wing.`, `Amara: All that, and we've been taking turns at the one sink.`, `Amara: It's like a tin with the label off. You'd want to give it a shake first.`]));
+    if (isAlive("elias")) lines.push(byRound([`Elias: Or none. That's forty meters of pipe the hull could use.`, `Elias: The hull has four bad seams. That pipe would do one of them.`, `Elias: If it's none of them, say so. I'll have the pipe welded by the end of the watch.`]));
   } else if (stop === 1) {
-    if (open.includes("suits") && isAlive("elias")) lines.push(byRound([`"Nine minutes," says Elias. He means the suits you've got. He says it to the drawing.`, `"I'd take the suits," says Elias. "I've been out there on nine minutes. You think about the number, and not the job."`, `Elias doesn't point at anything. He's only gone to stand next to the suit room.`]));
-    if (open.includes("cinema") && isAlive("sela")) lines.push(byRound([`"I would like to see the dark room," says Sela. "I am told that people used to go into it on purpose."`, `"I do not mind which," says Sela. "I would only ask you to choose one that is not for work."`, `"The drawing says that there are forty chairs in this one," says Sela. "They all face the same way. I would like to know what they are looking at."`]));
-    else if (open.includes("baths") && isAlive("sela")) lines.push(byRound([`"Somewhere in there is a painted sea," says Sela. "I should like to see how they did the light."`, `"One of the doors says BATHS," says Sela. "I had thought that it was somebody's name."`, `"Somebody has painted a wall in there," says Sela. "I can smell it at the door. It is a great deal of blue."`]));
+    if (open.includes("suits") && isAlive("elias")) lines.push(byRound([`Elias: Nine minutes. That's the suits we've got.`, `Elias: I'd take the suits. I've been out there on nine minutes. You think about the number, and not the job.`, `Elias doesn't point at anything. He's only gone to stand next to the suit room.`]));
+    if (open.includes("cinema") && isAlive("sela")) lines.push(byRound([`Sela: I would like to see the dark room. I am told that people used to go into it on purpose.`, `Sela: I do not mind which. I would only ask you to choose one that is not for work.`, `Sela: There are forty chairs in this one, and they all face the same way. I would like to know what they are looking at.`]));
+    else if (open.includes("baths") && isAlive("sela")) lines.push(byRound([`Sela: Somewhere in there is a painted sea. I should like to see how they did the light.`, `Sela: One of the doors says BATHS. I had thought that it was somebody's name.`, `Sela: Somebody has painted a wall in there. I can smell it at the door. It is a great deal of blue.`]));
   } else {
-    if (open.includes("lathe") && isRecovered("jiro") && isAlive("jiro")) lines.push(byRound([`"The machine shop has a clock in it that's accurate to a millionth of a second," says Jiro. Everybody waits. "That's all," he says. "I just thought that I'd mention it."`, `"There's ninety hours of small repairs on the list," says Jiro. "With the machine shop it's eleven."`, `"Somebody has mended the galley hatch with a spoon," says Jiro. "It's a good repair. It's cost us a spoon." He's looking at the machine shop.`]));
-    if (open.includes("kitchen") && isRecovered("tomas") && isAlive("tomas")) lines.push(byRound([`"I've fed forty off a camping stove," says Tomas. "I'm not asking. I'm only telling you that I've done it."`, `"There were fewer accidents when my crew ate together," says Tomas. "I kept count for two years, and nobody ever asked to see it."`, `"Everybody here eats standing up, with their back to the wall," says Tomas. "I noticed it on the first night. I've caught myself doing it since."`]));
-    if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`"I'd use it," says Lena. It's the most that she has said about it.`, `Lena points at the operating room. Then she puts her hand back in her pocket.`, `"You'd only have to need it once," says Lena. She means the operating room.`]));
+    if (open.includes("lathe") && isRecovered("jiro") && isAlive("jiro")) lines.push(byRound([`Jiro: The machine shop has a clock in it that's accurate to a millionth of a second. That's all. I just thought that I'd mention it.`, `Jiro: There's ninety hours of small repairs on the list. With the machine shop it's eleven.`, `Jiro: Somebody has mended the galley hatch with a spoon. It's a good repair. It's cost us a spoon. The machine shop could make another.`]));
+    if (open.includes("kitchen") && isRecovered("tomas") && isAlive("tomas")) lines.push(byRound([`Tomas: I've fed forty off a camping stove. I'm not asking. I'm only telling you that I've done it.`, `Tomas: There were fewer accidents when my crew ate together. I kept count for two years, and nobody ever asked to see it.`, `Tomas: Everybody here eats standing up, with their back to the wall. I noticed it on the first night. I've caught myself doing it since.`]));
+    if (open.includes("surgery") && isAlive("lena")) lines.push(byRound([`Lena: The operating room. I'd use it. That's all I'm saying.`, `Lena points at the operating room. Then she puts her hand back in her pocket.`, `Lena: You'd only have to need an operating room once.`]));
   }
-  return lines.slice(0, 2);
+  return lines.slice(0, 1);
 }
 
 function roomsPlanText() {
   // Back from the breaker closet, before the first repair: the drawing was described on the way there.
-  if (roomsStop() === 0 && state.flags.secret_how) return `You come back to the drawing. Nobody has started without you. There's still one heater, and one motor, and five doors.`;
+  if (roomsStop() === 0 && state.flags.secret_how) return `You come back to the drawing. Nobody has started without you.\n\nThere's still one heater, and one motor, and five doors. Which door?`;
+  const stop = roomsStop(), frail = state.flags.rooms_frail;
   if (state.flags.rooms_last === "closet") {
-    const frail = state.flags.rooms_frail, cold = roomsOffered().includes(frail);
-    return `You come back to the drawing. Nobody has touched it. There's still enough for one room.${cold ? `\n\nThe frost hasn't waited. There's more of it on the wall of ${ROOMS[frail].name}. It's now, or not at all.` : ``}`;
+    const cold = roomsOffered().includes(frail);
+    return `You come back to the drawing. Nobody has touched it.${cold ? `\n\nThe frost hasn't waited. There's more of it on the wall of ${ROOMS[frail].name}. It's now, or not at all.` : ``}\n\nThere's still enough for one room. Which one?`;
   }
-  const stop = roomsStop(), told = ROOMS_TOLD[["first", "second", "third"][stop]] || ROOMS_TOLD.third;
-  let t = told[runRound()]();
-  const frail = state.flags.rooms_frail;
-  if (stop === 1 && roomsOffered().includes(frail)) t += `\n\n${byRound([`There's frost coming through the wall of ${ROOMS[frail].name}. If you don't open it now, you won't get another chance to.`, `When you put a light on the wall of ${ROOMS[frail].name}, it's white. That's frost. By the next repair it'll have the whole room.`, `The door of ${ROOMS[frail].name} has started to stick, and there's frost in the hinges. If it stays shut today, it won't open again.`])}`;
+  const [first, question] = (ROOMS_TOLD[["first", "second", "third"][stop]] || ROOMS_TOLD.third)[runRound()]();
+  let t = first;
+  if (stop === 1 && roomsOffered().includes(frail)) t += `\n\n${byRound([`There's frost coming through the wall of ${ROOMS[frail].name}. If you don't open it now, you won't get another chance to.`, `The wall of ${ROOMS[frail].name} is white. That's frost. By the next repair it'll have the whole room.`, `There's frost in the hinges of ${ROOMS[frail].name}. If it stays shut today, it won't open again.`])}`;
   if (stop === 2 && ROOMS[state.flags.rooms_gone]) t += `\n\n${byRound([`The frost has had ${ROOMS[state.flags.rooms_gone].name}. The door has gone white, and when you knock on it there isn't any sound.`, `You try the door of ${ROOMS[state.flags.rooms_gone].name} anyway. It has frozen into its frame. The frost has had that one.`, `There's a chair in front of the door of ${ROOMS[state.flags.rooms_gone].name}, so that nobody will lean on it. The frost has had it.`])}`;
   const said = roomsVoices();
   if (said.length) t += `\n\n${said.join("\n\n")}`;
   if (stop < 2) t += secretForkText("The breaker for it is in a closet on the way.", stop === 1); // SUN-CREW-SECRET-01
-  return t;
+  return `${t}\n\n${question}`;
 }
 
 function roomsPlanChoices() {
@@ -277,9 +249,9 @@ function roomsPlanChoices() {
     return { text: `${room.order} ${byRound(room.hint)}${late ? " It won't keep." : ""}`, next: "room_" + key, effects: room.cost, flag: settled(key), lean: room.warm ? { living: 3 } : { future: 3 }, ...(room.trust ? { trust: room.trust } : {}), ...(room.affinity ? { affinity: room.affinity } : {}) };
   });
   opts.push({ text: byRound(["None of them. Put the parts into the hull.", "Leave them shut. The hull can have the parts.", "No rooms. Weld all of it into the hull."]), next: "rooms_on", effects: { integrity: 5 }, flag: settled(null), lean: { future: 1 }, affinity: { elias: 2 },
-    reply: [stop === 1 && state.flags.rooms_last === "none" ? `The hull has that, too. ${isAlive("elias") ? `Elias reads the drawing again on his way past. "It'd only have been a room," he says.` : `Somebody had started to sweep in front of one of the doors. They put the broom back.`}` // SUN-SECOND-READING-01: a second refusal isn't the first one over again
+    reply: [stop === 1 && state.flags.rooms_last === "none" ? `The hull has that, too. ${isAlive("elias") ? `Elias reads the drawing again on his way past.\n\nElias: It'd only have been a room.` : `Somebody had started to sweep in front of one of the doors. They put the broom back.`}` // SUN-SECOND-READING-01: a second refusal isn't the first one over again
       : stop === 2 ? `The hull has all of it by morning. The doors stay as they are. In a while people stop slowing down when they pass them.`
-      : `The hull has it by the end of the watch. ${isAlive("elias") ? `"Sensible," says Elias. He has a look at the drawing as he goes by. He looks at it for longer than he needs to.` : `Nobody says that it isn't sensible.`}`] });
+      : `The hull has it by the end of the watch. ${isAlive("elias") ? `Elias has a look at the drawing as he goes by. He looks at it for longer than he needs to.\n\nElias: Sensible.` : `Nobody says that it isn't sensible.`}`] });
   // SUN-ROOMS-AGAIN-01: at the second repair too, coming back from the breaker closet does not tell it all again.
   if (stop < 2) opts.push(...secretForkChoices().map(choice => stop === 1 ? { ...choice, flag: { ...choice.flag, rooms_last: "closet" } } : choice));
   return opts;
@@ -308,65 +280,44 @@ registerScenes({
 });
 
 // ─── The drawing ─────────────────────────────────────────────────
-// Drawn from the run's own flags each time it is shown, and kept nowhere. Bow at the top. A room that this run hasn't got is
-// hatched, a shut one is dark, one that has been opened is lit, and one that the frost has had is crossed through.
+// Drawn from the run's own flags each time it is shown, and kept nowhere. Bow at the top. SUN-MAP-LOOK-01: the hull and the rooms that
+// people live in are one picture (images/map_ship_plan.webp), and the seven others are laid over it: one that this run hasn't got is
+// hatched, a shut one is a locked door, one that has been opened shows its own picture, and one that the frost has had is white.
 const ROOMS_DECK = [
-  [{ label: ["Bridge"], wide: true }],
-  [{ label: ["Medbay"] }, { key: "surgery" }],
-  [{ label: ["Galley"] }, { key: "kitchen" }],
-  [{ label: ["Berths"] }, { key: "cinema" }],
-  [{ label: ["Growing", "bay"] }, { key: "baths" }],
-  [{ key: "archive" }, { key: "suits" }],
-  [{ label: ["The vault"], wide: true }],
-  [{ key: "lathe" }, { label: ["Engine", "room"] }]
+  { top: 34.5, tall: 35.5, cells: [{ label: "Bridge" }] },
+  { top: 76, tall: 53.7, cells: [{ label: "Medbay" }, { key: "surgery" }] },
+  { top: 134.5, tall: 53, cells: [{ label: "Galley" }, { key: "kitchen" }] },
+  { top: 191.7, tall: 53.7, cells: [{ label: "Berths" }, { key: "cinema" }] },
+  { top: 249.7, tall: 53, cells: [{ label: "Growing bay" }, { key: "baths" }] },
+  { top: 307, tall: 53, cells: [{ key: "archive" }, { key: "suits" }] },
+  { top: 364.5, tall: 42.5, cells: [{ label: "The vault" }] },
+  { top: 412.5, tall: 51, cells: [{ key: "lathe" }, { label: "Engine room" }] }
 ];
 function roomState(key) {
   return !roomsListed("rooms_draw").includes(key) ? "none" : roomFixed(key) ? "open" : state.flags.rooms_gone === key ? "gone" : "shut";
 }
 function roomsPlanHtml() {
   if (!roomsOn()) return "";
-  const ROW = 36, GAP = 5, TOP = 40, LEFT = 46, WIDE = 248, HALF = 118, asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
-  const cells = ROOMS_DECK.flatMap((row, r) => row.map((cell, c) => {
-    const x = LEFT + (c ? WIDE - HALF : 0), y = TOP + r * (ROW + GAP), w = cell.wide ? WIDE : HALF;
-    const kind = cell.key ? roomState(cell.key) : "lived", label = cell.key ? ROOMS[cell.key].label : cell.label;
-    const tap = asking && kind === "shut" ? ` data-room="${cell.key}"` : "", first = y + ROW / 2 + (label.length > 1 ? -2 : 5);
-    return `<g class="deck-room deck-${kind}"${tap}><rect x="${x}" y="${y}" width="${w}" height="${ROW}" rx="3"/>` +
-      `<text x="${x + w / 2}" y="${first}">${label.map((line, i) => `<tspan x="${x + w / 2}" dy="${i ? 14 : 0}">${escapeHtml(line)}</tspan>`).join("")}</text>` +
-      (kind === "gone" ? `<path class="deck-cross" d="M${x + 4} ${y + 4} L${x + w - 4} ${y + ROW - 4} M${x + w - 4} ${y + 4} L${x + 4} ${y + ROW - 4}"/>` : "") + `</g>`;
-  })).join("");
-  const bottom = TOP + ROOMS_DECK.length * (ROW + GAP), height = bottom + 48;
-  const hull = `M170 6 C214 14 306 22 306 58 L306 ${bottom - 4} L286 ${bottom + 12} L54 ${bottom + 12} L34 ${bottom - 4} L34 58 C34 22 126 14 170 6 Z`;
-  const engines = [84, 146, 208].map(x => `<path class="deck-hull" d="M${x} ${bottom + 12} L${x - 6} ${bottom + 26} L${x + 54 - 16} ${bottom + 26} L${x + 32} ${bottom + 12}"/>`).join("");
-  const lost = ROOM_KEYS.some(room => roomState(room) === "gone"), spots = lost ? [44, 98, 158, 218] : [62, 128, 202];
-  const key = [["open", "Lit"], ["shut", "Shut"], ...(lost ? [["gone", "Lost"]] : []), ["none", "Never built"]].map(([kind, word], i) => {
-    const x = spots[i], y = height - 15, cross = kind === "gone" ? `<path class="deck-cross" d="M${x + 2} ${y + 2} L${x + 10} ${y + 10} M${x + 10} ${y + 2} L${x + 2} ${y + 10}"/>` : "";
-    return `<g class="deck-room deck-${kind}"><rect x="${x}" y="${y}" width="12" height="12" rx="2"/>${cross}</g><text class="deck-key" x="${x + 18}" y="${height - 5}">${word}</text>`;
-  }).join("");
+  const asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
+  // The picture has every room lit. A room that isn't open is covered: a shutter, the frost, or a frame with nothing in it.
+  const cells = ROOMS_DECK.map(row => row.cells.map((cell, c) => {
+    const { top, tall } = row, foot = top + tall, x = c ? 173.5 : 31.5, wide = row.cells.length === 1 ? 277.5 : c ? 135.5 : 134.5, box = `x="${x}" y="${top}" width="${wide}" height="${tall}"`;
+    const text = (kind, at, words) => `<text class="deck-${kind}" x="${x + 8}" y="${at}">${escapeHtml(words)}</text>`, shade = `<rect class="deck-dim" ${box} fill="url(#deck-shade)"/>`;
+    if (!cell.key) return shade + text("name", foot - 8, cell.label);
+    const room = ROOMS[cell.key], kind = roomState(cell.key), cover = { shut: "room_shut", gone: `frost_${cell.key}`, none: "room_none" }[kind];
+    return `<g class="deck-room deck-${kind}"${asking && kind === "shut" ? ` data-go="${roomsOffered().indexOf(cell.key)}"` : ""}>` +
+      (cover ? `<rect class="deck-cover" ${box}/><image href="images/map_${cover}.webp" ${box} preserveAspectRatio="none"/>` : "") + shade +
+      (kind === "none" ? "" : `<rect class="deck-edge" ${box} rx="4"/>`) +
+      text("name", foot - 21, room.label) + text("use", foot - 7, { none: "Never built", gone: "Lost to the frost" }[kind] || room.use) + `</g>`;
+  }).join("")).join("");
   const said = kind => ROOM_KEYS.filter(room => roomState(room) === kind).map(room => ROOMS[room].name);
   const heard = [["open", "lit"], ["shut", "shut"], ["gone", "lost to the frost"], ["none", "never built"]].map(([kind, word]) => said(kind).length ? `${word}: ${said(kind).join(", ")}` : "").filter(Boolean).join("; ");
-  return `<svg class="deck-plan" viewBox="0 0 340 ${height}" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}">` +
-    `<defs><pattern id="deck-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="deck-hatch" d="M0 0 V7"/></pattern></defs>` +
-    `<path class="deck-hull" d="${hull}"/>${engines}${cells}${key}</svg>`;
+  return `<svg class="deck-plan" viewBox="0 0 340 512" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}"><defs><linearGradient id="deck-shade" x2="0" y2="1"><stop offset=".35" stop-color="#05070a" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".82"/></linearGradient></defs><image href="images/map_ship_plan.webp" width="340" height="512"/>${cells}</svg>`;
 }
 // Stands above the text of the screen that asks, where a picture would be.
 function roomsSceneHtml(id) {
   return id === "rooms_plan" ? roomsPlanHtml() : "";
 }
-
-// A tap on a dark room finds its button. The buttons are the order; the drawing only points.
-function roomsPlanTap(event) {
-  const cell = event.target && event.target.closest ? event.target.closest(".deck-room[data-room]") : null;
-  const list = document.getElementById("choices");
-  if (!cell || !list) return;
-  const button = [...list.querySelectorAll("button")].find(b => b.textContent.includes(ROOMS[cell.dataset.room].order));
-  if (!button || !button.offsetParent) return;
-  for (const other of list.querySelectorAll(".deck-picked")) other.classList.remove("deck-picked");
-  for (const other of document.querySelectorAll(".deck-room.deck-pointed")) other.classList.remove("deck-pointed");
-  cell.classList.add("deck-pointed");
-  button.classList.add("deck-picked");
-  button.scrollIntoView({ block: "center", behavior: "auto" });
-}
-if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("click", roomsPlanTap);
 
 // ─── The endings and What Remains. Text only. ───
 

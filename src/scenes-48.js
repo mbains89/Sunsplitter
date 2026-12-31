@@ -32,17 +32,17 @@ registerScenes({
     get text() {
       const told = toldOtherwise("offshift_open"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `The ship's quiet. It isn't that anything has stopped. Somebody has gone round and turned things down, so that you'd have an hour. It doesn't belong to any alarm.\n\nIt isn't yours for long. People have seen that you've got one.\n\n`;
-      if (eligLena())  t += `The medbay channel clicks once. "Medbay. One hour. Bring nothing," says Lena. "That's the whole prescription."\n\n`;
-      if (eligElias()) t += `There are two knocks at your hatch, exactly a second apart. Most people knock to be let in. This one's only letting you know that he's there.\n\n`;
-      if (eligMira())  t += `Mira has sent you a message. "Deck two, junction seventeen," it says. "I need nine minutes of your time. I've timed it."\n\n`;
-      if (eligTomas() && !state.flags.trays_dead) t += `Tomas calls down from the grow deck. "The trays smell like rain tonight," he says. "Come up and eat something that grew."\n\n`;
-      if (eligTomas() && state.flags.trays_dead) t += `Tomas calls down from the grow deck. "It's the paste again," he says. "It's winning. You might as well come and lose to it in company."\n\n`;
-      if (eligAmara()) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot. She has never forgotten it yet on a night when you were busy.\n\n`;
-      if (eligJiro())  t += `"I have some numbers," says Jiro, from observation. "They ought to be heard sitting down." You can hear him move a chair.\n\n`;
-      if (eligSela())  t += `Sela has put a note where you'd be sure to step on it. "I will perform the ritual at yellow," it says. "I am asking you to attend. I have never asked anyone before." It's folded so that there's only one way to open it.\n\n`;
-      if (eligVess())  t += `The relay bay pings. "Query, non-urgent," says Vess. "One item, held for your review. It'll keep." Half a beat. "Until it doesn't."\n\n`;
-      t += lateHourToCome() ? `You've got one hour, and one door to open first. There'll be a light on under another one for a good while after that.` : `You've got one hour, and that's enough for one door.`;
+      let t = `The ship's quiet. It isn't that anything has stopped. Somebody has gone round and turned things down, so that you'd have an hour.\n\n`;
+      if (eligLena())  t += `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.\n\n`;
+      if (eligElias()) t += `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.\n\n`;
+      if (eligMira())  t += `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.\n\n`;
+      if (eligTomas()) t += state.flags.trays_dead ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
+        : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.\n\n`;
+      if (eligAmara()) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.\n\n`;
+      if (eligJiro())  t += `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.\n\n`;
+      if (eligSela())  t += `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.\n\n`;
+      if (eligVess())  t += `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.\n\n`;
+      t += lateHourToCome() ? `There'll be a light on under another door for a good while after this one.\n\nYou've got one hour. Whose door do you open first?` : `You've got one hour, and that's enough for one door. Whose?`;
       return t;
     },
     get choices() {

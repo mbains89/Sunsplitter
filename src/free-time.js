@@ -1,0 +1,138 @@
+// Sunsplitter — free-time.js
+// SUN-FREE-TIME-01 (Manraj 2026-12-30): when nothing needs you, you see everybody aboard, tap whoever you'd like to spend it with, and
+// get what the two of you can do now. It was a page to read, and a list of doors to scroll through.
+//
+// - The scenes still say what can be done, as ever: the buttons in #choices are theirs, with their prices, flags and ways on. A button
+//   that belongs to somebody is put on that person's page (#crew-sheet-now) and hidden in the list. What belongs to nobody, and the way
+//   out, stay in the list under the faces. So nothing that a door offered is lost, and a save made here before opens the same.
+// - FREE_DO gives each way on a short name, and says whose it is where the button itself doesn't (`alive`, `aliveAll`). One that isn't
+//   in the table shows its own words. A way on that belongs to two people is on both their pages.
+// - Everybody is the same size and in the same place each time. Somebody with nothing for you now is there, and says so. The dead have no
+//   picture, and nobody is shown before they've come aboard.
+// STATE WRITES: none.
+
+// Where there is time to spend, and what the screen asks.
+const FREE_TIME = {
+  crew_walk: "Who do you look in on first?",
+  act3_spine_next: "Who do you want to see?",
+  intimacy_window: "Whose door do you knock on?",
+  spine_late: "Who do you want to see?",
+  offshift_open: "Who gets your last free hour?"
+};
+const FREE_DO = {
+  bond_elias: ["Sit with him"], bond_tomas: ["Play cards"], quiet_tomas: ["Sit with him"], bond_jiro: ["Watch the stars"], jiro_gap: ["He's up late"],
+  cards_table: ["Join his card game"], radio_desk: ["Share her radio watch"], vess_bunk: ["Find her a bunk"],
+  bond_mira: ["Spend the night"], bond_amara: ["Spend the night"], bond_sela: ["Spend the night"], bond_lena: ["Spend the night"],
+  pursuit_mira: ["Another night"], pursuit_amara: ["Another night"], pursuit_sela: ["Another night"], pursuit_lena: ["Another night"],
+  romance_amara_tomas: ["Join them, late", "amara", "tomas"],
+  date_lena: ["Let her cut your hair"], date_mira: ["Go on a date"], date_amara: ["Go on a date"], date_sela: ["Let her draw you"], date_vess: ["Go on a date"],
+  close_lena: ["Sit with her"], close_mira: ["See her locker"], close_amara: ["Help her"], close_sela: ["Your appointment"], close_vess: ["Answer her"],
+  quarrel_lena: ["She's angry"], quarrel_mira: ["She's angry"], quarrel_amara: ["She's hurt"], quarrel_sela: ["She's angry"], quarrel_vess: ["She's hurt"],
+  mend_lena: ["Make it up"], mend_mira: ["Make it up"], mend_amara: ["Make it up"], mend_sela: ["Make it up"], mend_vess: ["Make it up"],
+  close_lena_late: ["Sit up with her"], close_mira_late: ["Hear her out"], close_amara_late: ["Go and see"], close_sela_late: ["Stay at the table"], close_vess_late: ["Let her in"],
+  share_lena: ["Join them", "lena", "elias"], share_mira: ["Join them", "mira", "jiro"], share_sela: ["Join them", "sela", "vess"],
+  pair_shield_cold: ["Have it out", "elias"], pair_favor_confront: ["Hear her out", "amara"], pair_grudge_settle: ["Settle a quarrel", "tomas", "jiro"], pair_seal_ledger: ["Settle a quarrel", "elias", "tomas"],
+  pair_burn_archive: ["Settle a quarrel", "mira", "jiro"], pair_fix_track: ["Settle a quarrel", "jiro", "vess"],
+  quiet_amara: ["Look in on her"], quiet_mira: ["Wake her"], quiet_sela: ["Look in on her"],
+  offshift_lena: ["Answer her", "lena"], offshift_elias: ["Let him in", "elias"], offshift_mira: ["Meet her", "mira"], offshift_tomas: ["Eat with him", "tomas"], offshift_amara: ["Go to her", "amara"],
+  offshift_jiro: ["Hear his numbers", "jiro"], filters_stencil: ["Her ritual", "sela"], offshift_vess: ["See what she's kept", "vess"],
+  // Something of their own that they have for you (OWN_OPEN, src/scenes-145.js).
+  unfit: ["Hear what she's written"], unfit_hers: ["Ask how she is"], locked_in: ["When did he sleep?"], off_duty: ["Is he sleeping?"], coat_measure: ["Stand still for him"], coat_done: ["See what he's made"],
+  cold_water: ["What has she turned off?"], six_percent: ["See the heater"], tune: ["See what she's made"], hair: ["Bring her music box"], confession: ["Have supper with him"], penance: ["Hear the rest"],
+  pot: ["Take his tin"], pot_up: ["Show him what grew"], your_voice: ["Who's on the intercom?"], her_voice: ["Look in on her"], jar: ["What's in her jar?"], jar_open: ["Open the jar"],
+  two_for_it: ["Help him find the ship"], full_house: ["The four o'clock fix"], star: ["Why is he running?"], ladle: ["What's she hiding?"], ladle_hers: ["Ask about the ladle"],
+  mugs: ["See what she broke"], six_mugs: ["Look in on her"], words: ["Hear her read"], words_right: ["Hear her get it right"],
+  wire_after: ["Why the bells?"], rounded_after: ["Why is he late?"], red_light_after: ["Ask about the tape"], good_night_after: ["Sit by the radio"],
+  // Nobody's in particular: these stay in the list, and so does a noise that you don't know the reason for.
+  warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull"], book_slate: ["Find out what's rattling"],
+  baths_evening: ["The baths"], cinema_evening: ["The cinema"], drift_bell: ["A work order"], the_bunks: ["The hammering"], empty_berths: ["The empty berths"]
+};
+const FREE_AROUND = ["book_slate", "lead_prompt"];
+
+// SUN-HANG-OUT-01: things to do with somebody that can be picked at any time. A file of scenes adds its own: the scene's id, whose page it's
+// on (`who`, or a list of two), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
+// of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written, or the last
+// first in a second run (SUN-HANG-OUT-02), so that it doesn't begin with the same ones. Each scene leaves by lives_back.
+const HANGOUTS = {};
+function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
+// What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
+// hisHours counts (src/scenes-136.js) have theirs already.
+function hangoutDoors() {
+  const done = hangoutsDone(), taken = new Set(), doors = [];
+  if (!spinePaced() || spineQuiet(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
+  for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
+  const rows = Object.entries(HANGOUTS);
+  if (state.flags.round === "2") rows.reverse();
+  for (const [id, h] of rows) {
+    const whose = [].concat(h.who);
+    if (done.includes(id) || whose.some(who => !isAlive(who) || taken.has(who)) || !h.open()) continue;
+    whose.forEach(who => taken.add(who));
+    doors.push({ text: h.text, next: id, aliveAll: whose, tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene } });
+  }
+  return doors;
+}
+function freeDoName(c) { return HANGOUTS[c.next]?.title || FREE_DO[c.next]?.[0] || ""; }
+
+function freeTimeOn() { return !!FREE_TIME[state.scene]; }
+function freeDoWho(c) {
+  if (FREE_AROUND.includes(c.next)) return [];
+  const [, ...whose] = FREE_DO[c.next] || [];
+  return whose.length ? whose : c.aliveAll || (c.alive ? [c.alive] : []);
+}
+// How many more visits there's time for, or 0 where nothing counts them.
+function freeTimeVisits() {
+  if (!["act3_spine_next", "spine_late"].includes(state.scene) || !(firstRun() || spinePaced())) return 0;
+  return Math.max(0, (state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS) - act3SpineSpent() - arcHours());
+}
+function freeTimeButtons(who) { return freeTimeOn() ? gameplayChoiceButtons().filter(btn => btn.__ssChoice && freeDoWho(btn.__ssChoice).includes(who)) : []; }
+
+// Called once the scene's own buttons are there.
+function paintFreeTime() {
+  const story = document.getElementById("story"), list = document.getElementById("choices");
+  if (typeof story.prepend !== "function") return;
+  const on = freeTimeOn();
+  document.getElementById("app").classList.toggle("free-time", on);
+  if (!on) return;
+  const exit = gameplayChoiceButtons().filter(btn => !freeDoWho(btn.__ssChoice).length).pop(); // the way out is a scene's last button
+  for (const btn of gameplayChoiceButtons()) {
+    const c = btn.__ssChoice;
+    if (freeDoWho(c).length) { btn.classList.add("on-a-page"); btn.removeAttribute("aria-keyshortcuts"); }
+    else if (FREE_DO[c.next] || btn === exit) {
+      const label = btn.querySelector(".choice-label"), more = document.createElement("span");
+      more.className = "free-more"; more.append(...label.childNodes);
+      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || btn === exit && "End free time" || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
+      btn.classList.add("free-aboard");
+    }
+  }
+  if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
+  const visits = freeTimeVisits(), board = document.createElement("div");
+  board.id = "free-time";
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") +
+    `<div class="faces" style="--faces:${visibleCrewKeys().filter(who => who !== "rourke").length === 5 ? 5 : 4}">${visibleCrewKeys().filter(who => who !== "rourke").map(who => {
+      const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
+      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <em>+${now.length - 1}</em>` : "";
+      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
+    }).join("")}</div>`;
+  story.prepend(board);
+  // One line of the story is enough over a choice of people, and whatever somebody says. The Backlog has the rest.
+  sceneRevealBlocks().filter(p => !p.classList.contains("choice-reply")).forEach((p, index) => p.classList.toggle("free-past", index > 0 && !p.textContent.includes('"')));
+  board.querySelectorAll(".face").forEach(face => { face.onclick = event => { event.stopPropagation(); openCrewSheet(face.getAttribute("data-crew")); }; });
+}
+
+// On somebody's page: what the two of you can do now. A tap gives the scene's own order.
+function paintFreeTimeNow(who) {
+  const box = document.getElementById("crew-sheet-now");
+  if (!box || typeof box.append !== "function") return;
+  box.replaceChildren();
+  if (!freeTimeOn() || !isAlive(who)) return;
+  const buttons = freeTimeButtons(who);
+  if (!buttons.length) { box.innerHTML = `<p class="crew-none">${escapeHtml(crew[who].first)} is busy just now.</p>`; return; }
+  for (const real of buttons) {
+    const c = real.__ssChoice, copy = document.createElement("button");
+    copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
+    const label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
+    copy.innerHTML = freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label;
+    copy.onclick = () => { closeCrewSheet(); activateGameplayChoice(real); };
+    box.append(copy);
+  }
+}

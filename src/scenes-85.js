@@ -167,9 +167,9 @@ ${{ shapes: `The notice is still up, over his head. Someone has crossed out NEIT
   },
 
   // PRE: both living, after the first rescue | WRITES: stripe_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
   stripe_late: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/corridor_pressure_3.jpg",
     onEnter: () => { if (!livesCast("stripe_late")) return "lives_back"; },
     text: () => `The door to the lower ring won't be opened again. Elias has put a stripe on it. That was the same night.
 

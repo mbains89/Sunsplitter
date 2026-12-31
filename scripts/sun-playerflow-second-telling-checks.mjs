@@ -120,7 +120,7 @@ assert.notEqual(out.hour[0][1], out.hour[1][1], "the dead trays are in the secon
 
 const NAME = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amara: "Amara", jiro: "Jiro", sela: "Sela", vess: "Vess" };
 for (const [id, who, a, b] of out.dead) {
-  const name = new RegExp(`\\b${NAME[who]}\\b`), speaks = new RegExp(`says ${NAME[who]}\\b|\\b${NAME[who]} (says|has|is|takes|doesn't|hasn't|stands)\\b`);
+  const name = new RegExp(`\\b${NAME[who]}\\b`), speaks = new RegExp(`says ${NAME[who]}\\b|\\b${NAME[who]} (says|has|is|takes|doesn't|hasn't|stands)\\b|(?:^|\\n)${NAME[who]}: `);
   // Vess is who the hatch opens on; vault_reveal and past_leak only open on a living Mira and Elias.
   if ((id === "vess_boarding" && who === "vess") || (["past_leak", "intro_elias"].includes(id) && who === "elias") || (id === "act3_reckoning_briefing" && who === "jiro") ||
     (["act2_tether_manifest", "act2_tether_dock"].includes(id) && who === "tomas") || (id === "act3_reckoning_cut" && who === "jiro") ||
@@ -137,7 +137,7 @@ assert.deepEqual(out.orders.filter(([, , first]) => first).filter(o => !wire(o))
 
 const FIGURES = {
   status: [/sixty-two/, /five/i], seal_or_food: [/ten days/, /months/], act2_tether_sighting: [/four kilometers/i, /nine hours/i, /eleven hundred liters/i],
-  act2_tether_manifest: [/a third/i, /Hokkaidō/], lamp_on: [/two in the morning/i], act2_tether_dock: [/eight minutes/, /count the trays/i],
+  act2_tether_manifest: [/a third/i, /Hokkaidō/], lamp_on: [/two in the morning|very late/i], act2_tether_dock: [/eight minutes/, /count the trays/i],
   act3_reckoning_cut: [/six hours/i, /nineteen days/, /every four hours/], act3_vault_face: [/E-6103/, /Noor/i, /one hundred forty thousand and six/i], act3_lethal_lena_clock: [/ten/, /sterile packs/],
   act3_reckoning_pattern: [/nineteen days/i, /every six hours/i, /four/i], act3_reckoning_heading: [/forty minutes/i], act3_reckoning_briefing: [/one hundred (and )?eighty-one/i, /one hundred (and )?eighty-four/i, /forty kilometers/i],
   act3_lethal_elias_order: [/six minutes/i], act3_lethal_mira_board: [/twelve minutes/i], vess_signal: [/eleven months/i], vess_boarding: [/twenty-two/i],

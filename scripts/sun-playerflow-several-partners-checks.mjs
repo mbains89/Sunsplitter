@@ -104,7 +104,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const plate = (partners, flag, scene, value) => { start(partners.filter(w => w !== "amara_tomas"), {}, { after: true }); if (partners.includes("amara_tomas")) state.romance.amara_tomas = true; state.flags[flag] = value; return resolveSceneImage(scene, scenes[scene]); };
   const NIGHTS = [
     ["landfall_night", "landfall_night_hour", { vess: "afterglow_vess", sela: "pursuit_sela", amara: "night_amara", amara_tomas: "amara_tomas_afterglow" }],
-    ["circle_evening", "circle_evening_hour", { vess: "rear_vess", mira: "pursuit_mira", amara_tomas: "amara_tomas_2" }],
+    ["circle_evening", "circle_evening_hour", { vess: "rear_vess", mira: "pursuit_mira", sela: "evening_sela", amara_tomas: "amara_tomas_2" }],
     ["turn_watch", "turn_watch_hour", { vess: "afterglow_vess", amara_tomas: "amara_tomas_intimate" }]];
   for (const [flag, scene, own] of NIGHTS) {
     for (const who of [...ALL, "amara_tomas"]) { const want = own[who] ? "images/" + own[who] + ".jpg" : EMPTY, got = plate([who], flag, scene, who); if (got !== want) errors.push(scene + " with " + who + " shows " + got); }

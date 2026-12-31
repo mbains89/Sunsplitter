@@ -12,8 +12,9 @@
 //   (flags.planet). Nothing in docs/STORY_BIBLE.md §8 is answered here. Sela never shortens a word.
 // SUN-LAST-DAY-01: `last`, the last night on Earth, as each of them had it. Nobody says what caused it, and nobody agrees on
 //   what it looked like. Ask later in the run and they say more.
+// SUN-TEMPERS-01: `nerves` and `want`. What they think of each other, and the one thing that each of them is after.
 
-const CREW_QUESTIONS = { how: "How are you?", worry: "What worries you?", me: "What do you make of me?", last: "Where were you on the last night?" };
+const CREW_QUESTIONS = { how: "How are you?", nerves: "Who gets on your nerves?", worry: "What worries you?", want: "What do you want?", me: "What do you make of me?", last: "Where were you on the last night?" };
 
 // What has only just happened isn't in an answer yet: the last few screens, as the Backlog keeps them. A run whose screens
 // weren't kept has nothing recent.
@@ -48,6 +49,81 @@ function crewWord(who, question) {
   return CREW_WORDS[who][question].find(([when]) => !when || when(now))[1];
 }
 
+// SUN-TEMPERS-01: how somebody is with you today, in a line on their sheet. Everybody shows it in a different way, so this
+// is also where you learn what it means when Amara stops saying "love." Rows as in CREW_WORDS; same rule for who has one.
+function crewMood(who) {
+  if (!wordsOpen(who)) return "";
+  const now = wordNow(who);
+  if (!now.broken && !now.love && ownMood(who)) return ownMood(who); // SUN-OWN-STORY-01, src/scenes-145.js
+  return CREW_MOODS[who].find(([when]) => !when || when(now))[1];
+}
+const CREW_MOODS = {
+  lena: [
+    [c => c.broken, `Reads her notes while you're talking to her.`],
+    [c => c.love, `Keeps taking your pulse. There's nothing wrong with your pulse.`],
+    [c => c.close, `Rude to you in front of people. It's a compliment.`],
+    [c => c.wary, `Polite. She isn't polite to people she likes.`],
+    [c => c.late, `Shouting at everybody to drink some water.`],
+    [null, `Telling somebody to sit down.`]
+  ],
+  elias: [
+    [c => c.broken, `Says "Commander," and nothing after it.`],
+    [c => c.love, `Goes past your hatch twice on every round. It used to be once.`],
+    [c => c.close, `Tells you when you're wrong. He doesn't bother, with most people.`],
+    [c => c.wary, `Does exactly what you said. Exactly.`],
+    [c => c.late, `Down to about four words at a time.`],
+    [null, `Standing where he can see both doors.`]
+  ],
+  mira: [
+    [c => c.broken, `Checks everything that you tell her, with a gauge, in front of you.`],
+    [c => c.love, `Asked how you slept, and wrote it down.`],
+    [c => c.close, `Corrects you before you've finished. She's enjoying herself.`],
+    [c => c.wary, `Takes the wrench out of your hand.`],
+    [c => c.late, `Talking too fast for anybody to get a word in.`],
+    [null, `Cross with a pump.`]
+  ],
+  tomas: [
+    [c => c.broken, `Very polite. He holds the door for you, and says "Commander."`],
+    [c => c.love, `Happy, and knocking things over.`],
+    [c => c.close, `Asks you what's wrong until you tell him.`],
+    [c => c.wary, `Watches you being fair to people.`],
+    [c => c.late, `Going round with a pot of something. He won't be told to sit down.`],
+    [null, `Looking for somebody who looks unhappy.`]
+  ],
+  amara: [
+    [c => c.broken, `Calls you "Commander." She calls everybody else "love."`],
+    [c => c.love, `Flicks soil at you when nobody's looking. Everybody's looking.`],
+    [c => c.close, `Makes fun of you to your face. That's where she does it to her friends.`],
+    [c => c.wary, `Says that she's grand.`],
+    [c => c.hungry, `Says that she ate earlier.`],
+    [null, `Telling somebody else's business, and doing the voices.`]
+  ],
+  jiro: [
+    [c => c.broken, `Has taken the second chair away again.`],
+    [c => c.love, `Loses his place in the sums when you come in.`],
+    [c => c.close, `Has put another cup next to his. He says that it's for pencils.`],
+    [c => c.wary, `Gives you the number, and how sure he is, and then the number again.`],
+    [c => c.late, `The calmest person aboard. It's alarming.`],
+    [null, `On page one of something.`]
+  ],
+  sela: [
+    [c => c.broken, `Answers what you ask her, and not a word more.`],
+    [c => c.love, `Looks straight at you, for as long as she likes.`],
+    [c => c.close, `Tells you that you're wrong, and then stays, in case you'd like to talk about it.`],
+    [c => c.wary, `Says "Very well." It isn't very well.`],
+    [c => c.late, `Has said "No" to somebody, and is waiting for them to finish.`],
+    [null, `Winning an argument by not saying anything.`]
+  ],
+  vess: [
+    [c => c.broken, `Says "Copied," and that's all she says.`],
+    [c => c.love, `Knew that you were coming. She's pretending that she didn't.`],
+    [c => c.close, `Starts in the middle. She forgets that you can't hear through walls.`],
+    [c => c.wary, `Gives you the time before she says anything.`],
+    [c => c.late, `Giving orders, and then going pink.`],
+    [null, `Wants to know what everybody's laughing at.`]
+  ]
+};
+
 const CREW_WORDS = {
   lena: {
     how: [
@@ -69,6 +145,22 @@ const CREW_WORDS = {
       [c => c.few, `"How quiet the waiting room is," said Lena. "I used to pray for that."`],
       [c => c.ring && !c.vented && !c.treated, `"Whatever we breathed in, down there," said Lena. "It'll be weeks before it shows. I'm not telling the others that. I'm telling you."`],
       [null, `"We've got one surgical kit," said Lena. "I know what I'd use it for. Then I lie down, and I think of a second thing."`]
+    ],
+    nerves: [
+      [c => c.few, `"Nobody," said Lena. "I'd pay good money to be annoyed by somebody."`],
+      [c => c.alive("elias") && c.late, `"Elias," said Lena. "He pulled out one of my stitches, and he put it back in himself, and it was neater than mine. I could have hit him."`],
+      [c => c.alive("vess"), `"Vess asked me whether I was cross with her," said Lena. "I said no. She said that my voice had gone down four notes. So then I was cross with her."`],
+      [c => c.alive("tomas"), `"Tomas," said Lena. "He asks how I am, I say that I'm fine, and he just stands there. I've got work to do. He can stand there for ten minutes."`],
+      [null, `"The ones who tell me they're fine," said Lena. "All of them. If people are going to lie to me, they could put some work into it."`]
+    ],
+    want: [
+      [c => c.told, `"Time," said Lena. "You'd think I'd have something cleverer." Then she told you that you were standing badly, and pushed your shoulders back herself.`],
+      [c => c.treated, `"A boring patient," said Lena. "Somebody who comes in every week for a year, to complain about a knee. I might be here for some of that now."`],
+      [c => c.love, `"You, in a chair, eating something, with me watching," said Lena. "It isn't romantic. I've been thinking about it all day."`],
+      [c => ["signed", "sat"].includes(c.f.had_lena), `"Another one of those days off," said Lena. "I went to bed, and nobody died. I've been furious about it all week."`],
+      [c => c.f.had_lena === "kept", `"My day off," said Lena. "I asked for it, and I'm still here. I'm not cross. I've got it written down."`],
+      [c => c.late, `"Eight hours when nobody needs me," said Lena. "That's a lie. I'd last about two."`],
+      [null, `"For one person on this ship to sit down when I tell them to," said Lena. "You can start."`]
     ],
     me: [
       [c => c.broken, `"You told me something, and then you did something else," said Lena. "I see a lot of that. I still treat them. I just stop asking them how it happened."`],
@@ -106,6 +198,22 @@ const CREW_WORDS = {
       [c => c.ring, `"The next one," said Elias. "There's always a next one. I'd like to be standing nearer to it."`],
       [null, `"You haven't picked a way out of this room yet," said Elias. "You came in, and you sat down. There are two. I'll show you."`]
     ],
+    nerves: [
+      [c => c.few, `"Nobody," said Elias. "I go and stand where it used to be loud."`],
+      [c => c.alive("mira") && c.close, `"All of them but Mira," said Elias. He'd said it before he thought. "She does it more than any of them. It's different."`],
+      [c => c.alive("vess"), `"Vess," said Elias. "She says 'Good morning' before I'm round the corner. Nobody could ever hear me coming."`],
+      [c => c.alive("amara"), `"Amara moves my chair," said Elias. "Two inches, every day. She thinks that I don't know who it is." He was very nearly smiling.`],
+      [null, `"Somebody leaves the galley hatch open," said Elias. "I know who. I'm giving them a chance to stop."`]
+    ],
+    want: [
+      [c => c.broken, `"Somebody who does what they say," said Elias. "It needn't be you."`],
+      [c => c.love, `"This," said Elias. He thought about whether to say any more. "And a lock on it."`],
+      [c => ["round", "both"].includes(c.f.had_elias), `"Nothing," said Elias. He seemed to be checking. "I had it. I was asleep."`],
+      [c => c.f.had_elias === "watch", `"To hear you snoring when I go by," said Elias. "Then I know that it's working."`],
+      [c => c.over, `"To leave a door open and go to bed," said Elias. "I tried it last night. I got up."`],
+      [c => c.ring, `"For somebody to tell me I'm off duty," said Elias. "You never have. I wouldn't know what to do. I'd like to hear it, though."`],
+      [null, `"Nobody running," said Elias. "That's all. People don't run with good news."`]
+    ],
     me: [
       [c => c.broken, `"You gave your word," said Elias. "I had it down as given. I've ruled it out now. I used a ruler."`],
       [c => c.love, `He thought about it for some time. "I don't count the exits when you're in here," said Elias.`],
@@ -140,6 +248,21 @@ const CREW_WORDS = {
       [c => c.ring, `"There's a knock in the hull, every forty seconds," said Mira. "I can't find it. I've stopped being able to sleep when it stops."`],
       [null, `"I've got the drawings, and I've got the ship," said Mira. "They aren't the same. It's little things. There's a cupboard that ought to be a pipe."`]
     ],
+    nerves: [
+      [c => c.few, `"I used to have a list," said Mira. "I crossed it out. I want it back."`],
+      [c => c.alive("jiro"), `"Jiro says that I rounded," said Mira. "I did not round! I'd run out of page. It's a completely different thing, and I've told him that twice, and he wrote it down as 'rounded.'"`],
+      [c => c.alive("elias") && c.ring, `"Elias stands behind me," said Mira. "He says he isn't in the way. He's ninety kilos, and he breathes. I've put tape on the deck where he's allowed to be. He's got his toes over it."`],
+      [null, `"Somebody has used my ten-millimeter wrench," said Mira. "It was back in the right slot, and it was the wrong way up. I'm going to ask everybody, one at a time."`]
+    ],
+    want: [
+      [c => ["listen", "signed"].includes(c.f.had_mira), `"I've had it," said Mira. "The heater. It's still mended. I'd like a second one, to be sure that it wasn't luck."`],
+      [c => ["note", "again", "right"].includes(c.f.had_mira), `"For people to be told when I'm wrong, and when I'm right," said Mira. "Both. With the date."`],
+      [c => c.torn, `"Plate steel," said Mira. "I know that other people say something nice. I want forty square meters of it, eight millimeters thick."`],
+      [c => c.wary, `"I'd like you to say, 'Mira was right,' with other people in the room," said Mira. "Once. I'd make a note of the time, and I'd never bring it up again."`],
+      [c => c.love, `"To be sure," said Mira. "I'm at ninety-one percent. I've never been at ninety-one about a person. Don't say anything. You'll move it."`],
+      [c => c.over, `"To mend something that isn't urgent," said Mira. "There's a drawer in the galley that sticks. I've been saving it."`],
+      [null, `"One thing that stays mended," said Mira. "I don't care which. I went back to look at a pump that I'd done, and it was still going, and I had to sit down."`]
+    ],
     me: [
       [c => c.broken, `"You said a thing would hold, and it didn't," said Mira. "I'm not angry. I've put you down to be inspected more often."`],
       [c => c.love, `"I've got a graph," said Mira. She wouldn't show it to you. "It goes up," she said.`],
@@ -170,6 +293,21 @@ const CREW_WORDS = {
       [c => c.f.vault_sacrifice === "future", `"That we've got a hundred and forty thousand people down there who'll need somebody to tell them what bread is," said Brother Tomas, "and I don't think we've been counting that as work."`],
       [c => c.f.manifest === "read", `"I ate the seed," said Brother Tomas. "You know that. What worries me is that I've begun to be able to go a whole afternoon without thinking about it."`],
       [null, `"That I've got into the habit of deciding things by myself," said Brother Tomas. "There was only me, and I got used to winning every argument. I'd be glad if somebody would tell me when I do it."`]
+    ],
+    nerves: [
+      [c => c.few, `"I'd be ashamed to say, now," said Brother Tomas. "There were one or two. I'd give them my chair."`],
+      [c => c.alive("elias") && c.late, `"I sat down beside Elias, to be friendly," said Brother Tomas, "and he moved along to make room, and he went on moving along until he'd got to the door. I've tried it three times. I shall try it again on Sunday."`],
+      [c => c.alive("amara"), `"I gave Amara a potato, as a present, and she wrote it down," said Brother Tomas. "I said that I didn't want anything for it. She said that was exactly what was worrying her."`],
+      [null, `"Anybody who tells me that it couldn't be helped," said Brother Tomas. "I used to say it to families. I'd like to go round and take every one of them back."`]
+    ],
+    want: [
+      [c => c.broken, `"I'd like you to come to supper, Commander," said Brother Tomas, very politely. "You needn't say anything about it."`],
+      [c => c.love, `"I've got it," said Brother Tomas. "It's very inconvenient. I keep on wanting it."`],
+      [c => c.f.had_tomas === "sela", `"One word off a sentence," said Tomas. "She said 'not yet.' I'm waiting for her to stop saying the first part."`],
+      [c => ["too", "no", "vault"].includes(c.f.had_tomas), `"I asked for it already," said Tomas. "You were there. I didn't get what I'd wanted, and I've slept ever since. How are you sleeping?"`],
+      [c => c.f.manifest === "read", `"To give somebody a handful of seed, and for that to put it right," said Brother Tomas. He looked at his hands. "I expect that you meant something more like socks."`],
+      [c => c.over, `"A row of beans, and somebody to complain to about the slugs," said Brother Tomas. "We haven't got any slugs. I find that I miss them."`],
+      [null, `"To be shouted at, I think," said Brother Tomas. "Everybody has been so careful with me since I was found. I was hoping that by now somebody would have told me I was in the way."`]
     ],
     me: [
       [c => c.broken, `"You said that you would, Commander, and then you didn't," said Brother Tomas. "I'll still save you a place at supper. I'll just not keep looking at the door."`],
@@ -204,6 +342,22 @@ const CREW_WORDS = {
       [c => c.ring && c.alive("sela"), `"Sela," said Amara. "She thanks people for her supper as if she'd be sending it back. I'd like to see that girl take the last potato."`],
       [null, `"The light," said Amara. "You can fool a seedling with a lamp for about three weeks. After that it starts to lean, looking for the real thing. I've seen a couple of people leaning."`]
     ],
+    nerves: [
+      [c => c.few, `"Not a one of them, love," said Amara. "That's how you know that it's bad."`],
+      [c => c.alive("jiro") && c.late, `"Jiro lost at cards on Tuesday, and he's still explaining it to me," said Amara. "He'd a diagram, love. I put a pot down on it."`],
+      [c => c.alive("sela") && c.ring, `"Sela told me that my soup wanted salt," said Amara. "In front of everyone. It did want salt. That's not the point, and don't you dare laugh."`],
+      [c => c.alive("elias"), `"Elias, and I do it back to him," said Amara. "I told him that he'd a button loose. He hadn't. He was at it the whole evening. He's very proud of his buttons. It'd be a sin not to."`],
+      [null, `"I've a short list, with dates," said Amara. "You're not on it, love. You were. I'd a word with myself."`]
+    ],
+    want: [
+      [c => c.broken, `"Nothing from you, Commander," said Amara. She calls everybody "love."`],
+      [c => c.love, `"For you to ask me that again with your boots off," said Amara.`],
+      [c => ["told", "flat"].includes(c.f.had_amara), `"Do you know, somebody asked me that on Tuesday," said Amara, "and I told them. I was at it for an hour. You'll have to come back when I've thought of more."`],
+      [c => c.f.had_amara === "badly", `"To hear you do me again, love," said Amara. "In front of people. I've been telling them about it."`],
+      [c => c.hungry, `"Butter," said Amara. "A pound of it, and a spoon, and nobody looking."`],
+      [c => c.over, `"To go home," said Amara. "I know, love. I know that it's not there. You asked me what I want. You didn't ask me what I'd settle for."`],
+      [null, `"Do you know, you're the first who's asked?" said Amara. "They ask me what's for supper." She thought about it for so long that something burned. "I'd like somebody to cook for me, so."`]
+    ],
     me: [
       [c => c.broken, `"I've a page for you in the book," said Amara. "I'd it down as settled. I've had to go back and unsettle it. That's a terrible thing to do to a page."`],
       [c => c.love, `"I think you're a fine thing, and you've cold hands," said Amara. "I'd have said so before. I was waiting to be asked."`],
@@ -234,6 +388,19 @@ const CREW_WORDS = {
       [c => c.hungry, `"It's eleven months to anybody who'd hear us," said Jiro. "I know what's in the stores. I've stopped putting the two numbers on the same page."`],
       [c => c.f.burn_unverified, `"We burned on numbers that were eleven days old," said Jiro. "They were mine, and I'd been breathing my own exhaust. I've been over them again since then. I'd sooner not say how many times."`],
       [null, `"Drift," said Jiro. "It's a hundredth of a degree a day. You don't notice that. Then one morning you're somewhere else. I'm talking about the ship. I'm mostly talking about the ship."`]
+    ],
+    nerves: [
+      [c => c.few, `"Nobody," said Jiro. "I had some people down as loud. I've taken the note out."`],
+      [c => c.alive("vess") && c.late, `"Vess beats me at cards," said Jiro. "She can hear me sorting my hand. I've explained to her that it isn't playing. She says that it's winning."`],
+      [c => c.alive("mira"), `"Mira stops at two decimal places," said Jiro. "I asked her what the third one had done to her. She threw a cloth at me. It missed by about thirty centimeters. I told her that, too."`],
+      [null, `"Somebody has had a thumb on my chart," said Jiro. "There's a whole star gone. I'm not going to say who it was. I've measured the thumb."`]
+    ],
+    want: [
+      [c => c.love, `"For you to stay until I've finished the page," said Jiro. "I could finish it faster. I'm not going to."`],
+      [c => !!c.f.had_jiro, `"More chairs," said Jiro. He heard how that sounded. "One more chair," he said. "To be accurate."`],
+      [c => c.over, `"To stand on something," said Jiro. "I've only ever drawn the line that goes there. I'd like to be at the end of one, and find out that I was four meters out."`],
+      [c => c.wary, `"For you to read a page down to the bottom," said Jiro. "The part that matters is always at the bottom. I know that it's a fault. That's still where it is."`],
+      [null, `"I've put a second chair in observation," said Jiro. "It's for the charts." He thought about it. "Charts don't need a chair."`]
     ],
     me: [
       [c => c.broken, `"I had you as a fixed point," said Jiro. "I've had to take that off the chart. It's all right. You can navigate without one. It's slower."`],
@@ -267,6 +434,19 @@ const CREW_WORDS = {
       [c => c.ring, `"That I will be thanked for being patient," said Sela. "It is what people say when they have decided to be a long time."`],
       [null, `"I was only given the one thing to do, and one day it will be done," said Sela. "Everyone is very kind about it. I would like somebody to be cross with me for not having done something."`]
     ],
+    nerves: [
+      [c => c.few, `"No one," said Sela. "I was cross with several people. I would like to have been cross with them for longer."`],
+      [c => c.alive("vess") && c.late, `"Vess asked me whether I like her," said Sela. "I said that I had not decided. She was very upset. I do not see why. I was taking it seriously."`],
+      [c => c.alive("amara"), `"Amara cuts up my bread," said Sela. "I told her that I am twenty. She said, 'I know you are, love,' and she took the crusts off."`],
+      [null, `"People who tell me that we shall see," said Sela. "We shall not see. They have decided, and they would like me to find it out by myself."`]
+    ],
+    want: [
+      [c => c.love, `"I would like to dance with you, and to be bad at it," said Sela. "And I would like you not to tell me that I was good."`],
+      [c => !!c.f.had_sela, `"I am making a list," said Sela. "There is a ladle on it already, and I have crossed that out. I did not know that they could be crossed out."`],
+      [c => c.over, `"A door with a key," said Sela. "I would leave it open. But it would be me who had left it open."`],
+      [c => c.alive("elias") && c.ring, `"I want to beat Elias at cards," said Sela. "He lets me win. I have told him that if he does it again, I will not speak to him for a week. He could see that I meant it."`],
+      [null, `"Something that was not given to me," said Sela. "I have a bunk, and a blanket, and a cup, and I have said thank you for each of them. I am tired of saying thank you."`]
+    ],
     me: [
       [c => c.broken, `"You told me one thing, and I believed all of it," said Sela. "I will believe you again, I think. It will be about half."`],
       [c => c.love, `"I am careful with words, because I had few people to spend them on," said Sela. "I find that I have been talking to you all day, in my head. You are very quiet there."`],
@@ -296,6 +476,19 @@ const CREW_WORDS = {
       [c => c.over, `"It's gone calm, and I keep checking whether it's the other sort of quiet," said Vess. "It isn't. I've got both of them written down, and I've compared them."`],
       [c => c.late, `"I've started to know people's footsteps," said Vess. "That's fine. It's fine. Only, I knew everybody's footsteps before."`],
       [null, `"That I'll do it wrong," said Vess. "Living with people. I held a door for somebody yesterday, and I didn't know when to stop."`]
+    ],
+    nerves: [
+      [c => c.few, `"I'd like to take back an entry," said Vess. "I logged somebody for humming. You can't take back an entry."`],
+      [c => c.alive("sela") && c.late, `"Sela," said Vess. "No. I like Sela. She said good night to everybody in the room except me, and I logged it, and it was two days ago, and I'm over it. It was at twenty past nine."`],
+      [c => c.alive("mira"), `"Mira said, 'Not now,'" said Vess. "So I went back later, and she said, 'Not now.' I've been by seven times. One of them has to be now."`],
+      [null, `"People stop in the middle," said Vess. "They say, 'I'll tell you later,' and then it's later, and they don't! I've got twenty-six of those. I've numbered them."`]
+    ],
+    want: [
+      [c => c.love, `"I'd like you to look for me first, when you come into a room," said Vess, very fast. "Cancel that. No. Don't cancel it. Message ends."`],
+      [c => !!c.f.had_vess, `"For somebody else to do Thursdays," said Vess. "It's always me on Thursdays. It isn't FAIR." She looked delighted.`],
+      [c => c.over, `"For nothing to happen, and for me not to notice," said Vess. "I nearly did it yesterday. Then I noticed."`],
+      [c => c.late, `"For somebody to shout my name," said Vess. "When it goes wrong, you all shout for each other, and you all know which way to run. I'd like to be one of the ones you shout for."`],
+      [null, `"To be ordinary," said Vess. "I came in, and somebody said, 'Oh, it's only Vess.' I went out and came in again, to see if they'd say it twice."`]
     ],
     me: [
       [c => c.broken, `"I wrote down what you said, with the time," said Vess. "And then I wrote down what you did. They're on facing pages. I don't look at that page."`],

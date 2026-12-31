@@ -55,9 +55,9 @@ function closeSupper() { return eventOrderDrawn("act1") && state.cohesion >= 85 
 registerScenes({
 
   // PRE: supplies 0, in front of a corridor, two people or more | WRITES: stores_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   stores_bare: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/galley.jpg",
     text: () => {
       let t = `There's no supper.
 

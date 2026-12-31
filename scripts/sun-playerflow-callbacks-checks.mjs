@@ -31,7 +31,7 @@ const CASES = [
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const fresh = () => { resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.crisisPath = "breath"; state.flags.junctionChoice = "none"; state.supplies = 60; state.integrity = 60; state.cohesion = 50; };
-  const render = (scene) => { const sc = scenes[scene]; const text = typeof sc.text === "function" ? sc.text() : sc.text; return text; };
+  const render = (scene) => { const sc = scenes[scene]; const text = typeof sc.text === "function" ? sc.text() : sc.text; return [text, ...(sc.asks ? sc.asks() : []).map(ask => ask.answer)].join("\\n\\n"); }; // SUN-FEWER-TAPS-01: some stand behind a question
   const choicesOf = (scene) => { const sc = scenes[scene]; const c = typeof sc.choices === "function" ? sc.choices.call(sc) : sc.choices; return (c || []).map(x => x.text + ">" + x.next); };
   const rows = [];
   for (const [name, scene, speaker, needle, setup] of ${JSON.stringify(CASES)}) {

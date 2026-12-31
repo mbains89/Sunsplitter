@@ -34,29 +34,29 @@ registerScenes({
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
-        : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
-      if (isAlive("amara")) t += `"The easy way is through the ring, and the ring's where we sleep," says Amara. "If that's the order, say it to our faces, love."\n\n`;
-      if (isAlive("mira")) t += `"There's a fused junction outside the pressure skin," Mira says. "Cut it and the heat has somewhere to go. Forty minutes in that cold. I know what it does to a hand. I wrote the limit."\n\n`;
-      if (isAlive("sela") && state.promises.sela !== "broken") t += `"The inner racks could give up their cold by hand, a little from each," Sela says. "It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer."\n\n`;
+        : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
+      if (isAlive("amara")) t += `Amara: The easy way is through the ring, and the ring's where we sleep. If that's the order, Commander, you'll say it to our faces.\n\n`;
+      if (isAlive("mira")) t += `Mira: There's a junction outside the hull. Cut it, and the heat has somewhere to go. That's forty minutes in that cold. I know what it does to a hand. I wrote the limit.\n\n`;
+      if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer.\n\n`;
+      t += `Or the outer racks could thaw, and soak it up. What's in them would never be any good again.\n\n`;
       t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
-      t += `It can always go through the ring. Every other way takes something out of the vault, or needs somebody who's still able to do it.\n\n`;
-      t += `Whichever way it goes, ${alone && !name ? `you` : alone ? `both of you` : `everybody`} will know afterward what you put first.`;
+      t += `${isAlive("mira") ? `Mira: ` : ``}The heat has to go somewhere. Where do ${isAlive("mira") ? `we` : `you`} send it?`;
       return t;
     },
     get choices() {
       const opts = [
         {
-          text: "Send the heat through the ring. The vault keeps what it's got, and people get burned.",
+          text: "Send the heat through the ring. People will get burned.",
           next: "custody_possession"
         },
         {
-          text: "Let the outer racks thaw, and soak up the heat.",
+          text: "Let the outer racks thaw. What's in them is lost.",
           next: "custody_thaw",
           requires: { embryos: { min: 14 }, cohesion: { min: 1 } },
           effects: { embryos: -14, cohesion: -1 }
         },
         {
-          text: "Send Mira outside, to cut the junction.",
+          text: "Send Mira outside. She can cut the junction, in that cold.",
           next: "custody_severed",
           alive: "mira",
           requires: { integrity: { min: 3 } },
@@ -66,7 +66,7 @@ registerScenes({
       ];
       if (state.promises.sela !== "broken") {
         opts.push({
-          text: "Give Sela the second key, and do it by hand, together.",
+          text: "Give Sela the second key. The two of you do it by hand.",
           next: "custody_shared",
           alive: "sela"
         });
@@ -224,6 +224,7 @@ registerScenes({
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
         t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
+      t += postsAfterLine(); // SUN-POSTS-01
       t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. People go past it all day. Nobody puts a hand on it.`
         : `When you pass the vault hatch, you put your palm on it. So does the next person. By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
       return t;

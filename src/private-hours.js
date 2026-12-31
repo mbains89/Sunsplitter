@@ -87,11 +87,13 @@ const PRIVATE_HOURS = {
   cards_private: [() => state.flags.cards_private, "One more hand, for clothes"],
   drift_private: [() => driftPartner(), "Forty minutes without weight"],
   suite_night: [() => state.flags.suite_with, "The round bed"],
-  baths_hour: [() => state.flags.baths_night, "The baths, with the door locked"],
+  baths_hour: [() => bathsWith(), "The baths, with the door locked"],
+  baths_slow: [() => bathsWith(), "The baths, before the showers"],
   outside_cycle: [() => outsideCompanion(), "Nine minutes in the lock"],
   circle_evening_hour: [() => state.flags.circle_evening, "An ordinary evening"],
   landfall_night_hour: [() => state.flags.landfall_night, "The night before landing"],
-  turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"]
+  turn_watch_hour: [() => state.flags.turn_watch, "A night on the way back"],
+  lead_tonight: [() => leadWho(), "Who leads"]
 };
 const PRIVATE_HOURS_PEOPLE = ["lena", "mira", "amara", "sela", "vess", "all", "amara_tomas", "elias", "tomas", "jiro"];
 const PRIVATE_HOURS_ENDINGS = ["The Yellow Circle", "Landfall", "The Living Ship", "The Quiet Ship", "Still Burning", "Fracture", "The Long Dark", "The Way Back"];
@@ -309,22 +311,24 @@ function privateHoursPictures() {
 }
 
 function renderPrivateHoursList() {
-  const list = document.getElementById("hours-list");
-  if (!list) return;
-  list.innerHTML = "";
+  const box = document.getElementById("hours-list");
+  if (!box) return;
+  box.innerHTML = "";
   const book = privateHoursRead();
   const section = (heading, rows) => {
     if (!rows.length) return;
     const group = memoryBoardElement("section", "hours-group");
     group.appendChild(memoryBoardElement("h2", "ending-subheading", heading));
+    const list = memoryBoardElement("div", "set-group");
+    group.appendChild(list);
     for (const [id, label, open] of rows) {
-      const button = memoryBoardElement("button", "btn hours-entry", label);
+      const button = memoryBoardElement("button", "set-row hours-entry", label);
       button.type = "button";
       button.id = id;
       button.onclick = () => { privateHoursReturnFocus = id; open(); };
-      group.appendChild(button);
+      list.appendChild(button);
     }
-    list.appendChild(group);
+    box.appendChild(group);
   };
   const order = Object.keys(PRIVATE_HOURS);
   for (const who of PRIVATE_HOURS_PEOPLE) {

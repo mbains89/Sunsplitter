@@ -37,7 +37,7 @@ function livesRoundsOrderLine() {
   if (!state.flags.rounds || !isAlive("vess") || !isAlive("elias")) return "";
   return state.flags.rounds === "asked"
     ? `\n\nVess is four paces behind him. He looks round at her, once, and then at the hatch, to be sure that she has seen which one it is.`
-    : `\n\nVess is four paces behind him. "I can hold a handle," she says. "No," says Elias. He doesn't turn round. "You've got the other half."`;
+    : `\n\nVess: I can hold a handle.\n\nElias: No. You've got the other half.`;
 }
 
 // ─── The endings. Text only. ───

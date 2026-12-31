@@ -31,7 +31,7 @@ export function playtestCrewBoardFollowClarity01Checks(runtime) {
         panel: panel.classList.contains("visible"),
         sheet: sheet.classList.contains("visible") && !sheet.classList.contains("hidden"),
         chips: (panel.innerHTML.match(/crew-chip/g) || []).length,
-        count: /Crew · \\d+ living \\/ \\d+ listed/.test(panel.innerHTML),
+        count: /crew-count[^>]*>\\d+ aboard/.test(panel.innerHTML),
         trust: panel.innerHTML.includes("Trust: 40/100")
       };
       // The headless DOM has no selectors: there, check the chip is painted and make the call

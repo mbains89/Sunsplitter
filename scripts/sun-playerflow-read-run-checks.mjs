@@ -33,13 +33,13 @@ for (const engine of ["chromium", "webkit"]) {
       beginFreshCampaign();
       const early = openRunLog(); // refused inside a run
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
-        const open = [...document.querySelectorAll("#choices button")].filter(b => !b.disabled && b.onclick);
+        const open = [...document.querySelectorAll("#choices .choice-btn")].filter(b => !b.disabled && b.onclick);
         open[Math.floor(rnd() * open.length)].onclick();
       }
       Math.random = real;
       if (typeof finishCinematic === "function") finishCinematic();
       showScreen("ending");
-      showWhatRemains();
+      showWhatRemains(); remainsBack(); // the last page
       return { early, title: document.getElementById("ending-title").textContent, screens: runBacklog.entries.length };
     }, seed);
     const look = () => page.evaluate(() => {
@@ -80,7 +80,7 @@ for (const engine of ["chromium", "webkit"]) {
     await page.click("#btn-resume");
     const again = await page.evaluate(() => {
       if (document.getElementById("ending-screen").classList.contains("hidden")) return ["not on the ending", state.scene];
-      showWhatRemains();
+      showWhatRemains(); remainsBack(); // the last page
       return [runBacklog.entries.length, document.getElementById("btn-run-log").classList.contains("hidden")];
     });
     assert.deepEqual(again, [kept, false], `${engine}: after a reload`);
@@ -93,7 +93,7 @@ for (const engine of ["chromium", "webkit"]) {
       const found = [list.querySelectorAll("img, b").length, list.textContent.includes("<b>Go</b>"), document.getElementById("run-log-note").textContent === BACKLOG_NOTE_GAP];
       closeRunLog();
       runBacklog = { gap: true, entries: [] };
-      showWhatRemains();
+      showWhatRemains(); remainsBack(); // the last page
       return [...found, document.getElementById("btn-run-log").classList.contains("hidden")];
     });
     assert.deepEqual(odd, [0, true, true, true], `${engine}: lost, odd and empty runs`);

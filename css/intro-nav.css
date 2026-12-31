@@ -1,127 +1,138 @@
-/* SUN-FIX-INTRO-NAV-01 — Hex shot 2 empty hole right of NEXT.
-   Cite: pin 70689e99 cinematic-actions 2-col + #cinematic-skip span.
-   Chrome only. No plate / sceneImages change. */
-.cinematic-actions {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 10px 8px;
-}
-.cinematic-actions .btn {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 10px 4px;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  white-space: normal;
-  min-height: 48px;
-}
-#cinematic-skip {
-  grid-column: auto;
+/* SUN-CLEAN-LOOK-01 — the opening, and the pages before an ending: the picture whole, the words on it, a tap for each. */
+#app #main.cinematic-active {
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
 }
 
-/* SUN-OPENING-01 — intro only: the line sits under the picture, and the picture is not
-   dimmed where no text covers it. The ending cinematic keeps its full scrim. */
-#cinematic-screen.cinematic-intro::before {
-  background: linear-gradient(180deg, rgba(8, 9, 11, 0.5), rgba(8, 9, 11, 0.08) 22%, rgba(8, 9, 11, 0.16) 40%, rgba(8, 9, 11, 0.8) 58%, #08090b);
-}
-.cinematic-intro .cinematic-body {
+#cinematic-screen {
+  position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
-/* SUN-OPENING-PICTURES-01: on a phone the name of the game sits above the faces, not across them. */
-@media (max-width: 480px) {
-  .cinematic-intro .cinematic-body {
-    padding-top: 14px;
-  }
+
+#cinematic-screen.hidden {
+  display: none;
 }
-/* SUN-OPENING-FRAMING-01: on a tall phone, Lena's sink and Tomas's seedlings stand above the words, not behind them.
-   The picture keeps its shape and is not cropped; only its two edges fade into the dark. The words carry their own dark ground, for larger text. */
-@media (max-width: 480px) and (min-height: 600px) {
-  .cinematic-intro.cinematic-whole #cinematic-image {
-    inset: 0 auto auto 50%;
-    width: auto;
-    max-width: 100%;
-    height: calc(100% - 268px);
-    translate: -50% 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-  }
-  #cinematic-screen.cinematic-intro.cinematic-whole::before {
-    background: linear-gradient(180deg, rgba(8, 9, 11, 0.5), rgba(8, 9, 11, 0.04) 18%);
-  }
-  .cinematic-intro.cinematic-whole .cinematic-caption {
-    background: rgba(8, 9, 11, 0.86);
-    box-shadow: 0 0 14px 10px rgba(8, 9, 11, 0.86);
-  }
+
+.cinematic-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+  cursor: pointer;
 }
-.cinematic-intro .cinematic-caption {
+
+/* Under the words, and never cropped by more than the shape of the screen asks. */
+#cinematic-image {
+  position: absolute;
+  inset: 0 0 auto;
   width: 100%;
-  margin-top: auto;
-  text-shadow: 0 1px 3px rgba(8, 9, 11, 0.95);
+  height: calc(100% - 56px - var(--safe-bottom, 0px));
+  object-fit: cover;
+  object-position: center top;
 }
 
-/* SUN-FIX-UIUX-P2-INTRO-BAR-WRAP-01 — at ~390px a 4-col bar wraps
-   BACK TO TITLE and crushes SKIP INTRO. 2-col from 480px down.
-   Touch target stays 48px. No engine.js. */
-@media (max-width: 480px) {
-  .cinematic-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .cinematic-actions .btn {
-    font-size: 0.8rem;
-    letter-spacing: 0.02em;
-    padding: 10px 8px;
-    min-height: 48px;
+/* SUN-OPENING-FRAMING-01: a shot whose point is low in the picture stands whole, above the words. */
+@media (max-width: 480px) and (min-height: 600px) {
+  .cinematic-whole #cinematic-image {
+    height: calc(100% - 196px);
+    object-fit: contain;
   }
 }
 
-/* SUN-FIX-UIUX-P2-INTRO-OUTLINE-01 — NEXT / PAUSE / BACK outline on dark plate.
-   Layout and 48px target unchanged. Skip stays primary. No engine.js. */
+#cinematic-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cinematic-caption {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin: auto auto 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bubble);
+  color: var(--bright);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#cinematic-text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* The last line of an ending. */
+.cinematic-last #cinematic-body .cinematic-caption {
+  padding: 0 8px 20px;
+  background: none;
+  font-size: calc(24px * var(--reader-size));
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px #0c0f13, 0 0 24px #0c0f13;
+}
+
+.cinematic-actions {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 8px var(--safe-bottom, 0px);
+  background: var(--bg);
+}
+
+.cinematic-actions .btn {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
 .cinematic-actions .btn:not(.btn-primary) {
-  color: #f4f6f8;
-  border: 1px solid #d7dde4;
-  background: rgba(8, 9, 11, 0.78);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-  min-height: 48px;
-}
-/* SUN-036-PC-STATES-01 — hover fill must not equal keyboard focus. */
-.cinematic-actions .btn:not(.btn-primary):hover {
-  color: #fff;
-  border-color: #fff;
-  background: rgba(8, 9, 11, 0.9);
-}
-.cinematic-actions .btn:not(.btn-primary):focus-visible {
-  color: #fff;
-  border-color: var(--focus, #f2c14e);
-  background: rgba(18, 21, 26, 0.94);
-  outline: 3px solid var(--focus, #f2c14e);
-  outline-offset: 2px;
-}
-.cinematic-actions .btn:not(.btn-primary):active {
-  background: #12151a;
-  border-color: var(--accent-dim, #5c2424);
-  transform: none;
+  padding-inline: 8px;
+  background: none;
+  font-weight: 400;
 }
 
-/* SUN-036-PAUSE-PRESSED-01 — Pause stays visually on while aria-pressed is true.
-   Border width, inset bar, and underline. Distinct from hover fill and idle outline.
-   Skip primary and 48px targets unchanged. Forced-colors stays on pc-viewport.css. */
-.cinematic-actions #cinematic-pause[aria-pressed="true"],
-.cinematic-paused #cinematic-pause[aria-pressed="true"] {
-  border: 2px solid #f2c14e;
-  background: #1c140c;
-  box-shadow: inset 0 3px 0 #f2c14e;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+#cinematic-back {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  left: 4px;
+  background: #0c0f1399;
 }
-.cinematic-actions #cinematic-pause[aria-pressed="true"]:hover,
-.cinematic-paused #cinematic-pause[aria-pressed="true"]:hover {
-  border-color: #f2c14e;
-  background: #24190f;
-  box-shadow: inset 0 3px 0 #f2c14e;
-  text-decoration: underline;
+
+#cinematic-progress {
+  margin: 0 0 0 auto;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 319px) {
+  .cinematic-actions {
+    flex-wrap: wrap;
+    padding-block: 6px;
+  }
+}
+
+@media (min-width: 800px) {
+  .cinematic-body {
+    padding-bottom: 24px;
+  }
+  #cinematic-image {
+    object-position: center 30%;
+  }
 }

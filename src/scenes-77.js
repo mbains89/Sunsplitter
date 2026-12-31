@@ -34,12 +34,12 @@ const quietAfterCrisis = id => ["aftermath_seal", "offshift_open"].includes(id)
 function wireAboard() { return state.flags.dawn_end === "stripped" && isAlive("vess") && isAlive("elias"); }
 function dawnWireOrder() {
   return {
-    text: "Send Vess for the wire off Dawnbreak. Turn the handle from out here.", next: "act3_lethal_mira_board", effects: { integrity: -2, supplies: -2 },
+    text: "Use the wire off Dawnbreak. We can pull the handle from out here.", next: "act3_lethal_mira_board", effects: { integrity: -2, supplies: -2 },
     requires: { integrity: { min: 12 }, supplies: { min: 2 } }, aliveAll: ["elias", "vess"], affinity: { vess: 3 }, trust: { elias: 4, vess: 3 },
     reply: [
-      { who: "vess", text: `"Forty meters," says Vess, out of breath, with the coil over her shoulder. "You need thirty-one. I measured it on the way."` },
-      `Elias goes in, ties it on, and comes out again, inside the time. Then everybody who can reach the wire pulls. It cuts through two pairs of gloves. The dog goes home, and the gauge goes flat.`,
-      { who: "elias", text: `Elias looks along the row of people sitting on the deck. "That was going to be me," he says. He coils up what's left of the wire, very neatly, and gives it back to Vess with both hands.` }
+      { who: "vess", text: `Vess: Forty meters. You need thirty-one. I measured it on the way.` },
+      `Elias ties it on, and comes out again, inside the time. Then everybody pulls, and the door goes home.`,
+      { who: "elias", text: `Elias: That was going to be me.` }
     ]
   };
 }
@@ -49,9 +49,8 @@ function tugTanksOrder(next) {
     text: "Use the tanks off the tug. Bleed them into the bay by hand.", next, effects: { integrity: -2, supplies: -3 },
     requires: { integrity: { min: 12 }, supplies: { min: 3 } }, alive: "mira", trust: { mira: 4 },
     reply: [
-      { who: "mira", text: `"They're rated for four hours," says Mira. "Two people got a week out of them. I'd like to know how." She finds out. It's written on the side of the second tank, in pencil, in tenths of a turn.` },
-      `You do it the way it says there, in shifts, a tenth of a turn at a time. The heat climbs more slowly, and then it doesn't climb. The contactor lets go with a crack that everybody hears.`,
-      { who: "mira", text: `Mira copies the numbers off the tank into the ship's log. Where it asks for the engineer she writes "Two", and leaves it at that.` }
+      { who: "mira", text: `Mira: They're rated for four hours. Two people got a week out of them. I'd like to know how.` },
+      `It's written on the second tank, in pencil, in tenths of a turn. You do it that way, in shifts, until the weld lets go with a crack.`
     ]
   };
 }
@@ -226,9 +225,9 @@ It comes into the lock by itself and settles, and puts out its lamp. There are t
   },
 
   // PRE: tug "shut", at the vault face | WRITES: tug_end by choice | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
   tug_tape: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/corridor_pressure_4.jpg",
     text: () => {
       const who = ["mira", "lena", "amara", "elias", "sela"].find(isAlive);
       let t = who === "mira" ? `"There's a camera on the loading arm," Mira says. "It's for insurance claims. I was looking at the elbow bearing." She has put a tablet down in front of you, with the picture stopped. "I've watched it once. I'd prefer not to do that again, so please hold it yourself."`

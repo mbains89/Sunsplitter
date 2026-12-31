@@ -11,32 +11,31 @@ registerScenes({
     image: "images/power_stress_1.jpg",
     text: () => {
       // SUN-CRISIS-PEOPLE-01: the crisis is met by the people breathing it. Each voice only while alive.
-      let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker, and people have started taking the ladders slowly.\n\n`;
-      if (isAlive("mira")) t += `Mira has drawn the loop on the deck in chalk. "Film's in the primary trunks, here to here. It eats a filter every six hours. A change takes me four," she says. "That holds until I need to sleep."\n\n`;
-      if (isAlive("lena")) t += `"People are lying down in the middle of a shift and calling it tired," Lena says. "It isn't tired. I'd like to stop writing 'tired.'"\n\n`;
+      let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker. People have started taking the ladders slowly.\n\n`;
+      if (isAlive("mira")) t += `Mira has drawn the pipes on the deck, in chalk.\n\nMira: The film's from here to here. Don't stand on it. We can kill it, or scrape it, or breathe less. It won't stop by itself.\n\n`;
+      if (isAlive("lena")) t += `Lena: People are lying down in the middle of a shift and calling it tired. It isn't tired. If one more of them tells me that they're fine, I'll scream, and that's air as well.\n\n`;
       // SUN-WEAK-SCENES-01: some of the people breathing it have breathed bad air before
       const ring = state.flags.ring;
-      if (["mask_sela", "mask_amara"].includes(ring)) t += `You knew it before the gauge did. Your chest hasn't been the same since the lower ring, and it doesn't like this at all.\n\n`;
+      if (["mask_sela", "mask_amara"].includes(ring)) t += `Your chest hasn't been the same since the lower ring, and it doesn't like this at all.\n\n`;
       else if (ring === "mask_kept" && isAlive("sela")) t += `Sela's cough is back. She does it into her sleeve, and looks to see where you are.\n\n`;
       else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring. Today other people are doing it too.\n\n`;
       t += crisisWayLines("breath"); // SUN-CRISIS-BRANCHES-01
-      t += `Nobody has to be put out of the lock, so that the rest can breathe. Not yet. There are other ways.\n\n`;
-      t += `One of them only takes hands. The others use something up, or they need somebody who's still well enough to do it.`;
+      t += `${isAlive("lena") ? `Lena: ` : isAlive("mira") ? `Mira: ` : ``}Nobody has to be put out of the lock. Not yet. So how do we clean the air?`;
       return t;
     },
     get choices() { return [
       {
-        text: "Take the sterile filters off the outer racks. What's in the racks is lost.",
+        text: "Use the vault's sterile filters. What's in those racks is lost.",
         next: "breath_racks",
         requires: { embryos: { min: 12 }, cohesion: { min: 2 } },
         effects: { embryos: -12, cohesion: -2 }
       },
       {
-        text: nearlyAlone() ? "Go into the trunks yourself, and scrape them out." : "Send people into the trunks, to scrape them out.",
+        text: nearlyAlone() ? "Go into the pipes yourself. Scrape them out by hand." : "Send people into the pipes. They'll scrape them out by hand.",
         next: "breath_trunks"
       },
       {
-        text: "Run the bad air through the garden. It'll kill the garden.",
+        text: "Clean it with the garden. It'll kill the garden.",
         next: "breath_garden",
         alive: "amara",
         requires: { supplies: { min: 6 }, cohesion: { min: 1 } },
@@ -44,7 +43,7 @@ registerScenes({
         lean: { living: 1 }
       },
       {
-        text: "Put the weak ones to sleep, so that they breathe less. Lena stays awake.",
+        text: "Put the weakest to sleep. They'll breathe less, and Lena stays awake.",
         next: "breath_blacksleep",
         alive: "lena",
         requires: { supplies: { min: 4 } },
@@ -175,9 +174,9 @@ registerScenes({
   // PRE: a breath answer is committed | WRITES: SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 4):
   //   racks, garden or black sleep keep a made promise to a living Tomas (breath_trunks breaks it)
   // DEATH: none | DEAD SPEECH/APPEARANCE: Tomas speaks only while alive; a dead Tomas gets no result
-  // IMAGE: REUSE images/corridor_pressure_4.jpg; no new art request
+  // IMAGE: REUSE images/corridor_variant_3.jpg; no new art request
   breath_after: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_3.jpg",
     onEnter: () => {
       if (state.promises.tomas === "made" && isAlive("tomas") &&
           ["racks", "garden", "blacksleep", ...BREATH_WAYS].includes(state.flags.breath_answer)) {
@@ -198,6 +197,7 @@ registerScenes({
       else if (state.promises.tomas === "kept" && state.flags.breath_answer !== "trunks" && isAlive("tomas"))
         t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : state.flags.breath_answer === "hearing" ? BEFORE.bench.breath.kept : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
+      t += postsAfterLine(); // SUN-POSTS-01
       t += state.flags.breath_answer === "trunks" ? `Somewhere down the spine, somebody stops halfway up a ladder, and waits, and goes on.`
         : `Somewhere down the spine, somebody runs up a ladder, just because they can.`;
       return t;

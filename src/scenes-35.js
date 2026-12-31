@@ -41,7 +41,7 @@ registerScenes({
       const patient = isAlive("mira") && isAlive("lena");
       return [
         {
-          text: patient ? "Give it to the pump. You'll hold Mira's arm still." : "Give it to the pump.",
+          text: patient ? "Give it to the pump. Lena has to hurry with Mira's arm." : "Give it to the pump.",
           next: "seal_or_food",
           effects: { integrity: 8, supplies: -2, cohesion: -3 },
           flag: { coolant: "loop" },
@@ -52,7 +52,7 @@ registerScenes({
           alive: "mira"
         },
         {
-          text: patient ? "Give it to Lena. Mira gets the hour." : "Give it to Lena. Keep the table cold.",
+          text: patient ? "Give it to Lena, for Mira's arm. The pump goes without." : "Give it to Lena. Keep the table cold.",
           next: "seal_or_food",
           effects: { cohesion: 4, integrity: -4, supplies: -2 },
           flag: { coolant: "medical" },
@@ -63,13 +63,14 @@ registerScenes({
           alive: "lena"
         },
         {
-          text: patient ? "Half each. Lena will have to be quick." : "Half each.",
+          text: patient ? "Give them half each." : "Half each.",
           next: "seal_or_food",
           effects: { integrity: 2, cohesion: 1, supplies: -3 },
           flag: { coolant: "split" },
           reply: patient ? [`Lena does it in twenty minutes, and the table is warm by the end of it. "She keeps them," she says. "I'd have liked the hour."`, `"Half a tank is a week," says Mira, with her good hand on the pump. "In a week I'll come and ask you again, and there won't be a tank."`]
             : [`The pump gets a week out of its half. The table stays cold for about as long.`]
-        }
+        },
+        ...talkOffer("coolant")
       ];
     },
     image: "images/coolant_trade.jpg"
@@ -88,23 +89,24 @@ registerScenes({
       if (told) return told;
       const f = state.flags;
       let t = `There's one drum of feedstock left. It could be a patch, and the patch would hold the Deck 4 seal for months. Or it could be paste, and that would feed everybody for another ten days.`;
-      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door. It's Elias's. "The board says it's fine," he says. "I sleep here. If it goes, I'll hear it, and I'll shut the next one." The next door is the one that you came in by. He'd be on the wrong side of it.`;
-      if (isAlive("amara")) t += `\n\nYou go up to look at the food. Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}. "I ate earlier, love," says Amara. ${{
-        full: `"The trays won't be long now."`,
-        minimal: `"And I've my one row to look at."`,
-        rebuild: `"And the little garden's coming on."`
-      }[f.hydro] || `"I'm never hungry in the evenings."`} She has to hold on to the table to get up.`;
-      t += `\n\n${{
-        seize: `The food you had Elias take has been counted in already. `,
-        ignore: `Nobody mentions the private tins, and everybody is thinking about them. `,
-        vote: `Somebody asks whether this one goes to a vote as well. It doesn't. `
-      }[f.stores] || ``}${isAlive("elias") && isAlive("amara") ? `There's enough in the drum for one of them to stop.` : `It'll only do one of the two.`}`;
+      t += {
+        seize: `\n\nThe food you had Elias take has been counted in already.`,
+        ignore: `\n\nNobody mentions the private tins, and everybody is thinking about them.`,
+        vote: `\n\nSomebody asks whether this one goes to a vote as well. It doesn't.`
+      }[f.stores] || ``;
+      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door.\n\nElias: The board says it's fine. I sleep here. If it goes, I'll hear it, and I'll shut the next one.\n\nThe next door is the one that you came in by. He'd be on the wrong side of it.`;
+      if (isAlive("amara")) t += `\n\nYou go up to look at the food. Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}.\n\nAmara: I ate earlier, love. ${{
+        full: `The trays won't be long now.`,
+        minimal: `And I've my one row to look at.`,
+        rebuild: `And the little garden's coming on.`
+      }[f.hydro] || `I'm never hungry in the evenings.`}\n\nShe has to hold on to the table to get up.`;
+      t += isAlive("elias") && isAlive("amara") ? `\n\nThere's enough in the drum for one of them to stop. Which one?` : `\n\nIt'll only do one of the two. Which one?`;
       return t;
     },
     get choices() {
       return [
         {
-          text: isAlive("elias") ? "Make the patch. Elias sleeps in a bed." : "Make the patch. The seal gets mended properly.",
+          text: isAlive("elias") ? "Make the patch." : "Make the patch. The seal gets mended properly.",
           next: "time_pass",
           effects: { integrity: 7, supplies: -6, cohesion: -2 },
           flag: { feedstock: "seal", ship_memory: "proper_seal" },
@@ -114,7 +116,7 @@ registerScenes({
           reply: [{ who: "elias", text: `Elias puts his hand on the new patch, and he keeps it there for a while. Then he folds up his blanket.` }, { who: "amara", text: `Amara goes on having eaten earlier.` }]
         },
         {
-          text: "Make the paste. Amara eats with everybody else.",
+          text: "Make the food.",
           next: "time_pass",
           effects: { supplies: 9, integrity: -5, cohesion: 3 },
           flag: { feedstock: "food", ship_memory: "open_wound" },
@@ -124,7 +126,7 @@ registerScenes({
           reply: [{ who: "amara", text: `Amara eats a whole bowl, sitting down, with everybody pretending not to watch her.${isAlive("elias") ? ` Elias finishes his, and takes his blanket back to Deck 4.` : ``}` }]
         },
         {
-          text: "Make half of each. A thin patch, and thin paste.",
+          text: "Make half of each. It'll be a thin patch.",
           next: "time_pass",
           effects: { integrity: 2, supplies: 2, cohesion: -1 },
           flag: { feedstock: "thin", ship_memory: "jury_rig" },

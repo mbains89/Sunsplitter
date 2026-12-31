@@ -15,15 +15,16 @@ import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "landfall_threshold",
+const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "lead_tonight", "landfall_threshold",
   "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle"]; // SUN-FIRST-WINTER-01
 const PLATES = {
+  get lead_tonight() { return this.landfall_night_hour; }, // SUN-WHO-LEADS-01: the hour's own
   landfall_window: "images/rogue_planet.jpg",
   landfall_ground: "images/bridge_in_cloud.jpg",
   landfall_night: "images/observation_bridge_alt_3.jpg",
   landfall_night_hour: ["images/art_r2_empty_berths.jpg", "images/afterglow_vess.jpg", "images/pursuit_sela.jpg", "images/night_amara.jpg", "images/amara_tomas_afterglow.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check
   landfall_threshold: "images/abandoned_sealed.jpg",
-  winter_first: "images/observation_bridge_alt_2.jpg",
+  winter_first: "images/bridge_in_cloud.jpg",
   winter_name: "images/corridor_in_mist.jpg",
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
   winter_cold: "images/bridge_in_cloud.jpg",
@@ -225,7 +226,7 @@ assert.equal(partners.stranger, "landfall_threshold");
 const saves = run((route) => {
   const L = globalThis.__lf, out = [];
   for (const stop of route) {
-    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday" } });
+    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", lead_from: "landfall_night_hour", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday" } });
     showScene(stop);
     if (!persistSave()) { out.push([stop, "not saved"]); continue; }
     const before = JSON.stringify(state), html = L.text();

@@ -22,14 +22,14 @@
 // One line per place. sun-playerflow-audio-checks fails if a live scene is missing, listed twice or
 // retired. A scene id goes where its text happens, not where its fallback picture is.
 const SOUND_SCENE_BEDS = {
-  medbay: `date_lena share_lena almost_lena close_lena close_lena_late quarrel_lena mend_lena home_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
+  medbay: `unfit_hers date_lena share_lena almost_lena close_lena close_lena_late quarrel_lena mend_lena home_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check child_coming lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor: `wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
+  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left rounds_elias ball_tomas wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
@@ -45,8 +45,8 @@ const SOUND_SCENE_BEDS = {
     request_late stripe stripe_left stripe_late sill sill_late sill_left minutes minutes_late cat cat_late
     turn_cost last_warm last_plates last_calendar roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
-    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right order_out long_middle night_after list_string list_lines list_words frame_twice`,
-  bridge: `hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
+    rooms_plan rooms_on vault_count coat_measure coat_done coat_left tune hair tune_left words words_right sofa sofa_new sofa_out tap tap_flood tap_part rob rob_night rob_back rob_left lander lander_crowd lander_down blue blue_log reply_ready ship_asks ship_did hands_up hands_after both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
+  bridge: `rounded rounded_after two_for_it full_house hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_truth act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_confess reckon_course reckon_summary final_choice ending_check
@@ -55,16 +55,16 @@ const SOUND_SCENE_BEDS = {
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
     left_fact list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
-  garden: `date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
+  garden: `wire your_voice date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear water_joint arc_living_1 pot pot_up pot_left jar jar_open prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
     eaten_row hive_telling spoon_left spoon_late bond_tomas`,
-  vault: `vault_reveal vault_voice winter_cradle vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
+  vault: `red_light vault_reveal vault_voice winter_cradle vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
     prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine: `date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+  engine: `good_night six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
@@ -72,11 +72,11 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     share_mira refuse_ring half_second half_left dose spoon
     room_lathe `,
-  berths: `date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
+  berths: `ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest quiet_tomas bond_sela
     romance_sela_1 pursuit_mira pursuit_mira_sex pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas offshift_tomas offshift_tomas_r sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
-    turn_watch_hour suite_rooms suite_night roll_one dream_three before_late room_cinema`,
+    turn_watch_hour suite_rooms suite_night lead_tonight roll_one dream_three before_late room_cinema`,
   outside: `act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
     landfall_ground outside_cycle stop_barge stop_suite stop_customs stop_mirror mirror_lights custody_steam`,
   suit: `outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
@@ -86,29 +86,29 @@ const SOUND_SCENE_BEDS = {
   derelict: `barge_aisle barge_lift lighter_ward lighter_book customs_table customs_minors knock_open dawn_hatch
     dawn_box dawn_door dawn_room dawn_loose stop_hive stop_diner hive_wall`,
   adrift: `drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over farewell`,
-  relay: `date_vess share_sela share_vess close_vess quarrel_vess transmission vess_signal vess_transmission offshift_vess vess_item_two vess_item_two_logged radio_desk
+  relay: `good_night_after six_mugs date_vess share_sela share_vess close_vess quarrel_vess transmission vess_signal vess_transmission offshift_vess vess_item_two vess_item_two_logged radio_desk
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
     probe_page probe_answer phrases phrases_late turn_again phrases_left`,
-  galley: `faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
+  galley: `unfit confession faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips tomas_break room_kitchen`,
+    file_count dawn_slips tomas_break room_kitchen wrestle_elias drink_tomas cards_jiro noodles_jiro`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`,
-  baths: `room_baths breath_bath custody_bath baths_evening baths_hour`,
+  baths: `room_baths breath_bath custody_bath baths_evening baths_hour bath_lena bath_mira bath_amara bath_sela bath_vess baths_slow`,
   cinema: `cinema_evening`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
-  act3_lethal_mira_board act3_lethal_elias_order packs_gone cut_out self_risk`.trim().split(/\s+/));
+  act3_lethal_mira_board act3_lethal_elias_order packs_gone cut_out self_risk rounded red_light good_night`.trim().split(/\s+/));
 // The close cue: private hours that have begun.
 const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira_1 romance_amara_1
   romance_sela_1 romance_amara_tomas romance_amara_tomas_sex pursuit_mira pursuit_mira_sex pursuit_amara
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
   prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
-  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour`.trim().split(/\s+/));
+  landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour baths_slow lead_tonight`.trim().split(/\s+/));
 
 // The company tune: people in one room with nothing on fire. Only while there is still company to keep.
 const SOUND_COMPANY_SCENES = new Set(`warmth_meal warmth_laughter warmth_music cards_table cards_hand cards_show
@@ -122,9 +122,9 @@ const SOUND_FAR_SCENES = new Set(`outside_hull drift_blister stop_relay stop_sai
   turn_over turn_light mirror_lights probe_answer turn_pass`.trim().split(/\s+/));
 // The strain cue: an order is wanted and every answer costs somebody. It is on the asking, never on
 // what came of it, so it says nothing about who will live.
-const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onset custody_hub file_spent
+const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onset custody_hub posts file_spent
   file_count act3_crisis_declare ship_interrupt act3_lethal_lena_clock act3_lethal_mira_board
-  act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk`.trim().split(/\s+/));
+  act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk wire rounded red_light good_night`.trim().split(/\s+/));
 // The play cue: a puzzle, a joke or a small mystery, with nobody in any danger from it.
 const SOUND_PLAY_SCENES = new Set(`event_mouse event_course course_test locker_ask locker_try shop_open shop_crate shop_bill
   duct_noise duct_fork chess_board chess_night chess_table wakeup_box wakeup_more wakeup_last wakeup_play book_slate book_pinned cat cat_late sill
@@ -233,16 +233,15 @@ const SOUND_TOUCHES = [
   ["Four taps, and a rest, and four taps", "taps"],
   ["a groan that goes from one end to the other", "complain"],
   ["The speakers over your head are all talking", "click"],
-  ["lets go one bolt at a time", "spoons"],
-  ["comes off one bolt at a time", "spoons"],
+  ["The patch has come off, one bolt at a time", "spoons"],
+  ["It still has the shape of a patch", "spoons"],
   ["politely, one rivet after another", "spoons"],
-  ["they've started to push against each other", "pumps"],
-  ["Then it's a beat. Then it's in your teeth", "pumps"],
+  ["Two pumps in there are pushing against each other", "pumps"],
   ["the one for patients, and there aren't any patients", "monitor"],
   ["and an alarm goes off", "monitor"],
   ["lies on the deck, ticking", "cooling"],
   ["It's ticking, like a car that's just been switched off", "cooling"],
-  ["is trying door handles", "handles"],
+  ["trying every door handle", "handles"],
   ["trying the doors", "handles"],
   ["two sets of footsteps", "steps"],
   ["She goes twenty-six steps", "steps"],
@@ -292,13 +291,12 @@ const SOUND_TOUCHES = [
   ["a note, thin and very high, and it climbs", "scream"],
   ["Water is running along the bench", "water"],
   ["The pipes tick all night", "cooling"],
-  // the third tellings (src/third-telling.js), and the corridor on a third run
+  // the third tellings (src/tellings-*.js), and the corridor on a third run
   ["There are two knocks. You open the hatch", "door"],
   ["Something over the bench has started to ring", "monitor"],
-  ["and you can hear a brush", "brush"],
-  ["one button, and then all of them", "spoons"],
-  ["shoving against the other as hard as it can go", "pumps"],
-  ["Clang: the sealed reserve", "clank"],
+  ["I said that I had a brush", "brush"],
+  ["one button and then all of them", "spoons"],
+  ["and they're shoving at each other", "pumps"],
   ["The other kettle boils, and there's nobody next to it", "kettles"],
   ["You let the hatch close by itself", "hatch"],
   ["some nights, in the dark part of the ship", "hull"],
@@ -1810,8 +1808,7 @@ function readSound() {
 
 function syncSoundControls() {
   const sound = readSound();
-  const btn = document.getElementById("btn-sound");
-  if (btn) btn.textContent = `Sound: ${sound}`;
+  paintSetting("btn-sound", `Sound: ${sound}`);
   const chip = document.getElementById("sound-chip");
   if (chip) chip.textContent = SOUND_CHIPS[sound];
 }

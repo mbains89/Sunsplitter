@@ -31,39 +31,35 @@ act3_lethal_tomas_cost: {
       if (!stranded) return `The service throat is empty. The seal closes without an order.`;
       const name = crew[stranded].first;
 
-      return `There's a narrow place behind the vault, where the pipes go through, and ${name} is on the wrong side of it. The air has started to go. In a minute the ship will shut the door there, by itself. That's to keep the vault safe. It isn't to keep ${name} safe.
+      return `You're behind the vault, with Tomas. ${name} is on the wrong side of the door there, and the air has started to go. In a minute the ship will shut that door by itself. That's to keep the vault safe. It isn't to keep ${name} safe.
 
-You could hold it open from the stores, with spare oxygen and most of the patch compound. Or there's enough nitrogen in one of the outer racks to do it, if you use up what's in the rack.
+Tomas has one hand on a suit. He's reading the name on the tag.
 
-Tomas has one hand on a suit. "Who pays?" he says. Then he reads the tag for himself. "${name}," he says. "Unless it's the stores, or the vault."${stake ? `
+You could hold the door open from the stores, with spare oxygen and most of the patch compound. Or there's enough nitrogen in one of the outer racks, if you use up what's in the rack.${stake ? `
 
-"You told me once which way you'd go," he says. He's still looking at the tag. "I said that I'd hold the vault to it. Well, I'm holding."` : ``}
+Tomas: You told me once which way you'd go. I said that I'd hold the vault to it. Well, I'm holding.` : ``}
 
-There's a handle that opens the door again. It's on the far side.
+Tomas: If you shut it, I'm going through, and I'll open it from over there. I'd like you to know that now, so that nobody can say it was a surprise.
 
-The clock over the door says ten.
-
-"If you shut it, I'm going through," says Tomas. "I'll open it from over there. I'd like you to know that now, so that nobody can say it was a surprise."`;
+Tomas: The clock over the door says ten. Who pays?`;
     }
 
     if (tomasSaysNo()) return tomasSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
     // SUN-CALLBACKS-01: the stores decision, cited by the man who keeps the ledger of mouths. Text only.
     const stores = state.flags.stores === "seize"
-      ? `\n\n"You took the private stores off two people, before I came aboard," he says. "They told me about it. So there's two who've paid once already. I'm only saying it so that it's been said."`
+      ? `\n\nTomas: You took the private stores off two people, before I came aboard. So there's two who've paid once already. I'm only saying it so that it's been said.`
       : state.flags.stores === "vote"
-        ? `\n\n"You let everybody vote about the stores, once," he says. "Whoever pays for this one didn't get a vote."`
+        ? `\n\nTomas: You let everybody vote about the stores, once. Whoever pays for this one didn't get a vote.`
         : "";
-    return `The annex is coming off. It's doing it slowly, with a noise like somebody pulling up a carpet.
+    return `You're in the suit room, with Tomas. The annex is coming off the ship, with a noise like somebody pulling up a carpet. Everything green is in there, and a good part of what there is to eat.
 
-Everything that's still any good is in there: the roots, and the algae, and the trays that Tomas carried home. If you cut it loose, the ship keeps her air, and you lose all of that. If you twist the hull round to meet it, the collar may go home again, and the ship will never be quite straight afterward.
+Tomas: You can cut it loose, and then it's the mouths that pay. Or you can twist the ship round to meet it. She'll never be quite straight afterward.
 
-Or somebody could go outside and push. That's twelve minutes' work, and there are nine minutes in the suit. Tomas has got his hand on it already.
+Tomas: Or somebody goes out there and pushes. That's twelve minutes' work, and there are nine minutes in the suit. That'd be me.${stores}${stake ? `
 
-"If we cut it, it's the mouths that pay," says Tomas. "If we keep it, and you won't twist her, then it's me. I'm only laying it out for you."${stores}${stake ? `
+Tomas: It's the annex again. There's the seeds on one side, and there's me on the other. You told me once which way you'd go. I'm listening.` : ``}${roomsWayLine("tomas")}
 
-"It's the annex again," he says. "There's the seeds on one side, and there's me on the other. You told me once which way you'd go. I'm listening."` : ``}
-
-He puts the helmet down on the bench, so that you can have a minute to think.${roomsWayLine("tomas")}`;
+Tomas: So who pays for it? The mouths, the ship, or me?`;
   },
   get choices() {
     if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -81,15 +77,14 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
       // and act3_lethal_tomas_structure retired. ${name} lines are gated on the stranded crew member.
       return [
         {
-          text: `Use the spare oxygen and most of the patch. Bring ${name} through.`,
+          text: `Hold it open from the stores. Bring ${name} through.`,
           next: "act3_lethal_elias_order",
           effects: { supplies: -8 },
           requires: { supplies: { min: 8 } },
           alive: "tomas",
           reply: [
-            `The oxygen goes in so hard that the wall rings. The patch compound goes in after it, in a white sheet.`,
-            { who: stranded, text: `${name} comes through before it gives. Tomas doesn't let go of the door until there are two feet on this side of it.` },
-            { who: "tomas", text: `"Eight out of the stores," he says. "Write the name next to it. Then people will know what they got for it."` }
+            { who: stranded, text: `The oxygen goes in so hard that the wall rings. ${name} comes through before it gives.` },
+            { who: "tomas", text: `Tomas: That came out of the stores. Write the name next to it. Then people will know what they got for it.` }
           ]
         },
         {
@@ -99,13 +94,13 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
           requires: { embryos: { min: 8 } },
           alive: "tomas",
           reply: [
-            `The rack goes white, and then it's empty.`,
-            { who: stranded, text: `It holds for as long as it takes ${name} to crawl back through. The number over the vault goes down by eight. It doesn't make any noise about it.` },
-            { who: "tomas", text: `"Eight from the vault," says Tomas, when the door is shut. He has got hold of ${name}'s suit tag, and he doesn't seem to want to give it back.` }
+            { who: stranded, text: `The rack goes white, and then it's empty. It holds for as long as it takes ${name} to crawl back through.` },
+            { who: "tomas", text: `Tomas: The vault paid for that one.` },
+            { who: "tomas", text: `He has got hold of ${name}'s suit tag, and he doesn't seem to want to give it back.` }
           ]
         },
         {
-          text: "Shut it. Tomas has told you that he's going through.",
+          text: "Shut it. Tomas goes through, and he won't come back.",
           next: "act3_lethal_tomas_end",
           alive: "tomas"
         }
@@ -125,26 +120,24 @@ He puts the helmet down on the bench, so that you can have a minute to think.${r
         requires: { supplies: { min: 8 } },
         alive: "tomas",
         reply: [
-          `The bolts go, all of them at once, and the annex drops away.`,
-          `Everything green goes with it. You can see the strip of light for a long time, and after that you're only looking at where it was.`,
-          { who: "tomas", text: `Tomas hangs the suit up again. "Then it's the mouths," he says. "Write that down. It wasn't me. Not this time."` }
+          `The bolts go, and the annex drops away, with everything green in it. You can see the strip of light for a long time.`,
+          { who: "tomas", text: `Tomas: Then it's the mouths. Write that down. It wasn't me. Not this time.` }
         ]
       },
       {
-        text: "Twist the whole hull until it seats. The spine pays.", flag: { said_tomas: "hull" },
+        text: "Twist the whole hull round. The spine pays, and Tomas stays.", flag: { said_tomas: "hull" },
         next: "act3_lethal_elias_order",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },
         alive: "tomas",
         reply: [
-          `The Sunsplitter rolls over by three degrees, the way that she doesn't want to go.`,
-          `You can feel it in your knees. A long way aft something cracks. Then the collar goes home, with a thump that comes up through every deck. The board says that the hull is seven worse than it was.`,
-          { who: "tomas", text: `Tomas looks at the green through the strip, and then he goes and looks at the crack. "Seven from the spine," he says. "I'll bear it in mind when I'm watering."` }
+          `The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`,
+          { who: "tomas", text: `Tomas: Then it's the spine that paid. I'll bear it in mind when I'm watering.` }
         ]
       },
       ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
       {
-        text: "Keep the green and the hull. Let Tomas go in. It's twelve minutes' work, on nine minutes of air.",
+        text: "Let Tomas go out there. He won't come back.",
         next: "act3_lethal_tomas_end",
         alive: "tomas"
       }

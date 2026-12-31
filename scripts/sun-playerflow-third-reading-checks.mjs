@@ -37,7 +37,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const calm = (living, telling, stats = {}) => { const ALL = Object.keys(crew).filter(who => who !== "rourke"); start({ dead: ALL.slice(living), flags: { telling, spine_late: "done", spine_spent: "x" }, stats }); const was = act3SpineSpent; act3SpineSpent = () => LONG_CALM; const owed = ["still_green", "ten_minutes"].filter(key => LATER_SCENES[key].due("offshift_open")); act3SpineSpent = was; return owed; };
   o.calm = [calm(2, "a"), calm(3, "a"), calm(7, "a"), calm(7, "a", { supplies: 2 }), calm(7, "a", { embryos: 0 }), calm(3, "b"), calm(7, "b")];
   // 6
-  o.objects = []; for (const lena_authority of [true, false]) for (const elias_power of ["high", "limited"]) { start({ flags: { telling: "a", lena_authority, elias_power } }); const t = read("status"); o.objects.push([/two keys on a string/.test(t), /in your pocket/.test(t), /roster/.test(t)]); }
+  o.objects = []; for (const lena_authority of [true, false]) for (const elias_power of ["high", "limited"]) { start({ flags: { telling: "a", lena_authority, elias_power } }); const t = read("status"); o.objects.push([/got both the keys/.test(t), /your pocket for that key/.test(t), /roster/.test(t)]); }
   start({ flags: { lena_authority: false } }); o.older = /key|pocket/.test(read("status"));
   o.packs = [["a", false], ["a", true], ["b", false]].map(([telling, lena_authority]) => { start({ flags: { telling, lena_authority } }); return read("packs_gone").includes("The key that she gave you"); });
   return o;
@@ -46,7 +46,7 @@ assert.ok(!out.fine.includes("shelves") && out.fine.length, "a full ship is not 
 assert.equal(out.thin[0], "shelves"); assert.notEqual(out.thin[1], "supper", "the promises wait behind both lines");
 assert.deepEqual(out.torn.slice(0, 2).sort(), ["plates", "shelves"]);
 assert.equal(out.turns, "supper"); assert.deepEqual(out.bare, ["shelves", "supper"]);
-assert.deepEqual(out.vess, ["string", "string", "undefined"]); assert.deepEqual(out.quiet, [true, false]); assert.ok(out.trunks.every(([left, due, says]) => left && says === !due), JSON.stringify(out.trunks)); assert.ok(out.trunks.some(row => row[1]));
+assert.deepEqual(out.vess, ["string", "string", "undefined"]); assert.deepEqual(out.quiet, [true, false]); assert.ok(out.trunks.every(([left, , says]) => left && !says), JSON.stringify(out.trunks)); assert.ok(out.trunks.some(row => row[1]));
 for (const [supplies, loaf, plenty] of out.bread) assert.deepEqual([loaf, plenty], supplies === 4 ? [true, false] : [false, true], `bread at ${supplies}`);
 assert.deepEqual(out.child, { true: [true, true, false, true], false: [false, false, false, false], unknown: [true, false, false, false], undefined: [false, false, false, false] });
 assert.equal(out.noLena, false);

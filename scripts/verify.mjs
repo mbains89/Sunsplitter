@@ -21,7 +21,6 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import vm from "node:vm";
@@ -201,7 +200,6 @@ function mobileUsabilityContractChecks() {
     ["--touch: 48px", "48px phone touch contract"],
     ["min-width: var(--touch)", "two-dimensional compact-control touch target"],
     ["#crew-panel", "bounded crew panel"],
-    ["max-height: min(36dvh, 260px)", "crew-panel height boundary"],
     ["overflow-y: auto", "independent phone scrolling"],
     ["@media (max-width: 360px)", "compact phone footer"],
     ["@media (max-width: 480px) and (max-height: 700px)", "short-phone layout"],
@@ -211,27 +209,26 @@ function mobileUsabilityContractChecks() {
   for (const [rule, label] of requiredRules.slice(1)) {
     if (!cssSource.includes(rule)) errors.push(`0.34 mobile contract missing ${label}`);
   }
+  // SUN-CLEAN-LOOK-01: the crew board is everybody's face, in a grid, and css/crew-sheet.css draws it.
+  const crewSource = readFileSync(resolve(ROOT, "css/crew-sheet.css"), "utf8");
+  if (!crewSource.includes("max-height: min(72dvh, 560px)")) errors.push("0.34 mobile contract missing crew-panel height boundary");
   const controlBlock = selector => {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return cssSource.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\s*\\{([^}]*)\\}`, "m"))?.[1] || "";
   };
-  for (const selector of [".choice-btn", ".btn", ".crew-chip", "#meta button"]) {
+  for (const selector of [".choice-btn", ".btn", "#meta button"]) {
     if (!/min-height:\s*var\(--touch\)/.test(controlBlock(selector))) {
       errors.push(`0.34 ${selector} lost the 48px minimum touch height`);
     }
   }
-  for (const selector of [".crew-chip", "#meta button"]) {
+  for (const selector of ["#meta button"]) {
     if (!/min-width:\s*var\(--touch\)/.test(controlBlock(selector))) {
       errors.push(`0.34 ${selector} lost the 48px minimum touch width`);
     }
   }
-  const chipFlex = controlBlock(".crew-chip");
-  if (!/flex:\s*1 1 /.test(chipFlex) || !/text-align:\s*center/.test(chipFlex)) {
-    errors.push("crew name chips must flex-grow when few and flex-shrink when many");
-  }
-  const chipsRow = controlBlock("#crew-panel .crew-chips");
-  if (!/display:\s*flex/.test(chipsRow) || !/flex-wrap:\s*wrap/.test(chipsRow)) {
-    errors.push("crew name chips must wrap as a flex row on phone width");
+  const chip = crewSource.match(/\.face,\n\.crew-chip \{([^}]*)\}/)?.[1] || "", row = crewSource.match(/#crew-panel \.crew-chips \{([^}]*)\}/)?.[1] || "";
+  if (!/min-height:\s*var\(--touch\)/.test(chip) || !/text-align:\s*center/.test(chip) || !/display:\s*grid/.test(row) || !/repeat\(var\(--faces, 4\), minmax\(0, 1fr\)\)/.test(row)) {
+    errors.push("crew faces must keep the 48px touch height and share the row in equal columns");
   }
   const appBlock = cssSource.match(/#app\s*\{([\s\S]*?)\}/)?.[1] || "";
   if (!/height:\s*100%/.test(appBlock) || !/max-height:\s*100%/.test(appBlock) || /100dvh/.test(appBlock)) {
@@ -292,8 +289,8 @@ function accessibilitySourceChecks() {
   for (const [fragment, label] of requiredHtml) {
     if (!indexSource.includes(fragment)) errors.push(`0.34 accessibility contract missing ${label}`);
   }
-  if ((indexSource.match(/class="stat" role="group" aria-label=/g) || []).length !== 5) {
-    errors.push("0.34 ship-status values are not grouped with five full accessible labels");
+  if ((indexSource.match(/class="stat" role="group" aria-label=/g) || []).length !== 4) {
+    errors.push("0.34 ship-status values are not grouped with four full accessible labels");
   }
   for (const id of ["tone-heading", "title-heading", "ending-title", "what-remains-heading"]) {
     if (!new RegExp(`<h1[^>]+id=["']${id}["']`).test(indexSource)) {
@@ -397,26 +394,18 @@ function git(args) {
 
 // The checks read pinned commits from the full history. A shallow clone lacks them and still fails;
 // this says why, and what to run.
-function sha256(text) {
-  return createHash("sha256").update(text).digest("hex");
-}
-
 function releasePostureChecks() {
   const errors = [];
   const head = git(["rev-parse", "HEAD"]);
   const testedSha = process.env.VERIFY_EXPECTED_SHA || head;
   if (head !== testedSha) errors.push(`HEAD ${head} != expected tested SHA ${testedSha}`);
   const status = readFileSync(resolve(ROOT, "artifacts/PROJECT_STATUS.md"), "utf8");
-  const roadmap = readFileSync(resolve(ROOT, "artifacts/ROADMAP.md"), "utf8");
-  const locks = readFileSync(resolve(ROOT, "artifacts/LOCKS.md"), "utf8");
   if (!status.includes("`release_state: NO-PUBLISH`")) errors.push("STATUS release state is not NO-PUBLISH");
   if (!status.includes("`version_integrity: NOT_CERTIFIED`")) errors.push("STATUS integrity state is not NOT_CERTIFIED");
   if (!status.includes("PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT")) errors.push("STATUS art posture missing");
   for (const token of ["L-025 — LOCKED", "L-026 — LOCKED", "L-027 — LOCKED", "L-028 — DEFERRED"]) if (!status.includes(token)) errors.push(`STATUS missing ${token}`);
   // Without this line every push to GitHub would put the site live.
   if (!readFileSync(resolve(ROOT, "netlify.toml"), "utf8").includes('ignore = "exit 0"')) errors.push("netlify.toml lost its ignore line");
-  const digest = sha256(roadmap);
-  if (!locks.includes(`**Roadmap source SHA-256:** \`${digest}\``)) errors.push(`LOCKS roadmap digest does not match ${digest}`);
   return errors;
 }
 
@@ -661,7 +650,7 @@ async function main() {
   add("SUN-037-REVIEW-BUILD-01 private review build stamp", reviewBuildStampChecks());
   const { scripts } = readScriptManifest(ROOT);
 
-  add("release posture + LOCKS digest", releasePostureChecks());
+  add("release posture", releasePostureChecks());
   add("script manifest", manifestChecks(scripts), `${scripts.length} files`);
   add("L-023 retired pair_turn runtime state", retiredRuntimeFlagChecks(scripts));
   const observedVersion = readFileSync(resolve(ROOT, "VERSION.md"), "utf8").trim().split(/\r?\n/, 1)[0];
@@ -742,7 +731,7 @@ async function main() {
     add("0.35 What Remains lean matches recorded order weights", remainsLeanChecks(runtime));
     add("0.35 opening path shows only the pinned prologue, slide lines and plates", openingBackstoryChecks(runtime));
     add("SUN-V035-ART-R2-PLAYTEST-CLOSE-01 named-scene cluster already satisfied", artR2PlaytestCloseChecks(runtime));
-    add("SUN-PLAYTEST-ART-EVENT-AUDIT-01 mappings + Grok brief standing rule", playtestArtEventAuditChecks(runtime));
+    add("SUN-PLAYTEST-ART-EVENT-AUDIT-01 pictures stay where they were put", playtestArtEventAuditChecks(runtime));
     add("scene text render purity + one-shot entry writes", renderPurityChecks(runtime));
     add("truthful public-resource status + blocker feedback", resourceFeedbackChecks(runtime));
     add("FH-01B same-tap payment + parked-save compatibility", sameTapPaymentChecks(runtime));

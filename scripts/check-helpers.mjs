@@ -31,13 +31,13 @@ export async function loadPlaywright() {
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
   ".svg": "image/svg+xml", ".json": "application/json", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".md": "text/plain" };
 
-// The working copy on a local address of its own: nothing outside the repository, and no other rule. A check that needs a
+// The working copy (or another folder) on a local address of its own: nothing outside it, and no other rule. A check that needs a
 // file to fail or to wait has its own server.
-export async function serveGame() {
+export async function serveGame(root = ROOT) {
   const server = createServer(async (request, response) => {
     try {
-      const file = resolve(ROOT, decodeURIComponent(new URL(request.url, "http://x").pathname).slice(1) || "index.html");
-      if (!file.startsWith(ROOT + sep)) { response.writeHead(403).end(); return; }
+      const file = resolve(root, decodeURIComponent(new URL(request.url, "http://x").pathname).slice(1) || "index.html");
+      if (!file.startsWith(root + sep)) { response.writeHead(403).end(); return; }
       const body = await readFile(file);
       response.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }).end(body);
     } catch { response.writeHead(404).end(); }

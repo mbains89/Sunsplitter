@@ -19,28 +19,20 @@ function alarmTrusts(who) { return (state.trust[who] || 0) >= 35; }
 
 function eliasInsideText() {
   const f = state.flags;
-  return `${["kept", "broken"].includes(state.promises.elias) ? "The ship is not finished with Deck 4.\n\n" : ""}By the time you get down the ladder, the door at Station B-four is shut.
+  return `By the time you get down the ladder, the door at Station B-four is shut. ${{
+    proper_seal: `Your seal is holding. It's the frame next to it that has gone.`,
+    open_wound: `There's frost all the way down the seam that didn't get the good stuff.`
+  }[f.ship_memory] || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
 
-${{
-    proper_seal: `It isn't the seal that has gone. You paid for that, and it's holding. It's the frame next to it.`,
-    open_wound: `It's the seam that didn't get the good stuff. There's frost all the way down it.`
-  }[f.ship_memory] || `The patch has gone, one bolt at a time. You stepped on two of them on your way along the corridor.`}
+Elias: The catch is bent, so I'm sitting on it. It had six minutes to get to the bunks. It takes you four to get here. I didn't care for what was left.
 
-You look round for Elias. The board has him down as on duty, and it says where. He's on the other side.
+Elias: It's twenty minutes till the pressure's flat. There are nine in the suit. Nobody opens this before the gauge says so. That's a rule. I wrote it.
 
-"The catch is bent," he says, over the channel. He might be reading you the roster. "It won't stay down by itself. So I'm sitting on it."
+The last of the good sealant would hold the door without him. Or you could blow the brace off the outside. The wall would drop shut, and the hull would never be as strong again.
 
-You ask him why he didn't wait for you.
+${alarmTrusts("elias") ? `Elias: You could order me out. I'd come. You'd lose the corridor.` : `Elias: Don't order me out. I'd sooner that neither of us found out whether I'd come.`}${leftSignOrderLine()}${eliasInsideLove()}${roomsWayLine("elias")}
 
-"It takes you four minutes to get here," says Elias. "It'd have been in the bunks in six minutes. I didn't care for what was left."
-
-You do the sum that he's already done. It'll be twenty minutes before the pressure's flat. There are nine in the suit.
-
-"Nobody opens this until the gauge says so," he says. "That's a rule. I wrote it."
-
-The last of the good sealant would hold the door without him. Or you could blow the brace off the outside of the hull. The wall would drop shut, and the ship would never be as strong again.
-
-${alarmTrusts("elias") ? `"You could order me out," says Elias. "I'd come. You'd lose the corridor."` : `"Don't order me out," says Elias. "I'd sooner that neither of us found out whether I'd come."`}${leftSignOrderLine()}${eliasInsideLove()}${roomsWayLine("elias")}`;
+Elias: So I've got nine minutes, Commander. What are you going to do?`;
 }
 
 // Lena, if they were together: on the channel, or not there anymore.
@@ -55,23 +47,24 @@ function eliasInsideChoices() {
   return [
     { text: "Use the last of the sealant. Then tell him to let go.", flag: { said_elias: "sealant", alarm_elias: "sealant" }, next: "act3_lethal_elias_sealant",
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "elias" },
-    { text: "Tell him to hold on to something. Blow the brace.", flag: { said_elias: "brace", alarm_elias: "brace" }, next,
+    { text: "Blow the brace off, outside. He'd better hold on to something.", flag: { said_elias: "brace", alarm_elias: "brace" }, next,
       effects: { integrity: -7 }, requires: { integrity: { min: 17 } }, alive: "elias", reply: [
-        { who: "elias", text: `"There's going to be a bang," you say. "Hold on to something." "I am," says Elias.` },
-        `The brace goes. The whole outside of the frame turns away into the dark, and the wall drops into its groove as though it had only been waiting to be asked. The gauge goes flat. The hull starts to make a noise that you've never heard before.`,
-        { who: "elias", text: `When the door opens his hands are still curled up. He can't get them straight.` }] },
-    ...(alarmTrusts("elias") ? [{ text: "\"That's an order, Elias. Come out.\" Lose the corridor.", flag: { alarm_elias: "out" }, next,
+        `You: There's going to be a bang. Hold on to something.`,
+        { who: "elias", text: `Elias: I am.` },
+        { who: "elias", text: `The brace goes, and the wall drops into its groove. When the door opens, his hands are still curled up. He can't get them straight.` }] },
+    ...(alarmTrusts("elias") ? [{ text: "\"That's an order, Elias. Come out.\" We'll lose the corridor.", flag: { alarm_elias: "out" }, next,
       effects: { integrity: -4, supplies: -3 }, requires: { integrity: { min: 14 }, supplies: { min: 3 } }, alive: "elias", trust: { elias: 4 }, reply: [
-        { who: "elias", text: `"There are blankets in that corridor," says Elias. "Most of the spare lamps." You say that you know what's in it. There's a silence. "Copy," he says.` },
-        `He's through the door in four seconds. The wind comes with him. It takes the blankets, and a boot, and somebody's mug, and the two of you go up the ladder with it pulling at your legs, and lean on the hatch until it shuts.`,
-        { who: "elias", text: `Elias sits down on the deck. It's some time before he gets his breath.` }] }] : []),
+        { who: "elias", text: `Elias: There are blankets in that corridor. Most of the spare lamps.` },
+        `You: I know what's in it.`,
+        { who: "elias", text: `He's out in four seconds, and the wind comes with him. You both lean on the hatch until it shuts. It's some time before he gets his breath.` }] }] : []),
     // SUN-REBUILD-SHIP-01: the handle in the old drawings, from this side.
-    ...(roomsWay("elias") === "archive" ? [{ text: "Get out the drawings of the ship as she was built.", flag: { way_elias: "archive" }, next,
+    ...(roomsWay("elias") === "archive" ? [{ text: "Look at the old drawings. There may be a second handle.", flag: { way_elias: "archive" }, next,
       effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, alive: "elias", reply: [
-        `It's on the last sheet, very small, in pencil. There's a second handle, and it's on your side of the wall, behind the paneling. You take the panel off, and there it is. It's got a paper tag on it. IN CASE.`,
-        { who: "elias", text: `You lean on it with everything you've got. Something drops, inside the wall, with a noise like a tray. "It's gone heavy," says Elias, over the channel. "I'm not doing that." You tell him that you are.` },
-        { who: "elias", text: `When the door opens he wants to see it. He reads the tag, both sides. "Who signed for this?" he says. Nobody did.` }] }] : []),
-    { text: "Let him hold it until his air runs out. Stay on the channel.", flag: { alarm_elias: "stayed" }, next: "act3_lethal_elias_end", alive: "elias" }
+        `It's on the last sheet, in pencil, and it's on your side of the wall. You lean on it with everything you've got.`,
+        { who: "elias", text: `Elias: It's gone heavy. I'm not doing that.` },
+        { who: "elias", text: `When he's out, he reads the tag on it. IN CASE, it says.` },
+        { who: "elias", text: `Elias: Who signed for this?` }] }] : []),
+    { text: "Let him hold it. His air runs out, and you stay on the channel.", flag: { alarm_elias: "stayed" }, next: "act3_lethal_elias_end", alive: "elias" }
   ];
 }
 
@@ -96,6 +89,8 @@ He had asked for the duty roster, so you read it to him: the watches, and the ga
 
 There's a gauge on your side for the pressure behind the door, and a small one next to it for the suit. The small one got there first. You finished the page.
 
+Elias is dead.
+
 When the big one goes flat, the door opens. The handle hasn't moved at all. He has to be lifted off it.`;
 }
 
@@ -103,49 +98,50 @@ function miraLeftOneOutText() {
   const f = state.flags;
   let t = `${{ kept: `It's all yours now, and so is the next thing that breaks.\n\n`, broken: `The hull fails eleven percent less often now. That isn't the same as never.\n\n` }[state.promises.mira] || ""}Something in the drive loop has started to knock. You can feel it in the deck, and then in your back teeth.
 
-"It's welded," says Mira. "The switch between the two pumps. They're pushing against each other, and the heat hasn't got anywhere to go. ${{
-    loop: "I had a tank for this loop. You gave it to me, and you held my arm. I used it. ",
-    medical: "The tank that would've cooled it went on my arm. ",
-    split: "I had half a tank for it. That's gone. "
-  }[f.coolant] || (f.coolant ? "" : "There was never a tank for it. ")}${{
+Mira: It's the switch between the two pumps. It's welded, and they're pushing against each other. ${{
     burn: "The capacitors would've kicked it open, and we burned the capacitors. ",
     risk: "That switch has been carrying my cross-tie, and it didn't complain. "
-  }[f.power] || ""}We have twelve minutes. Then it's in the wall."
+  }[f.power] || ""}We have twelve minutes. Then the heat's in the wall.
 
-She gives you the two ways to stop it. The whole of the sealed reserve, all at once, would crack the weld. Or you could cut the transfer collar, and the loop would go overboard, and so would a piece of the drive. She holds up a finger for each.
+Mira: ${{
+    loop: "I've used the tank you gave me. ",
+    medical: "The tank for it went on my arm. ",
+    split: "The half tank's gone. "
+  }[f.coolant] || ""}The whole of the sealed reserve, all at once, would crack the weld. Or we cut the transfer collar, and the loop goes overboard, and so does a piece of the drive.
 
-Then she puts the hand in her pocket.
+She has three fingers up. You ask what the third one is, and she puts the hand in her pocket.
 
-"What's the third one?" you say.
+Mira: There isn't a third one.
 
-"There isn't a third one," says Mira.
+You wait. She takes the hand out again.
 
-You wait.
-
-"Somebody goes in, and brings the pumps together by hand," she says. "It's the only one of the three that's a repair. I can do it before the wall goes. I can't do it before the suit does." She's looking at the trace, and not at you. "I left it off the list. I've never left anything off a list."`;
+Mira: Somebody goes in, and brings the pumps together by hand. It's the only repair. I can do it before the wall goes. I can't do it before the suit does. I left it off the list. I've never done that.`;
   if (state.romance.mira && state.pursuit.mira) t += `
 
-She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it. "Private isn't a veto," she says. "I'd pick the third one. If you want to stop me, you've got the other two."`;
-  if (hasMark("mira", "drive_first")) t += `\n\n"You told me that the ship comes first," says Mira. "I know what that makes me."`;
-  else if (hasMark("mira", "people_first")) t += `\n\n"You told me that the people come first," says Mira. "I'm one. I'm also the repair. I wanted to see how long I could just be the first."`;
-  return t + livesBoardLine();
+She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it.
+
+Mira: Private isn't a veto. I'd pick the third one. If you want to stop me, you've got the other two.`;
+  else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
+  else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I'm one. I'm also the repair. I wanted to see how long I could just be the first.`;
+  return `${t}${livesBoardLine()}\n\nMira: So now you've got all three. Which one is it?`;
 }
 
 function miraLeftOneOutChoices() {
   const next = state.romance.mira ? "mira_root_cause" : "faction_split";
   return [
-    { text: "The first one. Flood the bay with the reserve.", flag: { said_mira: "reserve" }, next: "act3_lethal_mira_reserve",
+    { text: "Flood the bay with the reserve. Nobody goes in.", flag: { said_mira: "reserve" }, next: "act3_lethal_mira_reserve",
       effects: { supplies: -9 }, requires: { supplies: { min: 9 } }, alive: "mira" },
-    { text: "The second one. Cut the collar.", flag: { said_mira: "collar" }, next,
+    { text: "Cut the collar. We lose a piece of the drive.", flag: { said_mira: "collar" }, next,
       effects: { integrity: -8 }, requires: { integrity: { min: 18 } }, alive: "mira", reply: [
-        `The collar goes on the third charge. A piece of the drive as long as a bus turns over slowly outside the window, with one end of it still glowing.`,
+        `A piece of the drive as long as a bus turns over slowly outside the window, with one end of it still glowing.`,
         { who: "mira", text: `The knocking has stopped. Mira watches the piece until it's too small to see.` }] },
     ...(alarmTrusts("mira") ? [{ text: "Go in with her. Two at the board, and half the time.", flag: { alarm_mira: "both" }, next: "faction_split",
       effects: { integrity: -4, supplies: -3 }, requires: { integrity: { min: 14 }, supplies: { min: 3 } }, alive: "mira", affinity: { mira: 4 }, trust: { mira: 4 }, reply: [
-        { who: "mira", text: `"You don't know how," says Mira. You say that you can hold a thing where you're told to. She thinks about it. "That's most of it," she says.` },
-        `It's too hot in there to talk. She points, and you hold. The two lines on the screen come down, and they come together. You're out again with a minute and a half of air between you, and the soles have come off your boots.`,
-        { who: "mira", text: `"It's a terrible repair," says Mira, when she can. "It'll do." She finds a pencil, and writes all three of them down.` }] }] : []),
-    { text: "The third one. Send her in alone, and shut the door.", next: "act3_lethal_mira_end", alive: "mira" }
+        { who: "mira", text: `Mira: You don't know how.` },
+        `You: I can hold a thing where I'm told to.`,
+        `She points, and you hold. You're out with a minute and a half of air between you.`,
+        { who: "mira", text: `Mira: It's a terrible repair. It'll do.` }] }] : []),
+    { text: "Send her in alone. She won't come out.", next: "act3_lethal_mira_end", alive: "mira" }
   ];
 }
 
@@ -159,30 +155,22 @@ function lenaSaysNo() { return secondTellingOnly() && isAlive("lena") && !livesW
 function tomasSaysNo() { return secondTellingOnly() && isAlive("tomas") && !tomasPaysForVault() && !livesWay("tomas") && !roomsWay("tomas"); }
 
 function lenaSaysNoText() {
-  const f = state.flags, tested = ["kept", "broken"].includes(state.promises.lena), some = visibleLivingCrewCount() > 2;
-  return `${tested ? `The two of you got past the shared line. There was always another entry on her chart, underneath it.\n\n` : ``}Lena's chart hangs on the wall in medbay with all the others. ${some ? `You only look at it because she's busy with somebody's thumb.` : `You only look at it because she's busy with your thumb.`}
+  const f = state.flags, some = visibleLivingCrewCount() > 2;
+  return `Lena's chart hangs on the wall in medbay with all the others. ${some ? `You only look at it because she's busy with somebody's thumb.` : `You only look at it because she's busy with your thumb.`}
 
-There's a red line across it. She drew it herself, and said that if she ever went over it she'd stop work. It has been rubbed out and drawn again, a bit higher up. It's been done three times.
+There's a red line across it, where she said she'd stop work. She has rubbed it out and drawn it higher, three times, and this morning she went over that one too. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
 
-She sees you looking.
+Lena: No. I've told people no all my life, and mostly I was right. I'm allowed to say it about me.${firstSaid(state.romance.lena && `
 
-"It's my chart," says Lena.
+Lena: I'm saying it to the Commander. You, I'd rather not say it to.`, f.lena_authority === true && `
 
-You ask her where she is today. She's over the first line, and the second. She went over the third at breakfast. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`} She knows that. She's the one who counted them.
+Lena: You gave me the last word on who gets treated. The first day. That's the word.`, f.lena_authority === false && `
 
-"No," she says. "I've told people no all my life, and mostly I was right. I'm allowed to say it about me."${f.lena_authority === true ? `
+Lena: You wanted your name on every major intervention. This is me not having one. Sign for that.`, f.lena_regen && `
 
-"You gave me the last word on who gets treated," she says. "The first day. That's the word."` : f.lena_authority === false ? `
+Lena: And I've had one dose already that somebody else could have had.`)}${livesClockLine()}
 
-She holds out the slate and the stylus. "You wanted your name on every major intervention," she says. "This is me not having one. Sign for that."` : ``}${f.lena_regen ? `
-
-"And I've had one dose already that somebody else could have had," says Lena.` : ``}${state.romance.lena ? `
-
-She drops her voice. "I'm saying it to the Commander," she says. "You, I'd rather not say it to."` : ``}
-
-${some ? `The thumb goes away down the corridor, with a bandage on. Lena watches it go.` : `She finishes the bandage. She doesn't let go of your hand straightaway.`}
-
-"Who does that," she says, "if I'm lying in there with a tube in my arm? There's nobody else on this ship who can do a thumb."${livesClockLine()}`;
+Lena: If I'm lying in there with a tube in my arm, who does a thumb?`;
 }
 
 // Whoever learns it. Sela has the steadiest hands aboard.
@@ -194,7 +182,7 @@ function lenaSaysNoChoices() {
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "lena", trust: { lena: -5 } },
     ...(pupil ? [{ text: `"Then teach ${crewFirstName(pupil)} to do a thumb. Tonight. After that you can say no."`, flag: { alarm_lena: "taught" }, next: "act3_lethal_lena_sterile",
       effects: { supplies: -5, cohesion: -3 }, requires: { supplies: { min: 5 }, cohesion: { min: 3 } }, aliveAll: ["lena", pupil], trust: { lena: 5, [pupil]: 3 } }] : []),
-    { text: "Say all right. Then run it off the vault, and tell her when it's done.", flag: { said_lena: "power", alarm_lena: "vault" }, next: "act3_lethal_lena_power",
+    { text: "Say all right. Run it off the vault, and tell her afterward.", flag: { said_lena: "power", alarm_lena: "vault" }, next: "act3_lethal_lena_power",
       effects: { embryos: -10 }, requires: { embryos: { min: 10 } }, alive: "lena", trust: { lena: -5 } },
     { text: "\"All right. It's your no.\" Stay with her until the end of the watch.", flag: { alarm_lena: "hers" }, next: "act3_lethal_lena_end", alive: "lena" }
   ];
@@ -247,47 +235,40 @@ She had gone to lie down for five minutes. You were still holding the lamp.`;
 
 function tomasSaysNoText() {
   const f = state.flags;
-  return `There's a noise from the far end of the ship, like somebody dragging a wardrobe. It's the annex. The collar that holds it on has started to let go.
+  return `There's a noise from the far end of the ship, like somebody dragging a wardrobe. The annex is coming loose. Everything green is in there, and a good part of what there is to eat.
 
-Everything green that came home with Tomas is still in there: the roots, the algae, the seed trays. It's a good part of what there is to eat.
+Somebody could go out in a suit, and push the collar home by hand. That's twelve minutes' work, and there are nine minutes in the suit. But the suits are locked up, and Tomas is sitting in front of the rack, on a bucket.
 
-Somebody could go out in a suit and push the collar home by hand. That's twelve minutes' work, and there are nine minutes in the suit.
+Tomas: Nobody's going out there for beans.
 
-The suits are in the rack by the hatch, and the rack's locked. Tomas is sitting in front of it, on a bucket.
+Tomas: I ate a third of that stock. I was on my own, and I wanted to go on living. So I do know what it's worth. It was worth it for somebody to have his dinner. It isn't worth somebody.${f.stores === "seize" ? `
 
-"Nobody's going out there for beans," he says.
+Tomas: You took food off two people once, so that it'd go round. That was before I came aboard. They were angry, and they were alive to be. Do that one again.` : f.stores === "vote" ? `
 
-You tell him what's in there. He knows what's in there.
+Tomas: You put the stores to a vote once. Don't put this one to a vote. Somebody'd be brave.` : ``}${state.promises.tomas === "made" ? `
 
-"I ate a third of that stock," says Tomas. "I was on my own, and I wanted to go on living, and I ate things that there'll never be any more of. So I do know what it's worth. It was worth it for somebody to have his dinner. It isn't worth somebody."${f.stores === "seize" ? `
-
-"You took food off two people once, so that it'd go round," he says. "That was before I came aboard. They were angry, and they were alive to be. Do that one again."` : f.stores === "vote" ? `
-
-"You put the stores to a vote once," he says. "Don't put this one to a vote. Somebody'd be brave."` : ``}${state.promises.tomas === "made" ? `
-
-"You told me what kind of answer you are," he says. "I've been sitting here hoping that I'd remembered it right."` : ``}
+Tomas: You told me what kind of answer you are. I've been sitting here hoping that I'd remembered it right.` : ``}
 
 He has the key in his hand. He holds it out, not very far.
 
-"If you order me to, I'll go," says Tomas. "I'd only ask you to say it out loud."`;
+Tomas: If you order me out there, I'll go. So what are you going to do?`;
 }
 function tomasSaysNoChoices() {
   const next = "act3_lethal_elias_order";
   return [
     { text: "\"Nobody's going out there for beans.\" Cut it loose.", flag: { said_tomas: "annex", alarm_tomas: "loose" }, next,
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "tomas", trust: { tomas: 4 }, reply: [
-        `There's a bang, and then the dragging stops. The annex turns over, very slowly, with all of its lamps still on. You can see the green in it for a long time.`,
-        { who: "tomas", text: `Tomas says the names while it goes. He has got as far as the beans when it's too small to see. "I would have gone," he says. "I'd like you to know that."` }] },
-    ...(alarmTrusts("tomas") && visibleLivingCrewCount() >= 4 ? [{ text: "\"Five minutes. Everybody in a line. What we can carry, we keep.\"", flag: { alarm_tomas: "line" }, next,
+        { who: "tomas", text: `The annex turns over, very slowly, with all of its lamps still on. Tomas says the names of things while it goes.` },
+        { who: "tomas", text: `Tomas: I would have gone. I'd like you to know that.` }] },
+    ...(alarmTrusts("tomas") && visibleLivingCrewCount() >= 4 ? [{ text: "\"Everybody in a line. What we can carry in five minutes, we keep.\"", flag: { alarm_tomas: "line" }, next,
       effects: { supplies: -4, integrity: -3 }, requires: { supplies: { min: 4 }, integrity: { min: 13 } }, alive: "tomas", affinity: { tomas: 4 }, reply: [
-        `You prop the hatch open with his bucket, and stand all down the corridor, and pass things. There's a tray of something purple. There's soil in somebody's hat. The deck has begun to tip.`,
-        { who: "tomas", text: `Tomas is at the far end. He has to say what goes into the next pair of hands, and he hasn't got time to think, and you can see his face while he does it.` },
-        { who: "tomas", text: `At five minutes you shut the hatch and let it go. He counts what's on the floor. "Fourteen kinds," he says. There were more than that. "Fourteen's a garden," says Tomas.` }] }] : []),
-    { text: "\"It's an order, Tomas. The ship has to eat.\"", flag: { alarm_tomas: "ordered" }, next: "act3_lethal_tomas_end", alive: "tomas" },
-    { text: "Roll the whole ship until the collar drops back on. The hull can pay.", flag: { said_tomas: "hull", alarm_tomas: "hull" }, next,
+        { who: "tomas", text: `You stand all down the corridor, and pass things. Tomas has to say what goes into the next pair of hands. Then you let the rest of it go.` },
+        { who: "tomas", text: `Tomas: Fourteen kinds. There were more. Fourteen's a garden.` }] }] : []),
+    { text: "\"It's an order, Tomas. Go out there.\" He won't come back.", flag: { alarm_tomas: "ordered" }, next: "act3_lethal_tomas_end", alive: "tomas" },
+    { text: "Roll the ship to meet it. The hull pays.", flag: { said_tomas: "hull", alarm_tomas: "hull" }, next,
       effects: { integrity: -7 }, requires: { integrity: { min: 17 } }, alive: "tomas", reply: [
-        `Every cup in the galley comes off its hook. The collar drops home with a thump. Something has cracked, in the spine, and from now on you'll hear it whenever she turns.`,
-        { who: "tomas", text: `"There," says Tomas. He unlocks the rack, and hangs the key back up on its nail. It takes him two tries to find the nail.` }] }
+        `Every cup in the galley comes off its hook. The collar drops home, and something cracks in the spine.`,
+        { who: "tomas", text: `Tomas hangs the key back up on its nail. It takes him two tries to find the nail.` }] }
   ];
 }
 // act3_lethal_tomas_end, when he had been told to. He is dead by the first line of it.
@@ -295,6 +276,8 @@ function tomasOrderedText() {
   return `The collar goes home. You hear it all along the hull, like a cork going back into a bottle. The annex is still there, with everything green in it.
 
 It took twelve minutes, and there were nine in the suit. He had known that when he gave you the key. He didn't bring it up. For the last part of it, on the channel, he'd told you what wanted watering, and how often, and you wrote it down.
+
+Tomas is dead.
 
 There's a bucket by the hatch, upside down, and one suit gone from the rack. You've still got the key.`;
 }

@@ -114,7 +114,7 @@ for (const engineName of ["chromium", "webkit"]) {
     await loaded;
     await fresh.locator("#title-screen").waitFor({ state: "visible", timeout: 10000 });
     assert.deepEqual(await fresh.evaluate(() => [localStorage.getItem("sunsplitter_tone_ack_v1"), document.querySelector("#tone-screen .btn").textContent, document.querySelector("#tone-screen .btn").hasAttribute("aria-disabled")]),
-      ["1", "I am 18 or over — continue", false], say("an early tap was not carried through"));
+      ["1", "I am 18 or over", false], say("an early tap was not carried through"));
     await fresh.close();
 
     const page = await open(390, 664);
@@ -122,6 +122,7 @@ for (const engineName of ["chromium", "webkit"]) {
     await page.evaluate(() => { resetRunState(); showScreen("game"); showScene("wake"); });
     const picture = () => page.evaluate(() => { const img = document.getElementById("scene-image"); return [img.currentSrc.split("/images/")[1], img.naturalWidth > 0, img.classList.contains("nudity-covered"), getComputedStyle(img).opacity]; });
     const show = name => page.evaluate(src => { setManagedImageSource(document.getElementById("scene-image"), src); }, `images/${name}.jpg`);
+    const shown = () => page.waitForFunction(() => getComputedStyle(document.getElementById("scene-image")).opacity === "1", null, { timeout: 5000 });
     const settled = name => page.waitForFunction(end => { const img = document.getElementById("scene-image"); return img.currentSrc.endsWith(end) && img.complete && img.naturalWidth > 0; }, name);
     // Late: the last picture goes dark, then the new one is shown.
     await settled("light/medical_bay.webp");
@@ -130,12 +131,13 @@ for (const engineName of ["chromium", "webkit"]) {
     await page.waitForFunction(() => getComputedStyle(document.getElementById("scene-image")).opacity === "0", null, { timeout: 5000 });
     deliver();
     await settled("light/hydroponics.webp");
-    await page.waitForFunction(() => getComputedStyle(document.getElementById("scene-image")).opacity === "1", null, { timeout: 5000 });
+    await shown();
     // Missing, and covered when it is on the list.
     missing = "images/light/shower_mira.webp";
     await page.evaluate(() => setCoverNudity(true));
     await show("shower_mira");
     await settled("images/shower_mira.jpg");
+    await shown(); // Safari's engine can call a picture complete just before the page hears that it's there
     assert.deepEqual(await picture(), ["shower_mira.jpg", true, true, "1"], say("a missing copy did not give way to its picture, covered"));
     missing = "";
     await show("shower_sela");
@@ -147,7 +149,7 @@ for (const engineName of ["chromium", "webkit"]) {
     await page.evaluate(() => showScene("wake"));
     const spoken = () => page.evaluate(() => document.getElementById("reveal-announcer").textContent);
     assert.equal(await spoken(), "", say("a new scene starts with something already said"));
-    const second = await page.evaluate(() => sceneReveal.blocks[1].textContent);
+    const second = await page.evaluate(() => turnPages[1].els.map(el => el.textContent).join(" "));
     await page.evaluate(() => { document.getElementById("reveal-next").focus(); readOnFromControl({ detail: 1 }); });
     assert.equal(await spoken(), second, say("Read on does not read the new paragraph out"));
     const cursor = await page.evaluate(() => { const next = sceneReveal.blocks[sceneReveal.shown]; showAllFromControl({ detail: 1 }); return [document.activeElement === next, document.getElementById("reveal-announcer").textContent]; });

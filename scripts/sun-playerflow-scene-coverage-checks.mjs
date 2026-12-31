@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 12; // 12, 13 and 14 all pass (SUN-CREW-LIVES-02)
+const SEED = 13; // 12 to 15 all pass, in 1,000, 800, 2,180 and 1,060 runs (SUN-SCENE-COVERAGE-02)
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
@@ -30,7 +30,7 @@ const RARE = {
 };
 
 let runtime = loadGame(ROOT);
-const visits = {};
+const visits = {}, taken = {};
 const stuck = new Set();
 const errors = new Set();
 let sceneIds = [];
@@ -43,6 +43,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     persistSave = () => true;
     const rnd = seededRandom(${SEED * 1000 + chunk});
     Math.random = rnd;
+    const taken = ${JSON.stringify(taken)};
     const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
     // Once the usual runs are done, the group that each missing scene belongs to ("suite" of suite_night), to be drawn and steered to.
     const wanted = ${JSON.stringify(runs >= MIN_RUNS ? [...new Set(unreachedNow().map(id => id.split("_")[0]))] : [])};
@@ -51,7 +52,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
-      if (r % 4 === 1) state.flags.lives_was = "almost-eaten-half"; // SUN-SLOW-BURN-01: half of those have been played before, and have the other early stories
+      if (r % 4 === 1) Object.assign(state.flags, { lives_was: "almost-eaten-half", own_was: drawnOrder(Object.values(OWN_STORIES).map(keys => keys[0])) }); // SUN-SLOW-BURN-01, SUN-OWN-STORY-01: half of those have been played before, and have the other stories
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
       if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
@@ -59,25 +60,32 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       showScene("wake");
       // Every other pair of runs keeps close to one person, as a player would; the private rooms open only to somebody close.
       const close = r % 4 < 2 ? "" : ["lena", "amara", "mira", "sela", "elias", "tomas", "jiro", "vess"][Math.floor(rnd() * 8)];
+      // Once the usual runs are done, those that keep close to nobody give, half the time, an answer that has been given least:
+      // some scenes wait on one rare answer long before them (file_small took 3,480 runs, SUN-SCENE-COVERAGE-02).
+      const hunt = wanted.length && !close;
       for (let step = 0; step < 700; step++) {
         const id = state.scene;
         visits[id] = (visits[id] || 0) + 1;
         if (id === "ending_check" || !scenes[id]) break;
         const scene = scenes[id];
-        const choices = ((typeof scene.choices === "function" ? scene.choices() : scene.choices) || []).filter(enabled);
+        const offered = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [], choices = offered.filter(enabled);
         if (!choices.length) { stuck.push(id); break; }
         document.getElementById("choices").children.length = 0; // the harness keeps every old button, and slows with each
         // Half the time, an answer that leads somewhere no run has been yet: the rare private rooms are met sooner.
         const fresh = choices.filter(c => typeof c.next === "string" && ((!visits[c.next] && !before.has(c.next)) || c.next.split("_").some(key => wanted.includes(key))));
+        const key = c => id + ":" + offered.indexOf(c), least = hunt && rnd() < 0.5 ? Math.min(...choices.map(c => taken[key(c)] || 0)) : -1;
         const near = close ? choices.filter(c => (c.affinity && c.affinity[close] > 0) || (c.trust && c.trust[close] > 0) || (c.tag === "private")) : [];
         const pick = fresh.length && rnd() < (wanted.length ? 0.85 : 0.5) ? fresh : near.length && rnd() < 0.7 ? near : choices;
-        try { makeChoice(pick[Math.floor(rnd() * pick.length)]); }
+        const from = least < 0 || pick === fresh ? pick : choices.filter(c => (taken[key(c)] || 0) === least), c = from[Math.floor(rnd() * from.length)];
+        taken[key(c)] = (taken[key(c)] || 0) + 1;
+        try { makeChoice(c); }
         catch (error) { errors.push(id + ": " + String(error && error.message).slice(0, 100)); break; }
       }
     }
-    return { visits, stuck, errors, ids: Object.keys(scenes) };
+    return { taken, visits, stuck, errors, ids: Object.keys(scenes) };
   })())`, 600_000));
   for (const [id, count] of Object.entries(out.visits)) visits[id] = (visits[id] || 0) + count;
+  Object.assign(taken, out.taken);
   out.stuck.forEach(id => stuck.add(id));
   out.errors.forEach(message => errors.add(message));
   sceneIds = out.ids;

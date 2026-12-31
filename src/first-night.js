@@ -77,7 +77,7 @@ const NIGHT_CLUES = {
     not: { wreck: `Wreckage goes straight through. It doesn't lean.`, ship: `Then what was leaning on the door?`, crew: `Then what was leaning on the door?` } },
   // ── after everybody who is coming has come ──
   line: { at: "vess_boarding", next: "vess_offer", who: "vess", shows: "door",
-    see: `She looks back over her shoulder, at the way that she came in. "There's a rope on your door six," says Vess.`,
+    see: `Vess: There's a rope on your door six.`,
     look: "\"What kind of rope?\"",
     reply: [{ who: "vess", text: `"A throwing line," says Vess. "It's made off on your rail, with a proper hitch. The other end has been pulled apart." She waits the full interval. "Somebody threw it to somebody."` },
       { who: "vess", text: `"I took the aft collar," she says. "I didn't like to use a door that was busy."` }],
@@ -158,7 +158,10 @@ function nightClueAt(sceneId) {
 // Called by showScene for every screen, resumed or not, so both tellings of a scene have it.
 function nightText(sceneId, text) {
   const clue = nightClueAt(sceneId), see = clue && (typeof clue.see === "function" ? clue.see() : clue.see);
-  return see ? `${String(text).trimEnd()}\n\n${see}` : text;
+  if (!see) return text;
+  // A scene that ends on what you're asked keeps that last.
+  const [, body, asked] = /^([^]*?)(\n\n[^\n"]*\?)?$/.exec(String(text).trimEnd());
+  return `${body}\n\n${see}${asked || ""}`;
 }
 function nightChoices(sceneId, choices) {
   const clue = nightClueAt(sceneId);

@@ -49,7 +49,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   // 6
   const FIRST = { tap: "tap_end", rob: "rob_end", lander: "lander_end", coat: "coat_end", pot: "pot_end", jiro_gap: "star", tune: "tune_end", jar: "jar_end", words: "words_end", blue: "blue_end" };
-  for (let seed = 1; seed <= 60; seed++) {
+  for (let seed = 1; seed <= 120; seed++) {
     Math.random = seededRandom(seed * 7919); beginFreshCampaign({}); Object.assign(state.flags, [{ round: "1", telling: "b" }, { round: "2", telling: "a" }, { round: "3", telling: "b" }][seed % 3]); const trail = [];
     let supper = -1, order = -1, late = -1;
     for (let i = 0; i < 500 && state.scene !== "ending_check"; i++) {
@@ -70,7 +70,8 @@ assert.deepEqual(out.errors, []);
 assert.ok(out.last >= 6, `${out.last} at the last place`);
 assert.equal(out.two.length, 3, `two share a place, and then it goes on: ${out.two}`); assert.equal(out.two[2], "aftermath_seal");
 assert.deepEqual(out.back, { 1: false, 2: false, 3: true }); assert.equal(out.dream, true);
-assert.equal(out.runs, 60); assert.ok(out.ended / out.begun > 0.85, `${out.ended} of ${out.begun} stories finished`);
-assert.ok(Object.entries(out.spread).filter(([n]) => n > 2).reduce((sum, [, runs]) => sum + runs, 0) <= 9, `three or more together in too many runs: ${JSON.stringify(out.spread)}`);
+assert.equal(out.runs, 120); assert.ok(out.ended / out.begun > 0.85, `${out.ended} of ${out.begun} stories finished`);
+// About one run in nine, over 180 runs; 60 were too few to tell that from one in five.
+assert.ok(Object.entries(out.spread).filter(([n]) => n > 2).reduce((sum, [, runs]) => sum + runs, 0) <= 18, `three or more together in too many runs: ${JSON.stringify(out.spread)}`);
 for (const [id, text] of Object.entries(out.text)) assert.doesNotMatch(text, /undefined|NaN|\[object|—| {2}|\n{3}/, id);
 console.log(`last stretch: OK (${out.runs} whole runs, ${out.ended} of ${out.begun} stories finished, none after the supper; most together ${JSON.stringify(out.spread)})`);

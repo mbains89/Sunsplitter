@@ -4,7 +4,7 @@
 // is never on the game screen, the status bar, the meta bar or any other in-run surface (L-047).
 //
 // It shows what the ship memory store (src/ship-memory.js) holds and nothing else:
-// - the eight endings as tiles: reached ones lit with their title, the one the last run reached
+// - the eight endings as tiles: reached ones lit with their picture and title, the one the last run reached
 //   marked, the rest dim and empty (no text, so an unreached ending is never named);
 // - the five great forks: the branch the last run took (lit), branches earlier runs took (dim),
 //   and one unnamed marker while any branch of that fork has never been taken (D9(a));
@@ -180,7 +180,10 @@ function renderMemoryBoard(origin) {
     // Reached endings in first-reached order, then the dim ones, so a tile's place names nothing.
     const reached = Object.keys(memory.endings).filter(id => MEMORY_BOARD_ENDING_TITLES[id]);
     for (const id of reached) {
-      const tile = memoryBoardElement("li", "memory-ending is-lit");
+      const tile = memoryBoardElement("li", "memory-ending is-lit"), picture = memoryBoardElement("img");
+      picture.alt = "";
+      setManagedImageSource(picture, ENDING_ART[MEMORY_BOARD_ENDING_TITLES[id]]);
+      tile.appendChild(picture);
       tile.appendChild(memoryBoardElement("span", "memory-ending-title", MEMORY_BOARD_ENDING_TITLES[id]));
       if (remembers && last.ending === id) {
         tile.classList.add("is-this-run");

@@ -34,8 +34,6 @@
 #tutorial-heading {
   font-family: var(--font-mono);
   font-size: 0.92rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   margin-bottom: 8px;
 }
 #tutorial-copy {
@@ -59,8 +57,6 @@
 #tutorial-topfields li:last-child { border-bottom: none; }
 .tutorial-field-label {
   font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--accent);
 }
 .tutorial-actions {

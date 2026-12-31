@@ -7,7 +7,7 @@ let act2TetherAllusionsOnEntry = { elias: false, amara: false };
 function tetherRiders() {
   const riders = ["elias", "mira", "sela"].filter(isAlive);
   if (!riders.length) return [{ text: "You ride it yourself.", next: "act2_tether_dock" }];
-  return riders.map(who => ({ text: `${crew[who].first} rides the tether.`, next: "act2_tether_hand_" + who }));
+  return riders.map(who => ({ text: `${crew[who].first} goes out on the line.`, next: "act2_tether_hand_" + who }));
 }
 
 registerScenes({
@@ -28,37 +28,39 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("act2_tether_sighting"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
-      let t = `On the third pass of the scope there's something there. It's the agri-annex, in one piece, four kilometers back, with no engine of its own. The strip of window along its side is still green, so somebody is keeping the grow lamps fed. The roster for it has a single name, Brother Tomas, grower. Before the pads he was a hospital chaplain.
+      const mira = isAlive("mira"), jiro = isAlive("jiro");
+      let t = `On the third pass of the scope there's something there. It's the agri-annex, in one piece, four kilometers back, with no engine of its own.
+
+The strip of window along its side is still green, so somebody is keeping the grow lamps fed. The roster for it has a single name, Brother Tomas, grower.
 
 ${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
         future: `You have ${rescueSettled("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
         living: `You have ${rescueSettled("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm. All that time there was one more, back there, keeping his own lamps lit.`
-      }[state.flags.vault_sacrifice] || `On the ground, four kilometers is an hour's walk. ${isAlive("jiro") ? `You went for somebody else first, and the green light has been dropping back ever since.` : `The green light has been dropping back all this time, and nobody had looked behind you.`}`}`;
-      if (isAlive("mira")) {
-        t += `\n\nMira reads the drift twice before she says it. "We're losing it at eleven meters a second, and that number's going up. In nine hours it starts to tumble, and I can't catch a thing that's tumbling. I can match it if I throw out reserve water. Eleven hundred liters. It won't get cheaper while we talk."`;
-      } else {
-        t += `\n\nThe board has worked it out: nine hours until the annex starts to tumble. To match it you would have to throw out eleven hundred liters of reserve water. It won't get cheaper while you think.`;
-      }
+      }[state.flags.vault_sacrifice] || `On the ground, four kilometers is an hour's walk. ${jiro ? `You went for somebody else first, and the green light has been dropping back ever since.` : `The green light has been dropping back all this time, and nobody had looked behind you.`}`}`;
+      if (mira) t += `\n\nMira: We're losing it at eleven meters a second, and that number's going up. In nine hours it starts to tumble, and I can't catch a thing that's tumbling.
+
+Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won't get cheaper while we talk.`;
+      else t += `\n\nThe board has worked it out: nine hours until the annex starts to tumble. To match it you would have to throw out eleven hundred liters of reserve water. It won't get cheaper while you think.`;
       if (isAlive("elias")) {
-        t += `\n\n"Nine hours," Elias says. "${{
-          chase: { berthed: "You turned this ship for two people who were already dead. This one isn't. ", stripped: "You turned this ship for two people who were already dead. This one isn't. ",
-            answered: "You turned this ship for two people who were already dead. This one isn't. ", shut: "You turned this ship for a tug and left the hatch shut. This one has a man behind it. " }[state.flags.tug]
-            || "You turned this ship for a voice that never gave a name. This one is on the roster. ",
-          ignore: "You held course past the first signal, and I agreed with you. This one is on the roster. "
-        }[state.flags.signal] || ""}Suit prep takes one. Decide in eight."`;
+        t += `\n\nElias: ${{
+          chase: { berthed: "You turned this ship for two people who were already dead. This one isn't.", stripped: "You turned this ship for two people who were already dead. This one isn't.",
+            answered: "You turned this ship for two people who were already dead. This one isn't.", shut: "You turned this ship for a tug and left the hatch shut. This one has a man behind it." }[state.flags.tug]
+            || "You turned this ship for a voice that never gave a name. This one is on the roster.",
+          ignore: "You held course past the first signal, and I agreed with you. This one is on the roster."
+        }[state.flags.signal] || "Suit prep takes an hour. Decide in eight."}`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.elias === "made" &&
             (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && state.flags.prom_elias_alluded))) {
           t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
         }
       }
-      if (isAlive("lena")) t += `\n\n"If he's alive, he's been living on sprouted seed and his own washing-up water," Lena says. "He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}"`;
+      if (isAlive("lena")) t += `\n\nLena: He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}`;
       if (isAlive("amara")) {
-        t += `\n\nAmara doesn't look away from the green light. "${{
+        t += `\n\nAmara: ${{
           full: "Whatever I've kept green in here, he has the rest of it out there with him, on one bad rope.",
           minimal: "You left me a single row, and there's a whole garden out there with a man in it, on one bad rope."
-        }[state.flags.hydro] || "That's Tomas and every growing thing we own, on one bad rope."} Eleven hundred liters is cheap for that, love. You'll go thirsty for it, and I'll be the one telling you when you can drink."`;
+        }[state.flags.hydro] || "That's Tomas and every growing thing we own, on one bad rope."} Eleven hundred liters is cheap for that, love.`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.amara === "made" &&
             (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {
@@ -66,14 +68,15 @@ ${{
         }
       }
       // SUN-COURSE-MAP-01: the annex has kept up through the burn for Jiro only because somebody was flying it.
-      if (isAlive("jiro")) t += `\n\nJiro has hardly sat down since you cut him out of the wall. "It should be ninety kilometers back," he says. "We burned, and it followed. Somebody has been venting his own water to keep up with us. He's just run out." He puts a finger on the plot. "Let me fly the match. I can do it on half of what you were quoted."`;
-      if (isAlive("sela")) t += `\n\n"The annex was built to carry seeds through the death of a world," Sela says. "It may have carried a man instead. I would like to know which."`;
+      if (jiro) t += `\n\nJiro: Somebody has been venting his own water to keep up with us. He's just run out. Let me fly the match. I can do it on half of what you were quoted.`;
+      if (isAlive("sela")) t += `\n\nSela: The annex was built to carry seeds through the death of a world. It may have carried a man instead. I would like to know which.`;
+      t += `\n\n${mira ? `Mira: Do we fetch him, Commander?` : `Do you go and get him?`}`;
       return t;
     },
     get choices() {
       const routes = [
-        { text: "Vent the reserve. Match the drift.", next: "act2_tether_vent", effects: { supplies: -6 }, lean: { living: 1 } },
-        { text: "Hard intercept. Catch it fast and keep the water.", next: "act2_tether_rush", effects: { integrity: -2 }, lean: { future: 1 } }
+        { text: "Slow down with the reserve water, and fetch it gently.", next: "act2_tether_vent", effects: { supplies: -6 }, lean: { living: 1 } },
+        { text: "Catch it fast. Keep the water, and risk the garden.", next: "act2_tether_rush", effects: { integrity: -2 }, lean: { future: 1 } }
       ];
       if (isAlive("jiro")) routes.push({ text: "Let Jiro fly the match. Vent half.", next: "act2_tether_vent", effects: { supplies: -3 }, flag: { tether_jiro: true }, trust: { jiro: 3 }, lean: { living: 1 } });
       // SUN-TETHER-FLOOR-01: both routes cost; with no reserve water and no hull margin the scene
@@ -82,7 +85,7 @@ ${{
         routes.push({ text: "No water to vent and no hull to spare. Hard intercept on what is left.", next: "act2_tether_rush", lean: { future: 1 } });
       }
       // SUN-LEFT-BEHIND-01 (L-066): the rescue can be refused. Listed last, so the deterministic walkers keep their path.
-      routes.push({ text: "Hold course. Let the annex go.", next: "left_tomas", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { amara: -8 }, trust: { amara: -10, lena: -4, sela: -4, elias: -2 } });
+      routes.push({ text: "Let it go. Tomas goes with it.", next: "left_tomas", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { amara: -8 }, trust: { amara: -10, lena: -4, sela: -4, elias: -2 } });
       return routes;
     }
   },
@@ -124,10 +127,10 @@ ${{
     text: () => {
       let t = `The water stays in the tanks, and you come in at eleven meters a second.`;
       if (isAlive("mira")) {
-        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. There ought to be a number for anything soft on the other side of them. I've looked, and nobody wrote one down."`;
+        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. There ought to be a number for anything soft on the other side of them. I've looked, and nobody wrote one down. I'd like it noted that I'm furious."`;
       }
       if (isAlive("amara")) {
-        t += `\n\n"It's a greenhouse, love," says Amara. She doesn't raise her voice. "You're going to catch a greenhouse by running into it. I only want you to have heard somebody say so."`;
+        t += `\n\n"It's a greenhouse, Commander," says Amara. She calls everybody "love." She hasn't raised her voice. "You're going to catch a greenhouse by running into it. I want you to have heard somebody say so."`;
       }
       if (isAlive("elias")) {
         t += `\n\n"Quick is quick," says Elias. "The line goes in ten minutes."`;

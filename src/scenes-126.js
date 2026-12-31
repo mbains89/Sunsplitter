@@ -362,13 +362,13 @@ registerScenes({
     choices: quarrelChoices("sela")
   },
   mend_sela: {
-    image: "images/quiet_sela.jpg",
+    image: "images/mend_sela.jpg", // SUN-GPT-PICTURES-01
     onEnter: () => quarrelEnter("sela"),
     text: () => mendText("sela"),
     get choices() { return mendChoices("sela"); }
   },
   quarrel_vess: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_2.jpg",
     onEnter: () => quarrelEnter("vess"),
     text: () => arcMorningText("vess", QUARRELS.vess.text()),
     choices: quarrelChoices("vess")

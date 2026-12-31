@@ -23,11 +23,15 @@ env:
   PLAYWRIGHT_VERSION: "1.63.0"
 
 jobs:
-  browser:
-    name: sun-browser
+  part:
+    name: browser-part
     if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - name: Check out exact pull-request head
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -46,13 +50,24 @@ jobs:
         run: |
           set -euo pipefail
           npm install --global --no-fund --no-audit "playwright@${PLAYWRIGHT_VERSION}"
-          playwright install --with-deps chromium webkit
+          # A download that hangs is started again: it used to hold every pull request for up to twenty minutes.
+          for try in 1 2 3 4; do
+            if timeout --kill-after=5 150 playwright install --with-deps chromium webkit; then exit 0; fi
+            echo "::warning::installing the browsers did not finish (try $try)"
+            # The apt-get it started belongs to root, so it outlives the timeout and holds the lock. What it has fetched is kept.
+            sudo pkill -x apt-get || true
+            timeout 60 bash -c 'while pgrep -x "apt-get|dpkg" > /dev/null; do sleep 1; done' || true
+            sudo dpkg --configure -a || true
+            # Its first server sometimes sends 250 kB a second, for 222 MB. From the second try on, Ubuntu's own is used (next in the runner's list).
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt || true
+          done
+          exit 1
 
       - name: Run the checks that have a browser half
         run: |
           set -euo pipefail
           export NODE_PATH="$(npm root --global)"
-          mapfile -t files < <(grep -l chromium scripts/sun-playerflow-*-checks.mjs)
+          mapfile -t files < <(grep -l chromium scripts/sun-playerflow-*-checks.mjs | awk 'NR % 3 == ${{ matrix.part }}')
           test "${#files[@]}" -gt 0
           failed=0
           for f in "${files[@]}"; do
@@ -61,3 +76,14 @@ jobs:
             if grep -q NOT_AVAILABLE /tmp/out.txt; then failed=1; echo "::error::$f skipped its browser half"; fi
           done
           exit "$failed"
+
+  # The one result to wait for: green only when every part is.
+  browser:
+    name: sun-browser
+    needs: part
+    if: ${{ always() && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.part.result }}" = "success"

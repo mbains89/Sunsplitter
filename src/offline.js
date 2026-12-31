@@ -28,6 +28,13 @@ function showHomeScreenNote() {
   note.classList.toggle("hidden", played);
 }
 
+// SUN-SAFARI-SAVES-01: Safari clears what a site has kept once it has been used for seven days without a visit there. On the
+// Home Screen it doesn't. So: in Safari on an iPhone, and nowhere else.
+function showSafariNote() {
+  const note = document.getElementById("safari-saves-note");
+  if (note) note.classList.toggle("hidden", openedFromHomeScreen() || !/iPhone.*Version\/.*Safari/.test(navigator.userAgent));
+}
+
 async function keepOfflineCopy() {
   try {
     await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
@@ -49,6 +56,7 @@ async function keepOfflineCopy() {
   }
   window.addEventListener("load", () => {
     showHomeScreenNote();
+    showSafariNote();
     // After the title has settled, so that keeping the copy never competes with the first screen.
     if (navigator.serviceWorker && window.isSecureContext) setTimeout(keepOfflineCopy, 2500);
   });

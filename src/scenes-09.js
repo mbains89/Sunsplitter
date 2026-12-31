@@ -19,9 +19,9 @@ function livingQuarrel() {
     held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "One patient treated, and one Commander obeyed. Only one of those was urgent."` }]
   };
   if (isAlive("mira") && isAlive("elias")) return {
-    back: "Back down a step. The lock comes off, and Mira signs once the pump is running.",
+    back: "Give way. Mira mends first, and signs afterward.",
     backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "Then it's not a cage," he says. "It's a shelf."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
-    hold: "Hold the line. She signs first, like anybody.",
+    hold: "Don't give way. She signs first, like anybody.",
     held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes a quarter of an hour. "I've logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
   };
   return null;
@@ -102,7 +102,7 @@ registerScenes({
         t += `Tomas is present and silent. Holding the line earlier has a cost in how he looks at the options.\n\n`;
       }
       if (hasMark("conflict", "backed") && isAlive("elias")) {
-        t += `Elias: "You gave way last time. They'll ask again. They're asking now."\n\n`;
+        t += `Elias: You gave way last time. They'll ask again. They're asking now.\n\n`;
       }
       if (state.flags.cascade_truth === "open") {
         t += `Someone has written a yellow circle on the status board. It is not Sela's hand.\n\n`;
@@ -112,7 +112,7 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "Burn supplies to keep the ring warm and lit.", next: "vault_sacrifice", effects: { supplies: -8, cohesion: 5, integrity: 3 }, lean: { living: 3 }, affinity: { amara: 4, lena: 4 }, requires: { supplies: { min: 10 } }, reply: [`The ring stays warm and lit.`, { who: "amara", text: `Amara marks the cost on the yield sheet in red, and under it, in pencil: worth it.` }, { who: "lena", text: `Lena stops logging cold injuries for the week.` }] },
+        { text: "Use the stores to keep people warm.", next: "vault_sacrifice", effects: { supplies: -8, cohesion: 5, integrity: 3 }, lean: { living: 3 }, affinity: { amara: 4, lena: 4 }, requires: { supplies: { min: 10 } }, reply: [`The ring stays warm and lit.`, { who: "amara", text: `Amara marks the cost on the yield sheet in red, and under it, in pencil: worth it.` }, { who: "lena", text: `Lena stops logging cold injuries for the week.` }] },
         { text: "Save the stores. People will be cold.", next: "vault_sacrifice", effects: { supplies: 3, cohesion: -6, integrity: 2 }, lean: { future: 2 }, affinity: { elias: 5, jiro: 3 }, reply: [`The ring goes colder by a degree a day until it stops. People start sleeping in their jackets, and then stop mentioning it.`, { who: "elias", text: `"Correct," Elias says, and checks the margin figure twice, as if the number might be warmer than the corridor.` }] }
       ];
       if (!routes.some(choiceIsOpen)) {
@@ -141,35 +141,32 @@ registerScenes({
         return `Neither of them gets enough. There are two numbers on the vault board, and they're both going down.`;
       }
       const pri = state.flags.vault_priority || "both";
-      let t = `The vault and the habitation ring lose power together.\n\n${isAlive("mira") ? `Mira can only hold one of them.` : ""} The other one can't be mended. Save the ring, and some of the embryos are gone for good. Save the vault, and the ring will be cold and dark for as long as you live in it.\n\n`;
+      const mira = isAlive("mira"), elias = isAlive("elias");
+      let t = `The vault and the habitation ring lose power together.${mira ? ` Mira can only hold one of them.` : ``} Save the ring, and some of the embryos are gone for good. Save the vault, and the ring will be cold and dark for as long as you live in it.`;
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
-      if (state.flags.embryo_ceiling === "lowered") t += `The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.\n\n`;
+      if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
-      if (isAlive("elias")) t += `Elias has his face up against the glass of the vault. "They're going from green to amber, along the bottom shelf," he says. "${state.flags.elias_power === "high" ? "I've kept this ship quiet so that there'd be something left to deliver. " : ""}It's one every two seconds."\n\n`;
-      if (isAlive("jiro")) t += `"The trajectory was always for the package," says Jiro. "We were the escort."\n\n`;
-      if (isAlive("lena")) t += `Lena calls up from the berths. "There's ice on the inside of the door," she says. "${{
+      if (elias) t += `\n\nElias: They're going from green to amber, along the bottom shelf. It's one every two seconds.${state.flags.elias_power === "high" ? " I've kept this ship quiet so that there'd be something left to deliver." : ""}`;
+      if (isAlive("jiro")) t += `\n\nJiro: The trajectory was always for the package. We were the escort.`;
+      if (isAlive("lena")) t += `\n\nLena: There's ice on the inside of the door, in the berths. ${{
         vent: "You've given me one section with nobody left in it to treat. I'm not losing the next one to a thermostat.",
         cut: ringBothInside() ? "The two that you got out aren't strong enough for this. I'm counting breaths again." : "I'm counting breaths again.",
         self: ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths again." : "I'm counting breaths again."
-      }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}"\n\n`;
-      if (isAlive("tomas")) t += `"Pick the one you could talk about at supper, Commander," says Tomas, "and then come to supper."\n\n`;
-      if (isAlive("amara")) t += `"${{
-        minimal: "I've my one row up on the top bunk, love, and it's still green",
-        rebuild: "I've what fits of the little garden up on the top bunk, love, and it's still green"
-      }[state.flags.hydro] || "I've six trays up on the top bunk, love, and they're still green"}," says Amara.\n\n`;
-      if (isAlive("sela")) t += `Sela doesn't say anything. You can hear her teeth.\n\n`;
-      if (pri === "future") {
-        t += `You've already said that the vault comes first. ${isAlive("elias") ? `Elias has turned round, to see if you meant it.` : ""}\n\n`;
-      } else if (pri === "living") {
-        t += `You've already said that the living come first. The vault panel's still counting the others.\n\n`;
-      } else {
-        t += `You've tried to keep both of them going. You can't do that anymore.\n\n`;
-      }
-      if (isAlive("mira")) t += `Mira waits on the switch. "${{
+      }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`;
+      if (isAlive("tomas")) t += `\n\nTomas: Pick the one you could talk about at supper, Commander, and then come to supper.`;
+      if (isAlive("amara")) t += `\n\nAmara: ${{
+        minimal: "I've my one row up on the top bunk, love, and it's still green.",
+        rebuild: "I've what fits of the little garden up on the top bunk, love, and it's still green."
+      }[state.flags.hydro] || "I've six trays up on the top bunk, love, and they're still green."}`;
+      if (isAlive("sela")) t += `\n\nSela doesn't say anything. You can hear her teeth.`;
+      t += pri === "future" ? `\n\nYou've already said that the vault comes first. ${elias ? `Elias has turned round, to see if you meant it.` : ""}`
+        : pri === "living" ? `\n\nYou've already said that the living come first. The vault panel's still counting the others.`
+          : `\n\nYou've tried to keep both of them going. You can't do that anymore.`;
+      t += mira ? `\n\nMira: ${{
         cut: "I've already dimmed what we could spare. ",
         burn: "There are no capacitors to spend this time. ",
         risk: "There's no third option this time. I looked. "
-      }[state.flags.power] || ""}I need an order."`;
+      }[state.flags.power] || ""}I need an order. I don't need anybody's feelings about it. Vault or ring?` : `\n\nVault or ring?`;
       return t;
     },
     get choices() {
@@ -178,8 +175,8 @@ registerScenes({
         return [{ text: "Continue.", next: "intimacy_window", flag: { evening_from: privateHours() } }]; // SUN-ONE-EVENING-01
       }
       const routes = [
-        { text: "Everything to the vault. Nothing in there is lost.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },
-        { text: "Everything to the people who are breathing. The vault gets hurt.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
+        { text: "Save the vault. The crew go cold and dark.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },
+        { text: "Save the crew's ring. Some of the embryos are lost.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
       ];
       if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Neither of them can take all of it. Let them both be hurt.", next: "vault_sacrifice", effects: { embryos: -12, integrity: -5, cohesion: -4 }, flag: { vault_sacrifice: "split" }, lean: { future: 3, living: 3 }, affinity: { mira: 6 } });

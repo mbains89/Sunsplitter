@@ -71,6 +71,7 @@
 <link rel="stylesheet" href="css/deck-plan.css">
 <link rel="stylesheet" href="css/memory-board.css">
 <link rel="stylesheet" href="css/phone-view.css">
+<link rel="stylesheet" href="css/turn.css">
 <link rel="stylesheet" href="css/reader-settings.css">
 </head>
 <body>
@@ -87,29 +88,43 @@
       </button>
     </div>
     <div class="stat" role="group" aria-label="Hull integrity">
-      <div class="stat-label" aria-hidden="true">Hull</div>
-      <div class="stat-value" id="stat-integrity">—</div>
+      <button id="btn-integrity" class="stat-open" type="button" onclick="toggleStatPanel('integrity')" aria-controls="stat-panel" aria-expanded="false">
+        <span class="stat-label">Hull</span>
+        <span class="stat-value" id="stat-integrity">—</span>
+        <span class="sr-only">what moved it</span>
+      </button>
     </div>
     <div class="stat" role="group" aria-label="Cohesion">
-      <div class="stat-label" aria-hidden="true">Coh</div>
-      <div class="stat-value" id="stat-cohesion">—</div>
+      <button id="btn-cohesion" class="stat-open" type="button" onclick="toggleStatPanel('cohesion')" aria-controls="stat-panel" aria-expanded="false">
+        <span class="stat-label">Cohesion</span>
+        <span class="stat-value" id="stat-cohesion">—</span>
+        <span class="sr-only">what moved it</span>
+      </button>
     </div>
     <div class="stat" role="group" aria-label="Supplies">
-      <div class="stat-label" aria-hidden="true">Sup</div>
-      <div class="stat-value" id="stat-supplies">—</div>
+      <button id="btn-supplies" class="stat-open" type="button" onclick="toggleStatPanel('supplies')" aria-controls="stat-panel" aria-expanded="false">
+        <span class="stat-label">Supplies</span>
+        <span class="stat-value" id="stat-supplies">—</span>
+        <span class="sr-only">what moved it</span>
+      </button>
     </div>
-    <div class="stat" role="group" aria-label="Embryos">
-      <div class="stat-label" aria-hidden="true">Emb</div>
-      <div class="stat-value" id="stat-embryos">—</div>
-    </div>
+    <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" aria-label="Menu" title="Save, load, reader settings, return to title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
     <span id="reveal-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </section>
 
   <section id="crew-panel" class="hidden" role="region" aria-labelledby="btn-crew"></section>
+  <!-- SUN-TOP-BAR-01: what moved Hull, Cohesion or Supplies. src/top-bar.js -->
+  <section id="stat-panel" class="hidden" role="region" aria-labelledby="stat-panel-name"></section>
 
   <section id="crew-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="crew-sheet-name">
-    <button id="crew-sheet-close" type="button" class="btn" onclick="closeCrewSheet()">Back to crew</button>
+    <div id="crew-sheet-top">
+      <button id="crew-sheet-close" type="button" class="icon-btn" onclick="closeCrewSheet()" aria-label="Back to crew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <b id="crew-sheet-top-name" aria-hidden="true"></b>
+      <button id="crew-sheet-picture" type="button" class="icon-btn" onclick="toggleCrewPicture()" aria-label="The whole picture" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+      <button id="crew-sheet-prev" type="button" class="icon-btn" onclick="turnCrewSheet(-1)" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="crew-sheet-next" type="button" class="icon-btn" onclick="turnCrewSheet(1)" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <div id="crew-sheet-portrait-wrap">
       <img id="crew-sheet-image" alt="" />
     </div>
@@ -117,6 +132,10 @@
       <h2 id="crew-sheet-name"></h2>
       <p id="crew-sheet-role"></p>
       <div id="crew-sheet-facts"></div>
+      <!-- SUN-FREE-TIME-01: what you can do together now. src/free-time.js -->
+      <div id="crew-sheet-now" role="group" aria-label="Now"></div>
+      <!-- SUN-YOU-AND-THEM-01 (L-108): what the two of you have done, and what is left. src/crew-history.js -->
+      <div id="crew-sheet-history"></div>
       <div id="crew-sheet-ask" class="hidden" role="group" aria-labelledby="crew-sheet-ask-heading">
         <h3 id="crew-sheet-ask-heading">The last time you asked</h3>
         <div id="crew-sheet-questions"></div>
@@ -129,9 +148,9 @@
   <section id="menu-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="menu-heading">
     <div class="menu-panel">
       <div class="menu-top">
+        <button id="backlog-back" type="button" class="icon-btn hidden" onclick="closeBacklogView()" aria-label="Back to Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <h2 id="menu-heading">Menu</h2>
-        <button id="backlog-back" type="button" class="btn hidden" onclick="closeBacklogView()">Back to Menu</button>
-        <button id="menu-close" type="button" class="btn" onclick="closeMenuSheet()">Back to the scene</button>
+        <button id="menu-close" type="button" class="icon-btn" onclick="closeMenuSheet()" aria-label="Back to the scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <!-- SUN-BACKLOG-VIEW-01 (L-062): the Backlog, a second view inside this one dialog. Filled when it opens. -->
       <div id="backlog-view" class="hidden">
@@ -140,60 +159,60 @@
       </div>
       <!-- SUN-COURSE-MAP-01 (L-068): the course map, a third view. Drawn when it opens. -->
       <div id="course-view" class="hidden"></div>
+      <!-- What the menu holds. SUN-CLEAN-LOOK-01: the run saves itself after every order, so there is nothing to press for that. -->
       <div id="menu-body" class="menu-body">
-        <div id="menu-backlog" class="menu-group">
-          <button id="menu-backlog-open" type="button" class="btn" onclick="openBacklogView()" aria-describedby="menu-backlog-chip">Backlog</button>
-          <p id="menu-backlog-chip" class="menu-chip">Read back what was said and what you ordered this run</p>
-          <button id="menu-course-open" type="button" class="btn" onclick="openCourseView()" aria-describedby="menu-course-chip">Course map</button>
-          <p id="menu-course-chip" class="menu-chip">Where the ship has been, and what you passed by</p>
+        <button id="menu-crew" type="button" class="menu-row" onclick="menuCrew()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.800 3 5.500"/></svg><span>Crew</span></button>
+        <button id="menu-backlog-open" type="button" class="menu-row" onclick="openBacklogView()" aria-describedby="menu-backlog-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Read back</span><small id="menu-backlog-chip">Everything so far</small></button>
+        <button id="menu-course-open" type="button" class="menu-row" onclick="openCourseView()" aria-describedby="menu-course-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6"/></svg><span>Course map</span><small id="menu-course-chip">Where the ship has been</small></button>
+        <button id="menu-settings-open" type="button" class="menu-row" onclick="openSettingsView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/></svg><span>Settings</span></button>
+        <!-- Only when another tab has saved over this run, or deleted it (SUN-SECOND-TAB-GUARD-01, SUN-DELETE-SLOT-01). -->
+        <button id="menu-load" type="button" class="menu-row hidden" onclick="menuLoadGame()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Load the other tab's run</span></button>
+        <button id="menu-save" type="button" class="menu-row hidden" onclick="menuSaveGame()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg><span>Save this run again</span></button>
+        <button id="menu-saved-runs" type="button" class="menu-row" onclick="menuSavedRuns()" aria-describedby="menu-saved-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg><span>Saved runs</span><small id="menu-saved-chip">Your run saves after every choice</small></button>
+        <button id="menu-report" type="button" class="menu-row" onclick="openReport()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.500 3 4.500H6"/></svg><span>Report a problem</span></button>
+        <button id="menu-return-title" type="button" class="menu-row" onclick="menuReturnToTitle()" aria-describedby="menu-return-title-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></svg><span>Leave to title</span><small id="menu-return-title-chip">Saves first</small></button>
+        <p id="menu-status" class="menu-status" aria-live="polite"></p>
+        <p id="menu-vault" class="menu-status">Embryos alive in the vault: <b id="stat-embryos">—</b></p>
+        <button id="menu-body-close" type="button" class="btn" onclick="closeMenuSheet()">Close</button>
+      </div>
+      <!-- SUN-CLEAN-LOOK-01: every reader setting, once. The title's Settings opens this view by itself. -->
+      <div id="settings-view" class="menu-body hidden">
+        <p id="settings-sample" class="scene-text" aria-hidden="true">Somebody knocks at your hatch, twice, very exactly.</p>
+        <h3 id="settings-reading" class="menu-group-heading">Reading</h3>
+        <div class="set-group" role="group" aria-labelledby="settings-reading">
+          <button id="btn-text-pace" type="button" class="set-row" onclick="toggleTextPace()" aria-describedby="text-pace-chip"><span>Text</span><span class="sr-only">: </span><em>paced</em></button>
+          <p id="text-pace-chip" class="set-note" role="status">Paced · tap for each new paragraph</p>
+          <button id="btn-text-size" type="button" class="set-row" onclick="cycleTextSize()" aria-describedby="text-size-chip"><span>Size</span><span class="sr-only">: </span><em>standard</em></button>
+          <p id="text-size-chip" class="set-note sr-only" role="status">Standard · the usual size</p>
+          <button id="btn-line-spacing" type="button" class="set-row" onclick="cycleLineSpacing()" aria-describedby="line-spacing-chip"><span>Spacing</span><span class="sr-only">: </span><em>standard</em></button>
+          <p id="line-spacing-chip" class="set-note sr-only" role="status">Standard · the usual line spacing</p>
+          <button id="btn-reading-font" type="button" class="set-row" onclick="cycleReadingFont()" aria-describedby="reading-font-chip"><span>Font</span><span class="sr-only">: </span><em>standard</em></button>
+          <p id="reading-font-chip" class="set-note sr-only" role="status">Standard · the usual typeface</p>
+          <button id="btn-dim-read" type="button" class="set-row" onclick="toggleDimRead()" aria-describedby="dim-read-chip"><span>Read before</span><span class="sr-only">: </span><em>dimmed</em></button>
+          <p id="dim-read-chip" class="set-note" role="status">Dimmed · on a later run, new text stands out</p>
         </div>
-        <div class="menu-group" role="group" aria-labelledby="menu-run-heading">
-          <h3 id="menu-run-heading" class="menu-group-heading">This run</h3>
-          <div class="menu-run-actions">
-            <button id="menu-save" type="button" class="btn" onclick="menuSaveGame()">Save</button>
-            <button id="menu-load" type="button" class="btn" onclick="menuLoadGame()">Load</button>
-            <button id="menu-return-title" type="button" class="btn" onclick="menuReturnToTitle()" aria-describedby="menu-return-title-chip">Return to title</button>
+        <h3 id="settings-playing" class="menu-group-heading">Playing</h3>
+        <div class="set-group" role="group" aria-labelledby="settings-playing">
+          <button id="btn-show-costs" type="button" class="set-row" onclick="toggleShowCosts()" aria-pressed="true" aria-describedby="show-costs-chip"><span>Show costs on choices</span></button>
+          <p id="show-costs-chip" class="set-note sr-only" role="status">Off · choices show no costs · locked choices still say why</p>
+          <button id="btn-sound" type="button" class="set-row" onclick="cycleSound()" aria-describedby="sound-chip"><span>Sound</span><span class="sr-only">: </span><em>on</em></button>
+          <p id="sound-chip" class="set-note sr-only" role="status">On · the ship, and a little music</p>
+          <div id="voices-setting" class="hidden">
+          <button id="btn-voices" type="button" class="set-row" onclick="toggleVoices()" aria-describedby="voices-chip"><span>Voices</span><span class="sr-only">: </span><em>on</em></button>
+          <p id="voices-chip" class="set-note" role="status">On · some lines are spoken, by AI voices made with ElevenLabs</p>
           </div>
-          <p id="menu-return-title-chip" class="menu-chip">Saves first · Continue on the title picks up here</p>
-          <p id="menu-status" class="menu-status" aria-live="polite"></p>
+          <button id="btn-cover-nudity" type="button" class="set-row" onclick="toggleCoverNudity()" aria-pressed="false" aria-describedby="cover-nudity-chip"><span>Cover nudity in pictures</span></button>
+          <p id="cover-nudity-chip" class="set-note sr-only" role="status">Off · pictures show as drawn</p>
         </div>
-        <div class="menu-group" role="group" aria-labelledby="menu-report-heading">
-          <h3 id="menu-report-heading" class="menu-group-heading">Something wrong?</h3>
-          <button id="menu-report" type="button" class="btn" onclick="openReport()" aria-haspopup="dialog" aria-describedby="menu-report-chip">Report a problem</button>
-          <p id="menu-report-chip" class="menu-chip">Or say what you think of this part · nothing is sent until you send it</p>
+        <h3 id="settings-about" class="menu-group-heading">About</h3>
+        <div class="set-group" role="group" aria-labelledby="settings-about">
+          <button id="btn-report" type="button" class="set-row" onclick="openReport()" aria-haspopup="dialog" aria-describedby="title-report-chip"><span>Report a problem</span></button>
+          <p id="title-report-chip" class="set-note">Write to whoever sent you the game. Nothing is sent until you send it</p>
+          <button id="btn-content-notice" type="button" class="set-row" onclick="revisitTone()" aria-describedby="content-notice-chip"><span>Content notice</span></button>
+          <p id="content-notice-chip" class="set-note sr-only" role="status">Shows the content notice again · nothing is reset</p>
+          <p class="set-row"><span>Version</span><em id="game-subtitle">v0.36</em></p>
         </div>
-        <div class="menu-group" role="group" aria-labelledby="menu-reader-heading">
-          <h3 id="menu-reader-heading" class="menu-group-heading">Reader settings</h3>
-          <div class="menu-setting">
-            <button id="menu-text-pace" type="button" class="btn" onclick="menuSheetSetting('pace')" aria-describedby="menu-text-pace-chip">Text: paced</button>
-            <p id="menu-text-pace-chip" class="menu-chip" role="status">Paced · tap for each new paragraph</p>
-          </div>
-          <div class="menu-setting">
-            <button id="menu-text-size" type="button" class="btn" onclick="menuSheetSetting('size')" aria-describedby="menu-text-size-chip">Size: standard</button>
-            <p id="menu-text-size-chip" class="menu-chip" role="status">Standard · the usual size</p>
-          </div>
-          <div class="menu-setting">
-            <button id="menu-line-spacing" type="button" class="btn" onclick="menuSheetSetting('spacing')" aria-describedby="menu-line-spacing-chip">Spacing: standard</button>
-            <p id="menu-line-spacing-chip" class="menu-chip" role="status">Standard · the usual line spacing</p>
-          </div>
-          <div class="menu-setting">
-            <button id="menu-reading-font" type="button" class="btn" onclick="menuSheetSetting('font')" aria-describedby="menu-reading-font-chip">Font: standard</button>
-            <p id="menu-reading-font-chip" class="menu-chip" role="status">Standard · the usual typeface</p>
-          </div>
-          <div class="menu-setting">
-            <button id="menu-show-costs" type="button" class="btn" onclick="menuSheetSetting('costs')" aria-pressed="false" aria-describedby="menu-show-costs-chip">Show costs on choices</button>
-            <p id="menu-show-costs-chip" class="menu-chip" role="status">Off · choices show no costs · locked choices still say why</p>
-          </div>
-          <div class="menu-setting">
-            <button id="menu-sound" type="button" class="btn" onclick="menuSheetSetting('sound')" aria-describedby="menu-sound-chip">Sound: on</button>
-            <p id="menu-sound-chip" class="menu-chip" role="status">On · the ship, and a little music</p>
-          </div>
-          <div id="menu-voices-setting" class="menu-setting hidden">
-            <button id="menu-voices" type="button" class="btn" onclick="menuSheetSetting('voices')" aria-describedby="menu-voices-chip">Voices: on</button>
-            <p id="menu-voices-chip" class="menu-chip" role="status">On · some lines are spoken, by AI voices made with ElevenLabs</p>
-          </div>
-          <p id="offline-line" class="menu-chip hidden">The game is on this device now, and it opens without a connection. Pictures you've already seen come with it.</p>
-        </div>
+        <p id="offline-line" class="set-note hidden">The game is on this device now, and it opens without a connection. Pictures you've already seen come with it.</p>
       </div>
     </div>
   </section>
@@ -226,13 +245,12 @@
   <section id="tutorial-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-heading">
     <div class="tutorial-panel">
       <h2 id="tutorial-heading">Top bar</h2>
-      <p id="tutorial-copy">Your first order has already moved one of these five numbers. When one runs low, some choices close.</p>
+      <p id="tutorial-copy">Your first order has already moved one of these four numbers. When one runs low, some choices close. Tap a number to see what moved it.</p>
       <ul id="tutorial-topfields">
         <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it, and then a name, to ask how they are.</li>
         <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
-        <li id="tutorial-field-coh"><span class="tutorial-field-label">Coh</span> — cohesion: how well the crew holds together, and whether they still follow you.</li>
-        <li id="tutorial-field-sup"><span class="tutorial-field-label">Sup</span> — supplies. Food and repairs both use them.</li>
-        <li id="tutorial-field-emb"><span class="tutorial-field-label">Emb</span> — embryos alive in the vault. The future.</li>
+        <li id="tutorial-field-coh"><span class="tutorial-field-label">Cohesion</span> — how well the crew holds together, and whether they still follow you.</li>
+        <li id="tutorial-field-sup"><span class="tutorial-field-label">Supplies</span> — food and repairs both use them.</li>
       </ul>
       <div class="tutorial-actions" role="group" aria-label="Tutorial controls">
         <button id="tutorial-skip" class="btn" type="button" onclick="skipTutorial()">Skip</button>
@@ -249,10 +267,8 @@
   <main id="main">
 
     <div id="tone-screen" class="hidden">
-      <div class="tone-bg" aria-hidden="true"></div>
       <div class="tone-panel">
-        <div class="tone-kicker">Content notice</div>
-        <h1 class="tone-title" id="tone-heading" tabindex="-1">Sunsplitter</h1>
+        <h1 class="tone-title" id="tone-heading" tabindex="-1">Before you start</h1>
         <p class="tone-body">
           Grim narrative survival. You are the Commander of the last ship out.
         </p>
@@ -264,7 +280,7 @@
           <li>Early choices return later. Resources gate options. Numbers are not decoration.</li>
         </ul>
         <p id="tone-remembers" class="ship-remembers hidden"></p>
-        <button class="btn btn-primary" type="button" onclick="acknowledgeTone()">I am 18 or over — continue</button>
+        <button class="btn btn-primary" type="button" onclick="acknowledgeTone()">I am 18 or over</button>
       </div>
     </div>
 
@@ -273,25 +289,21 @@
         <img id="title-ship-image" src="images/light/ship_exterior_2.webp" alt="" fetchpriority="low">
       </div>
       <h1 class="game-title" id="title-heading" tabindex="-1">Sunsplitter</h1>
-      <div class="game-subtitle" id="game-subtitle">v0.36</div>
       <div class="prologue">
         <p id="intro-line-1">Earth failed in a cascade measured in hours.</p>
         <p id="intro-line-2">The <em>Sunsplitter</em> was a colonization ark — built for thousands. Nine of you cleared the hatch.</p>
         <p id="intro-line-3">You are the Commander. The ship is damaged. The living are already arguing about what to save.</p>
       </div>
-      <p class="title-contract">
-        Choices have weight. The Future and the Living will both ask for blood.
-      </p>
+      <p id="title-run" class="title-run hidden" aria-hidden="true"></p>
       <p id="title-remembers" class="ship-remembers hidden"></p>
       <p id="title-sent" class="ship-remembers hidden" role="status"></p>
       <div class="title-actions">
         <p id="review-build-stamp" class="review-build-stamp hidden" role="status">Private review build</p>
         <button id="btn-resume" class="btn btn-primary hidden" type="button" onclick="resumeGame()">Continue</button>
-        <p id="resume-meta" class="resume-meta hidden"></p>
+        <p id="resume-meta" class="sr-only hidden"></p>
         <p id="title-save-chip" class="title-save-chip hidden" role="status"></p>
         <button id="btn-begin" class="btn btn-primary" type="button" onclick="startGame()">Begin</button>
-        <p id="title-save-note" class="title-save-note">Your run saves after every choice, in this browser on this device.</p>
-        <button id="btn-memory-board" class="btn hidden" type="button" onclick="openMemoryBoard('title')">Memory board</button>
+        <button id="btn-memory-board" class="btn btn-quiet hidden" type="button" onclick="openMemoryBoard('title')">Memory board</button>
         <div id="new-run-confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="new-run-title" aria-describedby="new-run-confirm-copy">
           <div class="saved-runs-panel new-run-panel">
             <h2 id="new-run-title" class="saved-runs-title">New run</h2>
@@ -338,6 +350,16 @@
             <label><input type="radio" name="commander-before" value="coat"><span><b>Nobody</b> <span class="commander-before-about">You drove the bus out to the pad. The Commander got off, and left a jacket.</span></span></label>
             <label><input type="radio" name="commander-before" value="" checked><span><b>You'd rather not say</b> <span class="commander-before-about">The crew will have to guess.</span></span></label>
           </fieldset>
+          <fieldset class="commander-field" id="commander-habit-group">
+            <legend>Two habits <span class="commander-opt">(optional, two at most)</span></legend>
+            <p class="commander-create-help">Each one adds an answer of its own to about five scenes, with the habit's name on it. It costs the same as the others there. Sometimes it gets you into trouble.</p>
+            <label><input type="checkbox" name="commander-habit" value="sleeper"><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="hands"><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="names"><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="liar"><span><b>Terrible liar</b> <span class="commander-before-about">You go red. Everybody can tell.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="nosy"><span><b>Has to know</b> <span class="commander-before-about">You read things that aren't yours.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="joker"><span><b>Jokes at the wrong moment</b> <span class="commander-before-about">It just comes out.</span></span></label>
+          </fieldset>
           <label class="commander-field">Callsign <span class="commander-req">(required)</span>
             <select id="commander-callsign" aria-label="Callsign">
               <option value="Ash">Ash</option>
@@ -381,14 +403,14 @@
             <button id="commander-create-ok" class="btn btn-primary" type="button" onclick="confirmCommanderCreate()">Begin run</button>
           </div>
         </div>
-        <button id="btn-gallery" class="btn hidden" type="button" onclick="openGallery()">Gallery</button>
-        <button id="btn-saved-runs" class="btn" type="button" onclick="showSavedRuns()" aria-haspopup="dialog">Saved runs</button>
+        <button id="btn-gallery" class="btn btn-quiet hidden" type="button" onclick="openGallery()">Gallery</button>
+        <button id="btn-saved-runs" class="btn btn-quiet" type="button" onclick="showSavedRuns()" aria-haspopup="dialog">Saved runs</button>
         <div id="saved-runs" class="hidden" role="dialog" aria-modal="true" aria-labelledby="saved-runs-title" aria-describedby="saved-runs-help">
           <div class="saved-runs-panel">
             <h2 id="saved-runs-title" class="saved-runs-title">Saved runs</h2>
-            <p id="saved-runs-help" class="saved-runs-help">Three slots on this device, one run in each. The run you are playing saves after every choice.</p>
+            <p id="saved-runs-help" class="saved-runs-help">Your run saves after every choice, in this browser on this device. There is room for three.</p>
             <fieldset class="saved-runs-slots">
-              <legend>Choose a slot</legend>
+              <legend class="sr-only">Choose a slot</legend>
               <label id="saved-runs-row-1" class="saved-runs-row" for="saved-runs-slot-1">
                 <input type="radio" name="save-slot" id="saved-runs-slot-1" value="1" aria-labelledby="saved-runs-slot-1-name" aria-describedby="saved-runs-slot-1-detail" checked onchange="selectSavedRunsSlot(1)">
                 <span class="saved-runs-row-text">
@@ -413,13 +435,16 @@
             </fieldset>
             <div class="saved-runs-actions" role="group" aria-label="Saved run actions">
               <button id="saved-runs-load" class="btn btn-primary hidden" type="button" onclick="loadSelectedSavedRun()">Load</button>
+              <details class="run-more">
+                <summary id="saved-runs-more">··· More for this slot</summary>
               <div class="save-transfer-actions" role="group" aria-label="Save transfer">
-                <p id="export-import-chip" class="export-import-chip">Load, Export, Import and Delete use the selected slot. Nothing is uploaded.</p>
+                <p id="export-import-chip" class="export-import-chip">For the slot you've picked. A saved file stays on your device. Nothing is uploaded.</p>
                 <button id="btn-export-save" class="btn hidden" type="button" onclick="exportSaveFile()">Export save</button>
                 <button id="btn-export-unreadable" class="btn hidden" type="button" onclick="exportUnreadableSaveFile()">Download unreadable save</button>
                 <button id="btn-import-save" class="btn" type="button" onclick="requestSaveImport()">Import save</button>
+                <button id="saved-runs-delete" class="btn hidden" type="button" onclick="requestDeleteSavedRun()">Delete</button>
               </div>
-              <button id="saved-runs-delete" class="btn hidden" type="button" onclick="requestDeleteSavedRun()">Delete</button>
+              </details>
               <div id="saved-runs-delete-confirm" class="saved-runs-delete-confirm hidden" role="group" aria-labelledby="saved-runs-delete-question">
                 <p id="saved-runs-delete-question" class="saved-runs-delete-question">Delete this slot? This can't be undone.</p>
                 <button id="saved-runs-delete-cancel" class="btn" type="button" onclick="cancelSavedRunsDelete()" aria-describedby="saved-runs-delete-question">Cancel</button>
@@ -430,64 +455,27 @@
             <p id="saved-runs-status" class="title-save-status saved-runs-status" aria-live="polite"></p>
           </div>
         </div>
-        <button id="btn-title-settings" class="btn" type="button" onclick="toggleTitleSettings()" aria-expanded="false" aria-controls="title-settings">Settings</button>
-        <!-- SUN-IPHONE-POLISH-01: every title setting, behind one button. -->
-        <div id="title-settings" class="hidden">
-        <div class="reader-setting-actions" role="group" aria-label="Reader setting">
-          <p id="show-costs-chip" class="show-costs-chip">Off · choices show no costs · locked choices still say why</p>
-          <button id="btn-show-costs" class="btn" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-describedby="show-costs-chip">Show costs on choices</button>
-        </div>
-        <div class="content-notice-actions" role="group" aria-label="Content notice">
-          <p id="content-notice-chip" class="content-notice-chip" role="status">Shows the content notice again · nothing is reset</p>
-          <button id="btn-content-notice" class="btn" type="button" onclick="revisitTone()" aria-describedby="content-notice-chip">Revisit content notice</button>
-        </div>
-        <div class="reader-settings-actions" role="group" aria-label="Reader settings">
-          <p id="text-pace-chip" class="text-pace-chip" role="status">Paced · tap for each new paragraph</p>
-          <button id="btn-text-pace" class="btn" type="button" onclick="toggleTextPace()" aria-describedby="text-pace-chip">Text: paced</button>
-          <p id="text-size-chip" class="text-size-chip" role="status">Standard · the usual size</p>
-          <button id="btn-text-size" class="btn" type="button" onclick="cycleTextSize()" aria-describedby="text-size-chip">Size: standard</button>
-          <p id="line-spacing-chip" class="line-spacing-chip" role="status">Standard · the usual line spacing</p>
-          <button id="btn-line-spacing" class="btn" type="button" onclick="cycleLineSpacing()" aria-describedby="line-spacing-chip">Spacing: standard</button>
-          <p id="reading-font-chip" class="reading-font-chip" role="status">Standard · the usual typeface</p>
-          <button id="btn-reading-font" class="btn" type="button" onclick="cycleReadingFont()" aria-describedby="reading-font-chip">Font: standard</button>
-        </div>
-        <div class="reader-settings-actions" role="group" aria-label="Sound setting">
-          <p id="sound-chip" class="sound-chip" role="status">On · the ship, and a little music</p>
-          <button id="btn-sound" class="btn" type="button" onclick="cycleSound()" aria-describedby="sound-chip">Sound: on</button>
-        </div>
-        <div id="voices-setting" class="reader-settings-actions hidden" role="group" aria-label="Voices setting">
-          <p id="voices-chip" class="voices-chip" role="status">On · some lines are spoken, by AI voices made with ElevenLabs</p>
-          <button id="btn-voices" class="btn" type="button" onclick="toggleVoices()" aria-describedby="voices-chip">Voices: on</button>
-        </div>
-        <div class="reader-settings-actions" role="group" aria-label="Picture setting">
-          <p id="cover-nudity-chip" class="cover-nudity-chip" role="status">Off · pictures show as drawn</p>
-          <button id="btn-cover-nudity" class="btn" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-describedby="cover-nudity-chip">Cover nudity in pictures</button>
-        </div>
-        </div>
-        <div class="reader-settings-actions" role="group" aria-label="Problem report">
-          <p id="title-report-chip" class="report-chip">Something wrong? Write to whoever sent you the game</p>
-          <button id="btn-report" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="title-report-chip">Report a problem</button>
-        </div>
+        <button id="btn-title-settings" class="btn btn-quiet" type="button" onclick="openTitleSettings()" aria-haspopup="dialog">Settings</button>
         <input id="save-import-file" class="hidden" type="file" accept="application/json,.json" aria-label="Import save file" onchange="handleSaveImportSelection(this)" />
         <p id="title-save-status" class="title-save-status" aria-live="polite"></p>
         <p id="home-screen-note" class="title-save-status hidden">Runs that you started in Safari stay in Safari. To carry one on here, use Export save there and Import save here, under Saved runs.</p>
+        <p id="safari-saves-note" class="title-save-status hidden">Safari can delete your runs if you stay away for a week. To keep them, add the game to your Home Screen, and play it from there.</p>
       </div>
     </div>
 
     <section id="cinematic-screen" class="hidden" aria-labelledby="cinematic-heading">
       <img id="cinematic-image" alt="" decoding="async" />
-      <div id="cinematic-body" class="cinematic-body">
+      <button id="cinematic-back" class="icon-btn" type="button" onclick="retreatCinematic()" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div id="cinematic-body" class="cinematic-body" onclick="advanceCinematic()">
         <h1 id="cinematic-heading" tabindex="-1"></h1>
         <div class="cinematic-caption" aria-live="polite" aria-atomic="true">
           <p id="cinematic-text"></p>
-          <p id="cinematic-progress"></p>
         </div>
       </div>
       <div class="cinematic-actions" role="group" aria-label="Cinematic controls">
-        <button id="cinematic-back" class="btn" type="button" onclick="retreatCinematic()">Back</button>
-        <button id="cinematic-pause" class="btn" type="button" onclick="toggleCinematicPause()" aria-pressed="false">Pause</button>
-        <button id="cinematic-next" class="btn" type="button" onclick="advanceCinematic()">Next</button>
-        <button id="cinematic-skip" class="btn btn-primary" type="button" onclick="finishCinematic()">Skip</button>
+        <button id="cinematic-skip" class="btn" type="button" onclick="finishCinematic()">Skip</button>
+        <p id="cinematic-progress"></p>
+        <button id="cinematic-next" class="btn btn-primary" type="button" onclick="advanceCinematic()">Read on</button>
       </div>
     </section>
 
@@ -495,9 +483,14 @@
       <h1 id="scene-heading" class="sr-only">Current scene</h1>
       <div id="story" role="region" aria-labelledby="scene-heading" tabindex="-1"></div>
       <div id="reveal-controls" class="hidden" role="group" aria-label="More of this scene">
-        <button id="reveal-next" type="button" onclick="readOnFromControl(event)" aria-label="Read on"><span class="reveal-mark" aria-hidden="true">▾</span> Read on</button>
+        <button id="reveal-next" type="button" onclick="readOnFromControl(event)" aria-label="Read on">Read on</button>
         <button id="reveal-all" type="button" onclick="showAllFromControl(event)" aria-label="Show all of this scene and its choices">Show all</button>
       </div>
+      <div id="hold-it" class="hidden" aria-hidden="true">
+        <p id="hold-line"></p>
+        <div id="hold-pad"><span id="hold-label"></span><span id="hold-how"></span></div>
+      </div>
+      <div id="posts-board" class="hidden" role="group" aria-label="The slate"></div>
       <div id="choices" role="group" aria-label="Choices"></div>
       <div id="choices-more" class="hidden" aria-hidden="true"><button id="choices-more-btn" type="button" tabindex="-1" onclick="showMoreChoices()"></button></div>
     </div>
@@ -508,61 +501,91 @@
       </div>
       <h1 class="ending-title" id="ending-title" tabindex="-1"></h1>
       <div class="ending-text" id="ending-text"></div>
-      <p id="ending-next-hint" class="ending-next-hint">Next: read what remains of the run.</p>
-      <button id="btn-what-remains" class="btn btn-primary" type="button" onclick="showWhatRemains()" aria-describedby="ending-next-hint">What remains</button>
+      <button id="btn-what-remains" class="btn btn-primary" type="button" onclick="showWhatRemains()">What remains</button>
       <button class="btn" type="button" onclick="playAgain()">Play Again</button>
     </div>
 
-    <div id="what-remains-screen" class="hidden">
-      <div id="what-remains-image-wrap">
-        <img id="what-remains-image" alt="" decoding="async" />
-      </div>
-      <h1 class="ending-title" id="what-remains-heading" tabindex="-1">What remains</h1>
-      <div class="ending-text" id="what-remains-text"></div>
-      <p id="remains-report-chip" class="report-chip">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
-      <button id="btn-report-remains" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
-      <h2 class="ending-subheading" id="what-remains-crew-heading">The crew</h2>
-      <button id="btn-remains-folds" class="btn hidden" type="button" onclick="toggleRemainsFolds()">Open all of it</button>
-      <div class="ending-text" id="what-remains-crew"></div>
-      <h2 class="ending-subheading hidden" id="what-remains-ship-heading">Also aboard</h2>
-      <div class="ending-text hidden" id="what-remains-ship"></div>
-      <h2 class="ending-subheading hidden" id="what-remains-road-heading">Something else was possible</h2>
-      <div class="ending-text hidden" id="what-remains-road"></div>
-      <section id="notebooks" class="hidden" aria-labelledby="notebooks-heading">
-        <h2 class="ending-subheading" id="notebooks-heading" tabindex="-1">Left on the table</h2>
-        <div class="ending-text hidden" id="notebook-page"></div>
-        <p id="notebook-chip" class="report-chip" role="status"></p>
-        <button id="btn-notebook-1" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
-        <button id="btn-notebook-2" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+    <!-- SUN-AFTER-THE-RUN-01: short pages, turned with the bar at the bottom (src/remains-pages.js). A page with nothing on it is passed by. -->
+    <div id="what-remains-screen" class="paged hidden">
+      <section class="remains-page" id="remains-page-faces">
+        <div id="what-remains-image-wrap">
+          <img id="what-remains-image" alt="" decoding="async" />
+        </div>
+        <h1 class="ending-title" id="what-remains-heading" tabindex="-1">What remains</h1>
+        <div id="what-remains-faces"></div>
       </section>
-      <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
-        <label for="log-line-text">Leave a line in the log</label>
-        <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
-        <button class="btn" type="submit">Write it down</button>
-        <p id="log-line-chip" class="report-chip" role="status"></p>
-      </form>
-      <button id="btn-run-log" class="btn hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
-      <p id="ending-card-chip" class="report-chip" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
-      <img id="ending-card-preview" class="hidden" alt="" />
-      <button id="btn-ending-card" class="btn" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
-      <p id="ship-link-chip" class="report-chip" role="status"></p>
-      <button id="btn-ship-link" class="btn" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
-      <button id="btn-report-remains-end" class="btn" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
-      <button id="btn-memory-board-remains" class="btn hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
-      <button class="btn" type="button" onclick="showScreen('ending')">Return to ending</button>
-      <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
-      <button class="btn" type="button" onclick="playAgain()">Play Again</button>
+      <section class="remains-page hidden" id="remains-page-run">
+        <h2 class="ending-title" tabindex="-1">How it went</h2>
+        <div class="ending-text" id="what-remains-text"></div>
+        <h3 class="ending-subheading hidden" id="what-remains-road-heading">Something else was possible</h3>
+        <div class="ending-text hidden" id="what-remains-road"></div>
+      </section>
+      <section class="remains-page hidden" id="remains-page-crew">
+        <h2 class="ending-title" id="what-remains-crew-heading" tabindex="-1">The crew</h2>
+        <div class="ending-text" id="what-remains-crew"></div>
+        <button id="btn-remains-folds" class="btn btn-quiet hidden" type="button" onclick="toggleRemainsFolds()">Open all of it</button>
+      </section>
+      <section class="remains-page hidden" id="remains-page-ship">
+        <h2 class="ending-title hidden" id="what-remains-ship-heading" tabindex="-1">Also aboard</h2>
+        <div class="ending-text hidden" id="what-remains-ship"></div>
+      </section>
+      <section class="remains-page hidden" id="remains-page-table">
+        <h2 class="sr-only" tabindex="-1">On the table, and in the log</h2>
+        <section id="notebooks" class="hidden" aria-labelledby="notebooks-heading">
+          <h3 class="ending-title" id="notebooks-heading" tabindex="-1">Left on the table</h3>
+          <div class="ending-text hidden" id="notebook-page"></div>
+          <p id="notebook-chip" class="report-chip" role="status"></p>
+          <button id="btn-notebook-1" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+          <button id="btn-notebook-2" class="btn hidden" type="button" aria-describedby="notebook-chip"></button>
+        </section>
+        <form id="log-line" class="hidden" onsubmit="writeLogLine(); return false">
+          <label for="log-line-text">Leave a line in the log</label>
+          <input id="log-line-text" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" onchange="writeLogLine()" aria-describedby="log-line-chip" />
+          <button class="btn" type="submit">Write it down</button>
+          <p id="log-line-chip" class="report-chip" role="status"></p>
+        </form>
+      </section>
+      <section class="remains-page hidden" id="remains-page-keep">
+        <h2 class="ending-title" tabindex="-1">Keep this run</h2>
+        <div class="set-group">
+          <button id="btn-run-log" class="set-row hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
+          <button id="btn-return-ending" class="set-row" type="button" onclick="showScreen('ending')">Read the ending again</button>
+          <button id="btn-memory-board-remains" class="set-row hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
+        </div>
+        <img id="ending-card-preview" class="hidden" alt="" />
+        <div class="set-group">
+          <button id="btn-ending-card" class="set-row" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
+          <p id="ending-card-chip" class="set-note" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
+          <button id="btn-ship-link" class="set-row" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
+          <p id="ship-link-chip" class="set-note" role="status"></p>
+          <button id="btn-report-remains" class="set-row" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
+          <p id="remains-report-chip" class="set-note">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
+        </div>
+        <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
+      </section>
+      <div class="page-bar" role="group" aria-label="Pages">
+        <button id="remains-back" class="btn" type="button" onclick="remainsBack()">Skip to the end</button>
+        <p id="remains-progress" role="status"></p>
+        <button id="remains-next" class="btn btn-primary" type="button" onclick="remainsNext()">Next</button>
+      </div>
     </div>
 
-    <section id="gallery-screen" class="hidden" aria-labelledby="gallery-heading">
+    <section id="gallery-screen" class="paged hidden" aria-labelledby="gallery-heading">
       <h1 class="ending-title" id="gallery-heading" tabindex="-1">Gallery</h1>
-      <button id="gallery-hours" class="btn hidden" type="button" onclick="openPrivateHours()">Private hours and endings</button>
-      <ul id="gallery-grid" class="gallery-grid" aria-labelledby="gallery-heading"></ul>
-      <div class="gallery-pager" role="group" aria-label="Gallery pages">
-        <button id="gallery-earlier" class="btn hidden" type="button" onclick="galleryPage(-1)">Earlier</button>
-        <button id="gallery-more" class="btn hidden" type="button" onclick="galleryPage(1)">Later</button>
+      <div class="set-group">
+        <button id="gallery-hours" class="set-row hidden" type="button" onclick="openPrivateHours()">Private hours and endings</button>
       </div>
-      <button id="gallery-back" class="btn" type="button" onclick="closeGallery()">Back to title</button>
+      <div id="gallery-people" class="gallery-people hidden" role="group" aria-label="Whose pictures">
+        <button class="gallery-person" type="button" data-who="" onclick="showGalleryPerson('')"><i></i><b>All</b></button>
+      </div>
+      <ul id="gallery-grid" class="gallery-grid" aria-labelledby="gallery-heading"></ul>
+      <div class="page-bar">
+        <button id="gallery-back" class="btn" type="button" onclick="closeGallery()">Back to title</button>
+        <div class="gallery-pager" role="group" aria-label="Gallery pages">
+          <button id="gallery-earlier" class="btn hidden" type="button" onclick="galleryPage(-1)">Earlier</button>
+          <button id="gallery-more" class="btn btn-primary hidden" type="button" onclick="galleryPage(1)">Later</button>
+        </div>
+      </div>
       <div id="gallery-viewer" class="hidden" role="dialog" aria-modal="true" aria-label="Picture viewer">
         <div id="gallery-viewer-frame">
           <img id="gallery-viewer-image" alt="" decoding="async" />
@@ -575,30 +598,29 @@
       </div>
     </section>
 
-    <section id="hours-screen" class="hidden" aria-labelledby="hours-heading">
+    <section id="hours-screen" class="paged hidden" aria-labelledby="hours-heading">
       <div id="hours-index">
         <h1 class="ending-title" id="hours-heading" tabindex="-1">Private hours and endings</h1>
         <p class="ending-next-hint">Kept as you played them, to read again.</p>
         <div id="hours-list"></div>
-        <button id="hours-back" class="btn btn-primary" type="button" onclick="closePrivateHours()">Back to gallery</button>
+        <div class="page-bar"><button id="hours-back" class="btn btn-primary" type="button" onclick="closePrivateHours()">Back to gallery</button></div>
       </div>
       <article id="hours-reader" class="hidden" aria-labelledby="hours-reader-title">
         <h1 class="ending-title" id="hours-reader-title" tabindex="-1"></h1>
         <div id="hours-page"></div>
-        <button id="hours-reader-back" class="btn btn-primary" type="button" onclick="closePrivateHour()">Back to the list</button>
+        <div class="page-bar"><button id="hours-reader-back" class="btn btn-primary" type="button" onclick="closePrivateHour()">Back to the list</button></div>
       </article>
     </section>
 
     <!-- SUN-READ-RUN-01 (L-062): the finished run, first screen to ending. Filled when it opens. -->
-    <section id="run-log-screen" class="hidden" aria-labelledby="run-log-heading">
+    <section id="run-log-screen" class="paged hidden" aria-labelledby="run-log-heading">
       <h1 class="ending-title" id="run-log-heading" tabindex="-1">This run</h1>
-      <button class="btn" type="button" onclick="closeRunLog()">Return to what remains</button>
       <p id="run-log-note" class="ending-next-hint hidden"></p>
       <ol id="run-log-list" class="backlog-list scene-text" role="list"></ol>
-      <button class="btn btn-primary" type="button" onclick="closeRunLog()">Return to what remains</button>
+      <div class="page-bar"><button class="btn btn-primary" type="button" onclick="closeRunLog()">Return to what remains</button></div>
     </section>
 
-    <section id="memory-screen" class="hidden" aria-labelledby="memory-heading">
+    <section id="memory-screen" class="paged hidden" aria-labelledby="memory-heading">
       <h1 class="ending-title" id="memory-heading" tabindex="-1">Memory board</h1>
       <h2 class="ending-subheading" id="memory-endings-heading">Endings</h2>
       <ul id="memory-endings" class="memory-endings" aria-labelledby="memory-endings-heading"></ul>
@@ -616,9 +638,9 @@
       <h2 class="ending-subheading" id="memory-forks-heading">Forks</h2>
       <p id="memory-legend" class="ending-next-hint hidden">◌ Something else was possible here.</p>
       <ul id="memory-forks" class="memory-forks" aria-labelledby="memory-forks-heading"></ul>
-      <div class="memory-actions" role="group" aria-label="Memory board actions">
-        <button id="memory-back" class="btn btn-primary" type="button" onclick="closeMemoryBoard()">Back to title</button>
+      <div class="page-bar" role="group" aria-label="Memory board actions">
         <button id="memory-forget" class="btn hidden" type="button" onclick="showMemoryForgetConfirm()">Forget this ship</button>
+        <button id="memory-back" class="btn btn-primary" type="button" onclick="closeMemoryBoard()">Back to title</button>
       </div>
       <div id="memory-forget-confirm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="memory-forget-copy">
         <p id="memory-forget-copy">Forget every ending, fork, keepsake, picture and private hour this ship remembers? Saved runs and settings are kept.</p>
@@ -631,15 +653,21 @@
 
   </main>
 
+  <!-- SUN-THE-TURN-01: on a phone, under the picture. src/turn.js puts "Read on" and "Show all" at its right end while there is more to read. -->
+  <div id="turn-bar" class="hidden" role="group" aria-label="Reading">
+    <button id="turn-picture" type="button" onclick="openPlateViewer(event)">Picture only</button>
+    <button id="turn-read-back" type="button" class="hidden" onclick="turnReadBack()">Read back</button>
+    <button id="turn-ask" type="button" class="hidden" onclick="turnAskPressed()"></button>
+  </div>
+
   <div id="meta" class="hidden">
     <span id="scene-id" aria-hidden="true"></span>
     <span id="save-hint" class="save-hint" aria-live="polite"></span>
     <span id="save-status" class="save-status" aria-live="polite"></span>
     <div class="meta-actions">
       <button id="meta-text-pace" type="button" onclick="toggleTextPace()" title="Paced: a new paragraph per tap. Instant: the whole scene at once.">Text: paced</button>
-      <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="false" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
+      <button id="btn-show-costs-meta" type="button" onclick="toggleShowCosts()" aria-pressed="true" aria-label="Show costs on choices" title="Show costs on choices">Costs</button>
       <button id="meta-cover-nudity" type="button" onclick="toggleCoverNudity()" aria-pressed="false" aria-label="Cover nudity in pictures" title="Cover nudity in pictures">Cover nudity</button>
-      <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" title="Save, load, reader settings, return to title">Menu</button>
     </div>
   </div>
 
@@ -803,10 +831,25 @@ function acknowledgeTone() {
 <script src="src/scenes-139.js"></script>
 <script src="src/scenes-140.js"></script>
 <script src="src/scenes-141.js"></script>
+<script src="src/scenes-142.js"></script>
+<script src="src/scenes-143.js"></script>
+<script src="src/scenes-144.js"></script>
+<script src="src/scenes-145.js"></script>
+<script src="src/scenes-146.js"></script>
+<script src="src/scenes-147.js"></script>
+<script src="src/scenes-148.js"></script>
 <script src="src/keepsakes.js"></script>
 <script src="src/first-night.js"></script>
 <script src="src/small-answers.js"></script>
 <script src="src/crew-word.js"></script>
+<script src="src/crew-history.js"></script>
+<script src="src/choice-made.js"></script>
+<script src="src/free-time.js"></script>
+<script src="src/hangouts-men.js"></script>
+<script src="src/hangouts-baths.js"></script>
+<script src="src/conversation.js"></script>
+<script src="src/turn.js"></script>
+<script src="src/away-note.js"></script>
 <script src="src/late-alarms.js"></script>
 <script src="src/button-order.js"></script>
 <script src="src/ship-memory.js"></script>
@@ -822,16 +865,26 @@ function acknowledgeTone() {
 <script src="src/menu-sheet.js"></script>
 <script src="src/memory-board.js"></script>
 <script src="src/ending-card.js"></script>
+<script src="src/remains-pages.js"></script>
 <script src="src/ship-link.js"></script>
 <script src="src/notebooks.js"></script>
 <script src="src/run-log.js"></script>
 <script src="src/report.js"></script>
 <script src="src/private-hours.js"></script>
 <script src="src/read-before.js"></script>
+<script src="src/hold-it.js"></script>
+<script src="src/habits.js"></script>
 <script src="src/offline.js"></script>
-<script src="src/second-telling.js"></script>
-<script src="src/third-telling.js"></script>
+<script src="src/scene-heads.js"></script>
+<script src="src/tellings.js"></script>
+<script src="src/tellings-1-first-orders.js"></script>
+<script src="src/tellings-2-vault.js"></script>
+<script src="src/tellings-3-jiro-and-vess.js"></script>
+<script src="src/tellings-4-corridor.js"></script>
+<script src="src/tellings-5-last-order.js"></script>
+<script src="src/scene-asks.js"></script>
 <script src="src/hitl-unshadow.js"></script>
+<script src="src/top-bar.js"></script>
 <script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>
 <script src="src/voices.js"></script>

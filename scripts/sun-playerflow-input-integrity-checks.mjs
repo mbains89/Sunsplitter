@@ -17,10 +17,6 @@ function checks() {
   let clock = 10000;
   Date.now = () => clock;
   const choices = document.getElementById("choices");
-  Object.defineProperty(choices, "innerHTML", {
-    get() { return this.__html || ""; },
-    set(value) { this.__html = value; this.children = []; }, configurable: true
-  });
   const create = document.createElement;
   document.createElement = function(tag) {
     const element = create(tag), listeners = new Map();
@@ -85,7 +81,7 @@ function checks() {
         const button = prepare(fixture), label = width + "x" + height + " seed=" + fixture.seed + " " + sequence;
         const source = scenes[state.scene];
         const offer = (typeof source.choices === "function" ? source.choices() : source.choices)
-          .find(c => button.innerHTML.includes(c.text));
+          .find(c => button.innerHTML.includes(c.text) || button.innerHTML.includes(escapeHtml(c.text)));
         check(!!offer, label + " rendered offer found");
         if (sequence.includes("tap") || sequence.startsWith("touchstart")) {
           emit(button, "touchstart"); emit(button, "touchend");

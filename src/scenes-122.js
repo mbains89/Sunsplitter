@@ -32,13 +32,13 @@ function roomsWayLine(call) {
   const way = roomsWay(call);
   if (!way) return "";
   return {
-    lena: { surgery: `\n\nThere is one other way, and it's down the corridor, with its lamp on. "I know what you're going to say," says Lena. "It would have to be marrow. It takes a surgeon and a patient, and I'm both."` },
+    lena: { surgery: `\n\nLena: There's the surgery, and I know what you're going to say. It would have to be marrow. It takes a surgeon and a patient, and I'm both.` },
     tomas: { suits: `\n\nThe suit on the rack is one of the old ones. There's a row of better ones down the corridor, in glass.` },
     elias: {
-      archive: `\n\nOn the drawings that everybody uses, there's nothing on this side of the wall but wall. Those aren't the drawings of this ship.`,
+      archive: `\n\nThe drawings that everybody uses don't show a handle on this side. Those aren't the drawings of this ship.`,
       suits: `\n\nThe station suit has nine minutes in it. There's a row of suits down the corridor with sixty.`
     },
-    mira: { lathe: `\n\n"There's a machine shop," says Mira. She says it slowly, as if somebody might be listening. "The remote only needs its gear."` }
+    mira: { lathe: `\n\nMira: There's a machine shop. I could work the board from out here, if the remote had its gear.` }
   }[call][way] || "";
 }
 
@@ -47,22 +47,21 @@ function roomsWayChoice(call, next) {
   const way = roomsWay(call), base = { next, flag: { ["way_" + call]: way }, alive: call };
   if (!way) return [];
   if (call === "lena") return [{ ...base, text: "Use the operating room. She can tell us what to do.", next: "clock_marrow", effects: { supplies: -5 }, requires: { supplies: { min: 5 } } }];
-  if (call === "tomas") return [{ ...base, text: "Give him one of the suits with an hour in it.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
-    { who: "tomas", text: state.flags.room_suits === "ours" ? `There isn't one with his name on it yet, and the only one that fits him is yours. He goes out as COMMANDER. "Don't get used to it," says Tomas. He might be saying it to the suit.`
-      : `"Mr. Lindqvist," says Tomas, to the front of the suit. "I'll have him back by supper."` },
-    `It's twelve minutes' work, and he takes half an hour. He seats the collar, and he goes round it again to be sure of it. Nobody has ever had the time to do that before. It goes home straight.`,
-    { who: "tomas", text: `When he comes in there are forty-one minutes left in the tank. He sits down on the bench with the helmet in his lap, and he just breathes some of them.` }] }];
-  if (call === "elias" && way === "archive") return [{ ...base, text: "Get out the drawings of the ship as she was built.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
-    `It's on the last sheet, very small, in pencil. Behind the paneling, on this side of the wall, there's a handle. You take the panel off, and there it is, painted the same gray as everything else. It's got a paper tag on it. IN CASE.`,
-    { who: "elias", text: `It takes two of you to turn it. The dog goes home with a noise like a dropped tray, and the gauge goes flat. Elias reads the tag, both sides. "Who signed for this?" he says.` },
-    { who: "elias", text: `Nobody did. It isn't on any order. Somebody had just thought that there ought to be one. Elias puts the tag back on, and ties it, and rests his hand flat on the wall for a moment before he goes.` }] }];
-  if (call === "elias") return [{ ...base, text: "Send him in with an hour of air on his back.", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, reply: [
-    { who: "elias", text: `He goes in without hurrying. You can hear him through the wall, getting comfortable on the handle. At nine minutes the old suit would have been finished. At ten he starts to hum.` },
-    { who: "elias", text: `Nobody has ever heard Elias hum. It's a waltz. He gets the middle part wrong every time, and goes back for it. "Pressure's flat," he says, at fourteen minutes. "I can stop whenever you like." Nobody says anything, so he does the middle part again.` }] }];
-  return [{ ...base, text: "Open the machine shop, and cut a new gear for the remote.", effects: { supplies: -4, integrity: -2 }, requires: { supplies: { min: 4 }, integrity: { min: 12 } }, reply: [
-    { who: "mira", text: `"It's got forty teeth," says Mira. "That's a morning's work, and I've got eleven minutes." She pulls the cloth off the lathe. She looks at the brass thing that's still in it. She counts round the edge with her fingernail, and stops, and goes round again.` },
-    { who: "mira", text: `"Thirty-one," she says. "He'd done thirty-one. It's this gear. It was always for this." She cuts the other nine. It's ugly on one side, and beautiful on the other, and it goes on the remote as if it had been expected.` },
-    `The traces lie down flat, with nobody in the bay at all. Mira pins the note up over the board. BACK AFTER LUNCH.`] }];
+  if (call === "tomas") return [{ ...base, text: "Give him one of the good suits. It has an hour of air.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
+    { who: "tomas", text: state.flags.room_suits === "ours" ? `The only one that fits him is yours. He goes out as COMMANDER.\n\nTomas: Don't get used to it.`
+      : `He reads the name on the front of the suit.\n\nTomas: Mr. Lindqvist. I'll have him back by supper.` },
+    { who: "tomas", text: `It's twelve minutes' work, and he takes nineteen, to get it straight. Then he sits down with the helmet in his lap, and just breathes some of what's left.` }] }];
+  if (call === "elias" && way === "archive") return [{ ...base, text: "Look at the old drawings. There may be a second handle.", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, reply: [
+    `It's on the last sheet, in pencil: a handle behind the paneling, on this side. It has a paper tag on it. IN CASE. The dog goes home with a noise like a dropped tray.`,
+    { who: "elias", text: `Elias: Who signed for this?` },
+    `Nobody did.` ] }];
+  if (call === "elias") return [{ ...base, text: "Give him one of the good suits. It has an hour of air.", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, reply: [
+    { who: "elias", text: `At nine minutes the old suit would have been finished. At ten he starts to hum. Nobody has ever heard Elias hum. It's a waltz.` },
+    { who: "elias", text: `Elias: Pressure's flat. I can stop whenever you like.` },
+    { who: "elias", text: `Nobody says anything, so he does the middle part again.` }] }];
+  return [{ ...base, text: "Cut a gear for the remote. Nobody has to go in.", effects: { supplies: -4, integrity: -2 }, requires: { supplies: { min: 4 }, integrity: { min: 12 } }, reply: [
+    { who: "mira", text: `Mira: It's got forty teeth, and there's one in the lathe already. He'd done thirty-one. It was always for this.` },
+    { who: "mira", text: `She cuts the other nine. The pumps quiet down, with nobody in the bay at all.` }] }];
 }
 
 // What Remains, by way of livesWayRemains: how they came out of it. Text only.
@@ -76,10 +75,10 @@ const ROOMS_WAY_REMAINS = {
 // The baths in the crisis. Read by CRISIS_WAYS (src/scenes-101.js).
 const ROOMS_CRISIS_WAY = {
   due: () => roomsOn() && roomFixed("baths"),
-  breath: { line: () => isAlive("mira") ? `"Air will go through water," says Mira. "The film won't. We've got rather a lot of water. It's got a beach on it."`
+  breath: { line: () => isAlive("mira") ? `Mira: Air will go through water. The film won't. We've got rather a lot of water. It's got a beach on it.`
       : `The air's bad everywhere except in the baths. Nobody noticed at first. They only noticed that everybody was in the baths.`,
     choice: { text: "Put all the ship's air through the baths.", next: "breath_bath", effects: { supplies: -4 }, lean: { living: 1 } } },
-  custody: { line: () => isAlive("mira") ? `"I'd like to point out," says Mira, "that we own four hundred tons of cold water. I've been waiting for somebody else to say it."`
+  custody: { line: () => isAlive("mira") ? `Mira: I'd like to point out that we own four hundred tons of cold water. I've been waiting for somebody else to say it.`
       : `Nobody has mentioned the baths. It's four hundred tons, and it's the coldest thing on the ship.`,
     choice: { text: "Run the vault's heat into the baths.", next: "custody_bath", effects: { integrity: -3, supplies: -2 }, lean: { living: 1 } } }
 };

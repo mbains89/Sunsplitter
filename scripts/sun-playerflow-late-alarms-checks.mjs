@@ -14,7 +14,7 @@ import { ROOT } from "./verify/shared.mjs";
 const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
 
 const out = run(`
-  hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
+  ownStories = () => null; hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own
   const r = {}, DOORS = ["warmth_meal", "warmth_laughter", "warmth_music", "pair_favor", "pair_grudge", "pair_seal", "pair_burn", "pair_fix", "quiet_tomas_done", "cards_night", "outside_with", "book", "radio", "drift"];
   const start = (order, doors, more = {}) => { beginFreshCampaign({}); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
     Object.assign(state.flags, { vault_sacrifice: "future", vote: "cold", hour: "lena", vault_count: "asked", act1_left: "none", calls_left: order, telling: "a", lives_draw: "poppies-eaten-half", matter_two: "none", matter_end: "none", evening_from: privateHours(), evening: 0 }, more);
@@ -58,7 +58,7 @@ assert.deepEqual(out.secondBack, ["act3_spine_next", true, "tomas", "act3_spine_
 assert.ok(/crackers/.test(out.secondLines[0]) && /slept in them/.test(out.secondLines[1]));
 assert.equal(out.third, "tomas_break", "the third waits for the way out");
 assert.deepEqual([out.dead, out.older, out.crisis], ["act3_spine_next", "act3_spine_next", true]);
-assert.deepEqual(out.quiet, ["intimacy_window"], "a quiet corridor still has its private evening");
+assert.ok(out.quiet.length > 0 && out.quiet.every(next => /^(bond|pursuit|romance)_/.test(next)), "a quiet corridor still has its private evening"); // SUN-FREE-TIME-01: on their own pages
 assert.ok(out.doors > 0 && out.open > 1);
 assert.equal(Object.keys(out.deaths).length, 6);
 for (const [id, [dead, words, speech]] of Object.entries(out.deaths)) assert.ok(dead && words >= 45 && words <= 110 && !speech, `${id}: ${words} words`);

@@ -15,7 +15,7 @@ BEFORE.boat = {
       text: "This isn't your first ship. The first one was the Patience. She carried ore, and there were thirty-one of you." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "You shut a door, and there were six people on the other side of it. You brought twenty-five home. It took the inquiry four months to say that you'd done everything right." },
-    { art: "images/onboarding_background.jpg", alt: "An empty corridor in red alarm light, one wall broken through.",
+    { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. You know that color. In the medical bay, a man is dying on the next table, and you've counted the doors before you open your eyes." }
   ],
 
@@ -45,8 +45,8 @@ Elias hasn't been watching the table. He has been watching your hands.
   says: {
     wake: { at: "last", line: () => `You lie still and listen to her, the way you would to somebody's chest. There's something open that ought to be shut, forward, on the left. She isn't the Patience. You listen again, to make sure.` },
     intro_lena: { at: "end",
-      fix: raw => !state.memories.includes(before().wake.memory) ? raw : raw.replace("Rourke died while you were asking for a report.", "Rourke died while you were trying the hatch.").replace("He died in the middle of your question. She has written down which one.", "He died while you had your back to him. She has written down what you were doing."),
-      line: () => `${opensOtherwise() ? "" : "She has turned to go, and she turns back. "}"They teach the Patience," she says. "I had a whole afternoon on it. I'd have shut it, too. I wouldn't have slept, either.${opensOtherwise() ? "" : " I'd give you something, but I haven't got anything."}"` },
+      fix: raw => !state.memories.includes(before().wake.memory) ? raw : raw.replace("Rourke died while you were asking for a report.", "Rourke died while you were trying the hatch.").replace("He died in the middle of your question", "He died while you had your back to him").replace("She has written down which one.", "She has written down what you were doing."),
+      line: () => `${opensOtherwise() || (toldAgain() && !toldThird()) ? "" : "She has turned to go, and she turns back. "}"They teach the Patience," she says. "I had a whole afternoon on it. I'd have shut it, too. I wouldn't have slept, either.${opensOtherwise() ? "" : " I'd give you something, but I haven't got anything."}"` },
     intro_elias: { at: "last", line: () => `"They asked me about you," he says. "When they wanted somebody for this. I told them to pick the one who'd already shut a door."` },
     status: { at: "last", line: () => `You've counted them twice before you notice that you're doing it. On the last ship it used to come out at twenty-five. You'd do it again, every time, in case.` },
     lead_prompt: { at: "end", line: () => `"There's a joke, as well," he says. "It goes, have you heard, the Commander's lost Patience." He doesn't smile. "I thought that you'd sooner get it from me."` },
@@ -62,7 +62,7 @@ Elias hasn't been watching the table. He has been watching your hands.
   },
 
   event: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/corridor_variant_3.jpg",
     text: () => `At three in the morning the alarm goes off, on every deck. It's you. You did it. You're standing at the end of the corridor with a stopwatch.
 
 There are nine pressure doors between the berths and the bow. You want every one of them shut, with everybody on the right side of it.${beforeCrew({

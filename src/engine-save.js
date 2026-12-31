@@ -43,6 +43,7 @@
 //   sunsplitter_text_size_v1       text size (engine.js)
 //   sunsplitter_line_spacing_v1    line spacing (engine.js)
 //   sunsplitter_reading_font_v1    reading font (engine.js)
+//   sunsplitter_dim_read_v1        text read before: dimmed or as new (read-before.js)
 //   sunsplitter_sound_v1           sound: on, low or off (audio.js, L-063)
 //   sunsplitter_voices_v1          voices: on or off (voices.js, L-090)
 //   sunsplitter_tutorial_seen_v1   first-run tutorial seen (engine-opening.js)
@@ -387,6 +388,7 @@ function safeImportTree(value, depth, budget) {
   return true;
 }
 
+let saveFlagDomains = null; // which words each flag may hold: made at the first save that is read, and kept (SUN-SCENE-COVERAGE-02)
 function validImportedSnapshot(data) {
   if (!safeImportTree(data, 0, { count: 0 }) || !validSnapshotShape(data)) return false;
   const schema = data.v == null ? MIN_IMPORT_SCHEMA_VERSION : data.v;
@@ -417,7 +419,7 @@ function validImportedSnapshot(data) {
     "vault_face_read", "vess_intimate", "warmth_laughter", "warmth_meal", "warmth_music", "water_vented"
   ]);
   // Lists, not Sets: a save sets a few flags, and a Set of every order the map can come in took longer to build than all the rest.
-  const flagDomains = {
+  const flagDomains = saveFlagDomains = saveFlagDomains || {
     abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.
@@ -428,6 +430,10 @@ function validImportedSnapshot(data) {
     terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: Object.keys(scenes),
     ...SMALL_DOMAINS, said_now: SMALL_IDS, // SUN-SMALL-ANSWERS-01
     // SUN-COMMANDER-PAST-01
+    habits: habitValues(), // SUN-TWO-HABITS-01
+    ...Object.fromEntries(POST_KEYS.map(post => ["post_" + post, LIVING_CREW_KEYS])), posts_end: ["well", "held", "hurt"], // SUN-POSTS-01
+    posts_to: `breath_racks breath_trunks breath_garden breath_blacksleep breath_alone breath_oneroom breath_bled breath_bath before_breath
+      custody_possession custody_thaw custody_severed custody_shared custody_alone custody_steam custody_shares custody_bath before_custody`.split(/\s+/),
     before: BEFORE_KEYS, before_did: BEFORE_KEYS.flatMap(key => BEFORE[key].event.choices.map(c => c.did)), before_told: ["elias"],
     before_end: BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].ends).filter(end => end !== "none")), before_with: [...new Set(BEFORE_KEYS.flatMap(key => Object.keys(BEFORE[key].late.who)))],
     // SUN-COURSE-MAP-01 (L-068)
@@ -462,7 +468,7 @@ function validImportedSnapshot(data) {
     rooms_draw: roomLists(ROOMS_DRAWN), rooms_was: roomLists(ROOMS_DRAWN), rooms_frail: ROOM_KEYS, rooms_stop: ["1", "2", "3"], rooms_fixed: [1, 2, 3].flatMap(roomLists),
     rooms_last: ["none", "closet", ...ROOM_KEYS], rooms_gone: ["none", ...ROOM_KEYS], room_surgery: ["hers", "taught", "kept"], room_baths: ["swim", "reserve"],
     room_kitchen: ["table", "stores"], room_cinema: ["fridays", "seats"], room_lathe: ["hers", "mending"], room_suits: ["names", "ours"],
-    baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
+    baths_night: ["all", "alone", ...Object.keys(BATHS_NIGHTS)], bath_with: Object.keys(BATHS_NIGHTS), ...Object.fromEntries(CLOSE_PARTNERS.map(who => [`bath_${who}`, ["showers", "slow", "talk"]])), cinema_end: ["rows", "light", "stopped"], rooms_supper: ["table", "film"],
     // SUN-CREW-SECRET-01 (L-067)
     secret: SECRET_HOLDERS, secret_was: SECRET_HOLDERS, secret_asked: SECRET_HOLDERS,
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
@@ -533,14 +539,23 @@ function validImportedSnapshot(data) {
     way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"],
     alarm_elias: ["sealant", "brace", "out", "stayed"], alarm_mira: ["both"], alarm_lena: ["ordered", "vault", "taught", "hers"], alarm_tomas: ["loose", "hull", "line", "ordered"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
-    farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
+    farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "door_talk", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
+    talk: Object.keys(TALKS).flatMap(key => TALKS[key].says.map((_, i) => `${key}-${i + 1}`)), // SUN-LET-THEM-TALK-01
+    lead_from: Object.keys(LEAD_AFTER), ...Object.fromEntries(Object.keys(LEADS).map(who => [`lead_${who}`, leadValues()])), // SUN-WHO-LEADS-01
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
-    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
+    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_held: ["all", "shared"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
     waited: ["no", ...CLOSE_PARTNERS.flatMap(who => ["lena", "tomas", "elias", "mira"].filter(dead => dead !== who).map(dead => `${who}_${dead}`))], // SUN-UNDER-PRESSURE-01
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
+    want_lena: ["slept", "torn", "first"], had_lena: ["signed", "sat", "kept", "done", "left"], want_elias: ["opened", "hour", "off"], had_elias: ["round", "both", "watch", "done", "left"],
+    want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
+    wire: ["shut", "space", "woke"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
+    red_light: ["held", "sent", "moved"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm"], good_night_end: ["you", "all", "log"],
+    want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
+    want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
+    sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01
     tap: ["wrench", "manual", "door", "bed"], tap_by: ["elias-tomas", "elias-jiro", "tomas-jiro", "elias-tomas-jiro"], tap_over: ["pocket", "told", "game"], tap_end: ["mira", "graph", "on", "kept", "elias", "tomas", "jiro"], // SUN-IN-ON-IT-01
     rob: ["glue", "feet", "laces"], rob_say: ["won", "slow", "sit"], rob_end: ["guard", "bed", "boot", "pair", "stolen"], // SUN-IN-ON-IT-01
     lander: ["go", "watch", "secret"], lander_by: ["elias-jiro", "tomas-jiro", "elias-tomas-jiro"], lander_how: ["shout", "out", "bet"], lander_end: ["like", "list", "sat"], // SUN-IN-ON-IT-01
@@ -585,8 +600,10 @@ function validImportedSnapshot(data) {
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
+    if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
+    if (key === "own_was") return isOwnList(value);
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);
@@ -959,7 +976,8 @@ function getSaveMeta(slot) {
       savedAt: data.savedAt || 0,
       survivors: data.survivors,
       deadCount: Array.isArray(data.dead) ? data.dead.length : 0,
-      livingCrew: visibleLivingCrewCountFrom(data.dead, data.recovered)
+      livingCrew: visibleLivingCrewCountFrom(data.dead, data.recovered),
+      aboard: visibleLivingCrewFrom(Array.isArray(data.dead) ? data.dead : [], data.recovered || {})
     };
   } catch (e) {
     return null;
@@ -1602,6 +1620,7 @@ function clearSaveWriteFailure() {
   });
 }
 
+const SAVE_CLOCK = new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }); // once: a new one for every save is slow
 function updateMetaSaveHint() {
   const el = document.getElementById("save-hint");
   if (!el) return;
@@ -1612,8 +1631,7 @@ function updateMetaSaveHint() {
     el.removeAttribute("data-paint");
     return;
   }
-  const d = new Date(meta.savedAt);
-  const clock = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const at = new Date(meta.savedAt), clock = isNaN(at) ? "" : SAVE_CLOCK.format(at); // a changed file can hold a time that is none
   const paint = String(VERSION);
   el.textContent = (paint ? "v" + paint + " · " : "") + "Slot " + meta.slot + " · " + clock;
   if (paint) el.setAttribute("data-paint", paint);
@@ -1716,7 +1734,9 @@ function syncSavingOffTitle() {
   if (chip) {
     chip.textContent = SAVING_OFF_NOTICE;
     chip.classList.remove("hidden");
+    chip.classList.add("saving-off");
   }
+  paintTitleRun(null);
   // The chip carries the line on the title, so the status lines below do not repeat it, and a save
   // failure posted before saving was known to be off gives way to it.
   for (const id of ["title-save-status", "saved-runs-status"]) {
@@ -1783,6 +1803,40 @@ function saveRunStanding(meta) {
   return (meta.livingCrew != null ? meta.livingCrew + " alive · " : "") + lost;
 }
 
+// SUN-CLEAN-LOOK-01: a saved run as its card shows it: where it stands, who's aboard, and the face of somebody who is.
+function runWhere(meta) {
+  if (!meta || meta.finished) return meta ? "This run is finished" : "";
+  const head = sceneHead(meta.scene);
+  return head ? head.title : "";
+}
+function runAboard(meta) {
+  if (!meta || meta.livingCrew == null) return "";
+  return `${meta.livingCrew} aboard, ${meta.deadCount ? meta.deadCount + " lost" : "nobody lost"}`;
+}
+// Whoever the scene is about, if its heading names somebody aboard; else the first who is.
+function runFace(meta) {
+  if (!meta || !meta.aboard || !meta.aboard.length) return "";
+  const where = runWhere(meta);
+  return meta.aboard.find(key => where.includes(crewFirstName(key))) || meta.aboard[(meta.slot - 1) % meta.aboard.length];
+}
+// The dot, the slot's name and its line stay for a screen reader (aria-labelledby); the card is what is seen.
+const RUN_RING = `<svg class="run-ring" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.9C6.8 2.7 2.9 6.9 3 12.2c.1 5.3 4.3 8.9 9.3 8.8 5.2-.1 8.8-4.1 8.7-9.2C20.9 6.9 17.3 3.3 11.5 3.3"/></svg>`;
+function paintRunCard(prefix, row) {
+  const label = document.getElementById(`${prefix}-row-${row.slot}`);
+  if (!label || typeof label.querySelector !== "function") return;
+  const old = label.querySelectorAll(".run-face, .run-card");
+  old.forEach(el => el.remove());
+  const meta = row.meta, words = label.querySelector(".saved-runs-row-text");
+  words.classList.toggle("sr-only", !!meta);
+  if (!meta) return;
+  const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
+  words.insertAdjacentHTML("beforebegin", (face ? `<img class="run-face" src="images/face/${face}.jpg" alt="">` : "") +
+    `<span class="run-card saved-runs-row-text" aria-hidden="true">${row.current ? `<span class="run-here">${RUN_RING}You're here</span>` : ""}` +
+    `<span class="saved-runs-row-name">${escapeHtml(runWhere(meta) || row.name)}</span>` +
+    `<span class="saved-runs-row-detail">${escapeHtml(runAboard(meta))}</span>` +
+    `<span class="saved-runs-row-detail">${escapeHtml([meta.callsign, when].filter(Boolean).join(", "))}</span></span>`);
+}
+
 // One slot's row, computed from that slot alone. kind: filled, finished, empty or unreadable.
 // current: this is the slot Continue resumes (passed in, so every row compares against one answer).
 function savedRunRow(slot, currentSlot) {
@@ -1802,7 +1856,8 @@ function savedRunRow(slot, currentSlot) {
     kind: readable ? (meta && meta.finished ? "finished" : "filled") : (unreadable ? "unreadable" : "empty"),
     current: readable && slot === currentSlot,
     name: "",
-    detail: ""
+    detail: "",
+    meta
   };
   if (readable) {
     const when = formatSaveWhen(meta && meta.savedAt);
@@ -1881,6 +1936,7 @@ function renderSavedRuns(selectSlot) {
     }
     const label = document.getElementById("saved-runs-row-" + row.slot);
     if (label && typeof label.setAttribute === "function") label.setAttribute("data-kind", row.kind);
+    paintRunCard("saved-runs", row);
   }
   const chosen = rows[selected - 1];
   // SUN-DELETE-SLOT-01: the delete confirm stays only on the row it names, in an open dialog, and only
@@ -2085,6 +2141,16 @@ function refreshTitleResumeUI() {
   paintTitleSaveState();
 }
 
+// The title's one line about the run that Continue goes on with. Without one, the prologue stands there.
+function paintTitleRun(meta) {
+  const line = document.getElementById("title-run"), title = document.getElementById("title-screen");
+  if (!line || !title) return;
+  const where = runWhere(meta);
+  line.textContent = !meta ? "" : meta.finished ? "Your last run is finished." : (where ? where.replace(/[.]?$/, /[?!]$/.test(where) ? " " : ". ") : "") + runAboard(meta) + ".";
+  line.classList.toggle("hidden", !meta);
+  title.classList.toggle("has-run", !!meta);
+}
+
 // SUN-SECOND-TAB-GUARD-01: the repaint alone, so that another tab's save repaints the title without closing them.
 function paintTitleSaveState() {
   const resumeBtn = document.getElementById("btn-resume");
@@ -2131,6 +2197,7 @@ function paintTitleSaveState() {
       resumeMeta.textContent = "";
     }
   }
+  paintTitleRun(has ? getSaveMeta(resumeSlot) : null);
   const used = readable.length + unreadable.length;
   if (beginBtn) {
     // "New run" when any slot holds a run Continue could load; unreadable bytes alone keep "Begin"
@@ -2151,6 +2218,7 @@ function paintTitleSaveState() {
   }
   const saveChip = document.getElementById("title-save-chip");
   if (saveChip) {
+    saveChip.classList.remove("saving-off");
     if (used) {
       saveChip.textContent = `Saved on this device · ${used} of ${SAVE_SLOT_COUNT} slots used`;
       saveChip.classList.remove("hidden");

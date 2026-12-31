@@ -109,7 +109,7 @@ export function crewOverviewChecks(runtime) {
     }
   };
   if (fixture.opened.expanded !== "true" ||
-      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None recorded") ||
+      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None so far") ||
       !fixture.opened.html.includes("Condition: Alive")) errors.push("HUD Crew does not immediately show Lena's existing stats");
   if (fixture.opened.survivors !== 9) errors.push("mechanical survivors resource must remain 9 at wake");
   countMatchesLiving(fixture.opened, "wake open", 6);
@@ -124,7 +124,7 @@ export function crewOverviewChecks(runtime) {
     if (fixture.opened.html.includes('data-crew="' + key + '"')) errors.push(`unrecovered ${key} leaked into Crew overview`);
   }
   const expected = {
-    rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None recorded"],
+    rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None"],
     vess: ["Condition: Alive", "Trust: 67/100", "Romance: Recorded this run"],
     deadVess: ["Condition: Dead", "&lt;fault&gt; &amp; loss", "Trust (last recorded): 67/100", "Romance: Recorded this run", 'data-crew="vess"'],
     amara: ["Romance: Shared Amara–Tomas encounter recorded"],
@@ -142,7 +142,8 @@ export function crewOverviewChecks(runtime) {
   if (fixture.injuredLena.html.includes("injury")) errors.push("Crew board prints a living Lena's future cause of death");
   // SUN-ART-RULINGS-01 (ruled 2026-11-25): with Lena dead the board opens on the first living member;
   // her chip stays on the board, marked dead, as a memorial.
-  if (fixture.deadDefault.includes("decline fixture") || !fixture.deadDefault.includes("Condition: Alive") ||
+  // SUN-TOP-BAR-01: her row says how she died; the facts under the list are the living member's.
+  if (fixture.deadDefault.split('class="crew-detail')[1].includes("decline fixture") || !fixture.deadDefault.includes("Condition: Alive") ||
       !/class="crew-chip dead" data-crew="lena"/.test(fixture.deadDefault) ||
       !/class="(?![^"]*\bdead\b)[^"]*\bselected\b[^"]*" data-crew="/.test(fixture.deadDefault) ||
       fixture.absentDetail.html.includes("67/100") || !fixture.absentDetail.stable) {
@@ -191,7 +192,7 @@ export function accessibilityRuntimeChecks(runtime) {
   if (fixture.invalidAlternatives.length) {
     errors.push(`scene image alternative failures: ${JSON.stringify(fixture.invalidAlternatives.slice(0, 5))}`);
   }
-  if (fixture.statusAnnouncement !== "Ship status: 6 survivors, hull integrity 62%, cohesion 48%, supplies 61%, embryos 100%.") {
+  if (fixture.statusAnnouncement !== "Ship status: 6 survivors, hull integrity 62%, cohesion 48%, supplies 61%.") {
     errors.push(`status announcement drifted: ${JSON.stringify(fixture)}`);
   }
   if (fixture.crewExpanded !== "true") errors.push("Crew disclosure did not announce expanded state");
@@ -270,9 +271,10 @@ export function suppliesBandChecks(simulations) {
   // SUN-EVENT-ORDER-01: 50, not above it. The witness now plays a drawn order, and one that meets the Deck 4
   // seal before the stores touches 50 on its way to the same total.
   // SUN-REBUILD-SHIP-01: 40. The witness now pays for the shut rooms that it opens, where the work it stands in for paid out.
+  // SUN-PLAIN-STORY-02: 28. The witness picks by the words on the buttons, and the words changed; no price did.
   // SUN-TENSER-NUMBERS-01: 30. The second half of every run costs some food, and a gain counts for less near the top.
-  if (Math.min(...supplies) < 30 || Math.max(...supplies) >= 100 || spend(conserving) < 10) {
-    errors.push(`conserving fresh run must stay at 30 or above after real spending, without reaching the cap: min=${Math.min(...supplies)}, max=${Math.max(...supplies)}, spent=${spend(conserving)}`);
+  if (Math.min(...supplies) < 28 || Math.max(...supplies) >= 100 || spend(conserving) < 10) {
+    errors.push(`conserving fresh run must stay at 28 or above after real spending, without reaching the cap: min=${Math.min(...supplies)}, max=${Math.max(...supplies)}, spent=${spend(conserving)}`);
   }
   if (generous.resources.supplies >= 50 || spend(generous) <= 20) {
     errors.push("Supplies reserve became effectively unspendable on the generous fresh-run control");
@@ -480,11 +482,12 @@ export function contentNoticeRevisitChecks(runtime) {
   const indexSource = readFileSync(resolve(ROOT, "index.html"), "utf8");
   const engineSource = readEngineSource(ROOT);
   const cssSource = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
-  const titleBlock = indexSource.match(/<div id="title-screen"[\s\S]*?<section id="cinematic-screen"/)?.[0] || "";
-  if (!titleBlock.includes('id="btn-content-notice"') || !titleBlock.includes('onclick="revisitTone()"')) {
+  // SUN-CLEAN-LOOK-01: it stands in Settings, which the title opens.
+  const titleBlock = indexSource.match(/<div id="settings-view"[\s\S]*?<\/section>/)?.[0] || "";
+  if (!indexSource.includes('id="btn-title-settings"') || !titleBlock.includes('id="btn-content-notice"') || !titleBlock.includes('onclick="revisitTone()"')) {
     errors.push("title/utilities missing content-notice revisit control");
   }
-  if (!titleBlock.includes('id="content-notice-chip"') || !titleBlock.includes("Revisit content notice")) {
+  if (!titleBlock.includes('id="content-notice-chip"') || !titleBlock.includes("Content notice")) {
     errors.push("content-notice clarity chip/label missing on title");
   }
   if (!indexSource.includes("Adult sexual content is permanent.")) {

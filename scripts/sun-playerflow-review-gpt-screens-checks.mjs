@@ -22,7 +22,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   for (const [id, flags] of [["locker_try", { locker_holds: "pin", locker_code: "4226" }], ["chess_table", { chess_who: "mira" }], ["lost_crate", { lost_bag: "stars-list-laces" }]]) {
     const said = at(id, flags); say(said.length > 1 && !said.join().includes("choice-effects"), "A: " + id + " " + said.join());
   }
-  say(at("dying", {}).join().includes("choice-effects"), "A: no prices anywhere"); setShowCostsOnChoices(false);
+  say(at("dying", {}).join().includes("choice-effects"), "A: no prices anywhere");
   resetRunState(); openCrewSheet("rourke"); const bio = () => document.getElementById("crew-sheet-bio").textContent;
   say(!/first hour/.test(bio()), "B: alive, " + bio()); kill("rourke", "test"); openCrewSheet("rourke"); say(/first hour/.test(bio()), "B: dead, " + bio()); closeCrewSheet();
   resetRunState(); const offers = (state.flags.course_marks = COURSE_MARKS.slice(0, 4).join("-"), state.flags.course = "annex", state.flags.course_leg = "first", courseOffers("first"));
@@ -67,7 +67,7 @@ else {
     const order = async () => {
       await page.evaluate(() => { for (let i = 0; sceneReveal && i < 40; i++) advanceSceneReveal("story-key"); });
       await page.waitForTimeout(700); // the tap that shows the orders can't press one as well
-      await page.evaluate(() => [...document.querySelectorAll("#choices button")].find(b => !b.disabled).click());
+      await page.evaluate(() => [...document.querySelectorAll("#choices .choice-btn")].find(b => !b.disabled).click());
     };
     await page.evaluate(() => { askForTutorialAgain(); }); await order(); assert.equal(await card(), true, "E: no card");
     await order(); assert.equal(await card(), false, "E: the card stays up over the next screen");

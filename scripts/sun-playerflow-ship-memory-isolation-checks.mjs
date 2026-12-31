@@ -29,7 +29,8 @@ const CHUNK = 20;
 const RELOAD_EVERY = 5;
 const MAX_STEPS = 700;
 const SEED = 54;
-const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "otherRoadLine", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine", "showLogLineForm"];
+const SURFACE_READERS = ["renderGallery", "renderMemoryBoard", "otherRoadLine", "shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine", "showLogLineForm",
+  "dimBlocksRead"]; // SUN-DIM-READ-01: whether a run has ended here, for the shade of a paragraph
 const ENGINE_HOOKS = ["shipMemoryNotePlate", "shipMemoryNoteScene", "shipMemoryClearTrail", "shipMemoryRecordRun"];
 // SUN-SHIP-REMEMBERS-01: the engine places these lines, each in one place.
 const ENGINE_LINE_HOOKS = ["shipRemembersTitleLine", "shipRemembersToneLine", "shipRemembersWakeLine", "shipRemembersEchoLine"];
@@ -214,15 +215,6 @@ function playChunk(runtime, mode, chunk, runs) {
   return JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     persistSave = () => true;
     const choicesEl = document.getElementById("choices");
-    if (!choicesEl.__clearsOnInnerHTML) {
-      let html = choicesEl.innerHTML;
-      Object.defineProperty(choicesEl, "innerHTML", {
-        configurable: true,
-        get: () => html,
-        set: value => { html = String(value); choicesEl.children.length = 0; }
-      });
-      choicesEl.__clearsOnInnerHTML = true;
-    }
     let seed = ${chunkSeed};
     const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     Math.random = rnd;

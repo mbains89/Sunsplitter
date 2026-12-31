@@ -42,7 +42,7 @@ const SMALL_ANSWERS = {
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
-  bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "end", lines: { // rourke_end, rourke_stop, rourke_try, silence
+  bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "last", lines: { // rourke_end, rourke_stop, rourke_try, silence
     stay: `"You stayed with Rourke after there was any point in it," says Lena. "I'm not asking for the same. I saw it, that's all. I've been meaning to tell you."`,
     covered: `"You left Rourke under a sheet and went to see to the living," says Lena. "You were right. I'm one of those, for the moment."`,
     owned: `"You stopped me working on Rourke, and then you came and said so to my face," says Lena. "So I know that you can say it. Go on."`,
@@ -227,7 +227,8 @@ function smallAnswersText(sceneId, raw, resumed) {
   const flags = state.flags, given = SMALL_IDS.filter(smallGiven);
   if (!resumed) {
     const said = smallList(flags.said_back);
-    const room = raw !== ABSENT_CAST_TEXT && !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
+    const room = raw !== ABSENT_CAST_TEXT && (screenHasRoom(raw) || !eventOrderDrawn("act1")) && // SUN-FEWER-TAPS-01
+      !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
     const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
     // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first,
     // and the other one too once there's nothing left at all.

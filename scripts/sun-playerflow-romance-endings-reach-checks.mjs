@@ -169,8 +169,6 @@ assert.deepEqual(out.openers, ["Past cycle-turn", "Later", "Toward morning", "Ne
 // 7. Real play: a romancer pursues one partner per run and picks the junction uniformly at random.
 const real = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;
-  const choicesEl = document.getElementById("choices");
-  let html = ""; Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: v => { html = String(v); choicesEl.children.length = 0; } });
   let seed = 85081;
   const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
   Math.random = rnd;

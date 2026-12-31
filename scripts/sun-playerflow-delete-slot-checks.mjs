@@ -404,12 +404,6 @@ function headlessChecks() {
 
 // In each realm: a seeded picker over the choices a player could press, one choice step, and the bar.
 const TAB_HELPERS = seedValue => `(() => {
-  const choicesEl = document.getElementById("choices");
-  if (choicesEl && !choicesEl.__clearsOnInnerHTML) {
-    let html = choicesEl.innerHTML;
-    Object.defineProperty(choicesEl, "innerHTML", { configurable: true, get: () => html, set: value => { html = String(value); choicesEl.children.length = 0; } });
-    choicesEl.__clearsOnInnerHTML = true;
-  }
   const proto = Object.getPrototypeOf(document.getElementById("story"));
   proto.focus = function () { document.activeElement = this; };
   window.confirm = () => true;
@@ -516,7 +510,7 @@ function secondTabChecks() {
   expect(empty(2), `${label}: a cancelled Return to title wrote slot 2`);
   A.evaluate("window.confirm = () => true");
   // The Menu's Save writes the run back; autosave then goes on as before.
-  expect(A.evaluate("menuSaveGame()") === true, `${label}: the Menu's Save did not write the run back`);
+  expect(A.evaluate("(closeMenuSheet(), saveGame())") === true, `${label}: the Menu's Save did not write the run back`);
   expect(live(2) !== null && live(2) === seen(A, 2) && JSON.parse(live(2)).scene === A.evaluate("state.scene"), `${label}: slot 2 does not hold A's run after Save`);
   expect(bar(A).text === "Saved" && !bar(A).error, `${label}: after Save A shows ${JSON.stringify(bar(A))}`);
   expect(A.evaluate("runTrailSaveSlot()") === 2, `${label}: the trail slot did not come back after Save`);
@@ -663,7 +657,7 @@ const MEASURE = `(() => {
     vw: document.documentElement.clientWidth, vh: window.innerHeight,
     docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     open: !!(dialog && dialog.classList.contains("visible") && !dialog.classList.contains("hidden")),
-    panel: rect(panel), panelOverflowX: panel ? panel.scrollWidth - panel.clientWidth : null,
+    panel: rect(document.getElementById("saved-runs")), panelOverflowX: panel ? panel.scrollWidth - panel.clientWidth : null,
     panelScrolls: panel ? panel.scrollHeight > panel.clientHeight + 1 : null,
     shown: ids.filter(id => { const el = document.getElementById(id); return el && el.getClientRects().length > 0; }),
     selected: [1, 2, 3].find(n => document.getElementById("saved-runs-slot-" + n).checked) || null,
@@ -743,6 +737,7 @@ async function browserChecks(requireBrowser) {
       const open = await m();
       if (!open.open) { fail(`${name}: Saved runs did not open`); await context.close(); continue; }
       fits(open, "open");
+      await page.evaluate(() => { document.querySelector(".run-more").open = true; });
       // Each row's actions, with Delete, at size.
       const expectShown = {
         1: ["saved-runs-load", "btn-export-save", "btn-import-save", "saved-runs-delete", "saved-runs-close"],
@@ -857,6 +852,7 @@ async function browserChecks(requireBrowser) {
       await B.locator("#btn-resume").waitFor({ state: "visible", timeout: 5000 }).catch(() => {});
       await B.click("#btn-saved-runs");
       await B.click("#saved-runs-row-1");
+      await B.click("#saved-runs-more");
       await B.click("#saved-runs-delete");
       await B.click("#saved-runs-delete-ok");
       const bSaw = await B.evaluate(() => document.getElementById("saved-runs-status").textContent);

@@ -69,6 +69,7 @@ const ENDING_MEMORIES = [
   [/^You kept the orphan beacon/, "You and Vess found a ship that's still saying its own name to nobody. You never told the others."],
   [/^Spent the last night before landing with (.+?)\.?$/, "You spent the last night before the landing with $1. Neither of you had slept, and you didn't mind."],
   [/^Spent an ordinary night with (.+?)(?:, in a pink room.*|\.)?$/, "You had an ordinary night with $1 once. You've thought about it more than about most of the others."],
+  [/^Spent a night with (.+?) in the baths, and never/, "You spent a night with $1 in the baths, and the two of you never got as far as the showers. You can't smell warm tiles now without thinking of it."],
   [/^Spent a night with (.+?) in the baths/, "You spent a night with $1 in the baths, with the showers running. Somebody still brings up the water."],
   [/^Spent a night with (.+?) on the way back/, "You spent a night with $1 on the way back. For once there was nowhere that you had to be by morning."],
   [/^Played one more hand with (.+?), for clothes/, "You played one more hand with $1 once, for clothes. You still say that the cards were marked."],
@@ -111,6 +112,17 @@ function endingAhead() {
   return "The Long Dark";
 }
 
+// One picture for each ending, with nobody in it. The memory board shows it too.
+const ENDING_ART = {
+  "The Yellow Circle": "images/ending_yellow_circle.jpg",
+  "Landfall": "images/ending_landfall_ice.jpg",
+  "The Way Back": "images/ending_way_back.jpg",
+  "The Living Ship": "images/ending_living_ship.jpg",
+  "The Quiet Ship": "images/ending_quiet_ship.jpg",
+  "Still Burning": "images/ending_still_burning.jpg",
+  "Fracture": "images/ending_fracture.jpg",
+  "The Long Dark": "images/ending_ship.jpg"
+};
 function resolveEnding() {
   // L-024 Option B: ending resolution never invents a result for an untested promise.
   // Only an authored promise-test scene may change "made" to "kept" or "broken".
@@ -131,14 +143,14 @@ function resolveEnding() {
 
   const title = endingAhead();
   const [art, body] = {
-    "The Yellow Circle": () => ["images/ending_yellow_circle.jpg", buildYellowCircleText(vaultSac)],
-    "Landfall": () => ["images/ending_landfall_ice.jpg", buildLandfallText(shape, planet, final)],
-    "The Way Back": () => ["images/ending_way_back.jpg", buildWayBackText()],
-    "The Living Ship": () => ["images/ending_living_ship.jpg", buildLivingShipText(futureVoices, livingVoices, emb, final)],
-    "The Quiet Ship": () => ["images/ending_quiet_ship.jpg", buildQuietShipText(deadNames, shape, final)],
-    "Still Burning": () => ["images/ending_still_burning.jpg", buildStillBurningText(crisis, shape, final)],
-    "Fracture": () => ["images/ending_fracture.jpg", buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
-    "The Long Dark": () => ["images/ending_ship.jpg", buildLongDarkText(final, planet, emb, shape, integ, sup)]
+    "The Yellow Circle": () => [ENDING_ART["The Yellow Circle"], buildYellowCircleText(vaultSac)],
+    "Landfall": () => [ENDING_ART["Landfall"], buildLandfallText(shape, planet, final)],
+    "The Way Back": () => [ENDING_ART["The Way Back"], buildWayBackText()],
+    "The Living Ship": () => [ENDING_ART["The Living Ship"], buildLivingShipText(futureVoices, livingVoices, emb, final)],
+    "The Quiet Ship": () => [ENDING_ART["The Quiet Ship"], buildQuietShipText(deadNames, shape, final)],
+    "Still Burning": () => [ENDING_ART["Still Burning"], buildStillBurningText(crisis, shape, final)],
+    "Fracture": () => [ENDING_ART["Fracture"], buildFractureText(shape, leadership, reckon, deadNames, futureVoices, livingVoices, final)],
+    "The Long Dark": () => [ENDING_ART["The Long Dark"], buildLongDarkText(final, planet, emb, shape, integ, sup)]
   }[title]();
   let text = body;
 
@@ -210,9 +222,19 @@ function remainsPart(id, text) {
   if (head) head.classList.toggle("hidden", !text);
 }
 
+// Everybody who was aboard: a face for whoever is alive, and for the dead a name struck through.
+function remainsFaces() {
+  const box = document.getElementById("what-remains-faces");
+  if (!box) return;
+  box.innerHTML = `<h2 id="what-remains-faces-heading" class="ending-subheading">Who made it</h2><ul class="faces" aria-labelledby="what-remains-faces-heading">` +
+    visibleCrewKeys().map(who => { const alive = isAlive(who), name = crewFirstName(who);
+      return `<li class="face${alive ? "" : " face-dead"}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="">` : "<i></i>"}<b>${name}</b>${alive ? "" : "<span>dead</span>"}</li>`; }).join("") + "</ul>";
+}
+
 function showWhatRemains() {
   const el = document.getElementById("what-remains-text");
   if (!el) return;
+  remainsFaces();
   const facts = whatRemainsFacts();
   el.textContent = facts.length ? facts.join("\n\n") : "What remains of this run is thin — names, debts, and the corridor you just left.";
   // SUN-CREW-EPILOGUES-01: one paragraph per crew member under the reflection lines, in its own
@@ -237,6 +259,7 @@ function showWhatRemains() {
   renderNotebooks(); // SUN-NOTEBOOK-01
   renderShipLink(); // SUN-SEND-A-SHIP-01
   showLogLineForm(); // SUN-LOG-LINE-01
+  remainsAt = "remains-page-faces";
   showScreen("what-remains");
   const heading = document.getElementById("what-remains-heading");
   if (heading && typeof heading.focus === "function") {
@@ -264,27 +287,27 @@ function landfallGate() {
 // It gives the reason and never the ending. need: the stores that the order asks for.
 const LANDFALL_SAID = {
   jiro: {
-    open: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice, and then I had Tomas check it, because he wants it more than I do."`,
-    openAlone: () => `"It can be done," Jiro says. "The hull will take it. There's enough of the vault to start a town with, and there are enough of us to catch it. One pass. I've checked that twice."`,
-    vent: () => `"I can point us at it," Jiro says. "Landing is six stations, and people who answer when you call them. I've been counting since I came aboard. I don't get to six."`,
-    hands: n => `"I can point us at it," Jiro says. "Landing is six stations, all manned. There are ${n} of us. I've run it with ${n}. I'd rather not show you that one."`,
-    spent: () => `"I can point us at it," Jiro says. "There's nothing to start a town with. The plan opens with the restart package, and we burned that keeping this room warm. I'm in this room. I'm only reading you the plan."`,
-    embryos: n => `"I can point us at it," Jiro says. "There isn't a town to put down there. The plan starts with sixty-five percent of a vault, and we have ${n}. I can't round it that far."`,
-    hull: () => `"I can point us at it," Jiro says. "The corridor brakes harder than the hull will stand now. We'd get there. I can't give you a position for afterward."`,
-    crew: () => `"I can point us at it," Jiro says. "Landing is nineteen minutes of everybody doing what the next person tells them. I've been to supper lately. I don't have that in the figures."`,
-    asked: () => `"I can point us at it," Jiro says. "But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one."`,
-    short: (need, have) => `"It needs ${need} in the stores before we go down," he says. "We have ${have}."`
+    open: () => `Jiro: We could land there. One pass. I've checked it twice, and then I had Tomas check it, because he wants it more than I do.`,
+    openAlone: () => `Jiro: We could land there. One pass. I've checked that twice.`,
+    vent: () => `Jiro: I can point us at it. Landing takes six people who answer when you call them. I've counted. I don't get to six.`,
+    hands: n => `Jiro: I can point us at it. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
+    spent: () => `Jiro: I can point us at it. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
+    embryos: n => `Jiro: I can point us at it. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
+    hull: () => `Jiro: I can point us at it. The hull won't stand the braking. We'd get there. I can't give you a position for afterward.`,
+    crew: () => `Jiro: I can point us at it. Landing takes a crew who do what the next person tells them. I've been to supper lately. I don't have that in the figures.`,
+    asked: () => `Jiro: I can point us at it. But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one.`,
+    short: (need, have) => `Jiro: It needs ${need} in the stores before we go down. We have ${have}.`
   },
   mira: {
-    open: () => `"The numbers close," Mira says. "Hull, vault, hands. I've been over them since yesterday, looking for the one that doesn't. We could land this ship."`,
-    vent: () => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and each of them has to believe the voice on the loop. I've timed how long people take to answer you since the airlock. It's four seconds too long."`,
-    hands: n => `"The drive will take us there," Mira says. "Landing is different. It needs six stations, and there are ${n} of us. I tried to automate the rest. It fails in the second minute, every time."`,
-    spent: () => `"The drive will take us there," Mira says. "There's nothing to land. The plan starts with the restart package, and we spent that on heat. I'm warm, so I can't complain about it accurately."`,
-    embryos: n => `"The drive will take us there," Mira says. "There isn't enough to land. The plan starts at sixty-five percent of the vault. We're at ${n}."`,
-    hull: () => `"The drive will take us there," Mira says. "The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull."`,
-    crew: () => `"The drive will take us there," Mira says. "Landing is nineteen minutes of people handing each other numbers. This crew isn't handing each other the salt."`,
-    asked: () => `"The drive will take us there," Mira says. "Landing needs everybody strapped in because they agreed to it. I checked the log for the part where somebody asked them. It isn't in there."`,
-    short: (need, have) => `"Braking needs ${need} in the stores," she says. "We have ${have}."`
+    open: () => `Mira: We could land this ship. I've been over the numbers since yesterday, looking for the one that doesn't close.`,
+    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the airlock. It's four seconds too long.`,
+    hands: n => `Mira: The drive will take us there. Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time.`,
+    spent: () => `Mira: The drive will take us there. There's nothing to land. We spent the restart package on heat. I'm warm, so I can't complain about it accurately.`,
+    embryos: n => `Mira: The drive will take us there. There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}.`,
+    hull: () => `Mira: The drive will take us there. The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull.`,
+    crew: () => `Mira: The drive will take us there. Landing takes people who hand each other numbers. This crew isn't handing each other the salt.`,
+    asked: () => `Mira: The drive will take us there. Landing needs everybody strapped in because they agreed to it. I checked the log for the part where somebody asked them. It isn't in there.`,
+    short: (need, have) => `Mira: Braking needs ${need} in the stores. We have ${have}.`
   },
   board: {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
@@ -304,7 +327,7 @@ function numberWord(n) { return NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)
 function landfallSaid(cost, need) {
   const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro");
   const said = LANDFALL_SAID[jiro ? "jiro" : isAlive("mira") ? "mira" : "board"];
-  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : state.survivors))} It would be a heading, and not a landing.`;
+  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : state.survivors))}${jiro || isAlive("mira") ? `\n\n` : ` `}It would be a heading, and not a landing.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
   return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }
@@ -733,8 +756,10 @@ function endingFeatureLines(title) {
     replyEndingLine(), // SUN-WHOSE-ORDER-01 (L-075)
     farewellEndingLine(), // SUN-FAREWELL-01
     livesEndingLine(), // SUN-CREW-LIVES-01 (L-069)
+    ownEndingLine(), // SUN-OWN-STORY-01 (L-107)
     hisEndingLine(), // SUN-HIS-OWN-STORY-01 (L-095)
     herEndingLine(), // SUN-HER-OWN-STORY-01 (L-097)
+    sofaEndingLine(), // SUN-MEN-EARLY-01
     bandEndingLine(title), blueEndingLine(), // SUN-IN-ON-IT-01 (L-099)
     handsEndingLine(), // SUN-OVERRULED-01 (L-085)
     fileEndingLine(), // SUN-ELIAS-FILE-01 (L-066)
@@ -899,20 +924,22 @@ function closestLiving() {
 
 // Said to the Commander just before the last order (final_choice, first arrival only).
 const BEFORE_LAST_ORDER = {
-  lena: `Lena gets to you before you give the order. "I'm not going to tell you what to order," she says. "I'm going to tell you I want to be awake for it. Whatever it is." She straightens your collar, which was straight.`,
-  elias: `Elias gets to you before you give the order, and stands closer than he does on watch. "Say it and I'll hold it, Commander," he says. "Make it one you can sleep on."`,
-  mira: `Mira gets to you before you give the order. "I can give you load figures for every order on that board," she says. "I can't give you one for after. I want there to be an after. That's not a finding. I'm just telling you."`,
-  tomas: `Tomas gets to you before you give the order, with a bowl. "Eat," he says. "Then decide. Nobody ever chose well for other people on an empty stomach." He stays until the bowl is empty, and he does not ask what you will say.`,
-  amara: `Amara gets to you before you give the order. "You'll pick, and some of us will hate it, and the beans will still want water," she says. "Don't choose so they'll love you. Choose so you can look at them."`,
-  jiro: `Jiro gets to you before you give the order. "I have a fix, an error bar, and no opinion," he says. He does not leave. "Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep."`,
-  sela: `Sela gets to you before you give the order. "When it is done, come and sit with me at yellow," she says. "You do not have to tell me why you chose it. I will ask only whether you have eaten."`,
-  vess: `Vess gets to you before you give the order. "When you've decided, tell me before you log it," she says. A half beat. "I've had enough last orders arrive as text."`
+  lena: `Lena gets to you before you give the order.\n\nLena: I'm not going to tell you what to order. I'm going to tell you I want to be awake for it. Whatever it is.\n\nShe straightens your collar, which was straight.`,
+  elias: `Elias gets to you before you give the order, and stands closer than he does on watch.\n\nElias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
+  mira: `Mira gets to you before you give the order.\n\nMira: I can give you load figures for every order on that board. I can't give you one for after. I want there to be an after. That's not a finding. I'm just telling you.`,
+  tomas: `Tomas gets to you before you give the order, with a bowl.\n\nTomas: Eat. Then decide. Nobody ever chose well for other people on an empty stomach.\n\nHe stays until the bowl is empty, and he does not ask what you will say.`,
+  amara: `Amara gets to you before you give the order.\n\nAmara: You'll pick, and some of us will hate it, and the beans will still want water. Don't choose so they'll love you. Choose so you can look at them.`,
+  jiro: `Jiro gets to you before you give the order.\n\nJiro: I have a fix, an error bar, and no opinion. Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
+  sela: `Sela gets to you before you give the order.\n\nSela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
+  vess: `Vess gets to you before you give the order.\n\nVess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`
 };
 function beforeLastOrderLine() {
   const near = closestLiving(), home = homeLastOrderLine(near); // SUN-UNDER-PRESSURE-01
   if (home) return `${home}\n\n`;
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
+// SUN-SHORT-HUBS-01: one voice before the last order. Whoever is closest, or the crew about their vote, or the ship.
+function lastOrderPerson() { return (beforeLastOrderLine() || handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice"))).trim(); }
 
 // The closing image, aboard: one for a partner, one for someone close who is not.
 const CLOSING_PARTNER = {

@@ -83,7 +83,7 @@ Nine named people, and no more, ever. The Commander has no face and no gender, a
 
 | Person | Always true | Drawn, or true only later |
 |---|---|---|
-| **The Commander** | Woken in medical. Came aboard with nothing. Taps the frame twice before going through a hatch. Two people in ring hydroponics were struck off the list so that the Commander's name could clear | Who they were before: a judge, a strike leader, a captain, or nobody (§7) |
+| **The Commander** | Woken in medical. Came aboard with nothing. Taps the frame twice before going through a hatch. Two people in ring hydroponics were struck off the list so that the Commander's name could clear | Who they were before: a judge, a strike leader, a captain, or nobody (§7). Up to two habits, picked on the same form (L-104) |
 | **Dr. Lena Voss**, medical | Trauma surgeon from the orbital hospitals who lost her whole staff. Dying of what she took in the docking collar. The Commander is told in `aftermath`, not before. Has one bottle of whiskey left. Gives a number where others would give comfort. Uses the Commander's name only in private | The list, in pen, of who to treat first (secret) |
 | **Elias Kane**, security | Checked names against the list on the pad side. Sealed the tube at 80 seconds and not 90, with four faces that he knew on the other side. Holds the Commander's file. Walks rounds at 0400, logs twelve exits, and the thirteenth is Vess's collar. Mends jackets. Wanted to be a tailor, like an uncle who had a shop. Eats standing up | The spare suit (secret). Takes command for six days, or fails to |
 | **Mira Solis**, engineer | Drives. Never jokes, and is funny anyway. Mended a music box when she was nine. Has a name for the ship, and won't say what it is. Ran the main cable past Jiro's blister on the first night and didn't know that anyone was in there | The weld tested once and signed for twice (secret) |
@@ -123,6 +123,7 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The galley door** has the days until the window on it, in chalk, once Jiro has given everybody the date: 44, 16, and 5 at the last order. In some runs you have it wiped off, or moved inside the cupboard (drawn, `both`, src/scenes-119.js).
+- **The old lines.** Turning the ship over to them by hand takes sixty seconds and four people: one in the crawl space with the hatch shut, one on the wheel, one counting on every speaker, one to shut a door on forty (`posts`, src/scenes-144.js). Who is wrong for which place: Jiro and Amara the crawl space, Lena and Sela the wheel, Mira and Vess the count, Elias and Tomas the door.
 - **The key to the drive** is in the wall behind the pilot's seat, about as long as a finger, and there is enough for one burn of a quarter of an hour. In the five endings without a route, the last order is seen carried out (`last_order`, src/scenes-125.js): the key is turned; or the fuel goes into the heating and the key opens nothing; or one ninety-second message goes, and you say what was in it; or the planet goes by, on a Thursday. It goes by once in a run: every second run of three sees it from the window with everybody instead (`aboard_pass`, src/scenes-132.js).
 - **The relay bay** is Vess's once she comes. **Berth fourteen** has a bad lamp, and later has Vess.
 - **The ship itself** has a voice in its small machines: polite, eager, a little hurt. It is never cruel, and it is never in on anything. The one thing it did by itself was to shut the door of Tube 3, by mistake (L-075).
@@ -198,9 +199,12 @@ forty-one of your yeses, and thirty-nine were right). Amara: you gave your suppe
 vault. Vess: you switched your headset off for an hour. On Dawnbreak they said "going quiet", and somebody answered "good night".
 **The hour** (your partner, two runs in three, in place of the quarrel, L-100, `src/scenes-141.js`): when the air or the heat goes, somebody has to hold a flap open in the main
 air trunk, or turn a wheel between the vault's two skins, for an hour. A mask is good for forty minutes, and it's sixty degrees by the vault. There's a slate by the hatch for names,
-and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking.
+and hers is on it. Whoever goes in comes out with a cough, or with burned hands, for weeks. If you didn't come home to her the evening that somebody died, she goes in without asking. If you go yourself (`press_in`), she's behind you at forty minutes, and you can let her have the rest: then it's yours and hers (flag `press_held` "shared").
 Afterward there may be a rule: she hears an order before the others do. Mira has a list of fifty-three things that could ever want a person to hold them. Amara's brother was
 eleven when he went into the bog after a calf, and their mother hit him with a wet towel all the way up the field.
+**What each of them wants, and who gets on whose nerves** (asked on the crew sheet, `want` and `nerves` in `src/crew-word.js`; `artifacts/VOICE_CARDS.md`): Elias pulled out one of Lena's stitches and put it
+back in himself, neater. Amara moves his chair two inches a day. Mira stops at two decimal places, and Jiro asked her what the third one had done to her. Vess can hear him sort his hand, so she wins at cards. Sela
+hasn't decided yet whether she likes Vess, and Vess has logged it. Amara cuts up Sela's bread. Amara says "Commander" only when she's angry.
 **The last night on Earth** (asked on the crew sheet, `last` in `src/crew-word.js`; later in the run they say more): it got light at about two in the morning, there was no
 sound, and people took photographs. Nobody says what it was, and no two agree about the color. Lena was working down her queue, and number forty-one was a boy with a cut foot;
 her staff went ahead of her in the lift. Elias had the list, and a stranger offered him half a sandwich. Mira was inside the drive housing, and the floor moved four
@@ -218,6 +222,13 @@ literal, it's a little hurt, and it's never a threat. It learned the wrong lesso
 what it may do by itself. After the last order: at a landing it counts people out and in, and leaves the hatch unlocked for the last one; on the way back it has washed
 a towel for everybody it left, and asks if they'll be cross (nobody tells it whether there's anybody there); in The Yellow Circle it asks for a circle of its own; in
 The Quiet Ship it offers its half a watt; anywhere else there's another draft, and another door, and it counts first, or asks, or doesn't take silence for a yes.
+**Saying nothing** (SUN-LET-THEM-TALK-01, `src/scenes-142.js`): over the food in the bunks, the last tank of coolant, Jiro's date and the two who are both right, the Commander can
+say nothing, and the talk goes on. Elias gives up the keys (or a padlock) and eats Amara's half a ration bar. Mira empties the tank into the pump and has her arm done warm. Lena asks for a seat at the window,
+on the left. Elias and Vess hang two handsets, so that berth fourteen can be shut and she still hears everybody. Jiro wipes the number off himself. Lena and Tomas don't settle it.
+**Who leads** (SUN-WHO-LEADS-01, `src/scenes-143.js`): six later private hours have one more button, "Don't go yet." Then she asks who leads: you, her, or nobody and slowly. She remembers the answer the next time (flag `lead_<who>`), twice in a run at most. Not with Amara and Tomas together, and not with everybody. The hours themselves were not changed. A new private hour that ends in a bed joins `LEAD_AFTER`; the passages name no place, so that they fit any of them.
+**An evening in the baths** (every partner, once the baths are open, `src/hangouts-baths.js`): one each in a run, picked on her own page in free time. The hot pipe comes in by the steps, so that end is always warm.
+Lena tells everybody that the drains are infectious, and would like to be looked after. Mira weighs four kilos in the water, and a wave takes eight seconds there and back (fourteen once a crisis has boiled most of it off).
+Amara was always last into the one bath water at home. Sela has taught herself to race, and goes on two. Vess talks so as to know that she's there, and tries not to: one tap is more, two is something else, three is stop.
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
@@ -228,7 +239,7 @@ a fix takes two stars. Sela and Vess bring an amendment to the form. With two pa
 only what's in the log. Lena hears you giving orders in your sleep. Elias finds your hatch open, with a boot in it. Mira wrote the card over the board
 that says when to wake you, and she has a record of your orders (sixty-one percent good). Tomas finds your supper in a drawer. Amara can't make your page come out. Jiro sees
 that the ship is off by a hundredth of a degree. Somebody takes Sela for the Commander. Vess hears this ship's own call, come back off something a
-long way out. Nothing in the hour says who the Commander was, and Mira still doesn't say the ship's name.
+long way out. Nothing in the hour says who the Commander was, and Mira still doesn't say the ship's name. What three of them say there is about something you did weeks before: Rourke, the ring, the first order, the stores, the power, the rules, the seed, the burn for Jiro, or what you told Vess she'd cost (`HANDS_PAST`, SUN-VOTE-REASONS-01).
 
 **He comes and finds you** (L-095, `src/scenes-136.js`; two of the three in a run). *Elias:* from the age of ten he did the buttonholes in his uncle's shop. A customer
 got thinner every year, and the uncle took his suit in at night and told him that cloth stretches. Two men came in who didn't want a suit; Elias was under the table; the shop had one
@@ -244,6 +255,24 @@ spring. Her mother never told her; she let her go on thinking that it was the tu
 behind the turf, and hid the jar in the pram with Amara on top. The first cup went out on the back step for whoever couldn't come in, and it was always empty by the morning (the dog).
 Everybody confesses to Amara, and she wanted something stupid of her own to confess. *Vess:* she says yatchet for yacht and aw-ree for awry, because she had only ever read them. A woman
 on Dawnbreak called Niamh worked nights and never met her, and Vess read that name wrong for 2,191 nights. How many names there are is still not said (§8).
+
+**One thing without asking** (L-107, `src/scenes-145.js` and `146.js`; four of the eight in a run, the other four in the next, and never the Commander's partner). Each does something
+nobody told them to, and later comes back to what you said. *Lena* signs a paper that makes you unfit for duty for a day; later it's her own name on the form. *Elias* locks everybody in,
+so that he can shut his eyes for an hour; he had been asleep on his feet at door seven. *Mira* turns off the hot water, because the heater will split along its back seam in nine days.
+It depends on you: turned back on, it splits, and she had slept in front of it; left off, there was nothing wrong with it; opened, there's a crack as long as a fingernail, and it stays mended. *Amara* does everybody's voice, and gives an order in yours, because it's her birthday
+and nobody asked. Her brother used to ring her every birthday at six in the morning and sing it flat. *Sela* steals the big ladle, because she had never taken a thing. *Tomas* owns up to two
+tins that nobody took; what he wants to be forgiven for is the thirty-one kinds of seed. *Jiro* says that the four o'clock fix takes two. The instructions say ONE OPERATOR, and there is a hook for
+the lamp. *Vess* breaks mugs on purpose, because people shout at each other and nobody shouts at her. There are six left. Whoever has died in between leaves it unfinished, and you find it.
+
+**Whose alarm it is** (L-109, `src/scenes-148.js`; one in a run at most, any time between the vault order and the late crisis). Lena, Elias, Mira and Tomas each have an emergency of their own. These are the
+other four's, and each is their own mistake. *Amara* took the wire off the fire alarm to run a heater for her seedlings, and the bay burned. Later she rings the bell at four every morning, and waits to be told off.
+*Jiro* rounded one number, on a Tuesday, and the ship flew into ice. Later he does the same sum six times. *Sela* put tape over a red lamp on the vault's board for two days, because she wished to mend it by herself.
+Later she puts red tape on everything that's wrong aboard, the Commander included. *Vess* said good night on the radio every night to something that she took for a buoy. It was a salvage drone, and it took that for permission.
+Nobody can die in them.
+
+**The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
+because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared
+out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there. If he has died, the legs are in his locker, with a label.
 
 **In on it** (L-099, `src/scenes-139.js`; two of the three in a run, with whichever of Elias, Tomas and Jiro are there). *The tap:* it had dripped for two weeks, with Mira's card on it that said
 DO NOT TOUCH. They mended it at one in the morning and flooded the galley, and there was a brass part left over, which they hid on each other for weeks. It wasn't from anything. Mira
@@ -332,7 +361,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 
 ## 9. Rules that keep lines true
 
-1. **Two or three tellings.** A scene listed in `TOLD_AGAIN` (`src/second-telling.js`) has two texts, and one listed in `TOLD_THIRD` (there, and in `src/third-telling.js`) has a third, for every third run. A new fact goes in all of them.
+1. **Two or three tellings.** A scene listed in `TOLD_AGAIN` has two texts, and one listed in `TOLD_THIRD` has a third (`src/tellings-*.js`, one file for each part of the story), for every third run. A new fact goes in all of them.
 2. **Sela never shortens a word.** "I will not", always. Exceptions: her bluff at cards, words quoted back, and the adult scenes.
 3. **Lena** gives the verdict first. **Elias** gives short facts. **Mira** never says "probably" without a figure. **Tomas** speaks plainly and at more
    length, and has no sayings. **Amara** teases, and says "love". **Jiro** gives numbers and draws no conclusion. **Vess** talks like a log, and her joke comes half a beat late.

@@ -24,7 +24,7 @@ const startRun = async (options = {}) => {
   context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...options });
   page = await context.newPage();
   await page.goto(url);
-  await page.getByRole("button", { name: "I am 18 or over — continue", exact: true }).click();
+  await page.getByRole("button", { name: "I am 18 or over", exact: true }).click();
   await page.locator("#btn-begin").click();
   // SUN-ONE-EVENING-01: a first run has no form here. It comes after Lena.
   await page.locator("#cinematic-skip").click();
@@ -82,17 +82,19 @@ test("initial focus and forward/reverse Tab stay inside the character sheet", as
   }
 });
 
-test("the four questions are asked by keyboard, inside the sheet, and change nothing", async () => { // SUN-A-WORD-WITH-01
+test("the questions are asked by keyboard, inside the sheet, and change nothing", async () => { // SUN-A-WORD-WITH-01
   assert.equal(await page.locator("#crew-sheet-ask").isVisible(), false, "nobody is asked before the first order");
   await page.evaluate(() => { closeCrewSheet(); state.flags.priority = "repairs"; openCrewSheet("elias"); });
   const before = await snapshot(), seen = [];
-  for (const back of ["Tab", "Tab", "Tab", "Tab"]) {
-    await page.keyboard.press(back);
+  const questions = await page.evaluate(() => Object.keys(CREW_QUESTIONS).length);
+  for (const id of ["crew-sheet-picture", "crew-sheet-prev", "crew-sheet-next"]) { await page.keyboard.press("Tab"); assert.equal(await page.evaluate(() => document.activeElement.id), id); } // SUN-YOU-AND-THEM-01
+  for (let n = 0; n < questions; n++) {
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     seen.push(await page.locator("#crew-sheet-answer").textContent());
     assert.equal(await page.locator('#crew-sheet-questions [aria-pressed="true"]').count(), 1);
   }
-  assert.equal(new Set(seen.filter(Boolean)).size, 4, "four questions have four answers");
+  assert.equal(new Set(seen.filter(Boolean)).size, questions, "every question has its own answer");
   await page.keyboard.press("1");
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.id), "crew-sheet-close", "Tab comes round to Back to crew");

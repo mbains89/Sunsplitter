@@ -1,446 +1,537 @@
-/* SUN-PLAYTEST-TITLE-WHITESPACE-01 — drop the leftover bottom band on notice/title.
-   SUN-PLAYTEST-TITLE-ROTATING-SHIP-01 — slow in-tree ship plate behind title/start.
-   SUN-PLAYTEST-TITLE-CONTRAST-01 — title splash body-copy readable on dark hull.
-   SUN-PLAYTEST-TITLE-BODY-FOLLOW-01 — wordmark + leftover title body on the same hull.
-   Loaded after css/style.css. Does not invent new ship art. */
+/* SUN-CLEAN-LOOK-01 — the notice, the title, the Commander's form, Saved runs and the New run picker.
+   Loaded after css/style.css. */
 
-#tone-screen,
-#title-screen {
-  min-height: 0;
-  min-height: 100%;
-  justify-content: flex-start;
-  gap: 8px;
-  padding-top: 16px;
-  padding-bottom: 16px;
-  box-sizing: border-box;
-}
-
+/* ---- Before you start ---- */
 #tone-screen {
-  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 28px 20px calc(18px + var(--safe-bottom, 0px));
+  text-align: left;
 }
 
+#tone-screen .tone-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+.tone-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bright);
+}
+
+.tone-body {
+  color: var(--text);
+}
+
+.tone-adults {
+  margin: 12px 0 4px;
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.tone-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.tone-list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#tone-screen .ship-remembers {
+  margin: 0 0 16px;
+  color: var(--dim);
+}
+
+#tone-screen .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ---- The title: the ship, whole and still, and what can be done at the foot of it ---- */
 #title-screen {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  justify-content: flex-end;
+  align-items: stretch;
+  min-height: 100%;
+  gap: 0;
+  padding: 24px 20px calc(18px + var(--safe-bottom, 0px));
+  text-align: left;
 }
 
-#tone-screen .tone-panel,
-#title-screen .title-actions,
-#title-screen .game-title,
-#title-screen .game-subtitle,
-#title-screen .prologue,
-#title-screen .title-contract {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
+#main:has(> :is(#title-screen, #tone-screen):not(.hidden)) {
+  max-width: none;
+  padding: 0;
 }
 
 #title-ship-bg {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: #08090b;
 }
 
 #title-ship-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(8, 9, 11, 0.42) 0%, rgba(8, 9, 11, 0.72) 55%, rgba(8, 9, 11, 0.92) 100%);
+  background: linear-gradient(#0c0f1300 30%, #0c0f13d9 66%, var(--bg));
 }
 
 #title-ship-image {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 168%;
-  height: 168%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center 40%;
-  transform: translate(-50%, -50%);
-  filter: saturate(0.78) contrast(1.05);
-  animation: title-ship-rotate 180s linear infinite;
-  transform-origin: center center;
-}
-
-@keyframes title-ship-rotate {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #title-ship-image {
-    animation: none;
-  }
-}
-
-@media (max-width: 480px) {
-  #tone-screen,
-  #title-screen {
-    min-height: 0;
-    min-height: 100%;
-    justify-content: flex-start;
-    padding-top: 12px;
-    padding-bottom: calc(16px + var(--safe-bottom, 0px));
-  }
-}
-
-@media (max-width: 480px) and (max-height: 700px) {
-  #tone-screen,
-  #title-screen {
-    min-height: 0;
-    justify-content: flex-start;
-    padding-bottom: calc(12px + var(--safe-bottom, 0px));
-  }
-}
-
-/* SUN-PLAYTEST-TITLE-CONTRAST-01 — body-copy readable over rotating hull on mobile.
-   Does not rewrite style.css tokens (HUD --dim stays). Overlay/ship plate unchanged. */
-#title-screen .game-subtitle,
-#title-screen .prologue,
-#title-screen .resume-meta {
-  color: var(--text);
-  text-shadow: 0 1px 2px rgba(8, 9, 11, 0.94), 0 0 16px rgba(8, 9, 11, 0.78);
-}
-
-#title-screen .title-contract {
-  color: #f0a0a0;
-  text-shadow: 0 1px 2px rgba(8, 9, 11, 0.94), 0 0 16px rgba(8, 9, 11, 0.78);
-}
-
-/* SUN-PLAYTEST-TITLE-BODY-FOLLOW-01 — wordmark + leftover title body over the same hull.
-   style.css tokens / overlay stop 0.42 / rotating-ship contract held. */
-#title-screen .game-title {
-  color: #f2f3f5;
-  text-shadow:
-    0 1px 2px rgba(8, 9, 11, 0.94),
-    0 0 16px rgba(8, 9, 11, 0.78),
-    0 0 24px rgba(154, 58, 58, 0.25);
-}
-
-#title-screen .title-save-status,
-#title-screen #new-run-confirm-copy {
-  color: var(--text);
-  text-shadow: 0 1px 2px rgba(8, 9, 11, 0.94), 0 0 16px rgba(8, 9, 11, 0.78);
-}
-
-/* SUN-V036-COMMANDER-CREATION-01 — title-adjacent light hybrid panel */
-#title-screen #commander-create {
-  margin-top: 0.75rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid rgba(242, 243, 245, 0.28);
-  background: rgba(8, 9, 11, 0.88);
-  text-align: left;
-  color: var(--text);
-  text-shadow: 0 1px 2px rgba(8, 9, 11, 0.94);
-}
-#title-screen #commander-create.hidden { display: none; }
-#title-screen #commander-create.visible { display: block; }
-#title-screen #commander-create .commander-create-help,
-#title-screen #commander-create .commander-field {
-  display: block;
-  margin: 0.45rem 0;
-  font-size: 0.92rem;
-}
-#title-screen #commander-create select {
-  display: block;
-  /* SUN-IPHONE-READY-01: Safari on a phone zooms the page into any field under 16px, and stays zoomed. */
-  font-size: 16px;
   width: 100%;
-  margin-top: 0.25rem;
-}
-#title-screen #commander-create fieldset.commander-field {
-  border: 0;
-  padding: 0;
-  margin: 0.45rem 0;
-}
-#title-screen #commander-create fieldset.commander-field label {
-  display: block;
-  margin: 0.2rem 0;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* SUN-ONE-EVENING-01: on a first run the form comes in the middle of the story. Then there is only the form, over the ship. */
+#title-screen > :not(#title-ship-bg) {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.game-title {
+  margin-block: 0 10px;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--bright);
+}
+
+#title-screen :is(.prologue, .title-run, .ship-remembers) {
+  margin-block: 0 14px;
+  color: var(--text);
+  text-shadow: 0 1px 3px #0c0f13;
+}
+
+.prologue p + p {
+  margin-top: 8px;
+}
+
+/* With a run to go on with, the line about it stands there instead. */
+#title-screen.has-run .prologue {
+  display: none;
+}
+
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.title-actions > * {
+  flex: 1 0 100%;
+}
+
+.title-actions > .btn-quiet {
+  flex: 1 0 28%;
+  padding-inline: 6px;
+}
+
+/* Four of them stand two and two. */
+.title-actions:has(> #btn-memory-board:not(.hidden)) > .btn-quiet {
+  flex-basis: 40%;
+}
+
+.btn-quiet {
+  background: none;
+  color: var(--text);
+}
+
+/* Continue is the one filled button. */
+.title-actions #btn-resume:not(.hidden) ~ #btn-begin {
+  background: var(--panel-2);
+  color: var(--bright);
+}
+
+.title-save-chip,
+.title-save-status {
+  margin: 0;
+  color: var(--text);
+}
+
+.title-save-status:empty,
+.title-save-chip:not(.saving-off) {
+  display: none;
+}
+
+.title-save-status.error {
+  color: var(--con);
+}
+
+.title-actions .btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+#title-screen #review-build-stamp {
+  margin: 0;
+  color: var(--gold);
+}
+
+/* ---- The Commander's form ---- */
+#title-screen #commander-create {
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+#title-screen #commander-create.hidden {
+  display: none;
+}
+
+#commander-create-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: var(--bright);
+}
+
+#title-screen #commander-create :is(.commander-create-help, .commander-field) {
+  display: block;
+  margin: 14px 0;
+}
+
+.commander-create-chip,
+.commander-req,
+.commander-opt {
+  margin: 0;
+  color: var(--dim);
+}
+
+#title-screen #commander-create fieldset.commander-field {
+  padding: 0;
+  border: 0;
+}
+
+#title-screen #commander-create legend {
+  padding: 0;
+  font-weight: 600;
+  color: var(--bright);
+}
+
+#title-screen #commander-create fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+/* The one that is picked has a gold edge as well as its dot. */
+#title-screen #commander-create fieldset label:has(input:checked) {
+  border-color: var(--gold);
+}
+
+#title-screen #commander-create fieldset label:has(input:disabled) {
+  opacity: 0.45;
+}
+
+#title-screen #commander-create input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+#title-screen #commander-create b,
+.commander-before-about {
+  display: block;
+  color: var(--bright);
+}
+
+#title-screen #commander-create .commander-before-about {
+  color: var(--dim);
+  line-height: 1.35;
+}
+
+#title-screen #commander-create [role="group"] {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px -16px -18px;
+  padding: 10px 16px 18px;
+  border-radius: 0 0 14px 14px;
+  background: var(--panel);
+}
+
+#title-screen #commander-create [role="group"] .btn {
+  flex: 1 1 0;
+}
+
+/* While the Commander is being made, only that is on the title. On a first run the form comes in the middle of the
+   story (SUN-ONE-EVENING-01), and then who they were is not asked. */
+#title-screen:has(#commander-create.visible) > :not(.title-actions, #title-ship-bg),
+#title-screen:has(#commander-create.visible) .title-actions > :not(#commander-create),
 #title-screen.commander-signing > :not(.title-actions, #title-ship-bg),
 #title-screen.commander-signing .title-actions > :not(#commander-create),
 #title-screen.commander-signing #commander-before-group {
   display: none !important;
 }
 
-/* SUN-COMMANDER-PAST-01 — who the Commander was: five rows, each a name and one line. The chosen one has a thick gold
-   edge as well as its dot. */
-#title-screen #commander-create #commander-before-group label {
+/* ---- Saved runs, and the slot picker for a new run (SUN-SAVED-RUNS-01, SUN-NEW-RUN-SLOT-01) ---- */
+#title-screen :is(#saved-runs, #new-run-confirm).visible {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+}
+
+.saved-runs-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(14px + var(--safe-top)) 14px calc(18px + var(--safe-bottom, 0px));
+}
+
+.saved-runs-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.saved-runs-help {
+  margin: 0 0 14px;
+  color: var(--dim);
+}
+
+.saved-runs-slots {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.saved-runs-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  margin: 6px 0;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-left-width: 6px;
-  background: var(--panel-2);
-}
-#title-screen #commander-create #commander-before-group label:has(input:checked) {
-  border-color: #f2c14e;
-}
-#title-screen #commander-create #commander-before-group input {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  margin: 0;
-  accent-color: var(--accent);
-}
-#title-screen #commander-create #commander-before-group b,
-#title-screen #commander-create .commander-before-about {
-  display: block;
-}
-#title-screen #commander-create .commander-before-about {
-  color: var(--text-dim, #a8b8c8);
-  font-size: 0.86rem;
-  line-height: 1.35;
-}
-
-/* SUN-FIX-CHARCREATION-UI-01 — one primary start CTA + readable form + stacked import */
-#title-screen:has(#commander-create.visible) #btn-begin,
-#title-screen.commander-create-open #btn-begin {
-  display: none !important;
-}
-
-#title-screen #commander-create {
-  padding: 1.05rem 1.1rem 1.15rem;
-  width: 100%;
-  max-width: 100%;
   box-sizing: border-box;
+  min-height: 80px;
+  margin: 0 0 8px;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--panel);
+  cursor: pointer;
 }
-#title-screen #commander-create .commander-create-help,
-#title-screen #commander-create .commander-field {
-  margin: 0.7rem 0;
-  line-height: 1.45;
+
+.saved-runs-row:has(input:checked) {
+  border-color: var(--gold);
 }
-#title-screen #commander-create fieldset.commander-field label {
-  margin: 0.42rem 0;
-  min-height: 1.65em;
-  padding: 0.12rem 0;
+
+.saved-runs-row:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
-#title-screen #commander-create [role="group"] {
+
+/* The whole card is the button; the dot itself is only for a screen reader. */
+.saved-runs-row input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.run-face {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.saved-runs-row-text {
   display: flex;
-  gap: 0.55rem;
-  margin-top: 0.85rem;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-#title-screen #commander-create [role="group"] .btn {
+
+.run-here {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+}
+
+/* Sela's circle, drawn round where you are. */
+.run-ring {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #f2b72e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.saved-runs-row-name {
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.saved-runs-row-detail {
+  color: var(--dim);
+}
+
+.saved-runs-row[data-kind="unreadable"] .saved-runs-row-name {
+  color: var(--con);
+}
+
+.saved-runs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.saved-runs-actions > * {
+  flex: 1 0 100%;
+}
+
+.saved-runs-actions .btn {
+  box-sizing: border-box;
+  width: 100%;
+  white-space: normal;
+}
+
+.new-run-actions .btn,
+.saved-runs-delete-confirm .btn {
   flex: 1 1 0;
 }
 
-@media (max-width: 420px) {
-  #title-screen #commander-create {
-    padding: 1.1rem 1rem 1.2rem;
-  }
-  #title-screen #commander-create fieldset.commander-field label {
-    margin: 0.5rem 0;
-  }
+.new-run-confirm-chip,
+.export-import-chip,
+.saved-runs-delete-question {
+  margin: 0;
+  color: var(--text);
 }
 
-#title-screen .save-transfer-actions {
+/* Three lines of room, whatever slot is picked, so that Start stays where it is. */
+.new-run-confirm-chip {
+  min-height: 4.7em;
+}
+
+.run-more summary {
+  min-height: 48px;
+  padding: 12px 4px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  list-style: none;
+}
+
+.run-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.save-transfer-actions {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 8px;
-  width: 100%;
-}
-#title-screen .save-transfer-actions .export-import-chip {
-  display: block;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-}
-#title-screen .save-transfer-actions .btn {
-  flex: 0 0 auto;
-  width: 100%;
 }
 
-/* SUN-PRICE-TAGS-01 — one reader toggle beside the other title utilities; not a settings panel.
-   It inherits the neighbouring chip + button look. Pressed shows a thick gold left edge
-   (a non-colour cue) that survives hover and keyboard focus; the chip text says On/Off. */
-#title-screen #btn-show-costs[aria-pressed="true"],
-#title-screen #btn-cover-nudity[aria-pressed="true"] {
-  border-left-width: 6px;
-  border-left-style: solid;
-  border-left-color: #f2c14e;
+/* While it asks, only the question is there. */
+.saved-runs-actions:has(#saved-runs-delete-confirm.visible) .run-more {
+  display: none;
 }
 
-/* SUN-FIX-UIUX-P2-CREATE-CTA-VIEW-01 — desktop ~900 first-open BEGIN RUN / CANCEL stay in view.
-   Splash copy collapses only while the create panel is open. CTAs stick to the panel bottom.
-   No engine.js. Phone rules unchanged. */
-@media (min-width: 800px) and (max-height: 980px) {
-  /* SUN-REVIEW-GPT-SCREENS-01: the title used to be cut off at the bottom of the window, with the form in a box that scrolled
-     inside it. With Continue and Memory board above the form, Begin run was out of reach on a returning visit. Now the page
-     scrolls as it does on a phone, only the form is on it, and the buttons stay in view. */
-  #title-screen:has(#commander-create.visible),
-  #title-screen.commander-create-open {
-    justify-content: flex-start;
-  }
-  #title-screen:has(#commander-create.visible) :is(.prologue, .title-contract, .ship-remembers, .save-transfer-actions,
-    .content-notice-actions, .reader-setting-actions, #btn-resume, #resume-meta, #title-save-chip, #title-save-note,
-    #btn-memory-board, #btn-gallery, #btn-saved-runs, #btn-title-settings, #title-settings, [aria-label="Problem report"]),
-  #title-screen.commander-create-open :is(.prologue, .title-contract, .ship-remembers, .save-transfer-actions,
-    .content-notice-actions, .reader-setting-actions, #btn-resume, #resume-meta, #title-save-chip, #title-save-note,
-    #btn-memory-board, #btn-gallery, #btn-saved-runs, #btn-title-settings, #title-settings, [aria-label="Problem report"]) {
-    display: none !important;
-  }
-  #title-screen:has(#commander-create.visible) #commander-create,
-  #title-screen.commander-create-open #commander-create {
-    margin-top: 0.35rem;
-    position: relative;
-    z-index: 2;
-  }
-  #title-screen:has(#commander-create.visible) #commander-create .commander-create-help,
-  #title-screen:has(#commander-create.visible) #commander-create .commander-field,
-  #title-screen.commander-create-open #commander-create .commander-create-help,
-  #title-screen.commander-create-open #commander-create .commander-field {
-    margin: 0.4rem 0;
-  }
-  #title-screen:has(#commander-create.visible) #commander-create [role="group"],
-  #title-screen.commander-create-open #commander-create [role="group"] {
-    position: sticky;
-    bottom: 0;
-    margin-top: 0.45rem;
-    padding: 0.55rem 0 0.1rem;
-    background: rgba(8, 9, 11, 0.96);
-  }
+.saved-runs-delete-confirm.visible {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-/* SUN-037-REVIEW-BUILD-01 — stamp stays hidden until the package manifest is present. */
-#title-screen #review-build-stamp {
-  position: relative;
-  z-index: 2;
-  margin: 0 0 8px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: #f2c14e;
-  text-shadow: 0 1px 2px rgba(8, 9, 11, 0.94);
-}
-#title-screen #review-build-stamp.hidden { display: none; }
-
-/* SUN-036-TITLE-STATES-01 — title buttons answer the mouse.
-   Hover, keyboard focus, and pressed differ by border style / outline / inset
-   as well as colour. Desktop only (min-width: 481px) so 390px phone rules stay BASE.
-   Does not change --touch 48px or any existing max-width: 480px query. No new motion. */
-@media (min-width: 481px) {
-  #title-screen .title-actions .btn:hover,
-  #title-screen .save-transfer-actions .btn:hover,
-  #title-screen .content-notice-actions .btn:hover,
-  #title-screen .reader-setting-actions .btn:hover,
-  #title-screen #new-run-confirm .btn:hover,
-  #title-screen #commander-create .btn:hover {
-    border-style: dashed;
-    border-color: #f2c14e;
-    outline: 1px dashed #f2c14e;
-    outline-offset: 3px;
-    box-shadow: none;
-    text-decoration: none;
-    color: #fff;
-    background-color: #2a2118;
-  }
-
-  #title-screen .title-actions .btn:focus-visible,
-  #title-screen .save-transfer-actions .btn:focus-visible,
-  #title-screen .content-notice-actions .btn:focus-visible,
-  #title-screen .reader-setting-actions .btn:focus-visible,
-  #title-screen #new-run-confirm .btn:focus-visible,
-  #title-screen #commander-create .btn:focus-visible {
-    border-style: solid;
-    border-color: #f2c14e;
-    outline: 3px solid #f2c14e;
-    outline-offset: 3px;
-    box-shadow: none;
-    text-decoration: none;
-    color: #f2c14e;
-    background-color: #14181f;
-  }
-
-  #title-screen .title-actions .btn:active,
-  #title-screen .save-transfer-actions .btn:active,
-  #title-screen .content-notice-actions .btn:active,
-  #title-screen .reader-setting-actions .btn:active,
-  #title-screen #new-run-confirm .btn:active,
-  #title-screen #commander-create .btn:active {
-    border-style: solid;
-    border-color: #d16a6a;
-    outline: none;
-    outline-offset: 0;
-    box-shadow: inset 0 3px 0 #f2c14e;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    color: #fff;
-    background-color: #1a1214;
-  }
-
-  #title-screen .title-actions .btn.btn-primary:active,
-  #title-screen #new-run-confirm .btn.btn-primary:active,
-  #title-screen #commander-create .btn.btn-primary:active {
-    border-style: double;
-    border-width: 3px;
-    background-color: #3a1818;
-  }
+.saved-runs-delete-question {
+  flex: 1 0 100%;
 }
 
-/* SUN-SHIP-REMEMBERS-01 (L-054) — on a later run, one quiet line under the title contract and one
-   under the content notice's meta line. Hidden when the ship remembers nothing. Outside .prologue,
-   so the intro cinematic never copies it. The wake's line is a scene paragraph, set in italic. */
-#title-screen .ship-remembers {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  max-width: 420px;
-  margin: -20px auto 24px;
-  color: var(--text);
-  font-size: 0.88rem;
-  font-style: italic;
-  line-height: 1.5;
-  text-shadow: 0 1px 2px rgba(8, 9, 11, 0.94), 0 0 16px rgba(8, 9, 11, 0.78);
+.saved-runs-status {
+  margin-top: 10px;
 }
 
-#tone-screen .ship-remembers {
-  color: var(--text);
-  font-size: 0.88rem;
-  font-style: italic;
-  line-height: 1.5;
-  margin: -8px 0 20px;
+/* A title dialog ignores the pointer for its first 400ms (engine-dialogs.js armTitleDialog), so the tap that opened it
+   cannot also press something inside it. */
+#title-screen #new-run-confirm.arming .new-run-panel,
+#title-screen #commander-create.arming {
+  pointer-events: none;
 }
 
-/* Short screens: a title line that wraps to three lines must not clip Begin (Muse, PR #584). */
-@media (max-height: 680px) {
-  #title-screen .ship-remembers {
-    margin-bottom: 12px;
-    font-size: 0.82rem;
-    line-height: 1.4;
-  }
-}
-
-/* The wake's line reads like the title and tone lines. */
+/* The wake's line, on a later run. */
 #story .scene-text > p.ship-remembers {
   font-style: italic;
 }
 
-@media (min-width: 800px) and (max-height: 980px) {
-  #title-screen:has(#commander-create.visible) .ship-remembers,
-  #title-screen.commander-create-open .ship-remembers {
-    display: none;
+@media (max-width: 249px) {
+  .game-title {
+    font-size: 26px;
+  }
+  .title-actions > .btn-quiet {
+    flex-basis: 100%;
   }
 }
 
-/* SUN-BLOCKED-STORAGE-01 — with saving off (the browser keeps nothing), Saved runs is disabled and
-   the save chip above Begin says why. A disabled button reads as unavailable and does not light up. */
-#title-screen #btn-saved-runs:disabled,
-#title-screen #btn-saved-runs:disabled:hover,
-#title-screen #btn-saved-runs:disabled:active {
-  opacity: 0.48;
-  cursor: not-allowed;
-  border-color: var(--border);
-  color: var(--text);
-  background: transparent;
+/* A phone held sideways: the words on the left, the buttons on the right. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
+  #title-screen:not(.hidden, :has(#commander-create.visible)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: end;
+    column-gap: 24px;
+  }
+  #title-screen:not(:has(#commander-create.visible)) > * {
+    grid-column: 1;
+  }
+  #title-screen:not(:has(#commander-create.visible)) > .title-actions {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: end;
+  }
+}
+
+/* A wide screen: a panel for each of the two lists, and the title at the left foot of the picture. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  #title-screen {
+    padding: 48px 64px;
+  }
+  #title-screen > :not(#title-ship-bg) {
+    margin-inline: 0;
+  }
+  #title-screen:has(#commander-create.visible) > .title-actions {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  #title-ship-image {
+    object-position: center 40%;
+  }
 }

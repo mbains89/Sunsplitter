@@ -4,6 +4,8 @@
 //
 // - Presentation only. No run state, scene, save, export, choice or ending reads it, and nothing on
 //   screen says how much has been read.
+// - SUN-DIM-READ-01: once a run has been finished here, such a paragraph is a little darker, so the new ones stand out.
+//   The reader setting "Read before" turns that off.
 // - Every paragraph still prints, in its place. Only the waiting for a tap is left out.
 // - What is kept is a five-character mark for each paragraph, never its words: one string in one key,
 //   oldest first. Two different paragraphs share a mark about once in sixty million.
@@ -13,6 +15,7 @@
 const READ_BEFORE_KEY = "sunsplitter_read_before_v1";
 const READ_BEFORE_WIDTH = 5;
 const READ_BEFORE_MAX = 12000;
+const DIM_READ_KEY = "sunsplitter_dim_read_v1";
 
 let readBeforeMarks = null;
 let readBeforeRaw = null; // the stored string that readBeforeMarks was read from
@@ -84,3 +87,29 @@ function readBeforeForget() {
     return false;
   }
 }
+
+// SUN-DIM-READ-01. Called with a screen's paragraphs as it opens, before they count as read.
+function dimBlocksRead(blocks) {
+  const again = shipMemoryRead().runs > 0;
+  for (const block of blocks) block.classList.toggle("read-before", again && hasReadBefore(block.textContent));
+}
+
+let dimReadSession = null; // survives a session when storage is blocked
+function readDimRead() {
+  if (dimReadSession) return dimReadSession;
+  try { return localStorage.getItem(DIM_READ_KEY) === "off" ? "off" : "on"; } catch (e) { return "on"; }
+}
+function syncDimRead() {
+  const on = readDimRead() === "on", root = document.documentElement;
+  if (root && root.setAttribute) { if (on) root.removeAttribute("data-dim-read"); else root.setAttribute("data-dim-read", "off"); }
+  const chip = document.getElementById("dim-read-chip");
+  paintSetting("btn-dim-read", on ? "Read before: dimmed" : "Read before: as new");
+  if (chip) chip.textContent = on ? "Dimmed · on a later run, new text stands out" : "As new · all the text looks the same";
+}
+function toggleDimRead() {
+  dimReadSession = readDimRead() === "on" ? "off" : "on";
+  try { localStorage.setItem(DIM_READ_KEY, dimReadSession); } catch (e) { /* storage blocked: this session only */ }
+  syncDimRead();
+  return dimReadSession;
+}
+whenPageReady(syncDimRead);

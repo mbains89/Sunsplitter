@@ -61,9 +61,9 @@ registerScenes({
   // ═══ The cat ══════════════════════════════════════════════════════
 
   // PRE: before time_pass, Amara and Elias living | WRITES: cat by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/time_pass.jpg (people-free)
   cat: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/time_pass.jpg",
     onEnter: () => { if (!livesCast("cat")) return "lives_back"; },
     text: () => {
       let t = `There isn't a cat on this ship. You would know. It would have been on the manifest, and somebody would have had to make it a suit.
@@ -91,9 +91,9 @@ You look at the saucer. It was full last night. You know that it was, because yo
   },
 
   // PRE: cat, at least three living, late | WRITES: cat_end by choice | DEATH: none
-  // Each of the living comes by once. IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // Each of the living comes by once. IMAGE: REUSE images/time_pass.jpg (people-free)
   cat_late: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/time_pass.jpg",
     onEnter: () => { if (livesOthers("").length < 3) return "lives_back"; },
     text: () => {
       let t = `${{ fed: `You have been filling the saucer for weeks.`, hunted: `The search never found it. The saucer has gone on being empty every morning.`, denied: `You told them that there was no cat. The saucer has gone on being empty every morning.` }[state.flags.cat] || `The saucer has gone on being empty every morning.`} Tonight you turn off your lamp, and sit down behind a crate, and wait to see who comes.\n\n`;
@@ -125,9 +125,9 @@ You look at the saucer. It was full last night. You know that it was, because yo
   // ═══ If it's me ═══════════════════════════════════════════════════
 
   // PRE: before the first death among the calls, four or more living | WRITES: ifme by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   ifme: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (livesOthers("").length < 4 || ifmeFor()) return "lives_back"; },
     text: () => {
       let t = `There's a new sheet of paper on the galley wall, next to the rota. It has a heading, and the heading has been underlined with a ruler.
@@ -157,9 +157,9 @@ There's a pencil on a string. Down at the bottom, somebody has ruled one more li
   },
 
   // PRE: ifme, and somebody whose line is on the sheet has died since, late | WRITES: ifme_end by choice | DEATH: none
-  // Five versions, by who. Only their one written line is quoted. IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // Five versions, by who. Only their one written line is quoted. IMAGE: REUSE images/galley.jpg (people-free)
   ifme_read: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (!ifmeFor() || livesOthers("").length < 2) return "lives_back"; }, // two of them speak
     text: () => {
       const who = ifmeFor();
@@ -251,9 +251,9 @@ The microphone is next to your hand.`
   },
 
   // PRE: ifme, and everybody on the sheet is still alive, late | WRITES: ifme_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   ifme_back: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/galley.jpg",
     onEnter: () => { if (ifmeFor() || livesOthers("").length < 3) return "lives_back"; },
     text: () => {
       const more = {

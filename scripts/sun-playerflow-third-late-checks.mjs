@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SUN-THIRD-RUN-05: the late scenes that every third run comes to have a third set of words (THIRD_LATE, src/third-telling.js).
+// SUN-THIRD-RUN-05: the late scenes that every third run comes to have a third set of words (THIRD_LATE, src/tellings-*.js).
 //   1. in a third run each of them shares next to nothing with the first two, whoever is alive;
 //   2. it's no longer than they are, give or take a line, so that runs don't grow;
 //   3. nobody dead speaks, nothing is left blank, and the choices and the picture are the ones that were there before.
@@ -36,7 +36,7 @@ const rows = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 const sentences = text => text.split(/\n+|(?<=[.?!]["”]?)\s+/).map(s => s.trim()).filter(s => s.split(/\s+/).length > 5);
 const words = text => text.split(/\s+/).length;
 // What each scene says the same way on purpose: the crew's own lines, and the ship's one long answer.
-const SHARED = { coat_measure: /^"It was cut for|what he wants|where he's going in it/, coat_done: /^(The third one down was|Two of them were|Some of them came|You can tell which|The thread's been)|says Elias/, reply_ready: /^[^a-z]+$/ };
+const SHARED = { coat_measure: /^"It was cut for|what he wants|where he's going in it/, coat_done: /^(The third one down was|Two of them were|Some of them came|You can tell which|The thread's been)|says Elias/, reply_ready: /^(Ship: )?[^a-z]+$/ };
 // Where the crew's own lines stand between the new ones, less than this much of it may be theirs.
 const PARTLY = { ship_did: .35, order_out: .75, aboard_alarm: .5, aboard_birthday: .6, farewell: .75, left_sign: .7, last_warm: .5 };
 const seen = new Set(), parts = {};
@@ -52,7 +52,7 @@ for (const { id, dead, way, told: [first, second, third, other] } of rows) {
   const longest = Math.max(words(first.text), words(second.text));
   assert.ok(words(third.text) <= longest + 25, `${at}: ${words(third.text)} words, and the others have ${words(first.text)} and ${words(second.text)}`);
   assert.notEqual(third.text.slice(0, 60), first.text.slice(0, 60), at); assert.notEqual(third.text.slice(0, 60), second.text.slice(0, 60), at);
-  for (const who of dead) { const name = who[0].toUpperCase() + who.slice(1); assert.ok(!new RegExp(`says ${name}\\b`).test(third.text), `${at}: ${name} speaks`); }
+  for (const who of dead) { const name = who[0].toUpperCase() + who.slice(1); assert.ok(!new RegExp(`says ${name}\\b|(^|\\n)${name}: `).test(third.text), `${at}: ${name} speaks`); }
 }
 assert.equal(seen.size, 14);
 const mean = i => Math.round(rows.reduce((n, r) => n + words(r.told[i].text), 0) / rows.length);
