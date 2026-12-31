@@ -206,7 +206,7 @@ registerScenes({
       const open = {
         slept: `Lena is at your hatch, long after lights out. "I had your job for a day," she says. "Nobody told me where it hurt. They kept asking me where we were going. I hid in the linen store and counted sheets."`,
         torn: `Lena is asleep on the floor of medbay, sitting up. She hasn't told anybody to sit down since you tore up her page, and people have started to miss it. She opens one eye. "I can't sign my own," she says. "I tried."`,
-        first: `Lena slept for nine hours when you sent her to bed. Somebody cut a hand, and they put a plaster on it and let her sleep. She has the plaster with her. "It was on crooked, and it was fine," she says. "I've been awake since I was twenty-six, in case somebody cut their hand."`
+        first: `Lena slept for nine hours, the time that you sent her to bed. Somebody cut a hand, and they put a plaster on it and let her sleep. She has kept the plaster. "It was on crooked, and it was fine," she says. "I've been awake since I was twenty-six, in case somebody cut their hand."`
       }[state.flags.want_lena];
       return `${open}
 

@@ -98,7 +98,7 @@ const POSTS_DONE = {
   },
   door: {
     lena: `On forty Lena gives the door one more second, because she always does. Then she shuts it.`,
-    elias: `On forty Elias doesn't shut the door. He shut one at the launch, with people that he knew on the other side. There's nobody here. He waits for them all the same, and it comes down on his hand.`,
+    elias: `On forty Elias doesn't shut the door. He shut one at the launch, and since then he looks through the glass first. There's nobody here. He looks all the same, and it comes down on his hand.`,
     mira: `On forty Mira shuts the door. It isn't thirty-nine, and it isn't forty-one.`,
     amara: `On forty Amara shouts down the corridor that the bar's closed, and shuts the door with her hip.`,
     sela: `On thirty-nine Sela says good-bye to the corridor. On forty she shuts the door.`,

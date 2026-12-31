@@ -16,23 +16,25 @@ function choiceMadeFrom(choice) {
 function noteChoiceMade(from) {
   const text = from && document.querySelector("#story .scene-text");
   if (!text) return;
-  const { chosen, statsBefore, feltBefore } = from, stats = statusPulseSnapshot(), felt = crewFeelings();
+  const { chosen, statsBefore, feltBefore } = from, stats = statusPulseSnapshot(), felt = crewFeelings(), ordered = from.statsOrdered || stats;
   turnLost = stats.survivors < statsBefore.survivors ? statsBefore.survivors : 0;
   // When somebody has just died of it, no number stands beside the order.
-  const numbers = Object.keys(CHOICE_MADE_STATS).filter(key => !turnLost && stats[key] !== statsBefore[key]).map(key => {
-    const by = stats[key] - statsBefore[key];
+  const movedNumbers = (was, is) => Object.keys(CHOICE_MADE_STATS).filter(key => !turnLost && is[key] !== was[key]).map(key => {
+    const by = is[key] - was[key];
     return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)}${key === "embryos" ? "%" : ""} ${CHOICE_MADE_STATS[key]}</span>`;
   });
+  // SUN-GEMINI-FULL-04: the order's own numbers, as its button had them, and apart from them what the way to this screen has cost.
+  const numbers = movedNumbers(statsBefore, ordered), then = movedNumbers(ordered, stats);
   // What the others think of you can wait then too. It's on their pages.
   const people = LIVING_CREW_KEYS.filter(who => !turnLost && isAlive(who) && felt[who].by !== feltBefore[who].by).map(who => {
     const way = felt[who].by > feltBefore[who].by ? "warmer" : "colder", name = crew[who].first, words = felt[who].is !== feltBefore[who].is ? `${OPINION_WORDS[felt[who].is]} now` : way; // SUN-OPINIONS-01
     return `<button type="button" data-crew="${who}" aria-label="${name}: ${words}. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${words}</span></button>`;
   });
-  if (!chosen && !numbers.length && !people.length) return;
+  if (!chosen && !numbers.length && !then.length && !people.length) return;
   const box = document.createElement("div");
   box.id = "choice-made";
   const words = chosen.startsWith('"') ? chosen.replace(/^"([^"]*)"$/, "$1") : turnOn() ? turnOrder(chosen)[0] : chosen;
-  box.innerHTML = (chosen ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(words)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "");
+  box.innerHTML = (chosen ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(words)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "") + (then.length ? `<div class="moved then"><span>Since then:</span>${then.join("")}</div>` : "");
   text.prepend(box);
   box.querySelectorAll("[data-crew]").forEach(button => { button.onclick = event => { event.stopPropagation(); openCrewSheet(button.getAttribute("data-crew")); }; });
 }

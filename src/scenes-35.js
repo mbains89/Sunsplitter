@@ -94,7 +94,7 @@ registerScenes({
         ignore: `\n\nNobody mentions the private tins, and everybody is thinking about them.`,
         vote: `\n\nSomebody asks whether this one goes to a vote as well. It doesn't.`
       }[f.stores] || ``;
-      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door.\n\nElias: The board says it's fine. I sleep here. If it goes, I'll hear it, and I'll shut the next one.\n\nThe next door is the one that you came in by. He'd be on the wrong side of it.`;
+      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door, with a tin of thread on it.\n\nElias: The board says it's fine. I sleep here. If it goes, I'll hear it, and I'll shut the next one.\n\nThe next door is the one that you came in by. He'd be on the wrong side of it.`;
       if (isAlive("amara")) t += `\n\nYou go up to look at the food. Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}.\n\nAmara: I ate earlier, love. ${{
         full: `The trays won't be long now.`,
         minimal: `And I've my one row to look at.`,
