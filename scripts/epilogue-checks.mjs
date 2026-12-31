@@ -53,8 +53,8 @@ export function epilogueChecks(runtime) {
     state.recovered.tomas = state.recovered.jiro = true;
     display("vess_boarding");
     for (const label of ["Get her through the collar", "Accept the offer",
-      "Let her send them", "Let the hour end", "The light's on in the growing bay",
-      "Say yes, out loud", "Get dressed, and go", "Amara locks the bay", "Half a cycle, with your name",
+      "Let her send them", "Let the hour end", "Go in to the growing bay",
+      "Say yes, out loud", "Get dressed, and go", "Stay in the bay with Amara", "Half a cycle, with your name",
       "Walk out of there with her"]) click(label);
     for (let i = 0; i < 12 && state.scene !== "debt_notice"; i++) {
       const b = gameplayChoiceButtons().find(b => !b.disabled);

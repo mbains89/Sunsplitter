@@ -32,18 +32,18 @@
 #hold-line.hold-new { animation: reveal-fade-in 180ms ease-out both; }
 
 #hold-pad {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-content: center;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  gap: 4px 14px;
   min-height: 104px;
   padding: 14px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--panel);
   color: var(--text);
-  text-align: center;
+  text-align: left;
   cursor: pointer;
   touch-action: none;
   -webkit-touch-callout: none;
@@ -64,6 +64,23 @@
 }
 
 #hold-pad.held #hold-how { color: var(--text); }
+
+/* SUN-HAND-MOVES-01: what the thumb is on. --run, --sway, --turned and --grip are set by src/hold-it.js. */
+#hold-label { align-self: end; }
+#hold-how { align-self: start; }
+#hold-art { position: relative; grid-row: 1 / span 2; width: 64px; height: 60px; overflow: hidden; }
+#hold-art > * { position: absolute; display: block; }
+[data-art="rope"] #hold-art i {
+  inset: 0 23px;
+  background: repeating-linear-gradient(150deg, #b09a72 0 6px, #5d4f38 6px 12px) 0 var(--run) / 100% 13.856px;
+  border-radius: 4px;
+  transform: translateX(var(--sway));
+}
+[data-art="pipe"] #hold-art i { inset: 34px 0 8px; border-radius: 4px; background: linear-gradient(#8a95a3, #39424d); }
+[data-art="pipe"] #hold-art b { left: 26px; bottom: 26px; width: 12px; height: 34px; border-radius: 6px 6px 0 0; background: linear-gradient(transparent, #8fc4e8); transform: scaleY(calc(1.05 - var(--grip))); transform-origin: bottom; }
+[data-art="flap"] #hold-art { border: solid #48515d; border-width: 0 3px; }
+[data-art="flap"] #hold-art i { left: 0; right: 0; bottom: 4px; height: 9px; border-radius: 3px; background: #b3bcc6; transform: translateY(calc(var(--grip) * -42px)); transition: transform 0.1s linear; }
+[data-art="wheel"] #hold-art i { inset: 0 2px; border: 6px solid #b3bcc6; border-radius: 50%; transform: rotate(var(--turned)); background: linear-gradient(#b3bcc6, #b3bcc6) center / 100% 5px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 5px 100% no-repeat; }
 
 /* SUN-POSTS-01 (src/scenes-144.js): the slate. Four places, and the people who are left. */
 #posts-board { margin: 0 0 16px; }

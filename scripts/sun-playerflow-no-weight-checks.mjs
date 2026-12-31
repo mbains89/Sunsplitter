@@ -116,7 +116,7 @@ const stop = run(() => {
   enter(over); W.take("work order"); W.take("night watch"); out.home = state.scene; out.onlyExit = W.choices().length;
   W.take("Go and see who else"); out.on = state.scene;
   enter({ radio: "none", cards_night: true, outside_with: "none", drift: "none", vess_bunk: "granted", book: undefined }); out.book = W.choices().map(c => c.next);
-  W.take("rattling behind"); while (state.scene.startsWith("book_")) W.pick(W.choices().at(-1)); out.bookHome = state.scene;
+  W.take("what's rattling"); while (state.scene.startsWith("book_")) W.pick(W.choices().at(-1)); out.bookHome = state.scene;
   W.start({ flags: over }); state.crisisPath = null; W.show("spine_late"); out.early = state.scene;
   return out;
 });

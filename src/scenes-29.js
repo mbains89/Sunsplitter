@@ -3,10 +3,10 @@
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-ONE-EVENING-01: what each says when it is the second time. Also pursuit_window's (scenes-32).
 const PURSUIT_LABELS = {
-  mira: "Mira finds you again in the drive bay.",
-  amara: "Amara locks the bay hatch a second time.",
-  sela: "Sela is waiting at the bulkhead with the pigment still wet.",
-  lena: "Lena stops you outside medical. It isn't about a report."
+  mira: "Stay with Mira in the drive bay. She has found you again.",
+  amara: "Stay in the bay with Amara. She has locked the hatch a second time.",
+  sela: "Go to Sela at the bulkhead. She's waiting, and the pigment is still wet.",
+  lena: "Stop for Lena outside medical. It isn't about a report."
 };
 
 // The corridor at night, when there is one hour to give away. Whose doors, and that the rest will have to wait.
@@ -53,7 +53,7 @@ function eveningDoors() {
   }
   if (eveningWalkIn()) {
     // SUN-READY-PLAYTEST-01: with her own door open as well, she isn't alone and in company on one screen.
-    opts.push({ text: opts.some(c => c.alive === "amara") ? "Go to the growing bay late, when Amara won't be alone." : "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
+    opts.push({ text: opts.some(c => c.alive === "amara") ? "Go to the growing bay late, when Amara won't be alone." : "Go in to the growing bay. The light's on, and that's Amara laughing.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
   }
   return opts;
 }
