@@ -7,7 +7,7 @@ function exerciseRemainsLean() {
   const SPLIT_LINE = "Your orders were split between the future and the living.";
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
   const ART_R2 = {
-    romance_lena_1: "images/romance_lena_1.jpg",
+    romance_lena_1: "images/lena_star_window.jpg",
     romance_amara_1: "images/amara_single_amber.jpg",
     romance_mira_1: "images/quiet_mira.jpg",
     act2_tether_hand_elias: "images/act2_tether_hand_elias.jpg",

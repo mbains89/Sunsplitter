@@ -7,7 +7,7 @@ import { readEngineSource } from "./simulate.mjs";
 // SUN-PLAYTEST-ART-EVENT-AUDIT-01: the pictures that a playtest had moved stay where Manraj put them, and seven of them stay as
 // they are. The table and the briefs that went with it are in git's history.
 
-// romance_lena_1.jpg is the landed HITL living map (MEASURE_LIVE_VS_HITL_88 + OWNER).
+// romance_lena_1.jpg remains in use after the player accepts Lena's invitation.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
   "images/romance_amara_1.jpg"
@@ -52,9 +52,8 @@ function sourceErrors() {
   if (!/romance_amara_1:[\s\S]*?image: "images\/amara_single_amber\.jpg"/.test(bondSource)) {
     errors.push("romance_amara_1 must show amara_single_amber.jpg, Manraj's pick");
   }
-  // Tip state.js uses single quotes for this HITL remap (MEASURE_LIVE_VS_HITL_88 + OWNER).
-  if (!/romance_lena_1:\s+['"]images\/romance_lena_1\.jpg['"]/.test(stateSource)) {
-    errors.push("romance_lena_1 map drifted off HITL staged plate");
+  if (!/romance_lena_1:\s+['"]images\/lena_star_window\.jpg['"]/.test(stateSource)) {
+    errors.push("romance_lena_1 lost Lena's window picture");
   }
   if (!stateSource.includes('vess_boarding:        "images/vess_boarding.jpg"')) {
     errors.push("vess_boarding unwired; discarded-plate campaign is forbidden on this ticket");
@@ -90,8 +89,8 @@ function runtimeErrors(runtime) {
     const expectedBond = "images/quiet_mira.jpg";
     const deadFallback = "images/corridor_variant_2.jpg";
     const prior = {
-      // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plate.
-      romance_lena_1: "images/romance_lena_1.jpg",
+      romance_lena_1: "images/lena_star_window.jpg",
+      romance_lena_sex: "images/romance_lena_1.jpg",
       romance_amara_1: "images/amara_single_amber.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",
