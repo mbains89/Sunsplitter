@@ -7,14 +7,14 @@
 //   the pages      where you are on the first; what you chose stands there too when nobody answered it
 //   the last page  the last piece of the text, and the buttons. What you can ask first waits behind a button in the bar at the bottom
 //
-// The words stand under the picture (a smaller one) on a map, in a long private scene, and where there is no picture.
+// The words stand under the picture (a smaller one) on a map, and there are only words where there is no picture.
 // It is only how the text is shown. The scenes, the Backlog and a save are as they were, and the paced reveal (src/engine.js) still knows how far
 // you've read. "Show all" and the setting "Text: instant" give the whole screen at once, to scroll. A long scene isn't cut: it has more pages.
 // STATE WRITES: none.
 
 const TURN_PICTURE_GOOD = 0.46, TURN_PICTURE_LEAST = 128; // under a picture: a part of the room between the bars, and px: with the buttons it's never less than that
 const TURN_BUBBLES = 0.47, TURN_BUBBLE = 0.42; // on a picture: the most that a page takes of it, and one piece of the text
-const TURN_LONG_PRIVATE = 120; // words
+const TURN_WORDS_UP = ["act2_tether_hand_elias", "water_joint"]; // over a pad to hold, the words would stand on the face in these pictures: they go to the top
 let turnPages = null; // [{ els, kept, answer, picture, maps, last }] while this screen is shown in pages
 let turnAt = 0;
 let turnHome = 0; // how far down the page being read stands
@@ -28,10 +28,7 @@ function turnPicture() { const wrap = document.getElementById("scene-image-wrap"
 function turnText() { return document.querySelector("#story .scene-text"); }
 // A map or the plan of the ship stands over the text in place of a picture. It isn't there while the answer to the last order is read.
 function turnMaps() { const text = turnText(); return [...text.parentElement.children].slice(0, [...text.parentElement.children].indexOf(text)).filter(el => el.id !== "free-time"); }
-function turnOver() {
-  const wrap = turnPicture();
-  return !!wrap && turnOn() && !turnMaps().length && !(wrap.classList.contains("intimate") && sceneRevealWordCount(sceneRevealBlocks()) > TURN_LONG_PRIVATE);
-}
+function turnOver() { return !!turnPicture() && turnOn() && !turnMaps().length; }
 function turnIsOver() { return document.getElementById("app").classList.contains("turn-over"); }
 function turnRoom() { const over = turnIsOver(), box = getComputedStyle(document.getElementById("main")); return document.getElementById("main").clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom) + (over ? 0 : turnPicture()?.offsetHeight || 0); }
 function turnTall(els) { return els.reduce((sum, el) => sum + el.getBoundingClientRect().height + (parseFloat(getComputedStyle(el).marginBottom) || 0), 0); }
@@ -212,6 +209,10 @@ function turnShow(source) {
       main.classList.toggle("turn-tightest", turnTall([...now.els, document.getElementById("choices")]) + 30 > main.clientHeight);
     }
     turnPictureHeight(wrap, null);
+    if (now.last && TURN_WORDS_UP.includes(state.scene)) {
+      const all = [...now.els, ...["hold-it", "choices"].map(id => document.getElementById(id))];
+      first.style.marginBottom = `${Math.max(7, main.clientHeight - 26 - turnTall(all))}px`;
+    }
     // The page stands at the bottom. One that is taller than the picture begins at its top, and the cue counts what is below.
     main.scrollTop = Math.min(main.scrollHeight, ...now.els.map(el => el.offsetTop - 8));
     turnHome = main.scrollTop;
@@ -220,7 +221,7 @@ function turnShow(source) {
   const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
   let rest = game.offsetHeight;
   if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); turnPairs(); rest = game.offsetHeight; }
-  const tall = now.picture ? room : wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
+  const tall = wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, room - tall)}px`;
   main.scrollTop = turnHome = 0;
