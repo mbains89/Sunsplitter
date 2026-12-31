@@ -30,7 +30,7 @@ registerScenes({
   priority_planet: {
     get text() {
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `You ask for anywhere at all. For nine hours everything on the ship that can still look is pointed outward. There's nobody in the chair at the navigation board. It's still turned the way that its owner left it.`;
+      let t = `You ask for anywhere at all. For nine hours everything on the ship that can still look is pointed outward. There's nobody in the chair at the navigation board. It's still turned the way that Jiro Okada left it.`;
       if (mira) t += `\n\nMira: I have one. It's a planet, and it hasn't got a star. It's been going along in the dark by itself. It says 'possible subsurface ocean.' It doesn't say how possible.\n\nMira: It's fourteen months at current thrust, if I ever get you any.`;
       else t += `\n\nThe board has found one planet. It hasn't got a star, and it's fourteen months away.`;
       if (elias) t += `\n\nElias: I've had worse postings.${mira ? `\n\nMira: Name one.\n\nHe thinks about it for the rest of the meeting.` : ``}`;
@@ -62,7 +62,7 @@ Nobody cheers. But somebody sets the table, all of it, with a fork at every plac
 
 Amara Vale is going along the rows with a torch. She has the key to a house in Lagos on a cord round her neck, and it swings when she leans over to look.
 
-"I can light the whole bay again, but it comes off life support," she says. "Or I can light the one row, and it's paste for longer. This place was built to feed hundreds. There's six of us, and I've already caught two of you in here just standing."
+"I can light the whole bay again, but it comes off life support," she says. "Or I can light the one row, and it's paste for longer. This place was built to feed hundreds. My whole shift's still down on the pad, and I've already caught two of you in here just standing."
 
 She holds the torch out to you.
 

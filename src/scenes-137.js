@@ -108,7 +108,7 @@ function listCloth() {
   return `Sela: It was on a cloth at home, over the table. Nobody should be born who has not been asked. I had always thought that it was about manners.`;
 }
 function listBench() {
-  return state.flags.before === "bench" ? `\n\nSela: They had me ask you for the berth as well. I was two hundred and twelve. You were kind to me. I would like you not to be sorry for it.` : ``;
+  return state.flags.before === "bench" ? `\n\nSela: They had me ask you for the berth as well. They said that it was only to get me through the gate. I was two hundred and twelve. You were kind to me. I would like you not to be sorry for it.` : ``;
 }
 // Everything that she says about the card before anybody has read it properly.
 function listCardSays() {
@@ -127,7 +127,7 @@ function listLinesText() {
   const finder = listFinder(["mira", "jiro", "elias"]);
   if (!isAlive("sela")) return `Somebody needed a coat, and nobody was wearing Sela's. There was a card in the pocket.
 
-It's a blessing, in twenty-three lines. The number in front of each is paces from the hatch. She had ticked them off as she painted, very small, in yellow pencil. Whoever wrote it went over the big letters twice.
+It's a blessing, in twenty-three lines. The number in front of each is paces from the hatch. She had ticked them off as she painted, very small, in yellow pencil. The last dozen ticks are in somebody else's hand. Nobody had liked to leave it half done. Whoever wrote it went over the big letters twice.
 
 ${nearlyAlone() ? `You put it next to the ship's drawings.` : `Somebody fetches the ship's drawings.`} Her circles are all on one line. It's the power to the vault. It's inside the wall, and it isn't on any sign, so that nobody would know where to cut.
 

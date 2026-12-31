@@ -81,7 +81,7 @@ There's a key behind the pilot's seat, about as long as your finger. It's the on
         sela: `"It is a good key," says Sela. "It did not do anything wrong."`,
         jiro: `"That's the last thing on the list," says Jiro. "I've struck out everything above it. I don't know what to call it."`,
         elias: `"It was signed for," says Elias. He turns the tag over, and turns it back. "I don't know who I'd return it to."`,
-        vess: `"We had one of those on Dawnbreak," says Vess. "There was nothing behind it for six years." Half a beat. "I used to dust it."`,
+        vess: `"My mother wore hers on a string," says Vess. "There was nothing behind it for six years." Half a beat. "I used to dust it."`,
         tomas: `"You never throw away a key," says Tomas. "You don't know yet what it's for."`,
         lena: `"My hands are warm," says Lena. She holds them up, as if you'd asked her to prove it. "Do what you like with the key."`
       }, orderApart() ? 1 : 2);
@@ -134,7 +134,7 @@ There's a key behind the pilot's seat, about as long as your finger. It's the on
       const alone = nearlyAlone(), name = lastOneName();
       let t = toldThird() ? `${THIRD_LATE.order_endure()}\n\n` : `The planet goes by on a Thursday.
 
-First there's a thin gray edge in the window. Then there's a piece of the sky with no stars in it. It takes about forty minutes to go past. If you'd lit the drive, you'd be on your way down to it by now.\n\n`;
+First the stars go out along the bottom of the window, one at a time. Then there's a whole piece of the sky with none in it. It takes about forty minutes to go past. If you'd lit the drive, you'd be on your way down to it by now.\n\n`;
       t += !alone ? (orderApart() ? `Nobody was told to come and look. They're all here, and nobody's standing very near to anybody.` : `Nobody was told to come and look. They're all here.`)
         : name ? `You didn't tell ${name} that you were coming to look at it, and ${name} didn't tell you.` : `You've brought a blanket. It's a good window.`;
       const said = lastVoices({

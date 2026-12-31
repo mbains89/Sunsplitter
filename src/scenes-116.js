@@ -81,7 +81,7 @@ const WHERE_TO = {
     says: `"I'd like to put my hand flat on something, and for it to be the ground," says Tomas. "I don't mind how cold it is. You can bring cold ground round. It takes about a hundred years, and somebody has to have the first go at it."`,
     other: {
       comfort: `"It'll be nice to be warm," says Tomas, and he means it. He has been keeping a jar of the good soil back from the trays, to start the new ground off with. In the evening you see him tipping it back in, a spoonful to each.`,
-      transmission: `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Did you tell them that we'd got beans up? I'd like somebody to know about the beans."`,
+      transmission: `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Tell them that we've got beans up. I'd like somebody to know about the beans."`,
       endure: `"Tomorrow, then," says Tomas. "And the one after." He'd wanted ground. He looks at the backs of his hands for a bit, and then at the fronts. "Well, there's a breakfast in that," he says. "I can work with a breakfast."` } },
   mira: { order: "endure",
     put: `Mira's says DON'T CUT HER UP.`,

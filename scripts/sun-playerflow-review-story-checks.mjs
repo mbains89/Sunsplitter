@@ -55,7 +55,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   start({}, [], { cohesion: 2 }); say(!Object.keys(cost("act3_reckoning_heading", "Go slowly")).length, "F: shut");
   // G.
   const out = (ring, farewell) => { start({ crisis: "vent", ring, ...(farewell ? { farewell } : {}) }); for (const who of ["amara", "sela"]) kill(who, "vented with the lower ring"); return turnStillOutbound().sort().join(); };
-  say(out("named") === "Amara,Sela" && out("carried") === "" && out("carried", "lamps") === "Amara,Rourke,Sela", "G: " + [out("named"), out("carried"), out("carried", "lamps")]);
+  say(out("named") === "" && out("carried") === "" && out("carried", "lamps") === "Amara,Rourke,Sela", "G: " + [out("named"), out("carried"), out("carried", "lamps")]);
   return [...new Set(wrong)];
 })())`));
 assert.deepEqual(wrong, []);

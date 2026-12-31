@@ -145,11 +145,11 @@ You ask her if something's the matter. People say no to that.
 
 It isn't nineteen hundred. She hasn't got any paper.
 
-"There were two things, and you could keep one," she says. "Everybody told you what they wanted. I did not say anything. You looked at me, and I thought, now I will be asked. Then you looked at the switch."
+"There were two things, and you could keep one," she says. "Everybody told you what they wanted, on the intercom. I did not say anything. It went quiet, and I thought, now I will be asked. Then I heard the switch."
 
 ${quarrelFact("sela")}
 
-She has folded the blanket so small that it won't go any smaller. "I was in the room. I would like to have been in it."`,
+She has folded the blanket so small that it won't go any smaller. "I was on the line the whole time. I would like to have been on it."`,
     said: ["\"You could have said something.\"", `"Yes," says Sela. "Everybody who is not asked could have said something." She's shaking a little. She looks at her hand, to see it do that. "This is not like the other argument," she says. "I do not like this one. I do not want to stop."`],
     sorry: ["\"I'm sorry. I should have asked you.\"", `"I know that you are," says Sela. She waits. You both wait. "I am still angry," she says. She sounds as if she'd put her foot down for a stair that wasn't there. "I had thought that it stopped when the person said it."`],
     left: ["\"It's done, Sela. I can't undo it.\" Go to your watch.", `"I did not ask you to undo it," says Sela. You've got one boot on. She puts the other one next to you, very straight, and goes out ahead of you. The circle looks at you until you've done up the laces.`]

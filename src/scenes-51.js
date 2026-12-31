@@ -26,7 +26,7 @@ ${listKnown() ? `"They are good filters," says Sela. "I have looked at every one
 
 She holds one up to the lamp, and looks through it.
 
-` : ``}"I carried it through the tube, and the tube closed," says Sela. "I was meant to hand it to somebody, and walk back. The hand-off did not occur. I am the hand-off."`,
+` : ``}"I was to hand it to somebody, and do my painting, and be back for supper," says Sela. "Then the tube closed. So the hand-off did not occur. I am the hand-off."`,
     // SUN-DIET-REPLY-FOLD-01 (L-057): her answer is the reply over the ritual; filters_stencil_luck/_silent retired.
     choices: [
       { text: "Luck, then.", next: "offshift_sela", alive: "sela",
