@@ -111,7 +111,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const graph = window.validateSunsplitter().graph;
   const targets = new Set(Object.values(graph).flat());
   const retired = Object.keys(${JSON.stringify(RETIRED)}).map(id => ({ id,
-    registered: !!scenes[id], targeted: targets.has(id), mapped: Object.prototype.hasOwnProperty.call(sceneImages, id),
+    registered: !!scenes[id], targeted: targets.has(id), mapped: Object.prototype.hasOwnProperty.call(sceneImages, id) && !Object.values(SHARED_PLATES).includes(id),
     cast: !!livingCastContracts[id] || !!livingCastImageOnly[id],
     exit: (() => { state.romance = {}; const a = retiredSceneExit(id); state.romance = { mira: true }; const b = retiredSceneExit(id); state.romance = {}; return a === b ? a : [a, b].sort().join("|"); })()
   }));

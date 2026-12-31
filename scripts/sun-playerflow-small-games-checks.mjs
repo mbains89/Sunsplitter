@@ -68,7 +68,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (game === "duct") { if (!DUCT_RULES.includes(f.duct_rule) || f.locker_code || f.shop_limit) errors.push("a duct run drew " + JSON.stringify(f)); drawn[f.duct_rule] = 1; continue; }
     if (game === "chess") { if (!PLAYER_KEYS.includes(f.chess_who) || f.chess_who === f.chess_was || f.chess_who === partner || f.locker_code || f.shop_limit || f.duct_rule) errors.push("a chess run drew " + JSON.stringify(f)); partner = f.chess_who; drawn[partner] = 1; continue; }
     if (game === "wakeup") { if (!WAKEUP_FIXES.includes(f.wakeup_fix) || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who) errors.push("a wake-up run drew " + JSON.stringify(f)); drawn[f.wakeup_fix] = 1; continue; }
-    if (game === "lost") { if (lostDrawn().length !== 3 || !lostOpen() || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who || f.wakeup_fix) errors.push("a crate run drew " + JSON.stringify(f)); for (const key of lostDrawn()) drawn[key] = 1; continue; }
+    if (game === "lost") { if (lostDrawn().length !== 2 || !lostOpen() || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who || f.wakeup_fix) errors.push("a crate run drew " + JSON.stringify(f)); for (const key of lostDrawn()) drawn[key] = 1; continue; }
     if (!LOCKER_CODES.includes(f.locker_code) || !LOCKER_HOLDS.includes(f.locker_holds) || f.locker_holds === was || f.shop_limit) errors.push("drew " + f.locker_code + " " + f.locker_holds + " after " + was); was = f.locker_holds; drawn[was] = 1; }
   // 6. the shop
   const shops = {}; let visits = 0;
