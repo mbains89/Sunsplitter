@@ -13,7 +13,7 @@ registerScenes({
   },
 
   act3_crisis_declare: {
-    image: "images/corridor_pressure_1.jpg",
+    image: "images/crisis_pump.jpg", // SUN-GPT-PICTURES-08: Mira on the last pump; without her, the service passage
     text: () => {
       const told = toldOtherwise("act3_crisis_declare"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;

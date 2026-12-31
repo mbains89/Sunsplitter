@@ -530,7 +530,7 @@ export function tetherRushImageTruthChecks(runtime) {
   }))()`);
   const expected = {
     sighting: "images/act2_tether_sighting.jpg", // SUN-ART-REVIEW-01: the annex itself
-    rush: "images/tether_ride.jpg"
+    rush: "images/tether_rush.jpg"
   };
 
   for (const [scene, image] of Object.entries(expected)) {
@@ -544,8 +544,8 @@ export function tetherRushImageTruthChecks(runtime) {
     errors.push("act2_tether_rush still repeats the act2_tether_sighting plate");
   }
   const actualHash = createHash("sha256").update(readFileSync(resolve(ROOT, expected.rush))).digest("hex");
-  const expectedHash = "e4ea149a6f36b1a8eeb18db0ff2194faac3bead80866ef9000119cbc7c03c6cd";
-  if (actualHash !== expectedHash) errors.push(`locked tether ride plate drifted: ${expected.rush} sha256=${actualHash}`);
+  const expectedHash = "e63dcd838ec9d6c43ee79b5d93007be12f66472ce40d0b09b15f65f4df3800f3";
+  if (actualHash !== expectedHash) errors.push(`locked tether rush plate drifted: ${expected.rush} sha256=${actualHash}`);
   return errors;
 }
 
