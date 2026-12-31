@@ -26,8 +26,8 @@ const out = run(`
     const mine = o => { start(o); state.scene = id; return scenes[id].text.includes(NEW[id]); };
     if (!mine()) errors.push(id + ": not there");
     for (const o of [{ flags: { telling: "b" } }, { flags: { telling: undefined } }]) if (mine(o)) errors.push(id + ": there in " + JSON.stringify(o));
-    for (const love of id === "${BOARD}" ? [false, true] : [false]) for (const trust of [40, 10]) {
-      start({ trust, love }); state.scene = id; const n = scenes[id].choices.length; if (n !== (id === "${ORDER}" || trust > 30 ? 4 : 3)) errors.push(id + ": " + n + " answers at trust " + trust);
+    for (const love of id === "${BOARD}" ? [false, true] : [false]) for (const trust of [95, 40]) { // SUN-OPINIONS-02: one that trusts you has a way of their own
+      start({ trust, love }); state.scene = id; const n = scenes[id].choices.length; if (n !== (id === "${ORDER}" ? 4 : 3) + (trust > 90 ? 1 : 0)) errors.push(id + ": " + n + " answers at trust " + trust);
       for (let i = 0; i < n; i++) {
         start({ trust, love }); if (go(id) !== id) { errors.push(id + " went to " + state.scene); continue; }
         persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id) errors.push(id + ": Continue"); cancelCinematic();
@@ -54,7 +54,7 @@ const out = run(`
   for (const coolant of ["loop", "medical", "split", undefined]) for (const power of ["burn", "risk", undefined]) { start({ flags: { coolant, power } }); const t = miraLeftOneOutText(); if (/undefined|  /.test(t)) errors.push("a gap: " + coolant + power); heard[t] = 1; }
   return { errors, told, seen, heard: Object.keys(heard).length };`);
 assert.deepEqual(out.errors, []);
-assert.deepEqual(out.told, { "elias/sealant": "told", "elias/brace": "told", "elias/out": "told", "elias/stayed": "held the line", "mira/0": "", "mira/1": "", "mira/both": "told", "mira/3": "would not leave the board", "mira/2": "would not leave the board" });
+assert.deepEqual(out.told, { "elias/sealant": "told", "elias/brace": "told", "elias/kept": "told", "elias/out": "told", "elias/stayed": "held the line", "mira/0": "", "mira/1": "", "mira/both": "told", "mira/3": "would not leave the board", "mira/2": "would not leave the board" });
 assert.match(out.seen.act3_lethal_elias_end, /You finished the page/);
 assert.doesNotMatch(out.seen.act3_lethal_elias_end.replace(/<[^>]+>/g, " "), /says Elias|"/);
 assert.match(out.seen.act3_lethal_elias_sealant, /I didn't think you'd spend it/);

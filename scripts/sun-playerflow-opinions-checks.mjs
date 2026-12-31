@@ -40,6 +40,50 @@ for (const d of door) {
 }
 assert.deepEqual(new Set(door.map(d => d.inside)), new Set([true, false]), "only one of the two alarms was tried");
 
+// 1b. SUN-OPINIONS-02: the same for Lena, Mira and Tomas (src/opinion-alarms.js), in every telling, rich and poor, in an older run and in one with big orders.
+const more = run(() => {
+  __op.start(); state.scene = "act3_spine_next"; const out = [], fresh = JSON.parse(JSON.stringify(snapshotState()));
+  if (!validImportedSnapshot(fresh)) throw new Error("the plain save isn't valid, so the ones with an answer in them prove nothing");
+  for (const [who, id, death, extra] of [["lena", "act3_lethal_lena_clock", "act3_lethal_lena_end", ["half", "taught"]], ["mira", "act3_lethal_mira_board", "act3_lethal_mira_end", ["both"]], ["tomas", "act3_lethal_tomas_cost", "act3_lethal_tomas_end", ["line", "carried"]]])
+    for (const orders of ["big", undefined]) for (const [telling, round] of [["a", "2"], ["b", "1"], ["b", "3"]]) for (const level of ["wary", "unsure", "trusts"]) for (const poor of [false, true]) {
+      const begin = () => {
+        __op.start(poor ? { integrity: 5, supplies: 2, embryos: 4 } : { embryos: 60 }, { telling, round, act1_left: "none", calls_left: "none", lull: "sat", months: "watch", call_now: who, orders });
+        state.dying.lena = "kept working until the clock ran out"; __op.make(who, level); showScene(id); cancelCinematic();
+      };
+      begin();
+      const list = weighedChoices(id, scenes[id].choices), open = list.filter(choiceIsOpen), ends = list.find(c => c.next === death), flag = c => (c.flag || {})["alarm_" + who];
+      const row = { at: [who, orders || "old", telling, round, level, poor].join("/"), level: opinionOf(who), here: state.scene === id, no: who === "lena" ? lenaSaysNo() : who === "tomas" ? tomasSaysNo() : false,
+        text: scenes[id].text, open: open.map(c => c.text), shut: list.filter(c => !choiceIsOpen(c)).map(c => [c.text, formatRequiresReason(c.requires)]), ways: open.filter(c => c.next !== death).length, sends: !!ends && choiceIsOpen(ends),
+        trusted: open.some(c => extra.includes(flag(c))), refused: list.some(c => !choiceIsOpen(c) && formatRequiresReason(c.requires) === opinionRefusal(who)), asks: (scenes[id].asks?.() || []).map(a => [a.say, a.answer]), after: [] };
+      const sums = open.map(c => JSON.stringify(["integrity", "cohesion", "supplies", "embryos"].map(k => (c.effects || {})[k] || 0)));
+      if (orders && new Set(sums).size !== sums.length) throw new Error(row.at + ": two orders with the same numbers " + sums.join(" "));
+      open.forEach((c, i) => {
+        begin(); const again = weighedChoices(id, scenes[id].choices).filter(choiceIsOpen)[i]; makeChoice(again); cancelCinematic();
+        const saved = { ...fresh, flags: Object.fromEntries(Object.entries(state.flags).filter(([f]) => f.startsWith("alarm_"))) };
+        if (!validImportedSnapshot(saved)) throw new Error(row.at + ": a save made after \"" + c.text + "\" can't be opened");
+        row.after.push([c.text, isAlive(who) === (c.next !== death), ["integrity", "supplies", "cohesion", "embryos"].every(k => state[k] >= 0), scenes[state.scene].text, [].concat(again.reply || []).map(r => r.text || r), livesWayRemains(who), flag(c) || ""]);
+      });
+      out.push(row);
+    }
+  return out;
+});
+for (const d of more) {
+  const [who, , , , level, poor] = d.at.split("/");
+  assert.ok(d.here, `${d.at}: the scene didn't come`);
+  assert.equal(d.level, level, `${d.at}: the opinion is ${d.level}`);
+  if (level === "wary") assert.ok(d.ways, `${d.at}: a refusal leaves only a death`); // on a poor ship that has not lost them, it can come to that
+  if (level === "wary" && !d.no) assert.ok(!/be neither|let me be|finish the watch|Or neither|me in\?|ship, or me/.test(d.text), `${d.at}: the text offers what the button refuses`);
+  assert.equal(d.refused, level === "wary", `${d.at}: ${level}, and a refusal is ${d.refused ? "" : "not "}there`);
+  if (level === "wary" && !(who === "lena" && d.no)) assert.ok(!d.sends, `${d.at}: somebody who's wary of you dies for you`);
+  if (poor === "false") assert.equal(d.trusted, level === "trusts", `${d.at}: the way that only somebody who trusts you has`);
+  for (const [text, lives, paid, after, , remains, flag] of d.after) {
+    assert.ok(lives, `${d.at}: "${text}" ends wrong`);
+    assert.ok(paid, `${d.at}: "${text}" takes more than there is`);
+    assert.ok(!/undefined|NaN/.test(after + remains), `${d.at}: a gap after "${text}"`);
+    if (["half", "herself", "both", "cold", "line", "carried", "less"].includes(flag)) assert.ok(remains, `${d.at}: What Remains doesn't tell of "${text}"`);
+  }
+}
+
 // 2. The last order, and Landfall: six who will.
 const last = run(() => {
   const all = LIVING_CREW_KEYS, out = [];
@@ -73,5 +117,5 @@ assert.ok(!words.fresh.includes("wary"), "somebody is wary of you before you've 
 assert.equal(words.bad, 0, "a reason isn't a plain sentence");
 assert.match(words.page, /Jiro is wary of you, and may say no to you\..*Holds against you:<\/b> You spent the vault to keep the crew warm\./s);
 assert.equal(words.board, "wary of you");
-if (process.argv.includes("--show")) { for (const d of door.filter(d => !d.at.endsWith("true"))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nASK ${JSON.stringify(d.asks?.[1] || "")}`); for (const l of last) console.log(`\n### ${l.at}\n${l.text}\nASK ${JSON.stringify(l.ask)}\nEND ${l.line}`); }
-console.log(`PASS opinions: ${door.length} times at Station B-four, ${last.length} last orders, and their pages`);
+if (process.argv.includes("--show")) { for (const d of door.filter(d => !d.at.endsWith("true"))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nASK ${JSON.stringify(d.asks?.[1] || "")}`); for (const l of last) console.log(`\n### ${l.at}\n${l.text}\nASK ${JSON.stringify(l.ask)}\nEND ${l.line}`); for (const d of more.filter(d => /big/.test(d.at) && (d.at.endsWith("false") || /wary/.test(d.at)))) console.log(`\n### ${d.at}\n${d.text}\n> ${d.open.join("\n> ")}\nSHUT ${JSON.stringify(d.shut)}\nASK ${JSON.stringify(d.asks)}`); }
+console.log(`PASS opinions: ${door.length} times at Station B-four, ${more.length} with Lena, Mira and Tomas, ${last.length} last orders, and their pages`);

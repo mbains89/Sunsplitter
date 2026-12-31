@@ -50,6 +50,7 @@ function quarrelFact(who) {
   if (who === "lena") {
     if (f.said_lena === "power" || f.alarm_lena === "vault") return `"You took ten points off the vault to keep me on my feet, and now you'd like me to lie down."`;
     if (f.said_lena === "sterile" || f.alarm_lena === "taught") return `"You opened nearly every sterile pack we had to keep me standing up, and now you won't let me stand up."`;
+    if (f.alarm_lena === "half") return `"I told you that I had to lie down, and I've told nobody else. You gave me half days. You're not getting the other half."`;
     if (f.lena_authority === true) return `"You gave me medbay on the first day. You said that I'd never have to ask. I didn't know that you'd be keeping the rest of me."`;
     if (f.lena_authority === false) return `"On the first day you wanted your name on anything big that I did. I put up with that. This isn't big. It's a chair and a lamp and six hours."`;
     return `"I've sat up with every person on this ship, and you've let me. You only started counting my hours when they got to be yours."`;

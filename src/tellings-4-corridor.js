@@ -204,18 +204,18 @@ Mira: ${{
       split: `Half a tank lasted until yesterday. `
     }[f.coolant] || ``}The sealed reserve would break the weld, if we flood the bay with all of it. Or we throw the loop overboard, and a piece of the drive goes with it.
 
-Mira: Or somebody goes in, and brings the pumps together by hand. That's the repair. The wall lasts that long. The suit doesn't.`;
-    if (state.romance.mira && state.pursuit.mira) t += `
+${miraByHand(`Mira: Or somebody goes in, and brings the pumps together by hand. That's the repair. The wall lasts that long. The suit doesn't.`)}`;
+    if (!isWary("mira") && state.romance.mira && state.pursuit.mira) t += `
 
 She takes the command key off over her head. She puts it in your hand, and shuts your fingers on it.
 
 Mira: I'd go in. You've got two other ways to stop it. The rest is private, and that isn't a veto.`;
-    else t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. It's still up on the board. I'd like to hear you read it out.`
+    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. It's still up on the board. I'd like to hear you read it out.`
       : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one. I'm also the spare part.`
       : `
 
 Mira: It has to be me. Only I can tell which pump is lying. I meant to teach somebody.`; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: So do we spend something, or do you send me in?`;
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: So do we spend something${isWary("mira") ? `, or throw something away` : `, or do you send me in`}?`;
   },
 
   tomas_break: () => {
@@ -266,18 +266,18 @@ Mira: The two pumps have fallen out, and they're shoving at each other. The cuto
 
 Mira: The sealed reserve goes in, all of it, and the cold cracks the weld. Or we cut the collar, and the whole loop goes over the side. We don't get that piece of the drive back.
 
-Mira: Or I go in to the board, and you shut the door behind me. That one mends it. It takes longer than the suit's good for. I've done the subtraction.`;
-    if (state.romance.mira && state.pursuit.mira) t += `
+${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. That one mends it. It takes longer than the suit's good for. I've done the subtraction.`)}`;
+    if (!isWary("mira") && state.romance.mira && state.pursuit.mira) t += `
 
 Her command key is on a cord round her neck. She takes it off, and puts it round yours, and gets it to hang straight.
 
 Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't ask.`;
-    else t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I wrote it on the board, because I agreed with you. I still do. It's harder to read from here.`
+    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I wrote it on the board, because I agreed with you. I still do. It's harder to read from here.`
       : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when it's one of the people who's the part.`
       : `
 
 Mira: You'd need to know what they sound like when they're about to stop. I'm the only one who's ever sat and listened.`; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: It's your order. How do I stop this?`;
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: It's your order. How do I stop this?`;
   },
 
   tomas_break: () => {

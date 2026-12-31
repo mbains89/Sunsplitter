@@ -449,7 +449,7 @@ function lastOrderLooksBack() {
     const hull = [{
       jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and been put back. It won't like being turned.`
         : `Deck 4 is still on its thin patch, and it's been singing to itself since the weekend. It won't like being turned.`,
-      open_wound: breached ? `Deck 4 never did get mended. It has opened once, and ${f.alarm_elias === "out" ? "the corridor at B-four" : "B-four"} has been shut on it since, and shut isn't mended. A long burn would go looking for that.`
+      open_wound: breached ? `Deck 4 never did get mended. It has opened once, and ${["out", "shut"].includes(f.alarm_elias) ? "the corridor at B-four" : "B-four"} has been shut on it since, and shut isn't mended. A long burn would go looking for that.`
         : `Deck 4 never did get mended. There's a valve, and there's luck. A long burn would go looking for that.`,
       proper_seal: `There's one thing aboard that nobody has had to think about since you paid for it, and it's the Deck 4 seal.${breached ? ` You've had to think about the wall next to it.` : ``} You went short of food for that. It has never once been mentioned.`
     }[f.ship_memory] || `Nothing in the hull is complaining. It's quite unsettling.`];
@@ -468,7 +468,7 @@ function lastOrderLooksBack() {
     const hull = [{
       jury_rig: breached ? `You can hear Deck 4 from here. The thin patch has let go once already, at B-four. If you turn her hard, you'll be asking it again.`
         : `You can hear Deck 4 from here. The thin patch has been humming for days. If you turn her hard, you'll be asking it for more than it was made of.`,
-      open_wound: breached ? `Deck 4 has opened once already, along the seam that never got its metal. ${f.alarm_elias === "out" ? "The corridor at B-four" : "B-four"} is shut now. That isn't the same as sealed. A long burn would find it.`
+      open_wound: breached ? `Deck 4 has opened once already, along the seam that never got its metal. ${["out", "shut"].includes(f.alarm_elias) ? "The corridor at B-four" : "B-four"} is shut now. That isn't the same as sealed. A long burn would find it.`
         : `Deck 4 never got its seal. It's holding on luck and a valve. A long burn would find it.`,
       proper_seal: `Deck 4 is quiet. You paid for that seal in food, and it has held.${breached ? ` It was the wall next to it that let go.` : ``}`
     }[f.ship_memory] || `For once nothing in the hull is making a noise.`];
@@ -494,7 +494,7 @@ function lastOrderLooksBack() {
         : `Deck 4's thin patch has been humming for days. A hard turn or a long burn would ask it for more than it has.\n\n`;
     } else if (mem === "open_wound") {
       t += breached
-        ? `Deck 4 has already opened once, along the seam that was never finished. ${state.flags.alarm_elias === "out" ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A long burn will find the soft place.\n\n`
+        ? `Deck 4 has already opened once, along the seam that was never finished. ${["out", "shut"].includes(state.flags.alarm_elias) ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A long burn will find the soft place.\n\n`
         : `Deck 4 was never sealed. It's holding on remote valves and luck. A long burn will find the soft place.\n\n`;
     } else if (mem === "proper_seal") {
       t += `Deck 4's proper seal still holds. It was made out of what should have been food, and it doesn't make a sound when the drive runs.\n\n`;
