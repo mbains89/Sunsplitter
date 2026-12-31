@@ -258,7 +258,7 @@ function secretHolder() {
 
 // Drawn once, in time_pass, from whoever is alive then. The person who had it last run is passed over.
 function drawSecret() {
-  if (secretHolder()) return;
+  if (secretHolder() || sideWaits("secret")) return;
   if (isRunDay(state.flags.day)) { // SUN-DAYS-RUN-01: the day decides who, or the next of them who is alive
     const who = drawForDay(state.flags.day, "secret", () => drawnOrder([...SECRET_HOLDERS])).split("-").find(isAlive);
     if (who) state.flags.secret = who;
@@ -303,7 +303,7 @@ function secretComesDue() {
   return true;
 }
 function secretExit() {
-  return state.flags.mid_arc || roomsStop() >= 2 ? "act2_spine_next" : "arc_fork"; // SUN-REBUILD-SHIP-01: the fork is the plan
+  return state.flags.mid_arc || roomsStop() >= (bigRun() ? 1 : 2) ? "act2_spine_next" : "arc_fork"; // SUN-REBUILD-SHIP-01: the fork is the plan
 }
 
 // Endings and What Remains.

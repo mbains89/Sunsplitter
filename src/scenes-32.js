@@ -16,7 +16,7 @@ registerScenes({
   // IMAGE: existing state-map plate; no art work or new encounter ladder.
   pursuit_window: {
     onEnter: () => {
-      if (!state.flags.ship_interrupt_fired && (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound")) {
+      if (!state.flags.ship_interrupt_fired && !sideWaits("interrupt") && (state.flags.ship_memory === "jury_rig" || state.flags.ship_memory === "open_wound")) {
         return "ship_interrupt";
       }
     },

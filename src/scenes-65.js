@@ -158,7 +158,7 @@ ${elias ? "Elias: The other's in the ring. Something nudges it, a very little. A
 
   // PRE: a rescue is over | WRITES: none on entry; +2 integrity for keeping the burn | DEATH: none | IMAGE: the map
   course_open: {
-    onEnter: () => { if (!courseReach().length) return courseNext(); },
+    onEnter: () => { if (!courseReach().length || (bigRun() && state.flags.course_leg === "second")) return courseNext(); }, // SUN-BIG-ORDERS-01: one trip to a run
     text: () => {
       const told = toldOtherwise("course_open"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-01
       if (told) return told;

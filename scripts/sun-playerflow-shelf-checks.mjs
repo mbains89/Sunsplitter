@@ -35,11 +35,11 @@ assert.deepEqual(fixed.errors, []);
 const found = {}; let ended = 0;
 for (let from = 1; from <= 360; from += 30) {
   const part = run(`
-    const t = { found: {}, ended: 0 };
+    const t = { found: {}, ended: 0 }, shorter = globalThis.__shorter = globalThis.__shorter || drawBigOrders;
     for (let seed = ${from}; seed < ${from} + 30; seed++) {
       const rnd = seededRandom(seed * 7919);
       cancelCinematic(); localStorage.clear(); shipMemoryForget(); resetRunState(); document.getElementById("ending-title").textContent = "";
-      Math.random = rnd; beginFreshCampaign({ persist: false, before: seed > 240 ? BEFORE_KEYS[seed % 4] : "" }); if (seed % 2) { state.flags.lives_was = seed % 4 > 1 ? "almost-eaten-half" : "almost-noise-bearing"; state.flags.lives_draw = drawLives(); } /* half have been played before (SUN-SLOW-BURN-01) */ // SUN-COMMANDER-PAST-01: the last thirty were somebody before
+      Math.random = rnd; drawBigOrders = seed % 3 ? () => {} : shorter; /* SUN-BIG-ORDERS-01: a third of them are the shorter runs, where the side stories take turns */ beginFreshCampaign({ persist: false, before: seed > 240 ? BEFORE_KEYS[seed % 4] : "" }); if (seed % 2) { state.flags.lives_was = seed % 4 > 1 ? "almost-eaten-half" : "almost-noise-bearing"; state.flags.lives_draw = drawLives(); state.flags.own = drawOwn(); drawBigOrders(); } /* half have been played before (SUN-SLOW-BURN-01) */ // SUN-COMMANDER-PAST-01: the last thirty were somebody before
       for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
         const buttons = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
         if (!buttons.length) break;

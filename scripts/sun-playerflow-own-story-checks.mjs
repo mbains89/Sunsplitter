@@ -4,6 +4,7 @@ import { ROOT } from "./check-helpers.mjs";
 import { loadGame } from "./simulate.mjs";
 
 const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
+  drawBigOrders = () => {}; // SUN-BIG-ORDERS-01: a run drawn before it. The shorter run has a check of its own (big-orders).
   persistSave = () => true;
   const errors = [], WHO = Object.keys(OWN_STORIES), words = text => text.split(/\\s+/).filter(Boolean).length, turns = {}, told = [];
   // All eight take turns: nobody twice running, and everybody once in every two runs. Nobody has the same story again within two of their turns.

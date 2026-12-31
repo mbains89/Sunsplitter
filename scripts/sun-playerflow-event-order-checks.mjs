@@ -12,6 +12,7 @@ import { createStressRuntime } from "./sun-stress/runtime.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = createStressRuntime(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which an older save still is. The shorter run has a check of its own (big-orders).
 rt.evaluate(`LIVES_BEATS.sofa.due = () => false;`); // SUN-MEN-EARLY-01: it comes among these, and has a check of its own
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`, 60_000));
 
@@ -33,7 +34,7 @@ const out = run(`
     for (let i = 0; i < 40; i++) {
       if (ids.includes(state.scene) && seen[seen.length - 1] !== state.scene) seen.push(state.scene);
       if (!ids.includes(state.scene) && !/^(act3_lethal|prom_|mira_root|course_test|cold_night)/.test(state.scene)) return [seen, state.scene];
-      const c = scenes[state.scene].choices.filter(pay).find(x => !/_end$/.test(x.next));
+      const c = weighedChoices(state.scene, scenes[state.scene].choices).filter(pay).find(x => !/_end$/.test(x.next));
       if (!c) { bad.push("no way on from " + state.scene); return [seen, state.scene]; }
       makeChoice(c);
     }
@@ -50,7 +51,7 @@ const out = run(`
   // B. every order
   let walked = 0;
   for (const name of ["act1", "calls"]) for (const order of orders(name)) for (const promised of name === "calls" ? [false, true] : [false]) {
-    if (name === "act1") fresh(); else calls();
+    if (name === "act1") { fresh(); if (order.includes("plants")) state.flags.orders = "big"; } else calls(); // SUN-BIG-ORDERS-01: the plants are an event only there
     if (promised) Object.assign(state.promises, { elias: "made", mira: "made" });
     state.flags[EVENT_GROUPS[name].left] = order;
     const [seen, exit] = walk(name, names[name]);
@@ -107,7 +108,7 @@ for (const [n, terms] of ["", "hull", "stores", "all"].entries()) for (let from 
       }
       if (document.getElementById("ending-title").textContent) t.ended++;
       for (const [name, group] of Object.entries(EVENT_GROUPS)) {
-        const ids = Object.values(group.entries), seen = runBacklog.entries.map(e => e.s).filter(s => ids.includes(s));
+        const ids = Object.values(group.entries).filter(id => id !== "hydroponics"), seen = runBacklog.entries.map(e => e.s).filter(s => ids.includes(s));
         if (new Set(seen).size !== seen.length) t.bad.push("${terms} " + seed + " plays twice: " + seen);
         if (name === "act1" ? seen.length !== group.draw || !seen.includes("seal_or_food") : ["elias", "mira"].some(k => isAlive(k) && !seen.includes(group.entries[k]))) t.bad.push("${terms} " + seed + " misses one: " + seen);
         t[name][seen.join()] = 1;

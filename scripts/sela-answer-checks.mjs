@@ -35,7 +35,7 @@ export function selaAnswerChecks(runtime) {
   };
 
   check("fresh New Run reaches the answer before the parts argument", `
-    localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
+    localStorage.clear(); const shorter = drawBigOrders; drawBigOrders = () => {}; startGame(); drawBigOrders = shorter; /* SUN-BIG-ORDERS-01: the longer road of a run drawn before it */ if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
     delete state.flags.rooms_draw; delete state.flags.rooms_frail; // SUN-REBUILD-SHIP-01: a run with no shut rooms still walks this road
     const visits = new Map(), path = [];
     const legal = choiceIsOpen;

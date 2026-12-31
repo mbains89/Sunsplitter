@@ -3,7 +3,7 @@
 // Strict scene shape only: text | choices | onEnter | image
 // Once in a run, a ship that was patched up badly breaks in on a private hour, and then the hour goes on.
 function shipInterrupts(id) {
-  const f = state.flags, due = !f.ship_interrupt_fired && (f.ship_memory === "jury_rig" || f.ship_memory === "open_wound" || (state.integrity || 0) < 40);
+  const f = state.flags, due = !f.ship_interrupt_fired && !sideWaits("interrupt") && (f.ship_memory === "jury_rig" || f.ship_memory === "open_wound" || (state.integrity || 0) < 40);
   f.interrupt_return = due ? id : null;
   if (due) return "ship_interrupt";
 }

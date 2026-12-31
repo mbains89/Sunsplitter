@@ -65,7 +65,7 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
   writer.evaluate(`Math.random = seededRandom(${(seed ^ 0x53554e) >>> 0});`);
   // Begun as simulateRun begins it, without the first run's form; the intro is finished like the player would.
   writer.evaluate("beginFreshCampaign({ persist: true }); showCinematic(\"intro\"); finishCinematic();");
-  writer.evaluate("delete state.flags.telling; delete state.flags.round; persistSave();"); // SUN-TEN-MINUTES-01, SUN-TWO-ALARMS-01: the lane has no telling, and each telling has scenes and answers of its own
+  writer.evaluate("delete state.flags.telling; delete state.flags.round; delete state.flags.night; persistSave();"); // night: SUN-BIG-ORDERS-01 passes by vault_voice, unless there is a clue in it, and the lane has none. SUN-TEN-MINUTES-01, SUN-TWO-ALARMS-01: the lane has no telling, and each telling has scenes and answers of its own
   let deathBeats = 0;
   for (const [step, choice] of route.choices.entries()) {
     const before = snapshot(writer);
