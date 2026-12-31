@@ -809,7 +809,7 @@ function kill(key, cause) {
 // Nothing is graded; What Remains says what was started with and what came of it.
 const RUN_TERMS = {
   hull: { start: { integrity: 46 }, slip: { integrity: -4 }, big: { integrity: -2 } }, // big: SUN-BIG-ORDERS-01, where only the big orders win any of it back
-  stores: { start: { supplies: 46 }, slip: { supplies: -3 } },
+  stores: { start: { supplies: 46 }, slip: { supplies: -3 }, big: { supplies: -2 } },
   all: { start: {}, slip: {}, promise: true },
   every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, big: { integrity: -2, supplies: -2 }, promise: true }
 };
