@@ -149,10 +149,13 @@ function pressFact(who) {
   const f = state.flags;
   if (who === "lena") return ["ordered", "taught"].includes(f.alarm_lena) || f.said_lena === "sterile" ? `"You opened most of the sterile packs to keep me on my feet. Well, I'm on them."`
     : f.alarm_lena === "vault" || f.said_lena === "power" ? `"You took ten off the vault to keep me on my feet. Well, I'm on them."`
+    : f.alarm_lena === "half" ? `"You did the thumbs, so that I could lie down. Well, I've been lying down."`
+    : f.alarm_lena === "herself" ? `"I put myself back on my feet, with what was left in the drawer. So I'll say where they go."`
     : `"A good deal has been spent on keeping me on my feet. Well, I'm on them."`;
   if (who === "mira") return f.said_mira === "reserve" ? `"You kept me out of a bay once, and it cost the whole reserve," says Mira. "It's still on the board. I walk past it."`
     : f.said_mira === "collar" ? `"You kept me out of a bay once, and it cost a piece of the drive," says Mira. "I watched it go past the window."`
     : f.alarm_mira === "both" ? `"You came in with me the last time," says Mira. "It's a good method. There isn't room for it in here."`
+    : f.alarm_mira === "cold" ? `"I said no to you once, at the drive," says Mira. "I'm not saying no this time."`
     : `"I know what you're going to say," says Mira. "I've allowed four minutes for it."`;
   if (who === "amara") return ["cut", "self"].includes(f.crisis) && !["sela", "mask_sela"].includes(f.ring) ? `"You came through a wall for me once," says Amara. "I've never been let forget it. I'd like to be even."`
     : `"I've carried wet soil up a ladder every day since the launch," says Amara. "I've arms like a docker. Feel that."`;

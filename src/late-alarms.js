@@ -5,7 +5,7 @@
 //
 // A run told the first way (flags.telling "a") has these, unless it has brought its own way out with it (a pair, a room, a wire,
 // a tug): that one is asked as it was. Never in an older save, which has no telling. Read by scenes-23.js and scenes-24.js.
-// Writes flags.alarm_elias ("sealant" | "brace" | "kept" | "out" | "stayed") and alarm_mira ("both"), by choice. No scene, death or cause is new.
+// Writes flags.alarm_elias ("sealant" | "brace" | "out" | "stayed"), by choice; what somebody's opinion of you adds is in opinion-alarms.js. No scene, death or cause is new.
 
 function eliasInside() {
   const f = state.flags;
@@ -14,8 +14,6 @@ function eliasInside() {
 function miraLeftOneOut() {
   return state.flags.telling === "a" && isAlive("mira") && !livesWay("mira") && !roomsWay("mira") && !tugTanksAboard();
 }
-// Somebody starts at a trust of about 35. Below it, you have lost some.
-function alarmTrusts(who) { return (state.trust[who] || 0) >= 35; }
 
 function eliasInsideText() {
   const f = state.flags;
@@ -116,7 +114,8 @@ Mira: There isn't a third one.
 
 You wait. She takes the hand out again.
 
-Mira: Somebody goes in, and brings the pumps together by hand. It's the only repair. I can do it before the wall goes. I can't do it before the suit does. I left it off the list. I've never done that.`;
+Mira: Somebody goes in, and brings the pumps together by hand. I can do it before the wall goes. I can't do it before the suit does. ${isWary("mira") ? `I left it off the list, because I won't do it. Not on one of your numbers.` : `It's the only repair. I left it off the list. I've never done that.`}`;
+  if (isWary("mira")) return `${t}${livesBoardLine()}\n\nMira: So it's the reserve, or a piece of the drive. Which one is it?`; // SUN-OPINIONS-02
   if (state.romance.mira && state.pursuit.mira) t += `
 
 She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it.
@@ -124,32 +123,27 @@ She takes the command key off over her head. She puts it in your hand, and she s
 Mira: Private isn't a veto. I'd pick the third one. If you want to stop me, you've got the other two.`;
   else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
   else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I'm one. I'm also the repair. I wanted to see how long I could just be the first.`;
-  return `${t}${livesBoardLine()}\n\nMira: So now you've got all three. Which one is it?`;
+  return `${t}${livesBoardLine()}${miraTakesYouLine()}\n\nMira: So now you've got all three. Which one is it?`;
 }
 
 function miraLeftOneOutChoices() {
-  const next = state.romance.mira ? "mira_root_cause" : "faction_split";
-  return [
+  const next = miraAfter();
+  const list = [
     { text: "Flood the bay with the reserve. Nobody goes in.", flag: { said_mira: "reserve" }, next: "act3_lethal_mira_reserve",
       effects: { supplies: -9 }, requires: { supplies: { min: 9 } }, alive: "mira" },
     { text: "Cut the collar. We lose a piece of the drive.", flag: { said_mira: "collar" }, next,
       effects: { integrity: -8 }, requires: { integrity: { min: 18 } }, alive: "mira", reply: [
         `A piece of the drive as long as a bus turns over slowly outside the window, with one end of it still glowing.`,
         { who: "mira", text: `The knocking has stopped. Mira watches the piece until it's too small to see.` }] },
-    ...(alarmTrusts("mira") ? [{ text: "Go in with her. Two at the board, and half the time.", flag: { alarm_mira: "both" }, next: "faction_split",
-      effects: { integrity: -4, supplies: -3 }, requires: { integrity: { min: 14 }, supplies: { min: 3 } }, alive: "mira", affinity: { mira: 4 }, trust: { mira: 4 }, reply: [
-        { who: "mira", text: `Mira: You don't know how.` },
-        `You: I can hold a thing where I'm told to.`,
-        `She points, and you hold. You're out with a minute and a half of air between you.`,
-        { who: "mira", text: `Mira: It's a terrible repair. It'll do.` }] }] : []),
-    { text: "Send her in alone. She won't come out.", next: "act3_lethal_mira_end", alive: "mira" }
+    { text: "Send her in alone. She won't come out.", next: "act3_lethal_mira_end", requires: willDo("mira"), alive: "mira" }
   ];
+  return [...list.slice(0, 2), ...miraOpinionChoices(list), ...list.slice(2)]; // SUN-OPINIONS-02
 }
 
 // ─── SUN-TWO-REFUSALS-01: the other two, asked another way, in a run told the second way. Both of them say no. ───
 // In act3_lethal_lena_clock Lena won't be treated. In act3_lethal_tomas_cost Tomas has locked up the suits, because he won't have
 // anybody die for food. The same limits, prices, deaths and causes as before. Read by scenes-19.js, 20.js, 21.js and 22.js.
-// Writes flags.alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "line" | "ordered"), by choice.
+// Writes flags.alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "ordered"), by choice.
 
 function secondTellingOnly() { return toldAgain() && !toldThird() && eventOrderDrawn("act1"); }
 function lenaSaysNo() { return secondTellingOnly() && isAlive("lena") && !livesWay("lena") && !roomsWay("lena"); }
@@ -169,7 +163,7 @@ Lena: You gave me the last word on who gets treated. The first day. That's the w
 
 Lena: You wanted your name on every major intervention. This is me not having one. Sign for that.`, f.lena_regen && `
 
-Lena: And I've had one dose already that somebody else could have had.`)}${livesClockLine()}
+Lena: And I've had one dose already that somebody else could have had.`)}${livesClockLine()}${lenaNoOpinionLine()}
 
 Lena: If I'm lying in there with a tube in my arm, who does a thumb?`;
 }
@@ -177,19 +171,21 @@ Lena: If I'm lying in there with a tube in my arm, who does a thumb?`;
 // Whoever learns it. Sela has the steadiest hands aboard.
 function lenaPupil() { return ["sela", "amara", "tomas", "jiro", "vess", "mira"].find(isAlive) || null; }
 function lenaSaysNoChoices() {
-  const pupil = alarmTrusts("lena") ? lenaPupil() : null;
-  return [
+  const pupil = trustsYou("lena") ? lenaPupil() : null;
+  const list = [
     { text: "\"You're the patient. Sit down. That's an order.\"", flag: { said_lena: "sterile", alarm_lena: "ordered" }, next: "act3_lethal_lena_sterile",
-      effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "lena", trust: { lena: -5 } },
+      effects: { supplies: -8 }, requires: { ...willDo("lena"), supplies: { min: 8 } }, alive: "lena", trust: { lena: -5 } },
     ...(pupil ? [{ text: `"Then teach ${crewFirstName(pupil)} to do a thumb. Tonight. After that you can say no."`, flag: { alarm_lena: "taught" }, next: "act3_lethal_lena_sterile",
       effects: { supplies: -5, cohesion: -3 }, requires: { supplies: { min: 5 }, cohesion: { min: 3 } }, aliveAll: ["lena", pupil], trust: { lena: 5, [pupil]: 3 } }] : []),
     { text: "Say all right. Run it off the vault, and tell her afterward.", flag: { said_lena: "power", alarm_lena: "vault" }, next: "act3_lethal_lena_power",
       effects: { embryos: -10 }, requires: { embryos: { min: 10 } }, alive: "lena", trust: { lena: -5 } },
     { text: "\"All right. It's your no.\" Stay with her until the end of the watch.", flag: { alarm_lena: "hers" }, next: "act3_lethal_lena_end", alive: "lena" }
   ];
+  return [...list.slice(0, -1), ...lenaOpinionChoices(list), ...list.slice(-1)]; // SUN-OPINIONS-02
 }
 // act3_lethal_lena_sterile, _power and _end, after she had said no.
 function lenaTreatedText() {
+  if (lenaOwnWayText()) return lenaOwnWayText();
   if (state.flags.alarm_lena === "taught") {
     const pupil = lenaPupil(), name = pupil ? crewFirstName(pupil) : "";
     if (!pupil) return "";
@@ -250,27 +246,24 @@ Tomas: You put the stores to a vote once. Don't put this one to a vote. Somebody
 
 Tomas: You told me what kind of answer you are. I've been sitting here hoping that I'd remembered it right.` : ``}
 
-He has the key in his hand. He holds it out, not very far.
+${isWary("tomas") ? `He has the key in his hand. He sees you looking at it, and he puts it in his pocket.` : `He has the key in his hand. He holds it out, not very far.`}${tomasCarryLine()}
 
-Tomas: If you order me out there, I'll go. So what are you going to do?`;
+Tomas: ${isWary("tomas") ? `If you order me out there, Commander, I'll say no. I've been practicing.` : `If you order me out there, I'll go.`} So what are you going to do?`;
 }
 function tomasSaysNoChoices() {
   const next = "act3_lethal_elias_order";
-  return [
+  const list = [
     { text: "\"Nobody's going out there for beans.\" Cut it loose.", flag: { said_tomas: "annex", alarm_tomas: "loose" }, next,
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "tomas", trust: { tomas: 4 }, reply: [
         { who: "tomas", text: `The annex turns over, very slowly, with all of its lamps still on. Tomas says the names of things while it goes.` },
-        { who: "tomas", text: `Tomas: I would have gone. I'd like you to know that.` }] },
-    ...(alarmTrusts("tomas") && visibleLivingCrewCount() >= 4 ? [{ text: "\"Everybody in a line. What we can carry in five minutes, we keep.\"", flag: { alarm_tomas: "line" }, next,
-      effects: { supplies: -4, integrity: -3 }, requires: { supplies: { min: 4 }, integrity: { min: 13 } }, alive: "tomas", affinity: { tomas: 4 }, reply: [
-        { who: "tomas", text: `You stand all down the corridor, and pass things. Tomas has to say what goes into the next pair of hands. Then you let the rest of it go.` },
-        { who: "tomas", text: `Tomas: Fourteen kinds. There were more. Fourteen's a garden.` }] }] : []),
-    { text: "\"It's an order, Tomas. Go out there.\" He won't come back.", flag: { alarm_tomas: "ordered" }, next: "act3_lethal_tomas_end", alive: "tomas" },
+        { who: "tomas", text: isWary("tomas") ? `Tomas: I wouldn't have gone. I'd like you to know that.` : `Tomas: I would have gone. I'd like you to know that.` }] },
+    { text: "\"It's an order, Tomas. Go out there.\" He won't come back.", flag: { alarm_tomas: "ordered" }, next: "act3_lethal_tomas_end", requires: willDo("tomas"), alive: "tomas" },
     { text: "Roll the ship to meet it. The hull pays.", flag: { said_tomas: "hull", alarm_tomas: "hull" }, next,
       effects: { integrity: -7 }, requires: { integrity: { min: 17 } }, alive: "tomas", reply: [
         `Every cup in the galley comes off its hook. The collar drops home, and something cracks in the spine.`,
         { who: "tomas", text: `Tomas hangs the key back up on its nail. It takes him two tries to find the nail.` }] }
   ];
+  return [...list.slice(0, 1), ...tomasOpinionChoices(list), ...list.slice(1)]; // SUN-OPINIONS-02
 }
 // act3_lethal_tomas_end, when he had been told to. He is dead by the first line of it.
 function tomasOrderedText() {
@@ -287,10 +280,14 @@ There's a bucket by the hatch, upside down, and one suit gone from the rack. You
 function alarmRemains(who) {
   return { elias: { sealant: ` He had gone into Station B-four without asking, and he came out of it because you spent the last of the sealant.`,
       brace: ` He had gone into Station B-four without asking, and he came out of it because you spent a piece of the hull.`,
-      out: ` He had gone into Station B-four without asking. You ordered him out of it, and he came.` },
-    mira: { both: ` She left something off a list once, and you went in with her and held it where you were told to.` },
+      out: ` He had gone into Station B-four without asking. You ordered him out of it, and he came.`,
+      kept: ` He had hidden a cartridge of sealant, and he told you where.`, shut: ` He wouldn't go into Station B-four for you, so the two of you gave up the corridor.` },
+    mira: { both: ` You went into the drive bay with her once, and held it where you were told to.`, cold: ` She wouldn't mend the drive by hand for you, so the two of you shut it down and let it cool.` },
     lena: { ordered: ` She had said no to being treated, and you treated her.`, vault: ` She had said no to being treated. You said all right, and did it behind her back.`,
-      taught: ` She had said no to being treated, until somebody else could do a thumb.` },
+      taught: ` She had said no to being treated, until somebody else could do a thumb.`,
+      half: ` She told you that she needed to lie down, and you gave her half days.`, herself: ` She was over her own red line, and she wouldn't be treated by you. She did it herself.` },
     tomas: { loose: ` He had locked up the suits, so that nobody could die for beans, and you let the beans go.`, line: ` He had locked up the suits, so that nobody could die for beans. You all stood in a line and passed him what you could.`,
-      hull: ` He had locked up the suits, so that nobody could die for beans, and you made the hull pay.` } }[who]?.[state.flags["alarm_" + who]] || "";
+      hull: ` He had locked up the suits, so that nobody could die for beans, and you made the hull pay.`,
+      less: ` He wouldn't go out to the annex for you, so the ship let it go, and you all ate less.`,
+      carried: ` The annex came loose, and you all stood in a line and passed him what you could.` } }[who]?.[state.flags["alarm_" + who]] || "";
 }

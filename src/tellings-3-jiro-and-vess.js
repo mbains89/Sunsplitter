@@ -134,7 +134,7 @@ She writes her own name on the triage slate, and after it she writes RED. Then s
     t += `\n\nLena: ${state.supplies >= 8 ? `There are enough sterile packs left to build a sealed circuit. It wouldn't cure me. It'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
       : `A sealed circuit wouldn't cure me, but it'd keep me on my feet. There aren't enough sterile packs left to build one. There's the vault's power, and then the vault drops by ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
-    return `${t}\n\nLena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`;
+    return t + lenaLastLine(`Lena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`); // SUN-OPINIONS-02
   },
 
   // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.,
@@ -398,7 +398,7 @@ It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd pi
     t += `\n\nLena: ${state.supplies >= 8 ? `You could open all of the sterile packs that are left, and build a sealed circuit out of them. I'd work. I wouldn't be well. Or run me off the vault's line, and it can keep ten fewer alive.`
       : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it can keep ten fewer alive.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
-    return `${t}\n\nLena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`;
+    return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02
   },
 
   act3_vault_face: () => {

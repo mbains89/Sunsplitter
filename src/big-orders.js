@@ -45,8 +45,8 @@ const BIG_NUMBERS = {
   act3_reckoning_heading: { by: c => ({ act3_reckoning_burn_verified: "checked", act3_reckoning_delay: "heard", left_jiro: "left" })[c.next] || (c.effects && c.effects.cohesion < 0 ? "slowly" : "now"),
     now: [-6, 10, 0], checked: [0, 8, -8], slowly: [0, -4, -2], heard: [0, 10, -8], left: [4, -10, 10] },
   left_jiro: { by: "left_jiro", open: [4, 0, 0], locked: [0, 0, 0], any: [-7, 12, -8] },
-  act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : (c.flag || {}).alarm_lena === "taught" ? "taught" : "packs",
-    packs: [0, 4, -10], taught: [-4, 8, -6], vault: [-6, 6, 0], room: [0, 8, -6], dead: [0, -14, 10] },
+  act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : ({ taught: "taught", half: "half", herself: "herself" })[(c.flag || {}).alarm_lena] || "packs",
+    packs: [0, 4, -10], taught: [-4, 8, -6], half: [0, -6, -4], herself: [0, -4, -4], vault: [-6, 6, 0], room: [0, 8, -6], dead: [0, -14, 10] },
   packs_gone: { by: "packs", stood: [0, 4, -8], table: [0, 8, -8], keys: [0, -8, -8] },
   // One trip. What you find there keeps its own prices, only bigger (stopNumbers).
   course_open: { by: c => String(c.next).startsWith("stop_") ? "went" : "stayed", went: [0, 0, 0], stayed: [12, 0, -4] },
@@ -58,10 +58,10 @@ const BIG_NUMBERS = {
   red_light: { by: "red_light", held: [0, 8, 0], sent: [6, -8, -4], moved: [-9, 4, 0] },
   good_night: { by: "good_night", talked: [-6, 8, 0], burned: [4, -4, -10], arm: [-9, 4, 6] },
   hands_up: { by: "vote_how", fight: [12, -12, 8], live: [0, 14, -6], half: [0, 6, 0] },
-  act3_lethal_elias_order: { by: c => (c.flag || {}).said_elias || endsIn("act3_lethal_elias_end")(c), sealant: [0, 8, -10], brace: [-9, 8, 4], way: [-4, 8, -4], dead: [4, -14, 8] },
-  act3_lethal_mira_board: { by: c => (c.flag || {}).said_mira || endsIn("act3_lethal_mira_end")(c), reserve: [0, 8, -10], collar: [-9, 8, 6], way: [-4, 8, -4], dead: [8, -14, 6] },
-  act3_lethal_tomas_cost: { by: c => c.next === "act3_lethal_tomas_end" ? "dead" : (c.flag || {}).said_tomas || (c.effects && c.effects.embryos ? "rack" : c.effects && c.effects.supplies && !c.effects.integrity ? "annex" : "way"),
-    annex: [0, 4, -11], hull: [-7, 4, 12], rack: [4, 6, 0], way: [-4, 10, -6], dead: [4, -14, 8] },
+  act3_lethal_elias_order: { by: c => (c.flag || {}).said_elias || ({ kept: "kept", shut: "shut" })[(c.flag || {}).alarm_elias] || endsIn("act3_lethal_elias_end")(c), sealant: [0, 8, -10], brace: [-9, 8, 4], kept: [0, -8, 0], shut: [-6, 0, -4], way: [-4, 8, -4], dead: [4, -14, 8] },
+  act3_lethal_mira_board: { by: c => (c.flag || {}).said_mira || ({ both: "both", cold: "cold" })[(c.flag || {}).alarm_mira] || endsIn("act3_lethal_mira_end")(c), reserve: [0, 8, -10], collar: [-9, 8, 6], both: [-4, 6, -3], cold: [-6, 0, -4], way: [-4, 8, -4], dead: [8, -14, 6] },
+  act3_lethal_tomas_cost: { by: c => c.next === "act3_lethal_tomas_end" ? "dead" : ({ line: "line", carried: "line", less: "less" })[(c.flag || {}).alarm_tomas] || (c.flag || {}).said_tomas || (c.effects && c.effects.embryos ? "rack" : c.effects && c.effects.supplies && !c.effects.integrity ? "annex" : "way"),
+    annex: [0, 4, -11], hull: [-7, 4, 12], rack: [4, 6, 0], line: [-3, 6, -5], less: [0, -4, -11], way: [-4, 10, -6], dead: [4, -14, 8] },
   // One pump: the air, or the vault. What you do about the other one.
   breath_hub: { by: "next", breath_racks: [10, -8, 0], breath_trunks: [12, -10, 0], breath_garden: [0, 8, -11], breath_blacksleep: [0, -10, 12], breath_oneroom: [-9, 10, 4], breath_bath: [-4, 10, -8], breath_alone: [-6, 10, 0], breath_bled: [0, 8, -10] },
   custody_hub: { by: "next", custody_possession: [12, -14, 4], custody_thaw: [0, 4, 8], custody_severed: [-7, -4, 14], custody_shared: [-4, 10, 0], custody_steam: [10, 4, -11], custody_shares: [-4, 10, -4], custody_bath: [-6, 8, -4], custody_alone: [-7, 10, 0] },
@@ -94,7 +94,10 @@ function weighedChoices(id, list) {
   if (!bigRun() || OWN_NUMBERS.has(id)) return list;
   const numbers = choice => {
     const row = orderRow(id, choice), kept = choice.effects && choice.effects.embryos ? { embryos: choice.effects.embryos } : {};
-    if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => { if (row[i]) kept[key] = row[i]; });
+    if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => {
+      const by = choice.least ? Math.max(row[i], -state[key]) : row[i]; // least: what's left, and no more (opinion-alarms.js)
+      if (by) kept[key] = by;
+    });
     return Object.keys(kept).length ? kept : undefined;
   };
   const had = { ...state };

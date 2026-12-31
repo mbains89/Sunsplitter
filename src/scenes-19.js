@@ -36,7 +36,7 @@ Lena: Oh. It's me. Well, put me down.`;
     t += `\n\nLena: ${state.supplies >= 8 ? `Open nearly all of the sterile packs, and we can build a trauma circuit. It won't mend me. It'll hold me up. Or run it off the vault's cradles, and they lose ten.`
       : `A trauma circuit won't mend me. It'll hold me up. There aren't enough sterile packs left to build one. Run it off the vault's cradles, and they lose ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
-    return `${t}\n\nLena: If it's neither, I can finish the watch. I won't be starting another one. What do I write?`;
+    return t + lenaLastLine(`Lena: If it's neither, I can finish the watch. I won't be starting another one. What do I write?`); // SUN-OPINIONS-02
   },
   get choices() {
     if (!isAlive("lena")) {
@@ -62,11 +62,13 @@ Lena: Oh. It's me. Well, put me down.`;
     ];
 
     opts.push(...livesBloodChoice(), ...roomsWayChoice("lena")); // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
+    opts.push(...lenaOpinionChoices(opts)); // SUN-OPINIONS-02
     opts.push({
       text: state.flags.vault_sacrifice === "future"
         ? "Leave the power where it is. Let Lena finish her watch."
         : "Do neither. Lena dies at the end of her watch.",
       next: "act3_lethal_lena_end",
+      requires: willDo("lena"),
       alive: "lena"
     });
     return opts;
@@ -110,9 +112,9 @@ She counts the empty wrappers before she'll sit down.
 
 "I'm not mended," she says. "I'll do. Who's next?"`;
   },
-  choices: [
-    { text: "Leave the shelf empty, where people can see it.", next: "act3_vault_face" }
-  ],
+  get choices() {
+    return [{ text: state.flags.alarm_lena === "half" ? "Leave the sign up on the door." : "Leave the shelf empty, where people can see it.", next: "act3_vault_face" }];
+  },
   image: "images/medbay_dim.jpg"
 },
 

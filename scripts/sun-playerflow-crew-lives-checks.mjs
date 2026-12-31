@@ -230,7 +230,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LIVES_BEATS[state.scene]) { mine.push(state.scene); const story = { poppies: "poppies", sunlamp: "sunlamp", eaten: "eaten", rounds: "rounds", half: "half", plate: "plate", dose: "dose", noise: "noise", bearing: "bearing", request: "request", stripe: "stripe", spoon: "spoon", phrases: "phrases", sill: "sill", minutes: "minutes", cat: "cat", ifme: "ifme" }[state.scene.split("_")[0]]; if (story && !livesHas(story) && !state.flags[story]) /* one that has begun is finished, whoever it stood in for */ errors.push(state.scene + " is not in this run's draw"); if (!livesCast(state.scene)) errors.push(state.scene + " played without its cast"); }
       const open = list().filter(choiceIsOpen);
-      if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear(); makeChoice(open[Math.floor(Math.random() * open.length)]);
+      if (!open.length) { errors.push("run " + run + " stuck on " + state.scene); break; } clear();
+      const lost = run >= 150 && !seen.dose_left && open.find(c => c.next === "act3_lethal_lena_end"); // SUN-OPINIONS-02: she doesn't die for somebody she's wary of, so it's rarer
+      makeChoice(lost || open[Math.floor(Math.random() * open.length)]);
     }
     if (state.scene === "ending_check") runs++; const nights = mine.filter(b => b === "night_after").length, once = mine.filter(b => b !== "night_after"); // one for each death (SUN-TIME-PASSES-01)
     if (nights > state.dead.filter(w => ["lena", "tomas", "elias", "mira"].includes(w)).length || new Set(once).size !== once.length || mine.filter(b => b.startsWith("refuse")).length > 1) errors.push("run " + run + " repeats: " + mine);

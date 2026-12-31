@@ -55,11 +55,11 @@ Tomas: The clock over the door says ten. Who pays?`;
 
 Tomas: You can cut it loose, and then it's the mouths that pay. Or you can twist the ship round to meet it. She'll never be quite straight afterward.
 
-Tomas: Or somebody goes out there and pushes. That's twelve minutes' work, and there are nine minutes in the suit. That'd be me.${stores}${stake ? `
+${tomasPushesLine()}${stores}${stake ? `
 
-Tomas: It's the annex again. There's the seeds on one side, and there's me on the other. You told me once which way you'd go. I'm listening.` : ``}${roomsWayLine("tomas")}
+Tomas: It's the annex again. There's the seeds on one side, and there's me on the other. You told me once which way you'd go. I'm listening.` : ``}${roomsWayLine("tomas")}${tomasCarryLine()}
 
-Tomas: So who pays for it? The mouths, the ship, or me?`;
+Tomas: So who pays for it? ${isWary("tomas") ? `The mouths, or the ship?` : `The mouths, the ship, or me?`}`; // SUN-OPINIONS-02
   },
   get choices() {
     if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -112,7 +112,7 @@ Tomas: So who pays for it? The mouths, the ship, or me?`;
     }
     if (tomasSaysNo()) return tomasSaysNoChoices(); // SUN-TWO-REFUSALS-01
 
-    return [
+    const list = [
       {
         text: "Cut the annex loose. The green goes, and Tomas stays.", flag: { said_tomas: "annex" },
         next: "act3_lethal_elias_order",
@@ -139,9 +139,11 @@ Tomas: So who pays for it? The mouths, the ship, or me?`;
       {
         text: "Let Tomas go out there. He won't come back.",
         next: "act3_lethal_tomas_end",
+        requires: willDo("tomas"),
         alive: "tomas"
       }
     ];
+    return [...list.slice(0, -1), ...tomasOpinionChoices(list), ...list.slice(-1)]; // SUN-OPINIONS-02
   },
   image: "images/act3_lethal_tomas_cost.jpg"
 },
