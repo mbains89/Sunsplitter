@@ -57,7 +57,7 @@ const FOLDS = [
   ["Tomas stores, stranded Sela", ABOARD + "state.supplies = 40; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future';", "act3_lethal_tomas_cost", "Hold it open from the stores", "act3_lethal_elias_order",
     [`The oxygen goes in so hard that the wall rings. Sela comes through before it gives.`, `Tomas: That came out of the stores. Write the name next to it. Then people will know what they got for it.`], {}],
   ["Tomas structure, stranded Jiro", ABOARD + "state.embryos = 60; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future'; kill('sela', 'fold fixture');", "act3_lethal_tomas_cost", "Use the nitrogen from the outer rack", "act3_lethal_elias_order",
-    [`The rack goes white, and then it's empty. It holds for as long as it takes Jiro to crawl back through.`, `Tomas: The vault paid for that one.`, `He has got hold of Jiro's suit tag, and he doesn't seem to want to give it back.`], {}],
+    [`The rack goes white, and then it's empty. The door holds for as long as it takes Jiro to crawl back through.`, `Tomas: The vault paid for that one.`, `He has got hold of Jiro's suit tag, and he doesn't seem to want to give it back.`], {}],
   ["Elias brace", ABOARD + "state.integrity = 60;", "act3_lethal_elias_order", "Blow the brace off", "act3_lethal_mira_board",
     [`The charges go off in order, and the brace turns away into the dark. B-four bangs shut by itself. Elias rubs out a corner of his map.`, `Elias: We don't go down that side anymore.`], {}],
   ["Mira collar, partner", ABOARD + "state.integrity = 60; state.crisisPath = 'breath'; state.romance.mira = true;", "act3_lethal_mira_board", "Throw part of the drive away", "mira_root_cause",

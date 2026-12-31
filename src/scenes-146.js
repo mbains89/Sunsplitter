@@ -62,9 +62,9 @@ He's looking straight at you.`;
         asked: `Tomas has come back to finish what he was saying. "I was a chaplain," he says. "People told me the worst thing they'd done, and I knew what to say. There's nobody aboard who can say it to me."`
       }[state.flags.want_tomas]}
 
-He sits down across from you.
+He sits down.
 
-"I ate them," says Tomas. "Thirty-one kinds of seed. I knew what they were, and I was hungry. On the wards, when somebody had a thing like that, they sent for me." He turns his cup round. "Who do I send for?"`;
+"I ate them," says Tomas. "Thirty-one kinds of seed. I knew what they were, and I was hungry. On the wards, when somebody had a thing like that, they sent for me. Who do I send for?"`;
     },
     get choices() {
       return [

@@ -384,7 +384,7 @@ The hatch opens, and the smell gets to you first. It's soil. ${f.tug_tree ? `You
 
 He waits until the hatch has shut, and then he pushes a notebook across the blanket to you.
 
-Tomas: I ate the seeds. A third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and it didn't taste of anything at all.
+Tomas: It was me. I ate a third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and it didn't taste of anything at all.
 
 Tomas: ${lena && f.vault_sacrifice === "future"
       ? `Your doctor tells me that you left the corridors cold sooner than touch the vault. So you'll know what I was supposed to do.`

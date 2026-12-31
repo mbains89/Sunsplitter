@@ -174,7 +174,7 @@ const SOUND_TOUCHES = [
   ["You shut the hatch, and you open it", "hatch"],
   ["and he shuts it and opens it. He does it twice", "hatch"],
   ["You shut it, and you open it. It works", "hatch"],
-  ["the alarm goes off, on every deck", "drill"],
+  ["you sound the alarm, on every deck", "drill"],
   ["He knocks, just once, to see what you'll do", "oneknock"],
   ["and it has forty seconds on it", "seconds"],
   ["She tells you so, in every rib she has", "complain"],

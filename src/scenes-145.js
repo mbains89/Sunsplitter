@@ -182,7 +182,7 @@ registerScenes({
     image: "images/lena.jpg",
     onEnter: () => ownStart("lena"),
     get text() {
-      return `Lena wants you to go to bed. You've said no three nights running, so tonight she has done it on paper. She reads it out in the galley.
+      return `Lena wants you to go to bed. You've said no three nights running, so tonight she has done it on paper. She reads it out.
 
 "'The Commander is unfit for duty for twenty-four hours,'" says Lena. "'Four hours' sleep since Sunday. Put salt in the coffee. Said good night to a door.'" She turns the page round. "It needs two doctors to sign it. I've signed it twice."${isAlive("elias") ? `
 
