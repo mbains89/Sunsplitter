@@ -103,6 +103,7 @@ function paintFreeTime() {
       label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || btn === exit && "End free time" || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
       btn.classList.add("free-aboard");
     }
+    if (!freeDoWho(c).length && btn !== exit) btn.insertAdjacentHTML?.("beforeend", weekTakesHtml(c));
   }
   if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
   const visits = weeksOn() ? 0 : freeTimeVisits(), weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene), board = document.createElement("div");
@@ -131,8 +132,7 @@ function paintFreeTimeNow(who) {
     const c = real.__ssChoice, copy = document.createElement("button");
     copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
     const label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
-    const takes = ["act3_spine_next", "spine_late"].includes(state.scene) ? weekPriceWords(c) : "";
-    copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + (takes ? `<small class="week-takes">${takes}</small>` : "");
+    copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
     copy.onclick = () => { closeCrewSheet(); activateGameplayChoice(real); };
     box.append(copy);
   }

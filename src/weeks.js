@@ -84,3 +84,8 @@ function weekWaiting() { return weeksOn() ? weekList("week_wait").filter(who => 
 function weekSeen() { return weekList("week_seen"); }
 function weekFace(who) { return !weeksOn() ? "" : weekWaiting().includes(who) ? "waiting" : weekList("week_cold").includes(who) && !weekSeen().includes(who) ? "cooler" : ""; }
 function weekPriceWords(c) { return weeksOn() && WEEK_LONG.test(c.next) ? weekPrice(c) === 2 ? "Takes two evenings" : "Takes your last evening this week" : ""; }
+// The same on a button: on somebody's page, and under the faces for what isn't about any one of them.
+function weekTakesHtml(c) {
+  const takes = ["act3_spine_next", "spine_late"].includes(state.scene) ? weekPriceWords(c) : "";
+  return takes ? `<small class="week-takes">${takes}</small>` : "";
+}

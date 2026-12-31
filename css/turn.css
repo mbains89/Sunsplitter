@@ -152,7 +152,8 @@
 #free-time .face { position: relative; }
 #free-time .face-week { position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 6px; font-size: 13px; line-height: 20px; text-decoration: none; background: var(--gold); color: #17120a; }
 #free-time .week-cooler { background: #9db4d3; }
-#crew-sheet-now .week-takes { display: block; margin-top: 2px; color: var(--dim); }
+.week-takes { display: block; margin-top: 2px; color: var(--dim); }
+.free-aboard .week-takes { font-weight: 400; font-size: 13px; }
 #free-time .face em { font-style: normal; }
 #free-time .face-now span { color: var(--gold); }
 #free-time .face:not(.face-now) :is(img, i) { opacity: 0.45; }
