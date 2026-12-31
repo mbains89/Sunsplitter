@@ -61,7 +61,7 @@ try {
     }
     await page.locator("#btn-crew").tap();
     assert.ok(!await panel.isVisible() && await crew.isVisible(), "Crew takes the other's place");
-    assert.match((await crew.locator('[data-crew="lena"]').innerText()).replace(/\s+/g, " "), /Lena.*Trust \d+.*(still to come|Nothing more to start)/);
+    assert.match((await crew.locator('[data-crew="lena"]').innerText()).replace(/\s+/g, " "), /Lena.*(wary of|not sure about|trusts|devoted to) you.*(still to come|Nothing more to start)/);
     assert.ok(await crew.evaluate(el => el.scrollWidth <= el.clientWidth), "the crew's rows are wider than the phone");
     await page.locator("#btn-integrity").tap();
     assert.ok(await panel.isVisible() && !await crew.isVisible(), "and Hull takes Crew's");

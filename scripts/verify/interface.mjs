@@ -109,7 +109,7 @@ export function crewOverviewChecks(runtime) {
     }
   };
   if (fixture.opened.expanded !== "true" ||
-      !fixture.opened.html.includes("Trust: 40/100") || !fixture.opened.html.includes("Romance: None so far") ||
+      !/Lena isn('|&#0?39;)t sure about you\./.test(fixture.opened.html) || !fixture.opened.html.includes("Romance: None so far") ||
       !fixture.opened.html.includes("Condition: Alive")) errors.push("HUD Crew does not immediately show Lena's existing stats");
   if (fixture.opened.survivors !== 9) errors.push("mechanical survivors resource must remain 9 at wake");
   countMatchesLiving(fixture.opened, "wake open", 6);
@@ -125,12 +125,12 @@ export function crewOverviewChecks(runtime) {
   }
   const expected = {
     rourke: ["Condition: Dead", "Trust (last recorded): Not recorded", "Romance: None"],
-    vess: ["Condition: Alive", "Trust: 67/100", "Romance: Recorded this run"],
+    vess: ["Condition: Alive", "sure about you.", "Romance: Recorded this run"],
     deadVess: ["Condition: Dead", "&lt;fault&gt; &amp; loss", "Trust (last recorded): 67/100", "Romance: Recorded this run", 'data-crew="vess"'],
     amara: ["Romance: Shared Amara–Tomas encounter recorded"],
     tomas: ["Romance: Shared Amara–Tomas encounter recorded"],
-    zeroTrust: ["Trust: 0/100"],
-    maxTrust: ["Trust: 100/100"],
+    zeroTrust: ["Mira is wary of you"],
+    maxTrust: ["Mira trusts you."],
     // SUN-HONESTY-LINES-01: a living Lena's clock, never the cause her death would be logged with.
     injuredLena: ["Condition: Alive — on a clock she charted herself"]
   };

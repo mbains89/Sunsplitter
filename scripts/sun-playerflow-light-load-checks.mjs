@@ -106,8 +106,10 @@ for (const engineName of ["chromium", "webkit"]) {
     const fresh = await open(390, 664, false);
     const arrive = hold("src/engine.js");
     const loaded = fresh.goto(url, { waitUntil: "load" });
-    await fresh.locator("#tone-screen .btn").waitFor({ state: "visible", timeout: 10000 });
-    assert.equal(await fresh.locator("#boot-line").count(), 0, say("the loading line is up with the notice"));
+    loaded.catch(() => {}); // or a failure below closes the browser, and this one is reported in its place
+    // Until the styles are here nothing is painted, but the driver calls every button visible and would tap it. The notice takes the loading line away.
+    await fresh.waitForFunction(() => document.querySelector("#tone-screen .btn") && !document.getElementById("boot-line"), null, { timeout: 10000 });
+    assert.ok(await fresh.locator("#tone-screen .btn").isVisible(), say("the loading line went, and the notice isn't there"));
     await fresh.click("#tone-screen .btn");
     assert.equal(await fresh.locator("#tone-screen .btn").textContent(), "Loading", say("an early tap gets no answer"));
     arrive();

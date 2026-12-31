@@ -65,9 +65,9 @@ const COURSE_PLACES = {
     note: () => ({ aboard: "They came home with you", honey: "One comb brought off", told: "You told them", passed: "You didn't go in" })[state.flags.hive]
   },
   diner: {
-    sight: `has a sign on it that is still lit, and that appears to be a cup of coffee`,
-    order: "Go to the cup of coffee.", mark: "A lit sign, a cup", name: "The all-night diner",
-    note: () => ({ closed: "Closed", open: "Open all night", truth: "Open, in case" })[state.flags.diner_end] || (state.flags.diner === "passed" ? "You put out the sign" : "")
+    sight: `has a long window in it that is still lit, with what appears to be a cup of coffee on the sill`,
+    order: "Go to the cup of coffee.", mark: "A lit window, a cup", name: "The all-night diner",
+    note: () => ({ closed: "Closed", open: "Open all night", truth: "Open, in case" })[state.flags.diner_end] || (state.flags.diner === "passed" ? "You put out the light" : "")
   },
   probe: {
     sight: `is very small, and very old, and is saying something, quite quietly`,
