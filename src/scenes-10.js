@@ -112,7 +112,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
       if (isAlive("elias") && state.flags.crisis === "vent") {
         t += `\n\nElias watches the fog go. "The last thing we vented had people in it. This is water." He looks round, to see who heard him.`;
       }
-      t += `\n\nSomebody has to go out on the line and catch it.`;
+      t += `\n\nWho goes out on the line, to catch the annex?`;
       return t;
     },
     get choices() { return tetherRiders(); }
@@ -137,7 +137,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
       } else {
         t += `\n\nThe order stands. The line goes in ten minutes.`;
       }
-      t += `\n\nSomebody still has to go out on the end of it.`;
+      t += `\n\nWho goes out on the end of it?`;
       return t;
     },
     get choices() { return tetherRiders(); }

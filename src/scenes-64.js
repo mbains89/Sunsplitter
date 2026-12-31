@@ -64,7 +64,7 @@ Lena looks at the handwriting for a long time. She doesn't correct it.` },
 
 She burns it in a steel dish, and she watches until it's ash.
 
-Lena: It's a better doctor, though. I'd forgotten that those were two things.` },
+Lena: It's a better doctor, though.` },
     found: `Nobody has touched the breaker since Lena died. You follow the ring trunk into medbay, to a drawer behind the analyzer, and a page in her writing.
 
 It has the whole crew on it, in an order. It's who she'd have reached for first if the air went short, and who she wouldn't have got to. She did it again every third night. Her own name is at the bottom, with the odds beside it.
@@ -132,7 +132,7 @@ She turns up the rig. There's a tick, very small. There's a long wait. There's a
 
 Mira: That's a crack. It holds for ten months, plus or minus four.
 
-Mira: If I report it, I report what I did. That isn't an engineering reason. I've looked for the engineering reason every third night.
+Mira: If I report the crack, I report what I did. Every third night I look for an engineering reason not to. There isn't one.
 
 Mira: I haven't found one. What do I do?`,
     kept: { text: "\"Mend it at night. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
@@ -140,7 +140,7 @@ Mira: I haven't found one. What do I do?`,
 
 She unclamps the rig.
 
-Mira: I want it noted that I'm glad you know. I don't have a unit for it.` },
+Mira: I'm glad you know. You can put my initials under that, too.` },
     told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
       reply: `She reads it out at the change of watch.
 

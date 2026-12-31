@@ -171,10 +171,10 @@ ${{ mira: `Mira: Somebody chose those places. So what is it?`, jiro: `Jiro: I st
 
 // What it says, down the side.
 const LIST_WHY = {
-  mira: `Mira: That's a cut at every circle. The ship goes round one by itself. But do one a week, and I'd have put it down to wear. I'd have signed for it. Every week.`,
-  jiro: `Jiro: One cut wouldn't do it. The ship goes round one by itself. You'd cut at every circle, one a week, so that it looked like an old ship. I think I'd have seen it by about the nineteenth.`,
-  elias: `Elias: One cut's no use. The ship goes round it. You'd cut at every circle, one a week, and it's wear. I'd have been looking for somebody in a hurry.`,
-  "": `One cut wouldn't do it. The ship goes round a thing like that by itself. You'd need all twenty-three, and if you did one a week it would only look like wear. You'd have signed for every one of them.`
+  mira: `Mira: That's a cut at every circle. After one cut, the power finds another way round. But do one a week, and I'd have put it down to wear. I'd have signed for it. Every week.`,
+  jiro: `Jiro: One cut wouldn't do it. The power finds another way round. You'd cut at every circle, one a week, so that it looked like an old ship. I think I'd have seen it by about the nineteenth.`,
+  elias: `Elias: One cut's no use. The power goes round it. You'd cut at every circle, one a week, and it's wear. I'd have been looking for somebody in a hurry.`,
+  "": `One cut wouldn't do it. The power would find another way round. You'd need all twenty-three, and if you did one a week it would only look like wear. You'd have signed for every one of them.`
 };
 function listWordsText() {
   const sela = isAlive("sela"), finder = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]), name = finder && crewFirstName(finder), read = state.flags.list_read, alone = nearlyAlone();
@@ -412,7 +412,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
       ];
       if (sela) opts.splice(1, 0, { text: "\"It's yours to tell, Sela. When you want to.\"", next: "lives_back", flag: { list_told: "hers" }, trust: { sela: 8 }, affinity: { sela: 4 },
         reply: [`She wants to that night. She stands up at supper, and she reads out all twenty-three lines. Then she reads out the letters.`,
-          { who: "sela", text: `Sela: I am the one who drew them. The Commander let me choose when to tell you. I wanted everybody to be here.\n\nIt's very quiet. Then ${crewFirstName(salt)} passes her the salt. She has finished eating, but she takes it.` }] });
+          { who: "sela", text: `Sela: I am the one who painted the circles. The Commander let me choose when to tell you. I wanted everybody to be here.\n\nIt's very quiet. Then ${crewFirstName(salt)} passes her the salt. She has finished eating, but she takes it.` }] });
       return opts;
     }
   },

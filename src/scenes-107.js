@@ -38,7 +38,7 @@ You tell her about the door, and about the clock. You don't say anything about t
 
 Nobody says anything, on either side of the wall.
 
-"We're sitting down," says Amara, in the end. "You use less of it, sitting down. I've her feet in my lap. They're like ice."`;
+"We're sitting down," says Amara, in the end. "You use less air, sitting down. I've Sela's feet in my lap. They're like ice."`;
       if (isAlive("jiro")) t += `\n\n"Two minutes fifty," says Jiro, from farther off. "I'd rather that nobody rounded it."`;
       return t + `
 

@@ -105,9 +105,9 @@ The heading is still good. You can have it, if you want it, and the ring will pa
   warmth_music: () => {
     let t = `There's music in the empty berths. It's coming out of a speaker no bigger than a fist, tied to a post with wire and turned down low. Somebody on Earth put these songs in this order, for a party, or a long drive. Now it has two hundred and fourteen beds to play to.\n\n`;
     t += isAlive("vess")
-      ? `Vess is on the deck at the end of the row, with her back against the last bunk. "I used to read them their names," she says. "It wasn't doing anybody any good. So I've put this on. It's the same watch."\n\n`
+      ? `Vess is on the deck at the end of the row, with her back against the last bunk. "I used to read them their names," she says. "Now I put this on. It's the same watch."\n\n`
       : `Nobody will tell you who put it there. It's on a timer, and it comes on by itself.\n\n`;
-    if (isAlive("sela")) t += `Sela is at the other end with her eyes shut. She isn't asleep. One finger is moving.\n\n`;
+    if (isAlive("sela")) t += `Sela is at the other end with her eyes shut. One finger is moving. "They are one bed short of a full row," she says. "I am in it."\n\n`;
     return t + `People come through on their way to somewhere else. They walk a little slower, and they leave it on.`;
   },
 

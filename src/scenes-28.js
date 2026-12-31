@@ -85,7 +85,7 @@ registerScenes({
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
     text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The ship has to be turned before the drive is lit, and she turns on Deck 4.
 
-${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} makes a noise like a tin animal losing an argument. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
+${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
 
 You can still hold the turn. You'd get your heading, and the ring would be open to it. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
     choices: [

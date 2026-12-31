@@ -72,7 +72,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
     }
     return `${t}\n\n${mira ? `Mira: He thinks that nobody has noticed. What do you want to do?` : `He thinks that nobody has noticed. What do you do?`}`;
   },
@@ -96,7 +96,7 @@ After the last roll there's a man. He looks at the edge of the hole, and runs hi
       f.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nHe counts the people who've come to meet him. He does it a second time, and after that he looks at the floor.`,
       f.burn_unverified && `\n\nJiro: May I see the burn?\n\nNobody has even given him any water. He reads all of it, and hands it back, and doesn't tell you what he thought.`,
       isAlive("sela") && `\n\nSela is standing nearest. She holds up ten fingers, and then nine. He nods.`);
-    if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is standing a long way back. "There was Rourke," he says. Jiro shuts his eyes. When he opens them, Tomas is already walking away.`;
+    if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is standing a long way back. "Rourke's dead, Jiro," he says. "The first day." Jiro shuts his eyes. When he opens them, Tomas is already walking away.`;
     else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nSomebody went to tell Tomas, and he hasn't come.`;
     return `${t}\n\nJiro: I can tell you where we are, to inside forty kilometers. I think that you should sit down first. When do you want it?`;
   },
@@ -105,10 +105,10 @@ After the last roll there's a man. He looks at the edge of the hole, and runs hi
     const f = state.flags;
     let t = `Jiro has covered the big table with charts. He knows where you are, to inside forty kilometers. ${f.planet === "deferred" ? `There's a planet that you can reach. It's the one from the first sweep, the one you said could wait.` : f.planet !== "committed" ? `There's a planet that you can reach. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
 
-Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day one hundred and eighty-one, counting from the breach, and it closes on day one hundred and eighty-four. There's one line in. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
-    t += `\n\nJiro: To land, we'd want ten in the stores, six people, a hull that's nearly whole, and a vault that's nearly full. ${f.vault_sacrifice === "living" ? `I've drawn a small line next to the vault.` : `I'd start putting the ten aside.`}`;
+Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day 181, counting from the breach, and it closes on day 184. There's one line in. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
+    t += `\n\nJiro: To land, we'd want ten in the stores, six people, a hull that's nearly whole, and a vault that's nearly full. ${f.vault_sacrifice === "living" ? `Ours isn't. I've drawn a small line next to it.` : `I'd start putting the ten aside.`}`;
     if (isAlive("lena")) {
-      t += `\n\nLena: I had him do mine while he was at it. Ninety to a hundred and twenty days. He wouldn't round it up.
+      t += `\n\nLena: I had him work out how long I've got, while he was at it. Ninety to a hundred and twenty days. He wouldn't round it up.
 
 One hundred and eighty-one is up on the board behind her, quite large. Nobody does the sum.`;
     }
@@ -341,7 +341,7 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
+      t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
     }
     return `${t}\n\n${mira ? `Mira: I haven't touched anything. What do I do?` : `Nobody has touched anything. What do you do?`}`;
   },
@@ -477,7 +477,7 @@ Then it opens. It's a very tall young woman in a suit that's mostly patches. She
       future: `\n\nVess: It's dark. You're feeding something. Good. I turned mine off a bit at a time as well.`
     }[f.vault_sacrifice] || ``}
 
-Vess: I had something ready. I've had eleven months, with your number in my log. Every night I did the names of my crew, out loud. Then I did you. You were the only one on the list who could've answered.
+Vess: I had something ready. I've had eleven months, with your number in my log. Every night I read out my crew's names, and then your number. You were the only one on the list who could've answered.
 
 It goes wrong on "answered." She puts it right, and says it again.`;
     if (isAlive("lena")) t += `\n\nLena: I'm a doctor, and I'm going to be a nuisance. That's six years of one person's air. I'll want blood, and I'll want to see you walk. You may say hello first.`;

@@ -113,7 +113,7 @@ registerScenes({
           lean: { future: 1 },
           requires: { integrity: { min: 20 } },
           remember: "You spent the feedstock on a proper Deck 4 seal. The ship will hold that line — or fail louder if something else gives.",
-          reply: [{ who: "elias", text: `Elias puts his hand on the new patch, and he keeps it there for a while. Then he folds up his blanket.` }, { who: "amara", text: `Amara goes on having eaten earlier.` }]
+          reply: [{ who: "elias", text: `Elias puts his hand on the new patch, and he keeps it there for a while. Then he folds up his blanket.` }, { who: "amara", text: `Amara goes on telling everybody that she ate earlier.` }]
         },
         {
           text: "Make the food.",

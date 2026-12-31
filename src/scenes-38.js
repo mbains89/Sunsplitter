@@ -39,7 +39,7 @@ Elias: We haven't got time for the dying, Commander.
 
 He says it quietly, because the man can hear.
 ` : ""}
-${isAlive("lena") ? `Lena: Do I use everything on the shelf for him, or do I stop?` : `What do you do for him?`}`; },
+${isAlive("lena") ? `Lena: Do I use everything on the shelf, or do I stop, or do you want to sit with him?` : `What do you do for him?`}`; },
     choices: [
       { text: "Stay with him until he dies.", next: "rourke_end", effects: { cohesion: 6, supplies: -2 }, flag: { rourke: "stayed" } },
       { text: "Tell Lena to stop. Save the medicine for somebody who'll live.", alive: "lena", next: "rourke_stop", effects: { cohesion: -8, supplies: 2 }, flag: { rourke: "stopped" } },

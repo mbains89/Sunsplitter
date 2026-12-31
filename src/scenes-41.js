@@ -129,7 +129,7 @@ DRIVE SYSTEMS, says the patch on her sleeve. It's the only clean thing about her
 She has picked the cable up again while she waits. Her thumb is on the break in it.`,
     choices: [
       { text: "Tell her it's people first, if it's them or the ship.", next: "lead_prompt", affinity: { mira: 8 }, trust: { mira: 6 }, mark: { mira: "people_first" }, lean: { living: 1 }, reply: [{ who: "mira", text: `"People, and then the drive gets whatever's left of me," says Mira. She puts the cable down. "I can do that. It was 'both' that I couldn't do."` }] },
-      { text: "Tell her the ship has to hold or none of this matters.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"The ship, and the air as low as it'll go," says Mira. "There's a number for as low as it'll go. I'd much rather have a number than be told to do my best."` }] },
+      { text: "Tell her the ship comes first. The air stays thin.", next: "lead_prompt", affinity: { mira: 6 }, trust: { mira: 5 }, mark: { mira: "drive_first" }, lean: { future: 1 }, reply: [{ who: "mira", text: `"The ship, and the air as low as it'll go," says Mira. "There's a number for as low as it'll go. I'd much rather have a number than be told to do my best."` }] },
       { text: "Say nothing. Let the quiet stand.", next: "lead_prompt", affinity: { mira: 4 }, reply: [`Mira waits for four seconds. For her that's a long time. Then she picks one of them herself, and goes back to work, and doesn't tell you which.`] }
     ]
   },

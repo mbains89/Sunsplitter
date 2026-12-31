@@ -60,7 +60,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
 
   event: {
     image: "images/corridor_variant_2.jpg",
-    text: () => `It starts with a blanket. ${isAlive("amara") && isAlive("elias") ? "Amara says that it's hers, and Elias says that it's the ship's." : "One of them says that it's theirs, and another says that it's the ship's."} They've both come to your cabin about it, and there's a queue behind them.
+    text: () => `It starts with a blanket. ${isAlive("amara") && isAlive("elias") ? "Amara does you Elias's voice. \\"That's ship's property.\\" It's very good. Elias doesn't say anything. He has folded the blanket seam to seam." : "One of them says that it's theirs, and another says that it's the ship's."} They've both come to your cabin about it, and there's a queue behind them.
 
 By the evening there's a table in the corridor. You didn't put it there. It has one chair on your side and one on the other. In the middle, on a folded cloth, there's a bell. It has come off the galley timer.
 

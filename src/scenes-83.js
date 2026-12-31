@@ -106,7 +106,7 @@ Elias looks at the hatch. For once it isn't to see who is coming in.
 
 "I made the holes."
 
-"So I put it back on his plate," says Amara. "Under the beans. And he found it, and he put it back in the pot, so I put it in his cup. We've been at this for a week, the two of us, like a pair of raccoons, and neither one of us has said a word."
+"So I put it back on his plate," says Amara. "Under the beans. He found it, and back in the pot it went. So I tried his cup. We've been at this for a week, love, and neither one of us has said a word."
 
 "It was a good place," says Elias. "The cup."
 
@@ -170,7 +170,7 @@ Tonight Amara has followed him. You find them in the corridor outside stores. He
 
 "Then I don't know what you want me to say."
 
-"I want you to eat your dinner!" says Amara. It goes all the way down the corridor and comes back. She looks as surprised as he does. "I've put it under the beans every night," she says. "The night you said it, I'd put it there already, and I went and did it again the night after. I'm not a saint. I'm raging with you. It's that I can't stop."`,
+"I want you to eat your dinner!" says Amara. It goes all the way down the corridor and comes back. She looks as surprised as he does. "I've put the extra under your beans every night," she says. "The night you said it, it was there already, and I did it again the night after. I'm raging with you. It's that I can't stop."`,
     choices: [
       { text: "\"There are two seats at the end of the table. Go and sit in them.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { plate_end: "eaten" }, affinity: { elias: 2, amara: 2 },
         reply: [{ who: "elias", text: `Elias sits down. He sits the way other people stand on a ledge. He eats all of it, and then he says, "It was very clear thinking, with the cup."` }, { who: "amara", text: `"I was proud of the cup," says Amara. She doesn't look at him. She passes him the salt.` }] },
@@ -187,11 +187,11 @@ Tonight Amara has followed him. You find them in the corridor outside stores. He
   dose: {
     image: "images/mira.jpg",
     onEnter: () => { if (!livesCast("dose")) return "lives_back"; },
-    text: `"I've lost seven hours," says Mira.
+    text: `"I've lost seven hours and ten minutes," says Mira.
 
 She has a page of notes. She reads it to you standing up.
 
-"I sat down at my console at 23:10. I drank some tea. I stood up at 06:20. I have never slept for seven hours. So I tested the chair, and there's nothing wrong with the chair. I tested the air. Then I tested what was left in the mug." She turns the page round so that you can see the figure. She has underlined it. "Then I went to look for a doctor."
+"At 23:10 I sat down at my console and drank some tea. At 06:20 I stood up. I've never slept for seven hours. I tested the chair. I tested the air. Then I tested what was left in the mug." She turns the page round so that you can see the figure. She has underlined it. "Then I went to look for a doctor."
 
 Lena is behind her, with her hands in her coat pockets. The pocket on the left has come away at the corner.
 
@@ -207,7 +207,7 @@ Lena is behind her, with her hands in her coat pockets. The pocket on the left h
 
 "Yes," says Mira. "That's what asking is for."
 
-Lena opens her mouth and shuts it again. You don't often get to see that.`,
+Lena opens her mouth and shuts it again.`,
     choices: [
       { text: "\"You ask from now on, Lena. Everybody. Every time.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { dose: "asked" }, trust: { mira: 5, lena: -3 },
         reply: [{ who: "lena", text: `"Fine," says Lena. She takes a pen out of the good pocket. "Mira. Would you like to go to sleep tonight?" "No," says Mira. Lena writes it down, with the time, and shows it to you.` }] },

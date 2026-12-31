@@ -143,7 +143,7 @@ registerScenes({
 
 Lena looks along the row of empty bags. Each one has a name on it.
 
-"Functional," she says. "Not cured." She clears her throat. "I'd like it noted that I said no. I said it several times."`;
+"Functional," she says. "Not cured." She clears her throat. "I said no to every one of you. Now drink some water. All of you."`;
     },
     get choices() {
       return [

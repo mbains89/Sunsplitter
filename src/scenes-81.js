@@ -170,7 +170,7 @@ Lena is in the hatchway. She has a mug in each hand. She looks at you, and then 
       { text: "\"Put it on the manifest. If it's medicine, it's everybody's.\"", next: "lives_back", effects: { supplies: 2 }, flag: { poppies: "shared" }, trust: { lena: -4 },
         reply: [{ who: "lena", text: `"That's the correct way to do it," says Lena. She writes the label herself. It says GENERAL USE. She presses so hard that the pen goes through.` }] },
       { text: "\"That's a food rack. Pull them.\"", next: "lives_back", effects: { supplies: 4, cohesion: -3 }, flag: { poppies: "pulled" }, affinity: { amara: -6 },
-        reply: [{ who: "amara", text: `"Right you are, Commander," says Amara. You're only ever that when you're in trouble. She does it there and then, all eleven, one at a time. Lena stands in the hatchway and drinks both of the mugs.` }] }
+        reply: [{ who: "amara", text: `"Right you are, Commander," says Amara. She does it there and then, all eleven, one at a time. Lena stands in the hatchway and drinks both of the mugs.` }] }
     ]
   },
 
@@ -259,7 +259,7 @@ Amara stops. The misters go on for a while.
     onEnter: () => { if (!livesCast("sunlamp")) return "lives_back"; },
     text: `Once a day the deck lights go yellow. They were built to do a whole sunset, and the rest of it has been switched off to save power. It lasts for nine minutes. Sela spends all nine of them at the bulkhead.
 
-Mira is at the lighting panel with a stopwatch. She doesn't put it behind her back. She has never hidden anything in her life.
+Mira is at the lighting panel with a stopwatch. She doesn't put it behind her back.
 
 "The timer is slow," she says. "It loses four seconds a day. On the sixth day Sela was standing there, and it was late. She stood in front of nothing for twenty-four seconds. I saw her face." She looks at the stopwatch. "I've set it by hand every day since then."
 
@@ -369,7 +369,7 @@ Her arm is shaking. By the look of it, it has been shaking for some time.
           { text: "\"Say the causes, then. Out loud.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { sunlamp_end: "learned" }, trust: { mira: 5 },
             reply: [{ who: "mira", text: `Mira gets through six of them, with times. "Those aren't prayers," she says, when the lights go white.` }, { who: "sela", text: `"No," says Sela. She has kept her head down for all of it. "But they were very exact. I think that they would be pleased."` }] },
           { text: "\"Not everybody needs this, Sela. Let her do the lights.\"", next: "lives_back", effects: { integrity: 1, cohesion: -1 }, flag: { sunlamp_end: "watched" },
-            reply: [{ who: "sela", text: `"She asked," says Sela.` }, { who: "mira", text: `"It's all right," says Mira. She takes her hand off the wall and looks at it. "I'm good at the lights." She goes back to the panel. She is good at the lights.` }] }
+            reply: [{ who: "sela", text: `"She asked," says Sela.` }, { who: "mira", text: `"It's all right," says Mira. She takes her hand off the wall. "I'm good at the lights." She goes back to the panel.` }] }
         ],
         stopped: [
           { text: "Take the torch. Hold it up for her.", next: "lives_back", effects: { cohesion: 3 }, flag: { sunlamp_end: "torch" }, affinity: { sela: 2, mira: 2 },

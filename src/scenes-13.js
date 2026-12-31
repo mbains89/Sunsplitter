@@ -53,7 +53,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       // SUN-FEWER-TAPS-01: one of the three says something, and what Sela thinks of it can be asked for (src/scene-asks.js).
       t += firstSaid(
         isAlive("tomas") && state.recovered.tomas && `\n\nTomas: If that's Jiro, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. There's more that I think about it, and he can be the one to hear it.`,
-        isAlive("sela") && `\n\nSela: He has corrected our course for nineteen days, and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference.`,
+        isAlive("sela") && `\n\nSela: He has corrected our course for nineteen days. Has anybody told him that we noticed?`,
         isAlive("lena") && `\n\nLena: Nineteen days of the same air. ${state.flags.crisis === "self" ? "You had four minutes of it, and I kept you a day. " : ""}He'll be half poisoned, dried out, and right about everything. Bring him in before the first two kill him.`);
       // 0.27.2 allusion carriers: one-shot, anti-gotcha only
       if (isAlive("lena") && state.promises.lena === "made" &&
@@ -62,7 +62,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       }
       if (isAlive("sela") && state.promises.sela === "made" &&
           (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
-        t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one sentence. I have used a little of it today."`;
+        t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
       }
       t += `\n\n${mira ? `Mira: Nobody has ever answered him. What are your orders?` : `Nobody has ever answered him. What are your orders?`}`;
       return t;

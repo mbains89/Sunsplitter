@@ -401,8 +401,8 @@ registerScenes({
         t = inTelling(`At the far end of the spine, the vault light stays on.`, `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.`,
           `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
         if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` Two men who'd been written off are back aboard, and somebody has had to change the list.`,
-          ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
-          ` Two men have come off the list of the dead, and they've both been round to ask who's got their blankets.`);
+          ` Two men whom everybody had given up on are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
+          ` Two men have come off the list of the missing, and they've both been round to ask who's got their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;

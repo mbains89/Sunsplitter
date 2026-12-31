@@ -59,7 +59,7 @@ registerScenes({
       if (isAlive("tomas")) {
         t += `Tomas has come to find you, and he has picked a place where people can hear.\n\n`;
         t += accusers
-          ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's me, or near enough. I'd like to hear you say that nobody's to blame for having been rescued."`
+          ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's ${isAlive("vess") && state.recovered.vess ? "Vess, and then it's me" : "me, or near enough"}. I'd like to hear you say that nobody's to blame for having been rescued."`
           : `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = firstAttributableDeath();

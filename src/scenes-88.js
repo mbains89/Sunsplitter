@@ -109,8 +109,8 @@ You look at the saucer. It was full last night. You know that it was, because yo
       };
       t += Object.keys(come).filter(isAlive).map(who => come[who]).join("\n\n");
       return t + (isAlive("tomas")
-        ? `\n\nIt comes to you, behind your crate, that all of them know there isn't a cat. All of them but one.`
-        : `\n\nIt comes to you, behind your crate, that every one of them knows there isn't a cat. Each of them thinks that the others don't.`);
+        ? `\n\nIt comes to you, behind your crate, that nobody has asked anybody if they've seen it. Nobody but one.`
+        : `\n\nIt comes to you, behind your crate, that nobody has asked anybody if they've seen it.`);
     },
     get choices() { const dry = isAlive("elias") && !isAlive("amara"); return [
       { text: `Wait until they've all gone. Then ${dry ? "fill" : "empty"} the saucer yourself.`, next: "lives_back", effects: { cohesion: 3 }, flag: { cat_end: "kept" },

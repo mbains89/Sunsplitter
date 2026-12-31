@@ -118,11 +118,11 @@ You say that you know what first means. He goes off down the corridor, at the sa
       return t;
     },
     choices: [
-      { text: `"No one will use you as the price of their fear."`,
+      { text: `"No. I won't let them have you."`,
         flag: { prom_sela: true },
         remember: "You promised Sela no one would make her the price of their fear.",
         next: "prom_r_sela" },
-      { text: `"I'll answer the crowd when the crowd asks."`,
+      { text: `"I can't promise. I'll decide on the day."`,
         next: "prom_r_sela" }
     ]
   },

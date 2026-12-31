@@ -86,7 +86,7 @@ registerScenes({
 
 Lena: I've brought everyone's chart up to date. I left one out. ${f.lena_authority === true ? "You left medical to me, so I ran my own readings without asking." : f.lena_authority === false ? "You wanted to approve the major things. This one is past approving. It's mine." : "It's mine."}
 
-Lena: The first hour, before anybody woke you, I went into the docking collar to get Rourke out. I didn't stop to find a suit. It isn't reversible.
+Lena: The first hour, before anybody woke you, I went into the docking collar to get Rourke out. I didn't stop to find a suit. So I'm dying.
 
 Lena: I have months, not years. Fewer, if we keep taking risks. That's my report, Commander. Have you got anything for me?`;
       else t += `There's nobody left in medical to tell you what it has cost. The ship goes on, with fewer people in it.`;

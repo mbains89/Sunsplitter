@@ -175,7 +175,7 @@ ${{ shapes: `The notice is still up, over his head. Someone has crossed out NEIT
 
 This morning there is a circle on top of the stripe.
 
-They're both there when you come. They're standing side by side in front of it, like two people looking at a picture.
+Elias and Sela are both there when you come. They're standing side by side in front of it, like two people looking at a picture.
 
 "That's a hazard," says Elias. "It's the worst door on the ship. There's nothing on the other side."
 
@@ -250,7 +250,7 @@ She doesn't get up. There are two cups on the bench, and she has turned one of t
 
 "It always took four minutes," she says. "I knew about the spoon. I found it on the third call. I put it back where it was."
 
-You tell her that she came to you for a second opinion.
+You tell Mira that she did ask you for a second opinion.
 
 "Yes," says Mira. "I didn't know what I was supposed to do about it. I thought you might tell me." She looks at the fan. "${{
       told: `And you did tell me. I'm glad that you did. I had all the days after that. I've logged them as maintenance.`,

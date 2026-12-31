@@ -315,7 +315,7 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
         { text: "\"Carried. Write it down.\"", next: "lives_back", effects: { cohesion: 4, ...price }, flag: { vote: motion, vote_how: "live" }, trust: { ...trust(up, 3), ...trust(down, -1) }, lean: { living: 1 },
           reply: [`Nobody moves. They'd got ready for a much longer evening.`, `"Is that it?" somebody says. "Do we just have it now?" You tell them that they just have it now. Then you ask if you can have the salt.`] },
         { text: "\"Try it for four nights. Then we count again.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote: motion, vote_how: "half" },
-          reply: [`They look at each other. It isn't a yes.`, `${crewFirstName(up[0])}: Four nights.\n\nIt gets written on the piece of paper. Then the supper's allowed to be supper.`] }
+          reply: [`They look at each other. It isn't a yes.`, `${crewFirstName(up[0])}: ${{ mira: `Four nights. Where do I initial it?`, vess: `Amendment. That's allowed. There's a form for it.`, tomas: `Four nights. I've seen marriages start on less.`, amara: `Four nights, love. I'll be counting them.` }[up[0]] || `Four nights.`}\n\nIt gets written on the piece of paper. Then the supper's allowed to be supper.`] }
       ];
     }
   },
@@ -353,15 +353,15 @@ ${few ? `Then there are hands that were up before, and they aren't now.` : `Then
         fight: [
           { text: "Take the pencil, and write CARRIED under it.", next: "lives_back", effects: { cohesion: 5, ...price }, flag: { vote_end: "gave" }, lean: { living: 1 },
             reply: [`You don't say anything about it. You don't have to. It goes round the ship in about a minute and a half, and you can hear it go.`, `At supper there's a noise like a lot of people talking. You'd forgotten what it was like. You ask for the salt, and you get it, and a remark.`] },
-          { text: "Leave it where it is.", next: "lives_back", flag: { vote_end: "left" },
+          { text: "Leave the vote on the door.", next: "lives_back", flag: { vote_end: "left" },
             reply: [`It's still there the next day. Somebody has cleaned the whole of the door, and they've gone round it.`] },
           { text: "Rub it out.", next: "lives_back", effects: { cohesion: -3, integrity: 2 }, flag: { vote_end: "rubbed" }, lean: { future: 1 },
             reply: [`It comes off with your thumb. In the morning there's a clean patch on the door, about as big as a hand. It's a good deal easier to see than the pencil was.`] }
         ],
         half: [
-          { text: "Put it up.", next: "lives_back", effects: { cohesion: 4, ...price }, flag: { vote_end: "hand" }, lean: { living: 1 },
+          { text: "Put your hand up.", next: "lives_back", effects: { cohesion: 4, ...price }, flag: { vote_end: "hand" }, lean: { living: 1 },
             reply: [`It feels ridiculous. You're voting against yourself, in front of people, with gravy on your sleeve.`, `"Carried," somebody says. There's a cheer, and it goes on for longer than the thing deserves.`] },
-          { text: "Keep it down.", next: "lives_back", effects: { integrity: 3, cohesion: -1 }, flag: { vote_end: "down" }, lean: { future: 1 },
+          { text: "Keep your hand down.", next: "lives_back", effects: { integrity: 3, cohesion: -1 }, flag: { vote_end: "down" }, lean: { future: 1 },
             reply: [`"That's that, then," somebody says. Nobody minds as much as you'd thought. They'd had four nights of it, and they'd lost by one, and they knew whose.`] },
           { text: "\"Toss for it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "toss" },
             reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "Two nights on, and two off," somebody says, very quietly, and that's what it is.`] }
