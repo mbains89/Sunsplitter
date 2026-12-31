@@ -106,7 +106,8 @@ async function openPicture(event) {
   const kept = await caches.open(PICTURES);
   if (!fromCopy.has(event.clientId)) {
     try {
-      const answer = await fetch(event.request);
+      // SUN-GEMINI-FULL-02: the browser stops this worker now and then, and the list of pages goes with it. For a picture that's kept, SLOW ms is the longest wait.
+      const answer = await (await kept.match(event.request) ? soon(event.request) : fetch(event.request));
       if (answer.status === 200) {
         const copy = answer.clone();
         event.waitUntil((async () => {

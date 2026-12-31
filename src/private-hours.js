@@ -160,6 +160,13 @@ function privateHoursSanitize(parsed) {
   return clean;
 }
 
+// SUN-GEMINI-FULL-02: "Forget this ship" in another tab forgets the copy that this tab holds too.
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("storage", event => {
+  if (event.key !== null && (event.key !== PRIVATE_HOURS_KEY || event.newValue !== null)) return;
+  privateHoursSession = null;
+  privateHoursWriteFailed = false;
+});
+
 function privateHoursRead() {
   if (privateHoursWriteFailed && privateHoursSession) return privateHoursSession;
   let parsed = null;

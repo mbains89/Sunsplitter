@@ -38,6 +38,9 @@ function leftLaterLine(who) {
   if (who === "jiro" && endingAhead() === "Landfall") return { // SUN-REVIEW-GPT-STORY-01: she isn't flying anymore
     played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It was nearly as good.`, off: ` The ship was two degrees off, all the way down, from where he would have had it.`,
     kept: ` The ship flew his four and four, every six hours, all the way down.`, muffled: ` The ship flew his pattern in silence, all the way down.`, moved: ` The ship flew his pattern ten minutes late, all the way down, so that nobody had to look up.` }[f.left_heading] || "";
+  if (who === "jiro" && endingAhead() === "The Quiet Ship") return { // SUN-GEMINI-FULL-02: nor when it drifts
+    played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It was nearly as good.`, off: ` To the end, the ship was two degrees off where he would have had it.`,
+    kept: ` The ship flew his four and four, every six hours, for as long as it flew.`, muffled: ` The ship flew his pattern in silence, for as long as it flew.`, moved: ` The ship flew his pattern ten minutes late, for as long as it flew, so that nobody had to look up.` }[f.left_heading] || "";
   if (who === "jiro") return { played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It is nearly as good.`, off: ` The ship is still two degrees off where he would have had it.`,
     kept: ` The ship still flies his four and four, every six hours.`, muffled: ` The ship flies his pattern in silence now.`, moved: ` The ship flies his pattern ten minutes late, so that nobody has to look up.` }[f.left_heading] || "";
   return { asked: ` On the list, her fact is that she asked politely, and waited.`, kept: ` On the list, her fact is that she kept a ship going for six years by herself.`, me: ` On the list, her fact is that you heard her.` }[f.left_fact] || "";
@@ -72,7 +75,7 @@ const LEFT_SIGNED = {
   elias: `The printing is Elias's. He has left his own line blank.`,
   amara: `Amara's says: "Bring a flask."`,
   sela: `Sela has written: "Yes or no. Not both."`,
-  tomas: `Tomas has filled in everybody else's for them. YES, all the way down. He's done it in ink.`,
+  tomas: `Tomas has ticked YES, in ink. Beside it he has written: "And I'd do the same for any of you."`,
   jiro: `Jiro has put his position, in case it helps.`,
   vess: `Vess hasn't written anything. She has underlined the question.`
 };

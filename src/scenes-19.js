@@ -29,11 +29,11 @@ Lena: Oh. It's me. Well, put me down.`;
     // SUN-OPENING-01, SUN-ROMANCE-ARC-01 (L-050), SUN-FEWER-TAPS-01: the night you had, or the first order you gave her, or the dose. One of them.
     t += firstSaid(
       state.romance.lena && `\n\nLena: Don't put the ${state.pursuit.lena ? "nights" : "night"} on this chart. If you spend anything on me, spend it on the doctor. I don't want it as a present.`,
+      state.flags.lena_regen && `\n\nThere was one dose of the stuff that buys months, and she has had it. The drawer that it was in is still cold.`,
       state.flags.lena_authority === true && `\n\nShe signs for it herself. You gave her that on the first day, and said that she'd never have to ask.`,
-      state.flags.lena_authority === false && `\n\nLena: You wanted your name on anything big. If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign.`,
-      state.flags.lena_regen && `\n\nThere was one dose of the stuff that buys months, and she has had it. The drawer that it was in is still cold.`);
+      state.flags.lena_authority === false && `\n\nLena: You wanted your name on anything big. If it was anybody else, I'd have started by now. It's me, so I'll wait. Sign.`);
 
-    t += `\n\nLena: ${state.supplies >= 8 ? `Open nearly all of the sterile packs, and we can build a trauma circuit. It won't mend me. It'll hold me up. Or run it off the vault's cradles, and they lose ten.`
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Open nearly all of the sterile packs, and we can build a trauma circuit. It won't mend me. It'll hold me up. Or run it off the vault's cradles, and they lose ten.`
       : `A trauma circuit won't mend me. It'll hold me up. There aren't enough sterile packs left to build one. Run it off the vault's cradles, and they lose ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: If it's neither, I can finish the watch. I won't be starting another one. What do I write?`); // SUN-OPINIONS-02

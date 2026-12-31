@@ -75,6 +75,7 @@ export function selaAnswerChecks(runtime) {
       const expected = JSON.parse(JSON.stringify(state));
       expected.scene = "arc_living_3"; expected.cohesion += 2;
       expected.affinity.sela += 8; expected.trust.sela += 8; expected.ideology.living += 2;
+      { const was = state.marks.sela; mark("sela", "spoken"); expected.marks = JSON.parse(JSON.stringify(state.marks)); if (was === undefined) delete state.marks.sela; else state.marks.sela = was; } // SUN-GEMINI-FULL-01: asking her is what makes the two of you have spoken
       const ask = scenes.arc_living_2.choices.find(c => c.text === question);
       expect(JSON.stringify(ask.reply) === JSON.stringify([{ who: "sela", text: answer }]), "answer is not the exact Sela line");
       click(question);

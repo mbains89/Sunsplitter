@@ -68,7 +68,7 @@ const CRISIS_WAY_AFTER = {
     custody: `The cut holds. You can't feel a cup in your left hand unless you look at it. People have started passing you things on the right.` },
   oneroom: { breath: `Everybody has gone back to their own bunks. Nobody slept very well. It was too quiet, and there was too much room.` },
   bled: { breath: `The rota is still up. All the hours on it have been ticked, in every sort of handwriting, and nobody has liked to take it down.` },
-  steam: { custody: `The tanks are down to the last third, and the recyclers are making it back a liter at a time. Until they have, there's a line on every cup aboard, in grease pencil, and it's lower than you would like.` },
+  steam: { custody: `The tanks are down to the last third, and nothing's going to put back what went out. There's a line on every cup aboard, in grease pencil, and it's lower than you would like.` },
   shares: { custody: `The hatch is cool. Every wall in the ship is still a little warm. It won't last the week, and until it goes people lean on them while they talk.` }
 };
 function crisisWayAfter(path) {

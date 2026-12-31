@@ -91,7 +91,7 @@ const OWN_OPEN = {
   cold_water: ["Ask Mira what she has turned off.", "People are complaining.", "six_percent", "Go and see the heater."], your_voice: ["Find out who's on the intercom.", "It sounds just like you.", "her_voice", "Look in on Amara."],
   ladle: ["Ask Sela what she's hiding.", "It's behind her back.", "ladle_hers", "Ask Sela about the ladle."], confession: ["Sit down to supper with Tomas.", "He has something to say.", "penance", "Hear the rest from Tomas."],
   two_for_it: ["Help Jiro find the ship.", "He says that it takes two.", "full_house", "Go up for the four o'clock fix."], mugs: ["See what Vess has broken.", "That's the third.", "six_mugs", "Look in on Vess."],
-  coat: ["Stand still for Elias.", "He has a piece of string.", "coat_done", "See what Elias has made."], pot: ["Take the tin from Tomas.", "He says that it's only dirt.", "pot_up", "Show Tomas what came up."],
+  coat: ["Stand still for Elias.", "He has a piece of string.", "coat_done", "See what Elias has made."], pot: ["Take the tin from Tomas.", "He says that it's only dirt.", "pot_up", "Look in the tin with Tomas."],
   jiro_gap: ["Sit up with Jiro.", "Something's bothering him.", "star", "See why Jiro is running."], tune: ["See what Mira has made.", "It isn't a repair.", "hair", "Take Mira the music box."],
   jar: ["Ask Amara what's in the jar.", "It's making a noise.", "jar_open", "Open the jar with Amara."], words: ["Listen to Vess read.", "She isn't sure of one of the words.", "words_right", "Hear Vess get it right."],
   wire: [null, null, "wire_after", "Find out why Amara is ringing bells."], rounded: [null, null, "rounded_after", "See why Jiro is late."], // SUN-WHOSE-ALARM-01: nobody taps on an emergency
@@ -141,14 +141,14 @@ function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[ownHad(who)]
 
 const OWN_ENDS = {
   lena: { signed: `Lena takes one day off in seven. She does the forms for it herself, and she brings them to you to sign.`, sat: `Lena goes to bed when she's told. You have to say it twice, and mean it.`, kept: `Lena never did get her day off. She has it in writing that you owe her one.` },
-  elias: { round: `You do one round a week, so that Elias doesn't have to. He tells you which doors you got wrong.`, both: `You and Elias walk the last round together. At the thirteenth door he takes its word for it.`, watch: `Elias still walks it every night. Somebody leaves a cup for him at each end.` },
+  elias: { round: `You do one round a week, so that Elias doesn't have to. He tells you which doors you got wrong.`, both: `You and Elias walk the last round together. When he gets to the last door, he takes its word for it.`, watch: `Elias still walks the spine every night. Somebody leaves a cup for him at each end.` },
   mira: { note: `You've kept Mira's note about the heater. It says that she was wrong, and it's initialed.`, again: `Mira turns off one thing a month without asking anybody. She's right about nine in ten.`, right: `Mira frightens people on purpose now, when it matters. She says that a number on its own isn't enough.`,
     listen: `The heater has never broken down again. Mira still goes to see it.`, signed: `There are two letters scratched in the back of the heater, where nobody looks. It has never broken down again.` },
   amara: { cross: `The wire is back on the fire alarm. Amara tests it every Sunday, and then she tells you off about something, to be fair.`, seeds: `Something is growing from the seeds that you gave Amara. She won't say what it is until she's sure.`, drill: `Amara still rings the bell at four in the morning. Everybody's out in fifty seconds.`,
     told: `People ask Amara how she is, and they wait for the second answer.`, flat: `Somebody sings to Amara once a year, at six in the morning, flat.`, badly: `You do an Amara over the intercom, on bad days. It hasn't got any better.`, grand: `Amara still says that she's grand. She does it now in a voice that means the opposite.`, sorry: `It's written in Amara's book that you said sorry. It has a page to itself.` },
   sela: { first: `There's a roll of red tape on a hook, and Sela's name is over it. Most days nobody needs it.`, fed: `Sela asks you if you've eaten. You've stopped lying to her about it.`, job: `It says so on the roster: "Sela. Finds what is wrong." She has asked for it in ink.`,
     asked: `Sela owns one ladle. She asked for it.`, took: `Sela owns one ladle. She wouldn't take no for an answer.`, fair: `Sela serves the soup. If you've been unkind to anybody, you get less.`, own: `Sela serves the soup. Nobody put her in charge of it but Sela.`, mine: `Everything that you sign, you sign with Sela's pen.`, given: `Sela has a shelf now. There's a ladle on it, and nobody touches it without asking.` },
-  tomas: { too: `Tomas sleeps. He says that it's the oddest thing.`, no: `Nobody has forgiven Tomas. He says that he sleeps better for having asked.`, sela: `Sela told Tomas "not yet," and then one day she stopped saying it.`, vault: `Tomas goes and talks to the vault once a week. He says that they've never once told him no.` },
+  tomas: { too: `Tomas sleeps. He says that it's the oddest thing.`, no: `Nobody has forgiven Tomas. He says that he sleeps better for having asked.`, sela: `Every week Tomas asked Sela if she'd forgiven him. "Not yet," she said. Then one day she stopped saying it.`, vault: `Tomas goes and talks to the vault once a week. He says that they've never once told him no.` },
   jiro: { one: `Jiro does the fix once. Some nights he stands there afterward, with his hand on the page, and then he goes to bed.`, aloud: `Jiro reads his numbers out loud now. Somebody always reads them back.`, night: `There's a page in your writing over Jiro's desk. According to it, you're all inside a moon.`,
     lamp: `The four o'clock fix still takes more people than it needs.`, error: `The four o'clock fix still takes more people than it needs.`, chair: `There are two chairs in observation. One of them has your shape in it now.`, asked: `Jiro asks people to come and sit with him. He doesn't give a reason any more.`, box: `There's a box in observation with COMMANDER on it. It's to sit on.`, mine: `There are three chairs in observation. One of them is yours, and he'll say so to anybody.` },
   vess: { you: `Vess says good night to you, every night, and she waits until you've said it back.`, all: `Vess reads out the names every night. They're all alive, and they all answer.`, log: `Vess leaves the radio on at night. She doesn't talk to it. She likes to know that it's there.`,
@@ -210,7 +210,7 @@ registerScenes({
       }[state.flags.want_lena];
       return `${open}
 
-She has the same form with her. This time it's her own name on it, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
+She has the same form with her. ${state.flags.want_lena === "first" ? "It's still got her own name on it" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
 
 "You know what my scans say," says Lena. "I don't want to be awake for all of what's left."` : ""}`;
     },
@@ -317,7 +317,7 @@ ${doubt ? `"It sounds all right to me," says ${crew[doubt].first}.
     get text() {
       if (state.flags.want_mira === "on") return `The heater split in the night, the way Mira said it would. Nobody's hurt. She had put a tank under it, and slept in front of it every night.
 
-She's wet to the shoulders. "Eight days and twenty hours," says Mira. "I said nine."
+She's wet to the shoulders. ${state.flags.months ? `"I said nine days," says Mira. "It waited until I'd nearly stopped looking at it."` : `"Eight days and twenty hours," says Mira. "I said nine."`}
 
 She doesn't look pleased.
 
@@ -331,7 +331,7 @@ You ask her if that's bad.
 "No. It's mended." She sounds quite lost. "Everything that I mend, I'm back there in a week. I don't know what comes next. I've never got this far."`;
       return `Mira was wrong about the heater. She has it in pieces, all round her on the floor.
 
-"There's nothing the matter with it," she says. "Nine days of cold water. I was ninety-four percent sure. This is the six."
+"There's nothing the matter with it," she says. "${state.flags.months ? "Nine days of cold water, and then all the rest of it, because I wanted to be sure" : "Nine days of cold water"}. I was ninety-four percent sure. This is the six."
 
 She has written a note to everybody aboard. I WAS WRONG ABOUT THE HEATER. M. SOLIS. She holds out yours.
 
@@ -502,7 +502,7 @@ She tries it a little to the left. She takes a very deep breath.
       return [
         { text: "Say yes. It's hers.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "asked" }, affinity: { sela: 6 }, trust: { sela: 7 }, remember: "Sela asked for something, for the first time in her life. It was a ladle.",
         reply: [{ who: "sela", text: `"Thank you," says Sela. Then she shakes her head. "No. I do not thank you. I asked, and you said yes. That is different." She gets as far as the door. "Is there a limit to how often?" she says.` }] },
-        { text: "Say no. The galley needs it.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "took" }, affinity: { sela: 8 }, trust: { sela: 4 }, remember: "Sela asked for the ladle, and you said no. She asked you why.",
+        { text: "Say no.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "took" }, affinity: { sela: 8 }, trust: { sela: 4 }, remember: "Sela asked for the ladle, and you said no. She asked you why.",
         reply: [{ who: "sela", text: `Sela nods, and she goes. Then she comes back. "Why?" she says. You haven't got a reason. She waits until you've noticed that. Then she goes and gets it.` }] }
       ];
     }

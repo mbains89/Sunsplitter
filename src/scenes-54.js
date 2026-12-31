@@ -105,7 +105,7 @@ registerScenes({
       }
       let t = `They go in head first, in suits, with scrapers made out of tray rails. The trunks are sixty centimeters across. You can follow the work along the corridor by ear: a scrape, a stop, somebody coughing inside a helmet, a scrape.\n\n`;
       t += `Four hours in, the grille over your head breathes out, and all it smells of is cold.\n\n`;
-      if (isAlive("elias")) t += `Elias has the front of the line. He comes on the suit channel. "Clear to frame nine," he says. "Ten's foul. My hands won't close. Say the word and I go on."\n\n`;
+      if (isAlive("elias")) t += `Elias has the front of the line. He comes on the suit channel. "Clear to frame nine," he says. "Ten's foul. My hands won't close. I can't do ten."\n\n`;
       else t += `The suit channel says that it is clear as far as frame nine. Frame ten is still foul. Whoever is at the front can't close their hands anymore.\n\n`;
       t += `Nobody has asked who chose the names. They all know.`;
       return t;
@@ -115,7 +115,7 @@ registerScenes({
         text: nearlyAlone() ? "Come out. Log the exposure." : "Pull them out, and write down who went.", flag: nearlyAlone() ? {} : { said_work: "pulled" }, // with nobody else in the trunks there is nobody to come back to it
         next: "breath_after",
         effects: { cohesion: -5, integrity: -1 }, trust: { lena: 5, tomas: 4 },
-        reply: nearlyAlone() ? [`You come out before the trunks are clean. It all goes on the exposure log, with every minute.`] : [`You call the suits back before the trunks are clean. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
+        reply: nearlyAlone() ? [`You come out with one frame still to do. It all goes on the exposure log, with every minute.`] : [`You call the suits back with one frame still to do. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
       },
       {
         text: "Shut off the foul one. Nobody else goes in.", flag: nearlyAlone() ? {} : { said_work: "sealed" },

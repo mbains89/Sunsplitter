@@ -258,6 +258,7 @@ const RETIRED_SCENE_EXITS = {
   wakeup_last: "wakeup_box",
   lost_second: "lost_third"
 };
+const SCENES_EVER = [...Object.keys(scenes), ...Object.keys(RETIRED_SCENE_EXITS)]; // SUN-GEMINI-FULL-02: a save may still name one that has gone
 function retiredSceneExit(id) {
   if (!Object.prototype.hasOwnProperty.call(RETIRED_SCENE_EXITS, id)) return null;
   const exit = RETIRED_SCENE_EXITS[id];
@@ -362,6 +363,8 @@ function applySnapshot(data) {
   // SUN-DIET-REPLY-FOLD-01: a retired answer screen resumes at its exit (loadGame enters it fresh).
   const retiredExit = retiredSceneExit(sceneId);
   if (retiredExit) state.scene = retiredExit;
+  // SUN-GEMINI-FULL-02: a side story that was on the way to a scene that has gone goes to its exit.
+  for (const key of ["later_next", "lives_next"]) if (retiredSceneExit(state.flags[key])) state.flags[key] = retiredSceneExit(state.flags[key]);
   return true;
 }
 
@@ -434,7 +437,7 @@ function validImportedSnapshot(data) {
     // SUN-RUN-TERMS-01 (L-065)
     notebook: LIVING_CREW_KEYS, // SUN-NOTEBOOK-01
     again: ["same", ...SECRET_HOLDERS], // SUN-SAME-SHIP-01
-    terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: Object.keys(scenes),
+    terms: ["hull", "stores", "all", "every"], terms_broken: LIVING_CREW_KEYS, terms_broken_at: SCENES_EVER,
     ...SMALL_DOMAINS, said_now: SMALL_IDS, // SUN-SMALL-ANSWERS-01
     // SUN-COMMANDER-PAST-01
     habits: habitValues(), // SUN-TWO-HABITS-01
@@ -516,7 +519,7 @@ function validImportedSnapshot(data) {
     // SUN-LEFT-BEHIND-01 (L-066)
     vess_logs: ["sent"], left_tomas: ["watched", "logged", "shut", "turned"], tomas_missed: LIVING_CREW_KEYS.filter(who => who !== "tomas").reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")), left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
-    later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
+    later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
     stores_end: ["gel", "lockers", "box", "cabinet"], hull_end: ["jacket", "cabin", "seams"], // SUN-BARE-SHIP-01, src/scenes-104.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
@@ -528,7 +531,7 @@ function validImportedSnapshot(data) {
     turn_watch: ["listen", "walk", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"], turn_last: ["call", "names", "dark", "quiet"],
     turn_cost: ["room", "stores", "plate", "ate", "back", "weighed", "who", "sorry", "beans"], turn_place: Object.keys(TURN_AGAIN), turn_did: ["first", "second"], turn_first: ["walk", "sleep", "knock"],
     // SUN-CREW-LIVES-01 (L-069)
-    lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: Object.keys(scenes), lives_last: Object.keys(LIVES_SECOND),
+    lamp: ["left", "watch", "apart", "asked", "carried", "told"], packs: ["stood", "table", "keys"], lives_next: SCENES_EVER, lives_last: Object.keys(LIVES_SECOND),
     refusal: ["ring", "line", "door"], refusal_end: ["mine", "order", "apart"], names_up: ["helped", "ours", "scrubbed"],
     lives_draw: livesDraws(), lives_was: livesDraws(), poppies: ["kept", "shared", "pulled"], poppies_end: ["hers", "spent", "sat", "helped", "dry", "talked"], // SUN-CREW-LIVES-02
     sunlamp: ["secret", "told", "stopped"], sunlamp_end: ["mine", "came", "drift", "learned", "watched", "torch", "set", "dark", "stood", "off", "turns"],
@@ -545,7 +548,7 @@ function validImportedSnapshot(data) {
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_with: ["tomas_jiro", "tomas", "jiro"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
     way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"],
-    alarm_elias: ["sealant", "brace", "kept", "out", "shut", "stayed"], alarm_mira: ["both", "cold"], // SUN-TWO-ALARMS-01, src/late-alarms.js, and SUN-OPINIONS-02, src/opinion-alarms.js
+    alarm_elias: ["sealant", "brace", "kept", "out", "pulled", "shut", "stayed"], alarm_mira: ["both", "cold"], // SUN-TWO-ALARMS-01, src/late-alarms.js, and SUN-OPINIONS-02, src/opinion-alarms.js
     alarm_lena: ["ordered", "vault", "taught", "hers", "half", "herself"], alarm_tomas: ["loose", "hull", "line", "ordered", "carried", "less"], // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "door_talk", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
@@ -608,6 +611,7 @@ function validImportedSnapshot(data) {
     if (key === "close_told") return typeof value === "string" && /^[a-z0-9-]*\/[a-z0-9-]+$/.test(value); // SUN-ROMANCES-01
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
+    if (key === "call_walk") return Number.isInteger(value) && value >= 0; // SUN-GEMINI-FULL-01
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
     if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
@@ -782,8 +786,9 @@ function commitImportedSave(raw, slot) {
       localStorage.removeItem(slotKeys.legacy);
       if (localStorage.getItem(slotKeys.legacy) !== null) throw new Error("legacy retirement failed");
     }
-    localStorage.removeItem(slotKeys.backup);
+    // SUN-GEMINI-FULL-02: staging first. Cut short between the two, the import has been made; the other way round neither run could be read.
     localStorage.removeItem(slotKeys.staging);
+    if (localStorage.getItem(slotKeys.staging) === null) localStorage.removeItem(slotKeys.backup);
     if (localStorage.getItem(slotKeys.backup) !== null || localStorage.getItem(slotKeys.staging) !== null) {
       throw new Error("transaction cleanup failed");
     }
@@ -809,7 +814,7 @@ function commitImportedSave(raw, slot) {
     let priorRecoverable = false;
     try {
       const effective = readRawSave(slot);
-      priorRecoverable = priorRaw === null ? effective === null : effective === priorRaw;
+      priorRecoverable = priorRaw === null ? effective === null && (!hadOriginal || localStorage.getItem(slotKeys.live) === originals[slotKeys.live]) : effective === priorRaw;
     } catch (readError) { /* fail closed below */ }
     const message = priorRecoverable
       ? "Import failed · original slot kept"
@@ -859,8 +864,14 @@ function importSaveText(text, slot) {
   const prompt = hasStoredBytes
     ? `Import this save into Slot ${slot}? This will replace the saved run in that slot.`
     : `Import this save into Slot ${slot}?`;
+  const asked = saveSlotFingerprint(slot);
   if (!window.confirm(prompt)) {
     flashSaveStatus("Import cancelled");
+    return false;
+  }
+  // SUN-GEMINI-FULL-02: another tab may have saved a run here while the question was open.
+  if (saveSlotFingerprint(slot) !== asked) {
+    flashSaveStatus(`Slot ${slot} changed in another tab · nothing imported`, true, true);
     return false;
   }
   return commitImportedSave(inspected.raw, slot);
@@ -1041,6 +1052,7 @@ function saveSlotTakenElsewhere(slot) {
   // SUN-DELETE-SLOT-01: a deleted slot that holds something again was filled by another tab (a new run
   // or an import there): that tab's run, which this tab must not write over either.
   if (saveSlotTaken[slot] === "deleted" && saveSlotBytesNow(slot) !== null) {
+    if (!hasSave(slot) && slotMidSaveElsewhere(slot)) return true; // SUN-GEMINI-FULL-02: halfway through a write. Whose it is shows when it's done.
     saveSlotTaken[slot] = validRawSnapshot(readRawSave(slot)) ? "tab" : "newer";
   }
   if (saveSlotTaken[slot]) return true;
@@ -1364,6 +1376,7 @@ function persistSave(opts) {
     // SUN-REVIEW-GPT-SAVES-01: another tab may have finished a save here since the check above. Its run stays.
     if (guarded && localStorage.getItem(slotKeys.live) !== liveBefore) {
       if (localStorage.getItem(slotKeys.staging) === json) localStorage.removeItem(slotKeys.staging);
+      if (localStorage.getItem(slotKeys.backup) === previousRaw) localStorage.removeItem(slotKeys.backup); // SUN-GEMINI-FULL-02: or it would be read as the slot's own run
       if (saveSlotTakenElsewhere(slot)) {
         reportSaveSlotTaken(slot);
         return false;

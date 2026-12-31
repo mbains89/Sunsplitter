@@ -326,7 +326,7 @@ Mira: We can slow down and meet it. That takes eleven hundred liters of the rese
       t += `\n\n${{
         chase: { berthed: tug, stripped: tug, answered: tug, shut: `Elias: We turned round for that tug, and we didn't open it. I'd like to open this one.` }[f.tug]
           || `Elias: We went after a voice, and there was nobody on the end of it. This one's on the list.`,
-        ignore: `Elias: We let the last one go by. I said that was right. I'm not saying it now.`
+        ignore: `Elias: We let that voice on the radio go by. I said that was right. I'm not saying it now.`
       }[f.signal] || `Elias: Nine hours. One of them's suits. So, eight.`}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
         t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
@@ -366,7 +366,7 @@ The hatch opens, and the smell gets to you first. It's soil. ${f.tug_tree ? `You
     t += f.tether_rushed
       ? `He has both arms round one tray. It's the only one that's still green.`
       : `He turns round first, and tells the trays that he won't be long.`;
-    if (jiro) t += `\n\nTomas: Is there anybody who didn't make it?\n\nJiro: Rourke. He was the first.\n\nTomas waits, to see whether there's going to be a list.\n\nTomas: They tell me that you got Jiro before me, Commander. You did right. Did he ask after me?`;
+    if (jiro) t += `\n\nTomas: Is there anybody who didn't make it?\n\nJiro: Rourke. He was the first.\n\nTomas waits, to see whether there's going to be a list.\n\nTomas: They got you first, Jiro. They did right. Did you ask after me?`;
     else t += `\n\nHe works out which one of you is the Commander.`;
     return `${t}\n\nTomas: Before you shake my hand, will you go in and count the trays?`;
   },
@@ -403,7 +403,7 @@ It's all written down, in pencil: a date, a name, a weight. The first is Hokkaid
 
   act2_tether_lie: () => {
     let t = `The form wants a cause for every kilo of seed that isn't there. You put BREACH LOSS. It's a good answer. There was a breach, and things were lost.`;
-    if (isAlive("tomas")) t += `\n\nTomas has to countersign. He reads it down to the bottom, and then he reads the bottom again. "You'd have been let off for the truth," he says. He calls you by your name, which he hasn't done since the dock, and he signs.`;
+    if (isAlive("tomas")) t += `\n\nTomas has to countersign. He reads it down to the bottom, and then he reads the bottom again. "You'd have been let off for the truth," he says. He calls you by your name, which he hasn't done before, and he signs.`;
     if (isAlive("amara")) t += `\n\nIt takes Amara two days. She comes and stands beside you while you're washing your hands, with a tablet under her arm, and she takes the towel down, and holds on to it.
 
 "I'd an aunt who kept two sets of books," she says. "Lovely woman. It was how neat they were that gave her away." She hands you the towel. "Yours don't meet either, love. I've not said it to a soul. I'd be obliged if you'd tell somebody yourself."`;
@@ -577,7 +577,7 @@ Mira: To match it, we'd have to throw eleven hundred liters out of the back of u
         chase: { berthed: dead, stripped: dead, answered: dead,
           shut: `We went all the way to that tug, and we never looked inside. I'd like to look inside this.` }[f.tug]
           || `That signal never told us who it was. I know who this is.`,
-        ignore: `I told you to leave the last one. I had a lot to say about fuel. I haven't today.`
+        ignore: `I told you to leave that voice on the radio. I had a lot to say about fuel. I haven't today.`
       }[f.signal] || `It's nine hours, and I want one of them for the suits. You can have the other eight to think.`}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
         t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;

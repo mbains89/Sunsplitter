@@ -29,7 +29,7 @@ act3_lethal_mira_board: {
 Mira: The contactor has welded itself shut. ${{
       loop: `You gave this loop the tank, once. That bought it three weeks. `,
       medical: `The tank that would have cooled it went on my arm. `,
-      split: `Half a tank lasted until yesterday. `
+      split: `Half a tank was never going to last. `
     }[state.flags.coolant] || ``}${{
       burn: `The capacitors would have thrown it clear, and we burned the capacitors. `,
       risk: `It carried all that load for us, for as long as it could. `
@@ -56,7 +56,7 @@ Mira: I'm going in. You can stop me with the reserve, or with the collar. You ca
 
     if (miraLeftOneOut()) return miraLeftOneOutChoices(); // SUN-TWO-ALARMS-01
 
-    const volunteer = state.romance.mira && state.pursuit.mira;
+    const volunteer = !isWary("mira") && state.romance.mira && state.pursuit.mira;
     const list = [
       {
         text: "Flood the bay with the reserve. Mira stays out.", flag: { said_mira: "reserve" },

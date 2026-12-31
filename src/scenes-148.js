@@ -29,7 +29,7 @@ function alarmDue(who, id) {
   if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (!corridor && !(OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id))) return false;
-  return scenes[key].choices.filter(c => choiceIsOpen({ ...c, requires: { ...c.requires, opinion: {} } })).length > 1; // never to a ship that can't pay for a choice of answers. What they won't do for you is still an answer (SUN-OPINIONS-03)
+  return payableChoices(key, scenes[key].choices.map(c => ({ ...c, requires: { ...c.requires, opinion: {} } }))).filter(choiceIsOpen).length > 1; // never to a ship that can't pay for a choice of answers. What they won't do for you is still an answer (SUN-OPINIONS-03)
 }
 function alarmBack(who, id) {
   const key = OWN_ALARMS[who];

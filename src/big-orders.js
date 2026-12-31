@@ -14,11 +14,11 @@ function bigRun() { return state.flags.orders === "big"; }
 // `own`: the ways that their opinion of you adds (opinion-alarms.js), each with a price of its own.
 const alarmKey = (who, usual, own = []) => c => { const f = c.flag || {}; return c.next === `act3_lethal_${who}_end` ? "dead" : own.includes(f["alarm_" + who]) ? f["alarm_" + who] : f["said_" + who] || f["way_" + who] || (f["alarm_" + who] ? "yours" : usual); };
 const BIG_NUMBERS = {
-  dying: { by: "rourke", tried: [0, 8, -10], stayed: [0, 10, -4], stopped: [0, -10, 8] },
+  dying: { by: "rourke", tried: [0, 12, -10], stayed: [0, 8, -4], stopped: [0, -10, 8] },
   intro_elias: { by: "elias_power", high: [8, -10, 0], limited: [-4, 8, 0] },
   vault_reveal: { by: "vault_priority", living: [0, 8, 0], future: [6, -8, 4], both: [0, 4, -6] },
   status: { by: "priority", repairs: [14, 0, -6], ration: [0, -8, 14], planet: [-2, 12, -2] },
-  lead_prompt: { by: "leadership", together: [-6, 12, 0], hard: [8, -12, 6], watch: [4, -14, 8] },
+  lead_prompt: { by: "leadership", together: [-6, 12, 0], hard: [8, -12, 6], watch: [4, -14, 12] },
   hydroponics: { by: "hydro", full: [-10, 4, 14], minimal: [8, -6, -4], rebuild: [-6, 6, 6] },
   power_crisis: { by: "power", cut: [12, -10, 4], burn: [-8, 10, -8], risk: [-6, 8, -4] },
   private_stores: { by: "stores", seize: [0, -12, 14], ignore: [0, 6, -8], vote: [-4, 8, 4] },
@@ -28,7 +28,7 @@ const BIG_NUMBERS = {
   crisis: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
   ring_channel: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
   // The voyage. The voice on the radio, and the tug that it comes from.
-  transmission: { by: "signal", chase: [-4, 8, -4], ignore: [10, -6, 0], study: [0, 8, -4] },
+  transmission: { by: "signal", chase: [-4, 8, -2], ignore: [10, -6, 0], study: [0, 8, -4] },
   tug_lamps: { by: "tug", shut: [0, -8, 12] },
   tug_berths: { by: "tug", berthed: [0, 12, -4], stripped: [0, -10, 18], answered: [4, 6, 4] },
   vault_sacrifice: { by: "vault_sacrifice", future: [-7, -12, -6], living: [6, 10, 8] },
@@ -45,10 +45,10 @@ const BIG_NUMBERS = {
   act2_tether_sighting: { by: c => c.next === "left_tomas" ? "left" : c.next === "act2_tether_rush" ? "fast" : c.flag ? "jiro" : "gently", gently: [0, 10, -8], fast: [-7, 10, 4], jiro: [-4, 10, -4], left: [4, -12, 10] },
   left_tomas: { by: c => c.next === "left_tomas_dark" ? "held" : "turned", held: [0, 0, 0], turned: [-10, 14, -6] },
   act3_reckoning_heading: { by: c => ({ act3_reckoning_burn_verified: "checked", act3_reckoning_delay: "heard", left_jiro: "left" })[c.next] || (c.effects && c.effects.supplies ? "now" : "slowly"),
-    now: [-6, 10, 0], checked: [0, 8, -8], slowly: [0, -4, -2], heard: [-2, 10, -6], left: [4, -10, 10] },
+    now: [-6, 10, 0], checked: [0, 8, -8], slowly: [0, -4, 4], heard: [-2, 10, -6], left: [4, -10, 10] },
   left_jiro: { by: "left_jiro", open: [4, 0, 0], locked: [0, 0, 0], any: [-7, 12, -8] },
   act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : c.next === "clock_blood" ? "blood" : ({ taught: "taught", half: "half", herself: "herself" })[(c.flag || {}).alarm_lena] || "packs",
-    packs: [0, 4, -10], taught: [-4, 8, -6], half: [0, -6, -4], herself: [0, -4, -4], vault: [-6, 6, 0], room: [0, 8, -6], blood: [-6, 8, 0], dead: [0, -14, 10] },
+    packs: [0, 4, -10], taught: [-4, 8, -6], half: [0, 2, -4], herself: [0, -4, -4], vault: [-6, 6, 0], room: [0, 8, -6], blood: [-6, 8, 0], dead: [0, -14, 10] },
   packs_gone: { by: "packs", stood: [0, 4, -8], table: [0, 8, -8], keys: [0, -8, -8] },
   // One trip. What you find there keeps its own prices, only bigger (stopNumbers), except where two of them would come out the same.
   hive_telling: { by: "hive_told", dead: [0, 8, 0], going: [0, 4, 4], quiet: [2, 4, 0] },
@@ -62,8 +62,8 @@ const BIG_NUMBERS = {
   red_light: { by: "red_light", held: [0, 8, 0], sent: [6, -8, -4], moved: [-9, 4, 0], hands: [0, 10, -2] },
   good_night: { by: "good_night", talked: [-6, 8, 0], burned: [4, -4, -10], arm: [-9, 4, 6], word: [-2, 10, 0] },
   hands_up: { by: "vote_how", fight: [12, -12, 8], live: [0, 14, -6], half: [0, 6, 0] },
-  act3_lethal_elias_order: { by: c => !c.flag && c.effects && c.effects.integrity === -2 ? "wire" : alarmKey("elias", "mira", ["kept", "shut"])(c),
-    sealant: [0, 8, -10], brace: [-9, 8, 4], yours: [-8, 8, 0], kept: [0, -8, 0], shut: [-6, 0, -4], mira: [-5, 8, -3], wire: [-4, 8, -4], vess: [-3, 8, -5], amara: [-2, 8, -6], archive: [-6, 8, -2], suits: [0, 8, -8], dead: [4, -14, 8] },
+  act3_lethal_elias_order: { by: c => !c.flag && c.effects && c.effects.integrity === -2 ? "wire" : alarmKey("elias", "mira", ["kept", "shut", "pulled"])(c),
+    sealant: [0, 8, -10], brace: [-9, 8, 4], yours: [-8, 8, 0], kept: [0, -2, 0], shut: [-6, 0, -4], pulled: [-7, 0, -3], mira: [-5, 8, -3], wire: [-4, 8, -4], vess: [-3, 8, -5], amara: [-2, 8, -6], archive: [-6, 8, -2], suits: [0, 8, -8], dead: [4, -14, 8] },
   act3_lethal_mira_board: { by: alarmKey("mira", "tanks", ["cold"]),
     reserve: [0, 8, -10], collar: [-9, 8, 6], yours: [-3, 8, -5], cold: [-6, 0, -4], tanks: [-4, 8, -4], jiro: [-8, 8, 0], amara: [-5, 8, -3], sela: [-6, 8, -2], lathe: [-2, 8, -6], dead: [8, -14, 6] },
   act3_lethal_tomas_cost: { by: c => alarmKey("tomas", c.effects && c.effects.embryos ? "rack" : "annex", ["less"])(c),
@@ -81,7 +81,7 @@ const OWN_NUMBERS = new Set("final_choice patch_fails stores_bare hull_spent".sp
 // What a stop on the one trip gives and takes. The places keep their own balance, at the size of a big order.
 const STOP_SCENE = /^(event_before$|(stop|tender|relay|lighter|barge|suite|sail|customs|knock|hive|diner|probe|mirror)_)/;
 function stopNumbers(effects) {
-  return ["integrity", "cohesion", "supplies"].map(key => { const v = (effects || {})[key] || 0; return Math.sign(v) * Math.min(16, Math.round(Math.abs(v) * (v < 0 ? 2 : Math.abs(v) < 5 ? 2 : 1.6))); });
+  return ["integrity", "cohesion", "supplies"].map(key => { const v = (effects || {})[key] || 0; return Math.sign(v) * Math.min(16, Math.round(Math.abs(v) * (v < 4 ? 2 : 1.7))); });
 }
 function orderRow(id, choice) {
   const table = BIG_NUMBERS[id];
@@ -97,6 +97,11 @@ function slatePrice(effects, had) { return !effects || Object.keys(effects).some
 // A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
 // and moves no ship number. Embryos stay as the scene has them.
 function weighedChoices(id, list) {
+  const weighed = payableChoices(id, list);
+  return weighed.some(choiceIsOpen) ? weighed : list; // L-021: never a screen without a way on
+}
+// The same without that way out: what an order really asks. Whoever wants to know what a ship can pay for asks here (SUN-GEMINI-FULL-01).
+function payableChoices(id, list) {
   if (!bigRun() || OWN_NUMBERS.has(id)) return list;
   const numbers = choice => {
     const row = orderRow(id, choice), kept = choice.effects && choice.effects.embryos ? { embryos: choice.effects.embryos } : {};
@@ -107,7 +112,7 @@ function weighedChoices(id, list) {
     return Object.keys(kept).length ? kept : undefined;
   };
   const had = { ...state };
-  const weighed = list.map(choice => {
+  return list.map(choice => {
     // The plants are one of the emergencies now, so what follows them is whatever this run has next.
     if (id === "hydroponics" && state.flags.act1_now === "plants") choice = { ...choice, next: "power_crisis" };
     // The slate (posts) is read when the button is pressed, and so is what comes of it: getters stay getters.
@@ -120,7 +125,6 @@ function weighedChoices(id, list) {
     else if (numbers(choice)) made.effects = numbers(choice);
     return made;
   });
-  return weighed.some(choiceIsOpen) ? weighed : list; // L-021: never a screen without a way on
 }
 
 // What became of an order. `take` is the place, in the scene's own list, of the answer that is taken as given; its flags and what people think of it stand.
@@ -129,7 +133,7 @@ const SETTLED = {
   silence: { take: 1, told: () => [`You don't say anything. They each think that one of the others is going to start.`, `Somewhere in the middle of that, Rourke dies. It's a moment before anybody notices.`, `Elias: Commander. We need orders. Now.`] },
   rourke_end: { take: 0, told: () => [`You take his hand, and it holds on. It lasts for twelve minutes, and then you're the only one who's holding on.`, `Lena covers his face. She looks at you as if she'd got you wrong.`] },
   rourke_stop: { take: 1, told: () => [`Lena's hands stop. Rourke makes one small sound, and it isn't a word. After that you can hear the lamp.`, `She writes on his chart: TREATMENT STOPPED, BY ORDER, and the time.`] },
-  rourke_try: { take: 0, told: () => [`It takes forty-three minutes, and Rourke dies anyway. There's nothing left on the shelf.`, `Lena: I told you. I'm putting him down as tried, though. I'm not putting him down as wasted.`] },
+  rourke_try: { take: 0, told: () => [`It takes forty-three minutes, and Rourke dies anyway. Half of what was on the shelf has gone with him.`, `Lena: I told you. I'm putting him down as tried, though. I'm not putting him down as wasted.`] },
   priority_repairs: { take: 1, next: "crew_walk", told: () => [`You put Mira and Amara on the hull and the life support. Neither of them had ever mended a hull.`, `Elias: That'll hold a month. Then what?`, `Amara: Then we've had a month, love. Hold the torch.`] },
   priority_ration: { take: 1, next: "crew_walk", told: () => [`At supper you're served last. Everybody looks into your bowl. It's half full, like theirs, and after that they start to eat.`, `Lena: If anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient.`] },
   priority_planet: { take: 0, next: "crew_walk", told: () => [`Mira: I have one. It's a planet, and it hasn't got a star. Fourteen months, if I ever get you any thrust.`, `Elias: I've had worse postings.`, `Mira: Name one.`, `You set the course. Elias thinks about it for the rest of the meeting.`] },

@@ -214,7 +214,7 @@ function postsDraw(id) {
   const box = document.getElementById("posts-board");
   if (!box) return;
   box.classList.toggle("hidden", id !== "posts");
-  if (id !== "posts") return;
+  if (id !== "posts") { postsAt = postsLine = ""; return; } // another run has its own
   const slate = postsSlate(), placed = Object.values(slate), over = postsCrew().filter(who => !placed.includes(who));
   if (!postsAt || slate[postsAt]) postsAt = POST_KEYS.find(post => !slate[post]) || "";
   box.innerHTML = `<div id="posts-places">${POST_KEYS.map(post => `<button type="button" data-post="${post}" class="${post === postsAt ? "post-next" : ""}" aria-label="${POSTS[post][0]}: ${slate[post] ? `${crewFirstName(slate[post])}. Tap to rub it out` : post === postsAt ? "nobody yet. The next name goes here" : "nobody yet"}"><span class="post-place"><b>${POSTS[post][0]}</b><small>${POSTS[post][1]}</small></span><span class="post-who">${slate[post] ? crewFirstName(slate[post]) : "\u00b7 \u00b7 \u00b7"}</span></button>`).join("")}</div>

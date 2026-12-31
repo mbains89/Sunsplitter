@@ -37,7 +37,7 @@ registerScenes({
 
 It isn't true. You found those tins an hour ago, behind the flour. They're full.
 
-He did eat a third of the seed vault, starving in the annex. Nobody has ever punished him for that.
+He did eat a third of the seed vault, starving in the annex. ${state.flags.eaten ? `He asked you what to do about that, and you told him. It doesn't seem to have been enough.` : `Nobody has ever punished him for that.`}
 
 He's looking straight at you.`;
     },

@@ -74,12 +74,12 @@ act3_lethal_lena_end: {
 
 It's quiet in there at the end of the watch. Everybody's treatment is written up, in square capitals, all except one. The last reading on Lena's own line is from 03:17. The sterile packs are on the tray, and nobody has opened them. On the wall the number for the vault hasn't moved.
 
-Her coat is on the hook. There are two people sitting outside, waiting to be seen.`
+Her coat is on the hook. ${visibleLivingCrewCount() > 1 ? "There are two people sitting outside, waiting to be seen." : "The bench outside is empty."}`
       : `She worked the whole watch. You can follow it down the board: everybody's treatment is written up, in square capitals, with the times, all except one.
 
 The last reading on Lena's own line is from 03:17. The last thing in her handwriting is about somebody else. It says 110 OVER, and then it doesn't say over what.
 
-Her coat is on the hook. There are two people sitting outside, waiting to be seen.`; // SUN-LATE-ALARMS-01
+Her coat is on the hook. ${visibleLivingCrewCount() > 1 ? "There are two people sitting outside, waiting to be seen." : "The bench outside is empty."}`; // SUN-LATE-ALARMS-01
   },
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {
@@ -91,7 +91,7 @@ Her coat is on the hook. There are two people sitting outside, waiting to be see
           ? { who: "jiro", text: `Jiro logs it before anyone asks. "Lena Voss. Medical, oh-three-seventeen. Final position."` }
           : `Nobody says anything on the medical channel. The next roster prints without her. Nobody had to tell it.`);
     return [
-      { text: "Go out and tell them.", next: "act3_vault_face", reply: [reply, livesPoppiesEndReply()].filter(Boolean) } // SUN-CREW-LIVES-02
+      { text: visibleLivingCrewCount() ? nearlyAlone() ? `Go and tell ${lastOneName()}.` : "Go out and tell them." : "Shut the door after you.", next: "act3_vault_face", reply: [reply, livesPoppiesEndReply()].filter(Boolean) } // SUN-CREW-LIVES-02
     ];
   },
   image: "images/covered_body.jpg"

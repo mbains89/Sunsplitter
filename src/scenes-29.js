@@ -119,9 +119,9 @@ registerScenes({
     get choices() {
       // Return to the interrupted bond when possible (default-offer routes must remain reachable)
       const ret = state.flags.interrupt_return;
-      const canReturn = ret && scenes[ret] && (!scenes[ret].onEnter || true);
+      const canReturn = ret && scenes[ret];
       return [
-        { text: "Go back. The door might still be open.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
+        { text: state.flags.ship_interrupt !== "deferred" ? "Go back. The door might still be open." : /^bond_/.test(ret || "") ? "Go on to the door." : "Stay a little longer.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
         { text: "Leave it for tonight.", next: "debt_notice" }
       ];
     }

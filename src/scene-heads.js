@@ -285,7 +285,7 @@ const SCENE_HEADS = {
   left_jiro_quiet: "Around the ship | Jiro's signals stop || What do you do for him?",
   act3_reckoning_burn_stale: "Rescuing Jiro | You go at once",
   act3_reckoning_burn_verified: "Rescuing Jiro | Mira has checked the course",
-  act3_reckoning_delay: "Rescuing Jiro | You saved fuel, and lost time",
+  act3_reckoning_delay: "Rescuing Jiro | You gave Tomas a day",
   trouble_quiet: "Rescuing Jiro | His signal has stopped || How do you get to him?",
   trouble_live: "Rescuing Jiro | A live cable in the way || How do you get past it?",
   trouble_page: "Rescuing Jiro | He wants you to wait || Do you wait for him?",
