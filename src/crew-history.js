@@ -138,26 +138,26 @@ function crewRomance(who) {
 function shareToCome(who) { return !!ARC_SHARES[who] && !crewHoursOver() && shareOpen(who); }
 
 // What is left with somebody: a list of sentences. Where to look, and never what it will be.
-function crewAhead(who) {
+function crewAhead(who, page = false) { // page: without what stands over it on their page, to be tapped
   if (!isAlive(who)) return [];
   const f = state.flags, out = [], hours = !crewHoursOver(), early = state.crisisPath == null;
   const did = tag => hasMark(who, tag), him = ["elias", "tomas", "jiro"].includes(who), they = him ? "He" : "She", them = him ? "him" : "her";
-  const [, romance, open] = crewRomance(who);
+  const [, romance, open] = crewRomance(who), now = page ? freeTimeButtons(who).map(btn => btn.__ssChoice.next) : [], offered = (...ids) => ids.some(id => now.includes(id));
   if (open) out.push(romance);
   if (state.romance[who]) {
     const next = !crewCorridorOver() && arcNext(who);
-    if (next === "date") out.push(`An hour out with ${them}. Look for ${them} in the corridor, if ${they.toLowerCase()} doesn't come for you first.`);
-    else if (next) out.push(`There's more to come between you. Look for ${them} in the corridor.`);
+    if (next === "date") out.push(`An hour out with ${them}. Find ${them} in your free time, if ${they.toLowerCase()} doesn't come for you first.`);
+    else if (next) out.push(`There's more to come between you. Find ${them} in your free time.`);
     else if (f.close === who && !f.close_end && !crewStoriesOver()) out.push(`There's more to come between you. ${they}'ll come to you.`);
     if (EVENING_WHO.includes(who) && eveningAgain(who) && !crewEveningsOver()) out.push(`A second night. Go to ${them} on a quiet night, when ${them} lamp is on.`);
   }
   if (hours && early && !did("bonded") && !did("bond_skipped")) {
-    if (who === "elias") out.push("A quiet hour with him, and no orders. Look for him in the corridor.");
-    if (who === "tomas" && !f.quiet_tomas_done) out.push("An hour with him, over cards or over nothing. Look for him in the corridor.");
-    if (who === "jiro") out.push("A night at the star tracker with him. Look for him in the corridor.");
+    if (who === "elias" && !offered("bond_elias")) out.push("A quiet hour with him, and no orders. Find him in your free time.");
+    if (who === "tomas" && !f.quiet_tomas_done && !offered("bond_tomas", "quiet_tomas")) out.push("An hour with him, over cards or over nothing. Find him in your free time.");
+    if (who === "jiro" && !offered("bond_jiro")) out.push("A night at the star tracker with him. Find him in your free time.");
   }
   if (hours && who === "tomas" && cardNightOpen() && !f.cards_night && (did("bonded") || did("bond_skipped") || f.quiet_tomas_done)) out.push("His card game, in the galley.");
-  if (hours && who === "jiro" && did("bonded") && !f.jiro_gap) out.push("He's awake later than he says. Look for his lamp in the corridor.");
+  if (hours && who === "jiro" && did("bonded") && !f.jiro_gap) out.push("He's awake later than he says. Find him in your free time.");
   if (hours && who === "vess") {
     if (!f.radio) out.push("A night watch with her, on the radio.");
     if (!f.vess_bunk) out.push("She hasn't got a berth of her own yet.");
@@ -194,7 +194,7 @@ function crewWordFor(who) {
 const CREW_HOURS_SHOWN = 4;
 function crewHistoryHtml(who) {
   if (who === "rourke" || !state.flags.priority && !runBacklog.entries?.length) return "";
-  const alive = isAlive(who), her = crew[who].first, done = crewHistory(who), ahead = crewAhead(who), [, stand, open] = crewRomance(who);
+  const alive = isAlive(who), her = crew[who].first, done = crewHistory(who), ahead = crewAhead(who, true), [, stand, open] = crewRomance(who);
   const row = h => `<li><b>${escapeHtml(h.title)}</b>${h.order ? `<span>${escapeHtml(h.order)}</span>` : ""}</li>`;
   const past = done.slice().reverse(), rest = past.slice(CREW_HOURS_SHOWN); // the newest first: that is what is looked for
   const marks = alive ? crewMarkWords(who) : "";

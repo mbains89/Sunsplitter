@@ -123,6 +123,14 @@
   outline: 0;
 }
 
+/* Everything under an open list, or the first card about the bar, is darker: a tap there closes it. The bar itself stays as it is. */
+#stat-panel,
+#crew-panel,
+.tutorial-panel {
+  box-shadow: 0 0 0 100vmax rgba(8, 10, 14, 0.72);
+  clip-path: inset(0 -100vmax -100vmax);
+}
+
 #stat-panel {
   flex-shrink: 0;
   max-height: min(72dvh, 560px);

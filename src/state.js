@@ -1545,9 +1545,9 @@ function whatRemainsRelationalFact() {
 
 function whatRemainsFacts() {
   const ideologyLines = {
-    future: "Across the recorded orders, Future carried more weight.",
-    living: "Across the recorded orders, Living carried more weight.",
-    split: "The recorded orders remained split between Future and Living."
+    future: "Most of your orders were for the future.",
+    living: "Most of your orders were for the living.",
+    split: "Your orders were split between the future and the living."
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01

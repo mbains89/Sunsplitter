@@ -7,6 +7,8 @@
 .scene-text .speaker { display: block; font: 600 0.92em/1.3 var(--font-ui); color: var(--gold); }
 .scene-text p.spoken > .line { display: block; color: var(--bright); }
 .scene-text p.spoken > .line i { font-style: normal; color: var(--dim); }
+.turning .scene-text p.turn-same .speaker { display: none; }
+.turning .scene-text p.turn-same > img { height: 1px; opacity: 0; }
 .scene-text p.spoken[data-who="you"] .speaker, .scene-text .chose .speaker { color: var(--you); }
 .scene-text .chose .speaker { text-decoration: none; }
 #choice-question { flex-basis: 100%; margin: 0; color: var(--bright); font: 600 calc(1rem * var(--reader-size, 1))/1.35 var(--font-ui); }
@@ -82,6 +84,7 @@
 #app.turn-over #main .scene-text { display: flex; flex-direction: column; align-items: flex-start; font-size: calc(1.06rem * var(--reader-size, 1)); line-height: calc(1.36 * var(--reader-leading, 1)); }
 #app.turn-over .scene-text > p, #app.turn-over .scene-text > #choice-made { flex: none; max-width: 94%; margin: 0 0 7px; padding: 9px 14px 10px; border: 0; border-radius: 14px; background: var(--bubble); color: #d3d8de; transition: opacity 0.18s; }
 #app.turn-over .scene-text > p.spoken { color: var(--bright); }
+#app.turn-over .scene-text > p.spoken:has(+ .turn-same) { margin-bottom: 3px; }
 #app.turn-over .scene-text > :last-child { margin-bottom: 0; }
 #app.turn-over .scene-text > :is([data-who="you"], #choice-made) { align-self: flex-end; }
 #app.turn-over #choice-made .moved { gap: 0 12px; margin-top: 3px; font-weight: 600; }
@@ -95,6 +98,7 @@
 #app.turn-over .scene-text > .turn-question.spoken { font-weight: 400; }
 #app.turn-over .scene-text > .scene-head { flex: none; margin: 0 0 7px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); }
 #app.turn-over .scene-text > .turn-past { display: block; opacity: 0; }
+#app.turn-over:not(.turn-back) .scene-text > * { transition: none; } /* what has been read is gone at once: it would slide over the faces on its way out */
 #app.turn-over .scene-text > .turn-past.spoken:has(> img) { display: grid; }
 #app.turn-over:is(.turn-back, .turn-whole) .scene-text > * { opacity: 1; }
 #app.turn-over #choices > button { background: var(--choice); border-color: transparent; }
@@ -147,7 +151,8 @@
 #free-time h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--bright); }
 #free-time p { margin: 2px 0 0; color: var(--dim); }
 #free-time .faces { margin-top: 12px; }
-#free-time .face em { font-style: normal; }
+#free-time .face small { display: inline-block; white-space: nowrap; color: var(--dim); font-size: 13px; }
+#choices > .free-note { margin: 0; color: var(--dim); }
 #free-time .face-now span { color: var(--gold); }
 #free-time .face:not(.face-now) :is(img, i) { opacity: 0.45; }
 /* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */

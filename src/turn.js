@@ -2,7 +2,8 @@
 // SUN-THE-TURN-01 (Manraj 2026-12-30): how a screen plays on a phone, held upright. The picture stays where it is, whole, and the words come
 // up on it: a line or two at a time, in the lower half. A tap anywhere brings the next ones, and the ones before go. Swipe down to read back.
 //
-//   the answer     what you chose, what it did, whom it moved, and what they said to it, on the picture that it was said in
+//   the answer     what you chose, what it did, whom it moved, and what they said to it, on the picture that it was said in. Nothing cuts in on it:
+//                  the card about the top bar and the form for the log come after it (SUN-GEMINI-UI-01)
 //   the picture    one that this run hasn't shown yet stands alone first, and a tap starts the words (SUN-PICTURE-FIRST-01, Manraj 2026-12-31)
 //   the pages      where you are on the first; what you chose stands there too when nobody answered it
 //   the last page  the last piece of the text, and the buttons. What you can ask first waits behind a button in the bar at the bottom
@@ -13,21 +14,34 @@
 // STATE WRITES: none.
 
 const TURN_PICTURE_GOOD = 0.46, TURN_PICTURE_LEAST = 128; // under a picture: a part of the room between the bars, and px: with the buttons it's never less than that
-const TURN_BUBBLES = 0.47, TURN_BUBBLE = 0.42; // on a picture: the most that a page takes of it, and one piece of the text
+const TURN_BUBBLES = 0.52, TURN_BUBBLE = 0.42; // on a picture: the most that a page takes of it, and one piece of the text
+const TURN_SHORT = 9, TURN_ALL = 0.64; // words in a short line; and the most of a picture that the last two pieces take with the buttons
+const TURN_MAP = 0.75; // how small a map gets, so that it can stay over the words and the buttons
 const TURN_WORDS_UP = ["act2_tether_hand_elias", "water_joint"]; // over a pad to hold, the words would stand on the face in these pictures: they go to the top
-let turnPages = null; // [{ els, kept, answer, picture, maps, last }] while this screen is shown in pages
+// Where the words say that somebody has died of the order. The number of the crew stays as it was until then, and a picture of the body isn't seen before.
+const TURN_DIED = {
+  rourke_end: /only one who's holding on/, rourke_stop: /one small sound/, rourke_try: /Rourke dies/, silence: /Rourke dies/, intro_lena: /zipped up|body bag|in a bag/,
+  vent: /(is|are) dead/, act3_lethal_lena_end: /pulled the sheet up|gone to lie down|coat is on the hook/, act3_lethal_tomas_end: /Tomas is dead/, act3_lethal_elias_end: /Elias is dead/, act3_lethal_mira_end: /Mira is dead/,
+  left_tomas_dark: /gaps are longer than the light/, left_jiro_quiet: /It is a long pause/, left_vess_night: /there is only hiss/,
+  prom_vent_break: /suit tag stops|wait for the next one/, prom_line_break: /other trace|wait for the next one/
+};
+const TURN_BODY = "images/covered_body.jpg";
+let turnPages = null; // [{ els, kept, answer, picture, maps, still, before, last }] while this screen is shown in pages
 let turnAt = 0;
 let turnHome = 0; // how far down the page being read stands
 let turnFresh = false; // this screen's picture hasn't been seen in this run, or since the page was opened
 const turnSeen = new Set();
 let turnHeld = false; // an order is being carried out: what it did has still to be printed (makeChoice)
-let turnLost = 0; // how many were aboard before the order that somebody died of, until the answer to it has been read
+let turnLost = 0; // how many were aboard before the order that somebody died of, until the words have said so
+let turnLent = null; // the answer is being read on the old picture, and this screen has none of its own, or a map: { bare }
+let turnThen = null; // what waits until the answer has been read: the card about the top bar
 
 function turnOn() { return readTextPace() === "paced" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1023px) and (orientation: portrait)").matches; }
 function turnPicture() { const wrap = document.getElementById("scene-image-wrap"); return wrap?.classList.contains("visible") ? wrap : null; }
 function turnText() { return document.querySelector("#story .scene-text"); }
 // A map or the plan of the ship stands over the text in place of a picture. It isn't there while the answer to the last order is read.
-function turnMaps() { const text = turnText(); return [...text.parentElement.children].slice(0, [...text.parentElement.children].indexOf(text)).filter(el => el.id !== "free-time"); }
+function turnMaps() { return turnLent ? [] : turnAllMaps(); }
+function turnAllMaps() { const text = turnText(); return [...text.parentElement.children].slice(0, [...text.parentElement.children].indexOf(text)).filter(el => el.id !== "free-time"); }
 function turnOver() { return !!turnPicture() && turnOn() && !turnMaps().length; }
 function turnIsOver() { return document.getElementById("app").classList.contains("turn-over"); }
 function turnRoom() { const over = turnIsOver(), box = getComputedStyle(document.getElementById("main")); return document.getElementById("main").clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom) + (over ? 0 : turnPicture()?.offsetHeight || 0); }
@@ -36,9 +50,21 @@ function turnTall(els) { return els.reduce((sum, el) => sum + el.getBoundingClie
 // The picture that the order was given under, to be kept while the answer is read.
 function turnStill() {
   const img = document.getElementById("scene-image");
-  return turnPicture() && turnOn() && !turnPicture().classList.contains("picture-covered") && img.currentSrc ? { src: img.currentSrc, alt: img.alt } : null;
+  return turnPicture() && turnOn() && !turnPicture().classList.contains("picture-covered") && img.currentSrc ? { src: img.currentSrc, alt: img.alt, source: img.__ssManagedSource } : null;
 }
 function turnDropStill() { document.getElementById("turn-still")?.remove?.(); }
+// This screen has no picture to read on, or a map. The answer keeps the old one, and the screen is laid out as its own when it has been read.
+function turnLend(still) {
+  if (!still || !turnText().querySelector(".choice-reply") || turnOver()) return;
+  const wrap = document.getElementById("scene-image-wrap");
+  turnAllMaps().forEach(el => el.classList.add("turn-past"));
+  turnLent = { bare: !wrap.classList.contains("visible") };
+  wrap.classList.add("visible");
+}
+function turnGiveBack() {
+  if (turnLent?.bare) document.getElementById("scene-image-wrap").classList.remove("visible");
+  turnLent = null;
+}
 
 // Which of the ways a screen can be shown this one has: on the picture, under it, or (sideways, on a computer, all at once) as it always was.
 function turnLook() {
@@ -53,10 +79,11 @@ function turnLook() {
 
 // Called when a new screen is there, with the lines about the order that led to it.
 function turnBegins(still) {
-  turnPages = null; turnAt = 0;
+  turnPages = null; turnAt = 0; turnLent = null;
   if (typeof document.getElementById("story").prepend !== "function") return;
   turnDropStill();
   if (state.scene === "ending_check") return; // the ending has its own screen by now, and its own bar
+  if (turnOn() && turnText()) turnLend(still);
   if (!turnLook()) { turnBar(); return; }
   const text = turnText();
   if (freeTimeOn() && text.querySelector(".choice-reply")) {
@@ -66,18 +93,18 @@ function turnBegins(still) {
   }
   const picture = document.getElementById("scene-image").__ssManagedSource;
   if (runBacklog.entries.length < 2) turnSeen.clear(); // a new run
-  turnFresh = !!turnPicture() && !turnSeen.has(picture);
-  if (turnPicture()) turnSeen.add(picture);
+  turnFresh = !!turnPicture() && !!picture && !turnSeen.has(picture);
+  if (turnPicture() && picture) turnSeen.add(picture);
   turnCut(text, turnRoom(), turnPicture());
-  turnLay(); turnPictureFirst();
-  const answer = turnPages[0]?.answer, wrap = turnPicture();
-  if (answer && still && wrap && still.src !== document.getElementById("scene-image").src) {
+  turnLay(); turnDied(picture === TURN_BODY && !!still); turnPictureFirst();
+  const wrap = turnPicture();
+  if (turnPages[0].still && still && wrap && still.src !== document.getElementById("scene-image").src) {
     const img = document.createElement("img");
-    img.id = "turn-still"; img.alt = ""; img.src = still.src;
+    img.id = "turn-still"; img.alt = still.alt; img.src = still.src; img.__ssManagedSource = still.source;
     wrap.append(img);
   }
-  // Somebody has just died of the order. The number goes down once they have been named, and nothing hurries the reader on.
-  if (!answer) turnLost = 0;
+  // Somebody has just died of the order. The number goes down once the words have said it, and nothing hurries the reader on.
+  if (!turnPages[0].before) turnLost = 0;
   if (turnLost) {
     document.getElementById("stat-survivors").textContent = turnLost;
     const bar = document.getElementById("turn-bar");
@@ -85,6 +112,15 @@ function turnBegins(still) {
   }
   turnShow("setting");
 }
+// The pages up to the words that somebody has died: the number waits there, and so does a picture of the body.
+function turnDied(body) {
+  for (const page of turnPages) if (page.answer) page.still = page.before = true;
+  const said = turnLost && TURN_DIED[state.scene];
+  if (!said) return;
+  const at = turnPages.findIndex(page => !page.answer && page.els.some(el => said.test(el.textContent)));
+  turnPages.slice(0, at).forEach(page => { page.before = true; if (body) page.still = true; });
+}
+function turnNowThen() { const then = turnThen; turnThen = null; then?.(); }
 function turnPictureAlone() { return !!(turnPages && turnPages[turnAt]?.picture); }
 function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
 
@@ -127,10 +163,13 @@ function turnLay() {
   if (freeTimeOn()) { turnPages.push({ els: story, last: true }); return; }
   const first = [replies.length ? null : made, head].filter(Boolean);
   if (over) return turnLayOver(first, story, room);
-  const page = Math.max(120, room - (wrap ? room * TURN_PICTURE_GOOD : 0)), last = story.pop(), maps = turnTall(turnMaps());
+  const last = story.pop();
+  turnMapsAt(1); turnMaps().forEach(el => el.classList.remove("turn-past"));
+  const maps = turnTall(turnMaps()), pinned = maps > 0 && maps * TURN_MAP + turnTall([last].filter(Boolean)) + turnButtons(true) + 20 <= room;
+  const page = Math.max(120, room - (wrap ? room * TURN_PICTURE_GOOD : pinned ? maps * TURN_MAP + 8 : 0));
   let els = first, left = page - turnTall(els), some = false;
-  // A map is read first, with the heading and what fits under it. It comes back over the buttons where there's room for both.
-  if (maps && turnTall([...els, ...story, last].filter(Boolean)) + maps + turnButtons() + 20 > room) {
+  // A map that leaves room for the buttons stays up all the way. A larger one is read first, with the heading and what fits under it.
+  if (maps && !pinned && turnTall([...els, ...story, last].filter(Boolean)) + maps + turnButtons() + 20 > room) {
     left -= maps;
     while (story.length && turnTall([story[0]]) <= left) { left -= turnTall([story[0]]); els.push(story.shift()); }
     turnPages.push({ els, maps: true }); els = []; left = page;
@@ -142,36 +181,50 @@ function turnLay() {
     els.push(p); left -= turnTall([p]); some = true;
   }
   // The last piece comes with the buttons: on the same page as the ones before it where that leaves the picture large enough.
-  const tail = last ? [last] : [], small = wrap ? Math.max(TURN_PICTURE_LEAST, room * TURN_PICTURE_GOOD * 0.72) : 0;
+  const tail = last ? [last] : [], small = wrap ? Math.max(TURN_PICTURE_LEAST, room * TURN_PICTURE_GOOD * 0.72) : pinned ? maps * TURN_MAP : 0;
   const together = !some || turnTall([...els, ...tail]) + turnButtons() + 20 <= room - small;
   if (!together) { turnPages.push({ els }); els = []; }
   turnPages.push({ els: [...els, ...tail], last: true, maps: maps > 0 && turnTall([...els, ...tail]) + maps + turnButtons(true) + 10 <= room });
+  if (!pinned) return;
+  // One size for all of them, so that it stands still while the words change.
+  const shown = turnPages.filter(page => !page.answer), under = Math.max(...shown.map(page => turnTall(page.els) + (page.last ? turnButtons(true) + 10 : 0)));
+  shown.forEach(page => { page.maps = Math.min(1, Math.max(TURN_MAP - 0.05, (room - under - 10) / maps)); });
 }
-// On the picture: one or two pieces to a tap. A short line after a long one has a tap of its own, so that it lands.
+// A map is as wide as the page, or as much of it as leaves room for what stands under it.
+function turnMapsAt(part) { for (const el of turnMaps()) { el.style.width = part < 1 ? `${Math.floor(part * 100)}%` : ""; el.style.marginInline = part < 1 ? "auto" : ""; } }
+// On the picture: one or two pieces to a tap, or three when they're short or one person goes on. Somebody's death has a tap of its own, so that it lands.
 function turnLayOver(first, story, room) {
-  const words = p => p.textContent.trim().split(/\s+/).length, last = story.pop(), most = room * TURN_BUBBLES;
+  const words = p => p.textContent.trim().split(/\s+/).length, last = story.pop(), most = room * TURN_BUBBLES, said = TURN_DIED[state.scene];
+  const size = (p, before) => words(p) <= TURN_SHORT || turnGoesOn(p, before) ? 0.5 : 1;
   let els = first, count = first.some(el => el.id === "choice-made") ? 1 : 0, left = most - turnTall(els), before = null, alone = false;
   for (const p of story) {
-    const lands = before && words(p) <= 8 && words(before) >= 25;
-    if (before && (count > 1 || alone || lands || turnTall([p]) > left)) { turnPages.push({ els }); els = []; count = 0; left = most; }
+    const lands = before && words(p) <= TURN_SHORT && !!said?.test(p.textContent);
+    if (before && (count + size(p, before) > 2 || alone || lands || turnTall([p]) > left)) { turnPages.push({ els }); els = []; count = 0; left = most; }
     alone = !!lands;
-    els.push(p); left -= turnTall([p]); count++; before = p;
+    count += size(p, els.includes(before) ? before : null);
+    els.push(p); left -= turnTall([p]); before = p;
   }
-  if (els.length && last && (before || turnTall([...els, last]) + turnButtons() > room * 0.8)) { turnPages.push({ els }); els = []; }
+  // The last piece comes with the buttons. One before it stays on that page too, where the picture still has the upper part to itself.
+  const apart = before && (count + size(last || before, before) > 2 || alone || said?.test(before.textContent));
+  if (els.length && last && (apart || turnTall([...els, last]) + turnButtons() > room * (before ? TURN_ALL : 0.8))) { turnPages.push({ els }); els = []; }
   turnPages.push({ els: [...els, last].filter(Boolean), last: true });
   // What was said just before stays while there's room for it, so that one can be read against the other.
   turnPages.forEach((page, at) => {
     const prior = turnPages[at - 1];
-    if (!prior || prior.answer || page.last || page.els.length > 1) return;
+    if (!prior || prior.answer || page.last || page.els.length !== 1) return;
     const stays = prior.els[prior.els.length - 1];
     if (stays.tagName === "P" && turnTall([stays, ...page.els]) <= most) page.kept = stays;
   });
 }
 
-// The new picture on its own, after the answer to the last order and before the first words.
+// The same person says this as said the one before it.
+function turnGoesOn(p, before) { return !!before && p.classList.contains("spoken") && before.getAttribute("data-who") === p.getAttribute("data-who"); }
+
+// The new picture on its own, after what is read on the old one (the answer to the last order) and before the first words on it.
 function turnPictureFirst() {
-  if (!turnFresh || !turnPicture() || freeTimeOn() || turnPicture().classList.contains("picture-covered") || turnMaps().length) return;
-  turnPages.splice(turnPages.filter(page => page.answer).length, 0, { els: [], picture: true });
+  if (!turnFresh || turnLent || !turnPicture() || freeTimeOn() || turnPicture().classList.contains("picture-covered") || turnMaps().length) return;
+  const at = turnPages.findIndex(page => !page.still);
+  turnPages.splice(at, 0, { els: [], picture: true, before: turnPages[at].before });
 }
 
 // "Read on", or a tap on the text. Pages that this browser has shown before are passed over (SUN-READ-BEFORE-01), but never the first.
@@ -182,9 +235,13 @@ function turnNext(source) {
   return true;
 }
 function turnShow(source) {
+  if (turnPages[turnAt].last && commanderWaits()) return commanderSigns(); // src/engine-dialogs.js: the answer has been read
+  if (turnLent && !turnPages[turnAt].answer) { turnGiveBack(); return turnAgain(source); }
   const now = turnPages[turnAt], wrap = turnPicture(), main = document.getElementById("main"), game = document.getElementById("game-screen"), blocks = sceneRevealBlocks(), all = [...turnText().children];
   const from = Math.min(...(now.picture ? turnPages[turnAt + 1] : now).els.map(el => all.indexOf(el))), passed = new Set(all.slice(0, from).concat(now.els)), first = now.els.find(el => el.tagName === "P"), over = turnIsOver();
-  if (!now.answer) { turnDropStill(); if (turnLost) { turnLost = 0; renderStatus(); } }
+  if (!now.still) turnDropStill();
+  if (!now.before && turnLost) { turnLost = 0; renderStatus(); }
+  if (!now.answer) turnNowThen();
   if (now.last) {
     sceneReveal = { blocks, shown: blocks.length };
     finishSceneReveal(source, first);
@@ -198,8 +255,11 @@ function turnShow(source) {
   if (now.last && freeTimeOn()) return turnFaces();
   all.forEach((el, at) => { const here = now.els.includes(el) || el === now.kept; el.classList.toggle("turn-past", !here && at < from); el.classList.toggle("turn-ahead", !here && (at > from || now.picture && at === from)); });
   for (const el of now.els) { el.classList.remove("reveal-hidden", "reveal-fade"); if (source !== "setting" && !revealPrefersReducedMotion()) { void el.offsetWidth; el.classList.add("reveal-fade"); } }
+  // One name over what one person says.
+  now.els.forEach((el, at) => el.classList.toggle("turn-same", turnGoesOn(el, now.els[at - 1] || now.kept)));
+  now.kept?.classList.remove("turn-same");
   // At a choice, what is being answered stands out.
-  all.forEach(el => el.classList.toggle("turn-question", !!now.last && over && el === first && now.els.length < 3 && el.textContent.split(" ").length <= 30));
+  all.forEach(el => el.classList.toggle("turn-question", !!now.last && over && el === now.els[now.els.length - 1] && now.els.length < 3 && el.textContent.split(" ").length <= 30));
   document.getElementById("app").classList.remove("turn-whole", "turn-back");
   main.classList.remove("turn-tight", "turn-tightest");
   game.style.minHeight = "";
@@ -219,6 +279,7 @@ function turnShow(source) {
     return turnBar();
   }
   const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
+  if (now.maps) turnMapsAt(Number(now.maps)); // true: as wide as the page
   let rest = game.offsetHeight;
   if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); turnPairs(); rest = game.offsetHeight; }
   const tall = wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
@@ -291,9 +352,12 @@ function turnShowWhole() {
   const next = turnPages[turnAt + 1]?.els[0], over = turnIsOver(), main = document.getElementById("main");
   turnPages = null;
   turnDropStill();
+  if (turnLent) { turnGiveBack(); turnLook(); }
   if (turnLost) { turnLost = 0; renderStatus(); }
+  turnNowThen();
   document.getElementById("game-screen").style.minHeight = "";
   turnPictureHeight(turnPicture(), null);
+  turnMapsAt(1);
   for (const el of [...turnMaps(), ...turnText().children]) el.classList.remove("turn-past", "turn-ahead", "reveal-hidden");
   document.getElementById("app").classList.toggle("turn-whole", over);
   if (!over) return;
@@ -379,14 +443,15 @@ function turnOrders() {
     turnAgain();
   });
 })();
-function turnAgain() {
+function turnAgain(source = "setting") {
   if (document.getElementById("game-screen").classList.contains("hidden") || !turnText()) return;
   if (!turnOn()) { if (sceneReveal) finishSceneReveal("setting"); turnShowWhole(); turnLook(); return turnBar(); }
   if (!turnPages) { if (!document.getElementById("app").classList.contains("turning")) { turnLook(); document.getElementById("app").classList.toggle("turn-whole", turnIsOver()); turnBar(); } return; }
   const piece = turnPages[turnAt].els.find(el => el.tagName === "P");
   turnLook();
   turnCut(turnText(), turnRoom(), turnPicture());
-  turnLay(); turnPictureFirst();
-  turnAt = Math.max(0, turnPages.findIndex(page => piece ? page.els.includes(piece) : page.picture));
-  turnShow("setting");
+  turnLay(); turnDied(document.getElementById("turn-still") && document.getElementById("scene-image").__ssManagedSource === TURN_BODY); turnPictureFirst();
+  const same = turnPages.findIndex(page => piece ? page.els.includes(piece) : page.picture);
+  turnAt = same < 0 ? turnPages.findIndex(page => !page.answer) : same;
+  turnShow(source);
 }

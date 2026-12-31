@@ -21,7 +21,7 @@ function noteChoiceMade(from) {
   // When somebody has just died of it, no number stands beside the order.
   const numbers = Object.keys(CHOICE_MADE_STATS).filter(key => !turnLost && stats[key] !== statsBefore[key]).map(key => {
     const by = stats[key] - statsBefore[key];
-    return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)} ${CHOICE_MADE_STATS[key]}</span>`;
+    return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)}${key === "embryos" ? "%" : ""} ${CHOICE_MADE_STATS[key]}</span>`;
   });
   // What the others think of you can wait then too. It's on their pages.
   const people = LIVING_CREW_KEYS.filter(who => !turnLost && isAlive(who) && felt[who].by !== feltBefore[who].by).map(who => {
