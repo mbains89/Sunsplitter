@@ -280,7 +280,7 @@ if (browser) {
           // Read before on this browser: those pages are passed over.
           if (!freeTimeOn()) for (const p of blocks) if (!up.has(p) && !hasReadBefore(p.textContent)) out.bad.push(`${id}: never shown: ${p.textContent.slice(0, 50)}`);
           // No word lost: what the pages say is what the Backlog has.
-          const entry = runBacklog.entries[runBacklog.entries.length - 1], bare = part => part.replace(/(^|\n)[A-Z][a-z]+: /g, "$1");
+          const entry = runBacklog.entries[runBacklog.entries.length - 1], bare = part => part.replace(/(^|\n)(?!Survivors|Dead)[A-Z][a-z]+: /g, "$1");
           // The name stands over the line, so "says Mira" goes. Nothing else does.
           const kept = words(bare(entry.t.replace(/<[^>]+>/g, " "))), shown = words(blocks.filter(p => !p.classList.contains("choice-reply")).map(text).join("\n"));
           let i = 0; const lost = kept.filter(word => word === shown[i] ? (i++, false) : !/^(says?|asks?|she|he|you|lena|elias|mira|tomas|amara|jiro|sela|vess|rourke)$/.test(word));

@@ -79,6 +79,21 @@ function bookEndingLine(title) {
     : `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. People came in specially to watch.`;
 }
 
+// The folded page: what has been bet on the Commander's private hours. SUN-SIX-SCENES-OUT-01: with nobody to bet on it was one empty
+// joke and one button, so then the page isn't there.
+function bookPinnedLines() {
+  const lines = [], took = who => state.romance[who] && isAlive(who);
+  if (took("lena")) lines.push(`"Observation blister, off shift." Paid. Paid. Paid. Somebody has added a note about how far sound carries off that much glass.`);
+  if (took("mira")) lines.push(`Mira, it seems, was approached for an exact figure, and supplied one. Three different people have underlined it.`);
+  if (took("amara")) lines.push(`For hydroponics the bet was on volume. It was settled from two decks away.`);
+  if (took("sela")) lines.push(`Beside Sela's name somebody has written "none of our business." Under it, in another hand: "Agreed." Under that, the odds have been shortened anyway.`);
+  if (took("vess") && state.flags.vess_intimate) lines.push(`Vess bet on herself. It is in her own writing, with a timestamp from her first watch aboard. Nobody has worked out who told her that there was a book.`);
+  if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) lines.push(`"All three at once." Twenty to one. Somebody put a month of desserts on it, and somebody has been eating very well.`);
+  return lines;
+}
+function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who)).length; }
+function bookPinnedThere() { return bookPinnedLines().length > 0 || bookPinnedLost() > 0; }
+
 registerScenes({
 
   // PRE: Jiro living | WRITES: book by choice | DEATH: none
@@ -97,8 +112,8 @@ registerScenes({
       const stakes = bookStakes();
       if (stakes.length) t += stakes.join(" ") + `\n\n`;
       t += `"There's no line on anybody not coming back," Jiro says. "I was offered one. I closed the book for a day."\n\n`;
-      t += `One page has been folded over and pinned shut.`;
-      return t;
+      if (bookPinnedThere()) t += `One page has been folded over and pinned shut.`;
+      return t.trim();
     },
     get choices() {
       const opts = [
@@ -108,28 +123,21 @@ registerScenes({
         { text: "Close it. You will not have the crew laying odds on orders.", next: "act3_spine_next", effects: { cohesion: -2 }, trust: { elias: 2 }, flag: { book: "closed" },
           reply: [{ who: "jiro", text: `"Understood," Jiro says. He wipes the slate in front of you, one column at a time, and hands it back clean. "I had you closing it at three in ten."` }] }
       ];
-      if (!state.flags.book_pin) opts.push({ text: "Pull the pin on the folded page.", next: "book_pinned", flag: { book_pin: true } });
+      if (!state.flags.book_pin && bookPinnedThere()) opts.push({ text: "Pull the pin on the folded page.", next: "book_pinned", flag: { book_pin: true } });
       return opts;
     }
   },
 
-  // PRE: book_slate | WRITES: none on entry | DEATH: none
+  // PRE: book_slate, bookPinnedThere | WRITES: none on entry | DEATH: none
   // IMAGE: REUSE images/galley.jpg (people-free)
   book_pinned: {
     image: "images/galley.jpg",
-    onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
+    onEnter: () => !isAlive("jiro") ? "act3_spine_next" : bookPinnedThere() ? undefined : "book_slate",
     text: () => {
-      const lines = [], took = who => state.romance[who] && isAlive(who);
-      if (took("lena")) lines.push(`"Observation blister, off shift." Paid. Paid. Paid. Somebody has added a note about how far sound carries off that much glass.`);
-      if (took("mira")) lines.push(`Mira, it seems, was approached for an exact figure, and supplied one. Three different people have underlined it.`);
-      if (took("amara")) lines.push(`For hydroponics the bet was on volume. It was settled from two decks away.`);
-      if (took("sela")) lines.push(`Beside Sela's name somebody has written "none of our business." Under it, in another hand: "Agreed." Under that, the odds have been shortened anyway.`);
-      if (took("vess") && state.flags.vess_intimate) lines.push(`Vess bet on herself. It is in her own writing, with a timestamp from her first watch aboard. Nobody has worked out who told her that there was a book.`);
-      if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) lines.push(`"All three at once." Twenty to one. Somebody put a month of desserts on it, and somebody has been eating very well.`);
-      const lost = ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who)).length;
+      const lines = bookPinnedLines();
+      const lost = bookPinnedLost();
       let t = `"That page concerns private hours," Jiro says, a little too late. "It's the most heavily traded market on the ship. I'd advise against the pin."\n\n`;
       if (lines.length) t += lines.join("\n\n") + `\n\n`;
-      else if (!lost) t += `There is a list of names, and a column of odds beside them, and no result anywhere. "An open market," Jiro says. "Interest is high. Information is poor."\n\n`;
       if (lost) t += lost > 1 ? `${lost === 2 ? "Two" : "Some"} of the lines have been ruled through, very straight. Nobody paid on them and nobody collected.\n\n`
         : `One line has been ruled through, very straight. Nobody paid on it and nobody collected.\n\n`;
       t += `Jiro is studying the ceiling. He appears to be taking a fix on it.`;

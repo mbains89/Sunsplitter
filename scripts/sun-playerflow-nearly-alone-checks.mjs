@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const WHO = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-  const ids = ["faction_split", "reckon_suppress", "reckon_memory", "reckon_truth", "sun_payoff", "breath_trunks"];
+  const ids = ["faction_split", "reckon_suppress", "reckon_truth", "sun_payoff", "breath_trunks"];
   // SUN-EMPTY-SHIP-01: the last small matters, the seam, the form and the last order.
   const late = ["tooth_three", "dream_three", "roll_three", "patch_fails", "reckon_summary", "final_choice"];
   const value = v => typeof v === "function" ? v() : v;

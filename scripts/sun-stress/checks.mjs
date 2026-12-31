@@ -40,10 +40,10 @@ export function speechFailures(text, absent) {
   return failures;
 }
 
-export function endingFailures(state, ending, facts, cast = {}) {
+export function endingFailures(state, ending, facts, cast = {}, willing = Infinity) { // willing: how many would still fly it for you (SUN-OPINIONS-01), as the run counts them
   const failures = [];
   if (!ending.title || !ending.text.trim()) failures.push({ rule: "empty_ending" });
-  if (ending.title === "Landfall" && (state.flags.final !== "hold" || state.survivors < 6 || state.cohesion < 50 || state.embryos < 65 || state.integrity < 35 || state.flags.crisis === "vent" || state.flags.vault_sacrifice === "living")) failures.push({ rule: "landfall_contradicts_run" });
+  if (ending.title === "Landfall" && (state.flags.final !== "hold" || state.survivors < 6 || state.cohesion < 50 || state.embryos < 65 || state.integrity < 35 || state.flags.crisis === "vent" || state.flags.vault_sacrifice === "living" || willing < 6)) failures.push({ rule: "landfall_contradicts_run" });
   if (state.flags.final !== "hold" && /The course is a fact on the board|The course remains locked|The commitment made earlier was enough/i.test(ending.text)) failures.push({ rule: "abandoned_course_reported_locked" });
   const difference = Number(state.ideology.future || 0) - Number(state.ideology.living || 0);
   // Expected title from saved run facts, without invoking resolveEnding,
@@ -55,7 +55,7 @@ export function endingFailures(state, ending, facts, cast = {}) {
   const yellow = !leftBehind && f.crisis !== "vent" && marked("sela", "spoken") && !(state.dead || []).includes("sela") && shape === "living" && c >= 50 && s >= 6 && !marked("tomas", "broke") && f.sela_attention !== "ignored" && f.sun_doctrine !== "scrubbed" && (f.sun_doctrine === "doctrine" || f.sela_attention === "present" || state.romance?.sela) && ["endure", "hold", "comfort"].includes(f.final);
   const communal = f.leadership === "together" || ["public", "memory"].includes(f.reckon);
   const warmRooms = String(f.rooms_fixed || "").split("-").filter(room => ["baths", "kitchen", "cinema"].includes(room)).length >= 2; // SUN-REBUILD-SHIP-01
-  const expectedTitle = yellow ? "The Yellow Circle" : s >= 6 && c >= 50 && e >= 65 && i >= 35 && f.crisis !== "vent" && f.vault_sacrifice !== "living" && f.final === "hold" && (communal || shape === "future") ? "Landfall" : f.final === "turn" && s >= 5 && !(e < 25 && c < 30) && !(i < 15 && s <= 5) ? "The Way Back" : f.vault_sacrifice === "living" && s >= 5 && c >= 30 ? "The Living Ship" : s <= 4 || e < 25 && c < 30 || i < 15 && s <= 5 ? "The Quiet Ship" : c >= 48 && s >= 5 && i >= 22 && (communal || f.mid_arc === "living" || warmRooms) ? "Still Burning" : c < 30 || f.leadership === "watch" || f.reckon === "suppress" || f.vault_sacrifice === "future" && c < 40 ? "Fracture" : "The Long Dark";
+  const expectedTitle = yellow ? "The Yellow Circle" : s >= 6 && willing >= 6 && c >= 50 && e >= 65 && i >= 35 && f.crisis !== "vent" && f.vault_sacrifice !== "living" && f.final === "hold" && (communal || shape === "future") ? "Landfall" : f.final === "turn" && s >= 5 && !(e < 25 && c < 30) && !(i < 15 && s <= 5) ? "The Way Back" : f.vault_sacrifice === "living" && s >= 5 && c >= 30 ? "The Living Ship" : s <= 4 || e < 25 && c < 30 || i < 15 && s <= 5 ? "The Quiet Ship" : c >= 48 && s >= 5 && i >= 22 && (communal || f.mid_arc === "living" || warmRooms) ? "Still Burning" : c < 30 || f.leadership === "watch" || f.reckon === "suppress" || f.vault_sacrifice === "future" && c < 40 ? "Fracture" : "The Long Dark";
   if (ending.title !== expectedTitle) failures.push({ rule: "ending_title_contradicts_run", expected: expectedTitle, actual: ending.title });
   const expected = difference >= 8 ? "Most of your orders were for the future." : difference <= -8 ? "Most of your orders were for the living." : "Your orders were split between the future and the living.";
   if (facts[0] !== expected) failures.push({ rule: "ending_ideology_contradicts_run", expected, actual: facts[0] });

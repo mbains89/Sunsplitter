@@ -1,6 +1,12 @@
 // Sunsplitter — scenes-24.js
 // 0.28.1c size hygiene. Pure mechanical. late: mira board + reserve + end (collar result is a reply, SUN-DIET-REPLY-FOLD-01)
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-SIX-SCENES-OUT-01: what the reserve did, as the answer to the order. It was a screen (act3_lethal_mira_reserve), whose picture act3_lethal_mira_board now has every other run (SHARED_PLATES).
+function miraReserveReply() {
+  return [`The reserve goes into the hot bay all at once, with a noise like a train. The window turns white.`,
+    { who: "mira", text: `Mira watches two lines on a screen come down and meet, and she makes you wait a full minute, to be sure.\n\nMira: That's the reserve gone, all of it. Next time somebody goes in.` }];
+}
+
 registerScenes({
 
 act3_lethal_mira_board: {
@@ -54,10 +60,11 @@ Mira: I'm going in. You can stop me with the reserve, or with the collar. You ca
     const list = [
       {
         text: "Flood the bay with the reserve. Mira stays out.", flag: { said_mira: "reserve" },
-        next: "act3_lethal_mira_reserve",
+        next: miraAfter(),
         effects: { supplies: -9 },
         requires: { supplies: { min: 9 } },
-        alive: "mira"
+        alive: "mira",
+        reply: miraReserveReply()
       },
       // SUN-DIET-REPLY-FOLD-01 (L-057): the collar result is the reply, with its exit (a partner is
       // asked for the root cause, SUN-ROMANCE-ARC-02); act3_lethal_mira_collar retired.
@@ -90,47 +97,9 @@ Mira: I'm going in. You can stop me with the reserve, or with the collar. You ca
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════
-// SCENE_ID: act3_lethal_mira_reserve
-// VERSION:  0.25.0        TICKET: Lethal opportunities
-// PACKAGE:  Mira — The Cross-Feed
-// SPINE:    off-spine, reached via act3_lethal_mira_board choice 1
-//
-// PRECONDITIONS (live predicates, evaluated at render — never baked
-// at author time; must remain true if later versions add death vectors):
-//   requires: isAlive('mira')
-//
-// STATE WRITES (exhaustive — every mutation this scene can cause):
-//   writes NOTHING.
-//
-// DEATH EXPOSURE: none
-// DEAD-SPEECH CHECK: Mira dialogue/action guarded by isAlive('mira'); dead
-//   entry redirects before image/text/choices
-// IMAGE: images/quiet_mira.jpg [REUSE live Mira portrait; EXISTS; NO BAKED TEXT]
-// ═════════════════════════════════════════════════════════════════
-act3_lethal_mira_reserve: {
-  onEnter: () => {
-    if (!isAlive("mira")) return "faction_split";
-  },
-  get text() {
-    if (!isAlive("mira")) return `The reserve reads empty. Engineering has no living witness.`;
-    // SUN-PAIR-WORDS-01
-    return `The reserve goes into the hot bay all at once, with a noise like a train. The window turns white.
-
-Mira doesn't need the window. She's watching two lines on a screen. They come down, and they come together, and they stay there. She makes you wait for a full minute, to be sure.
-
-"That was all of it," she says. "There isn't any more. If that happens again, somebody has to go in." She hears how it sounded. "I'm not complaining. I'm in favor of not having been in there. I only want you to know what it cost."`;
-  },
-  get choices() {
-    // SUN-ROMANCE-ARC-02 (L-050): a partner is asked for the root cause before the watch resumes.
-    return [{ text: "Write EMPTY on the reserve.", next: miraAfter() }];
-  },
-  image: "images/quiet_mira.jpg"
-},
-
-// ═══ SCENE DECLARATION ═══════════════════════════════════════════
 // SCENE_ID: mira_root_cause           TICKET: SUN-ROMANCE-ARC-02 (L-050, Wave 1)
-// PRE: Mira living and romance.mira; reached only from act3_lethal_mira_reserve or the
-//   act3_lethal_mira_board collar choice, i.e. after the Commander overrode local to keep her.
+// PRE: Mira living and romance.mira; reached only from the reserve and the collar in
+//   act3_lethal_mira_board, i.e. after the Commander overrode local to keep her.
 // WRITES: none on entry. The three answers write flags.mira_root_cause ("drive" | "you" |
 //   "both") plus affinity/trust; no resource change.
 // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to faction_split when Mira is dead or
