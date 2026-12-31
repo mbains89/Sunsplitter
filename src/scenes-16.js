@@ -295,7 +295,7 @@ function lateSpineOffers() {
 }
 
 function spineLateDue() {
-  return state.crisisPath != null && state.flags.spine_late !== "done" && (state.flags.spine_late === "open" || lateSpineOffers().length > 0);
+  return state.crisisPath != null && state.flags.spine_late !== "done" && (state.flags.spine_late === "open" || lateSpineOffers().length + hangoutDoors(true).length > 0);
 }
 
 // SUN-WHOLE-RUN-02: with several partners, most of what goes on with them takes none of the corridor's hours, so the hours alone
@@ -346,7 +346,7 @@ registerScenes({
       if (!state.flags.spine_late) return `${inTelling(`It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`,
         `You go the whole length of the spine with one hand out, ready for something. Nothing rings.\n\nThere are some hours here, and nobody has put their name on them.`,
         `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}${weekTurnText() ? `\n\n${weekTurnText()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
-      if (!lateSpineOffers().length) return inTelling(`The quiet has held for as long as it is going to.`, `It has been quiet for longer than you'd dared to think. You can feel it coming to an end.`, `That was all the quiet that there was. Somebody down the spine has put a light on.`);
+      if (!lateSpineOffers().length && !hangoutDoors().length) return weekColdFirst() + inTelling(`The quiet has held for as long as it is going to.`, `It has been quiet for longer than you'd dared to think. You can feel it coming to an end.`, `That was all the quiet that there was. Somebody down the spine has put a light on.`);
       if (weekTurnText()) return weekTurnText(); // SUN-WEEKS-01
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
     },
@@ -380,21 +380,21 @@ registerScenes({
       // this hub's own offer writes. An older save without it shows the paragraph again.
       // SUN-HUB-REPEAT-01: one count per offer, so `spent` is the number of this hub's own offers the
       // run has taken, and it rises by one on every return.
-      const spent = act3SpineSpent(), again = spineBackFromHer(); // SUN-WHOLE-RUN-02
+      const spent = act3SpineSpent(), again = spineBackFromHer(), been = state.flags.evenings > 0 || hangoutsDone().length > 0; // SUN-WHOLE-RUN-02
       let t;
-      if (spent || again) {
+      if (spent || again || been) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
         // only the corridor, so it never claims where the player has just come from. When nothing but
         // the Continue exit is left, the line says so.
-        const offersLeft = act3SpineOffers().length + arcDoors(false).length;
+        const offersLeft = act3SpineOffers().length + arcDoors(false).length + hangoutDoors().length;
         if (!again && state.flags.call_back === spent && visibleLivingCrewCount() > 2 && eventsLeft(EVENT_GROUPS.calls).length < 2) t = inTelling(`They come out of their hatches faster than they did last time, and it takes them longer to go back in. Somebody has brought crackers.`,
           `They were out here before you were, this time, and they'd got their boots on. Somebody had slept in them.`,
           `There's a row of mugs along the deck. Nobody's pretending anymore that they're going back to bed, and somebody has seen to the kettle.`); // SUN-SPACED-ALARMS-01
         else if (!again && state.flags.call_back === spent && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
           `The alarm's off, and nobody trusts it. They've sat down along the spine with their backs to the wall, in their blankets, and they keep looking along the row.`); // SUN-LATE-ALARMS-01
-        else if (!offersLeft && act3SpineDoors().length) t = inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
+        else if (!offersLeft && act3SpineDoors().length) t = weekColdFirst() + inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
-        else if (!offersLeft) t = inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
+        else if (!offersLeft) t = weekColdFirst() + inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
         else if (weekTurnText()) t = weekTurnText(); // SUN-WEEKS-01
         else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,

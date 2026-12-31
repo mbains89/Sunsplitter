@@ -153,7 +153,7 @@ function lenaSaysNoText() {
   const f = state.flags, some = visibleLivingCrewCount() > 2;
   return `Lena's chart hangs on the wall in medbay with all the others. ${some ? `You only look at it because she's busy with somebody's thumb.` : `You only look at it because she's busy with your thumb.`}
 
-There's a red line across it, where she said she'd stop work. She has rubbed it out and drawn it higher, three times, and this morning she went over that one too. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
+There's a red line across it, where she said she'd stop work. She has rubbed it out and drawn it higher, three times, and this morning she went over that one too. ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
 
 Lena: No. I've told people no all my life, and mostly I was right. I'm allowed to say it about me.${firstSaid(state.romance.lena && `
 
@@ -281,6 +281,7 @@ function alarmRemains(who) {
   return { elias: { sealant: ` He had gone into Station B-four without asking, and he came out of it because you spent the last of the sealant.`,
       brace: ` He had gone into Station B-four without asking, and he came out of it because you spent a piece of the hull.`,
       out: ` He had gone into Station B-four without asking. You ordered him out of it, and he came.`,
+      pulled: ` He had gone into Station B-four without asking. He wouldn't come out for you, so you went in and got him.`,
       kept: ` He had hidden a cartridge of sealant, and he told you where.`, shut: ` He wouldn't go into Station B-four for you, so the two of you gave up the corridor.` },
     mira: { both: ` You went into the drive bay with her once, and held it where you were told to.`, cold: ` She wouldn't mend the drive by hand for you, so the two of you shut it down and let it cool.` },
     lena: { ordered: ` She had said no to being treated, and you treated her.`, vault: ` She had said no to being treated. You said all right, and did it behind her back.`,

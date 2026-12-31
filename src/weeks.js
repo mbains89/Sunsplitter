@@ -40,18 +40,24 @@ function weekTurns() {
   const f = state.flags;
   if (!weeksOn()) return;
   const late = state.scene === "spine_late" && f.week_late === undefined, first = f.week_at === undefined;
-  if (!first && !late && weekLeft()) return;
-  if (!first && f.evenings > f.week_at) Object.assign(f, weekEnds());
+  const here = weekJoin(scenes[state.scene].choices.flatMap(freeDoWho));
+  if (!first && !late && weekLeft()) { // whoever has no time for you any more this week isn't kept waiting by you
+    f.week_here = weekJoin(weekList("week_here").filter(who => here.split("-").includes(who) || weekSeen().includes(who)));
+    return;
+  }
+  // SUN-GEMINI-FULL-01: free time that you leave without seeing anybody is a week gone by too, but not once the two weeks were up.
+  if (!first && (f.evenings > f.week_at || !weeksOver(false))) Object.assign(f, weekEnds());
+  else f.week_new = "";
   f.week_at = f.evenings;
   if (late) f.week_late = f.evenings;
-  f.week_here = weekJoin(scenes[state.scene].choices.flatMap(freeDoWho));
+  f.week_here = here;
 }
 // A stop's buttons, with what each takes of the week. The last one is the way out: once a week has been begun, leaving is the end of it.
 function weekChoices(list) {
   if (!weeksOn()) return list;
   const f = state.flags;
   return list.map((c, at) => at === list.length - 1
-    ? (state.scene === "spine_late" && f.evenings > f.week_at ? { ...c, flag: { ...c.flag, ...weekEnds() } } : c)
+    ? (state.scene === "spine_late" && (f.evenings > f.week_at || f.week_late === f.week_at) ? { ...c, flag: { ...c.flag, ...weekEnds() } } : c)
     : { ...c, flag: { ...c.flag, evenings: f.evenings + weekPrice(c), week_seen: weekJoin([...weekList("week_seen"), ...freeDoWho(c)]) } });
 }
 
@@ -75,6 +81,8 @@ function weekTurnText() {
   return [state.scene === "spine_late" && f.week_late === f.week_at ? "" : WEEK_TURNS[Math.floor(f.evenings / WEEK_EVENINGS) % WEEK_TURNS.length], ...cold.slice(0, 2).map(weekColdLine),
     rest.length ? `${inWords(rest)} ${rest.length > 1 ? "don't" : "doesn't"} look round any more when you come in.` : ``].filter(Boolean).join(" ");
 }
+// Where another line takes its place: only if somebody has cooled, and in front of that line.
+function weekColdFirst() { return weekList("week_new").length && weekTurnText() ? weekTurnText() + " " : ""; }
 // Under the question, over the faces.
 function weekLineHtml() {
   const left = weekLeft(), fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;

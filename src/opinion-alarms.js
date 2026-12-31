@@ -5,11 +5,11 @@
 //   - somebody who's wary of you (isWary) won't do the one thing that only they can do. The order is there, and shut, with "Mira won't do this for you.";
 //   - nobody dies of it. If their refusal would leave nothing that you can pay for (leftWithNothing), there's one more way, for what there is.
 // The scenes are in scenes-19, 21, 23 and 24, their other tellings, and late-alarms.js. A new price for a big run goes in BIG_NUMBERS (big-orders.js).
-// STATE WRITES, by choice: alarm_elias ("kept" | "out" | "shut"), alarm_lena ("half" | "herself"), alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less").
+// STATE WRITES, by choice: alarm_elias ("kept" | "pulled" | "shut"), alarm_lena ("half" | "herself"), alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less").
 
 const willDo = who => ({ opinion: { [who]: "unsure" } });
 // It carries `least`, so a big run takes no more than there is for it either.
-function leftWithNothing(who, others, scene, death) { return isWary(who) && !weighedChoices(scene, others).some(c => c.next !== death && choiceIsOpen(c)); }
+function leftWithNothing(who, others, scene, death) { return isWary(who) && !payableChoices(scene, others).some(c => c.next !== death && choiceIsOpen(c)); }
 // As much of a price as the ship has got.
 function whatThereIs(most) { return Object.fromEntries(Object.entries(most).map(([key, by]) => [key, -Math.min(by, state[key])]).filter(([, by]) => by)); }
 
@@ -25,14 +25,14 @@ function eliasHidOneLine() {
 }
 function eliasOpinionChoices(others) {
   const next = "act3_lethal_mira_board", inside = eliasInside(), out = [];
-  if (trustsYou("elias")) out.push({ text: "Use the one that he hid. Everybody will hear about it.", flag: { alarm_elias: "kept" }, next, alive: "elias", effects: spareable("cohesion", 2), reply: [
+  if (trustsYou("elias")) out.push({ text: "Use the one that he hid. Everybody will hear about it.", flag: { alarm_elias: "kept" }, next, alive: "elias", least: true, effects: spareable("cohesion", 2), reply: [
     inside ? `It's behind his boots, in a sock. You run both ways. It goes in round the edge of the door, and swells up, and sets.` : `It's behind his boots, in a sock. He puts it in the door himself, and it swells up, and sets. The air stops.`,
     { who: "elias", text: inside ? `He comes out through the compartment behind, and he holds out his hand for the sock.` : `He folds up the sock, and he puts it in his pocket.` },
     { who: "elias", text: `Elias: That goes in the log now. I'll write it. They can say what they like to me at supper.` }] });
   // A refusal never leaves only his death: with nothing else to pay with, the corridor goes.
   if (leftWithNothing("elias", others, "act3_lethal_elias_order", "act3_lethal_elias_end")) {
     const effects = whatThereIs({ integrity: 6, supplies: 4 });
-    out.push({ text: inside ? "Go in, and pull him out. We'll lose the corridor." : "Shut the hatch above. We'll lose the corridor.", flag: { alarm_elias: inside ? "out" : "shut" }, next, alive: "elias", least: true, effects, reply: [
+    out.push({ text: inside ? "Go in, and pull him out. We'll lose the corridor." : "Shut the hatch above. We'll lose the corridor.", flag: { alarm_elias: inside ? "pulled" : "shut" }, next, alive: "elias", least: true, effects, reply: [
       inside ? `You open the door. He doesn't come. You get him by the harness, and you pull, and the wind does the rest.` : `You both go up the ladder, and the hatch comes down. You can hear the corridor going, one locker at a time.`,
       { who: "elias", text: `Elias: There were blankets in there. Most of the spare lamps.` }] });
   }
