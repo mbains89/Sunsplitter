@@ -1033,7 +1033,7 @@ function showScene(id, opts) {
     } else {
       // SUN-PRICE-TAGS-01: enabled choices read as orders. Their resource changes
       // show unless the reader has turned off "Show costs on choices".
-      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
+      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>${formatFateHtml(c)}`; // SUN-WHO-DIES-01
       const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects, id === "final_choice" && c.flag && c.flag.final === "hold");
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
@@ -2387,13 +2387,13 @@ function paintCrewPanel(selectedKey) {
   const chips = order.map(k => {
     if (!crew[k]) return "";
     const dead = !isAlive(k);
-    const name = crewFirstName(k), word = crewWordFor(k); // SUN-YOU-AND-THEM-01
-    const trust = !dead && Number.isFinite(state.trust?.[k]) ? state.trust[k] : null, line = crewRowLine(k); // SUN-TOP-BAR-01
+    const name = crewFirstName(k), said = crewWordFor(k), word = said === opinionWords(k) ? "" : said; // SUN-YOU-AND-THEM-01
+    const think = dead ? "" : opinionWords(k), line = crewRowLine(k); // SUN-TOP-BAR-01; what they think of you in words, and no number (SUN-OPINION-WORDS-01)
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${trust === null ? "" : `, trust ${trust} of 100`}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${trust === null ? "" : `<span class="crew-chip-trust" style="--level:${trust}%">Trust ${trust}</span>`}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2418,9 +2418,9 @@ function paintCrewPanel(selectedKey) {
     // SUN-CREW-MARK-WORDS-01 (decision 35): the marks come back as words (crewMarkWords in state.js),
     // living members only; a member with no worded mark gets no extra line.
     const between = !dead ? crewMarkWords(selectedKey) : "";
-    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || (dead ? "None" : "None so far"))}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
+    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${!dead && opinionWords(selectedKey) ? escapeHtml(opinionSentence(selectedKey)) : `Trust (last recorded): ${escapeHtml(trustText)}`}<br>Romance: ${escapeHtml(romance.join("; ") || (dead ? "None" : "None so far"))}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
   } else {
-    detail = `<div class="crew-detail dim" role="status">Tap a name for trust, romance, and condition.</div>`;
+    detail = `<div class="crew-detail dim" role="status">Tap a name for what they think of you, romance, and condition.</div>`;
   }
 
   const livingN = order.filter(k => crew[k] && isAlive(k)).length;

@@ -53,6 +53,8 @@ function opinionRefusal(who) { return `${crewFirstName(who)} won't do this for y
 // ─── Their page, and the line after an order ───
 
 const OPINION_WORDS = { wary: "wary of you", unsure: "not sure about you", trusts: "trusts you", devoted: "devoted to you" };
+// On the row in the Crew menu. Nobody without an opinion (Rourke) has any words.
+function opinionWords(who) { return isAlive(who) && who in START_TRUST ? OPINION_WORDS[opinionOf(who)] : ""; }
 function opinionSentence(who) {
   const her = crew[who].first;
   return { wary: `${her} is wary of you, and may say no to you.`, unsure: `${her} isn't sure about you.`, trusts: `${her} trusts you.`, devoted: `${her} would do anything for you.` }[opinionOf(who)];
