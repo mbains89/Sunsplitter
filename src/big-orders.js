@@ -1,10 +1,10 @@
 // Sunsplitter — big-orders.js
 // SUN-BIG-ORDERS-01 (Manraj 2026-12-31): a few big orders move the ship's numbers, and everything else is talk.
-// BIG_NUMBERS holds what each order does to hull, cohesion and supplies, by the flag that the order writes. TALK scenes keep their answers, their trust
-// and their closeness, and move no ship number. SETTLED scenes used to ask one more small thing after an order: now they show what became of it, with
+// BIG_NUMBERS holds what each order does to hull, cohesion and supplies, by the flag that the order writes. Every other scene is talk: it keeps its
+// answers, their trust and their closeness, and moves no ship number. SETTLED scenes used to ask one more small thing after an order: now they show what became of it, with
 // their own picture, and go on. In a run from before this (no flag `orders`), nothing here does anything.
 // The balance: /mnt/project-files/notes/fewer-choices/model.py. Each of the three goes up in about as many orders as the others, early and late.
-// STATE WRITES: orders ("big") and early_side, when a run is drawn; otherwise only what the settled scene's own order wrote.
+// STATE WRITES: only what the settled scene's own order wrote. The draw is in shorter-run.js.
 
 function bigRun() { return state.flags.orders === "big"; }
 
@@ -87,14 +87,23 @@ function orderRow(id, choice) {
 // and moves no ship number. Embryos stay as the scene has them.
 function weighedChoices(id, list) {
   if (!bigRun() || OWN_NUMBERS.has(id)) return list;
+  const numbers = choice => {
+    const row = orderRow(id, choice), kept = choice.effects && choice.effects.embryos ? { embryos: choice.effects.embryos } : {};
+    if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => { if (row[i]) kept[key] = row[i]; });
+    return Object.keys(kept).length ? kept : undefined;
+  };
   const weighed = list.map(choice => {
     // The plants are one of the emergencies now, so what follows them is whatever this run has next.
     if (id === "hydroponics" && state.flags.act1_now === "plants") choice = { ...choice, next: "power_crisis" };
-    const { effects, requires, ...rest } = choice, row = orderRow(id, choice), kept = effects && effects.embryos ? { embryos: effects.embryos } : {};
+    // The slate (posts) is read when the button is pressed, and so is what comes of it: getters stay getters.
+    const parts = Object.getOwnPropertyDescriptors(choice), made = Object.defineProperties({}, parts);
+    delete made.effects; delete made.requires;
     // What a choice needed of a number was the price of it. The new price is asked for by itself (canAffordEffects).
-    const needs = Object.fromEntries(Object.entries(requires || {}).filter(([key]) => !["integrity", "cohesion", "supplies"].includes(key)));
-    if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => { if (row[i]) kept[key] = row[i]; });
-    return { ...rest, ...(Object.keys(needs).length ? { requires: needs } : {}), ...(Object.keys(kept).length ? { effects: kept } : {}) };
+    const needs = Object.fromEntries(Object.entries(choice.requires || {}).filter(([key]) => !["integrity", "cohesion", "supplies"].includes(key)));
+    if (Object.keys(needs).length) made.requires = needs;
+    if (parts.flag && parts.flag.get) Object.defineProperty(made, "effects", { get: () => numbers(choice), enumerable: true, configurable: true });
+    else if (numbers(choice)) made.effects = numbers(choice);
+    return made;
   });
   return weighed.some(choiceIsOpen) ? weighed : list; // L-021: never a screen without a way on
 }

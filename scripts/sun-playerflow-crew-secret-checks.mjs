@@ -12,6 +12,7 @@ import { createStressRuntime } from "./sun-stress/runtime.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = createStressRuntime(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which an older save still is. The shorter run has a check of its own (big-orders).
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })())`));
 
 const clues = run(`return SECRET_HOLDERS.map(k => [k, SECRETS[k].trunk, SECRETS[k].trace]);`);

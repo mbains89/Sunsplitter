@@ -30,7 +30,7 @@ registerScenes({
       const f = state.flags, late = f.margin_spent_extra;
       let t = `Jiro stands up to give his report, with the charts spread out. His voice is steadier than his hands.
 
-Jiro: Position, confirmed to inside forty kilometers. ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` The day that we waited has made it thinner.` : ``}`;
+Jiro: Position, confirmed to inside forty kilometers. ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`;
       // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered
       // the ship through it, so final_choice's "no destination" and its rogue-planet option read true.
       t += f.planet === "deferred" ? `\n\nNobody asks where. It's the rogue planet from the first sweep, the one you told to wait. Going there is still an order, and nobody has given that one.`

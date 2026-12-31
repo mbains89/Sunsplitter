@@ -937,14 +937,15 @@ function showScene(id, opts) {
       return;
     }
   }
-  if (!opts.resume) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
+  // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
+  const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
+  if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   shipMemoryNoteScene(id, runTrailSaveSlot());
 
   // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
-  const step = opts.resume || opts.skipOnEnter ? null : stepOn(id); // SUN-BIG-ORDERS-01, src/shorter-run.js
   if (step) { takeStep(step); return; }
   const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
   if (folded) { foldScreen(id, folded); return; }

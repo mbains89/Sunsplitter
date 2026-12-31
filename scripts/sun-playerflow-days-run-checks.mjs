@@ -33,6 +33,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     ships[one] = 1;
     for (const key of ["aside", "secret", "matter", "annex_trouble", "blister_trouble"]) (seen[key] = seen[key] || {})[state.flags[key]] = 1;
     // the secret is still the same person when somebody else is already dead, and goes to the living when it can't be
+    state.flags.side_long = "secret"; drawSecret(); // SUN-BIG-ORDERS-01: the secret takes turns with the other side stories
     const who = state.flags.secret, other = SECRET_HOLDERS.find(k => k !== who);
     delete state.flags.secret; kill(other, "test"); drawSecret(); if (state.flags.secret !== who) wrong.push(day + ": the secret moved");
     delete state.flags.secret; kill(who, "test"); drawSecret(); if (!state.flags.secret || !isAlive(state.flags.secret)) wrong.push(day + ": the dead keep the secret");
@@ -74,6 +75,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.wrong, []);
 assert.equal(out.ships, 30);
 assert.equal(out.usual, 12);
-assert.deepEqual(out.seen, { aside: 6, secret: 5, matter: 3, annex_trouble: 3, blister_trouble: 3 });
+// SUN-BIG-ORDERS-01: "none of them this time" counts as one of the ways now
+assert.deepEqual(out.seen, { aside: 6, secret: 2, matter: 4, annex_trouble: 4, blister_trouble: 4 });
 assert(out.ends >= 2);
 console.log(`PASS sun-playerflow-days-run (30 days, 30 ships, 24 runs to ${out.ends} endings)`);

@@ -283,6 +283,7 @@ function eventHandoff(id) {
     if (!eventOrderDrawn(name)) continue;
     const now = state.flags[group.now];
     if (id === group.exit ? !now : !Object.values(group.entries).includes(id)) continue;
+    if (id === "hydroponics" && !bigRun()) continue; // SUN-BIG-ORDERS-01: in an older run the plants come before the events
     if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
     if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
       delete state.flags[group.now];
@@ -804,10 +805,10 @@ function kill(key, cause) {
 // crew: they pull together for it, and take the first death after it harder. "every" is all three.
 // Nothing is graded; What Remains says what was started with and what came of it.
 const RUN_TERMS = {
-  hull: { start: { integrity: 46 }, slip: { integrity: -4 } },
+  hull: { start: { integrity: 46 }, slip: { integrity: -4 }, big: { integrity: -2 } }, // big: SUN-BIG-ORDERS-01, where only the big orders win any of it back
   stores: { start: { supplies: 46 }, slip: { supplies: -3 } },
   all: { start: {}, slip: {}, promise: true },
-  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, promise: true }
+  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, big: { integrity: -2, supplies: -2 }, promise: true }
 };
 const RUN_TERMS_PROMISE = { made: 6, broken: -12 };
 const RUN_TERMS_HULL = {
@@ -851,7 +852,7 @@ function applyRunTerms(key) {
 
 function runTermsSlip(id) {
   const terms = runTerms();
-  if (terms && Object.prototype.hasOwnProperty.call(RUN_TERMS_HULL, id)) updateStats(terms.slip);
+  if (terms && Object.prototype.hasOwnProperty.call(RUN_TERMS_HULL, id)) updateStats(bigRun() && terms.big || terms.slip);
 }
 
 function runTermsDeath(key) {

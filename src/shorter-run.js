@@ -12,12 +12,12 @@ const SIDE_LONG = {
   ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], secret: [], voice: [], interrupt: []
 };
 const SIDE_SMALL = { vote: ["hands_after"], names: ["names_up"], both: ["both_right"], frame: ["frame_twice"], farewell: ["farewell"], count: ["vault_count", "water_joint"],
-  calm: ["lull"], did: ["ship_did"], chart: [], night: [] };
+  did: ["ship_did"], chart: [], night: [] };
 // What every run used to have, and now has in turn. `steps`: the small steps around the two rescues have their own screens again, with their pictures.
-const SIDE_TURN = { boat: ["list_string", "list_chart"], months: [], names: [], drift: [], steps: [] };
+const SIDE_TURN = { boat: ["list_string", "list_chart"], months: [], manifest: [], drift: [], steps: [] };
 const SIDE_EVENTS = { mouse: "mouse", hum: "hum", birthday: "birthday", locked: "course" }; // the ones that are an early event of their own
 const EARLY_ALARMS = ["power", "stores", "coolant", "plants", "cold"];
-const SIDES_KEPT = 24; // how many of the last ones a run remembers
+const SIDES_KEPT = 40; // how many of the last ones a run remembers: all of them, so that whichever waited longest is next
 
 function sidesOf(f) { return [f.early_side, f.side_long, f.side_small, f.side_turn]; }
 // Is this story waiting for another run?
@@ -54,7 +54,7 @@ function drawBigOrders() {
   // The baths are always one of the five doors, now that only one of them is opened.
   const rooms = f.rooms_draw.split("-");
   if (!rooms.includes("baths")) {
-    const out = drawnOrder(rooms.filter(key => key !== f.rooms_frail)).split("-")[0];
+    const had = String(f.rooms_was || "").split("-"), out = drawnOrder(rooms.filter(key => key !== f.rooms_frail)).split("-").sort((a, b) => had.includes(b) - had.includes(a))[0]; // one that the last run had, if it can be
     f.rooms_draw = ROOM_KEYS.filter(key => key === "baths" || rooms.includes(key) && key !== out).join("-");
   }
 }
@@ -77,8 +77,8 @@ const walked = step => sideWaits("steps") ? step : null;
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
   long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
-  act3_vault_face: () => sideWaits("names") ? { next: "hold_bolts" } : null,
-  hold_bolts: () => sideWaits("names") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
+  act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", told: [LATE_WEAR_LINES.act3_vault_face()] } : null, // the wear is taken here all the same
+  hold_bolts: () => sideWaits("manifest") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
   // The second of the two rescues begins with the order: what was found is told over it.
   act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the astrogation blister is doing it by hand.`, `The blister went in the breach, on the end of a piece of the spine, and it was crossed off in the first count. It was Jiro's station.`] } : null,
   observation_nightshift: () => sideWaits("night") && !nightClueAt("observation_nightshift") && state.promises.lena !== "made" ? { next: "act3_lethal_lena_clock" } : null,

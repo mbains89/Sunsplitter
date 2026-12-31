@@ -10,6 +10,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const rt = loadGame(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which meets every side story
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const r = { errors: [], met: {}, runs: {}, lines: {}, names: Object.fromEntries(Object.entries(HABITS).map(([key, h]) => [key, Object.keys(h.at)])) }, rnd = seededRandom(7), keys = Object.keys(HABITS); Math.random = rnd;
   const list = id => { const c = scenes[id].choices; return orderedChoices(id, typeof c === "function" ? c() : c || []); }, plain = c => JSON.stringify([c.next, c.flag, c.effects, c.affinity, c.requires, c.lean]);
