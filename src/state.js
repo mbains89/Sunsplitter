@@ -402,6 +402,7 @@ function eventHandoff(id) {
 //   B-four without asking. Read by scenes-23.js and What Remains.
 // SUN-OPINIONS-02, src/opinion-alarms.js: what their opinion of you added: alarm_elias ("kept" | "out" | "shut"), alarm_lena ("half" | "herself"),
 //   alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less"). Read by scenes-19.js, tellings-5 and What Remains.
+// SUN-OPINIONS-03, the same for Amara, Jiro, Sela and Vess: wire "beer", rounded "list", red_light "hands", good_night "word" (src/scenes-148.js).
 // SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "ordered"),
 //   how it ended when they had said no. Read by scenes-19.js to 22.js and What Remains.
 // SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
@@ -1543,9 +1544,9 @@ function whatRemainsRelationalFact() {
 
 function whatRemainsFacts() {
   const ideologyLines = {
-    future: "Across the recorded orders, Future carried more weight.",
-    living: "Across the recorded orders, Living carried more weight.",
-    split: "The recorded orders remained split between Future and Living."
+    future: "Most of your orders were for the future.",
+    living: "Most of your orders were for the living.",
+    split: "Your orders were split between the future and the living."
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01

@@ -111,7 +111,7 @@ export function arcForkCostChecks(runtime) {
   if (fixture.defaultButtons.length !== 2 || fixture.defaultButtons.some(button => button.disabled)) {
     errors.push("arc_fork default state no longer renders both paid routes as enabled");
   }
-  for (const label of ["-3 Hull", "-3 Cohesion", "-5 Embryos"]) {
+  for (const label of ["-3 Hull", "-3 Cohesion", "-5% Embryos"]) {
     if (!fixture.defaultButtons.some(button => button.html.includes(label))) {
       errors.push(`arc_fork does not render immediate cost label ${label} with Show costs ON`);
     }
@@ -318,7 +318,7 @@ export function vaultRevealTradeoffChecks(runtime) {
   if (fixture.defaultButtons.length !== 3 || fixture.defaultButtons.some(button => button.disabled)) {
     errors.push("vault_reveal default state no longer renders all three mandates as enabled");
   }
-  for (const label of ["+4 Cohesion", "-5 Embryos", "-3 Cohesion", "+1 Cohesion", "-3 Supplies"]) {
+  for (const label of ["+4 Cohesion", "-5% Embryos", "-3 Cohesion", "+1 Cohesion", "-3 Supplies"]) {
     if (!fixture.defaultButtons.some(button => button.html.includes(label))) {
       errors.push(`vault_reveal does not render immediate tradeoff label ${label} with Show costs ON`);
     }

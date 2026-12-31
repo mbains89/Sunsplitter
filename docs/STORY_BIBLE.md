@@ -268,7 +268,8 @@ the lamp. *Vess* breaks mugs on purpose, because people shout at each other and 
 other four's, and each is their own mistake. *Amara* took the wire off the fire alarm to run a heater for her seedlings, and the bay burned. Later she rings the bell at four every morning, and waits to be told off.
 *Jiro* rounded one number, on a Tuesday, and the ship flew into ice. Later he does the same sum six times. *Sela* put tape over a red lamp on the vault's board for two days, because she wished to mend it by herself.
 Later she puts red tape on everything that's wrong aboard, the Commander included. *Vess* said good night on the radio every night to something that she took for a buoy. It was a salvage drone, and it took that for permission.
-Nobody can die in them.
+Nobody can die in them. Somebody who trusts the Commander says one thing more: *Amara* has forty liters of beer behind the tanks, for the day of the landing; *Jiro* has kept a list of his own mistakes for eleven years, and he
+always rounds down when he's tired; *Sela* would let other people help; *Vess* thinks that she knows the word that makes the drone let go. It is "Sugarplum".
 
 **The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
 because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared

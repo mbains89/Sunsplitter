@@ -19,6 +19,8 @@ const PLATE_TAP_MS = 330; // a second tap inside this is the double tap that shr
 let plateTapTimer = null;
 
 function plateSourceNow() {
+  const still = document.getElementById("turn-still"); // the answer is read on the old picture (src/turn.js), and that's the one to look at
+  if (still) return still;
   for (const [wrapId, imgId] of [["scene-image-wrap", "scene-image"], ["ending-image-wrap", "ending-image"], ["what-remains-image-wrap", "what-remains-image"]]) {
     const wrap = document.getElementById(wrapId);
     const img = document.getElementById(imgId);

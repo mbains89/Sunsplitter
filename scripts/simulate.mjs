@@ -484,7 +484,7 @@ function v5Violations(state, ending, facts) {
   const future = Number(state.ideology?.future || 0);
   const living = Number(state.ideology?.living || 0);
   const shape = future - living >= 8 ? "future" : living - future >= 8 ? "living" : "split";
-  const expected = { future: "Across the recorded orders, Future carried more weight.", living: "Across the recorded orders, Living carried more weight.", split: "The recorded orders remained split between Future and Living." }[shape];
+  const expected = { future: "Most of your orders were for the future.", living: "Most of your orders were for the living.", split: "Your orders were split between the future and the living." }[shape];
   if (facts[0] !== expected) violations.push({ rule: "what_remains_ideology_disagrees_with_totals", scene: "what_remains", future, living, expected, actual: facts[0] || null });
   return violations;
 }
@@ -858,11 +858,11 @@ function runSelfTest() {
   assert.deepEqual(economyChoiceViolations(wearRecord({ id: "faction_split", due: economyVector({ integrity: -3, supplies: -3 }) })), []);
   assert.ok(economyChoiceViolations(wearRecord({ id: "faction_split", due: economyVector({ integrity: -2, supplies: -3 }) })).some(item => item.rule === "late_wear_not_as_declared"));
   assert.ok(economyChoiceViolations(wearRecord(null)).some(item => item.rule === "economy_transaction_not_declared_by_choice"));
-  const injectedV5 = v5Violations({ flags: { final: "comfort", planet: "committed", vault_sacrifice: "split" }, ideology: { future: 0, living: 0 } }, { title: "Landfall", text: "The course remains locked." }, ["The recorded orders remained split between Future and Living."]);
+  const injectedV5 = v5Violations({ flags: { final: "comfort", planet: "committed", vault_sacrifice: "split" }, ideology: { future: 0, living: 0 } }, { title: "Landfall", text: "The course remains locked." }, ["Your orders were split between the future and the living."]);
   assert.ok(injectedV5.some(item => item.rule === "landfall_without_final_hold"));
-  const weightTrueV5 = v5Violations({ flags: { final: "endure", vault_sacrifice: "split" }, ideology: { future: 11, living: 3 } }, { title: "The Long Dark", text: "The long dark holds." }, ["Across the recorded orders, Future carried more weight."]);
+  const weightTrueV5 = v5Violations({ flags: { final: "endure", vault_sacrifice: "split" }, ideology: { future: 11, living: 3 } }, { title: "The Long Dark", text: "The long dark holds." }, ["Most of your orders were for the future."]);
   assert.equal(weightTrueV5.length, 0, "Future-leaning recorded orders must agree with What Remains");
-  const staleSplitV5 = v5Violations({ flags: { final: "endure", vault_sacrifice: "split" }, ideology: { future: 11, living: 3 } }, { title: "The Long Dark", text: "The long dark holds." }, ["The recorded orders remained split between Future and Living."]);
+  const staleSplitV5 = v5Violations({ flags: { final: "endure", vault_sacrifice: "split" }, ideology: { future: 11, living: 3 } }, { title: "The Long Dark", text: "The long dark holds." }, ["Your orders were split between the future and the living."]);
   assert.ok(staleSplitV5.some(item => item.rule === "what_remains_ideology_disagrees_with_totals"), "split What Remains on Future-leaning totals must fail V5");
   const nonzero = { summaries: [{ policy: "random", runs: 1, endings: 1, incomplete: 0, errors: 0, economy: { runsReconciled: 1 }, invariantTotals: { V1: 0, V4: 1, V5: 0 } }] };
   assert.ok(strictErrors(nonzero).some(error => error.includes("V4")), "strict gate accepted nonzero V4");

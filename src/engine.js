@@ -1000,7 +1000,7 @@ function showScene(id, opts) {
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(opts.answered ? [] : replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume) {
@@ -1511,7 +1511,9 @@ function readOnFromControl(event) {
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
   turnShowWhole();
-  return finishSceneReveal(revealSourceFromEvent(event));
+  const done = finishSceneReveal(revealSourceFromEvent(event));
+  turnBar(); // nothing waits any more, so the picture and the questions can be had
+  return done;
 }
 
 // Restart the slow plate drift only when the plate itself changes; a scene that
@@ -1709,6 +1711,8 @@ function canAffordEffects(effects) {
   return true;
 }
 
+// SUN-GEMINI-UI-01: a part of the embryos, and never so many of them. There are 140,006.
+function needsWords(need, key, label, have) { const part = key === "embryos" ? "%" : ""; return `Needs ${need}${part} ${label}; ${have}${part} available`; }
 function formatUnpaidEffectsReason(effects) {
   if (!effects || typeof effects !== "object") return "";
   const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
@@ -1717,7 +1721,7 @@ function formatUnpaidEffectsReason(effects) {
     if (typeof delta !== "number" || delta >= 0) continue;
     const have = typeof state[key] === "number" ? state[key] : 0;
     const need = -delta;
-    if (have < need) return `Needs ${need} ${labels[key]}; ${have} available`;
+    if (have < need) return needsWords(need, key, labels[key], have);
   }
   return "";
 }
@@ -1731,7 +1735,7 @@ function formatRequiresReason(req) {
     const need = typeof rule === "number" ? rule : (rule && rule.min);
     const have = key === "survivors" ? visibleLivingCrewCount() : state[key];
     if (need !== undefined && typeof have === "number" && have < need) {
-      return `Needs ${need} ${labels[key]}; ${have} available`;
+      return needsWords(need, key, labels[key], have);
     }
   }
   const trust = req.trust;
@@ -1835,7 +1839,7 @@ function formatEffectsHtml(effects, vault) {
     let note = "";
     if (applied !== v) note = v < 0 ? " (all that's left)" : " (all it can take)";
     if (k === "embryos") note += ` (now ${cur}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
-    parts.push(`<span class="${cls}">${sign}${applied} ${labels[k]}${note}</span>`);
+    parts.push(`<span class="${cls}">${sign}${applied}${k === "embryos" ? "%" : ""} ${labels[k]}${note}</span>`);
   }
   if (vault) parts.push(`<span>${state.embryos}% of the embryos are alive</span>`);
   return parts.length ? ` <span class="choice-effects">${parts.join(" ")}</span>` : "";
@@ -2492,7 +2496,8 @@ function makeChoice(choice) {
   backlogRecordMoves("w", afterOrder, state.scene);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
-  noteChoiceMade(made); // SUN-WHAT-CHANGED-01
+  if (commanderSigning && !commanderWaits()) commanderSigning.made = made; // the form is up: it's told on the screen after it
+  else noteChoiceMade(made); // SUN-WHAT-CHANGED-01
   turnBegins(still); // SUN-THE-TURN-01, src/turn.js
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;

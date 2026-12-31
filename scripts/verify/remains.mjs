@@ -29,7 +29,7 @@ export function whatRemainsChecks(runtime) {
   const facts = [...fixture.facts];
   if (facts.length !== 5) errors.push(`primary fixture returned ${facts.length} facts, expected 5`);
   const expected = [
-    "Across the recorded orders, Future carried more weight.",
+    "Most of your orders were for the future.",
     "Rourke died with company.",
     "At the vault fault, the restart package was kept and habitation paid the cost; the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury.",
     "The Earth-era directive binding was refused; authority stayed with the living.",
@@ -167,7 +167,7 @@ export function whatRemainsChecks(runtime) {
   if (weightTrue.endingShape !== "split") {
     errors.push(`split vault must still shape endings; got ${JSON.stringify(weightTrue.endingShape)}`);
   }
-  if (weightTrue.facts[0] !== "Across the recorded orders, Future carried more weight.") {
+  if (weightTrue.facts[0] !== "Most of your orders were for the future.") {
     errors.push(`Future-leaning recorded orders still classified as split: ${JSON.stringify(weightTrue.facts[0])}`);
   }
 

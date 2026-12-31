@@ -469,9 +469,32 @@ function confirmCommanderCreate() { return commanderSigning ? signCommander() : 
 // here and shows it, without the question of who you were before the ship (L-071): that one changes the opening, and is
 // first asked on the second run. It does so with the next scene already saved, so that a reload in the middle of the form comes back to it.
 let commanderSigning = null;
+onScreenChange({ after(id) { if (id === "title" && commanderWaits()) commanderSigning = null; } }); // left by the Menu: the save comes back to the form
 function commanderToSign(id, opts) {
+  if (commanderWaits()) commanderSigning = null;
   if (state.flags.first !== "unsigned" || id !== "intro_elias") return false;
   commanderSigning = { id, opts: opts || {} };
+  if (turnHeld && turnOn() && pendingChoiceReply?.length) {
+    // SUN-GEMINI-UI-01: on a phone the answer to the last order is read first, on its own picture. The form comes with the next tap (turnShow,
+    // src/turn.js), or with the button where the whole text is shown. The reply stays pending, so the next screen keeps it in the Backlog.
+    commanderSigning.waits = true;
+    document.getElementById("story").innerHTML = `<div class="scene-text">${choiceReplyHtml(pendingChoiceReply.map(line => line.text))}</div>`;
+    document.getElementById("choices").innerHTML = `<button type="button" class="choice-btn"><span class="choice-label">Go on.</span></button>`;
+    document.querySelector("#choices > button").onclick = commanderSigns;
+    drawConversation(turnHeld);
+    beginSceneReveal();
+    return true;
+  }
+  return commanderForm();
+}
+function commanderWaits() { return !!commanderSigning?.waits; }
+function commanderSigns() {
+  Object.assign(commanderSigning, { waits: false, opts: { ...commanderSigning.opts, answered: true } });
+  clearSceneReveal();
+  turnPages = null;
+  if (!commanderForm()) showScene(state.scene, { answered: true });
+}
+function commanderForm() {
   showScreen("title");
   setCommanderSigning(true);
   if (showCommanderCreate()) return true;
@@ -500,6 +523,7 @@ function signCommander() {
   showScreen("game");
   // SUN-REVIEW-SAVES-01: nobody has seen this scene yet, also when a reload on the form has resumed into it.
   showScene(next.id, Object.assign({}, next.opts, { signed: true, resume: false, skipOnEnter: false }));
+  if (next.made) { noteChoiceMade(next.made); turnBegins(""); } // SUN-WHAT-CHANGED-01
   persistSave({ silent: true });
   return true;
 }
