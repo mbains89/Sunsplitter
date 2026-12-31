@@ -30,7 +30,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const matter of Object.keys(MATTERS)) for (const part of PARTS) {
     const id = matter + "_" + part, was = part === "one" ? [{}] : part === "two" ? MATTERS[matter].one.map(v => ({ matter_one: v })) : MATTERS[matter].two.map(v => ({ matter_one: MATTERS[matter].one[0], matter_two: v }));
     for (const flags of was) for (const [who, o] of Object.entries(COMPANY)) for (const place of MATTER_PLACES[part]) {
-      if (place === "reckon_confess" && matter !== "dream") continue; // SUN-GEMINI-FULL-02: only the dream comes between the asking and the supper
+      if (place === "reckon_confess" && matter !== "dream") continue; // SUN-GEMINI-FULL-01: only the dream comes between the asking and the supper
       const at = id + " " + who + " " + JSON.stringify(flags) + " at " + place, go = () => { start({ ...o, flags: { matter, ...flags } }); show(place); };
       go(); if (state.scene !== id) { errors.push(at + ": got " + state.scene); continue; }
       const t = text(); texts.add(t); if (broken(t)) errors.push(at + ": broken text");

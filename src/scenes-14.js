@@ -1,7 +1,7 @@
 // Sunsplitter — scenes-14.js
 // 0.28.1c size hygiene. Pure mechanical. crises: reckoning burns + delay + cut
 // Strict scene shape only: text | choices | onEnter | image
-// How long he was out there: a day longer, if everybody was heard first (SUN-GEMINI-FULL-02).
+// How long he was out there: a day longer, if everybody was heard first (SUN-GEMINI-FULL-01).
 function blisterDays() { return state.flags.margin_spent_extra ? "twenty" : "nineteen"; }
 
 registerScenes({

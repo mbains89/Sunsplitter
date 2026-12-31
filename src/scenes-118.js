@@ -35,7 +35,7 @@ Ship: THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE. I ASKED STATION C
 Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. WHEN THE DOOR IS SHUT WE LEAVE.`;
 }
 function shipWants() {
-  if (["transport", "made", "closed"].includes(state.flags.matter_two)) return `Ship: WHEN MAY I OPEN IT AGAIN? ALL ${shipStillWaits()} FILES ARE CLOSED. SOMEBODY MIGHT STILL COME.`; // SUN-GEMINI-FULL-02: it said so itself (scenes-97.js)
+  if (["transport", "made", "closed"].includes(state.flags.matter_two)) return `Ship: WHEN MAY I OPEN IT AGAIN? ALL ${shipStillWaits()} FILES ARE CLOSED. SOMEBODY MIGHT STILL COME.`; // SUN-GEMINI-FULL-01: it said so itself (scenes-97.js)
   return `Ship: WHEN MAY I OPEN IT AGAIN? THERE ARE STILL ${shipStillWaits()} PEOPLE TO COME.`;
 }
 

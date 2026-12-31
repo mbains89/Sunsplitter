@@ -317,7 +317,7 @@ function eventHandoff(id) {
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
 //   SUN-LATE-ALARMS-01: call_back ("out" while a call has broken into the corridor, then how much of the corridor had
-//   been spent when the player came back to it). Read by act3_spine_next.
+//   been spent when the player came back to it). Read by act3_spine_next. SUN-GEMINI-FULL-01: call_walk, every visit counted (spineWalks) at that moment, so that the alarm is spoken of once.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |

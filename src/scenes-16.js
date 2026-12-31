@@ -382,7 +382,7 @@ registerScenes({
       // SUN-HUB-REPEAT-01: one count per offer, so `spent` is the number of this hub's own offers the
       // run has taken, and it rises by one on every return.
       const spent = act3SpineSpent(), again = spineBackFromHer(), been = state.flags.evenings > 0 || hangoutsDone().length > 0; // SUN-WHOLE-RUN-02
-      const afterCall = state.flags.call_back === spent && (state.flags.call_walk ?? spineWalks()) === spineWalks(); // SUN-GEMINI-FULL-02: until the next visit, whoever it is to
+      const afterCall = state.flags.call_back === spent && (state.flags.call_walk ?? spineWalks()) === spineWalks(); // SUN-GEMINI-FULL-01: until the next visit, whoever it is to
       let t;
       if (spent || again || been) {
         // SUN-HUB-REPEAT-01: the vault refrain prints on one return at most, and a later return names
