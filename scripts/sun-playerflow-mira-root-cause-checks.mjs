@@ -27,8 +27,8 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
         row[name][branch] = { next: exit.next };
         continue;
       }
-      showScene("act3_lethal_mira_" + branch);
-      const exit = scenes["act3_lethal_mira_" + branch].choices[0];
+      showScene("act3_lethal_mira_board"); // SUN-SIX-SCENES-OUT-01: so is the reserve's
+      const exit = scenes.act3_lethal_mira_board.choices.find(c => c.text.startsWith("Flood the bay with the reserve."));
       row[name][branch] = { next: exit.next };
     }
   }

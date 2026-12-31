@@ -113,7 +113,7 @@ function revisitTone() {
 let showCostsSessionValue = null;
 
 // SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
-const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third", "posts"];
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_third", "posts"];
 
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
@@ -1883,8 +1883,8 @@ function resolveSceneImage(id, scene) {
   return chosen;
 }
 
-// SUN-FEWER-TAPS-01: three screens whose second one is folded away show its picture on every other run, so that it is still seen.
-const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
+// SUN-FEWER-TAPS-01, SUN-SIX-SCENES-OUT-01: screens whose second one is folded away show its picture on every other run, so that it is still seen.
+const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest", act3_lethal_mira_board: "act3_lethal_mira_reserve" };
 
 function resolveSceneImageUngated(id, scene) {
   // SUN-UNUSED-ART-SCENES-01: Amara at the far end with the list. Three runs in six; the two pictures that were here before have the other three.

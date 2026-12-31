@@ -40,7 +40,7 @@ const fixtures = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   fresh("breath"); state.promises.sela = "made"; kill("sela", "fixture"); showScene("breath_onset"); out.selaDead = list("breath_onset").map(c => c.next);
   fresh("breath"); showScene("prom_price"); out.priceUnmadeBreath = state.scene;
   // Custody keeps its own petition and exits.
-  fresh("custody"); state.promises.sela = "made"; showScene("custody_onset"); makeChoice(list("custody_onset")[0]);
+  fresh("custody"); state.promises.sela = "made"; showScene("prom_price");
   out.custody = { test: state.scene, text: story() };
   makeChoice(list("prom_price")[0]); out.custody.keepExits = list("prom_price_keep").map(c => c.text + ">" + c.next);
   fresh("custody"); showScene("prom_price"); out.priceUnmadeCustody = state.scene;

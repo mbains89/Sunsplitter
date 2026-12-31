@@ -3,28 +3,6 @@
 // Strict scene shape only: text | choices | onEnter | image
 registerScenes({
 
-  custody_onset: {
-    image: "images/custody_onset.jpg",
-    onEnter: () => {
-      if (state.crisisPath == null) state.crisisPath = "custody";
-    },
-    text: () => {
-      // SUN-CRISIS-PEOPLE-01: the crisis is met by the people standing in it. Each voice only while alive.
-      let t = `The vault hatch is warm. You put your palm on it, and take it away again.\n\n`;
-      if (isAlive("mira")) t += `"It's the pipe that takes the heat away," says Mira. "It's full. The vault is seven degrees over, and it's climbing one a shift. You won't see anything. They'll just stop being any good, one row after another, starting from the outside."\n\n`;
-      else t += `The pipe that takes the heat away is full. The vault is seven degrees over, and it's climbing. You won't see anything. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
-      t += `The heat has to go somewhere, and every pipe that could take it runs through a place where somebody sleeps.`;
-      // SUN-CALLBACKS-01: the grid order, cited by the man who enforced it. Text only.
-      // SUN-OPEN-PATHS-01: either order at the vault fault can come to this hatch.
-      if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `\n\nElias puts his own palm where yours was. "You took it off the vault to keep the ring warm. I pulled the breaker for you. Now they're both warm."`;
-      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `\n\n"You put the berths in the dark to keep this cold," says Elias. "I put the lights out for you. It's warm anyway."`;
-      return t;
-    },
-    choices: [
-      { text: "Ask everyone aboard what can be done.", next: "prom_price" }
-    ]
-  },
-
   // PRE: custody question route; supports only the two governed custody repairs
   // WRITES: thaw/sever choices pay their declared effects immediately; sever also writes Future lean
   // DEATH: none | DEAD SPEECH/APPEARANCE: Mira/Sela options are living-gated
@@ -35,6 +13,10 @@ registerScenes({
       const alone = nearlyAlone(), name = lastOneName();
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
         : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
+      // SUN-SIX-SCENES-OUT-01: what custody_onset used to say on a screen of its own.
+      t += `The pipe that takes the heat away is full. The vault is seven degrees over, and it's climbing one a shift. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `"You took it off the vault to keep the ring warm, Commander," says Elias. "I pulled the breaker for you. Now they're both warm."\n\n`;
+      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `"You put the berths in the dark to keep this cold, Commander," says Elias. "I put the lights out for you. It's warm anyway."\n\n`;
       if (isAlive("amara")) t += `Amara: The easy way is through the ring, and the ring's where we sleep. If that's the order, Commander, you'll say it to our faces.\n\n`;
       if (isAlive("mira")) t += `Mira: Cut the junction outside the hull, and the heat goes out. It's forty minutes' work, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer.\n\n`;
@@ -212,7 +194,7 @@ registerScenes({
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela has the second key. You can't open the vault by yourself any more, and neither can she.\n\n`;
       else t += crisisWayAfter("custody"); // SUN-CRISIS-BRANCHES-01
       // SUN-SELA-OFFER-PAYOFF-01: a partner heard the private custody offer in prom_price_keep, the
-      // only writer of promises.sela "kept" (custody_onset > prom_price > prom_price_keep > custody_hub,
+      // only writer of promises.sela "kept" (act3_crisis_declare > prom_price > prom_price_keep > custody_hub,
       // no romance write between). A non-shared answer closes it; custody_shared pays it. Text only.
       // SUN-PROMISE-BREATH-01: prom_price_keep also keeps the promise on Breath, where the offer is
       // gated off and this scene is never reached.
@@ -256,7 +238,7 @@ const livingCastImageOnly = {
   lena_shower: ["lena"], mira_shower: ["mira"],
   lena_rear: ["lena"], mira_rear: ["mira"], amara_rear: ["amara"], sela_rear: ["sela"],
   tomas_break: ["tomas"], act3_lethal_tomas_cost: ["tomas"],
-  act3_lethal_mira_board: ["mira"], act3_lethal_mira_reserve: ["mira"]
+  act3_lethal_mira_board: ["mira"]
 };
 function requireLivingCast(ids, cast, next, options = {}) {
   for (const id of ids.split(" ")) {
@@ -324,7 +306,7 @@ for (const [test, holder, next, patients] of [["vent", "amara", "prom_deck4", ["
 // an absent holder exits to the hub of the path the run is on. This replaces the Custody-only exit
 // registered in the shared test loop above; cast and options are unchanged.
 requireLivingCast("prom_price prom_price_keep prom_price_break", ["sela"],
-  () => state.crisisPath === "breath" ? "breath_hub" : "custody_hub");
+  () => { if (state.crisisPath == null) state.crisisPath = "custody"; return state.crisisPath === "breath" ? "breath_hub" : "custody_hub"; }); // SUN-SIX-SCENES-OUT-01: the order leads here
 for (const who of ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]) {
   requireLivingCast(`offshift_${who}`, [who], "faction_split");
 }

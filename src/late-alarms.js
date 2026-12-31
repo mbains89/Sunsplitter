@@ -129,8 +129,8 @@ Mira: Private isn't a veto. I'd pick the third one. If you want to stop me, you'
 function miraLeftOneOutChoices() {
   const next = miraAfter();
   const list = [
-    { text: "Flood the bay with the reserve. Nobody goes in.", flag: { said_mira: "reserve" }, next: "act3_lethal_mira_reserve",
-      effects: { supplies: -9 }, requires: { supplies: { min: 9 } }, alive: "mira" },
+    { text: "Flood the bay with the reserve. Nobody goes in.", flag: { said_mira: "reserve" }, next,
+      effects: { supplies: -9 }, requires: { supplies: { min: 9 } }, alive: "mira", reply: miraReserveReply() },
     { text: "Cut the collar. We lose a piece of the drive.", flag: { said_mira: "collar" }, next,
       effects: { integrity: -8 }, requires: { integrity: { min: 18 } }, alive: "mira", reply: [
         `A piece of the drive as long as a bus turns over slowly outside the window, with one end of it still glowing.`,

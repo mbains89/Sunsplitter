@@ -35,7 +35,7 @@ registerScenes({
     choices: [
       { text: "Put the pump on the vault. We'll fight for the air by hand.", next: "breath_onset",
         reply: [{ who: "mira", text: `Mira: On the vault. Then tell everybody to breathe slowly. I mean it. It helps.` }] },
-      { text: "Put the pump on the air. We'll save the vault by hand.", next: "custody_onset",
+      { text: "Put the pump on the air. We'll save the vault by hand.", next: "prom_price",
         reply: [{ who: "mira", text: `An hour later the corridors smell of nothing at all.\n\nMira: That's the easy one done. Bring gloves.` }] }
     ]
   },

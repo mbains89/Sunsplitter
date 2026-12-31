@@ -24,7 +24,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const w of LATE) if (!away.includes(w)) state.recovered[w] = true; for (const w of dead) kill(w, "test");
     Object.assign(state, { integrity: 60, supplies: 40, cohesion: 50, embryos: 80, survivors: 9 }); state.flags.telling = telling; state.flags.junctionChoice = "none"; if (sac) state.flags.vault_sacrifice = sac; };
   const names = (t, at) => { for (const w of CREW) if (!isAlive(w) && new RegExp("\\\\b" + crew[w].first + "\\\\b").test(t)) errors.push(at + ": " + w + " is named"); if (/undefined|null|\\[object|NaN|=>|\\u2014/.test(t)) errors.push(at + ": broken text"); };
-  const ANSWERS = [["breath_onset", "breath"], ["custody_onset", "custody"]], said = {};
+  const ANSWERS = [["breath_onset", "breath"], ["custody_hub", "custody"]], said = {};
   for (const sac of ["living", "future", "split", null]) for (const telling of ["a", "b"]) for (const [dead, away] of [[[], []], [["lena"], []], [["mira"], []], [["elias"], []], [["jiro"], []], [["tomas"], []], [["lena", "mira"], []], [["lena", "jiro"], []], [[], LATE], [CREW, []]]) {
     const at = (sac || "no order") + "/" + telling + " without " + dead.concat(away);
     for (const [n, [onset, path]] of ANSWERS.entries()) {
@@ -40,7 +40,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     }
   }
   // The heat, in a run that had already spent some of the vault.
-  const vault = {}; for (const sac of ["living", "future"]) { start(sac, "a"); state.crisisPath = "custody"; show("custody_onset"); const elias = text(); show("custody_possession"); const kept = text(); vault[sac] = [elias, kept, whatRemainsCrisisFact()]; }
+  const vault = {}; for (const sac of ["living", "future"]) { start(sac, "a"); state.crisisPath = "custody"; show("custody_hub"); const elias = text(); show("custody_possession"); const kept = text(); vault[sac] = [elias, kept, whatRemainsCrisisFact()]; }
   // Each crisis has its seven answers, whichever order was given.
   const open = {}; for (const sac of ["living", "future"]) for (const path of ["breath", "custody"]) { start(sac, "a"); Object.assign(state.flags, { dawn_end: "hand", tug: "berthed", tug_with: "mira", tug_tree: "bay" }); state.crisisPath = path; open[sac + "/" + path] = scenes[path + "_hub"].choices.filter(c => (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects)).length; }
   // Tomas's promise, and the last run.
@@ -56,7 +56,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors.slice(0, 20), []);
 assert.equal(out.asked, 160);
 for (const telling of ["a", "b"]) assert.equal(new Set(["living", "future", "split"].map(sac => out.said[sac + telling])).size, 3, `telling ${telling}: the order at the fault is not said`);
-assert.ok(out.vault.living[0].includes("You took it off the vault to keep the ring warm.") && !out.vault.living[0].includes("in the dark to keep the vault cold"), "Elias quotes the wrong order");
+assert.ok(out.vault.living[0].includes("You took it off the vault to keep the ring warm, Commander,") && !out.vault.living[0].includes("in the dark to keep this cold"), "Elias quotes the wrong order");
 assert.ok(out.vault.future[0].includes("in the dark to keep this cold") && !out.vault.future[0].includes("You took it off the vault"), "Elias quotes the wrong order");
 assert.ok(!/whole/.test(out.vault.living[1] + out.vault.living[2]) && /whole/.test(out.vault.future[1]) && /whole/.test(out.vault.future[2]), "the vault is whole in the wrong run");
 for (const [run, answers] of Object.entries(out.open)) assert.equal(answers, 6, `${run}: ${answers} answers open`);

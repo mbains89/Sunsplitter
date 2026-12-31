@@ -10,11 +10,11 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 15; // since SUN-WEEKS-01: 15, 13 and 12 pass, in 1,580, 2,540 and 2,940 runs; 14 misses suite_night in 4,000
+const SEED = 13; // since SUN-WEEKS-01 with SUN-SIX-SCENES-OUT-01, 12 to 15 all pass, in 2,280 to 2,580 runs
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   course_men: "only in a run from before SUN-BIG-ORDERS-01, where the player chose which rescue is first; now the ship is nearer to one",
-  act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
+  act3_crisis_router: "redirect-only: onEnter always returns act3_crisis_declare",
   rooms_on: "redirect-only: onEnter always returns roomsNext() (SUN-REBUILD-SHIP-01)",
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",

@@ -3,13 +3,13 @@
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
-// SCENE_IDS: lost_crate, lost_second, lost_third, lost_bottom
+// SCENE_IDS: lost_crate, lost_third, lost_bottom
 // SPINE: asideHandoff(id), called by showScene in front of eventHandoff, puts this after the first of the run's early
 //   events. Every way out goes to asideExit(), and eventHandoff sends the run on to its next event.
 // PRECONDITIONS: at least three of the five who are aboard at launch are alive (lostOpen). Everybody named is gated by isAlive.
-// THE GAME: three things (LOST_THINGS, drawn at a new run, no two with the same owner). Each says something about whoever lost
+// THE GAME: two things (three in an older run, SUN-SIX-SCENES-OUT-01; LOST_THINGS, drawn at a new run, no two with the same owner). Each says something about whoever lost
 //   it, and the player takes it to somebody. The owner says so, and anybody else says what they think of being asked.
-// STATE WRITES: flags lost_bag (the three things, joined with "-", drawn at a new run), lost_gave (who was asked, joined with
+// STATE WRITES: flags lost_bag (the things, joined with "-", drawn at a new run), lost_gave (who was asked, joined with
 //   "-"), lost_end ("in", then LOST_ENDS); affinity of an owner; declared integrity, supplies and cohesion.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: a thing whose owner is dead is left out of the crate, and nobody dead is asked.
 // IMAGE: REUSE of a people-free plate only. Wanted: a gray crate in a corridor, LOST PROPERTY on the lid, one glove on top.
@@ -55,13 +55,13 @@ const LOST_WRONG = {
 function lostDrawn() { return String(state.flags.lost_bag || "").split("-").filter(key => LOST_KEYS.includes(key)); }
 function lostAsked() { return String(state.flags.lost_gave || "").split("-").filter(who => LOST_OWNERS.includes(who)); }
 function lostRight() { const bag = lostDrawn(); return lostAsked().filter((who, n) => bag[n] && LOST_THINGS[bag[n]].who === who).length; }
-// The crate turns up only when the owners of all three things are there to have lost them.
-function lostOpen() { const bag = lostDrawn(); return bag.length === 3 && bag.every(key => isAlive(LOST_THINGS[key].who)); }
+// The crate turns up only when the owners of everything in it are there to have lost them.
+function lostOpen() { const bag = lostDrawn(); return bag.length >= 2 && bag.every(key => isAlive(LOST_THINGS[key].who)); }
 
 // Drawn at a new run that has the crate (drawAside).
 function drawLost() {
   const owners = [...LOST_OWNERS], bag = [];
-  while (bag.length < 3) {
+  while (bag.length < 2) {
     const who = owners.splice(Math.floor(chance() * owners.length), 1)[0], things = LOST_KEYS.filter(key => LOST_THINGS[key].who === who);
     bag.push(things[Math.floor(chance() * things.length)]);
   }
@@ -79,6 +79,7 @@ function lostAsk(n, next) {
       ...(right ? { effects: LOST_PAYS[who], affinity: { [who]: 2 } } : { effects: { cohesion: 1 } }) };
   });
 }
+function lostNext() { return Math.min(lostAsked().length, Math.max(1, lostDrawn().length - 1)); }
 function lostThing(n) { const thing = LOST_THINGS[lostDrawn()[n]]; return thing ? thing.text : `There isn't much in it.`; }
 
 // One line in the ending. Text only.
@@ -98,42 +99,30 @@ registerScenes({
     image: "images/corridor_variant_2.jpg",
     text: () => `There's a crate behind the laundry with LOST PROPERTY on the lid. Under that, somebody has added a form. It says that any item not collected in THREE DAYS will be DISTRIBUTED AT THE DISCRETION OF THE COMMANDER. The three days were up this morning.
 
-Most of it is single gloves. There are three things that somebody must be missing.
+Most of it is single gloves. There are ${numberWord(Math.max(2, lostDrawn().length))} things that somebody must be missing.
 
 The first one's on top. ${lostThing(0)}`,
     get choices() {
-      return [...lostAsk(0, "lost_second"), { text: "Put the lid back on. If they want it, they'll come for it.", next: asideExit(), effects: { cohesion: 1 }, flag: { lost_end: "left" },
+      return [...lostAsk(0, "lost_third"), { text: "Put the lid back on. If they want it, they'll come for it.", next: asideExit(), effects: { cohesion: 1 }, flag: { lost_end: "left" },
         reply: [`You're halfway up the corridor when you go back, and wipe the dust off the lid, so that people can read it.`] }];
     }
   },
 
-  // PRE: one thing taken round | WRITES: lost_gave, by choice; as above | DEATH: none | IMAGE: as above
-  lost_second: {
-    image: "images/corridor_variant_2.jpg",
-    text: () => `${lostRight() === 1 ? `That's one. You go back to the crate a little faster than you came.` : `You put it back, on the left, where you'll remember that you've tried it.`}
-
-You have to move a whole layer of gloves to get to the next one. ${lostThing(1)}`,
-    get choices() { const asks = lostAsk(1, "lost_third"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_third" }]; }
-  },
-
-  // PRE: two things taken round | WRITES: lost_gave, by choice; as above | DEATH: none | IMAGE: as above
+  // PRE: one thing taken round (two in an older run) | WRITES: lost_gave, by choice; as above | DEATH: none | IMAGE: as above
   lost_third: {
     image: "images/corridor_variant_2.jpg",
     text: () => `By now, people have noticed you going up and down with things in your hands. A door opens as you go by, and shuts again.
 
-The last one has got itself inside a hat. ${lostThing(2)}`,
-    get choices() { const asks = lostAsk(2, "lost_bottom"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_bottom" }]; }
+The last one has got itself inside a hat. ${lostThing(lostNext())}`,
+    get choices() { const asks = lostAsk(lostNext(), "lost_bottom"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_bottom" }]; }
   },
 
-  // PRE: three things taken round | WRITES: lost_end, by choice; declared supplies and cohesion | DEATH: none | IMAGE: as above
+  // PRE: everything taken round | WRITES: lost_end, by choice; declared supplies and cohesion | DEATH: none | IMAGE: as above
   lost_bottom: {
     image: "images/corridor_variant_2.jpg",
-    text: () => `${[
-      `None of them has gone home. You line them up on the edge of the crate. By supper there's a queue, and in the morning all three of them are gone. Nobody will say who took what.`,
-      `One of them has gone home. You leave the other two out on the lid, and look the other way, and in the morning they're gone as well.`,
-      `Two of them have gone home. The third one you leave out on the lid. In the morning it's gone, and there's a note. It says THANKS, and it isn't signed.`,
-      `All three of them have gone home. You didn't know that you knew these people. You stand there for a while with your hands empty.`
-    ][lostRight()]}
+    text: () => `${!lostRight() ? `Nothing has gone home. You line it all up on the edge of the crate. By supper there's a queue, and in the morning it's gone. Nobody will say who took what.`
+      : lostRight() < lostDrawn().length ? `One of them has gone home. You leave what's left out on the lid. In the morning it's gone, and there's a note. It says THANKS, and it isn't signed.`
+      : `They've all gone home. You didn't know that you knew these people. You stand there for a while with your hands empty.`}
 
 There's one more thing, at the very bottom, under the gloves. It's a postcard. The picture on the front is of this ship, from the outside, with the sun on it. It's addressed to WHOEVER'S IN CHARGE, and all it says is WISH YOU WERE HERE.`,
     get choices() {
