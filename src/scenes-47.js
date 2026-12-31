@@ -100,7 +100,7 @@ Sela steps up beside you. Not behind.
 
 It isn't a whole sentence. You've never heard her leave one unfinished. She hears it too, and she stops, and begins again properly.
 
-"You said: no one will use you as the price of their fear. I kept that one, and now I will not. I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
+"You said: I won't let them have you. I kept that one, and now I will not. I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
     },
     get choices() { return [ priceTestExit() ]; }
   }

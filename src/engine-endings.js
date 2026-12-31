@@ -53,7 +53,7 @@ const ENDING_MEMORIES = [
   [/^You promised Elias/, "You promised Elias that he'd hear it first if Deck Four came back.", "elias"],
   [/^You promised Lena/, "You promised Lena that you'd never kill one of them to keep her.", "lena"],
   [/^You promised Mira/, "You promised Mira that the living would decide what comes next.", "mira"],
-  [/^You promised Sela/, "You promised Sela that nobody would make her pay for being frightened.", "sela"],
+  [/^You promised Sela/, "You promised Sela that you wouldn't let the others have her, whatever they were afraid of.", "sela"],
   [/^You promised Tomas|^If the vault and the living need the same mercy/, "You promised Tomas that the living would get the mercy before the vault did.", "tomas"],
   [/^You took Lena's succession notes/, "Lena gave you her succession notes, and told you how she wanted it to end. You know both of them by heart."],
   [/^You counted Lena's cabinet/, "You counted Lena's cabinet with her one night, every line of it, and nothing was missing. It was a better evening than it sounds."],
