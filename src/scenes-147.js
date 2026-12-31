@@ -107,9 +107,9 @@ ${elias ? `"This is a checkpoint," says Elias, who's on his rounds. Tomas looks 
     }
   },
 
-  // PRE: LIVES_BEATS.sofa_out | WRITES: sofa_end by choice | DEATH: none | IMAGE: REUSE images/corridor_bunks_music.jpg (people-free)
+  // PRE: LIVES_BEATS.sofa_out | WRITES: sofa_end by choice | DEATH: none | IMAGE: images/sofa_out.jpg with Elias, Tomas and Jiro aboard, or else images/corridor_bunks_music.jpg (people-free)
   sofa_out: {
-    image: "images/corridor_bunks_music.jpg",
+    image: "images/sofa_out.jpg", // SUN-GPT-PICTURES-08
     onEnter: () => { if (!state.flags.sofa || sofaWaits()) return "lives_back"; bandMore(); },
     get text() {
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro"), long = state.flags.months ? "months" : "weeks";

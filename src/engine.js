@@ -2127,7 +2127,7 @@ const PLATE_FACES = {
   // the official portraits. observation.jpg and vess_boarding.jpg change the render; the rest are
   // defensive (their scenes are already guarded upstream).
   "images/observation.jpg": ["elias", "tomas"],
-  "images/vess_boarding.jpg": ["vess", "lena"],
+  "images/vess_boarding.jpg": ["vess"], // SUN-GPT-PICTURES-08: Vess comes aboard alone
   "images/act3_reckoning_pattern.jpg": ["tomas", "lena", "mira", "sela"],
   "images/arc_future_3.jpg": ["mira", "jiro"],
   "images/power_crisis.jpg": ["mira"],
@@ -2240,6 +2240,9 @@ const PLATE_FACES = {
   "images/opening_blister.jpg": ["jiro"],
   "images/opening_hatch.jpg": ["lena"], // SUN-OPENING-PICTURES-03
   "images/mend_sela.jpg": ["sela"], "images/evening_sela.jpg": ["sela"], // SUN-GPT-PICTURES-01
+  // SUN-GPT-PICTURES-08: each made for its scene, where a borrowed picture showed somebody else or nobody.
+  "images/crisis_pump.jpg": ["mira"], "images/vault_opens.jpg": ["mira", "elias"],
+  "images/sofa_out.jpg": ["elias", "tomas", "jiro"], "images/locked_in.jpg": ["elias"], "images/half_after.jpg": ["mira", "jiro"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2291,7 +2294,13 @@ const PLATE_FACE_FALLBACK = {
   "images/act2_tether_vent.jpg": "images/ship_water_vent.jpg",
   "images/act3_reckoning_heading.jpg": "images/correction_burn.jpg",
   "images/status_roll.jpg": "images/roll_outside_medical.jpg",
-  "images/competence_watch.jpg": "images/observation_bridge_alt_2.jpg"
+  "images/competence_watch.jpg": "images/observation_bridge_alt_2.jpg",
+  // SUN-GPT-PICTURES-08: an empty place that fits, or the empty picture the scene showed before.
+  "images/crisis_pump.jpg": "images/corridor_pressure_3.jpg",
+  "images/vault_opens.jpg": "images/art_r2_vault_racks.jpg",
+  "images/sofa_out.jpg": "images/corridor_bunks_music.jpg",
+  "images/locked_in.jpg": "images/spine_late_night.jpg",
+  "images/half_after.jpg": "images/art_r2_observation_wreck.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];

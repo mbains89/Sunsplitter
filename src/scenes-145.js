@@ -226,9 +226,9 @@ She has the same form with her. This time it's her own name on it, and the line 
 
   // ═══ Elias ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.locked_in | WRITES: want_elias by choice | DEATH: none | IMAGE: REUSE images/spine_late_night.jpg (people-free)
+  // PRE: LIVES_BEATS.locked_in | WRITES: want_elias by choice | DEATH: none | IMAGE: images/locked_in.jpg (Elias, through the window in the door)
   locked_in: {
-    image: "images/spine_late_night.jpg",
+    image: "images/locked_in.jpg", // SUN-GPT-PICTURES-08
     onEnter: () => ownStart("elias"),
     get text() {
       const loud = whoElse("amara", "vess", "mira", "lena");
