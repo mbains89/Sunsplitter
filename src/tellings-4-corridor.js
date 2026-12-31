@@ -172,7 +172,7 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
       sela: `Sela has the same blanket on yes and on no, and a note, in small tidy letters: "Either way, may I be there?"`
     }).filter(([who]) => isAlive(who)).map(([, line]) => line);
     if (stakes.length) t += stakes.join(" ") + `\n\n`;
-    return t + `"Nobody is on there for dying," says Jiro. "Somebody asked me to put it in. I told them that the book was shut, and I went for a walk."\n\nThere's one page folded back on itself, with a pin through it.`;
+    return t + `"Nobody is on there for dying," says Jiro. "Somebody asked me to put it in. I told them that the book was shut, and I went for a walk."${bookPinnedThere() ? `\n\nThere's one page folded back on itself, with a pin through it.` : ``}`;
   },
 
   act3_lethal_elias_order: () => {

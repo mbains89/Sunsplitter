@@ -27,6 +27,7 @@ const RETIRED = {
   ship_memory_payoff: "final_choice",
   pair_triage_after: "act3_reckoning_pattern", pair_seal_after: "act3_spine_next", pair_burn_after: "act3_spine_next", pair_fix_after: "act3_spine_next", // SUN-OPEN-PATHS-01; the folds are pinned in crew-friction
   vess_cost: "vess_signal" // SUN-DIET-VESS-MERGE-01: merged, not folded; the exit is the merged screen itself
+  , custody_onset: "prom_price", reckon_memory: "sun_payoff", act3_lethal_mira_reserve: "faction_split|mira_root_cause", wakeup_more: "wakeup_box", wakeup_last: "wakeup_box", lost_second: "lost_third" // SUN-SIX-SCENES-OUT-01
 };
 const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });";
 // [label, setup, from scene, choice text prefix, expected next scene, reply lines (exact), expected

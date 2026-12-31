@@ -17,7 +17,7 @@ const CASES = [
   ["mira board / Mira / drive first", "act3_lethal_mira_board", "mira", "I'm only pointing out that it's written down", "mark('mira', 'drive_first');"],
   ["mira board / Mira / people first", "act3_lethal_mira_board", "mira", "I'm a person. I'm also the repair", "mark('mira', 'people_first');"],
   ["breath onset / Tomas / share in the count", "breath_onset", "tomas", "when I count the mouths", "kill('lena', 'resources diverted to the vault');"],
-  ["custody onset / Elias / vault kept cold", "custody_onset", "elias", "I put the lights out for you", "state.flags.vault_sacrifice = 'future';"],
+  ["custody hub / Elias / vault kept cold", "custody_hub", "elias", "I put the lights out for you", "state.flags.vault_sacrifice = 'future';"],
   ["reckon public / Mira / binding refused", "reckon_public", "mira", "The living kept the vote", "state.promises.mira = 'kept';"],
   ["reckon public / Mira / binding accepted", "reckon_public", "mira", "nobody gets a vote. I still can't", "state.promises.mira = 'broken';"],
   ["reckon public / Amara's plate / vented pocket", "reckon_public", "tomas", "has not set a plate for you", "state.promises.amara = 'broken';"],

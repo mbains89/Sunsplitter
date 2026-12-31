@@ -73,7 +73,6 @@ registerScenes({
       const next =
         r === "public" ? "reckon_public" :
         r === "suppress" ? "reckon_suppress" :
-        r === "memory" ? "reckon_memory" :
         r === "truth" ? "reckon_truth" :
         "sun_payoff";
       return [

@@ -19,13 +19,14 @@ function petitionMarks() {
 registerScenes({
 
   // SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 5): the petition test runs on both crisis
-  // paths. Custody reaches it from custody_onset and returns to custody_hub; Breath reaches it from
+  // paths. Custody reaches it from act3_crisis_declare and returns to custody_hub; Breath reaches it from
   // breath_onset (Sela's promise made, Sela alive) and returns to breath_hub. Only the opening of the
   // petition, Sela's keep speech and the exit differ by path.
   // PRE: promises.sela made && isAlive(sela) | WRITES: none on entry | DEATH: none | IMG: reuse
   prom_price: {
     image: "images/vault_reveal.jpg",
     onEnter: () => {
+      if (state.crisisPath == null) state.crisisPath = "custody"; // SUN-SIX-SCENES-OUT-01: breath_onset has set its own by now
       if (state.promises.sela !== "made" || !isAlive("sela")) return state.crisisPath === "breath" ? "breath_hub" : "custody_hub";
     },
     get text() {

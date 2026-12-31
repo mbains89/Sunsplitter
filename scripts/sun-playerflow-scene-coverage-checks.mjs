@@ -14,7 +14,7 @@ const SEED = 12; // 12, 14 and 15 pass, in 1,740, 3,080 and 3,440 runs; 13 neede
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   course_men: "only in a run from before SUN-BIG-ORDERS-01, where the player chose which rescue is first; now the ship is nearer to one",
-  act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
+  act3_crisis_router: "redirect-only: onEnter always returns act3_crisis_declare",
   rooms_on: "redirect-only: onEnter always returns roomsNext() (SUN-REBUILD-SHIP-01)",
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",

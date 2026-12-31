@@ -57,7 +57,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     row.exits[id] = [...new Set(choicesOf(id).map(c => c.next))].sort();
   }
 
-  // Targeted renders driven through custody_onset > prom_price > keep|break > custody_hub > answer.
+  // Targeted renders driven through prom_price > keep|break > custody_hub > answer.
   const ANSWERS = { possession_treat: ["custody_possession", "Treat"], possession_seal: ["custody_possession", "Seal"], thawed: ["custody_thaw"], severed: ["custody_severed"], shared: ["custody_shared"] };
   const drive = ({ partner, promise, test, answer, selaDead }) => {
     resetRunState(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
@@ -67,8 +67,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     if (selaDead) kill("sela", "fixture death before the custody test");
     const screens = [];
     const seen = () => screens.push({ id: state.scene, text: story() });
-    showScene("custody_onset"); seen();
-    makeChoice(choicesOf("custody_onset")[0]); seen();
+    showScene("prom_price"); seen(); // SUN-SIX-SCENES-OUT-01: straight from the order
     if (state.scene === "prom_price") {
       makeChoice(choicesOf("prom_price").find(c => c.next === (test === "break" ? "prom_price_break" : "prom_price_keep"))); seen();
       makeChoice(choicesOf(state.scene)[0]); seen();
@@ -170,7 +169,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   for (let r = 0; r < ${RUNS}; r++) {
     const plan = r % 7;
     const steer = plan < 6, partner = plan < 4 || plan === 5;
-    const prefer = new Set(["custody_onset", "quiet_sela", "prom_make_sela", "prom_r_sela", plan === 5 ? "prom_price_break" : "prom_price_keep"]);
+    const prefer = new Set(["quiet_sela", "prom_make_sela", "prom_r_sela", plan === 5 ? "prom_price_break" : "prom_price_keep"]);
     if (partner) { prefer.add("bond_sela"); prefer.add("romance_sela_1"); }
     const hubPick = plan < 4 ? HUB[plan] : HUB[Math.floor(r / 7) % 3];
     resetRunState(); showScene("wake");

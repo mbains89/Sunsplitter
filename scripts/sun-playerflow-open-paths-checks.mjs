@@ -24,7 +24,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const w of LATE) if (!away.includes(w)) state.recovered[w] = true; for (const w of dead) kill(w, "test");
     Object.assign(state, { integrity: 60, supplies: 40, cohesion: 50, embryos: 80, survivors: 9 }); state.flags.telling = telling; state.flags.junctionChoice = "none"; if (sac) state.flags.vault_sacrifice = sac; };
   const names = (t, at) => { for (const w of CREW) if (!isAlive(w) && new RegExp("\\\\b" + crew[w].first + "\\\\b").test(t)) errors.push(at + ": " + w + " is named"); if (/undefined|null|\\[object|NaN|=>|\\u2014/.test(t)) errors.push(at + ": broken text"); };
-  const ANSWERS = [["breath_onset", "breath"], ["custody_onset", "custody"]], said = {};
+  const ANSWERS = [["breath_onset", "breath"], ["custody_hub", "custody"]], said = {};
   for (const sac of ["living", "future", "split", null]) for (const telling of ["a", "b"]) for (const [dead, away] of [[[], []], [["lena"], []], [["mira"], []], [["elias"], []], [["jiro"], []], [["tomas"], []], [["lena", "mira"], []], [["lena", "jiro"], []], [[], LATE], [CREW, []]]) {
     const at = (sac || "no order") + "/" + telling + " without " + dead.concat(away);
     for (const [n, [onset, path]] of ANSWERS.entries()) {
@@ -40,7 +40,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     }
   }
   // The heat, in a run that had already spent some of the vault.
-  const vault = {}; for (const sac of ["living", "future"]) { start(sac, "a"); state.crisisPath = "custody"; show("custody_onset"); const elias = text(); show("custody_possession"); const kept = text(); vault[sac] = [elias, kept, whatRemainsCrisisFact()]; }
+  const vault = {}; for (const sac of ["living", "future"]) { start(sac, "a"); state.crisisPath = "custody"; show("custody_hub"); const elias = text(); show("custody_possession"); const kept = text(); vault[sac] = [elias, kept, whatRemainsCrisisFact()]; }
   // Each crisis has its seven answers, whichever order was given.
   const open = {}; for (const sac of ["living", "future"]) for (const path of ["breath", "custody"]) { start(sac, "a"); Object.assign(state.flags, { dawn_end: "hand", tug: "berthed", tug_with: "mira", tug_tree: "bay" }); state.crisisPath = path; open[sac + "/" + path] = scenes[path + "_hub"].choices.filter(c => (!c.alive || isAlive(c.alive)) && (!c.requires || meetsRequirements(c.requires)) && canAffordEffects(c.effects)).length; }
   // Tomas's promise, and the last run.
