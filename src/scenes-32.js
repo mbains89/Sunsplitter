@@ -48,7 +48,7 @@ registerScenes({
     get choices() {
       const opts = [];
       if (!eveningSpent() && hasOpenRomanceGates()) {
-        opts.push({ text: "There's still time to knock on somebody else's door.", next: "intimacy_window" });
+        opts.push({ text: "Knock on somebody else's door. There's still time.", next: "intimacy_window" });
       }
       for (const who of ["mira", "amara", "sela", "lena"]) {
         if (pursuitTonight(who)) opts.push({ text: PURSUIT_LABELS[who], next: "pursuit_" + who, alive: who });
