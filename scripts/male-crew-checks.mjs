@@ -10,7 +10,7 @@ export function maleCrewChecks(runtime) {
   check("fresh-run Elias and recovered Jiro follow-through are reachable once", `(() => {
     const legal = choiceIsOpen;
     for (const [who, beat] of [["elias", "bond_elias_mending"], ["jiro", "bond_jiro_distance"]]) {
-      localStorage.clear(); startGame(); if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
+      localStorage.clear(); const shorter = drawBigOrders; drawBigOrders = () => {}; startGame(); drawBigOrders = shorter; /* SUN-BIG-ORDERS-01: the longer road of a run drawn before it */ if (typeof advancePastCommanderCreate === "function") advancePastCommanderCreate(); finishCinematic();
       const path = [], visits = new Map();
       for (let step = 0; step < 240 && state.scene !== beat; step++) {
         const id = state.scene, scene = scenes[id];

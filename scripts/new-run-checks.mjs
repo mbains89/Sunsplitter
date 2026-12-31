@@ -59,12 +59,12 @@ export function newRunChecks(runtime) {
     // SUN-EVENT-ORDER-01: a new run also holds its drawn order of events. A whole order is taken out before the
     // comparison; a part order, or anything else, stays in and fails it.
     const withoutOrder = value => {
-      const flags = { ...value.flags };
+      const flags = { ...value.flags }, big = flags.orders === "big" && isSideList(sidesOf(flags).join("-")); // SUN-BIG-ORDERS-01: one alarm and the seal, with a side story or none
       for (const group of Object.values(EVENT_GROUPS)) {
         const drawn = String(flags[group.left]).split("-"), keys = Object.keys(group.entries);
         if (group.draw) { // SUN-EARLY-EVENTS-01: some of them, always the seal, and otherwise none that last run had
           const was = String(flags.act1_was || "").split("-");
-          if (drawn.length !== group.draw || new Set(drawn).size !== group.draw || !group.always.every(key => drawn.includes(key)) || flags.act1_drawn !== flags[group.left]
+          if (!(big ? [2, 3].includes(drawn.length) : drawn.length === group.draw) || new Set(drawn).size !== drawn.length || !group.always.every(key => drawn.includes(key)) || flags.act1_drawn !== flags[group.left]
             || !drawn.every(key => keys.includes(key) && (group.always.includes(key) || !was.includes(key)))) continue;
           delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
         } else if (flags.calls_drawn === flags[group.left] && drawn.sort().join() === keys.sort().join()) { // SUN-REVIEW-SAVES-01: kept for the same ship
@@ -81,6 +81,7 @@ export function newRunChecks(runtime) {
       }
       for (const [place, { draws }] of Object.entries(RESCUE_TROUBLES)) { // SUN-RESCUE-TROUBLE-01
         const drawn = flags[place + "_trouble"];
+        if (big && drawn === undefined) { delete flags[place + "_was"]; continue; }
         if (Object.keys(draws).includes(drawn) && drawn !== flags[place + "_was"]) { delete flags[place + "_trouble"]; delete flags[place + "_was"]; }
       }
       const game = flags.aside === "locker" ? LOCKER_CODES.includes(flags.locker_code) && LOCKER_HOLDS.includes(flags.locker_holds) && flags.locker_holds !== flags.locker_was && !flags.shop_limit
@@ -97,6 +98,7 @@ export function newRunChecks(runtime) {
       if (roomLists(ROOMS_DRAWN).includes(flags.rooms_draw) && flags.rooms_draw !== flags.rooms_was && flags.rooms_draw.split("-").includes(flags.rooms_frail)) { // SUN-REBUILD-SHIP-01
         delete flags.rooms_draw; delete flags.rooms_frail; delete flags.rooms_was;
       }
+      if (big) { if (!flags.matter) delete flags.matter_was; for (const flag of ["orders", "early_side", "side_long", "side_small", "side_turn", "sides_was"]) delete flags[flag]; }
       return { ...value, flags };
     };
     const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));
