@@ -28,7 +28,7 @@ function signalSpoonsChoices(heardElias) {
     ...(heardElias ? [] : [{ text: "Before you put it down, hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),
     { text: "Put yours by the kettle. Hold course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 },
       reply: [`The voice gets as far as the position again, and Mira turns the speaker down. ${amara ? `Amara takes her spoon back and wipes it on her sleeve, and she doesn't say anything.` : `Nobody touches the spoons until morning.`}`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
-    { text: "Keep it. Ask Mira what else is in the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
+    { text: "Keep your spoon. Ask Mira what else is in the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
       reply: [{ who: "mira", text: `Mira gives it three hours of spare power. "I can read forty percent of who it is," she says. "That isn't enough to put a name to it, and I won't guess." You find the spoon in your pocket when you go to bed.` }] }
   ];
 }

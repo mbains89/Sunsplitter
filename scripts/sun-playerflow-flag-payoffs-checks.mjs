@@ -110,7 +110,7 @@ for (const k of ["both", "selaOnly", "eliasOnly", "eliasLater"]) assert.ok(V[k].
 assert.ok(!V.neither.offered && V.neither.flags.read === undefined, "vault neither: the read is offered with no one at the terminal");
 const sela = v => v.paragraphs[at("sela")], elias = v => v.paragraphs[at("elias")];
 for (const k of ["both", "selaOnly"]) {
-  assert.ok(V[k].readText.includes("Sela does not thank you"), `vault ${k}: Sela should be at the terminal`);
+  assert.ok(V[k].readText.includes("Sela moves her finger down one line"), `vault ${k}: Sela should be at the terminal`);
   assert.equal(count(sela(V[k]), SELA), 1, `vault ${k}: Sela line missing: ${sela(V[k])}`);
   assert.ok(!/manifest count/.test(elias(V[k])), `vault ${k}: Elias credited for Sela's read`);
 }

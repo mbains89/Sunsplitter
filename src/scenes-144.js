@@ -51,8 +51,8 @@ const POSTS_SAY = {
 const POSTS_ASKED = {
   crawl: { jiro: `Jiro has put himself down for the crawl space. He's the right size, and he always says yes.`, amara: `Amara has put herself down for the crawl space. She did it fast, and then she went and stood by the door.` },
   door: { elias: `Elias has put himself down for the door. He has gone over his name twice.`, tomas: `Tomas has put himself down for the door. He's being very polite about it.\n\nTomas: Somebody has to.` },
-  count: { mira: `Mira has put herself down for the count. She has also corrected the clock.`, vess: `Vess has put herself down for the count.\n\nVess: I'm good at logs. It's like a log.` },
-  wheel: { sela: `There's a yellow circle next to the wheel.\n\nSela: I am stronger than I look.`, lena: `Lena has put herself down for the wheel.\n\nLena: Don't look at me like that.` }
+  count: { mira: `Mira has put herself down for the count. She has also corrected the clock.`, vess: `Vess has put herself down for the count.\n\nVess: I'll call every second. Nobody talks over me.` },
+  wheel: { sela: `There's a yellow circle next to the wheel.\n\nSela: I am strong. Nobody has asked me.`, lena: `Lena has put herself down for the wheel.\n\nLena: I'm fit for sixty seconds.` }
 };
 function postsVolunteers() {
   const asked = {};
@@ -137,7 +137,7 @@ const postsRight = slate => POST_KEYS.every(post => slate[post] && postFit(post,
 
 function postsEnd(slate) {
   const wrong = postsWrong(slate);
-  return wrong.length ? `Then it's sixty, and it has worked. ${inWords(wrong.map(post => crewFirstName(slate[post])))} ${wrong.length > 1 ? "are hurt. They were in the wrong places" : "is hurt. It was the wrong place"}, and it was your slate.`
+  return wrong.length ? `Then it's sixty, and it has worked. ${inWords(wrong.map(post => crewFirstName(slate[post])))} ${wrong.length > 1 ? "are hurt. They weren't right for those posts" : "is hurt. It wasn't the right post"}, and it was your slate.`
     : `Then it's sixty, and it has worked, and nobody's hurt. "Is that it?" somebody says. That's it.`;
 }
 
@@ -185,10 +185,10 @@ You know them by now. Who stands where?`;
 // ─── Afterward: whoever was hurt, two at most, in breath_after and custody_after, and in What Remains ───
 
 const POSTS_HURT = {
-  jiro: `Jiro has four stitches in his forehead from the crawl space, and he sleeps with his door open. Nobody has said anything about it. Somebody has brought him a wedge.`,
-  amara: `Amara's knuckles are taped up, from the crawl space. She has stopped telling people that she's grand, so she probably will be.`,
+  jiro: `Jiro has four stitches in his forehead from the crawl space, and he sleeps with his door open. Somebody has brought him a wedge.`,
+  amara: `Amara's knuckles are taped up, from the crawl space. She has stopped telling people that she's grand.`,
   lena: `Lena has strapped up her own ribs, after the wheel. She'd like somebody to ask her how she is, so that she can bite them.`,
-  sela: `Sela has her arm in a sling, after the wheel. She has painted a yellow circle on it, so that people will look at that.`,
+  sela: `Sela has her arm in a sling, after the wheel. She has painted a yellow circle on it.`,
   elias: `Elias has two fingers in a splint, after the door. He's sewing with the other hand, and he won't let anybody see it.`,
   tomas: `Tomas has his arm in a splint, after the door, and he deals the cards with the other one. He has been very polite to you.`,
   mira: `Mira's shoulder has gone black, after the count. She has been round all the clocks on the ship, and now they agree with her.`,

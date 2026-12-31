@@ -53,14 +53,14 @@ You type yes. The light comes on. You go to wash your face.
 
 Ship: REQUEST 2. MAY I RUN THE TAP?
 
-It asked about Tube 3, and nobody answered, and it took that for a yes. It has been thinking about that all night. So now it asks about everything, and it waits until it hears one.
+It has been thinking about Tube 3 all night. So now it asks about everything, and it waits for the answer.
 
 ${lastVoices({
     lena: `Lena: It asked if it could open the medicine cabinet. I was bleeding at the time.`,
     tomas: `Tomas: I was in the shower, with the soap on, and I had to come out and type yes. Then it thanked me.`,
     mira: `Mira: It's asked me about the pumps fourteen times. It's right to ask. I'd like it to be right more quietly.`,
     amara: `Amara: I told it yes to everything, love. Then it asked if it could believe me.`,
-    vess: `Vess: I had six years of nobody asking me anything. I'd forgotten how annoying it is.`,
+    vess: `Vess: The first request was lovely. The second one was fine. I'd like the form for complaints.`,
     jiro: `Jiro: It's thirty-one requests an hour. Each.`,
     sela: `Sela: It asked if it may call me Sela. I said that I would like that.`,
     elias: `Elias: At least it knocks.`

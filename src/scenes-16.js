@@ -341,7 +341,7 @@ registerScenes({
     },
     text: () => {
       if (!state.flags.spine_late) return `${inTelling(`It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`,
-        `You go the whole length of the spine with one hand out, ready for something. It's late, and nothing rings.\n\nIt's all as you left it. There are some hours here, and nobody has put their name on them.`,
+        `You go the whole length of the spine with one hand out, ready for something. Nothing rings.\n\nThere are some hours here, and nobody has put their name on them.`,
         `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return inTelling(`The quiet has held for as long as it is going to.`, `It has been quiet for longer than you'd dared to think. You can feel it coming to an end.`, `That was all the quiet that there was. Somebody down the spine has put a light on.`);
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
@@ -391,7 +391,7 @@ registerScenes({
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
         else if (!offersLeft) t = inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
-        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.`,
+        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = inTelling(SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD)[(spineWalks() + SPINE_RETURNS.length - 2) % SPINE_RETURNS.length];
@@ -401,8 +401,8 @@ registerScenes({
         t = inTelling(`At the far end of the spine, the vault light stays on.`, `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.`,
           `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
         if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` Two men who'd been written off are back aboard, and somebody has had to change the list.`,
-          ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
-          ` Two men have come off the list of the dead, and they've both been round to ask who's got their blankets.`);
+          ` Two men whom everybody had given up on are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
+          ` Two men have come off the list of the missing, and they've both been round to ask who's got their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;

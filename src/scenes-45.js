@@ -53,7 +53,7 @@ She doesn't look at you for the next bit, and she says it low. "You held a vent 
           next: "prom_vent_keep",
           effects: { integrity: -2 },
           remember: `You kept the promise to Amara. ${name} came out of the pocket breathing.` },
-        { text: "Vent the pocket now. The margin holds.",
+        { text: `Vent the pocket now. ${name} dies in it.`,
           next: "prom_vent_break",
           ...(state.promises.amara === "made" && v ? leavingCosts() : {}), // SUN-LEFT-WEIGHT-01
           remember: `You broke the promise to Amara. ${name} was vented breathing.` }

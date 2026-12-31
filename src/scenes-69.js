@@ -160,7 +160,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
       const rider = tetherRider();
       let t = `There's a click on the radio, and somebody clears his throat. He hasn't done it for a long time, and it takes him two goes.
 
-"Is that a person?" says the radio. "Don't answer. I'd only start talking." He breathes for a bit. "There's a release between the cabin and the garden. I've got my hand on it. You'd be pulling half the weight, if you left me off. You'd have all the green, and nobody eating it."`;
+"Is that a person?" says the radio. "Don't answer. I'd only start talking." He breathes for a bit. "There's a release between the cabin and the garden, and I've got my hand on it. You'd have half the weight, and all the green, and nobody eating it."`;
       t += `\n\n${{
         elias: `Elias has stopped on the line. "Commander," he says, "he's serious."`,
         mira: `"His figures are right," says Mira, on the line. She sounds furious about it. "I'd like that not to be the only thing anybody says."`,
@@ -174,7 +174,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
       { text: "\"Take your hand off that, Brother. That's an order.\"", next: "act2_tether_dock", flag: { annex_end: "order" },
         reply: [`"I'm not in your crew," says the radio.`, `Nobody answers him.`, `"Am I?" it says.`] },
       { text: "\"Can the racks cook?\"", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 4 }, flag: { annex_end: "cook" }, lean: { living: 1 },
-        reply: [`There's a noise on the radio. It goes on for some time, and you're about to send for somebody when you work out what it is. He's out of practice.`] },
+        reply: [`There's a noise on the radio. It goes on for some time, and you're about to send for somebody when you work out what it is. He's laughing. He's out of practice.`] },
       { text: "Don't answer him. Get to the hatch before he can think, and knock.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 3 }, flag: { annex_end: "knock" },
         reply: [`The line comes in much too fast, and something on your side of it bends. There are three knocks on the radio. "Oh," says the radio, quite quietly. Then there's a clatter, of a handle being let go of.`] }
     ]
@@ -187,7 +187,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
     text: () => {
       let t = `You're at the wall with the torch when the hour comes round. Everybody has stopped. Nobody told them to. You've all got used to it by now, the way you do with a clock.
 
-Four, and a pause, and four more.
+You listen for four, and a pause, and four more.
 
 It doesn't come.`;
       if (isAlive("mira")) t += `\n\nMira looks at her watch. Then she takes it off, and holds it to her ear.`;

@@ -123,7 +123,7 @@ It's your marrow. You were the only match aboard. She read the result three time
       else if (hand) t += `\n\nNobody has ever done this before, except for Lena, and she has only done it from the other end. She mentions it every few minutes, to cheer them up.`;
       t += `\n\nIt takes two hours, and she talks all the way through. She only stops talking once. Everybody looks up at the mirror, and Lena is looking at them out of it. "I was swallowing," she says.
 
-In the morning her trace has crossed back over the red line. It isn't by much. Lena says that it's by enough.`;
+In the morning her trace is back under the red line. It isn't by much. Lena says that it's by enough.`;
       return t;
     },
     get choices() { return [

@@ -29,7 +29,7 @@ ${{
         future: `The corridor behind you is dark, because the vault has the power. She checks it before she checks you. Then she looks at you too long, then not at all.`
       }[state.flags.vault_sacrifice] || `She looks at you too long, then not at all.`}
 
-Vess: Commander. Your hull ID has been in my night log for eleven months. I said the names of the Dawnbreak dead every night so somebody did. Yours I already knew.
+Vess: Commander. Your ship's number has been in my night log for eleven months. I said the names of our dead every night, so that somebody did. Then I said your number.
 
 Her voice is flat until the last word, and then it cracks. She has it back at once.`;
       if (isAlive("lena")) t += `\n\nLena: Six years of one ship's air. Her blood will be bad and her bones will be worse, and I can treat both. I see her before anybody else does.`;

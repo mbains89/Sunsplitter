@@ -52,7 +52,7 @@ You stay with him. It takes twelve minutes.
     intro_elias: { at: "last", line: () => `He looks at a photograph in his hand, and then at you, and then at the photograph. "You look different," he says. He puts it away. "Everybody does," he says.` },
     status: { at: "end", line: () => `You look behind you. You're going to have to stop doing that.` },
     lead_prompt: { at: "end", line: () => `"I'll tell you what bothers them," he says. "You say please."` },
-    crisis: { at: "last", line: () => `They're all looking at you as if you'd know. There's a red one and a green one. Nobody has ever told you what either of them does.` },
+    crisis: { at: "last", line: () => `They're all looking at you as if you'd know.` },
     history_elias: { at: "last", line: () => `He says all of this to the jacket.` },
     vault_sacrifice: { at: "last", line: () => state.flags.vault_sacrifice ? "" : `They're waiting for the Commander. You'd quite like to wait for the Commander, too.` },
     tug_berths: { at: "last", line: () => `You know them. You'd know them anywhere. They were at the last stop, with one case between them, and they weren't on your list. You'd told them that there would be another bus.` },

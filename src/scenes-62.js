@@ -121,7 +121,7 @@ function driftPartner() {
 }
 
 // Every place lets go the same way.
-const DRIFT_DOWN = `The bell goes. The ship begins to turn again, so gently that at first it is only an opinion. Then your heels find the deck, and stay there, and everything that nobody tied down comes back to earth together, all along the ship, for about a minute.`;
+const DRIFT_DOWN = `The bell goes. The ship begins to turn again, so gently that at first you aren't sure. Then your heels find the deck, and stay there, and everything that nobody tied down comes back to earth together, all along the ship, for about a minute.`;
 
 registerScenes({
 

@@ -94,7 +94,7 @@ Tomas: So who pays for it? ${isWary("tomas") ? `The mouths, or the ship?` : `The
           requires: { embryos: { min: 8 } },
           alive: "tomas",
           reply: [
-            { who: stranded, text: `The rack goes white, and then it's empty. It holds for as long as it takes ${name} to crawl back through.` },
+            { who: stranded, text: `The rack goes white, and then it's empty. The door holds for as long as it takes ${name} to crawl back through.` },
             { who: "tomas", text: `Tomas: The vault paid for that one.` },
             { who: "tomas", text: `He has got hold of ${name}'s suit tag, and he doesn't seem to want to give it back.` }
           ]
@@ -125,7 +125,7 @@ Tomas: So who pays for it? ${isWary("tomas") ? `The mouths, or the ship?` : `The
         ]
       },
       {
-        text: "Twist the whole hull round. The spine pays, and Tomas stays.", flag: { said_tomas: "hull" },
+        text: "Twist the whole hull round. The spine cracks, and Tomas lives.", flag: { said_tomas: "hull" },
         next: "act3_lethal_elias_order",
         effects: { integrity: -7 },
         requires: { integrity: { min: 17 } },

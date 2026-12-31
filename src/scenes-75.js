@@ -68,7 +68,7 @@ The last number is a 1. That is crossed out too. Beneath it, in the same paint a
       let t = `There are twenty-two beds, and every one has been made. The corners are square. On each pillow there is a folded paper gown and a pair of paper slippers, ready for the next person.
 
 At the far end there is a curtain with a zip in it, and a notice: QUIET PLEASE. The ones who died are behind it, in rows, and each of them has a blanket. Somebody has turned the heating off on that side only.`;
-      if (isAlive("elias")) t += `\n\n"Twenty-one," says Elias, when he comes back round the curtain. "Then one in a tunic, in the chair, at the end. Shoes off." He does the subtraction, and looks at the beds. "We're one short."`;
+      if (isAlive("elias")) t += `\n\n"Twenty-one patients," says Elias, when he comes back round the curtain. "Then one in a tunic, in the chair, at the end. Shoes off." He does the subtraction, and looks at the beds. "We're one short."`;
       else t += `\n\nThere are twenty-one of them, and then one more in a tunic, in the chair at the end, with their shoes off. That makes one bed you can't account for.`;
       t += `\n\nBy the door there is an empty frame where the lifeboat went. It was a small one, for the pilot. The straps have been let down as far as they'll go. Somebody has scratched the settings on the wall, to be sure of them: one push, straight sunward, toward home.
 
@@ -170,7 +170,7 @@ There is a crate of parts for the vault: seals, pumps and a cooling bank, everyt
 
 And there is a crate marked FIRST WINTER, GROUND. Somebody has already cut the band on that one, and looked in, and closed it again.
 
-It's boots. They are children's boots, brown, with a lace and a strap. There are eighty-four pairs of them, and they begin at about the length of your thumb. Somebody sat in an office and worked out that there would be children one day, and that it would be cold, and what order they would come in.`;
+It's boots. They are children's boots, brown, with a lace and a strap. There are eighty-four pairs of them, and they begin at about the length of your thumb. `;
       if (isAlive("mira")) t += `\n\nMira has one of the smallest ones on two of her fingers. She is walking it along the top of the crate. When she sees you looking she puts it back. "The stitching is adequate," says Mira.`;
       else if (isAlive("lena")) t += `\n\nLena has one of the smallest ones standing on the palm of her hand. She is holding it quite level, as though there might be somebody in it.`;
       t += `\n\nOne crate.`;

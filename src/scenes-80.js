@@ -51,6 +51,8 @@ const LIVES_BEATS = {
 function livesLove() { return ["left", "watch", "apart"].includes(state.flags.lamp); }
 function livesJealous() { return ["asked", "carried", "told"].includes(state.flags.lamp); }
 function livesCast(beat) { return LIVES_BEATS[beat].cast.every(isAlive); }
+// SUN-GPT-DIALOGUE-01: whoever is missed at the power cut is missed before the order. Once it is given, its result is read first, and the moment stands in front of the evening.
+function livesVaultPlace(id) { return id === (state.flags.vault_sacrifice ? "intimacy_window" : "vault_sacrifice"); }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function livesHandoff(id) {
@@ -376,7 +378,7 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
 
 There are eight empty wrappers on the deck. They're from the sterile packs, the sealed ones, the ones that need your order. Lena is on the cot with a line in each arm. She is gray, and awake, and so angry that you can see it on her readings.
 
-"My blood went over the red line at noon," she says. "I posted that line. I was going to put it to you. There's a procedure. There are three options, and you pick one." She turns her head. "That was mine, Elias. That was my death, and I had it in order."
+"My blood went over the red line at noon," she says. "I was going to put it to you tonight. There's a procedure." She turns her head. "That was mine, Elias. That was my death, and I had it in order."
 
 Elias is standing at the foot of the cot. He still has the lid of the crate.
 

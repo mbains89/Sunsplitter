@@ -174,7 +174,7 @@ const CARD_TALK = {
     ]
   },
   jiro: {
-    real: `"I win this nineteen times in twenty," Jiro says. "Plus or minus one. You're about to ask whether this is the twentieth. Insufficient data."`,
+    real: `"I win this nineteen times in twenty," Jiro says. "Plus or minus one. If this is the twentieth, we play again."`,
     realAgain: `"Nineteen in twenty," Jiro says. "Nothing has moved."`,
     bluff: `Jiro lines up the edges of his cards.\n\n"I would guess about half," he says. "Roughly. It might go well for you."`,
     bluffAgain: `"Half or so," says Jiro. "Who can say?"`,

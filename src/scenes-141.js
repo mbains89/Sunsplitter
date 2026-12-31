@@ -141,8 +141,8 @@ function nightHomeChoice(dead) {
 // ─── The hour ───
 
 const pressJob = () => pressAir()
-  ? `There's a flap in the main air trunk, as big as a door. It has to stay open the whole time, whatever you decide to do about the rest, and the motor that holds it is full of gray stuff. So somebody has to crawl in there, and lie down, and hold it up. It'll take an hour. A mask is good for forty minutes.`
-  : `There's a wheel in the gap between the vault's two skins. It has to be kept turning the whole time, whatever you decide to do about the rest, or the pipe will burst, and the motor that turns it has cooked. So somebody has to stand in there, and do it by hand. It'll take an hour. It's sixty degrees. After forty minutes people start to make mistakes.`;
+  ? `The motor that holds the main air flap is full of gray stuff. Somebody has to crawl into the trunk, and hold a flap as big as a door open for an hour. A mask is good for forty minutes.`
+  : `The motor between the vault's two skins has cooked. Somebody has to stand in there and turn the wheel by hand for an hour, or the pipe bursts. It's sixty degrees. After forty minutes people start to make mistakes.`;
 
 // What she has to go on, from this run.
 function pressFact(who) {
@@ -248,9 +248,16 @@ const PRESS_SENT = {
   sela: () => `She says nothing for an hour. Twice you ask her if she's all right, and she says, "Yes," and you can hear what it costs her, so you don't ask again. When she comes out ${pressAir() ? `she's the same color as the trunk` : `she's holding her hands as if they were full of water`}. She goes straight past you, and she looks at the circle, to see if it's still there. "That is done," says Sela. Then her knees go.`,
   vess: () => `She calls it every ten minutes. At forty there's nothing, and the whole corridor looks at the speaker. "Sorry," says Vess. "I was calling it to the wrong ship." She does the hour. When you get her out she ${pressAir() ? `can't put her arm down. It has been up for so long that it thinks it lives there` : `can't let go of the wheel. She has brought the handle out with her, and it takes two of you to open her fingers`}.`
 };
+const PRESS_TOUCH = {
+  lena: `Lena takes your pulse on her way in, and doesn't tell you what it is.`,
+  mira: `Mira straps her watch on to your wrist on her way in, so that you'll have the right time.`,
+  amara: `Amara squeezes your hand on her way in, and there's earth on it when she lets go.`,
+  sela: `Sela stops on her way in, and does up the top button of your collar.`,
+  vess: `Vess puts her headset round your neck on her way in, still warm.`
+};
 function pressOutcome(other, rest) {
   const name = crewFirstName(other), partner = arcPartners().includes(other) && !closeCold(other);
-  return `${partner ? `${name} touches your arm, on her way in. It would've been easier if she hadn't. ` : ``}${name} does ${rest ? `the rest of ` : ``}the hour, and comes out ${pressAir()
+  return `${partner ? `${PRESS_TOUCH[other]} ` : ``}${name} does ${rest ? `the rest of ` : ``}the hour, and comes out ${pressAir()
     ? `coughing so hard that people go round the corner, so as not to have to hear it` : `with both hands held up in the air, and nobody has to ask why`}.`;
 }
 const PRESS_SPARED = {
