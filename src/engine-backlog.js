@@ -6,14 +6,16 @@
 // What it keeps: each screen as the player saw it when it first rendered live, and the order given
 // on it. One entry per live screen, oldest first:
 //   { s: scene id, r: [reply lines as printed] (left out when none), t: the scene's text,
-//     m: the wake's remembered-ending line (left out when none), c: order }
+//     m: the wake's remembered-ending line (left out when none), c: order,
+//     n: what the order moved, w: what had already moved when the screen came up (both left out when nothing did) }
 // t is the exact string scene.text produced, before the paragraph split; sceneTextHtml(t) in
 // engine.js gives the paragraphs #story showed. m is the one paragraph a fresh run's wake adds outside
 // its text when the ship remembers an earlier ending (SUN-SHIP-REMEMBERS-01, L-054), as printed;
 // rememberedLineHtml(m) gives its markup. r is the reply after the dead-speaker filter
 // (L-057), so a line the engine dropped is never here. c is the taken choice's text, or null until
 // an order is given. s is for checks and later tickets; it is never shown. Nothing else is kept:
-// no plates, choices not taken, costs, status values or timestamps.
+// no plates, choices not taken, costs, status values or timestamps. n and w (SUN-TOP-BAR-01) are three differences each, in the
+// order of BACKLOG_MOVED; the menus of the top bar print them (src/top-bar.js), and nothing else reads them.
 //
 // What it is not: run state. It is never in `state`, snapshotState(), the save or the export, and
 // no scene, rule, ending or save reads it. (SUN-A-WORD-WITH-02: the crew sheet looks at the last few scene ids, so that
@@ -65,7 +67,15 @@ function backlogCopyEntry(entry) {
   copy.t = entry.t;
   if (entry.m) copy.m = entry.m;
   copy.c = entry.c;
+  for (const key of ["n", "w"]) if (Array.isArray(entry[key]) && entry[key].length === BACKLOG_MOVED.length && entry[key].every(Number.isFinite)) copy[key] = entry[key].slice();
   return copy;
+}
+
+// What has moved since `before` (statusPulseSnapshot), kept with the newest screen: "n" is its order's doing, "w" the way there.
+const BACKLOG_MOVED = ["integrity", "cohesion", "supplies"];
+function backlogRecordMoves(key, before, sceneId) {
+  const last = runBacklog.entries[runBacklog.entries.length - 1], moved = BACKLOG_MOVED.map(stat => state[stat] - before[stat]);
+  if (last && last.s === sceneId && moved.some(Boolean)) last[key] = moved;
 }
 
 // A copy that a rollback can put back (beginFreshCampaign, the held one-time resume entry).

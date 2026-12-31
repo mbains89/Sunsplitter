@@ -23,14 +23,14 @@
 #app.turning { display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); }
 #app.turning > * { grid-column: 1; }
 #app.turning > #status { grid-row: 1; }
-#app.turning > :is(#main, #crew-panel) { grid-row: 2; }
-#app.turning > #crew-panel { z-index: 3; align-self: start; max-height: 60%; }
+#app.turning > :is(#main, #crew-panel, #stat-panel) { grid-row: 2; }
+#app.turning > :is(#crew-panel, #stat-panel) { z-index: 3; align-self: start; max-height: 88%; }
 #app.turning > #turn-bar { grid-row: 3; }
 #app.turning > #meta { grid-row: 4; }
 #app.turning:not(.turn-over) { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
 #app.turning:not(.turn-over) > #scene-image-wrap { grid-row: 2; justify-self: center; }
 #app.turning:not(.turn-over) > #main { grid-row: 3; }
-#app.turning:not(.turn-over) > #crew-panel { grid-row: 2 / span 2; }
+#app.turning:not(.turn-over) > :is(#crew-panel, #stat-panel) { grid-row: 2 / span 2; }
 #app.turning:not(.turn-over) > #turn-bar { grid-row: 4; }
 #app.turning:not(.turn-over) > #meta { grid-row: 5; }
 #scene-image-wrap.turn-sized, #scene-image-wrap.intimate.turn-sized { max-height: var(--turn-picture); width: calc(var(--turn-picture) * 784 / 1168); }

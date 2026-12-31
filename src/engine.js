@@ -2335,6 +2335,7 @@ function toggleCrewPanel() {
   } else if (toggle && typeof toggle.focus === "function") {
     toggle.focus();
   }
+  if (opening) closeStatPanel(); // SUN-TOP-BAR-01
   closeCrewSheet();
 }
 
@@ -2393,11 +2394,12 @@ function paintCrewPanel(selectedKey) {
     if (!crew[k]) return "";
     const dead = !isAlive(k);
     const name = crewFirstName(k), word = crewWordFor(k); // SUN-YOU-AND-THEM-01
+    const trust = !dead && Number.isFinite(state.trust?.[k]) ? state.trust[k] : null, line = crewRowLine(k); // SUN-TOP-BAR-01
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${trust === null ? "" : `, trust ${trust} of 100`}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${trust === null ? "" : `<span class="crew-chip-trust" style="--level:${trust}%">Trust ${trust}</span>`}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2472,10 +2474,13 @@ function makeChoice(choice) {
   }
   // SUN-BACKLOG-RECORD-01 (L-062): the order given closes the screen it was given on.
   backlogRecordOrder(state.scene, choice.text);
+  backlogRecordMoves("n", statusBefore, state.scene); // SUN-TOP-BAR-01
+  const afterOrder = statusPulseSnapshot();
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   turnHeld = still || true;
   try { showScene(choice.next); } finally { turnHeld = false; }
+  backlogRecordMoves("w", afterOrder, state.scene);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
   noteChoiceMade(made); // SUN-WHAT-CHANGED-01
