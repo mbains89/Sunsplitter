@@ -88,16 +88,25 @@
       </button>
     </div>
     <div class="stat" role="group" aria-label="Hull integrity">
-      <div class="stat-label" aria-hidden="true">Hull</div>
-      <div class="stat-value" id="stat-integrity">—</div>
+      <button id="btn-integrity" class="stat-open" type="button" onclick="toggleStatPanel('integrity')" aria-controls="stat-panel" aria-expanded="false">
+        <span class="stat-label">Hull</span>
+        <span class="stat-value" id="stat-integrity">—</span>
+        <span class="sr-only">what moved it</span>
+      </button>
     </div>
     <div class="stat" role="group" aria-label="Cohesion">
-      <div class="stat-label" aria-hidden="true">Cohesion</div>
-      <div class="stat-value" id="stat-cohesion">—</div>
+      <button id="btn-cohesion" class="stat-open" type="button" onclick="toggleStatPanel('cohesion')" aria-controls="stat-panel" aria-expanded="false">
+        <span class="stat-label">Cohesion</span>
+        <span class="stat-value" id="stat-cohesion">—</span>
+        <span class="sr-only">what moved it</span>
+      </button>
     </div>
     <div class="stat" role="group" aria-label="Supplies">
-      <div class="stat-label" aria-hidden="true">Supplies</div>
-      <div class="stat-value" id="stat-supplies">—</div>
+      <button id="btn-supplies" class="stat-open" type="button" onclick="toggleStatPanel('supplies')" aria-controls="stat-panel" aria-expanded="false">
+        <span class="stat-label">Supplies</span>
+        <span class="stat-value" id="stat-supplies">—</span>
+        <span class="sr-only">what moved it</span>
+      </button>
     </div>
     <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" aria-label="Menu" title="Save, load, reader settings, return to title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -105,6 +114,8 @@
   </section>
 
   <section id="crew-panel" class="hidden" role="region" aria-labelledby="btn-crew"></section>
+  <!-- SUN-TOP-BAR-01: what moved Hull, Cohesion or Supplies. src/top-bar.js -->
+  <section id="stat-panel" class="hidden" role="region" aria-labelledby="stat-panel-name"></section>
 
   <section id="crew-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="crew-sheet-name">
     <div id="crew-sheet-top">
@@ -234,7 +245,7 @@
   <section id="tutorial-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-heading">
     <div class="tutorial-panel">
       <h2 id="tutorial-heading">Top bar</h2>
-      <p id="tutorial-copy">Your first order has already moved one of these four numbers. When one runs low, some choices close.</p>
+      <p id="tutorial-copy">Your first order has already moved one of these four numbers. When one runs low, some choices close. Tap a number to see what moved it.</p>
       <ul id="tutorial-topfields">
         <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it, and then a name, to ask how they are.</li>
         <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
@@ -873,6 +884,7 @@ function acknowledgeTone() {
 <script src="src/tellings-5-last-order.js"></script>
 <script src="src/scene-asks.js"></script>
 <script src="src/hitl-unshadow.js"></script>
+<script src="src/top-bar.js"></script>
 <script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>
 <script src="src/voices.js"></script>
