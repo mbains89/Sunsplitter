@@ -121,7 +121,8 @@ function arcDoors(othersLeft) {
     doors.push({ text: closeCold(who) ? ARC_COLD.replace("NAME", crew[who].first) : ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
   }
   const shares = Object.keys(ARC_SHARES).filter(shareOpen).map(who => ({ text: ARC_SHARES[who].text, next: `share_${who}`, aliveAll: [who, ARC_SHARES[who].with], tag: "bond", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } }));
-  if (!spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL)) doors.splice(1, 0, ...shares.slice(0, 1));
+  // Being asked by two people begins a long story, so in a run in weeks the old count of hours holds for it as well (SUN-WEEKS-01).
+  if (![spineQuiet, spineHoursGone].some(over => over(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) doors.splice(1, 0, ...shares.slice(0, 1));
   if (!f.bunks && bunksPartners().length > 1 && bunksPartners().every(who => f[`date_${who}`] || arcOf(who).close_did)) doors.unshift({ text: "Go and see who's hammering. It's in your quarters, and somebody is laughing.", next: "the_bunks", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } });
   return doors.slice(0, 2);
 }

@@ -76,7 +76,9 @@ It's a woman's voice, quite flat, and it gives the time after every line. Nobody
 const SPINE_HOURS = 7, SPINE_HOURS_ALL = 8;
 function firstRun() { return !!state.flags.first; }
 function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
-function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= spineHours(most); } // arcHours: SUN-FIRST-DATES-01
+function spineQuiet(most) { return weeksOn() ? weeksOver(most === SPINE_HOURS_ALL) : spineHoursGone(most); }
+function spineHoursGone(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= spineHours(most); } // arcHours: SUN-FIRST-DATES-01
+// SUN-WEEKS-01: a run in weeks counts its evenings instead (src/weeks.js).
 // SUN-BIG-ORDERS-01: two hours fewer in a shorter run, which has fewer things between them.
 function spineHours(most) { return bigRun() ? most - 2 : most; }
 
@@ -338,16 +340,18 @@ registerScenes({
     onEnter: () => {
       delete state.flags.evening_with;
       if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";
+      weekTurns(); // SUN-WEEKS-01
     },
     text: () => {
       if (!state.flags.spine_late) return `${inTelling(`It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`,
         `You go the whole length of the spine with one hand out, ready for something. Nothing rings.\n\nThere are some hours here, and nobody has put their name on them.`,
-        `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
+        `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}${weekTurnText() ? `\n\n${weekTurnText()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return inTelling(`The quiet has held for as long as it is going to.`, `It has been quiet for longer than you'd dared to think. You can feel it coming to an end.`, `That was all the quiet that there was. Somebody down the spine has put a light on.`);
+      if (weekTurnText()) return weekTurnText(); // SUN-WEEKS-01
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
     },
     get choices() {
-      return [...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
+      return weekChoices([...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }]);
     }
   },
 
@@ -365,6 +369,7 @@ registerScenes({
       if (state.flags.lull) return "act3_crisis_router"; // SUN-SECOND-READING-01: the evening before the crisis; the calls are over
       // 0.24: Vess arrival window opens once after vault face. SUN-LEFT-BEHIND-01: she can be refused there.
       if ((!state.recovered || !state.recovered.vess) && !state.dead.includes("vess")) return "vess_signal";
+      weekTurns(); // SUN-WEEKS-01
     },
     text: () => {
       // SUN-DIET-HUB-01: a return is read from existing state, never written here. Each key below is
@@ -391,6 +396,7 @@ registerScenes({
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
         else if (!offersLeft) t = inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
+        else if (weekTurnText()) t = weekTurnText(); // SUN-WEEKS-01
         else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
@@ -439,7 +445,7 @@ registerScenes({
       }
       // SUN-HUB-RESUME-01: leaving the visit that shows the allusion spends it, by whichever exit.
       if (act3SpineTomasAllusionDue()) opts.forEach(c => { c.flag = Object.assign({}, c.flag, { prom_tomas_alluded: true }); });
-      return opts;
+      return weekChoices(opts);
     }
   },
 
