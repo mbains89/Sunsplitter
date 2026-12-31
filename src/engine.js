@@ -1918,10 +1918,9 @@ function resolveSceneImageUngated(id, scene) {
   if (id === "vent" || (["aftermath", "crisis", "priority_repairs"].includes(id) && state.flags.crisis === "vent")) {
     return "images/aftermath.jpg";
   }
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living romance_lena_1 uses staged event_id plate;
-  // dead/empty blister keeps the prior person-free observation stand-in.
+  // Stay at the window through Lena's invitation. A stale visit must never show her after death.
   if (id === "romance_lena_1") {
-    return isAlive("lena") ? "images/romance_lena_1.jpg" : "images/observation_bridge_alt_2.jpg";
+    return isAlive("lena") ? map[id] : "images/observation_bridge_alt_2.jpg";
   }
   if (["prom_deck4_keep", "prom_deck4_break"].includes(id)) {
     return isAlive("elias") ? "images/elias.jpg" : "images/corridor_pressure_3.jpg";

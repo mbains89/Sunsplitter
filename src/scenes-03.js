@@ -130,7 +130,7 @@ Lena: I have months, not years. Fewer, if we keep taking risks. That's my report
   // PRE: Lena living; reached from lena_dying before the intimacy decision
   // WRITES: choices only; scene entry writes nothing
   // DEATH: none | DEAD SPEECH/APPEARANCE: dead Lena gets the empty-blister exit
-  // IMAGE: HITL staged plate images/romance_lena_1.jpg (MEASURE_LIVE_VS_HITL_88 + OWNER HITL wire).
+  // IMAGE: Keep images/lena_star_window.jpg from lena_dying until the player answers.
   //   Living-path only; dead/empty blister keeps observation_bridge_alt_2 via resolver.
   //   The later optional rinse stays on lena_shower / shower_lena.jpg.
   romance_lena_1: {
@@ -146,7 +146,7 @@ Lena: I have months, not years. Fewer, if we keep taking risks. That's my report
         { text: "Say that she's frightened, and that you'd better go.", next: "past_leak", effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" }, reply: [{ who: "lena", text: `She takes her hand back, and looks at it, and puts it in her pocket. "That's decent of you," says Lena. "I'm not sure that I wanted decent."` }] }
       ];
     },
-    image: "images/romance_lena_1.jpg"
+    image: "images/lena_star_window.jpg"
   },
 
 });

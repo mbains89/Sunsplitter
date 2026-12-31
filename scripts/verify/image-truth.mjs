@@ -48,8 +48,8 @@ export function rourkeDyingImageHonestyChecks(runtime) {
 
 export function romanceLena1ImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; shower stays later-only.
-  const expected = "images/romance_lena_1.jpg";
+  // Hand-holding is still an option. Reserve the bench for the accepted night.
+  const expected = "images/lena_star_window.jpg";
   const forbidden = "images/shower_lena.jpg";
   const oldStandIn = "images/observation_bridge_alt_2.jpg";
   const fixture = runtime.evaluate(`(() => {
@@ -62,6 +62,7 @@ export function romanceLena1ImageTruthChecks(runtime) {
       resolved: resolveSceneImage(id, scenes[id]),
       showerMapped: sceneImages.lena_shower,
       showerResolved: resolveSceneImage("lena_shower", scenes.lena_shower),
+      preceding: resolveSceneImage("lena_dying", scenes.lena_dying),
       sexResolved: resolveSceneImage("romance_lena_sex", scenes.romance_lena_sex)
     };
     return { ...row, wroteState: JSON.stringify(state) !== before };
@@ -81,8 +82,21 @@ export function romanceLena1ImageTruthChecks(runtime) {
   if (fixture.showerMapped !== forbidden || fixture.showerResolved !== forbidden) {
     errors.push("lena_shower lost its later rinse plate");
   }
-  if (fixture.sexResolved !== "images/afterglow_lena.jpg") {
-    errors.push(`romance_lena_sex resolved to ${fixture.sexResolved || "missing"}; expected images/afterglow_lena.jpg`);
+  if (fixture.preceding !== expected) errors.push("lena_dying lost the shared window picture");
+  if (fixture.sexResolved !== "images/romance_lena_1.jpg") {
+    errors.push(`romance_lena_sex resolved to ${fixture.sexResolved || "missing"}; expected images/romance_lena_1.jpg`);
+  }
+  const absent = runtime.evaluate(`(() => {
+    resetRunState();
+    try {
+      state.dead.push("lena");
+      return ["romance_lena_1", "romance_lena_sex"].map(id => resolveSceneImage(id, scenes[id]));
+    } finally {
+      resetRunState();
+    }
+  })()`);
+  if (absent[0] !== oldStandIn || absent[1] !== "images/corridor_variant_2.jpg") {
+    errors.push("Lena's first night lost its empty-room fallbacks: " + absent.join(", "));
   }
   return errors;
 }
@@ -349,9 +363,9 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
   }
   const prior = {
     // HITL wire priors (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
-    lenaMapped: "images/romance_lena_1.jpg",
-    lenaDeclared: "images/romance_lena_1.jpg",
-    lenaResolved: "images/romance_lena_1.jpg",
+    lenaMapped: "images/lena_star_window.jpg",
+    lenaDeclared: "images/lena_star_window.jpg",
+    lenaResolved: "images/lena_star_window.jpg",
     amaraMapped: "images/amara_single_amber.jpg",
     amaraDeclared: "images/amara_single_amber.jpg",
     amaraResolved: "images/amara_single_amber.jpg",
@@ -451,9 +465,9 @@ export function romanceMira1ImageTruthChecks(runtime) {
   }
   const prior = {
     // HITL wire priors (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
-    lenaMapped: "images/romance_lena_1.jpg",
-    lenaDeclared: "images/romance_lena_1.jpg",
-    lenaResolved: "images/romance_lena_1.jpg",
+    lenaMapped: "images/lena_star_window.jpg",
+    lenaDeclared: "images/lena_star_window.jpg",
+    lenaResolved: "images/lena_star_window.jpg",
     amaraMapped: "images/amara_single_amber.jpg",
     amaraDeclared: "images/amara_single_amber.jpg",
     amaraResolved: "images/amara_single_amber.jpg",
@@ -479,12 +493,14 @@ export function romanceMira1ImageTruthChecks(runtime) {
 export function lenaIntimacyImageTruthChecks(runtime) {
   const errors = [];
   const expected = {
-    romance_lena_sex: "images/afterglow_lena.jpg",
+    romance_lena_sex: "images/romance_lena_1.jpg",
     pursuit_lena_sex: "images/pursuit_lena.jpg",
     lena_shower: "images/shower_lena.jpg",
     lena_rear: "images/rear_lena.jpg"
   };
   const expectedHashes = {
+    "images/lena_star_window.jpg": "cf5312424659874d09ee8f30a3b1afa1cfbf77b5e6de09d685ac43861eca3eb3",
+    "images/romance_lena_1.jpg": "67a79c21d13c72d2e91648f1141cc6171422e579b6702db26d496d6068ae39f4",
     "images/afterglow_lena.jpg": "96f8c6a1ad9164d3765c2be922d40322e80546fbcbe015284c2a1c30b162f841",
     "images/pursuit_lena.jpg": "f334ebe2a5f8a653033d702eb52c34dfaa546398cfb96b9b9bf3d2db97ce0ec5",
     "images/shower_lena.jpg": "cd0981c0d0e8b31f589658a77591aa73996547707567016d0f6a2a4f119cd097",
