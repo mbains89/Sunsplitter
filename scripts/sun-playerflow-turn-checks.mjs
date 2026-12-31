@@ -95,24 +95,38 @@ async function oneConversation(browser, home) {
   assert.match(await page.locator("#choice-made").innerText(), /You\s+You decide/);
   // A picture that this run hasn't shown stands alone once, after the answer, and a tap on it starts the words. The second time they're there at once.
   const alone = () => page.evaluate(() => [turnPictureAlone(), turnPages ? turnPages.filter(p => p.picture).length : 0, [...document.querySelectorAll("#story .scene-text > *")].filter(el => el.getBoundingClientRect().height && getComputedStyle(el).opacity !== "0").length].join());
-  for (const over of [true, false]) {
-    await page.evaluate(over => {
-      if (!over) turnOver = () => false; // as a long private hour is shown: the words under the picture
-      turnSeen.clear(); scenes.turn_new = { text: "The lamps are on.\n\nWhat now?", image: "images/hydroponics.jpg", choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] };
-      showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Go and look.", next: "turn_new", reply: "Nobody answers." });
-    }, over);
-    assert.match(await alone(), /^false,1,[1-9]/, "first the answer");
-    await page.evaluate(() => turnNext("pointer"));
-    assert.equal(await alone(), "true,1,0", "then the picture, and nothing on it");
-    assert.ok(await page.evaluate(() => document.getElementById("scene-image-wrap").getBoundingClientRect().bottom > document.getElementById("turn-bar").getBoundingClientRect().top - 24), "it has the whole room");
-    await page.locator(over ? "#main" : "#scene-image-wrap").tap({ position: { x: 100, y: 120 } });
-    await page.waitForTimeout(500);
-    assert.match(await alone(), /^false,1,[1-9]/, "a tap on it starts the words");
-    assert.ok(!await page.locator("#plate-viewer-image").isVisible(), "and opens nothing");
-    await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Look again.", next: "turn_new" }); });
-    assert.match(await alone(), /^false,0,[1-9]/, "not a second time");
-  }
-  await page.evaluate(() => { turnOver = () => !!turnPicture() && turnOn() && !turnMaps().length; });
+  await page.evaluate(() => {
+    turnSeen.clear(); scenes.turn_new = { text: "The lamps are on.\n\nWhat now?", image: "images/hydroponics.jpg", choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] };
+    showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Go and look.", next: "turn_new", reply: "Nobody answers." });
+  });
+  assert.match(await alone(), /^false,1,[1-9]/, "first the answer");
+  await page.evaluate(() => turnNext("pointer"));
+  assert.equal(await alone(), "true,1,0", "then the picture, and nothing on it");
+  assert.ok(await page.evaluate(() => document.getElementById("scene-image-wrap").getBoundingClientRect().bottom > document.getElementById("turn-bar").getBoundingClientRect().top - 24), "it has the whole room");
+  await page.locator("#main").tap({ position: { x: 100, y: 120 } });
+  await page.waitForTimeout(500);
+  assert.match(await alone(), /^false,1,[1-9]/, "a tap on it starts the words");
+  assert.ok(!await page.locator("#plate-viewer-image").isVisible(), "and opens nothing");
+  await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Look again.", next: "turn_new" }); });
+  assert.match(await alone(), /^false,0,[1-9]/, "not a second time");
+  // Every private hour that has a picture is read on it as well, whole, a page at a time, however long it is.
+  const hours = await page.evaluate(() => [...new Set([...Object.keys(PRIVATE_HOURS), ...Object.keys(scenes).filter(id => isIntimateScene(id))])].filter(id => scenes[id]).flatMap(id => {
+    beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game");
+    try { showScene(id, { skipOnEnter: true }); } catch (e) { return []; } // one that needs a run behind it
+    if (!turnPicture() || !turnPages) return [];
+    const wrong = turnIsOver() || turnMaps().length ? [] : ["under the picture"], unread = new Set(document.querySelectorAll("#story .scene-text > p")), main = document.getElementById("main");
+    for (;;) {
+      for (const el of [...turnPages[turnAt].els, turnPages[turnAt].kept]) unread.delete(el);
+      if (!turnPages[turnAt].last && turnTall(turnPages[turnAt].els) > main.clientHeight * 0.66) wrong.push("a page over two thirds of the picture");
+      if (!sceneReveal) break;
+      turnNext("pointer");
+    }
+    if (unread.size) wrong.push(`${unread.size} paragraphs never shown`);
+    return [[id, wrong.join()]];
+  }));
+  assert.ok(hours.length >= 13, `only ${hours.length} private hours were read`);
+  assert.deepEqual(hours.filter(([, wrong]) => wrong), []);
+  await page.evaluate(() => { beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); showScene("intro_lena"); });
   // Somebody dies of it: no gain stands beside the order, and the number goes down once the answer has been read.
   await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
   const died = await page.evaluate(() => {

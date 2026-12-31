@@ -333,9 +333,9 @@ Jiro: He passes the galley at four in the morning and seven seconds. He has been
     }
   },
 
-  // PRE: rob answered | WRITES: rob_say by choice | DEATH: none | IMAGE: REUSE images/spine_late_night.jpg, berth_door_ajar.jpg or days_go_by.jpg (all people-free)
+  // PRE: rob answered | WRITES: rob_say by choice | DEATH: none | IMAGE: images/rob_boot.jpg; REUSE berth_door_ajar.jpg or days_go_by.jpg (all people-free)
   rob_night: {
-    get image() { return { glue: "images/spine_late_night.jpg", feet: "images/berth_door_ajar.jpg" }[state.flags.rob] || "images/days_go_by.jpg"; },
+    get image() { return { glue: "images/rob_boot.jpg", feet: "images/berth_door_ajar.jpg" }[state.flags.rob] || "images/days_go_by.jpg"; },
     onEnter: () => { if (!state.flags.rob || !isAlive("elias")) return "lives_back"; },
     get text() {
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro"), mates = bandNames(men.filter(who => who !== "elias"));

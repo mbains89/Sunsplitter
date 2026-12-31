@@ -119,7 +119,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
   },
 
   act2_tether_rush: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_rush.jpg", // SUN-GPT-PICTURES-08: nobody has gone out yet
     onEnter: () => {
       state.flags.tether_rushed = true;
       remember("Ordered a hard intercept of the agri-annex to preserve the water reserve.");
