@@ -1033,7 +1033,7 @@ function showScene(id, opts) {
     } else {
       // SUN-PRICE-TAGS-01: enabled choices read as orders. Their resource changes
       // show unless the reader has turned off "Show costs on choices".
-      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
+      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>${formatFateHtml(c)}`; // SUN-WHO-DIES-01
       const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects, id === "final_choice" && c.flag && c.flag.final === "hold");
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
