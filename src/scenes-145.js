@@ -36,7 +36,7 @@ function ownStories() {
   const came = Object.values(OWN_ALARMS).find(key => state.flags[key]);
   const drawn = state.flags.own.split("-").map(key => came && Object.values(OWN_ALARMS).includes(key) ? came : key), spare = Object.keys(OWN_STORIES).filter(who => !drawn.some(key => ownWho(key) === who)).map(who => OWN_STORIES[who][0]);
   const all = [...drawn, ...spare], begun = all.filter(key => state.flags[ownFlag(key)]);
-  const four = [...begun, ...all.filter(key => !begun.includes(key) && !ownShut(ownWho(key)))].slice(0, OWN_DRAW), alarms = Object.values(OWN_ALARMS), has = key => alarms.includes(key);
+  const four = [...begun, ...all.filter(key => !begun.includes(key) && !ownShut(ownWho(key)))].slice(0, bigRun() ? OWN_DRAW - 1 : OWN_DRAW), alarms = Object.values(OWN_ALARMS), has = key => alarms.includes(key);
   if (!drawn.some(has) || four.some(has)) return four;
   const other = four.find(key => !begun.includes(key) && OWN_ALARMS[ownWho(key)]); // SUN-WHOSE-ALARM-01: whoever's alarm it was can't have it, so it's somebody else's
   return four.map(key => key === other ? OWN_ALARMS[ownWho(key)] : key);

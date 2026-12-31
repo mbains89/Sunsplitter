@@ -50,7 +50,7 @@ function vmSetup(keys) {
     buttons: () => gameplayChoiceButtons().filter(btn => !btn.disabled && typeof btn.onclick === "function"),
     // The order text a rendered button shows (its label, without the [private]/[bond] tag).
     label: btn => {
-      const m = /^<span class="choice-label">([\s\S]*?)(?: <span class="choice-tag">\[[a-z]+\]<\/span>)?<\/span>$/.exec(btn.__ssChoiceLabelHtml || "");
+      const m = /^<span class="choice-label">([\s\S]*?)(?: <span class="choice-tag">\[[a-z]+\]<\/span>)?<\/span>(?: <span class="choice-fate[^"]*">[^<]*<\/span>)?$/.exec(btn.__ssChoiceLabelHtml || "");
       return m ? unescape(m[1]) : null;
     },
     click: btn => btn.onclick({ detail: 0 }),
@@ -140,8 +140,10 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
           if (FOLDED_SCREENS.has(id)) toldNext.push(...tightText(id, String(typeof words === "function" ? words() : words)).split(/\n\n+/).filter(part => part.trim()));
           reallyFold(id, exit);
         };
+        // SUN-BIG-ORDERS-01: a step that is walked through may leave a line or two as well.
+        const reallyStep = takeStep; takeStep = step => { if (step.told) toldNext.push(...step.told); reallyStep(step); };
         B.click(btn);
-        foldScreen = reallyFold;
+        foldScreen = reallyFold; takeStep = reallyStep;
         const closed = runBacklog.entries[before - 1];
         if (state.scene === id && runBacklog.entries.length === before && (!closed || closed.c === null)) {
           fail(step, id, "the click did not commit"); outcome = "threw"; break;

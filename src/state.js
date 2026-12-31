@@ -81,8 +81,9 @@ const EVENT_GROUPS = {
       // SUN-EARLY-EVENTS-01: src/scenes-90.js. A run draws the seal, which the late story leans on, and three of the others.
       mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum",
       // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
-      before: "event_before" },
-    always: ["seal"], apart: ["before"], draw: 4 },
+      before: "event_before",
+      plants: "hydroponics" }, // SUN-BIG-ORDERS-01: only in a run with big orders, which draws its own events (src/big-orders.js)
+    always: ["seal"], apart: ["before", "plants"], draw: 4 },
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -172,7 +173,7 @@ function asideHandoff(id) {
     : state.flags.chess_who && !state.flags.chess && isAlive(state.flags.chess_who) ? "chess_board"
     : state.flags.wakeup_fix && !state.flags.wakeup ? "wakeup_box"
     : state.flags.lost_bag && !state.flags.lost_end && lostOpen() ? "lost_crate" : "";
-  if (!opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
+  if (sideWaits() || !opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
   if (opens === "locker_tag") state.flags.locker = "found";
   else if (opens === "duct_noise") state.flags.duct = "in";
   else if (opens === "wakeup_box") state.flags.wakeup = "in";
@@ -195,6 +196,7 @@ function drawEventOrder() {
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
   drawRooms(); // SUN-REBUILD-SHIP-01, last, so that the draws before it don't change
   state.flags.own = drawOwn(); // SUN-OWN-STORY-01, after the last, for the same reason
+  drawBigOrders(); // SUN-BIG-ORDERS-01, src/shorter-run.js
 }
 
 // SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
@@ -215,7 +217,7 @@ function drawOwn() {
   const alarm = open.find(who => quiet(who).every(key => was.includes(key))) || open[0];
   return four.map(who => who === alarm ? OWN_ALARMS[who] : quiet(who).find(key => !was.includes(key)) || quiet(who).sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]).join("-");
 }
-function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return list.length === OWN_DRAW && new Set(list.map(ownWho)).size === OWN_DRAW; }
+function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return [OWN_DRAW, OWN_DRAW - 1].includes(list.length) && new Set(list.map(ownWho)).size === list.length; }
 function isOwnList(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.length <= OWN_DRAW * 2 && new Set(list).size === list.length && list.every(ownWho); }
 
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes
@@ -267,7 +269,7 @@ function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
   const late = Object.keys(group.entries).length - left.length; // how many have been
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -281,6 +283,7 @@ function eventHandoff(id) {
     if (!eventOrderDrawn(name)) continue;
     const now = state.flags[group.now];
     if (id === group.exit ? !now : !Object.values(group.entries).includes(id)) continue;
+    if (id === "hydroponics" && !bigRun()) continue; // SUN-BIG-ORDERS-01: in an older run the plants come before the events
     if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
     if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
       delete state.flags[group.now];
@@ -395,7 +398,7 @@ function eventHandoff(id) {
 //   the crew got by when there was nothing left. Read by What Remains and faction_split.
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
-// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
+// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "kept" | "out" | "stayed"), how it ended when he had gone into Station
 //   B-four without asking; alarm_mira ("both"), when you went in with her. Read by scenes-23.js and What Remains.
 // SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "line" | "ordered"),
 //   how it ended when they had said no. Read by scenes-19.js to 22.js and What Remains.
@@ -419,6 +422,9 @@ function eventHandoff(id) {
 //   refusal_end ("mine" | "order" | "apart"), names_up ("helped" | "ours" | "scrubbed"; Sela and Vess), and lives_next
 //   (the scene a moment is standing in front of, cleared by lives_back). SUN-LAST-STRETCH-01: lives_last (the last second half that played, a key of LIVES_SECOND). Read by that group, time_pass, the Lena and
 //   Elias calls, warmth_meal, file_spent, romanceOpen, the endings and What Remains.
+// SUN-BIG-ORDERS-01 (L-114), src/big-orders.js and src/shorter-run.js: orders ("big" in a run that plays with fewer choices; no
+//   flag in an older one, which plays as it did), early_side, side_long, side_small and side_turn (the side stories that this run
+//   has, a key of the list of the same name), and sides_was (the ones of the runs before, latest first, joined with "-").
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
 //   poppies ("kept" | "shared" | "pulled") and poppies_end; sunlamp ("secret" | "told" | "stopped") and sunlamp_end;
@@ -802,10 +808,10 @@ function kill(key, cause) {
 // crew: they pull together for it, and take the first death after it harder. "every" is all three.
 // Nothing is graded; What Remains says what was started with and what came of it.
 const RUN_TERMS = {
-  hull: { start: { integrity: 46 }, slip: { integrity: -4 } },
-  stores: { start: { supplies: 46 }, slip: { supplies: -3 } },
+  hull: { start: { integrity: 46 }, slip: { integrity: -4 }, big: { integrity: -2 } }, // big: SUN-BIG-ORDERS-01, where only the big orders win any of it back
+  stores: { start: { supplies: 46 }, slip: { supplies: -3 }, big: { supplies: -2 } },
   all: { start: {}, slip: {}, promise: true },
-  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, promise: true }
+  every: { start: { integrity: 48, supplies: 50 }, slip: { integrity: -4, supplies: -2 }, big: { integrity: -2, supplies: -2 }, promise: true }
 };
 const RUN_TERMS_PROMISE = { made: 6, broken: -12 };
 const RUN_TERMS_HULL = {
@@ -849,7 +855,7 @@ function applyRunTerms(key) {
 
 function runTermsSlip(id) {
   const terms = runTerms();
-  if (terms && Object.prototype.hasOwnProperty.call(RUN_TERMS_HULL, id)) updateStats(terms.slip);
+  if (terms && Object.prototype.hasOwnProperty.call(RUN_TERMS_HULL, id)) updateStats(bigRun() && terms.big || terms.slip);
 }
 
 function runTermsDeath(key) {

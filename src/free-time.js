@@ -82,7 +82,7 @@ function freeDoWho(c) {
 // How many more visits there's time for, or 0 where nothing counts them.
 function freeTimeVisits() {
   if (!["act3_spine_next", "spine_late"].includes(state.scene) || !(firstRun() || spinePaced())) return 0;
-  return Math.max(0, (state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS) - act3SpineSpent() - arcHours());
+  return Math.max(0, spineHours(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS) - act3SpineSpent() - arcHours());
 }
 function freeTimeButtons(who) { return freeTimeOn() ? gameplayChoiceButtons().filter(btn => btn.__ssChoice && freeDoWho(btn.__ssChoice).includes(who)) : []; }
 

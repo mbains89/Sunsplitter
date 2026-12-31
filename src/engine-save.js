@@ -452,6 +452,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
+    orders: ["big"], early_side: Object.keys(SIDE_EARLY), side_long: Object.keys(SIDE_LONG), side_small: Object.keys(SIDE_SMALL), side_turn: Object.keys(SIDE_TURN), // SUN-BIG-ORDERS-01
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
     birthday: ["off", "cake", "answered"], hum: ["mended", "kept", "tuned"], // SUN-EARLY-EVENTS-01
@@ -537,7 +538,7 @@ function validImportedSnapshot(data) {
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_with: ["tomas_jiro", "tomas", "jiro"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
     way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"],
-    alarm_elias: ["sealant", "brace", "out", "stayed"], alarm_mira: ["both"], alarm_lena: ["ordered", "vault", "taught", "hers"], alarm_tomas: ["loose", "hull", "line", "ordered"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
+    alarm_elias: ["sealant", "brace", "kept", "out", "stayed"], alarm_mira: ["both"], alarm_lena: ["ordered", "vault", "taught", "hers"], alarm_tomas: ["loose", "hull", "line", "ordered"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "door_talk", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     talk: Object.keys(TALKS).flatMap(key => TALKS[key].says.map((_, i) => `${key}-${i + 1}`)), // SUN-LET-THEM-TALK-01
@@ -604,6 +605,7 @@ function validImportedSnapshot(data) {
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
+    if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);

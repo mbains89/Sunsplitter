@@ -101,7 +101,7 @@ const SCENE_ASKS = {
   ],
   act3_lethal_elias_order: () => eliasInside() ? [] : [
     { who: "elias", say: "What's on the other side of it?", answer: "Elias: Outside. On this side it's the berths, and whoever's off shift." },
-    { who: "elias", say: "Couldn't somebody else go in?", answer: "Elias: Yes. Then I'd be the one out here, not opening the door. No." }
+    isWary("elias") ? { who: "elias", say: "Why won't you go in?", answer: whyNot("elias") } : { who: "elias", say: "Couldn't somebody else go in?", answer: "Elias: Yes. Then I'd be the one out here, not opening the door. No." }
   ],
   act3_lethal_mira_board: () => [
     { who: "mira", say: "What's the reserve for?", answer: "Mira: This. It's the last cold that we've got. If it happens again, there won't be anything to put in." },

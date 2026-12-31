@@ -148,7 +148,7 @@ async function playChecks(browser, base, errors, summary) {
     errors.push(`C: ${what}: got ${JSON.stringify(await report())}`);
     return null;
   };
-  const scene = (id, setup = "", opts = "{}") => page.evaluate(`${setup}; showScene(${JSON.stringify(id)}, ${opts}); undefined`);
+  const scene = (id, setup = "", opts = "{}") => page.evaluate(`${setup}; showScene(${JSON.stringify(id)}, ${opts}); if (turnPictureAlone()) turnNext("pointer"); undefined`); // a new picture comes before the words
 
   await page.goto(base);
   await page.waitForTimeout(300);
@@ -156,7 +156,7 @@ async function playChecks(browser, base, errors, summary) {
   await page.tap("#tone-screen .btn-primary");
   await until("the first tap starts the theme", r => r.context === "running" && r.bed === "outside" && r.music === "theme");
 
-  await page.evaluate(() => { setTextPace("paced"); beginFreshCampaign({ persist: true }); });
+  await page.evaluate(() => { setTextPace("paced"); drawBigOrders = () => {}; beginFreshCampaign({ persist: true }); });
   await until("the wake is in medbay with no music", r => r.bed === "medbay" && !r.music && !r.loss);
   await scene("hydroponics");
   await until("hydroponics uses the garden bed", r => r.bed === "garden");

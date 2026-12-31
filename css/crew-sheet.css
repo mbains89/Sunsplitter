@@ -108,19 +108,11 @@
   align-self: start;
 }
 
-#crew-panel .crew-chip-trust {
+#crew-panel .crew-chip-think {
   grid-area: 1 / 4 / 3 / auto;
   color: var(--dim);
+  line-height: 1.25;
   text-align: right;
-}
-
-#crew-panel .crew-chip-trust::after {
-  content: "";
-  display: block;
-  height: 4px;
-  margin-top: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--dim) 0 0) left / var(--level) 100% no-repeat #2a323c;
 }
 
 #crew-panel .crew-chip.dead {
@@ -487,6 +479,7 @@
 
 #crew-sheet-history .crew-past span,
 .crew-none,
+#crew-sheet-history .crew-why,
 #crew-sheet-history .crew-marks {
   color: var(--dim);
 }

@@ -58,6 +58,7 @@
   --accent: #d16a6a;
   --accent-dim: #5c2424;
   --danger: #f28c82;
+  --fate: #8e2b27;
   --ok: #78d3a3;
   --pro: #78d3a3;
   --con: #f28c82;
@@ -545,6 +546,24 @@ body::before {
   margin-top: 5px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
+}
+
+/* SUN-WHO-DIES-01: what no number says. */
+.choice-fate {
+  display: table;
+  margin: 4px 0 2px;
+  padding: 1px 8px;
+  border: 1px solid var(--fate);
+  border-radius: 6px;
+  background: var(--fate);
+  color: #fff;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.choice-fate.risks {
+  background: none;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .choice-tag {

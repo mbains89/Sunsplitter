@@ -9,6 +9,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
+  drawBigOrders = () => {}; // SUN-BIG-ORDERS-01: a run drawn before it, with every room and hour. The shorter run has a check of its own.
   persistSave = () => true;
   const r = {}; resetRunState(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
   const said = (text, before = "") => { const line = spokenLine(text, before); return line && [line.who, line.parts.filter(p => p.said).map(p => p.text).join(" ")]; };
@@ -51,7 +52,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 })())`, 60_000));
 assert.deepEqual(out.lines, [["sela", "You are standing on it."], ["mira", "It drips."], ["mira", "It drips."], null, null, null, null], "who says what");
 assert.deepEqual(out.bad, []);
-assert.deepEqual(out.never, [], "every hang-out is met in whole runs");
+assert.deepEqual(out.never.filter(id => !/^bath_/.test(id)), [] /* the baths have a check of their own, and forty runs can miss them */, "every hang-out is met in whole runs");
 assert.ok(Object.keys(out.starts[2]).length && !out.same.length, `a second run begins with other hang-outs: ${out.same}`);
 assert.deepEqual(out.flat, [], "each answer in a hang-out has a memory of its own");
 assert.ok(Object.keys(out.homes).length >= 5 && Object.values(out.homes).every(scene => ["act3_spine_next", "spine_late"].includes(scene)), `hang-outs lead back to free time: ${JSON.stringify(out.homes)}`);
@@ -62,8 +63,9 @@ assert.ok(Object.keys(out.own).length >= 12, `people's own stories, begun from t
 async function oneConversation(browser, home) {
   const page = await (await browser.newContext({ viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
   await page.goto(home, { waitUntil: "domcontentloaded" });
-  await page.evaluate(() => { acknowledgeTone(); showTutorialAfterOrder = () => {}; setTextPace("paced"); beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); makeChoice({ text: "Go on.", next: "intro_lena" }); });
+  await page.evaluate(() => { acknowledgeTone(); showTutorialAfterOrder = () => {}; setTextPace("paced"); drawBigOrders = () => {}; beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); makeChoice({ text: "Go on.", next: "intro_lena" }); });
   const bar = () => page.evaluate(() => [...document.querySelectorAll("#turn-bar button")].filter(b => b.offsetWidth && getComputedStyle(b).visibility === "visible").sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.textContent.replace("▾", "").trim()));
+  if (await page.evaluate(() => turnPictureAlone())) { assert.deepEqual(await bar(), ["Show all", "Read on"], "on a new picture"); await page.evaluate(() => turnNext("pointer")); }
   assert.deepEqual(await bar(), ["Picture only", "Show all", "Read on"], "while there is more to read");
   assert.equal(await page.locator("#story p.spoken > img").count(), 0, "no second face for somebody who is in the picture");
   for (let at = await page.evaluate(() => turnAt); await page.evaluate(() => !!sceneReveal); at++) {
@@ -91,6 +93,26 @@ async function oneConversation(browser, home) {
   await page.locator("#choices > button").first().tap();
   assert.equal(await page.evaluate(() => (document.getElementById("turn-still") || document.getElementById("scene-image")).src), picture, "the picture stays for the answer");
   assert.match(await page.locator("#choice-made").innerText(), /You\s+You decide/);
+  // A picture that this run hasn't shown stands alone once, after the answer, and a tap on it starts the words. The second time they're there at once.
+  const alone = () => page.evaluate(() => [turnPictureAlone(), turnPages ? turnPages.filter(p => p.picture).length : 0, [...document.querySelectorAll("#story .scene-text > *")].filter(el => el.getBoundingClientRect().height && getComputedStyle(el).opacity !== "0").length].join());
+  for (const over of [true, false]) {
+    await page.evaluate(over => {
+      if (!over) turnOver = () => false; // as a long private hour is shown: the words under the picture
+      turnSeen.clear(); scenes.turn_new = { text: "The lamps are on.\n\nWhat now?", image: "images/hydroponics.jpg", choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] };
+      showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Go and look.", next: "turn_new", reply: "Nobody answers." });
+    }, over);
+    assert.match(await alone(), /^false,1,[1-9]/, "first the answer");
+    await page.evaluate(() => turnNext("pointer"));
+    assert.equal(await alone(), "true,1,0", "then the picture, and nothing on it");
+    assert.ok(await page.evaluate(() => document.getElementById("scene-image-wrap").getBoundingClientRect().bottom > document.getElementById("turn-bar").getBoundingClientRect().top - 24), "it has the whole room");
+    await page.locator(over ? "#main" : "#scene-image-wrap").tap({ position: { x: 100, y: 120 } });
+    await page.waitForTimeout(500);
+    assert.match(await alone(), /^false,1,[1-9]/, "a tap on it starts the words");
+    assert.ok(!await page.locator("#plate-viewer-image").isVisible(), "and opens nothing");
+    await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Look again.", next: "turn_new" }); });
+    assert.match(await alone(), /^false,0,[1-9]/, "not a second time");
+  }
+  await page.evaluate(() => { turnOver = () => !!turnPicture() && turnOn() && !turnMaps().length; });
   // Somebody dies of it: no gain stands beside the order, and the number goes down once the answer has been read.
   await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
   const died = await page.evaluate(() => {
@@ -143,7 +165,7 @@ if (browser) {
       await page.goto(home, { waitUntil: "domcontentloaded" });
       const row = await page.evaluate(async seed => {
         let x = seed; Math.random = () => { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return (x >>> 8) / 16777216; };
-        acknowledgeTone(); setTextPace("paced"); beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game");
+        acknowledgeTone(); setTextPace("paced"); drawBigOrders = () => {}; beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game");
         const words = text => text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean), out = { bad: [], pages: 0, screens: 0 }, main = document.getElementById("main"), end = Date.now() + 40000;
         const text = p => (p.querySelector(".line") || p).textContent;
         while (out.screens < 170 && Date.now() < end && !state.ended && state.scene !== "ending_check" && turnPages) {

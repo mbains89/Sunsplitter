@@ -385,7 +385,7 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side", "side_long", "side_small", "side_turn"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -438,6 +438,7 @@ function beginFreshCampaign(opts) {
   const lastRooms = lastRunFlag(slot, "rooms_draw", drawn => roomLists(ROOMS_DRAWN).includes(drawn)); // SUN-REBUILD-SHIP-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
@@ -457,6 +458,7 @@ function beginFreshCampaign(opts) {
     if (lastStories) state.flags.lives_was = lastStories;
     if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
+    if (lastSideStories) state.flags.sides_was = lastSideStories;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {
@@ -935,13 +937,16 @@ function showScene(id, opts) {
       return;
     }
   }
-  if (!opts.resume) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
+  // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
+  const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
+  if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   shipMemoryNoteScene(id, runTrailSaveSlot());
 
   // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
+  if (step) { takeStep(step); return; }
   const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
   if (folded) { foldScreen(id, folded); return; }
 
@@ -975,7 +980,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = tightText(id, raw); // SUN-TIGHT-RUN-01
+  raw = tightText(id, settledText(id, raw)); // SUN-TIGHT-RUN-01, SUN-BIG-ORDERS-01
   raw = lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
@@ -1007,7 +1012,8 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))); // SUN-BUTTON-ORDER-01
+  const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
+    : weighedChoices(id, nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1033,7 +1039,7 @@ function showScene(id, opts) {
     } else {
       // SUN-PRICE-TAGS-01: enabled choices read as orders. Their resource changes
       // show unless the reader has turned off "Show costs on choices".
-      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>`;
+      const labelHtml = `<span class="choice-label">${escapeHtml(c.text)}${tagHtml}</span>${formatFateHtml(c)}`; // SUN-WHO-DIES-01
       const effectsHtml = GUESSING_SCENES.includes(id) ? "" : formatEffectsHtml(c.effects, id === "final_choice" && c.flag && c.flag.final === "hold");
       btn.__ssChoiceLabelHtml = labelHtml;
       btn.__ssChoiceEffectsHtml = effectsHtml;
@@ -1431,7 +1437,7 @@ function showRevealBlock(block) {
 // reader said nothing. It is read out through its own quiet line (#reveal-announcer, never on screen).
 function sayRevealed(blocks) {
   const line = document.getElementById("reveal-announcer");
-  if (line) line.textContent = blocks.map(block => { const name = block.querySelector?.(".speaker"); return name ? `${name.textContent}: ${block.querySelector(".line").textContent}` : block.textContent || ""; }).join(" ");
+  if (line) line.textContent = blocks.map(block => { const name = block.querySelector?.(".speaker"), line = block.querySelector?.(".line"); return name && line ? `${name.textContent}: ${line.textContent}` : block.textContent || ""; }).join(" ");
 }
 
 // source: "story-key" (Space/Enter/→ in the passage), "control-key" (keyboard on Read on /
@@ -1718,6 +1724,7 @@ function formatUnpaidEffectsReason(effects) {
 
 function formatRequiresReason(req) {
   if (!req || typeof req !== "object") return "";
+  for (const [who, level] of Object.entries(req.opinion || {})) if (isAlive(who) && !opinionAtLeast(who, level)) return opinionRefusal(who); // SUN-OPINIONS-01
   const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const rule = req[key];
@@ -1762,6 +1769,10 @@ function escapeHtml(s) {
 function meetsRequirements(req) {
   if (!req || typeof req !== "object") return true;
   for (const [k, rule] of Object.entries(req)) {
+    if (k === "opinion") { // SUN-OPINIONS-01: { elias: "trusts" }, src/opinions.js
+      if (Object.entries(rule).some(([who, level]) => !opinionAtLeast(who, level))) return false;
+      continue;
+    }
     // trust: { mira: 40 } or { mira: { min: 40, max: 90 } }
     if (k === "trust") {
       if (!rule || typeof rule !== "object") continue;
@@ -2014,7 +2025,7 @@ function resolveSceneImageUngated(id, scene) {
 
   // Faction / debt / group plates: substitute whenever ANY of the eight named crew is not alive (0.25 Edit H).
   // Enumerated against live sceneImages map at implementation. When any of the eight is gone,
-  // faction_split_alt falls back to the empty corridor_variant_3.jpg (corridor_variant.jpg shows Amara + Jiro);
+  // faction_split_alt falls back to the empty corridor_variant_3.jpg;
   // reckon_summary falls back to the people-free art_r2_observation_wreck.jpg (SUN-PLATE-FACES-07).
   // SUN-NEW-PICTURES-01: debt_notice left this guard; its own plate is an empty table.
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
@@ -2035,19 +2046,9 @@ function resolveSceneImageUngated(id, scene) {
     if (state.survivors <= 5) return "images/corridor_variant_2.jpg";
   }
 
-  // SUN-CORRIDOR-SCENES-04 (Myth ruling): corridor_variant.jpg shows Amara and Jiro, so these
-  // scenes may render it only while both are alive and aboard (isAlive is false for unrecovered
-  // Jiro). Always-empty scenes can never have both present, so they always use an empty hall.
-  // SUN-HIDDEN-PLATES-01: aftermath_seal(_order, _holds) left this list. They now use their own plates,
-  // which show only Elias, and no longer use corridor_variant.jpg.
-  // SUN-NEW-PICTURES-01: seal_or_food left it as well, for its own plate of Elias and Amara.
-  // SUN-ART-REVIEW-01: coolant_trade left it for its own plate, the tank.
+  // SUN-GPT-PICTURES-05: corridor_variant.jpg shows open cabin doors and nobody now, so no scene has to
+  // wait for Amara and Jiro (SUN-CORRIDOR-SCENES-04). The vent keeps the long corridor.
   if (id === "prom_vent_break") return "images/corridor_variant_3.jpg";
-  if (["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
-      "prom_vent", "prom_vent_keep"].includes(id) &&
-      !(isAlive("amara") && isAlive("jiro"))) {
-    return "images/corridor_variant_2.jpg";
-  }
 
   // The same absent-participant view must not retain an intimate portrait.
   // Earlier audited neutral aliases remain authoritative; this only covers
@@ -2074,7 +2075,6 @@ const PLATE_FACES = {
   "images/pregnancy_lena.jpg": ["lena"], "images/pregnancy_mira.jpg": ["mira"], "images/pregnancy_amara.jpg": ["amara"],
   "images/pregnancy_sela.jpg": ["sela"], "images/pregnancy_vess.jpg": ["vess"],
   "images/corridor.jpg": ["vess"],
-  "images/corridor_variant.jpg": ["amara", "jiro"],
   "images/observation_bridge_alt.jpg": ["amara", "elias"],
   "images/crisis.jpg": ["amara", "jiro", "mira"], // SUN-ART-RULINGS-01: no Sela in the bytes
   "images/empty_berths.jpg": ["amara"],
@@ -2393,13 +2393,13 @@ function paintCrewPanel(selectedKey) {
   const chips = order.map(k => {
     if (!crew[k]) return "";
     const dead = !isAlive(k);
-    const name = crewFirstName(k), word = crewWordFor(k); // SUN-YOU-AND-THEM-01
-    const trust = !dead && Number.isFinite(state.trust?.[k]) ? state.trust[k] : null, line = crewRowLine(k); // SUN-TOP-BAR-01
+    const name = crewFirstName(k), said = crewWordFor(k), word = said === opinionWords(k) ? "" : said; // SUN-YOU-AND-THEM-01
+    const think = dead ? "" : opinionWords(k), line = crewRowLine(k); // SUN-TOP-BAR-01; what they think of you in words, and no number (SUN-OPINION-WORDS-01)
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${trust === null ? "" : `, trust ${trust} of 100`}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${trust === null ? "" : `<span class="crew-chip-trust" style="--level:${trust}%">Trust ${trust}</span>`}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2424,9 +2424,9 @@ function paintCrewPanel(selectedKey) {
     // SUN-CREW-MARK-WORDS-01 (decision 35): the marks come back as words (crewMarkWords in state.js),
     // living members only; a member with no worded mark gets no extra line.
     const between = !dead ? crewMarkWords(selectedKey) : "";
-    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${dead ? "Trust (last recorded)" : "Trust"}: ${escapeHtml(trustText)}<br>Romance: ${escapeHtml(romance.join("; ") || (dead ? "None" : "None so far"))}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
+    detail = `<div class="crew-detail" role="status"><strong>${escapeHtml(c.name)}</strong> · ${bits.map(escapeHtml).join(" · ")}<br>Condition: ${escapeHtml(condition)}<br>${!dead && opinionWords(selectedKey) ? escapeHtml(opinionSentence(selectedKey)) : `Trust (last recorded): ${escapeHtml(trustText)}`}<br>Romance: ${escapeHtml(romance.join("; ") || (dead ? "None" : "None so far"))}${between ? `<br>Between you: ${escapeHtml(between)}` : ""}</div>`;
   } else {
-    detail = `<div class="crew-detail dim" role="status">Tap a name for trust, romance, and condition.</div>`;
+    detail = `<div class="crew-detail dim" role="status">Tap a name for what they think of you, romance, and condition.</div>`;
   }
 
   const livingN = order.filter(k => crew[k] && isAlive(k)).length;

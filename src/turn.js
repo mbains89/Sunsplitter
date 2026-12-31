@@ -3,6 +3,7 @@
 // up on it: a line or two at a time, in the lower half. A tap anywhere brings the next ones, and the ones before go. Swipe down to read back.
 //
 //   the answer     what you chose, what it did, whom it moved, and what they said to it, on the picture that it was said in
+//   the picture    one that this run hasn't shown yet stands alone first, and a tap starts the words (SUN-PICTURE-FIRST-01, Manraj 2026-12-31)
 //   the pages      where you are on the first; what you chose stands there too when nobody answered it
 //   the last page  the last piece of the text, and the buttons. What you can ask first waits behind a button in the bar at the bottom
 //
@@ -14,9 +15,11 @@
 const TURN_PICTURE_GOOD = 0.46, TURN_PICTURE_LEAST = 128; // under a picture: a part of the room between the bars, and px: with the buttons it's never less than that
 const TURN_BUBBLES = 0.47, TURN_BUBBLE = 0.42; // on a picture: the most that a page takes of it, and one piece of the text
 const TURN_LONG_PRIVATE = 120; // words
-let turnPages = null; // [{ els, kept, answer, maps, last }] while this screen is shown in pages
+let turnPages = null; // [{ els, kept, answer, picture, maps, last }] while this screen is shown in pages
 let turnAt = 0;
 let turnHome = 0; // how far down the page being read stands
+let turnFresh = false; // this screen's picture hasn't been seen in this run, or since the page was opened
+const turnSeen = new Set();
 let turnHeld = false; // an order is being carried out: what it did has still to be printed (makeChoice)
 let turnLost = 0; // how many were aboard before the order that somebody died of, until the answer to it has been read
 
@@ -64,8 +67,12 @@ function turnBegins(still) {
     document.getElementById("app").classList.remove("free-time");
     document.getElementById("free-time").classList.add("reveal-hidden");
   }
+  const picture = document.getElementById("scene-image").__ssManagedSource;
+  if (runBacklog.entries.length < 2) turnSeen.clear(); // a new run
+  turnFresh = !!turnPicture() && !turnSeen.has(picture);
+  if (turnPicture()) turnSeen.add(picture);
   turnCut(text, turnRoom(), turnPicture());
-  turnLay();
+  turnLay(); turnPictureFirst();
   const answer = turnPages[0]?.answer, wrap = turnPicture();
   if (answer && still && wrap && still.src !== document.getElementById("scene-image").src) {
     const img = document.createElement("img");
@@ -81,6 +88,7 @@ function turnBegins(still) {
   }
   turnShow("setting");
 }
+function turnPictureAlone() { return !!(turnPages && turnPages[turnAt]?.picture); }
 function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
 
 // The pieces that the text comes in.
@@ -163,6 +171,12 @@ function turnLayOver(first, story, room) {
   });
 }
 
+// The new picture on its own, after the answer to the last order and before the first words.
+function turnPictureFirst() {
+  if (!turnFresh || !turnPicture() || freeTimeOn() || turnPicture().classList.contains("picture-covered") || turnMaps().length) return;
+  turnPages.splice(turnPages.filter(page => page.answer).length, 0, { els: [], picture: true });
+}
+
 // "Read on", or a tap on the text. Pages that this browser has shown before are passed over (SUN-READ-BEFORE-01), but never the first.
 function turnNext(source) {
   if (turnAt >= turnPages.length - 1) return false;
@@ -172,7 +186,7 @@ function turnNext(source) {
 }
 function turnShow(source) {
   const now = turnPages[turnAt], wrap = turnPicture(), main = document.getElementById("main"), game = document.getElementById("game-screen"), blocks = sceneRevealBlocks(), all = [...turnText().children];
-  const from = Math.min(...now.els.map(el => all.indexOf(el))), passed = new Set(all.slice(0, from).concat(now.els)), first = now.els.find(el => el.tagName === "P"), over = turnIsOver();
+  const from = Math.min(...(now.picture ? turnPages[turnAt + 1] : now).els.map(el => all.indexOf(el))), passed = new Set(all.slice(0, from).concat(now.els)), first = now.els.find(el => el.tagName === "P"), over = turnIsOver();
   if (!now.answer) { turnDropStill(); if (turnLost) { turnLost = 0; renderStatus(); } }
   if (now.last) {
     sceneReveal = { blocks, shown: blocks.length };
@@ -181,11 +195,11 @@ function turnShow(source) {
     blocks.forEach(p => p.classList.toggle("reveal-hidden", !passed.has(p))); // what hasn't been read yet: a named sound waits for its words (src/audio.js)
     sceneReveal = { blocks, shown: blocks.filter(p => passed.has(p)).length };
     setSceneRevealChrome(true);
-    if (source !== "setting") sayRevealed(now.els);
+    if (source !== "setting" && !now.picture) sayRevealed(now.els);
   }
   turnMaps().forEach(el => el.classList.toggle("turn-past", !now.maps));
   if (now.last && freeTimeOn()) return turnFaces();
-  all.forEach((el, at) => { const here = now.els.includes(el) || el === now.kept; el.classList.toggle("turn-past", !here && at < from); el.classList.toggle("turn-ahead", !here && at > from); });
+  all.forEach((el, at) => { const here = now.els.includes(el) || el === now.kept; el.classList.toggle("turn-past", !here && at < from); el.classList.toggle("turn-ahead", !here && (at > from || now.picture && at === from)); });
   for (const el of now.els) { el.classList.remove("reveal-hidden", "reveal-fade"); if (source !== "setting" && !revealPrefersReducedMotion()) { void el.offsetWidth; el.classList.add("reveal-fade"); } }
   // At a choice, what is being answered stands out.
   all.forEach(el => el.classList.toggle("turn-question", !!now.last && over && el === first && now.els.length < 3 && el.textContent.split(" ").length <= 30));
@@ -199,15 +213,14 @@ function turnShow(source) {
     }
     turnPictureHeight(wrap, null);
     // The page stands at the bottom. One that is taller than the picture begins at its top, and the cue counts what is below.
-    const top = Math.min(...now.els.map(el => el.offsetTop)) - 8;
-    main.scrollTop = Math.min(top, main.scrollHeight);
+    main.scrollTop = Math.min(main.scrollHeight, ...now.els.map(el => el.offsetTop - 8));
     turnHome = main.scrollTop;
     return turnBar();
   }
   const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
   let rest = game.offsetHeight;
   if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); turnPairs(); rest = game.offsetHeight; }
-  const tall = wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
+  const tall = now.picture ? room : wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, room - tall)}px`;
   main.scrollTop = turnHome = 0;
@@ -220,7 +233,7 @@ function turnBar() {
   bar.classList.toggle("hidden", !app.classList.contains("turning") || faces && !sceneReveal);
   const [picture, back, ask] = ["turn-picture", "turn-read-back", "turn-ask"].map(id => document.getElementById(id));
   const card = app.classList.contains("turn-card"), asking = app.classList.contains("turn-asks"), up = app.classList.contains("turn-back"), waits = document.querySelectorAll("#asks button");
-  picture.classList.toggle("turn-gone", !turnPicture() || card);
+  picture.classList.toggle("turn-gone", !turnPicture() || card || turnPictureAlone());
   back.classList.toggle("hidden", !!sceneReveal || card || asking || !up && document.getElementById("main").scrollHeight - document.getElementById("main").clientHeight < 24 && turnIsOver() || !turnIsOver() && !turnPages);
   back.textContent = up ? "Your answer" : "Read back";
   ask.classList.toggle("hidden", !!sceneReveal || !waits.length && !card || up);
@@ -372,7 +385,7 @@ function turnAgain() {
   const piece = turnPages[turnAt].els.find(el => el.tagName === "P");
   turnLook();
   turnCut(turnText(), turnRoom(), turnPicture());
-  turnLay();
-  turnAt = Math.max(0, turnPages.findIndex(page => page.els.includes(piece)));
+  turnLay(); turnPictureFirst();
+  turnAt = Math.max(0, turnPages.findIndex(page => piece ? page.els.includes(piece) : page.picture));
   turnShow("setting");
 }

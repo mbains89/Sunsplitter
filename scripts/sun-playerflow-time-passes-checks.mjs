@@ -10,6 +10,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = loadGame(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which an older save still is. The shorter run has a check of its own (big-orders).
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   bandStories = () => []; // SUN-IN-ON-IT-01: its scenes come straight out of the long middle, and have a check of their own
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], FOUR = ["lena", "tomas", "elias", "mira"], r = { errors: [], months: {}, nights: {}, alarms: {}, sela: "", rows: 0 };

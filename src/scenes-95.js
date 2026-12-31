@@ -13,7 +13,7 @@
 //   somebody living, and only those in state.dead.
 // CANON ADDED, true only in runs that stop there: twelve hives that went round the ring on a timetable; a diner for tug
 //   pilots with forty-one people still out. Nobody says what became of the forty-one.
-// IMAGE: REUSE of people-free plates only. Wanted: the ball of bees behind the glass; the counter with one slice of pie.
+// IMAGE: people-free plates only; the diner has two of its own. Wanted: the ball of bees behind the glass.
 // CHRONOLOGY: VC-05, wherever the course map opens.
 // ═════════════════════════════════════════════════════════════════
 
@@ -98,33 +98,33 @@ One of them has stung the first person who came to look. ${isAlive("elias") ? `I
   },
 
   // PRE: the course map | WRITES: diner = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_3.jpg (people-free)
+  // IMAGE: images/stop_diner.jpg (people-free)
   stop_diner: {
-    image: "images/debris_field_3.jpg",
+    image: "images/stop_diner.jpg",
     text: () => {
       let t = `It really is a cup of coffee.
 
-It's six meters high, in green and white tubing, with three curls of steam on top that light up one after another. Under it there is a tin box about as long as a bus. There are rings along the side of it, to tie up to. OPEN ALL NIGHT, it says.
+It's standing on the sill of a long yellow window, and it's steaming. Around the window there is a steel box about as long as a bus, all rust and patches, with one lamp over the hatch. There are rings along the side of it, to tie up to.
 
 It was for the tug pilots. They had eleven minutes between loads, and this was where they spent them.
 
-There's a list in the window. PLEASE RING THE BELL IF YOU ARE OUT OF AIR.`;
+There's a card by the hatch. OPEN ALL NIGHT, it says. PLEASE RING THE BELL IF YOU ARE OUT OF AIR.`;
       if (isAlive("lena")) t += `\n\n"I had half of my patients from here," says Lena. "I used to tell them to stop coming. I never meant it."`;
-      if (isAlive("elias")) t += `\n\nElias has read the list twice. "Nobody's rung," he says.`;
-      t += `\n\nThe curls of steam light up again, one, two, three. Behind the glass, something is moving about.`;
+      if (isAlive("elias")) t += `\n\nElias has read the card twice. "Nobody's rung," he says.`;
+      t += `\n\nSomebody must have only just poured that cup. Behind the glass, something is moving about.`;
       return t;
     },
     choices: [
       { text: "Go in and sit down.", next: "diner_counter" },
-      { text: "Take the cells out of the sign, and go.", next: "course_back", effects: { supplies: 4, integrity: 1 }, flag: { diner: "passed" },
-        reply: [`The steam goes out first, three, two, one, and then the cup. As you pull away you can still see a small light on at the back, over what must be the sink.`] }
+      { text: "Take its power cells, and go.", next: "course_back", effects: { supplies: 4, integrity: 1 }, flag: { diner: "passed" },
+        reply: [`The window goes dark first, and then the lamp over the hatch. As you pull away you can still see a small light on at the back, over what must be the sink.`] }
     ]
   },
 
   // PRE: stop_diner | WRITES: diner by choice; declared supplies and cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant.jpg (people-free)
+  // IMAGE: images/diner_counter.jpg (people-free)
   diner_counter: {
-    image: "images/corridor_variant.jpg",
+    image: "images/diner_counter.jpg",
     text: () => {
       let t = `There are nine stools. The thing that was moving is an arm, on a rail, behind the counter, with a cloth.
 
@@ -149,9 +149,9 @@ It's out of nearly everything else. There is one slice of cherry pie, under a gl
   },
 
   // PRE: diner_counter | WRITES: diner_end by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant.jpg (people-free)
+  // IMAGE: images/diner_counter.jpg (people-free)
   diner_close: {
-    image: "images/corridor_variant.jpg",
+    image: "images/diner_counter.jpg",
     text: () => {
       let t = `When you get up to go, the arm stops wiping.
 
@@ -167,9 +167,9 @@ The clock over the hatch gets to the hour. It pours the pot away, and it puts an
     },
     choices: [
       { text: "\"They're all in. They got home. You can close.\"", next: "course_back", effects: { cohesion: 2, integrity: 2 }, flag: { diner_end: "closed" }, trust: { lena: 4, amara: 3, mira: -2 },
-        reply: [`"Oh, good," it says. It fills in the forty-one spaces, and puts the pencil down. It turns the chairs up, and wipes the counter from one end to the other, and hangs up the cloth.`, `You're well away when the cup goes out. It goes out from the top, the steam first, and the saucer last. You have never seen anything look so tired.`] },
+        reply: [`"Oh, good," it says. It fills in the forty-one spaces, and puts the pencil down. It turns the chairs up, and wipes the counter from one end to the other, and hangs up the cloth.`, `You're well away when the window goes dark, one lamp at a time. The one over the hatch goes last. You have never seen anything look so tired.`] },
       { text: "\"Not yet. Better leave the light on.\"", next: "course_back", effects: { cohesion: 3 }, flag: { diner_end: "open" }, trust: { sela: 4, tomas: 3 },
-        reply: [`"That's what I thought," it says. It sounds as though it's glad to have been told. It gives you a paper cup each to take with you, with the lids pressed down.`, `You can see it from the bridge for three days. The curls of steam come on one after another, one, two, three, and start again.`] },
+        reply: [`"That's what I thought," it says. It sounds as though it's glad to have been told. It gives you a paper cup each to take with you, with the lids pressed down.`, `You can see it from the bridge for three days, one yellow window with nothing at all around it.`] },
       { text: "\"I don't think that they're coming back.\"", next: "course_back", effects: { cohesion: 1 }, flag: { diner_end: "truth" }, trust: { elias: 5, mira: 4, jiro: 4 },
         reply: [`The arm stays where it is for quite a long time.`, `"No," it says. "Well. I did wonder, hon." Then it says, "Somebody might come, though. You did." It takes the cups away, and washes them, and puts them out again, all nine, with the handles pointing the same way.`] }
     ]

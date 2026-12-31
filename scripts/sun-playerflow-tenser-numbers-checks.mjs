@@ -42,7 +42,7 @@ const played = json(`(() => {
         const listed = typeof scenes[state.scene].choices === "function" ? scenes[state.scene].choices() : scenes[state.scene].choices;
         const worth = buttons.map(b => {
           const words = String(b.textContent || b.innerHTML).replace(/<[^>]*>/g, "");
-          const c = (listed || []).find(c => words.includes(String(c.text).slice(0, 30))) || {}, e = c.effects || {}, f = c.flag || {};
+          const c = b.__ssChoice || (listed || []).find(c => words.includes(String(c.text).slice(0, 30))) || {}, e = c.effects || {}, f = c.flag || {};
           const w = (k, need) => (e[k] || 0) * (state[k] < need || state[k] + (e[k] || 0) < need ? 1.6 : 0.5);
           let s = w("integrity", 50) + w("cohesion", 65) + w("supplies", 35) + (e.embryos || 0) * 4 + rnd() * 2;
           if (/_end$/.test(c.next || "")) s -= 60;
@@ -58,7 +58,8 @@ const played = json(`(() => {
     }
     for (const id of places) {
       const seen = runBacklog.entries.filter(e => e.s === id);
-      if (seen.length !== 1) wrong.push(label + " " + id + " is met " + seen.length + " times");
+      if (seen.length !== 1 && !(id === "act3_vault_face" && sideWaits("manifest") && !seen.length)) // SUN-BIG-ORDERS-01: walked past, and told on the next screen
+         wrong.push(label + " " + id + " is met " + seen.length + " times");
     }
     return document.getElementById("ending-title").textContent;
   };
@@ -89,6 +90,7 @@ const played = json(`(() => {
   return { wrong, tally };
 })()`);
 assert.deepEqual(played.wrong.slice(0, 10), []);
+if (process.argv.includes("--show")) console.log(JSON.stringify(played.tally));
 for (const [name, t] of Object.entries(played.tally)) {
   assert.equal(t.ended, 12, `${name}: ${t.ended} of 12 runs ended`);
   assert.ok(t.landed >= 2, `${name}: a player who sets out to land does it in ${t.landed} of 12 runs`);

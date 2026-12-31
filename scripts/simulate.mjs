@@ -268,7 +268,9 @@ function choiceInventory(runtime) {
   return runtime.evaluate(`(() => {
     const scene = scenes[state.scene];
     if (!scene) return [];
-    const list = typeof scene.choices === "function" ? scene.choices() : (scene.choices || []);
+    const written = typeof scene.choices === "function" ? scene.choices() : (scene.choices || []);
+    // SUN-BIG-ORDERS-01: the buttons as the player has them, with this run's numbers, and not as the scene has them.
+    const list = settledHere(state.scene) ? settledChoices(state.scene, written) : weighedChoices(state.scene, written);
     return list.map((choice, index) => ({ choice, index })).filter(entry => {
       const choice = entry.choice;
       if (choice.alive && !isAlive(choice.alive)) return false;

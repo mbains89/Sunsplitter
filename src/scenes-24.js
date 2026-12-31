@@ -222,8 +222,7 @@ mira_root_cause_logged: {
 // DEATH EXPOSURE: Mira dies onEnter
 // DEAD-SPEECH CHECK: post-onEnter text contains no Mira dialogue or action;
 //   only traces, temperature, completed work, and witnessed absence
-// IMAGE: images/corridor_variant.jpg [REUSE; shows Amara + Jiro, NOT death-neutral; engine renders
-//   corridor_variant_2.jpg unless both are alive and aboard; EXISTS; NO BAKED TEXT]
+// IMAGE: images/corridor_pressure_3.jpg [REUSE; the service passage, nobody in it; EXISTS; NO BAKED TEXT]
 // ═════════════════════════════════════════════════════════════════
 act3_lethal_mira_end: {
   onEnter: () => {
@@ -276,7 +275,7 @@ Mira is dead.`;
       { text: "Leave COMPLETE up on the screen.", next, reply: [reply] }
     ];
   },
-  image: "images/corridor_variant.jpg"
+  image: "images/corridor_pressure_3.jpg"
 },
 
 });

@@ -5,7 +5,7 @@
 // STATE WRITES: none. It isn't kept, so a resumed run opens without it. What the order did to somebody is never told before the tap.
 
 const CHOICE_MADE_STATS = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
-function crewFeelings() { return Object.fromEntries(LIVING_CREW_KEYS.map(who => [who, (state.trust[who] || 0) + (state.affinity[who] || 0)])); }
+function crewFeelings() { return Object.fromEntries(LIVING_CREW_KEYS.map(who => [who, { by: opinionScore(who), is: opinionOf(who) }])); }
 
 // Before the order: how things stood. `chosen` is "" when there was only one button, and nothing was chosen. Null without a page to print on.
 function choiceMadeFrom(choice) {
@@ -24,9 +24,9 @@ function noteChoiceMade(from) {
     return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)} ${CHOICE_MADE_STATS[key]}</span>`;
   });
   // What the others think of you can wait then too. It's on their pages.
-  const people = LIVING_CREW_KEYS.filter(who => !turnLost && isAlive(who) && felt[who] !== feltBefore[who]).map(who => {
-    const way = felt[who] > feltBefore[who] ? "warmer" : "colder", name = crew[who].first;
-    return `<button type="button" data-crew="${who}" aria-label="${name} is ${way} to you now. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${way}</span></button>`;
+  const people = LIVING_CREW_KEYS.filter(who => !turnLost && isAlive(who) && felt[who].by !== feltBefore[who].by).map(who => {
+    const way = felt[who].by > feltBefore[who].by ? "warmer" : "colder", name = crew[who].first, words = felt[who].is !== feltBefore[who].is ? `${OPINION_WORDS[felt[who].is]} now` : way; // SUN-OPINIONS-01
+    return `<button type="button" data-crew="${who}" aria-label="${name}: ${words}. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${words}</span></button>`;
   });
   if (!chosen && !numbers.length && !people.length) return;
   const box = document.createElement("div");

@@ -81,7 +81,7 @@ function openCrewSheet(key) {
   if (src) {
     if (img) setManagedImageSource(img, src);
     else if (img) img.src = src;
-    if (img) img.alt = "Official bodysuit portrait of " + (c.first || c.name) + ".";
+    if (img) img.alt = "Portrait of " + (c.first || c.name) + ".";
     if (wrap) wrap.classList.add("visible");
   } else {
     if (img) setManagedImageSource(img, "");

@@ -24,8 +24,8 @@ function exerciseDestination(fixtures, mode) {
     if (f.planet !== "unset") state.flags.planet = f.planet;
     if (f.memory !== "quiet") state.flags.ship_memory = f.memory;
     state.integrity = state.supplies = state.cohesion = state.embryos = 70;
-    if (["mira", "rough", "mira_debt"].includes(f.nav)) state.trust.jiro = 34;
-    if (f.nav === "rough") state.trust.mira = 39;
+    if (["mira", "rough", "mira_debt"].includes(f.nav)) state.trust.jiro = 0; // SUN-OPINIONS-01: wary of you, so he won't fly it
+    if (f.nav === "rough") state.trust.mira = 0;
     if (["jiro_dead", "dead"].includes(f.nav)) kill("jiro", "destination fixture");
     if (f.nav === "dead") kill("mira", "destination fixture");
     if (f.nav === "jiro_missing") state.recovered.jiro = false;
@@ -46,8 +46,8 @@ function exerciseDestination(fixtures, mode) {
   };
   const navBranch = () => {
     const debt = relationshipDebtors();
-    if (isAlive("jiro") && state.trust.jiro >= 35 && !debt.includes("jiro")) return "jiro";
-    if (isAlive("mira") && state.trust.mira >= 40 && !debt.includes("mira")) return "mira";
+    if (isAlive("jiro") && !isWary("jiro") && !debt.includes("jiro")) return "jiro";
+    if (isAlive("mira") && !isWary("mira") && !debt.includes("mira")) return "mira";
     return "rough";
   };
   const checkLabels = () => {

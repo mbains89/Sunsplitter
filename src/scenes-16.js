@@ -76,7 +76,9 @@ It's a woman's voice, quite flat, and it gives the time after every line. Nobody
 const SPINE_HOURS = 7, SPINE_HOURS_ALL = 8;
 function firstRun() { return !!state.flags.first; }
 function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
-function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= most; } // arcHours: SUN-FIRST-DATES-01
+function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= spineHours(most); } // arcHours: SUN-FIRST-DATES-01
+// SUN-BIG-ORDERS-01: two hours fewer in a shorter run, which has fewer things between them.
+function spineHours(most) { return bigRun() ? most - 2 : most; }
 
 // SUN-WARM-MIDDLE-01: a run no longer has room for every door, so each run has an order of its own for them, and what one
 // run had no time for comes first in another. Read from what the run drew, so a reload shows the same doors.
@@ -283,7 +285,7 @@ function eveningOffers() {
 function lateSpineOffers() {
   const opts = spineQuiet(SPINE_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
   opts.push(...privateEvening(opts.length > 0));
-  if (!state.flags.drift && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
+  if (!state.flags.drift && !sideWaits("drift") && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
     opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
   }
   const arcs = arcDoors(opts.length > 0); // SUN-FIRST-DATES-01

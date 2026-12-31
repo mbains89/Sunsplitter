@@ -65,9 +65,9 @@ const COURSE_PLACES = {
     note: () => ({ aboard: "They came home with you", honey: "One comb brought off", told: "You told them", passed: "You didn't go in" })[state.flags.hive]
   },
   diner: {
-    sight: `has a sign on it that is still lit, and that appears to be a cup of coffee`,
-    order: "Go to the cup of coffee.", mark: "A lit sign, a cup", name: "The all-night diner",
-    note: () => ({ closed: "Closed", open: "Open all night", truth: "Open, in case" })[state.flags.diner_end] || (state.flags.diner === "passed" ? "You put out the sign" : "")
+    sight: `has a long window in it that is still lit, with what appears to be a cup of coffee on the sill`,
+    order: "Go to the cup of coffee.", mark: "A lit window, a cup", name: "The all-night diner",
+    note: () => ({ closed: "Closed", open: "Open all night", truth: "Open, in case" })[state.flags.diner_end] || (state.flags.diner === "passed" ? "You put out the light" : "")
   },
   probe: {
     sight: `is very small, and very old, and is saying something, quite quietly`,
@@ -158,7 +158,7 @@ ${elias ? "Elias: The other's in the ring. Something nudges it, a very little. A
 
   // PRE: a rescue is over | WRITES: none on entry; +2 integrity for keeping the burn | DEATH: none | IMAGE: the map
   course_open: {
-    onEnter: () => { if (!courseReach().length) return courseNext(); },
+    onEnter: () => { if (!courseReach().length || (bigRun() && state.flags.course_leg === "second")) return courseNext(); }, // SUN-BIG-ORDERS-01: one trip to a run
     text: () => {
       const told = toldOtherwise("course_open"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-01
       if (told) return told;

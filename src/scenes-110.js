@@ -38,7 +38,9 @@ function setBefore(key) {
   state.flags.before = key;
   for (const [who, amount] of Object.entries(BEFORE[key].trust)) addTrust(who, amount);
   // The first of the drawn early events, other than the seal, gives its place to event_before.
-  const left = eventsLeft(EVENT_GROUPS.act1), first = left.find(event => !EVENT_GROUPS.act1.always.includes(event));
+  // SUN-BIG-ORDERS-01: a shorter run has one alarm besides the seal, and keeps it. A side story gives its place, or else nothing does.
+  const left = eventsLeft(EVENT_GROUPS.act1), first = left.find(event => bigRun() ? Object.values(SIDE_EVENTS).includes(event) : !EVENT_GROUPS.act1.always.includes(event));
+  if (bigRun() && !first) state.flags.act1_left = ["before", ...left].join("-");
   if (first) state.flags.act1_left = left.map(event => event === first ? "before" : event).join("-");
 }
 
