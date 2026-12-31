@@ -14,7 +14,7 @@ function ringVentedText() {
   if (state.flags.stores === "ignore" && !isAlive("sela") && String(state.flags.stores_who || "").includes("sela")) t += `Sela's tin of sweets is still in her locker. There are fourteen left in it. Nobody has moved it, and everybody has counted.\n\n`;
   if (!isAlive("amara")) t += state.flags.ring === "carried"
     ? `Amara's house key from Lagos is on the deck by the lower hatch in the morning. It must have come off the cord when you carried her. No one picks it up for a long time.\n\n`
-    : `Amara's house key from Lagos is found on the deck outside the sealed section. No one picks it up for a long time.\n\n`;
+    : `Amara's house key from Lagos is found on the deck outside the sealed section. The cord must have gone as she went in. No one picks it up for a long time.\n\n`;
   return t;
 }
 function ringReturnText() {

@@ -189,7 +189,7 @@ You wait for the rest of it.
         choices: [
           { end: "told", text: "Tell him what they'd offered you, that same Friday.", trust: { elias: 5 },
             reply: [{ who: "elias", text: `"Friday," says Elias. He works it out. "So I needn't have bothered." Then he starts to laugh. You've never heard it before. It sounds like something heavy being dragged across a yard.` }] },
-          { end: "vote", text: "\"There'll be a vote from now on. I want you to guard the box.\"", affinity: { elias: 5 },
+          { end: "vote", text: "\"There'll be a proper vote again, one day. I want you to guard the box.\"", affinity: { elias: 5 },
             reply: [{ who: "elias", text: `"Who from?" says Elias. "Me," you tell him. He looks into his cup for a while. "That's the first sensible order I've had out of you," he says.` }] }
         ]
       },

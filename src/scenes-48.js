@@ -167,13 +167,13 @@ registerScenes({
       // SUN-MYTH-WORDING-01: the mending opener belonged to the cut alive-Mira branch (LOCK 4). Every
       // player who reaches this scene has a dead Mira, and the unmended jacket is the cold-Elias
       // symptom (CHARACTER_BIBLE §2); the mending sentence contradicted the paragraph under it.
-      let t = `His quarters smell of gun oil and thread. The jacket on the table is torn at the shoulder and unmended. His kit sits closed beside it. He sees you see it and doesn't explain.\n\n`;
+      let t = `He walks you back to his quarters. They smell of gun oil and thread. The jacket on the table is torn at the shoulder and unmended. His kit sits closed beside it. He sees you see it and doesn't explain.\n\n`;
       if (!state.flags.pair_shield) {
         t += `"You never asked what the job was for. It was Mira." He says it once, at the floor, and picks up the wafer instead of the needle. "That's the once."\n\n`;
       } else {
-        t += `"I've told you about Mira. Once was the count."\n\n`;
+        t += `"I've told you about Mira. I said that I'd say it once."\n\n`;
       }
-      t += `The key-wafer crosses the table the same way, with less ceremony. "Deck one, aft. A door that answered my thumb. Now it answers no one's. Post it however you want, Commander."`;
+      t += `He slides the wafer across the table to you. It's a key. "Deck one, aft," he says. "There's a door there that only ever opened to my thumb. Now it opens to that. Tell them or don't, Commander."`;
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;
       return t;

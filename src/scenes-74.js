@@ -72,10 +72,9 @@ Later he lies looking up with his hand in her hair and his foot against yours.
 
 // The people this ship put outside, who are still going the way it was going.
 function turnStillOutbound() {
-  const vented = ["vented with the lower ring", "vented at twenty"];
-  // SUN-REVIEW-STORY-01: not the ones you went in for, who were carried back; and the ones you all let go of are out there too.
+  // SUN-REVIEW-STORY-01: the ones you all let go of are out there too. SUN-GEMINI-FULL-05: whoever was vented is still behind the lower door, and turns with the ship.
   const aboard = farewellAboard(), released = !!state.flags.farewell;
-  return [...new Set(state.dead)].filter(who => aboard.includes(who) ? released : vented.includes(state.deathCause[who]) || leftBehind(who)).map(crewFirstName);
+  return [...new Set(state.dead)].filter(who => aboard.includes(who) ? released : leftBehind(who)).map(crewFirstName);
 }
 
 registerScenes({
@@ -94,7 +93,7 @@ For a while there is only the sound of the fans. Then people start to come up to
       if (isAlive("mira")) t += `"The drive has one burn in it that's long enough to stop us," says Mira. "One. I want everyone to have heard me say the number."\n\n`;
       if (isAlive("lena")) t += `"It's longer than I've got, probably," Lena says. She says it to the whole room, in the voice that she uses for other people's results. "That isn't a vote. I just don't want anybody to find it out by doing the sum. I'd still like to be pointed at it."\n\n`;
       if (isAlive("tomas")) t += `"There might be soil," says Tomas. "There might not. I've planted on worse odds than that."\n\n`;
-      if (isAlive("amara")) t += `"My whole shift never left the pad," says Amara. "I've had their trays for company all this time. If there's one of them sat there yet with a bag, love, I'd like to say sorry about the wait."\n\n`;
+      if (isAlive("amara")) t += `"I've kept their trays going," says Amara. "My shift's. Their names are still on the ends. I'd like to hand somebody back their own lettuce, love, and say sorry about the wait."\n\n`;
       if (isAlive("vess")) t += `"I've never been," says Vess. Everybody looks at her. "What? I was born on a ship. My mother had a mug with it on."\n\n`;
       if (isAlive("elias")) t += `Elias has been counting who came up and who didn't. "Not everybody," he says to you quietly. "They're not angry. They'd packed, that's all. In their heads. They'd packed for the other place."\n\n`;
       t += `What nobody says is what they are all looking at you to say. You left because it was ending. Nobody aboard saw the end of it.`;
@@ -121,7 +120,7 @@ For a while there is only the sound of the fans. Then people start to come up to
     image: "images/ship_exterior_2.jpg",
     text: () => {
       const out = turnStillOutbound(), names = inWords(out), vault = state.flags.vault_sacrifice !== "living";
-      let t = `She goes over end for end with the drive shut down, so slowly that it takes a whole watch. The stars slide the wrong way along the glass. People hold on to things, though there's no need to.
+      let t = `She goes over end for end with the drive shut down, so slowly that it takes a whole watch. The stars slide the wrong way along the glass. ${state.flags.patch === "aborted" ? `Everybody's listening for Deck 4. At this speed it doesn't make a sound.` : `People hold on to things, though there's no need to.`}
 
 When she stops, there is a light in the forward window with no size to it at all. It has been behind you since the day you left. It's bright enough to put the shadow of your hand on the console.
 
@@ -136,8 +135,8 @@ Turning her was free. She is still going the other way, tail first, as fast as s
     get choices() {
       return [
         { text: "Hard. Let the frame pay for it.", next: "turn_cost", requires: { integrity: { min: 24 } }, effects: { integrity: -8 }, flag: { turn_stop: "frame" },
-          reply: isAlive("mira") ? [`It lasts ten hours. In the eighth, something aft lets go with a bang, and everybody waits to find out what it was.`, { who: "mira", text: `"That was a door," says Mira, at last. "We can live without that door."` }]
-            : [`It lasts ten hours. In the eighth, something aft lets go with a bang, and everybody waits to find out what it was. It was a door. You can live without it.`] },
+          reply: isAlive("mira") ? [`It lasts a quarter of an hour. In the eighth minute something aft lets go with a bang, and everybody waits to find out what it was.`, { who: "mira", text: `"That was a door," says Mira, at last. "We can live without that door."` }]
+            : [`It lasts a quarter of an hour. In the eighth minute something aft lets go with a bang, and everybody waits to find out what it was. It was a door. You can live without it.`] },
         { text: "Soft. We'll eat less, and take longer.", next: "turn_cost", requires: { supplies: { min: 10 } }, effects: { supplies: -10 }, flag: { turn_stop: "stores" },
           reply: isAlive("tomas") ? [{ who: "tomas", text: `"I've fed people on less," says Tomas. "Not nicer people." He takes the chalk, and he changes the board himself, so that nobody has to watch you do it.` }]
             : [`The board in the galley is changed that night. The burn is so soft that a cup of water on the table hardly leans.`] },

@@ -99,7 +99,7 @@ registerScenes({
     get text() {
       const destination = state.flags.course_briefed || state.flags.position_certain
         ? `There may be water under the ice on that planet, and there may be nothing. There's one pass at it, from day 181 to day 184, and the ship has to be in one piece by then.`
-        : `There may be water under the ice on that planet, and there may be nothing. It's fourteen months away, and the ship has to last that long in one piece.`;
+        : `There may be water under the ice on that planet, and there may be nothing. It was fourteen months away when you first heard of it, and the ship has to get there in one piece.`;
       if (nearlyAlone()) { // SUN-STORY-BIBLE-01
         const name = lastOneName();
         return name ? `You tell ${name} what you've been carrying about by yourself.\n\n${destination}\n\nThere isn't any shouting. You had got ready for shouting. So you ask what ${name} wants to do with the time.\n\nIt's a while before you get an answer. It has a hot supper in it, and a window, and somebody else to talk to. You write it all down. It doesn't add up to a course.`

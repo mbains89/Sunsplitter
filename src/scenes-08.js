@@ -41,7 +41,7 @@ registerScenes({
   arc_living_2: {
     get text() {
       if (toldAgain()) return TOLD_AGAIN.arc_living_2(); // SUN-SECOND-TELLING-04
-      if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead here, and the brush is still standing in the tin. It would have been number twenty-three. She'd measured it twice.`;
+      if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead here, and the brush is still standing in the tin. It would have been number eleven. She'd measured it twice.\n\nThe next time you come past, somebody has finished it, not very well. There's a number twelve, farther on.`;
       // SUN-SELA-ARC-01: the last one on her card, and what she'd like to do after it.
       let t = `Sela is on her knees at the bulkhead, painting a yellow circle. You've never seen anybody do it so slowly. She paints about an inch, and puts down the brush, and looks at it.
 

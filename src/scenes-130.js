@@ -48,7 +48,7 @@ const handsNames = list => whatRemainsJoinNames(list.map(crewFirstName));
 
 const HANDS_READ = {
   cold: () => `When the power went, the Commander gave it to the vault, and took it out of the berths. We kept that order. We would like four hours of heat a night. It can come off the hull.`,
-  warm: () => `When the power went, the Commander kept it for us, and the vault paid. We would like to pay some of it back. One night in four, the heat in the berths goes off, and the vault has it.`,
+  warm: () => `When the power went, the Commander kept it for the berths, and the vault paid. We would like to pay some of it back. One night in four, the heat in the berths goes off, and the vault has it.`,
   keys: () => state.flags.elias_power === "high" ? `The Commander gave the keys to Elias, and we ask Elias for them. We would like them on a hook in the galley. All of them, with a pencil on a string.`
     : `The Commander kept the keys, and we ask the Commander for them. We would like them on a hook in the galley. All of them, with a pencil on a string.`,
   aloud: () => `An order starts when the Commander gives it. We would like it to start at supper, when it has been read out loud, and anybody who wants to has asked why.`
@@ -87,7 +87,7 @@ const HANDS_UP = {
     elias: `Elias: I'd have given the same order. I'd have wanted somebody to tell me when to stop.`
   },
   warm: {
-    jiro: `Jiro: The number went down, and I was warm the whole time. I keep writing those next to each other.`,
+    jiro: `Jiro: The number went down, and I've been warm ever since I came aboard. I keep writing those next to each other.`,
     elias: `Elias: They can't put a hand up. So I've put up mine.`,
     sela: `Sela: I read them one name a day. Nobody told me to do that. I would like to do it without a blanket on.`,
     mira: `Mira: It's worth half a degree to the racks. It won't bring any back. It buys some margin for the rest. I like margin.`,

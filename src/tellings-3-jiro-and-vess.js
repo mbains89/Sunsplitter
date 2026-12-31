@@ -223,7 +223,7 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
 
 Vess: Authentication request, protocol three. This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar. Acknowledge.
 
-She has been alone on a wreck for six years. She has been following you for eleven months.`;
+She has been alone on a wreck for six years. She has been calling you for eleven months.`;
     if (mira) t += `\n\nMira: I can put us beside her once. If I miss, we've spent the fuel, and she's still out there.
 
 Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
@@ -257,8 +257,9 @@ Her voice is quite level until the last word. She coughs, and tells you what tim
 
 She has got out of the suit, and into a clean underlayer, and her hair is still wet.${{
       relieved: ` "I'd three hours with nothing to do," she tells the window. "So there were drafts."`,
-      stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`
-    }[f.dawn_end] || ``}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
+      stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`,
+      hand: ``
+    }[f.dawn_end] ?? ` You let Dawnbreak go this morning. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
 "I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
@@ -492,8 +493,9 @@ It goes wrong on "answered." She puts it right, and says it again.`;
 
 You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. It's the first time that you've seen where her shoulders are. Everything that she has on is clean, and it's all been folded in the same places for years.${{
       relieved: ` "Somebody took my watch," she says. "I'd three hours with my hands empty. This is what came of it."`,
-      stripped: ` She has hung her coil of good wire on the rail, where other people would put a coat.`
-    }[f.dawn_end] || ``}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
+      stripped: ` She has hung her coil of good wire on the rail, where other people would put a coat.`,
+      hand: ``
+    }[f.dawn_end] ?? ` Dawnbreak went at noon. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
 
 "It said, good evening," says Vess. "Then it said that I'd like to be with you, if you'd like that. There was a bit in the middle about the statistics. They're terrible. I read all of the manuals, and there's a table." She rubs her hand on her leg. "I know that it's early. I did six years of not early. If it's no, you say no, and I'll log it, and I'll still save you a seat."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept all of them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;

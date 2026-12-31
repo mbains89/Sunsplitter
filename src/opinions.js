@@ -109,7 +109,8 @@ const LAST_ORDER_NO = {
 // Who is with you, before the order is given: one paragraph, and one voice from whoever is furthest from you.
 function whoIsWithYou() {
   if (nearlyAlone() || !opinionCrew().length) return "";
-  const no = refusers(), sure = opinionCrew().filter(trustsYou), wait = opinionCrew().filter(who => !no.includes(who) && !sure.includes(who));
+  const away = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
+  const no = refusers(), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
   const names = list => inWords(list.map(crewFirstName)), are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${names(sure)} will do whatever you order. ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1);

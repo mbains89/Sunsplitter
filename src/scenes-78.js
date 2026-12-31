@@ -245,7 +245,7 @@ You find it by accident. There's a panel in the common area that has always ratt
 
 It's full of paper hats.
 
-There are three hundred and forty-one of them, in five colors, in packets. There is a banner, rolled up, that says WELCOME ABOARD. There's a speech, on a card, for whoever was going to be in charge. There are name badges in a box, in alphabetical order, one for every person who had a berth.
+There are three hundred and fifty of them, in five colors, in packets. There is a banner, rolled up, that says WELCOME ABOARD. There's a speech, on a card, for whoever was going to be in charge. There are name badges in a box, in alphabetical order, one for every person who had a berth.
 
 Yours is in there. It's whiter than the others. They'd run out of the right card by the time they printed it.
 
@@ -254,7 +254,7 @@ When you look round, Elias is standing in the hatch with a mug. He looks at the 
 "I tried it in the armory," he says. "I tried it in the reactor."`,
     choices: [
       { text: "Hand out the hats.", next: "later_back", effects: { cohesion: 6 }, flag: { file_late: "hats" }, affinity: { elias: 5 },
-        reply: [`Nobody asks what it's in aid of. The banner goes up in the common area, and one end of it catches on the stove. There are three hundred and thirty hats left over, so people wear several.`, { who: "elias", text: `Elias wears a green one for the whole of the night watch. "It was issued," he says.` }] },
+        reply: [`Nobody asks what it's in aid of. The banner goes up in the common area, and one end of it catches on the stove. There are more than three hundred hats left over, so people wear several.`, { who: "elias", text: `Elias wears a green one for the whole of the night watch. "It was issued," he says.` }] },
       { text: "Find the two badges. Pin them up by the hatch.", next: "later_back", effects: { cohesion: 3 }, flag: { file_late: "badges" }, lean: { living: 1 }, trust: { elias: 6, amara: 5 },
         reply: [`They are both in the box. Nobody had taken them out. They were struck off the list, and nobody told the badges.`, { who: "elias", text: `Elias holds them while you find the pins. He rubs one with his thumb, where there was a mark on it. "That's them," he says.` }] },
       { text: "Lock it again. Give him the key back.", next: "later_back", effects: { integrity: 1 }, flag: { file_late: "shut" }, trust: { elias: 7 },

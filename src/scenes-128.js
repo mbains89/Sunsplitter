@@ -148,7 +148,7 @@ function arcMorningText(who, text) { return ARC_MORNINGS[who] && closeOthers(who
 // Her last moment remembers the hour out.
 function dateLateLine(who) {
   const did = state.flags[`date_${who}`];
-  return did && !closeCold(who) ? {
+  return did && !closeCold(who) && !(who === "vess" && homeLateLine(who)) ? { // SUN-GEMINI-FULL-05: no washers while it's cold between you
     lena: `Your hair has grown out, and one side is still longer than the other. Lena looks at it whenever she thinks that you aren't looking.\n\n`,
     mira: `The drum is on the shelf over Mira's bunk now. She has a switch for it that you can reach with your foot.\n\n`,
     amara: `The swing is still up in the cargo well. There's a list at the bottom, with times on it, and your name's on it every day in Amara's writing.\n\n`,

@@ -165,15 +165,15 @@ They've all found some reason to be on the bridge. `;
       }[state.flags.final] || `Nobody has said the word "tomorrow" all day. It used to be the order.`}`;
       t += `\n\nThere's a list of what's still running. It used to go to four pages. Now it's the vault, the fans, and three things that she'd run without: the heater, the radio, and the little speaker from the galley.\n\n`;
       t += lastVoices({
-        mira: `"There's enough for one of them until morning," says Mira. "Or all three, for an hour. I've done it both ways on paper. I'd like you to pick."`,
-        jiro: `"It adds up to one of them until morning," says Jiro. "Or all three for fifty minutes. I'm only telling you what it adds up to."`,
-        elias: `"One of them until morning," says Elias. "Or the lot for an hour. Say which, Commander. I'll do the switches."`,
-        lena: `"I can keep one of them going until morning," says Lena. "Or all three, for an hour. I've done this sum before, with people in it. This is the easy one."`,
-        tomas: `"It's one of them until the morning," says Tomas, "or it's all three for an hour, and I never saw the point of a supper that was over in an hour. But you say."`,
-        amara: `"One of them gets us to morning," says Amara. "Or we've all three for an hour, like a party. I'd not blame you, love. I'd like the morning, though."`,
-        sela: `"One of them will last until morning," says Sela. "Together they will last an hour. I do not mind which one it is. I would like it to be the same one for ${alone ? "both" : "all"} of us."`,
-        vess: `"One until morning," says Vess. "Or three, for an hour." She looks up. "I did this part by myself once. It's better with somebody to ask."`
-      }, 1) || `There's enough for one of them until morning, or all three for an hour. You read that out, though there's nobody to read it to.`;
+        mira: `"There's enough for one of them until morning," says Mira. "I've done it on paper three ways, and it's still one. I'd like you to pick."`,
+        jiro: `"It adds up to one of them until morning," says Jiro. "I did it again, and it's still one. I'm only telling you what it adds up to."`,
+        elias: `"One of them until morning," says Elias. "Not two. Say which, Commander. I'll do the switches."`,
+        lena: `"I can keep one of them going until morning," says Lena. "Don't ask me for two. I've done this sum before, with people in it. This is the easy one."`,
+        tomas: `"It's one of them until the morning," says Tomas. "With all three on, we'd be in the dark by nine, and I never saw the point of a supper that was over in an hour. But you say which."`,
+        amara: `"One of them gets us to morning," says Amara. "I'd have liked all three, like a party. But I'd like the morning more, love."`,
+        sela: `"One of them will last until morning," says Sela. "I do not mind which one it is. I would like it to be the same one for ${alone ? "both" : "all"} of us."`,
+        vess: `"One until morning," says Vess. She looks up. "I did this part by myself once. It's better with somebody to ask."`
+      }, 1) || `There's enough for one of them until morning. You read that out, though there's nobody to read it to.`;
       return t;
     },
     choices: [

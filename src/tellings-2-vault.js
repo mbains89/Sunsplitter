@@ -139,7 +139,7 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
   },
 
   arc_living_2: () => {
-    if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead. It was going to be number twenty-three. When people wipe the wall down, they go round it.`;
+    if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead. It was going to be number eleven. When people wipe the wall down, they go round it.\n\nThen one morning the other half is there. It's a bit flat at the bottom. Whoever did it has taken the tin along to where number twelve goes.`;
     const f = state.flags; // SUN-SELA-ARC-01
     let t = `You go past Sela on Tuesday, and she's painting a yellow circle. You go past her again on Wednesday, and it's the same one.\n\n"It is number twenty-three," says Sela. She's using a very small brush. "It is the last on the card, and then that will be all that I was given to do. The man who was to tell me what came next did not get aboard." She does a little more of it, and stops, and lets it dry.\n\n`;
     t += f.power === "cut" ? `"There was a sunrise here every morning, on the panels," she says. "You asked me, and I turned it off. I still wake up for it. So I may as well do some of this."\n\n` : `Behind her the panels start on their sunrise. She waits politely until it's over. "It is not true," says Sela, "but it is always on time."\n\n`;

@@ -203,6 +203,7 @@ There's blood on his cuff. He has tried to get it out with cold water.
       if (isAlive("amara")) roll.push(`Amara Vale, hydroponics.`);
       if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
       if (roll.length) t += `\n\n${roll.join(" ")}`;
+      if (isAlive("sela")) t += `\n\nSela: They are circles.`; // SUN-GEMINI-FULL-05: her first words
       if (isAlive("mira")) t += `\n\nMira: The main drive's off. Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that's counting what you gave it out of the vault" : state.flags.vault_priority === "future" ? ". It would be more if I were allowed to touch the vault" : ""}. There's food and water for ${thin ? "three" : "five"} weeks, on hard rations.
 
 Mira: The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. And we aren't going anywhere. There isn't anywhere that we've said.`;

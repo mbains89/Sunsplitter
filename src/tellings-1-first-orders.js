@@ -77,6 +77,7 @@ Mira: Embryos. A hundred and forty thousand and six. The ship was built round th
     if (isAlive("amara")) people.push(`Amara Vale, who grows the food, has soil up to her elbows.`);
     if (isAlive("sela")) people.push(`Sela is twenty, and nobody has given her a job. She's painting a yellow sun on the wall.`);
     if (people.length) t += `\n\n${people.join(" ")}`;
+    if (isAlive("sela")) t += `\n\nSela: It is not a sun. It is a circle.`;
     const life = weak ? "forty-six" : "sixty-two", weeks = thin ? "three" : "five";
     if (isAlive("mira")) {
       t += `\n\nMira: Drive, none. Life support, ${life} percent. ${f.vault_priority === "living" ? `That's with what you took from the vault. ` : f.vault_priority === "future" ? `The vault has the rest. ` : ``}Food and water, ${weeks} weeks, if nobody enjoys it.
@@ -353,6 +354,7 @@ ${mira ? `Mira: I can make one of them all right, the vault or the bunks. Say wh
     if (isAlive("amara")) people.push(`Amara Vale has a tray of seedlings, because there was nowhere warm to put it down.`);
     if (isAlive("sela")) people.push(`Sela is on the deck. She's twenty, and nobody has ever given her a post. There's a small yellow sun beside her, and the paint's still wet.`);
     if (people.length) t += `\n\n${people.join(" ")}`;
+    if (isAlive("sela")) t += `\n\nSela: That is a circle, Commander. Please mind the edge.`;
     if (isAlive("mira")) t += `\n\nMira: Worst first. We've got no destination, and no main drive. The breach on Deck 3 has a patch on it${weak ? `, and the edges are lifting` : `, and it's only a patch`}.
 
 Mira: Life support's at ${life} percent${f.vault_priority === "living" ? `, and some of that is the vault's` : f.vault_priority === "future" ? `, because you told me to leave the vault its share` : ``}. There's food and water for ${weeks} weeks, if we're strict.`;
