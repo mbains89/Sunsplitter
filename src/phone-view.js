@@ -117,6 +117,7 @@ function showMoreChoices() {
         // A mouse keeps its double-click; the corner button is there for it.
         if (typeof window.matchMedia !== "function" || !window.matchMedia("(pointer: coarse)").matches) return;
         if (event.defaultPrevented) return;
+        if (id === "scene-image-wrap" && turnPictureAlone()) return void turnNext("pointer"); // SUN-PICTURE-FIRST-01
         if (plateTapTimer !== null) { cancelPlateTap(); return; }
         const shown = plateSourceNow();
         const src = shown && shown.__ssManagedSource;

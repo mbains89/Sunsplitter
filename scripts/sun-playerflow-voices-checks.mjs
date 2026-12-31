@@ -187,6 +187,7 @@ async function playChecks(browser, base, asked, errors, summary) {
   await page.evaluate(() => {
     VOICE_LINES.splice(0, Infinity);
     showScene("landfall_threshold", {});
+    if (turnPictureAlone()) turnNext("pointer"); // a new picture comes before the words
     const hidden = document.querySelector("#story .scene-text > p.reveal-hidden");
     if (!hidden) throw new Error("landfall_threshold no longer arrives a paragraph at a time");
     VOICE_LINES.push(["ship", "ship-1", hidden.textContent.slice(0, 20)]);
