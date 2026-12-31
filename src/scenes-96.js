@@ -46,7 +46,7 @@ function fartherPlacesEndingLine(title) {
     if (told) lines.push(told);
   } else if (f.hive === "honey") lines.push(`There's one jar of honey left. It's on a high shelf, and it has a date on it that nobody has agreed to.`);
   else if (f.hive === "told" && !turnMet("hive")) lines.push(`A long way behind you there's a shed with a roof on it, and it's thirty-four degrees inside. They know that you came.`);
-  if (turnMet("diner")) { /* longFallLines has it */ } else if (f.diner_end === "closed") lines.push(`There's a cup of coffee six meters high that has been allowed to go dark.`);
+  if (turnMet("diner")) { /* longFallLines has it */ } else if (f.diner_end === "closed") lines.push(`There's an all-night diner, a long way behind you, that has been allowed to go dark.`);
   else if (f.diner_end === "open") lines.push(back ? `You passed the diner on the way back, and it was still open. It had nine cups out. "There you are, hon," it said.` : `There's a light on over a counter with nine stools. It's staying on until everybody's in.`);
   else if (f.diner_end === "truth") lines.push(`There's a diner behind you that knows nobody is coming, and has washed the cups.`);
   if (f.probe === "company") lines.push(`Every nine hours a page comes in from the old probe, and every nine hours somebody aboard says thank you. It takes longer each time to get there.`);

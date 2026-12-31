@@ -244,9 +244,9 @@ ${state.flags.hive === "told" ? `You had told them that there wasn't anyone in t
   },
   diner: {
     when: () => ["open", "truth"].includes(state.flags.diner_end),
-    sight: `a cup of coffee, still lit`, order: "Stop at the diner.",
-    image: "images/debris_field_3.jpg",
-    text: () => `One, two, three, go the curls of steam.
+    sight: `a yellow window, still lit`, order: "Stop at the diner.",
+    image: "images/diner_counter.jpg",
+    text: () => `The lamp over the hatch is on, and so is the one over the counter.
 
 "There you are, hon," it says. It has the cups out on the counter already. It fills them without being asked, and it remembers who had sugar.
 
