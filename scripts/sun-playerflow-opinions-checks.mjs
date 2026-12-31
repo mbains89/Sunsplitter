@@ -63,8 +63,8 @@ for (const l of last) {
 
 // 3. The words. Every reason is a plain sentence, moves only the living crew, and nobody starts out against you.
 const words = run(() => {
-  __op.start(); const fresh = LIVING_CREW_KEYS.map(opinionOf);
-  state.flags.leadership = undefined; const start = LIVING_CREW_KEYS.map(opinionScore);
+  __op.start(); for (const order of ["leadership", "priority", "vault_priority", "coolant", "feedstock", "signal", "stores"]) delete state.flags[order];
+  const fresh = LIVING_CREW_KEYS.map(opinionOf), start = LIVING_CREW_KEYS.map(opinionScore);
   __op.start({}, { vault_sacrifice: "living" }); __op.make("jiro", "wary");
   return { fresh, start, page: crewHistoryHtml("jiro"), board: crewWordFor("jiro"), bad: OPINION_REASONS.filter(([is, moves, line]) => typeof is !== "function" || !/^You .*\.$/.test(line) || Object.keys(moves).some(who => !LIVING_CREW_KEYS.includes(who))).length };
 });
