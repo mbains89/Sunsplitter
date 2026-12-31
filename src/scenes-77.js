@@ -65,6 +65,7 @@ for (const scene of ["dawn_slips", "dawn_marks", "dawn_hum", "dawn_leave"]) {
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function laterHandoff(id) {
+  if (state.scene === "lull" && id !== "later_back") delete state.flags.later_next; // an evening goes its own way, so there's nothing to come back to
   if (!eventOrderDrawn("act1") || !scenes[id] || LATER_SCENES[id] || LIVES_BEATS[id]) return id;
   const owed = Object.keys(LATER_SCENES).find(key => LATER_SCENES[key].due(id));
   if (!owed) return id;
