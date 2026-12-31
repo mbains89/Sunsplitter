@@ -269,7 +269,7 @@ function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
   const late = Object.keys(group.entries).length - left.length; // how many have been
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.

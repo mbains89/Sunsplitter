@@ -2,7 +2,7 @@
 // SUN-BIG-ORDERS-01 (Manraj 2026-12-31): what makes a run shorter. Two side stories a run, one in the first days and one later, and a small one beside
 // them. The others wait for later runs, and whoever has waited longest is first (sides_was). Small steps around an order are walked through or told in a
 // line or two on the next screen. Nothing is taken out of the game, and a run from before this (no flag `orders`) plays every one of them.
-// STATE WRITES: orders ("big"), early_side, side_long and side_small, drawn with the run; sides_was, carried over from the last one.
+// STATE WRITES: orders ("big"), early_side, side_long, side_small and side_turn, drawn with the run; sides_was, carried over from the last one.
 
 // By the names of the moments that start or carry each story: LIVES_BEATS and LATER_SCENES (scenes-77.js and scenes-80.js).
 const SIDE_EARLY = { aside: [], evening: [], mouse: [], hum: [], birthday: [], locked: [], life: ["poppies", "sunlamp", "plate", "dose", "stripe", "spoon", "cat"], almost: [] };
@@ -12,23 +12,25 @@ const SIDE_LONG = {
   ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], secret: [], voice: [], interrupt: []
 };
 const SIDE_SMALL = { vote: ["hands_after"], names: ["names_up"], both: ["both_right"], frame: ["frame_twice"], farewell: ["farewell"], count: ["vault_count", "water_joint"],
-  calm: ["lull"], did: ["ship_did"], chart: [], bolts: [], night: [] };
+  calm: ["lull"], did: ["ship_did"], chart: [], night: [] };
+// What every run used to have, and now has in turn. `steps`: the small steps around the two rescues have their own screens again, with their pictures.
+const SIDE_TURN = { boat: ["list_string", "list_chart"], months: [], names: [], drift: [], steps: [] };
 const SIDE_EVENTS = { mouse: "mouse", hum: "hum", birthday: "birthday", locked: "course" }; // the ones that are an early event of their own
 const EARLY_ALARMS = ["power", "stores", "coolant", "plants", "cold"];
-const SIDES_KEPT = 18; // how many of the last ones a run remembers
+const SIDES_KEPT = 24; // how many of the last ones a run remembers
 
-function sidesHere() { const f = state.flags; return [f.early_side, f.side_long, f.side_small]; }
+function sidesOf(f) { return [f.early_side, f.side_long, f.side_small, f.side_turn]; }
 // Is this story waiting for another run?
-function sideWaits(side = "aside") { return bigRun() && !sidesHere().includes(side); }
+function sideWaits(side = "aside") { return bigRun() && !sidesOf(state.flags).includes(side); }
 function isSideList(value) {
-  const all = [SIDE_EARLY, SIDE_LONG, SIDE_SMALL].flatMap(Object.keys), list = typeof value === "string" ? value.split("-") : [];
+  const all = [SIDE_EARLY, SIDE_LONG, SIDE_SMALL, SIDE_TURN].flatMap(Object.keys), list = typeof value === "string" ? value.split("-") : [];
   return list.length > 0 && list.length <= SIDES_KEPT && new Set(list).size === list.length && list.every(key => all.includes(key));
 }
 // What the runs before this one had, the latest first: for sides_was of the next.
 function lastSides(slot) {
-  const last = lastRuns(slot).find(flags => flags.orders === "big" && isSideList([flags.early_side, flags.side_long, flags.side_small].join("-")));
+  const last = lastRuns(slot).find(flags => flags.orders === "big" && isSideList(sidesOf(flags).join("-")));
   if (!last) return null;
-  const had = [last.early_side, last.side_long, last.side_small];
+  const had = sidesOf(last);
   return [...had, ...(isSideList(last.sides_was) ? last.sides_was.split("-").filter(key => !had.includes(key)) : [])].slice(0, SIDES_KEPT).join("-");
 }
 function drawBigOrders() {
@@ -40,6 +42,7 @@ function drawBigOrders() {
   f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(Object.keys(SIDE_EARLY).filter(key => key !== "almost"), was);
   f.side_long = pick(Object.keys(SIDE_LONG), was);
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
+  f.side_turn = pick(Object.keys(SIDE_TURN), was);
   f.act1_left = f.act1_drawn = drawnOrder([pick(EARLY_ALARMS, events), "seal", ...(SIDE_EVENTS[f.early_side] ? [SIDE_EVENTS[f.early_side]] : [])]);
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.
   const own = f.own.split("-"), alarm = own.find(key => Object.values(OWN_ALARMS).includes(key)), gives = [...own].reverse().find(key => key !== alarm);
@@ -57,7 +60,7 @@ function drawBigOrders() {
 }
 
 // A story that waits for another run is never due. The rest of its moments follow from its first, or are listed with it.
-for (const [side, moments] of [SIDE_EARLY, SIDE_LONG, SIDE_SMALL].flatMap(Object.entries)) for (const key of moments) {
+for (const [side, moments] of [SIDE_EARLY, SIDE_LONG, SIDE_SMALL, SIDE_TURN].flatMap(Object.entries)) for (const key of moments) {
   const from = LIVES_BEATS[key] || LATER_SCENES[key], due = from.due;
   from.due = id => !sideWaits(side) && due(id);
 }
@@ -68,20 +71,26 @@ for (const [side, moments] of [SIDE_EARLY, SIDE_LONG, SIDE_SMALL].flatMap(Object
 function lineRider() { return ["elias", "mira", "sela"].filter(isAlive).sort((a, b) => state.trust[b] - state.trust[a])[0]; }
 function sentOut() { const who = lineRider(); return !who ? { next: "act2_tether_dock" } : { next: "act2_tether_hand_" + who }; }
 
+const walked = step => sideWaits("steps") ? step : null;
+
 // Each gives where the run goes on, and may write a flag and tell a line or two at the top of the next screen. Null shows the screen after all.
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
-  hold_bolts: () => sideWaits("bolts") ? { next: "act3_spine_next" } : null,
+  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
+  act3_vault_face: () => sideWaits("names") ? { next: "hold_bolts" } : null,
+  hold_bolts: () => sideWaits("names") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
+  // The second of the two rescues begins with the order: what was found is told over it.
+  act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the astrogation blister is doing it by hand.`, `The blister went in the breach, on the end of a piece of the spine, and it was crossed off in the first count. It was Jiro's station.`] } : null,
   observation_nightshift: () => sideWaits("night") && !nightClueAt("observation_nightshift") && state.promises.lena !== "made" ? { next: "act3_lethal_lena_clock" } : null,
   // Nobody has to choose which of the two comes first: the ship is nearer to one of them.
   course_men: () => { const annex = String(state.flags.course_marks).length % 2 === 0; return { next: annex ? "act2_tether_sighting" : "act3_reckoning_pattern", flag: { course: annex ? "annex" : "blister" } }; },
   // The way back past everybody's doors, unless there is somebody to tell why you never came.
   debt_notice: list => list.some(choice => choice.trust) ? null : { next: list[0].next },
-  act2_tether_vent: () => ({ ...sentOut(), told: [`The whole ship shudders, all the way along, and the water goes out of the back as fog.`] }),
-  act2_tether_rush: () => ({ ...sentOut(), told: [`The water stays in the tanks, and you come in at eleven meters a second.`, ...(isAlive("amara") ? [`Amara: It's a greenhouse, Commander. You're going to catch a greenhouse by running into it.`] : [])] }),
-  act2_tether_lie: () => ({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: The vault manifest and the breach report don't shake hands. I'm not asking you anything, love. I'm telling you that I noticed.`] : [])] }),
-  act3_reckoning_burn_stale: () => ({ next: "act3_reckoning_cut", told: [`The burn goes at the top of the hour, on numbers that are eleven days old. The needle for the last of the fuel goes down, and it stays down.`] }),
-  act3_reckoning_burn_verified: () => ({ next: "act3_reckoning_cut", told: [`Mira asked for forty minutes, and she takes thirty-eight.`, `Mira: Ninety-four percent. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] })
+  act2_tether_vent: () => walked({ ...sentOut(), told: [`The whole ship shudders, all the way along, and the water goes out of the back as fog.`] }),
+  act2_tether_rush: () => walked({ ...sentOut(), told: [`The water stays in the tanks, and you come in at eleven meters a second.`, ...(isAlive("amara") ? [`Amara: It's a greenhouse, Commander. You're going to catch a greenhouse by running into it.`] : [])] }),
+  act2_tether_lie: () => walked({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: The vault manifest and the breach report don't shake hands. I'm not asking you anything, love. I'm telling you that I noticed.`] : [])] }),
+  act3_reckoning_burn_stale: () => walked({ next: "act3_reckoning_cut", told: [`The burn goes at the top of the hour, on numbers that are eleven days old. The needle for the last of the fuel goes down, and it stays down.`] }),
+  act3_reckoning_burn_verified: () => walked({ next: "act3_reckoning_cut", told: [`Mira asked for forty minutes, and she takes thirty-eight.`, `Mira: Ninety-four percent. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] })
 };
 // The way on from a step that this run walks through, or null.
 function stepOn(id) {
