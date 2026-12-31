@@ -179,7 +179,7 @@ function eveningOnly() {
   const doors = eveningDoors();
   if (doors.length !== 1) return null;
   const [door] = doors, who = door.alive;
-  return { ...door, text: who ? `It's a quiet night, and ${crew[who].first} has left a lamp on. Go and knock.` : `It's a quiet night, and there's a lamp on in the hydroponics bay. Go and see.` };
+  return { ...door, text: who ? `Knock on ${crew[who].first}'s door. It's a quiet night, and she has left a lamp on.` : `Go to the hydroponics bay. It's a quiet night, and there's a lamp on.` };
 }
 
 // Everything this corridor still has to offer, before SUN-CORRIDOR-PACE-01 chooses what to show.
@@ -208,7 +208,7 @@ function act3SpineDoors() {
   // SUN-AMARA-WALKIN-GATE-01: asking them to stop closes it too.
   // SUN-ONE-EVENING-01: in a run that counts its evenings, it is one of the evening's doors instead.
   if (!eveningCounted() && eveningWalkIn()) {
-    opts.push({ text: "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
+    opts.push({ text: "Go in to the growing bay. The light's on, and that's Amara laughing.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
   }
   if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
     opts.push({ text: "Sit up with Jiro at the star tracker, and check each other's figures.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
@@ -216,7 +216,7 @@ function act3SpineDoors() {
   // 0.28: pair settle + warmth optional one-shots (gated)
   // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
   if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
-    opts.push({ text: "Elias is still at the board, after Mira. He hasn't finished arguing.", next: "pair_shield_cold" });
+    opts.push({ text: "Hear Elias out. He's still at the board, after Mira, and he hasn't finished arguing.", next: "pair_shield_cold" });
   }
   if (isAlive("amara") && isAlive("sela") && stillFavoring("sela") && !state.flags.pair_favor) {
     opts.push({ text: "Hear Amara out. She wants a quiet word about who you keep favoring.", next: "pair_favor_confront" });
@@ -244,7 +244,7 @@ function act3SpineDoors() {
     life.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
   if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !bandHours() && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
-    life.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
+    life.push({ text: "Stop before they see you. There's laughter around the spine bend.", next: "warmth_laughter" });
   }
   if (!state.flags.warmth_music) {
     life.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
@@ -258,7 +258,7 @@ function act3SpineDoors() {
 function eveningOffers() {
   const f = state.flags, opts = [];
   if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
-    opts.push({ text: "There's a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
+    opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
   if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
@@ -266,17 +266,17 @@ function eveningOffers() {
   }
   // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
   if (isAlive("jiro") && !f.book && act3SpineSpent() >= 2) {
-    opts.push({ text: "Something is rattling behind the galley heater. Find out what.", next: "book_slate", alive: "jiro" });
+    opts.push({ text: "Find out what's rattling. It's behind the galley heater.", next: "book_slate", alive: "jiro" });
   }
   if (isAlive("vess") && !f.radio && act3SpineSpent() >= 3) {
-    opts.push({ text: "Vess has the night watch, and a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
+    opts.push({ text: "Share Vess's night watch. She has a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
   }
   // SUN-CREW-ARCS-01: one hour each. His follows the stool he pulled out for you; hers waits until she has been aboard a while.
   if (isAlive("jiro") && !f.jiro_gap && hasMark("jiro", "bonded") && act3SpineSpent() >= 3) {
-    opts.push({ text: "It's past three in the morning by the board, and Jiro's lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
+    opts.push({ text: "Look in on Jiro. It's past three in the morning by the board, and his lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
   }
   if (isAlive("vess") && !f.vess_bunk && act3SpineSpent() >= 2) {
-    opts.push({ text: "Somebody is standing in the berth row, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
+    opts.push({ text: "Go over to the berth row. Somebody is standing there, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
   }
   return [...roomsEvenings(), ...spineTurn(opts)]; // SUN-REBUILD-SHIP-01: the rooms that you opened come first
 }
@@ -286,7 +286,7 @@ function lateSpineOffers() {
   const opts = spineQuiet(SPINE_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
   opts.push(...privateEvening(opts.length > 0));
   if (!state.flags.drift && !sideWaits("drift") && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
-    opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
+    opts.unshift({ text: "Read the work order on your door. Somebody has left it there, with four pages pinned to it.", next: "drift_bell" });
   }
   const arcs = arcDoors(opts.length > 0); // SUN-FIRST-DATES-01
   return [...arcs, ...opts].map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));

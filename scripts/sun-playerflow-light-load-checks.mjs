@@ -110,7 +110,8 @@ for (const engineName of ["chromium", "webkit"]) {
     // Until the styles are here nothing is painted, but the driver calls every button visible and would tap it. The notice takes the loading line away.
     await fresh.waitForFunction(() => document.querySelector("#tone-screen .btn") && !document.getElementById("boot-line"), null, { timeout: 10000 });
     assert.ok(await fresh.locator("#tone-screen .btn").isVisible(), say("the loading line went, and the notice isn't there"));
-    await fresh.click("#tone-screen .btn");
+    // force: a tap at the button's place. The usual wait for it to hold still counts animation frames, and Safari's engine can hold those back while a script is awaited.
+    await fresh.click("#tone-screen .btn", { force: true });
     assert.equal(await fresh.locator("#tone-screen .btn").textContent(), "Loading", say("an early tap gets no answer"));
     arrive();
     await loaded;

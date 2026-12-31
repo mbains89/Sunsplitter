@@ -227,7 +227,7 @@ Sela: What will you do?`,
 She moves over, and there's room on the step for two.` },
     told: { text: "\"Give me the true number. Then we'll all come down here.\"", effects: { embryos: -1, cohesion: 5 }, trust: { sela: 5 }, lean: { living: 1 },
       reply: `She reads the card aloud to the whole crew, and she gives every empty line the same length of time as a name. Nobody leaves. When it's done she takes the green label off, and writes a new one herself.` },
-    ended: { text: "\"Turn it off. The ones still living need the power.\"", effects: { integrity: 4, embryos: -1 }, trust: { sela: -8 }, lean: { future: 1 },
+    ended: { text: "\"Turn it off. The ones still living need the power.\"", effects: { integrity: 4 }, trust: { sela: -8 }, lean: { future: 1 },
       reply: `She lays one hand on the glass, and turns the switch with the other.
 
 Sela: It is done. You were correct. I would like you to go up without me, please.` },

@@ -341,7 +341,7 @@ registerScenes({
         return opts;
       }
       const opts = landfallPartners().filter(cardsPrivateWith).map(who => ({
-        text: `${crewFirstName(who)} has kept the deck. One more hand, just the two of you, for clothes.`, next: "cards_private", alive: who, tag: "private", flag: { cards_private: who }
+        text: `Play one more hand with ${crewFirstName(who)}. She has kept the deck. Just the two of you, for clothes.`, next: "cards_private", alive: who, tag: "private", flag: { cards_private: who }
       }));
       opts.push({ text: "Stay until the lamps go down. Then say goodnight.", next: "act3_spine_next", effects: { cohesion: 3 },
         reply: [`You stay until somebody turns the heater off to make a point. Somebody washes the bowls. Somebody else dries, and does it wrong, and is told so all the way down the corridor.`] });

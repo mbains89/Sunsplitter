@@ -55,6 +55,8 @@ const more = run(() => {
       const row = { at: [who, orders || "old", telling, round, level, poor].join("/"), level: opinionOf(who), here: state.scene === id, no: who === "lena" ? lenaSaysNo() : who === "tomas" ? tomasSaysNo() : false,
         text: scenes[id].text, open: open.map(c => c.text), shut: list.filter(c => !choiceIsOpen(c)).map(c => [c.text, formatRequiresReason(c.requires)]), ways: open.filter(c => c.next !== death).length, sends: !!ends && choiceIsOpen(ends),
         trusted: open.some(c => extra.includes(flag(c))), refused: list.some(c => !choiceIsOpen(c) && formatRequiresReason(c.requires) === opinionRefusal(who)), asks: (scenes[id].asks?.() || []).map(a => [a.say, a.answer]), after: [] };
+      const sums = open.map(c => JSON.stringify(["integrity", "cohesion", "supplies", "embryos"].map(k => (c.effects || {})[k] || 0)));
+      if (orders && new Set(sums).size !== sums.length) throw new Error(row.at + ": two orders with the same numbers " + sums.join(" "));
       open.forEach((c, i) => {
         begin(); const again = weighedChoices(id, scenes[id].choices).filter(choiceIsOpen)[i]; makeChoice(again); cancelCinematic();
         const saved = { ...fresh, flags: Object.fromEntries(Object.entries(state.flags).filter(([f]) => f.startsWith("alarm_"))) };
