@@ -1723,6 +1723,7 @@ function formatUnpaidEffectsReason(effects) {
 
 function formatRequiresReason(req) {
   if (!req || typeof req !== "object") return "";
+  for (const [who, level] of Object.entries(req.opinion || {})) if (isAlive(who) && !opinionAtLeast(who, level)) return opinionRefusal(who); // SUN-OPINIONS-01
   const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
   for (const key of ["integrity", "cohesion", "supplies", "embryos", "survivors"]) {
     const rule = req[key];
@@ -1767,6 +1768,10 @@ function escapeHtml(s) {
 function meetsRequirements(req) {
   if (!req || typeof req !== "object") return true;
   for (const [k, rule] of Object.entries(req)) {
+    if (k === "opinion") { // SUN-OPINIONS-01: { elias: "trusts" }, src/opinions.js
+      if (Object.entries(rule).some(([who, level]) => !opinionAtLeast(who, level))) return false;
+      continue;
+    }
     // trust: { mira: 40 } or { mira: { min: 40, max: 90 } }
     if (k === "trust") {
       if (!rule || typeof rule !== "object") continue;

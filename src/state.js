@@ -397,7 +397,7 @@ function eventHandoff(id) {
 //   the crew got by when there was nothing left. Read by What Remains and faction_split.
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
-// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
+// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "kept" | "out" | "stayed"), how it ended when he had gone into Station
 //   B-four without asking; alarm_mira ("both"), when you went in with her. Read by scenes-23.js and What Remains.
 // SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "line" | "ordered"),
 //   how it ended when they had said no. Read by scenes-19.js to 22.js and What Remains.

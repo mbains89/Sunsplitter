@@ -5,7 +5,7 @@
 //
 // A run told the first way (flags.telling "a") has these, unless it has brought its own way out with it (a pair, a room, a wire,
 // a tug): that one is asked as it was. Never in an older save, which has no telling. Read by scenes-23.js and scenes-24.js.
-// Writes flags.alarm_elias ("sealant" | "brace" | "out" | "stayed") and alarm_mira ("both"), by choice. No scene, death or cause is new.
+// Writes flags.alarm_elias ("sealant" | "brace" | "kept" | "out" | "stayed") and alarm_mira ("both"), by choice. No scene, death or cause is new.
 
 function eliasInside() {
   const f = state.flags;
@@ -30,7 +30,7 @@ Elias: It's twenty minutes till the pressure's flat. There are nine in the suit.
 
 The last of the good sealant would hold the door without him. Or you could blow the brace off the outside. The wall would drop shut, and the hull would never be as strong again.
 
-${alarmTrusts("elias") ? `Elias: You could order me out. I'd come. You'd lose the corridor.` : `Elias: Don't order me out. I'd sooner that neither of us found out whether I'd come.`}${leftSignOrderLine()}${eliasInsideLove()}${roomsWayLine("elias")}
+${!isWary("elias") ? `Elias: You could order me out. I'd come. You'd lose the corridor.` : `Elias: Don't order me out. I'd sooner that neither of us found out whether I'd come.`}${eliasHidOneLine()}${leftSignOrderLine()}${eliasInsideLove()}${roomsWayLine("elias")}
 
 Elias: So I've got nine minutes, Commander. What are you going to do?`;
 }
@@ -44,7 +44,7 @@ function eliasInsideLove() {
 
 function eliasInsideChoices() {
   const next = "act3_lethal_mira_board";
-  return [
+  const list = [
     { text: "Use the last of the sealant. Then tell him to let go.", flag: { said_elias: "sealant", alarm_elias: "sealant" }, next: "act3_lethal_elias_sealant",
       effects: { supplies: -8 }, requires: { supplies: { min: 8 } }, alive: "elias" },
     { text: "Blow the brace off, outside. He'd better hold on to something.", flag: { said_elias: "brace", alarm_elias: "brace" }, next,
@@ -52,11 +52,11 @@ function eliasInsideChoices() {
         `You: There's going to be a bang. Hold on to something.`,
         { who: "elias", text: `Elias: I am.` },
         { who: "elias", text: `The brace goes, and the wall drops into its groove. When the door opens, his hands are still curled up. He can't get them straight.` }] },
-    ...(alarmTrusts("elias") ? [{ text: "\"That's an order, Elias. Come out.\" We'll lose the corridor.", flag: { alarm_elias: "out" }, next,
-      effects: { integrity: -4, supplies: -3 }, requires: { integrity: { min: 14 }, supplies: { min: 3 } }, alive: "elias", trust: { elias: 4 }, reply: [
+    { text: "\"That's an order, Elias. Come out.\" We'll lose the corridor.", flag: { alarm_elias: "out" }, next,
+      effects: { integrity: -4, supplies: -3 }, requires: { opinion: { elias: "unsure" }, integrity: { min: 14 }, supplies: { min: 3 } }, alive: "elias", trust: { elias: 4 }, reply: [
         { who: "elias", text: `Elias: There are blankets in that corridor. Most of the spare lamps.` },
         `You: I know what's in it.`,
-        { who: "elias", text: `He's out in four seconds, and the wind comes with him. You both lean on the hatch until it shuts. It's some time before he gets his breath.` }] }] : []),
+        { who: "elias", text: `He's out in four seconds, and the wind comes with him. You both lean on the hatch until it shuts. It's some time before he gets his breath.` }] },
     // SUN-REBUILD-SHIP-01: the handle in the old drawings, from this side.
     ...(roomsWay("elias") === "archive" ? [{ text: "Look at the old drawings. There may be a second handle.", flag: { way_elias: "archive" }, next,
       effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, alive: "elias", reply: [
@@ -66,6 +66,7 @@ function eliasInsideChoices() {
         { who: "elias", text: `Elias: Who signed for this?` }] }] : []),
     { text: "Let him hold it. His air runs out, and you stay on the channel.", flag: { alarm_elias: "stayed" }, next: "act3_lethal_elias_end", alive: "elias" }
   ];
+  return [...list.slice(0, 2), ...eliasOpinionChoices(list), ...list.slice(2)]; // SUN-OPINIONS-01
 }
 
 // act3_lethal_elias_sealant, with him on the far side of the door.

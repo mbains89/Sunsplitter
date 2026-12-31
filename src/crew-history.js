@@ -187,12 +187,8 @@ function crewWordFor(who) {
   if (word) return word;
   if (state.promises[who] === "broken") return "let down";
   if (hasMark(who, "bonded")) return "a friend";
-  const trust = state.trust[who];
-  return trust >= 60 ? "trusts you" : trust < 30 ? "wary of you" : "";
-}
-function crewTrustWords(who) {
-  const trust = state.trust[who], her = crew[who].first;
-  return trust >= 80 ? `${her} trusts you completely.` : trust >= 60 ? `${her} trusts you.` : trust >= 40 ? `${her} hasn't made up ${["elias", "tomas", "jiro"].includes(who) ? "his" : "her"} mind about you.` : trust >= 25 ? `${her} is wary of you.` : `${her} doesn't trust you.`;
+  const now = opinionOf(who);
+  return now === "unsure" ? "" : OPINION_WORDS[now]; // SUN-OPINIONS-01, src/opinions.js
 }
 // How many hours stand on the page before "Show all".
 const CREW_HOURS_SHOWN = 4;
@@ -203,7 +199,7 @@ function crewHistoryHtml(who) {
   const past = done.slice().reverse(), rest = past.slice(CREW_HOURS_SHOWN); // the newest first: that is what is looked for
   const marks = alive ? crewMarkWords(who) : "";
   return `<h3>You and ${escapeHtml(her)}</h3>` +
-    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? crewTrustWords(who) : "", { kept: "You kept your promise.", declined: "You made no promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` +
+    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` + (alive ? opinionWhyHtml(who) : "") +
     (alive ? `<h4>What's left</h4>${ahead.length ? `<ul class="crew-ahead">${ahead.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : `<p class="crew-none">Nothing more that you can start, in this run.</p>`}` : "") +
     `<h4>What you've done</h4>` +
     (done.length ? `<ol class="crew-past" reversed>${past.slice(0, CREW_HOURS_SHOWN).map(row).join("")}</ol>${rest.length ? `<details class="crew-past-more"><summary>Show ${rest.length} more</summary><ol class="crew-past">${rest.map(row).join("")}</ol></details>` : ""}` : `<p class="crew-none">No time alone together yet.</p>`) +
