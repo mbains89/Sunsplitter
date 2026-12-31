@@ -2015,7 +2015,7 @@ function resolveSceneImageUngated(id, scene) {
 
   // Faction / debt / group plates: substitute whenever ANY of the eight named crew is not alive (0.25 Edit H).
   // Enumerated against live sceneImages map at implementation. When any of the eight is gone,
-  // faction_split_alt falls back to the empty corridor_variant_3.jpg (corridor_variant.jpg shows Amara + Jiro);
+  // faction_split_alt falls back to the empty corridor_variant_3.jpg;
   // reckon_summary falls back to the people-free art_r2_observation_wreck.jpg (SUN-PLATE-FACES-07).
   // SUN-NEW-PICTURES-01: debt_notice left this guard; its own plate is an empty table.
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
@@ -2036,19 +2036,9 @@ function resolveSceneImageUngated(id, scene) {
     if (state.survivors <= 5) return "images/corridor_variant_2.jpg";
   }
 
-  // SUN-CORRIDOR-SCENES-04 (Myth ruling): corridor_variant.jpg shows Amara and Jiro, so these
-  // scenes may render it only while both are alive and aboard (isAlive is false for unrecovered
-  // Jiro). Always-empty scenes can never have both present, so they always use an empty hall.
-  // SUN-HIDDEN-PLATES-01: aftermath_seal(_order, _holds) left this list. They now use their own plates,
-  // which show only Elias, and no longer use corridor_variant.jpg.
-  // SUN-NEW-PICTURES-01: seal_or_food left it as well, for its own plate of Elias and Amara.
-  // SUN-ART-REVIEW-01: coolant_trade left it for its own plate, the tank.
+  // SUN-GPT-PICTURES-05: corridor_variant.jpg shows open cabin doors and nobody now, so no scene has to
+  // wait for Amara and Jiro (SUN-CORRIDOR-SCENES-04). The vent keeps the long corridor.
   if (id === "prom_vent_break") return "images/corridor_variant_3.jpg";
-  if (["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
-      "prom_vent", "prom_vent_keep"].includes(id) &&
-      !(isAlive("amara") && isAlive("jiro"))) {
-    return "images/corridor_variant_2.jpg";
-  }
 
   // The same absent-participant view must not retain an intimate portrait.
   // Earlier audited neutral aliases remain authoritative; this only covers
@@ -2075,7 +2065,6 @@ const PLATE_FACES = {
   "images/pregnancy_lena.jpg": ["lena"], "images/pregnancy_mira.jpg": ["mira"], "images/pregnancy_amara.jpg": ["amara"],
   "images/pregnancy_sela.jpg": ["sela"], "images/pregnancy_vess.jpg": ["vess"],
   "images/corridor.jpg": ["vess"],
-  "images/corridor_variant.jpg": ["amara", "jiro"],
   "images/observation_bridge_alt.jpg": ["amara", "elias"],
   "images/crisis.jpg": ["amara", "jiro", "mira"], // SUN-ART-RULINGS-01: no Sela in the bytes
   "images/empty_berths.jpg": ["amara"],

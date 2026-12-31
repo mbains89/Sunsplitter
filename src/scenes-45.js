@@ -10,7 +10,7 @@ registerScenes({
   // PRE: crisisPath breath|custody && promises.amara made && isAlive(amara) && reader (jiro, else vess) alive
   // WRITES: onEnter prom_line_other | DEATH: none here (the break kills the reader, never Amara) | IMG: reuse
   prom_vent: {
-    image: "images/corridor_variant.jpg",
+    image: "images/corridor_pressure_3.jpg",
     onEnter: () => {
       if (!["breath", "custody"].includes(state.crisisPath) || state.promises.amara !== "made" || !isAlive("amara")) return "prom_deck4";
       const v = ["jiro", "vess"].find(k => isAlive(k));
@@ -63,7 +63,7 @@ She doesn't look at you for the next bit, and she says it low. "You held a vent 
 
   // PRE: from prom_vent choice 1 | WRITES: onEnter promises.amara="kept" (idempotent) | DEATH: none | IMG: reuse
   prom_vent_keep: {
-    image: "images/corridor_variant.jpg",
+    image: "images/corridor_pressure_3.jpg",
     onEnter: () => {
       if (state.promises.amara === "made") state.promises.amara = "kept";
     },
@@ -88,7 +88,7 @@ The bad air gets back into everything else. The needle goes down to about where 
 
   // PRE: from prom_vent choice 2 | WRITES: onEnter kill(victim) + promises.amara="broken" (idempotent) | DEATH: victim dies onEnter | IMG: reuse
   prom_vent_break: {
-    image: "images/corridor_variant.jpg",
+    image: "images/corridor_pressure_3.jpg",
     onEnter: () => {
       if (state.promises.amara === "made") {
         state.promises.amara = "broken";
