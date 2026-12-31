@@ -83,7 +83,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       const told = toldOtherwise("act3_reckoning_heading"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `The blister is on the end of a piece of the spine that has buckled. You can only go there once, and the burn uses most of the fuel that you've been keeping to stop with. Without that there's one way in to a planet, and it's narrow.
+      let t = `The blister hangs off the hull on a piece of the spine that has buckled. One good push from the ship would swing it back in against the wall, where you could cut him out. There's only fuel for one, and it's the fuel that you've been keeping to stop with. Without that there's one way in to a planet, and it's narrow.
 
 ${state.flags.planet === "committed" ? `You promised these people a landing. You'd be betting it on numbers that you haven't seen.` : `You'd be betting the arrival on numbers that you haven't seen.`}`;
       if (mira) t += `\n\nMira: Give me forty minutes, and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, I can't even tell you how wrong we are. I hate that.`;

@@ -79,12 +79,14 @@ registerScenes({
         {
           text: "Treat the burns, and make the ring fit to live in.",
           next: "custody_after",
-          effects: { supplies: -3, integrity: -3 }
+          effects: { supplies: -3, integrity: -3 },
+          reply: [`It takes what's left of the burn dressings, and most of a day with scrapers. By the evening the deck is cool enough for boots. ${nearlyAlone() ? `You sleep in your own bunk, with your hands on top of the blanket.` : `They go back in with their blankets, and nobody takes a bunk against the wall.`}`]
         },
         {
           text: nearlyAlone() ? "Seal the ring, and sleep in the corridor." : "Seal the ring. They can sleep in the corridor.",
           next: "custody_after",
-          effects: { cohesion: -6 }
+          effects: { cohesion: -6 },
+          reply: [nearlyAlone() ? `You weld it shut. Then you lay a blanket out along the corridor wall, on the side that's still warm.` : `The hatch is welded shut by supper. They lay their blankets out along the corridor wall, end to end. You have to step over them to get to your own door.`]
         }
       ];
       if (!routes.some(choice => canAffordEffects(choice.effects))) {

@@ -97,7 +97,7 @@ She holds the torch out to you.
       }[state.flags.hydro] || `Amara is in the common area with a cold cup.`} Two of the names on her boarding list haven't answered since the breach, and she looks up whenever the hatch goes.`);
       walk.push(`${{
         living: `The observation blister is warm again, on power that was the vault's until you moved it.`,
-        future: `In the observation blister you can see your breath. The vault has the heat.`
+        future: `In the observation blister you can see your breath. The vault has the power.`
       }[state.flags.vault_priority] || `In the observation blister, the daylight panels are putting on a sunrise for rows of empty seats.`} The star tracker is dark.`);
       if (isAlive("tomas") && isAlive("jiro") && !state.flags.pair_grudge && !state.flags.tomas_scapegoated) walk.push(`One of the trunk hatches is open. Tomas and Jiro are inside, mending the same seam. They've got one tool between them, and neither of them is going to ask for it.`);
       if (isAlive("elias")) walk.push(`Elias wants you for something. You've time to stop once before he finds you.`);

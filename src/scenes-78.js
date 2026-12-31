@@ -75,7 +75,7 @@ const LEFT_SIGNED = {
   elias: `The printing is Elias's. He has left his own line blank.`,
   amara: `Amara's says: "Bring a flask."`,
   sela: `Sela has written: "Yes or no. Not both."`,
-  tomas: `Tomas has filled in everybody else's for them. YES, all the way down. He's done it in ink.`,
+  tomas: `Tomas has ticked YES, in ink. Beside it he has written: "And I'd do the same for any of you."`,
   jiro: `Jiro has put his position, in case it helps.`,
   vess: `Vess hasn't written anything. She has underlined the question.`
 };

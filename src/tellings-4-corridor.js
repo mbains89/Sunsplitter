@@ -3,7 +3,7 @@
 // How the tellings take turns, and what has to be true in all of them: src/tellings.js.
 
 Object.assign(TOLD_AGAIN, {
-  bond_tomas: () => `There's a table in the grow bay with one short leg, and Tomas has fixed it with a folded seed packet. He's laying out cards on it. He puts seven down in front of you without asking if you know the rules.
+  bond_tomas: () => `There's a table in the galley with one short leg, and Tomas has fixed it with a folded seed packet. He's laying out cards on it. He puts seven down in front of you without asking if you know the rules.
 
 You don't, and it turns out that it doesn't matter, because he tells you each one as you break it. He loses the first hand on purpose, and you both see him do it.
 
@@ -93,7 +93,7 @@ The heading is still good. You can have it, if you want it, and the ring will pa
       t += `It's paste. Tomas has laid the table for it, among the dead trays, with a cloth. "If we stop eating in here, it's a cupboard," he says.${gone.length ? ` There's a gap on the bench where ${whatRemainsJoinNames(gone)} would be. People have sat closer together on both sides of it so as to leave it alone.` : ``}\n\n`;
     }
     if (isAlive("lena")) t += `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
-    if (isAlive("elias")) t += `Elias has the end of the bench, by the hatch, with one leg over it, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
+    if (isAlive("elias")) t += `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
     if (isAlive("mira")) t += `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
     if (isAlive("jiro")) t += f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
     if (isAlive("amara")) t += `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;

@@ -51,7 +51,7 @@ Tomas: The clock over the door says ten. Who pays?`;
       : state.flags.stores === "vote"
         ? `\n\nTomas: You let everybody vote about the stores, once. Whoever pays for this one didn't get a vote.`
         : "";
-    return `You're in the suit room, with Tomas. The annex is coming off the ship, with a noise like somebody pulling up a carpet. Everything green is in there, and a good part of what there is to eat.
+    return `You're at the aft lock, with Tomas. The annex is coming off the ship, with a noise like somebody pulling up a carpet. Everything green is in there, and a good part of what there is to eat.
 
 Tomas: You can cut it loose, and then it's the mouths that pay. Or you can twist the ship round to meet it. She'll never be quite straight afterward.
 

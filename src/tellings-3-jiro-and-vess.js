@@ -24,7 +24,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `You can reach Jiro, once. It takes the fuel that you've been saving to stop with, at the other end. If you spend it, there's only one way down to a planet, and it's about as wide as a door.`;
+    let t = `The blister hangs off the hull by a piece of bent spine. If the ship gives one push, the right way, it swings back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with, at the other end. If you spend it, there's only one way down to a planet, and it's about as wide as a door.`;
     if (f.planet === "committed") t += `\n\nYou told these people that they'd walk on that planet. This is what you were going to do it with.`;
     if (mira) t += `\n\nMira: I ran a cable right past him, that first night, and I didn't know he was in there. My figures are eleven days old. I want forty minutes. I'm not missing him twice.`;
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. He's on his own air, and we can't see the gauge.`
@@ -297,7 +297,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
     let t = `There's a red line on the propellant gauge. Somebody painted it there before you ever left, and under it they painted DO NOT. What's below the line is for stopping with, at the other end.
 
-It would take nearly all of that to reach the blister. ${f.planet === "committed" ? `You've promised these people a planet, and you'd be coming in to it at a run.` : `Wherever you go after that, you'd be coming in at a run.`}`;
+The blister hangs off the hull by a piece of bent spine. It would take nearly all of what's under that line to swing it back in against the wall, where you could cut Jiro out. ${f.planet === "committed" ? `You've promised these people a planet, and you'd be coming in to it at a run.` : `Wherever you go after that, you'd be coming in at a run.`}`;
     if (mira) t += `\n\nMira: The last thing that I had from that blister is eleven days old. I haven't checked it. Give me forty minutes. Then there's a figure, and if it's wrong, you can be angry with me.`;
     if (elias) t += f.tether_rushed ? `\n\nElias: We hit the last one too hard. I know. I'd still go now. It's his air, and he's the only one who can read the gauge.`
       : f.water_vented ? `\n\nElias: We knew what the last one had. It was nine hours. Ask me what this one has.`

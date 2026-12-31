@@ -156,12 +156,12 @@ No one says anything for a bit.`;
         ? `\n\n"That's not what that means," says Lena. She has her own coat off already, and she's doing it up on Sela, all the way to the chin. "Nobody sleeps alone tonight. That isn't an invitation. That's what it says in the book."`
         : `\n\n"Nobody sleeps alone tonight," says Lena. "That isn't an invitation. That's what it says in the book."`;
       if (isAlive("elias")) t += `\n\n"The galley's smallest," says Elias. "One door. I'd use the galley."`;
-      t += `\n\nThe vault has its own line, and it's as warm as it ever was. You can hear it from here.`;
+      t += `\n\nThe vault has its own line, and that hasn't stopped. It's as cold in there as it ever was. You can hear it from here.`;
       return t;
     },
     get choices() { return [
       { text: "Everybody in the galley. Every blanket we've got, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
-      { text: "Take heat from the vault until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
+      { text: "Take the vault's power until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
         reply: [`It comes through the vents at about midnight, and it smells faintly of metal.`,
           { who: "sela", text: `By one o'clock Sela is shivering so hard that the bench rattles. ${isAlive("lena") ? `"There she is," says Lena. She sits down, all at once, on the deck.` : `It's the best thing that you've heard all night.`}` },
           `In the morning the number on the vault board has gone down. Nobody asks where the heat came from.`] },

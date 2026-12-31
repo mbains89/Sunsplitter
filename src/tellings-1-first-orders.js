@@ -65,7 +65,7 @@ Mira: Embryos. A hundred and forty thousand and six. The ship was built round th
       : `There's a hatch here that isn't on your plan of the ship, and it's open. It's freezing in there. There are glass cylinders down both sides, as far as you can see. Every one of them has an embryo in it.`;
     if (isAlive("elias")) t += `\n\nElias: They're the next people there'll be. ${f.elias_power === "high" ? `You gave me the keys. I'd use them on this door.` : f.elias_power === "limited" ? `I'd keep this room running. Your call.` : `I'd keep this room running, whatever it costs.`}`;
     if (isAlive("lena")) t += `\n\nLena: ${f.lena_authority === true ? `You gave me the ones who are breathing.` : f.lena_authority === false ? `I suppose that you'll have to approve this as well.` : `There are people out here, too.`} It's eleven degrees in their bunks.`;
-    return `${t}\n\n${mira ? `Mira: There isn't the power for both. I could make it up out of the stores. What gets the heat: the vault, the bunks, or both?` : `There isn't the power to heat the vault and the bunks. Which one goes short?`}`;
+    return `${t}\n\n${mira ? `Mira: There isn't the power for both. I could make it up out of the stores. What gets it: the vault, the bunks, or both?` : `There isn't the power for the vault and the bunks. Which one goes short?`}`;
   },
 
   status: () => {
@@ -127,7 +127,7 @@ Mira: The breach on Deck 3 is sealed${weak ? `, and it's coming open again at th
     if (isAlive("tomas") && isAlive("jiro") && !f.pair_grudge && !f.tomas_scapegoated) walk.push(`Tomas and Jiro are mending the same seam, with one wrench between them and a great deal of politeness.`);
     walk.push(`${{
       living: `It's warm in the corridors now, on what was the vault's power.`,
-      future: `There's frost on the inside of the observation window. The heat is in the vault, where you sent it.`
+      future: `There's frost on the inside of the observation window. The power is in the vault, where you sent it.`
     }[f.vault_priority] || `All round you there are rows of bunks, made up for people who never came.`}`);
     walk.push(isAlive("elias") ? `You've an hour before Elias wants a word with you. Who do you go and see?` : `You've an hour that nobody else wants. Who do you go and see?`);
     return walk.join("\n\n");
@@ -411,8 +411,8 @@ Mira: Life support's at ${life} percent${f.vault_priority === "living" ? `, and 
       rebuild: `Amara has old couplings all over the common table. She's trying each of them on each of the others, to see who gets on.`
     }[f.hydro] || `Amara's in the common area with both hands round a cup. It's been cold since breakfast.`} There are two on her boarding list who haven't answered since the breach. Every morning she calls them on the intercom, and leaves it open for a minute afterward.`);
     walk.push(`${{
-      living: `Somebody has left a cup in the observation blister. It's warm enough to sit there now. The heat was the vault's, and you moved it.`,
-      future: `Nobody goes to the observation blister any more. The glass has gone white. The vault has the heat, because you gave it to them.`
+      living: `Somebody has left a cup in the observation blister. It's warm enough to sit there now. The power was the vault's, and you moved it.`,
+      future: `Nobody goes to the observation blister any more. The glass has gone white. The vault has the power, because you gave it to them.`
     }[f.vault_priority] || `In the observation blister the walls are putting on a dawn. They've got the pink right, and there's nobody there to tell them.`} The sign on the star tracker says BACK SOON.`);
     if (isAlive("tomas") && isAlive("jiro") && !f.pair_grudge && !f.tomas_scapegoated) walk.push(`There are two people in one of the trunks, not speaking. It's Tomas and Jiro. They've started on the same seam from both ends. There's one wrench between them, and each of them would sooner use his fingers than ask.`);
     if (isAlive("elias")) walk.push(`Elias is at the last hatch, and he wants you. "Finish your round," he says. "I can wait for one more."`);

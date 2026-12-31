@@ -35,11 +35,11 @@ registerScenes({
         : `There is nothing at the bottom, where the names ought to be. On a ship this size, that's as good as a signature.`;
       let t = state.crisisPath === "breath" ? `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 
-It says that there's enough cold in the vault to save some of the air, and that the one who keeps the vault would let everybody choke first. It asks for her key. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
+It says that there's enough cold in the vault to save some of the air, and that the one who keeps the vault would let everybody choke first. It asks for somebody else to have the job. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
 
 ${signed}` : `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 
-It says that the vault is taking heat out of the berths, and that one person has the keeping of it, and that she has never once said she was sorry. It asks for her key, and for somebody else to have the job. It doesn't say Sela. It says "the keeper".
+It says that the vault is taking heat out of the berths, and that one person has the keeping of it, and that she has never once said she was sorry. It asks for somebody else to have the job. It doesn't say Sela. It says "the keeper".
 
 ${signed}`;
       // SUN-SELA-ARC-01: what they know about the circles by now, or what they don't know that you know
@@ -62,7 +62,7 @@ ${signed}`;
         next: "prom_price_keep",
         effects: { cohesion: -2 },
         remember: "You stood between Sela and the crew's fear." },
-      { text: "Leave the page up. They can have her key.",
+      { text: "Leave the page up. They can have her job.",
         next: "prom_price_break",
         effects: { cohesion: 1 },
         remember: "You let the crew put its fear on Sela." }
@@ -78,7 +78,7 @@ ${signed}`;
     get text() {
       if (!isAlive("sela")) return `The page stays on the board, with nobody left for it to be about.`;
       // SUN-PROMISE-BREATH-01: Breath has no heat question and no custody hub, so no private custody offer.
-      return `You take the page down at supper, with everybody there, and you read it out. You read out the marks as well. Then you say that the keeper keeps her key, and that the next person who is frightened can come and be frightened at your door, with a name on.
+      return `You take the page down at supper, with everybody there, and you read it out. You read out the marks as well. Then you say that the keeper stays the keeper, and that the next person who is frightened can come and be frightened at your door, with a name on.
 
 Sela steps up beside you. Not behind.
 
@@ -95,7 +95,7 @@ Sela steps up beside you. Not behind.
     },
     get text() {
       if (!isAlive("sela")) return `The petition stands unanswered. The room takes that as its answer.`;
-      return `You leave it on the board. Nobody goes to take her key. It turns out that nobody wants to be the one to ask her for it. But it stays up through two suppers, and she eats both of them underneath it, and you were there.
+      return `You leave it on the board. Nobody goes to take the job off her. It turns out that nobody wants to be the one to tell her. But it stays up through two suppers, and she eats both of them underneath it, and you were there.
 
 "Spent, then," says Sela.
 

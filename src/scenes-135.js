@@ -82,7 +82,7 @@ ${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table 
 
 ${jiro ? `Jiro: It's ninety-one. You've done the third row twice.` : `There are ninety-one.`}
 
-${lena ? `Lena cuts everybody's hair on Thursdays, with the scissors from the trauma kit. They all come out the same.` : `Everybody's hair has grown, and nobody will let anybody else near it with the scissors.`}`,
+${lena ? `Everybody's hair has grown. Lena has the scissors from the trauma kit ready, and nobody has dared to sit down.` : `Everybody's hair has grown, and nobody will let anybody else near it with the scissors.`}`,
     `For ninety-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
 
 There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word. Everybody has got a chair.${elias ? `

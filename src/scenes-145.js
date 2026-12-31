@@ -502,7 +502,7 @@ She tries it a little to the left. She takes a very deep breath.
       return [
         { text: "Say yes. It's hers.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "asked" }, affinity: { sela: 6 }, trust: { sela: 7 }, remember: "Sela asked for something, for the first time in her life. It was a ladle.",
         reply: [{ who: "sela", text: `"Thank you," says Sela. Then she shakes her head. "No. I do not thank you. I asked, and you said yes. That is different." She gets as far as the door. "Is there a limit to how often?" she says.` }] },
-        { text: "Say no. The galley needs it.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "took" }, affinity: { sela: 8 }, trust: { sela: 4 }, remember: "Sela asked for the ladle, and you said no. She asked you why.",
+        { text: "Say no.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "took" }, affinity: { sela: 8 }, trust: { sela: 4 }, remember: "Sela asked for the ladle, and you said no. She asked you why.",
         reply: [{ who: "sela", text: `Sela nods, and she goes. Then she comes back. "Why?" she says. You haven't got a reason. She waits until you've noticed that. Then she goes and gets it.` }] }
       ];
     }
