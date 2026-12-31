@@ -132,9 +132,10 @@ const OPINION_AFTER = {
   vess: `Vess answers when you call her. She gives her rank, and then she waits.`
 };
 // In every ending with a crew left in it: who stood by you, and who didn't. `near` has the closing words, and isn't named twice.
-function opinionEndingLine(near) {
+function opinionEndingLine(near = {}) {
   if (nearlyAlone()) return "";
-  const no = refusers().filter(who => who !== near), sure = opinionCrew().filter(trustsYou);
+  // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
+  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who));
   const names = list => inWords(list.map(crewFirstName));
   const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${names(sure)} stood by you.` : `Nobody has said that they stood by you.`;
   return [stood, ...no.slice(0, 2).map(who => OPINION_AFTER[who]), no.length > 2 ? `${names(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");

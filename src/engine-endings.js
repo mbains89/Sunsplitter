@@ -159,7 +159,7 @@ function resolveEnding() {
     text += buildEndingFooter(deadNames, title, fav);
   }
 
-  if (title !== "The Quiet Ship" && opinionEndingLine()) text += `\n\n${opinionEndingLine((closestLiving() || {}).who)}`; // SUN-OPINIONS-01
+  if (title !== "The Quiet Ship" && opinionEndingLine()) text += `\n\n${opinionEndingLine(closestLiving() || {})}`; // SUN-OPINIONS-01
   const debt = relationshipDebtors();
   if (debt.length) {
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
@@ -386,6 +386,8 @@ function buildYellowCircleText(vaultSac) {
   text += yellowCircleRouteLines();
   const later = endingShares("The Yellow Circle").here; // this ending skips the footer
   if (later.length) text += `${endingLaterText(later).trim()}\n\n`;
+  const names = namedDead({ causes: false }); // SUN-GEMINI-FULL-02: every other ending says them
+  if (names.length) text += `${names.join(". ")}. Somebody still says the name${names.length > 1 ? "s" : ""} at supper.\n\n`;
   const crisis = crisisAfterLine();
   if (crisis) text += `${crisis}\n\n`;
   if (vaultSac === "living") text += `When there was power for only one of them, you gave it to the people. Nobody has ever told you that it was right. Most of them have thanked you for it, one at a time, when there was nobody else in the room.\n\n`;
@@ -479,8 +481,8 @@ function buildWayBackText() {
   text += f.turn_why === "look" ? `You told them that somebody ought to go and look. People have been saying it to each other ever since, over the washing-up, in your voice.\n\n`
     : f.turn_why === "home" ? `You told them that you wanted to go home, and that you didn't have a better reason. In all this time nobody has come up with one.\n\n`
     : `You told them that you didn't know what was there. You've been asked again since, most days. You have never once guessed.\n\n`;
-  text += f.turn_stop === "frame" ? `She stopped hard, and she hasn't been the same shape since. There are doors that you don't use.\n\n`
-    : f.turn_stop === "stores" ? `She stopped so softly that nobody could say which day it was. Everybody could tell you what they ate that month.\n\n`
+  text += f.turn_stop === "frame" ? `The ship stopped hard, and she hasn't been the same shape since. There are doors that you don't use.\n\n`
+    : f.turn_stop === "stores" ? `The ship stopped so softly that nobody could say which day it was. Everybody could tell you what they ate that month.\n\n`
     : sent ? `The vault didn't stop. It's still on the old road, a long way out by now, going where all of you were going. Somebody else's children will wake up at the end of it and wonder who unbolted the door.\n\n` : ``;
   if (!sent && f.turn_stop) text += state.flags.vault_sacrifice === "living" ? `What's left of the vault came back with you. Nobody asked it. You told it anyway.\n\n`
     : `The vault came back with you, ${state.embryos < 100 ? `everybody who was left in it` : `every one of them`} asleep, on the way to a place that they were only ever meant to be told about.\n\n`;
@@ -694,7 +696,7 @@ function buildEndingFooter(deadNames, title, fav) {
   }
   const memory = endingMemoryLine();
   if (memory) text += `\n\n${memory}`;
-  if (fav && crew[fav.favored] && isAlive(fav.favored)) {
+  if (fav && crew[fav.favored] && isAlive(fav.favored) && visibleLivingCrewCount() > 2) { // SUN-GEMINI-FULL-02: somebody has to be there to be asked
     // SUN-ENDINGS-01: how that person is with you now is the closing (endingClosing), not a line here.
     text += `\n\nPeople kept count of how often you went to see ${crewFirstName(fav.favored)}. Ask any of them.`;
   }
@@ -782,10 +784,10 @@ function endingFeatureLines(title) {
 // the rest is under "Also aboard". The Quiet Ship keeps its own, which are few, and has no such page.
 const ENDING_SHARE = 130;
 function endingShares(title) {
-  if (title === "The Quiet Ship") return { here: [...endingArcLines(), beforeQuietLine(), shipEndingLine()].filter(Boolean), aboard: [] };
   const lines = text => text.split("\n\n").map(line => line.trim()).filter(Boolean);
   // Whoever the private line above is about has been spoken of already. The Yellow Circle has no such lines (it skips the footer).
   const memory = endingMemoryLine(), spoken = line => Object.keys(crew).some(who => memory.includes(crewFirstName(who)) && line.startsWith(crewFirstName(who)));
+  if (title === "The Quiet Ship") return { here: [...endingArcLines().filter(line => !spoken(line)), beforeQuietLine(), shipEndingLine()].filter(Boolean), aboard: [] };
   const arcs = title === "The Yellow Circle" ? [] : endingArcLines();
   const parts = [arcs.filter(line => !spoken(line)), ...endingFeatureLines(title).map(lines)], here = [];
   let words = 0;

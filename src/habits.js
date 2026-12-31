@@ -43,7 +43,7 @@ const HABITS = {
       reply: () => [habitSaid("tomas", `Tomas watches you do three. "I've had that wrench upside down since the launch, haven't I?" he says. You tell him that it works both ways. "You're very kind," says Tomas. "I'd sooner that you'd said so before the first two hundred."`)] }
   } },
   names: { name: "Never forgets a name", fact: "You never forgot a name.", at: {
-    intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], text: `Keep the keys yourself. "You'll ask me first, and you'll tell me who it is, by name."`, trust: { elias: 2 },
+    intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], pays: "integrity", text: `Keep the keys yourself. "You'll ask me first, and you'll tell me who it is, by name."`, trust: { elias: 2 },
       reply: () => [habitSaid("elias", `Elias stops, with his hand on a door. "I had them down as numbers," he says. He shuts the door more quietly than the others. "Understood. When somebody won't turn up at three in the morning, I'll ask you first. And I'll tell you who."`)] },
     lead_prompt: { as: c => c.flag.leadership === "watch", who: ["elias"], pays: "integrity", text: `Name everybody who's talking against you, and ask him if you've missed one.`,
       reply: () => [habitSaid("elias", `You get them all, and you get which shift they said it on. "That's everybody," says Elias. He puts his cup down. "I wouldn't do that where they can hear you," he says.`)] },

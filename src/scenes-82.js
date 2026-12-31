@@ -48,7 +48,7 @@ function livesEatenEnding() {
   if (tomas && sela) return {
     crossed: `The rye has gone to seed. Tomas counts the grains every night, and Sela writes down the number. Nobody has suggested bread.`,
     added: `The rye has gone to seed. It is number thirty-two on the list. Nobody has suggested bread.`,
-    food: `The rye went in the pot, and nobody could taste it. Tomas has unpicked the rest of the coat since then. He goes over the seams with his fingers.`
+    food: `The rye went in the pot, and nobody could taste it. Tomas has unpicked the rest of the coat that it came out of. He goes over the seams with his fingers.`
   }[f.eaten_row] || "";
   if (sela) return `Sela still has the list. Under the last of the seeds she has added a line. It says Tomas.`;
   if (tomas) return `Tomas says the seeds himself now, at yellow. He says the people first, the way she used to. She comes just before the rye.`;

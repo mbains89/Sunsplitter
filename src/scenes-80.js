@@ -251,7 +251,7 @@ function livesRemainsLine(who) { return livesRemainsFirst(who) + (who === "sela"
 function livesRemainsFirst(who) {
   const f = state.flags;
   if (who === "lena" && livesLove()) return ` She and Elias kept a lamp on. She never found the form for it.`;
-  if (who === "elias" && f.packs) return ` He took eight sealed packs for her without an order, and signed for every one.`;
+  if (who === "elias" && f.packs) return ` He took eight sealed packs for Lena without an order, and signed for every one.`;
   if (who === "elias" && livesJealous()) return ` He mended the same pocket every week and let the laundry have the credit.`;
   if (who === "mira" && f.refusal === "ring") return ` She put a line of tape between herself and Elias, and measured what it cost him to go round.`;
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
