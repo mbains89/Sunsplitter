@@ -148,7 +148,7 @@ async function playChecks(browser, base, errors, summary) {
     errors.push(`C: ${what}: got ${JSON.stringify(await report())}`);
     return null;
   };
-  const scene = (id, setup = "", opts = "{}") => page.evaluate(`${setup}; showScene(${JSON.stringify(id)}, ${opts}); undefined`);
+  const scene = (id, setup = "", opts = "{}") => page.evaluate(`${setup}; showScene(${JSON.stringify(id)}, ${opts}); if (turnPictureAlone()) turnNext("pointer"); undefined`); // a new picture comes before the words
 
   await page.goto(base);
   await page.waitForTimeout(300);
