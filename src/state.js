@@ -1559,7 +1559,9 @@ function whatRemainsFacts() {
   const promise = whatRemainsPromiseFact();
   if (promise && facts.length < 6) facts.push(promise);
   const relational = whatRemainsRelationalFact();
+  // SUN-GEMINI-FULL-02: six lines at most, but who you were with is never the one that's left out, as it was in a run with many dead.
   if (relational && facts.length < 6) facts.push(relational);
+  else if (relational) facts[5] += ` ${relational}`;
   return facts.filter(Boolean).slice(0, 6);
 }
 
