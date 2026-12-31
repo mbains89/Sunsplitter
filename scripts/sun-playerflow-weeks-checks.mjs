@@ -55,7 +55,7 @@ const out = run(`
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.first, [0, 0, 3, true]);
 assert.deepEqual(out.price, [1, 2]); assert.deepEqual(out.words, ["", "Takes two evenings"]);
-assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, "Takes your last evening this week"]);
+assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, ""]);
 assert.equal(out.gone, 0); assert.equal(out.two.left, 3); assert.deepEqual(out.two.cold, []);
 assert.ok(out.two.wait.includes("lena") && !out.two.wait.includes("elias") && !out.two.wait.includes("mira"), String(out.two.wait));
 assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*still waiting/); assert.match(out.two.text, /week/);

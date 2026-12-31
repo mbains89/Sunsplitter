@@ -40,7 +40,7 @@ const SMALL_ANSWERS = {
   place: { who: ["sela"], at: ["sun_payoff", "final_choice"], lines: { // offshift_sela, SUN-LAST-DAY-01
     kept: `Sela said the names for the ship this morning. After the last one she waited, for about as long as a breath, and then she turned the lamp down. "That was the place that I am keeping," she says to you afterward. "Nobody asked me what it was."` } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
-    asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
+    get asked() { return state.flags.order_by ? `"That one's been answered," says Elias, next to you. It takes you a moment. He means his question.` : `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`; }, // reply_ready, src/scenes-118.js
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
   bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "last", lines: { // rourke_end, rourke_stop, rourke_try, silence
     stay: `"Twelve minutes, you sat with Rourke," says Lena. "Sit down, for God's sake. You're giving me a pain in the neck."`,

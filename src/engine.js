@@ -31,6 +31,7 @@ const REVEAL_SETTLE_MS = 350; // a burst of taps/keys that finished the reveal c
 let textPaceSession = null; // survives a session when storage is blocked
 let sceneReveal = null; // { blocks, shown } while paragraphs are still waiting
 let revealSettledAt = -Infinity;
+let runOpenedAt = -Infinity; // when a saved run or a new one last opened: the same tap can't give an order in it
 let choicePressedAt = 0; // when the finger or the mouse last went down (0: never yet)
 if (typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("pointerdown", () => { choicePressedAt = Date.now(); }, true);
 
@@ -309,7 +310,7 @@ function pulseChangedStatus(before) {
   const after = statusPulseSnapshot();
   const changed = [];
   for (const [key, id] of Object.entries(STATUS_PULSE_IDS)) {
-    if (before[key] === after[key]) continue;
+    if (before[key] === after[key] || key === "survivors" && turnLost) continue; // who died is told by the words first
     const el = document.getElementById(id);
     if (!el || !el.classList) continue;
     changed.push(key);
@@ -331,6 +332,7 @@ function resetRunState() {
   Object.keys(state).forEach(k => { delete state[k]; });
   Object.assign(state, freshState());
   // SUN-BACKLOG-RECORD-01 (L-062): a new run starts with an empty backlog.
+  pendingChoiceReply = null; // an answer that nobody read belongs to the run it was given in
   backlogReset();
 }
 
@@ -696,6 +698,7 @@ function restorePresentationImages() {
 // Read-only. Does not call onEnter, write state, or touch #scene-image.
 const warmedPlates = [];
 const warmedPlateSet = new Set();
+let prefetchWaits = null;
 function prefetchChoicePlates(choices) {
   if (typeof Image !== "function") return;
   try {
@@ -705,11 +708,10 @@ function prefetchChoicePlates(choices) {
   const current = currentImg && typeof currentImg.__ssManagedSource === "string" ? currentImg.__ssManagedSource : "";
   // SUN-LIGHT-LOAD-01: the picture in front of the reader first. The next ones wait until it is in.
   if (current && currentImg.complete === false && typeof currentImg.addEventListener === "function") {
-    const go = () => {
-      currentImg.removeEventListener("load", go);
-      if (currentImg.__ssManagedSource === current) prefetchChoicePlates(choices);
-    };
-    currentImg.addEventListener("load", go);
+    const go = () => { if (currentImg.__ssManagedSource === current) prefetchChoicePlates(choices); };
+    if (prefetchWaits) currentImg.removeEventListener("load", prefetchWaits); // one screen waits at a time, also after a picture that never came
+    prefetchWaits = go;
+    currentImg.addEventListener("load", go, { once: true });
     return;
   }
   const seen = new Set();
@@ -938,6 +940,7 @@ function showScene(id, opts) {
     }
   }
   // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
+  if (opts.resume) runOpenedAt = Date.now();
   const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
   if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
@@ -1053,7 +1056,7 @@ function showScene(id, opts) {
         if ((pointerClick && choicePressedAt || now) - revealSettledAt < REVEAL_SETTLE_MS) return;
         // Native keyboard/programmatic clicks have detail 0. Pointer bursts
         // must finish before a new scene can accept another pointer choice.
-        if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400)) return;
+        if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400 || (choicePressedAt || now) - runOpenedAt < 400)) return;
         if (!canAffordEffects(c.effects)) return;
         if (pointerClick) lastChoicePointerCommitAt = now;
         makeChoice(c);
@@ -2493,10 +2496,11 @@ function makeChoice(choice) {
   turnHeld = still || true;
   try { showScene(choice.next); } finally { turnHeld = false; }
   backlogRecordMoves("w", afterOrder, state.scene);
-  // Changes from the order and from the next scene's entry both show on the bar.
-  pulseChangedStatus(statusBefore);
+  if (made) made.statsOrdered = afterOrder;
   if (commanderSigning && !commanderWaits()) commanderSigning.made = made; // the form is up: it's told on the screen after it
   else noteChoiceMade(made); // SUN-WHAT-CHANGED-01
+  // Changes from the order and from the next scene's entry both show on the bar.
+  pulseChangedStatus(statusBefore);
   turnBegins(still); // SUN-THE-TURN-01, src/turn.js
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;

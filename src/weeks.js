@@ -83,17 +83,19 @@ function weekTurnText() {
 }
 // Where another line takes its place: only if somebody has cooled, and in front of that line.
 function weekColdFirst() { return weekList("week_new").length && weekTurnText() ? weekTurnText() + " " : ""; }
+function weekLeftWords() { return `${["No evenings", "One evening", "Two evenings", "Three evenings"][weekLeft()]} left this week`; }
 // Under the question, over the faces.
 function weekLineHtml() {
-  const left = weekLeft(), fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
+  const fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
   const line = weekWaiting().length ? "Whoever is still waiting when this week is over will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
-  return `<p class="week-left">${["No evenings", "One evening", "Two evenings", "Three evenings"][left]} left this week</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
+  return `<p class="week-left">${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
 }
 // Whoever waited last week, has something for you now, and hasn't been seen yet.
 function weekWaiting() { return weeksOn() ? weekList("week_wait").filter(who => weekList("week_here").includes(who) && !weekList("week_seen").includes(who)) : []; }
 function weekSeen() { return weekList("week_seen"); }
 function weekFace(who) { return !weeksOn() ? "" : weekWaiting().includes(who) ? "waiting" : weekList("week_cold").includes(who) && !weekSeen().includes(who) ? "cooler" : ""; }
-function weekPriceWords(c) { return weeksOn() && WEEK_LONG.test(c.next) ? weekPrice(c) === 2 ? "Takes two evenings" : "Takes your last evening this week" : ""; }
+// With one evening left everything takes it, long or not, so nothing says so by itself.
+function weekPriceWords(c) { return weeksOn() && WEEK_LONG.test(c.next) && weekPrice(c) === 2 ? "Takes two evenings" : ""; }
 // The same on a button: on somebody's page, and under the faces for what isn't about any one of them.
 function weekTakesHtml(c) {
   const takes = ["act3_spine_next", "spine_late"].includes(state.scene) ? weekPriceWords(c) : "";

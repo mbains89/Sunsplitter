@@ -133,6 +133,7 @@ function paintFreeTimeNow(who) {
   if (!freeTimeOn() || !isAlive(who)) return;
   const buttons = freeTimeButtons(who);
   if (!buttons.length) { box.innerHTML = `<p class="crew-none">${escapeHtml(crew[who].first)} is busy just now.</p>`; return; }
+  if (weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene)) box.innerHTML = `<p class="week-left">${weekLeftWords()}</p>`; // the page covers the one under the question
   for (const real of buttons) {
     const c = real.__ssChoice, copy = document.createElement("button");
     copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;

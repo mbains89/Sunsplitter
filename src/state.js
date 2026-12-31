@@ -173,7 +173,7 @@ function asideHandoff(id) {
     : state.flags.chess_who && !state.flags.chess && isAlive(state.flags.chess_who) ? "chess_board"
     : state.flags.wakeup_fix && !state.flags.wakeup ? "wakeup_box"
     : state.flags.lost_bag && !state.flags.lost_end && lostOpen() ? "lost_crate" : "";
-  if (sideWaits() || !opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
+  if (sideWaits() || !opens || !now || entries[now] === id || id !== EVENT_GROUPS.act1.exit && !Object.values(entries).includes(id)) return id; // the seal sends the run on to the exit itself
   if (opens === "locker_tag") state.flags.locker = "found";
   else if (opens === "duct_noise") state.flags.duct = "in";
   else if (opens === "wakeup_box") state.flags.wakeup = "in";
@@ -898,6 +898,9 @@ const LATE_WEAR_LINES = {
 
 function wearsAt(id) { return state.flags.course_marks !== undefined && Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id); }
 
+// SUN-GEMINI-FULL-04: a start that loses hull and food at its own places is charged for neither here, so it isn't told of any.
+function lateWearTakes(id) { const slip = (runTerms() || { slip: {} }).slip; return id === "faction_split" || !slip.integrity || !slip.supplies; }
+
 function lateWear(id) {
   if (!wearsAt(id)) return;
   const slip = (runTerms() || { slip: {} }).slip;
@@ -908,7 +911,7 @@ function lateWear(id) {
 }
 
 function lateWearText(id, raw) {
-  if (!wearsAt(id)) return raw;
+  if (!wearsAt(id) || !lateWearTakes(id)) return raw;
   return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
 }
 // SUN-LATE-ALARMS-TALK-01: a line that joins a screen's text at its end. A screen that ends on a question keeps the question last.
@@ -1241,13 +1244,14 @@ function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 function privateHourTaken() {
   return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
     !!state.romance.amara_tomas ||
-    // SUN-WEAK-SCENES-01: an hour that the alarm stopped before it began (bond_*) was not spent with anybody.
-    !!state.flags.ship_interrupt_fired && !/^bond_/.test(state.flags.interrupt_return || "");
+    hourInterrupted();
 }
+// SUN-WEAK-SCENES-01: an hour that the alarm stopped before it began (bond_*) was not spent with anybody.
+function hourInterrupted() { return !!state.flags.ship_interrupt_fired && !/^bond_/.test(state.flags.interrupt_return || ""); }
 
 // SUN-NEW-PLAYER-01: every private hour so far was a held one. Nobody aboard believes that.
 function onlySatUp() {
-  return privateHourTaken() && !ROMANCEABLE.some(k => state.romance[k]) && !state.romance.amara_tomas && !state.flags.ship_interrupt_fired;
+  return privateHourTaken() && !ROMANCEABLE.some(k => state.romance[k]) && !state.romance.amara_tomas && !hourInterrupted();
 }
 
 // SUN-NEW-PLAYER-01: whoever asks for a private hour after the airlock does not pretend that it was not opened. Text only.
@@ -1268,7 +1272,7 @@ function relationshipDebtors() {
   if (!privateHourTaken()) return [];
   const keys = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
   const fav = favoritism();
-  const romanced = ["lena", "mira", "amara", "sela", "vess"].filter(k => state.romance[k]);
+  const romanced = ["lena", "mira", "amara", "tomas", "sela", "vess"].filter(k => state.romance[k] || state.romance.amara_tomas && (k === "amara" || k === "tomas"));
   const favored = fav ? fav.favored : (romanced.length === 1 ? romanced[0] : null);
   const debtors = [];
   if (!favored && romanced.length === 0) return debtors;
@@ -1276,7 +1280,7 @@ function relationshipDebtors() {
     if (k === favored) continue;
     if (romanced.includes(k)) continue;
     const aff = state.affinity[k] || 0;
-    const topAff = favored ? (state.affinity[favored] || 0) : 0;
+    const topAff = Math.max(0, ...(favored ? [favored] : romanced).map(who => state.affinity[who] || 0)); // several partners, and none ahead: the closest of them
     if (favored && topAff - aff >= 18) debtors.push(k);
     else if (romanced.length >= 1 && aff < 22 && topAff >= 35) debtors.push(k);
   }
@@ -1401,7 +1405,7 @@ function whatRemainsCrisisFact() {
     window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
   };
   const custodyClauses = {
-    possession: state.flags.vault_sacrifice === "living" // SUN-OPEN-PATHS-01
+    possession: ["living", "split"].includes(state.flags.vault_sacrifice) // SUN-OPEN-PATHS-01
       ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
       : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
@@ -1583,7 +1587,8 @@ function crewEpilogues() {
   const cause = (k) => state.deathCause[k];
   const gone = (k) => `${crew[k] ? crew[k].first : k} was dead when the run ended.`;
   // SUN-ROMANCE-ENDINGS-REACH-01: a partner who stayed after the junction hour had the last one.
-  const lastHour = (k, her) => lastPrivateHour() === k ? ` The last private hour of the run was ${her}.` : "";
+  const lastHour = (k, her) => lastPrivateHour() === k ? ` The last private hour of the run was ${her}.`
+    : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
   const out = [];
 
@@ -1634,6 +1639,7 @@ function crewEpilogues() {
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
+    if (f.past && !f.file && !f.file_end) p += dead("elias") ? ` The file that he kept on you was still shut.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
@@ -1711,7 +1717,7 @@ function crewEpilogues() {
     let p;
     const green = f.breath_answer === "garden" ? "had gone into the air loop as a filter that would die with the biofilm"
       : f.hydro === "full" ? "was still full" : f.hydro === "minimal" ? "was running minimal" : f.hydro === "rebuild" ? "was being rebuilt" : null;
-    if (dead("amara")) p = `${gone("amara")}${green ? ` The green she tended ${green} without her.` : ``}`;
+    if (dead("amara")) p = `${gone("amara")}${green ? ` The green she tended ${green}${f.breath_answer === "garden" ? "" : " without her"}.` : ``}`;
     else p = `Amara was alive when the run ended${green ? `; the green she tended ${green}` : ``}.`;
     if (hasMark("amara", "math_first")) p += ` She heard you put the math first.`;
     else if (hasMark("amara", "plants_matter")) p += ` She heard you say living things matter.`;
@@ -1858,7 +1864,7 @@ function eveningAgain(who) {
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
-  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full";
+  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
 }
 
 
@@ -2053,7 +2059,7 @@ function partnerUnchosen() {
   for (const p of partners) {
     // SUN-ROMANCE-ENDINGS-REACH-01: a partner whose late hour is still to come is not left behind;
     // that hour opens on her light instead.
-    if (lateHourPending(p)) continue;
+    if (LATE_HOURS[p] && lateHour(p) && LATE_HOURS[p].open()) continue; // nor is one whose late hour has been
     if (p !== jc) {
       // only report if they were eligible
       if (p === "lena" && eligLena()) return p;
