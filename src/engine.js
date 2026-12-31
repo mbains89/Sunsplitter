@@ -385,7 +385,7 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side", "side_long", "side_small", "side_turn"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -438,6 +438,7 @@ function beginFreshCampaign(opts) {
   const lastRooms = lastRunFlag(slot, "rooms_draw", drawn => roomLists(ROOMS_DRAWN).includes(drawn)); // SUN-REBUILD-SHIP-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
@@ -457,6 +458,7 @@ function beginFreshCampaign(opts) {
     if (lastStories) state.flags.lives_was = lastStories;
     if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
+    if (lastSideStories) state.flags.sides_was = lastSideStories;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {
@@ -935,13 +937,16 @@ function showScene(id, opts) {
       return;
     }
   }
-  if (!opts.resume) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
+  // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
+  const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
+  if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
   // SUN-MEMORY-STORE-01 (L-054, D10): a hard call that renders joins this run's trail.
   // SUN-SECOND-TAB-GUARD-01: no slot once another tab has saved over the slot this tab plays (runTrailSaveSlot).
   shipMemoryNoteScene(id, runTrailSaveSlot());
 
   // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
+  if (step) { takeStep(step); return; }
   const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
   if (folded) { foldScreen(id, folded); return; }
 
@@ -975,7 +980,7 @@ function showScene(id, opts) {
   } finally {
     renderingSavedScene = false;
   }
-  raw = tightText(id, raw); // SUN-TIGHT-RUN-01
+  raw = tightText(id, settledText(id, raw)); // SUN-TIGHT-RUN-01, SUN-BIG-ORDERS-01
   raw = lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
@@ -1007,7 +1012,8 @@ function showScene(id, opts) {
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
-  const choiceList = nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))); // SUN-BUTTON-ORDER-01
+  const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
+    : weighedChoices(id, nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.

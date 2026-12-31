@@ -19,6 +19,20 @@ const OPINION_REASONS = [
   [f => f.leadership === "together", { elias: -6 }, "You ask everybody before you give an order."],
   [f => f.leadership === "hard", { amara: -10, tomas: -10, elias: 8 }, "You run the ship on hard rules."],
   [f => f.leadership === "watch", { lena: -12, mira: -12, tomas: -12, amara: -16, sela: -12 }, "You asked for the names of people who talk about you."],
+  // SUN-BIG-ORDERS-01: the rest of the orders in the first days and the voyage. Each one wins somebody and costs somebody.
+  [f => f.priority === "repairs", { mira: 6, amara: -4 }, "You put the ship first, on the first day."],
+  [f => f.priority === "ration", { elias: 6, amara: -4 }, "You cut everybody's food on the first day."],
+  [f => f.priority === "planet", { sela: 6, mira: -4 }, "You picked a planet before you'd mended the ship."],
+  [f => f.vault_priority === "living", { lena: 6, jiro: -4 }, "You said that the crew comes before the vault."],
+  [f => f.vault_priority === "future", { elias: 6, lena: -4 }, "You said that the vault comes before the crew."],
+  [f => f.stores === "seize", { elias: 6, amara: -4 }, "You had people's lockers searched for food."],
+  [f => f.stores === "vote", { lena: 6, elias: -4 }, "You let people vote on their own lockers."],
+  [f => f.coolant === "loop", { elias: 6, lena: -4 }, "You gave the coolant to the pump, and not to the medbay."],
+  [f => f.coolant === "medical", { lena: 6, elias: -4 }, "You gave the coolant to the medbay, and not to the pump."],
+  [f => f.feedstock === "seal", { mira: 6, amara: -4 }, "You sealed the hull with what could have been food."],
+  [f => f.feedstock === "food", { amara: 6, mira: -4 }, "You made food out of what could have sealed the hull."],
+  [f => f.signal === "chase", { amara: 6, elias: -4 }, "You turned the ship round for a voice on the radio."],
+  [f => f.signal === "ignore", { elias: 6, amara: -4 }, "You heard a voice on the radio, and you kept going."],
   [f => f.elias_power === "high", { amara: -8, lena: -6, elias: 4 }, "You gave Elias the keys to the guns."],
   [f => f.power === "cut", { sela: -10 }, "You turned off her lamp."],
   [f => f.past === "threatened", { elias: -14 }, "You threatened him over your file."],
@@ -30,6 +44,8 @@ const OPINION_REASONS = [
   [() => leftBehind("tomas"), { amara: -12, lena: -8 }, "You left Tomas on the annex."],
   [() => leftBehind("jiro"), { mira: -12, elias: -6 }, "You left Jiro out in the blister."],
   [() => leftBehind("vess"), { sela: -12, amara: -8 }, "You left Vess on Dawnbreak."],
+  [f => !!f.tomas_scapegoated, { tomas: -10 }, "You let them blame him for the garden."],
+  [f => f.sun_doctrine === "doctrine", { sela: 10, mira: -6 }, "You had four hundred more circles painted, to hide the real ones."],
   [f => f.sun_doctrine === "scrubbed", { sela: -12 }, "You had her circles painted over."],
   [f => f.reckon === "suppress", { tomas: -8, lena: -8, vess: -8 }, "You wouldn't talk about what the crisis cost."],
   [f => ["public", "truth"].includes(f.reckon), { jiro: 6, lena: 6, vess: 6 }, "You told everybody the truth at supper."]
@@ -69,7 +85,7 @@ function opinionWhyHtml(who) {
 
 // What it was, when somebody won't, in their own mouth. In plain words, and never a reading of a number.
 function whyNot(who) {
-  const against = opinionReasons(who).filter(r => r.by < 0).slice(0, 2).map(r => r.words.replace(/\bher (lamp|circles)\b/, "my $1").replace("threatened him", "threatened me"));
+  const against = opinionReasons(who).filter(r => r.by < 0).slice(0, 2).map(r => r.words.replace(/\bher (lamp|circles)\b/, "my $1").replace("threatened him", "threatened me").replace("blame him", "blame me"));
   return `${crew[who].first}: ${against.length ? against.join(" ") : who === "sela" ? `It is not any one thing. It was a lot of small ones, and you never came to ask.` : `It isn't any one thing. It was a lot of small ones, and you never came to ask.`}`;
 }
 // His third way, by hand, in the words of the telling: or else he says that he won't.

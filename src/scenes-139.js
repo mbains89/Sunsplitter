@@ -35,7 +35,7 @@ function bandCan(story) {
   const men = bandMen();
   return men.length >= 2 && { tap: isAlive("mira"), rob: men.includes("elias"), lander: men.includes("jiro") }[story];
 }
-function bandStories() { return (BAND_ORDER[state.flags.round] || BAND_ORDER[1]).filter(story => state.flags[story] || bandCan(story)).slice(0, 2); }
+function bandStories() { return bigRun() ? BAND_ORDER[1].filter(story => story === state.flags.side_long && (state.flags[story] || bandCan(story))) : (BAND_ORDER[state.flags.round] || BAND_ORDER[1]).filter(story => state.flags[story] || bandCan(story)).slice(0, 2); }
 function bandHours() { return ["tap", "rob", "lander"].filter(story => state.flags[story]).length; }
 // The hours that they take from the corridor: none until two of the three late alarms have been, because those are counted in doors (corridorCallDue).
 function bandTaken() { return eventsLeft(EVENT_GROUPS.calls).length < 2 ? bandHours() : 0; }

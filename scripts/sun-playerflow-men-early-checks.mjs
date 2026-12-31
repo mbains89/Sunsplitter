@@ -13,6 +13,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = loadGame(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which an older save still is. The shorter run has a check of its own (big-orders).
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const real = [hisStories, herStories, bandStories, blueShut, ownStories], r = { errors: [], rows: [] };
   ownStories = () => null; hisStories = herStories = bandStories = () => []; blueShut = () => true; // their scenes have checks of their own

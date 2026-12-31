@@ -10,6 +10,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = loadGame(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which an older save still is. The shorter run has a check of its own (big-orders).
 rt.evaluate(`LIVES_BEATS.sofa.due = () => false;`); // SUN-MEN-EARLY-01: it comes among these, and has a check of its own
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];

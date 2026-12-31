@@ -156,7 +156,7 @@ async function playChecks(browser, base, errors, summary) {
   await page.tap("#tone-screen .btn-primary");
   await until("the first tap starts the theme", r => r.context === "running" && r.bed === "outside" && r.music === "theme");
 
-  await page.evaluate(() => { setTextPace("paced"); beginFreshCampaign({ persist: true }); });
+  await page.evaluate(() => { setTextPace("paced"); drawBigOrders = () => {}; beginFreshCampaign({ persist: true }); });
   await until("the wake is in medbay with no music", r => r.bed === "medbay" && !r.music && !r.loss);
   await scene("hydroponics");
   await until("hydroponics uses the garden bed", r => r.bed === "garden");

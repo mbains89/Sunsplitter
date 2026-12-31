@@ -16,7 +16,7 @@ export function selfChecks(root) {
 
   const fixture = (source, rule, maxSteps = 6) => {
     const runtime = createStressRuntime(root), saved = createStressRuntime(root);
-    runtime.evaluate(source);
+    runtime.evaluate("drawBigOrders = () => {};" + source); // SUN-BIG-ORDERS-01: a made-up scene keeps the numbers that it has
     const result = runSeed(runtime, saved, { seed: 1, maxSteps, saveEvery: 0 });
     assert.ok(result.failures.some(f => f.rule === rule), `${rule}: ${JSON.stringify(result.failures)}`); count++;
   };

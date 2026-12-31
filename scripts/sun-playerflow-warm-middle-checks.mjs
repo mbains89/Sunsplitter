@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-const run = code => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${code} })())`, 110000));
+const run = (code, older = "drawBigOrders = () => {};") => JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((()=>{ persistSave = () => true; ${older} ${code} })())`, 110000));
 
 const out = run(`
   ownStories = () => null; hisStories = () => []; herStories = () => []; bandStories = () => []; blueShut = () => true; // SUN-HIS-OWN-STORY-01: its scenes have a check of their own. The played runs below have them.
@@ -78,7 +78,7 @@ const part = from => run(`
     }
     if (steps === 500) problems.push("run " + r + " never ends");
   }
-  return { problems, met: [...met], spans };`);
+  return { problems, met: [...met], spans };`, ""); // SUN-BIG-ORDERS-01: whole runs are the shorter ones, and every private hour is still in them; above, an older save
 const parts = [0, 12, 24, 36, 48, 60, 72, 84, 96, 108].map(part), met = new Set(parts.flatMap(p => p.met));
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const HOURS = ["mira", "amara", "sela", "lena"].flatMap(who => [`bond_${who}`, `pursuit_${who}`, `pursuit_${who}_sex`]).concat(["romance_mira_1", "romance_amara_1", "romance_sela_1", "romance_lena_sex", "romance_amara_tomas_sex", "cards_private", "radio_private", "drift_private", "outside_cycle", "vess_bunk_night", "jiro_gap", "bond_jiro", "bond_tomas", "quiet_tomas"]);

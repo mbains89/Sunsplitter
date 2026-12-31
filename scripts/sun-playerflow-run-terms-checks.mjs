@@ -27,7 +27,7 @@ const played = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const line of lines) if (/—|\\d{2}/.test(line) || Object.values(crew).some(c => new RegExp("\\\\b" + c.first + "\\\\b").test(line))) wrong.push("line: " + line);
   const realStats = updateStats;
   let slips = 0;
-  updateStats = changes => { if (Object.values(RUN_TERMS).some(t => t.slip === changes)) slips++; return realStats(changes); };
+  updateStats = changes => { if (Object.values(RUN_TERMS).some(t => t.slip === changes || t.big === changes)) slips++; return realStats(changes); };
   for (const terms of ["", ...Object.keys(RUN_TERMS)]) {
     const t = tally[terms || "usual"] = { ended: 0, kept: 0, broken: 0, slips: 0 };
     for (let seed = 1; seed <= 60; seed++) {

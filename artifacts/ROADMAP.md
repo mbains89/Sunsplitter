@@ -172,6 +172,9 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - **L-115 (2026-12-31), the picture first (`turnPictureFirst` in `src/turn.js`):** on a phone held upright, the first time a run shows a picture it stands alone, and a tap starts the words. The next time the same picture comes, the words are there at once.
 - **L-116 (2026-12-31), who dies of a choice (`src/who-dies.js`):** a button that kills somebody says who, in red, and a button that leaves somebody behind says "Risks a life". A new order that kills needs its row in `WHO_DIES`.
   - A choice may ask for one: `requires: { opinion: { elias: "unsure" } }`. It stays on the screen, shut, with "Elias won't do this for you." under it. There is always another order left.
+- **L-114 (2026-12-31), fewer choices that count (`src/big-orders.js`, `src/shorter-run.js`):** a new run has the flag `orders: "big"`. In it only the orders in `BIG_NUMBERS` and `OWN_NUMBERS` move hull, cohesion and supplies; the weighing takes the numbers off every other choice, and trust, closeness and flags stay.
+  - Four side stories are drawn with the run (`early_side`, `side_long`, `side_small`, `side_turn`), and `sides_was` remembers who has waited longest. A new side story goes in one of the four lists.
+  - A small step around an order is told in a line or two on the next screen (`STEPS`). A run without the flag plays every screen, as before.
   - Nobody dies of a refusal. Landfall needs six who are willing (`willingCount`), where it needed six alive.
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
   - Resume, re-render and Continue show the scene whole. Choices appear after the last paragraph.

@@ -14,6 +14,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const rt = loadGame(ROOT);
+rt.evaluate("drawBigOrders = () => {}"); // SUN-BIG-ORDERS-01: a run drawn before it, which an older save still is. The shorter run has a check of its own (big-orders).
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], LATE = ["tomas", "jiro", "vess"], errors = [], r = { rows: 0, sela: "", openings: {}, met: {} };
   const value = v => typeof v === "function" ? v() : v, clear = () => { document.getElementById("choices").children = []; }, name = who => crewFirstName(who);

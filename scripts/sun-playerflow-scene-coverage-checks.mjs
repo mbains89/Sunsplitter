@@ -13,6 +13,7 @@ const CHUNK = 20;
 const SEED = 13; // 12 to 15 all pass, in 1,000, 800, 2,180 and 1,060 runs (SUN-SCENE-COVERAGE-02)
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
+  course_men: "only in a run from before SUN-BIG-ORDERS-01, where the player chose which rescue is first; now the ship is nearer to one",
   act3_crisis_router: "redirect-only: onEnter always returns breath_onset, custody_onset or act3_crisis_declare",
   rooms_on: "redirect-only: onEnter always returns roomsNext() (SUN-REBUILD-SHIP-01)",
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
@@ -47,7 +48,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
     // Once the usual runs are done, the group that each missing scene belongs to ("suite" of suite_night), to be drawn and steered to.
     const wanted = ${JSON.stringify(runs >= MIN_RUNS ? [...new Set(unreachedNow().map(id => id.split("_")[0]))] : [])};
-    const drawn = () => [state.flags.lives_draw, state.flags.course_marks].join("-").split("-");
+    const drawn = () => { const f = state.flags; return [...String(f.lives_draw).split("-").filter(key => !sideWaits("life") || !SIDE_EARLY.life.includes(key)), ...String(f.course_marks).split("-"), ...sidesOf(f)]; }; // SUN-BIG-ORDERS-01
     const enabled = c => c && choiceIsOpen(c);
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
