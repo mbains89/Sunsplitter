@@ -83,6 +83,10 @@ function orderRow(id, choice) {
   return STOP_SCENE.test(id) && choice.effects ? stopNumbers(choice.effects) : null;
 }
 
+// The slate's button is open whatever the names on it are, so a ship that can't pay pays nothing. One object for each price: what is shown is what is paid.
+const SLATE_PRICES = {}, SLATE_FREE = {};
+function slatePrice(effects) { return canAffordEffects(effects) ? SLATE_PRICES[JSON.stringify(effects)] ||= effects : SLATE_FREE; }
+
 // A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
 // and moves no ship number. Embryos stay as the scene has them.
 function weighedChoices(id, list) {
@@ -101,7 +105,7 @@ function weighedChoices(id, list) {
     // What a choice needed of a number was the price of it. The new price is asked for by itself (canAffordEffects).
     const needs = Object.fromEntries(Object.entries(choice.requires || {}).filter(([key]) => !["integrity", "cohesion", "supplies"].includes(key)));
     if (Object.keys(needs).length) made.requires = needs;
-    if (parts.flag && parts.flag.get) Object.defineProperty(made, "effects", { get: () => numbers(choice), enumerable: true, configurable: true });
+    if (parts.flag && parts.flag.get) Object.defineProperty(made, "effects", { get: () => slatePrice(numbers(choice)), enumerable: true, configurable: true });
     else if (numbers(choice)) made.effects = numbers(choice);
     return made;
   });

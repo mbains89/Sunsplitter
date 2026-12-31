@@ -83,7 +83,8 @@ const rest = run(`
   for (const id of Object.keys(BIG_NUMBERS)) if (!scenes[id]) wrong.push(id + " isn't a scene");
   for (const id of Object.keys(SETTLED)) { if (!scenes[id]) wrong.push(id + " isn't a scene"); state.flags.orders = "big"; if (!settledText(id, "").trim() || /undefined/.test(settledText(id, ""))) wrong.push(id + ": no words"); delete state.flags.orders; }
   // The slate is read when the button is pressed, not when it's drawn.
-  state.flags.orders = "big"; let how = "hurt"; const [slate] = weighedChoices("posts", [{ text: "x", next: "y", get flag() { return { posts_end: how }; } }]); const before = slate.effects; how = "well"; if (JSON.stringify(before) === JSON.stringify(slate.effects)) wrong.push("the slate keeps its first answer"); delete state.flags.orders;
+  state.flags.orders = "big"; let how = "hurt"; const [slate] = weighedChoices("posts", [{ text: "x", next: "y", get flag() { return { posts_end: how }; } }]); const before = slate.effects; how = "well"; if (JSON.stringify(before) === JSON.stringify(slate.effects)) wrong.push("the slate keeps its first answer");
+  how = "hurt"; const hull = state.integrity; if (slate.effects !== slate.effects) wrong.push("the slate shows one price and takes another"); state.integrity = 3; if (!canAffordEffects(slate.effects)) wrong.push("the slate can't be pressed on a ship with no hull left"); state.integrity = hull; delete state.flags.orders;
   // The Commander's past has its evening, and the alarm stays.
   beginFreshCampaign({ persist: false, before: BEFORE_KEYS[0] }); const events = state.flags.act1_left.split("-"); if (!events.includes("before") || !events.some(e => EARLY_ALARMS.includes(e))) wrong.push("a past costs the alarm: " + events);
   return { wrong, talk, up };`);
