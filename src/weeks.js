@@ -65,12 +65,14 @@ const WEEK_COLD = {
   lena: `Lena asks how you are, the way that she'd ask a patient.`, elias: `Elias answers what you ask him, and nothing else.`, mira: `Mira walks past you with her eyes on her slate.`, tomas: `Tomas has gone back to calling you Commander.`,
   amara: `Amara puts your bowl down in front of you, and she doesn't stay.`, jiro: `Jiro has started to bring a book to supper.`, sela: `Sela used to keep the place next to her free. Somebody else is in it.`, vess: `Vess has stopped telling you what time it is.`
 };
+// Sela's needs somebody else to sit there.
+function weekColdLine(who) { return who === "sela" && visibleLivingCrewCount() < 3 ? `Sela used to keep the place next to her free. Her coat is on it now.` : WEEK_COLD[who]; }
 // The first visit of a week, instead of the corridor's own line. "" on any other.
 function weekTurnText() {
   const f = state.flags;
   if (!weeksOn() || !f.week_at || f.evenings !== f.week_at) return "";
   const cold = weekList("week_new"), rest = cold.slice(2).map(crewFirstName);
-  return [state.scene === "spine_late" && f.week_late === f.week_at ? "" : WEEK_TURNS[Math.floor(f.evenings / WEEK_EVENINGS) % WEEK_TURNS.length], ...cold.slice(0, 2).map(who => WEEK_COLD[who]),
+  return [state.scene === "spine_late" && f.week_late === f.week_at ? "" : WEEK_TURNS[Math.floor(f.evenings / WEEK_EVENINGS) % WEEK_TURNS.length], ...cold.slice(0, 2).map(weekColdLine),
     rest.length ? `${inWords(rest)} ${rest.length > 1 ? "don't" : "doesn't"} look round any more when you come in.` : ``].filter(Boolean).join(" ");
 }
 // Under the question, over the faces.
