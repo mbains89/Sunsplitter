@@ -13,7 +13,7 @@
 //   Tomas speaks over a radio and Jiro through a window, both alive and not yet aboard.
 // CANON ADDED, true only in runs that draw it: Tomas gives the garden its night; a hold of potatoes he could see and not
 //   reach; a release handle between him and the racks; one missed correction; the blister's one window.
-// IMAGE: REUSE of people-free plates, and tether_ride.jpg (a suited figure on the line, no face). No new art wanted.
+// IMAGE: REUSE of people-free plates, and tether_line.jpg (a suited figure on the line, no face). No new art wanted.
 // CHRONOLOGY: inside the two rescues, wherever this run has put them.
 // ═════════════════════════════════════════════════════════════════
 
@@ -92,9 +92,9 @@ function troubleEndingLine() { return troubleLines().join(" "); }
 registerScenes({
 
   // PRE: troubleHandoff, annex_trouble = "lamps" | WRITES: annex_end by choice; declared integrity and cohesion | DEATH: none
-  // IMAGE: REUSE images/tether_ride.jpg (one suited figure, no face)
+  // IMAGE: REUSE images/tether_line.jpg (one suited figure, no face)
   trouble_lamps: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
       const turned = state.flags.left_tomas === "turned"; // SUN-REVIEW-GPT-STORY-01: the racks went out while you watched, and one lamp stayed on
@@ -126,7 +126,7 @@ It doesn't flicker. It goes from one end of the strip to the other, a row at a t
   // PRE: troubleHandoff, annex_trouble = "drums" | WRITES: annex_end by choice; declared supplies, integrity, cohesion | DEATH: none
   // IMAGE: as above
   trouble_drums: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
       let t = `Something is coming the other way.
@@ -155,7 +155,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
   // PRE: troubleHandoff, annex_trouble = "refuse"; Tomas alive in the annex, on the radio | WRITES: annex_end by choice;
   //   declared supplies, integrity, cohesion | DEATH: none, whatever the answer | IMAGE: as above
   trouble_refuse: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
       let t = `There's a click on the radio, and somebody clears his throat. He hasn't done it for a long time, and it takes him two goes.

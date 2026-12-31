@@ -548,7 +548,7 @@ const sceneImages = {
   intro_elias:     "images/elias.jpg",
 
   // Early / status
-  vault_reveal:    "images/vault_reveal.jpg",
+  vault_reveal:    "images/vault_opens.jpg",
   status:          "images/status_roll.jpg",
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
@@ -643,7 +643,7 @@ const sceneImages = {
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
   act2_tether_sighting: "images/act2_tether_sighting.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
-  act2_tether_rush:     "images/tether_ride.jpg",
+  act2_tether_rush:     "images/tether_rush.jpg",
   act2_tether_hand_elias: 'images/act2_tether_hand_elias.jpg',
   act2_tether_hand_mira:  "images/act2_tether_hand_mira.jpg",
   act2_tether_hand_sela:  "images/act2_tether_hand_sela.jpg",

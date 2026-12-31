@@ -247,9 +247,9 @@ Elias goes past the hatch. He goes past it every night. Tonight he looks in, and
   },
 
   // PRE: half, both living, late | WRITES: half_end by choice (and half, if you take the order back) | DEATH: none
-  // Two versions, by what you said the first time. IMAGE: REUSE images/observation_nightshift.jpg or images/jiro.jpg
+  // Two versions, by what you said the first time. IMAGE: images/half_after.jpg or images/jiro.jpg
   half_after: {
-    get image() { return state.flags.half === "one" ? "images/jiro.jpg" : "images/observation_nightshift.jpg"; }, // SUN-JIRO-PICTURES-01: until there is one of the two of them
+    get image() { return state.flags.half === "one" ? "images/jiro.jpg" : "images/half_after.jpg"; }, // SUN-GPT-PICTURES-08
     onEnter: () => { if (!livesCast("half_after")) return "lives_back"; },
     text: () => state.flags.half === "one"
       ? `Jiro is on the bench in engineering, by himself, with his log open on his knees. It's ten at night.
