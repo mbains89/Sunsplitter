@@ -37,8 +37,8 @@ Elias: The board's lying. The air's still going. Six minutes, and it's in with t
 
 Elias: I've got sealant for one door. Or the brace comes off the outside, and the leak goes out that way. So does that piece of the ship.
 
-Elias: Or it's done by hand, from the inside. The suit runs out before the leak does. If I go in, nobody comes in after me. Not till the gauge is flat.`;
-    return t + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
+${eliasByHand(`Elias: Or it's done by hand, from the inside. The suit runs out before the leak does. If I go in, nobody comes in after me. Not till the gauge is flat.`)}`;
+    return t + eliasHidOneLine() + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("elias")) {
@@ -72,7 +72,7 @@ Elias: Or it's done by hand, from the inside. The suit runs out before the leak 
         text: volunteers
           ? "Let Elias go in. He won't come out."
           : "Send Elias in. He won't come out.",
-        next: "act3_lethal_elias_end",
+        next: "act3_lethal_elias_end", requires: { opinion: { elias: "unsure" } }, // SUN-OPINIONS-01: somebody who's wary of you won't
         alive: "elias"
       }
     ];
@@ -91,6 +91,7 @@ Elias: Or it's done by hand, from the inside. The suit runs out before the leak 
     });
     opts.splice(2, 0, ...livesHandleChoice(), ...roomsWayChoice("elias", "act3_lethal_mira_board")); // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     if (wireAboard()) opts.splice(2, 0, dawnWireOrder()); // SUN-BRANCHES-LATER-01
+    opts.splice(2, 0, ...eliasOpinionChoices(opts)); // SUN-OPINIONS-01
     return opts;
   },
   image: "images/act3_lethal_elias_order.jpg"
@@ -128,7 +129,7 @@ act3_lethal_elias_sealant: {
 
 The pressure goes on dropping for another four seconds. Then it stops. The rack's empty.
 
-Elias looks at every other door on the deck until he's sure of it. "That's that one," he says. "There isn't any for the next one."`;
+Elias looks at every other door on the deck until he's sure of it. "That's that one," he says. ${trustsYou("elias") ? `"I've still got the one behind my boots."` : `"There isn't any for the next one."`}`;
   },
   choices: [
     { text: "Hang the empty rack back on its hook.", next: "act3_lethal_mira_board" }

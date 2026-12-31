@@ -167,6 +167,9 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - The top bar shows crew, hull, cohesion and supplies. The embryos show on a choice that costs them, and in the Menu.
   - One typeface, one gold button to a screen, and each reader setting in one place (Settings, from the title or the Menu).
 - **L-111 (2026-12-30), free time (`src/free-time.js`):** when nothing needs the Commander, everybody's face is on the screen, all the same size. A tap opens somebody's page, with what the two of you can do now. `HANGOUTS` holds what can be done at any time, and `ownReady` brings their own story there.
+- **L-113 (2026-12-31), their opinion of you (`src/opinions.js`):** wary of you, not sure about you, trusts you, devoted to you. It comes from trust, closeness, promises and the big orders, and is worked out from the save each time, so an older run has it too.
+  - A choice may ask for one: `requires: { opinion: { elias: "unsure" } }`. It stays on the screen, shut, with "Elias won't do this for you." under it. There is always another order left.
+  - Nobody dies of a refusal. Landfall needs six who are willing (`willingCount`), where it needed six alive.
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
   - Resume, re-render and Continue show the scene whole. Choices appear after the last paragraph.
   - The plate may push in slowly inside its frame, only within the crop Muse has cleared, and never under reduced motion.
