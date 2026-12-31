@@ -452,7 +452,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
-    orders: ["big"], early_side: ["almost", ...EARLY_SIDES], // SUN-BIG-ORDERS-01
+    orders: ["big"], early_side: Object.keys(SIDE_EARLY), side_long: Object.keys(SIDE_LONG), side_small: Object.keys(SIDE_SMALL), // SUN-BIG-ORDERS-01
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
     birthday: ["off", "cake", "answered"], hum: ["mended", "kept", "tuned"], // SUN-EARLY-EVENTS-01
@@ -605,6 +605,7 @@ function validImportedSnapshot(data) {
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
+    if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
     if (Object.prototype.hasOwnProperty.call(flagDomains, key)) return flagDomains[key].includes(value);

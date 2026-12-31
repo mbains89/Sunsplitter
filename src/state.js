@@ -196,7 +196,7 @@ function drawEventOrder() {
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
   drawRooms(); // SUN-REBUILD-SHIP-01, last, so that the draws before it don't change
   state.flags.own = drawOwn(); // SUN-OWN-STORY-01, after the last, for the same reason
-  drawBigOrders(); // SUN-BIG-ORDERS-01, src/big-orders.js
+  drawBigOrders(); // SUN-BIG-ORDERS-01, src/shorter-run.js
 }
 
 // SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
@@ -217,7 +217,7 @@ function drawOwn() {
   const alarm = open.find(who => quiet(who).every(key => was.includes(key))) || open[0];
   return four.map(who => who === alarm ? OWN_ALARMS[who] : quiet(who).find(key => !was.includes(key)) || quiet(who).sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]).join("-");
 }
-function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return list.length === OWN_DRAW && new Set(list.map(ownWho)).size === OWN_DRAW; }
+function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return [OWN_DRAW, OWN_DRAW - 1].includes(list.length) && new Set(list.map(ownWho)).size === list.length; }
 function isOwnList(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.length <= OWN_DRAW * 2 && new Set(list).size === list.length && list.every(ownWho); }
 
 // SUN-CREW-LIVES-02 (L-069): the crew's own stories (src/scenes-81.js on). A run has this many of each kind, and takes

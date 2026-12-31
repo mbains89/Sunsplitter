@@ -121,7 +121,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       const opts = [ { text: "Back to work.", next: "act3_reckoning_pattern" } ];
       // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): Lena and Tomas on Rourke, once ("ration it").
       // Listed after the spine exit so the deterministic walkers keep their path.
-      if (isAlive("lena") && isAlive("tomas") && !state.flags.pair_triage) {
+      if (isAlive("lena") && isAlive("tomas") && !state.flags.pair_triage && !sideWaits("chart")) {
         opts.push({ text: "Stop at the medbay hatch. Tomas is reading Lena's board.", next: "pair_triage_chart" });
       }
       return opts;

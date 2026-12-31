@@ -8,6 +8,9 @@
 
 function bigRun() { return state.flags.orders === "big"; }
 
+// Each row is [hull, cohesion, supplies]. `by` is the flag that says which answer it is, or a function of the choice that gives the key.
+// `any` is for an answer that has no row of its own.
+const endsIn = id => choice => choice.next === id ? "dead" : "way"; // the late alarms: somebody dies of it, or there's another way
 const BIG_NUMBERS = {
   dying: { by: "rourke", tried: [0, 8, -10], stayed: [0, 10, -4], stopped: [0, -10, 8] },
   intro_elias: { by: "elias_power", high: [8, -10, 0], limited: [-4, 8, 0] },
@@ -19,27 +22,79 @@ const BIG_NUMBERS = {
   private_stores: { by: "stores", seize: [0, -12, 14], ignore: [0, 6, -8], vote: [-4, 8, 4] },
   coolant_trade: { by: "coolant", loop: [12, -8, 0], medical: [-8, 10, 0], split: [4, 4, -8] },
   event_cold: { by: "cold", together: [-4, 10, 0], ice: [12, -6, -4], vault: [4, 4, 0] },
-  event_before: null,
   seal_or_food: { by: "feedstock", seal: [14, -4, -8], food: [-8, 4, 14], thin: [4, -2, 4] },
   crisis: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
-  ring_channel: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] }
+  ring_channel: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
+  // The voyage. The voice on the radio, and the tug that it comes from.
+  transmission: { by: "signal", chase: [-6, 4, -4], ignore: [10, -8, 0], study: [0, 6, -6] },
+  tug_lamps: { by: "tug", shut: [0, -8, 12] },
+  tug_berths: { by: "tug", berthed: [0, 12, -4], stripped: [0, -10, 18], answered: [4, 6, 4] },
+  vault_sacrifice: { by: "vault_sacrifice", future: [-10, -12, -6], living: [6, 10, 8] },
+  // The shut room: what it costs to open, and then what it's for.
+  rooms_plan: { by: "rooms_last", none: [12, -4, 0], surgery: [0, 0, -4], kitchen: [-4, 0, 0], baths: [-4, 0, 0], cinema: [0, 0, -4], lathe: [0, 0, -6], suits: [0, 0, -4], archive: [-4, 0, 0] },
+  room_kitchen: { by: "room_kitchen", table: [0, 10, 4], stores: [0, -4, 16] },
+  room_baths: { by: "room_baths", swim: [0, 14, 0], reserve: [0, -4, 14] },
+  room_cinema: { by: "room_cinema", fridays: [0, 14, 0], seats: [14, -6, 0] },
+  room_lathe: { by: "room_lathe", hers: [14, 0, 0], mending: [8, 8, 0] },
+  room_suits: { by: "room_suits", names: [4, 10, 0], ours: [12, -4, 4] },
+  room_surgery: { by: "room_surgery", hers: [0, 0, 10], taught: [0, 12, 0], kept: [0, -4, 12] },
+  room_archive: { by: "cascade_truth", sealed: [10, -4, 0], senior: [4, 4, 0], open: [0, 12, -4] },
+  // Going back for the men.
+  act2_tether_sighting: { by: c => c.next === "left_tomas" ? "left" : c.next === "act2_tether_rush" ? "fast" : c.flag ? "jiro" : "gently", gently: [0, 8, -12], fast: [-12, 8, 4], jiro: [-6, 8, -6], left: [4, -12, 10] },
+  left_tomas: { by: c => c.next === "left_tomas_dark" ? "held" : "turned", held: [0, 0, 0], turned: [-14, 14, -6] },
+  act3_reckoning_heading: { by: c => ({ act3_reckoning_burn_verified: "checked", act3_reckoning_delay: "heard", left_jiro: "left" })[c.next] || (c.effects && c.effects.cohesion < 0 ? "slowly" : "now"),
+    now: [-10, 8, 0], checked: [0, 6, -10], slowly: [0, -6, -4], heard: [0, 8, -12], left: [4, -10, 10] },
+  left_jiro: { by: "left_jiro", open: [4, 0, 0], locked: [0, 0, 0], any: [-10, 12, -8] },
+  act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : (c.flag || {}).alarm_lena === "taught" ? "taught" : "packs",
+    packs: [0, 4, -12], taught: [-4, 8, -6], vault: [-8, 6, 0], room: [0, 8, -6], dead: [0, -14, 8] },
+  packs_gone: { by: "packs", stood: [0, 4, -10], table: [0, 8, -10], keys: [0, -8, -10] },
+  // One trip. What you find there keeps its own prices, only bigger (stopNumbers).
+  course_open: { by: c => String(c.next).startsWith("stop_") ? "went" : "stayed", went: [0, 0, 0], stayed: [12, 0, -4] },
+  vess_signal: { by: c => c.next === "left_vess" ? "left" : c.effects ? "fuel" : "dark", fuel: [0, 8, -8], dark: [-12, 10, 0], left: [6, -10, 10] },
+  left_vess: { by: c => c.next === "vess_boarding" ? "turned" : "held", turned: [-6, 14, -8], held: [0, 0, 0] },
+  // The end. One of them has made a bad mistake.
+  wire: { by: "wire", shut: [0, 4, -12], space: [-12, 4, 0], woke: [4, -8, 4] },
+  rounded: { by: "rounded", his: [-4, 8, 0], checked: [-12, 0, 4], burned: [4, 0, -12] },
+  red_light: { by: "red_light", held: [0, 8, 0], sent: [6, -8, -4], moved: [-12, 4, 0] },
+  good_night: { by: "good_night", talked: [-8, 8, 0], burned: [4, -4, -12], arm: [-12, 4, 6] },
+  hands_up: { by: "vote_how", fight: [8, -12, 6], live: [0, 12, -8], half: [0, 4, -2] },
+  act3_lethal_elias_order: { by: c => (c.flag || {}).said_elias || endsIn("act3_lethal_elias_end")(c), sealant: [0, 6, -14], brace: [-14, 6, 4], way: [-6, 6, -4], dead: [4, -14, 8] },
+  act3_lethal_mira_board: { by: c => (c.flag || {}).said_mira || endsIn("act3_lethal_mira_end")(c), reserve: [0, 6, -14], collar: [-14, 6, 6], way: [-6, 6, -6], dead: [8, -14, 6] },
+  act3_lethal_tomas_cost: { by: c => c.next === "act3_lethal_tomas_end" ? "dead" : (c.flag || {}).said_tomas || (c.effects && c.effects.embryos ? "rack" : c.effects && c.effects.supplies && !c.effects.integrity ? "annex" : "way"),
+    annex: [0, 4, -14], hull: [-10, 4, 12], rack: [4, 6, 0], way: [-4, 10, -6], dead: [4, -14, 8] },
+  // One pump: the air, or the vault. What you do about the other one.
+  breath_hub: { by: "next", breath_racks: [6, -8, 4], breath_trunks: [8, -10, 0], breath_garden: [0, 8, -14], breath_blacksleep: [0, -10, 10], breath_oneroom: [-12, 10, 4], breath_bath: [-4, 10, -8], breath_alone: [-8, 10, 0], breath_bled: [0, 8, -12] },
+  custody_hub: { by: "next", custody_possession: [8, -14, 6], custody_thaw: [0, 4, 8], custody_severed: [-10, -4, 10], custody_shared: [-4, 10, 0], custody_steam: [6, 4, -14], custody_shares: [-6, 10, -4], custody_bath: [-8, 8, -4], custody_alone: [-10, 10, 0] },
+  posts: { by: "posts_end", well: [8, 4, 0], held: [0, 4, 0], hurt: [-8, -4, 0] },
+  faction_split: { by: c => { const f = c.flag || {}; return f.rooms_supper || f.side || f.reckon; }, public: [-4, 10, -4], suppress: [4, -10, 12], room: [-4, 14, -8], vault: [10, -12, 4], memory: [0, 8, 0], truth: [0, 10, -4], table: [0, 14, -8], film: [0, 12, -6] },
+  sun_payoff: { by: "sun_doctrine", doctrine: [-4, 10, -4], scrubbed: [8, -12, 0], silent: [0, 6, 0] }
 };
-// Talk. The list grows with each part of a run that is done.
-const TALK = new Set(`wake silence intro_lena list_string crew_walk quiet_sela quiet_mira quiet_amara prom_make_sela prom_make_amara lead_together lead_hard lead_watch competence_watch
-  locker_tag locker_ask locker_open locker_try locker_shut duct_noise duct_fork duct_stuck duct_found chess_board chess_night chess_right chess_wrong chess_table wakeup_box wakeup_more
-  wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom sofa event_mouse event_hum event_birthday cold_night almost almost_lena almost_mira almost_amara
-  almost_sela vent self_risk aftermath`.split(/\s+/));
+// These keep the numbers that they have: the last order and what comes of it, and a ship that has run out of something.
+const OWN_NUMBERS = new Set("final_choice patch_fails stores_bare hull_spent".split(" "));
 
-// A screen's buttons, with the numbers that this run plays by. Embryos stay as the scene has them.
-function weighedChoices(id, list) {
-  if (!bigRun() || !(BIG_NUMBERS[id] || TALK.has(id))) return list;
+// What a stop on the one trip gives and takes. The places keep their own balance, at the size of a big order.
+const STOP_SCENE = /^(event_before$|(stop|tender|relay|lighter|barge|suite|sail|customs|knock|hive|diner|probe|mirror)_)/;
+function stopNumbers(effects) {
+  return ["integrity", "cohesion", "supplies"].map(key => { const v = (effects || {})[key] || 0; return Math.sign(v) * Math.min(16, Math.round(Math.abs(v) * (v < 0 ? 2 : Math.abs(v) < 5 ? 2 : 1.6))); });
+}
+function orderRow(id, choice) {
   const table = BIG_NUMBERS[id];
+  if (table) return table[typeof table.by === "function" ? table.by(choice) : table.by === "next" ? choice.next : (choice.flag || {})[table.by]] || table.any || null;
+  return STOP_SCENE.test(id) && choice.effects ? stopNumbers(choice.effects) : null;
+}
+
+// A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
+// and moves no ship number. Embryos stay as the scene has them.
+function weighedChoices(id, list) {
+  if (!bigRun() || OWN_NUMBERS.has(id)) return list;
   const weighed = list.map(choice => {
     // The plants are one of the emergencies now, so what follows them is whatever this run has next.
     if (id === "hydroponics" && state.flags.act1_now === "plants") choice = { ...choice, next: "power_crisis" };
-    const { effects, ...rest } = choice, row = table && table[(choice.flag || {})[table.by]], kept = effects && effects.embryos ? { embryos: effects.embryos } : {};
+    const { effects, requires, ...rest } = choice, row = orderRow(id, choice), kept = effects && effects.embryos ? { embryos: effects.embryos } : {};
+    // What a choice needed of a number was the price of it. The new price is asked for by itself (canAffordEffects).
+    const needs = Object.fromEntries(Object.entries(requires || {}).filter(([key]) => !["integrity", "cohesion", "supplies"].includes(key)));
     if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => { if (row[i]) kept[key] = row[i]; });
-    return Object.keys(kept).length ? { ...rest, effects: kept } : rest;
+    return { ...rest, ...(Object.keys(needs).length ? { requires: needs } : {}), ...(Object.keys(kept).length ? { effects: kept } : {}) };
   });
   return weighed.some(choiceIsOpen) ? weighed : list; // L-021: never a screen without a way on
 }
@@ -67,16 +122,3 @@ function settledChoices(id, list) {
   return [{ ...order, text: "Go on.", ...(next ? { next: typeof next === "function" ? next() : next } : {}) }];
 }
 function settledText(id, raw) { return settledHere(id) ? SETTLED[id].told().join("\n\n") : raw; }
-
-// What a run has in its first days: one emergency beside the last drum, and one side story. The rest wait for later runs.
-const EARLY_ALARMS = ["power", "stores", "coolant", "plants", "cold"], EARLY_SIDES = ["aside", "evening", "mouse", "hum", "birthday"];
-function drawBigOrders() {
-  const f = state.flags, was = String(f.act1_was || "").split("-"), pick = (list, seen) => { const fresh = list.filter(key => !seen.includes(key)); return (fresh.length ? fresh : list)[Math.floor(chance() * (fresh.length || list.length))]; };
-  f.orders = "big";
-  // The notes on your door are an evening with somebody already, so a run that has them has no other side story here.
-  f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(EARLY_SIDES, was);
-  const events = [pick(EARLY_ALARMS, was), "seal", ...(["mouse", "hum", "birthday"].includes(f.early_side) ? [f.early_side] : [])];
-  f.act1_left = f.act1_drawn = drawnOrder(events);
-}
-// The small games (src/scenes-91.js on) are one of the side stories.
-function sideWaits() { return bigRun() && state.flags.early_side !== "aside"; }

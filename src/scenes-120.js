@@ -148,14 +148,14 @@ function roomsWarm() { return ["baths", "kitchen", "cinema"].filter(roomFixed).l
 function roomsHandoff(id) {
   if (!roomsOn()) return id;
   const stop = roomsStop();
-  if (id === "arc_fork" && stop < 2) return "rooms_plan";
+  if (id === "arc_fork" && stop < (bigRun() ? 1 : 2)) return "rooms_plan";
   if (id === "arc_future_4" && stop > 0) return "rooms_on"; // out of records_changeorders
   if (stop === 2 && state.flags.course_leg === "first" && id === courseNext()) return "rooms_plan";
   return id;
 }
 function roomsNext() {
   const stop = roomsStop();
-  return stop === 1 ? "rooms_plan" : stop === 2 ? "vault_sacrifice" : courseNext();
+  return stop === 1 && !bigRun() ? "rooms_plan" : stop === 2 || bigRun() ? "vault_sacrifice" : courseNext(); // SUN-BIG-ORDERS-01: one room to a run
 }
 
 // ─── The three times of asking ───

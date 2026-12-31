@@ -385,7 +385,7 @@ function lastRuns(slot) {
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side", "side_long", "side_small"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -438,6 +438,7 @@ function beginFreshCampaign(opts) {
   const lastRooms = lastRunFlag(slot, "rooms_draw", drawn => roomLists(ROOMS_DRAWN).includes(drawn)); // SUN-REBUILD-SHIP-01
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
+  const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
@@ -457,6 +458,7 @@ function beginFreshCampaign(opts) {
     if (lastStories) state.flags.lives_was = lastStories;
     if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
+    if (lastSideStories) state.flags.sides_was = lastSideStories;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {
@@ -942,6 +944,8 @@ function showScene(id, opts) {
   shipMemoryNoteScene(id, runTrailSaveSlot());
 
   // SUN-TIGHT-RUN-01: nothing to decide here, so the next screen tells it.
+  const step = opts.resume || opts.skipOnEnter ? null : stepOn(id); // SUN-BIG-ORDERS-01, src/shorter-run.js
+  if (step) { takeStep(step); return; }
   const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
   if (folded) { foldScreen(id, folded); return; }
 
