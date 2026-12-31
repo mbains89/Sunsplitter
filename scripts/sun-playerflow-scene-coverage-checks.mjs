@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 13; // since SUN-SIX-SCENES-OUT-01, 13 and 15 pass, in 2,380 and 2,740 runs; 12 and 14 miss suite_night in 4,000
+const SEED = 13; // since SUN-WEEKS-01 with SUN-SIX-SCENES-OUT-01, 12 to 15 all pass, in 2,280 to 2,580 runs
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   course_men: "only in a run from before SUN-BIG-ORDERS-01, where the player chose which rescue is first; now the ship is nearer to one",
