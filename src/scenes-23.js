@@ -157,8 +157,7 @@ Elias looks at every other door on the deck until he's sure of it. "That's that 
 // DEATH EXPOSURE: Elias dies onEnter
 // DEAD-SPEECH CHECK: post-onEnter text contains no Elias dialogue or action;
 //   only door state, pressure, suit feed, and witnessed absence
-// IMAGE: images/corridor_variant.jpg [REUSE; shows Amara + Jiro, NOT death-neutral; engine renders
-//   corridor_variant_2.jpg unless both are alive and aboard; EXISTS; NO BAKED TEXT]
+// IMAGE: images/corridor_pressure_3.jpg [REUSE; the service passage, nobody in it; EXISTS; NO BAKED TEXT]
 // ═════════════════════════════════════════════════════════════════
 act3_lethal_elias_end: {
   onEnter: () => {
@@ -195,7 +194,7 @@ It was his own rule. You stand there for all eleven.`;
       { text: "Wait until it's flat. Then go in for him.", next: "act3_lethal_mira_board", reply: [reply] }
     ];
   },
-  image: "images/corridor_variant.jpg"
+  image: "images/corridor_pressure_3.jpg"
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════
