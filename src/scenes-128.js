@@ -65,18 +65,18 @@ function arcPartners() { return CLOSE_PARTNERS.filter(who => state.romance[who] 
 function arcCrisisOver() { return !!(state.flags.breath_answer || state.flags.custody_answer); }
 
 const ARC_DOORS = {
-  lena: { date: "Lena has found some scissors, and she's looking at your hair.", close: "Lena has put out a second chair, for when she takes her pills.",
-    quarrel: "Lena has found out who stood her early watch.", mend: "Lena is sitting on the medbay floor with the roster.", late: "Lena is awake, and she's telling a story about a goat." },
-  mira: { date: "Mira would like you in the aft store, with the lights off.", close: "Mira wants to show you the inside of her locker door.",
-    quarrel: "Mira has been to look at a valve. She's waiting for you, in her boots.", mend: "Mira has brought you a list, and a blanket.", late: "Mira has come to find you, with a graph under her arm." },
-  amara: { date: "Amara is at the bottom of the old cargo well, looking up.", close: "Amara needs somebody to hold a key.",
-    quarrel: "Amara has a button to sew on, and a question about your supper.", mend: "Amara is scraping out a pot, very late, by herself.", late: "There's something new pinned up on the end of Amara's bean rack." },
-  sela: { date: "Sela has a stick of charcoal, and she would like you to sit still.", close: "Sela has put you down for nineteen hundred.",
-    quarrel: "Sela has said good morning to the wall, and not to you.", mend: "Sela has sat down on your side of the table.", late: "Supper's over, and Sela has stayed where she is." },
-  vess: { date: "Something small keeps hitting your hatch. Go and see what.", close: "Your headset is on its hook, and it's saying your rank.",
-    quarrel: "Vess is on the floor outside your hatch. You'd switched your headset off.", mend: "Vess has knocked. She has taken the back off your headset.", late: "Vess has nothing to report, and she has come to report it." }
+  lena: { date: "Let Lena cut your hair. She has found some scissors.", close: "Sit down with Lena. She has put out a second chair, for when she takes her pills.",
+    quarrel: "Go and face Lena. She has found out who stood her early watch.", mend: "Sit down on the floor with Lena. She's in medbay, with the roster.", late: "Go and listen to Lena. She's awake, and she's telling a story about a goat." },
+  mira: { date: "Meet Mira in the aft store. She'd like you there with the lights off.", close: "Go and see Mira's locker. She wants to show you the inside of the door.",
+    quarrel: "Go and face Mira. She has been to look at a valve, and she's waiting for you in her boots.", mend: "Let Mira in. She has brought you a list, and a blanket.", late: "Look at Mira's graph. She has come to find you, with it under her arm." },
+  amara: { date: "Climb down to Amara. She's at the bottom of the old cargo well, looking up.", close: "Go and help Amara. She needs somebody to hold a key.",
+    quarrel: "Go and face Amara. She has a button to sew on, and a question about your supper.", mend: "Go in to Amara. She's scraping out a pot, very late, by herself.", late: "Go and look at Amara's bean rack. There's something new pinned up on the end of it." },
+  sela: { date: "Sit still for Sela. She has a stick of charcoal.", close: "Keep your appointment with Sela. She has put you down for nineteen hundred.",
+    quarrel: "Go and face Sela. She has said good morning to the wall, and not to you.", mend: "Stay at the table with Sela. She has sat down on your side of it.", late: "Stay behind with Sela. Supper's over, and she hasn't moved." },
+  vess: { date: "See what's hitting your hatch. It's something small, and it doesn't stop.", close: "Put your headset on. It's on its hook, and it's saying your rank.",
+    quarrel: "Open your hatch to Vess. She's on the floor outside. You'd switched your headset off.", mend: "Let Vess in. She has knocked, and she has taken the back off your headset.", late: "Hear Vess's report. She has nothing to report, and she has come to report it." }
 };
-const ARC_COLD = "She's by herself, and she has seen you. Go over.";
+const ARC_COLD = "Go over to NAME. She's by herself, and she has seen you.";
 
 // What comes next with somebody, or null. The story that the run has already begun looks after itself, apart from its date.
 function arcNext(who) {
@@ -94,9 +94,9 @@ function arcSteps(who) { return Object.values(arcOf(who)).filter(Boolean).length
 
 // Two people who are together, and have talked about you.
 const ARC_SHARES = {
-  lena: { with: "elias", when: () => livesLove(), text: "Lena has put out three chairs, and Elias is sitting in one of them." },
-  mira: { with: "jiro", when: () => livesPaired(), text: "There are three logs open on the bench in navigation. Mira and Jiro would like you to see the third." },
-  sela: { with: "vess", when: () => livesSelaVess() && (state.flags.request !== "denied" || state.flags.request_end === "joined"), text: "Sela and Vess have brought you a form, and Vess has put out a chair for you." }
+  lena: { with: "elias", when: () => livesLove(), text: "Sit down with Lena and Elias. She has put out three chairs, and he's in one of them." },
+  mira: { with: "jiro", when: () => livesPaired(), text: "Go to Mira and Jiro. There are three logs open on the bench in navigation, and they'd like you to see the third." },
+  sela: { with: "vess", when: () => livesSelaVess() && (state.flags.request !== "denied" || state.flags.request_end === "joined"), text: "Sit down with Sela and Vess. They've brought you a form, and Vess has put out a chair for you." }
 };
 function shareAgreed(who) { return state.flags[`share_${who}`] === "yes" && isAlive(ARC_SHARES[who].with); }
 function shareOpen(who) {
@@ -118,11 +118,11 @@ function arcDoors(othersLeft) {
   const again = who => f.arc_last === `${who}-${act3SpineSpent()}`;
   for (const who of waiting.filter(key => !again(key) || !othersLeft && waiting.length === 1)) {
     const step = arcNext(who);
-    doors.push({ text: closeCold(who) ? ARC_COLD.replace("She's", `${crew[who].first} is`) : ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
+    doors.push({ text: closeCold(who) ? ARC_COLD.replace("NAME", crew[who].first) : ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
   }
   const shares = Object.keys(ARC_SHARES).filter(shareOpen).map(who => ({ text: ARC_SHARES[who].text, next: `share_${who}`, aliveAll: [who, ARC_SHARES[who].with], tag: "bond", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } }));
   if (!spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL)) doors.splice(1, 0, ...shares.slice(0, 1));
-  if (!f.bunks && bunksPartners().length > 1 && bunksPartners().every(who => f[`date_${who}`] || arcOf(who).close_did)) doors.unshift({ text: "There's hammering in your quarters, and somebody is laughing.", next: "the_bunks", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } });
+  if (!f.bunks && bunksPartners().length > 1 && bunksPartners().every(who => f[`date_${who}`] || arcOf(who).close_did)) doors.unshift({ text: "Go and see who's hammering. It's in your quarters, and somebody is laughing.", next: "the_bunks", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } });
   return doors.slice(0, 2);
 }
 

@@ -100,8 +100,8 @@ function roomsEvenings() {
   const f = state.flags, opts = [];
   if (!roomsOn()) return opts;
   // SUN-BATHS-ROMANCE-01, src/hangouts-baths.js: while a partner has it on her page, that stands in for the light.
-  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !bathsOnAPage() && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
-  if (cinemaDue()) opts.push({ text: "Somebody has chalked TONIGHT on the door of the cinema.", next: "cinema_evening" });
+  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !bathsOnAPage() && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "Go in to the baths. There's a light on, and it wasn't on when you went by before.", next: "baths_evening" });
+  if (cinemaDue()) opts.push({ text: "Go to the cinema. Somebody has chalked TONIGHT on the door.", next: "cinema_evening" });
   return opts;
 }
 function cinemaDue() { return roomsOn() && roomFixed("cinema") && !state.flags.cinema_end && LIVING_CREW_KEYS.filter(isAlive).length >= 2; }
