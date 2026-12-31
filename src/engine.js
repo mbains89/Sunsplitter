@@ -1511,7 +1511,9 @@ function readOnFromControl(event) {
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
   turnShowWhole();
-  return finishSceneReveal(revealSourceFromEvent(event));
+  const done = finishSceneReveal(revealSourceFromEvent(event));
+  turnBar(); // nothing waits any more, so the picture and the questions can be had
+  return done;
 }
 
 // Restart the slow plate drift only when the plate itself changes; a scene that

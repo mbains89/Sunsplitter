@@ -103,6 +103,11 @@ async function afterTheAnswer(page) {
   assert.ok(!await page.locator("#free-time").isVisible(), "the faces wait for the answer");
   await page.locator("#reveal-all").tap();
   assert.ok(await page.locator("#free-time .face-now").count() > 0 && await page.locator("#free-time .face-now").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
+  // On a picture that stands alone it brings back the button for the picture.
+  await page.evaluate(() => { turnSeen.clear(); showScene("intro_lena"); });
+  assert.ok(await page.evaluate(() => turnPictureAlone()), "the picture alone again");
+  await page.locator("#reveal-all").tap();
+  assert.ok(await page.locator("#turn-picture").isVisible(), "the bar after Show all");
 }
 // The card about the top bar, and the form for the log on a first run.
 async function firstOrders(browser, home) {
