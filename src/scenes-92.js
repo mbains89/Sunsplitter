@@ -40,7 +40,7 @@ function shopLimit() { return Number(state.flags.shop_limit) || 2; }
 
 // Called by showScene with the scene that the player is walking into.
 function shopHandoff(id) {
-  if (id !== "transmission" || !state.flags.shop_limit || state.flags.shop) return id;
+  if (sideWaits() || id !== "transmission" || !state.flags.shop_limit || state.flags.shop) return id;
   state.flags.shop = "open";
   return "shop_open";
 }

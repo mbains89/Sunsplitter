@@ -81,8 +81,9 @@ const EVENT_GROUPS = {
       // SUN-EARLY-EVENTS-01: src/scenes-90.js. A run draws the seal, which the late story leans on, and three of the others.
       mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum",
       // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
-      before: "event_before" },
-    always: ["seal"], apart: ["before"], draw: 4 },
+      before: "event_before",
+      plants: "hydroponics" }, // SUN-BIG-ORDERS-01: only in a run with big orders, which draws its own events (src/big-orders.js)
+    always: ["seal"], apart: ["before", "plants"], draw: 4 },
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -172,7 +173,7 @@ function asideHandoff(id) {
     : state.flags.chess_who && !state.flags.chess && isAlive(state.flags.chess_who) ? "chess_board"
     : state.flags.wakeup_fix && !state.flags.wakeup ? "wakeup_box"
     : state.flags.lost_bag && !state.flags.lost_end && lostOpen() ? "lost_crate" : "";
-  if (!opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
+  if (sideWaits() || !opens || !now || entries[now] === id || !Object.values(entries).includes(id)) return id;
   if (opens === "locker_tag") state.flags.locker = "found";
   else if (opens === "duct_noise") state.flags.duct = "in";
   else if (opens === "wakeup_box") state.flags.wakeup = "in";
@@ -195,6 +196,7 @@ function drawEventOrder() {
   state.flags.lives_draw = drawLives(); // SUN-CREW-LIVES-02
   drawRooms(); // SUN-REBUILD-SHIP-01, last, so that the draws before it don't change
   state.flags.own = drawOwn(); // SUN-OWN-STORY-01, after the last, for the same reason
+  drawBigOrders(); // SUN-BIG-ORDERS-01, src/big-orders.js
 }
 
 // SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
