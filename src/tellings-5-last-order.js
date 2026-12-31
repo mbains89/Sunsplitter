@@ -167,7 +167,7 @@ Under that there's a bright line cut into the yellow, about as long as your fing
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
     if (f.last_tx_spent) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them. Somebody out there might be reading them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
       : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
-    if (!again) parts.push(lastOrderPerson());
+    if (!again) parts.push(lastOrderPerson(), whoIsWithYou());
     parts.push(`So what do you write?`);
     return parts.filter(Boolean).join("\n\n");
   }
@@ -312,7 +312,7 @@ You move the blanket. The panel has had its screws taken out, and it's only lean
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
     if (f.last_tx_spent) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs. You said yes to that, and you'd say it again.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a beacon. It was a dead ship, telling nobody its name, and you thought that somebody ought to answer.`
       : isAlive("vess") ? `You've no last message to send with it. Vess had the window. She got one burst out of it, and she said what she'd wanted to.` : `You've no last message to send with it. Vess had the window. She got one burst out of it. It's in the record, and so is her voice.`);
-    if (!again) parts.push(lastOrderPerson());
+    if (!again) parts.push(lastOrderPerson(), whoIsWithYou());
     parts.push(`What goes up on the board?`);
     return parts.filter(Boolean).join("\n\n");
   }

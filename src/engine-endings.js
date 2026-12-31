@@ -159,6 +159,7 @@ function resolveEnding() {
     text += buildEndingFooter(deadNames, title, fav);
   }
 
+  if (title !== "The Quiet Ship" && opinionEndingLine()) text += `\n\n${opinionEndingLine((closestLiving() || {}).who)}`; // SUN-OPINIONS-01
   const debt = relationshipDebtors();
   if (debt.length) {
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
@@ -277,6 +278,7 @@ function landfallObstacle(cost) {
   if (after("embryos") < 65) return "embryos";
   if (after("integrity") < 35) return "hull";
   if (after("cohesion") < 50) return "crew";
+  if (willingCount() < 6) return "willing"; // SUN-OPINIONS-01: six who'll do it for you
   return f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || ideologyShape() === "future" ? null : "asked";
 }
 function landfallGate() {
@@ -295,6 +297,7 @@ const LANDFALL_SAID = {
     embryos: n => `Jiro: I can point us at it. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
     hull: () => `Jiro: I can point us at it. The hull won't stand the braking. We'd get there. I can't give you a position for afterward.`,
     crew: () => `Jiro: I can point us at it. Landing takes a crew who do what the next person tells them. I've been to supper lately. I don't have that in the figures.`,
+    willing: n => `Jiro: I can point us at it. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
     asked: () => `Jiro: I can point us at it. But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one.`,
     short: (need, have) => `Jiro: It needs ${need} in the stores before we go down. We have ${have}.`
   },
@@ -306,6 +309,7 @@ const LANDFALL_SAID = {
     embryos: n => `Mira: The drive will take us there. There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}.`,
     hull: () => `Mira: The drive will take us there. The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull.`,
     crew: () => `Mira: The drive will take us there. Landing takes people who hand each other numbers. This crew isn't handing each other the salt.`,
+    willing: n => `Mira: The drive will take us there. Landing needs six people who'll do what you tell them. I asked everybody. It's ${n}.`,
     asked: () => `Mira: The drive will take us there. Landing needs everybody strapped in because they agreed to it. I checked the log for the part where somebody asked them. It isn't in there.`,
     short: (need, have) => `Mira: Braking needs ${need} in the stores. We have ${have}.`
   },
@@ -317,6 +321,7 @@ const LANDFALL_SAID = {
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
     hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
     crew: () => `The landing plan is on the board, in six columns, one for each station. People have put their names down, and other people have crossed them out.`,
+    willing: n => `The landing plan is on the board, in six columns, one for each station. ${n === "none" ? "There are no names on it." : n === "one" ? "There's one name on it." : `There are ${n} names on it.`} The others have been asked.`,
     asked: () => `The landing plan is on the board, in six columns, one for each station. They're empty. Nobody has been asked.`,
     short: (need, have) => `It needs ${need} in the stores before you go down. There are ${have}.`
   }
@@ -325,9 +330,9 @@ const NUMBER_WORDS = "none one two three four five six seven eight nine ten elev
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function numberWord(n) { return NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // below a hundred
 function landfallSaid(cost, need) {
-  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro");
-  const said = LANDFALL_SAID[jiro ? "jiro" : isAlive("mira") ? "mira" : "board"];
-  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : state.survivors))}${jiro || isAlive("mira") ? `\n\n` : ` `}It would be a heading, and not a landing.`;
+  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !(why === "willing" && isWary("jiro")), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
+  const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
+  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}It would be a heading, and not a landing.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
   return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }
@@ -915,7 +920,7 @@ function closestLiving() {
     .filter(k => isAlive(k) && (partner(k) || affinity(k) >= 30))
     .sort((a, b) => (partner(b) - partner(a)) || ((b === last) - (a === last)) || (affinity(b) - affinity(a)));
   // The night that Elias and you put it right (src/scenes-78.js) stands for the promise that was broken before it.
-  const turnedAway = k => (state.promises[k] === "broken" && !(k === "elias" && state.flags.file_late)) || (k === "tomas" && hasMark("tomas", "broke")) ||
+  const turnedAway = k => isWary(k) || (state.promises[k] === "broken" && !(k === "elias" && state.flags.file_late)) || (k === "tomas" && hasMark("tomas", "broke")) ||
     (k === "sela" && state.flags.sun_doctrine === "scrubbed");
   const who = near.find(k => !turnedAway(k));
   if (who) return { who, partner: partner(who), away: false };
