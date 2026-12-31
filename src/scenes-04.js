@@ -35,10 +35,10 @@ function signalSpoonsChoices(heardElias) {
 
 registerScenes({
 
-  // PRE: Lena living; reached only after the explicit romance_lena_1 consent choice
+  // PRE: Lena living, accepted at romance_lena_1 or bond_lena.
   // WRITES: first entry sets romance.lena, affinity/trust, mark.lena=dying_held, and one memory
   // DEATH: none | DEAD SPEECH/APPEARANCE: dead Lena redirects before text/image/choices
-  // IMAGE: REUSE images/afterglow_lena.jpg; earned aftermath, Commander absent; L-025 audited
+  // IMAGE: images/romance_lena_1.jpg shows the bench by the stars, with the Commander seen from behind.
   romance_lena_sex: {
     get text() {
       // The late way in is bond_lena, in medical. The night itself is always up in the blister.
@@ -78,7 +78,7 @@ She comes with her head back against the stars and her mouth open, looking furio
         remember("You and Lena had sex in the observation blister. The crew will notice who you keep close.");
       }
     },
-    image: "images/afterglow_lena.jpg"
+    image: "images/romance_lena_1.jpg"
   },
 
 

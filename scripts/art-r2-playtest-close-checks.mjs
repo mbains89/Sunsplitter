@@ -9,10 +9,10 @@ import { readEngineSource } from "./simulate.mjs";
 // story edits, no new plates, no ART-R2 campaign.
 
 export const ART_R2_PLAYTEST_CLOSE_SCENES = {
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plates for Lena/Elias living paths.
+  // Keep the window until the player answers Lena.
   romance_lena_1: {
-    expected: "images/romance_lena_1.jpg",
-    forbidden: ["images/shower_lena.jpg", "images/observation_bridge_alt_2.jpg"],
+    expected: "images/lena_star_window.jpg",
+    forbidden: ["images/romance_lena_1.jpg", "images/shower_lena.jpg", "images/observation_bridge_alt_2.jpg"],
     textNeedle: "cold up here in the blister",
     leftover: { id: "lena_shower", image: "images/shower_lena.jpg" }
   },
@@ -70,7 +70,7 @@ const LOCKED_HASHES = {
 };
 
 // Tip images tree after SUN_HITL_WIRE_STAGE_20260927.zip land.
-// romance_lena_1.jpg is the landed HITL living map — no longer face-reveal forbidden.
+// The bench in romance_lena_1.jpg shows the Commander's back and belongs to the accepted night.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
   "images/romance_amara_1.jpg"
