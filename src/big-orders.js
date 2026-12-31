@@ -84,8 +84,13 @@ function orderRow(id, choice) {
 }
 
 // The slate's button is open whatever the names on it are, so a ship that can't pay pays nothing. One object for each price: what is shown is what is paid.
+// Once it has been pressed (posts_end), it goes on saying what was paid, though the hull is lower by then.
 const SLATE_PRICES = {}, SLATE_FREE = {};
-function slatePrice(effects) { return canAffordEffects(effects) ? SLATE_PRICES[JSON.stringify(effects)] ||= effects : SLATE_FREE; }
+let slatePaid = SLATE_FREE;
+function slatePrice(effects) {
+  if (!state.flags.posts_end) slatePaid = canAffordEffects(effects) ? SLATE_PRICES[JSON.stringify(effects)] ||= effects : SLATE_FREE;
+  return slatePaid;
+}
 
 // A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
 // and moves no ship number. Embryos stay as the scene has them.
