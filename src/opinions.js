@@ -113,7 +113,7 @@ function whoIsWithYou() {
   const names = list => inWords(list.map(crewFirstName)), are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${names(sure)} will do whatever you order. ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1);
-  return [sure.length ? `${names(sure)} ${are(sure, "is", "are")} standing with you.${wait.length ? ` ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
+  return [sure.length ? `${names(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
     LAST_ORDER_NO[no[0]], rest.length ? `${names(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
 }
 function whyNotAsk() {

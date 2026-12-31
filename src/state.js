@@ -287,7 +287,7 @@ function eventHandoff(id) {
     if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
     if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
       delete state.flags[group.now];
-      state.flags.call_back = act3SpineSpent();
+      state.flags.call_back = act3SpineSpent(); state.flags.call_walk = spineWalks();
       delete state.flags.arc_last; // SUN-WHOLE-RUN-02: the corridor has the alarm to talk about, whoever's door was the last one before it
       return "act3_spine_next";
     }

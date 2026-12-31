@@ -114,7 +114,7 @@ Mira: There isn't a third one.
 
 You wait. She takes the hand out again.
 
-Mira: Somebody goes in, and brings the pumps together by hand. I can do it before the wall goes. I can't do it before the suit does. ${isWary("mira") ? `I left it off the list, because I won't do it. Not on one of your numbers.` : `It's the only repair. I left it off the list. I've never done that.`}`;
+Mira: Somebody goes in, and brings the pumps together by hand. I can do it before the wall goes. I can't do it before the suit does.\n\nMira: ${isWary("mira") ? `I left it off the list, because I won't do it. Not on one of your numbers.` : `It's the only repair. I left it off the list. I've never done that.`}`;
   if (isWary("mira")) return `${t}${livesBoardLine()}\n\nMira: So it's the reserve, or a piece of the drive. Which one is it?`; // SUN-OPINIONS-02
   if (state.romance.mira && state.pursuit.mira) t += `
 

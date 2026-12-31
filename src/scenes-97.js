@@ -31,6 +31,7 @@ const MATTER_PLACES = {
 function matterDue(part, id) {
   const f = state.flags;
   if (!f.matter || !MATTER_PLACES[part].includes(id)) return false;
+  if (id === "reckon_confess" && f.matter !== "dream") return false; // everybody has just been asked to supper: only the dream belongs in between (SUN-GEMINI-FULL-02)
   return part === "one" ? !f.matter_one : part === "two" ? !!f.matter_one && !f.matter_two : !!f.matter_two && !f.matter_end;
 }
 for (const matter of Object.keys(MATTERS)) for (const part of ["one", "two", "three"]) {

@@ -82,7 +82,7 @@ She waits.
       // SUN-LAST-STRETCH-01: the words of this telling, in the way he talks.
       let t = `Tomas is standing in the galley hatch, with his hand on the lever. He hasn't made up his mind to come in, and he hasn't made up his mind to go.\n\nHe has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.\n\n`;
       t += {
-        future: `Tomas: You'd chosen the vault before I was here to argue about it. So I've been round the ring, where there aren't any lights now. I can tell you who sleeps there, and which of them say that they don't mind.`,
+        future: `Tomas: You'd chosen the vault before I was here to argue about it. So I've been round the ring, where there aren't any lights now. ${visibleLivingCrewCount() < 3 ? `It didn't take long. There are a great many beds.` : `I can tell you who sleeps there, and which of them say that they don't mind.`}`,
         living: `Tomas: You chose the living, and I was glad of it. Then I went down and read the gauges, and I was still glad. I'd have liked to find out that I was a man who'd be sorrier than that.`
       }[state.flags.vault_sacrifice] || `Tomas: I tell people what I've always told them. Last night I could hear myself doing it. There's something that I'm running out of, and I don't think it's faith.`;
       t += `\n\n`;

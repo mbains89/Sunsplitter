@@ -137,7 +137,7 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
 
   jiro_gap: () => {
     if (!isAlive("jiro")) return `There's nobody at the chart table. Somebody has put the lid on the pencils.`;
-    let t = `The tracker takes the fixes now, and it doesn't need any help with them. Jiro is at the chart table anyway. He gets up every four hours, and he comes and looks over its shoulder.\n\nHe has all nineteen of his days in a stack in front of him, and he has stopped at the fourteenth.\n\n`;
+    let t = `The tracker takes the fixes now, and it doesn't need any help with them. Jiro is at the chart table anyway. He gets up every four hours, and he comes and looks over its shoulder.\n\nHe has all ${blisterDays()} of his days in a stack in front of him, and he has stopped at the fourteenth.\n\n`;
     t += `He puts a finger under one line. "There are six to a day," he says. "Look at this one, at four in the morning." You look at it. It's in the same pencil as the others, and the error bar is just as narrow. "It's good work. It isn't mine. I was asleep. I woke up at twenty minutes to eight. I took the eight o'clock, and I looked at the midnight, and I wrote down what was halfway between."\n\n`;
     t += `The finger stays where it is.\n\n"When people ask me how I lived, I say that I did the numbers," says Jiro. "I missed a number, and I lived. So they were for something else. I've been trying to say what it is, and I can't get it to come out with a unit."\n\n`;
     return t + (state.flags.burn_unverified
@@ -201,7 +201,7 @@ Mira: It has welded. ${{
 Mira: ${{
       loop: `Your tank bought this loop three weeks. `,
       medical: `The tank for it went on my arm. `,
-      split: `Half a tank lasted until yesterday. `
+      split: `Half a tank was never going to last. `
     }[f.coolant] || ``}The sealed reserve would break the weld, if we flood the bay with all of it. Or we throw the loop overboard, and a piece of the drive goes with it.
 
 ${miraByHand(`Mira: Or somebody goes in, and brings the pumps together by hand. That's the repair. The wall lasts that long. The suit doesn't.`)}`;

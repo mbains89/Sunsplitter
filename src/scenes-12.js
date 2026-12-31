@@ -76,6 +76,8 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
         if (isAlive("sela") && !state.flags.tether_hand_sela) {
           t += `\n\n"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I think that the seeds would have agreed to it. They cannot say so. I am saying it for them."`;
         }
+        if (!isAlive("amara") && !(isAlive("elias") && !state.flags.tether_hand_elias) && !(isAlive("sela") && !state.flags.tether_hand_sela)) // SUN-GEMINI-FULL-02
+          t += `\n\nNobody says anything. Somebody has put a cup of something hot where he can reach it.`;
         t += `\n\nTomas had got himself ready for something else. You can see him not knowing what to do with it. He thanks you afterward, by the sink, and he calls you by your name.`;
       }
       return t;

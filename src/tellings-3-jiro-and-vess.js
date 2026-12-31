@@ -88,14 +88,14 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
         : `Elias did all of it. Two people offered him a rest, and he told each of them that he was nearly there.`
       : `You did it an hour each. Nobody talked.`}
 
-A piece of the wall lies on the deck, ticking. A roll of paper comes out through the hole, and then another. It's nineteen days of star charts, one every four hours, all worked out by hand.
+A piece of the wall lies on the deck, ticking. A roll of paper comes out through the hole, and then another. It's ${blisterDays()} days of star charts, one every four hours, all worked out by hand.
 
 After the last roll there's a man. He looks at the edge of the hole, and runs his thumb along it.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has. SUN-FEWER-TAPS-01: one of these, and Tomas.
     t += firstSaid(
       f.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nHe counts the people who've come to meet him. He does it a second time, and after that he looks at the floor.`,
       f.burn_unverified && `\n\nJiro: May I see the burn?\n\nNobody has even given him any water. He reads all of it, and hands it back, and doesn't tell you what he thought.`,
-      isAlive("sela") && `\n\nSela is standing nearest. She holds up ten fingers, and then nine. He nods.`);
+      isAlive("sela") && `\n\nSela is standing nearest. She holds up ten fingers, and then ${blisterDays() === "twenty" ? "ten more" : "nine"}. He nods.`);
     if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is standing a long way back. "Rourke's dead, Jiro," he says. "The first day." Jiro shuts his eyes. When he opens them, Tomas is already walking away.`;
     else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nSomebody went to tell Tomas, and he hasn't come.`;
     return `${t}\n\nJiro: I can tell you where we are, to inside forty kilometers. I think that you should sit down first. When do you want it?`;
@@ -131,7 +131,7 @@ She writes her own name on the triage slate, and after it she writes RED. Then s
       f.lena_authority === true && `\n\nShe signs for it herself. On the first day you said that you'd never ask her to explain one.`,
       f.lena_authority === false && `\n\nLena: Every major intervention. It's your rule. Sign there, please, and don't read it out.`,
       f.lena_regen && `\n\nLena: The last regenerative bought me months. These were the months. There isn't another one.`); // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= 8 ? `There are enough sterile packs left to build a sealed circuit. It wouldn't cure me. It'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a sealed circuit. It wouldn't cure me. It'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
       : `A sealed circuit wouldn't cure me, but it'd keep me on my feet. There aren't enough sterile packs left to build one. There's the vault's power, and then the vault drops by ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`); // SUN-OPINIONS-02
@@ -356,7 +356,7 @@ It takes six hours to cut through to him. ${isAlive("elias")
         : `Elias has the torch, and he won't let anybody spell him.`
       : `You pass the torch along when your arms go.`} Then the last edge drops, and the tapping stops.
 
-It's all paper in there, hung up on a wire, like washing. He has worked out where he was every four hours, for nineteen days. He won't come out until you've got every sheet.`;
+It's all paper in there, hung up on a wire, like washing. He has worked out where he was every four hours, for ${blisterDays()} days. He won't come out until you've got every sheet.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has
     t += firstSaid( // SUN-FEWER-TAPS-01: one of these, and Tomas
       f.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nThen he's out, and he looks for two people who aren't there. He doesn't ask. He looks at you until you have to look at something else.`,
@@ -395,7 +395,7 @@ It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd pi
       f.lena_authority === true && `\n\nHer initials go next to it. You'd told her on the first day that she needn't ask, and she isn't asking.`,
       f.lena_authority === false && `\n\nLena: You'd better sign. You've signed for everybody else. If I leave you off mine, it'll look like favoritism.`,
       f.lena_regen && `\n\nLena: I've had the regenerative. It was very good. It got me to about here.`); // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= 8 ? `You could open all of the sterile packs that are left, and build a sealed circuit out of them. I'd work. I wouldn't be well. Or run me off the vault's line, and it can keep ten fewer alive.`
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `You could open all of the sterile packs that are left, and build a sealed circuit out of them. I'd work. I wouldn't be well. Or run me off the vault's line, and it can keep ten fewer alive.`
       : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it can keep ten fewer alive.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02

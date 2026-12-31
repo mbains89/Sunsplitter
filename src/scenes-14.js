@@ -1,6 +1,9 @@
 // Sunsplitter — scenes-14.js
 // 0.28.1c size hygiene. Pure mechanical. crises: reckoning burns + delay + cut
 // Strict scene shape only: text | choices | onEnter | image
+// How long he was out there: a day longer, if everybody was heard first (SUN-GEMINI-FULL-02).
+function blisterDays() { return state.flags.margin_spent_extra ? "twenty" : "nineteen"; }
+
 registerScenes({
 
   act3_reckoning_burn_stale: {
@@ -89,12 +92,12 @@ The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the bes
       } else {
         t += `The torch is passed round in shifts, and nobody talks.`;
       }
-      t += `\n\nThe air that comes out is stale. Inside there's a man, and a great deal of paper: nineteen days of positions, one every four hours, worked out by hand, and nobody to report them to. Jiro hands out the logs first. Then he comes out himself.`;
+      t += `\n\nThe air that comes out is stale. Inside there's a man, and a great deal of paper: ${blisterDays()} days of positions, one every four hours, worked out by hand, and nobody to report them to. Jiro hands out the logs first. Then he comes out himself.`;
       // SUN-SECOND-RUN-01: he comes back to the crew this run still has. Text only.
       t += firstSaid( // SUN-FEWER-TAPS-01: one of these, and Tomas
         state.flags.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nHe looks along the corridor at who has come to meet him, and then looks along it again. He gets as far as "Where is" and doesn't pick a name.`,
         state.flags.burn_unverified && `\n\nOn the way in he asks for the burn log. He reads it once, top to bottom, at his own pace.\n\nJiro: Logged.`,
-        isAlive("sela") && `\n\nSela is at the front of the corridor. She holds up nineteen fingers, in two goes. He nods. It is the right number.`);
+        isAlive("sela") && `\n\nSela is at the front of the corridor. She holds up ${blisterDays()} fingers, in two goes. He nods. It is the right number.`);
       if (isAlive("tomas") && state.recovered.tomas && !state.flags.tomas_scapegoated) {
         t += `\n\nTomas has come down for it. The two of them look at each other. "Rourke," says Tomas. He doesn't say anything else, and he walks away before anybody can.`;
       } else if (isAlive("tomas") && state.recovered.tomas && state.flags.tomas_scapegoated) {
@@ -111,7 +114,7 @@ The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the bes
         opts.push({ text: "Go after Tomas.", flag: { said_charts: "tomas" }, next: "act3_reckoning_briefing", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: `Tomas: I'll be civil by the briefing. You can have that from me. Let me have the hour.` }] });
       }
-      opts.push({ text: "\"In an hour. Everybody comes.\"", flag: { said_charts: "hour" }, next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `Jiro: One hour is fine. I've had it ready for nineteen days. All of them are coming?` }] });
+      opts.push({ text: "\"In an hour. Everybody comes.\"", flag: { said_charts: "hour" }, next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `Jiro: One hour is fine. I've had it ready for ${blisterDays()} days. All of them are coming?` }] });
       return opts;
     }
   },

@@ -166,7 +166,8 @@ function nightText(sceneId, text) {
 function nightChoices(sceneId, choices) {
   const clue = nightClueAt(sceneId);
   if (!clue) return choices;
-  return [...choices, { text: clue.look, next: clue.next, reply: clue.reply, flag: { ...clue.flag, night_found: nightJoin([...nightList(state.flags.night_found), clue.id]) } }];
+  const exit = choices.find(c => c.next === clue.next && c.flag && "week_cold" in c.flag); // leaving the corridor ends the week, by this door too
+  return [...choices, { text: clue.look, next: clue.next, reply: clue.reply, flag: { ...(exit ? exit.flag : {}), ...clue.flag, night_found: nightJoin([...nightList(state.flags.night_found), clue.id]) } }];
 }
 
 // Has the right answer been given, with enough found to show it? `night` is the ship memory's record.
