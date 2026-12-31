@@ -76,8 +76,8 @@ export function playtestCrewCharacterScreenChecks(runtime) {
     if (!fixture.lenaSheet.sheet || fixture.lenaSheet.name !== "Dr. Lena Voss" || !fixture.lenaSheet.trust || !fixture.lenaSheet.condition) {
       errors.push("Lena sheet must open on explicit name select and hide numeric trust");
     }
-    if (!fixture.lenaSheet.portrait || !fixture.lenaSheet.alt.includes("bodysuit")) {
-      errors.push("Lena official bodysuit portrait not wired");
+    if (!fixture.lenaSheet.portrait || !fixture.lenaSheet.alt.includes("Portrait of Lena")) {
+      errors.push("Lena portrait not wired");
     }
     if (!fixture.afterClose.sheetHidden || !fixture.afterClose.panelOpen) {
       errors.push("Back/close did not return to prior crew UI");

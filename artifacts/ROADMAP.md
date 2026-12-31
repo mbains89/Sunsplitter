@@ -167,6 +167,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
   - The top bar shows crew, hull, cohesion and supplies. The embryos show on a choice that costs them, and in the Menu.
   - One typeface, one gold button to a screen, and each reader setting in one place (Settings, from the title or the Menu).
 - **L-111 (2026-12-30), free time (`src/free-time.js`):** when nothing needs the Commander, everybody's face is on the screen, all the same size. A tap opens somebody's page, with what the two of you can do now. `HANGOUTS` holds what can be done at any time, and `ownReady` brings their own story there.
+- **L-112 (2026-12-31), the menus of the top bar (`src/top-bar.js`):** crew, hull, cohesion and supplies each open with a tap, one at a time, and a tap beside the open one only closes it. Hull, cohesion and supplies list what moved them, newest first, and the list always comes to the number. Crew has a row for each person. No menu says what a number does to an ending.
 - **L-059 (2026-11-06), paced reveal (D15):** scene text arrives one paragraph at a time by default, with Read on kept in view, Show all, and a paced/instant reader setting.
   - Resume, re-render and Continue show the scene whole. Choices appear after the last paragraph.
   - The plate may push in slowly inside its frame, only within the crop Muse has cleared, and never under reduced motion.

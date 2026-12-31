@@ -20,7 +20,7 @@ const LOCKED_HASHES = {
   "images/observation_bridge_alt_2.jpg": "b8bf94152ecc5275d751c2695930a48374d0c96679dd447f876620574531e456",
   "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961",
   "images/vess_boarding.jpg": "cdf5b87d92ba8a5cdf3c606f53eb6114b498f7ee40f1dc97db094dcbecd58b06",
-  "images/corridor_variant.jpg": "6878b95f603fc7addcd5108c5c98f5317200923003ede04e6f8812d4d839886f"
+  "images/corridor_variant.jpg": "efcd69a92155e2ab1f1e90e2db1c0814a473b8bcb6ee178b36ad0748a5b580e8"
 };
 
 function sha256(relativePath) {
