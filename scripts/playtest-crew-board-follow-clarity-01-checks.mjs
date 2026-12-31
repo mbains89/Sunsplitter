@@ -32,7 +32,7 @@ export function playtestCrewBoardFollowClarity01Checks(runtime) {
         sheet: sheet.classList.contains("visible") && !sheet.classList.contains("hidden"),
         chips: (panel.innerHTML.match(/crew-chip/g) || []).length,
         count: /crew-count[^>]*>\\d+ aboard/.test(panel.innerHTML),
-        trust: panel.innerHTML.includes("Trust: 40/100")
+        trust: panel.innerHTML.includes(escapeHtml("Lena isn't sure about you."))
       };
       // The headless DOM has no selectors: there, check the chip is painted and make the call
       // the chip's onclick makes (renderCrewPanel with that key; Lena is preselected on open).
