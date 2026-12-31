@@ -122,9 +122,9 @@ There's a list in the window. PLEASE RING THE BELL IF YOU ARE OUT OF AIR.`;
   },
 
   // PRE: stop_diner | WRITES: diner by choice; declared supplies and cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant.jpg (people-free)
+  // IMAGE: REUSE images/debris_field_3.jpg (people-free), until the diner has a picture of its own
   diner_counter: {
-    image: "images/corridor_variant.jpg",
+    image: "images/debris_field_3.jpg",
     text: () => {
       let t = `There are nine stools. The thing that was moving is an arm, on a rail, behind the counter, with a cloth.
 
@@ -149,9 +149,9 @@ It's out of nearly everything else. There is one slice of cherry pie, under a gl
   },
 
   // PRE: diner_counter | WRITES: diner_end by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_variant.jpg (people-free)
+  // IMAGE: REUSE images/debris_field_3.jpg (people-free), until the diner has a picture of its own
   diner_close: {
-    image: "images/corridor_variant.jpg",
+    image: "images/debris_field_3.jpg",
     text: () => {
       let t = `When you get up to go, the arm stops wiping.
 

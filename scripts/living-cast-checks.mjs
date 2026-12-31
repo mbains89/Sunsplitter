@@ -256,11 +256,12 @@ export function livingCastChecks(runtime) {
     } finally { window.confirm = confirm; }
     return failures;
   })()`);
-  // SUN-CORRIDOR-SCENES-04 (Myth ruling; Hex reachability at f5057cfc): corridor_variant.jpg
-  // shows Amara and Jiro, so it may only render while both are alive and aboard.
-  check("corridor_variant Amara/Jiro presence", `(() => {
+  // SUN-CORRIDOR-SCENES-04, changed by SUN-GPT-PICTURES-05: nobody stands in corridor_variant.jpg now, so
+  // each of these scenes shows its own empty plate, whoever is alive.
+  check("corridor plates, whoever is alive", `(() => {
     const failures = [];
-    const pair = "images/corridor_variant.jpg", empty = "images/corridor_variant_2.jpg";
+    const service = "images/corridor_pressure_3.jpg";
+    const own = { offshift_open: "images/corridor_variant.jpg" };
     // SUN-HITL-SHADOW-02: aftermath_seal* now render their owner-approved Elias plates (the scenes are
     // Elias alone at a seal), checked separately below.
     const guarded = ["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
@@ -283,7 +284,8 @@ export function livingCastChecks(runtime) {
       return resolveSceneImage(id, scenes[id]);
     };
     for (const id of guarded) for (const status of Object.keys(statuses)) {
-      const want = status === "bothAlive" ? pair : empty, got = resolve(id, status);
+      // Amara gone from her own promise: the general absent-cast plate, the cabins.
+      const want = own[id] || (status === "amaraDead" && id.startsWith("prom_vent") ? "images/corridor_variant_2.jpg" : service), got = resolve(id, status);
       if (got !== want) failures.push(id + " " + status + ": " + got + " (want " + want + ")");
     }
     for (const id of ["aftermath_seal", "aftermath_seal_order", "aftermath_seal_holds"]) {
