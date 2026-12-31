@@ -31,8 +31,7 @@ registerScenes({
 // DEATH EXPOSURE: Tomas dies onEnter
 // DEAD-SPEECH CHECK: post-onEnter text contains no Tomas dialogue or action;
 //   rescue completion is carried by pressure and suit telemetry
-// IMAGE: images/corridor_variant.jpg [REUSE; shows Amara + Jiro, NOT death-neutral; engine renders
-//   corridor_variant_2.jpg unless both are alive and aboard; EXISTS; NO BAKED TEXT]
+// IMAGE: images/corridor_pressure_3.jpg [REUSE; the service passage, nobody in it; EXISTS; NO BAKED TEXT]
 // ═════════════════════════════════════════════════════════════════
 act3_lethal_tomas_end: {
   onEnter: () => {
@@ -82,7 +81,7 @@ There's a row of hooks by the hatch for the suit tags. Tomas's hook has soil on 
       { text: "Write up what he died of.", next: "act3_lethal_elias_order", reply: [reply] }
     ];
   },
-  image: "images/corridor_variant.jpg"
+  image: "images/corridor_pressure_3.jpg"
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════

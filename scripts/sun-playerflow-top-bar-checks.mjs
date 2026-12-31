@@ -37,7 +37,7 @@ const r = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const old = statPanelHtml("integrity");
   runBacklog = { gap: false, entries: [] };
   return { wrong, screens, moves, same: before === after && before.length > 20, old, fresh: statPanelHtml("integrity") };
-})())`));
+})())`, 120_000)); // like the other whole-run checks: a slow runner needs more than the usual five seconds
 assert.deepEqual(r.wrong, []);
 assert.ok(r.same, "A: the list is the same after a load");
 assert.match(r.old, /wasn't kept/); assert.doesNotMatch(r.old, /<li>/);
