@@ -76,6 +76,6 @@ assert.deepEqual(out.wrong, []);
 assert.equal(out.ships, 30);
 assert.equal(out.usual, 12);
 // SUN-BIG-ORDERS-01: "none of them this time" counts as one of the ways now
-assert.deepEqual(out.seen, { aside: 6, secret: 2, matter: 4, annex_trouble: 4, blister_trouble: 4 });
+assert.deepEqual(out.seen, { aside: 6, secret: 3, matter: 4, annex_trouble: 4, blister_trouble: 4 });
 assert(out.ends >= 2);
 console.log(`PASS sun-playerflow-days-run (30 days, 30 ships, 24 runs to ${out.ends} endings)`);
