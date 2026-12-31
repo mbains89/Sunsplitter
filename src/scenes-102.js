@@ -3,11 +3,11 @@
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
-// SCENE_IDS: wakeup_box, wakeup_more, wakeup_last, wakeup_play, wakeup_morning
+// SCENE_IDS: wakeup_box, wakeup_play, wakeup_morning
 // SPINE: asideHandoff(id), called by showScene in front of eventHandoff, puts this after the first of the run's early
 //   events. Every way out goes to asideExit(), and eventHandoff sends the run on to its next event.
 // PRECONDITIONS: none. Everybody named is gated by isAlive.
-// THE TOY: a message in three parts, and three ways to say each one: kind, brisk or odd. The box adds something of its own
+// THE TOY: a message in three parts, and three ways to say it: kind, brisk or odd. (An older run could mix them.) The box adds something of its own
 //   (WAKEUP_FIXES, drawn at a new run). What the message is mostly made of decides what it does and what is said about it.
 //   It is heard again in time_pass and quoted by the ending.
 // STATE WRITES: flags wakeup_fix (drawn at a new run), wakeup ("in", then WAKEUP_ENDS), wakeup_say (the parts, joined with
@@ -40,9 +40,9 @@ function wakeupPlayed() {
   else if (fix === "cheer") words.push(`HAVE A PRODUCTIVE DAY, PIONEERS!`);
   return words.join(" ");
 }
+// SUN-SIX-SCENES-OUT-01: you choose the manner by its first words, and say the rest the same way. (wakeup_more and wakeup_last asked for each part.)
 function wakeupPick(next) {
-  const said = wakeupSaid();
-  return WAKEUP_WAYS.map(way => ({ text: `"${WAKEUP_PARTS[said.length < 3 ? said.length : 2][way]}"`, next, flag: { wakeup_say: [...said, way].slice(0, 3).join("-") } }));
+  return WAKEUP_WAYS.map(way => ({ text: `"${WAKEUP_PARTS[0][way]}"`, next, flag: { wakeup_say: [way, way, way].join("-") } }));
 }
 const WAKEUP_PAYS = { kind: { cohesion: 6 }, brisk: { integrity: 6 }, odd: { cohesion: 4, supplies: 2 }, mixed: { cohesion: 2, integrity: 4 } };
 
@@ -80,31 +80,9 @@ TO MAKE YOUR OWN, HOLD DOWN THE BUTTON AND SPEAK. ONLY THE COMMANDER'S VOICE IS 
 
 You look both ways along the corridor. You hold down the button. The box says, READY! It isn't clear who it's saying it to.`,
     get choices() {
-      return [...wakeupPick("wakeup_more"), { text: "Let go of the button. The man can stay.", next: asideExit(), effects: { cohesion: 1 }, flag: { wakeup: "old" },
+      return [...wakeupPick("wakeup_play"), { text: "Let go of the button. The man can stay.", next: asideExit(), effects: { cohesion: 1 }, flag: { wakeup: "old" },
         reply: [`You turn the tape over, and clean it with your sleeve. He's a little faster now than he was, and higher. He sounds thrilled.`] }];
     }
-  },
-
-  // PRE: one part said | WRITES: wakeup_say, by choice | DEATH: none | IMAGE: as above
-  wakeup_more: {
-    image: "images/corridor_variant_2.jpg",
-    text: () => `"${wakeupWords()[0] || WAKEUP_PARTS[0].brisk}"
-
-LOVELY, says the box. AND WHAT DO WE HAVE TO LOOK FORWARD TO?
-
-You hadn't thought about that. You've still got your thumb on the button, and it's recording you not having thought about it.`,
-    get choices() { return wakeupPick("wakeup_last"); }
-  },
-
-  // PRE: two parts said | WRITES: wakeup_say, by choice | DEATH: none | IMAGE: as above
-  wakeup_last: {
-    image: "images/corridor_variant_2.jpg",
-    text: () => `"${wakeupWords()[1] || WAKEUP_PARTS[1].brisk}"
-
-SUPER, says the box. AND HOW WOULD YOU LIKE TO SAY GOODBYE?
-
-A little red light comes on. You've got about four seconds.`,
-    get choices() { return wakeupPick("wakeup_play"); }
   },
 
   // PRE: three parts said | WRITES: wakeup, by choice; declared integrity, supplies and cohesion | DEATH: none | IMAGE: as above

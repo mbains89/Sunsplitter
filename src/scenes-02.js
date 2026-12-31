@@ -5,7 +5,7 @@
 
 // flags.ring, by route: cut "sela" | "amara" | "both"; vent "named" | "fault" | "carried"; self "mask_sela" |
 // "mask_amara" | "mask_kept". Nothing here changes who lives. Read by aftermath, vault_voice, arc_living_1,
-// act2_tether_manifest, faction_split, breath_hub, reckon_memory and the endings.
+// act2_tether_manifest, faction_split, breath_hub, faction_split and the endings.
 function ringBothInside() { return isAlive("amara") && isAlive("sela"); }
 
 // One line in an ending. Each is about somebody, so it goes with them.

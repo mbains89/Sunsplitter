@@ -80,7 +80,7 @@ const form = run(`
   makeChoice(scenes.reckon_summary.choices[1]); r.back = state.scene; r.same = JSON.stringify(orders()) === JSON.stringify(first); r.free = was === JSON.stringify([state.integrity, state.supplies, state.cohesion, state.memories]);
   r.once = !scenes.final_choice.choices.some(c => c.next === "reckon_summary"); r.short = !/There is one order left|no destination|locked on the rogue planet|no final transmission left/.test(screen()) && screen().includes("What do you order?");
   return r;`);
-assert.deepEqual(form, { table: ["public>reckon_public", "suppress>reckon_suppress", "public>reckon_public", "public>reckon_public", "memory>reckon_memory", "truth>reckon_truth"],
+assert.deepEqual(form, { table: ["public>reckon_public", "suppress>reckon_suppress", "public>reckon_public", "public>reckon_public", "memory>sun_payoff", "truth>reckon_truth"],
   old: ["reckon_truth", "reckon_truth"], at: "reckon_summary", blank: true, back: "final_choice", same: true, free: true, once: true, short: true });
 
 const crisis = run(`

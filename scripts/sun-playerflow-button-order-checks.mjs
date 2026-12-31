@@ -25,7 +25,10 @@ console.log(`SUN-BUTTON-ORDER-01 PASS — ${out.table.length} scenes reordered. 
 function check() {
   persistSave = () => true;
   beginFreshCampaign({ persist: false }); // SUN-RING-VOICES-01: crisis has its fourth order only in a run
-  const table = Object.entries(BUTTON_ORDER).map(([id, order]) => ({ id, order, texts: Array.isArray(scenes[id]?.choices) ? scenes[id].choices.map(c => c.text) : null }));
+  const table = Object.entries(BUTTON_ORDER).map(([id, line]) => {
+    const texts = Array.isArray(scenes[id]?.choices) ? scenes[id].choices.map(c => c.text) : null;
+    return { id, order: line.split(" ").find(one => one.length === texts?.length) || line, texts }; // SUN-SIX-SCENES-OUT-01: a line for each number of orders
+  });
   // How kind an order reads: what it does to the crew's trust, and which way it leans.
   const sum = who => Object.values(who || {}).reduce((a, b) => a + b, 0);
   const kind = c => (c.effects?.cohesion || 0) + ((c.lean?.living || 0) - (c.lean?.future || 0)) * 1.5 + (sum(c.affinity) + sum(c.trust)) * 0.2;

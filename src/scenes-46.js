@@ -204,5 +204,5 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
 
   // ═══════════════ C. SELA TEST (Custody insertion) ═══════════════
 
-  // PRE: promises.sela made && isAlive(sela); reached only via custody_onset | WRITES: none | DEATH: none | IMG: reuse
+  // PRE: promises.sela made && isAlive(sela); reached only via act3_crisis_declare | WRITES: none | DEATH: none | IMG: reuse
 });

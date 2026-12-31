@@ -704,7 +704,6 @@ const sceneImages = {
 
   // Reckoning / late
   reckon_public:   "images/reckon_public.jpg",
-  reckon_memory:   "images/aftermath.jpg",
   reckon_truth:    "images/observation_reckon.jpg",
   reckon_summary:  "images/observation_reckon.jpg",
   reckon_suppress: "images/observation_reckon.jpg",
@@ -737,7 +736,6 @@ const sceneImages = {
   prom_price_keep: "images/prom_price_keep.jpg",
   prom_price_break: "images/prom_price_break.jpg",
   breath_racks: "images/breath_racks.jpg",
-  custody_onset: "images/custody_onset.jpg",
   custody_thaw: "images/custody_thaw.jpg",
   custody_severed: 'images/custody_severed.jpg',
   custody_shared: "images/custody_shared.jpg"
