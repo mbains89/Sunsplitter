@@ -34,11 +34,11 @@ Nothing feels wrong. You notice that you're checking.`;
     text: () => {
       let t = `Mira asked for forty minutes, and she takes thirty-eight.
 
-Mira: Ninety-four percent. I've looked for the other six, and I can't find them. They're just out there.
+Mira: I'm ninety-four percent sure of the heading. I've looked for the other six, and I can't find them.
 
 She writes the heading in the log, and the ninety-four next to it, and puts her initials on both. The burn goes at the top of the hour. It lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`;
       if (isAlive("tomas") && state.recovered.tomas) {
-        t += `\n\nTomas watches the needle the whole way.\n\nTomas: You heard what I said, and you spent it. That's your job, Commander. Mine is that I'll remember what it cost, every time we all sit down to eat. I'll try not to say so every time.`;
+        t += `\n\nTomas watches the needle the whole way.\n\nTomas: You heard me out, and you spent it. I'll remember what it cost every time we all sit down to eat. I'll try not to say so every time.`;
       }
       return t;
     },
@@ -111,7 +111,7 @@ The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the bes
         opts.push({ text: "Go after Tomas.", flag: { said_charts: "tomas" }, next: "act3_reckoning_briefing", alive: "tomas", affinity: { tomas: 3 },
           reply: [{ who: "tomas", text: `Tomas: I'll be civil by the briefing. You can have that from me. Let me have the hour.` }] });
       }
-      opts.push({ text: "\"In an hour. Everybody comes.\"", flag: { said_charts: "hour" }, next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `Jiro: One hour is fine. I've had it ready for nineteen days.` }] });
+      opts.push({ text: "\"In an hour. Everybody comes.\"", flag: { said_charts: "hour" }, next: "act3_reckoning_briefing", reply: [{ who: "jiro", text: `Jiro: One hour is fine. I've had it ready for nineteen days. All of them are coming?` }] });
       return opts;
     }
   },

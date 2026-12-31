@@ -78,7 +78,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
         { text: "Slow down with the reserve water, and fetch it gently.", next: "act2_tether_vent", effects: { supplies: -6 }, lean: { living: 1 } },
         { text: "Catch it fast. Keep the water, and risk the garden.", next: "act2_tether_rush", effects: { integrity: -2 }, lean: { future: 1 } }
       ];
-      if (isAlive("jiro")) routes.push({ text: "Let Jiro fly the match. Vent half.", next: "act2_tether_vent", effects: { supplies: -3 }, flag: { tether_jiro: true }, trust: { jiro: 3 }, lean: { living: 1 } });
+      if (isAlive("jiro")) routes.push({ text: "Let Jiro fly it. Spend half the water.", next: "act2_tether_vent", effects: { supplies: -3 }, flag: { tether_jiro: true }, trust: { jiro: 3 }, lean: { living: 1 } });
       // SUN-TETHER-FLOOR-01: both routes cost; with no reserve water and no hull margin the scene
       // would render zero enabled exits. Governed floor writes nothing, like arc_fork / custody.
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
@@ -112,7 +112,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
       if (isAlive("elias") && state.flags.crisis === "vent") {
         t += `\n\nElias watches the fog go. "The last thing we vented had people in it. This is water." He looks round, to see who heard him.`;
       }
-      t += `\n\nSomebody has to go out on the line and catch it.`;
+      t += `\n\nWho goes out on the line, to catch the annex?`;
       return t;
     },
     get choices() { return tetherRiders(); }
@@ -130,14 +130,14 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
         t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. There ought to be a number for anything soft on the other side of them. I've looked, and nobody wrote one down. I'd like it noted that I'm furious."`;
       }
       if (isAlive("amara")) {
-        t += `\n\n"It's a greenhouse, Commander," says Amara. She calls everybody "love." She hasn't raised her voice. "You're going to catch a greenhouse by running into it. I want you to have heard somebody say so."`;
+        t += `\n\n"It's a greenhouse, Commander," says Amara. She hasn't called you "love," and she hasn't raised her voice. "You're going to catch a greenhouse by running into it. I want you to have heard somebody say so."`;
       }
       if (isAlive("elias")) {
         t += `\n\n"Quick is quick," says Elias. "The line goes in ten minutes."`;
       } else {
         t += `\n\nThe order stands. The line goes in ten minutes.`;
       }
-      t += `\n\nSomebody still has to go out on the end of it.`;
+      t += `\n\nWho goes out on the end of it?`;
       return t;
     },
     get choices() { return tetherRiders(); }

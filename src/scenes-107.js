@@ -30,7 +30,7 @@ registerScenes({
       if (!ringBothInside()) return `Nobody answers.`;
       let t = `You hold the switch down. For a while it's only coughing.
 
-${ringSpokeAlready() ? `"You again," says Amara. "Good. Well, how bad is it?` : `"Who's that?" says Amara. You tell her. "Good," she says. "Well, how bad is it?`} Don't be dressing it up."
+${ringSpokeAlready() ? `"You again," says Amara. "Good. Well, how bad is it?` : `"Who's that?" says Amara. You tell her. "I'm grand, love," she says. "How bad is it?`} Don't be dressing it up."
 
 You tell her about the door, and about the clock. You don't say anything about the lever.
 
@@ -38,7 +38,7 @@ You tell her about the door, and about the clock. You don't say anything about t
 
 Nobody says anything, on either side of the wall.
 
-"We're sitting down," says Amara, in the end. "You use less of it, sitting down. I've her feet in my lap. They're like ice."`;
+"We're sitting down," says Amara, in the end. "You use less air, sitting down. I've Sela's feet in my lap. They're like ice."`;
       if (isAlive("jiro")) t += `\n\n"Two minutes fifty," says Jiro, from farther off. "I'd rather that nobody rounded it."`;
       return t + `
 

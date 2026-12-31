@@ -25,9 +25,9 @@ function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <=
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
 const SMALL_ANSWERS = {
   wall: { who: ["amara"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // crisis, SUN-RING-VOICES-01
-    asked: `"You opened the channel to us, that time in the ring," says Amara, "and you told us how bad it was. I've known people who wouldn't have." She gives you a tray to hold while she thinks about something else.` } },
+    asked: `"You opened the channel to us, that time in the ring," says Amara, "and you told us how bad it was." She gives you a tray to hold. "I'd have kept you talking all night, love. I was afraid that you'd go."` } },
   news: { at: ["sun_payoff", "corridor", "offshift_open", "final_choice"], lines: { // good_news, SUN-GOOD-NEWS-01
-    first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she stands there for a second longer, as if there ought to be another half.` },
+    first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she looks at the page again. "I'd meant to bring you one thing that had stayed mended," she says.` },
     told: { who: ["mira"], text: `"What are you leaving out?" says Mira. She has got her pencil ready. You tell her, and she writes it down under hers.` },
     night: `Somebody has left a torch outside your door, with new cells in it. You'd thought that nobody knew you went round at night.` } },
   // ── kept for one place ──
@@ -43,7 +43,7 @@ const SMALL_ANSWERS = {
     asked: `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`,
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
   bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "last", lines: { // rourke_end, rourke_stop, rourke_try, silence
-    stay: `"You stayed with Rourke after there was any point in it," says Lena. "I'm not asking for the same. I saw it, that's all. I've been meaning to tell you."`,
+    stay: `"Twelve minutes, you sat with Rourke," says Lena. "Sit down, for God's sake. You're giving me a pain in the neck."`,
     covered: `"You left Rourke under a sheet and went to see to the living," says Lena. "You were right. I'm one of those, for the moment."`,
     owned: `"You stopped me working on Rourke, and then you came and said so to my face," says Lena. "So I know that you can say it. Go on."`,
     walked: `"You'd gone before anybody had shut Rourke's eyes," says Lena. "Stay for this one, whichever it is."`,
@@ -52,7 +52,7 @@ const SMALL_ANSWERS = {
     called: `"The first thing you said on that first day was my name," says Lena. "I've never known what to do with that."`,
     status: `"The first day, you said one word to the whole room, and it was 'status,'" says Lena. "Well. Red."` } },
   months: { who: ["lena"], at: ["vault_sacrifice"], place: "last", when: () => !state.flags.vault_sacrifice, lines: { // aftermath, lena_dying
-    matter: `"You promised me that the work would matter," says Lena. She has turned the intercom down. "This is it. This is the work."`,
+    matter: `"You promised me that the work would matter," says Lena. She has turned the intercom down. "This is it. Give me warm beds."`,
     outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena. She has turned the intercom down. "Don't ask me today."`,
     moved: `"I told you how long I've got, and you had somewhere to be," says Lena. She has turned the intercom down. "I didn't mind. But look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
@@ -104,7 +104,7 @@ const SMALL_ANSWERS = {
     panel: `Somebody has the cover off the next junction panel along, in the common corridor, with their sleeves pushed back. They've left room on the deck for you to sit.`,
     data: `The pressure door on the spine still sticks at half open. Everybody has learned to go through it sideways. Nobody has brought it up with you.` } },
   count: { who: ["amara"], at: ["corridor"], when: () => !state.flags.manifest_exposed, lines: { // act2_tether_lie
-    told: `"I've still got that sum of yours, love," says Amara, going by with a crate. "You told me I'd counted right, so it's only the one weight. It's when people don't say that it doubles."`,
+    told: `"I've still got that sum of yours, love," says Amara, going by with a crate. "You told me I'd counted right. That was lovely. You could say it again some time with the door open."`,
     silent: `"I've still got that sum of yours, love," says Amara, going by with a crate. "It hasn't got any lighter. I only mention it."` } },
   rope: { at: ["course_open", "corridor"], value: () => ["mira", "elias", "sela"].find(who => state.flags[`tether_hand_${who}`]) || "", lines: { // act2_tether_vent, act2_tether_rush
     mira: { who: ["mira"], text: `"I've measured that tether since," says Mira. "It was good for four more kilos than I put on it. I didn't have that figure on the way over."` },
@@ -112,8 +112,8 @@ const SMALL_ANSWERS = {
     sela: { who: ["sela"], text: `Sela has kept the glove that she wore on the tether. There's a line burned across the palm. "It is not a relic," she says. "I have kept the other one as well."` } } },
   charts: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_cut
     charts: `Jiro holds out the end of a chart for somebody to take, and then he sees that it's you. "Good," he says. "You keep your thumbs off the ink."`,
-    tomas: { who: ["tomas"], text: `"I told you I'd be civil to Jiro by that first briefing," says Tomas. "Well, I was, and I've been doing it one briefing at a time ever since, and I believe it's starting to take."` },
-    hour: `"You gave me one hour, and in one hour you were there," says Jiro. "I've kept a list of when that happens aboard. It's a short list."` } },
+    tomas: { who: ["tomas"], text: `"I told you I'd be civil to Jiro by that first briefing," says Tomas. "Well, I was. Now I save things up to tell him at supper, and most days I'm at his door before then."` },
+    hour: `"You gave me one hour, and in one hour you were there," says Jiro. "I've another chart, if you've got another hour. This one doesn't lead anywhere. I just like it."` } },
   brief: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_briefing
     rest: `"You ordered me to rest, the day I came back," says Jiro. "I've had forty-four hours of it since. I keep a running total, in case you ask."`,
     down: `Jiro has chalked two words on the wall by the chart table, one above the other. SURFACE. UNDER. There's a figure next to the first one. "You asked about the second," he says. "I've left room."` } },
@@ -126,7 +126,7 @@ const SMALL_ANSWERS = {
   vess: { who: ["vess"], at: ["corridor"], lines: { // vess_boarding
     answer: `"Received," says Vess, to somebody who has passed her a cup. "Received," she says, to a door that opens. She sees you listening. "I'm trying it on everything," she says.`,
     door: `The hatch of the relay bay is wedged open with a boot. "I like to be able to hear that there's a corridor," says Vess, from inside.`,
-    collar: `"You said to get through the collar first, and then we'd talk," says Vess. "I've been through the collar for some time, Commander." Half a beat. "That's a joke. It's also true."` } },
+    collar: `"You said to get through the collar first, and then we'd talk," says Vess. "I'm through the collar, Commander. I'd like a time. For the log."` } },
   mass: { who: ["vess"], at: ["corridor", "offshift_open", "sun_payoff", "final_choice"], lines: { // vess_signal, SUN-OTHER-MIDDLE-01
     fine: `"You said it was nothing that you'd miss," says Vess. "The reaction mass. I've read your tables now. Correction for the log: you'd miss it." She gets as far as the hatch. "I've left your entry in as well," she says.`,
     much: `"You said that I cost more than you'd got," says Vess. "It's the first thing you ever told me. I logged it." There's half a beat. "I'm trying to get it down."` } },

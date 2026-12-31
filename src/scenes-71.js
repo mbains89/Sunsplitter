@@ -147,8 +147,8 @@ registerScenes({
 "Common area, 1900," he says. "I'm spending it. You get an hour. Nobody else would have."
 
 At 1900 everybody is there.`
-        : `You find out there is a meeting the way you find out most things now, which is last. The common area is full. You didn't call anybody.`;
-      t += ` Elias is standing at the end of the table with one sheet of paper. He has put out chairs. He has put one out for you, and it is not the one you usually have.
+        : `You're the last to hear that there's a meeting. The common area is full.`;
+      t += ` Elias is standing at the end of the table with one sheet of paper. He has put out a chair for you, and it is not the one you usually have.
 
 ${fileCrewApart() ? `"I told you what I'd do if this got worse, Commander," he says. "It's worse."`
     : f.past === "threatened" ? `"You told me to be ready for what comes after, Commander," he says. "I told you I'd spend it when it bought something. Tonight it buys them a say."`
@@ -188,7 +188,7 @@ Everybody is looking at you. They haven't done that for a while.`;
     text: () => {
       const { yes, no, held, level } = fileCount();
       let t = state.flags.file_call === "corridor"
-        ? `You wait in the corridor. There is a notice on the wall about rinsing your cup, and you read it several times. It takes them a quarter of an hour. When the hatch opens, they are already standing where they mean to stand.`
+        ? `You wait in the corridor for a quarter of an hour, and you read a notice about rinsing your cup. When the hatch opens, they are already standing where they mean to stand.`
         : `For a moment nobody moves. Then the chairs start going back, one at a time.`;
       t += yes.length ? `\n\nOn your side of the table:\n\n${yes.map(who => FILE_SIDES[who].yes).join("\n\n")}` : `\n\nThere is nobody on your side of the table. There is a chair on it, and a cup.`;
       if (no.length) t += `\n\nOn Elias's side:\n\n${no.map(who => FILE_SIDES[who].no).join("\n\n")}`;

@@ -60,7 +60,7 @@ const NAMED = [
   ["power_crisis", {}, "sela", "her eyes shut"],
   ["coolant_trade", {}, "mira", "relevant to the pump"], ["coolant_trade", {}, "lena", "under the skin"],
   ["seal_or_food", { telling: "a" }, "elias", "a blanket on the deck"], ["seal_or_food", { telling: "a" }, "sela", "Sela has two"],
-  ["seal_or_food", { telling: "b" }, "amara", "sleeps up against the Deck 4 door"], ["seal_or_food", { telling: "b" }, "elias", "She isn't eating"],
+  ["seal_or_food", { telling: "b" }, "amara", "sleeps up against the Deck 4 door"], ["seal_or_food", { telling: "b" }, "elias", "I see all the plates"],
   ["hydroponics", {}, "amara", "I won't choose"],
   ["crisis", { lena_authority: false }, "lena", "in writing"],
   ["act2_tether_sighting", { signal: "chase" }, "elias", "never gave a name"],

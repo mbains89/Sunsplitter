@@ -87,7 +87,7 @@ registerScenes({
       const gone = ["tomas", "jiro", "vess"].filter(leftBehind);
       let t = toldThird() ? `${THIRD_LATE.left_sign()}\n\n` : `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.
 
-At the top it says: IF I AM OUTSIDE, YOU WILL COME BACK FOR ME. Under that there's a line for every person aboard, with a box for YES and a box for NO. At the bottom there's a space for a signature. A pen is hanging next to it on a piece of string.
+IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Everybody has a line, with a box for YES and a box for NO. There's a space for your signature at the bottom, and a pen on a string.
 
 Nobody has said anything to you about it.\n\n`;
       t += Object.keys(LEFT_SIGNED).filter(isAlive).map(who => LEFT_SIGNED[who]).join("\n\n");
@@ -113,7 +113,7 @@ The pen has been chewed.`;
     text: () => {
       let t = `Something small has been catching up with you for weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
 
-It is a growing crate from the annex. It's lined with foil and has been tied shut with a bootlace. A person could have shoved it out of a hatch by hand, if they had thought about which way the hatch was facing, and waited for the moment, before the annex began to tumble.
+It is a growing crate from the annex. It's lined with foil and has been tied shut with a bootlace. He'd have had to wait until the hatch was facing you, and get it out before the annex began to tumble.
 
 There are forty twists of paper in it. In each one there's a kind of seed. On each one, in pencil, there's what it is, and when it wants to go in, and how deep.
 
@@ -150,7 +150,7 @@ It has kept a list. The ring refused every correction that came in from the blis
 ${mira ? `"They were right," Mira says. "I've checked each of them against the stars we actually passed. If I give them to her now, in order, from the first one, she'll come back to true. It'll take four days, because it took him four days." She has her hand flat on the console. "I'd rather not be the person who decides that."` : `They were right. You check them against the stars that you've actually passed. If you gave them to the ship now, in order, from the first one, it would come back to true. It would take four days, because it took him four days.`}`;
       return `At the top of the sixth hour, the ring moves. Four, a pause, four.
 
-It hasn't done that since the fifth day after you left him there. ${nearlyAlone() ? `You sit up in your bunk.` : `All along the row people sit up in their bunks.`} By the time you have your boots on, ${nearlyAlone() ? `it's over, and you stand in the corridor, not saying it` : `there are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it`}.
+It hasn't done that since the fifth day after you left Jiro in the blister. ${nearlyAlone() ? `You sit up in your bunk.` : `All along the row people sit up in their bunks.`} By the time you have your boots on, ${nearlyAlone() ? `it's over, and you stand in the corridor, not saying it` : `there are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it`}.
 
 It isn't him.
 
@@ -189,10 +189,10 @@ They are the names from Dawnbreak, in the order that they were lost. After each 
 
 At the bottom, last week, somebody wrote "Vess".
 
-There isn't anything after it. They have left a space, and they've left the pencil on the ledge.`;
+They've left a space after it, and the pencil's on the ledge.`;
       if (isAlive("jiro")) t += `\n\n"It should be exact," Jiro says. He's looking at the pencil, and not at you. "Hers were."`;
       else if (isAlive("sela")) t += `\n\n"It should be true," says Sela. "It does not have to be kind."`;
-      else t += `\n\nIt is clear enough who it's been left for.`;
+
       return t;
     },
     choices: [
@@ -255,7 +255,7 @@ When you look round, Elias is standing in the hatch with a mug. He looks at the 
       { text: "Find the two badges. Pin them up by the hatch.", next: "later_back", effects: { cohesion: 3 }, flag: { file_late: "badges" }, lean: { living: 1 }, trust: { elias: 6, amara: 5 },
         reply: [`They are both in the box. Nobody had taken them out. They were struck off the list, and nobody told the badges.`, { who: "elias", text: `Elias holds them while you find the pins. He rubs one with his thumb, where there was a mark on it. "That's them," he says.` }] },
       { text: "Lock it again. Give him the key back.", next: "later_back", effects: { integrity: 1 }, flag: { file_late: "shut" }, trust: { elias: 7 },
-        reply: [{ who: "elias", text: `He looks at the key in his hand. "What do I say it's for?" says Elias. You tell him to say that it's classified. He thinks about that all the way down the corridor. It's the only time you have ever heard him laugh, and he waits until he thinks you can't.` }] }
+        reply: [{ who: "elias", text: `He looks at the key in his hand. "What do I say it's for?" says Elias. You tell him to say that it's classified. He thinks about that all the way down the corridor. Then he laughs. He has waited until he thinks you can't hear.` }] }
     ]
   },
 

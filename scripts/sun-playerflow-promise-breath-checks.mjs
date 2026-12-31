@@ -95,7 +95,7 @@ for (const [word, pair] of fixtures.sela.entries()) {
     assert.equal(r.after, "breath_hub", `${label}: the outcome did not reach breath_hub`);
   }
 }
-assert.ok(fixtures.sela[0][1].resultText.includes("You said: no one will use you as the price of their fear."), "Sela's Breath break lost its quote-back");
+assert.ok(fixtures.sela[0][1].resultText.includes("You said: I won't let them have you."), "Sela's Breath break lost its quote-back");
 assert.ok(fixtures.partnerKeepBreath.includes("It will last longer than you want it to.") && !fixtures.partnerKeepBreath.includes("heat question"),
   "a partner Sela offered custody on Breath");
 assert.deepEqual(fixtures.selaUnmade, ["breath_hub", "breath_hub"], "an unmade Sela promise still routes through the petition");
@@ -136,7 +136,7 @@ const PICKERS = ["random", "cheapest"];
 const SENTENCES = {
   amara: "I will not vent anyone who is still breathing", tomas: "If the vault and the living need the same mercy, the living get it",
   elias: "f Deck Four comes back, you hear it from me first", lena: "I will never kill one of them to keep you",
-  sela: "o one will use you as the price of their fear", mira: "The living will decide what the future becomes"
+  sela: "I won't let them have you", mira: "The living will decide what the future becomes"
 };
 function playChunk(runtime, picker, chunk, runs) {
   const chunkSeed = SEED * 1000 + PICKERS.indexOf(picker) * 100 + chunk;

@@ -173,7 +173,7 @@ const SCENE_HEADS = {
   arc_living_3: "The parts cage | Mira and Elias are fighting over parts || Whose rule holds?",
   arc_living_4: "Emergency | Power, food and hull, all at once || What goes short first?",
   vault_sacrifice: "The vault | Save the embryos, or warm the crew?",
-  packs_gone: "Medbay | Lena used the packs without asking || What do you say to her?",
+  packs_gone: "Medbay | Elias used the packs without asking || What do you say to her?",
   poppies: "Growing bay | A tray that isn't on the list || What do you say about the tray?",
   poppies_left: "Growing bay | Lena and the last of the poppies || How do you help her stop?",
   poppies_spent: "Growing bay | What the poppies were for || What do you say to them?",

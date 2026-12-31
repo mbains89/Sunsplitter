@@ -136,7 +136,7 @@ When it has kept back just enough for itself, the tender lets go of the line. "R
 It is holding four hundred and eleven. The battery has perhaps ten minutes left in it, and it has been spending them on the lamp.
 
 Most of the letters are for ships that don't answer any more. ${["None", "One", "Two", "Three", "Four", "Five", "Six"][relayReaders().length]} of them ${relayReaders().length === 1 ? "is" : "are"} for people aboard this one.`;
-      if (isAlive("elias")) t += `\n\n"They'll all be from before," says Elias. "Nobody in there knows anything. That's the good part, and that's the bad part."`;
+      if (isAlive("elias")) t += `\n\n"They'll all be from before, Commander," says Elias. "Nobody in there knows yet."`;
       if (isAlive("sela")) t += `\n\nSela has come to look at the lamp. "Is there one with my name?" she asks. She asks it as if it were a question about the lamp.`;
       return t;
     },

@@ -51,7 +51,7 @@ registerScenes({
     },
     choices: [
       { text: "Let them go on a bit longer.", flag: { said_room: "held" }, next: "sun_payoff", effects: { cohesion: 2 }, reply: [`You hold the room. Someone passes water down the row, cup by cup, and nobody leaves until you do.`] },
-      { text: "End it. Send them back to work.", flag: { said_room: "ended" }, next: "sun_payoff", reply: [`You end it there. The room empties fast, the way rooms do when people have heard the costs said plainly and have work to get back to.`] }
+      { text: "End it. Send them back to work.", flag: { said_room: "ended" }, next: "sun_payoff", reply: [`You end it there. The room is empty before you've folded the page.`] }
     ]
   },
   reckon_suppress: {

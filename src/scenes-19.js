@@ -65,7 +65,7 @@ Lena: Oh. It's me. Well, put me down.`;
     opts.push({
       text: state.flags.vault_sacrifice === "future"
         ? "Leave the power where it is. Let Lena finish her watch."
-        : "Do neither. Lena dies at the end of her watch.",
+        : "Do nothing. Lena finishes her watch, and she dies.",
       next: "act3_lethal_lena_end",
       alive: "lena"
     });

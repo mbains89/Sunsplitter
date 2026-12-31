@@ -199,7 +199,7 @@ ${elias ? `Elias: That's one over. What do we tell Mira?` : `Tomas: Oh dear. The
         { text: "Put it in your pocket. Nobody saw it.", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "pocket" }, ...give(5, 3), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
           reply: [`In the morning Mira turns the tap on, and off, and on. Everybody looks at the ceiling.`, { who: "mira", text: `Mira: Somebody has done this properly. Was there anything over?` }, `${fast}: ${elias ? `No. Nothing. No.` : `Over? No. Why would there be?`}`] },
         { text: "\"We tell her. All of us, at breakfast.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "told" }, ...give(3, 5), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
-          reply: [`You stand in a row in front of her, and you tell her everything, except for the part.`, { who: "mira", text: `Mira: It doesn't drip. So I'll say that I didn't read my own card. What have you got behind your back?` }, `${fast}: Nothing.`] },
+          reply: [`You stand in a row in front of her, and you tell her everything, and you put the brass part on the table.`, { who: "mira", text: `Mira: It doesn't drip. And this isn't from the tap. Where did you get it?` }, `${fast}: ${elias ? `We were hoping you'd know.` : `We'd hoped that you might know.`}`] },
         { text: "\"Hide it. Whoever she catches with it did it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "game" }, ...give(6, 2), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
           reply: [`${fast}: Done.`, `In the morning Mira asks who did this. Nobody knows. You all sit down to breakfast, with very clean faces, and there's something hard at the bottom of your bowl.`] }
       ];
@@ -273,7 +273,7 @@ Mira: I wanted to see what you'd do if there was one over. I thought that you'd 
         remember: "The part left over from the tap was never from the tap. Mira had made it.",
         reply: [{ who: first, text: { elias: `Elias: I had it Tuesday. It isn't my turn.\n\nIt's the longest argument that you've ever heard him have. By the end of it there's a rota.`,
           tomas: `Tomas finds it when he puts his hat on.\n\nTomas: I've been a chaplain for most of my life, and I've never wanted to get even with anybody before. It's wonderful.`,
-          jiro: `Jiro finds it in his cup.\n\nJiro: There was a one in five chance that it would be me. I'd like it noted that it's been me four times.` }[first] }] };
+          jiro: `Jiro finds it in his cup.\n\nJiro: There was a one in five chance that it would be me. It's been me four times. I'd like to see the working.` }[first] }] };
       if (!isAlive("mira")) return [on, { text: "Draw the next bit of the graph.", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_end: "graph" }, remember: "The part left over from the tap was never from the tap. Mira had made it.",
         reply: [`You use her ruler, and you do it the way that she'd have wanted, with the days along the bottom. Then you all take it up to the galley, and you hang it where everybody can see how badly they're doing.`] }];
       return [

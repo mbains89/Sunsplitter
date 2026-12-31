@@ -70,7 +70,7 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
       { text: "Open the duct to space.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { wire: "space" }, trust: { amara: 5 }, remember: "Amara had taken the wire off the fire alarm. You blew the fire out into space, and some of the ship went with it.",
         reply: [{ who: "amara", text: `The fire goes down the duct and out into the dark, and so does the duct. It's over in two seconds. Amara is still holding the sack. "It's as well I'd hold of the shelf," she says.` }] },
       { text: "Wake everybody. Wet blankets, now.", next: "lives_back", effects: { cohesion: -3 }, flag: { wire: "woke" }, affinity: { amara: 4 }, remember: "Amara had taken the wire off the fire alarm. Everybody helped to put the fire out, and then she told them.",
-        reply: [{ who: "amara", text: `They come in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same. It's very quiet after that.` }] }
+        reply: [{ who: "amara", text: `They all come out of the bunks in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same. It's very quiet after that.` }] }
     ]
   },
 
@@ -165,7 +165,7 @@ Sela is on the floor behind row six, with both hands inside the wall. "It has be
       const mends = isAlive("mira") ? "mira" : null;
       return [
         { text: "\"Tell me what to hold.\"", next: "lives_back", effects: { embryos: -4 }, flag: { red_light: "held" }, trust: { sela: 9 }, affinity: { sela: 5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You held the light for her.",
-          reply: [{ who: "sela", text: `She tells you, and you hold it. It takes her twelve minutes, and it's two too many for the end of the row. The lamp goes green. "I did that," says Sela. She means both things.` }] },
+          reply: [{ who: "sela", text: `She tells you, and you hold it. It takes her twelve minutes, and it's two too many for the end of the row. The lamp goes green. "I did that," says Sela.` }] },
         { text: mends ? "\"Step back, Sela.\" Call Mira." : "\"Step back, Sela.\" Do it yourself.", next: "lives_back", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, flag: { red_light: "sent" }, trust: { sela: -5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You sent her away from it.",
           reply: [{ who: "sela", text: `${mends ? `Mira does it in six minutes, with the last good relay in the box.` : `It takes you nine minutes, and the last good relay in the box.`} The lamp goes green. Sela has watched from the door. "Yes," she says. "That is what I thought that you would do."` }] },
         { text: "Carry the row out by hand.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, flag: { red_light: "moved" }, affinity: { sela: 4 }, trust: { sela: 3 }, remember: "Sela hid a red lamp in the vault. You and she carried the whole row to a colder one, in your arms.",

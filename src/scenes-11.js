@@ -44,7 +44,7 @@ registerScenes({
       const rushed = !!state.flags.tether_rushed;
       return `"I'm the only person who knows where that collar breaks," says Mira, through the last of the gap in her helmet. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
 
-She reads you numbers all the way out: how far, how fast, how cold the seam is. She hardly stops to breathe. Somewhere past halfway it's down to one number at a time, and then there aren't any. You can hear that she's looking at it.
+She reads you numbers all the way out: how far, how fast, how cold the seam is. She hardly stops to breathe. Somewhere past halfway it's down to one number at a time, and then there aren't any. All you can hear is her breathing.
 
 ${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to be fourteen. I was hoping that I'd got it wrong. Ready."` : `"Two meters a second," says Mira. "The collar could take forty times that. It's very beautiful, you know. Nobody told me. Ready."`}`;
     },
@@ -99,7 +99,7 @@ The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree 
       // SUN-COURSE-MAP-01: the two of them meet at this hatch when Jiro was brought in first.
       if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.\n\nHe is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
       else t += `\n\nHe looks at you before he looks at anyone else.`;
-      t += `\n\nTomas: Count the trays before you thank me. Then decide whether you still want to.`;
+      t += `\n\nTomas: Would you count the trays, before you thank me?`;
       return t;
     },
     // SUN-FIRST-WORDS-01: the player's first words to each person brought aboard. Affinity only; no flag.

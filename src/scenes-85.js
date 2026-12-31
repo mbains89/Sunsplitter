@@ -24,10 +24,10 @@
 
 Object.assign(LIVES_BEATS, {
   stripe: { cast: ["elias", "sela"], due: id => id === "time_pass" && livesHas("stripe") && !state.flags.stripe },
-  stripe_left: { cast: ["elias"], due: id => id === "vault_sacrifice" && !!state.flags.stripe && !state.flags.stripe_end && !isAlive("sela") },
+  stripe_left: { cast: ["elias"], due: id => livesVaultPlace(id) && !!state.flags.stripe && !state.flags.stripe_end && !isAlive("sela") },
   stripe_late: { cast: ["elias", "sela"], due: id => id === "course_open" && !!state.flags.stripe && !state.flags.stripe_end },
   spoon: { cast: ["amara", "mira"], due: id => id === "time_pass" && livesHas("spoon") && !state.flags.spoon && !state.romance.amara && !state.romance.mira },
-  spoon_left: { cast: ["mira"], due: id => id === "vault_sacrifice" && !!state.flags.spoon && !state.flags.spoon_end && !isAlive("amara") },
+  spoon_left: { cast: ["mira"], due: id => livesVaultPlace(id) && !!state.flags.spoon && !state.flags.spoon_end && !isAlive("amara") },
   spoon_late: { cast: ["amara", "mira"], due: id => id === "course_open" && !!state.flags.spoon && !state.flags.spoon_end && !state.romance.amara && !state.romance.mira }
 });
 
@@ -175,7 +175,7 @@ ${{ shapes: `The notice is still up, over his head. Someone has crossed out NEIT
 
 This morning there is a circle on top of the stripe.
 
-They're both there when you come. They're standing side by side in front of it, like two people looking at a picture.
+Elias and Sela are both there when you come. They're standing side by side in front of it, like two people looking at a picture.
 
 "That's a hazard," says Elias. "It's the worst door on the ship. There's nothing on the other side."
 
@@ -183,7 +183,7 @@ They're both there when you come. They're standing side by side in front of it, 
 
 He doesn't answer.
 
-"I sat against it for a long time," she says. "I could hear you through it. You asked for it to be vented. I have thought about what color that is, and I think that you are right, and it is yours. It is a hazard." She puts her head a little on one side. "It is also the place where I did not die. I would like to be able to say so. It is the same door."
+"I sat against it for a long time," she says. "I could hear you ask for it to be vented. So the stripe is right. It is a hazard." She puts her head a little on one side. "It is also the place where I did not die. I would like to be able to say so. It is the same door."
 
 "I'd ask again," says Elias.
 
@@ -221,7 +221,7 @@ You ask her what Amara does while all this is going on.
 
 Behind her, in the hatch, is Amara. She has come in quietly with a tray of seedlings. She has heard that last part, and she has shut her eyes.
 
-"On Tuesday she held the lamp for me," says Mira. "She held it very badly. She kept looking at me and not at the fan." She turns over the page. "I've replaced the motor, the switch and the cable. I think it must be something in the bay."
+Mira turns over the page. "On Tuesday she held the lamp for me, and she kept shining it on me, and not on the fan," she says. "I've replaced the motor, the switch and the cable. I think it must be something in the bay."
 
 Over the tray, with her eyes still closed, Amara nods.
 
@@ -250,7 +250,7 @@ She doesn't get up. There are two cups on the bench, and she has turned one of t
 
 "It always took four minutes," she says. "I knew about the spoon. I found it on the third call. I put it back where it was."
 
-You tell her that she came to you for a second opinion.
+You tell Mira that she did ask you for a second opinion.
 
 "Yes," says Mira. "I didn't know what I was supposed to do about it. I thought you might tell me." She looks at the fan. "${{
       told: `And you did tell me. I'm glad that you did. I had all the days after that. I've logged them as maintenance.`,

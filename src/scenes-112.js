@@ -179,7 +179,7 @@ She waits.
         ]
       },
       elias: {
-        text: () => `Elias has brought two cups. He gives you one of them, and stands beside you, facing the same way that you are. It's how you talk to somebody at a gate.
+        text: () => `Elias has brought two cups. He gives you one of them, and stands beside you, facing the same way that you are.
 
 "They gave me sixty men and a Friday," he says. "Week ten. I was to have that gate clear by breakfast. I had it in writing." He drinks some. "I told them that the trucks wouldn't start."
 

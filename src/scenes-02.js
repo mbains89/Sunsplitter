@@ -36,7 +36,7 @@ registerScenes({
       const mira = isAlive("mira");
       let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has to come out a strip at a time, and every strip screams.`;
       if (!ringBothInside()) return `${t}\n\nThey come out alive.`;
-      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take her. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
+      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take Sela. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
       if (isAlive("jiro")) t += `\n\nJiro is behind them both, holding the lamp. Nobody has had to ask him to go last.`;
       t += `\n\n${mira ? `Mira: There's room for one. In another minute there's room for two, if they've got another minute. Who's first?` : `There's room for one. In another minute there'll be room for two, if they have another minute. Who's first?`}`;
       return t;
@@ -95,7 +95,7 @@ registerScenes({
     get text() {
       let t = `You go yourself.\n\n${isAlive("mira") && isAlive("elias") ? `Mira talks you through it, and Elias takes the other bar.` : `You find a bar, and something to lean on.`} There's a service hatch at the back of the section. It opens about a foot, and stops. You go in on your stomach.\n\n`;
       if (!ringBothInside()) return `${t}You get them out. The ones who were behind the bulkhead are breathing.`;
-      t += `Inside, you can't see your own hands. You find Sela by walking into her. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.\n\nWho wears the mask?`;
+      t += `Inside, you can't see your own hands. You find Sela by crawling into her feet. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.\n\nWho wears the mask?`;
       return t;
     },
     get choices() {
