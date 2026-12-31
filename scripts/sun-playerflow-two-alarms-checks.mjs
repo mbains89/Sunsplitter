@@ -27,7 +27,7 @@ const out = run(`
     if (!mine()) errors.push(id + ": not there");
     for (const o of [{ flags: { telling: "b" } }, { flags: { telling: undefined } }]) if (mine(o)) errors.push(id + ": there in " + JSON.stringify(o));
     for (const love of id === "${BOARD}" ? [false, true] : [false]) for (const trust of [40, 10]) {
-      start({ trust, love }); state.scene = id; const n = scenes[id].choices.length; if (n !== (trust > 30 ? 4 : 3)) errors.push(id + ": " + n + " answers at trust " + trust);
+      start({ trust, love }); state.scene = id; const n = scenes[id].choices.length; if (n !== (id === "${ORDER}" || trust > 30 ? 4 : 3)) errors.push(id + ": " + n + " answers at trust " + trust);
       for (let i = 0; i < n; i++) {
         start({ trust, love }); if (go(id) !== id) { errors.push(id + " went to " + state.scene); continue; }
         persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id) errors.push(id + ": Continue"); cancelCinematic();

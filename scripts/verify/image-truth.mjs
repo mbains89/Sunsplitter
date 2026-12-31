@@ -207,7 +207,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
   const expectedHashes = {
     "images/act3_lethal_elias_order.jpg": "801046e8d1604fd2d7a84d48881b03c5d1457191afce47577f9c40a4d1ffaa01",
     "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
-    "images/bond_elias.jpg": "084655c278e2c398843a26885eceeab517117b0da8656a7ccb57029e514d1db8",
+    "images/bond_elias.jpg": "d86d8fec8335efbb16566e13bcc0e49d1b76936c6174f3343c117e06f56057e3",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
@@ -285,7 +285,7 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
     "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
-    "images/bond_elias.jpg": "084655c278e2c398843a26885eceeab517117b0da8656a7ccb57029e514d1db8",
+    "images/bond_elias.jpg": "d86d8fec8335efbb16566e13bcc0e49d1b76936c6174f3343c117e06f56057e3",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
@@ -403,7 +403,7 @@ export function romanceMira1ImageTruthChecks(runtime) {
     "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
     "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
     "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
-    "images/bodysuit_mira.jpg": "8b902308cd93489332629b004ec17e5a7b9675d9ae006391554c82690193229b",
+    "images/bodysuit_mira.jpg": "8ce4d2df5df20ef7c02599e406eb74c76c1284a49d7f9ceda491caa389a8c887",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {

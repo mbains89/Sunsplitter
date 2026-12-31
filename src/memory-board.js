@@ -76,6 +76,7 @@ const OTHER_ROADS = [
       embryos: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault, and you had ${numberWord(state.embryos)}.`,
       hull: `The landing plan is still up on the board. Everything on it has a tick, down as far as the hull. It asks for thirty-five percent, and a bit over for the braking.`,
       crew: `The landing plan is still up on the board. There was enough of the vault, and there was enough of the hull. It says that everybody has to do what the next person tells them, for nineteen minutes.`,
+      willing: `The landing plan is still up on the board. It wants six people, one to a column. There were six of you. There weren't six who'd have done it for you.`,
       asked: `The landing plan is still up on the board, with a blank at the top of every column. They might have said yes. Nobody ever got them all in one room and asked.`
     }[why] || "";
   }],
