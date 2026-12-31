@@ -39,6 +39,7 @@ function drawBigOrders() {
   // One that hasn't been for longest: never had, by chance, and then whichever is furthest down the list.
   const pick = (keys, had) => { const fresh = keys.filter(key => !had.includes(key)); return fresh.length ? fresh[Math.floor(chance() * fresh.length)] : [...keys].sort((a, b) => had.indexOf(b) - had.indexOf(a))[0]; };
   f.orders = "big";
+  f.evenings = 0; // SUN-WEEKS-01, src/weeks.js
   // The notes on your door are an evening with somebody already, so a run that has them has no other side story in its first days.
   const lastEarly = was.find(key => key in SIDE_EARLY), early = Object.keys(SIDE_EARLY).filter(key => key !== "almost" && (!lastEarly || SIDE_MANY.includes(key) !== SIDE_MANY.includes(lastEarly)));
   f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(early, was);

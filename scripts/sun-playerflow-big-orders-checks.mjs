@@ -33,10 +33,11 @@ assert.deepEqual(drawn.wrong, []);
 });
 assert.equal(new Set(drawn.had.early_side).size, 8, `the early side stories: ${[...new Set(drawn.had.early_side)]}`);
 
-// B.
-const played = mode => run(`
+// B. Whoever wants cohesion takes every evening there is, so theirs is the longest run and the nearest to the limit: it is measured over
+// 100 runs (SUN-WEEKS-01), because the middle of 28 moves by four screens with the luck of the draw.
+const played = (mode, runs) => run(`
   const S = ["integrity", "cohesion", "supplies"], M = "${mode}", r = { wrong: [], screens: [], ends: [], moved: [] };
-  for (let seed = 1; seed <= 28; seed++) {
+  for (let seed = 1; seed <= ${runs}; seed++) {
     const rnd = seededRandom(seed * 4409); cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";
     Math.random = rnd; beginFreshCampaign({ persist: false }); cancelCinematic(); let n = 0;
     for (; n < 400 && !document.getElementById("ending-title").textContent; n++) {
@@ -61,7 +62,7 @@ const played = mode => run(`
   return r;`);
 const middle = list => [...list].sort((a, b) => a - b)[list.length >> 1], line = [];
 for (const [mode, at, least] of [["chance"], ["integrity", 0, 70], ["cohesion", 1, 80], ["supplies", 2, 70], ["all"]]) {
-  const r = played(mode), ends = [0, 1, 2].map(i => middle(r.ends.map(e => e[i])));
+  const r = played(mode, mode === "cohesion" ? 100 : 28), ends = [0, 1, 2].map(i => middle(r.ends.map(e => e[i])));
   assert.deepEqual(r.wrong, [], mode);
   assert.ok(middle(r.screens) <= 125, `${mode}: a run is ${middle(r.screens)} screens`);
   if (least) assert.ok(ends[at] >= least, `whoever wants ${mode} ends at ${ends[at]}`);

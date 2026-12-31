@@ -103,15 +103,16 @@ function paintFreeTime() {
       label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || btn === exit && "End free time" || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
       btn.classList.add("free-aboard");
     }
+    if (!freeDoWho(c).length && btn !== exit) btn.insertAdjacentHTML?.("beforeend", weekTakesHtml(c));
   }
   if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
-  const visits = freeTimeVisits(), board = document.createElement("div"), all = visibleCrewKeys().filter(who => who !== "rourke"), people = [...all.filter(isAlive), ...all.filter(who => !isAlive(who))]; // the dead come last
+  const visits = weeksOn() ? 0 : freeTimeVisits(), weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene), board = document.createElement("div"), all = visibleCrewKeys().filter(who => who !== "rourke"), people = [...all.filter(isAlive), ...all.filter(who => !isAlive(who))]; // the dead come last
   board.id = "free-time";
-  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") +
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly ? weekLineHtml() : "") +
     `<div class="faces" style="--faces:${people.length === 5 ? 5 : 4}">${people.map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
-      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "";
-      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
+      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly ? weekFace(who) : "";
+      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
   story.prepend(board);
   if (visits && list.querySelector(".free-aboard:not(:last-child)")) {
@@ -136,7 +137,7 @@ function paintFreeTimeNow(who) {
     const c = real.__ssChoice, copy = document.createElement("button");
     copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
     const label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
-    copy.innerHTML = freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label;
+    copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
     copy.onclick = () => { closeCrewSheet(); activateGameplayChoice(real); };
     box.append(copy);
   }

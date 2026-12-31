@@ -98,7 +98,7 @@ export function newRunChecks(runtime) {
       if (roomLists(ROOMS_DRAWN).includes(flags.rooms_draw) && flags.rooms_draw !== flags.rooms_was && flags.rooms_draw.split("-").includes(flags.rooms_frail)) { // SUN-REBUILD-SHIP-01
         delete flags.rooms_draw; delete flags.rooms_frail; delete flags.rooms_was;
       }
-      if (big) { if (!flags.matter) delete flags.matter_was; for (const flag of ["orders", "early_side", "side_long", "side_small", "side_turn", "sides_was"]) delete flags[flag]; }
+      if (big) { if (!flags.matter) delete flags.matter_was; for (const flag of ["orders", "evenings", "early_side", "side_long", "side_small", "side_turn", "sides_was"]) delete flags[flag]; }
       return { ...value, flags };
     };
     const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));

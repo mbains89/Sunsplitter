@@ -153,6 +153,13 @@
 #free-time .faces { margin-top: 12px; }
 #free-time .face small { display: inline-block; white-space: nowrap; color: var(--dim); font-size: 13px; }
 #choices > .free-note { margin: 0; color: var(--dim); }
+/* SUN-WEEKS-01: the evenings left this week, and who has been waiting. */
+#free-time .week-wait { margin-top: 6px; color: var(--ink); }
+#free-time .face { position: relative; }
+#free-time .face-week { position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 6px; font-size: 13px; line-height: 20px; text-decoration: none; background: var(--gold); color: #17120a; }
+#free-time .week-cooler { background: #9db4d3; }
+.week-takes { display: block; margin-top: 2px; color: var(--dim); }
+.free-aboard .week-takes { font-weight: 400; font-size: 13px; }
 #free-time .face-now span { color: var(--gold); }
 #free-time .face:not(.face-now) :is(img, i) { opacity: 0.45; }
 /* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
