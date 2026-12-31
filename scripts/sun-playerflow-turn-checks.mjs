@@ -94,7 +94,9 @@ async function afterTheAnswer(page) {
   await page.evaluate(() => makeChoice(scenes.act3_lethal_lena_clock.choices.find(c => c.next === "act3_lethal_lena_end")));
   now = await at(page);
   assert.ok(now.still && now.crew === aboard && !now.alone, `nothing shows it yet: ${JSON.stringify(now)}`);
-  while (now.still) { assert.equal(now.crew, aboard, "the number waits"); await readOn(); now = await at(page); }
+  let said = false;
+  while (now.still) { assert.equal(now.crew, aboard, "the number waits"); said ||= await page.evaluate(words => TURN_DIED.act3_lethal_lena_end.test(words), now.words); await readOn(); now = await at(page); }
+  assert.ok(said, "the words come first");
   assert.equal(now.crew, aboard - 1, "and then it falls");
   assert.ok(now.alone, "the picture alone"); await readOn();
   assert.ok(await page.evaluate(() => TURN_DIED.act3_lethal_lena_end.test(turnPages[turnAt].els.map(el => el.textContent).join(" "))), "with the words");
@@ -108,6 +110,37 @@ async function afterTheAnswer(page) {
   assert.ok(await page.evaluate(() => turnPictureAlone()), "the picture alone again");
   await page.locator("#reveal-all").tap();
   assert.ok(await page.locator("#turn-picture").isVisible(), "the bar after Show all");
+}
+// SUN-GEMINI-UI-02: Rourke's death, by taps from the first screen of a run, and then in every telling: the words, and only after them the number and the body.
+async function firstDeath(browser, home, order) {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+  await page.goto(home, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { acknowledgeTone(); showTutorialAfterOrder = () => {}; setTextPace("paced"); drawBigOrders = () => {}; beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); });
+  const read = async () => { while (await page.evaluate(() => !!sceneReveal)) { await page.waitForTimeout(450); await page.locator("#reveal-next").tap(); } await page.waitForTimeout(450); };
+  const told = async (aboard, next, where) => {
+    for (let said = false, body = false; ;) {
+      const now = await at(page), shown = await page.evaluate(() => !document.getElementById("turn-still") && document.getElementById("scene-image").__ssManagedSource === TURN_BODY), dies = await page.evaluate(words => TURN_DIED[state.scene].test(words), now.words);
+      assert.ok(said || now.crew === aboard && !shown, `${where}: the number and the body wait: ${JSON.stringify(now)}`);
+      if (shown && !body) { body = true; assert.ok(now.alone && now.crew === aboard - 1, `${where}: the body alone first: ${JSON.stringify(now)}`); }
+      said ||= dies;
+      if (now.last) { assert.ok(body && now.crew === aboard - 1, `${where}: at the end`); return; }
+      await next();
+    }
+  };
+  await read(); await page.locator("#choices > button", { hasText: "dying man" }).tap(); await read();
+  const aboard = (await at(page)).crew;
+  await page.locator("#choices > button:visible").nth(order).tap();
+  const id = await page.evaluate(() => state.scene), first = await at(page);
+  assert.ok(first.still && !first.alone && first.crew === aboard, `${id}: the first page is words on the old picture: ${JSON.stringify(first)}`);
+  await told(aboard, async () => { await page.waitForTimeout(900); await page.locator("#reveal-next").tap(); }, id);
+  for (const [telling, round] of [["a", "1"], ["a", "3"], ["b", "1"], ["b", "3"]]) for (const quiet of order ? [false] : [false, true]) {
+    await page.evaluate(([telling, round, from]) => { beginFreshCampaign({ persist: false }); Object.assign(state.flags, { telling, round }); turnSeen.clear(); showScene(from, { resume: true }); while (sceneReveal) turnNext("pointer"); }, [telling, round, quiet ? "wake" : "dying"]);
+    await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+    const crew = (await at(page)).crew;
+    await page.evaluate(([from, id]) => makeChoice(scenes[from].choices.find(c => c.next === id)), quiet ? ["wake", "silence"] : ["dying", id]);
+    await told(crew, () => page.evaluate(() => { turnNext("pointer"); }), `${quiet ? "silence" : id} ${telling}${round}`);
+  }
+  await page.close();
 }
 // The card about the top bar, and the form for the log on a first run.
 async function firstOrders(browser, home) {
@@ -305,7 +338,7 @@ if (browser) {
       return { ...row, bad: [...row.bad, ...errors] };
     }));
     assert.deepEqual(rows.flatMap(row => row.bad), []);
-    await Promise.all([oneConversation(browser, home), firstOrders(browser, home)]);
+    await Promise.all([oneConversation(browser, home), firstOrders(browser, home), ...[0, 1, 2].map(order => firstDeath(browser, home, order))]);
     pages = rows.reduce((sum, row) => sum + row.pages, 0); screens = rows.reduce((sum, row) => sum + row.screens, 0);
     const long = rows.reduce((sum, row) => sum + (row.long || 0), 0);
     assert.ok(screens > 200, `only ${screens} screens`);
