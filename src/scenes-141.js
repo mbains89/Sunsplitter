@@ -252,13 +252,6 @@ const PRESS_TOUCH = {
   sela: `Sela stops on her way in, and does up the top button of your collar.`,
   vess: `Vess puts her headset round your neck on her way in, still warm.`
 };
-const PRESS_TOUCH = {
-  lena: `Lena takes your pulse on her way in, and doesn't tell you what it is.`,
-  mira: `Mira straps her watch on to your wrist on her way in, so that you'll have the right time.`,
-  amara: `Amara squeezes your hand on her way in, and there's earth on it when she lets go.`,
-  sela: `Sela stops on her way in, and does up the top button of your collar.`,
-  vess: `Vess puts her headset round your neck on her way in, still warm.`
-};
 function pressOutcome(other, rest) {
   const name = crewFirstName(other), partner = arcPartners().includes(other) && !closeCold(other);
   return `${partner ? `${PRESS_TOUCH[other]} ` : ``}${name} does ${rest ? `the rest of ` : ``}the hour, and comes out ${pressAir()

@@ -169,7 +169,7 @@ registerScenes({
       // symptom (CHARACTER_BIBLE §2); the mending sentence contradicted the paragraph under it.
       let t = `His quarters smell of gun oil and thread. The jacket on the table is torn at the shoulder and unmended. His kit sits closed beside it. He sees you see it and doesn't explain.\n\n`;
       if (!state.flags.pair_shield) {
-        t += `"You never asked who she was. It was Mira." He says it once, at the floor, and picks up the wafer instead of the needle. "That's the once."\n\n`;
+        t += `"You never asked what the job was for. It was Mira." He says it once, at the floor, and picks up the wafer instead of the needle. "That's the once."\n\n`;
       } else {
         t += `"I've told you about Mira. Once was the count."\n\n`;
       }
