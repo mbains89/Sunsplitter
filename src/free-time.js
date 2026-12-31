@@ -57,9 +57,9 @@ const HANGOUTS = {};
 function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
 // hisHours counts (src/scenes-136.js) have theirs already.
-function hangoutDoors() {
+function hangoutDoors(late = state.scene === "spine_late") {
   const done = hangoutsDone(), taken = new Set(), doors = [];
-  if (!spinePaced() || spineQuiet(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
+  if (!spinePaced() || spineQuiet(late ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
   for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
   const rows = Object.entries(HANGOUTS);
   if (state.flags.round === "2") rows.reverse();
@@ -108,10 +108,10 @@ function paintFreeTime() {
   if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
   const visits = weeksOn() ? 0 : freeTimeVisits(), weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene), board = document.createElement("div"), all = visibleCrewKeys().filter(who => who !== "rourke"), people = [...all.filter(isAlive), ...all.filter(who => !isAlive(who))]; // the dead come last
   board.id = "free-time";
-  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly ? weekLineHtml() : "") +
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly && gameplayChoiceButtons().length > 1 ? weekLineHtml() : "") +
     `<div class="faces" style="--faces:${people.length === 5 ? 5 : 4}">${people.map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
-      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly ? weekFace(who) : "";
+      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly && (now.length || weekFace(who) !== "waiting") ? weekFace(who) : "";
       return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
   story.prepend(board);

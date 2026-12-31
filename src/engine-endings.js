@@ -510,7 +510,7 @@ function buildFinalOrderText(final) {
 // shape against the recorded orders What Remains cites, it says it was that one choice, so the two screens agree.
 function endingLeanLine(shape) {
   return shape !== whatRemainsIdeologyShape() ? `When there was power for only one of them, you gave it to the ${shape === "future" ? "vault" : "people"}.`
-    : `All the way out, whenever it was close, you gave it to the ${shape === "future" ? "vault" : "people"}.`;
+    : `All the way out, when it was close, you mostly gave it to the ${shape === "future" ? "vault" : "people"}.`;
 }
 const endingFirstName = name => name.replace(/^(Dr\.|Brother) /, "").split(" ")[0];
 const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has said so out loud yet, but the medbay has been tidied twice.`;

@@ -18,7 +18,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], realRandom = Math.random;
   const start = (seed, opts) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, ...opts })) wrong.push("did not start"); cancelCinematic(); };
   const free = c => !c.effects && !c.requires;
-  const flags = c => Object.fromEntries(Object.entries(c.flag || {}).filter(([key]) => !key.startsWith("said_"))); // SUN-SMALL-ANSWERS-01: what was said, and no more
+  const flags = c => Object.fromEntries(Object.entries(c.flag || {}).filter(([key]) => !/^(said|week)_/.test(key))); // SUN-SMALL-ANSWERS-01: what was said, and no more
   const night = () => shipMemoryRead().night;
 
   // A.

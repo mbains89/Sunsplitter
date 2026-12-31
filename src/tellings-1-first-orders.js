@@ -194,7 +194,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
       loop: ` The loop that you gave the coolant to is all that's still running in there.`,
       medical: ` The coolant that would have saved it is in Lena's sterile field.`,
       split: ` It had half a tank, and it needed a whole one.`
-    }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` You've had them on half rations for two days, so they'll use up the air fast.` : ``}`.trim();
+    }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` They've been on half rations, and they're weak already.` : ``}`.trim();
     if (why) t += `\n\n${why}`;
     if (mira) t += `\n\nMira: I can let the air out of that section. They die, and the rest of us are safe. Or I can cut the door. ${f.priority === "repairs" ? `We did those seals first, so if the cut runs, it'll run slowly.` : `If the cut runs, it takes this section too.`}`;
     if (isAlive("elias")) t += `\n\nElias: Vent it. ${f.elias_power === "high" ? `I can have it done before you've finished nodding.` : f.elias_power === "limited" ? `When you say, Commander.` : `Now.`}`;

@@ -287,7 +287,7 @@ function eventHandoff(id) {
     if (now && group.entries[now] === id) return id; // back to the event in play (a promise is tested first)
     if (name === "calls" && now && state.flags.call_back === "out") { // SUN-LATE-ALARMS-01: and afterward the corridor goes on
       delete state.flags[group.now];
-      state.flags.call_back = act3SpineSpent();
+      state.flags.call_back = act3SpineSpent(); state.flags.call_walk = spineWalks();
       delete state.flags.arc_last; // SUN-WHOLE-RUN-02: the corridor has the alarm to talk about, whoever's door was the last one before it
       return "act3_spine_next";
     }
@@ -317,7 +317,7 @@ function eventHandoff(id) {
 //   events still to come this run, in this run's order, joined with "-"; "none" when they are over) and act1_now and
 //   call_now (the one being played). All four are absent in a run that plays the written order.
 //   SUN-LATE-ALARMS-01: call_back ("out" while a call has broken into the corridor, then how much of the corridor had
-//   been spent when the player came back to it). Read by act3_spine_next.
+//   been spent when the player came back to it). Read by act3_spine_next. SUN-GEMINI-FULL-01: call_walk, every visit counted (spineWalks) at that moment, so that the alarm is spoken of once.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
@@ -400,7 +400,7 @@ function eventHandoff(id) {
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
 // SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
 //   B-four without asking. Read by scenes-23.js and What Remains.
-// SUN-OPINIONS-02, src/opinion-alarms.js: what their opinion of you added: alarm_elias ("kept" | "out" | "shut"), alarm_lena ("half" | "herself"),
+// SUN-OPINIONS-02, src/opinion-alarms.js: what their opinion of you added: alarm_elias ("kept" | "pulled" | "shut"), alarm_lena ("half" | "herself"),
 //   alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less"). Read by scenes-19.js, tellings-5 and What Remains.
 // SUN-OPINIONS-03, the same for Amara, Jiro, Sela and Vess: wire "beer", rounded "list", red_light "hands", good_night "word" (src/scenes-148.js).
 // SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "ordered"),

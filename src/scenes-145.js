@@ -91,7 +91,7 @@ const OWN_OPEN = {
   cold_water: ["Ask Mira what she has turned off.", "People are complaining.", "six_percent", "Go and see the heater."], your_voice: ["Find out who's on the intercom.", "It sounds just like you.", "her_voice", "Look in on Amara."],
   ladle: ["Ask Sela what she's hiding.", "It's behind her back.", "ladle_hers", "Ask Sela about the ladle."], confession: ["Sit down to supper with Tomas.", "He has something to say.", "penance", "Hear the rest from Tomas."],
   two_for_it: ["Help Jiro find the ship.", "He says that it takes two.", "full_house", "Go up for the four o'clock fix."], mugs: ["See what Vess has broken.", "That's the third.", "six_mugs", "Look in on Vess."],
-  coat: ["Stand still for Elias.", "He has a piece of string.", "coat_done", "See what Elias has made."], pot: ["Take the tin from Tomas.", "He says that it's only dirt.", "pot_up", "Show Tomas what came up."],
+  coat: ["Stand still for Elias.", "He has a piece of string.", "coat_done", "See what Elias has made."], pot: ["Take the tin from Tomas.", "He says that it's only dirt.", "pot_up", "Look in the tin with Tomas."],
   jiro_gap: ["Sit up with Jiro.", "Something's bothering him.", "star", "See why Jiro is running."], tune: ["See what Mira has made.", "It isn't a repair.", "hair", "Take Mira the music box."],
   jar: ["Ask Amara what's in the jar.", "It's making a noise.", "jar_open", "Open the jar with Amara."], words: ["Listen to Vess read.", "She isn't sure of one of the words.", "words_right", "Hear Vess get it right."],
   wire: [null, null, "wire_after", "Find out why Amara is ringing bells."], rounded: [null, null, "rounded_after", "See why Jiro is late."], // SUN-WHOSE-ALARM-01: nobody taps on an emergency
@@ -210,7 +210,7 @@ registerScenes({
       }[state.flags.want_lena];
       return `${open}
 
-She has the same form with her. This time it's her own name on it, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
+She has the same form with her. ${state.flags.want_lena === "first" ? "It's still got her own name on it" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
 
 "You know what my scans say," says Lena. "I don't want to be awake for all of what's left."` : ""}`;
     },
@@ -317,7 +317,7 @@ ${doubt ? `"It sounds all right to me," says ${crew[doubt].first}.
     get text() {
       if (state.flags.want_mira === "on") return `The heater split in the night, the way Mira said it would. Nobody's hurt. She had put a tank under it, and slept in front of it every night.
 
-She's wet to the shoulders. "Eight days and twenty hours," says Mira. "I said nine."
+She's wet to the shoulders. ${state.flags.months ? `"I said nine days," says Mira. "It waited until I'd nearly stopped looking at it."` : `"Eight days and twenty hours," says Mira. "I said nine."`}
 
 She doesn't look pleased.
 
@@ -331,7 +331,7 @@ You ask her if that's bad.
 "No. It's mended." She sounds quite lost. "Everything that I mend, I'm back there in a week. I don't know what comes next. I've never got this far."`;
       return `Mira was wrong about the heater. She has it in pieces, all round her on the floor.
 
-"There's nothing the matter with it," she says. "Nine days of cold water. I was ninety-four percent sure. This is the six."
+"There's nothing the matter with it," she says. "${state.flags.months ? "Nine days of cold water, and then all the rest of it, because I wanted to be sure" : "Nine days of cold water"}. I was ninety-four percent sure. This is the six."
 
 She has written a note to everybody aboard. I WAS WRONG ABOUT THE HEATER. M. SOLIS. She holds out yours.
 

@@ -60,7 +60,7 @@ registerScenes({
           t += `Mira and Elias argue in the open about a parts allocation. Elias has put a lock on the parts cage. Mira has taken the hinges off. The door is leaning on the wall between them with the lock still shut.\n\n`;
           t += `"Everything that leaves here gets signed for," says Elias. "That's how you know what you've got left."\n\n`;
           t += `"I know what we have left," says Mira. "It's in my hand." It's a bearing, about as big as a coin. "If I fill in the form, the pump stops before I get to page two."\n\n`;
-          t += `They aren't shouting. That is why everybody has stopped work to listen.${isAlive("amara") ? ` Amara has pulled up a crate.` : ``}\n\n`;
+          t += `They aren't shouting. That is why ${visibleLivingCrewCount() > 3 ? "everybody has" : isAlive("lena") ? "Lena has" : "you've"} stopped work to listen.${isAlive("amara") ? ` Amara has pulled up a crate.` : ``}\n\n`;
           t += `He hasn't once looked at the bearing. He is looking at the burn across her knuckles.`;
         } else if (miraPresent) {
           t += `Mira argues in the open about a parts allocation. The crew stops working to listen.\n\n`;

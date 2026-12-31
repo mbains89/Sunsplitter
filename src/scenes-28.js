@@ -56,7 +56,7 @@ registerScenes({
       });
     },
     asks: () => [
-      state.flags.list_read && { who: isAlive("jiro") ? "jiro" : "elias", say: "What happens if they cut one?", answer: isAlive("jiro") ? "Jiro: The ship goes round it. They'd have to cut all twenty-three. It's taken them this long to find a knife." : "Elias: Nothing. The ship goes round it. They'd have to do all twenty-three." },
+      !nearlyAlone() && state.flags.list_read && { who: isAlive("jiro") ? "jiro" : "elias", say: "What happens if they cut one?", answer: isAlive("jiro") ? "Jiro: The ship goes round it. They'd have to cut all twenty-three. It's taken them this long to find a knife." : "Elias: Nothing. The ship goes round it. They'd have to do all twenty-three." },
       !nearlyAlone() && { who: "sela", say: "Who do you think it was?", answer: "Sela: Somebody who was cold. I would sooner not know which of us it was." }
     ].filter(ask => ask && isAlive(ask.who)),
     get choices() {
@@ -217,8 +217,9 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         const effects = { cohesion: -HUNGRY_COHESION - (order.by === "rough" ? 3 : 0) };
         if (order.by === "rough") effects.integrity = -4;
         if (state.supplies) effects.supplies = -state.supplies;
-        opts.push({ text: "Set a course. They'll go hungry to get there.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
+        opts.push({ text: `${committed ? "Keep going" : "Set a course"}. ${nearlyAlone() ? "You'll" : "They'll"} go hungry to get there.`, next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
           reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `Tomas: We'll have this on the ground. I'd like to know what it tastes like on the ground.` }]
+            : nearlyAlone() ? [`You say it in the mess, at supper. ${lastOneName() ? `${lastOneName()} says nothing, and takes the plates away` : `Then you take the plate away`}. ${lastOneName() ? "They're" : "It's"} still full.`]
             : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
       // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to the last scene of another ending
@@ -234,7 +235,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
       if (!state.flags.last_tx_spent) {
         opts.push({ text: "Send one last message, and go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
       }
-      opts.push({ text: "Keep them alive, a day at a time. No destination.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
+      opts.push({ text: `${nearlyAlone() ? "Keep going" : "Keep them alive"}, a day at a time. No destination.`, next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
       // SUN-ENDINGS-EARNED-01: the form with the figures on it used to stand in front of every last order. Read it or don't.
       if (!state.flags.form && holdOffered) opts.push({ text: "First, look back at what you ordered, and who's left.", next: "reckon_summary" });
       return opts;

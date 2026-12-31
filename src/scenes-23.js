@@ -47,7 +47,7 @@ ${eliasByHand(`Elias: Or it's done by hand, from the inside. The suit runs out b
 
     if (eliasInside()) return eliasInsideChoices(); // SUN-TWO-ALARMS-01
 
-    const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
+    const volunteers = !isWary("elias") && (hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers());
     const opts = [
       {
         text: "Use the last of the sealant. Nobody goes in.", flag: { said_elias: "sealant" },
@@ -173,7 +173,7 @@ act3_lethal_elias_end: {
     if (state.flags.alarm_elias === "stayed") return eliasStayedText(); // SUN-TWO-ALARMS-01
     return `The door shuts, and this time it means it.
 
-You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. In the habitation ring somebody is asking whose turn it is to wash up.
+You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. ${nearlyAlone() ? `In the habitation ring a tap is dripping, and nobody turns it off.` : `In the habitation ring somebody is asking whose turn it is to wash up.`}
 
 There's a gauge on your side for the pressure behind B-four, and a small one next to it for the station suit. Nobody can go in until the big one is flat. The small one gets there first, by eleven minutes.
 

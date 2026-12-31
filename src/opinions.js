@@ -40,8 +40,11 @@ const OPINION_REASONS = [
   [f => f.vault_sacrifice === "living", { jiro: -8, elias: -8, lena: 4, tomas: 4 }, "You spent the vault to keep the crew warm."],
   [f => f.vault_sacrifice === "future", { lena: -8, tomas: -8, amara: -8, jiro: 4, elias: 4 }, "You kept the vault running, and let the crew go cold."],
   [() => orderedIn("elias", "held the line"), { lena: -14, vess: -6 }, "You let Elias shut that door, and he didn't come out."],
-  [() => orderedIn("mira", "finished the repair"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],
+  [() => orderedIn("mira", "finished the repair") || orderedIn("mira", "would not leave the board"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],
   [() => orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You gave Lena's medicine to the vault."],
+  [f => f.alarm_lena !== "hers" && orderedIn("lena", "kept working until the clock ran out"), { tomas: -14, elias: -14, sela: -8 }, "You let Lena work until it killed her."],
+  [() => orderedIn("tomas", "went back for the living and did not return"), { amara: -14, lena: -6 }, "You let Tomas go out to the garden, and he didn't come back."],
+  [() => orderedIn("tomas", "refused the order and paid for it"), { amara: -14, lena: -6 }, "You shut a door on two people, and Tomas went back for them."],
   [() => leftBehind("tomas"), { amara: -12, lena: -8 }, "You left Tomas on the annex."],
   [() => leftBehind("jiro"), { mira: -12, elias: -6 }, "You left Jiro out in the blister."],
   [() => leftBehind("vess"), { sela: -12, amara: -8 }, "You left Vess on Dawnbreak."],
@@ -56,7 +59,7 @@ function opinionReasons(who) {
   const all = OPINION_REASONS.filter(([is, moves]) => moves[who] && is(state.flags)).map(([, moves, words]) => ({ by: moves[who], words }));
   if (state.promises[who] === "broken") all.push({ by: -30, words: "You broke your promise." });
   if (state.promises[who] === "kept") all.push({ by: 14, words: "You kept your promise." });
-  if (weekList("week_cold").includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
+  if (weekList("week_cold").includes(who) && !weekSeen().includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
   return all.sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
 }
 function opinionScore(who) {
@@ -110,7 +113,7 @@ function whoIsWithYou() {
   const names = list => inWords(list.map(crewFirstName)), are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${names(sure)} will do whatever you order. ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1);
-  return [sure.length ? `${names(sure)} ${are(sure, "is", "are")} standing with you.${wait.length ? ` ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
+  return [sure.length ? `${names(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
     LAST_ORDER_NO[no[0]], rest.length ? `${names(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
 }
 function whyNotAsk() {
