@@ -40,6 +40,9 @@ const out = run(`
   start(); state.crisisPath = "breath"; Object.assign(state.flags, { week_wait: "jiro", evenings: 6, week_at: 6, week_seen: "" }); go(LATE); r.atOnce = "week_cold" in scenes[LATE].choices.at(-1).flag;
   // The dead are in none of the lists.
   start(); Object.assign(state.flags, { evenings: 3, week_at: 0, week_here: weekJoin(LIVING_CREW_KEYS), week_wait: weekJoin(LIVING_CREW_KEYS), week_seen: "" }); kill("jiro", "his oxygen ran out"); go(HUB); r.dead = [F().week_cold.includes("jiro"), F().week_wait.includes("jiro"), F().week_here.includes("jiro"), words(HUB).includes("Jiro")];
+  // With hardly anybody left, nobody else is said to be sitting next to Sela.
+  const sela = left => { start(); for (const who of LIVING_CREW_KEYS) if (!left.includes(who)) kill(who, "his oxygen ran out"); Object.assign(state.flags, { evenings: 3, week_at: 0, week_here: "sela", week_wait: "sela", week_seen: "" }); go(HUB); return weekTurnText(); };
+  r.sela = [sela(["sela"]), sela(["sela", "mira"]), sela(["sela", "mira", "lena"])].map(t => [t.includes("Somebody else is in it"), t.includes("Her coat is on it")]);
   // A run from before.
   start(); delete state.flags.evenings; go(HUB); r.old = [Object.keys(F()).filter(k => /^week_/.test(k)).length, scenes[HUB].choices.some(c => c.flag && "evenings" in c.flag), freeTimeVisits() > 0, weekFace("lena"), weekPriceWords({ next: "date_mira" })];
   // Each of them has a line, and none is about somebody else.
@@ -60,7 +63,7 @@ assert.match(out.three.text, /Tomas has gone back to calling you Commander\. Ama
 assert.ok(out.three.over && !out.three.lateOver); assert.ok(out.kept.length, "somebody you're with still has a door open");
 assert.equal(out.late.left, 3); assert.equal(out.late.at, 6); assert.ok(out.late.here.length > 3); assert.ok(out.late.cold.includes("jiro"));
 assert.ok(out.jiro); assert.deepEqual(out.mended, [false, false]); assert.ok("week_cold" in out.end);
-assert.equal(out.atOnce, false); assert.deepEqual(out.dead, [false, false, false, false]);
+assert.deepEqual(out.sela, [[false, true], [false, true], [true, false]]); assert.equal(out.atOnce, false); assert.deepEqual(out.dead, [false, false, false, false]);
 assert.deepEqual(out.old, [0, false, true, "", ""]); assert.deepEqual(out.lines, []); assert.deepEqual(out.bad, [false, false, true, true]);
 
 // Whole runs. Half of them take every evening there is.
