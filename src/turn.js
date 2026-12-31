@@ -26,7 +26,7 @@ const TURN_DIED = {
   prom_vent_break: /suit tag stops|wait for the next one/, prom_line_break: /other trace|wait for the next one/
 };
 const TURN_BODY = "images/covered_body.jpg";
-let turnPages = null; // [{ els, kept, answer, picture, maps, still, before, last }] while this screen is shown in pages
+let turnPages = null; // [{ els, kept, answer, picture, maps, still, before, told, last }] while this screen is shown in pages
 let turnAt = 0;
 let turnHome = 0; // how far down the page being read stands
 let turnFresh = false; // this screen's picture hasn't been seen in this run, or since the page was opened
@@ -108,21 +108,26 @@ function turnBegins(still) {
   if (turnLost) {
     document.getElementById("stat-survivors").textContent = turnLost;
     const bar = document.getElementById("turn-bar");
-    bar.classList.add("turn-wait"); setTimeout(() => bar.classList.remove("turn-wait"), 800);
+    if (!turnPages[0].picture) { bar.classList.add("turn-wait"); setTimeout(() => bar.classList.remove("turn-wait"), 800); }
   }
   turnShow("setting");
 }
-// The pages up to the words that somebody has died: the number waits there, and so does a picture of the body.
+// The number waits for the words that somebody has died. The picture of the body comes after them: they stand on the old one.
 function turnDied(body) {
   for (const page of turnPages) if (page.answer) page.still = page.before = true;
   const said = turnLost && TURN_DIED[state.scene];
   if (!said) return;
-  const at = turnPages.findIndex(page => !page.answer && page.els.some(el => said.test(el.textContent)));
+  let at = turnPages.findIndex(page => !page.answer && page.els.some(el => said.test(el.textContent)));
+  if (body && at >= 0) {
+    // Said over the buttons: a page of its own first, and its last line once more with them.
+    if (turnPages[at].last) { const page = turnPages[at]; turnPages.splice(at, 0, { ...page, last: false }); page.els = page.els.slice(-1); page.kept = null; }
+    turnPages[at++].told = true; // never passed over, however often it has been read
+  }
   turnPages.slice(0, at).forEach(page => { page.before = true; if (body) page.still = true; });
 }
 function turnNowThen() { const then = turnThen; turnThen = null; then?.(); }
 function turnPictureAlone() { return !!(turnPages && turnPages[turnAt]?.picture); }
-function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
+function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return !page.told && words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
 
 // The pieces that the text comes in.
 function turnCut(text, room, wrap) {
@@ -224,7 +229,7 @@ function turnGoesOn(p, before) { return !!before && p.classList.contains("spoken
 function turnPictureFirst() {
   if (!turnFresh || turnLent || !turnPicture() || freeTimeOn() || turnPicture().classList.contains("picture-covered") || turnMaps().length) return;
   const at = turnPages.findIndex(page => !page.still);
-  turnPages.splice(at, 0, { els: [], picture: true, before: turnPages[at].before });
+  turnPages.splice(at, 0, { els: [], picture: true, before: turnPages[at].before || at === 0 && turnLost > 0 }); // the number waits for the words here too
 }
 
 // "Read on", or a tap on the text. Pages that this browser has shown before are passed over (SUN-READ-BEFORE-01), but never the first.
