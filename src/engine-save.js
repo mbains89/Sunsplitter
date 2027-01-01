@@ -323,6 +323,7 @@ function validSnapshotShape(data) {
 function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
   turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-FEATURE-SEAMS-01, src/turn.js)
+  turnLost = 0; // and so is the number that waited for its words
   leftInOpening = null;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;

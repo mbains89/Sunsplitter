@@ -22,6 +22,7 @@ let suspendedImagePresentation = null;
 // A rapid second pointer click can hit a newly rendered scene's choice.
 // Keep this presentation-only guard outside run state and save data.
 let lastChoicePointerCommitAt = -Infinity;
+let orderAnsweredAt = -Infinity; // when the screen that a tapped order led to was drawn
 let choiceRenderRevision = 0;
 // SUN-PACED-REVEAL-01: reader preference and the in-scene paragraph reveal.
 // Presentation only, like the tone acknowledgement: never in run state, saves or exports.
@@ -331,6 +332,7 @@ function pulseChangedStatus(before) {
 function resetRunState() {
   cancelCinematic();
   turnPages = leftInOpening = null; // as in applySnapshot
+  turnLost = 0;
   loadedGameVersion = VERSION;
   Object.keys(state).forEach(k => { delete state[k]; });
   Object.assign(state, freshState());
@@ -1080,6 +1082,7 @@ function showScene(id, opts) {
         if (!canAffordEffects(c.effects)) return;
         if (pointerClick) lastChoicePointerCommitAt = now;
         makeChoice(c);
+        if (pointerClick) orderAnsweredAt = Date.now();
       };
     }
     choicesEl.appendChild(btn);
@@ -1345,7 +1348,7 @@ function sceneRevealThrough(blocks, from) {
   return shown;
 }
 function noteBlocksRead(blocks) {
-  if (blocks.length) noteRead(blocks.map(block => block.textContent));
+  if (blocks.length) noteRead(blocks.flatMap(block => block.__whole ? [block.textContent, block.__whole] : [block.textContent])); // __whole: cut in pieces for a phone (turnPieces, src/turn.js)
 }
 
 function beginSceneReveal(opts) {
@@ -1533,6 +1536,7 @@ function revealSourceFromEvent(event) {
 }
 
 function readOnFromControl(event) {
+  if (event && event.detail > 0 && orderJustTapped()) return false;
   return advanceSceneReveal(revealSourceFromEvent(event));
 }
 
@@ -1678,6 +1682,10 @@ function activateGameplayChoice(btn, event) {
   return true;
 }
 
+// An order was tapped a moment ago, so this tap is the second of a double one and reads nothing on. Counted from when the answer
+// is drawn: a slow phone can take longer than the wait to draw it.
+function orderJustTapped() { return Date.now() - orderAnsweredAt < 400; }
+
 function handleGameplayKeydown(event) {
   if (!event || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return false;
   const digitKey = /^[1-9]$/.test(event.key || "");
@@ -1707,8 +1715,8 @@ function handleGameplayKeydown(event) {
   }
 
   if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
-    const enabled = buttons.filter(btn => !btn.disabled);
-    if (enabled.length === 1) return activateGameplayChoice(enabled[0], event);
+    const enabled = gameplayChoiceButtons().filter(btn => !btn.disabled); // what waits on somebody's page is something to do as well
+    if (enabled.length === 1 && buttons.includes(enabled[0])) return activateGameplayChoice(enabled[0], event);
   }
   return false;
 }
