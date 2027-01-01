@@ -71,7 +71,13 @@ const playFrom = first => run(`
 const played = playFrom(1), met = new Set(played.seen);
 assert.deepEqual(played.wrong, []);
 // SUN-FREE-TIME-RETURNS-01: an hour with a friend is often late in a run, and its line goes last, so there are a few more that the run ends before.
-assert.ok(played.count.said / played.count.answered > .68, `only ${played.count.said} of ${played.count.answered} answers were remembered`);
+// SUN-FIRST-ORDERS-RETURN-01: counted by the run. More is answered now than a run has places for, so a share of all the answers says less than how many came back.
+assert.ok(played.count.said / played.count.runs >= 16 && played.count.said / played.count.answered > .6, `only ${played.count.said} of ${played.count.answered} answers were remembered in ${played.count.runs} runs`);
+{ // and a vote that nobody comes back to is spoken of, by what was voted and what you said
+  const voted = run(`resetRunState(); const on = flags => { state.flags = { orders: "big", side_small: "names", ...flags }; return votedOn(); };
+    return [on({ vote: "warm", vote_how: "live" }), on({ vote: "warm", vote_how: "fight" }), on({ vote: "warm", vote_how: "half" }), on({ vote: "warm", vote_how: "live", side_small: "vote" }), on({ vote: "cold" })];`);
+  assert.deepEqual(voted, ["warm", "fight", "", "", ""], "a vote, answered");
+}
 // Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more.
 if (met.size < played.all - 6) { const more = playFrom(81); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
 assert.ok(met.size >= played.all - 6, `only ${met.size} of ${played.all} questions came up`);
