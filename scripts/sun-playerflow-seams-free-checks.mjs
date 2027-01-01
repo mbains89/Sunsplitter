@@ -57,7 +57,7 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   cancelCinematic(); localStorage.clear(); resetRunState(); const had = {}, again = new Set(), before = Math.random; Math.random = seededRandom(3);
   for (let run = 0; run < 60; run++) {
     beginFreshCampaign({ persist: false }); cancelCinematic();
-    for (const key of flagList("own")) { const who = ownWho(key); if (key !== OWN_ALARMS[who]) { if (OWN_STORIES[who].filter(other => other !== OWN_ALARMS[who]).length > 1 && had[who] === key) again.add(who); had[who] = key; } had["told " + key] = true; state.flags[ownFlag(key)] = "told"; }
+    for (const key of flagList("own")) { const who = ownWho(key); if (!isOwnAlarm(key)) { if (OWN_STORIES[who].filter(other => !isOwnAlarm(other)).length > 1 && had[who] === key) again.add(who); had[who] = key; } had["told " + key] = true; state.flags[ownFlag(key)] = "told"; }
   }
   Math.random = before;
   is("never told in sixty runs: " + Object.values(OWN_STORIES).flat().filter(key => !had["told " + key]), Object.values(OWN_STORIES).flat().every(key => had["told " + key])); is("the same one twice running: " + [...again], !again.size);

@@ -304,6 +304,11 @@ Later she puts red tape on everything that's wrong aboard, the Commander include
 Nobody can die in them. Somebody who trusts the Commander says one thing more: *Amara* has forty liters of beer behind the tanks, for the day of the landing; *Jiro* has kept a list of his own mistakes for eleven years, and he
 always rounds down when he's tired; *Sela* would let other people help; *Vess* thinks that she knows the word that makes the drone let go. It is "Sugarplum".
 
+**The other one of each pair** (SUN-NEW-ALARMS-01, `src/other-alarms.js`). Each of those four has two emergencies, and a run has one of the two. *Amara*'s bread had mold in it, off the barley, and for a night everybody saw
+things but her, because she'd given hers away. Later nobody will eat her bread. *Jiro* put in the numbers for the landing, to see what they looked like, and the ship thought that it had arrived. He has kept the paper: he'd like to
+get there, and he has told nobody. *Sela* slept with a doll that a child had put in her crate, from a house with a fever, and shut herself in the aft lock. Later she has to decide about the doll. *Vess* shut Dawnbreak's decks down
+every night for six years, to save the air, and she has done it here in her sleep. It doesn't say what happened to Dawnbreak. Nobody can die in any of the eight.
+
 **The last free hour, and after it** (SUN-WHOLE-STORIES-01, `src/last-hour.js`). It is asked for by whoever has had nothing of the Commander since the late crisis. Mira can ask in any run: the weld behind
 junction seventeen is there whether or not her hand was hurt. So can Amara. With no death between you, she wants to know what she owes you for fetching her out of the lower ring. Whoever is still owed after it has one
 line on the way to supper, from what happened in the run: Lena's chart has a ten on it, for what she cost the vault; Mira has drawn the drive again without the piece you cut off; Tomas has laid one place too many, for the vault.

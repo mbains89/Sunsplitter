@@ -75,6 +75,10 @@ const BIG_NUMBERS = {
   rounded: { by: "rounded", his: [-4, 8, 0], checked: [-9, 0, 4], burned: [4, 0, -10], list: [0, 8, -2] },
   red_light: { by: "red_light", held: [0, 8, 0], sent: [6, -8, -4], moved: [-9, 4, 0], hands: [0, 10, -2] },
   good_night: { by: "good_night", talked: [-6, 8, 0], burned: [4, -4, -10], arm: [-9, 4, 6], word: [-2, 10, 0] },
+  bad_bread: { by: "bad_bread", handed: [-6, 8, 2], emptied: [0, 4, -10], locked: [4, -8, 4], coffee: [0, 8, -4] }, // SUN-NEW-ALARMS-01
+  touchdown: { by: "touchdown", truth: [-4, 8, 0], off: [4, -4, -10], cargo: [-9, 4, 0], guests: [-2, 10, 0] },
+  spots: { by: "spots", nursed: [-6, 8, 0], dosed: [0, 4, -10], opened: [-9, 0, 6], glass: [-2, 10, 0] },
+  last_drill: { by: "last_drill", answered: [-5, 8, 0], cut: [4, 2, -10], rung: [-8, -2, 4], mother: [0, 8, -2] },
   hands_up: { by: "vote_how", fight: [12, -12, 8], live: [0, 14, -6], half: [0, 6, 0] },
   act3_lethal_elias_order: { by: c => !c.flag && c.effects && c.effects.integrity === -2 ? "wire" : alarmKey("elias", "mira", ["kept", "shut", "pulled"])(c),
     sealant: [0, 8, -10], brace: [-9, 8, 4], yours: [-8, 8, 0], kept: [0, -2, 0], shut: [-6, 0, -4], pulled: [-7, 0, -3], mira: [-5, 8, -3], wire: [-4, 8, -4], vess: [-3, 8, -5], amara: [-2, 8, -6], archive: [-6, 8, -2], suits: [0, 8, -8], dead: [4, -14, 8] },

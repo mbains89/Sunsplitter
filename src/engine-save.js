@@ -574,6 +574,8 @@ function validImportedSnapshot(data) {
     want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "shout", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
     wire: ["shut", "space", "woke", "beer", "flood", "mattress"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned", "list", "crates", "eyes"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
     red_light: ["held", "sent", "moved", "hands", "ice", "shared"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm", "word", "paid", "tow"], good_night_end: ["you", "all", "log"],
+    alarm_two: alarmTwos, bad_bread: ["handed", "emptied", "locked", "coffee"], bad_bread_end: ["slice", "ears", "beans"], touchdown: ["truth", "off", "cargo", "guests"], touchdown_end: ["pinned", "seen", "receipt"], // SUN-NEW-ALARMS-01
+    spots: ["nursed", "dosed", "opened", "glass"], spots_end: ["boiled", "lamp", "glass"], last_drill: ["answered", "cut", "rung", "mother"], last_drill_end: ["doorway", "middle", "signs"],
     want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
     want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
     sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01

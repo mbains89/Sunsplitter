@@ -41,15 +41,15 @@ function alarmBack(who, id) {
 }
 function alarmStart(who) { if (!isAlive(who)) return "lives_back"; state.flags.alarm_at = act3SpineSpent(); }
 
-livesAhead({ // scenes-139.js
-  wire: { cast: ["amara"], due: id => alarmDue("amara", id) },
-  rounded: { cast: ["jiro"], due: id => alarmDue("jiro", id) },
-  red_light: { cast: ["sela"], due: id => alarmDue("sela", id) },
-  good_night: { cast: ["vess"], due: id => alarmDue("vess", id) },
-  wire_after: { cast: ["amara"], due: id => alarmBack("amara", id) },
-  rounded_after: { cast: ["jiro"], due: id => alarmBack("jiro", id) },
-  red_light_after: { cast: ["sela"], due: id => alarmBack("sela", id) },
-  good_night_after: { cast: ["vess"], due: id => alarmBack("vess", id) }
+livesAhead({ // scenes-139.js. SUN-NEW-ALARMS-01: each of them has another one in src/other-alarms.js, and a run has one of the two
+  wire: { cast: ["amara"], due: id => OWN_ALARMS.amara === "wire" && alarmDue("amara", id) },
+  rounded: { cast: ["jiro"], due: id => OWN_ALARMS.jiro === "rounded" && alarmDue("jiro", id) },
+  red_light: { cast: ["sela"], due: id => OWN_ALARMS.sela === "red_light" && alarmDue("sela", id) },
+  good_night: { cast: ["vess"], due: id => OWN_ALARMS.vess === "good_night" && alarmDue("vess", id) },
+  wire_after: { cast: ["amara"], due: id => OWN_ALARMS.amara === "wire" && alarmBack("amara", id) },
+  rounded_after: { cast: ["jiro"], due: id => OWN_ALARMS.jiro === "rounded" && alarmBack("jiro", id) },
+  red_light_after: { cast: ["sela"], due: id => OWN_ALARMS.sela === "red_light" && alarmBack("sela", id) },
+  good_night_after: { cast: ["vess"], due: id => OWN_ALARMS.vess === "good_night" && alarmBack("vess", id) }
 });
 
 registerScenes({
