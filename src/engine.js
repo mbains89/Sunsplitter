@@ -2319,6 +2319,7 @@ const PLATE_FACE_FALLBACK = {
   // SUN-MEDBAY-EMPTY-01 (Manraj, 2026-12-22): the v0.27.2 treatment bay (medbay_dim.jpg at f667962),
   // empty beds and one faceless distant silhouette. medbay_dim.jpg itself is unchanged.
   "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg",
+  "images/prom_make_lena.jpg": "images/medbay_dim_empty.jpg", // SUN-BETTER-PICTURES-01: the same bay without her
   // SUN-HIDDEN-PLATES-01: the same empty plates these scenes showed before their own plates came back.
   "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg",
   "images/act2_tether_truth.jpg": "images/art_r2_observation_wreck.jpg",
