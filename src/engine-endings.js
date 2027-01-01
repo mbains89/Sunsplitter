@@ -547,7 +547,7 @@ const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has 
 // SUN-REVIEW-STORY-01: and somebody it could be has to have lived.
 function childComing() {
   return state.flags.pregnancy_risk === true && (!state.flags.chart_who || isAlive(state.flags.chart_who)) && (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) ||
-    (!!state.flags.vess_intimate && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
+    (vessNight() && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
 }
 function childEndingLine(title) {
   return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? childLine() : "";
