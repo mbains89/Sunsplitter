@@ -49,11 +49,11 @@ function dryHere(kind) {
 let dryWarned = ""; // the warning on this screen. Free time shows one paragraph of its scene, and then it's this one (src/free-time.js)
 function dryText(id, raw, resumed) {
   dryWarned = "";
+  if (!resumed) delete state.flags.dry_now;
   if (!DRY_TOLD_IN.includes(id)) return raw;
-  const told = dryToldOf(), low = Object.keys(DRY).filter(kind => dryOpen(kind) && state[DRY[kind].stat] <= DRY_WARNS_AT);
-  const kind = low.find(key => !told.includes(key)) || resumed && low[0];
+  const told = dryToldOf(), kind = resumed ? state.flags.dry_now : Object.keys(DRY).find(key => dryOpen(key) && state[DRY[key].stat] <= DRY_WARNS_AT && !told.includes(key));
   if (!kind) return raw;
-  if (!told.includes(kind)) state.flags.dry_told = [...told, kind].join("-");
+  if (!resumed) Object.assign(state.flags, { dry_told: [...told, kind].join("-"), dry_now: kind });
   return beforeQuestion(raw, dryWarned = dryWarning(kind));
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
