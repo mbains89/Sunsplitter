@@ -13,15 +13,15 @@
 
 const LOVES_KEPT = 80;
 function isLoveList(value) { return typeof value === "string" && value.length < 4000 && /^[a-z0-9_]+\.[1-3](\.s)?(-[a-z0-9_]+\.[1-3](\.s)?)*$/.test(value); }
-function loveEntry(id) { return visitList("loves").map(entry => entry.split(".")).find(([key]) => key === id); }
+function loveEntry(id) { return flagList("loves").map(entry => entry.split(".")).find(([key]) => key === id); }
 function loveWay(id) { return Number(loveEntry(id)?.[1] || 1); }
-function loveHad(id) { return visitList("loves_was").some(entry => entry.split(".")[0] === id); }
+function loveHad(id) { return flagList("loves_was").some(entry => entry.split(".")[0] === id); }
 // The way that it would go now.
 function loveNext(id) {
   if (loveEntry(id)) return loveWay(id);
   const ways = LOVE_WAYS[id];
   if (ways.when) return ways.when();
-  const had = visitList("loves_was").filter(entry => entry.split(".")[0] === id).map(entry => Number(entry.split(".")[1]));
+  const had = flagList("loves_was").filter(entry => entry.split(".")[0] === id).map(entry => Number(entry.split(".")[1]));
   const all = [1, ...ways.more.map((way, at) => at + 2)], open = all.filter(n => !had.includes(n));
   return open.length ? open[0] : all.reduce((a, b) => had.indexOf(b) > had.indexOf(a) ? b : a);
 }
@@ -30,11 +30,11 @@ function loveBegins(id) {
   if (loveEntry(id) || stepOn(id)) return; // a step that this run walks through (src/shorter-run.js) hasn't been seen
   const who = LOVE_SAYS[id], says = !!who && loveHad(id) && isAlive(who) && !(state.flags.crisis === "vent" && ventShadow(who)), way = loveNext(id);
   if (says) {
-    const row = (LOVE_NOW[who] || []).find(([key, when]) => when() && !visitList("hang_now").includes(`${who}.${key}`));
-    if (row) state.flags.hang_now = [...visitList("hang_now"), `${who}.${row[0]}`].join("-");
+    const row = (LOVE_NOW[who] || []).find(([key, when]) => when() && !flagList("hang_now").includes(`${who}.${key}`));
+    if (row) state.flags.hang_now = [...flagList("hang_now"), `${who}.${row[0]}`].join("-");
     else hangSay(who);
   }
-  state.flags.loves = [...visitList("loves"), `${id}.${way}${says ? ".s" : ""}`].join("-");
+  state.flags.loves = [...flagList("loves"), `${id}.${way}${says ? ".s" : ""}`].join("-");
 }
 function lastLoves(slot) {
   const last = lastRuns(slot).find(flags => isLoveList(flags.loves) || isLoveList(flags.loves_was));

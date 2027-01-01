@@ -24,6 +24,8 @@ Tomas: ${isAlive("lena") && state.flags.vault_sacrifice === "future"
         ? `Your doctor says you let the corridors go dark to keep the vault whole. So you'd better hear what I did to mine.`
         : isAlive("lena") && state.flags.vault_sacrifice === "living"
           ? `Your doctor says you let some of your vault go so that people could breathe. So perhaps you'll follow what I did with mine.`
+          : isAlive("lena") && state.flags.vault_sacrifice === "behind"
+            ? `Your doctor says you all sleep in a crack behind the vault, so that you wouldn't have to pick. I had to pick. So you'd better hear it.`
           : `I need you to hear this before you read it off a manifest.`}
 
 Tomas: I ate the seeds. Not all of them, but a third, near enough. I sprouted them in the trays and ate them one kind at a time, because I was hungry, and I found I wasn't ready to die.
