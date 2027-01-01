@@ -5,15 +5,15 @@
 // A scene that's told one way has its `asks` beside its text. The drawing is src/conversation.js. STATE WRITES: none.
 const SCENE_ASKS = {
   wake: () => [
-    { who: "elias", say: "Who's missing?", answer: "Elias: Brother Tomas, who grows things. Jiro Okada, who knows where we are. They both got aboard. Then the ring tore." }
+    { who: "elias", say: "Who's missing?", answer: "Elias: Brother Tomas, who runs the growing annex. Jiro Okada, our navigator. I counted them both aboard. Nobody's seen either of them since the ring tore." }
   ],
   vault_reveal: () => [
-    { who: "mira", say: "What happens to them if it warms up?", answer: "Mira: Some of them stop. They don't start again. I can tell you how many. I can't tell you which." },
+    { who: "mira", say: "What happens to them if it warms up?", answer: "Mira: Some of them die. The warmer it gets, the more we lose. I can tell you how many. I can't tell you which." },
     { who: "lena", say: "What does eleven degrees do to people?", answer: "Lena: They don't sleep. Then they get ill. Then they come to me, and you've seen my shelf." }
   ],
   status: () => [
-    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Then the hull. Then us. I could be wrong about the order of the last two." },
-    { who: "amara", say: "Can the food be made to last?", answer: "Amara: It can, love, if you halve it. They'll hate you for it. They'll be alive to, mind." }
+    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Life support's at sixty-two percent, and it won't go up by itself. After that, the patch on Deck 3." },
+    { who: "amara", say: "Can the food be made to last?", answer: "Amara: It can, love, if everybody goes on half. They'll hate you for it, but they'll be fed for longer." }
   ],
   lead_prompt: () => [
     { who: "elias", say: "What do they want to hear?", answer: "Elias: Some want rules. Some want to be asked. All of them want to know which it is." },
