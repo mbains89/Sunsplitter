@@ -3,12 +3,13 @@
 //   2. an ending's picture is read out as what it shows, on the ending and on What Remains.
 //   3. the ship memory has room for every picture that the Gallery can show.
 //   4. on a slow line the worker shows the picture it has kept, and never cuts off one that is arriving.
+//   5. in Chromium: the list that the offline copy takes its pictures from has room for them.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import vm from "node:vm";
 import { loadGame } from "./simulate.mjs";
-import { ROOT } from "./check-helpers.mjs";
+import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const game = loadGame(ROOT), read = code => JSON.parse(game.evaluate(`JSON.stringify((() => { ${code} })())`));
 
@@ -69,3 +70,22 @@ assert.equal((await picture("first")).text, "new", "a slow picture that was neve
 vm.runInContext(`fromCopy.add("copied")`, worker);
 assert.equal((await picture("third", "copied")).text, "new", "a page opened from the copy cuts off a picture that is arriving");
 console.log("4: on a slow line a kept picture is shown in its place, and no picture is cut off while it arrives");
+
+const playwright = await loadPlaywright();
+let browser = null;
+try { browser = playwright && await playwright.chromium.launch(); } catch { /* not installed */ }
+if (!browser) console.log("5: NOT_AVAILABLE (no browser here)");
+else {
+  const { server, home } = await serveGame();
+  try {
+    const page = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
+    await page.goto(home, { waitUntil: "load" });
+    const listed = await page.evaluate(async () => {
+      const ask = src => new Promise(done => { const img = new Image(); img.onload = img.onerror = done; img.src = src; });
+      for (let i = 0; i < 20; i++) await ask(`images/light/vess.webp?${i}`);
+      return performance.getEntriesByType("resource").filter(entry => /vess\.webp\?/.test(entry.name)).length;
+    });
+    assert.equal(listed, 20, "the browser's list of loaded files is full, and pictures fall off it");
+    console.log("5: the pictures that load after all the game's files are still on the browser's list");
+  } finally { await browser.close(); server.close(); }
+}
