@@ -978,14 +978,14 @@ function closestLiving() {
 
 // Said to the Commander just before the last order (final_choice, first arrival only).
 const BEFORE_LAST_ORDER = {
-  lena: `Lena gets to you before you give the order.\n\nLena: I'm not going to tell you what to order. I'm going to tell you I want to be awake for it. Whatever it is.\n\nShe straightens your collar, which was straight.`,
-  elias: `Elias gets to you before you give the order, and stands closer than he does on watch.\n\nElias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
-  mira: `Mira gets to you before you give the order.\n\nMira: I can give you load figures for every order on that board. I can't give you any for after. I'd like to see it. You can put my initials under that.`,
-  tomas: `Tomas gets to you before you give the order, with a bowl.\n\nTomas: Eat first, and then decide. I've had mine. I sat down for it, with everybody else, and I didn't count it.\n\nHe stays until the bowl is empty, and he does not ask what you will say.`,
-  get amara() { return `Amara gets to you before you give the order.\n\nAmara: I'd go back, love. There's a whole shift of mine on that pad with their bags packed. But you'll pick, and ${state.flags.breath_answer === "garden" ? "there's a tin of seed that will want" : "the beans will want"} water whichever way we go.`; },
-  jiro: `Jiro gets to you before you give the order.\n\nJiro: I have a fix, an error bar, and no opinion. Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
-  sela: `Sela gets to you before you give the order.\n\nSela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
-  vess: `Vess gets to you before you give the order.\n\nVess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`
+  lena: `Lena: I'm not going to tell you what to order. I'm going to tell you I want to be awake for it. Whatever it is.`,
+  elias: `Elias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
+  mira: `Mira: I can give you load figures for every order on that board. I can't give you any for after. I'd like to see it.`,
+  tomas: `Tomas: Eat first, and then decide. I've had mine. I sat down for it, with everybody else, and I didn't count it.`,
+  get amara() { return `Amara: I'd go back, love. There's a whole shift of mine on that pad. But you'll pick, and ${state.flags.breath_answer === "garden" ? "there's a tin of seed that will want" : "the beans will want"} water whichever way we go.`; },
+  jiro: `Jiro: I have a fix, an error bar, and one opinion. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
+  sela: `Sela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
+  vess: `Vess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`
 };
 function beforeLastOrderLine() {
   const near = closestLiving(), home = homeLastOrderLine(near); // SUN-UNDER-PRESSURE-01
@@ -993,7 +993,7 @@ function beforeLastOrderLine() {
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
 // SUN-SHORT-HUBS-01: one voice before the last order. Whoever is closest, or the crew about their vote, or the ship.
-function lastOrderPerson() { return (beforeLastOrderLine() || handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice"))).trim(); }
+function lastOrderPerson() { return (beforeLastOrderLine() || (refusers().length ? "" : handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice")))).trim(); } // SUN-LESS-SLOG-01: a no is the voice, when there is one
 
 // The closing image, aboard: one for a partner, one for someone close who is not.
 const CLOSING_PARTNER = {

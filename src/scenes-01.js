@@ -3,10 +3,10 @@
 // Strict scene shape only: text | choices | onEnter | image
 // time_pass, the first telling: the days, and what your orders have made of them. The second is in src/tellings-1-first-orders.js.
 function daysPassText() {
-  let base = `The days go by. There isn't any sun, so you have to take the clock's word for it.${{
-    together: ` People have started to turn up for meals at the same time. Nobody told them to.`,
-    hard: ` Every shift starts on the minute. Nobody stays at the table afterward.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
-    watch: ` People stop talking a little before you come in, and start again a little after you've gone.`
+  let base = `There isn't any sun, so you take the clock's word for what day it is.${{
+    together: ` People have started to turn up for meals at the same time.`,
+    hard: ` Every shift starts on the minute.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
+    watch: ` People stop talking a little before you come in.`
   }[state.flags.leadership] || ``}\n\nSomething in the dark part of the ship goes knock, now and then. It's the metal, getting cold. Everybody has been to see who it was, once.`;
 
   if (state.flags.priority === "repairs") {
@@ -58,6 +58,19 @@ function daysPassText() {
   return base;
 }
 
+// SUN-LESS-SLOG-01: in a run that draws its emergencies this screen has one button, so it's two taps: how the crew is, and the two
+// paragraphs that matter most. What is found here (the hole in the power log) goes first, then what the drive cost, then what the emergencies left behind,
+// then what has become of the last orders. Everything else is still told in the undrawn run, and in the scenes that use it.
+const DAYS_FIRST = [/hole in the power log/, /drive back to full power|off her list|FOR OTHER THINGS|about the drive/, /blanket|beans|certificates|The doors open when|chip marks|WARM|birthday again|has said its name|sing over their work|one low note/, /your own voice comes out/,
+  /locked cabinet|were where they|are where they were|galley shelf now/, /Lena.s? coat|pocket of Lena|underside of/];
+function daysToTwoTaps(text) {
+  const all = text.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+  if (!eventOrderDrawn("act1") || all.length < 4) return all.join("\n\n");
+  const rank = p => { const at = DAYS_FIRST.findIndex(what => what.test(p)); return /only the hull|metal, getting cold/.test(p) ? 99 : at < 0 ? DAYS_FIRST.length : at; };
+  const room = ["sleep", "count"].includes(state.flags.priority) ? 1 : 2; // those two orders have a line of their own here (src/other-orders.js)
+  return [all[0], ...all.slice(1).sort((a, b) => rank(a) - rank(b)).slice(0, room).sort((a, b) => a.length - b.length)].join("\n\n"); // the short one goes beside the first
+}
+
 // SUN-GRIPPING-ALARMS-01: why the alarm was late or the ring was dark, when it was one of the early orders. One line at most,
 // and only where the coolant hasn't said it already. Text only.
 function ringWhyText(sung, dark) {
@@ -95,8 +108,7 @@ registerScenes({
       base += wakeupDaysLine(); // SUN-WAKE-UP-CALL-01
       base += livesEarlyLine(); // SUN-CREW-LIVES-01
       base += secretLogText(); // SUN-CREW-SECRET-01: the first clue
-      base += `\n\nThen the alarm sounds.`;
-      return base;
+      return `${daysToTwoTaps(base)}\n\nThen the alarm sounds.`;
     },
     choices: [
       { text: "Answer the alarm.", next: "crisis" }

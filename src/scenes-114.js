@@ -61,7 +61,7 @@ You stay with him. It takes twelve minutes.
     tug_berths: { at: "last", line: () => `You know them. You'd know them anywhere. They were at the last stop, with one case between them, and they weren't on your list. You'd told them that there would be another bus.` },
     act2_tether_sighting: { at: "end", line: () => `There's always one. You've pulled out, and you look in the mirror, and there's somebody running. You always used to stop.` },
     vess_boarding: { at: "end", line: () => `"Mind the step," you tell her. It's out before you can help it. She looks down, very carefully, and minds it.` },
-    faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way. You wonder if that was all it was.` },
+    faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way.` },
     file_spent: { at: "last",
       fix: raw => raw.replace("Then he reads yours.", "Then he reads the one that's inside the collar of your jacket.")
         .replace(`"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`, state.flags.before_told
