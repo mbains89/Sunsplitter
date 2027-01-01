@@ -1,6 +1,7 @@
 // Audit of 2027-01-01, saves and ship memory. Drives the real scripts through simulate.loadGame; no browser half.
 //  1. Every vault order that a run can give is kept by the ship, named on the memory board, and has its line in the next run.
 //  2. So is every way of catching the annex, given on the sighting screen itself, and letting it go is still no catch.
+//  3. An import file that arrives after play has begun changes nothing and asks nothing; on the title it still goes in.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -48,4 +49,25 @@ const old = await ask(`(() => {
   return JSON.stringify({ runs, vault: forks.vault, tether: forks.tether, last: last.forks });
 })()`);
 assert.deepEqual(old, { runs: 3, vault: { split: 2, future: 1 }, tether: { slow: 2, hard: 1 }, last: { vault: "split", tether: "slow" } });
+
+// The file is chosen on the title and arrives late: once after Continue, once with the title still up.
+const late = await ask(`(async () => {
+  const go = () => { const s = scenes[state.scene]; makeChoice((typeof s.choices === "function" ? s.choices() : s.choices).find(c => choiceIsOpen(c))); cancelCinematic(); };
+  const saved = () => localStorage.getItem(SAVE_KEY);
+  localStorage.clear(); resetRunState(); beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); for (let i = 0; i < 5; i++) go();
+  const file = saved();
+  beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); go();
+  const arrive = async meanwhile => {
+    let give, asked = 0;
+    window.confirm = () => { asked++; return true; };
+    showTitleScreen();
+    const reading = handleSaveImportSelection({ files: [{ size: file.length, text: () => new Promise(done => { give = done; }) }], getAttribute: () => "1", removeAttribute() {}, value: "" });
+    meanwhile(); const before = saved(); give(file);
+    return { ok: await reading, asked, kept: saved() === before, imported: saved() === file, said: document.getElementById("save-status").textContent };
+  };
+  const playing = await arrive(() => { if (!resumeGame()) throw new Error("no Continue"); });
+  return JSON.stringify({ playing, title: await arrive(() => {}) });
+})()`);
+assert.ok(!late.playing.ok && !late.playing.asked && late.playing.kept && /^Import cancelled/.test(late.playing.said), `an import came in over the run in play: ${JSON.stringify(late.playing)}`);
+assert.ok(late.title.ok && late.title.asked === 1 && late.title.imported, `an import on the title did not go in: ${JSON.stringify(late.title)}`);
 console.log("sun-playerflow-audit-saves: OK");

@@ -927,7 +927,14 @@ async function handleSaveImportSelection(input) {
       flashSaveStatus("Import rejected · file is too large", true, true);
       return false;
     }
-    return importSaveText(await readSaveImportFile(file), slot);
+    const text = await readSaveImportFile(file);
+    // A slow file can arrive once play has begun, and the next order would save that run over the import.
+    const title = document.getElementById("title-screen");
+    if (commanderSigning || !title || title.classList.contains("hidden")) {
+      flashSaveStatus("Import cancelled · go back to the title to import", true, true);
+      return false;
+    }
+    return importSaveText(text, slot);
   } catch (e) {
     flashSaveStatus("Import failed · file could not be read", true, true);
     return false;
