@@ -409,7 +409,7 @@ function handsEndingLine() {
     gave: `They voted against you once, about ${what}, and you said no, and four days later you wrote CARRIED on a door. It's the only order of yours that anybody has framed.`,
     left: `They voted against you once, about ${what}, and you said no. The count's still on the galley door, in pencil. People clean round it.`,
     rubbed: `They voted against you once, about ${what}, and you said no. There's a clean patch on the galley door, the size of a hand. Nobody has ever put anything there.`,
-    hand: `It was level once, about ${what}, and you put up your hand against yourself. They still cheer when you ask for the salt.`,
+    hand: `It was level once, about ${what}, and you put up your hand against yourself. ${state.cohesion < 30 ? `Nobody has worked out yet what you were up to.` : `They still cheer when you ask for the salt.`}`,
     down: `It was level once, about ${what}, and you kept your hand down. They still bring it up. They lost by one, and they know whose.`,
     toss: `It was level once, about ${what}, and you tossed a washer for it. It's on a hook by the galley door, and it has settled a good many things since.`
   }[f.vote_end];

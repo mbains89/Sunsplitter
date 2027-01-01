@@ -1,0 +1,29 @@
+/* Sunsplitter — play-notes.css
+   SUN-PLAY-NOTES-01: notes written while playing (src/play-notes.js). Only in a copy, or a browser, that has them switched on.
+   The panel stands at the top of the screen, so that a phone's keyboard never comes up over the field or Save. */
+.play-notes-on #status { padding-left: 44px; }
+#play-notes [hidden] { display: none !important; }
+#play-notes-button { position: fixed; z-index: 9000; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 48px; padding: 0; border: 0; background: none; color: var(--gold); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#play-notes-button svg { box-sizing: content-box; width: 20px; height: 20px; padding: 7px; border-radius: 10px; background: #0c0f13c0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#play-notes-count { position: absolute; right: 1px; top: 3px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: var(--gold); color: #17110a; font: 600 11px/16px var(--font-ui); text-align: center; }
+#play-notes-count:empty { display: none; }
+#play-notes-button.play-notes-saved svg { background: var(--ok); color: #08130d; }
+#play-notes-shield { position: fixed; inset: 0; z-index: 9001; }
+#play-notes-panel { position: fixed; inset: 0; z-index: 9002; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 20px); background: #0c0f13f7; color: var(--text); font: 400 16px/1.45 var(--font-ui); -webkit-user-select: text; user-select: text; }
+#play-notes-panel > * { max-width: 600px; margin-inline: auto; }
+#play-notes-panel textarea { display: block; width: 100%; padding: 12px; border: 1px solid #8a95a3; border-radius: 12px; background: var(--panel); color: var(--bright); font: 16px/1.45 var(--font-ui); resize: none; -webkit-user-select: text; user-select: text; } /* 16px keeps an iPhone from zooming in */
+.play-notes-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+#play-notes-heading { flex: 1; font-size: 20px; font-weight: 600; color: var(--bright); }
+#play-notes-panel button { min-height: 46px; padding: 0 14px; border: 1px solid #48515d; border-radius: 10px; background: none; color: var(--bright); font: 400 16px/1.2 var(--font-ui); white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+#play-notes-panel button:disabled { opacity: 0.5; }
+#play-notes-panel :is(#play-notes-save, #play-notes-copy) { flex: 1; border-color: var(--gold); background: var(--gold); color: #17110a; font-weight: 600; }
+#play-notes-status { margin-top: 10px; color: var(--gold); }
+#play-notes-status:empty { display: none; }
+#play-notes-about { margin-top: 12px; color: var(--dim); font-size: 14px; }
+#play-notes-more summary { padding: 10px 0; color: var(--dim); font-size: 14px; cursor: pointer; }
+#play-notes-facts { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dim); font: 400 13px/1.5 var(--font-ui); }
+#play-notes-rows { list-style: none; }
+#play-notes-rows li { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+#play-notes-rows p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--bright); }
+#play-notes-rows small { display: block; margin-top: 2px; color: var(--dim); font-size: 13px; }
+#play-notes-rows div { display: flex; gap: 8px; margin-top: 8px; }
