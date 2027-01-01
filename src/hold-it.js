@@ -75,9 +75,10 @@ const HOLDS = {
     ],
     held: c => c.flag.press_held === "all"
   },
-  // SUN-MORE-HANDS-01 (calls 4280 to 4286): six quiet moments. `how` is what the pad says in place of HOLD_MOVES.
+  // SUN-MORE-HANDS-01 (calls 4280 to 4286): six quiet moments. `how` is what the pad says in place of HOLD_MOVES,
+  // and `stays`: the handle stays where you let go of it, so a thumb that began in the middle of the pad can take a second go.
   coat_done: {
-    label: "Do up the buttons.", art: "button", moves: () => Array(4).fill("side"),
+    label: "Do up the buttons.", stays: true, art: "button", moves: () => Array(4).fill("side"),
     how: ["\u2192 Push the button through", "\u2190 And the next one", "\u2192 And the next one"],
     lines: () => [
       `The brass one's stiff. It goes in.`,
@@ -267,7 +268,7 @@ function holdUp() {
   holdStop();
   Object.assign(now, { down: false, finger: null, ready: true, way: null });
   if (now.at >= now.moves.length) now.at = now.moves.length - 1;
-  if (!HOLD_STAYS.includes(now.moves[now.at])) now.pos = holdHome(now);
+  if (!HOLDS[now.id].stays && !HOLD_STAYS.includes(now.moves[now.at])) now.pos = holdHome(now);
   if (!now.at) now.moved = false;
   holdShow();
 }
