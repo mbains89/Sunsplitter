@@ -2072,9 +2072,9 @@ function diedAtTomasTable() {
 
 function eligLena()  { return isAlive("lena"); }
 function eligElias() { return isAlive("elias") && !isAlive("mira"); } // LOCK 4: alive-Mira branch cut
-function eligMira()  { return isAlive("mira") && state.crisisPath === "custody" && state.flags.custody_answer === "severed"; }
+function eligMira()  { return isAlive("mira"); } // SUN-WHOLE-STORIES-01: this and Amara's were hardly ever open. Who asks is hourAsks, src/last-hour.js
 function eligTomas() { return isAlive("tomas") && (leansLiving() || state.crisisPath === "breath"); }
-function eligAmara() { return isAlive("amara") && !!firstDeathOnYou(); }
+function eligAmara() { return isAlive("amara"); }
 function eligJiro()  { return isAlive("jiro"); }
 function eligSela()  { return isAlive("sela"); }
 function eligVess()  { return isAlive("vess"); }

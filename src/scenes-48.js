@@ -7,19 +7,12 @@ registerScenes({
   // save-recovery guards, not ordinary playable content. Preserve junctionChoice:
   // zero writes "none"; one defers the write to its destination scene; two-or-more
   // leaves the existing value untouched while rendering the ordinary selector.
+  // SUN-WHOLE-STORIES-01: who asks is hourAsks (src/last-hour.js), for the text, the doors and both retellings.
   // SUN-WATCH-EXIT-01: that selector may end on "Go back to the watch.", which writes "none".
   offshift_open: {
     image: "images/corridor_variant.jpg",
     onEnter: () => {
-      const eligible = [];
-      if (eligLena())  eligible.push("lena");
-      if (eligElias()) eligible.push("elias");
-      if (eligMira())  eligible.push("mira");
-      if (eligTomas()) eligible.push("tomas");
-      if (eligAmara()) eligible.push("amara");
-      if (eligJiro())  eligible.push("jiro");
-      if (eligSela())  eligible.push("sela");
-      if (eligVess())  eligible.push("vess");
+      const eligible = hourAsks(); // SUN-WHOLE-STORIES-01, src/last-hour.js
       if (eligible.length === 0) {
         state.flags.junctionChoice = "none";
         return "faction_split";
@@ -32,29 +25,30 @@ registerScenes({
     get text() {
       const told = toldOtherwise("offshift_open"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
+      const asks = hourAsks();
       let t = `The ship's quiet. It isn't that anything has stopped. Somebody has gone round and turned things down, so that you'd have an hour.\n\n`;
-      if (eligLena())  t += `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.\n\n`;
-      if (eligElias()) t += `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.\n\n`;
-      if (eligMira())  t += `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.\n\n`;
-      if (eligTomas()) t += bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
+      if (asks.includes("lena")) t += `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.\n\n`;
+      if (asks.includes("elias")) t += `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.\n\n`;
+      if (asks.includes("mira")) t += `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.\n\n`;
+      if (asks.includes("tomas")) t += bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
         : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.\n\n`;
-      if (eligAmara()) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.\n\n`;
-      if (eligJiro())  t += `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.\n\n`;
-      if (eligSela())  t += `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.\n\n`;
-      if (eligVess())  t += `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.\n\n`;
+      if (asks.includes("amara")) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.\n\n`;
+      if (asks.includes("jiro")) t += `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.\n\n`;
+      if (asks.includes("sela")) t += `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.\n\n`;
+      if (asks.includes("vess")) t += `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.\n\n`;
       t += lateHourToCome() ? `There'll be a light on under another door for a good while after this one.\n\nYou've got one hour. Whose door do you open first?` : `You've got one hour, and that's enough for one door. Whose?`;
       return t;
     },
     get choices() {
-      const c = [];
-      if (eligLena())  c.push({ text: "Answer the medbay channel.", next: "offshift_lena" });
-      if (eligElias()) c.push({ text: "Answer the two knocks.", next: "offshift_elias" });
-      if (eligMira())  c.push({ text: "Go to junction seventeen.", next: "offshift_mira" });
-      if (eligTomas()) c.push({ text: "Go up and eat with Tomas.", next: "offshift_tomas" });
-      if (eligAmara()) c.push({ text: "Go and see about the light in hydroponics.", next: "offshift_amara" });
-      if (eligJiro())  c.push({ text: "Go and sit down, and hear Jiro's numbers.", next: "offshift_jiro" });
-      if (eligSela())  c.push({ text: "Attend at yellow.", next: "filters_stencil" });
-      if (eligVess())  c.push({ text: "Go and see what Vess is holding for you.", next: "offshift_vess" });
+      const c = [], asks = hourAsks();
+      if (asks.includes("lena")) c.push({ text: "Answer the medbay channel.", next: "offshift_lena" });
+      if (asks.includes("elias")) c.push({ text: "Answer the two knocks.", next: "offshift_elias" });
+      if (asks.includes("mira")) c.push({ text: "Go to junction seventeen.", next: "offshift_mira" });
+      if (asks.includes("tomas")) c.push({ text: "Go up and eat with Tomas.", next: "offshift_tomas" });
+      if (asks.includes("amara")) c.push({ text: "Go and see about the light in hydroponics.", next: "offshift_amara" });
+      if (asks.includes("jiro")) c.push({ text: "Go and sit down, and hear Jiro's numbers.", next: "offshift_jiro" });
+      if (asks.includes("sela")) c.push({ text: "Attend at yellow.", next: "filters_stencil" });
+      if (asks.includes("vess")) c.push({ text: "Go and see what Vess is holding for you.", next: "offshift_vess" });
       // SUN-WATCH-EXIT-01 (pending item 22, ruled 2026-11-25): the hour can be declined, by the
       // zero-door route above (junctionChoice "none", an existing value, then faction_split). "none"
       // opens no late hour, so the exit shows only when no living partner has one still to come

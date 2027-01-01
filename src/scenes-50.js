@@ -4,12 +4,27 @@
 // SUN-CREW-ARCS-01: her late hour uses her own 2026-08-25 off-shift plate, among living trays. Once the
 // garden has gone into the air loop there are no leaves to show, so it is her portrait. Paths are
 // written out in each scene because the gallery reads them there.
+// SUN-WHOLE-STORIES-01: with nobody's death between you, and no romance. She keeps a count of who owes whom, and if she's alive you got her out
+// of the lower ring. What she wants is for somebody to ask about her (src/crew-word.js). The written ledger stays behind her stay choice.
+function amaraOwesText() {
+  const wary = isWary("amara"), ring = ["cut", "self"].includes(state.flags.crisis);
+  return ring ? `Amara: You came down into the lower ring for me, and I never said thank you. I don't like owing${wary ? ", Commander" : ", love"}. What do you want for it?`
+    : `Amara: You've been here a whole minute${wary ? ", Commander" : ", love"}, and you haven't asked me for anything. What is it that you want?`;
+}
+function amaraOwesChoices() {
+  const wary = isWary("amara");
+  return [
+    { text: "\"You don't owe me a thing.\"", next: afterHour("amara"), trust: { amara: 4 }, reply: [{ who: "amara", text: `She thinks about that. Then she licks her thumb, and rubs out something on the table that was never there. "Gone," says Amara. ${wary ? `"Love," she says, a good while after.` : `She has to go and see to the kettle for a bit.`}` }] },
+    { text: "\"Tell me something about you.\"", next: afterHour("amara"), affinity: { amara: 5 }, reply: [{ who: "amara", text: `"About me?" says Amara. It takes her two goes. There were twenty-two stairs up to her house, in Lagos, with a light that never worked. She's still telling you when the tea's cold.` }] },
+    { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }
+  ];
+}
 registerScenes({
 
   // PRE: Last Off-Shift selects living Amara | WRITES: junction choice and one deduplicated absolution memory on entry
   // DEATH: none | DEAD SPEECH/APPEARANCE: Amara is eligibility-gated by offshift_open | IMAGE: her own off-shift plate; her portrait once the garden is gone
   // SUN-ROMANCE-ENDINGS-REACH-01: also a partner's late hour after the Commander spent the junction
-  // hour with someone else, with or without an attributable death. With none (a late hour only) the
+  // hour with someone else, with or without an attributable death. With none, and a partner, the
   // absolution is not played: the kettle, then the cup or her stay choice, so the ledger stays
   // opt-in. junctionChoice keeps the pick, a bridge line opens the scene and no closing line prints.
   // Exits: afterHour.
@@ -35,8 +50,8 @@ registerScenes({
       // SUN-SECOND-READING-01: she and Mira were lovers (spoon_late), and she says so in the only way that she would.
       const hers = !isAlive("mira") && ["quiet", "cough", "sign"].includes(state.flags.spoon_end);
       if (hers) t += `There's a pair of socks on the warming cabinet, folded one on top of the other. They're too small for Amara. She sees you see them. "I keep them warm," she says. "I know. But I do."\n\n`;
-      // No death to absolve (a partner's late hour only): the kettle and the stay, nothing else.
-      if (!first) return t + `Amara: Sit down, love. I'll make the tea.`;
+      // No death to absolve. A partner: the kettle and the stay, nothing else. Anybody else: what she owes you (SUN-WHOLE-STORIES-01).
+      if (!first) return t + (state.romance.amara ? `Amara: Sit down, love. I'll make the tea.` : amaraOwesText());
       if (hers && first.who === "mira") t += `"You'll have come about Mira," says Amara. She has to put the kettle down to say it. "Sit. I'll not make it easy for you, and I'll not put you out."\n\n`;
       else t += `Amara: You'll have come about ${first.who === "rourke" ? "Rourke" : crewFirstName(first.who)}. Sit down. I'll make the tea.\n\n`;
       t += `She lets you get to the bottom of the first cup.\n\nAmara: I'll not tell you it wasn't your doing. I'll tell you that I'm still here. Mind the difference.\n\n`;
@@ -54,6 +69,7 @@ registerScenes({
     get choices() {
       // No death to absolve: the cup, or her stay choice. The ledger is behind the stay, as always.
       if (!firstDeathOnYou()) {
+        if (!state.romance.amara) return amaraOwesChoices();
         const c = [ { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] } ];
         if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
         return c;
