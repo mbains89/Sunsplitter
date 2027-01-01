@@ -82,7 +82,7 @@ function sharedEndingLine(near, title = "") {
   }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` The two of you walk round that, very politely.`));
   if (quiet) return "";
   if (arc.quarrel && arc.mend) return ["made", "hers"].includes(arc.mend) ? SHARED_QUARREL[who] : `You and ${name} had one real quarrel, and you never finished it. You've both got very good at going round it.`;
-  return f[`date_${who}`] && SHARED_DATE[who] ? SHARED_DATE[who]() : "";
+  return f[`date_${who}`] && SHARED_DATE[who] ? (secondDate(who)?.shared || SHARED_DATE[who])() : "";
 }
 
 // Somebody who doesn't come to the door any more, and the order that did it.

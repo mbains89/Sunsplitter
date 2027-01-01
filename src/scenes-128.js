@@ -118,7 +118,7 @@ function arcDoors(othersLeft) {
   const again = who => f.arc_last === `${who}-${act3SpineSpent()}`;
   for (const who of waiting.filter(key => !again(key) || !othersLeft && waiting.length === 1)) {
     const step = arcNext(who);
-    doors.push({ text: closeCold(who) ? ARC_COLD.replace("NAME", crew[who].first) : ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
+    doors.push({ text: closeCold(who) ? ARC_COLD.replace("NAME", crew[who].first) : step === "date" && loveDate(`date_${who}`)?.door || ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
   }
   const shares = Object.keys(ARC_SHARES).filter(shareOpen).map(who => ({ text: ARC_SHARES[who].text, next: `share_${who}`, aliveAll: [who, ARC_SHARES[who].with], tag: "bond", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } }));
   // Being asked by two people begins a long story, so in a run in weeks the old count of hours holds for it as well (SUN-WEEKS-01).
@@ -148,7 +148,7 @@ function arcMorningText(who, text) { return ARC_MORNINGS[who] && closeOthers(who
 // Her last moment remembers the hour out.
 function dateLateLine(who) {
   const did = state.flags[`date_${who}`];
-  return did && !closeCold(who) && !(who === "vess" && homeLateLine(who)) ? { // SUN-GEMINI-FULL-05: no washers while it's cold between you
+  return did && !closeCold(who) && !(who === "vess" && homeLateLine(who)) ? secondDate(who) ? `${secondDate(who).late}\n\n` : { // SUN-GEMINI-FULL-05: no washers while it's cold between you
     lena: `Your hair has grown out, and one side is still longer than the other. Lena looks at it whenever she thinks that you aren't looking.\n\n`,
     mira: `The drum is on the shelf over Mira's bunk now. She has a switch for it that you can reach with your foot.\n\n`,
     amara: `The swing is still up in the cargo well. There's a list at the bottom, with times on it, and your name's on it every day in Amara's writing.\n\n`,
@@ -158,7 +158,7 @@ function dateLateLine(who) {
 }
 // What Remains: one sentence.
 function dateRemainsLine(who) {
-  return {
+  return secondDate(who)?.ends[state.flags[`date_${who}`]] || {
     looked: ` She cut your hair once, and it was never straight again.`, swapped: ` You cut an inch off her hair, and she kept it in the drawer with the good needles.`, dreadful: ` She cut your hair once. She said that it was dreadful, and she signed it.`,
     left_in: ` She made you a sky with three hundred and seven stars in it, and one of them was yours.`, capella: ` She made you a sky once, and you kissed her on Capella.`, home: ` She showed you the way home from her back step, by the stars, with her finger on a wall.`,
     two_up: ` There was a swing, and it took the two of you, just about.`, higher: ` There was a swing. You pushed her high enough to mend a light.`, caught: ` There was a swing, and it never came back to where it left. You learned where to stand.`,

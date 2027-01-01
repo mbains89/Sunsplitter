@@ -72,7 +72,7 @@ function hangoutDoors(late = state.scene === "spine_late") {
   }
   return doors;
 }
-function freeDoName(c) { return HANGOUTS[c.next]?.title || FREE_DO[c.next]?.[0] || ""; }
+function freeDoName(c) { return loveDate(c.next)?.page || HANGOUTS[c.next]?.title || FREE_DO[c.next]?.[0] || ""; }
 
 function freeTimeOn() { return !!FREE_TIME[state.scene]; }
 function freeDoWho(c) {
