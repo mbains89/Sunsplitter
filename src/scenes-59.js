@@ -194,7 +194,7 @@ registerScenes({
         { text: talk.say.text, next: "act3_spine_next", flag: { said_outside: "talk" }, effects: { cohesion: 1 }, trust: { [who]: 4 }, affinity: { [who]: 4 }, reply: [{ who, text: talk.say.reply }] },
         { text: "Say nothing. Keep hold of the rail.", next: "act3_spine_next", flag: { said_outside: "hush" }, effects: { cohesion: 1 }, trust: { [who]: 5 }, affinity: { [who]: 3 }, reply: [{ who, text: talk.hush }] }
       ];
-      if (OUTSIDE_CYCLE[who] && landfallPartners().includes(who) && (who !== "vess" || state.flags.vess_intimate)) {
+      if (OUTSIDE_CYCLE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight())) {
         opts.push({ text: "\"The lock takes nine minutes to cycle.\" Say it on the private channel.", next: "outside_cycle", tag: "private", flag: { outside_cycle: true }, trust: { [who]: 3 }, affinity: { [who]: 5 } });
       }
       return opts;

@@ -67,7 +67,7 @@ function cardsBluffing() {
 // The private hand: a partner the routes would also open the door to. Vess only after the hour itself, not
 // the offer alone (scenes-51 still calls that attempt pending).
 function cardsPrivateWith(who) {
-  return !!CARD_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || !!state.flags.vess_intimate);
+  return !!CARD_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight());
 }
 
 // The deal is read from the run, so a hand is the same hand after Continue, and two runs differ.

@@ -80,8 +80,8 @@ assert.ok(played.count.said / played.count.runs >= 16 && played.count.said / pla
     return [on({ vote: "warm", vote_how: "live" }), on({ vote: "warm", vote_how: "fight" }), on({ vote: "warm", vote_how: "half" }), on({ vote: "warm", vote_how: "live", side_small: "vote" }), on({ vote: "cold" })];`);
   assert.deepEqual(voted, ["warm", "fight", "", "", ""], "a vote, answered");
 }
-// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more.
-if (met.size < played.all - 6) { const more = playFrom(81); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
+// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more, up to three times.
+for (const first of [81, 161, 241]) if (met.size < played.all - 6) { const more = playFrom(first); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
 assert.ok(met.size >= played.all - 6, `only ${met.size} of ${played.all} questions came up`);
 
 // C.

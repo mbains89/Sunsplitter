@@ -258,7 +258,7 @@ function act3SpineDoors() {
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
   const f = state.flags, opts = [];
-  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
+  if (cardNightOpen() && !pressHands("tomas") && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
     opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
@@ -435,8 +435,8 @@ registerScenes({
     get choices() {
       const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = freshVisits([...arcs, ...offers, ...hangoutDoors().filter(c => !offers.some(o => o.next === c.next))]); // SUN-FREE-TIME-01: everybody who has something for you. SUN-FIRST-DATES-01: what goes on with the people you're with
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
-      // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
-      const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);
+      // 0.24.2: Vess pregnancy gate keys on physical intimacy (vessNight), not offer acceptance
+      const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || vessNight() || state.romance.amara_tomas);
       if (anyRomance && state.flags.pregnancy_risk === undefined) {
         opts.push({ text: SPINE_LEAVE, next: "pregnancy_check" });
       } else if (isAlive("tomas") && state.recovered && state.recovered.tomas) {

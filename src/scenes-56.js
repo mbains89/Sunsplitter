@@ -20,9 +20,11 @@
 // ═════════════════════════════════════════════════════════════════
 
 // Partners who may be asked for on the last night (and on the ordinary one in src/scenes-57.js): a line you crossed together and a promise not broken.
+// Not Sela once you've painted over her circles: every ending says that she stopped looking round for you that day (call 4170).
+const selaPaintedOut = () => state.flags.sun_doctrine === "scrubbed";
 function landfallPartners() {
   const who = ["lena", "mira", "amara", "sela", "vess"].filter(key =>
-    state.romance[key] && isAlive(key) && state.promises[key] !== "broken");
+    state.romance[key] && isAlive(key) && state.promises[key] !== "broken" && !(key === "sela" && selaPaintedOut()));
   if (state.romance.amara_tomas && !state.romance.amara && isAlive("amara") && isAlive("tomas") &&
       state.promises.amara !== "broken" && state.promises.tomas !== "broken") who.push("amara_tomas");
   return who;

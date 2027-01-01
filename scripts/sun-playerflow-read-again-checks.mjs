@@ -72,7 +72,7 @@ const store = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(store, { newer: '{"v":2,"x":1}' });
 
 const chromium = (await loadPlaywright())?.chromium;
-if (!chromium) { console.log(`PASS sun-playerflow-read-again (no browser here): ${played.seen} private screens and ${played.endings} endings kept word for word`); process.exit(0); }
+if (!chromium) { console.log(`PASS sun-playerflow-read-again (browser half NOT_AVAILABLE, no browser here): ${played.seen} private screens and ${played.endings} endings kept word for word`); process.exit(0); }
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
