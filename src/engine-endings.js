@@ -280,12 +280,13 @@ function showWhatRemains() {
 // The Landfall gate, one source for resolveEnding, for the route that leads there and for what the crew say before the
 // last order. Null when the ship can be landed; else the first thing in the way. cost: what the order itself will take.
 const LANDING_TAKES = { integrity: 35, cohesion: 50 }; // said in good time too: troubleAhead, src/run-dry.js
+const LANDING_VAULT = 65; // embryos: with fewer, mending the ship doesn't help, and nobody says that it would
 function landfallObstacle(cost) {
   const f = state.flags, after = stat => state[stat] - ((cost && cost[stat]) || 0);
   if (f.crisis === "vent") return "vent";
   if (state.survivors < 6) return "hands";
   if (f.vault_sacrifice === "living") return "spent";
-  if (after("embryos") < 65) return "embryos";
+  if (after("embryos") < LANDING_VAULT) return "embryos";
   if (after("integrity") < LANDING_TAKES.integrity) return "hull";
   if (after("cohesion") < LANDING_TAKES.cohesion) return "crew";
   if (willingCount() < 6) return "willing"; // SUN-OPINIONS-01: six who'll do it for you
