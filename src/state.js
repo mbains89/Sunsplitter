@@ -696,7 +696,7 @@ const sceneImages = {
   act3_vault_face_read: "images/vault.jpg",
   act3_spine_next:      "images/corridor_vault_ajar.jpg",
   act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
-  act3_lethal_elias_sealant: "images/work_elias.jpg",
+  act3_lethal_elias_sealant: "images/sealed_door.jpg",
   // 0.24 Vess arrival + short asymmetric romance (closest existing plates)
   vess_signal:          "images/vess_signal.jpg",
   // SUN-DIET-VESS-MERGE-01: vess_cost retired into vess_signal; images/vess_cost.jpg stays on disk, unmapped.

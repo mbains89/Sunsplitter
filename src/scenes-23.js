@@ -7,7 +7,7 @@ registerScenes({
 // WRITES: none
 // DEATH: none here | DEAD SPEECH/APPEARANCE: dead Elias redirects before text/image/choices
 // IMAGE: HITL staged plate images/act3_lethal_elias_order.jpg (MEASURE_LIVE_VS_HITL_88 + OWNER HITL wire).
-//   Living Elias order only; sealant keeps work_elias.jpg. Not bond_elias.jpg (quiet seated cup).
+//   Living Elias order only; sealant shows sealed_door.jpg. Not bond_elias.jpg (quiet seated cup).
 //   Dead/saved-absent fallback stays empty corridor_pressure_3.jpg via the resolver. Commander faceless.
 act3_lethal_elias_order: {
   onEnter: () => {
@@ -113,9 +113,8 @@ ${eliasByHand(`Elias: Or it's done by hand, from the inside. The suit runs out b
 // DEATH EXPOSURE: none
 // DEAD-SPEECH CHECK: Elias dialogue/action guarded by isAlive('elias'); dead
 //   entry redirects before image/text/choices
-// IMAGE: REUSE images/work_elias.jpg; living Elias at the station board after
-//   the sealant cartridges fire. Not bond_elias.jpg (quiet seated cup). Commander
-//   faceless. Dead/saved-absent fallback stays empty corridor_pressure_3.jpg
+// IMAGE: images/sealed_door.jpg (people-free): the door after the sealant
+//   has set. Dead/saved-absent fallback stays empty corridor_pressure_3.jpg
 //   via the resolver.
 // ═════════════════════════════════════════════════════════════════
 act3_lethal_elias_sealant: {
@@ -134,7 +133,7 @@ Elias looks at every other door on the deck until he's sure of it. "That's that 
   choices: [
     { text: "Hang the empty rack back on its hook.", next: "act3_lethal_mira_board" }
   ],
-  image: "images/work_elias.jpg"
+  image: "images/sealed_door.jpg"
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════

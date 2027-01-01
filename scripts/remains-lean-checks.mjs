@@ -12,7 +12,7 @@ function exerciseRemainsLean() {
     romance_mira_1: "images/quiet_mira.jpg",
     act2_tether_hand_elias: "images/act2_tether_hand_elias.jpg",
     act3_lethal_elias_order: "images/act3_lethal_elias_order.jpg",
-    act3_lethal_elias_sealant: "images/work_elias.jpg"
+    act3_lethal_elias_sealant: "images/sealed_door.jpg"
   };
   const errors = [];
   const expect = (ok, message) => { if (!ok) throw new Error(message); };

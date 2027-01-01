@@ -1946,13 +1946,13 @@ function resolveSceneImageUngated(id, scene) {
     return isAlive("elias") ? "images/elias.jpg" : "images/corridor_pressure_3.jpg";
   }
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living order uses staged event_id plate;
-  // sealant keeps work_elias.jpg. Dead fallback unchanged.
+  // sealant shows the door itself (SUN-GPT-PICTURES-10). Dead fallback unchanged.
   if (id === "act3_lethal_elias_order") {
     if (eliasInside()) return "images/corridor_pressure_3.jpg"; // SUN-TWO-ALARMS-01: he is on the far side of the door
     return isAlive("elias") ? "images/act3_lethal_elias_order.jpg" : "images/corridor_pressure_3.jpg";
   }
   if (id === "act3_lethal_elias_sealant") {
-    return isAlive("elias") ? "images/work_elias.jpg" : "images/corridor_pressure_3.jpg";
+    return isAlive("elias") ? "images/sealed_door.jpg" : "images/corridor_pressure_3.jpg";
   }
   if (id === "pregnancy_check") {
     return isAlive("lena") ? "images/lena.jpg" : "images/corridor_pressure_3.jpg";
