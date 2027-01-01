@@ -186,7 +186,7 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
     get text() { return `Tomas is on his knees in the vault, tightening the bolts that hold it to the deck. ${{
       future: `He does the ones by the hatch twice, now that you've let the corridors go dark for what's in here.`,
       living: `He does the ones under the dead cylinders as carefully as the rest.`
-    }[state.flags.vault_sacrifice] || `They don't need it. He does it anyway, on a schedule that only he keeps.`}\n\nTomas: I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes.\n\nHe shows you the loading sheet, and his own name at the bottom of it.\n\nTomas: So we've got the vault, and there are some of us in two pairs of socks. Somebody had to sign for it, and it was me.`; },
+    }[state.flags.vault_sacrifice] || `They don't need it. He does it anyway, on a schedule that only he keeps.`}\n\nTomas: There was the weight for this or for a second printer, and a printer would have kept us in shoes. Somebody had to sign for it, and it was me.`; },
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
       { text: "\"Would you sign it again?\"", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",

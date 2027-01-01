@@ -51,21 +51,19 @@ function spinePlate() {
 // The burn, the seal and the refusal are the same three; what you tell her comes back (`mass`, src/small-answers.js).
 function costText() {
   const f = state.flags, mira = isAlive("mira");
-  let t = `The long-range board lights up. There's a voice in it. It has been there for eleven months, and that's longer than the ship has had a crew.${{
-    chase: f.tug ? ` It isn't the tug. The tug went quiet behind you a long time ago.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
-    ignore: ` It isn't the one that you logged and left. That one only repeated itself.`,
-    answer: ` It isn't the one that you answered. That one never heard you.`, light: ` It isn't the one that you left a light for. That one never said if it had seen it.`,
-    study: ` It isn't the one that you had forty percent of. This one gives you all of it.`
+  let t = `There's somebody on the long-range board.${{
+    chase: f.tug ? ` This isn't the tug.` : ` The one that you turned the ship for never became anybody.`,
+    ignore: ` The one that you logged and left only repeated itself.`,
+    answer: ` The one that you answered never heard you.`, light: ` The one that you left a light for never said if it had seen it.`,
+    study: ` You only ever had forty percent of the other one.`
   }[f.signal] || ``}
 
-Vess: Authentication request. Protocol three. This is Vess. Dawnbreak fragment. Sole survivor. Request docking on your aft collar.
-
-It's a woman's voice, quite flat, and it gives the time after every line. Nobody has touched the switch.`;
+Vess: Authentication request. This is Vess. Dawnbreak fragment. Sole survivor. Request docking on your aft collar.`;
   const costs = `Her relay would run off our bus, so ${f.power === "cut" ? `the lights that you cut would stay cut` : `the outer ring would get dimmer`}, and the air would go round more slowly.`;
   t += mira
-    ? `\n\nMira: We can meet her once, on this heading. It takes all the reaction mass we'd kept spare, and that doesn't come back.\n\nMira: ${costs} She'll have most of that already. She wants to hear if we'll say it.`
+    ? `\n\nMira: She's been calling for eleven months. We can meet her once. It takes all the reaction mass we'd kept spare.\n\nMira: ${costs} She wants to hear if we'll say it.`
     : `\n\nThe board has already drawn it. You can meet her once, on this heading. It takes all the reaction mass that you'd kept spare, and that doesn't come back. ${costs.replace("our bus", "your bus")}`;
-  if (isAlive("elias")) t += `\n\nElias: She's had our number for eleven months, and now she wants to know what we're short of. Bring her in, or don't. But think about what you tell her.`;
+  if (isAlive("elias") && !mira) t += `\n\nElias: She's had our number for eleven months, and now she wants to know what we're short of. Bring her in, or don't. But think about what you tell her.`;
   if (anyLeftBehind()) t += `\n\nNobody in the room mentions the last person that you worked this out for.`;
   return `${t}\n\nVess: Correction. Don't acknowledge yet. I've been working out your mass from your drift. What would I cost you?`;
 }

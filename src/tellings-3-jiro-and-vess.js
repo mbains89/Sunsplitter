@@ -219,21 +219,19 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
 
   vess_signal: () => {
     const f = state.flags, mira = isAlive("mira");
-    let t = `Somebody is calling you on the long-range radio, and this time it isn't a recording.${{
-      chase: f.tug ? ` It isn't the tug. The tug is a long way behind you.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
-      ignore: ` It isn't the one that you logged and left. This one stops, to give you a chance to answer.`,
-      answer: ` It isn't the one that you answered. This one leaves you room to do it.`, light: ` It isn't the one that you left a light for. This one's close.`,
-      study: ` It isn't the one that you got forty percent of. This one gives its whole name.`
+    let t = `Somebody is calling on the radio, and it isn't a recording.${{
+      chase: f.tug ? ` It isn't the tug.` : ` It isn't the one that you turned the ship for.`,
+      ignore: ` It isn't the one that you logged and left.`,
+      answer: ` It isn't the one that you answered.`, light: ` It isn't the one that you left a light for.`,
+      study: ` It isn't the one that you got forty percent of.`
     }[f.signal] || ``}
 
-Vess: Authentication request, protocol three. This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar. Acknowledge.
+Vess: This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar.
 
 She has been alone on a wreck for six years. She has been calling you for eleven months.`;
-    if (mira) t += `\n\nMira: I can put us beside her once. If I miss, we've spent the fuel, and she's still out there.
-
-Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : f.vault_sacrifice === "future" ? `The berths would have to stay dark` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
+    if (mira) t += `\n\nMira: I can put us beside her once, and it takes fuel. Her relay has to run on our power, too. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : f.vault_sacrifice === "future" ? `The berths would have to stay dark` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
     else t += `\n\nYou can meet her once, and there isn't a second time. It takes fuel. And her relay would have to run on your power. ${f.power === "cut" ? `The lights that you cut would have to stay cut` : f.vault_sacrifice === "future" ? `The berths would have to stay dark` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
-    if (isAlive("elias")) t += `\n\nElias: She's had her ear against our wall for eleven months. I'd let her in. Then I'd ask her what she knows.`;
+    if (isAlive("elias") && !mira) t += `\n\nElias: She's had her ear against our wall for eleven months. I'd let her in. Then I'd ask her what she knows.`;
     if (anyLeftBehind()) t += `\n\nNobody mentions the last person who waited for you.`;
     return `${t}\n\nVess: I can wait. I'm very good at it. Are you there?`;
   },
@@ -449,23 +447,19 @@ You read that one again, out loud. It sounds like somebody being called in for s
   // SUN-THIRD-RUN-02: the time, read out to nobody.
   vess_signal: () => {
     const f = state.flags, mira = isAlive("mira");
-    let t = `The long-range board is telling you the time. It's a woman's voice, and it's quite flat. It says the hour, and the minute, and then it says a date.${{
-      chase: f.tug ? ` The tug never sounded like this.` : ` You turned the ship round once for a signal, and it never turned into anybody. This is somebody.`,
-      ignore: ` You logged a signal once, and left it. It never stopped to breathe. This one does.`,
-      answer: ` You talked to a signal once, and it went on as if you hadn't. This one has stopped talking, so that you can.`, light: ` You left a light behind for a signal once, and nobody ever said if they'd seen it. This is somebody.`,
-      study: ` You got forty percent of a name out of a signal once. This isn't that name. You can hear all of it.`
+    let t = `The long-range board is telling you the time, in a woman's voice.${{
+      chase: f.tug ? ` The tug never sounded like this.` : ` The one that you turned round for never turned into anybody.`,
+      ignore: ` The one that you left never stopped to breathe.`,
+      answer: ` The one that you talked to went on as if you hadn't.`, light: ` You left a light behind for a signal once. This is somebody.`,
+      study: ` You got forty percent of a name out of a signal once. This one gives you all of hers.`
     }[f.signal] || ``}
 
-${mira ? `Mira: It isn't ours. I've been taking the noise off that channel since breakfast. She was underneath.` : `It isn't the ship's voice. The filters have been taking the noise off that channel since breakfast, and she was underneath.`}
-
-Vess: Protocol three, authentication request. Dawnbreak fragment. One aboard. That's me. I'm Vess. I'm the survivor, there isn't another. May I dock on your aft collar? Acknowledge.
+Vess: Authentication request. I'm Vess. One aboard. I'm the survivor, there isn't another. May I dock on your aft collar?
 
 She's had nobody to tell for six years. She has been on your channel for eleven months.`;
-    if (mira) t += `\n\nMira: She goes past us once. We'd have to burn to meet her, and we don't get that back.
-
-Mira: And she's got a relay that has to be kept running, off us. ${f.power === "cut" ? `You wouldn't be able to turn the lights back on that you cut` : `The lights in the outer ring would have to come down`}, and the air would take longer to get round.`;
+    if (mira) t += `\n\nMira: She goes past us once, and it takes fuel. Her relay would run off us. ${f.power === "cut" ? `The lights that you cut couldn't come back on` : `The lights in the outer ring would come down`}, and the air would take longer to get round.`;
     else t += `\n\nThe board has drawn two lines, and they cross once. You'd have to burn to meet her, and you don't get that back. She has a relay that has to be kept running, off you. ${f.power === "cut" ? `You wouldn't be able to turn the lights back on that you cut` : `The lights in the outer ring would have to come down`}, and the air would take longer to get round.`;
-    if (isAlive("elias")) t += `\n\nElias: She has our number. She's had it all this time, and she waited till she was close to say so. I'd have done the same. That's what worries me.`;
+    if (isAlive("elias") && !mira) t += `\n\nElias: She has our number. She's had it all this time, and she waited till she was close to say so. I'd have done the same. That's what worries me.`;
     if (anyLeftBehind()) t += `\n\nNobody says anything about the last time.`;
     return `${t}\n\nVess: I've stopped reading out the time. It's so that I'll hear you. Have you got room?`;
   },

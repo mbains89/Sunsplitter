@@ -141,8 +141,8 @@ function nightHomeChoice(dead) {
 // ─── The hour ───
 
 const pressJob = () => pressAir()
-  ? `The motor that holds the main air flap is full of gray stuff. Somebody has to crawl into the trunk, and hold a flap as big as a door open for an hour. A mask is good for forty minutes.`
-  : `The motor between the vault's two skins has cooked. Somebody has to stand in there and turn the wheel by hand for an hour, or the pipe bursts. It's sixty degrees. After forty minutes people start to make mistakes.`;
+  ? `The main air flap won't stay open. Somebody has to crawl into the trunk, and hold it up for an hour. A mask is good for forty minutes.`
+  : `Somebody has to stand between the vault's two skins, and turn the wheel by hand for an hour, or the pipe bursts. It's sixty degrees. After forty minutes people start to make mistakes.`;
 
 // What she has to go on, from this run.
 function pressFact(who) {
@@ -166,72 +166,62 @@ function pressFact(who) {
 const PRESS_ASK = {
   lena: () => `LENA VOSS, it says, in square capitals.
 
-"It's arithmetic," says Lena. She has already rolled up her sleeves. "I've less to lose off the end than anybody here. I've done that sum on people all my life, and I know what it looks like when it comes out."
+"It's arithmetic," says Lena. "I've less to lose off the end than anybody here. If it was anybody else's name up there, you'd have said yes by now."
 
 ${pressFact("lena")}
 
-She holds the cloth out to you, the one for the slate. Then she doesn't let go of it.
+She holds the cloth for the slate out to you. Then she doesn't let go of it.`,
+  mira: () => `M. SOLIS, it says, and FORTY MINUTES, which is crossed out, and FORTY-SIX.
 
-"You're going to want to be clever about this," she says. "Don't be. If it was anybody else's name up there, you'd have said yes by now."`,
-  mira: () => `M. SOLIS, it says. After it she has put her weight, and her grip in kilos, and FORTY MINUTES, which is crossed out, and FORTY-SIX.
+"I'm the best of us for it," says Mira. "That isn't an opinion. There's a table. If you say no without reading it, I'll know what the reason was."
 
-"I'm the best of us for it," says Mira. "That isn't an opinion. There's a table." She has brought the table.
-
-${pressFact("mira")} She looks at your sleeve, and not at you. "I'm telling you before I go in, so that you can say no. I'd only like you to read the table first. If you say no without reading it, I'll know what the reason was."`,
+${pressFact("mira")}`,
   amara: () => `AMARA, it says, and she has drawn a leaf after it.
 
 ${pressFact("amara")}
 
-There are people all along the corridor. They've found things to do there. ${pressAir() ? `Nobody's breathing very deeply.` : `Nobody's standing near the hatch.`}
+There are people all along the corridor.
 
-"They've all had a look at that slate, love," says Amara, a good bit lower. "And then they had a look at me, and then they had a look at you. They aren't being cruel. They only want to know what I cost."`,
-  sela: () => `There isn't a name, exactly. There's a yellow circle, and there's only one person whose name that is.
+"They've all had a look at that slate, love," says Amara. "And then at me, and then at you. They aren't being cruel. They only want to know what I cost."`,
+  sela: () => `It isn't a name, exactly. It's a yellow circle.
 
 ${pressFact("sela")}
 
-She has her hands folded in front of her. She has taken off her good jacket, and it's on the deck, in a square.
-
-"I am small, and I am strong, and I am not needed for anything until nineteen hundred," says Sela. "You may say no. I would like to hear the reason out loud, with everybody here. I do not think that you have one that you could say."`,
+"I am small, and I am strong, and I am not needed for anything until nineteen hundred," says Sela. "You may say no. I would like to hear the reason out loud, with everybody here."`,
   vess: () => `VESS, it says. ${pressAir() ? "GOOD IN BAD AIR" : "GOOD IN SMALL ROOMS"}.
 
-"I've got six years of this," says Vess. "It isn't brave. It's the only thing that I'm qualified in." She has put her hair up under a cap, and most of it has got out again. ${pressFact("vess")}
+"I've got six years of this," says Vess. "It isn't brave. It's the only thing that I'm qualified in."
 
-She waits half a beat.
+${pressFact("vess")}
 
 "If you say no, say it on the open channel," says Vess. "I'd like it on the record that it wasn't me."`
 };
 const PRESS_GONE = {
   lena: dead => `Lena's coat is on the hook beside it. Her shoes are underneath, side by side.
 
-"Nine minutes so far," says Lena, on the channel. You can hear ${pressAir() ? `that she's lying on her side` : `the wheel, and then her breath, and then the wheel`}. "I thought that I'd save you the trouble."
+"Nine minutes so far," says Lena, on the channel. "I left the lamp on for you, the night that ${dead} died. I left it on until four. You were being very good with everybody."
 
-You ask her what trouble.
-
-"I left the lamp on for you, the night that ${dead} died," says Lena. "I left it on until four. I know where you were. You were being very good with everybody. So I thought, well, if it's my turn, I'd sooner not stand in front of you and watch you be good about it."`,
+"So if it's my turn, I'd sooner not stand in front of you and watch you be good about it," says Lena.`,
   mira: dead => `Mira's tool belt is on the deck underneath, with a tag on it. GONE IN, it says, and the time.
 
-"I'd normally have told you first," says Mira, on the channel. Something creaks. "I looked at what happened the last time. ${dead} died, and there were the others to see to, and you didn't come home. That's one result. I know that you can't draw anything from one result." It creaks again. "I didn't want to get a second one.
+"${dead} died, and there were the others to see to, and you didn't come home," says Mira, on the channel. "That's one result. I didn't want to get a second one."
 
-"Eleven minutes," she says. "I'm all right. I'm only telling you because you'd want to know if I was."`,
+"Eleven minutes," says Mira. "I'm all right. I'm only telling you because you'd want to know if I was."`,
   amara: dead => `Amara's boots are underneath it, with the socks inside.
 
-"Is that yourself?" says Amara, on the channel. She's out of breath, and she's trying to keep it out of her voice. "Now, don't be cross. I'd a feeling that you were going to make a speech."
+"Now, don't be cross," says Amara, on the channel. She's out of breath. "I waited up for you, the night that we lost ${dead}. I'd a cup of something under a plate."
 
-You say her name.
-
-"I waited up for you, the night that we lost ${dead}," says Amara. "I'd a cup of something under a plate. You had people to mind, love, and I know that you had. But I said to myself, that's how it'll be, then. When it's me, I'll be hearing about it along with everybody else." She has to stop. "So I came in the back way," she says.`,
+"You had people to mind, love," says Amara. "But I said to myself, when it's me, I'll be hearing about it along with everybody else. So I came in the back way."`,
   sela: dead => `There's a yellow circle on the hatch itself, and it's wet.
 
-"The slate is for people who are waiting to be told," says Sela, on the channel. ${pressAir() ? `It sounds as if she were speaking into a sleeve.` : `You can hear the wheel, after every few words.`} "I did not wish to wait.
+"The slate is for people who are waiting to be told," says Sela, on the channel. "I did not wish to wait."
 
-"When ${dead} died I went to your room," she says. "I sat there until the lamps came up. I was not angry. I was finding out what it is like. I found out that you go to everybody else first, and then to me. You are the Commander, and that is allowed. But then I do not have to go to you first, either."`,
+"When ${dead} died I sat in your room until the lamps came up," says Sela. "You go to everybody else first, and then to me. That is allowed. But then I do not have to go to you first, either."`,
   vess: dead => `The channel's open already, and somebody's breathing on it.
 
-"Vess, inside, ten minutes," says Vess. It's her log voice. "I didn't put it on the slate. I put it in the log. You'd have found it by tonight."
+"Vess, inside, ten minutes," says Vess. It's her log voice. "I didn't put it on the slate. I put it in the log."
 
-You ask her why she didn't come to you.
-
-"I did, once," says Vess. "After ${dead}. I waited in your quarters. I'm good at waiting. I got to about four in the morning, and I thought, I know this one. This is the one where I sit in a room and keep the lights on." Half a beat. "So I've gone in," she says. "And I'm reporting it. That's more than I used to get."`
+"After ${dead} I waited in your quarters," says Vess. "I got to about four in the morning, and I thought, I know this one. This is the one where I sit in a room and keep the lights on. So I've gone in."`
 };
 function pressGone(who) { const dead = pressCold(who); return dead ? crewFirstName(dead) : ""; }
 function pressText(who) {
@@ -242,11 +232,11 @@ function pressText(who) {
 
 // How it went. The first words of the next screen.
 const PRESS_SENT = {
-  lena: () => `She does the whole hour. Every five minutes she reads you her own pulse, as if it belonged to somebody who was being difficult. ${pressAir() ? `They pull her out by the ankles, and she's gray, and she won't lie down.` : `She comes out with both of her hands held up in front of her, like a surgeon, and she won't let anybody look.`} "A hundred and thirty," says Lena. "Nobody's to tell the doctor."`,
-  mira: () => `Mira talks for the first forty minutes, and it's all numbers. Then she stops, and there's only the ${pressAir() ? `flap, creaking` : `wheel, creaking`}. You look at the clock so hard that it seems to go slower. At sixty-one minutes she comes out${pressAir() ? `, backward, on her elbows` : `, with her hands held away from her sides`}. "I did an extra one," says Mira. "In case your clock was wrong."`,
-  amara: () => `She sings. It's a song with twelve verses, and by the tenth there are only some of the words left in it. Nobody in the corridor looks at you. Then the hour's up, and she comes out ${pressAir() ? `coughing, and as gray as a dishcloth` : `as red as a beet, with her hands tucked up under her arms`}. "There's a thirteenth," says Amara, "but it isn't decent."`,
-  sela: () => `She says nothing for an hour. Twice you ask her if she's all right, and she says, "Yes," and you can hear what it costs her, so you don't ask again. When she comes out ${pressAir() ? `she's the same color as the trunk` : `she's holding her hands as if they were full of water`}. She goes straight past you, and she looks at the circle, to see if it's still there. "That is done," says Sela. Then her knees go.`,
-  vess: () => `She calls it every ten minutes. At forty there's nothing, and the whole corridor looks at the speaker. "Sorry," says Vess. "I was calling it to the wrong ship." She does the hour. When you get her out she ${pressAir() ? `can't put her arm down. It has been up for so long that it thinks it lives there` : `can't let go of the wheel. She has brought the handle out with her, and it takes two of you to open her fingers`}.`
+  lena: () => `She does the whole hour. Every five minutes she reads you her own pulse. ${pressAir() ? `She comes out gray, and she won't lie down.` : `She comes out with both of her hands held up in front of her, like a surgeon.`} "A hundred and thirty," says Lena. "Nobody's to tell the doctor."`,
+  mira: () => `Mira talks for the first forty minutes, and it's all numbers. Then there's only the ${pressAir() ? `flap, creaking` : `wheel, creaking`}. At sixty-one minutes she comes out${pressAir() ? `, backward, on her elbows` : `, with her hands held away from her sides`}. "I did an extra one," says Mira. "In case your clock was wrong."`,
+  amara: () => `She sings. It's a song with twelve verses, and by the tenth there are only some of the words left in it. She comes out ${pressAir() ? `coughing, and as gray as a dishcloth` : `as red as a beet, with her hands tucked up under her arms`}. "There's a thirteenth," says Amara, "but it isn't decent."`,
+  sela: () => `She says nothing for an hour. When she comes out ${pressAir() ? `she's the same color as the trunk` : `she's holding her hands as if they were full of water`}. She looks at the circle, to see if it's still there. "That is done," says Sela. Then her knees go.`,
+  vess: () => `She calls it every ten minutes. At forty there's nothing, and the whole corridor looks at the speaker. "Sorry," says Vess. "I was calling it to the wrong ship." She does the hour. When you get her out she ${pressAir() ? `can't put her arm down` : `can't let go of the wheel. She has brought the handle out with her`}.`
 };
 const PRESS_TOUCH = {
   lena: `Lena takes your pulse on her way in, and doesn't tell you what it is.`,
@@ -291,11 +281,11 @@ function pressChoices(who) {
 
 // SUN-HOLD-IT-01: you're in there. The mask is good for forty minutes, and at forty minutes she's behind you.
 const PRESS_FORTY = {
-  lena: () => `"That's forty," says Lena. She isn't on the channel. She's behind you, with ${pressAir() ? `a mask on` : `wet rags round her hands`}, and her sleeves rolled up. "You've stopped making sense. I've two good arms, and I'm not doing anything with them. Let go, you great fool, or don't."`,
-  mira: () => `"Forty minutes," says Mira. She isn't on the channel. She's behind you, with a light on her head. "You're eleven percent weaker than when you went in. I can see it on the needle. I'm not asking you to let go. I'm telling you what the needle says."`,
-  amara: () => `"Are you there, love?" says Amara. She isn't on the channel. She's behind you, in her socks. "That's your forty minutes. There's room for two, if nobody breathes in. And I'm not going back out there to be looked at, so you may as well let me have a hold of it."`,
-  sela: () => `"It has been forty minutes," says Sela. She isn't on the channel. She is behind you, ${pressAir() ? `with her mask on, and very straight for somebody who's lying down` : `with a wet cloth round each hand, and very straight for somebody who's standing sideways`}. "You do not have to say anything," she says. "You would only have to let go."`,
-  vess: () => `"Forty minutes," says Vess. "You've stopped answering in words." Half a beat. She isn't on the channel. She's behind you. "I didn't log it," she says. "Let go when you like. I've got it."`
+  lena: () => `"That's forty," says Lena. She's behind you, with ${pressAir() ? `a mask on` : `wet rags round her hands`}. "I've two good arms, and I'm not doing anything with them. Let go, you great fool, or don't."`,
+  mira: () => `"Forty minutes," says Mira. She's behind you, with a light on her head. "You're eleven percent weaker than when you went in. I can see it on the needle. I'm not asking you to let go. I'm telling you what the needle says."`,
+  amara: () => `"Are you there, love?" says Amara. She's behind you, in her socks. "That's your forty minutes. There's room for two, if nobody breathes in. You may as well let me have a hold of it."`,
+  sela: () => `"It has been forty minutes," says Sela. She is behind you, ${pressAir() ? `with her mask on, and very straight for somebody who's lying down` : `with a wet cloth round each hand`}. "You do not have to say anything," she says. "You would only have to let go."`,
+  vess: () => `"Forty minutes," says Vess. "You've stopped answering in words." She's behind you. "I didn't log it," she says. "Let go when you like. I've got it."`
 };
 const PRESS_SHARED = {
   lena: () => `She does the last ${state.flags.press_how === "gone" ? `nine` : `twenty`}, and you lie there with your face against her boots. "In shifts," says Lena. "Like people. You'd be amazed how few of you ever think of it."`,
@@ -306,12 +296,10 @@ const PRESS_SHARED = {
 };
 const pressInWho = () => state.flags.press_who || "lena";
 function pressInText() {
-  return `${pressAir() ? `The trunk's as wide as your shoulders, and you have to go along it on your elbows. The flap's at the far end. You get your arm under it, and you push, and all the air on the ship goes past your face.
+  return `${pressAir() ? `The trunk's as wide as your shoulders. You get your arm under the flap, and you push, and all the air on the ship goes past your face.`
+    : `The gap's as wide as your shoulders. You get both hands on the wheel, and you lean, and it moves. After a while it's turning you.`}
 
-After a while you couldn't say which of you is holding up the other.`
-    : `The gap's as wide as your shoulders, and you have to go in sideways. The wheel's at the far end. You get both hands on it, and you lean, and it moves.
-
-After a while it's turning you.`} Outside, two things go wrong that somebody ought to have given an order about, and nobody does.
+Outside, two things go wrong that somebody ought to have given an order about, and nobody does.
 
 ${PRESS_FORTY[pressInWho()]()}`;
 }
@@ -320,8 +308,8 @@ function pressInChoices() {
   return [
     { text: "Don't let go.", next: "lives_back", flag: { press_held: "all" }, reply: [{ who, text: pressMinutes(PRESS_SELF[who]) }] },
     { text: "Let go. Let her have the rest.", next: "lives_back", flag: { press_held: "shared" }, trust: { [who]: 4 },
-      reply: [pressAir() ? `The flap comes down. For about four seconds there isn't any air going anywhere. Then there's an arm next to yours, and it goes up again.`
-        : `The wheel stops. For about four seconds nothing's going round. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who]() }] }
+      reply: [pressAir() ? `The flap comes down. Then there's an arm next to yours, and it goes up again.`
+        : `The wheel stops. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who]() }] }
   ];
 }
 

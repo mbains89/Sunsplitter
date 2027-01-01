@@ -25,7 +25,7 @@ Elias: If I rub it out, it's an answer. They're sitting up in twos, Commander. S
 
 const STORES_KEPT = {
   lena: { has: `Lena has a tin of mints in the drawer with the death certificates.`, item: `Lena's mints`, gift: `One morning there's a mint on top of your duty sheet.` },
-  mira: { has: `Mira has nine ration bars taped up under her console, each with a date on it, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
+  mira: { has: `Mira has nine ration bars taped up under her console, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
   amara: { has: `Amara has a jar of chilis in oil. It came through the tube inside her coat.`, item: `Amara's chilis`, gift: `One evening your paste tastes of chili, and nobody will say why.` },
   sela: { has: `Sela has a tin of boiled sweets. They were for the children on the congregation's list.`, item: `Sela's tin of sweets`, gift: `One night there's a boiled sweet on your pillow, wrapped twice.` }
 };

@@ -83,17 +83,17 @@ The screen by the door would like three hundred and forty-one people to come and
       if (toldAgain()) return TOLD_AGAIN.competence_watch(); // SUN-SECOND-TELLING-04
       let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
       const say = {};
-      if (isAlive("mira")) say.mira = `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
-      if (isAlive("jiro")) say.jiro = `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
-      if (isAlive("amara")) say.amara = `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
-      if (isAlive("lena")) say.lena = `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
-      if (isAlive("sela")) say.sela = `Sela has been along the whole of the cold rack in thick gloves. Two of the canisters had begun to warm up, and nobody had noticed. "They are cold again," she says. "It was not difficult. It was only slow."\n\n`;
-      t += voicesInTurn(say, 3) + `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
+      if (isAlive("mira")) say.mira = `Mira has got the auxiliary grid to balance. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
+      if (isAlive("jiro")) say.jiro = `Jiro has got a fix out of the star tracker. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
+      if (isAlive("amara")) say.amara = `Amara has found eleven seedlings alive in a tray that was marked dead. She has hard things to say about whoever marked it. It was her.\n\n`;
+      if (isAlive("lena")) say.lena = `Lena is putting labels on vials. There are nine, in a cabinet that was built for four hundred.\n\n`;
+      if (isAlive("sela")) say.sela = `"Two of the canisters had begun to warm up, and nobody had noticed," says Sela. "They are cold again. It was not difficult. It was only slow."\n\n`;
+      t += voicesInTurn(say, 2) + `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
       return t;
     },
     choices: [
       // Forward only — must not re-enter lead_prompt declaration (0.20.2)
-      { text: "Let them work. Don't make a speech about it.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is thanked. Nobody is interrupted either, and for one cycle the ship sounds like a crew instead of a crisis.`] },
+      { text: "Let them work. Don't make a speech about it.", flag: { said_log: "quiet" }, next: "power_crisis", effects: { cohesion: 3 }, lean: { living: 1 }, reply: [`You say nothing and let them work. Nobody is interrupted, and for one cycle the ship sounds like a crew instead of a crisis.`] },
       { text: "Write it up on the board. Good days ought to be counted as well.", flag: { said_log: "log" }, next: "power_crisis", effects: { integrity: 2, cohesion: 1 }, lean: { future: 1 }, reply: [`You log it line by line on the public board: what was fixed, by whom, at what hour. No adjectives. A few of them stop to read their own names.`] }
     ]
   },

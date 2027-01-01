@@ -297,6 +297,8 @@ function smallDue(id, sceneId) {
 }
 
 // What had been answered by the screen before this one. An answer is never remembered on the very next screen.
+// SUN-LESS-SLOG-01: this one is about to be said, or is on the screen now, so that the scene's own line by the same person can make room for it.
+const smallWaits = id => !!smallGiven(id) && (state.flags.said_now === id || !smallList(state.flags.said_back).includes(id));
 let smallAnswered = [];
 // Called by showScene for every screen, after the scene's own words and before nightText.
 function smallAnswersText(sceneId, raw, resumed) {
