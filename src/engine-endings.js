@@ -631,7 +631,7 @@ function buildStillBurningText(crisis, shape, final) {
     if (done) text += `${done}\n\n`;
   }
   else if (done) text += `${done}\n\n`;
-  else if (final === "comfort") text += `You gave up on getting there, and spent the difference on heat and supper. Nobody has complained about supper.\n\n`;
+  else if (final === "comfort") text += state.supplies ? `You gave up on getting there, and spent the difference on heat and supper. Nobody has complained about supper.\n\n` : `You gave up on getting there, and burned the last of the fuel to be warm. Supper is thin. They eat it with their sleeves rolled up.\n\n`;
   else if (final === "transmission") text += `One last message went out. For a few days everybody listened for an answer. Then somebody needed the headset for something else.\n\n`;
   else text += `There's nowhere in particular that you're going. ${endedOnce() ? `You're making good time.` : `There's a rota.`}\n\n`;
   return text.trimEnd();

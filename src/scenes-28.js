@@ -225,10 +225,15 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to the last scene of another ending
       // unless The Yellow Circle is ahead.
       // Comfort path needs living-side trust. Advertised supplies min is an immediate paid fuel cost.
-      if (!debt.includes("amara") && !debt.includes("tomas")) {
+      // SUN-LAST-ORDERS-OPEN-01: with too little for that, they can still be warm on what there is. Without it a worn ship on empty stores had one
+      // order left that anybody could press. It is paid with everything, and the crew can see the bottom of it.
+      const wary = debt.includes("amara") || debt.includes("tomas");
+      if (state.supplies < (wary ? 18 : 15)) {
+        opts.push({ text: `${committed ? "Give up on the planet. " : ""}Burn the last of the fuel, and be warm while it lasts.${wary ? " Some won't thank you." : ""}`, next: "circle_count", flag: { final: "comfort" }, effects: whatThereIs({ cohesion: wary ? 8 : 5, supplies: state.supplies }), lean: { living: 2 }, reply: orderAnswer("comfort") });
+      } else if (!wary) {
         opts.push({ text: (committed ? "Give up on the planet." : "Don't go anywhere.") + " Use the fuel to live well.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
       } else {
-        opts.push({ text: "Use the fuel to live well anyway. Some won't thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
+        opts.push({ text: "Use the fuel to live well anyway. Some won't thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { ...whatThereIs({ cohesion: 4 }), supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
       }
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn round. Go back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
