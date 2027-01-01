@@ -69,7 +69,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
     },
     choices: [
       { text: "Go and get him.", flag: { said_hello: "going" }, next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `Mira: Good. I'd already started.` }] },
-      { text: "Answer him first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `Mira: That isn't navigation. That's hello.` }] }
+      { text: "Answer Jiro first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `Mira: That isn't navigation. That's hello.` }] }
     ]
   },
 

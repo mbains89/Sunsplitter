@@ -533,11 +533,11 @@ Jiro: That's a hole. Has anybody else got any advice?`;
       const by = bandBy("lander").filter(isAlive), mate = by.includes("tomas") ? "tomas" : "elias";
       const all = n => Object.fromEntries(by.map(who => [who, who === "jiro" ? n + 3 : n]));
       return [
-        { text: "Give him some advice. Give him a great deal of advice.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "shout" }, affinity: all(4), trust: { jiro: 3 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
+        { text: "Give Jiro some advice. Give him a great deal of advice.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "shout" }, affinity: all(4), trust: { jiro: 3 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
           reply: [{ who: "jiro", text: `Jiro: That one was yours.\n\nHe writes your initials next to the hole. By the time you go to bed you've got a dozen of them.` }] },
         { text: "\"Everybody out. Let the man fly.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_how: "out" }, affinity: { jiro: 5 }, trust: { jiro: 7 }, remember: "Jiro has a landing game that he can't win. Everybody helped.",
           reply: [{ who: "jiro", text: `They go. It's very quiet. Jiro takes his time, and he hits the field just as hard as he did before.\n\nJiro: You can let them back in. It wasn't them.` }] },
-        { text: "Bet your pudding on him.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "bet" }, affinity: all(5), trust: { jiro: 4 }, remember: "Jiro has a landing game that he can't win. You bet your pudding on him, every night.",
+        { text: "Bet your pudding on Jiro.", next: "lives_back", effects: { cohesion: 2 }, flag: { lander_how: "bet" }, affinity: all(5), trust: { jiro: 4 }, remember: "Jiro has a landing game that he can't win. You bet your pudding on him, every night.",
           reply: [{ who: mate, text: mate === "tomas" ? `Tomas takes the bet, and he eats your pudding in front of you, with real sorrow. You bet it again the next night.` : `Elias takes the bet. He eats your pudding in front of you, standing up, with no expression at all. You bet it again the next night.` },
             { who: "jiro", text: `Jiro: That's seven puddings. Nobody has ever lost a pudding on me before.` }] }
       ];
@@ -573,9 +573,9 @@ ${here.join("\n\n")}`;
       return [
         { text: "\"What was it like?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_end: "like" }, affinity: { jiro: 7 }, trust: { jiro: 5 }, remember: "Jiro landed it. It took him three hundred and twelve tries.",
           reply: [{ who: "jiro", text: `"Slow," says Jiro. "I'd always thought that you went down to it. You don't. You go on nearly stopping, and then there's nothing left to stop." He can't take his eyes off it. "I'd been in a hurry to get it over," he says.` }] },
-        { text: "Hand him the pencil. \"Put it on the list.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_end: "list" }, affinity: { jiro: 6 }, trust: { jiro: 6 }, remember: "Jiro landed it. It took him three hundred and twelve tries.",
+        { text: "Hand Jiro the pencil. \"Put it on the list.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_end: "list" }, affinity: { jiro: 6 }, trust: { jiro: 6 }, remember: "Jiro landed it. It took him three hundred and twelve tries.",
           reply: [{ who: "jiro", text: `He finds the next line, and he gets as far as the last column, and he has to think. There has only ever been the one word for it. NO HOLE, he writes. He looks at that for so long that you go and put the kettle on.` }] },
-        { text: "Sit down next to him, and look at it.", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_end: "sat" }, affinity: { jiro: 9 }, trust: { jiro: 4 }, remember: "Jiro landed it. It took him three hundred and twelve tries. You sat up with it.",
+        { text: "Sit down next to Jiro, and look at it.", next: "lives_back", effects: { cohesion: 1 }, flag: { lander_end: "sat" }, affinity: { jiro: 9 }, trust: { jiro: 4 }, remember: "Jiro landed it. It took him three hundred and twelve tries. You sat up with it.",
           reply: [`You sit there for most of the night. Nothing moves. It's a very good field.`, { who: "jiro", text: `"I'd have liked them to see it," says Jiro, at about four. "The ones who gave me the maps." A while after that he says, "This is better, though. They'd have asked about the other three hundred and eleven."` }] }
       ];
     }

@@ -194,7 +194,7 @@ She asks again. She leaves the full interval first, to the second, as you would 
       return t;
     },
     get choices() { return [
-      { text: "Acknowledge. Bring her in.", next: "vess_boarding", effects: { cohesion: 1 }, flag: { busDowngraded: true, reaction_mass_spent: true },
+      { text: "Acknowledge. Bring Vess in.", next: "vess_boarding", effects: { cohesion: 1 }, flag: { busDowngraded: true, reaction_mass_spent: true },
         reply: `You key it yourself. For eleven seconds there is nothing. Then there is a docking checklist, read very fast, with a crack in the middle of item two.` },
       { text: "Open the channel, and tell her that you can't.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "told" } },
       { text: "Say nothing. Let her think that nobody's here.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "silent" }, lean: { future: 1 } }

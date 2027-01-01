@@ -174,7 +174,7 @@ Amara turns back a page, to the front. There is a list there of eleven greetings
         reply: [{ who: "amara", text: `"Would you ever feck off," says Amara. It takes her two goes. She looks round at the console as she says it, to see how it has gone down.` }] },
       { text: "\"Write the twelfth one under it. Then it goes in the log.\"", next: "lives_back", effects: { integrity: 1, cohesion: 1 }, flag: { phrases_end: "card" }, trust: { amara: 5 },
         reply: [{ who: "amara", text: `She thinks for a long time about the twelfth one. She writes it very small, and puts her hand over it so that you can't see. "That's between ourselves," says Amara. She means her and the notebook.` }] },
-      { text: "Give her the spanner. \"Stage two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { phrases_end: "spread" }, affinity: { amara: 3 },
+      { text: "Give Amara the spanner. \"Stage two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { phrases_end: "spread" }, affinity: { amara: 3 },
         reply: [`It takes her an hour to learn it off the page. At lights out she goes round the whole ship.`, { who: "amara", text: `I STEAL THE JAM, say the pipes, slowly, with a great many mistakes. When you come past she's sitting on the deck with her cheek against the metal. "Go on," Amara is telling it. "Stage four, you brat. What's stage four?"` }] }
     ]
   },

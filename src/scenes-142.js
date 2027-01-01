@@ -85,7 +85,7 @@ Lena looks at that for as long as it takes to breathe in. Then she kicks a stool
 
 Mira sits. She puts her arm on the bench. She looks round for something to look at, and it's you.`,
     orders: () => [
-      sameOrder("coolant_trade", 0, "Hold her arm still.", { requires: undefined, effects: { integrity: 8, supplies: -2, cohesion: -4 } }),
+      sameOrder("coolant_trade", 0, "Hold Mira's arm still.", { requires: undefined, effects: { integrity: 8, supplies: -2, cohesion: -4 } }),
       sameOrder("coolant_trade", 2, "Shut the valve. \"Half. You're not doing that warm.\"")
     ] }
   ] },

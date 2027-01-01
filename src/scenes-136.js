@@ -304,7 +304,7 @@ He ate thirty-one kinds of seed in that annex, and this was on the floor the who
     get choices() {
       const rows = isAlive("amara") && state.flags.breath_answer !== "garden";
       return [
-        { text: "Put it where he used to work.", next: "lives_back", effects: { cohesion: 1 }, flag: { pot_end: "trays" }, remember: "A weed came up in Tomas's tin, after he died.",
+        { text: "Put it where Tomas used to work.", next: "lives_back", effects: { cohesion: 1 }, flag: { pot_end: "trays" }, remember: "A weed came up in Tomas's tin, after he died.",
           reply: [rows ? { who: "amara", text: `Amara moves a tray of beans to make room, and then she moves the lamp. "The first person who tells me that's a weed," she says.` } : `It looks very small there. You find a lamp for it.`] },
         { text: "Keep it by your bunk.", next: "lives_back", flag: { pot_end: "shelf" }, remember: "A weed came up in Tomas's tin, after he died.", reply: [`You give it a spoonful of water. You start to give it another one, and you stop.`] }
       ];

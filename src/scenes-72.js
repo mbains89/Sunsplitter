@@ -64,7 +64,7 @@ On the wall there's a box marked COMPLAINTS. After the box there's a door that s
     choices: [
       { text: "Open the complaints box.", next: "dawn_box" },
       { text: "Ask about the door.", next: "dawn_door" },
-      { text: "Leave both alone. Help her get the core out.", next: "dawn_loose", trust: { vess: 2 },
+      { text: "Leave both alone. Help Vess get the core out.", next: "dawn_loose", trust: { vess: 2 },
         reply: [{ who: "vess", text: `"Confirmed," says Vess, at once. The relay core is the size of a kettle, and she won't let you carry it. She lets you carry the cable.` }] }
     ]
   },

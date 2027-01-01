@@ -95,7 +95,7 @@ registerScenes({
         reply: [{ who: "sela", text: `"I will practice," says Sela. She does eleven that night, on scrap. She brings them to you in the morning, in a pile, and she's worried. They're all perfect.` }] },
       { text: "\"Then everybody else will have to get better.\"", next: "circle_brush", requires: { supplies: { min: 1 } }, effects: { supplies: -1 }, flag: { circle_rule: "better" },
         reply: [`It goes up on the duty board. TEN ON SCRAP BEFORE YOU TOUCH A WALL. By the end of the shift there's yellow on the kettle, and on the ladder, and on the back of nearly everybody's neck.`] },
-      { text: "Go round hers tonight, when nobody's about, and smudge them.", next: "circle_brush", flag: { circle_rule: "thumb" },
+      { text: "Go round Sela's tonight, when nobody's about, and smudge them.", next: "circle_brush", flag: { circle_rule: "thumb" },
         reply: [`You do it with your thumb, out of her own tin of yellow. It feels like drawing on somebody's book. At number fourteen, at two in the morning, there's a person on her knees with a lamp.`,
           { who: "sela", text: `"I came to do that one," says Sela. "I have been here for an hour. I cannot make myself." She looks at your thumb. Then she shuts her eyes and says, "Please."` }] }
     ]
@@ -122,7 +122,7 @@ registerScenes({
         { text: "Hold the lamp for whoever wants another turn.", next: "circle_table", effects: { cohesion: 1 }, flag: { circle_hand: "lamp" },
           reply: [`You hold it at shoulder height until your arm shakes, and then you change arms. Nobody asks you to put it down. They just paint faster.`] }
       ];
-      if (state.dead.length) opts.push({ text: "Give her the brush back. Say the names yourself, so she can paint.", next: "circle_table", flag: { circle_hand: "names" },
+      if (state.dead.length) opts.push({ text: "Give Sela the brush back. Say the names yourself, so she can paint.", next: "circle_table", flag: { circle_hand: "names" },
         reply: [`${[...new Set(state.dead)].map(crewFirstName).join(". ")}. You say ${new Set(state.dead).size > 1 ? "them" : "it"} slowly, because she always has.`, { who: "sela", text: `Sela's brush does not stop until you do. "I have not heard ${new Set(state.dead).size > 1 ? "them" : "it"} from outside before," she says. "Thank you. It is different."` }] });
       return opts;
     }
