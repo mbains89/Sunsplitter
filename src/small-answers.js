@@ -178,7 +178,7 @@ const SMALL_ANSWERS = {
   // ── SUN-THIN-SHIP-01: nobody asked you these. The stores are nearly empty, or the hull is nearly gone, and the people living in it say so.
   // Read from the ship itself, so they write no flag of their own. Nobody gives a figure that the screen doesn't show. ──
   chart: { who: ["lena"], at: ["corridor", "offshift_open"], value: () => ({ true: "both", unknown: "unsaid" })[String(state.flags.pregnancy_risk)] || "", lines: { // pregnancy_check
-    both: `There's a drawer in medbay with no label on it. "That's for both ways it could go," says Lena, and she shuts it with her knee. "Nobody has needed it yet. If anybody does, they'll tell you themselves, or they won't."`,
+    both: `There's a drawer in medbay with no label on it. "That's for anybody who's pregnant," says Lena, and she shuts it with her knee. "Whether they want to be or not. Nobody has needed it yet. If anybody does, they'll tell you themselves, or they won't."`,
     unsaid: `"I'm not asking," says Lena, in the corridor. "I'm only saying that I keep the hatch open until ten. I kept it open until ten yesterday as well."` } },
   shelves: { who: ["amara"], at: ["course_open", "corridor"], value: smallStores, lines: {
     thin: `Supper is mostly hot water now, and Amara gives it a different name every time. "Tonight it's consommé, love," she says. "Don't go looking for the bottom of the bowl. You'll find it."`,

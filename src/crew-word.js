@@ -169,8 +169,8 @@ const CREW_WORDS = {
       [c => c.self, `"I think you're an idiot, and I've got your scans to prove it," said Lena. "You went in there yourself. Next time send me. No. Don't send me either."`],
       [c => c.close, `"You ask how people are, and then you wait for the answer," said Lena. "Do you know how rare that is? I've worked under four chiefs of surgery."`],
       [c => c.wary, `"I think that you've got good reasons for everything," said Lena. "They're very well kept, your reasons. I'd like to see one with a bit of blood on it."`],
-      [c => c.late, `"I told you that I'd have a prognosis for you," said Lena. "It's 'guarded.' That's a real word. We use it for people we'd like to keep."`],
-      [null, `"It's early," said Lena. "You're awake, you're oriented, and you know who's in charge. I'll have a prognosis for you in a week or two."`]
+      [c => c.late, `"You've done better than I expected," said Lena. "I promised you a prognosis. It's 'guarded.' That's what we write for people we'd like to keep."`],
+      [null, `"Too early to say," said Lena. "You're awake, and you know who's in charge. I'll have a prognosis for you in a week or two."`]
     ],
     last: [
       [c => c.late, `"Number forty-one was a boy with a cut foot," said Lena. "That was all he had, a cut foot, and he'd waited his turn. I put four stitches in it and told him to keep it dry. Then the lights went."`],
@@ -194,12 +194,12 @@ const CREW_WORDS = {
       [c => c.hungry && !c.few, `"Somebody's going to take a tin," said Elias. "Then I'll have to find out who. I'd sooner not find out who."`],
       [c => c.over, `"Nothing has happened for two days," said Elias. "I don't trust it. I don't mind it, either. I'm not used to having both of those."`],
       [c => c.late, `"The doors that I can't be at," said Elias. "There are nine between the berths and the bow. I can hold one."`],
-      [c => c.f.vault_sacrifice === "living", `"The vault's warmer than it was, on one side," said Elias. "They can't knock. I think about that. Somebody ought to."`],
-      [c => c.ring, `"The next one," said Elias. "There's always a next one. I'd like to be standing nearer to it."`],
-      [null, `"You haven't picked a way out of this room yet," said Elias. "You came in, and you sat down. There are two. I'll show you."`]
+      [c => c.f.vault_sacrifice === "living", `"The vault," said Elias. "It's warmer than it was, on one side. If something goes wrong in there, they can't knock. So I go and look."`],
+      [c => c.ring, `"The next accident," said Elias. "There's always a next one. I want to be closer when it happens."`],
+      [null, `"You do," said Elias. "You came in here, and you sat down, and you never looked for a way out. There are two. I'll show you."`]
     ],
     nerves: [
-      [c => c.few, `"Nobody," said Elias. "I go and stand where it used to be loud."`],
+      [c => c.few, `"Nobody," said Elias. "There's hardly anybody left. I miss the noise."`],
       [c => c.alive("mira") && c.close, `"All of them but Mira," said Elias. He'd said it before he thought. "She does it more than any of them. It's different."`],
       [c => c.alive("vess"), `"Vess," said Elias. "She says 'Good morning' before I'm round the corner. Nobody could ever hear me coming."`],
       [c => c.alive("amara"), `"Amara moves my chair," said Elias. "Two inches, every day. She thinks that I don't know who it is." He was very nearly smiling.`],
@@ -207,7 +207,7 @@ const CREW_WORDS = {
     ],
     want: [
       [c => c.broken, `"Somebody who does what they say," said Elias. "It needn't be you."`],
-      [c => c.love, `"This," said Elias. He thought about whether to say any more. "And a lock on it."`],
+      [c => c.love, `"You," said Elias. He thought about whether to say any more. "And a lock on the door."`],
       [c => ["round", "both"].includes(c.f.had_elias), `"Nothing," said Elias. He seemed to be checking. "I had it. I was asleep."`],
       [c => c.f.had_elias === "watch", `"To hear you snoring when I go by," said Elias. "Then I know that it's working."`],
       [c => c.over, `"To leave a door open and go to bed," said Elias. "I tried it last night. I got up."`],
@@ -215,18 +215,18 @@ const CREW_WORDS = {
       [null, `"Nobody running," said Elias. "That's all. People don't run with good news."`]
     ],
     me: [
-      [c => c.broken, `"You gave your word," said Elias. "I had it down as given. I've ruled it out now. I used a ruler."`],
+      [c => c.broken, `"You gave your word, and you didn't keep it," said Elias. "I'll still do what you say. I won't count on what you promise."`],
       [c => c.love, `He thought about it for some time. "I don't count the exits when you're in here," said Elias.`],
       [c => c.self, `"You went in yourself, and you left me the ship," said Elias. "It was the wrong call. I'd have done it. Don't do it again."`],
       [c => c.f.leadership === "hard", `"You give an order once," said Elias. "People know where they are. They don't have to like where that is."`],
       [c => c.close && c.ring, `"I'd open a door for you without asking what was behind it," said Elias. "That's not nothing. I ask about most doors."`],
-      [c => c.wary, `"You ask for my advice, and then you look at the wall behind me," said Elias. "It's your ship. I only wanted to say that I've seen the wall."`],
+      [c => c.wary, `"You ask for my advice, and then you don't listen to it," said Elias. "It's your ship. I'll go on giving it."`],
       [c => c.f.leadership === "together", `"You ask them what they think," said Elias. "It takes longer. Then they do it as if they'd thought of it. I'm still deciding."`],
-      [null, `"I've read what there is about you," said Elias. "It didn't take long." He didn't say whether that was good.`]
+      [null, `"I don't know yet," said Elias. "I've read what there is about you, and there isn't much. I'd sooner watch what you do."`]
     ],
     last: [
-      [c => c.late, `"You couldn't hear it," said Elias. "People think that it was loud. I could hear the man next to me unwrap a sandwich. He offered me half." He looked at the wall for a bit. "I said that I was on duty."`],
-      [c => c.ring, `"It had a color," said Elias. "There was an orange on the hydraulic pipes by the berths that was close to it. I've painted those pipes."`],
+      [c => c.late, `"On the gate," said Elias. "People think that it was loud. It wasn't. I could hear the man next to me unwrap a sandwich. He offered me half." He looked at the wall for a bit. "I said that I was on duty."`],
+      [c => c.ring, `"On the gate," said Elias. "The sky went orange. The hydraulic pipes by the berths were nearly the same color. I've painted those pipes."`],
       [null, `"On the gate," said Elias. "I had the list. It got light at two in the morning, and people took photographs of it. I told them to keep the line straight."`]
     ]
   },
@@ -244,12 +244,12 @@ const CREW_WORDS = {
       [c => c.hungry, `"We're running people at half load," said Mira. "You can do that with a pump. A pump doesn't get sad about it."`],
       [c => c.over, `"What comes next," said Mira. "I've mended everything that was going to kill us this week. Nobody has ever let me get to the end of a list before."`],
       [c => c.late, `"That everything I've mended was mended by me," said Mira. "If I've got one bad habit, it's in every weld on this ship."`],
-      [c => c.f.power === "burn", `"The capacitors that we burned to keep the lights on," said Mira. "There's a gap in the rack where they were. I go and look at it. It's a very tidy gap."`],
+      [c => c.f.power === "burn", `"That we've got no spare capacitors," said Mira. "We burned them to keep the lights on. If something else goes, I've got nothing to put in. I keep going to look at the gap."`],
       [c => c.ring, `"There's a knock in the hull, every forty seconds," said Mira. "I can't find it. I've stopped being able to sleep when it stops."`],
-      [null, `"I've got the drawings, and I've got the ship," said Mira. "They aren't the same. It's little things. There's a cupboard that ought to be a pipe."`]
+      [null, `"The drawings are wrong," said Mira. "They don't match the ship. It's only little things. There's a cupboard that ought to be a pipe."`]
     ],
     nerves: [
-      [c => c.few, `"I used to have a list," said Mira. "I crossed it out. I want it back."`],
+      [c => c.few, `"Nobody, now," said Mira. "I used to have a list. I'd give a lot to have them all back annoying me."`],
       [c => c.alive("jiro"), `"Jiro says that I rounded," said Mira. "I did not round! I'd run out of page. It's a completely different thing, and I've told him that twice, and he wrote it down as 'rounded.'"`],
       [c => c.alive("elias") && c.ring, `"Elias stands behind me," said Mira. "He says he isn't in the way. He's ninety kilos, and he breathes. I've put tape on the deck where he's allowed to be. He's got his toes over it."`],
       [null, `"Somebody has used my ten-millimeter wrench," said Mira. "It was back in the right slot, and it was the wrong way up. I'm going to ask everybody, one at a time."`]
@@ -272,8 +272,8 @@ const CREW_WORDS = {
       [null, `"I haven't got enough data," said Mira. "You tap the frame twice before you go through a hatch. I've written that down, and I've left a space next to it."`]
     ],
     last: [
-      [c => c.late, `"I had nine bolts left, and I said that I'd come out and look when I'd done them," said Mira. "I did them. By then we'd gone." She thought about it. "They were good bolts."`],
-      [c => c.close || c.love, `"I've asked three people what color it was, and I've got three colors," said Mira. "I've got one number. Four millimeters. I've decided to trust the number."`],
+      [c => c.late, `"Inside the drive housing," said Mira. "I had nine bolts left, and I said that I'd come out and look when I'd done them. By then we'd gone." She thought about it. "They were good bolts."`],
+      [c => c.close || c.love, `"Inside the drive housing, so I didn't see it," said Mira. "I've asked three people what color the sky was, and I've got three colors. I felt the floor move four millimeters. That's all I know."`],
       [null, `"Inside the drive housing," said Mira. "There aren't any windows. I was told about it by the floor. It moved four millimeters to the left, and it didn't move back."`]
     ]
   },
@@ -302,8 +302,8 @@ const CREW_WORDS = {
     ],
     want: [
       [c => c.broken, `"I'd like you to come to supper, Commander," said Brother Tomas, very politely. "You needn't say anything about it."`],
-      [c => c.love, `"I've got it," said Brother Tomas. "It's very inconvenient. I keep on wanting it."`],
-      [c => c.f.had_tomas === "sela", `"One word off a sentence," said Tomas. "She said 'not yet.' I'm waiting for her to stop saying the first part."`],
+      [c => c.love, `"You," said Brother Tomas. "I've got you, and I go on wanting you. It's very inconvenient."`],
+      [c => c.f.had_tomas === "sela", `"To be forgiven," said Tomas. "I asked, and she said 'not yet.' I was very glad of the 'yet.'"`],
       [c => ["too", "no", "vault"].includes(c.f.had_tomas), `"I asked for it already," said Tomas. "You were there. I didn't get what I'd wanted, and I've slept ever since. How are you sleeping?"`],
       [c => c.f.manifest === "read", `"To give somebody a handful of seed, and for that to put it right," said Brother Tomas. He looked at his hands. "I expect that you meant something more like socks."`],
       [c => c.over, `"A row of beans, and somebody to complain to about the slugs," said Brother Tomas. "We haven't got any slugs. I find that I miss them."`],
@@ -318,7 +318,7 @@ const CREW_WORDS = {
       [null, `"You came for me," said Brother Tomas. "I don't know what sort of person you are apart from that. I'm quite content to start from there."`]
     ],
     last: [
-      [c => c.late && c.f.vault_sacrifice !== "future", `"They'd given me a loading sheet, with everything in order," said Brother Tomas. "I read down it for the people. I had to turn it over." He folded his hands. "I went on carrying. I knew some of them, at that fence. One of them wished me a good night."`],
+      [c => c.late && c.f.vault_sacrifice !== "future", `"Loading crates," said Brother Tomas. "They'd given me a sheet, with everything in order. I looked down it for the people, and they were on the back." He folded his hands. "I went on loading. I knew some of them, at that fence. One of them wished me a good night."`],
       [c => c.close || c.love || c.late, `"They let the crates through," said Brother Tomas. "I'd like you to know that. There were thousands of them at that fence, and they could see what was happening, and they lifted the rope up for me, because I had my hands full."`],
       [null, `"I was carrying a crate," said Brother Tomas. "You can't look up with a crate in your arms. You watch your feet. I could see my own shadow, very sharp, and it was the middle of the night."`]
     ]
@@ -340,7 +340,7 @@ const CREW_WORDS = {
       [c => c.f.vault_sacrifice === "future", `"That we'll have fed the ones who aren't born, and there'll be nobody left who remembers how to be fed," said Amara. "Ah, don't mind me. I'm hungry."`],
       [c => c.f.stores === "ignore", `"There's food in people's bunks, and you know it, and I know it," said Amara. "You said nothing. I'm not saying that was wrong, love. I'm saying it's getting to be a lot of biscuits."`],
       [c => c.ring && c.alive("sela"), `"Sela," said Amara. "She thanks people for her supper as if she'd be sending it back. I'd like to see that girl take the last potato."`],
-      [null, `"The light," said Amara. "You can fool a seedling with a lamp for about three weeks. After that it starts to lean, looking for the real thing. I've seen a couple of people leaning."`]
+      [null, `"That there's no sun," said Amara. "You can fool a seedling with a lamp for about three weeks, and then it starts to droop. I've seen a couple of people drooping, love."`]
     ],
     nerves: [
       [c => c.few, `"Not a one of them, love," said Amara. "That's how you know that it's bad."`],
@@ -359,33 +359,33 @@ const CREW_WORDS = {
       [null, `"Do you know, you're the first who's asked?" said Amara. "They ask me what's for supper." She thought about it for so long that something burned. "I'd like somebody to cook for me, so."`]
     ],
     me: [
-      [c => c.broken, `"I've a page for you in the book," said Amara. "I'd it down as settled. I've had to go back and unsettle it. That's a terrible thing to do to a page."`],
+      [c => c.broken, `"I think you broke your word to me," said Amara. "I've a page for you in the book. I'd written 'settled' on it, and I'd to go back and cross it out."`],
       [c => c.love, `"I think you're a fine thing, and you've cold hands," said Amara. "I'd have said so before. I was waiting to be asked."`],
       [c => c.self, `"You came through that wall yourself," said Amara. "With the one mask, you eejit. I think about that when you're being annoying. It gets you about a week."`],
       [c => c.f.priority === "ration" && !c.ring, `"I think that you looked at five frightened people, and you took away their dinner," said Amara. "You might be right. I'd have said please."`],
       [c => c.close, `"You owe nobody aboard this ship anything, except sleep," said Amara. "I looked it up. I'd to go back to the start of the book."`],
-      [c => c.wary, `"I think that you water things when you're guilty," said Amara. "My peppers are doing very well."`],
+      [c => c.wary, `"I think you're at your nicest when you've done something," said Amara. "You come in here feeling guilty, and you water my peppers. They're doing very well."`],
       [null, `"I'd a goat like you once," said Amara. "It stood on the highest thing that it could find, and looked worried. It was a very good goat."`]
     ],
     last: [
-      [c => c.late, `"I'd call a name, and somebody would shout, 'She's not here, she's gone back for her brother,'" said Amara, "and they'd ask me to keep the place for her. I said that I would, love. I've every one of them kept."`],
-      [c => c.ring, `"I looked for Lagos," said Amara. "You could always find it from up there of a night, it's a great messy thing, all lights. I found the coast, and I counted along it, and then I went back and counted again." She got on with what she was doing.`],
+      [c => c.late, `"Up on the station, calling the list," said Amara. "I'd call a name, and somebody would shout, 'She's not here, she's gone back for her brother,' and they'd ask me to keep the place for her. I said that I would, love. I've every one of them kept."`],
+      [c => c.ring, `"Up on the station," said Amara. "I looked for Lagos. You could always find it from there of a night, it's a great messy thing, all lights. I found the coast, and I counted along it, and then I went back and counted again." She got on with what she was doing.`],
       [null, `"Up on the station, with the list in my hands, calling out names," said Amara. "You could see the whole night side of the world from there. I'd my back to it, love. I'd names to call."`]
     ]
   },
   jiro: {
     how: [
       [c => c.love, `"There were nineteen days when I didn't hear another person," said Jiro. "I can hear you from two doors away. I've stopped looking up. I just know."`],
-      [c => c.over, `"The error bars have got smaller," said Jiro. "I mean mine." He thought about it. "The ship's are about the same."`],
-      [c => c.late, `"I've slept in a bed for longer than I sat in the chair," said Jiro. "I worked it out this morning. I thought that somebody ought to be told."`],
-      [c => c.few, `"It's getting to sound like the blister," said Jiro. "I leave my door open. It helps by about a third."`],
-      [null, `"Position known," said Jiro. "I'm in a warm room with a hatch that opens. I've opened it four times since breakfast. There wasn't anything out there. I only like it to open."`]
+      [c => c.over, `"Better," said Jiro. "I only got up twice last night to check where we were. It's usually four times."`],
+      [c => c.late, `"All right," said Jiro. "I've been back for longer now than I was out there. I worked it out this morning. I thought that somebody ought to be told."`],
+      [c => c.few, `"Lonely," said Jiro. "It's nearly as quiet as the blister was. I leave my door open. It helps by about a third."`],
+      [null, `"Warm," said Jiro. "I've got a room with a hatch that opens. I've opened it four times since breakfast. There wasn't anything out there. I only like it to open."`]
     ],
     worry: [
-      [c => c.over, `"The next order that you give is one that I can't correct afterward," said Jiro. "I haven't got an opinion. I've got the chart, if you'd like to see it again."`],
+      [c => c.over, `"Your next order," said Jiro. "If it's wrong, I can't correct it afterward. I've got the chart here, if you'd like to see it again."`],
       [c => c.f.planet === "committed", `"One pass," said Jiro. "It's days one hundred eighty-one to one hundred eighty-four. I check it every four hours. It hasn't moved. It's a planet. I still check."`],
-      [c => c.torn, `"I can hear which way we're turning," said Jiro. "You shouldn't be able to hear it. That's the hull. I've been correcting by ear."`],
-      [c => c.hungry, `"It's eleven months to anybody who'd hear us," said Jiro. "I know what's in the stores. I've stopped putting the two numbers on the same page."`],
+      [c => c.torn, `"The hull," said Jiro. "I can hear it every time we turn. You shouldn't be able to hear it."`],
+      [c => c.hungry, `"The food," said Jiro. "It's eleven months to anybody who'd hear us, and we haven't got eleven months in the stores. I've stopped writing the two numbers on the same page."`],
       [c => c.f.burn_unverified, `"We burned on numbers that were eleven days old," said Jiro. "They were mine, and I'd been breathing my own exhaust. I've been over them again since then. I'd sooner not say how many times."`],
       [null, `"Drift," said Jiro. "It's a hundredth of a degree a day. You don't notice that. Then one morning you're somewhere else. I'm talking about the ship. I'm mostly talking about the ship."`]
     ],
@@ -400,18 +400,18 @@ const CREW_WORDS = {
       [c => !!c.f.had_jiro, `"More chairs," said Jiro. He heard how that sounded. "One more chair," he said. "To be accurate."`],
       [c => c.over, `"To stand on something," said Jiro. "I've only ever drawn the line that goes there. I'd like to be at the end of one, and find out that I was four meters out."`],
       [c => c.wary, `"For you to read a page down to the bottom," said Jiro. "The part that matters is always at the bottom. I know that it's a fault. That's still where it is."`],
-      [null, `"I've put a second chair in observation," said Jiro. "It's for the charts." He thought about it. "Charts don't need a chair."`]
+      [null, `"Some company," said Jiro. "I've put a second chair in observation. I told everybody that it's for the charts." He thought about it. "Charts don't need a chair."`]
     ],
     me: [
-      [c => c.broken, `"I had you as a fixed point," said Jiro. "I've had to take that off the chart. It's all right. You can navigate without one. It's slower."`],
+      [c => c.broken, `"I used to take your word for things," said Jiro. "Now I check them. It's all right. It's only slower."`],
       [c => c.love, `"Insufficient data," said Jiro. He'd gone slightly pink. "I'm collecting it."`],
       [c => c.close, `"When I give you a bad number, you say thank you," said Jiro. "Most people ask me whether I'm sure."`],
       [c => c.wary, `"You'd like the numbers to be on your side," said Jiro. "They aren't on a side. I used to think that everybody knew that."`],
       [null, `"You had fuel for something else, and you used it to come and get me," said Jiro. "I've seen the tables. I've got no figure for that. I've left the box empty."`]
     ],
     last: [
-      [c => c.over, `"After we were clear I took a fix on Earth," said Jiro. "You have to, to know how fast you're leaving. It was brighter than it should have been. I corrected for that."`],
-      [c => c.close || c.love || c.late, `"I can give you where I was to the meter, for every second of that night," said Jiro. "When people ask me what it was like, I give them that." He waited. "It's what I've got."`],
+      [c => c.over, `"Taking a fix on Earth, once we were clear," said Jiro. "You have to, to know how fast you're leaving. It was brighter than it should have been. I corrected for that."`],
+      [c => c.close || c.love || c.late, `"At the star tracker," said Jiro. "I can tell you where the ship was, to the meter, for every second of that night. I can't tell you what it was like. I've tried."`],
       [null, `"Lining up the star tracker," said Jiro. "It uses nine stars. At ten past two I had nine. At a quarter past I had six. I cleaned the lens."`]
     ]
   },
@@ -419,7 +419,7 @@ const CREW_WORDS = {
     how: [
       [c => c.gone("amara"), `"I have watered the things that Amara would have watered," said Sela. "I do not know the names of all of them. I have been saying good morning to them in general."`],
       [c => c.love, `"I am well," said Sela. "I painted a circle this morning, and it was not for anyone who has died. I had not done that before. I put it where you would see it."`],
-      [c => c.f.crisis === "cut" && c.alive("amara") && c.ring && !c.f.vault_sacrifice, `"I still know how long fifty-one seconds is," said Sela. "I do not have to count. I would be glad to forget it, but I think that it is mine now."`],
+      [c => c.f.crisis === "cut" && c.alive("amara") && c.ring && !c.f.vault_sacrifice, `"I do not sleep very well," said Sela. "I still know how long fifty-one seconds is. I do not have to count. I would be glad to forget it."`],
       [c => c.over, `"I whistled this morning, and nobody asked me to stop," said Sela. "I think that they have got used to it. I am not any better at it."`],
       [c => c.late, `"I am twenty," said Sela. "I have been asked today about air, and about water, and about whether it hurts. I should like somebody to ask me about music."`],
       [null, `"I am quite well, thank you," said Sela. She thought about it for a little longer. "That is not true," she said. "But it is what I would like to be asked again tomorrow."`]
@@ -429,9 +429,9 @@ const CREW_WORDS = {
       [c => c.f.list_told && c.f.list_told !== "kept" && !c.over && !c.f.sun_doctrine, `"Somebody asked me this morning which one is the easiest to get at," said Sela. "I told them. Then I went and stood in front of it until supper."`], // SUN-SELA-ARC-01
       [c => c.sour, `"People have begun to walk round my circles," said Sela. "They used to walk over them, and talk. I did not make them to be careful of."`],
       [c => c.hungry && !c.few, `"I have heard somebody chewing when there was nothing to chew," said Sela. "I did not say that I had heard. I am telling you so that I have told someone."`],
-      [c => c.over, `"That we have begun to say 'after' again," said Sela. "I like the word. I have been careful with it."`],
+      [c => c.over, `"That we have begun to make plans again," said Sela. "I like it very much. I am afraid to like it too much."`],
       [c => c.f.planet === "committed", `"I am told that there is no sun there," said Sela. "I have painted one for each of us. I do not know whether that is enough. I have never had to find out."`],
-      [c => c.ring, `"That I will be thanked for being patient," said Sela. "It is what people say when they have decided to be a long time."`],
+      [c => c.ring, `"That I will be told to wait again," said Sela. "People thank me for being patient. They only say it when they mean to be a long time."`],
       [null, `"I was only given the one thing to do, and one day it will be done," said Sela. "Everyone is very kind about it. I would like somebody to be cross with me for not having done something."`]
     ],
     nerves: [
@@ -442,7 +442,7 @@ const CREW_WORDS = {
     ],
     want: [
       [c => c.love, `"I would like to dance with you, and to be bad at it," said Sela. "And I would like you not to tell me that I was good."`],
-      [c => !!c.f.had_sela, `"I am making a list," said Sela. "There is a ladle on it already, and I have crossed that out. I did not know that they could be crossed out."`],
+      [c => !!c.f.had_sela, `"I do not know yet," said Sela. "I am making a list. I wrote down a ladle, and then I changed my mind. I did not know that I was allowed to."`],
       [c => c.over, `"A door with a key," said Sela. "I would leave it open. But it would be me who had left it open."`],
       [c => c.alive("elias") && c.ring, `"I want to beat Elias at cards," said Sela. "He lets me win. I have told him that if he does it again, I will not speak to him for a week. He could see that I meant it."`],
       [null, `"Something that was not given to me," said Sela. "I have a bunk, and a blanket, and a cup, and I have said thank you for each of them. I am tired of saying thank you."`]
@@ -453,11 +453,11 @@ const CREW_WORDS = {
       [c => c.f.stores === "seize", `"You took the sweets that I had put by," said Sela. "They were for children. I am not angry. I have the tin, and it is a good tin."`],
       [c => c.close, `"You look at the circles before you step over them," said Sela. "You are the only one who looks every time."`],
       [c => c.wary, `"When you do not want to answer me, you call me Sela," said Sela. "When you do, you do not call me anything. I thought that you might not have noticed."`],
-      [null, `"I think that you woke up in the wrong story," said Sela, "and that you have been too polite to say so."`]
+      [null, `"I think that you are frightened," said Sela, "and that you have been too polite to say so."`]
     ],
     last: [
-      [c => c.late && !c.few, `"I have asked each of them about the sky," said Sela. "They tell me what they were doing with their hands. I used to think that they had not understood the question. I have begun to think that it is the answer."`],
-      [c => c.ring, `"A woman kept my place in the line for me," said Sela. "I had told her that I would only be a minute, with the box. She put her bag down where I had been standing, so that nobody else would take it."`],
+      [c => c.late && !c.few, `"In the corridor, with my box," said Sela. "I have asked the others what the sky looked like. They tell me what they were carrying. I think that hardly any of us looked."`],
+      [c => c.ring, `"In the line for the ship," said Sela. "A woman kept my place for me. I had told her that I would only be a minute, with the box. She put her bag down where I had been standing, so that nobody else would take it."`],
       [null, `"I was carrying a box, and I had been told not to drop it," said Sela. "Everyone in the corridor was looking out of the windows. I looked at the box. I have not told the others that I did not see it."`]
     ]
   },
@@ -470,15 +470,15 @@ const CREW_WORDS = {
       [null, `"I woke up, and I knew what day it was, because somebody told me," said Vess. "Nobody asked them to. They just said it, in the corridor. Thursday."`]
     ],
     worry: [
-      [c => c.torn, `"I've heard a hull make that noise," said Vess. "I learned to sleep through it. I'm not saying that you should. I'm only saying that you can."`],
+      [c => c.torn, `"The hull," said Vess. "I've heard one make that noise before. I learned to sleep through it. I don't think that I should have."`],
       [c => c.hungry, `"I know nine ways to make a ration feel like two," said Vess. "I'm hoping that nobody asks me. I'd have to say how I know."`],
       [c => c.sour, `"You've all got each other, and you're eating in your rooms," said Vess. It came out louder than she'd meant. "Sorry. That's a relay-room voice. I'm used to it having to go a long way."`],
       [c => c.over, `"It's gone calm, and I keep checking whether it's the other sort of quiet," said Vess. "It isn't. I've got both of them written down, and I've compared them."`],
-      [c => c.late, `"I've started to know people's footsteps," said Vess. "That's fine. It's fine. Only, I knew everybody's footsteps before."`],
+      [c => c.late, `"Losing you all," said Vess. "I've started to know people's footsteps. I knew everybody's on Dawnbreak, too."`],
       [null, `"That I'll do it wrong," said Vess. "Living with people. I held a door for somebody yesterday, and I didn't know when to stop."`]
     ],
     nerves: [
-      [c => c.few, `"I'd like to take back an entry," said Vess. "I logged somebody for humming. You can't take back an entry."`],
+      [c => c.few, `"Nobody," said Vess. "I logged somebody for humming, once. I'd like to take it back. You can't take back an entry."`],
       [c => c.alive("sela") && c.late, `"Sela," said Vess. "No. I like Sela. She said good night to everybody in the room except me, and I logged it, and it was two days ago, and I'm over it. It was at twenty past nine."`],
       [c => c.alive("mira"), `"Mira said, 'Not now,'" said Vess. "So I went back later, and she said, 'Not now.' I've been by seven times. One of them has to be now."`],
       [null, `"People stop in the middle," said Vess. "They say, 'I'll tell you later,' and then it's later, and they don't! I've got twenty-six of those. I've numbered them."`]
@@ -498,9 +498,9 @@ const CREW_WORDS = {
       [null, `"I had your hull number for eleven months before I had you," said Vess. "I'd made up a voice for you. It was lower. You're better. The other one never said anything that I didn't expect."`]
     ],
     last: [
-      [c => c.over, `"The last thing that I've got written down is a man reading out the times of some trains," said Vess. "He read them right to the end. Then he said thank you. I don't know who to." It took her a moment. "I said, 'You're welcome.'"`],
-      [c => c.close || c.love || c.late, `"I thought that it was my set," said Vess. "I took it to pieces twice. It's in the log as 'receiver fault, mine.' I know that it wasn't. I haven't gone back and changed it."`],
-      [null, `"I wasn't there," said Vess. "I've never been there. It was a noise on the dial. It was always the loudest thing on it. Then one night I went past where it was, and I had to go back and look for it."`]
+      [c => c.over, `"On Dawnbreak, at the radio," said Vess. "The last thing that I heard from Earth was a man reading out the times of some trains. He read them right to the end. Then he said thank you. I don't know who to." It took her a moment. "I said, 'You're welcome.'"`],
+      [c => c.close || c.love || c.late, `"On Dawnbreak, at the radio," said Vess. "Earth went quiet, and I thought that it was my set. I took it to pieces twice. It's in the log as 'receiver fault, mine.' I haven't gone back and changed it."`],
+      [null, `"On Dawnbreak," said Vess. "I've never been to Earth. For me it was a noise on the dial, and it was always the loudest. Then one night I couldn't find it."`]
     ]
   }
 };

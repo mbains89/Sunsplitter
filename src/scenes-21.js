@@ -37,7 +37,7 @@ Tomas has one hand on a suit. He's reading the name on the tag.
 
 You could hold the door open from the stores, with spare oxygen and most of the patch compound. Or there's enough nitrogen in one of the outer racks, if you use up what's in the rack.${stake ? `
 
-Tomas: You told me once which way you'd go. I said that I'd hold the vault to it. Well, I'm holding.` : ``}
+Tomas: You promised me once that the living would come first. I'm asking you for it now.` : ``}
 
 Tomas: If you shut it, I'm going through, and I'll open it from over there. I'd like you to know that now, so that nobody can say it was a surprise.
 
@@ -53,13 +53,13 @@ Tomas: The clock over the door says ten. Who pays?`;
         : "";
     return `You're at the aft lock, with Tomas. The annex is coming off the ship, with a noise like somebody pulling up a carpet. Everything green is in there, and a good part of what there is to eat.
 
-Tomas: You can cut it loose, and then it's the mouths that pay. Or you can twist the ship round to meet it. She'll never be quite straight afterward.
+Tomas: You can cut it loose, and then we all go hungrier. Or you can twist the ship round to meet it. She'll never be quite straight afterward.
 
 ${tomasPushesLine()}${stores}${stake ? `
 
-Tomas: It's the annex again. There's the seeds on one side, and there's me on the other. You told me once which way you'd go. I'm listening.` : ``}${roomsWayLine("tomas")}${tomasCarryLine()}
+Tomas: It's the annex again. There's the seeds on one side, and there's me on the other. You promised me once that the living would come first.` : ``}${roomsWayLine("tomas")}${tomasCarryLine()}
 
-Tomas: So who pays for it? ${isWary("tomas") ? `The mouths, or the ship?` : `The mouths, the ship, or me?`}`; // SUN-OPINIONS-02
+Tomas: So who pays for it? ${isWary("tomas") ? `The food, or the ship?` : `The food, the ship, or me?`}`; // SUN-OPINIONS-02
   },
   get choices() {
     if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -121,7 +121,7 @@ Tomas: So who pays for it? ${isWary("tomas") ? `The mouths, or the ship?` : `The
         alive: "tomas",
         reply: [
           `The bolts go, and the annex drops away, with everything green in it. You can see the strip of light for a long time.`,
-          { who: "tomas", text: `Tomas: Then it's the mouths. Write that down. It wasn't me. Not this time.` }
+          { who: "tomas", text: `Tomas: Then we'll all go hungrier, and I'm still here. I didn't expect that. Thank you.` }
         ]
       },
       {
@@ -132,7 +132,7 @@ Tomas: So who pays for it? ${isWary("tomas") ? `The mouths, or the ship?` : `The
         alive: "tomas",
         reply: [
           `The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`,
-          { who: "tomas", text: `Tomas: Then it's the spine that paid. I'll bear it in mind when I'm watering.` }
+          { who: "tomas", text: `Tomas: She'll never fly straight again, and I'm still here. I didn't expect that. Thank you.` }
         ]
       },
       ...livesAnnexChoice(), ...roomsWayChoice("tomas", "act3_lethal_elias_order"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01

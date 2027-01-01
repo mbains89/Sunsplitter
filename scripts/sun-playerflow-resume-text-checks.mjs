@@ -20,7 +20,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const HUB = "act3_spine_next";
-const ALLUSION = "Names first, then numbers.";
+const ALLUSION = "I've slept better since.";
 const RUNS_PER_PICKER = 50;
 const SAMPLES_PER_RUN = 3;
 const MAX_STEPS = 700;

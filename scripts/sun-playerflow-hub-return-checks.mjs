@@ -46,7 +46,7 @@ const PARAGRAPH = [
   "<p>There's still work."
 ];
 const FRACTURE = "People have noticed whose hatch you were behind.";
-const ALLUSION = "Names first, then numbers.";
+const ALLUSION = "I've slept better since.";
 const CREW_NAMES = ["Lena", "Elias", "Mira", "Tomas", "Amara", "Jiro", "Sela", "Vess", "Rourke"];
 
 // The headless DOM stub keeps old buttons when the engine clears #choices; clear them as a browser would.
