@@ -2,7 +2,8 @@
 // simulate.loadGame. Checks that:
 //   1. everything that you can do with one of the eight as a friend has a line, by name, no longer than 50 words, and Sela never shortens a word;
 //   2. an ending says it once, for the friend you're closest to, and in place of the general line; no visit, or a wary friend, leaves the general line;
-//   3. a partner keeps her own closing; The Quiet Ship and Landfall keep theirs; reading writes nothing.
+//   3. a partner keeps her own closing; The Quiet Ship and Landfall keep theirs; reading writes nothing;
+//   4. the four whose own emergency nobody can die in have their turn in the line about what you paid for somebody (keptEndingLine).
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -28,6 +29,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start("lena", { said_darts: "nose" }); state.trust.lena = 0; state.affinity.lena = 0; state.promises.lena = "broken"; if (!isWary("lena") || friendClosing("lena")) errors.push("wary, and still at the darts");
   start("lena", { said_darts: "nose" }); state.romance.lena = true; if (end()[1].includes(FRIEND_CLOSING.darts)) errors.push("a partner is told as a friend");
   start("lena", { said_darts: "nose" }, { survivors: 4, embryos: 20 }); { const [title, text] = end(); if (title !== "The Quiet Ship" || text.includes(FRIEND_CLOSING.darts)) errors.push(title + ": the darts"); }
+  for (const [flag, value, who] of [["wire", "woke", "amara"], ["rounded", "burned", "jiro"], ["red_light", "moved", "sela"], ["good_night", "arm", "vess"]]) { start("lena", { [flag]: value });
+    if (!keptLine(who) || end()[1].split(keptLine(who)).length !== 2) errors.push(flag + ": not told once in the ending"); kill(who, "test"); if (keptEndingLine(null)) errors.push(flag + ": told of the dead"); }
   return { errors, r };
 })())`, 60_000));
 assert.deepEqual(out.errors, [], out.errors.join("\n"));
