@@ -260,6 +260,48 @@ ${isAlive("jiro") ? `"Eleven minutes," says Jiro. "Then not again. I'm sorry. I 
     ]
   }
 };
+
+// SUN-RETURNS-LATE-01: what each of the two answers left behind, seen once more after the last order (the row `parcel`, src/small-answers.js).
+// Four of the places were told in two ways, and the second way has lines of its own.
+const PLACE_LATER = {
+  tender: [`Somebody's humming the tune from the dock channel. You gave the driver a five, and a drum of water came of it, and now nobody can get rid of the tune.`,
+    `The voice on the dock channel has written back. YOUR COMPLAINT IS IMPORTANT TO US, it says. It has numbered them. Between you, you'd made two hundred and six.`],
+  relay: [`Somebody comes in late, and out of breath. They were the last one out of the galley. "Kettle's off," they say.`,
+    `The letter that you wrote to the pad crew has been stamped. There's a receipt for it on the board. ONE OF FOUR, it says.`],
+  lighter: [`Everybody stands up straight these days. It's since you opened the locker. You'd got used to thinking that one shoulder up was how they were made.`,
+    `There's a bottle from the hospital lighter on the side, out of the half that you kept back. Somebody has had the label off again. DON'T SAVE IT, it says.`],
+  barge: [`You've been round all of the seals again, in your socks, with the lamp. They're all right. On the twin somebody put one off until the morning. You'd sooner not have read it, and you go round every night.`,
+    `On the way here you went past the shelf, and you touched both of the logs, yours and the twin's, with two fingers. Everybody does it. Nobody has opened theirs.`],
+  suite: [`Jo said this morning, on every speaker, that he's learning to cook. People have been cheerful about it all day.`,
+    `"I've sent off for the college forms," said Jo, at seven this morning. Only you heard it. You've been pleased all day, and everybody wants to know what about.`],
+  sail: [`The radio comes on, very faintly, with a spoon in it. "Still here, dear," it says. Everybody stops. You'd all sat in the middle with everything off, because she said to. "So are we," they say.`,
+    `There's a row of clean patches low down on the vault door. That's where people had their backs, when you turned the vault away from the Sun first, and there wasn't time for anybody else.`],
+  customs: [`Somebody has come in a paper hat. I'M GOING TO THE STARS, it says. They've forgotten that they've got it on, and nobody's going to tell them.`,
+    `You've been in the box that you kept back when you burned the crayons. You've done a rocket. Somebody saw it, and wanted to know where you'd got the orange.`],
+  knock: [`Somebody's stirring their tea with a fork. There are eight spoons in the drawer, and nobody will say which one came in from outside.`,
+    `Somebody has put another cup on the sill of the outer hatch. Yours never came back. It's only polite.`],
+  hive_aboard: [`There's one bee that didn't go when the others did. She sits on the headrest, and you lean round her, and tell her what you're doing. Everybody else does it too.`,
+    `Your chair smells of honey. It has since you got the bees off it, with a box and a sheet. People find reasons to stand behind you.`],
+  hive: [`Somebody has a bean flower through their top buttonhole. They've all got one. It's since you had that bee carried up to the garden.`,
+    `Nobody has slammed a door since you let that bee stay behind the clock. She's been gone a good while. People still keep their voices down on that side of the table.`],
+  diner_closed: [`"In," says somebody, over by the outer hatch, and there's the scratch of a pencil. It's the book that you hung up there. You go and look, as you always do. There aren't any gaps.`,
+    `You've had another look in the little book from the diner. The ones that you've lost are all still in it, where you wrote them, and next to everybody's name it says IN.`],
+  diner: [`Somebody finds a bit of cherry in the back of their collar, and looks at it, and eats it. It can only be from that pie. They all ate it at once, and it went everywhere.`,
+    `Somebody has been down to the cold store again, to look at the other half of that pie. They've come back standing up a good deal straighter. "Still there," they say.`],
+  probe_stripped: [`"Thank you," says somebody, to the lamp, as they turn it on. They all say it. You're the only one who knows that it's from Lab 4.`,
+    `Somebody has been three days over one boot. There's a name on the inside of it now, and a small cat. They all mend things like that, since you had them look at that weld.`],
+  probe: [`There's another page in from the old probe. Somebody has pinned it up with the others. OTHER OBSERVATIONS, it says. I THINK THAT THEY ARE STILL THERE.`,
+    `The old probe has sent the hour and the bearing again. You only asked it the once. Nobody has had the heart to tell it, so you're never lost now, and everybody's on time.`],
+  mirror_cut: [`There's one lettuce that still leans. It's the big one at the end of the row, where you left it a piece of the glass. Somebody says good morning to the pair of them.`,
+    `"After you," says somebody, at a hatch that has nobody else at it. They've been picking the lettuces that you let lean.`],
+  mirror: [`Some of them have got their boots off. At a quarter past two they still walk down the spine, from one end to the other, at about the speed that the Sun went. Nobody has told them to.`,
+    `Everything in the front row of trays leans the same way. Those are the ones that you all ran with, when the Sun came in. Nobody will have them turned round.`]
+};
+function placeLater() {
+  const f = state.flags, told = { hive: f.hive, diner: f.diner_end, probe: f.probe, mirror: f.mirror }[f.place_back];
+  const lines = PLACE_LATER[`${f.place_back}_${told}`] || PLACE_LATER[f.place_back];
+  return lines && lines[["first", "second"].indexOf(f.place_did)] || "";
+}
 // The first place this run stopped at that has something left to say.
 function placeBack() {
   return courseSeen().find(key => PLACES_BACK[key] && PLACES_BACK[key].when()) || "";

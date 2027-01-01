@@ -24,6 +24,8 @@ function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <=
 
 const sheetFirst = (a, b) => ["jiro", "vess", "tomas"].indexOf(a) - ["jiro", "vess", "tomas"].indexOf(b);
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
+// The rows that wait for the last order. Where it was a message or the planet, people are asking you something, or strapped in, and nothing goes between.
+const lateAt = at => at === "order_out" && ["comfort", "endure"].includes(state.flags.final) ? "last" : "";
 const SMALL_ANSWERS = {
   wall: { who: ["amara"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // crisis, SUN-RING-VOICES-01
     asked: `"You opened the channel to us, that time in the ring," says Amara, "and you told us how bad it was." She gives you a tray to hold. "I'd have kept you talking all night, love. I was afraid that you'd go."` } },
@@ -91,6 +93,35 @@ const SMALL_ANSWERS = {
       : { who: ["jiro"], text: `"We had the one pump, and you put it on the vault," says Jiro. "The vault hasn't moved by a tenth of a degree since. I check it when I can't sleep."` }; },
     get air() { return isAlive("mira") ? { who: ["mira"], text: `"The pump's still on the air, where you put it," says Mira. "So the vault's only got me. I go down there every four hours and feel the pipe."` }
       : { who: ["lena"], text: `"You put the pump on us, and not on the vault," says Lena. "I've had nobody in with a headache since. I thought that you'd like a number. It's none."` }; } } },
+  // ── SUN-RETURNS-LATE-01: what was answered from the briefing on, and never told of again. Most of these have a screen of their own, outside the corridor ──
+  calm: { at: ["posts"], value: () => state.flags.lull || "", lines: { // lull: the quiet evening, a day before the crisis
+    get sat() { return state.crisisPath === "custody" ? `You put your hand on the pipe behind the bottom step, on your way past. It was only warm, the evening that you sat there. Now you can't keep your hand on it.`
+      : `You come past the bottom step, where you sat down for a bit, that quiet evening. Somebody has put a box of masks on it.`; },
+    mended: `Somebody comes down the ladder in a hurry, and lands on the third rung with both feet. It doesn't move. You mended it, the last evening that nothing was wrong.`,
+    get evening() { return isAlive("elias") ? { who: ["elias"], text: `"Nobody shouted for you, that quiet evening," says Elias. "I'd told them not to. I can't tell them that tonight."` }
+      : { who: ["amara"], text: `"I was going to shout for you, that quiet evening," says Amara. "Then I saw where you were, love, so I did it myself. I can't do this one myself."` }; } } },
+  // Elias tells you about the hatch that he shut there, so he has read what you put in the box about it.
+  box: { who: ["elias"], at: ["aftermath_seal"], place: "last", value: () => state.flags.departure_truth || "", lines: { // boarding_stories
+    plural: `Elias: It's in the log that there was still a line. You put it in, and I put my initials to it. It doesn't mention the hatch.`,
+    records: `Elias: The log says that it was sudden. You wrote that. It doesn't mention the hatch.`,
+    living_only: `Elias: You left that box in the log empty. So every midnight it asks me why we went without them, and I press LATER. It was me who shut the hatch.` } },
+  parcel: { at: ["order_out", "turn_cost", "turn_over", "aboard_day"], place: lateAt, value: () => placeLater() && "kept", lines: { get kept() { return placeLater(); } } }, // place_back: src/scenes-100.js
+  hull: { at: ["order_out", "turn_over", "aboard_day"], place: lateAt, value: () => state.flags.outside_weld || "", lines: { // outside_hull
+    nine: { who: ["mira"], text: `Mira has her ear against the wall, where the nine new plates are. "It's stopped ticking," she says. "You did them all. I keep coming back to listen to nothing."` },
+    four: { who: ["mira"], text: `"One of your four scrap plates has begun to hum," says Mira. "It's the green one. I've told it that it's doing well. It's the other five that I don't talk to."` },
+    lockers: { who: ["tomas"], text: `Tomas has a tin with a cartoon fish on it. "That's the last of the forty," he says. "You brought those in, and two plates, when it might have been nine. I think of that when it ticks. It's very good fish."` } } },
+  leave: { at: ["order_out", "turn_cost", "aboard_day"], place: lateAt, value: () => gaveOther("guess") ? "guess" : gaveOther("nearest") ? "nearest" : state.flags.leave_to || "", lines: { // ship_asks
+    small: `Ship: I'VE PUT THE KETTLE ON. KETTLES ARE ON THE LIST OF SMALL THINGS. THE GALLEY DOOR IS SHUT, AND DOORS AREN'T. MAY I?\n\nYou type yes.`,
+    all: { who: ["elias"], text: `A hatch swings shut down the passage, with nobody near it.\n\nShip: THERE WAS A DRAFT. I COUNTED FIRST.\n\n"Doors too, you told it," says Elias. He has his boots on. He sleeps in them.` },
+    ask: { who: ["elias"], text: `Ship: MAY I TURN THE HEATER DOWN BY ONE?\n\n"Yes," says Elias, without looking round. You told it to keep asking, so he has a chair by the panel. He's had it re-covered.` },
+    guess: { who: ["mira"], text: `Ship: I GUESSED THAT SOMEBODY WAS COLD. I'VE PUT A HEATER ON.\n\n"Two people were," says Mira. "That's thirteen that it's guessed right. I said that I'd stop telling it."` },
+    nearest: `Ship: MAY I OPEN A VENT?\n\n"Mmf," says somebody, with their mouth full. They were nearest.\n\nShip: THANK YOU. THAT'S ONE YES.` } },
+  sock: { at: ["aboard_birthday"], place: "last", value: () => state.flags.aboard_alarm || "", lines: { // aboard_alarm
+    laugh: `Somebody has set the alarm off by mistake, with a streamer. So that's what there is for music: all of you, laughing at a sock.`,
+    keep: `"Forty-four seconds," says somebody. That's how long it took them all to get in here, when they heard your boots. It's going up on the wall in the spine, with the others.`,
+    chair: `Whoever has the chair by the alarm tonight has left it, for you. They've brought the saucepan in with them, and the spoon, to be on the safe side.`,
+    sock: `They've borrowed the socks from over the kettle, and strung them up like flags. There are nine of them by now. The first one's a bit brown.`,
+    hands: `Your hands have started to shake again. You hold them up, and then they all hold up theirs. It's the politest robbery that there has ever been.` } },
   order: { who: ["elias"], at: ["sun_payoff", "final_choice"], place: "last", lines: { // aftermath_seal
     get asked() { return state.flags.order_by ? `"That one's been answered," says Elias, next to you. It takes you a moment. He means his question.` : `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`; }, // reply_ready, src/scenes-118.js
     four: `"I've written them down," says Elias, next to you. It takes you a moment. He means the four. "You asked. So now there are two of us who know."`, // four and wheel: SUN-TALK-AGAIN-02
@@ -204,13 +235,14 @@ const SMALL_ANSWERS = {
     elias_let: { who: ["elias", "tomas"], text: `Tomas is handing out cups, and the first one always goes to Elias.\n\nTomas: He brought me in by hand. He says that he told you to let go. He's said it to me twice, and I hadn't asked.` },
     sela_held: { who: ["sela"], text: `Sela has hung two gloves on one hook. One is hers, from the tether. The other is yours, from the winch, with the same line burned across the palm. "They are a pair now," she says.` },
     sela_let: { who: ["sela"], text: `Sela has kept the gloves that she wore on the tether. They're both burned through. "We would have burned one each, if you had held on," she says. "I have only been thinking about it."` } } },
-  charts: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_cut
+  charts: { who: ["jiro"], at: ["vess_signal", "corridor"], lines: { // act3_reckoning_cut
     fed: { who: ["amara", "jiro"], text: `"We're on day six," says Amara, going by with a bowl. Jiro is behind her, with a sheet of paper. "He gets one day to a bowl. It was your idea, love."` }, // fed and dayone: SUN-TALK-AGAIN-02
     dayone: `"You've had days one to nineteen," says Jiro. "I've begun on what came after. You're in it." He looks at the top sheet. "It's much harder to plot."`,
     charts: `Jiro holds out the end of a chart for somebody to take, and then he sees that it's you. "Good," he says. "You keep your thumbs off the ink."`,
     tomas: { who: ["tomas"], text: `"I told you I'd be civil to Jiro by that first briefing," says Tomas. "Well, I was. Now I save things up to tell him at supper, and most days I'm at his door before then."` },
     hour: `"You gave me one hour, and in one hour you were there," says Jiro. "I've another chart, if you've got another hour. This one doesn't lead anywhere. I just like it."` } },
-  brief: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_briefing
+  brief: { who: ["jiro"], at: ["list_lines", "corridor"], lines: { // act3_reckoning_briefing
+    amara: { who: ["amara"], text: `"You came down after me, the day that Jiro gave us his date," says Amara. "I'd written it on my hand. It's washed off since. It hasn't gone anywhere, love, but it's off my hand."` },
     would: `"You asked me what I'd do," says Jiro. "I've thought about it a good deal since. It's still the same answer. I only wanted to be sure that I hadn't said it because you'd asked nicely."`, // would and ten: SUN-TALK-AGAIN-02
     ten: `"Ten," says Jiro, when he passes you. It isn't a greeting. "Ten," you tell him. "Good," he says.`,
     rest: `"You ordered me to rest, the day I came back," says Jiro. "I've had forty-four hours of it since. I keep a running total, in case you ask."`,
@@ -223,7 +255,8 @@ const SMALL_ANSWERS = {
   bolts: { who: ["tomas"], at: ["corridor"], lines: { // hold_bolts
     sign: `"You asked if I'd sign for those bolts again," says Tomas. "I thought about it the whole of last night, and I would. I'd just like you to know that I looked at my boots first."`,
     nothing: `Tomas has been down to do the vault bolts again. He holds the wrench out to you, handle first, and you do one. It doesn't need it.` } },
-  vess: { who: ["vess"], at: ["corridor"], lines: { // vess_boarding
+  vess: { who: ["vess"], at: ["corridor", "posts"], lines: { // vess_boarding
+    ship: `Vess has swept the relay bay, and folded her blanket in four. "You asked to see my ship, and I wasn't ready," she says. "I'm ready now. You can ask any time."`,
     answer: `"Received," says Vess, to somebody who has passed her a cup. "Received," she says, to a door that opens. She sees you listening. "I'm trying it on everything," she says.`,
     door: `The hatch of the relay bay is wedged open with a boot. "I like to be able to hear that there's a corridor," says Vess, from inside.`,
     collar: `"You said to get through the collar first, and then we'd talk," says Vess. "I'm through the collar, Commander. I'd like a time. For the log."` } },
