@@ -79,7 +79,7 @@ const ROOMS_CRISIS_WAY = {
       : nearlyAlone() ? `The air's bad everywhere except in the baths. That's where you've ended up, without meaning to.`
       : `The air's bad everywhere except in the baths. Nobody noticed at first. They only noticed that everybody was in the baths.`,
     choice: { text: "Put all the ship's air through the baths.", next: "breath_bath", effects: { supplies: -4 }, lean: { living: 1 } } },
-  custody: { line: () => isAlive("mira") ? `Mira: I'd like to point out that we own four hundred tons of cold water. I've been waiting for somebody else to say it.`
+  custody: { line: () => isAlive("mira") ? `Mira: We've got four hundred tons of cold water. I waited for somebody else to say so. I should have said it myself.`
       : `Nobody has mentioned the baths. It's four hundred tons, and it's the coldest thing on the ship.`,
     choice: { text: "Run the vault's heat into the baths.", next: "custody_bath", effects: { integrity: -3, supplies: -2 }, lean: { living: 1 } } }
 };

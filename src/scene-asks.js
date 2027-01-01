@@ -38,7 +38,7 @@ const SCENE_ASKS = {
     { who: "elias", say: "Who else have you told?", answer: "Elias: Nobody. I'd rather have a commander that I know something about than no commander." }
   ],
   transmission: () => state.past_known_by?.elias ? [] : [
-    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd go. We'll miss the fuel later, and I'd still go." : "Mira: Go. Then I'd be cross about the fuel for a month. That isn't advice." }
+    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd go. We'll miss the fuel later, and I'd still go." : "Mira: Go. I'd be cross about the fuel for a month. I'd be cross for longer if we didn't." }
   ],
   vault_voice: () => [
     { who: "mira", say: "Is it alive?", answer: "Mira: No. I took the back off and looked. It's doing a job, and nobody has told it that the job's over." }

@@ -46,7 +46,7 @@ Ten minutes after she's gone, Elias comes.
 
 Elias: Somebody's leaving fourteen open. If that row loses air with the doors shut, I lose one person. With one open, I lose the row. So I shut it, and an hour later it's open.
 
-Elias: I know why she does it. I've shut enough doors on people.
+Elias: I know why she does it. She's had six years behind a shut door. It doesn't change the sums.
 
 ${BOTH_LOOK}
 
@@ -67,7 +67,7 @@ ${BOTH_LOOK}
 Tomas: I'd only like it not to be a long way. May I go on sitting there?`,
   count: () => `${toldAgain() ? `There's a wet cloth on the galley table, and Amara has her hand on it.` : `Amara catches you by the galley door, with a wet cloth in her hand.`} Every morning Jiro chalks a number on that door, the days until the window.
 
-Amara: They read it on the way in, love, and then they sit and look at their dinner. I'm not asking him to lie. I'm asking for one door that they can walk through without being told.
+Amara: They read it on the way in, love, and then they sit and look at their dinner. Nobody wants lies off him. I only want them in through that door and sitting down before they're told.
 
 Jiro has sat down where he can see it.
 
@@ -127,7 +127,7 @@ registerScenes({
     get choices() {
       if (bothPair() === "sit") return [
         { text: "\"Every other night, Tomas.\"", next: "lives_back", effects: { cohesion: -7 }, flag: { both: "sit_half" }, affinity: { lena: -2, tomas: -2 },
-          reply: [{ who: "lena", text: `Lena: It's been a week. When he's there, I can hear him not turning the pages. When he isn't, I can hear that as well.` },
+          reply: [{ who: "lena", text: `Lena: It's been a week. I can't get on with my charts on the nights when he isn't there. You're not to tell him.` },
             `Tomas goes to sleep in his soup.`] },
         { text: "\"Let him sit there, Lena.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "sit_let" }, trust: { tomas: 5, lena: -6 }, affinity: { tomas: 4, lena: -6 },
           reply: [{ who: "lena", text: `Lena: Fine.\n\nIt isn't. She does her charts with the hatch shut now.` },

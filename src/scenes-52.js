@@ -59,8 +59,8 @@ Amara: You've a favorite, love. It's Sela. I do the watering in here. I know wha
       return t;
     },
     choices: [
-      { text: "\"You're right.\"", next: "act3_spine_next", affinity: { amara: 1 }, reply: [{ who: "amara", text: `"I know, love. Agreeing's the cheap part." Amara turns back to the pump log. "The rest you pay out where the whole garden can see it."` }] },
-      { text: "\"That's no concern of yours.\"", next: "act3_spine_next", affinity: { amara: -1 }, reply: [{ who: "amara", text: `"Everyone aboard is my concern. I wrote that job description myself." Amara lets the pumps have the silence. "Go on, then. I've said it once. I'll not nag."` }] },
+      { text: "\"You're right.\"", next: "act3_spine_next", affinity: { amara: 1 }, reply: [{ who: "amara", text: `"I know I am, love." Amara turns back to the pump log. "So let's see you down the other end of the table tonight."` }] },
+      { text: "\"That's no concern of yours.\"", next: "act3_spine_next", affinity: { amara: -1 }, reply: [{ who: "amara", text: `"It is, of course. Who do you think they all come and cry on?" Amara turns back to the pump log. "Go on, then. I've said it once. I'll not nag."` }] },
       { text: "Say nothing.", next: "act3_spine_next", reply: [`Amara reads the silence the way she reads a yield sheet. She nods once, as if you had answered, and lets the pumps have the room.`] }
     ]
   },
@@ -140,7 +140,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
       t += {
         stopped: `Tomas: Rourke. It says: Treatment stopped, by order. I wasn't here to be asked about that. I keep a list as well, and he goes on it, by name.
 
-Lena: He had a chest full of the docking ring. He'd had the last of the stabilizers already. The order changed when he died. It didn't change whether.`,
+Lena: He had a chest full of the docking ring. He'd had the last of the stabilizers already. The order changed when he died. He'd have died all the same.`,
         stayed: `Tomas: It says that somebody sat with him. That's the first thing I've seen on this ship that I'd have done myself. I keep a list as well, and he goes on it, by name.
 
 Lena: He had a chest full of the docking ring. He was lost when I first looked at him. Somebody sat down, and I was glad of it, and it isn't medical.`,
@@ -204,14 +204,14 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
         t += `Tomas: Half the paste, and half a patch. So people are hungry, and they aren't safe either.\n\n`;
         t += `Elias: It's a thin patch. It'll go. You'll hear about it from me, and I'll tell you which section.\n\n`;
       } else {
-        t += `Tomas: Ten days of paste went into that patch. I'm not saying that it was wrong. I'm asking who I write it down to.\n\n`;
+        t += `Tomas: Ten days of paste went into that patch. It may well have been right. Who do I write it down to, though?\n\n`;
         t += `Elias: The seal holds. I've checked it twice today.\n\n`;
       }
       if (state.flags.ship_interrupt === "deferred") {
         t += `Elias: It made a noise, the last time it moved. Somebody was late answering. That's written down too.\n\n`;
       }
       t += `Tomas: Somebody pays for ${spend} in the end. I'd like to put it under people's names.\n\n`;
-      t += `Elias: Put it under the bulkhead. A bulkhead won't mind. People mind.\n\n`;
+      t += `Elias: Put it under the bulkhead. If you put it under people, they'll mind.\n\n`;
       t += `Tomas: That's why. Who does it go under, Commander?`;
       return t;
     },
@@ -358,7 +358,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
         const cut = state.flags.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
         t += `It's the first meal that you've grown yourselves, and it steams.${cut ? ` Tomas had picked it that morning, and it was in the pot when the annex went.` : ``} Tomas serves everybody. Then he puts one bowl down on the soil, at the end of ${cut ? `the beans` : `the bed`}. "One for the soil," says Tomas. "It's owed."${deadNames.length ? ` Then he says who it's from: ${deadNames.join(", ")}.` : ``}\n\n`;
       } else {
-        t += `It's paste, and you all eat it together at the empty racks, on purpose. "We eat it in here so that the room stays a room," says Tomas.`;
+        t += `It's paste, and you all eat it together at the empty racks, on purpose. "We'll have it in here," says Tomas. "If we don't, nobody will ever want to come in again."`;
         // SUN-DEATH-REACTIONS-01: the table Tomas shared keeps its empty places (the soil bed above names them).
         const gone = deadSinceTether();
         if (gone.length) t += ` He has left a space at the rack for ${whatRemainsJoinNames(gone)}, and nobody stands in it.`;

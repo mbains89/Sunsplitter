@@ -62,7 +62,7 @@ ${TETHER_ASKS.elias}`;
       const rushed = !!state.flags.tether_rushed;
       return `Mira is going out on the line, to catch Tomas's garden and ride it in. You've got the winch.
 
-"I'm the only person who knows where that collar breaks," she says. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
+"I'm the only person who knows where that collar breaks," she says. "So I have to go. I'm also the one who mends the drive, so I shouldn't. Write down that I said both."
 
 ${rushed ? `Mira: Fourteen, as I said. I've got hold of it.` : `Mira: It's beautiful, you know. I've got hold of it.`}
 

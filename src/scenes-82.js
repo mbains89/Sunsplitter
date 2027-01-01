@@ -103,7 +103,7 @@ Sela looks at you.`;
       { text: "\"Read them out at yellow, with the rest of the names.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { eaten: "read" }, affinity: { sela: 2 },
         reply: [{ who: "sela", text: `She reads out all thirty-one, after the people.` }, { who: "tomas", text: `When she gets to the bean Tomas says, "That was a good one." Then he has to go and stand in the corridor.` }] },
       { text: "\"Give him thirty-one pots. He can pay it back one at a time.\"", next: "lives_back", effects: { supplies: -4, cohesion: 2 }, flag: { eaten: "owed" }, trust: { tomas: 4 },
-        reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be the ones that came afterward. I do not think that anybody is offered more than that." She is already counting out the pots.` }] },
+        reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be new ones. I will put them on the list, underneath the old ones." She is already counting out the pots.` }] },
       { text: "\"He was starving. Tear it up.\"", next: "lives_back", flag: { eaten: "torn" }, affinity: { tomas: 3 }, trust: { sela: -3 },
         reply: [{ who: "sela", text: `"No," says Sela. She folds the list in four. "He ate them, and he is alive, and I am glad of it. I am also keeping the list." She says it to you, but it's Tomas who looks as if somebody has let go of his collar.` }] }
     ]

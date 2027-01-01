@@ -93,7 +93,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
     if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
     if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word.\n\n${livesMealLine()}`;
     if (isAlive("mira")) say.mira = `${bayBare() ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${bayBare() ? "Mira" : "She"} looks at the big bowl until somebody passes it to her.\n\n`;
-    if (isAlive("jiro")) say.jiro = bayBare() ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
+    if (isAlive("jiro")) say.jiro = bayBare() ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "I've got the date that it went in. I never thought to leave a line for eating it."\n\n`;
     if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !bayBare() ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) say.sela = `Sela asks if she may say something first. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
     if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this."\n\n`;
@@ -276,7 +276,7 @@ ${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. Th
 She puts the cord with her command key round your neck, and gets it to hang straight.
 
 Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't ask.`;
-    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I agreed with you. I still do. It's harder to read from here.`
+    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I agreed with you. I still do. I didn't think that it would be me.`
       : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when one of them's the only way to mend it.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
     return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: It's your order. How do I stop this?`;

@@ -33,9 +33,9 @@ function berthUntold() {
 const WHERE_TO = {
   jiro: { order: "hold",
     put: `Jiro's says DAY 181.`,
-    says: `"I put a date," says Jiro. He turns his pencil over. "I'd like it noted that it's also a preference. I've spent my life saying where things are. I'd like to have pointed at something, once, and then stood on it."`,
+    says: `"I put a date," says Jiro. He turns his pencil over. "It's when we'd get there. I'd also like to go. I thought that I'd better say that part out loud."`,
     other: {
-      comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd like it noted that it was a good one."`,
+      comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd got the times down to the minute."`,
       transmission: `"Day 181 will still happen," says Jiro. "I'll go up and look at it go by. There'll be a second chair. I'd draw no conclusion from the chair."`,
       endure: `"Then it's going to be a planet that we went past," says Jiro. He writes that down, with the time. He leaves himself a line underneath for what he thinks about it. He looks at the line for a while, and then he rules it off.` } },
   amara: { order: "turn",
