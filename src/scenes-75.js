@@ -82,9 +82,9 @@ The drug locker is beside it. It's locked. The key is on a hook next to it, with
   },
 
   // PRE: lighter_ward | WRITES: lighter by choice; declared supplies and cohesion | DEATH: none
-  // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
+  // IMAGE: images/lighter_book.jpg (people-free)
   lighter_book: {
-    image: "images/art_r2_vault_racks.jpg",
+    image: "images/lighter_book.jpg",
     text: () => {
       let t = `It's the signing-out book for the locker. There are four columns: what, how much, for whom, and signed.
 

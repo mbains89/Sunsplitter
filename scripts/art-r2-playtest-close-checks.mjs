@@ -42,7 +42,7 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
     deadFallback: "images/corridor_pressure_3.jpg"
   },
   act3_lethal_elias_sealant: {
-    expected: "images/work_elias.jpg",
+    expected: "images/sealed_door.jpg",
     forbidden: ["images/bond_elias.jpg", "images/quiet_elias.jpg", "images/elias.jpg"],
     textNeedle: "cartridges",
     leftover: { id: "bond_elias", image: "images/bond_elias.jpg" },
@@ -64,7 +64,7 @@ const LOCKED_HASHES = {
   "images/shower_lena.jpg": "cd0981c0d0e8b31f589658a77591aa73996547707567016d0f6a2a4f119cd097",
   "images/shower_amara.jpg": "588ba8e67d7c1c6f44e38f26da7f25f15a412283c65ffed55831b54065e827f9",
   "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
-  "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
+  "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
   "images/bond_elias.jpg": "d86d8fec8335efbb16566e13bcc0e49d1b76936c6174f3343c117e06f56057e3",
   "images/rear_amara.jpg": "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737" // SUN-HITL-LATE-SIX-01: owner-approved Grok card wT0pe (was the as-is plate)
 };
@@ -112,12 +112,12 @@ function sourceErrors() {
     }
   }
 
-  // HITL split: order → staged plate; sealant keeps work_elias; Mira/Sela tether keep tether_ride.
+  // HITL split: order → staged plate; sealant → sealed_door; Mira/Sela tether keep tether_ride.
   if (!engineSource.includes('return isAlive("elias") ? "images/act3_lethal_elias_order.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Elias lethal-order to act3_lethal_elias_order.jpg");
   }
-  if (!engineSource.includes('return isAlive("elias") ? "images/work_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
-    errors.push("engine no longer resolves living Elias sealant to work_elias.jpg");
+  if (!engineSource.includes('return isAlive("elias") ? "images/sealed_door.jpg" : "images/corridor_pressure_3.jpg"')) {
+    errors.push("engine no longer resolves living Elias sealant to sealed_door.jpg");
   }
   if (!engineSource.includes('return isAlive("elias") ? "images/act2_tether_hand_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Elias tether-hand to act2_tether_hand_elias.jpg");

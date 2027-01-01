@@ -312,9 +312,9 @@ function shipEndingLine() {
 registerScenes({
 
   // PRE: before faction_split or sun_payoff, once its reply has been answered | WRITES: leave_to by choice | DEATH: none
-  // IMAGE: REUSE images/berth_door_ajar.jpg, images/corridor_variant_2.jpg or images/four_notes_door.jpg, by telling (people-free)
+  // IMAGE: REUSE images/berth_door_ajar.jpg, images/corridor_variant_2.jpg or images/fault_panel_reply.jpg, by telling (people-free)
   ship_asks: {
-    get image() { return inTelling("images/corridor_variant_2.jpg", "images/berth_door_ajar.jpg", "images/four_notes_door.jpg"); },
+    get image() { return inTelling("images/corridor_variant_2.jpg", "images/berth_door_ajar.jpg", "images/fault_panel_reply.jpg"); },
     onEnter: () => state.flags.order_by ? undefined : "act3_spine_next",
     text: () => `${shipAsksText[inTelling("queue", "lights", "rules")]()}
 

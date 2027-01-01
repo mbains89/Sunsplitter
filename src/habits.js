@@ -75,7 +75,7 @@ const HABITS = {
       reply: () => [`They aren't being unkind. They've got a bet on. You'd have lost it. Then somebody opens the door, and there isn't any way of standing next to a door that looks like something else.`] },
     tap: { as: c => c.flag.tap === "wrench", warms: ["mira", "amara", "lena"], text: `Look in the cupboard underneath, first.`,
       reply: () => [`There's a box of washers in there, and there's another card. IF YOU ARE READING THIS, it says, THEN YOU HAVE TOUCHED IT. MIRA. You shut the cupboard. You tell them that it was only pipes.`] },
-    ship_asks: { as: c => c.flag.leave_to === "small", warms: ["sela", "mira", "amara", "lena", "elias"], text: `Scroll up first, and read what everybody else has been asked. Then type: THE SMALL THINGS.`,
+    ship_asks: { as: c => c.flag.leave_to === "small", warms: ["sela", "mira", "amara", "lena", "elias", "tomas", "jiro", "vess"], text: `Scroll up first, and read what everybody else has been asked. Then type: THE SMALL THINGS.`,
       reply: habitThen(`REQUEST 61. THE COMMANDER TALKS WHEN ASLEEP. MAY I ANSWER? Somebody has typed NO. Somebody else has typed YES, and that one's later. You go back down to the bottom of the page.`) }
   } },
   joker: { name: "Jokes at the wrong moment", fact: "You were very funny, and never when it would have helped.", at: {

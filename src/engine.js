@@ -444,6 +444,7 @@ function beginFreshCampaign(opts) {
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
+  const hadLoves = lastLoves(slot); // SUN-ROMANCE-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -465,6 +466,7 @@ function beginFreshCampaign(opts) {
     if (lastSideStories) state.flags.sides_was = lastSideStories;
     if (lastCalls) state.flags.alarms_was = lastCalls;
     if (hadVisits) state.flags.visits_was = hadVisits;
+    if (hadLoves) state.flags.loves_was = hadLoves;
   }
   state.flags.round = round; // SUN-OTHER-ORDERS-01: the draw asks which run this is
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
@@ -797,8 +799,8 @@ const PASSED_SCREENS = new Set(["act2_spine_next", "act3_spine_next", "spine_lat
 
 // The one plain way out of a folded screen, or null when the screen has to be shown.
 function foldedExit(id) {
-  if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1")) return null;
-  const list = scenes[id].choices, open = nightChoices(id, habitChoices(id, typeof list === "function" ? list() : list)).filter(choiceHasItsPeople);
+  if (!(FOLDED_SCREENS.has(id) || PASSED_SCREENS.has(id)) || !eventOrderDrawn("act1") || nightClueAt(id)) return null; // SUN-FIRST-NIGHT-01: something to notice keeps the screen
+  const list = scenes[id].choices, open = habitChoices(id, typeof list === "function" ? list() : list).filter(choiceHasItsPeople);
   const only = open.length === 1 && open[0];
   if (only && ["breath_after", "custody_after"].includes(id) && state.promises.tomas === "broken") return null;
   if (only && id.startsWith("observation_nightshift_") && state.promises.lena === "made") return null; // he is carried in on the next one (prom_line)
@@ -1026,7 +1028,7 @@ function showScene(id, opts) {
   choicesEl.innerHTML = "";
 
   const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
-    : habitsPay(id, weighedChoices(id, nightChoices(id, askTheCrew(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))))); // SUN-BUTTON-ORDER-01; SUN-ASK-THE-CREW-01
+    : habitsPay(id, weighedChoices(id, askTheCrew(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))))); // SUN-BUTTON-ORDER-01; SUN-ASK-THE-CREW-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1944,13 +1946,13 @@ function resolveSceneImageUngated(id, scene) {
     return isAlive("elias") ? "images/elias.jpg" : "images/corridor_pressure_3.jpg";
   }
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living order uses staged event_id plate;
-  // sealant keeps work_elias.jpg. Dead fallback unchanged.
+  // sealant shows the door itself (SUN-GPT-PICTURES-10). Dead fallback unchanged.
   if (id === "act3_lethal_elias_order") {
     if (eliasInside()) return "images/corridor_pressure_3.jpg"; // SUN-TWO-ALARMS-01: he is on the far side of the door
     return isAlive("elias") ? "images/act3_lethal_elias_order.jpg" : "images/corridor_pressure_3.jpg";
   }
   if (id === "act3_lethal_elias_sealant") {
-    return isAlive("elias") ? "images/work_elias.jpg" : "images/corridor_pressure_3.jpg";
+    return isAlive("elias") ? "images/sealed_door.jpg" : "images/corridor_pressure_3.jpg";
   }
   if (id === "pregnancy_check") {
     return isAlive("lena") ? "images/lena.jpg" : "images/corridor_pressure_3.jpg";
@@ -2104,7 +2106,7 @@ const PLATE_FACES = {
   "images/corridor_pressure_1.jpg": ["tomas"],
   "images/corridor_pressure_2.jpg": ["tomas"],
   "images/medbay_dim.jpg": ["lena", "jiro"],
-  "images/cut_out.jpg": ["mira", "amara", "sela"],
+  "images/cut_out.jpg": ["amara", "sela"],
   "images/vault_reveal.jpg": ["sela"],
   // SUN-HITL-SHADOW-02: rosters checked by eye against the official portraits (2026-11-05). Uncertain
   // calls list the likelier crew member so the gate errs toward the empty fallback.
@@ -2118,7 +2120,7 @@ const PLATE_FACES = {
   "images/act3_reckoning_burn_stale.jpg": ["mira"],
   "images/act3_reckoning_burn_verified.jpg": ["mira", "tomas"],
   "images/act3_reckoning_delay.jpg": ["mira", "amara", "tomas"],
-  "images/act3_reckoning_cut.jpg": ["elias", "jiro", "tomas"],
+  "images/act3_reckoning_cut.jpg": ["jiro"],
   "images/act3_reckoning_briefing.jpg": ["lena", "jiro", "sela"],
   "images/observation_nightshift.jpg": ["jiro"],
   "images/observation_nightshift_ask.jpg": ["jiro"],
@@ -2263,6 +2265,8 @@ const PLATE_FACES = {
   // SUN-GPT-PICTURES-08: each made for its scene, where a borrowed picture showed somebody else or nobody.
   "images/crisis_pump.jpg": ["mira"], "images/vault_opens.jpg": ["mira", "elias"],
   "images/sofa_out.jpg": ["elias", "tomas", "jiro"], "images/locked_in.jpg": ["elias"], "images/half_after.jpg": ["mira", "jiro"],
+  // SUN-GPT-PICTURES-09
+  "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2320,7 +2324,12 @@ const PLATE_FACE_FALLBACK = {
   "images/vault_opens.jpg": "images/art_r2_vault_racks.jpg",
   "images/sofa_out.jpg": "images/corridor_bunks_music.jpg",
   "images/locked_in.jpg": "images/spine_late_night.jpg",
-  "images/half_after.jpg": "images/art_r2_observation_wreck.jpg"
+  "images/half_after.jpg": "images/art_r2_observation_wreck.jpg",
+  // SUN-GPT-PICTURES-09: the same place with nobody in it.
+  "images/slate_found.jpg": "images/galley.jpg",
+  "images/book_slate.jpg": "images/observation_bridge_alt_2.jpg",
+  "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
+  "images/tap_flood.jpg": "images/after_supper_cold.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];

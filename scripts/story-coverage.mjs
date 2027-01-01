@@ -41,7 +41,7 @@ async function play(files, seed, seconds) {
   ev(`window.confirm = () => true; var pick = n => Math.floor(Math.random() * n);
     // The buttons that a player who is close to one person, or who doesn't mind the price, would sooner press.
     var liked = (who, hard) => { const scene = scenes[state.scene], all = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [];
-      return nightChoices(state.scene, orderedChoices(state.scene, all)).filter(choiceHasItsPeople).filter(choiceIsOpen).map(c =>
+      return orderedChoices(state.scene, all).filter(choiceHasItsPeople).filter(choiceIsOpen).map(c =>
         who ? (c.affinity && c.affinity[who] > 0) || (c.trust && c.trust[who] > 0) || c.tag === "private" : hard && c.effects && Object.values(c.effects).some(n => n < -4)); };`);
   // For each piece of text, whether it was run since the last time of asking: the smallest stretch of code around it says so,
   // and the largest are marked first.

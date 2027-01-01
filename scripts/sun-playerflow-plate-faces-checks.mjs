@@ -51,6 +51,12 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/sofa_out.jpg": ["elias", "tomas", "jiro"],
     "images/locked_in.jpg": ["elias"],
     "images/half_after.jpg": ["mira", "jiro"],
+    // SUN-GPT-PICTURES-09
+    "images/cut_out.jpg": ["amara", "sela"],
+    "images/act3_reckoning_cut.jpg": ["jiro"],
+    "images/slate_found.jpg": ["jiro"],
+    "images/tap_flood.jpg": ["elias", "tomas", "jiro"],
+    "images/tomas_bare_racks.jpg": ["tomas"],
     "images/act3_reckoning_pattern.jpg": ["tomas", "lena", "mira", "sela"],
     "images/arc_future_3.jpg": ["mira", "jiro"],
     "images/power_crisis.jpg": ["mira"],

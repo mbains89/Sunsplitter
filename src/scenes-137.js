@@ -269,7 +269,7 @@ function listBoatText() {
     `There's one seat in it. There's a coat on the seat, a big one, very neatly folded, and there's a flask on the coat. Somebody has tied a label to the flask. WELL DONE, BROTHER, it says.`,
     `There's one seat in it, and one flask, and one cup. There's a passenger list by the hatch, printed, with a line on it for a name. There's one line. Somebody has left him a coat, and a pair of slippers.`,
     `There's one seat in it, and a big coat laid over the back, with a flask in the pocket. It has been kept warm for you. There's music on, very low.`);
-  let t = `You blink a lamp at it, and it comes. It's very clean, and about as big as a bath with a lid on, and there's a light in the window. ${sela ? `Sela crosses over with you on the line. ` : ``}The hatch opens before you've touched it.
+  let t = `You blink a lamp at it, and it comes. It's very clean, without a scratch on it, and about as big as a bath with a lid on. ${sela ? `Sela crosses over with you on the line. ` : ``}The hatch opens before you've touched it.
 
 ${seat}`;
   if (sela) t += `

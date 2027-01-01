@@ -7,7 +7,8 @@
  *                 scripts/verify/shared.mjs (ROOT) and scripts/check-helpers.mjs (loadPlaywright, serveGame);
  *   UNKNOWN_NAME  the game uses a name that nothing declares where it is used: a slip of the pen, or something that was renamed.
  *                 In a line that few runs reach, no played run would find it;
- *   TWICE         two src files declare the same name at the top. The later one takes the place of the first without a word;
+ *   TWICE         two src files declare the same name at the top, or one table has the same key twice. The later one takes the place of
+ *                 the first without a word;
  *   LOCKS_TWICE   two locks in artifacts/LOCKS.md have the same number;
  *   SCENE_GONE    a scene of the base branch is gone. A save can be parked on it: give it an exit in
  *                 RETIRED_SCENE_EXITS (src/engine-save.js).
@@ -99,6 +100,10 @@ export function unknownNames(src) {
       if (!BROWSER.has(node.name) && !scopes.some(scope => scope.has(node.name))) errors.push(`UNKNOWN_NAME ${path}:${node.loc.start.line}: nothing declares ${node.name} here.`);
       return;
     }
+    if (node.type === "ObjectExpression") {
+      const keys = node.properties.filter(one => one.kind === "init" && !one.computed).map(one => String(one.key.name ?? one.key.value));
+      for (const key of new Set(keys.filter((key, at) => keys.indexOf(key) !== at))) errors.push(`TWICE ${path}:${node.loc.start.line}: this table has ${key} twice.`);
+    }
     if (isFunction(node)) scopes = [new Set([...node.params.flatMap(namesIn), ...(node.id ? [node.id.name] : []), ...declared(node)]), ...scopes];
     for (const child of inside(node)) {
       const label = !node.computed && (child === node.property || child === node.key && !node.shorthand) || child === node.label;
@@ -138,6 +143,7 @@ function selfTest() {
     scenesGone(["wake", "gone", "folded"], ["wake"], ["folded"]),
     unknownNames({ "src/a.js": "const a = { b: 1 }, { c, d: [e] } = a;\nfunction f(g = e) { try { return a.b + c + g; } catch (h) { return () => h + typo; } }\n" }),
     unknownNames({ "src/a.js": "function f() {}", "src/b.js": "const f = 1;" }),
+    unknownNames({ "src/a.js": "const f = { a: 1, b: { a: 2 }, a: 3 };" }),
     locksTwice("| L-001 | LOCKED | a |\n| L-002 | LOCKED | b, see L-001 |\n| L-001 | LOCKED | c |")
   ];
   if (bad.some(errors => errors.length !== 1)) throw new Error(`tidy-code self-test: ${JSON.stringify(bad)}`);

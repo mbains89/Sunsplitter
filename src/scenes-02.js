@@ -119,9 +119,9 @@ registerScenes({
   },
   // PRE: lower-ring crisis, every second run (torchInside): the air of the whole ship goes to the ring, and Sela cuts | WRITES: flags.ring, trust and affinity by choice
   // DEATH: none | DEAD SPEECH/APPEARANCE: Lena, Elias, Mira, Amara and Sela are living (torchInside); otherwise a line with no names
-  // IMAGE: REUSE images/self_risk.jpg (somebody in a coat at the wheel of a hatch, with sparks)
+  // IMAGE: REUSE images/press_wheel.jpg (your hands on a wheel)
   other_side: {
-    image: "images/self_risk.jpg",
+    image: "images/press_wheel.jpg",
     get text() {
       if (!everybodyEarly()) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
       return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. There are sparks behind the hatch, and then there aren't.

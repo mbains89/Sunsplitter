@@ -129,7 +129,7 @@ There's a key behind the pilot's seat, about as long as your finger. It's the on
   },
 
   endure: {
-    image: "images/rogue_planet.jpg",
+    image: "images/dark_planet.jpg",
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
       let t = toldThird() ? `${THIRD_LATE.order_endure()}\n\n` : `The planet goes by on a Thursday.
@@ -186,7 +186,7 @@ function orderEndingLine() {
 registerScenes({
 
   // PRE: orderScene() | WRITES: last_order by choice | DEATH: none
-  // IMAGE: images/drive_key.jpg, or REUSE corridor_pressure_3.jpg, corridor_variant_3.jpg, rogue_planet.jpg (people-free)
+  // IMAGE: images/drive_key.jpg, or REUSE corridor_pressure_3.jpg, corridor_variant_3.jpg, dark_planet.jpg (people-free)
   order_out: {
     get image() { return (ORDER_OUT[state.flags.final] || ORDER_OUT.hold).image; },
     onEnter: () => orderScene() ? undefined : lastScene(),

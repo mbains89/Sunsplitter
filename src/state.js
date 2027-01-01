@@ -406,8 +406,10 @@ function eventHandoff(id) {
 // SUN-THIRD-RUN-01: round ("1" | "2" | "3"; which of three texts a scene that every run meets more than once uses, the next one
 //   after last run's). Written beside telling; an older save goes by its telling. runRound and byRound, src/tellings.js.
 // SUN-FIRST-NIGHT-01 (L-070): night (what this run can notice about the first night, or "none"), night_found (what it
-//   has looked at), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
+//   has looked at), night_met (what was on a screen, looked at or not: SUN-LATE-BOAT-PAYS-01), night_known (what the runs before it had). Ids of NIGHT_CLUES joined with "-", in written order; unset in
 //   an older save, which shows nothing. They change no outcome. src/first-night.js.
+// SUN-LATE-BOAT-PAYS-01: night_door ("open": this run has door six; "arrived" | "crew" | "lit": what was done there; "told": an earlier run had it), door_mark ("name" | "circles": what
+//   the crew put on the door). Read by the clue draw, small-answers.js and What Remains. Unset in an older save. src/scenes-149.js.
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
@@ -452,6 +454,8 @@ function eventHandoff(id) {
 //   has, a key of the list of the same name), and sides_was (the ones of the runs before, latest first, joined with "-").
 // SUN-FREE-TIME-AGAIN-01, src/free-time-again.js: visits (this run's hours with a friend, joined with "-"; a 2 after one is the other way of it),
 //   visits_was (the runs before, latest first) and hang_now (what each has said of this run, "who.key").
+// SUN-ROMANCE-AGAIN-01, src/love-again.js: loves (which way this run's scenes round a romance went, "bond_mira.2", joined with "-"; ".s" after one: she
+//   said something about this run first) and loves_was (the runs before, latest first). date_<name> has three more values, for the second evening out.
 // SUN-OTHER-ORDERS-01, src/other-orders.js: others (the orders that only a second or a third run offers, those given, joined with "-"); and two more
 //   values each for priority ("sleep" | "count") and signal ("answer" | "light").
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
@@ -692,7 +696,7 @@ const sceneImages = {
   act3_vault_face_read: "images/vault.jpg",
   act3_spine_next:      "images/corridor_vault_ajar.jpg",
   act3_lethal_elias_order: 'images/act3_lethal_elias_order.jpg',
-  act3_lethal_elias_sealant: "images/work_elias.jpg",
+  act3_lethal_elias_sealant: "images/sealed_door.jpg",
   // 0.24 Vess arrival + short asymmetric romance (closest existing plates)
   vess_signal:          "images/vess_signal.jpg",
   // SUN-DIET-VESS-MERGE-01: vess_cost retired into vess_signal; images/vess_cost.jpg stays on disk, unmapped.
@@ -733,7 +737,7 @@ const sceneImages = {
   reckon_public:   "images/reckon_public.jpg",
   reckon_truth:    "images/observation_reckon.jpg",
   reckon_summary:  "images/observation_reckon.jpg",
-  reckon_suppress: "images/observation_reckon.jpg",
+  reckon_suppress: "images/after_supper_cold.jpg",
   final_choice:    "images/final_choice.jpg",
 
   // SUN-HITL-WIRE-01 — Muse 87-slot adds (Slot15 arc_future_2 HOLD omit)
@@ -1636,7 +1640,7 @@ function crewEpilogues() {
 
   // Rourke: the opening dead. SUN-BLEAK-ENDING-HONESTY-01 (decision 21): his death and its cause are
   // the reflection line's; the paragraph opens on him, like the others, with his crew-sheet fact.
-  if (dead("rourke")) out.push(`Rourke was dead when the run ended. He had been docking crew, and knew the ship better than most; the rest of the crew learned it without him.`);
+  if (dead("rourke")) out.push(`Rourke was dead when the run ended. He had been docking crew, and knew the ship better than most; the rest of the crew learned it without him.${{ arrived: ` He let twelve people in at door six. The ship has it written down.`, crew: ` He opened door six for twelve people, and the crew know it now.`, lit: ` He opened door six for twelve people. You know it, and you've told nobody. The lamp's still lit.` }[state.flags.night_door] || ""}`);
 
   // Lena — a clinical fact and one detail.
   {

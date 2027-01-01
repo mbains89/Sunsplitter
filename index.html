@@ -519,6 +519,18 @@
         <h3 class="ending-subheading hidden" id="what-remains-road-heading">Something else was possible</h3>
         <div class="ending-text hidden" id="what-remains-road"></div>
       </section>
+      <!-- SUN-LATE-BOAT-PAYS-01 (L-070): filled by renderRemainsNight (src/memory-board.js), passed by once it's known what happened. -->
+      <section class="remains-page memory-night hidden" id="remains-page-night">
+        <h2 class="ending-title" id="remains-night-heading" tabindex="-1">The first night</h2>
+        <p class="ending-text" id="remains-night-lead"></p>
+        <ul id="remains-night-found" aria-labelledby="remains-night-heading"></ul>
+        <p class="ending-text" id="remains-night-missed"></p>
+        <h3 id="remains-night-question"></h3>
+        <div id="remains-night-answers" role="group" aria-labelledby="remains-night-question"></div>
+        <div id="remains-night-verdict" role="status"></div>
+        <h3 id="remains-night-earlier">Found before</h3>
+        <ul id="remains-night-before" aria-labelledby="remains-night-earlier"></ul>
+      </section>
       <section class="remains-page hidden" id="remains-page-crew">
         <h2 class="ending-title" id="what-remains-crew-heading" tabindex="-1">The crew</h2>
         <div class="ending-text" id="what-remains-crew"></div>
@@ -835,6 +847,7 @@ function acknowledgeTone() {
 <script src="src/scenes-146.js"></script>
 <script src="src/scenes-147.js"></script>
 <script src="src/scenes-148.js"></script>
+<script src="src/scenes-149.js"></script>
 <script src="src/keepsakes.js"></script>
 <script src="src/first-night.js"></script>
 <script src="src/small-answers.js"></script>
@@ -890,6 +903,8 @@ function acknowledgeTone() {
 <script src="src/last-hour.js"></script>
 <script src="src/shorter-run.js"></script>
 <script src="src/other-orders.js"></script>
+<script src="src/love-again-stories.js"></script>
+<script src="src/love-again.js"></script>
 <script src="src/scene-heads.js"></script>
 <script src="src/tellings.js"></script>
 <script src="src/tellings-1-first-orders.js"></script>

@@ -478,6 +478,8 @@ const SCENE_HEADS = {
   mugs: "Vess has dropped a mug || What do you do about Vess?",
   six_mugs: "Vess, and what came of the mugs || What do you do about Vess?",
   wire: "Emergency | A fire in the growing bay || How do you stop the fire?",
+  door_six: "Door six, the middle of the night | You know what tore the ring || What does the ship tell them?",
+  door_told: "Galley, breakfast | What happened on the first night || What goes on door six?",
   wire_after: "Corridor, four in the morning | A bell, and no fire || What do you say to Amara?",
   rounded: "Emergency | We aren't where we thought || Which number do you trust?",
   rounded_after: "Navigation | Jiro is late with the fix || How do you help Jiro?",
@@ -696,7 +698,7 @@ const SCENE_HEADS = {
 
 // { place, title, ask } for a scene, or null. A line with no bar is a title by itself.
 function sceneHead(id) {
-  const [line, ask] = (Object.prototype.hasOwnProperty.call(SCENE_HEADS, id) ? SCENE_HEADS[id] : "").split(" || ");
+  const [line, ask] = (loveDate(id)?.head || (Object.prototype.hasOwnProperty.call(SCENE_HEADS, id) ? SCENE_HEADS[id] : "")).split(" || "); // loveDate: src/love-again.js
   if (!line) return null;
   const at = line.indexOf(" | "), title = at < 0 ? line : line.slice(at + 3);
   return { place: at < 0 ? "" : line.slice(0, at), title, ask: ask || (title.endsWith("?") ? title : "") };

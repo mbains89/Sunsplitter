@@ -15,6 +15,7 @@
 #asks { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-bottom: 8px; }
 #asks p { margin: 0; color: var(--dim); font: 400 calc(0.94rem * var(--reader-size, 1))/1.35 var(--font-ui); }
 #asks button { min-height: 44px; padding: 9px 14px; border: 1px solid #8a95a3; border-radius: 8px; background: var(--bg); color: var(--bright); font: 400 calc(1rem * var(--reader-size, 1))/1.25 var(--font-ui); text-align: left; cursor: pointer; touch-action: manipulation; }
+#asks button[data-closer]:not(.asked) { border-color: var(--gold); color: var(--gold); }
 #asks button.asked { border-color: #48515d; color: #8f98a4; }
 #asks button.asked::after { content: " \2713"; }
 /* A button says the order first. */
@@ -149,6 +150,7 @@
 #turn-bar .turn-gone { visibility: hidden; }
 #turn-bar #turn-ask { box-shadow: inset 0 0 0 1px #8a95a3; color: var(--bright); }
 #turn-bar #turn-ask.asked { box-shadow: inset 0 0 0 1px #48515d; color: #8f98a4; }
+#turn-bar #turn-ask.turn-closer { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }
 #turn-bar :is(#turn-ask.turn-gold, #reveal-next) { background: var(--gold); color: #17110a; font-weight: 600; box-shadow: none; }
 #turn-bar #reveal-controls { position: static; flex-direction: row-reverse; gap: 4px; margin: 0; padding: 0; background: none; box-shadow: none; }
 #turn-bar #reveal-next { min-width: 104px; padding: 0 16px; }

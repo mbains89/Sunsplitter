@@ -129,7 +129,7 @@ function closeMorningLine(who, others) {
     amara: `"I know about ${others}," says Amara. She hands you a bowl. "I'm jealous, love. It's like a stitch. You needn't do anything about it, and I'll not run on it. Eat that."`,
     sela: `"I know about ${others}," says Sela. "I was jealous this morning. It lasted from the galley to the second circle. I thought that you should have the figure."`
   }[who];
-  return {
+  return loveMorning(who) || {
     lena: `Lena has changed your file. Under IN CASE OF EMERGENCY it used to say "none." Now it says "obviously." "It's administrative," she says. "Now give me the ship."`,
     mira: `Mira shows you the log. She has entered the hour as PRIVATE. It wouldn't close until she'd given a reason, so she has given one. It says, "Wanted to."`,
     amara: `Amara tells the whole galley. She does it while she's handing out the bowls, before anybody has had time to whisper. "So now you know," she says, "and you can all go back to looking at your dinners."`,

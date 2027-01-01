@@ -5,11 +5,12 @@
 let remainsAt = "remains-page-faces";
 
 function remainsPages() {
-  return ["faces", "run", "crew", "table", "keep"].map(name => document.getElementById("remains-page-" + name))
+  return ["faces", "run", "night", "crew", "table", "keep"].map(name => document.getElementById("remains-page-" + name))
     .filter(page => page && (["remains-page-faces", "remains-page-run", "remains-page-keep"].includes(page.id) || remainsPageHas(page.id)));
 }
 // What each of the other pages is for. Read when a page is turned, because a notebook can be gone by then.
 function remainsPageHas(id) {
+  if (id === "remains-page-night") return !!document.getElementById("remains-night-lead").textContent; // SUN-LATE-BOAT-PAYS-01
   const parts = { "remains-page-crew": ["what-remains-crew"], "remains-page-table": ["what-remains-ship", "notebooks", "log-line"] }[id];
   return parts.some(part => !document.getElementById(part).classList.contains("hidden"));
 }

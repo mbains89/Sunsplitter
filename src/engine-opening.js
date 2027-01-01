@@ -87,9 +87,9 @@ const OPENING_CREW = [
     text: "Amara Vale, who grows the food, is calling out names, one at a time, and waiting after each one. Sela sits on a crate at the end of the row, and listens to all of them." },
   { who: ["tomas"], whole: true, art: "images/opening_seeds.jpg", alt: "Tomas leans over a tray of seedlings, his eyes down and one hand on the soil.",
     text: "Brother Tomas, who runs the growing annex, has taken the last of the seeds out there. He says good night to them." },
-  { who: ["jiro"], art: "images/opening_blister.jpg", alt: "Jiro draws on a star chart under a dome of stars. Behind him, one small dark red world.",
+  { who: ["jiro"], art: "images/opening_blister.jpg", alt: "Jiro draws on a star chart in a small dark room under a glass dome. Outside it, one small dark red world.",
     text: "Jiro Okada, the navigator, is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
-  { who: ["rourke"], art: "images/opening_keys.jpg", alt: "Rourke in a dark corridor, a ring of keys in his hand, looking at something off to one side.",
+  { who: ["rourke"], art: "images/opening_keys.jpg", alt: "Rourke in a dark corridor, four electronic keys on a clip in his hand, looking at something off to one side.",
     text: "Marcus Rourke, docking crew, is whistling in the tube. He stops. There's something at door six. He gets out his keys, and he goes to look." },
   { who: [], art: "images/opening_ring.jpg", alt: "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring.",
     text: "Then the docking ring tears open, with him in it, and the drive goes dark. Nobody else saw what it was. Lena goes in to get him." }

@@ -159,7 +159,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   const expectedHashes = {
     "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
     "images/tether_ride.jpg": "e4ea149a6f36b1a8eeb18db0ff2194faac3bead80866ef9000119cbc7c03c6cd",
-    "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
+    "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
   const fixture = runtime.evaluate(`(() => {
@@ -212,7 +212,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
 
 export function lethalEliasOrderImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; sealant keeps work_elias.
+  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; sealant shows sealed_door.
   const expected = "images/act3_lethal_elias_order.jpg";
   const forbidden = "images/bond_elias.jpg";
   const quietCup = "images/quiet_elias.jpg";
@@ -292,7 +292,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
 
 export function lethalEliasSealantImageTruthChecks(runtime) {
   const errors = [];
-  const expected = "images/work_elias.jpg";
+  const expected = "images/sealed_door.jpg";
   const forbidden = "images/bond_elias.jpg";
   const quietCup = "images/quiet_elias.jpg";
   const officialPortrait = "images/elias.jpg";
