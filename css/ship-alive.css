@@ -90,6 +90,10 @@ button.ship-room { cursor: pointer; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p.free-warns { -webkit-line-clamp: none; color: #ffb4a2; } /* what happens at ten is never cut short */
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text:has(> .free-warns) p:not(.free-warns) { display: none; }
+/* SUN-TOLD-WHOLE-01: nor is what comes back of something you said; the ship makes room for it. Where there isn't the height (a small phone, large text) it stays at two lines and a tap. */
+@media (min-height: 601px) {
+  html:not([data-text-size="larger"], [data-text-size="largest"]) #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p.free-told { -webkit-line-clamp: 8; }
+}
 /* Three lines in all, whatever the scene has to say. A tap shows the rest. */
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty) ~ p { display: none; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty):has(~ p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))::after { content: " …"; }
