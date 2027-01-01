@@ -54,6 +54,7 @@ function costText() {
   let t = `The long-range board lights up. There's a voice in it. It has been there for eleven months, and that's longer than the ship has had a crew.${{
     chase: f.tug ? ` It isn't the tug. The tug went quiet behind you a long time ago.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
     ignore: ` It isn't the one that you logged and left. That one only repeated itself.`,
+    answer: ` It isn't the one that you answered. That one never heard you.`, light: ` It isn't the one that you left a light for. That one never said if it had seen it.`,
     study: ` It isn't the one that you had forty percent of. This one gives you all of it.`
   }[f.signal] || ``}
 
@@ -487,6 +488,8 @@ registerScenes({
         chase: state.flags.tug ? `\n\nIt isn't what you turned the ship for. The tug went quiet behind you a long time ago. This was underneath it.` // SUN-TUG-BRANCH-01
           : `\n\nIt isn't the one that you turned the ship for. That one went thin, and never became anybody. This was underneath it.`,
         ignore: `\n\nThe last one that you logged only repeated itself. This one is asking for something.`,
+        answer: `\n\nIt isn't the one that you answered. That one never heard a word of it. This one stops, and waits for you.`, // SUN-OTHER-ORDERS-01
+        light: `\n\nIt isn't the one that you left a light for. Whoever that was never said if they'd seen it.`,
         study: `\n\nIt isn't the one that you had decoded. That was forty percent of a name, and then nothing. This one gives you all of it.`
       }[state.flags.signal] || ``;
       t += `\n\n"Authentication request, protocol three," says the voice. "Dawnbreak fragment. Sole survivor. Request docking on your aft collar. Acknowledge." It's a woman's voice, quite flat, and she gives the time after it. She has been her own captain for six years. Then, much faster: "Please. That isn't in the protocol."`;

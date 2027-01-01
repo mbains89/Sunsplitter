@@ -64,7 +64,7 @@ export function newRunChecks(runtime) {
         const drawn = String(flags[group.left]).split("-"), keys = Object.keys(group.entries);
         if (group.draw) { // SUN-EARLY-EVENTS-01: some of them, always the seal, and otherwise none that last run had
           const was = String(flags.act1_was || "").split("-");
-          if (!(big ? [2, 3].includes(drawn.length) : drawn.length === group.draw) || new Set(drawn).size !== drawn.length || !group.always.every(key => drawn.includes(key)) || flags.act1_drawn !== flags[group.left]
+          if (!(big ? [2, 3].includes(drawn.length) : drawn.length === group.draw) || new Set(drawn).size !== drawn.length || !(big && flags.round === "2" || group.always.every(key => drawn.includes(key))) || flags.act1_drawn !== flags[group.left]
             || !drawn.every(key => keys.includes(key) && (group.always.includes(key) || !was.includes(key)))) continue;
           delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
         } else if (flags.calls_drawn === flags[group.left] && (big ? drawn.length === 3 && new Set(drawn).size === 3 && drawn.filter(key => keys.includes(key)).length === 2 && drawn.every(key => CALL_KEYS.includes(key)) : drawn.sort().join() === keys.sort().join())) { // SUN-REVIEW-SAVES-01: kept for the same ship. SUN-OTHER-FOUR-01: two of the three, and one of the other four

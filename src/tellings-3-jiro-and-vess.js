@@ -222,6 +222,7 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
     let t = `Somebody is calling you on the long-range radio, and this time it isn't a recording.${{
       chase: f.tug ? ` It isn't the tug. The tug is a long way behind you.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
       ignore: ` It isn't the one that you logged and left. This one stops, to give you a chance to answer.`,
+      answer: ` It isn't the one that you answered. This one leaves you room to do it.`, light: ` It isn't the one that you left a light for. This one's close.`,
       study: ` It isn't the one that you got forty percent of. This one gives its whole name.`
     }[f.signal] || ``}
 
@@ -451,6 +452,7 @@ You read that one again, out loud. It sounds like somebody being called in for s
     let t = `The long-range board is telling you the time. It's a woman's voice, and it's quite flat. It says the hour, and the minute, and then it says a date.${{
       chase: f.tug ? ` The tug never sounded like this.` : ` You turned the ship round once for a signal, and it never turned into anybody. This is somebody.`,
       ignore: ` You logged a signal once, and left it. It never stopped to breathe. This one does.`,
+      answer: ` You talked to a signal once, and it went on as if you hadn't. This one has stopped talking, so that you can.`, light: ` You left a light behind for a signal once, and nobody ever said if they'd seen it. This is somebody.`,
       study: ` You got forty percent of a name out of a signal once. This isn't that name. You can hear all of it.`
     }[f.signal] || ``}
 

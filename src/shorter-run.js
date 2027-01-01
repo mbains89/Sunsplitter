@@ -46,7 +46,8 @@ function drawBigOrders() {
   f.side_long = pick(Object.keys(SIDE_LONG), was);
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
   f.side_turn = pick(Object.keys(SIDE_TURN), was);
-  f.act1_left = f.act1_drawn = drawnOrder([pick(EARLY_ALARMS, events), "seal", ...(SIDE_EVENTS[f.early_side] ? [SIDE_EVENTS[f.early_side]] : [])]);
+  const firstAlarm = pick(EARLY_ALARMS, events), other = f.round === "2" && !f.day && pick(EARLY_ALARMS.filter(key => key !== firstAlarm), events); // SUN-OTHER-ORDERS-01: every second run has two alarms and no last drum
+  f.act1_left = f.act1_drawn = drawnOrder([firstAlarm, other || "seal", ...(SIDE_EVENTS[f.early_side] ? [SIDE_EVENTS[f.early_side]] : [])]);
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.
   const own = f.own.split("-"), alarm = own.find(key => Object.values(OWN_ALARMS).includes(key)), gives = [...own].reverse().find(key => key !== alarm);
   f.own = own.filter(key => key !== gives).join("-");

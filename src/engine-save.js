@@ -590,13 +590,13 @@ function validImportedSnapshot(data) {
     leadership: ["together", "hard", "watch"], leadership_style: ["hard", "balanced", "soft"],
     manifest: ["read", "declined"], mid_arc: ["living", "future"],
     past: ["owned", "denied", "deal", "lena_only", "threatened", "deflected"], patch: ["failed", "aborted"],
-    planet: ["committed", "deferred"], power: ["cut", "burn", "risk"], priority: ["repairs", "ration", "planet"],
+    planet: ["committed", "deferred"], power: ["cut", "burn", "risk"], priority: ["repairs", "ration", "planet", "sleep", "count"],
     prom_line_other: ["mira", "jiro", "vess"], pursuit_amara_cost: ["vent_delay", "half"],
     pursuit_lena_cost: ["regen", "honest_regen"], pursuit_mira_cost: ["disclosed", "partial"],
     pursuit_sela_cost: ["vow", "private_vow"], reckon: ["public", "suppress", "memory", "truth"], berth_told: ["names", "chair", "said"], course_heard: ["again", "plain", "own"],
     rourke: ["stopped", "stayed", "tried", "ignored"], sela_attention: ["ignored", "present"],
     sela_vault_vow: ["accepted", "refused"], ship_interrupt: ["answered", "deferred", "remote"],
-    ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study"],
+    ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study", "answer", "light"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
     ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
@@ -620,6 +620,7 @@ function validImportedSnapshot(data) {
     if (key === "hour_asks") return isHourAsks(value);
     if (key === "supper_now") return Object.keys(HOUR_OPEN).includes(value); // SUN-WHOLE-STORIES-01, src/last-hour.js
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
+    if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";
