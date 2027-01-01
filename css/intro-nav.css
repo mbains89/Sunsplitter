@@ -156,8 +156,8 @@
   }
 }
 
-/* SUN-SCREENS-01: on a computer the whole picture stands beside the words, as in the game. Filling the width cut off heads, hands and keys. */
-@media (min-width: 1024px) and (min-height: 501px) {
+/* SUN-SCREENS-01: on a computer, and on a phone held sideways, the whole picture stands beside the words, as in the game. Filling the width cut off heads, hands and keys. */
+@media (min-width: 1024px) and (min-height: 501px), (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
   #cinematic-screen {
     --shot-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 72px) * 784 / 1168), 48vw);
   }
@@ -181,6 +181,8 @@
     padding: 0 8px;
     background: none;
   }
+}
+@media (min-width: 1024px) and (min-height: 501px) {
   #cinematic-body .cinematic-caption { /* over css/reader-settings.css, which sets it for a phone */
     font-size: calc(1.3rem * var(--reader-size, 1));
     line-height: calc(1.55 * var(--reader-leading, 1));

@@ -90,7 +90,7 @@
 }
 
 /* The one whose page was open. */
-.crew-chip.selected :is(img, i) {
+.crew-chip.selected :is(.face-crop, i) {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
 }
@@ -106,7 +106,7 @@
 /* SUN-TOP-BAR-01: the list under the bar is a row for each: the face, how they stand to you, and what there is to do. */
 #crew-panel .crew-chip {
   display: grid;
-  grid-template-columns: 36px auto minmax(0, 1fr) 76px;
+  grid-template-columns: 44px auto minmax(0, 1fr) 76px;
   align-content: center;
   column-gap: 8px;
   align-items: center;
@@ -114,11 +114,11 @@
   text-align: left;
 }
 
-#crew-panel .crew-chip > :is(img, i) {
+#crew-panel .crew-chip > :is(.face-crop, i) {
   grid-row: 1 / span 2;
-  width: 36px;
-  margin-right: 2px;
-  border-radius: 5px;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 8px;
 }
 
 #crew-panel .crew-chip > b {
@@ -147,7 +147,7 @@
   order: 1;
 }
 
-#crew-panel .crew-chip :is(img, i) {
+#crew-panel .crew-chip :is(.face-crop, i) {
   outline: 0;
 }
 

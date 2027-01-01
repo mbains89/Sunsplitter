@@ -156,8 +156,8 @@
 @media (max-width: 359px) { #turn-bar { padding-inline: 4px; } #turn-bar button { padding: 0 8px; } #turn-bar #reveal-next { min-width: 88px; padding: 0 10px; } }
 @media (max-width: 300px) { #turn-bar { gap: 0; } #turn-bar button { padding: 0 6px; font-size: 0.82rem; } #turn-bar #reveal-next { min-width: 72px; padding: 0 10px; } }
 
-/* On a phone held upright the line at the very bottom is only there when a save has gone wrong. The rest of it is in the menu. */
-@media (max-width: 1023px) and (orientation: portrait) {
+/* On a phone the line at the very bottom is only there when a save has gone wrong. The rest of it is in the menu. */
+@media (max-width: 1023px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
   #meta:not(:has(.save-status.visible.error)), #meta :is(.meta-actions, .save-hint) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -178,8 +178,8 @@
 /* SUN-WEEKS-01: the evenings left this week, and who has been waiting. */
 #free-time .week-wait { margin-top: 6px; color: var(--text); }
 #free-time .face { position: relative; }
-#free-time :is(.face-crop, .face i) { --zoom: 2.3; --tall: 1.12; aspect-ratio: 1 / 1.12; border-radius: 10px; }
-@media (min-width: 1024px) { #free-time .faces { --faces: 8 !important; } } /* one row, so that what there is to do is in sight */
+:is(#free-time, #what-remains-faces) :is(.face-crop, .face i) { --zoom: 2.3; --tall: 1.12; aspect-ratio: 1 / 1.12; border-radius: 10px; }
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) { #free-time .faces { --faces: 8 !important; } } /* one row, so that what there is to do is in sight */
 #free-time .face-week { position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 6px; font-size: 13px; line-height: 20px; text-decoration: none; background: var(--gold); color: #17120a; }
 #free-time .week-cooler { background: #9db4d3; }
 .week-takes { display: block; margin-top: 2px; color: var(--dim); }

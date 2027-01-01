@@ -430,12 +430,12 @@ export function sunPlayerflowPacedRevealChecks() {
       "G landscape: the plate keeps its 784x1168 frame, pinned in the column beside #main, minimized or not");
     // Crop honesty: when the row is shorter than the estimate (open crew panel, larger text) the plate letterboxes.
     check(/object-fit:\s*contain/.test(rule("#scene-image-wrap.intimate #scene-image")), "G landscape: the plate must letterbox (object-fit: contain), never cover-crop");
-    // Model with the bars Chromium measures (status 55px + meta 57px): the plate fits its row and #main keeps 45%+.
+    // Model with the bars Chromium measures (status 55px; the line at the bottom is only in the Menu here, SUN-SCREENS-01): the plate fits its row and #main keeps 45%+.
     const width = (block.match(/--landscape-plate-w:\s*calc\(\(100dvh[^;]*?-\s*(\d+)px\)\s*\*\s*784\s*\/\s*1168\)/) || [])[1];
     check(width, "G landscape: plate width must come from the viewport height at the 784/1168 ratio");
     for (const [w, h] of [[640, 360], [844, 390], [720, 450]]) {
       const plateW = (h - Number(width)) * 784 / 1168;
-      const row = h - 55 - 57;
+      const row = h - 55;
       const textW = Math.min(w, 720) - plateW - 16;
       check(plateW * 1168 / 784 <= row - 16 && row >= 0.45 * h && row >= roomAt && textW >= 360,
         `G landscape: ${w}x${h} model plate ${plateW.toFixed(0)}px wide, row ${row}px, text ${textW.toFixed(0)}px wide`);

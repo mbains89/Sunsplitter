@@ -229,7 +229,7 @@ function remainsFaces() {
   if (!box) return;
   box.innerHTML = `<h2 id="what-remains-faces-heading" class="ending-subheading">Who made it</h2><ul class="faces" aria-labelledby="what-remains-faces-heading">` +
     visibleCrewKeys().map(who => { const alive = isAlive(who), name = crewFirstName(who);
-      return `<li class="face${alive ? "" : " face-dead"}">${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="">` : "<i></i>"}<b>${name}</b>${alive ? "" : "<span>dead</span>"}</li>`; }).join("") + "</ul>";
+      return `<li class="face${alive ? "" : " face-dead"}">${alive ? faceCrop(who) : "<i></i>"}<b>${name}</b>${alive ? "" : "<span>dead</span>"}</li>`; }).join("") + "</ul>";
 }
 
 function showWhatRemains() {
