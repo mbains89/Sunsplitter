@@ -175,7 +175,7 @@ function bunksFormLine() { return state.flags.bunks ? ` There are bunks tied tog
 // The endings: whoever else is there. closestLiving can only bring one of them to the door.
 function closingOthersLine(title, near) {
   if (!near || near.away || !near.partner) return "";
-  const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !isWary(who) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
+  const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !isWary(who) && (who !== "vess" || vessNight()) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
   if (!others.length) return "";
   const names = namesOf(others), one = others.length === 1;
   if (title === "The Quiet Ship") return `\n\n${names} ${one ? "was" : "were"} on your other side. Nobody had to ask whose turn it was.`;
