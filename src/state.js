@@ -1585,7 +1585,7 @@ function whatRemainsFacts() {
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
   const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
-    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsHabitsFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
+    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsHabitsFact(), whatRemainsCarriedFact(), whatRemainsTermsFact(), whatRemainsRoomsFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();
