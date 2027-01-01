@@ -4,7 +4,7 @@
 registerScenes({
 
   favor_mira: {
-    text: `Mira goes on reading the board while you ask her.\n\n"There's a cage of spare parts on Deck 2," she says. "It belongs to a department that nobody ever got round to filling. It's locked, and I have the code. That isn't a work order. That's a favor."\n\nShe looks at you, to see whether you know the difference.\n\n"I'll do it once," says Mira. "The next time that you need a miracle, I'll show you the list of parts."`,
+    text: `You ask Mira if there are any parts that she hasn't told you about. She goes on reading the board.\n\nMira: There's a cage of spares on Deck 2. It belongs to a department that nobody ever got round to filling. It's locked, and I have the code. That isn't a work order. That's a favor.\n\nShe looks at you, to see whether you know the difference.\n\nMira: I'll do it once. The next time that you need a miracle, I'll show you the list of parts. Do you want them?`,
     choices: [
       { text: "Take the parts. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
       { text: "Tell her to forget it. It isn't worth a favor.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira.` }] }

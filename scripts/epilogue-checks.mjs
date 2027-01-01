@@ -139,7 +139,7 @@ export function epilogueChecks(runtime) {
         const before = snapshot(), text = html(), saved = snapshotState();
         const next = recovered === 2 ? "act3_spine_next" : recovered === 1 ? "act3_reckoning_pattern" : "act2_tether_sighting";
         const expectedChoices = [
-          { text: "Don't explain yourself.", next },
+          { text: "Don't explain yourself. It's nobody else's business.", next },
           { text: "Make up for it. Work an extra hour where they can see you.", next, effects: { cohesion: 3, integrity: 1 } }
         ];
         // exits and effects are pinned; the reply line (L-057) is prose, and flag holds only what was said (SUN-SMALL-ANSWERS-01)

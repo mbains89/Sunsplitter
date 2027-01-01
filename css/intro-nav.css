@@ -34,13 +34,13 @@
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: calc(100% - 56px - var(--safe-bottom, 0px));
+  height: calc(100% - 56px); /* the page itself stands clear of the bar at the bottom of the phone */
   object-fit: cover;
   object-position: center top;
 }
 
 /* SUN-OPENING-FRAMING-01: a shot whose point is low in the picture stands whole, above the words. */
-@media (max-width: 480px) and (min-height: 600px) {
+@media (max-width: 480px) and (min-height: 500px) {
   .cinematic-whole #cinematic-image {
     height: calc(100% - 196px);
     object-fit: contain;
@@ -91,7 +91,7 @@
   align-items: center;
   gap: 8px;
   min-height: 56px;
-  padding: 0 8px var(--safe-bottom, 0px);
+  padding: 0 8px;
   background: var(--bg);
 }
 
