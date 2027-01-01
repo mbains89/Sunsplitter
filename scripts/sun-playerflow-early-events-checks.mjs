@@ -15,7 +15,7 @@ rt.evaluate(`LIVES_BEATS.sofa.due = () => false;`); // SUN-MEN-EARLY-01: it come
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], METERS = ["supplies", "cohesion", "integrity", "embryos"], ALL = ["elias", "mira", "lena", "amara", "sela", "tomas", "jiro", "vess"];
   const EARLY = { mouse: ["event_mouse"], course: ["event_course", "course_test"], cold: ["event_cold", "cold_night"], birthday: ["event_birthday"], hum: ["event_hum"],
-    knock_out: ["event_knock_out"], spin: ["event_spin"], water: ["event_water"] }, ALARMS = ["knock_out", "spin", "water"]; // SUN-EARLY-ALARMS-01: only in a run with big orders, and only with all five aboard
+    knock_out: ["event_knock_out"], spin: ["event_spin"], water: ["event_water"] }, ALARMS = ["knock_out", "spin", "water"]; // SUN-EARLY-DANGERS-01: only in a run with big orders, and only with all five aboard
   const FLAG = { course: "course_done", knock_out: "live_charge", spin: "too_fast", water: "bad_water" }, walks = {};
   const start = (key, o = {}) => { localStorage.clear(); resetRunState(); kill("rourke", "test"); for (const w of o.dead || []) kill(w, "test");
     Object.assign(state, { integrity: 60, supplies: 60, cohesion: 60, embryos: 60 }, o.stats); state.scene = "lead_prompt"; state.flags.act1_left = state.flags.act1_drawn = key + "-seal"; };

@@ -1,5 +1,5 @@
 // Sunsplitter — early-alarms.js
-// SUN-EARLY-ALARMS-01: three more emergencies for the first days, beside the power, the lockers, the coolant, the plants and the cold. A run still has
+// SUN-EARLY-DANGERS-01: three more emergencies for the first days, beside the power, the lockers, the coolant, the plants and the cold. A run still has
 // one of them (every second run two), so none of this makes a run longer: it takes longer before one comes back.
 // Strict scene shape only: text | choices | onEnter | image
 

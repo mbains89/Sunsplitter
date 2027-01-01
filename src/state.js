@@ -83,7 +83,7 @@ const EVENT_GROUPS = {
       mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum",
       // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
       before: "event_before",
-      knock_out: "event_knock_out", spin: "event_spin", water: "event_water", // SUN-EARLY-ALARMS-01: src/early-alarms.js, the same
+      knock_out: "event_knock_out", spin: "event_spin", water: "event_water", // SUN-EARLY-DANGERS-01: src/early-alarms.js, the same
       plants: "hydroponics" }, // SUN-BIG-ORDERS-01: only in a run with big orders, which draws its own events (src/big-orders.js)
     always: ["seal"], apart: ["before", "plants", "knock_out", "spin", "water"], draw: 4 }, // a run with big orders draws its own: every second one has no seal (src/shorter-run.js)
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
