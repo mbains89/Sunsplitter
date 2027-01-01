@@ -141,9 +141,9 @@ const OTHER_ORDERS = {
       reply: () => [{ who: "lena", text: `Lena: You can't tell a fever from a warm room.` }, `You sit in her chair in medbay for four nights, and nobody comes. On the fifth night she's in it, with a blanket. She has brought another chair.`] }
   },
   lena_dying: {
-    2: { key: "green", instead: c => c.flag.said_months === "outrank", drop: ["said_months"], alive: "lena", affinity: { lena: 4 }, text: `Ask what she'd like to see.`,
+    2: { key: "green", instead: c => c.flag.said_months === "outrank", flag: { said_months: "green" }, alive: "lena", affinity: { lena: 4 }, text: `Ask what she'd like to see.`,
       reply: () => [{ who: "lena", text: `"Something green," says Lena. "Outside, where nobody has watered it. I'd be very rude about it, and then I'd want to be left alone with it." She takes your pulse. It's a good one. She tells you so.` }] },
-    3: { key: "signs", instead: c => c.flag.said_months === "outrank", drop: ["said_months"], alive: "lena", trust: { lena: 5 }, text: `Ask what you should look for.`,
+    3: { key: "signs", instead: c => c.flag.said_months === "outrank", flag: { said_months: "signs" }, alive: "lena", trust: { lena: 5 }, text: `Ask what you should look for.`,
       reply: () => [{ who: "lena", text: `"My hands," says Lena. "Then my balance. Then my temper, but you won't be able to tell." She waits to see if you'll laugh. You do, and she looks a good deal better for it.` }] }
   },
   // A Commander with a past of their own has other answers here (scenes-111.js to 114).
@@ -165,9 +165,9 @@ const OTHER_ORDERS = {
         `It's very quiet. Somebody laughs, once, behind one of the doors, and you log it.`] }
   },
   act2_tether_dock: {
-    2: { key: "rows", instead: c => c.flag.said_trays === "medbay", drop: ["said_trays"], alive: "tomas", when: () => !state.flags.trays_dead, affinity: { tomas: 5 }, text: `Have him show you round. Every row.`,
+    2: { key: "rows", instead: c => c.flag.said_trays === "medbay", flag: { said_trays: "rows" }, alive: "tomas", when: () => !state.flags.trays_dead, affinity: { tomas: 5 }, text: `Have him show you round. Every row.`,
       reply: () => [{ who: "tomas", text: `Tomas introduces you. "Beans," he says. "Beans. Those are beans as well. That one's a tomato, and it knows it." At the end of the last row he puts out a hand for the rail. There isn't one, so he gets you.` }] },
-    3: { key: "soil", instead: c => c.flag.said_trays === "thank", drop: ["said_trays"], alive: "tomas", when: () => !state.flags.trays_dead, affinity: { tomas: 4 }, text: `Take your gloves off. Put your hands in.`,
+    3: { key: "soil", instead: c => c.flag.said_trays === "thank", flag: { said_trays: "soil" }, alive: "tomas", when: () => !state.flags.trays_dead, affinity: { tomas: 4 }, text: `Take your gloves off. Put your hands in.`,
       reply: () => [`It's cold, and it's wet, and it goes straight under your nails. When you look round, they're all in there with you, each at a tray, up to the wrists. Nobody has said a word.`,
         { who: "tomas", text: `"That's the way to count them," says Tomas.` }] }
   },
@@ -188,17 +188,85 @@ Then she does the last bit of it, where you'd missed.` }] },
         { who: "mira", text: `Mira: He's stopped pushing. He's put both hands over his face, I'd think. I would.` }] }
   },
   act3_reckoning_cut: {
-    2: { key: "fed", instead: c => c.flag.said_charts === "charts", drop: ["said_charts"], aliveAll: ["jiro", "amara"], affinity: { jiro: 3, amara: 2 }, text: `Feed him first. He can talk and eat.`,
+    2: { key: "fed", instead: c => c.flag.said_charts === "charts", flag: { said_charts: "fed" }, aliveAll: ["jiro", "amara"], affinity: { jiro: 3, amara: 2 }, text: `Feed him first. He can talk and eat.`,
       reply: () => [`Jiro eats standing up, with the first sheet in his other hand. "Day one," he says. Amara takes the spoon off him, and gives it back the right way up.`, { who: "amara", text: `Amara: Day one can wait for its turn, love. You've the soup of day nineteen in front of you.` }] },
-    3: { key: "dayone", instead: c => c.flag.said_charts === "charts", drop: ["said_charts"], alive: "jiro", affinity: { jiro: 5 }, text: `"Show me. Start at day one."`,
+    3: { key: "dayone", instead: c => c.flag.said_charts === "charts", flag: { said_charts: "dayone" }, alive: "jiro", affinity: { jiro: 5 }, text: `"Show me. Start at day one."`,
       reply: () => [`He takes you through it on the deck of the corridor, sheet by sheet, until the supper bell. You follow about a third. You find that you can't nod at the wrong place, because he stops, and asks you why.`,
         { who: "jiro", text: `Jiro: Nobody has ever asked for all of it.` }] }
+  },
+  act3_reckoning_briefing: {
+    2: { key: "would", instead: c => c.flag && c.flag.said_brief === "down", flag: { said_brief: "would" }, alive: "jiro", affinity: { jiro: 3 }, text: `"What would you do, Jiro?"`,
+      reply: () => [`Nobody has asked him that for a long time. He looks at the chart, and then at the stores, and then at all of you.`, { who: "jiro", text: `Jiro: I'd go and look. I've had nineteen days of it out of one window. It's the only thing out there that stayed where I'd put it.` }] },
+    3: { key: "ten", instead: c => c.flag && c.flag.said_brief === "rest", flag: { said_brief: "ten" }, alive: "jiro", affinity: { jiro: 4 }, text: `"I'll remember the ten."`,
+      reply: () => [`You write it on the back of your hand, with his pencil. TEN.`, { who: "jiro", text: `Jiro: That's two of us, then. A number's a good deal safer with two.` }] }
+  },
+  tomas_break: {
+    2: { key: "nightly", instead: c => c.flag.tomas === "living", alive: "tomas", mark: { tomas: "held" }, affinity: { tomas: 4 }, text: `"Always. Ask me every night, if you like."`,
+      reply: () => [{ who: "tomas", text: `"Every night?" says Tomas. "You'd be sick of it by Sunday." Then he asks you again, there and then, to see what it's like. You tell him again. He nods, and he goes in to the others.` }] },
+    3: { key: "whoforyou", instead: c => c.flag.tomas === "living", alive: "tomas", mark: { tomas: "held" }, trust: { tomas: 5 }, text: `"Always. Now, who do you go to?"`,
+      reply: () => [{ who: "tomas", text: `"I've a minute and a half, between one of them and the next," says Tomas. "I sing, in that." You tell him that there's a second chair in your cabin. He looks as if he'd been handed something hot, and hadn't anywhere to put it down.` }] }
+  },
+  list_words: {
+    2: { key: "together", instead: c => c.flag.list_told === "all", alive: "sela", trust: { sela: 5 }, text: `"We'll tell them together, Sela."`,
+      reply: () => [`You hold the card up at supper, and she reads it. When she gets to the letters she stops, and you read those.`, { who: "sela", text: `Sela: I had thought that I would mind it more. It is easier when somebody has the other end.` }] },
+    3: { key: "wall", instead: c => c.flag.list_told === "all", alive: "sela", trust: { sela: 4 }, text: `Write it on the galley wall.`,
+      reply: () => [`She does it in yellow, because that's the paint she has. It's all twenty-three lines, and the first letters are twice as big as the rest.`, { who: "sela", text: `Sela: Now nobody has to be told. They only have to come in for their breakfast.` }] }
+  },
+  // The two usual answers each have a screen of their own. These are all said here.
+  aftermath_seal: {
+    2: { key: "thefour", at: "first", flag: { said_order: "four" }, alive: "elias", next: "offshift_open", trust: { elias: 4 }, text: `"Tell me about the four."`,
+      reply: () => [{ who: "elias", text: `"One of them did the gate," says Elias. "She'd let me off a fine. Two of them, I played cards with. I was ahead." The wheel goes round. "The other one waved."` }] },
+    3: { key: "wheel", at: "first", flag: { said_order: "wheel" }, alive: "elias", next: "offshift_open", affinity: { elias: 4 }, text: `Take one side of the wheel.`,
+      reply: () => [`You pull, and he pulls. It doesn't go any further. It has been shut since the pad.`, { who: "elias", text: `Elias: No. I didn't think that it would.\n\nHe lets go of it first.` }] }
+  },
+  // A late emergency's second half. What each of them leaves behind is a line in what you'll remember.
+  wire_after: {
+    2: { key: "afraid", instead: c => c.flag.wire_end === "cross", alive: "amara", affinity: { amara: 7 }, trust: { amara: 5 }, text: `"I was frightened, Amara. So were you."`, remember: "Amara waited for somebody to be angry about the fire. You told her that you'd been frightened.",
+      reply: () => [{ who: "amara", text: `"I was," says Amara. She stops the watch, and looks at it, and winds it back to nothing. "That's what I was waiting for, love. I'd thought that it would be louder."` }] },
+    3: { key: "firewatch", instead: c => c.flag.wire_end === "drill", alive: "amara", affinity: { amara: 4 }, trust: { amara: 7 }, text: `Put her in charge of fires.`, remember: "Amara started a fire, and didn't say. You put her in charge of fires.",
+      reply: () => [{ who: "amara", text: `"Me?" says Amara. You can't think of anybody who'd take it more seriously. That night she goes round and smells every socket on the ship, and some of the people.` }] }
+  },
+  rounded_after: {
+    2: { key: "pickone", instead: c => c.flag.rounded_end === "one", alive: "jiro", affinity: { jiro: 6 }, trust: { jiro: 6 }, text: `Turn them all over. Pick one.`, remember: "Jiro did the same sum six times. You picked one with your eyes shut, and it was right.",
+      reply: () => [{ who: "jiro", text: `You shut your eyes, and put a finger on one. "That isn't how it's done," says Jiro. You ask him if it'd be the wrong one. He thinks about it. "No," he says, and it's some time before he says anything else. "It couldn't be."` }] },
+    3: { key: "wrongone", instead: c => c.flag.rounded_end === "night", alive: "jiro", affinity: { jiro: 7 }, trust: { jiro: 4 }, text: `Write him a wrong one.`, remember: "Jiro was afraid that he'd miss a mistake. You made one, and he had it in four seconds.",
+      reply: () => [{ who: "jiro", text: `You do it on the back of the last page, as badly as you can. Jiro has put a line through it in four seconds. He looks at the line. Then he looks through the other six, and there isn't one. "I'd have seen it," he says.` }] }
+  },
+  red_light_after: {
+    2: { key: "onher", instead: c => c.flag.red_light_end === "job", alive: "sela", affinity: { sela: 6 }, trust: { sela: 6 }, text: `Put some tape on her.`, remember: "Sela put red tape on whatever was wrong. You put some on her, because she hadn't slept.",
+      reply: () => [{ who: "sela", text: `"What is wrong with me?" says Sela. She isn't offended. She has got out her list. You tell her that she hasn't slept since she began it. She writes that down, and reads it over. "That is true," she says. "I am number thirty-two."` }] },
+    3: { key: "whatsright", instead: c => c.flag.red_light_end === "first", alive: "sela", affinity: { sela: 7 }, trust: { sela: 4 }, text: `Ask her what isn't wrong.`, remember: "Sela had a list of thirty-one things that were wrong. You asked her for the other list.",
+      reply: () => [{ who: "sela", text: `She's quiet for so long that you think there isn't anything. "The kettle," says Sela. "The fourth stair. You, after supper." By the evening some of the ship has a bit of yellow thread on it.` }] }
+  },
+  good_night_after: {
+    2: { key: "forthem", instead: c => c.flag.good_night_end === "all", alive: "vess", affinity: { vess: 7 }, trust: { vess: 5 }, text: `Say good night back, for them.`, remember: "Vess read out Dawnbreak's dead for years, and nobody answered. You said good night back, once for each of them.",
+      reply: () => [{ who: "vess", text: `She gives you the names, one at a time, and after each of them you tell her good night. It takes a while. By the end she has got her hands out from under her. "They'd have said it," says Vess. "They only couldn't."` }] },
+    3: { key: "toradio", instead: c => c.flag.good_night_end === "you", alive: "vess", affinity: { vess: 8 }, trust: { vess: 3 }, text: `Say good night to the radio.`, remember: "Vess was afraid of the radio. You said good night to it, and it was off.",
+      reply: () => [{ who: "vess", text: `You lean across her, and you say it to the switch. Nothing happens, because it's off. Vess starts to laugh, and stops, and has to start again. "You've lovely manners," she says. "For somebody who's talking to a box."` }] }
+  },
+  aboard_alarm: {
+    2: { key: "sock", instead: c => c.flag.aboard_alarm === "laugh", flag: { aboard_alarm: "sock" }, text: `"Nail up the sock. As a warning."`,
+      reply: () => [`It goes up by the kettle, with the date under it. Nobody will say whose it is. By the end of the week there's another one next to it, so that it shouldn't be lonely.`] },
+    3: { key: "robbed", instead: c => c.flag.aboard_alarm === "laugh", flag: { aboard_alarm: "hands" }, text: `Hold your hands up. Let everybody see.`,
+      reply: () => [`Nobody laughs. Then somebody else holds theirs up, and they're shaking as well, and it goes all the way round. You stand there in the spine with your hands in the air, every one of you, as if you were being robbed. That's what sets you off again.`] }
+  },
+  aboard_day: {
+    2: { key: "nothing", instead: c => c.flag.aboard_day === "class", flag: { aboard_day: "nothing" }, text: `"Nothing. Nobody does anything until supper."`,
+      reply: () => [`It's very hard. By ten o'clock somebody has started to mend a chair, and has had it taken off them. By noon you're all lying on the deck of the spine in your socks, and somebody's telling you what each of the pipes is for. Nobody gets up to look.`] },
+    3: { key: "jobs", instead: c => c.flag.aboard_day === "swap", flag: { aboard_day: "jobs" }, text: `"Swap jobs. Draw them out of a hat."`,
+      reply: () => [`You get the laundry. By the afternoon the soup's blue, and there's a pump that has been mended with a hymn. Whoever drew yours has sat in your chair all day without touching anything, and goes to bed early, looking quite ill.`] }
+  },
+  aboard_birthday: {
+    2: { key: "cake", instead: c => c.flag.aboard_birthday === "take", text: `Cut the cake first. Leave it lit.`,
+      reply: () => [`It's a ration block, so it takes a saw. Everybody gets a piece, and they're all the same size, because somebody measures. The lamp stays on all through it, and nobody will turn it off until they've gone.`, ...aboardAfter()] },
+    3: { key: "howvoted", instead: c => c.flag.aboard_birthday === "take", text: `"Who did you all vote for?"`,
+      reply: () => [`It was close, it turns out. There were two other days, and there were speeches, and somebody had voted for all three. "We wanted to be sure that you got one," they say. Then they all blow at the lamp, and it's some time before anybody finds the switch.`, ...aboardAfter()] }
   },
   list_lines: {
     2: { key: "hiding", instead: c => c.flag.list_read === "way", alive: "mira", trust: { mira: 3 }, text: `"It's too long. What's it hiding?"`,
       reply: () => [{ who: "mira", text: `Mira: That's what I say about reports. You cross out everything that anybody would like to hear, and you look at what's left.` }] },
     3: { key: "half", instead: c => c.flag.list_read === "way", aliveAll: ["elias", "sela"], trust: { elias: 3 }, text: `"It's half of something. He had the rest."`,
-      reply: () => [{ who: "elias", text: `Elias: He had the bag. I've still got his form. He filled in all of it, except for "reason."` }] }
+      reply: () => [{ who: "elias", text: `Elias: He had the bag. I've still got his form. He filled in every box but one. It says REASON.` }] }
   },
   vess_boarding: {
     2: { key: "logself", instead: c => c.flag.said_vess === "collar", drop: ["said_vess"], alive: "vess", affinity: { vess: 3 }, trust: { vess: 2 }, text: `"Log your own name. Under the living."`,
@@ -228,10 +296,10 @@ function otherChoices(id, list) {
   if (!order || !Array.isArray(list) || order.when && !order.when()) return list;
   const find = by => by ? list.findIndex(byOrder(by)) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
   if (order.instead && !was) return list;
-  const { text, key, next, alive, aliveAll, trust, affinity, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...flagList("others"), key])].filter(Boolean).join("-") };
+  const { text, key, next, alive, aliveAll, trust, affinity, mark, remember, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...flagList("others"), key])].filter(Boolean).join("-") };
   for (const name of order.drop || []) delete flag[name];
   const made = { text, next: typeof next === "function" ? next() : next || was.next, flag, reply: order.reply() };
-  for (const [name, value] of Object.entries({ alive, aliveAll, trust, affinity, lean: lean || was && was.lean })) if (value) made[name] = value;
+  for (const [name, value] of Object.entries({ alive, aliveAll, trust, affinity, mark, remember, lean: lean || was && was.lean })) if (value) made[name] = value;
   if (!choiceHasItsPeople(made)) return list;
   if (!was) return order.at === "first" ? [...list.slice(0, -1), made, ...list.slice(-1)] : [...list, made]; // over the way out
   otherInsteadOf.set(made, was);

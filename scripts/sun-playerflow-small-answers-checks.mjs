@@ -21,7 +21,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })()
 const table = run(`return { domains: SMALL_DOMAINS, lines: Object.entries(SMALL_ANSWERS).flatMap(([id, one]) => Object.entries(one.lines).map(([value, line]) =>
   ({ id, value, text: line.text || line, who: [...(one.who || []), ...(line.who || [])], at: one.at }))), names: Object.fromEntries(Object.keys(crew).map(k => [k, crewFirstName(k)])), scenes: Object.keys(scenes) };`);
 const written = { said_room: new Set(["closed", "held", "ended"]), said_joke: new Set(["moved"]), said_june: new Set(["ask", "lie"]) }; // only an older run holds these, and it keeps its line: SUN-SIX-SCENES-OUT-01, SUN-WEAKEST-TEN-02
-for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^scenes-\d+\.js$/.test(name)))
+for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^(scenes-\d+|other-orders)\.js$/.test(name)))
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
   Object.fromEntries(Object.keys(written).sort().map(id => [id, [...written[id]].sort()])), "the choices and the table disagree");
