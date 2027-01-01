@@ -5,6 +5,8 @@
 // - The scenes still say what can be done, as ever: the buttons in #choices are theirs, with their prices, flags and ways on. A button
 //   that belongs to somebody is put on that person's page (#crew-sheet-now) and hidden in the list. What belongs to nobody, and the way
 //   out, stay in the list under the faces. So nothing that a door offered is lost, and a save made here before opens the same.
+// - SUN-ALIVE-SHIP-01 (Manraj 2027-01-01): the faces are on the ship, each in a room (src/ship-alive.js). The row of them that is made here is
+//   for a phone held sideways.
 // - FREE_DO gives each way on a short name, and says whose it is where the button itself doesn't (`alive`, `aliveAll`). One that isn't
 //   in the table shows its own words. A way on that belongs to two people is on both their pages.
 // - Everybody is the same size and in the same place each time, and the dead come last. Somebody with nothing for you now is there, and says so. The dead have no
@@ -92,6 +94,7 @@ function paintFreeTime() {
   if (typeof story.prepend !== "function") return;
   const on = freeTimeOn();
   document.getElementById("app").classList.toggle("free-time", on);
+  document.getElementById("app").classList.remove("ship-in"); // whoever was being looked in on, that was another screen
   if (!on) return;
   const exit = gameplayChoiceButtons().filter(btn => !freeDoWho(btn.__ssChoice).length).pop(); // the way out is a scene's last button
   for (const btn of gameplayChoiceButtons()) {
@@ -114,7 +117,11 @@ function paintFreeTime() {
       const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly && (now.length || weekFace(who) !== "waiting") ? weekFace(who) : "";
       return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? faceCrop(who) : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
+  const todo = shipTodo(gameplayChoiceButtons().filter(btn => btn !== exit && !freeDoWho(btn.__ssChoice).length)); // SUN-ALIVE-SHIP-01, src/ship-alive.js
+  board.insertAdjacentHTML("beforeend", shipFreeHtml(todo));
   story.prepend(board);
+  Object.values(todo).forEach(({ real }) => real.classList.add("in-a-room"));
+  paintShipFree(board, todo);
   if (visits && list.querySelector(".free-aboard:not(:last-child)")) {
     const note = document.createElement("p");
     note.className = "free-note"; note.textContent = "Or one of these. Each takes a visit too.";
@@ -131,15 +138,18 @@ function paintFreeTimeNow(who) {
   if (!box || typeof box.append !== "function") return;
   box.replaceChildren();
   if (!freeTimeOn() || !isAlive(who) || document.getElementById("choices").classList.contains("reveal-pending")) return; // an answer is still being read
-  const buttons = freeTimeButtons(who);
+  const buttons = freeTimeCopies(who, closeCrewSheet);
   if (!buttons.length) { box.innerHTML = `<p class="crew-none">${escapeHtml(crew[who].first)} is busy just now.</p>`; return; }
   if (weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene)) box.innerHTML = `<p class="week-left">${weekLeftWords()}</p>`; // the page covers the one under the question
-  for (const real of buttons) {
-    const c = real.__ssChoice, copy = document.createElement("button");
+  box.append(...buttons);
+}
+// What the two of you can do now, as buttons for another place than the list. `leave` closes that place first.
+function freeTimeCopies(who, leave) {
+  return freeTimeButtons(who).map(real => {
+    const c = real.__ssChoice, copy = document.createElement("button"), label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
     copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
-    const label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
     copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
-    copy.onclick = () => { closeCrewSheet(); activateGameplayChoice(real); };
-    box.append(copy);
-  }
+    copy.onclick = event => { event?.stopPropagation?.(); leave(); activateGameplayChoice(real); };
+    return copy;
+  });
 }

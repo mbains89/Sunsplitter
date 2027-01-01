@@ -77,7 +77,7 @@ try {
 
   // F
   await open("crew_walk", "state.flags.priority = 'living'");
-  const sheet = await page.evaluate(() => { while (turnNext("pointer")); const face = document.querySelector("#free-time button"), out = { face: !!face }, who = Object.keys(crew).find(key => freeTimeButtons(key).length);
+  const sheet = await page.evaluate(() => { while (turnNext("pointer")); const face = document.querySelector("#free-time .ship-one"), out = { face: !!face }, who = Object.keys(crew).find(key => freeTimeButtons(key).length);
     face.focus(); paintCrewPanel(who); openCrewSheet(who); out.orders = document.querySelectorAll("#crew-sheet-now .choice-btn").length > 0;
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); out.back = document.activeElement === face; out.board = crewPanelIsOpen(document.getElementById("crew-panel"));
     document.getElementById("choices").classList.add("reveal-pending"); openCrewSheet(who); out.unread = document.querySelectorAll("#crew-sheet-now .choice-btn").length; closeCrewSheet(); return out; });

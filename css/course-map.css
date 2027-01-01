@@ -38,19 +38,16 @@
 .course-yellow { fill: #0b0d10; stroke: #ffcb3d; stroke-width: 1.7; }
 .course-button { fill: #0d2a33; fill-opacity: 0.82; stroke: #7fd6ea; stroke-width: 1.1; }
 .course-go { fill: none; stroke: #9be9fa; stroke-width: 1.8; }
-.course-map text,
-.deck-plan text { font-family: var(--font-ui); paint-order: stroke; stroke: #05070a; stroke-width: 3px; stroke-linejoin: round; }
+.course-map text { font-family: var(--font-ui); paint-order: stroke; stroke: #05070a; stroke-width: 3px; stroke-linejoin: round; }
 .course-label { font-size: 15.5px; font-weight: 600; fill: #eceff2; }
 .course-label-here { font-size: 17px; fill: #ffcf66; }
 .course-label-missed,
 .course-label-none { font-weight: 400; fill: #a3adb6; }
 .course-note { font-size: 12.5px; fill: #b4bdc6; }
 
-/* A mark or a shut room that can be tapped, and the button that it found. */
-.course-map [data-go],
-.deck-plan [data-go] { cursor: pointer; }
-.drawing-pointed .course-button,
-.drawing-pointed .deck-edge { stroke: var(--focus); stroke-width: 2.5; }
+/* A mark that can be tapped, and the button that it found. */
+.course-map [data-go] { cursor: pointer; }
+.drawing-pointed .course-button { stroke: var(--focus); stroke-width: 2.5; }
 #choices .drawing-picked { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* SUN-SELA-CARD-01 (L-098): Sela's card (listCardHtml, src/scenes-137.js). Real text, so it can be read, zoomed and read aloud.

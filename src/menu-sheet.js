@@ -237,7 +237,8 @@ function showMenuView(view) {
   const note = document.getElementById("backlog-note");
   note.textContent = view !== "backlog" ? "" : runBacklog.gap ? BACKLOG_NOTE_GAP : entries.length ? "" : BACKLOG_NOTE_EMPTY;
   note.classList.toggle("hidden", !note.textContent);
-  document.getElementById("course-view").innerHTML = view === "course" ? courseMapHtml() + roomsPlanHtml() : ""; // SUN-REBUILD-SHIP-01: the ship itself, under the course
+  document.getElementById("course-view").innerHTML = view === "course" ? courseMapHtml() + shipStillHtml() : ""; // SUN-REBUILD-SHIP-01: the ship itself, under the course
+  paintShipStill(document.getElementById("course-view"));
 }
 
 // Read back opens on the newest screen left, so reading back goes up. The others open at their top.

@@ -39,11 +39,12 @@ let turnFaceOf = ""; // the picture that turnFaceUp has placed
 let turnThen = null; // what waits until the answer has been read: the card about the top bar
 
 function turnOn() { return readTextPace() === "paced" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1023px) and (orientation: portrait)").matches; }
+function turnShip() { return !!document.getElementById("ship-board"); } // SUN-ALIVE-SHIP-01: the words stand over the ship, in the lower half
 function turnPicture() { const wrap = document.getElementById("scene-image-wrap"); return wrap?.classList.contains("visible") ? wrap : null; }
 function turnText() { return document.querySelector("#story .scene-text"); }
 // A map or the plan of the ship stands over the text in place of a picture. It isn't there while the answer to the last order is read.
 function turnMaps() { return turnLent ? [] : turnAllMaps(); }
-function turnAllMaps() { const text = turnText(); return [...text.parentElement.children].slice(0, [...text.parentElement.children].indexOf(text)).filter(el => !["free-time", "where-you-were"].includes(el.id)); }
+function turnAllMaps() { const text = turnText(); return [...text.parentElement.children].slice(0, [...text.parentElement.children].indexOf(text)).filter(el => !["free-time", "ship-board", "where-you-were"].includes(el.id)); }
 function turnOver() { return !!turnPicture() && turnOn() && !turnMaps().length; }
 function turnIsOver() { return document.getElementById("app").classList.contains("turn-over"); }
 function turnRoom() { const over = turnIsOver(), box = getComputedStyle(document.getElementById("main")); return document.getElementById("main").clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom) + (over ? 0 : turnPicture()?.offsetHeight || 0); }
@@ -95,6 +96,7 @@ function turnLook() {
   const app = document.getElementById("app"), main = document.getElementById("main"), on = turnOn() && !!turnText();
   main.classList.toggle("turn", on); main.classList.remove("turn-tight", "turn-tightest");
   app.classList.toggle("turning", on); app.classList.toggle("turn-over", on && turnOver());
+  app.classList.remove("ship-asks");
   app.classList.remove("turn-whole", "turn-back", "turn-asks", "turn-card");
   const controls = document.getElementById("reveal-controls"), home = on ? document.getElementById("turn-bar") : document.getElementById("game-screen");
   if (controls.parentElement !== home) { if (on) home.append(controls); else document.getElementById("hold-it").before(controls); }
@@ -195,7 +197,7 @@ function turnLay() {
   const last = story.pop();
   turnMapsAt(1); turnMaps().forEach(el => el.classList.remove("turn-past"));
   const maps = turnTall(turnMaps()), pinned = maps > 0 && maps * TURN_MAP + turnTall([last].filter(Boolean)) + turnButtons(true) + 20 <= room;
-  const page = Math.max(120, room - (wrap ? room * TURN_PICTURE_GOOD : pinned ? maps * TURN_MAP + 8 : 0));
+  const page = Math.max(120, room - (wrap || turnShip() ? room * TURN_PICTURE_GOOD : pinned ? maps * TURN_MAP + 8 : 0));
   let els = first, left = page - turnTall(els), some = false;
   // A map that leaves room for the buttons stays up all the way. A larger one is read first, with the heading and what fits under it.
   if (maps && !pinned && turnTall([...els, ...story, last].filter(Boolean)) + maps + turnButtons() + 20 > room) {
@@ -211,7 +213,7 @@ function turnLay() {
   }
   // The last piece comes with the buttons: on the same page as the ones before it where that leaves the picture large enough.
   const tail = last ? [last] : [], small = wrap ? Math.max(TURN_PICTURE_LEAST, room * TURN_PICTURE_GOOD * 0.72) : pinned ? maps * TURN_MAP : 0;
-  const together = !some || turnTall([...els, ...tail]) + turnButtons() + 20 <= room - small;
+  const together = !turnShip() && !some || !turnShip() && turnTall([...els, ...tail]) + turnButtons() + 20 <= room - small;
   if (!together) { turnPages.push({ els }); els = []; }
   turnPages.push({ els: [...els, ...tail], last: true, maps: maps > 0 && turnTall([...els, ...tail]) + maps + turnButtons(true) + 10 <= room });
   if (!pinned) return;
@@ -271,7 +273,7 @@ function turnShow(source) {
   const from = Math.min(...(now.picture ? turnPages[turnAt + 1] : now).els.map(el => all.indexOf(el))), passed = new Set(all.slice(0, from).concat(now.els)), first = now.els.find(el => el.tagName === "P"), over = turnIsOver();
   if (!now.still) turnDropStill();
   if (!now.before && turnLost) { turnLost = 0; renderStatus(); }
-  if (!now.answer) turnNowThen();
+  if (!now.answer) { turnNowThen(); shipAlarm(); }
   if (now.last) {
     sceneReveal = { blocks, shown: blocks.length };
     finishSceneReveal(source, first);
@@ -308,6 +310,7 @@ function turnShow(source) {
     turnFaceUp([...now.els, now.kept].filter(Boolean));
     return turnBar();
   }
+  document.getElementById("app").classList.toggle("ship-asks", !!now.last && turnShip());
   document.getElementById("app").classList.toggle("turn-words", !wrap && !now.maps); // nothing to look at: the words stand at the bottom, by the thumb and the buttons
   const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
   if (now.maps) turnMapsAt(Number(now.maps)); // true: as wide as the page
@@ -397,7 +400,8 @@ function turnShowWhole() {
   turnPictureHeight(turnPicture(), null);
   turnMapsAt(1);
   for (const el of [...turnMaps(), ...turnText().children]) el.classList.remove("turn-past", "turn-ahead", "reveal-hidden");
-  document.getElementById("app").classList.toggle("turn-whole", over);
+  document.getElementById("app").classList.toggle("turn-whole", over || turnShip());
+  document.getElementById("app").classList.remove("ship-asks");
   if (over && freeTimeOn()) {
     // The rest of an answer, and under it the faces: without them there would be nobody to go to.
     turnFaces();

@@ -1070,6 +1070,7 @@ function showScene(id, opts) {
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
   paintFreeTime(); // SUN-FREE-TIME-01, src/free-time.js
+  paintShipBoard(); // SUN-ALIVE-SHIP-01, src/ship-alive.js
   turnOrders(); // SUN-THE-TURN-01, src/turn.js
   drawConversation(turnHeld); // SUN-CONVERSATION-01, src/conversation.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
@@ -1081,7 +1082,9 @@ function showScene(id, opts) {
   // SUN-PACED-REVEAL-01: hold later paragraphs and the choices until the player
   // reads on. Resume and re-render paths always arrive whole.
   beginSceneReveal(opts);
+  shipAlarmAt = opts.resume ? "" : id; // SUN-ALIVE-SHIP-01, src/ship-alive.js
   if (!turnHeld) turnBegins(""); // SUN-THE-TURN-01, src/turn.js
+  if (!turnOn()) shipAlarm();
 
   // A choice replaces the focused button. Move the reading cursor to the new
   // passage without disturbing the explicit scroll reset above.
