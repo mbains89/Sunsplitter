@@ -63,7 +63,7 @@ function bookMarksLine() {
   if (!f.book || f.book === "closed" || !isAlive("jiro") || !f.sun_doctrine) return "";
   let t = f.sun_doctrine === "scrubbed" ? `Behind the galley heater, the line on the yellow marks has been settled. "Paints them out." Nobody has come to collect.`
     : `Behind the galley heater, the line on the yellow marks has been settled. "Leaves them." It paid so little that Jiro rounded it up.${f.sun_doctrine === "doctrine" ? ` Jiro has written underneath, AND THE OTHER THREE HUNDRED AND SEVENTY-SEVEN?` : ``}`;
-  if (f.book === "hold" || f.book === "leave") t += ` The other line is still open. You have a week of washing-up riding on yourself, and everybody aboard knows which way.`;
+  if (f.book === "hold" || f.book === "leave") t += ` The other line is still open. You have a week of washing-up riding on yourself${nearlyAlone() ? `.` : `, and everybody aboard knows which way.`}`;
   return t + `\n\n`;
 }
 
@@ -73,13 +73,13 @@ function bookEndingLine(title) {
   if (!f.book || f.book === "closed" || !isAlive("jiro") || !f.final) return "";
   const held = f.final === "hold";
   if (f.book === "run") {
-    const settled = title === "Fracture" ? `The debts were left outside people's doors, without a note.` : `The debts took a week to settle. Most of them were socks.`;
+    const settled = title === "Fracture" ? `The debts were left outside people's doors, without a note.` : nearlyAlone() ? `Nobody else is left to collect.` : `The debts took a week to settle. Most of them were socks.`;
     return `The slate behind the galley heater has one line left on it, and beside the line it says "${held ? (bookCommitted() ? "held" : "went") : "let it go"}." ${settled}`;
   }
   return (f.book === "hold") === held
     ? `You bet on yourself, and then you did what you had said you would. You have not washed a bowl since. Jiro has it down in the book as the only sure thing he ever took.`
     : title === "Fracture" ? `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. Nobody said a word, and nobody else touched a bowl.`
-    : `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. People came in specially to watch.`;
+    : `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. ${nearlyAlone() ? "Jiro came in specially" : "People came in specially"} to watch.`;
 }
 
 // The folded page: what has been bet on the Commander's private hours. SUN-SIX-SCENES-OUT-01: with nobody to bet on it was one empty
@@ -94,7 +94,7 @@ function bookPinnedLines() {
   if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) lines.push(`"All three at once." Twenty to one. Somebody put a month of desserts on it, and somebody has been eating very well.`);
   return lines;
 }
-function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who)).length; }
+function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who) && (who !== "vess" || state.flags.vess_intimate)).length; }
 function bookPinnedThere() { return bookPinnedLines().length > 0 || bookPinnedLost() > 0; }
 
 registerScenes({
@@ -148,7 +148,7 @@ registerScenes({
     },
     get choices() {
       const opts = [{ text: "Pin it shut again. Say nothing, ever.", next: "book_slate" }];
-      if (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) || (state.flags.vess_intimate && isAlive("vess"))) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
+      if (bookPinnedLines().length) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
         reply: [{ who: "jiro", text: `Jiro looks at the correction for some time. "That'll move the market," he says.` }] });
       return opts;
     }
@@ -159,10 +159,10 @@ registerScenes({
   book_bet: {
     image: "images/bond_jiro.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
-    text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up. Out in the corridor, somebody has stopped talking.`,
+    text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up.${nearlyAlone() ? "" : " Out in the corridor, somebody has stopped talking."}`,
     get choices() { const held = bookCommitted(); return [
       { text: held ? "\"A week of washing-up says I hold.\"" : "\"A week of washing-up says I set the course.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "hold" },
-        reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "It'll be round the ship in six minutes. I give that very narrow error bars."` }] },
+        reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "${nearlyAlone() ? "One bettor. One house. I've had busier evenings." : "It'll be round the ship in six minutes. I give that very narrow error bars."}"` }] },
       { text: "\"A week of washing-up says I don't.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "leave" },
         reply: [{ who: "jiro", text: `"Doesn't. Accepted." Jiro writes it down. He keeps his eyes on it a moment longer than he needs to. The window on the board is his. "The house has no opinion," he says.` }] },
       { text: "Think better of it. Put the slate back.", next: "act3_spine_next", effects: { cohesion: 1 }, flag: { book: "run" },

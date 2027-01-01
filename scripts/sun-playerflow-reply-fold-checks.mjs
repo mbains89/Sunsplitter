@@ -38,7 +38,7 @@ const FOLDS = [
   ["bolts silent", ABOARD, "hold_bolts", "Say nothing. Let him get on.", "act3_spine_next",
     [`"You can try them yourself, if you like," says Tomas. "The bolts hold. That was never the question."`], {}],
   ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
-    [`Tomas nods. He looks round, to see that everybody got that.`, `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."`], { breath_word: "given" }],
+    [`Tomas nods. He looks round, to see that everybody got that.`, `Tomas: Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it.`], { breath_word: "given" }],
   ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
     [`You say it where people can hear. Nobody comes and stands next to you while you do.`, `There are still some ways to do this. None of them is a nice one.`], { breath_word: "given" }],
   ["word refused, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"I make no promises', "breath_hub",

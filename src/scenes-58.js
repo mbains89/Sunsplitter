@@ -51,7 +51,7 @@ function cardsOver() {
 }
 
 function cardNightOpen() {
-  return isAlive("tomas") && LIVING_CREW_KEYS.filter(isAlive).length >= 3;
+  return isAlive("tomas") && LIVING_CREW_KEYS.filter(who => isAlive(who) && !(who === "amara" && state.promises.amara === "broken")).length >= 3;
 }
 
 // Who is across the table, or "" when the saved hand is no longer playable.
@@ -85,7 +85,7 @@ function cardsResult(outcome) {
 const CARD_TALK = {
   lena: {
     real: `Lena reads her cards the way she reads a scan, once and fast. "It's terminal," she says. "Your hand, not mine. Eighty-five percent, give or take four. I'd tell the family to come now."`,
-    realAgain: `"You want a second opinion? Same doctor, same chart. Eighty-five. You should have come in sooner."`,
+    realAgain: `Lena: You want a second opinion? Same doctor, same chart. Eighty-five. You should have come in sooner.`,
     bluff: `Lena looks at her cards, and then at you. "Don't worry about a thing," she says. "Everything will be fine."`,
     bluffAgain: `"Really," Lena says, and pats the table near your hand. "It's nothing. You'll be fine."`,
     won: `She turns them over. There is nothing there, in four suits.\n\n"I told you it would be fine," Lena says. "When have I ever told anybody that?"`,
@@ -116,7 +116,7 @@ const CARD_TALK = {
     question: `"You, me, one suit, Commander," Elias says. "Who goes out the hatch?"`,
     answers: [
       { text: "\"You do. You'd come back for me.\"", trust: 2, reply: `"Correct," Elias says. He goes on looking at his hand for a while. There are no cards in it.` },
-      { text: "\"I do. It's my ship.\"", affinity: 3, reply: `"Wrong," Elias says. The next hand has been dealt before he adds to it. "Noted, though."` }
+      { text: "\"I do. It's my ship.\"", affinity: 3, reply: `"Wrong," Elias says. The cards are back in the deck before he adds to it. "Noted, though."` }
     ]
   },
   mira: {
@@ -125,7 +125,7 @@ const CARD_TALK = {
     bluff: `Mira arranges her cards, and then arranges them back.\n\n"This is probably a strong hand," she says.`,
     bluffAgain: `"Probably," Mira says again. She is looking at the wall.`,
     won: `She turns over a straight with a hole in the middle of it.\n\n"There's a fault in this hand," Mira says. "It's in the middle. It was there when I spoke."`,
-    lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\n"I gave you the figure. You called against the figure. I'd like to understand the mechanism."`,
+    lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\nMira: I gave you the figure. You called against the figure. I'd like to understand the mechanism.`,
     fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I'm allowed to be disappointed about the data."`,
     ask: [
       { text: "Ask about the best thing she ever fixed.", reply: `"A music box," Mira says. "I was nine. The root cause was a hair. It played for four seconds, and then I took it apart again, to find out why it had made my mother cry." She squares her cards. "I didn't isolate that fault."` },
@@ -139,7 +139,7 @@ const CARD_TALK = {
   },
   tomas: {
     real: `"I'll tell you about this hand," Tomas says. "It came up slow and I didn't think much of it, and then the last card went in like rain, and now I could feed a family on it. Fold, and go to bed with your pride."`,
-    realAgain: `"Same as I said. It's a good bed and it's come up all at once, and I'd be ashamed to take your answer off you without telling you twice."`,
+    realAgain: `Tomas: Same as I said. It's a good bed and it's come up all at once, and I'd be ashamed to take your answer off you without telling you twice.`,
     bluff: `Tomas studies his cards.\n\n"Strong," he says. "Very strong."`,
     bluffAgain: `"Yes," says Tomas. "Strong."`,
     won: `He turns over five cards with nothing to say to each other.\n\n"I never could keep it short and honest both," Tomas says.`,
@@ -151,7 +151,7 @@ const CARD_TALK = {
     ],
     question: `"Here's mine," Tomas says. "When you walk the corridor at night, what are you checking on? The ship, or us?"`,
     answers: [
-      { text: "\"You. The ship's an excuse.\"", trust: 2, reply: `"I thought so. You slow down at the doors." Tomas deals. "People sleep better for it. I was asked to tell you, and I was asked not to say by whom."` },
+      { text: "\"You. The ship's an excuse.\"", trust: 2, reply: `"I thought so. You slow down at the doors." Tomas squares the deck. "People sleep better for it. I was asked to tell you, and I was asked not to say by whom."` },
       { text: "\"The ship. If it stops, so do you.\"", affinity: 3, reply: `"That's an answer with people in it," Tomas says. "You took the long way round to them, but you got there."` }
     ]
   },
@@ -218,7 +218,7 @@ const CARD_TALK = {
     lost: `She has them face up before you finish calling.\n\n"Confirmed," Vess says. Then she remembers to grin. "I played four thousand hands against myself out there. One of us got very good."`,
     fold: `Vess has the cards back in the deck before you can lean. "Contact lost," she says. "No second window on that one."`,
     ask: [
-      { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Tomas stops dealing and looks at the cutlery tin.` },
+      { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Tomas turns and looks at the cutlery tin.` },
       { text: "Ask if she still keeps her own ship's time.", reply: `This one she answers slowly. "Left wrist. Yours is on the right," Vess says. "They're eleven minutes apart. Some nights I stand in the gap for a while."` }
     ],
     question: `"Query," Vess says. "When somebody on this ship says 'see you tomorrow,' is that a forecast or an order?"`,
@@ -234,9 +234,11 @@ const CARD_PRIVATE = {
 
 You take the first hand, and the second. On the third she looks at her cards, and then at you over the top of them, and says very sweetly, "Everything is going to be fine."
 
-"That's a bluff."
+You: That's a bluff.
 
-"That's a symptom." By then she is down to her watch. She takes it off last and lays it on its face, where neither of you can read it. Then she clears the couch of cards with one foot and pulls you down onto it by the collar.
+Lena: That's a symptom.
+
+By then she is down to her watch. She takes it off last and lays it on its face, where neither of you can read it. Then she clears the couch of cards with one foot and pulls you down onto it by the collar.
 
 She is thorough. She has opinions about pace, and she gives them against your ear until she loses the thread, and then she has to put her own hand over her own mouth, because the ward is quiet and sound carries.
 
@@ -284,7 +286,7 @@ She is warm all the way down. She keeps her eyes on yours and moves your hands w
 
 On the seventh she checks her cards, and then she checks you. She does not hurry the answer. "I feel lucky," she says.
 
-"Is that a report?"
+You: Is that a report?
 
 "Yes." It comes slowly, at human speed, and a flush climbs her neck with it. "It isn't about the cards."
 
@@ -312,7 +314,7 @@ registerScenes({
         if (isAlive("elias")) t += `Elias has taken the seat that faces the hatch.\n\n`;
         if (isAlive("vess")) t += `Vess sits very straight, like somebody waiting for a briefing on fun.\n\n`;
         t += `"House rules," Tomas says. "You sit across from one person. They look at their cards and tell you one thing about them, out loud, and it's allowed to be a lie. Then you call it or you fold. Whoever wins the hand asks one question, and the other one answers it straight. Three hands, because people have shifts."\n\n`;
-        t += `He cuts the deck. "I'll give you this for nothing. I've sat up nights with a great many people, and not one of them could lie in their own voice. They have to borrow somebody else's. So listen for the stranger."`;
+        t += `He cuts the deck.\n\nTomas: I'll give you this for nothing. I've sat up nights with a great many people, and not one of them could lie in their own voice. They have to borrow somebody else's. So listen for the stranger.`;
         return t;
       }
       if (!cardsOver()) {
@@ -373,8 +375,8 @@ registerScenes({
       const who = cardsAcross();
       if (!who) return [{ text: "Turn back to the table.", next: "cards_table" }];
       const opts = [
-        { text: "Call it.", next: "cards_show", flag: cardsResult(cardsBluffing() ? "won" : "lost") },
-        { text: "Fold.", next: "cards_table", flag: cardsResult("fold"), reply: [{ who, text: CARD_TALK[who].fold }] }
+        { text: "Call it. You think it's a lie.", next: "cards_show", flag: cardsResult(cardsBluffing() ? "won" : "lost") },
+        { text: "Fold. You think it's true.", next: "cards_table", flag: cardsResult("fold"), reply: [{ who, text: CARD_TALK[who].fold }] }
       ];
       if (!state.flags.cards_tell) opts.push({ text: "\"Say that again.\" The table allows it once a night.", next: "cards_hand", flag: { cards_tell: state.flags.cards_vs } });
       return opts;

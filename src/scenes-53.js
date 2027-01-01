@@ -57,16 +57,18 @@ registerScenes({
         : `There's a gray film growing in the air pipes, and it eats filters. The scrubbers can't keep up. They have to do it for everybody you insisted on keeping alive.\n\n`;
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       if (isAlive("tomas")) {
-        t += `Tomas has come to find you, and he has picked a place where people can hear.\n\n`;
+        t += `Tomas has come to find you, and ${nearlyAlone() ? "he shuts the hatch out of habit" : "he has picked a place where people can hear"}.\n\n`;
+        const afterTomas = [isAlive("vess") && state.recovered.vess && "Vess", isAlive("jiro") && state.flags.course !== "blister" && "Jiro"].filter(Boolean); // who came aboard after him, last first
         t += accusers
-          ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's ${isAlive("vess") && state.recovered.vess ? "Vess, and then it's me" : "me, or near enough"}. I'd like to hear you say that nobody's to blame for having been rescued."`
+          ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's ${afterTomas.length ? `${afterTomas.join(", and then ")}, and then it's me` : "me, or near enough"}. I'd like to hear you say that nobody's to blame for having been rescued."`
           : `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = firstAttributableDeath();
         if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
         else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I haven't been able to stop. I'd not like to have to do it for anybody else."`;
       } else {
-        t += accusers && noLateArrivals() ? `There's talk already. There are no late arrivals to point it at, so it's going round the rest of you, one name at a time. Nobody has told it to stop.` // SUN-LEFT-BEHIND-01
+        t += nearlyAlone() ? `${visibleLivingCrewCount() ? "There are two of you to breathe it. You have each done the sum, and neither of you has said so." : "There's only you left to breathe it. It still isn't enough."}`
+          : accusers && noLateArrivals() ? `There's talk already. There are no late arrivals to point it at, so it's going round the rest of you, one name at a time. Nobody has told it to stop.` // SUN-LEFT-BEHIND-01
           : accusers
           ? `There's talk already: put out whoever came last, and save the filters. Nobody has told it to stop.`
           : `Everybody who's left came in through a rescue hatch, except you. When the air gets short that's an easy line to draw, and there's nobody left to stand in front of it.`;
@@ -82,9 +84,9 @@ registerScenes({
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       const next = state.promises.sela === "made" && isAlive("sela") ? "prom_price" : "breath_hub";
       const given = isAlive("tomas")
-        ? [{ who: "tomas", text: `Tomas nods. He looks round, to see that everybody got that.` },
-           { who: "tomas", text: `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."` }]
-        : [accusers ? `You say it where people can hear. Nobody comes and stands next to you while you do.`
+        ? [{ who: "tomas", text: `Tomas nods. ${nearlyAlone() ? "He breathes out." : "He looks round, to see that everybody got that."}` },
+           { who: "tomas", text: `Tomas: Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it.` }]
+        : [accusers ? `${nearlyAlone() ? "You say it out loud, to the one person there is to say it to." : "You say it where people can hear. Nobody comes and stands next to you while you do."}`
              : `You say it out loud. It's very quiet afterward.`,
            `There are still some ways to do this. None of them is a nice one.`];
       return [
@@ -98,9 +100,9 @@ registerScenes({
           text: '"I make no promises. Survival is hard math."',
           next,
           flag: { breath_word: "refused" },
-          reply: [accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,
+          reply: [nearlyAlone() ? `You haven't promised.${visibleLivingCrewCount() ? " It was heard." : ""}` : accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,
             { who: "tomas", text: `Tomas doesn't argue. "Then it's your sum, Commander," he says. "I'll not do it for you."` },
-            accusers ? `People go on saying it. They only say it more quietly.` : `Nobody says anything else. It's not a hard sum.`]
+            accusers && !nearlyAlone() ? `People go on saying it. They only say it more quietly.` : `Nobody says anything else. It's not a hard sum.`]
         }
       ];
     }

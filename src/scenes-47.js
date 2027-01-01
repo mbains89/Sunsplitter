@@ -27,7 +27,7 @@ registerScenes({
     image: "images/vault_reveal.jpg",
     onEnter: () => {
       if (state.crisisPath == null) state.crisisPath = "custody"; // SUN-SIX-SCENES-OUT-01: breath_onset has set its own by now
-      if (state.promises.sela !== "made" || !isAlive("sela")) return state.crisisPath === "breath" ? "breath_hub" : "custody_hub";
+      if (state.promises.sela !== "made" || !isAlive("sela") || nearlyAlone()) return state.crisisPath === "breath" ? "breath_hub" : "custody_hub";
     },
     get text() {
       const marks = petitionMarks();
@@ -78,7 +78,7 @@ ${signed}`;
     get text() {
       if (!isAlive("sela")) return `The page stays on the board, with nobody left for it to be about.`;
       // SUN-PROMISE-BREATH-01: Breath has no heat question and no custody hub, so no private custody offer.
-      return `You take the page down at supper, with everybody there, and you read it out. You read out the marks as well. Then you say that the keeper stays the keeper, and that the next person who is frightened can come and be frightened at your door, with a name on.
+      return `You take the page down at supper, with everybody there, and you read it out. ${{ "": "", "one mark": "You read out the mark as well. " }[petitionMarks()] ?? "You read out the marks as well. "}Then you say that the keeper stays the keeper, and that the next person who is frightened can come and be frightened at your door, with a name on.
 
 Sela steps up beside you. Not behind.
 
@@ -101,7 +101,7 @@ Sela steps up beside you. Not behind.
 
 It isn't a whole sentence. You've never heard her leave one unfinished. She hears it too, and she stops, and begins again properly.
 
-"You said: I won't let them have you. I kept that one, and now I will not. I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
+"You said: I won't let them have you. I kept that one, and now I will not," says Sela. "I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
     },
     get choices() { return [ priceTestExit() ]; }
   }

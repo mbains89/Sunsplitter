@@ -29,7 +29,7 @@ function livesNoiseEnding() {
   if (isAlive("mira")) return {
     gave: `There is a spool in Vess's rack marked MIRA, ASLEEP. Mira has asked for it to be taken out. She has asked twice, and gone away without it.`,
     fair: `Mira cleans every recording on this ship now with Vess sitting next to her. They stop at each noise, and Vess says whether it's anybody.`,
-    swap: `Vess has a spool of Mira. Mira has a spool of a pencil, tapping. They are both kept in the same drawer.`
+    swap: f.noise === "back" ? `Vess has a spool of Mira, and a tap in her pocket that there was no place left for. She says that they're the same person.` : `Vess has a spool of Mira. Mira has a spool of a pencil, tapping. They are both kept in the same drawer.`
   }[f.noise_end] || "";
   return {
     whole: `Vess plays one spool of Mira on the first of the month. She plays all of it, with the coughing.`,
@@ -56,10 +56,14 @@ function livesBearingEnding() {
 function livesRequestEnding() {
   const f = state.flags;
   if (!f.request || !isAlive("sela")) return "";
+  if (isAlive("vess") && f.request === "denied" && f.request_end !== "joined") return { // the form stayed turned down
+    started: `There is still a knock in the pipes after lights out. You say that it's the pumps. It says good night, twice, and then it knocks once more.`,
+    quiet: `Sela has been late for yellow four times now. She has never explained it. Vess goes pink every time.`
+  }[f.request_end] || "";
   if (isAlive("vess")) return {
     started: `There is a form in the ship's files that asks how long. In that box somebody has written "ongoing", and somebody else has corrected the handwriting.`,
     quiet: `Sela has been late for yellow four times now. She has never explained it. Vess goes pink every time.`,
-    joined: `There is a form in the ship's files that asks how long. In that box somebody has written "ongoing", and the Commander has signed it.`
+    joined: `There is a form in the ship's files that asks how long. In that box somebody has written "ongoing"${f.request === "waved" ? `. Nobody has signed it. Nobody needs to.` : `, and the Commander has signed it.`}`
   }[f.request_end] || `Sela and Vess hold hands in the corridor now, very formally, as if one of them might be asked for papers.`;
   return {
     closed: `There is a form in the ship's files with one box filled in later than the others. It's in Sela's handwriting. It says how long.`,
@@ -123,14 +127,14 @@ There is a drive, a long way down, and under that there are pumps. And there's a
 Mira listens to the whole of it. It's an hour long. Nobody moves.
 
 "I didn't know that I made a noise," says Mira.`,
-    choices: [
+    get choices() { return [ // asked when it is drawn: the rack has a spool of this ship in it, or not
       { text: "\"It goes in the rack, with the others.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { noise_end: "gave" }, affinity: { mira: 2, vess: 2 },
         reply: [{ who: "vess", text: `${["voices", "ship", "private"].includes(state.flags.radio) ? `The rack is for what Dawnbreak sounded like. There's one spool of this ship in it, right at the end. Vess moves that one along to make room.` : `The rack is for what Dawnbreak sounded like. It has never had anybody else in it. Vess moves two of the spools along to make room.`}` }, { who: "mira", text: `"It'll need to be backed up," says Mira. Her voice isn't quite right. "I'm only saying."` }] },
       { text: "\"You recorded her asleep, Vess. Did you ask?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { noise_end: "fair" }, trust: { mira: 4 },
         reply: [{ who: "vess", text: `There is a short silence. "Negative," says Vess. She has gone red to the roots of her white hair.` }, { who: "mira", text: `"Then we're even," says Mira. She looks more cheerful than she has in weeks. "That's very good. I was going to have to think of something."` }] },
       { text: "Leave them the headset, and go.", next: "lives_back", effects: { cohesion: 2, integrity: 1 }, flag: { noise_end: "swap" },
         reply: [`When you look back from the hatch they are sitting on the deck under the console, with a side each.`, { who: "mira", text: `"There," says Mira, "that one," and holds up a finger. "Yes," says Vess. "That's you."` }] }
-    ]
+    ]; }
   },
 
   // PRE: noise, Mira dead, Vess living, late | WRITES: noise_end by choice | DEATH: none
@@ -300,7 +304,7 @@ Outside your door you can see the edge of somebody's shoulder. It has been there
     image: "images/sun_drawing.jpg",
     onEnter: () => { if (!livesCast("request_late")) return "lives_back"; },
     text: () => state.flags.request === "denied"
-      ? `There is a knock in the pipes. It comes on after lights out, and it goes on for about an hour. People have complained. You've traced it to the berths at one end and the relay bay at the other, and you have sat down on the deck in the middle with your ear against the pipe.
+      ? `There is a knock in the pipes. It comes on after lights out, and it goes on for about an hour. ${visibleLivingCrewCount() > 3 ? "People have complained. " : ""}You've traced it to the berths at one end and the relay bay at the other, and you have sat down on the deck in the middle with your ear against the pipe.
 
 It isn't a fault. It's code. You did code, once. It comes back slowly.
 
@@ -338,7 +342,7 @@ At the corner there's a second person, in a blanket, with her white hair standin
           reply: [`Nothing, for as long as it takes two people to work out who else is on the pipe. Then there are bare feet on the deck, from both ends at once, going very fast.`, `In the morning the form is back on your desk. You sign it. It has a ring on it from somebody's cup.`] },
         { text: "Say nothing. In the morning, leave a third blanket outside the relay bay.", next: "lives_back", effects: { cohesion: 2, supplies: -1 }, flag: { request_end: "quiet" }, affinity: { vess: 3, sela: 3 },
           reply: [{ who: "vess", text: `The blanket is gone by breakfast. So is the knocking. "Report," you say to Vess. "Nothing to report," says Vess, much too fast, and she walks into the edge of the hatch.` }] },
-        { text: "Leave them the pipe. Tell people it's the pumps.", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { request_end: "started" },
+        { text: visibleLivingCrewCount() > 3 ? "Leave them the pipe. Tell people it's the pumps." : "Leave them the pipe. It's only the pumps.", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { request_end: "started" },
           reply: [`You stay until they've finished. The last thing on the pipe is GOOD NIGHT, and then GOOD NIGHT, and then, after so long that you've got up to go, a single knock. It isn't code for anything.`] }
       ];
       return [

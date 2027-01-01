@@ -18,11 +18,11 @@ registerScenes({
       const v = state.flags.prom_line_other;
       if (!v || !crew[v] || !isAlive(v) || !isAlive("lena")) return `The med-loop passes its load test. The watch continues.`;
       const name = crew[v].first, intro = v === "mira"
-        ? `The same fault has got Mira. She has been carrying the cold around in her since she cut the junction, and she sits down on the deck, as if somebody had asked her to.
+        ? `The same fault has got Mira. She has been carrying the cold around in her since she cut the junction, and she sits down on the deck, as if somebody had asked her to. You clip her on.
 
-"I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to put me on it."`
+"I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to leave me on it."`
         : v === "jiro"
-        ? `Whatever it was, it went through the nav bay first. They carry Jiro in on a door, with his hands and his chest burned, and he goes on the line.
+        ? `Whatever it was, it went through the nav bay first. ${visibleLivingCrewCount() > 2 ? "They carry Jiro in on a door" : "You bring Jiro in on a blanket, along the deck"}, with his hands and his chest burned, and he goes on the line.
 
 ${state.promises.amara === "kept"
           ? `"Twice in one watch," he says. "Take the reading, Commander. It's worse than the last one."`

@@ -13,14 +13,14 @@ He looks up to see if it's your turn. It is.`,
 
   quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along, so that there's room for you.
 
-Tomas: I've been trying to work out what I'm for. The plants do most of the growing. But I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
+Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
 
 Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.
 
 He wriggles his toes, and he waits, as if there might be all evening.`,
 
   prom_make_tomas: () => {
-    let t = `Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin.
+    let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}
 
 Tomas: It was the seed or me, out there in the annex. I did it with a pencil, every morning. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
     if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So there's two of us in that sum now. I'm not asking the Commander, then. I'm asking whoever it was that picked up the pen.`;
@@ -29,27 +29,28 @@ Tomas: It was the seed or me, out there in the annex. I did it with a pencil, ev
 
   competence_watch: () => {
     let t = `For nine hours, nothing breaks. After the first two of them, people start to look worried.\n\n`;
-    if (isAlive("mira")) t += `Mira has the auxiliary grid balanced. She has pulled up a stool, and she's watching it the way you'd watch a dog that has gone too quiet.\n\n`;
-    if (isAlive("jiro")) t += `Jiro has taken a fix. The star catalog is nine years old, but nobody has told the stars. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
-    if (isAlive("amara")) t += `There's a tray that was written off as dead, and this morning it has eleven seedlings in it. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
-    if (isAlive("lena")) t += `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label, and put them in order, with a good deal of room in between.\n\n`;
-    if (isAlive("sela")) t += `Sela is wiping the frost off every canister in the cold rack, so that the labels can be read. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
-    return t + `The kettle works. It has a whistle, it turns out, and it goes right round the ring, and people come out of doors to look.`;
+    const say = {};
+    if (isAlive("mira")) say.mira = `Mira has the auxiliary grid balanced. She has pulled up a stool, and she's watching it the way you'd watch a dog that has gone too quiet.\n\n`;
+    if (isAlive("jiro")) say.jiro = `Jiro has taken a fix. The star catalog is nine years old, but nobody has told the stars. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
+    if (isAlive("amara")) say.amara = `There's a tray that was written off as dead, and this morning it has eleven seedlings in it. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
+    if (isAlive("lena")) say.lena = `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label, and put them in order, with a good deal of room in between.\n\n`;
+    if (isAlive("sela")) say.sela = `Sela is wiping the frost off every canister in the cold rack, so that the labels can be read. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
+    return t + voicesInTurn(say, 3) + `The kettle works. It has a whistle, it turns out, and it goes right round the ring, and people come out of doors to look.`;
   },
 
   pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
 
-Jiro is at the tracker board with a grease pencil, and he has drawn one line on it, with a mark at the end. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
+It's about where the ship is. Jiro has a grease pencil, and one line on the board. Vess has her night log open against her chest, facing out, like somebody holding up a baby.
 
-"Hull ID, bearing, signal strength," she says. "Every night for eleven months, and I didn't skip my birthday. That's you, going by. That's a track."
+Vess: Bearing and signal strength, for eleven months, and I didn't skip my birthday. That's you, going by.
 
-"It's three hundred and thirty bearings," says Jiro. "Taken from a wreck that was turning. This is one position." He puts the pencil on it. "Forty kilometers either way. I've got more than one source, and you're one of them."
+Jiro: It's three hundred and thirty bearings, taken from a wreck that was turning. This is one position. Forty kilometers either way.
 
-"I'm the one that was awake," says Vess. "Dawnbreak kept two logs, eyes and ears. When they split, we flew the one with somebody left to argue for it."
+Vess: It was a wreck with somebody awake in it.
 
 Nobody says anything to that. Jiro writes the time down, because it's what he does when nobody says anything.
 
-"There's only one helm," says Vess to you. "So whose is it?"`,
+Vess: There's only one helm. So whose log is it, Commander, his or mine?`,
 
   patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 
@@ -94,14 +95,15 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
       const gone = deadSinceTether();
       t += `It's paste. Tomas has laid the table for it, among the dead trays, with a cloth. "If we stop eating in here, it's a cupboard," he says.${gone.length ? ` There's a gap on the bench where ${whatRemainsJoinNames(gone)} would be. People have sat closer together on both sides of it so as to leave it alone.` : ``}\n\n`;
     }
-    if (isAlive("lena")) t += `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
-    if (isAlive("elias")) t += `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
-    if (isAlive("mira")) t += `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
-    if (isAlive("jiro")) t += f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
-    if (isAlive("amara")) t += `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
-    if (isAlive("sela")) t += `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
-    if (isAlive("vess")) t += `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.`;
-    return t.trim();
+    const say = {};
+    if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
+    if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
+    if (isAlive("mira")) say.mira = `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
+    if (isAlive("jiro")) say.jiro = f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
+    if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
+    if (isAlive("sela")) say.sela = `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
+    if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.`;
+    return (t + mealVoices(say)).trim();
   },
 
   warmth_music: () => {

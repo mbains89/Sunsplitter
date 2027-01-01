@@ -10,13 +10,13 @@ import { ROOT } from "./verify/shared.mjs";
 const runtime = loadGame(ROOT);
 const PAIRS = [
   { id: "triage", scene: "pair_triage_chart", flag: "pair_triage", cast: ["lena", "tomas"], host: "act2_spine_next", exit: "act3_reckoning_pattern",
-    offer: "Stop at the medbay hatch.", answers: ["chart", "count", "open"], needle: "Neither of them has moved.", fact: "" },
+    offer: "Stop at the medbay hatch.", answers: ["chart", "count", "open"], needle: "So whose list is the right one", fact: "" },
   { id: "seal", scene: "pair_seal_ledger", flag: "pair_seal", cast: ["elias", "tomas"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the Deck 4 dog.", answers: ["bulkhead", "names", "both"], needle: "Tomas has the chalk out.", fact: "state.flags.ship_memory = 'proper_seal'; state.flags.feedstock = 'seal';" },
   { id: "burn", scene: "pair_burn_archive", flag: "pair_burn", cast: ["mira", "jiro"], host: "act3_spine_next", exit: "act3_spine_next",
     offer: "Go to the records bay.", answers: ["finding", "width", "both"], needle: "It goes in the log tonight", fact: "state.flags.margin_committed = true; state.flags.burn_unverified = true;" },
   { id: "fix", scene: "pair_fix_track", flag: "pair_fix", cast: ["jiro", "vess"], host: "act3_spine_next", exit: "act3_spine_next",
-    offer: "Go to the tracker board", answers: ["fix", "track", "both"], needle: "Which one are we flying?", fact: "state.flags.position_certain = true;" }
+    offer: "Go to the tracker board", answers: ["fix", "track", "both"], needle: "Which one are we flying", fact: "state.flags.position_certain = true;" }
 ];
 
 const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {

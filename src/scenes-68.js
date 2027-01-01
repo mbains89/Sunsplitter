@@ -44,7 +44,8 @@ function morePlacesEndingLine(title) {
   else if (f.suite === "bar") lines.push(`The price list from the little fridge is up in the galley. People run up terrible bills on it.`);
   else if (f.suite === "night") {
     const who = f.suite_with, here = who === "amara_tomas" ? isAlive("amara") && isAlive("tomas") : who && isAlive(who);
-    lines.push(here ? `There's a round pink room a long way behind you with its lights on. You and ${suiteName(who)} are the only people who ever stayed in it, and ${who === "amara_tomas" ? "none" : "neither"} of you will say what is funny about the bed.`
+    const left = who === "amara_tomas" && !here ? ["amara", "tomas"].find(isAlive) : ""; // one of the two is still here
+    lines.push(left ? `There's a round pink room a long way behind you with its lights on. You and ${crewFirstName(left)} are the only ones left who know what was funny about the bed. Neither of you brings it up.` : here ? `There's a round pink room a long way behind you with its lights on. You and ${suiteName(who)} are the only people who ever stayed in it, and ${who === "amara_tomas" ? "none" : "neither"} of you will say what is funny about the bed.`
       : `There's a round pink room a long way behind you with its lights on. You are the only one left who knows what was funny about the bed.`);
   }
   if (f.sail === "told") lines.push(back ? `Somewhere in front of you there's a small sail with a 7 on it. She knows what she's going to. She said that she'd have a look for you.` : `There's a woman in a very small boat who knows what she's sailing home to. She said that somebody ought to finish.`);
