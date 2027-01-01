@@ -29,7 +29,7 @@ function livesPaired() { return ["signed", "told"].includes(state.flags.half) ||
 // act3_lethal_mira_board: who is reading her the time.
 function livesBoardLine() {
   return livesPaired() && isAlive("jiro") && isAlive("mira")
-    ? `\n\nJiro is reading her the time over the channel. He is half a second out. She can hear that he is, and she doesn't correct him.` : "";
+    ? `\n\nJiro is reading her the time over the channel, half a second out. She doesn't correct him.` : "";
 }
 
 // act3_lethal_elias_order: who is behind him.

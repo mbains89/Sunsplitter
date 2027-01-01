@@ -72,11 +72,7 @@ const LOVE_WAYS = {
   // Lena's news, in the observation blister. Everybody has this one in every run, so there are three.
   lena_dying: { more: [
     {
-      text: () => `You stay.
-
-Lena has brought two cups of tea up to the window. She gives you both of them to hold, because she wants to show you something.
-
-She shuts her eyes, and touches the end of her nose with one finger, and then with the other one. She does it fast.
+      text: () => `You stay. Lena gives you two cups of tea to hold, because she wants to show you something. She shuts her eyes, and touches the end of her nose with one finger, and then with the other one.
 
 Lena: That's the test. I do it every morning. On the day that I miss, I put the knife down, and I tell you. You won't have to watch me and wonder.
 
@@ -91,9 +87,7 @@ You put down the cups. She lets you have one of her hands, to see for yourself. 
       ]
     },
     {
-      text: () => `You stay.
-
-"Good," says Lena. "Then you can be useful." She sits you down on the edge of the window, and gives you a pen, and the back of a chart. "Write this down. I'm only going to say it once."
+      text: () => `You stay. "Good," says Lena. "Then you can be useful." She sits you down on the edge of the window, and gives you a pen, and the back of a chart. "Write this down."
 
 Lena: One. I work until my hands go. Two. When they go, you hear it from me, the same day. Three. Nobody's to be nice to me at breakfast.
 

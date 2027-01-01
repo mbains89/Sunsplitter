@@ -62,9 +62,9 @@ function alarmOwed() {
 // Each line says both: the hull, and the food.
 const CALL_WEAR_LINES = {
   act3_lethal_tomas_cost: () => inTelling(
-    `Another seam has opened by the dry store, and some of the food has gone out through it.`,
-    `Two more frames have cracked on the way here. One of them was holding up the shelves in the dry store.`,
-    `Something in the hull lets go behind you, and then you can hear tins rolling.`),
+    `A seam has opened in the dry store. Food's gone.`,
+    `A frame has cracked, and the food shelves are down.`,
+    `A frame lets go behind you. Then tins are rolling.`),
   wire: () => inTelling(
     `The heat has already warped a frame, and the nearest of the food has cooked.`,
     `The frame over the shelves has bent, and you can smell supper burning.`,

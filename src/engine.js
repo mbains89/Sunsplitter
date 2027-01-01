@@ -850,8 +850,6 @@ const SPARE_PARAGRAPHS = {
     "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
     "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
   final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
-
-  act3_crisis_declare: [6, ["This is what making do looks", "Nobody is surprised about the", "had nothing in hand from that day to this", "now she's sitting on it", "with a pump in her arms"]],
   left_sign: [8, ["in case it helps", "She has underlined the question", "Tomas has ticked YES, in ink"]],
   dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
   aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
@@ -862,7 +860,7 @@ const SPARE_PARAGRAPHS = {
   tug_radio: [6, ["The ship believes it."]],
   // The two mornings after the late crisis, which stand under the answer to it: what became of it, whoever was hurt, and one thing more.
   breath_after: [4, ["just because they can", "waits, and goes on.", "It was too quiet, and there was too much room", "People have started keeping a seat for", "They've stopped asking you where you stand", "Nobody talks about who came aboard last", "they stop if Tomas comes in"]],
-  custody_after: [4, ["People have started keeping a seat for", "The pipes tick all night", "Nobody puts a hand on it", "at about the height of a hand"]],
+  custody_after: [4, ["People have started keeping a seat for", "Nobody puts a hand on it", "at about the height of a hand"]],
   turn_light: [7, ["The panels have all turned themselves down", "she is furious about the blanket"]],
   offshift_vess: [7, ["while she checks that the joke's allowed", "It lives in berth fourteen"]],
   ten_minutes: [10, ["Everybody waits for the rest of it"]],

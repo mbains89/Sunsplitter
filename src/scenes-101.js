@@ -34,23 +34,23 @@ const CRISIS_WAYS = {
   baths: { due: () => ROOMS_CRISIS_WAY.due(), get breath() { return ROOMS_CRISIS_WAY.breath; }, get custody() { return ROOMS_CRISIS_WAY.custody; } },
   left: {
     due: () => anyLeftBehind(),
-    breath: { line: () => `They're all looking at you, quite politely. You sent nobody for ${crewFirstName(leftFirst())}. They'd like to see who you mean to send for this.`,
+    breath: { line: () => `They're all looking at you. You sent nobody for ${crewFirstName(leftFirst())}. They'd like to see who you mean to send for this.`,
       choice: { text: "Go into the pipes yourself. Send nobody.", next: "breath_alone", effects: { integrity: -2, supplies: -3 }, lean: { living: 1 } } },
-    custody: { line: () => `There is a suit laid out by the outer lock. It's yours. Nobody says who put it there. The ship has already seen what happens to people you leave outside.`,
+    custody: { line: () => `There is a suit laid out by the outer lock. It's yours. The ship has already seen what happens to people you leave outside.`,
       choice: { text: "Go outside and cut it yourself. Send nobody.", next: "custody_alone", effects: { integrity: -2, supplies: -1 }, lean: { living: 1 } } }
   },
   dawn: {
     due: () => isAlive("vess") && !!state.flags.dawn_end,
-    breath: { line: () => `Vess: Don't clean the whole ship. I never did. Keep one good room, and open the rest to outside until whatever it is has died. Count heads first. I only ever had the one.`,
+    breath: { line: () => `Vess: I never cleaned the whole ship. Keep one good room, and open the rest to outside until it's dead. Count heads first.`,
       choice: { text: "Do it Vess's way. Everybody in one room, and the rest open to space.", next: "breath_oneroom", alive: "vess", effects: { integrity: -4, cohesion: 2 } } },
-    custody: { line: () => `Vess: When she ran hot I boiled the bath. Then I opened a window. It takes the heat with it. You only get to do it once per bath.`,
+    custody: { line: () => `Vess: When she ran hot I boiled the bath, and opened a window. You only get to do it once per bath.`,
       choice: { text: "Do it Vess's way. Boil the water, and let it go.", next: "custody_steam", alive: "vess", effects: { supplies: -8 }, lean: { future: 1 } } }
   },
   tug: {
     due: () => ["berthed", "stripped", "answered"].includes(state.flags.tug),
-    breath: { line: () => `Somebody has written two numbers on the board, and it isn't anybody's shift total. "4 hours. 7 days." It's what the two on the tug were given, and what they made of it.`,
+    breath: { line: () => `Somebody has written "4 hours. 7 days." on the board. It's what the two on the tug were given, and what they made of it.`,
       choice: { text: "Live off the suit tanks. It's what the two on the tug did.", next: "breath_bled", effects: { supplies: -5, cohesion: 1 }, lean: { living: 1 } } },
-    custody: { line: () => `Somebody has written on the deck by the hatch, in chalk. "A little, by hand, every hour, in shifts." It's how the two on the tug got a week out of four hours. It ought to work on heat.`,
+    custody: { line: () => `Somebody has chalked on the deck, "A little, by hand, every hour, in shifts." It's how the two on the tug got a week out of four hours.`,
       choice: { text: "Give every room a little heat. Carry it by hand, in shifts.", next: "custody_shares", effects: { supplies: -3, integrity: -2, cohesion: 1 }, lean: { living: 1 } } }
   }
 };
@@ -91,24 +91,23 @@ registerScenes({
       const who = leftFirst();
       let t = `The trunks are sixty centimeters across. You go in head first, with a lamp, and a scraper made out of a tray rail. After the first bend you can't turn round, so that's one decision fewer.
 
-The film comes off in long gray skins. It smells sweet, even through the seal. You scrape, and push the skins ahead of you, and scrape.
-
 It should take four people a shift. It takes you three days. You come out to sleep and to be sick, and you go back in.`;
       t += {
-        tomas: `\n\nOn the second day your lamp goes, and you lie in the dark and wait for the spare. It's a long time to look at nothing. You think about one light by a hatch, coming round, and going away, and coming round.`,
-        jiro: `\n\nOn the second day you start doing it in fours. Four strokes, and a pause, and four more. You don't notice until you've been at it for an hour. After that you can't stop.`,
-        vess: `\n\nOn the second day you ask the channel for the time, and nobody answers. It's only a dead spot in the trunk. It lasts six minutes. You ask again, politely, and leave the full interval, and listen to nothing at all.`
+        tomas: `\n\nOn the second day your lamp goes, and you lie in the dark and wait for the spare. You think about one light by a hatch, coming round, and going away, and coming round.`,
+        jiro: `\n\nOn the second day you start doing it in fours. Four strokes, and a pause, and four more. After that you can't stop.`,
+        vess: `\n\nOn the second day you ask the channel for the time, and nobody answers. It's only a dead spot in the trunk. You ask again, politely, and leave the full interval.`
       }[who] || "";
-      if (isAlive("lena")) t += `\n\n"You've got the lungs of somebody who used to smoke wallpaper," says Lena, the third time you come out. "I can't send you back in there. I can't stop you, either. Breathe out for me. All of it."`;
-      if (isAlive("elias")) t += `\n\nElias is sitting on the deck by the grille with a line in his hands. The other end is on your harness. He has been there for three days as well, and he has not said a word about it.`;
+      t += firstSaid(
+        isAlive("elias") && `\n\nElias is sitting on the deck by the grille with a line in his hands. The other end is on your harness. He has been there for three days as well, and he has not said a word about it.`,
+        isAlive("lena") && `\n\n"You've got the lungs of somebody who used to smoke wallpaper," says Lena, the third time you come out.`);
       t += `\n\nAt frame eleven the grille ahead of you breathes in, and it smells of cold.`;
       return t;
     },
     choices: [
       { text: "Do frame twelve as well. It isn't on the list.", next: "breath_after", trust: { mira: 5, elias: 4 },
-        reply: [`It takes you another four hours. There was hardly anything in it. When they pull you out by the ankles you can't open your hand, so the scraper has to come with you.`, { who: "mira", text: `"Twelve was clean," says Mira. She has looked. "Twelve was clean before you started." She writes it on the board anyway, with the time, and your name.` }] },
+        reply: [`It takes you another four hours. When they pull you out by the ankles you can't open your hand, so the scraper comes with you.`, { who: "mira", text: `"Twelve was clean before you started," says Mira. She writes it on the board anyway, with the time, and your name.` }] },
       { text: "Come out.", next: "breath_after", trust: { lena: 5 },
-        reply: [`You come out backward, a hand's width at a time. There are people in the corridor. Nobody claps, or anything like that. They move back to let you through, and somebody has put a chair there.`, { who: "lena", text: `"Sit," says Lena. "That isn't a suggestion, it's the only order you're getting today."` }] }
+        reply: [`You come out backward, a hand's width at a time. The people in the corridor move back to let you through, and somebody has put a chair there.`, { who: "lena", text: `"Sit," says Lena. "That isn't a suggestion, it's the only order you're getting today."` }] }
     ]
   },
 
@@ -150,16 +149,15 @@ It takes thirty-one hours for the film to freeze, and dry, and die. You all spen
     image: "images/corridor_variant_3.jpg",
     onEnter: () => { state.flags.breath_answer = "bled"; },
     text: () => {
-      let t = `You shut the loop down, and burn out the film with everything in the cleaning locker. Nobody can breathe what comes off it. So for six days nobody breathes the ship at all.
+      let t = `You shut the loop down, and burn out the film with everything in the cleaning locker. So for six days nobody breathes the ship at all.
 
-Every suit tank aboard is racked along the spine and piped together. They're good for a day and a half if you open the valves and let them run. You don't. On the hour, every hour, two people go down the line and give each valve a quarter turn, and count to nine, and close it.
-
-It has to be two. One turns, and one counts. If you do both you start to hurry.`;
-      if (isAlive("mira")) t += `\n\n"They had no gauge," says Mira, on the second night. She has her glove on the valve, and she isn't looking at it. "I have a gauge, and my hands are shaking. They did this by ear."`;
-      if (tugCompanion() === "amara") t += `\n\nAmara has the Tuesday. She asked for it. She does all twenty-four of them, and she won't be relieved.`;
-      if (isAlive("tomas")) t += `\n\nTomas counts out loud, and people lie in their bunks and listen to him get to nine.`;
-      else if (isAlive("sela")) t += `\n\nSela counts out loud, and people lie in their bunks and listen to her get to nine.`;
-      if (state.flags.tug_tree && state.flags.tug_end !== "planted") t += `\n\nThe lemon tree has a line of its own, taped to the top of its boot. It was the first thing anybody connected.`;
+Every suit tank aboard is piped together along the spine. On the hour, every hour, two people go down the line and give each valve a quarter turn, and count to nine, and close it.`;
+      t += firstSaid(
+        isAlive("mira") && `\n\n"They had no gauge," says Mira, on the second night. She has her glove on the valve. "I have a gauge, and my hands are shaking. They did this by ear."`,
+        isAlive("tomas") && `\n\nTomas counts out loud, and people lie in their bunks and listen to him get to nine.`,
+        isAlive("sela") && `\n\nSela counts out loud, and people lie in their bunks and listen to her get to nine.`);
+      if (tugCompanion() === "amara") t += `\n\nAmara asked for the Tuesday. She does all twenty-four hours of it, and she won't be relieved.`;
+      if (state.flags.tug_tree && state.flags.tug_end !== "planted") t += `\n\nThe lemon tree has a line of its own, taped to the top of its boot.`;
       t += `\n\nOn the sixth day the loop comes back up, clean. There are eleven minutes left in the tanks.`;
       return t;
     },
@@ -178,19 +176,17 @@ It has to be two. One turns, and one counts. If you do both you start to hurry.`
     onEnter: () => { state.flags.custody_answer = "alone"; state.flags.custody_roll = true; },
     text: () => {
       const who = leftFirst();
-      let t = `It's forty minutes in the cold, and the limit is written on the inside of the hatch. The limit is thirty.
-
-You take the cutter and a lamp, and you go out along the skin of the ship on your hands.${pressHandsYou() ? ` They're the same hands that you turned the wheel with. You can feel every rung.` : ``} `;
-      t += isAlive("mira") ? `Mira talks you through it. She gives you one weld at a time, and doesn't give you the next until you've read the last one back. "I should be doing this," she says, once. Then she says, "Weld nine."`
+      let t = `It's forty minutes in the cold, and the limit is thirty. You take the cutter and a lamp, and you go out along the skin of the ship on your hands.${pressHandsYou() ? ` They're the same hands that you turned the wheel with. You can feel every rung.` : ``}\n\n`;
+      t += isAlive("mira") ? `Mira talks you through it, one weld at a time. "I should be doing this," she says, once. Then she says, "Weld nine."`
         : `There's nobody left who knows this junction, so you have the drawing taped to your sleeve. You read the welds out loud to yourself, one at a time.`;
       t += {
-        tomas: `\n\nAt weld fourteen you look up. You shouldn't, but you do. It's all just dark, that way. Somewhere in it there's a room full of plants, going round and round, with nobody to say good night to them.`,
-        jiro: `\n\nAt weld fourteen the ship trims itself under your hands, four little shoves and a pause. It's only the helm. You hold on, and wait for the other four, and you're a good way into the next weld before you know that you were waiting.`,
-        vess: `\n\nAt weld fourteen the radio drops out. You say your name and your heading, the way you're supposed to. Then you leave the interval. It is a very long interval. You hadn't known how long it was.`
+        tomas: `\n\nAt weld fourteen you look up. It's all just dark, that way. Somewhere in it there's a room full of plants, going round and round, with nobody to say good night to them.`,
+        jiro: `\n\nAt weld fourteen the ship trims itself under your hands, four little shoves and a pause. It's only the helm. You hold on, and wait for the other four.`,
+        vess: `\n\nAt weld fourteen the radio drops out. You say your name and your heading, the way you're supposed to. Then you leave the interval. You hadn't known how long it was.`
       }[who] || "";
-      t += `\n\nThe cut is not exact, but it goes through. You can feel the heat leave, past your knees, like a door opening in a warm house. By then you can't feel your left hand at all.
+      t += `\n\nThe cut goes through. You can feel the heat leave, past your knees, like a door opening in a warm house. By then you can't feel your left hand at all.
 
-The lock is a long way back. When you get there it's already open, and the light is on, and it looks as if everybody who can hold a line is holding it.`;
+The lock is a long way back. When you get there it's already open, and it looks as if everybody who can hold a line is holding it.`;
       return t;
     },
     choices: [
@@ -209,17 +205,13 @@ The lock is a long way back. When you get there it's already open, and the light
     text: () => {
       let t = `You run the ship's water through the vault spine, two-thirds of all there is, and it comes out the other end as steam. There's one valve that opens on nothing. Vess has her hand on it.
 
-"You have to let it scream first," she says. "If you open her before she screams, it's only a leak."
+"You have to let it scream first," she says. The pipes begin to hum. Then there's a note, thin and very high, and it climbs until your teeth hurt. "Now," says Vess, pleased, and opens the window.
 
-The pipes begin to knock. Then they begin to hum. Then there's a note, thin and very high, and it climbs until your teeth hurt.
-
-"Now," says Vess, pleased, and opens the window.
-
-It goes out behind the ship in one long white breath. Then it freezes, all at once, and what light there is gets into it. For most of an hour there's a road of ice back there, a thousand kilometers long, and all of it is glittering.`;
-      if (isAlive("sela")) t += `\n\nSela watches it from the aft glass with her palms together. "We were going to drink that," she says. She doesn't say it as though it were a pity.`;
-      if (isAlive("amara")) t += `\n\n"That's every bath I'll ever want, out there," says Amara. "Look at the state of it. It's gorgeous."`;
-      if (isAlive("lena")) t += `\n\n"One cup in the morning and one at night," says Lena. "Nobody washes anything that isn't a wound."`;
-      t += `\n\nWhen you put your palm on the vault hatch, it's cold.`;
+It goes out behind the ship in one long white breath. Then it freezes, all at once. For most of an hour there's a road of ice back there, a thousand kilometers long, and all of it is glittering. The vault's hatch is cold under your palm.`;
+      t += firstSaid(
+        isAlive("amara") && `\n\n"That's every bath I'll ever want, out there," says Amara. "Look at the state of it. It's gorgeous."`,
+        isAlive("sela") && `\n\n"We were going to drink that," says Sela. She doesn't say it as though it were a pity.`,
+        isAlive("lena") && `\n\n"One cup in the morning and one at night," says Lena. "Nobody washes anything that isn't a wound."`);
       return t;
     },
     choices: [
@@ -236,15 +228,16 @@ It goes out behind the ship in one long white breath. Then it freezes, all at on
     image: "images/valves_line.jpg",
     onEnter: () => { state.flags.custody_answer = "shares"; state.flags.custody_roll = true; },
     text: () => {
-      let t = `If you put all that heat in one place, it burns whoever is standing there. So you don't put it in one place. You put it everywhere, a little at a time.
+      let t = `If you put all that heat in one place, it burns whoever is standing there. So you put it everywhere, a little at a time.
 
-There are a hundred and twelve hand valves between the vault and the bow. Nobody has touched most of them since the ship was built. On the hour, every hour, somebody walks the whole line and gives each of them a quarter turn, and counts to nine, and shuts it again. Then the next one.
+There are a hundred and twelve hand valves between the vault and the bow. On the hour, every hour, somebody walks the whole line and gives each of them a quarter turn, and counts to nine, and shuts it again.
 
-It goes on for eight days. It's thirty-nine degrees in the medbay, and in the galley, and on the bridge. It's thirty-nine degrees in your cabin. You made sure of that one.`;
-      if (isAlive("elias")) t += `\n\nElias checks that it's the same in every room. He goes round with a thermometer, and writes it on the doors. "Nobody gets a cool one," he says. "Me included. Me first."`;
-      if (isAlive("amara")) t += `\n\nAmara has given up on clothes from the waist up, and she has told everybody else to grow up about it.`;
-      if (isAlive("jiro")) t += `\n\nJiro has the 0300, and he has not missed a valve. He says the numbers as he passes your door. You've started to find it restful.`;
-      t += `\n\nOn the ninth day there's frost on the vault hatch. No room on the ship was ever too hot to stand in. Every one of them was too hot to like.`;
+It goes on for eight days. It's thirty-nine degrees in the medbay, and in the galley, and in your cabin. You made sure of that one.`;
+      t += firstSaid(
+        isAlive("elias") && `\n\nElias goes round with a thermometer, and writes it on the doors. "Nobody gets a cool one," he says. "Me included. Me first."`,
+        isAlive("jiro") && `\n\nJiro has the 0300, and he says the numbers as he passes your door. You've started to find it restful.`,
+        isAlive("amara") && `\n\nAmara has given up on clothes from the waist up, and she has told everybody else to grow up about it.`);
+      t += `\n\nOn the ninth day there's frost on the vault hatch.`;
       return t;
     },
     choices: [

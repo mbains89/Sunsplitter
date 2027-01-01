@@ -133,9 +133,7 @@ function livesEarlySigns() {
 // act3_lethal_lena_clock: he asks this time.
 function livesClockLine() {
   if (!isAlive("elias") || !["left", "watch"].includes(state.flags.lamp) || state.supplies < 8) return "";
-  return `\n\nElias is in the doorway with a crate of sterile packs under one arm. The seals are on.
-
-Elias: I haven't opened it. I'm asking.`;
+  return `\n\nElias is in the doorway with a crate of sterile packs. "I haven't opened it," he says. "I'm asking."`;
 }
 
 // act3_lethal_lena_end: his answer to her death, when it is his to give.
@@ -149,14 +147,12 @@ function livesLenaEndReply() {
 // act3_lethal_elias_order: who else is on the channel.
 function livesOrderLine() {
   const f = state.flags;
-  let t = "";
-  if (livesLove()) t += isAlive("lena")
-    ? `\n\nThe medbay channel has been open since the alarm. Nobody is saying anything on it. You can hear her breathing.`
-    : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`;
-  if (f.refusal === "ring" && isAlive("mira")) t += f.refusal_end === "order"
-    ? `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`
-    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. She stands on his side of the deck to say it.`;
-  return t;
+  // SUN-LESS-SLOG-01: one of them. Mira first when she could take the handle with him.
+  return firstSaid(
+    f.refusal === "ring" && isAlive("mira") && f.refusal_end !== "order" && `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. She stands on his side of the deck to say it.`,
+    livesLove() && (isAlive("lena") ? `\n\nThe medbay channel has been open since the alarm. Nobody is saying anything on it. You can hear her breathing.`
+      : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`),
+    f.refusal === "ring" && isAlive("mira") && `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`);
 }
 // He goes in without being ordered when there is nobody left for him to go home to.
 function livesEliasVolunteers() { return livesLove() && !isAlive("lena"); }

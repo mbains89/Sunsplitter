@@ -39,14 +39,8 @@ function livesWay(call) {
 // act3_lethal_lena_clock: who has worked out another way.
 function livesBloodLine() {
   const way = livesWay("lena");
-  if (way === "mira") return `\n\nMira has come in with a page of figures.
-
-Mira: It's in the blood. So change the blood. There are ${livesOthers("lena").length} of us, and you. Lena said no at 14:20. I'll ask her again at half past.`;
-  if (way === "amara") return `\n\nAmara has come up from the growing bay with one sleeve rolled to the shoulder.
-
-Amara: It's the blood that's gone bad. Well, we've blood. There's ${livesOthers("lena").length} of us standing around full of it. Put me down first, love.
-
-Lena: It isn't soup, Amara.`;
+  if (way === "mira") return `\n\nMira: It's in the blood. So change the blood. There are ${livesOthers("lena").length} of us, and you. Lena said no at 14:20. I'll ask her again at half past.`;
+  if (way === "amara") return `\n\nAmara: It's the blood that's gone bad. Well, we've blood. There's ${livesOthers("lena").length} of us standing around full of it. Put me down first, love.\n\nLena: It isn't soup, Amara.`;
   return "";
 }
 function livesBloodChoice() {
