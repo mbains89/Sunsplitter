@@ -419,7 +419,7 @@ async function browserChecks(errors, summary, requireBrowser) {
 
       // The bar: one row, no overflow, the right items, 48px targets, the save line beside them.
       const bar = await page.evaluate(BAR);
-      const want = width >= 720 ? ["Text", "Costs", "Cover nudity"] : [];
+      const want = width >= 720 && height > 500 ? ["Text", "Costs", "Cover nudity"] : [];
       if (bar.menu.w < 44 || bar.menu.h < 44 || bar.menu.right > 24 || bar.menu.top > 24) errors.push(`B ${name}: the Menu button is not a finger wide at the top right (${JSON.stringify(bar.menu)})`);
       if (JSON.stringify(bar.buttons.map(b => b.text.replace(/:.*/, ""))) !== JSON.stringify(want)) errors.push(`B ${name}: the bar shows ${bar.buttons.map(b => b.text).join(", ")}`);
       if (bar.overflow || bar.docOverflow) errors.push(`B ${name}: the bar overflows`);

@@ -42,8 +42,11 @@ function aboardAfter() {
   const who = landfallPartners().flatMap(key => key === "amara_tomas" ? ["amara", "tomas"] : [key]);
   if (!who.length) return [];
   const names = whatRemainsJoinNames(who);
-  if (who.length > 1) return [`Later on, the others go home. ${names} don't.`];
-  return [`Later on, the others go home, and ${names} is still sitting on the end of your bunk. ${who[0] === "sela" ? `"That one was from them," she says. "I have another one."` : `"That was from them," she says. "I've got you another one."`}`];
+  const rest = LIVING_CREW_KEYS.filter(key => isAlive(key) && !who.includes(key));
+  if (!rest.length) return [`Later on, nobody goes home.`];
+  const go = rest.length > 1 ? "the others go" : `${crewFirstName(rest[0])} goes`;
+  if (who.length > 1) return [`Later on, ${go} home. ${names} don't.`];
+  return [`Later on, ${go} home, and ${names} is still sitting on the end of your bunk. ${who[0] === "sela" ? `"That one was from them," she says. "I have another one."` : `"That was from them," she says. "I've got you another one."`}`];
 }
 
 // aboard_told: whose story it is. A living partner's, or several partners', or one that the crew are trying to remember.
@@ -243,14 +246,14 @@ ${voices}
 
 They're waiting for you to do something about the lamp.`;
     },
-    choices: [
+    get choices() { return [
       { text: "Blow it out.", next: "aboard_told", flag: { aboard_birthday: "take" },
         reply: [`You blow at the lamp. It stays on. Somebody has to reach round the back of the ration block and feel about for the switch. Then it goes dark, and they clap for much longer than you'd think.`, ...aboardAfter()] },
       { text: "Tell them when it really is.", next: "aboard_told", flag: { aboard_birthday: "tell" },
         reply: [`You tell them. There's a silence, while they all count on their fingers. They've missed it by six days. "Well, there's always next year," says somebody. It's a little while before anybody hears what they've just said.`, ...aboardAfter()] },
       { text: "\"Let's make it everybody's. We'll all get older on the same day.\"", next: "aboard_told", flag: { aboard_birthday: "share" },
         reply: [`Somebody finds the paint, and the sheet gets an S on the end. It takes a long time to sing, because everybody's name has to go in. When they've done the living they keep going, and they do the others. It doesn't scan. Nobody minds.`, ...aboardAfter()] }
-    ]
+    ]; }
   },
 
   // PRE: aboard_birthday | WRITES: aboard_told by choice | DEATH: none | IMAGE: images/amara_tomas_explicit_2.jpg when it is those two, or REUSE images/corridor_bunks_music.jpg (people-free)
@@ -312,7 +315,7 @@ function aboardEndingLine() {
     { table: `Once a week you carry the table out into the spine, and have dinner there.`, swap: `There's a market once a week. You still have half of a mouth organ.`,
       class: `There's a school once a week. You've done your Thursday, and they've asked for it again.` }[f.aboard_day],
     { take: `You've had a birthday. It was the wrong day, and you wouldn't change it.`, tell: `Somebody has put your birthday on the rota for next year. They've got the day right.`,
-      share: `You all have the same birthday now. It saves on lamps.` }[f.aboard_birthday],
+      share: `Everybody has the same birthday now. It saves on lamps.` }[f.aboard_birthday],
     aboardToldLine()
   ].filter(Boolean).join(" ");
 }

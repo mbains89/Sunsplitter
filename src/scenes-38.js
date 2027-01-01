@@ -17,7 +17,7 @@ Lena: Marcus Rourke. Docking crew. He won't last the hour. How many fingers? Nev
 ` : ""}${isAlive("elias") ? `
 Elias Kane is at the hatch with his arms folded, counting who's left. It isn't taking him long.
 
-Elias: Six of us can stand. We're all waiting for you, Commander.
+Elias: Five of us can stand. We're all waiting for you, Commander.
 ` : ""}
 Whatever you say next, it'll have been all round the ship by supper. What do you say?`;
     },
@@ -94,7 +94,7 @@ It takes forty-three minutes. You hold the lamp, and after that you hold somethi
 
 Then she stops talking.` : `It takes forty-three minutes.`}
 
-Rourke dies anyway, and there's nothing left on the shelf.
+Rourke dies anyway, and half of what was on the shelf has gone with him.
 
 ${isAlive("lena") ? `Lena strips off her gloves. "I told you," she says. She doesn't say it as if she'd wanted to be right.` : ""}
 

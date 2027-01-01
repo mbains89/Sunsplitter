@@ -23,8 +23,8 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const flags = after(LOGS); say(flags.last_tx_spent === true && flags.vess_logs === "sent" && !flags.vess_intimate && state.scene !== "vess_intimate", "the logs go and the evening goes on");
   say(state.romance.vess && state.cohesion === 61, "Vess is still the one you said yes to");
   say(state.memories.some(m => /all six years of her logs/.test(m)) && !state.memories.some(m => /private hour/.test(m)), "the board");
-  say(text("vess_item_two").includes("Logs sent.") && !text("vess_item_two").includes("Window kept by the ship"), "item two says that the window was kept");
-  say(!/beacon/.test(JSON.stringify(scenes.offshift_vess.choices.map(c => c.text))) && !scenes.offshift_vess.choices.some(c => c.text === "Answer it."), "a spent window is offered again");
+  say(text("vess_item_two").includes("I sent the logs.") && !text("vess_item_two").includes("The ship kept the window"), "item two says that the window was kept");
+  say(!/beacon/.test(JSON.stringify(scenes.offshift_vess.choices.map(c => c.text))) && !scenes.offshift_vess.choices.some(c => c.text.startsWith("Answer it.")), "a spent window is offered again");
   for (const round of [1, 2, 3]) {
     after(LOGS); state.flags.telling = round === 1 ? "a" : "b"; if (round === 3) state.flags.round = "3"; else delete state.flags.round;
     const said = text("final_choice"); say(/logs/.test(said) && !/beacon/.test(said) && !/one burst/.test(said), "the last order, telling " + round);

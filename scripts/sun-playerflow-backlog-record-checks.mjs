@@ -40,7 +40,7 @@ function vmSetup(keys) {
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
-    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, "").replace(/<div class="scene-head"[^]*?<\/div>/, ""), // SUN-SELA-CARD-01, SUN-PLAIN-STORY-01: a drawing, Sela's card and the heading aren't in the backlog
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="course-map"[^]*?<\/svg>|^<div id="ship-board"[^]*?(?=<div class="scene-text")/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, "").replace(/<div class="scene-head"[^]*?<\/div>/, ""), // SUN-SELA-CARD-01, SUN-PLAIN-STORY-01: a drawing, Sela's card and the heading aren't in the backlog
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${rememberedTextHtml(entry.t, entry.m)}</div>`,
     // The reply paragraphs #story printed, back to text.
@@ -50,7 +50,7 @@ function vmSetup(keys) {
     buttons: () => gameplayChoiceButtons().filter(btn => !btn.disabled && typeof btn.onclick === "function"),
     // The order text a rendered button shows (its label, without the [private]/[bond] tag).
     label: btn => {
-      const m = /^<span class="choice-label">([\s\S]*?)(?: <span class="choice-tag">\[[a-z]+\]<\/span>)?<\/span>(?: <span class="choice-fate[^"]*">[^<]*<\/span>)?$/.exec(btn.__ssChoiceLabelHtml || "");
+      const m = /^<span class="choice-label">([\s\S]*?)(?: <span class="choice-tag">\[[a-z' ]+\]<\/span>)?<\/span>(?: <span class="choice-fate[^"]*">[^<]*<\/span>)?$/.exec(btn.__ssChoiceLabelHtml || "");
       return m ? unescape(m[1]) : null;
     },
     click: btn => btn.onclick({ detail: 0 }),
@@ -129,7 +129,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const btn = buttons[Math.floor(rnd() * buttons.length)];
         const label = B.label(btn);
         const scene = scenes[id];
-        const list = nightChoices(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || []); // SUN-FIRST-NIGHT-01
+        const list = nightChoices(id, askTheCrew(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [])); // SUN-FIRST-NIGHT-01, SUN-ASK-THE-CREW-01
         const taken = list.find(c => c && String(c.text) === label);
         const replyAll = choiceReplyLines(taken && taken.reply);
         const before = runBacklog.entries.length;
@@ -142,8 +142,10 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         };
         // SUN-BIG-ORDERS-01: a step that is walked through may leave a line or two as well.
         const reallyStep = takeStep; takeStep = step => { if (step.told) toldNext.push(...step.told); reallyStep(step); };
+        // SUN-WHOLE-STORIES-01: and somebody you didn't go to has a line, on the way to the supper.
+        const reallyLeft = tellLeftOwed; tellLeftOwed = at => { const had = (pendingChoiceReply || []).length; reallyLeft(at); toldNext.push(...(pendingChoiceReply || []).slice(had).map(line => line.text)); };
         B.click(btn);
-        foldScreen = reallyFold; takeStep = reallyStep;
+        foldScreen = reallyFold; takeStep = reallyStep; tellLeftOwed = reallyLeft;
         const closed = runBacklog.entries[before - 1];
         if (state.scene === id && runBacklog.entries.length === before && (!closed || closed.c === null)) {
           fail(step, id, "the click did not commit"); outcome = "threw"; break;

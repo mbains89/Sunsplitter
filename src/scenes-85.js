@@ -39,7 +39,7 @@ function livesStripeEnding() {
   // sun_payoff, the last order about the circles, took these down as well.
   if (f.sun_doctrine === "scrubbed" && elias && ["both", "his", "held", "again"].includes(f.stripe_end)) return {
     both: `The door to the lower ring has a stripe across it. The circle round the stripe was scrubbed with the rest. In the right light you can still see it.`,
-    his: `The circle on the lower ring door was scrubbed with the rest. It wasn't quite round. Elias won't talk about it. Sela has asked him for another one, somewhere that nobody will look.`
+    his: `The circle on the lower ring door was scrubbed with the rest. It wasn't quite round. Elias won't talk about it.${sela ? ` Sela has asked him for another one, somewhere that nobody will look.` : ``}`
   }[f.stripe_end] || `There was a yellow circle at the end of the corridor. It was scrubbed with the rest. Every so often there's wet paint there at six in the morning. Elias says that it's maintenance.`;
   if (elias && sela) return {
     both: `The door to the lower ring has a stripe across it and a circle round the stripe. Nobody has ever opened it, and nobody walks past it quickly.`,

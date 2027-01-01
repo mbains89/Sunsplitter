@@ -98,7 +98,7 @@ const POSTS_DONE = {
   },
   door: {
     lena: `On forty Lena gives the door one more second, because she always does. Then she shuts it.`,
-    elias: `On forty Elias doesn't shut the door. He shut one at the launch, with people that he knew on the other side. There's nobody here. He waits for them all the same, and it comes down on his hand.`,
+    elias: `On forty Elias doesn't shut the door. He shut one at the launch, and since then he looks through the glass first. There's nobody here. He looks all the same, and it comes down on his hand.`,
     mira: `On forty Mira shuts the door. It isn't thirty-nine, and it isn't forty-one.`,
     amara: `On forty Amara shouts down the corridor that the bar's closed, and shuts the door with her hip.`,
     sela: `On thirty-nine Sela says good-bye to the corridor. On forty she shuts the door.`,
@@ -130,6 +130,9 @@ function postsHeld() {
     const free = [...Object.keys(POSTS_ASKED[post]), ...postsCrew()].filter(who => isAlive(who) && !Object.values(slate).includes(who) && !(post === "wheel" && pressHands(who)));
     slate[post] = slate[post] || free[0] || "";
   }
+  // Only somebody with bandaged hands is left for the wheel: they change places with somebody who can hold it.
+  const left = postsCrew().find(who => !Object.values(slate).includes(who)), swap = POST_KEYS.find(post => post !== "wheel" && slate[post] && !pressHands(slate[post]));
+  if (!slate.wheel && left && swap) { slate.wheel = slate[swap]; slate[swap] = left; }
   return slate;
 }
 const postsWrong = slate => POST_KEYS.filter(post => slate[post] && postFit(post, slate[post]) === "bad");
@@ -174,7 +177,7 @@ There's a slate on the wall for who stands where.
 
 ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join("\n\n")}
 
-You can rub that out. Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. An empty place goes to whoever shouts first.
+${Object.keys(asked).length ? `You can rub that out. ` : ``}Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. An empty place goes to whoever shouts first.
 
 You know them by now. Who stands where?`;
     },
@@ -214,7 +217,7 @@ function postsDraw(id) {
   const box = document.getElementById("posts-board");
   if (!box) return;
   box.classList.toggle("hidden", id !== "posts");
-  if (id !== "posts") return;
+  if (id !== "posts") { postsAt = postsLine = ""; return; } // another run has its own
   const slate = postsSlate(), placed = Object.values(slate), over = postsCrew().filter(who => !placed.includes(who));
   if (!postsAt || slate[postsAt]) postsAt = POST_KEYS.find(post => !slate[post]) || "";
   box.innerHTML = `<div id="posts-places">${POST_KEYS.map(post => `<button type="button" data-post="${post}" class="${post === postsAt ? "post-next" : ""}" aria-label="${POSTS[post][0]}: ${slate[post] ? `${crewFirstName(slate[post])}. Tap to rub it out` : post === postsAt ? "nobody yet. The next name goes here" : "nobody yet"}"><span class="post-place"><b>${POSTS[post][0]}</b><small>${POSTS[post][1]}</small></span><span class="post-who">${slate[post] ? crewFirstName(slate[post]) : "\u00b7 \u00b7 \u00b7"}</span></button>`).join("")}</div>

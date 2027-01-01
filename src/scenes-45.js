@@ -117,14 +117,14 @@ She doesn't close the channel. She kept one open for six years, in case anybody 
       if (isAlive("amara")) {
         t += `\n\nAmara takes her hand away from the wall.
 
-"You said: I will not vent anyone who is still breathing."
+Amara: You said: I will not vent anyone who is still breathing.
 
 She gets out her book, and puts all of it down, with the time, and who. "The next time you say 'living' to me, I'll show you that page," she says. For the rest of the day, whenever you come into a room, she finds that she's needed in another one.`;
       }
-      if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. People move their chairs in a little, away from yours.`;
+      if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. ${nearlyAlone() ? "You eat standing up." : "People move their chairs in a little, away from yours."}`;
       return t;
     },
-    choices: [ { text: "Let her keep the page.", next: "prom_deck4" } ]
+    get choices() { return [ { text: isAlive("amara") ? "Let Amara keep the page." : "Go on.", next: "prom_deck4" } ]; }
   },
 
   // PRE: promises.elias made && isAlive(elias); any ship_memory (SUN-PROMISE-FORWARD-01, decision 27b dropped
@@ -139,7 +139,7 @@ She gets out her book, and puts all of it down, with the time, and who. "The nex
     },
     text: () => `The ship has been trying to finish a sentence since before you woke up. At three in the morning it gets to the end.
 
-It's what's left of Deck Four. There's a crew list, with berths, and half a minute of sound. It's people getting other people into a line, quite calmly. Behind them there's a door. IS THE DOORWAY CLEAR? it says. It waits, and then it asks again. After that there's only a tone.
+It's what Deck Four heard on the last day, from the tube. There's a crew list, with berths, and half a minute of sound. It's people getting other people into a line, quite calmly. In front of them there's a door. IS THE DOORWAY CLEAR? it says. It waits, and then it asks again. After that there's only a tone.
 
 You're the only one who has it. There's a small light on the panel, to tell you that nobody has listened to it yet.`,
     choices: [
@@ -147,11 +147,11 @@ You're the only one who has it. There's a small light on the panel, to tell you 
         next: "prom_deck4_keep",
         effects: { cohesion: -2 },
         remember: "You brought the Deck Four record to Elias first, whole." },
-      { text: "Release it to the general log. Take out the worst of it first.",
+      { text: "Let everybody read it. Take out the worst of it first.",
         next: "prom_deck4_break",
         flag: { prom_deck4_edited: true },
         remember: "You released the Deck Four record edited." },
-      { text: "Bury it in the buffer.",
+      { text: "Leave it there, and tell nobody.",
         next: "prom_deck4_break",
         flag: { prom_deck4_buried: true },
         remember: "You buried the Deck Four record." }
@@ -170,9 +170,11 @@ You're the only one who has it. There's a small light on the panel, to tell you 
 
 "That's Reyes, talking," he says. "The others I only knew to nod to. I know what they're called now."
 
-By second shift everybody has heard it. He plays it in the mess, once, as loud as it'll go, and he stands next to the speaker. "They'd got them in a line," he tells the room, when it's over. "They were doing it properly. That's the report."
+${nearlyAlone() ? "He plays it again in the empty mess, once," : "By second shift everybody has heard it. He plays it in the mess, once,"} as loud as it'll go, and he stands next to the speaker until it's over.
 
-Nobody gets much done that day.`;
+Elias: They'd got them in a line. They were doing it properly. That's the report.
+
+${nearlyAlone() ? "Neither of you gets" : "Nobody gets"} much done that day.`;
     },
     get choices() { return [ { text: "Let it be a quiet day.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },
@@ -197,9 +199,11 @@ Elias plays it three times. He has spent his life standing next to doors. "There
         : `Nobody finds it for two weeks. Then the ship clears out its old messages, and plays them all, to see whether anybody wants one.`;
       return `You leave it where it is, and the small light stays on. ${vessLine}
 
-Elias is in the mess when it plays. He hears it standing up, holding a tray, with everybody else.
+Elias is in the mess when it plays. He hears it standing up, holding a tray${nearlyAlone() ? "" : ", with everybody else"}.
 
-"You said: if Deck Four comes back, I hear it from you first." He isn't loud about it. "I heard it from the wall."`;
+Elias: You said: if Deck Four comes back, I hear it from you first. I heard it from the wall.
+
+He isn't loud about it.`;
     },
     get choices() { return [ { text: "Take it. He's right.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },

@@ -35,21 +35,23 @@ function lastSides(slot) {
   return [...had, ...(isSideList(last.sides_was) ? last.sides_was.split("-").filter(key => !had.includes(key)) : [])].slice(0, SIDES_KEPT).join("-");
 }
 function drawBigOrders() {
-  const f = state.flags, was = String(f.sides_was || "").split("-"), events = String(f.act1_was || "").split("-");
+  const f = state.flags, was = flagList("sides_was"), events = flagList("act1_was");
   // One that hasn't been for longest: never had, by chance, and then whichever is furthest down the list.
   const pick = (keys, had) => { const fresh = keys.filter(key => !had.includes(key)); return fresh.length ? fresh[Math.floor(chance() * fresh.length)] : [...keys].sort((a, b) => had.indexOf(b) - had.indexOf(a))[0]; };
   f.orders = "big";
   f.evenings = 0; // SUN-WEEKS-01, src/weeks.js
   // The notes on your door are an evening with somebody already, so a run that has them has no other side story in its first days.
   const lastEarly = was.find(key => key in SIDE_EARLY), early = Object.keys(SIDE_EARLY).filter(key => key !== "almost" && (!lastEarly || SIDE_MANY.includes(key) !== SIDE_MANY.includes(lastEarly)));
-  f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(early, was);
+  f.early_side = flagList("lives_draw").includes("almost") ? "almost" : pick(early, was);
   f.side_long = pick(Object.keys(SIDE_LONG), was);
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
   f.side_turn = pick(Object.keys(SIDE_TURN), was);
-  f.act1_left = f.act1_drawn = drawnOrder([pick(EARLY_ALARMS, events), "seal", ...(SIDE_EVENTS[f.early_side] ? [SIDE_EVENTS[f.early_side]] : [])]);
+  const firstAlarm = pick(EARLY_ALARMS, events), other = f.round === "2" && !f.day && pick(EARLY_ALARMS.filter(key => key !== firstAlarm), events); // SUN-OTHER-ORDERS-01: every second run has two alarms and no last drum
+  f.act1_left = f.act1_drawn = drawnOrder([firstAlarm, other || "seal", ...(SIDE_EVENTS[f.early_side] ? [SIDE_EVENTS[f.early_side]] : [])]);
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.
   const own = f.own.split("-"), alarm = own.find(key => Object.values(OWN_ALARMS).includes(key)), gives = [...own].reverse().find(key => key !== alarm);
   f.own = own.filter(key => key !== gives).join("-");
+  drawAlarms(); // SUN-OTHER-FOUR-01, src/whose-alarms.js
   if (MATTERS[f.side_long]) f.matter = f.side_long; else delete f.matter;
   // Something goes wrong at one of the three rescues, not at all of them.
   const trouble = drawnOrder(Object.keys(RESCUE_TROUBLES)).split("-")[0];
@@ -57,7 +59,7 @@ function drawBigOrders() {
   // The baths are always one of the five doors, now that only one of them is opened.
   const rooms = f.rooms_draw.split("-");
   if (!rooms.includes("baths")) {
-    const had = String(f.rooms_was || "").split("-"), out = drawnOrder(rooms.filter(key => key !== f.rooms_frail)).split("-").sort((a, b) => had.includes(b) - had.includes(a))[0]; // one that the last run had, if it can be
+    const had = flagList("rooms_was"), out = drawnOrder(rooms.filter(key => key !== f.rooms_frail)).split("-").sort((a, b) => had.includes(b) - had.includes(a))[0]; // one that the last run had, if it can be
     f.rooms_draw = ROOM_KEYS.filter(key => key === "baths" || rooms.includes(key) && key !== out).join("-");
   }
 }
@@ -65,7 +67,8 @@ function drawBigOrders() {
 // A story that waits for another run is never due. The rest of its moments follow from its first, or are listed with it.
 for (const [side, moments] of [SIDE_EARLY, SIDE_LONG, SIDE_SMALL, SIDE_TURN].flatMap(Object.entries)) for (const key of moments) {
   const from = LIVES_BEATS[key] || LATER_SCENES[key], due = from.due;
-  from.due = id => !sideWaits(side) && due(id);
+  // SUN-GEMINI-FULL-04: whoever said "Then we count again" is asked again, in every run.
+  from.due = id => (!sideWaits(side) || key === "hands_after" && state.flags.vote_how === "half") && due(id);
 }
 
 // ─── Steps with no screen of their own ───
@@ -80,7 +83,7 @@ const walked = step => sideWaits("steps") ? step : null;
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
   long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
-  act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", told: [LATE_WEAR_LINES.act3_vault_face()] } : null, // the wear is taken here all the same
+  act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", ...(lateWearTakes("act3_vault_face") && { told: [LATE_WEAR_LINES.act3_vault_face()] }) } : null, // the wear is taken here all the same
   hold_bolts: () => sideWaits("manifest") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
   // The second of the two rescues begins with the order: what was found is told over it.
   act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") && !nightClueAt("act3_reckoning_pattern") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the astrogation blister is doing it by hand.`, `The blister went in the breach, on the end of a piece of the spine, and it was crossed off in the first count. It was Jiro's station.`] } : null,

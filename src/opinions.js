@@ -17,6 +17,7 @@ const OPINION_REASONS = [
   [f => f.crisis === "vent", { lena: -20, tomas: -18, mira: -12, jiro: -8 }, "You let the air out of the lower ring, with people in it."],
   [f => f.crisis === "cut", { sela: 6, amara: 6 }, "You cut the lower ring open to get them out."],
   [f => f.crisis === "self", { sela: 6, amara: 6 }, "You went into the lower ring yourself to get them out."],
+  [f => f.crisis === "lent", { sela: 6, amara: 6 }, "You gave the lower ring everybody's air, so that they could get out."], // SUN-OTHER-SIDE-01
   [f => f.leadership === "together", { elias: -6 }, "You ask everybody before you give an order."],
   [f => f.leadership === "hard", { amara: -10, tomas: -10, elias: 8 }, "You run the ship on hard rules."],
   [f => f.leadership === "watch", { lena: -12, mira: -12, tomas: -12, amara: -16, sela: -12 }, "You asked for the names of people who talk about you."],
@@ -24,24 +25,34 @@ const OPINION_REASONS = [
   [f => f.priority === "repairs", { mira: 6, amara: -4 }, "You put the ship first, on the first day."],
   [f => f.priority === "ration", { elias: 6, amara: -4 }, "You cut everybody's food on the first day."],
   [f => f.priority === "planet", { sela: 6, mira: -4 }, "You picked a planet before you'd mended the ship."],
+  [f => f.priority === "sleep", { lena: 6, elias: -4 }, "You told everybody to go to sleep, on the first day."], // SUN-OTHER-ORDERS-01
+  [f => f.priority === "count", { jiro: 4, mira: 4, sela: -4 }, "You had other people's lockers opened, on the first day."],
   [f => f.vault_priority === "living", { lena: 6, jiro: -4 }, "You said that the crew comes before the vault."],
   [f => f.vault_priority === "future", { elias: 6, lena: -4 }, "You said that the vault comes before the crew."],
   [f => f.stores === "seize", { elias: 6, amara: -4 }, "You had people's lockers searched for food."],
   [f => f.stores === "vote", { lena: 6, elias: -4 }, "You let people vote on their own lockers."],
   [f => f.coolant === "loop", { elias: 6, lena: -4 }, "You gave the coolant to the pump, and not to the medbay."],
   [f => f.coolant === "medical", { lena: 6, elias: -4 }, "You gave the coolant to the medbay, and not to the pump."],
+  [f => f.cold === "ice", { mira: 6, sela: -4 }, "You had everybody up all night, chipping ice, when the heat went off."], // SUN-GEMINI-FULL-10: nobody ever spoke of this order again
+  [f => f.cold === "vault", { sela: 6, jiro: -4 }, "You took the vault's power to heat the ship for a night."],
   [f => f.feedstock === "seal", { mira: 6, amara: -4 }, "You sealed the hull with what could have been food."],
   [f => f.feedstock === "food", { amara: 6, mira: -4 }, "You made food out of what could have sealed the hull."],
   [f => f.signal === "chase", { amara: 6, elias: -4 }, "You turned the ship round for a voice on the radio."],
   [f => f.signal === "ignore", { elias: 6, amara: -4 }, "You heard a voice on the radio, and you kept going."],
+  [f => f.signal === "answer", { amara: 6, mira: -4 }, "You talked to a voice on the radio that couldn't hear you."],
+  [f => f.signal === "light", { jiro: 6, elias: -4 }, "You left food and a lamp behind for a voice on the radio."],
   [f => f.elias_power === "high", { amara: -8, lena: -6, elias: 4 }, "You gave Elias the keys to the guns."],
   [f => f.power === "cut", { sela: -10 }, "You turned off her lamp."],
   [f => f.past === "threatened", { elias: -14 }, "You threatened him over your file."],
   [f => f.vault_sacrifice === "living", { jiro: -8, elias: -8, lena: 4, tomas: 4 }, "You spent the vault to keep the crew warm."],
+  [f => f.vault_sacrifice === "behind", { jiro: 4, elias: 4, mira: 6, amara: 4 }, "You found room for everybody behind the vault."], // SUN-BEHIND-VAULT-01
   [f => f.vault_sacrifice === "future", { lena: -8, tomas: -8, amara: -8, jiro: 4, elias: 4 }, "You kept the vault running, and let the crew go cold."],
   [() => orderedIn("elias", "held the line"), { lena: -14, vess: -6 }, "You let Elias shut that door, and he didn't come out."],
-  [() => orderedIn("mira", "finished the repair"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],
+  [() => orderedIn("mira", "finished the repair") || orderedIn("mira", "would not leave the board"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],
   [() => orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You gave Lena's medicine to the vault."],
+  [f => f.alarm_lena !== "hers" && orderedIn("lena", "kept working until the clock ran out"), { tomas: -14, elias: -14, sela: -8 }, "You let Lena work until it killed her."],
+  [() => orderedIn("tomas", "went back for the living and did not return"), { amara: -14, lena: -6 }, "You let Tomas go out to the garden, and he didn't come back."],
+  [() => orderedIn("tomas", "refused the order and paid for it"), { amara: -14, lena: -6 }, "You shut a door on two people, and Tomas went back for them."],
   [() => leftBehind("tomas"), { amara: -12, lena: -8 }, "You left Tomas on the annex."],
   [() => leftBehind("jiro"), { mira: -12, elias: -6 }, "You left Jiro out in the blister."],
   [() => leftBehind("vess"), { sela: -12, amara: -8 }, "You left Vess on Dawnbreak."],
@@ -56,7 +67,7 @@ function opinionReasons(who) {
   const all = OPINION_REASONS.filter(([is, moves]) => moves[who] && is(state.flags)).map(([, moves, words]) => ({ by: moves[who], words }));
   if (state.promises[who] === "broken") all.push({ by: -30, words: "You broke your promise." });
   if (state.promises[who] === "kept") all.push({ by: 14, words: "You kept your promise." });
-  if (weekList("week_cold").includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
+  if (weekList("week_cold").includes(who) && !weekSeen().includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
   return all.sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
 }
 function opinionScore(who) {
@@ -106,12 +117,13 @@ const LAST_ORDER_NO = {
 // Who is with you, before the order is given: one paragraph, and one voice from whoever is furthest from you.
 function whoIsWithYou() {
   if (nearlyAlone() || !opinionCrew().length) return "";
-  const no = refusers(), sure = opinionCrew().filter(trustsYou), wait = opinionCrew().filter(who => !no.includes(who) && !sure.includes(who));
-  const names = list => inWords(list.map(crewFirstName)), are = (list, one, more) => list.length > 1 ? more : one;
-  if (!no.length) return sure.length < 2 ? `` : wait.length ? `${names(sure)} will do whatever you order. ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : `They'll do whatever you order, every one of them. You can see it from here.`;
+  const away = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
+  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
+  const are = (list, one, more) => list.length > 1 ? more : one;
+  if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1);
-  return [sure.length ? `${names(sure)} ${are(sure, "is", "are")} standing with you.${wait.length ? ` ${names(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
-    LAST_ORDER_NO[no[0]], rest.length ? `${names(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
+  return [sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
+    LAST_ORDER_NO[no[0]], rest.length ? `${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
 }
 function whyNotAsk() {
   const [who] = nearlyAlone() ? [] : refusers();
@@ -129,10 +141,10 @@ const OPINION_AFTER = {
   vess: `Vess answers when you call her. She gives her rank, and then she waits.`
 };
 // In every ending with a crew left in it: who stood by you, and who didn't. `near` has the closing words, and isn't named twice.
-function opinionEndingLine(near) {
+function opinionEndingLine(near = {}) {
   if (nearlyAlone()) return "";
-  const no = refusers().filter(who => who !== near), sure = opinionCrew().filter(trustsYou);
-  const names = list => inWords(list.map(crewFirstName));
-  const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${names(sure)} stood by you.` : `Nobody has said that they stood by you.`;
-  return [stood, ...no.slice(0, 2).map(who => OPINION_AFTER[who]), no.length > 2 ? `${names(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
+  // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
+  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who) && !(state.romance[who] && state.promises[who] === "broken"));
+  const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${namesOf(sure)} stood by you.` : `Nobody has said that they stood by you.`;
+  return [stood, ...no.slice(0, 2).map(who => OPINION_AFTER[who]), no.length > 2 ? `${namesOf(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
 }

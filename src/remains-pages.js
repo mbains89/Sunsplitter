@@ -16,6 +16,7 @@ function remainsPageHas(id) {
 
 function paintRemainsPage() {
   const pages = remainsPages(), n = Math.max(0, pages.findIndex(page => page.id === remainsAt)), last = n === pages.length - 1;
+  remainsAt = pages[n].id; // the page that it stood on can have emptied
   for (const page of document.querySelectorAll(".remains-page")) page.classList.toggle("hidden", page !== pages[n]);
   document.getElementById("remains-back").textContent = n ? "Back" : "Skip to the end";
   document.getElementById("remains-next").textContent = last ? "Play again" : "Next";

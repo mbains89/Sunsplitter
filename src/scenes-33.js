@@ -76,7 +76,7 @@ Then you do the roots. You do them on your knees behind the end racks, the two o
 
 "I did not dress," she says. "I would only have had to say all of it again."
 
-She waits until you've shut the door. "You know the true version of me," says Sela. "I would like to know whether that was one measurement, or the start of a series." She holds up one hand. "There is a condition. I will say it before you come any closer. Afterward I will not want to.
+She waits until you've shut the door. "You know the true version of me," says Sela. "I would like to know whether that was one measurement, or the start of a series." She holds up one hand. "There is a condition. I will say it before you come any closer. Afterward I will not want to."
 
 "One day there may be a place in the vault, and only one of us to go in it. Neither of us may give an order to put the other there. What we are worth to everybody decides it, and nothing else does. If you stay, then you say so aloud, where the ship keeps things. I will not be your private exception. If this costs you nothing, then I am only somewhere soft for you to go, and I would rather be cold."
 

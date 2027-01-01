@@ -1,6 +1,8 @@
 // Sunsplitter — scenes-46.js
 // 0.28.1c size hygiene. Pure mechanical. promises: line + direct
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-WEAKEST-TEN-02: nobody put these two on the boarding list. One came with a crate, and the other one came in through the lock.
+function notOnTheList() { return ["sela", "vess"].filter(isAlive); }
 registerScenes({
 
   prom_line: {
@@ -18,19 +20,19 @@ registerScenes({
       const v = state.flags.prom_line_other;
       if (!v || !crew[v] || !isAlive(v) || !isAlive("lena")) return `The med-loop passes its load test. The watch continues.`;
       const name = crew[v].first, intro = v === "mira"
-        ? `The same fault has got Mira. She has been carrying the cold around in her since she cut the junction, and she sits down on the deck, as if somebody had asked her to.
+        ? `The same fault has got Mira. She has been carrying the cold around in her since she cut the junction, and she sits down on the deck, as if somebody had asked her to. You clip her on.
 
-"I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to put me on it."`
+"I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to leave me on it."`
         : v === "jiro"
-        ? `It went through the nav bay first. They carry Jiro in on a door, and the burns have already begun to go gray at the edges.
+        ? `Whatever it was, it went through the nav bay first. ${visibleLivingCrewCount() > 2 ? "They carry Jiro in on a door" : "You bring Jiro in on a blanket, along the deck"}, with his hands and his chest burned, and he goes on the line.
 
 ${state.promises.amara === "kept"
           ? `"Twice in one watch," he says. "Take the reading, Commander. It's worse than the last one."`
           : `"I've run out of margin twice before," he says. "Take the reading, Commander. Don't round it kindly."`}`
-        : `It went through the relay bench as well. Vess has walked here by herself. She isn't walking straight, and she says that she is.
+        : `Whatever it was, it went through the relay bench as well. Vess has walked here by herself, with both hands burned. She isn't walking straight, and she says that she is. She goes on the line.
 
 "On Dawnbreak, when there wasn't enough to go round, the rule was that the youngest goes without," says Vess. "I was the youngest for six years, and it never came up." She looks at the floor, where Lena is. "I thought that I'd mention it."`;
-      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line, and ${v === "mira" ? "Mira needs it" : `${name} is on it`}.
+      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line.
 
 Lena is on the floor before the alarm has finished. ${state.crisisPath == null ? "It's what she got from the docking collar, and it has come early." : "It's what she got from the docking collar. It was always going to pick a day."}
 
@@ -71,7 +73,7 @@ Lena gets one eye open. "Two patients," she says. "One line." She has to stop, a
       }
       return t;
     },
-    get choices() { return [ { text: "Leave both numbers up.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
+    get choices() { return [ { text: "Go back to work.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
   },
 
   // PRE: from prom_line choice 2 | WRITES: onEnter kill(victim) + promises.lena="broken" (idempotent) | DEATH: victim dies onEnter | IMG: reuse
@@ -150,9 +152,12 @@ Medbay stays open after that. She doesn't.`;
 Mira has already done the sums, twice.
 
 "If we say yes, the hull fails eleven percent less often," she says. "And nobody here gets a vote. I've tried to put those two into the same units, and I can't."`;
+      // SUN-WEAKEST-TEN-02: what the old rules would do to somebody you know.
+      const unlisted = notOnTheList();
+      if (unlisted.length) t += `\n\n"There's a line about rations," she says. "Anybody who isn't on the boarding list gets half. That's ${namesOf(unlisted)}. I checked it three times."`;
       // SUN-CALLBACKS-01: an attributable death, measured against the binding. Text only.
       if (state.deathCause && state.deathCause.lena === "resources diverted to the vault") t += `\n\n"Lena died because the power stayed on the vault, and there's an order for that, with your name on it," she says. "Under their rules it would have stayed there just the same, and there wouldn't have been an order, or a name. I'd like you to decide which of those is worse. I have."`;
-      return t;
+      return t + `\n\nShe has a cutter in one hand, and a pen in the other. She'd like to know which of them to put down.`;
     },
     choices: [
       { text: "Say no. Whoever's alive decides.",
@@ -192,10 +197,13 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
     },
     get text() {
       let t = `It takes an hour. All over the ship you can hear the locks turning themselves over, one after another. Then the new ration sheet comes up. The signatures at the bottom of it are eight years old, and the numbers are better than yours.`;
+      const [half] = notOnTheList();
+      if (half === "sela") t += `\n\nThere's half a supper on Sela's plate. She looks at it, and she looks at yours. "I was not invited," says Sela. "I had forgotten." She eats it. She leaves nothing.`;
+      if (half === "vess") t += `\n\nThere's half a supper on Vess's plate. "Ration, half," says Vess. "Reason given, not listed." She eats it, and then she says that she wasn't hungry. Nobody asked her.`;
       if (isAlive("mira")) {
         t += `\n\nMira initials it, the way she'd initial anything.
 
-"You said: the living will decide what the future becomes." She shuts the panel. "Well, something has been decided," she says. "I'll still get you there, Commander. I don't think that I'd call it arriving. I'd call it being delivered."`;
+"You said: the people in her." She shuts the panel. "Well, something has been decided," she says. "I'll still get you there, Commander. I don't think that I'd call it arriving. I'd call it being delivered."`;
       }
       return t;
     },

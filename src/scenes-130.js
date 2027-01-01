@@ -34,8 +34,13 @@ const HANDS_LEAN = {
 };
 
 function handsMotion() {
-  const power = state.flags.vault_sacrifice === "future" ? "cold" : "warm", keys = isAlive("elias") && state.flags.elias_power ? "keys" : "";
-  return inTelling([keys, "aloud"], [power], ["aloud"]).find(Boolean);
+  const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
+  return inTelling([keys, "aloud"], [power, "aloud"], ["aloud"]).find(Boolean);
+}
+// SUN-LATER-UPDATE-02: they voted for the keys on a hook in the galley, and that's where the keys are. Read wherever somebody speaks of Elias's keys.
+function keysOnHook() {
+  const f = state.flags;
+  return f.vote === "keys" && (f.vote_end ? ["joined", "right", "still", "gave", "hand"].includes(f.vote_end) : ["live", "half"].includes(f.vote_how));
 }
 const handsScore = (who, motion) => (state.trust[who] || 0) + (state.affinity[who] || 0) / 2 + HANDS_LEAN[motion][who];
 // Who puts a hand up, and who doesn't. Read again on a reload, and the same: nothing between the two moves a number.
@@ -44,11 +49,23 @@ function handsVoters(motion = handsMotion()) {
   const down = sorted.slice(0, Math.floor((all.length - 1) / 2)).filter(who => handsScore(who, motion) >= 45);
   return { all, down, up: sorted.filter(who => !down.includes(who)).reverse() };
 }
-const handsNames = list => whatRemainsJoinNames(list.map(crewFirstName));
+// Every way that up to three hands can stay down, in HANDS_CREW's order. Read by the save check.
+function handsDownKeys() {
+  const more = lists => lists.flatMap(list => HANDS_CREW.slice(HANDS_CREW.indexOf(list[list.length - 1]) + 1).map(who => [...list, who]));
+  const one = HANDS_CREW.map(who => [who]), two = more(one);
+  return ["none", ...[...one, ...two, ...more(two)].map(list => list.join("-"))];
+}
+// The second count starts from who kept a hand down at the first, whoever has died or changed since.
+function handsAgain() {
+  const { all, down, up } = handsVoters(state.flags.vote), kept = state.flags.vote_down;
+  if (!kept) return { all, down, up };
+  const then = kept.split("-");
+  return { all, down: all.filter(who => then.includes(who)), up: [...up, ...down].filter(who => !then.includes(who)) };
+}
 
 const HANDS_READ = {
   cold: () => `When the power went, the Commander gave it to the vault, and took it out of the berths. We kept that order. We would like four hours of heat a night. It can come off the hull.`,
-  warm: () => `When the power went, the Commander kept it for us, and the vault paid. We would like to pay some of it back. One night in four, the heat in the berths goes off, and the vault has it.`,
+  warm: () => `When the power went, the Commander kept it for the berths, and the vault paid. We would like to pay some of it back. One night in four, the heat in the berths goes off, and the vault has it.`,
   keys: () => state.flags.elias_power === "high" ? `The Commander gave the keys to Elias, and we ask Elias for them. We would like them on a hook in the galley. All of them, with a pencil on a string.`
     : `The Commander kept the keys, and we ask the Commander for them. We would like them on a hook in the galley. All of them, with a pencil on a string.`,
   aloud: () => `An order starts when the Commander gives it. We would like it to start at supper, when it has been read out loud, and anybody who wants to has asked why.`
@@ -87,7 +104,7 @@ const HANDS_UP = {
     elias: `Elias: I'd have given the same order. I'd have wanted somebody to tell me when to stop.`
   },
   warm: {
-    jiro: `Jiro: The number went down, and I was warm the whole time. I keep writing those next to each other.`,
+    jiro: `Jiro: The number went down, and I've been warm ever since I came aboard. I keep writing those next to each other.`,
     elias: `Elias: They can't put a hand up. So I've put up mine.`,
     sela: `Sela: I read them one name a day. Nobody told me to do that. I would like to do it without a blanket on.`,
     mira: `Mira: It's worth half a degree to the racks. It won't bring any back. It buys some margin for the rest. I like margin.`,
@@ -120,7 +137,7 @@ const HANDS_UP = {
 const HANDS_DOWN = {
   elias: `Elias has his flat on the table.\n\nElias: It was an order.`,
   jiro: `Jiro's are in his lap.\n\nJiro: I've no objection to it. I'm objecting to it being this easy.`,
-  mira: `Mira hasn't put down her fork.\n\nMira: You don't take a pump apart while it's running.`,
+  mira: `Mira hasn't put down her fork.\n\nMira: It's working. I don't like to change a thing while it's working.`,
   lena: `Lena has her arms folded.\n\nLena: I've seen what a ward's like when everybody's in charge.`,
   tomas: `Tomas is looking at his plate.\n\nTomas: I know, I know. I only thought that somebody ought to sit here with them.`,
   amara: `Amara has hers round her cup.\n\nAmara: Somebody has to be on your side, love, or it's just bullying.`,
@@ -134,7 +151,7 @@ const HANDS_PAST = {
   up: {
     lena: [
       ["rourke", f => f.rourke === "stopped", `Lena: You told me to stop, that first day. I did. I've wondered since what else you'd stop.`],
-      ["ring", f => f.ring === "fault", `Lena: You had the lower ring put down as a pressure failure, and I signed it. There's one thing with my name on it that I never got to read out loud. I'm not having a second.`],
+      ["ring", f => f.ring === "fault", `Lena: You had the lower ring put down as a pressure failure, and I signed it. It wasn't one. I'd like the next thing that I sign to be true.`],
       ["ring", f => f.crisis === "vent", `Lena: You gave an order at the lower ring, and nobody said a word until it was over. I was there. I didn't either. I'm saying one now.`],
       ["rourke", f => f.rourke === "ignored", `Lena: There was a man dying on the next table, and you asked me for a report. I've been over it a few times. It was a good question.`],
       ["stores", f => f.stores === "seize", `Lena: You had the food out of their bunks and on to this table. I'd have done the same. They haven't come to me with a headache since.`]
@@ -175,7 +192,7 @@ const HANDS_PAST = {
     ],
     vess: [
       ["found", f => f.said_mass === "fine", `Vess: I asked what I'd cost, and you said nothing that you'd miss. I've read the tables since. I'd like the next one out loud.`],
-      ["ring", f => f.ring === "fault", `Vess: There's a pressure failure in your log. I've logged a few of those. They don't look like that.`]
+      ["ring", f => f.ring === "fault", `Vess: There's a pressure failure in your log. I've logged a few of those, and they don't look like that. I don't think it was one.`]
     ]
   },
   down: {
@@ -184,10 +201,10 @@ const HANDS_PAST = {
       ["rourke", f => f.rourke === "stayed", `Lena has her arms folded.\n\nLena: You sat with a dying man, on the first day, when you had a ship to run. I've been voting for you ever since.`],
       ["ring", f => f.crisis === "self", `Lena has her arms folded.\n\nLena: You went into the lower ring on your stomach, with one mask. I've got the scans. You can have this one.`],
       ["ring", f => f.crisis === "cut", `Lena has her arms folded.\n\nLena: You cut a hole in the ship to get two people out of it. I had two patients that night. I'd been getting ready for none.`],
-      ["ring", f => f.ring === "named", `Lena has her arms folded.\n\nLena: You put your own name in the log, under the lower ring. I'd sooner have one of those than a hook full of keys, or anything else.`]
+      ["ring", f => f.ring === "named", `Lena has her arms folded.\n\nLena: You put your own name in the log, under the lower ring. You didn't hide it from anybody. That's enough for me.`]
     ],
     elias: [
-      ["ring", f => f.crisis === "self", `Elias has his flat on the table.\n\nElias: You went into the ring yourself, and I took the bar. I haven't put it down.`],
+      ["ring", f => f.crisis === "self", `Elias has his flat on the table.\n\nElias: You went into the ring yourself. I won't vote against you after that.`],
       ["rourke", f => f.rourke === "stopped", `Elias has his flat on the table.\n\nElias: You gave the hard one in the first hour. I haven't had to wonder since.`],
       ["leadership", f => f.leadership === "hard", `Elias has his flat on the table.\n\nElias: You put up six rules, and you put your name under them. I know where I stand. I've stood in worse places.`],
       ["ring", f => f.crisis === "vent", `Elias has his flat on the table.\n\nElias: It had to be the whole ring. You said it, so nobody else had to. I don't vote on that.`]
@@ -196,6 +213,7 @@ const HANDS_PAST = {
       ["rourke", f => f.rourke === "stayed", `Mira: You held on to him until the end. I was in the hatch.\n\nHer hand is flat on the table.`],
       ["ring", f => f.crisis === "self", `Mira's is flat on the table.\n\nMira: I talked you through that service hatch. You did every step, in order. Hardly anybody does.`],
       ["ring", f => f.crisis === "cut", `Mira's is flat on the table.\n\nMira: You said to cut, and I'd already lit the torch. I don't often get to be early with somebody.`],
+      ["ring", f => f.crisis === "lent", `Mira's is flat on the table.\n\nMira: My torch was on the wrong side of a wall, and that was my fault. You didn't ask me whose fault it was. You asked what we could do.`],
       ["power", f => f.power === "cut", `Mira's is flat on the table.\n\nMira: I asked for an order about the power, and I got one the same morning. I've worked for people who took a year.`]
     ],
     tomas: [
@@ -216,7 +234,7 @@ const HANDS_PAST = {
     sela: [
       ["ring", f => handsRing(f) === "amara", `Sela has both hands under the table.\n\nSela: I said that I could wait, and you believed me. Not many people do.`],
       ["ring", f => handsRing(f) === "both", `Sela has both hands under the table.\n\nSela: They asked you which of us, and you said both. I would like to be a person who says that.`],
-      ["ring", f => handsRing(f) === "mask_sela", `Sela has both hands under the table.\n\nSela: I have breathed your air. I would feel that I was voting with it.`],
+      ["ring", f => handsRing(f) === "mask_sela", `Sela has both hands under the table.\n\nSela: You gave me your mask, and I have breathed your air. I could not vote against you.`],
       ["ring", f => handsRing(f) === "mask_amara", `Sela has both hands under the table.\n\nSela: I told you to pull, in there, and you did what I said. I think that I have had my turn.`],
       ["power", f => f.power === "cut", `Sela has both hands under the table.\n\nSela: You came yourself, before six, to tell me about the sun. You could have let me find out.`]
     ],
@@ -245,41 +263,41 @@ Object.assign(LIVES_BEATS, {
 // Four nights on, by what was voted for and what you did about it.
 const HANDS_AFTER = {
   live: {
-    cold: () => `You wake up in the night, and it takes you a while to work out what's wrong. Your feet are warm.
+    cold: () => `You gave them the four hours of heat that they'd voted for. So now you wake up in the night, and it takes you a while to work out what's wrong. Your feet are warm.
 
-It's four hours, from midnight. All down the corridor you can hear people turning over, on purpose, to enjoy it. In the morning there's ice on the inside of the hull, as thick as your thumb. That's where it came from.
+All down the corridor you can hear people turning over, on purpose, to enjoy it. In the morning there's ice on the inside of the hull, as thick as your thumb. That's where it came from.
 
 There's a list on the galley door. It says CHIPPING, and it has everybody's name on it, and a time.`,
-    warm: () => `It was the first cold night, and nobody went to bed.
+    warm: () => `They'd voted to give the vault one night of their heat in four, and you said yes. Last night was the first cold one, and nobody went to bed.
 
 They all ended up in the galley, in their coats, and then in each other's coats. Somebody burned some toast for the smell. At four in the morning they went down in a line to look at the number on the vault. It hadn't moved. They stood there and watched it not move, and they were delighted.
 
 There's a list on the galley door, for the next one. It says WHO BRINGS WHAT, and it has everybody's name on it.`,
-    keys: () => `The keys are on a hook in the galley. There's a pencil next to them, on a string.
+    keys: () => `They voted to have the keys where everybody can get at them, and you said yes. So they're on a hook in the galley, with a pencil next to them, on a string.
 
 You had thought that things would go missing, and they have. It's been one jar of plums in four days. It's been signed for. PLUMS, it says. SORRY. THEY WERE VERY GOOD. Under that somebody has put a time, and somebody else has put, WITH WHO?
 
 There's a list beside the hook, for who counts what's left on which night. It has everybody's name on it.`,
-    aloud: () => `You've had four suppers of it now. You read them out over the soup, and then you wait.
+    aloud: () => `They voted to have your orders read out at supper, before they start. You said yes. So you've read them out over the soup for four nights, and then you wait, in case anybody wants to ask why.
 
-Mostly nobody asks. On the second night somebody asked why it was boots off in the pump room, and you opened your mouth, and you didn't know. It was in the book when you got here. Everybody thought about that for some time, and then they went and tried it with their boots on. It's very slippery.
+Mostly nobody does. On the second night somebody asked why it was boots off in the pump room, and you opened your mouth, and you didn't know. It was in the book when you got here. Everybody thought about that for some time, and then they went and tried it with their boots on. It's very slippery.
 
 There's a list on the galley door, for who reads them out. It has everybody's name on it.`
   },
-  fight: () => `Nobody has said a word about it in four days.
+  fight: () => `They voted to change one of your orders, and you told them no. That was four days ago, and nobody has said a word about it since.
 
 They do what you tell them. They do it at once, and they do it well. "Yes, Commander," they say, and it's done before you've got to the end of asking. A great many things have been mended. It's very quiet at supper.
 
 There's something on the galley door, though, in pencil, low down on the left. It's a row of short lines, and you know how many there are without counting. It isn't signed. Nobody looks at it when you're there.`,
   half: {
-    cold: () => `It's been four nights, with four hours of heat in each of them. People have slept. There's ice on the inside of the hull.`,
-    warm: () => `It's been four nights, and one of them was cold. Nobody slept, and they all looked very pleased with themselves in the morning.`,
-    keys: () => `The keys have been on a hook in the galley for four nights. There's one jar of plums missing. It was signed for.`,
-    aloud: () => `You've read them out at supper for four nights. It takes about as long as the soup does. Three times you were asked why, and twice you knew.`
+    cold: () => `You said that they could try it for four nights, and then you'd all count again. So there have been four hours of heat in each of them. People have slept. There's ice on the inside of the hull.`,
+    warm: () => `You said that they could try it for four nights, and then you'd all count again. One of the four was the cold one. Nobody slept, and they all looked very pleased with themselves in the morning.`,
+    keys: () => `You said that they could try it for four nights, and then you'd all count again. So the keys have been on a hook in the galley. There's one jar of plums missing. It was signed for.`,
+    aloud: () => `You said that they could try it for four nights, and then you'd all count again. So you've read your orders out at supper. It takes about as long as the soup does. Three times you were asked why, and twice you knew.`
   }
 };
 // The one who has thought better of it, at the second count.
-const handsTurned = () => { const { down, up } = handsVoters(state.flags.vote); return (down.length ? up : up.slice(1)).slice(-1)[0] || up[0]; };
+const handsTurned = () => { const { down, up } = handsAgain(); return (down.length ? up : up.slice(1)).slice(-1)[0] || up[0]; };
 
 registerScenes({
 
@@ -301,7 +319,7 @@ ${down.length ? `${numberWord(up.length).replace(/^./, c => c.toUpperCase())} ha
 
 ${spoken.up.join("\n\n")}
 
-${down.length ? `${handsNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. ${spoken.down}\n\n` : ``}Then they look at you. Nobody's angry. You had an answer ready for angry.
+${down.length ? `${whatRemainsJoinNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. ${spoken.down}\n\n` : ``}Then they look at you. Nobody's angry. You had an answer ready for angry.
 
 ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
     },
@@ -314,7 +332,7 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
           reply: [`The hands come down one at a time. The last one takes a while.`, `${crewFirstName(up[0])}: ${HANDS_OVERRULED[up[0]] || `Yes, Commander.`}\n\nThe piece of paper gets folded in half, and then in half again, until it won't go any smaller.`] },
         { text: "\"Carried. Write it down.\"", next: "lives_back", effects: { cohesion: 4, ...price }, flag: { vote: motion, vote_how: "live" }, trust: { ...trust(up, 3), ...trust(down, -1) }, lean: { living: 1 },
           reply: [`Nobody moves. They'd got ready for a much longer evening.`, `"Is that it?" somebody says. "Do we just have it now?" You tell them that they just have it now. Then you ask if you can have the salt.`] },
-        { text: "\"Try it for four nights. Then we count again.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote: motion, vote_how: "half" },
+        { text: "\"Try it for four nights. Then we count again.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote: motion, vote_how: "half", vote_down: HANDS_CREW.filter(who => down.includes(who)).join("-") || "none" },
           reply: [`They look at each other. It isn't a yes.`, `${crewFirstName(up[0])}: ${{ mira: `Four nights. Where do I initial it?`, vess: `Amendment. That's allowed. There's a form for it.`, tomas: `Four nights. I've seen marriages start on less.`, amara: `Four nights, love. I'll be counting them.` }[up[0]] || `Four nights.`}\n\nIt gets written on the piece of paper. Then the supper's allowed to be supper.`] }
       ];
     }
@@ -330,20 +348,20 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
       const f = state.flags;
       if (f.vote_how === "fight") return HANDS_AFTER.fight();
       if (f.vote_how === "live") return `${HANDS_AFTER.live[f.vote || handsMotion()]()}\n\nYours isn't on it. Nobody had liked to ask.`;
-      const { all, down } = handsVoters(f.vote), few = down.length < Math.floor((all.length - 1) / 2), who = handsTurned(), said = who === "sela" ? `"I have changed my mind," says Sela. "I had forgotten that you are allowed to."` : `"I've changed my mind," says ${crewFirstName(who)}. "I'd forgotten that you're allowed to."`;
+      const { all, down } = handsAgain(), turned = Math.floor(all.length / 2) - down.length, same = turned < 1 - all.length % 2, who = handsTurned(), said = who === "sela" ? `"I have changed my mind," says Sela. "I had forgotten that you are allowed to."` : `"I've changed my mind," says ${crewFirstName(who)}. "I'd forgotten that you're allowed to."`;
       return `${HANDS_AFTER.half[f.vote || handsMotion()]()}
 
-So they count again. It goes more quickly this time. They know where to put their elbows.
+Now they count. It goes more quickly this time. They know where to put their elbows.
 
-${few ? `Then there are hands that were up before, and they aren't now.` : `Then there's one hand that was up before, and it isn't now.`} ${said} ${visibleLivingCrewCount() % 2 ? `Whoever's on watch has sent a note. It says WHATEVER THE REST OF YOU WANT. ` : ``}Somebody counts, and somebody else counts, and they get the same thing. It's level.
+${same ? `Nobody has changed their mind. There are fewer of you to count, that's all.` : `${turned > 1 ? `Then there are hands that were up before, and they aren't now.` : `Then there's one hand that was up before, and it isn't now.`} ${said}`} ${visibleLivingCrewCount() % 2 ? `Whoever's on watch has sent a note. It says WHATEVER THE REST OF YOU WANT. ` : ``}Somebody counts, and somebody else counts, and they get the same thing. It's level.
 
-"You've got one too, Commander," somebody says. "We should've said that the first time."`;
+"You've got a hand too, Commander," somebody says. "We should've said that the first time. Is it up, or down?"`;
     },
     get choices() {
       const f = state.flags, motion = f.vote, price = motion === "cold" ? spareable("integrity", 3) : motion === "aloud" ? spareable("integrity", 2) : spareable("supplies", 3);
       return {
         live: [
-          { text: "Write your name at the bottom.", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "joined" },
+          { text: "Write your own name at the bottom of it.", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "joined" },
             reply: [`By the evening somebody has crossed it out, and put it in again higher up, between two of the others.`] },
           { text: "\"You were right about this one.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote_end: "right" }, lean: { living: 1 },
             reply: [`You say it at breakfast, to all of them. Nobody knows where to look. "Would you put that in writing?" somebody says, and then they all start laughing, and one of them has to leave the room.`] },
@@ -351,11 +369,11 @@ ${few ? `Then there are hands that were up before, and they aren't now.` : `Then
             reply: [`"We know," somebody says. They pass you the bread. "You can be wrong and have breakfast."`] }
         ],
         fight: [
-          { text: "Take the pencil, and write CARRIED under it.", next: "lives_back", effects: { cohesion: 5, ...price }, flag: { vote_end: "gave" }, lean: { living: 1 },
+          { text: "Give in. Write CARRIED under it.", next: "lives_back", effects: { cohesion: 5, ...price }, flag: { vote_end: "gave" }, lean: { living: 1 },
             reply: [`You don't say anything about it. You don't have to. It goes round the ship in about a minute and a half, and you can hear it go.`, `At supper there's a noise like a lot of people talking. You'd forgotten what it was like. You ask for the salt, and you get it, and a remark.`] },
-          { text: "Leave the vote on the door.", next: "lives_back", flag: { vote_end: "left" },
+          { text: "Say nothing. Leave it on the door.", next: "lives_back", flag: { vote_end: "left" },
             reply: [`It's still there the next day. Somebody has cleaned the whole of the door, and they've gone round it.`] },
-          { text: "Rub it out.", next: "lives_back", effects: { cohesion: -3, integrity: 2 }, flag: { vote_end: "rubbed" }, lean: { future: 1 },
+          { text: "Rub it out. An order is an order.", next: "lives_back", effects: { cohesion: -3, integrity: 2 }, flag: { vote_end: "rubbed" }, lean: { future: 1 },
             reply: [`It comes off with your thumb. In the morning there's a clean patch on the door, about as big as a hand. It's a good deal easier to see than the pencil was.`] }
         ],
         half: [
@@ -364,7 +382,7 @@ ${few ? `Then there are hands that were up before, and they aren't now.` : `Then
           { text: "Keep your hand down.", next: "lives_back", effects: { integrity: 3, cohesion: -1 }, flag: { vote_end: "down" }, lean: { future: 1 },
             reply: [`"That's that, then," somebody says. Nobody minds as much as you'd thought. They'd had four nights of it, and they'd lost by one, and they knew whose.`] },
           { text: "\"Toss for it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "toss" },
-            reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "Two nights on, and two off," somebody says, very quietly, and that's what it is.`] }
+            reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "${{ cold: "Two hours a night, then,", warm: "One night in eight, then,", keys: "Half of them on the hook, then," }[motion] || "Only the big ones, then,"}" somebody says, very quietly, and that's what it is.`] }
         ]
       }[f.vote_how || "live"];
     }

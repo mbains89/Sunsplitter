@@ -59,7 +59,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     unset: lena(() => {}, false)
   };
 
-  // vault_face_read, written on entry to act3_vault_face_read through "Read the next one."
+  // vault_face_read, written on entry to act3_vault_face_read through "Read the next name yourself."
   const vault = (pre, post) => { fresh(); pre(); showScene("act3_vault_face"); const read = choicesOf("act3_vault_face").find(c => c.next === "act3_vault_face_read");
     const faceText = story(); if (read) makeChoice(read); const readText = story(); const flags = { read: state.flags.vault_face_read, face: state.flags.vault_face }; post();
     return { offered: !!read, faceText, readText, flags, paragraphs: crewEpilogues() }; };
@@ -106,7 +106,7 @@ assert.ok(!/succession notes/.test(L.unset.paragraphs.join("\n")), "lena: notes 
 const V = out.vault;
 for (const [k, v] of Object.entries(V)) assert.equal(v.flags.face, undefined, `vault ${k}: the retired vault_face flag is still written`);
 assert.equal(out.vaultLeft.flags.face, undefined, "vault: the retired vault_face flag is still written");
-for (const k of ["both", "selaOnly", "eliasOnly", "eliasLater"]) assert.ok(V[k].offered && V[k].flags.read === true, `vault ${k}: "Read the next one." did not write vault_face_read`);
+for (const k of ["both", "selaOnly", "eliasOnly", "eliasLater"]) assert.ok(V[k].offered && V[k].flags.read === true, `vault ${k}: "Read the next name yourself." did not write vault_face_read`);
 assert.ok(!V.neither.offered && V.neither.flags.read === undefined, "vault neither: the read is offered with no one at the terminal");
 const sela = v => v.paragraphs[at("sela")], elias = v => v.paragraphs[at("elias")];
 for (const k of ["both", "selaOnly"]) {

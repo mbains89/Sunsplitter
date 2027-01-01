@@ -37,7 +37,7 @@ Jiro: Position, confirmed to inside forty kilometers. ${f.planet ? `Forget the f
         : f.planet !== "committed" ? `\n\nNobody asks where. The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Going there would be an order, and nobody has given that one.`
           : `\n\nYou picked that planet when it was a smudge on a sweep. Now there's a window three days wide, and three days can be missed.`;
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
-      t += `\n\nJiro: Going down needs ten in the stores, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault. That's at the bottom of the sheet.` : `It's at the bottom of the sheet, so nobody has to find it out on the day.`}`;
+      t += `\n\nJiro: Going down needs supplies at ten, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault. That's at the bottom of the sheet.` : `It's at the bottom of the sheet, so nobody has to find it out on the day.`}`;
       if (isAlive("lena")) {
         t += `\n\nLena: He did my math while he was at it. Ninety to a hundred and twenty days, and he refused to give me the kind number.
 
@@ -67,27 +67,27 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       const first = firstAttributableDeath();
       if (first && leftBehind(first.who)) t += `\n\nHe turns over a chart.\n\nJiro: ${first.name}. Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date.`; // SUN-LEFT-BEHIND-01
       else if (first) t += `\n\nHe turns over a chart.\n\nJiro: ${first.name}. Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter.`;
-      t += `\n\n${third ? third[1] : `He squares up a sheet of paper. He doesn't look at you.\n\nJiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's a line for the name, and there isn't a name on it. What do you make of that?`}`;
+      t += `\n\n${third ? third[1] : `He squares up a sheet of paper. He doesn't look at you.\n\nJiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. But it's set out the way that my section did it. I trained with seven people, and one of the seven did this. I've got a page from each of them in here.\n\nHe has his hand flat on the book, to keep it shut.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
       return t;
     },
     choices: [
-      { text: "Ask him who he thinks it was.", flag: { said_june: "ask" }, next: "observation_nightshift_ask", alive: "jiro" },
-      { text: "Let it lie.", flag: { said_june: "lie" }, next: "observation_nightshift_leave", alive: "jiro" }
+      { text: "Look. You'd always wonder.", flag: { said_june: "looked" }, next: "observation_nightshift_ask", alive: "jiro" },
+      { text: "Don't look. Keep all seven.", flag: { said_june: "kept" }, next: "observation_nightshift_leave", alive: "jiro" }
     ]
   },
 
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro: Where we are, I can give you to forty kilometers. Why, I can't give you at all.\n\nHe moves the lamp an inch, and it isn't any better.\n\nJiro: Not tonight.`,
-    choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
+    text: `It takes him six minutes. He lays the sheet next to the third page, and then he doesn't get out any of the others.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. This was in the drawer.\n\nHe puts both pages back in the book, next to each other.\n\nJiro: I'd have wanted to be told. I don't know what I'd have done.`,
+    choices: [ { text: "Sit up with him for a bit.", next: "act3_lethal_lena_clock" } ]
   },
 
   observation_nightshift_leave: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro rolls up the chart. It makes a small sound, like a door being shut by somebody polite.`,
-    choices: [ { text: "Return to the work.", next: "act3_lethal_lena_clock" } ]
+    text: `Jiro takes his hand off the book. He puts a rubber band round it, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
+    choices: [ { text: "Say good night.", next: "act3_lethal_lena_clock" } ]
   },
 
   // ═══════════════════════════════════════════════════════════
@@ -153,7 +153,7 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
     get choices() {
       const opts = [];
       if (isAlive("sela") || isAlive("elias")) {
-        opts.push({ text: "Read the next one.", next: "act3_vault_face_read" });
+        opts.push({ text: "Read the next name yourself.", next: "act3_vault_face_read" });
       }
       opts.push({ text: "Stay until the entry's done, then go quietly.", next: "hold_bolts", reply: [isAlive("sela") || isAlive("elias") ? `You wait until the line's finished, and the mark has been made beside it. Then you go out the way you'd leave a room with somebody asleep in it.`
         : `The line goes up off the top of the screen, and the next one comes, and the name on it is blank. You wait until that one has gone by as well.`] });
@@ -183,16 +183,16 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
   hold_bolts: {
     image: "images/tomas_vault_bolts.jpg",
     onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
-    get text() { return `Tomas is torquing the vault's deck bolts. ${{
-      future: `He does the ones by the hatch twice, now that you have let the corridors go dark for what is in here.`,
+    get text() { return `Tomas is on his knees in the vault, tightening the bolts that hold it to the deck. ${{
+      future: `He does the ones by the hatch twice, now that you've let the corridors go dark for what's in here.`,
       living: `He does the ones under the dead cylinders as carefully as the rest.`
-    }[state.flags.vault_sacrifice] || `They do not need it. He does it anyway, on a schedule only he keeps.`}\n\n"I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody had to sign for it, and it was me."`; },
+    }[state.flags.vault_sacrifice] || `They don't need it. He does it anyway, on a schedule that only he keeps.`}\n\nTomas: I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes.\n\nHe shows you the loading sheet, and his own name at the bottom of it.\n\nTomas: So we've got the vault, and there are some of us in two pairs of socks. Somebody had to sign for it, and it was me.`; },
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
-      { text: "You'd sign it again?", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."` }] },
-      { text: "Say nothing.", flag: { said_bolts: "nothing" }, next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."` }] }
+      { text: "\"Would you sign it again?\"", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",
+        reply: [{ who: "tomas", text: `"I don't know," says Tomas. "I'd like to say yes. Let me sleep on it, and I'll tell you the truth."` }] },
+      { text: "Say nothing. Let him get on.", flag: { said_bolts: "nothing" }, next: "act3_spine_next", alive: "tomas",
+        reply: [{ who: "tomas", text: `"You can try them yourself, if you like," says Tomas. "They're tight. I know they're tight. I only come down here to think."` }] }
     ]
   },
 

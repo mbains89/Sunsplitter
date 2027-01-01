@@ -252,7 +252,9 @@ async function browserChecks(errors, summary, requireBrowser) {
       for (const surface of Object.keys(SURFACES)) {
         if (!withSheet[surface]) { errors.push(`C ${name}: no ${surface} to measure`); continue; }
         if (JSON.stringify(withSheet[surface]) !== JSON.stringify(without[surface])) errors.push(`C ${name}: at standard ${surface} computes ${withSheet[surface]} but ${without[surface]} without the reader stylesheet`);
-        const rem = surface === ".scene-text" ? look[0] : SURFACES[surface][0], leading = surface === ".scene-text" ? look[1] : surface === ".choice-btn" ? look[2] : SURFACES[surface][1];
+        const [wide, high] = name.split("x").map(Number), caption = surface === ".cinematic-caption";
+        const own = caption && wide >= 1024 ? [1.3, 1.55] : caption && wide > high && high <= 500 ? [1, 1.4] : SURFACES[surface]; // SUN-SCREENS-01 and 02: larger beside the whole picture on a computer, and a full page in sight sideways
+        const rem = surface === ".scene-text" ? look[0] : own[0], leading = surface === ".scene-text" ? look[1] : surface === ".choice-btn" ? look[2] : own[1];
         const fs = parseFloat(withSheet[surface][0]);
         if (Math.abs(fs - rem * 16) > 0.01) errors.push(`C ${name}: at standard ${surface} is ${fs}px, today's is ${rem * 16}px`);
         if (leading && Math.abs(parseFloat(withSheet[surface][1]) - rem * 16 * leading) > 0.05) errors.push(`C ${name}: at standard ${surface} leading is ${withSheet[surface][1]}, today's is ${rem * 16 * leading}px`);

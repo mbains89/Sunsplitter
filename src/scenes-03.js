@@ -14,7 +14,7 @@ function ringVentedText() {
   if (state.flags.stores === "ignore" && !isAlive("sela") && String(state.flags.stores_who || "").includes("sela")) t += `Sela's tin of sweets is still in her locker. There are fourteen left in it. Nobody has moved it, and everybody has counted.\n\n`;
   if (!isAlive("amara")) t += state.flags.ring === "carried"
     ? `Amara's house key from Lagos is on the deck by the lower hatch in the morning. It must have come off the cord when you carried her. No one picks it up for a long time.\n\n`
-    : `Amara's house key from Lagos is found on the deck outside the sealed section. No one picks it up for a long time.\n\n`;
+    : `Amara's house key from Lagos is found on the deck outside the sealed section. The cord must have gone as she went in. No one picks it up for a long time.\n\n`;
   return t;
 }
 function ringReturnText() {
@@ -33,6 +33,14 @@ function ringReturnText() {
     t += state.flags.priority === "repairs"
       ? `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was only small, because of the seals. She sounds almost disappointed.\n\n`
       : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big.\n\n`;
+  } else if (/^slept_/.test(state.flags.ring || "") && ringBothInside()) {
+    // SUN-OTHER-SIDE-01: everybody's air, by who slept through it. It's only met in a run told the first way, so it has one telling.
+    const ask = ["lena", "mira"].filter(isAlive).map(crewFirstName);
+    t += {
+      slept_you: `When you wake up there's a yellow circle on the back of your hand. Sela is asleep on the floor beside the cot, with the torch in her lap.${ask.length ? ` ${inWords(ask)} ${ask.length > 1 ? "have both" : "has"} asked her for it. She has said no.` : ``}`,
+      slept_elias: isAlive("elias") ? `Elias is the last one awake. Amara is sitting next to him with a bowl of soup.\n\nAmara: You said to vent us, love. I heard it twice. Open your mouth.\n\nHe opens it.` : `Amara has made soup, and there's a bowl too many.`,
+      slept_none: `Everybody has the same headache, and it lasts for three days. Nobody will say who has it worst.\n\n${isAlive("mira") ? `Mira: She cut it square. I'd have cut it round, because square's harder.\n\n` : ``}Sela still has the torch. She's keeping her hand on it.`
+    }[state.flags.ring] + `\n\n`;
   } else if (/^mask_/.test(state.flags.ring || "") && ringBothInside()) {
     // SUN-WEAK-SCENES-01: the Commander's day in medbay, by who had the mask
     if (isAlive("lena")) t += `You're in medbay for a day. Lena comes every hour to look at your oxygen, and she shouts at you every time.\n\nLena: They listen to you. God knows why. Don't you ever make me do that again.\n\n`;
@@ -68,7 +76,7 @@ registerScenes({
         else if (f.crisis === "cut" && isAlive("jiro")) t += `Jiro stands near the sealed bulkhead and does not answer when spoken to.\n\n`;
         else if (isAlive("sela")) t += `Sela sits against the bulkhead with her pigment stick unopened.\n\n`;
         if (isAlive("mira")) t += `Mira has not left engineering. The ship still makes the same metallic knock.\n\n`;
-        if (f.crisis !== "cut") t += `You can still taste the exposure in the back of your throat.\n\n`;
+        if (!["cut", "lent"].includes(f.crisis)) t += `You can still taste the exposure in the back of your throat.\n\n`;
       }
 
       if (f.leadership === "together") t += `People come to you without being ordered. They want to know what happens next. They still believe the answer might include them.\n\n`;
@@ -113,7 +121,7 @@ Lena: I have months, not years. Fewer, if we keep taking risks. That's my report
     get image() { return isAlive("lena") ? "images/lena_star_window.jpg" : "images/observation_bridge_alt_2.jpg"; }, // SUN-UNUSED-ART-SCENES-01
     get text() {
       if (!isAlive("lena")) return `Medical is empty. The conversation you meant to have has nowhere to go.`;
-      return `You stay.\n\nLena sits down on the edge of the observation blister. It isn't meant to be sat on. ${state.flags.power === "cut" ? "The printed photograph is still taped over the dead panel, and she looks at the strip of real stars beside it." : "The stars go by behind her, not very fast."}\n\n"This is where I tell the family that they can ask me anything," she says. "Go on, then."\n\nYou ask her whether there's something that she could take for it.\n\n"There was," says Lena. "I used the last of the heavy stabilizers on Rourke. I'd do it again, so we needn't have that conversation." She holds both of her hands out in front of her, flat, and looks at them. They're quite steady. "I can work until these go. You'll hear it from me when they do. You won't have to watch me and wonder."\n\nThen she gives you one of them to hold.`;
+      return `You stay.\n\nLena sits down on the edge of the observation blister. It isn't meant to be sat on. ${state.flags.power === "cut" ? "The printed photograph is still taped over the dead panel, and she looks at the strip of real stars beside it." : "The stars go by behind her, not very fast."}\n\n"This is where I tell the family that they can ask me anything," she says. "Go on, then."\n\nYou ask her whether there's something that she could take for it.\n\n"There was," says Lena. ${state.flags.rourke ? `"I used the last of the heavy stabilizers on Rourke. I'd do it again, so we needn't have that conversation."` : `"One course of it. It was in the crate that we didn't get aboard. I signed for the crate, so we needn't have that conversation."`} She holds both of her hands out in front of her, flat, and looks at them. They're quite steady. "I can work until these go. You'll hear it from me when they do. You won't have to watch me and wonder."\n\nThen she gives you one of them to hold.`;
     },
     get choices() {
       if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];

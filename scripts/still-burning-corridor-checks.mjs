@@ -4,7 +4,7 @@ import { ROOT } from "./verify/shared.mjs";
 
 const MONTHS_HOLD = "Fourteen months. No guarantee.";
 // SUN-FLAT-SCREENS-01: the same fourteen months, in the words the screen uses now.
-const MONTHS_TRUTH = "It's fourteen months away, and the ship has to last that long in one piece.";
+const MONTHS_TRUTH = "It was fourteen months away when you first heard of it, and the ship has to get there in one piece.";
 // SUN-ENDING-SHAPE-01: the five oldest endings are told in the game's voice; the facts pinned here are the same.
 const COMFORT = "You gave up on getting there, and spent the difference on heat and supper.";
 const TRANSMISSION = "One last message went out. For a few days everybody listened for an answer.";

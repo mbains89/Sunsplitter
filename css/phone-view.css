@@ -138,6 +138,11 @@
   left: 0;
   right: 0;
   bottom: 12px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background: rgba(12, 15, 19, 0.86);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -159,7 +164,7 @@
 
   /* The picture at a scene's size, in a frame its own shape. */
   #ending-image-wrap.visible {
-    width: min(100%, calc(min(56vh, 460px) * 784 / 1168));
+    width: min(100%, calc(min(56dvh, 460px) * 784 / 1168));
     aspect-ratio: 784 / 1168;
   }
 
@@ -208,6 +213,8 @@
 }
 
 @media (max-width: 249px) {
+  #btn-crew, .stat-open { min-width: 0; }
+  .stat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #meta-text-pace,
   #btn-show-costs-meta {
     display: none;

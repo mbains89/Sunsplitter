@@ -108,9 +108,10 @@ kept.forEach(({ from, save }, index) => {
   if (!opened) { problems.push(`${where}: Continue does not open it`); return; }
   const scene = ev("state.scene"), exit = ev(`retiredSceneExit(${JSON.stringify(save.scene)})`);
   if (exit) retired++;
+  const now = JSON.parse(ev("JSON.stringify(snapshotState())"));
+  if (exit) for (const key of SAME.filter(key => !["survivors", "integrity", "cohesion", "supplies", "embryos"].includes(key))) { if (JSON.stringify(now[key]) !== JSON.stringify(save[key])) problems.push(`${where}, a scene that's gone: ${key} was ${JSON.stringify(save[key])} and is ${JSON.stringify(now[key])}`); }
   else {
     if (scene !== save.scene) problems.push(`${where}: Continue opens ${scene}`);
-    const now = JSON.parse(ev("JSON.stringify(snapshotState())"));
     for (const key of SAME) if (JSON.stringify(now[key]) !== JSON.stringify(save[key])) problems.push(`${where}: ${key} was ${JSON.stringify(save[key])} and is ${JSON.stringify(now[key])}`);
   }
   const stopped = playOn(index + 1);

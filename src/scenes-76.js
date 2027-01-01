@@ -59,13 +59,13 @@ There's a pause.
 
 "Hello. I'm Vess. No. Hello! I'm Vess." Somebody clears her throat. "Vess. Dawnbreak. Comms. How do you do." There's a longer pause. "Nobody says how do you do."`;
       if (isAlive("amara")) t += `\n\nAmara has both hands over her face. "Oh, love," she says into them.`;
-      if (isAlive("mira")) t += `\n\nMira's finger is on the switch. She hasn't pressed it. "I do that," she says, to nobody. "Before meetings."`;
+      if (isAlive("mira")) t += `\n\nMira's finger is on the switch. She hasn't pressed it. "I do that," says Mira, to nobody. "Before meetings."`;
       if (isAlive("tomas")) t += `\n\n"I had one ready as well," says Tomas. "I'd been working on it for weeks. Then the hatch opened, and I told you to count the trays."`;
       if (!["amara", "mira", "tomas"].some(isAlive)) t += `\n\nYou look at the switch. It's a perfectly good switch. You've been standing in front of it for quite a while.`;
       return t;
     },
     choices: [
-      { text: "Turn the speaker off. Let her have her few minutes.", next: "vess_boarding", flag: { collar_end: "private" },
+      { text: "Turn the speaker off. Let Vess have her few minutes.", next: "vess_boarding", flag: { collar_end: "private" },
         reply: [`You turn it off. When the gauge says that it's time, you turn it on again, and there's just somebody breathing in, and breathing out. "Ready," she says. She isn't saying it to you.`] },
       { text: "\"The third one was the best.\"", next: "vess_boarding", effects: { supplies: -1, cohesion: 4 }, flag: { collar_end: "third" },
         reply: [`Nothing comes out of the speaker at all. It goes on for so long that the lock runs through its whole cycle and has to be filled again. "How much of that was received?" it says. You tell her. "The third one," says the speaker, very stiffly. "Noted."`] },

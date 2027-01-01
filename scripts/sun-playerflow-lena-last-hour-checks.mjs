@@ -21,7 +21,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   ]) {
     fresh(); setup();
     showScene("offshift_lena");
-    const stay = scenes.offshift_lena.choices.find(c => c.text === "Stay the hour.");
+    const stay = scenes.offshift_lena.choices.find(c => c.text === "Stay the hour with her.");
     const r = { offered: !!stay, next: stay && stay.next, junction: state.flags.junctionChoice };
     if (stay) {
       const before = resources();

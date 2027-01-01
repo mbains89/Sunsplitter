@@ -81,7 +81,7 @@ const WHERE_TO = {
     says: `"I'd like to put my hand flat on something, and for it to be the ground," says Tomas. "I don't mind how cold it is. You can bring cold ground round. It takes about a hundred years, and somebody has to have the first go at it."`,
     other: {
       comfort: `"It'll be nice to be warm," says Tomas, and he means it. He has been keeping a jar of the good soil back from the trays, to start the new ground off with. In the evening you see him tipping it back in, a spoonful to each.`,
-      transmission: `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Did you tell them that we'd got beans up? I'd like somebody to know about the beans."`,
+      transmission: `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Tell them that we've got beans up. I'd like somebody to know about the beans."`,
       endure: `"Tomorrow, then," says Tomas. "And the one after." He'd wanted ground. He looks at the backs of his hands for a bit, and then at the fronts. "Well, there's a breakfast in that," he says. "I can work with a breakfast."` } },
   mira: { order: "endure",
     put: `Mira's says DON'T CUT HER UP.`,
@@ -189,7 +189,7 @@ registerScenes({
       if (["berthed", "answered"].includes(f.tug) || (f.tug === "stripped" && f.tug_end)) t += name ? `\n\n"The two in the tug," says ${name}. It isn't a question.` : `\n\n"The two in the tug," says somebody. It isn't a question.`;
       if (elias) t += `\n\nElias has the page in his inside pocket. He has carried it there since the ground. He takes it out, and looks at it, and finds that he hasn't got a use for it. "That's all of it," he tells the others. "I've checked."`;
       else if (!heard.length) t += `\n\nThe only other person who knew was Elias. If you'd sat still, nobody would ever have found out. You watch ${name || "them"} work that out.`;
-      if (heard.length) t += `\n\n${inWords(heard.map(crewFirstName))} knew already, and ${heard.length > 1 ? "have" : "has"} been waiting for you to say it ever since.`;
+      if (heard.length) t += `\n\n${namesOf(heard)} knew already, and ${heard.length > 1 ? "have" : "has"} been waiting for you to say it ever since.`;
       const said = berthAnswers(heard);
       if (said.length) t += `\n\n${said.join("\n\n")}`;
       return t + (name ? `\n\nNeither of you gets up.` : `\n\nNobody tells you to sit down. Nobody tells you to go, either.`);
@@ -216,10 +216,10 @@ registerScenes({
       // Five at most, and one for every direction first.
       const first = here.filter((who, i) => here.findIndex(one => WHERE_TO[one].order === WHERE_TO[who].order) === i);
       const five = [...first, ...here.filter(who => !first.includes(who))].slice(0, 5);
-      let t = state.flags.rooms_supper === "film" ? `They all start at once, so you fetch the list from by the galley door, and you go down it one at a time.`
-        : `You read the list out from the top. Then you ask them to say it again in their own words, one at a time, with nobody putting in.`;
+      let t = state.flags.rooms_supper === "film" ? `You ask them where they think the ship should go. They all start at once, so you fetch the list from by the galley door, and you go down it one at a time.`
+        : `Everybody has written down where they think the ship should go. You read the list out. Then you ask them to say it in their own words, one at a time.`;
       t += `\n\n${five.map(who => WHERE_TO[who].says).join("\n\n")}`;
-      return `${t}\n\nNobody puts in. You had thought that somebody would. They've all turned round to look at the space at the bottom.`;
+      return `${t}\n\nThen they all look at the space at the bottom of the list. It's for you.`;
     },
     choices: [
       { text: "\"I'll read it again before I decide. All of it.\"", next: "sun_payoff", effects: { cohesion: 2 }, flag: { course_heard: "again" }, lean: { living: 1 },
@@ -244,12 +244,12 @@ const DAYS_LEFT = {
   },
   faction_split: () => nearlyAlone() ? `The number on the galley door is 16.` : inTelling(
     `The number on the galley door is 16. People have stopped saying "when we get there." They say "if," and then they talk about something else.`,
-    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.`,
+    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.${state.flags.planet === "committed" ? `` : ` It's pointing the other way.`}`,
     `It's 16 on the galley door. People used to stand in the kettle queue and say what they'd do when they got there. Nobody has for a week.`),
   final_choice: () => state.flags.form || state.flags.patch ? "" : inTelling(
     `The number on the galley door is 5. If this ship is going to be there for the window, the drive has to be lit by tomorrow.`,
     `It's 5 on the galley door. Tomorrow's the last day for lighting the drive. After that the planet goes by, whatever you've written.`,
-    `Somebody has gone over the 5 on the galley door until it's twice as thick. It's tomorrow that the drive has to be lit, or not at all.`)
+    `${nearlyAlone() ? (lastOneName() ? `${lastOneName()} has` : `You've`) : `Somebody has`} gone over the 5 on the galley door until it's twice as thick. It's tomorrow that the drive has to be lit, or not at all.`)
 };
 // In front of the last paragraph, which is the one that asks for an answer.
 function daysLeftText(id, text) {

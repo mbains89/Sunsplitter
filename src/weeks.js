@@ -40,18 +40,24 @@ function weekTurns() {
   const f = state.flags;
   if (!weeksOn()) return;
   const late = state.scene === "spine_late" && f.week_late === undefined, first = f.week_at === undefined;
-  if (!first && !late && weekLeft()) return;
-  if (!first && f.evenings > f.week_at) Object.assign(f, weekEnds());
+  const here = weekJoin(scenes[state.scene].choices.flatMap(freeDoWho));
+  if (!first && !late && weekLeft()) { // whoever has no time for you any more this week isn't kept waiting by you
+    f.week_here = weekJoin(weekList("week_here").filter(who => here.split("-").includes(who) || weekSeen().includes(who)));
+    return;
+  }
+  // SUN-GEMINI-FULL-01: free time that you leave without seeing anybody is a week gone by too, but not once the two weeks were up.
+  if (!first && (f.evenings > f.week_at || !weeksOver(false))) Object.assign(f, weekEnds());
+  else f.week_new = "";
   f.week_at = f.evenings;
   if (late) f.week_late = f.evenings;
-  f.week_here = weekJoin(scenes[state.scene].choices.flatMap(freeDoWho));
+  f.week_here = here;
 }
 // A stop's buttons, with what each takes of the week. The last one is the way out: once a week has been begun, leaving is the end of it.
 function weekChoices(list) {
   if (!weeksOn()) return list;
   const f = state.flags;
   return list.map((c, at) => at === list.length - 1
-    ? (state.scene === "spine_late" && f.evenings > f.week_at ? { ...c, flag: { ...c.flag, ...weekEnds() } } : c)
+    ? (state.scene === "spine_late" && (f.evenings > f.week_at || f.week_late === f.week_at) ? { ...c, flag: { ...c.flag, ...weekEnds() } } : c)
     : { ...c, flag: { ...c.flag, evenings: f.evenings + weekPrice(c), week_seen: weekJoin([...weekList("week_seen"), ...freeDoWho(c)]) } });
 }
 
@@ -75,17 +81,21 @@ function weekTurnText() {
   return [state.scene === "spine_late" && f.week_late === f.week_at ? "" : WEEK_TURNS[Math.floor(f.evenings / WEEK_EVENINGS) % WEEK_TURNS.length], ...cold.slice(0, 2).map(weekColdLine),
     rest.length ? `${inWords(rest)} ${rest.length > 1 ? "don't" : "doesn't"} look round any more when you come in.` : ``].filter(Boolean).join(" ");
 }
+// Where another line takes its place: only if somebody has cooled, and in front of that line.
+function weekColdFirst() { return weekList("week_new").length && weekTurnText() ? weekTurnText() + " " : ""; }
+function weekLeftWords() { return `${["No evenings", "One evening", "Two evenings", "Three evenings"][weekLeft()]} left this week`; }
 // Under the question, over the faces.
 function weekLineHtml() {
-  const left = weekLeft(), fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
-  const line = weekWaiting().length ? "Whoever is still waiting when this week is over will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
-  return `<p class="week-left">${["No evenings", "One evening", "Two evenings", "Three evenings"][left]} left this week</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
+  const fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
+  const line = weekWaiting().length ? "Whoever is still waiting by then will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
+  return `<p class="week-left">${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
 }
 // Whoever waited last week, has something for you now, and hasn't been seen yet.
 function weekWaiting() { return weeksOn() ? weekList("week_wait").filter(who => weekList("week_here").includes(who) && !weekList("week_seen").includes(who)) : []; }
 function weekSeen() { return weekList("week_seen"); }
 function weekFace(who) { return !weeksOn() ? "" : weekWaiting().includes(who) ? "waiting" : weekList("week_cold").includes(who) && !weekSeen().includes(who) ? "cooler" : ""; }
-function weekPriceWords(c) { return weeksOn() && WEEK_LONG.test(c.next) ? weekPrice(c) === 2 ? "Takes two evenings" : "Takes your last evening this week" : ""; }
+// With one evening left everything takes it, long or not, so nothing says so by itself.
+function weekPriceWords(c) { return weeksOn() && WEEK_LONG.test(c.next) && weekPrice(c) === 2 ? "Takes two evenings" : ""; }
 // The same on a button: on somebody's page, and under the faces for what isn't about any one of them.
 function weekTakesHtml(c) {
   const takes = ["act3_spine_next", "spine_late"].includes(state.scene) ? weekPriceWords(c) : "";

@@ -67,7 +67,7 @@ They've all looked at you, by now, at least once.`;
           reply: `It takes you four minutes, and then everything goes quiet, and black. You can hear people breathing. You can hear yourself being pleased about it.
 
 "Three minutes," says the voice. It must have a battery of its own.` },
-        { text: "Everybody in here. Shut the door, and put the kettle on.", next: "ten_zero", effects: { cohesion: 4, supplies: -2 }, flag: { ten: "table" }, lean: { living: 1 },
+        { text: "Everybody in here. Shut the door, and put the kettle on.", next: "ten_zero", effects: { cohesion: 4, ...spareable("supplies", 2) }, flag: { ten: "table" }, lean: { living: 1 },
           reply: `${state.supplies > 0 ? "Somebody opens the last of the jam. It gets passed round with one spoon." : "It's hot water, in one mug. It gets passed round."} Nobody makes a speech. Somebody says that they've always hated this table. It turns out that everybody has.
 
 "Three minutes," says the voice.` },

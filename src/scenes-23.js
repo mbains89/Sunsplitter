@@ -28,7 +28,7 @@ act3_lethal_elias_order: {
     let t = {
       proper_seal: `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes. The wall folds up round Station B-four, quite slowly, like somebody shutting a book.`,
       open_wound: `Deck 4 opens along the seam that never got its patch. The plate behind it has begun to lean, and it's leaning on Station B-four.`
-    }[state.flags.ship_memory] || `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
+    }[state.flags.ship_memory] || !state.flags.ship_memory ? `There's a hole in the wall on Deck 4 that wasn't there this morning. It's about as long as your arm, and Station B-four is behind it.` : `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
     t += `
 
 Elias has the map against the wall, and one finger on B-four. The board says that the door there is CLOSED.
@@ -47,7 +47,7 @@ ${eliasByHand(`Elias: Or it's done by hand, from the inside. The suit runs out b
 
     if (eliasInside()) return eliasInsideChoices(); // SUN-TWO-ALARMS-01
 
-    const volunteers = hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers();
+    const volunteers = !isWary("elias") && (hasMark("elias", "bonded") || state.flags.elias_power === "high" || livesEliasVolunteers());
     const opts = [
       {
         text: "Use the last of the sealant. Nobody goes in.", flag: { said_elias: "sealant" },
@@ -173,7 +173,7 @@ act3_lethal_elias_end: {
     if (state.flags.alarm_elias === "stayed") return eliasStayedText(); // SUN-TWO-ALARMS-01
     return `The door shuts, and this time it means it.
 
-You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. In the habitation ring somebody is asking whose turn it is to wash up.
+You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. ${nearlyAlone() ? `In the habitation ring a tap is dripping, and nobody turns it off.` : `In the habitation ring somebody is asking whose turn it is to wash up.`}
 
 There's a gauge on your side for the pressure behind B-four, and a small one next to it for the station suit. Nobody can go in until the big one is flat. The small one gets there first, by eleven minutes.
 
@@ -186,7 +186,7 @@ It was his own rule. You stand there for all eleven.`;
     const reply = livesEliasEndReply() || (isAlive("mira") // SUN-CREW-LIVES-01
       ? { who: "mira", text: `Mira has read the small gauge down to nothing twice. "The door held," she says. "He'd checked it three times. It held, and he was on the wrong side of it."` }
       : isAlive("tomas")
-        ? { who: "tomas", text: `Tomas is looking at the hatch that Elias always sat facing. "He watched that at every meal, so that the rest of us could eat," he says. "Who's going to watch it now?"` }
+        ? { who: "tomas", text: `Tomas is looking at the hatch that Elias always sat facing.\n\nTomas: He watched that at every meal, so that the rest of us could eat. Who's going to watch it now?` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro enters it in the nav log, where nobody will look for it. "Elias Kane. Deck four, Station B-four. Final position."` }
           : `The next roster has a gap in it where his name was. Nobody writes in it.`);

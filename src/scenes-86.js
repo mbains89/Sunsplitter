@@ -174,7 +174,7 @@ Amara turns back a page, to the front. There is a list there of eleven greetings
         reply: [{ who: "amara", text: `"Would you ever feck off," says Amara. It takes her two goes. She looks round at the console as she says it, to see how it has gone down.` }] },
       { text: "\"Write the twelfth one under it. Then it goes in the log.\"", next: "lives_back", effects: { integrity: 1, cohesion: 1 }, flag: { phrases_end: "card" }, trust: { amara: 5 },
         reply: [{ who: "amara", text: `She thinks for a long time about the twelfth one. She writes it very small, and puts her hand over it so that you can't see. "That's between ourselves," says Amara. She means her and the notebook.` }] },
-      { text: "Give her the spanner. \"Stage two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { phrases_end: "spread" }, affinity: { amara: 3 },
+      { text: "Give Amara the spanner. \"Stage two.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { phrases_end: "spread" }, affinity: { amara: 3 },
         reply: [`It takes her an hour to learn it off the page. At lights out she goes round the whole ship.`, { who: "amara", text: `I STEAL THE JAM, say the pipes, slowly, with a great many mistakes. When you come past she's sitting on the deck with her cheek against the metal. "Go on," Amara is telling it. "Stage four, you brat. What's stage four?"` }] }
     ]
   },
@@ -196,7 +196,7 @@ So at half past eleven you go and look. It's Tomas. He's lying on the deck in a 
 
 ${state.flags.pair_grudge ? `You tell him you'd heard that the two of them had settled it.
 
-"We have," says Tomas. "We're settled. We still don't chat."` : `You tell him you'd heard that he wasn't speaking to Jiro.
+"We have," says Tomas. "We're settled. We still don't chat."` : `You tell him you'd heard that he wasn't speaking to Jiro, on account of Rourke.
 
 "I'm not speaking to him now," says Tomas. "I'm asleep."`}
 
@@ -217,7 +217,7 @@ The door closes, very quietly.`,
       { text: "Close the report. Write: \"Leave where it is.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { sill: "closed" }, affinity: { tomas: 2, jiro: 2 },
         reply: [{ who: "jiro", text: `Jiro sends it back in the morning with one correction. After "obstruction" he has added, "load-bearing".` }] },
       { text: "\"Tomas. Knock, and go in.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { sill: "knock" }, trust: { tomas: 2, jiro: 2 },
-        reply: [{ who: "tomas", text: `He goes in, with his blanket. They lie there all night at opposite ends of the cabin, being polite. Neither of them sleeps at all. The next night Tomas is back in the corridor. "It was too close," he tells you. "I couldn't hear him for breathing."` }] },
+        reply: [{ who: "tomas", text: `He goes in, with his blanket. They lie there all night at opposite ends of the cabin, being polite. Neither of them sleeps at all. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
       { text: "\"It has to be kept clear. Go to your own berth.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { sill: "berth" }, trust: { tomas: -3, jiro: -3 },
         reply: [{ who: "jiro", text: `There's another report on your desk in the morning. The time on it is ten past four. OBSTRUCTION REMOVED, it says. REQUEST ITS RETURN.` }] }
     ]
@@ -242,9 +242,9 @@ The numbers stop.
 
 "State your position," says Jiro. His voice is much too high.
 
-"I'm at the door."
+Tomas: I'm at the door.
 
-"That's not a position."
+Jiro: That's not a position.
 
 Tomas thinks. He looks at the edge of the frame, where you can see how thick the door is.
 
@@ -256,10 +256,10 @@ There is a long breath on the other side.
 
 "There isn't one," says Tomas. "I've got my hand on it."
 
-${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes.` : `There's a crank for these doors. It's four decks down. Somebody has gone for it.`}`,
+${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes.` : visibleLivingCrewCount() > 2 ? `There's a crank for these doors. It's four decks down. Somebody has gone for it.` : `The lock has a clock of its own. It says twenty minutes.`}`,
     choices: [
       { text: "Get a bar in the frame. \"Stand back, Jiro.\"", next: "lives_back", effects: { integrity: -3, cohesion: 3 }, flag: { sill_end: "open" }, affinity: { jiro: 3, tomas: 3 },
-        reply: [`It takes both of you, and it ruins the door. It goes over with a noise that wakes the ship.`, { who: "jiro", text: `Jiro is standing there in his shorts, with a pencil. He looks at Tomas. "Zero," says Jiro. Then he holds on to him by both ears, for some time, as if he were a thing that might float off.` }] },
+        get reply() { return [`It takes both of you, and it ruins the door. It goes over with a noise that ${visibleLivingCrewCount() > 2 ? "wakes the ship" : "you can feel in the deck"}.`, { who: "jiro", text: `Jiro is standing there in his shorts, with a pencil. He looks at Tomas. "Zero," says Jiro. Then he holds on to him by both ears, for some time, as if he were a thing that might float off.` }]; } },
       { text: "Let Tomas talk. Hold the light for him.", next: "lives_back", effects: { cohesion: 2 }, flag: { sill_end: "talk" }, trust: { tomas: 5, jiro: 3 },
         reply: [{ who: "tomas", text: `He tells Jiro about the annex. He has never told anybody all of it. He starts with the door. When it opens, twenty minutes later, he hasn't finished, and Jiro says, "Go on," and sits down on the sill.` }] },
       { text: "Sit down against the door as well. \"Two of us, Jiro.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { sill_end: "three" }, affinity: { jiro: 3, tomas: 2 },
@@ -324,13 +324,13 @@ You did. You didn't say so.`,
 
 "Members only," says Vess.
 
-Past her shoulder you can see a lamp on the deck, with some crates round it. ${tomas && jiro ? `Tomas is on one of them, and Jiro is on another. They're not doing anything.` : `${tomas ? "Tomas" : "Jiro"} is sitting on one of them. He isn't doing anything.`} They look very comfortable.
+Past her shoulder you can see a lamp on the deck, with some crates round it. ${tomas && jiro ? `Tomas is on one of them, and Jiro is on another. They're not doing anything.` : `${tomas ? "Tomas" : "Jiro"} is sitting on one of them. He isn't doing anything.`} ${tomas && jiro ? "They look" : "He looks"} very comfortable.
 
 You ask her what it's a club for.
 
 "People who've been by themselves," says Vess. "You need seven days to get in. We voted on it."\n\n`;
       if (jiro) t += `"Nineteen," says Jiro, from his crate.\n\n`;
-      if (tomas) t += `"I lost count," says Tomas. "They let me in on the seeds."\n\n`;
+      if (tomas) t += `"I lost count," says Tomas. "${jiro ? "They" : "Vess"} let me in on the seeds."\n\n`;
       t += `"I'm in the chair," says Vess. "I've got two thousand one hundred and ninety-one." She has a notebook. She turns it round so that you can see the agenda.
 
 1. NOISES THAT TURNED OUT TO BE NOBODY.
@@ -344,7 +344,7 @@ You ask her what it's a club for.
       { text: "\"No. I'll leave you to it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes: "left", minutes_with }, trust: { vess: 4 },
         reply: [{ who: "vess", text: `"That's the right answer," says Vess. "Most people say that we're all alone, really. We've got a stamp for that." She shows you the stamp. It says NO. The door closes, and just before it does she says, "Thank you for knocking."` }] },
       { text: "\"Most nights. At about three.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes: "joined", minutes_with }, affinity: { vess: 4 },
-        reply: [{ who: "vess", text: `"That isn't consecutive," says Vess. She looks round at the others, and then the door closes, and you stand there in the corridor for four minutes while they vote on you.` }, `It opens again. There's a crate. Nobody asks if you're all right. You hadn't known how tired you were of being asked.`] },
+        get reply() { return [{ who: "vess", text: `"That isn't consecutive," says Vess. She looks round at ${clubMembers().filter(isAlive).length > 1 ? "the others" : crewFirstName(clubMembers().find(isAlive))}, and then the door closes, and you stand there in the corridor for four minutes while they vote on you.` }, `It opens again. There's a crate. Nobody asks if you're all right. You hadn't known how tired you were of being asked.`]; } },
       { text: "\"That's an airlock, Vess. Hold it in the galley.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { minutes: "moved", minutes_with }, trust: { vess: -3 },
         reply: [{ who: "vess", text: `"Acknowledged," says Vess. On Thursday there's a table in the galley where nobody says anything. People keep going over to ask if they're all right.` }] }
     ]; }
@@ -359,7 +359,7 @@ You ask her what it's a club for.
       const here = clubMembers().filter(isAlive), gone = clubGone().map(crewFirstName), f = state.flags;
       if (!here.length) return `${f.minutes === "moved" ? `It's Thursday. The paper is up on the end table in the galley, where you sent them. MEETING IN PROGRESS.
 
-The lamp is on. There are the chairs, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.${nearlyAlone() ? "" : " People go round her with their cups, on tiptoe."}` : `It's Thursday. The paper is up on the outer lock. MEETING IN PROGRESS.
+The lamp is on. There are the chairs, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.${livesOthers("vess").length > 1 ? " People go round her with their cups, on tiptoe." : livesOthers("vess").length ? ` ${crewFirstName(livesOthers("vess")[0])} goes round her with a cup, on tiptoe.` : ""}` : `It's Thursday. The paper is up on the outer lock. MEETING IN PROGRESS.
 
 ${f.minutes === "joined" ? `You're late. She has left it off the latch for you.` : `You knock, and nobody comes, so you open it.`} The lamp is on. There are the crates, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.`}
 

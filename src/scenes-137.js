@@ -108,7 +108,7 @@ function listCloth() {
   return `Sela: It was on a cloth at home, over the table. Nobody should be born who has not been asked. I had always thought that it was about manners.`;
 }
 function listBench() {
-  return state.flags.before === "bench" ? `\n\nSela: They had me ask you for the berth as well. I was two hundred and twelve. You were kind to me. I would like you not to be sorry for it.` : ``;
+  return state.flags.before === "bench" ? `\n\nSela: They had me ask you for the berth as well. They said that it was only to get me through the gate. I was two hundred and twelve. You were kind to me. I would like you not to be sorry for it.` : ``;
 }
 // Everything that she says about the card before anybody has read it properly.
 function listCardSays() {
@@ -127,7 +127,7 @@ function listLinesText() {
   const finder = listFinder(["mira", "jiro", "elias"]);
   if (!isAlive("sela")) return `Somebody needed a coat, and nobody was wearing Sela's. There was a card in the pocket.
 
-It's a blessing, in twenty-three lines. The number in front of each is paces from the hatch. She had ticked them off as she painted, very small, in yellow pencil. Whoever wrote it went over the big letters twice.
+It's a blessing, in twenty-three lines. The number in front of each is paces from the hatch. She had ticked them off as she painted, very small, in yellow pencil. The last dozen ticks are in somebody else's hand. Nobody had liked to leave it half done. Whoever wrote it went over the big letters twice.
 
 ${nearlyAlone() ? `You put it next to the ship's drawings.` : `Somebody fetches the ship's drawings.`} Her circles are all on one line. It's the power to the vault. It's inside the wall, and it isn't on any sign, so that nobody would know where to cut.
 
@@ -246,7 +246,7 @@ You look where it ought to be today, and there's a lamp there.`
 // SUN-WHOLE-RUN-01: "Nobody hears about this." Sela said that she'd be no use at it, and somebody has the card now.
 function listLeakLine(reader) {
   if (state.flags.list_told !== "kept" || !reader || nearlyAlone()) return "";
-  const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(!sela ? ["elias", "mira", "jiro"] : toldThird() ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
+  const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
   if (reader === knew) return `You'd said that nobody was to hear about it. So ${name} has waited until everybody else is asleep.\n\n`;
   return sela ? `You'd said that nobody was to hear about it. Then ${name} asked Sela what was on her card, and Sela told ${{ jiro: "him" }[reader] || "her"}. She'd said that she would.\n\n`
     : `You'd said that nobody was to hear about it. Then ${name} got the drawings down off the locker, and the card was rolled up inside.\n\n`;
@@ -314,7 +314,7 @@ function listRemainsLine() {
   const f = state.flags;
   if (!listKnown()) return "";
   // SUN-SELA-CARD-01: two lines of it are hers now. The Yellow Circle says so by itself, when she has the card back (yellowCircleRouteLines).
-  const hers = isAlive("sela") && f.list_read && f.circle_log !== "count" ? ` She has written the blessing a new beginning, and now it says NOT THE LINE TO THE CHILDREN, down the side.` : ``;
+  const hers = isAlive("sela") && f.list_read && ["names", undefined].includes(f.circle_log) ? ` She has written the blessing a new beginning, and now it says NOT THE LINE TO THE CHILDREN, down the side.` : ``;
   return ` She was given twenty-three circles to paint, and nobody told her what they were for.${hers}${isAlive("sela") ? { mine: ` She touches the top of every door now, because she's allowed to.`, ship: ` She taps three times before she goes through a door, so that the ship will know her.`,
     someone: ` She taps the frame twice, for somebody that she never met.` }[f.frame] || `` : ` She was very careful with the edges.`}`;
 }
@@ -367,7 +367,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
   // PRE: LIVES_BEATS.list_lines | WRITES: list_read by choice | DEATH: none | IMAGE: images/sela_card.jpg (people-free), or REUSE the corridor or the door; the card (listCardHtml)
   // None of the three is wrong, and only one of them is what the card says.
   list_lines: {
-    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : "images/sela_card.jpg"); },
+    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : toldAgain() ? "images/corridor_half_dark.jpg" : "images/sela_card.jpg"); },
     text: () => listLinesText(),
     asks: () => isAlive("sela") ? [
       { who: "sela", say: "What do you think they're for?", answer: "Sela: So that the ship would be blessed. I still think that they look very well." },
@@ -407,7 +407,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
           reply: [`You say it at supper, with the card propped up against the pot. They find it one after another, going down the side. Then somebody asks how long it'd take a person to get through the wall.`,
             sela ? { who: "sela", text: `Sela: About ten minutes. Twenty-three times. I have seen the cutter. I would sooner that you heard it from me.` } : `Somebody works it out, on the back of a ration slip. It's about ten minutes, twenty-three times.`] },
         { text: "\"Nobody hears about this.\"", next: "lives_back", flag: { list_told: "kept" }, effects: { cohesion: 1 },
-          reply: [sela && toldAgain() && !toldThird() ? `You put the panel back yourself. One of the screws won't go flush. You'll notice it every time that you walk past.` : `You roll up the drawings, and you put them on top of a locker, where nobody ever looks. You can see the end of them from the table.`,
+          reply: [sela && toldAgain() && !(toldThird() && isAlive("elias")) ? `You put the panel back yourself. One of the screws won't go flush. You'll notice it every time that you walk past.` : `You roll up the drawings, and you put them on top of a locker, where nobody ever looks. You can see the end of them from the table.`,
             sela ? { who: "sela", text: `Sela: I will not bring it up. But I am no use at it. If somebody asks me, I will tell them.` } : `All through supper you can hear yourself not mentioning it.`] }
       ];
       if (sela) opts.splice(1, 0, { text: "\"It's yours to tell, Sela. When you want to.\"", next: "lives_back", flag: { list_told: "hers" }, trust: { sela: 8 }, affinity: { sela: 4 },

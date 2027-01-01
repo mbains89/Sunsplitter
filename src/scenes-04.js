@@ -100,6 +100,7 @@ She comes with her head back against the stars and her mouth open, looking furio
 Elias: I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records.${{
       vent: `\n\nElias: When the lower ring had to be vented, you gave the order yourself. You didn't look round for help. So I've kept them quiet.`,
       cut: `\n\nElias: I kept them quiet over the lower ring too. You spent the hull on two people. I counted it.`,
+      lent: `\n\nElias: At the lower ring you spent our air on two people. I'd have done that sum the other way. I've still got the headache.`, // SUN-OTHER-SIDE-01
       self: `\n\nElias: You went into the lower ring yourself. I know what it cost. That goes on the other side of the page. It doesn't fill it.`
     }[state.flags.crisis] || ``}
 
@@ -112,7 +113,7 @@ Elias: If this crew comes apart, I'll use them. Is there anything you want on th
     },
     get choices() { return before() ? before().leak.choices.map(c => ({ ...c, next: "transmission" })) : [
       { text: "Admit it. It's true.", next: "transmission", effects: { cohesion: -4 }, flag: { past: "owned" }, reply: [{ who: "elias", text: `Elias hears all of it without interrupting. When you've finished, he nods once. "It's yours now," he says. "I've been carrying it about. I didn't like it." He doesn't offer you the records, and he does hold the hatch.` }] },
-      { text: "Tell him that it's in the past.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"The living," says Elias. "They're who'll read it." He says it once. He only ever tells you a thing once. He takes the records away with him.` }] },
+      { text: "Tell him that it's in the past.", next: "transmission", effects: { cohesion: -6 }, flag: { past: "denied" }, reply: [{ who: "elias", text: `"It isn't in the past for them," says Elias. He says it once. He only ever tells you a thing once. He takes the records away with him.` }] },
       { text: "Ask what he wants for keeping quiet.", next: "transmission", effects: { cohesion: -2 }, flag: { past: "deal" }, reply: [{ who: "elias", text: `"Nothing," says Elias. "Quiet corridors. People who shut a door after them." He squares up the pages. "If I want something, I'll ask. You'll know. I'm not subtle."` }] },
       { text: "Not tonight. End the conversation.", next: "transmission", reply: [{ who: "elias", text: `Elias steps aside to let you pass. "Tonight," he agrees.` }] }
     ]; },
@@ -158,10 +159,10 @@ No one living claims the discovery as a conversation. The board simply reports t
       const heardElias = !!(state.past_known_by && state.past_known_by.elias);
       if (signalSpoons()) return signalSpoonsChoices(heardElias);
       return [
-        { text: "Go and look for whoever is calling.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward coordinates that match nothing, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel. Don't talk to me."` }] },
-        ...(heardElias ? [] : [{ text: "First, hear what else Elias has in that folder.", next: "history_elias", alive: "elias" }]),
-        { text: "Don't go. Stay on course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You log the carrier and hold course. The string keeps repeating under the entry.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
-        { text: "Stay on course, and have Mira work out who it is.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }
+        { text: "Go and look for whoever is calling.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward the place where the voice is loudest, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel. Don't talk to me."` }] },
+        ...(heardElias ? [] : [{ text: "Not yet. First ask Elias who the two were.", next: "history_elias", alive: "elias" }]),
+        { get text() { return state.flags.planet === "committed" ? "Don't go. Stay on course." : "Don't go. Keep the fuel."; }, next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You log the carrier, and you don't turn. The string keeps repeating under the entry.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
+        { get text() { return state.flags.planet === "committed" ? "Stay on course, and have Mira work out who it is." : "Don't go. Have Mira work out who it is."; }, next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }
       ];
     }
   },

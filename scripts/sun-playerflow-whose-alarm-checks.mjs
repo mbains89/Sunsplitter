@@ -9,7 +9,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   // One alarm in a run at most, and all four within a few runs.
   const drawn = {}; let without = 0, last = []; lastRuns = () => last;
   for (let run = 0; run < 60; run++) {
-    const was = run && lastOwn(1); Math.random = seededRandom(300 + run * 17); beginFreshCampaign({}); if (was) { state.flags.own_was = was; state.flags.own = drawOwn(); }
+    Math.random = seededRandom(300 + run * 17); beginFreshCampaign({}); // SUN-OTHER-FOUR-01: with the last run's in mind (alarms_was)
     const keys = state.flags.own.split("-"), alarms = keys.filter(key => ALARMS.includes(key));
     if (alarms.length > 1) errors.push("two alarms in one run: " + keys); if (!alarms.length) without++;
     for (const key of alarms) drawn[key] = (drawn[key] || 0) + 1;
@@ -60,13 +60,13 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const open = scenes[id].choices.filter(choiceIsOpen).length, due = alarmDue(who, "act3_vault_face") || alarmDue(who, "act3_reckoning_pattern"); if (due) poor.came++; else poor.barred++;
     if (due !== open >= 2) errors.push(id + " with hull " + integrity + ", supplies " + supplies + ", cohesion " + cohesion + ", embryos " + embryos + ": " + open + " answers open, and it " + (due ? "comes" : "doesn't come"));
   }
-  // Whole runs: what was drawn comes at most once, never next to one of the three late alarms, and is always finished before the supper.
+  // Whole runs: what was drawn as an own story (the one that's a late call is in sun-playerflow-other-four) comes at most once, never next to one of the three late alarms, and is always finished before the supper.
   const tally = { runs: 0, came: 0, finished: 0 }, value = v => typeof v === "function" ? v() : v, LATE = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"];
   lastRuns = () => [];
   for (let run = 0; run < 40; run++) { Math.random = seededRandom(5000 + run * 71); beginFreshCampaign({}); const seq = [];
     for (let i = 0; i < 500 && state.scene !== "ending_check"; i++) { seq.push(state.scene); let open = value(scenes[state.scene].choices).filter(choiceIsOpen); if (!open.length) break;
       const stay = open.filter(c => c.text !== SPINE_LEAVE); if (stay.length) open = stay; makeChoice(open[Math.floor(Math.random() * open.length)]); }
-    const at = seq.map((id, i) => ALARMS.includes(id) ? i : -1).filter(i => i >= 0); tally.runs++;
+    const at = seq.map((id, i) => ALARMS.includes(id) && !calledAlarm(id) ? i : -1).filter(i => i >= 0); tally.runs++;
     if (at.length > 1) errors.push("run " + run + ": two of them came");
     for (const i of at) { tally.came++; const who = Object.keys(OWN_ALARMS).find(w => OWN_ALARMS[w] === seq[i]); if (seq.includes(seq[i] + "_after")) tally.finished++; else if (isAlive(who) && seq.includes("faction_split")) errors.push("run " + run + ": " + seq[i] + " has no second half");
       if ([seq[i - 1], seq[i + 1]].some(id => LATE.includes(id))) errors.push("run " + run + ": " + seq[i] + " stands next to a late alarm"); } }
@@ -76,6 +76,6 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 assert.ok(out.poor.barred > 0 && out.poor.came > out.poor.barred, JSON.stringify(out.poor));
 assert.equal(Object.keys(out.drawn).length, 4, "all four are drawn");
-assert.ok(out.without <= 15, `${out.without} runs of 60 were drawn without one`);
+assert.equal(out.without, 0, `${out.without} runs of 60 were drawn without one`);
 assert.ok(out.tally.came >= 20, `only ${out.tally.came} of ${out.tally.runs} runs had one`);
 console.log(`sun-playerflow-whose-alarm: drawn ${JSON.stringify(out.drawn)}, none in ${out.without} of 60; ${out.tally.came} of ${out.tally.runs} whole runs had one, ${out.tally.finished} were finished.`);

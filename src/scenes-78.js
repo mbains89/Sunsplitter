@@ -25,7 +25,7 @@ Object.assign(LATER_SCENES, {
   left_sign: { due: id => id === "act3_spine_next" && anyLeftBehind() && rescueSettled("vess") && !state.flags.left_sign && visibleLivingCrewCount() >= 3 },
   left_crate: { due: id => id === "hold_bolts" && leftBehind("tomas") && !state.flags.left_crate },
   left_heading: { due: id => quietAfterCrisis(id) && leftBehind("jiro") && !state.flags.left_heading },
-  left_fact: { due: id => quietAfterCrisis(id) && leftBehind("vess") && !state.flags.left_fact }
+  left_fact: { due: id => quietAfterCrisis(id) && leftBehind("vess") && !state.flags.left_fact && visibleLivingCrewCount() >= 2 }
 });
 for (const [end, scene] of Object.entries(FILE_LATER)) {
   LATER_SCENES[scene] = { due: id => id === "sun_payoff" && state.flags.file_end === end && !state.flags.file_late && isAlive("elias") };
@@ -38,6 +38,9 @@ function leftLaterLine(who) {
   if (who === "jiro" && endingAhead() === "Landfall") return { // SUN-REVIEW-GPT-STORY-01: she isn't flying anymore
     played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It was nearly as good.`, off: ` The ship was two degrees off, all the way down, from where he would have had it.`,
     kept: ` The ship flew his four and four, every six hours, all the way down.`, muffled: ` The ship flew his pattern in silence, all the way down.`, moved: ` The ship flew his pattern ten minutes late, all the way down, so that nobody had to look up.` }[f.left_heading] || "";
+  if (who === "jiro" && endingAhead() === "The Quiet Ship") return { // SUN-GEMINI-FULL-02: nor when it drifts
+    played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It was nearly as good.`, off: ` To the end, the ship was two degrees off where he would have had it.`,
+    kept: ` The ship flew his four and four, every six hours, for as long as it flew.`, muffled: ` The ship flew his pattern in silence, for as long as it flew.`, moved: ` The ship flew his pattern ten minutes late, for as long as it flew, so that nobody had to look up.` }[f.left_heading] || "";
   if (who === "jiro") return { played: ` The ship came true on the corrections that it had refused from him.`, own: ` You worked out the heading without him. It is nearly as good.`, off: ` The ship is still two degrees off where he would have had it.`,
     kept: ` The ship still flies his four and four, every six hours.`, muffled: ` The ship flies his pattern in silence now.`, moved: ` The ship flies his pattern ten minutes late, so that nobody has to look up.` }[f.left_heading] || "";
   return { asked: ` On the list, her fact is that she asked politely, and waited.`, kept: ` On the list, her fact is that she kept a ship going for six years by herself.`, me: ` On the list, her fact is that you heard her.` }[f.left_fact] || "";
@@ -52,6 +55,12 @@ function leftSignLine() {
 function leftSignOrderLine() {
   return { yes: `\n\nThe sheet is still taped up on the outer lock, two decks above you. There's a tick on his line, and you put it there.`,
     down: `\n\nTwo decks above you there's a clean square of paint on the outer lock. He doesn't mention it.` }[state.flags.left_sign] || "";
+}
+// SUN-LATER-UPDATE-02. tomas_break: he ticked YES on that paper himself, so he knows what you did with it. Text only.
+function leftSignTomasLine() {
+  return { yes: `Tomas: I know that you signed the paper on the lock. That's for when there's only fuel on the other side of it. This is about the vault.\n\n`,
+    down: `Tomas: You took the paper down off the lock, and I thought that it was honest of you. People don't stop asking because a paper's gone.\n\n`,
+    mine: `Tomas: You left the paper on the lock for us to tick, and one of those ticks is mine. I'd like to know what I've ticked.\n\n` }[state.flags.left_sign] || "";
 }
 function fileLaterLine() {
   return {
@@ -72,7 +81,7 @@ const LEFT_SIGNED = {
   elias: `The printing is Elias's. He has left his own line blank.`,
   amara: `Amara's says: "Bring a flask."`,
   sela: `Sela has written: "Yes or no. Not both."`,
-  tomas: `Tomas has filled in everybody else's for them. YES, all the way down. He's done it in ink.`,
+  tomas: `Tomas has ticked YES, in ink. Beside it he has written: "And I'd do the same for any of you."`,
   jiro: `Jiro has put his position, in case it helps.`,
   vess: `Vess hasn't written anything. She has underlined the question.`
 };
@@ -91,7 +100,7 @@ IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Everybody has a line, with 
 
 Nobody has said anything to you about it.\n\n`;
       t += Object.keys(LEFT_SIGNED).filter(isAlive).map(who => LEFT_SIGNED[who]).join("\n\n");
-      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${inWords(gone.map(crewFirstName))}. The boxes for NO have been ticked already.`}
+      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${namesOf(gone)}. The boxes for NO have been ticked already.`}
 
 The pen has been chewed.`;
       return t;
@@ -169,11 +178,11 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
       ];
       return [
         { text: "Let it.", next: "later_back", effects: { integrity: 3, cohesion: 2 }, flag: { left_heading: "kept" },
-          reply: `Six hours later there are fewer people in the corridor. By the end of the week, there's only somebody putting a kettle on.` },
+          reply: nearlyAlone() ? `Six hours later you wake up for it, and don't get up. By the end of the week you only turn over.` : `Six hours later there are fewer people in the corridor. By the end of the week, there's only somebody putting a kettle on.` },
         { text: "Let it fly. But damp the ring, so that nobody has to feel it.", next: "later_back", effects: { integrity: 3 }, flag: { left_heading: "muffled" }, trust: { lena: 3 },
           reply: `It takes a strip of rubber and ten minutes. At the top of the sixth hour nothing moves. You find that you have woken up anyway, to make sure.` },
         { text: "Move it ten minutes. He was never late.", next: "later_back", effects: { integrity: 2, cohesion: 3 }, flag: { left_heading: "moved" }, trust: { mira: 3, sela: 4 },
-          reply: `At the top of the sixth hour everything is still, and everybody notices, and lets go of whatever they were holding on to. Ten minutes later the ship puts itself right. That one's only a machine. You can go back to sleep after that one.` }
+          reply: `At the top of the sixth hour everything is still, and ${nearlyAlone() ? "you notice, and let go of the rail" : "everybody notices, and lets go of whatever they were holding on to"}. Ten minutes later the ship puts itself right. That one's only a machine. You can go back to sleep after that one.` }
       ];
     }
   },
@@ -220,7 +229,9 @@ He's in the lock with his helmet under his arm. The second key is in the panel. 
 
 You did say two.
 
-"It'll go in a hard burn. You know it will. You took it off because it was me." He isn't angry. He's stating the position. "You don't get to do that with two keys. That's what the other one's for."`,
+Elias: It'll go in a hard burn. You know it will. You took it off because it was me. You don't get to do that with two keys. That's what the other one's for.
+
+He isn't angry. He's stating the position. It takes both keys to open the lock.`,
     choices: [
       { text: "\"Go on, then. I'll hold the line.\"", next: "later_back", effects: { integrity: 4 }, flag: { file_late: "his" }, trust: { elias: 8 },
         reply: [{ who: "elias", text: `It takes him fifty minutes. You don't talk. When he comes in, there's frost on his eyebrows, and he looks ten years younger. "Strut's done," says Elias. He takes the key out, and wipes it, and puts it in his top pocket. "I'd have done it anyway," he says. "It was better like that."` }] },
@@ -238,11 +249,11 @@ You did say two.
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: () => `The small key turns out to open the decorations.
 
-You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. You have had his keys in your pocket since you took them off him. You try it without expecting anything.
+You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
 
 It's full of paper hats.
 
-There are three hundred and forty-one of them, in five colors, in packets. There is a banner, rolled up, that says WELCOME ABOARD. There's a speech, on a card, for whoever was going to be in charge. There are name badges in a box, in alphabetical order, one for every person who had a berth.
+There are three hundred and fifty of them, in five colors, in packets. There is a banner, rolled up, that says WELCOME ABOARD. There's a speech, on a card, for whoever was going to be in charge. There are name badges in a box, in alphabetical order, one for every person who had a berth.
 
 Yours is in there. It's whiter than the others. They'd run out of the right card by the time they printed it.
 
@@ -251,7 +262,7 @@ When you look round, Elias is standing in the hatch with a mug. He looks at the 
 "I tried it in the armory," he says. "I tried it in the reactor."`,
     choices: [
       { text: "Hand out the hats.", next: "later_back", effects: { cohesion: 6 }, flag: { file_late: "hats" }, affinity: { elias: 5 },
-        reply: [`Nobody asks what it's in aid of. The banner goes up in the common area, and one end of it catches on the stove. There are three hundred and thirty hats left over, so people wear several.`, { who: "elias", text: `Elias wears a green one for the whole of the night watch. "It was issued," he says.` }] },
+        reply: [`Nobody asks what it's in aid of. The banner goes up in the common area, and one end of it catches on the stove. There are more than three hundred hats left over, so people wear several.`, { who: "elias", text: `Elias wears a green one for the whole of the night watch. "It was issued," he says.` }] },
       { text: "Find the two badges. Pin them up by the hatch.", next: "later_back", effects: { cohesion: 3 }, flag: { file_late: "badges" }, lean: { living: 1 }, trust: { elias: 6, amara: 5 },
         reply: [`They are both in the box. Nobody had taken them out. They were struck off the list, and nobody told the badges.`, { who: "elias", text: `Elias holds them while you find the pins. He rubs one with his thumb, where there was a mark on it. "That's them," he says.` }] },
       { text: "Lock it again. Give him the key back.", next: "later_back", effects: { integrity: 1 }, flag: { file_late: "shut" }, trust: { elias: 7 },

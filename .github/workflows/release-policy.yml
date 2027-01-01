@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: main-version-policy-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  group: main-version-policy-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 env:

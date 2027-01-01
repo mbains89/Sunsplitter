@@ -4,10 +4,11 @@
 registerScenes({
 
   favor_mira: {
-    text: `Mira goes on reading the board while you ask her.\n\n"There's a cage of spare parts on Deck 2," she says. "It belongs to a department that nobody ever got round to filling. It's locked, and I have the code. That isn't a work order. That's a favor."\n\nShe looks at you, to see whether you know the difference.\n\n"I'll do it once," says Mira. "The next time that you need a miracle, I'll show you the list of parts."`,
+    // SUN-WEAKEST-TEN-01: what the parts were for, and that she had kept them from you.
+    text: `You ask Mira if there are any parts that she hasn't told you about. She goes on reading the board for a bit too long.\n\nMira: There's a locked cage on Deck 2. It's all spares. The label on it says FIRST YEAR ON THE GROUND.\n\nMira: I found it in the first week, and I didn't put it on the list. I was waiting to see if you'd ask what it was for, or only how much there was.\n\nMira: If I open it, we get mended, and whoever lands has nothing to mend with. That isn't a work order. That's a favor, and I'll do it once. Do you want it open?`,
     choices: [
-      { text: "Take the parts. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
-      { text: "Tell her to forget it. It isn't worth a favor.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira.` }] }
+      { text: "Open it. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `She's back in ten minutes with her arms full. "That was the first year on the ground," says Mira. She puts it down on the deck, and she starts at the top of the board.` }] },
+      { text: "Leave it shut. Somebody will need it.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira. She writes the cage on the list after all, with a line through it.` }] }
     ],
     onEnter: () => {
       if (!isAlive("mira")) return "pursuit_window";
@@ -94,7 +95,7 @@ registerScenes({
         ignore: `\n\nNobody mentions the private tins, and everybody is thinking about them.`,
         vote: `\n\nSomebody asks whether this one goes to a vote as well. It doesn't.`
       }[f.stores] || ``;
-      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door.\n\nElias: The board says it's fine. I sleep here. If it goes, I'll hear it, and I'll shut the next one.\n\nThe next door is the one that you came in by. He'd be on the wrong side of it.`;
+      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door, with a tin of thread on it.\n\nElias: The board says it's fine. I sleep here. If it goes, I'll hear it, and I'll shut the next one.\n\nThe next door is the one that you came in by. He'd be on the wrong side of it.`;
       if (isAlive("amara")) t += `\n\nYou go up to look at the food. Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}.\n\nAmara: I ate earlier, love. ${{
         full: `The trays won't be long now.`,
         minimal: `And I've my one row to look at.`,

@@ -46,7 +46,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
       // SUN-DAWNBREAK-01 (L-066)
       { text: "Ask to see her ship, before it has to be cut loose.", next: "dawn_hatch", alive: "vess", affinity: { vess: 4 }, trust: { vess: 2 },
         reply: [{ who: "vess", text: `"It's not tidy," says Vess, instantly. Then, a half beat later: "It's tidy. It's very tidy. I wasn't ready to be asked."` }] },
-      { text: "Get her through the collar. Then talk.", flag: { said_vess: "collar" }, next: "vess_offer" }
+      { text: "Get Vess through the collar. Then talk.", flag: { said_vess: "collar" }, next: "vess_offer" }
     ]
   },
 
@@ -61,8 +61,9 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
       // SUN-LAST-STRETCH-01: the words of this telling, in the way she talks.
       let t = `You're up in the observation blister when Vess climbs the ladder. She has left the suit at the bottom of it. What she has on under it is clean, and she has brushed her hair, and then by the look of it gone back and brushed it again. She comes and stands much too close to you. She looks at the gap, and she takes a step back, and now it's much too far.${{
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
-        stripped: ` There's still a coil of good wire over her shoulder. She has forgotten that it's there.`
-      }[state.flags.dawn_end] || ``}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
+        stripped: ` There's still a coil of good wire over her shoulder. She has forgotten that it's there.`,
+        hand: ``
+      }[state.flags.dawn_end] ?? ` Her ship was cut loose at noon. She worked the lever, and she hasn't mentioned it since.`}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
 
 "It's early," says Vess. "Confirmed, it's early. I waited six years for a good time, and I don't recommend it."
 

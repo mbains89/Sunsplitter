@@ -10,16 +10,15 @@ export function pcViewportChecks(root) {
   const engine = readEngineSource(root);
   if (!index.includes('href="css/pc-viewport.css"')) errors.push("index missing viewport sheet");
   if (!css.includes("@media (min-width: 1024px) and (max-height: 800px)")) errors.push("short desktop query missing");
-  if (!css.includes("max-height: min(52dvh, 360px)")) errors.push("art cap missing");
   if (!css.includes("#choices")) errors.push("choices sticky target missing");
   if (!css.includes("overflow-x: clip")) errors.push("zoom clip missing");
   if (!css.includes(":fullscreen #app")) errors.push("fullscreen rule missing");
   if (!style.includes("--touch: 48px")) errors.push("phone touch needle missing");
   if (!style.includes("@media (max-width: 360px)")) errors.push("360px needle missing");
   if (!style.includes("48dvh")) errors.push("48dvh needle missing");
-  if (!style.includes("grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr)")) errors.push("desktop composition needle missing");
+  if (!style.includes("grid-template-columns: calc(var(--plate-w) + 16px) minmax(0, 1fr)")) errors.push("desktop composition needle missing");
   if (/addEventListener\(\s*["']resize["']/.test(engine)) errors.push("engine resize listener would re-render");
-  errors.push(...shortDesktopPlateNoCropErrors(css));
+  errors.push(...desktopPlateErrors(css, style));
   errors.push(...tabletPlateNoCropErrors(css, style));
   return errors;
 }
@@ -106,32 +105,25 @@ function tabletPlateNoCropErrors(css, style) {
   return errors;
 }
 
-// SUN-REVIEW T3-1: plates may shrink, never crop. Under the short-desktop cap the
-// 784×1168 plate's width-driven height must fit max-height, and the image must not cover-crop.
-function shortDesktopPlateNoCropErrors(css) {
+// SUN-REVIEW T3-1, SUN-SCREENS-01: on a computer the picture is as tall as the room between the bars, at its own ratio, so nothing is
+// cut off it, and no other rule caps it (it was 360px tall on most laptops, and 200px once the words were scrolled).
+function desktopPlateErrors(css, style) {
   const errors = [];
-  const query = "@media (min-width: 1024px) and (max-height: 800px)";
-  const start = css.indexOf(query);
-  if (start < 0) return errors;
-  const block = css.slice(start, css.indexOf("\n}\n", start));
-  const wrapRule = block.match(/#scene-image-wrap\.intimate\.minimized\s*\{([^}]*)\}/);
-  const width = wrapRule && wrapRule[1].match(/\bwidth:\s*([^;]+);/);
-  const maxHeight = wrapRule && wrapRule[1].match(/max-height:\s*([^;]+);/);
-  if (!width || !maxHeight) return ["short-desktop plate width/max-height not found"];
-  // % terms resolve against the grid column; treat as non-binding (largest width) to stay conservative.
-  const evaluate = (expr, vh) => Function(`return ${expr
-    .replace(/min\(/g, "Math.min(")
-    .replace(/calc\(/g, "(")
-    .replace(/(\d+(?:\.\d+)?)dvh/g, `($1*${vh}/100)`)
-    .replace(/(\d+(?:\.\d+)?)px/g, "$1")
-    .replace(/(\d+(?:\.\d+)?)%/g, "Infinity")};`)();
-  for (const [vw, vh] of [[1024, 640], [1280, 720], [1366, 768], [1440, 800], [1920, 800]]) {
-    const w = evaluate(width[1], vh);
-    const h = evaluate(maxHeight[1], vh);
-    const needed = w * 1168 / 784;
-    if (needed > h + 0.5) errors.push(`plate cropped ${(needed - h).toFixed(1)}px at ${vw}×${vh} (width ${w.toFixed(1)} needs ${needed.toFixed(1)} > max-height ${h.toFixed(1)})`);
+  const start = style.indexOf("@media (min-width: 1024px) and (min-height: 501px)");
+  if (start < 0) return ["desktop picture block missing"];
+  const block = style.slice(start, style.indexOf("\n}\n", start));
+  const plate = block.match(/--plate-w:\s*([^;]+);/)?.[1];
+  const rule = block.match(/\n  #scene-image-wrap[^{]*\{([^}]*)\}/)?.[1] || "";
+  if (!plate) return ["--plate-w missing"];
+  if (!/\bwidth:\s*var\(--plate-w\);/.test(rule) || !/max-height:\s*none;/.test(rule)) errors.push("the desktop picture is not --plate-w wide without a height cap");
+  const width = (w, h) => Function(`return ${plate.replace(/var\([^)]*\)/g, "0").replace(/min\(/g, "Math.min(").replace(/calc\(/g, "(")
+    .replace(/(\d+(?:\.\d+)?)dvh/g, `($1*${h}/100)`).replace(/(\d+(?:\.\d+)?)vw/g, `($1*${w}/100)`).replace(/(\d+(?:\.\d+)?)px/g, "$1")};`)();
+  for (const [w, h] of [[1024, 640], [1280, 600], [1280, 720], [1366, 768], [1440, 800], [1920, 1080], [2560, 1440]]) {
+    const tall = width(w, h) * 1168 / 784;
+    if (tall > h - 139) errors.push(`desktop picture ${tall.toFixed(0)}px tall at ${w}x${h}: taller than the room`);
+    if (tall < Math.min(h * 0.7, 1168) - 1 && h > 600) errors.push(`desktop picture only ${tall.toFixed(0)}px tall at ${w}x${h}`);
   }
-  const imageRule = block.match(/#scene-image(?:,[^{]*)?\s*\{([^}]*)\}/);
-  if (!imageRule || !/object-fit:\s*contain/.test(imageRule[1])) errors.push("short-desktop #scene-image is not object-fit: contain");
+  const short = css.indexOf("@media (min-width: 1024px) and (max-height: 800px)");
+  if (short >= 0 && /#scene-image-wrap/.test(css.slice(short, css.indexOf("\n}\n", short)))) errors.push("css/pc-viewport.css sizes the desktop picture again");
   return errors;
 }

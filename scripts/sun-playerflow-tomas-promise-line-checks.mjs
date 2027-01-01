@@ -1,6 +1,6 @@
 // SUN-TOMAS-PROMISE-LINE-01 (Myth read of SUN-PROMISE-BREATH-01) — Tomas's promise reaches the ending
 // only as a crisis test settled it. Played through the real scenes:
-//   - an Off-Shift vow (offshift_tomas "Say the sentence.") is kept by fiat with no test, so it never
+//   - an Off-Shift vow (offshift_tomas, his sentence given) is kept by fiat with no test, so it never
 //     prints a crisis line in What Remains or Tomas's epilogue, on Custody (after possession) or Breath;
 //   - a promise made through bond_tomas > prom_make_tomas and kept at the crisis prints "At the crisis,
 //     the living received the mercy promised to Tomas." and "At the crisis the living got the mercy" on
@@ -31,7 +31,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (path === "custody") { showScene("custody_hub"); pick("custody_hub", c => c.next === "custody_" + answer); pick(state.scene, () => true); }
     else { showScene("breath_hub"); pick("breath_hub", c => c.next === "breath_" + answer); pick(state.scene, () => true); }
     const atCrisis = state.promises.tomas || null;
-    showScene("offshift_tomas"); pick("offshift_tomas", c => c.text === "Say the sentence.");
+    showScene("offshift_tomas"); pick("offshift_tomas", c => c.text === '"The living get it. You have my word."');
     return Object.assign({ atCrisis }, ending());
   };
   const test = (path, hubNext, setup) => {

@@ -20,7 +20,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })()
 // A.
 const table = run(`return { domains: SMALL_DOMAINS, lines: Object.entries(SMALL_ANSWERS).flatMap(([id, one]) => Object.entries(one.lines).map(([value, line]) =>
   ({ id, value, text: line.text || line, who: [...(one.who || []), ...(line.who || [])], at: one.at }))), names: Object.fromEntries(Object.keys(crew).map(k => [k, crewFirstName(k)])), scenes: Object.keys(scenes) };`);
-const written = { said_room: new Set(["closed"]) }; // SUN-SIX-SCENES-OUT-01: only a run from before it closed the room, and it keeps its line
+const written = { said_room: new Set(["closed", "held", "ended"]), said_joke: new Set(["moved"]), said_june: new Set(["ask", "lie"]) }; // only an older run holds these, and it keeps its line: SUN-SIX-SCENES-OUT-01, SUN-WEAKEST-TEN-02
 for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^scenes-\d+\.js$/.test(name)))
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
@@ -86,9 +86,10 @@ const kept = run(`
     if (one.value) continue;
     const spot = one.at[0] === "corridor" ? "spine_late" : one.at.includes("corridor") ? "spine_late" : one.at[0], flags = { ["said_" + id]: value };
     if (at(spot, flags) !== id) wrong.push(id + "/" + value + ": is not said at " + spot);
-    for (const who of new Set([...(one.who || []), ...(line.who || [])])) {
+    for (const who of line.who && !line.who.length ? [] : new Set([...(one.who || []), ...(line.who || [])])) { // an empty list is a line about the one who's gone
       if (spot === "act3_lethal_lena_clock" || spot === "tomas_break" || spot === "act3_reckoning_cut") continue; // that person's own scene
-      if (at(spot, flags, [who])) wrong.push(id + "/" + value + ": said with " + who + " dead");
+      const other = Object.getOwnPropertyDescriptor(one.lines, value).get; // it may have another wording for when they're gone, which doesn't name them
+      if (at(spot, flags, [who]) && !(other && !smallLine(id).text.includes(crewFirstName(who)))) wrong.push(id + "/" + value + ": said with " + who + " dead");
     }
   }
   if (at("final_choice", { side: "room", patch: "aborted" })) wrong.push("the last order is asked for twice with a line");
@@ -120,12 +121,12 @@ assert.deepEqual(thin, []);
 
 // D.
 const ends = run(`
-  const wrong = [], rooms = { public: ["held", "ended"], suppress: ["stands", "named"], memory: ["open", "closed"], truth: ["enough", "asked"] }, texts = new Set();
+  const wrong = [], rooms = { public: ["wrong", "same", "ended"], suppress: ["stands", "named"], memory: ["open", "closed"], truth: ["enough", "asked"] }, texts = new Set();
   for (const [reckon, answers] of Object.entries(rooms)) for (const room of answers) {
     resetRunState(); kill("rourke", "x"); Object.assign(state.flags, { reckon, said_room: room }); const text = buildShipAfterText({ vault: false }); if (!text) wrong.push(room); texts.add(text);
   }
   for (const side of ["room", "vault"]) { resetRunState(); Object.assign(state.flags, { reckon: "public", said_room: "held", side }); texts.add(buildShipAfterText({ vault: false })); }
-  if (texts.size !== 10) wrong.push("two rooms read the same: " + texts.size);
+  if (texts.size !== 11) wrong.push("two rooms read the same: " + texts.size);
   const forms = new Set();
   for (const final of ["hold", "comfort", "transmission", "turn", "endure"]) for (const form of ["read", "aloud"]) { Object.assign(state.flags, { final, form }); forms.add(smallAnswersEndingLine()); }
   if (forms.size !== 10 || forms.has("")) wrong.push("the form");

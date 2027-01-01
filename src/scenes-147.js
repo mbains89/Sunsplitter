@@ -58,7 +58,7 @@ registerScenes({
       const n = visibleLivingCrewCount() + 1, word = k => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][k];
       return `${toldAgain() ? `It's midnight. Elias is going backward past your hatch with one end of a sofa, and he wants you on the other.` : `Elias is at your hatch at midnight. He wants help to carry a sofa to the common area.`} "There are ${word(n)} of us," he says, "and ${word(n - 1)} chairs."
 
-It goes well for two decks. Then you get to the bend by the berths, and it jams right across the corridor. You're on one side of it, and Elias is on the other.
+It goes well as far as the bend by the berths. There it jams, right across the corridor. You're on one side of it, and Elias is on the other.
 
 "I measured the sofa," he says. "I didn't measure this." It won't move either way.`;
     },
@@ -126,7 +126,7 @@ Elias is leaning on the wall, eating his.
 ${why}`;
       return `The sofa has been stuck in the corridor for ${long}. Tonight ${jiro ? `Jiro is going to get it out. He has a plan with fourteen steps. "Step one," he reads. "Take off the legs."` : `Tomas is going to get it out. "We take off the legs," he says.`}
 
-${tomas ? `Tomas looks underneath. "It hasn't got any," he says.` : `You look underneath. It hasn't got any.`} ${jiro ? "Jiro" : "Tomas"} pushes the sofa with one finger, and it slides a whole meter. Everybody looks at Elias.
+${tomas ? `Tomas looks underneath, and it hasn't got any.` : `You look underneath. It hasn't got any.`} ${jiro ? "Jiro" : "Tomas"} pushes the sofa with one finger, and it slides a whole meter. Everybody looks at Elias.
 
 ${why}`;
     },
@@ -135,7 +135,7 @@ ${why}`;
       const pick = (value, text, reply, a, t) => ({ text, next: "lives_back", effects: { cohesion: 2 }, flag: { sofa_end: value }, ...(men.length ? { affinity: Object.fromEntries(men.map(who => [who, a])), trust: Object.fromEntries(men.map(who => [who, t])) } : {}),
         remember: elias ? "The sofa in the corridor was never stuck. Elias had taken the legs off." : "The sofa in the corridor was never stuck. Elias had taken the legs off, and he'd left a label.", reply: elias ? [{ who: "elias", text: reply }] : [reply] });
       const list = [
-        pick("stuck", "Push it back. If anybody asks, it's stuck.", elias ? `${mates ? "You all get" : "You get"} back on it.\n\n${isAlive("lena") ? `"Is that thing still stuck?" says Lena, climbing over ${mates ? "all of you" : "you"}.` : `Somebody calls down the corridor to ask if that thing's still stuck.`}\n\n"Yes," says Elias.`
+        pick("stuck", "Push it back. If anybody asks, it's stuck.", elias ? `${mates ? "You all get" : "You get"} back on it.\n\n${isAlive("lena") ? `"Is that thing still stuck?" says Lena, climbing over ${mates ? "all of you" : "you"}.` : visibleLivingCrewCount() > men.length ? `Somebody calls down the corridor to ask if that thing's still stuck.` : `"So is it stuck?" you ask him.`}\n\n"Yes," says Elias.`
           : `You put the sock back where you found it. ${visibleLivingCrewCount() ? "Whenever anybody asks after that, it's stuck." : "It's still a sofa for three."}`, 5, 5),
         pick("room", "Move it to the common area. Put its legs back on.", !elias ? `It goes round the bend in one go. Nobody's walking backward in front of you, calling out the corners. You put it where he wanted it.`
           : `It goes round the bend in one go. That night ${visibleLivingCrewCount() > 2 ? "there are people on it with cups in their hands, and none of them goes anywhere" : "you sit on it with your soup, and you don't go anywhere"}. Elias stands behind it, with one hand on the back.`, 5, 4)

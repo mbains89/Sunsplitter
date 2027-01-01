@@ -21,7 +21,7 @@
 //   Wanted: the command chair from behind, empty, with a jacket over the back of it; the same chair with a cup on the arm.
 // ═════════════════════════════════════════════════════════════════
 
-const HOUR_KEYS = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+const HOUR_KEYS = LIVING_CREW_KEYS;
 
 // The late crew story that gives up its place: one that hasn't begun. A run with only one from the start, because the
 // Commander's past has the place of the other, keeps it; a romance doesn't, so that a warm run gets no longer. Which of two it is
@@ -36,7 +36,7 @@ function hourTakes() {
 }
 function hourPool() {
   const here = HOUR_KEYS.filter(who => isAlive(who) && (!["tomas", "jiro", "vess"].includes(who) || isRecovered(who)));
-  return here.filter(who => who !== "sela" || here.length > 1);
+  return here.filter(who => here.length > ({ sela: 1, vess: 2 }[who] || 0));
 }
 function drawHour() {
   const pool = hourPool(), day = state.flags.day;
@@ -322,7 +322,7 @@ They have said it to the chair. You are what is in it.
 Nobody has ever asked you whether a thing may be done.`,
     does: [
       ["yes", "\"Yes.\"", `"Thank you," they say, and they go. They never looked up. You sit very still. It was so easy. You think about how easy it was for the rest of the hour, and you do not like it.`, { effects: { supplies: -1, cohesion: 2 }, trust: 1 }],
-      ["no", "\"No. I am sorry. There is not enough.\"", `"Right," they say. "No. Of course." They go back to bed. It was only one lamp. You look at the number for the power until it goes blurred. The Commander does this all day, and then comes to supper.`, { effects: { supplies: 1 }, trust: 3 }],
+      ["no", "\"No. I am sorry. There is not enough.\"", `"Right," they say. "No. Of course. Thank you." They go back to bed. It was only one lamp. You look at the number for the power until it goes blurred. The Commander does this all day, and then comes to supper.`, { effects: { supplies: 1 }, trust: 3 }],
       ["why", "\"I am not the Commander. Why do you want it?\"", `They look up. "Oh," they say. "Sela." They sit down on the step. It takes them some time to get to it, and it is not about the lamp. When they have finished they go back to bed. They have forgotten to ask you again.`, { effects: { cohesion: 3 }, affinity: 1 }]
     ],
     log: { yes: `One lamp is on. I said that it could be. Sela.`, no: `One lamp is off. I said that it could not be on. Please be kind to whoever tells you about it. Sela.`, why: `Somebody came to see you. It is all right now. Sela.` },

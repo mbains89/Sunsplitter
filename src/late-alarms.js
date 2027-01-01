@@ -20,7 +20,7 @@ function eliasInsideText() {
   return `By the time you get down the ladder, the door at Station B-four is shut. ${{
     proper_seal: `Your seal is holding. It's the frame next to it that has gone.`,
     open_wound: `There's frost all the way down the seam that didn't get the good stuff.`
-  }[f.ship_memory] || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
+  }[f.ship_memory] || (!f.ship_memory ? `There's a hole in the wall next to it, as long as your arm.` : "") || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
 
 Elias: The catch is bent, so I'm sitting on it. It had six minutes to get to the bunks. It takes you four to get here. I didn't care for what was left.
 
@@ -114,13 +114,13 @@ Mira: There isn't a third one.
 
 You wait. She takes the hand out again.
 
-Mira: Somebody goes in, and brings the pumps together by hand. I can do it before the wall goes. I can't do it before the suit does. ${isWary("mira") ? `I left it off the list, because I won't do it. Not on one of your numbers.` : `It's the only repair. I left it off the list. I've never done that.`}`;
+Mira: Somebody goes in, and brings the pumps together by hand. I can do it before the wall goes. I can't do it before the suit does.\n\nMira: ${isWary("mira") ? `I left it off the list, because I won't do it. Not on one of your numbers.` : `It's the only repair. I left it off the list. I've never done that.`}`;
   if (isWary("mira")) return `${t}${livesBoardLine()}\n\nMira: So it's the reserve, or a piece of the drive. Which one is it?`; // SUN-OPINIONS-02
   if (state.romance.mira && state.pursuit.mira) t += `
 
 She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it.
 
-Mira: Private isn't a veto. I'd pick the third one. If you want to stop me, you've got the other two.`;
+Mira: I'd pick the third one. If you want to stop me, you've got the other two. Don't do it because of what happened between us.`;
   else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
   else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I'm one. I'm also the repair. I wanted to see how long I could just be the first.`;
   return `${t}${livesBoardLine()}${miraTakesYouLine()}\n\nMira: So now you've got all three. Which one is it?`;
@@ -153,7 +153,7 @@ function lenaSaysNoText() {
   const f = state.flags, some = visibleLivingCrewCount() > 2;
   return `Lena's chart hangs on the wall in medbay with all the others. ${some ? `You only look at it because she's busy with somebody's thumb.` : `You only look at it because she's busy with your thumb.`}
 
-There's a red line across it, where she said she'd stop work. She has rubbed it out and drawn it higher, three times, and this morning she went over that one too. ${state.supplies >= 8 ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
+There's a red line across it, where she said she'd stop work. She has rubbed it out and drawn it higher, three times, and this morning she went over that one too. ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit and hold her where she is.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
 
 Lena: No. I've told people no all my life, and mostly I was right. I'm allowed to say it about me.${firstSaid(state.romance.lena && `
 
@@ -201,7 +201,7 @@ Lena looks at the needle. "That's a terrible angle," she says. "Put your name on
   }
   return `She puts out her arm, and looks at the wall.
 
-"You've got that upside down," she says.
+Lena: You've got that upside down.
 
 It takes you three goes, and all of the packs. Then the trace comes down under the red line. It's the first one, the real one. She reaches up with her other hand and rubs out the rest.
 
@@ -221,7 +221,7 @@ You tell her that you did.
 "Ten," says Lena. She takes down her own chart, and writes that on it, and hangs it up again. "That's what I cost. I'd have liked to be asked twice."`;
 }
 function lenaHersText(keptVault) {
-  return `You stayed for the whole watch. She gave you a stool, and told you to hold the lamp still.
+  return `You stayed for the whole watch. Lena gave you a stool, and told you to hold the lamp still.
 
 There was a burn, and a cough${visibleLivingCrewCount() > 2 ? `, and somebody who hadn't got anything and only wanted to talk. She saw them all.` : `. She saw to them both.`} In between she showed you where things were kept, and made you say it back. You thought that she was making conversation.
 
@@ -244,7 +244,7 @@ Tomas: You took food off two people once, so that it'd go round. That was before
 
 Tomas: You put the stores to a vote once. Don't put this one to a vote. Somebody'd be brave.` : ``}${state.promises.tomas === "made" ? `
 
-Tomas: You told me what kind of answer you are. I've been sitting here hoping that I'd remembered it right.` : ``}
+Tomas: You promised me once that the living would come first. I've been sitting here hoping that you meant it.` : ``}
 
 ${isWary("tomas") ? `He has the key in his hand. He sees you looking at it, and he puts it in his pocket.` : `He has the key in his hand. He holds it out, not very far.`}${tomasCarryLine()}
 
@@ -281,6 +281,7 @@ function alarmRemains(who) {
   return { elias: { sealant: ` He had gone into Station B-four without asking, and he came out of it because you spent the last of the sealant.`,
       brace: ` He had gone into Station B-four without asking, and he came out of it because you spent a piece of the hull.`,
       out: ` He had gone into Station B-four without asking. You ordered him out of it, and he came.`,
+      pulled: ` He had gone into Station B-four without asking. He wouldn't come out for you, so you went in and got him.`,
       kept: ` He had hidden a cartridge of sealant, and he told you where.`, shut: ` He wouldn't go into Station B-four for you, so the two of you gave up the corridor.` },
     mira: { both: ` You went into the drive bay with her once, and held it where you were told to.`, cold: ` She wouldn't mend the drive by hand for you, so the two of you shut it down and let it cool.` },
     lena: { ordered: ` She had said no to being treated, and you treated her.`, vault: ` She had said no to being treated. You said all right, and did it behind her back.`,

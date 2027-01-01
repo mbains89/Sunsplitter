@@ -267,7 +267,7 @@ They've gone on adding to it.
 
 ${Object.keys(more).filter(isAlive).map(who => `${crew[who].first.toUpperCase()}: ${more[who]}`).join("\n\n")}
 
-It's after supper. They've all found some reason to be in the galley. Nobody will say what the matter is, but they keep looking at the wall, the way that people look at a clock.
+It's after supper. They've all found some reason to be in the galley. Nobody will say what the matter is, but they keep looking at the ${state.flags.ifme === "down" ? "cupboard" : "wall"}, the way that people look at a clock.
 
 You see what it is. They were all quite ready. It took some doing, to get that ready, and now nobody knows where to put it.`;
     },
@@ -276,7 +276,7 @@ You see what it is. They were all quite ready. It took some doing, to get that r
         reply: [`It goes from hand to hand, burning, and each of them holds it for as long as they can stand to. The last corner goes out in somebody's tea.`, `Nobody makes a speech.`] },
       { text: "Turn it over, and write a new heading on the back. IF IT ISN'T.", next: "lives_back", effects: { cohesion: 3 }, flag: { ifme_end: "turned" },
         reply: [`Nobody goes near it while you're there. They say good night, one at a time, and look at the pencil on the way out.`, `In the morning it's full. They've had to write up the sides.`] },
-      { text: "\"Leave it up. It's a good list. And who did have thirds?\"", next: "lives_back", effects: { cohesion: 2, integrity: 1 }, flag: { ifme_end: "stayed" },
+      { get text() { return `"Leave it up. It's a good list.${isAlive("tomas") ? ` And who did have thirds?` : ` And who's been crying on the beans?`}"`; }, next: "lives_back", effects: { cohesion: 2, integrity: 1 }, flag: { ifme_end: "stayed" },
         reply: [`It all comes out. There's an inquiry, with witnesses, and it goes on until one in the morning.`, `It was everybody.`] }
     ]
   }

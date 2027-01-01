@@ -37,6 +37,7 @@ function bookSettledLines() {
   else if (f.stores === "seize") lines.push(`"Takes the private stores." Called correctly by everyone who had any.`);
   else if (f.stores === "ignore") lines.push(`"Says nothing about the private stores." Paid out, you suspect, in private stores.`);
   if (f.crisis === "self") lines.push(`"Goes in after them personally." Nine to one against. Somebody got very rich in socks.`);
+  else if (f.crisis === "lent") lines.push(`"Gives them everybody's air." Nobody had put anything on that. The whole pot went to Sela.`);
   else if (f.crisis === "cut") lines.push(`"Cuts them out." Even money, paid in dessert.`);
   else if (f.crisis === "vent") lines.push(`One old line has no odds beside it and no names. It says "the valve." Nobody ever took that one up.`);
   return lines;
@@ -54,13 +55,16 @@ function bookStakes() {
   return lines;
 }
 
+// SUN-EVERY-SCENE-01: four of them are enough to read. The first, and the last three.
+function bookSome(stakes) { return stakes.length > 4 ? [stakes[0], ...stakes.slice(-3)] : stakes; }
+
 // final_choice, first arrival: how the line on the yellow marks came out.
 function bookMarksLine() {
   const f = state.flags;
   if (!f.book || f.book === "closed" || !isAlive("jiro") || !f.sun_doctrine) return "";
   let t = f.sun_doctrine === "scrubbed" ? `Behind the galley heater, the line on the yellow marks has been settled. "Paints them out." Nobody has come to collect.`
     : `Behind the galley heater, the line on the yellow marks has been settled. "Leaves them." It paid so little that Jiro rounded it up.${f.sun_doctrine === "doctrine" ? ` Jiro has written underneath, AND THE OTHER THREE HUNDRED AND SEVENTY-SEVEN?` : ``}`;
-  if (f.book === "hold" || f.book === "leave") t += ` The other line is still open. You have a week of washing-up riding on yourself, and everybody aboard knows which way.`;
+  if (f.book === "hold" || f.book === "leave") t += ` The other line is still open. You have a week of washing-up riding on yourself${nearlyAlone() ? `.` : `, and everybody aboard knows which way.`}`;
   return t + `\n\n`;
 }
 
@@ -70,13 +74,13 @@ function bookEndingLine(title) {
   if (!f.book || f.book === "closed" || !isAlive("jiro") || !f.final) return "";
   const held = f.final === "hold";
   if (f.book === "run") {
-    const settled = title === "Fracture" ? `The debts were left outside people's doors, without a note.` : `The debts took a week to settle. Most of them were socks.`;
+    const settled = title === "Fracture" ? `The debts were left outside people's doors, without a note.` : nearlyAlone() ? `Nobody else is left to collect.` : `The debts took a week to settle. Most of them were socks.`;
     return `The slate behind the galley heater has one line left on it, and beside the line it says "${held ? (bookCommitted() ? "held" : "went") : "let it go"}." ${settled}`;
   }
   return (f.book === "hold") === held
     ? `You bet on yourself, and then you did what you had said you would. You have not washed a bowl since. Jiro has it down in the book as the only sure thing he ever took.`
     : title === "Fracture" ? `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. Nobody said a word, and nobody else touched a bowl.`
-    : `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. People came in specially to watch.`;
+    : `You bet on yourself, and then you gave the other order. You did a week of washing-up for it. ${nearlyAlone() ? "Jiro came in specially" : "People came in specially"} to watch.`;
 }
 
 // The folded page: what has been bet on the Commander's private hours. SUN-SIX-SCENES-OUT-01: with nobody to bet on it was one empty
@@ -91,7 +95,7 @@ function bookPinnedLines() {
   if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) lines.push(`"All three at once." Twenty to one. Somebody put a month of desserts on it, and somebody has been eating very well.`);
   return lines;
 }
-function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who)).length; }
+function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who) && (who !== "vess" || state.flags.vess_intimate)).length; }
 function bookPinnedThere() { return bookPinnedLines().length > 0 || bookPinnedLost() > 0; }
 
 registerScenes({
@@ -104,14 +108,14 @@ registerScenes({
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.book_slate(); // SUN-SECOND-TELLING-04
       if (state.flags.book_pin) return `Jiro is still in the hatchway. The page is pinned again. Neither of you is going to discuss it.\n\nThe slate is still in your hand, with your rank across the top and two lines open at the bottom.`;
-      let t = `The galley heater has been rattling for a week. You reach behind it to find out why, and what comes out is a slate.\n\nAcross the top, in capitals, it says THE COMMANDER. Under that is a list of orders. Beside each order there are odds.\n\n`;
-      t += `"Ah," says Jiro, from the hatch. He doesn't come in and he doesn't leave. "I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace."\n\n`;
+      let t = `The galley heater has been rattling for a week. You reach behind it to find out why, and what comes out is a slate.\n\nAcross the top, in capitals, it says THE COMMANDER. Under that is a list of orders, with odds. The crew have been betting on what you'll do next.\n\n`;
+      t += `Jiro is in the hatch. He doesn't come in and he doesn't leave.\n\nJiro: I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace.\n\n`;
       const settled = bookSettledLines();
       if (settled.length) t += settled.join("\n\n") + `\n\n`;
-      t += `Two lines at the bottom are still open. The first is "The yellow marks: leaves them, or paints them out." The other is "Last order: ${bookCommitted() ? "holds" : "sets course"} for the rogue planet." ${bookHoldOdds().replace(/^./, c => c.toUpperCase())} in ten.\n\n`;
+      t += `Two lines at the bottom are still open. Will you leave the yellow marks on the walls, or paint them out? And when it comes to your last order, will you ${bookCommitted() ? "hold" : "set course"} for the planet? ${bookHoldOdds().replace(/^./, c => c.toUpperCase())} in ten say that you will.\n\n`;
       const stakes = bookStakes();
-      if (stakes.length) t += stakes.join(" ") + `\n\n`;
-      t += `"There's no line on anybody not coming back," Jiro says. "I was offered one. I closed the book for a day."\n\n`;
+      if (stakes.length) t += bookSome(stakes).join(" ") + `\n\n`;
+      t += `Jiro: There's no line on anybody not coming back. I was offered one. I closed the book for a day.\n\n`;
       if (bookPinnedThere()) t += `One page has been folded over and pinned shut.`;
       return t.trim();
     },
@@ -119,11 +123,11 @@ registerScenes({
       const opts = [
         { text: "Put it back behind the heater. You never saw it.", next: "act3_spine_next", effects: { cohesion: 2 }, trust: { jiro: 3 }, flag: { book: "run" },
           reply: [`You put the slate back at the angle you found it. The heater starts to rattle again.`, { who: "jiro", text: `"Four in ten," Jiro says, after a moment. "That you'd do that. For the record."` }] },
-        { text: "Ask what the house would take on you, from you.", next: "book_bet" },
-        { text: "Close it. You will not have the crew laying odds on orders.", next: "act3_spine_next", effects: { cohesion: -2 }, trust: { elias: 2 }, flag: { book: "closed" },
+        { text: "Ask if you can bet on yourself.", next: "book_bet" },
+        { text: "Close the book. No betting on orders.", next: "act3_spine_next", effects: { cohesion: -2 }, trust: { elias: 2 }, flag: { book: "closed" },
           reply: [{ who: "jiro", text: `"Understood," Jiro says. He wipes the slate in front of you, one column at a time, and hands it back clean. "I had you closing it at three in ten."` }] }
       ];
-      if (!state.flags.book_pin && bookPinnedThere()) opts.push({ text: "Pull the pin on the folded page.", next: "book_pinned", flag: { book_pin: true } });
+      if (!state.flags.book_pin && bookPinnedThere()) opts.push({ text: "Open the page that's pinned shut.", next: "book_pinned", flag: { book_pin: true } });
       return opts;
     }
   },
@@ -144,8 +148,8 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = [{ text: "Fold it. Pin it. Say nothing, ever.", next: "book_slate" }];
-      if (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) || (state.flags.vess_intimate && isAlive("vess"))) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
+      const opts = [{ text: "Pin it shut again. Say nothing, ever.", next: "book_slate" }];
+      if (bookPinnedLines().length) opts.push({ text: "Borrow his stylus and correct one of the figures. Upward.", next: "book_slate",
         reply: [{ who: "jiro", text: `Jiro looks at the correction for some time. "That'll move the market," he says.` }] });
       return opts;
     }
@@ -156,10 +160,10 @@ registerScenes({
   book_bet: {
     image: "images/bond_jiro.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
-    text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up. Out in the corridor, somebody has stopped talking.`,
+    text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up.${nearlyAlone() ? "" : " Out in the corridor, somebody has stopped talking."}`,
     get choices() { const held = bookCommitted(); return [
       { text: held ? "\"A week of washing-up says I hold.\"" : "\"A week of washing-up says I set the course.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "hold" },
-        reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "It'll be round the ship in six minutes. I give that very narrow error bars."` }] },
+        reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "${nearlyAlone() ? "One bettor. One house. I've had busier evenings." : "It'll be round the ship in six minutes. I give that very narrow error bars."}"` }] },
       { text: "\"A week of washing-up says I don't.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "leave" },
         reply: [{ who: "jiro", text: `"Doesn't. Accepted." Jiro writes it down. He keeps his eyes on it a moment longer than he needs to. The window on the board is his. "The house has no opinion," he says.` }] },
       { text: "Think better of it. Put the slate back.", next: "act3_spine_next", effects: { cohesion: 1 }, flag: { book: "run" },

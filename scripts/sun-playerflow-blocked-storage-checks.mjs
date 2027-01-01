@@ -516,7 +516,7 @@ const VIEW = () => {
     menuRect: rect(document.getElementById("btn-menu")),
     barOverActions: !!(barRect && actions && (() => { const a = actions.getBoundingClientRect(); return barRect.r > a.left + 0.5 && barRect.x < a.right - 0.5 && barRect.b > a.top + 0.5 && barRect.y < a.bottom - 0.5; })()),
     metaOverflow: (() => { const m = document.getElementById("meta"); return m ? m.scrollWidth - m.clientWidth : 0; })(),
-    enabled: [...document.querySelectorAll("#choices .choice-btn")].map((b, i) => (!b.disabled && !b.classList.contains("on-a-page") ? i : -1)).filter(i => i >= 0),
+    enabled: [...document.querySelectorAll("#choices .choice-btn")].map((b, i) => (!b.disabled && !/on-a-page|on-a-door|in-a-room/.test(b.className) ? i : -1)).filter(i => i >= 0),
     menuRuns: document.getElementById("menu-saved-runs").disabled,
     menuChip: (document.getElementById("menu-return-title-chip") || {}).textContent || ""
   };

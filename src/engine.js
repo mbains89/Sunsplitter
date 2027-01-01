@@ -31,6 +31,7 @@ const REVEAL_SETTLE_MS = 350; // a burst of taps/keys that finished the reveal c
 let textPaceSession = null; // survives a session when storage is blocked
 let sceneReveal = null; // { blocks, shown } while paragraphs are still waiting
 let revealSettledAt = -Infinity;
+let runOpenedAt = -Infinity; // when a saved run or a new one last opened: the same tap can't give an order in it
 let choicePressedAt = 0; // when the finger or the mouse last went down (0: never yet)
 if (typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("pointerdown", () => { choicePressedAt = Date.now(); }, true);
 
@@ -309,7 +310,7 @@ function pulseChangedStatus(before) {
   const after = statusPulseSnapshot();
   const changed = [];
   for (const [key, id] of Object.entries(STATUS_PULSE_IDS)) {
-    if (before[key] === after[key]) continue;
+    if (before[key] === after[key] || key === "survivors" && turnLost) continue; // who died is told by the words first
     const el = document.getElementById(id);
     if (!el || !el.classList) continue;
     changed.push(key);
@@ -331,6 +332,7 @@ function resetRunState() {
   Object.keys(state).forEach(k => { delete state[k]; });
   Object.assign(state, freshState());
   // SUN-BACKLOG-RECORD-01 (L-062): a new run starts with an empty backlog.
+  pendingChoiceReply = null; // an answer that nobody read belongs to the run it was given in
   backlogReset();
 }
 
@@ -439,7 +441,9 @@ function beginFreshCampaign(opts) {
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
+  const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
+  const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -459,7 +463,10 @@ function beginFreshCampaign(opts) {
     if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
     if (lastSideStories) state.flags.sides_was = lastSideStories;
+    if (lastCalls) state.flags.alarms_was = lastCalls;
+    if (hadVisits) state.flags.visits_was = hadVisits;
   }
+  state.flags.round = round; // SUN-OTHER-ORDERS-01: the draw asks which run this is
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {
     const drawn = { ...state.flags };
@@ -579,7 +586,7 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     const img = event.target;
     if (!img || img.tagName !== "IMG" || typeof img.getAttribute !== "function") return;
     const src = img.getAttribute("src") || "";
-    if (!LIGHT_PICTURE_RE.test(src)) return;
+    if (!LIGHT_PICTURE_RE.test(src) || navigator.onLine === false) return; // with no connection the master won't come either
     event.stopImmediatePropagation();
     img.src = masterPicture(src);
   }, true);
@@ -591,19 +598,24 @@ function markPictureWaiting(img, waiting) {
   if (img && img.classList && typeof img.classList.toggle === "function") img.classList.toggle("picture-waiting", waiting);
 }
 
-// The next picture, asked for before it is needed.
+// The next pictures, asked for before they are needed: one after the other, so that the nearest is there first. The last few are held on to, or the
+// browser may drop them again before they're shown (SUN-IPHONE-PASS-01).
+const warmPictures = [];
 function warmPicture(src) {
-  if (typeof Image !== "function" || !src) return;
-  const picture = new Image();
+  if (typeof Image !== "function" || !src || warmPictures.some(one => one.src === src)) return;
+  const picture = new Image(), before = warmPictures[warmPictures.length - 1];
   picture.fetchPriority = "low";
-  picture.src = lightPicture(src);
+  const there = new Promise(done => { picture.onload = picture.onerror = () => done(); });
+  warmPictures.push({ src, picture, there });
+  Promise.resolve(before && before.there).then(() => { picture.src = lightPicture(src); });
+  if (warmPictures.length > 4) warmPictures.shift();
 }
 
 // Someone with nothing to continue starts at the intro: its first picture is asked for once the page is in.
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("load", () => {
     const resume = document.getElementById("btn-resume");
-    if (resume && resume.classList.contains("hidden")) warmPicture(INTRO_SLIDE_ART[0]);
+    if (resume && resume.classList.contains("hidden")) introSlides().slice(0, 2).forEach(slide => warmPicture(slide.art)); // SUN-IPHONE-PASS-01: whichever opening it is
   });
 }
 
@@ -696,6 +708,7 @@ function restorePresentationImages() {
 // Read-only. Does not call onEnter, write state, or touch #scene-image.
 const warmedPlates = [];
 const warmedPlateSet = new Set();
+let prefetchWaits = null;
 function prefetchChoicePlates(choices) {
   if (typeof Image !== "function") return;
   try {
@@ -705,11 +718,10 @@ function prefetchChoicePlates(choices) {
   const current = currentImg && typeof currentImg.__ssManagedSource === "string" ? currentImg.__ssManagedSource : "";
   // SUN-LIGHT-LOAD-01: the picture in front of the reader first. The next ones wait until it is in.
   if (current && currentImg.complete === false && typeof currentImg.addEventListener === "function") {
-    const go = () => {
-      currentImg.removeEventListener("load", go);
-      if (currentImg.__ssManagedSource === current) prefetchChoicePlates(choices);
-    };
-    currentImg.addEventListener("load", go);
+    const go = () => { if (currentImg.__ssManagedSource === current) prefetchChoicePlates(choices); };
+    if (prefetchWaits) currentImg.removeEventListener("load", prefetchWaits); // one screen waits at a time, also after a picture that never came
+    prefetchWaits = go;
+    currentImg.addEventListener("load", go, { once: true });
     return;
   }
   const seen = new Set();
@@ -736,14 +748,15 @@ function prefetchChoicePlates(choices) {
     while (warmedPlates.length > 6) warmedPlateSet.delete(warmedPlates.shift());
     warmedThisPass++;
   }
+  if (!warmedThisPass) warmShip(); // src/ship-alive.js: nothing else is wanted, so the ship's own pictures come now
 }
 
 // SUN-REPLY-ENGINE-01 (proposed L-057): a choice may carry `reply`, one to three lines in which the
 // person in front of you answers the order, rendered as the first paragraph of the next screen.
 // Shape: a string (narration), { who, text }, or an array of those. `who` is a crew key; a line
 // whose speaker is dead or absent when the next screen renders is dropped (the next scene's
-// onEnter may have just killed them). Held in memory only: never written to state or the save,
-// carried across onEnter redirects, dropped on resume and when the choice ends the run.
+// onEnter may have just killed them). Never written to state or the save, carried across onEnter redirects, dropped when the
+// choice ends the run, and on resume unless it hadn't been read yet (L-124, src/choice-made.js).
 let pendingChoiceReply = null;
 // SUN-SHIP-REMEMBERS-01 (L-054): the wake's ship-remembers paragraph shows only on a fresh run, from
 // beginFreshCampaign until the first committed choice. Load, Continue and import never arm it.
@@ -821,7 +834,7 @@ const SPARE_PARAGRAPHS = {
     "They listen to you. God knows why", "She isn't thanking you.", "People come to you without being ordered", "People wait for orders. They do not", "People watch you more carefully than before", "They come and find you, one after another",
     "Nobody comes up to you. They wait to be told", "somebody has just stopped looking at you", "People keep turning up at your door", "They stop what they're doing when you come in", "they do it a little too well", "No one picks it up for a long time", "a woman she knew who kept goats on a roof"]],
   vault_sacrifice: [110, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "I am quite warm enough", "It takes her three goes to say it", "There isn't a clean one", "talk about at supper", "who the passengers are", "We were the escort"]],
-  lamp_on: [150, ["stops outside engineering first", "still goes past engineering", "the long way round, past engineering", "She looks along the blanket", "She looks at the boots", "they've been polished", "has been counting exits"]],
+  lamp_on: [150, ["She looks along the blanket", "She looks at the boots", "they've been polished", "has been counting exits", "stops outside engineering first", "still goes past engineering", "the long way round, past engineering"]],
   vault_voice: [110, ["Amara brought it", "People come down here", "It's getting visitors", "pair of pliers"]],
   act2_tether_sighting: [6, ["for people who haven't been born", "who'll need somebody to show them how to grow", "so that everybody aboard could be warm", "to keep everyone aboard warm", "to keep everybody warm", "One of them's suits", "Suit prep takes an hour", "I want one of them for the suits", "seeds through the death of a world", "for people who could not see it", "I can treat thin", "half blind from the lamps", "half blind, and about half", "the whole time.", "ever since.", "a way to knock", "anything to walk on", "over a fire exit", "nobody had looked behind you"]],
   act2_tether_dock: [7, ["He gets hold of your sleeve.", "It's soil.", "you can smell soil", "for a moment nobody goes in", "whether there's going to be a list", "He is the one who looks away"]],
@@ -831,18 +844,18 @@ const SPARE_PARAGRAPHS = {
   priority_planet: [110, ["That's a prognosis"]],
   // SUN-FEWER-TAPS-01: the small scenes keep their words, and these paragraphs are left out. To put one back, take it off its list.
   // The number is how many paragraphs the screen may have before anything goes.
-  sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "That's everybody. Nobody has asked", "Anybody can count to twenty-three",
+  sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "Nobody has asked whose blanket", "Anybody can count to twenty-three",
     "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
     "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
   final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
   act3_vault_face: [6, ["Then she waits, about as long", "he goes dark red", "He turns the tablet round", "She has her finger next to the line", "She moves the lamp, and shifts along"]],
   act3_crisis_declare: [6, ["This is what making do looks", "Nobody is surprised about the", "had nothing in hand from that day to this", "now she's sitting on it", "with a pump in her arms"]],
   hands_up: [8, ["So we thought hands", "we thought that we knew how", "One's nothing. One's a treat", "I did six winters like this", "I have painted a sun over my bunk", "in two coats, love", "I had every key on Dawnbreak", "I've nothing against a lock", "I am asked what it is for", "I always asked why", "I would like to be able to ask why", "I've carried out forty of them"]],
-  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "He's done it in ink"]],
+  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "Tomas has ticked YES, in ink"]],
   dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
   aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
   rob: [9, ["You wait for the rest of it", "You ask him if he'd say that again"]],
-  lander_crowd: [9, ["I'm not putting it down there", "so he writes STILL UP", "that gives it away"]],
+  lander_crowd: [9, ["so he writes STILL UP", "I'm not putting it down there", "that gives it away"]],
   blue: [7, ["She turns the lid round again.", "whether to tell you the rest"]],
   packs_gone: [8, ["Nobody says anything."]],
   tug_radio: [6, ["The ship believes it."]],
@@ -850,13 +863,12 @@ const SPARE_PARAGRAPHS = {
   breath_after: [4, ["just because they can", "waits, and goes on.", "It was too quiet, and there was too much room", "People have started keeping a seat for", "They've stopped asking you where you stand", "Nobody talks about who came aboard last", "they stop if Tomas comes in"]],
   custody_after: [4, ["People have started keeping a seat for", "The pipes tick all night", "Nobody puts a hand on it", "at about the height of a hand"]],
   turn_light: [7, ["The panels have all turned themselves down", "she is furious about the blanket"]],
-  offshift_vess: [7, ["with all her weight on one elbow", "kept alive past its design life", "It lives in berth fourteen"]],
+  offshift_vess: [7, ["while she checks that the joke's allowed", "It lives in berth fourteen"]],
   ten_minutes: [10, ["Everybody waits for the rest of it"]],
   ifme: [9, ["people have been standing in front of that bit of wall"]],
   minutes: [10, ["You ask her what it's a club for"]],
   act3_reckoning_briefing: [6, ["His voice is steadier than his hands"]],
   turn_who: [9, ["Nobody made them, and everybody knows them"]],
-  turn_count: [8, ["there is only the sound of the fans"]],
   rounds: [10, ["You can see him wanting to use it", "She checks what I've checked"]],
   chess_table: [7, ["You go over what you've got"]],
   half_second: [8, ["Tonight he looks in, and counts two"]],
@@ -938,6 +950,7 @@ function showScene(id, opts) {
     }
   }
   // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
+  if (opts.resume || document.getElementById("game-screen").classList.contains("hidden")) runOpenedAt = Date.now();
   const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
   if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
@@ -981,7 +994,7 @@ function showScene(id, opts) {
     renderingSavedScene = false;
   }
   raw = tightText(id, settledText(id, raw)); // SUN-TIGHT-RUN-01, SUN-BIG-ORDERS-01
-  raw = lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
+  raw = dryText(id, lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
@@ -999,7 +1012,7 @@ function showScene(id, opts) {
   }
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
-  const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
+  const replyLines = opts.resume ? (pendingChoiceReply = null, opts.answer || []) : takePendingChoiceReplyLines(); // answer: SUN-ANSWER-AGAIN-01
   document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(opts.answered ? [] : replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
@@ -1013,7 +1026,7 @@ function showScene(id, opts) {
   choicesEl.innerHTML = "";
 
   const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
-    : habitsPay(id, weighedChoices(id, nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))))); // SUN-BUTTON-ORDER-01
+    : habitsPay(id, weighedChoices(id, nightChoices(id, askTheCrew(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))))); // SUN-BUTTON-ORDER-01; SUN-ASK-THE-CREW-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1053,7 +1066,7 @@ function showScene(id, opts) {
         if ((pointerClick && choicePressedAt || now) - revealSettledAt < REVEAL_SETTLE_MS) return;
         // Native keyboard/programmatic clicks have detail 0. Pointer bursts
         // must finish before a new scene can accept another pointer choice.
-        if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400)) return;
+        if (pointerClick && (event.detail > 1 || now - lastChoicePointerCommitAt < 400 || (choicePressedAt || now) - runOpenedAt < 400)) return;
         if (!canAffordEffects(c.effects)) return;
         if (pointerClick) lastChoicePointerCommitAt = now;
         makeChoice(c);
@@ -1068,6 +1081,7 @@ function showScene(id, opts) {
     enabledChoices[0].setAttribute("aria-keyshortcuts", `${shortcuts ? `${shortcuts} ` : ""}Enter Space`);
   }
   paintFreeTime(); // SUN-FREE-TIME-01, src/free-time.js
+  paintShipBoard(); // SUN-ALIVE-SHIP-01, src/ship-alive.js
   turnOrders(); // SUN-THE-TURN-01, src/turn.js
   drawConversation(turnHeld); // SUN-CONVERSATION-01, src/conversation.js
   prefetchChoicePlates(choiceList.filter(c => c && choiceIsOpen(c)));
@@ -1079,7 +1093,9 @@ function showScene(id, opts) {
   // SUN-PACED-REVEAL-01: hold later paragraphs and the choices until the player
   // reads on. Resume and re-render paths always arrive whole.
   beginSceneReveal(opts);
+  shipAlarmAt = opts.resume ? "" : id; // SUN-ALIVE-SHIP-01, src/ship-alive.js
   if (!turnHeld) turnBegins(""); // SUN-THE-TURN-01, src/turn.js
+  if (!turnOn()) shipAlarm();
 
   // A choice replaces the focused button. Move the reading cursor to the new
   // passage without disturbing the explicit scroll reset above.
@@ -1331,7 +1347,8 @@ function beginSceneReveal(opts) {
   dimBlocksRead(blocks); // SUN-DIM-READ-01
   const shown = sceneRevealThrough(blocks, 1);
   if (readTextPace() !== "paced" || freeTimeOn() || blocks.length < 2 || shown >= blocks.length || !turnOn() && sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
-    noteBlocksRead(blocks);
+    // SUN-SCREENS-03: on a phone the answer is read over some pages before the faces come (turnShow notes it then). Noted here, its later pages were passed over.
+    noteBlocksRead(freeTimeOn() && turnOn() ? blocks.filter(block => !block.classList.contains("choice-reply")) : blocks);
     return false;
   }
   blocks.forEach((p, index) => {
@@ -1481,6 +1498,7 @@ function finishSceneReveal(source, firstNew) {
   sceneReveal = null;
   setSceneRevealChrome(false);
   revealSettledAt = Date.now();
+  if (!turnPages) showTutorialAtNumbers(); // src/engine-opening.js
   const choicesEl = document.getElementById("choices");
   if (choicesEl && !revealPrefersReducedMotion()) choicesEl.classList.add("reveal-fade");
   if (source === "control-key") {
@@ -1858,7 +1876,7 @@ function refreshChoiceCostLabels() {
 /** Quiet discoverability cue for romance / non-sexual bond offers. */
 function formatTagHtml(tag) {
   if (!tag || typeof tag !== "string") return "";
-  const allowed = { private: "private", bond: "bond" };
+  const allowed = { private: "private", bond: "bond", carried: "they'll carry it" }; // carried: SUN-ASK-THE-CREW-01
   const label = allowed[tag] || (HABITS[tag] ? HABITS[tag].name.toLowerCase() : ""); // SUN-TWO-HABITS-01
   if (!label) return "";
   return ` <span class="choice-tag">[${label}]</span>`;
@@ -1968,7 +1986,7 @@ function resolveSceneImageUngated(id, scene) {
   // Crisis / priority_repairs: Amara + Jiro + Mira faces. Fallback when any missing.
   if (id === "crisis" || id === "priority_repairs" || id === "aftermath") {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
-    if (state.flags.crisis === "cut" && map.cut_out) return map.cut_out;
+    if (["cut", "lent"].includes(state.flags.crisis) && map.cut_out) return map.cut_out; // lent: the same hole, cut from the other side (SUN-OTHER-SIDE-01)
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
     // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
     if (id === "crisis" && isAlive("mira")) return "images/mira_warped_hatch.jpg";
@@ -2034,8 +2052,7 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
   // SUN-GROK-REDOS-03: so did reckon_public, for a table with nobody at it.
   if (id === "faction_split_alt" || id === "reckon_summary") {
-    const eight = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-    const anyMissing = eight.some(k => !isAlive(k));
+    const anyMissing = LIVING_CREW_KEYS.some(k => !isAlive(k));
     if (anyMissing) {
       if (id === "faction_split_alt") {
         return "images/corridor_variant_3.jpg";
@@ -2411,7 +2428,7 @@ function paintCrewPanel(selectedKey) {
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
       (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : `<img src="images/face/${k}.jpg" width="288" height="428" alt="">`}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : faceCrop(k)}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
   }).join("");
 
   let detail = "";
@@ -2493,11 +2510,13 @@ function makeChoice(choice) {
   turnHeld = still || true;
   try { showScene(choice.next); } finally { turnHeld = false; }
   backlogRecordMoves("w", afterOrder, state.scene);
-  // Changes from the order and from the next scene's entry both show on the bar.
-  pulseChangedStatus(statusBefore);
+  if (made) made.statsOrdered = afterOrder;
   if (commanderSigning && !commanderWaits()) commanderSigning.made = made; // the form is up: it's told on the screen after it
   else noteChoiceMade(made); // SUN-WHAT-CHANGED-01
+  // Changes from the order and from the next scene's entry both show on the bar.
+  pulseChangedStatus(statusBefore);
   turnBegins(still); // SUN-THE-TURN-01, src/turn.js
+  answerNow = made && !commanderSigning ? { scene: state.scene, made, still } : null; // SUN-ANSWER-AGAIN-01
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
@@ -2574,6 +2593,7 @@ function toggleSceneArtSize() {
     main.addEventListener("scroll", () => {
       if (!wrap.classList.contains("visible")) return;
       if (window.__ssImagePinned) return;
+      if (typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px) and (min-height: 501px)").matches) return; // beside the words it takes no room from them
       if (main.scrollTop > MINIMIZE_AT) wrap.classList.add("minimized");
     }, { passive: true });
 

@@ -50,7 +50,7 @@ Amara takes something out of her sleeve and holds it out to him. It's half a rat
 
 Neither of them has looked at you for some time.`;
     }, orders: () => [
-      sameOrder("private_stores", 1, "Leave it there.", { effects: { cohesion: 4, supplies: -3 }, trust: { elias: 2, amara: 2 }, reply: [{ who: "elias", text: `${state.flags.elias_power === "high" ? "The keys are back on his belt in the morning. There's one fewer of them. It was the small one." : "The padlock is on the tool locker in the morning, where there's never been one."}` }] }),
+      sameOrder("private_stores", 1, "Leave it there.", { effects: { cohesion: 4, supplies: -3 }, trust: { elias: 2, amara: 2 }, reply: [{ who: "elias", text: `${state.flags.elias_power === "high" ? "The keys are back on his belt in the morning. There's one fewer of them. It was the one for the food locker." : "The padlock is on the tool locker in the morning, where there's never been one."}` }] }),
       sameOrder("private_stores", 0, "\"Pick that up, Elias. It all comes in, tonight.\"")
     ] }
   ] },
@@ -63,7 +63,7 @@ Neither of them has looked at you for some time.`;
 
 Mira makes most of one. "I can hold a wrench with that," she says.
 
-"You can't feel it."
+Lena: You can't feel it.
 
 "I look at it," says Mira. "How long is an hour, if you don't stop to talk?"
 
@@ -85,7 +85,7 @@ Lena looks at that for as long as it takes to breathe in. Then she kicks a stool
 
 Mira sits. She puts her arm on the bench. She looks round for something to look at, and it's you.`,
     orders: () => [
-      sameOrder("coolant_trade", 0, "Hold her arm still.", { requires: undefined, effects: { integrity: 8, supplies: -2, cohesion: -4 } }),
+      sameOrder("coolant_trade", 0, "Hold Mira's arm still.", { requires: undefined, effects: { integrity: 8, supplies: -2, cohesion: -4 } }),
       sameOrder("coolant_trade", 2, "Shut the valve. \"Half. You're not doing that warm.\"")
     ] }
   ] },
@@ -95,7 +95,7 @@ Mira sits. She puts her arm on the bench. She looks round for something to look 
     { text: () => {
       let t = `You don't say anything. As a rule that empties a room, and tonight nobody goes.`;
       if (isAlive("elias")) t += `\n\n"Three days," says Elias. "That's one turn of the watch."`;
-      if (isAlive("mira")) t += `\n\n"One go," says Mira. "I've never got anything right in one go. I'd like there to be a practice planet."`;
+      if (isAlive("mira")) t += state.embryos < 65 ? `\n\n"You'd want a fuller vault than ours," says Mira. "I know that. I've started on the sum for the drive anyway. I can't see a date and not do it."` : `\n\n"One go," says Mira. "I've never got anything right in one go. I'd like there to be a practice planet."`;
       t += isAlive("tomas") && isRecovered("tomas") ? `\n\n"What happens if we miss it?" says Tomas. "I'd sooner that somebody said it, and then we'll all have heard it."` : `\n\n"Say what happens if we miss it," says Lena. "Out loud. Then we've all heard it."`;
       return `${t}\n\n"Nothing happens," says Jiro. "That's what it is. It goes by, and we go on."`;
     }, orders: () => [
@@ -216,7 +216,7 @@ He stands there with the wet cloth, and he looks at the place. Then he looks rou
 // One of the scene's own answers, in other words. What it costs and what it writes stay as they are unless `other` says so.
 function sameOrder(id, n, text, other) { return { ...scenes[id].choices[n], text, ...other }; }
 function talkNow() {
-  const [name, n] = String(state.flags.talk || "").split("-"), key = TALKS[name] ? name : "stores", at = Math.min(Number(n) || 1, TALKS[key].says.length);
+  const [name, n] = flagList("talk"), key = TALKS[name] ? name : "stores", at = Math.min(Number(n) || 1, TALKS[key].says.length);
   return { key, ...TALKS[key], last: at === TALKS[key].says.length, now: TALKS[key].says[at - 1] };
 }
 // The button that starts it, for the end of the scene's own list. An older run hasn't got it.

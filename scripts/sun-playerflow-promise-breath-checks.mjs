@@ -103,7 +103,7 @@ assert.deepEqual(fixtures.selaDead, ["breath_hub", "breath_hub"], "a dead Sela's
 assert.equal(fixtures.priceUnmadeBreath, "breath_hub", "prom_price without a made promise does not fall through to breath_hub on Breath");
 assert.equal(fixtures.custody.test, "prom_price", "Custody no longer reaches the petition test");
 assert.ok(fixtures.custody.text.includes(SELA_CUSTODY) && !fixtures.custody.text.includes(SELA_BREATH), "the Custody petition changed");
-assert.deepEqual(fixtures.custody.keepExits, ["Open the custody question.>custody_hub"], "the Custody petition exit changed");
+assert.deepEqual(fixtures.custody.keepExits, ["Back to the vault. It's getting hotter.>custody_hub"], "the Custody petition exit changed");
 assert.equal(fixtures.priceUnmadeCustody, "custody_hub", "prom_price without a made promise does not fall through to custody_hub on Custody");
 assert.deepEqual(fixtures.absent, [
   ["prom_price>breath_hub", "prom_price_keep>breath_hub", "prom_price_break>breath_hub"],
@@ -135,8 +135,8 @@ const SEED = 23, CHUNK = 20, RELOAD_EVERY = 5, RUNS_PER_PICKER = 120, MAX_STEPS 
 const PICKERS = ["random", "cheapest"];
 const SENTENCES = {
   amara: "I will not vent anyone who is still breathing", tomas: "If the vault and the living need the same mercy, the living get it",
-  elias: "f Deck Four comes back, you hear it from me first", lena: "I will never kill one of them to keep you",
-  sela: "I won't let them have you", mira: "The living will decide what the future becomes"
+  elias: "ou'll hear it from me first", lena: "I will never kill one of them to keep you",
+  sela: "I won't let them have you", mira: "The people in her."
 };
 function playChunk(runtime, picker, chunk, runs) {
   const chunkSeed = SEED * 1000 + PICKERS.indexOf(picker) * 100 + chunk;

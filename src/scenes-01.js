@@ -124,7 +124,8 @@ registerScenes({
         split: ` The secondary loop went first. It was running on half a tank.`
       }[f.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)}${f.priority === "ration" ? ` They've been on short rations for two days, in there as well. They haven't got as much to last on.` : ``}`.trim();
       if (why) t += `\n\n${why}`;
-      if (mira) t += f.priority === "repairs" ? `\n\nMira: We did those seals early, and that gives us a few minutes. I can vent the section, or I can try to cut them out. It isn't as likely to run as it would have been.`
+      if (torchInside()) t += `\n\nMira: I can vent the section, and nobody out here gets hurt. I can't cut them out. My torch is in there with them. Sela took it this morning, to open a tin of paint.`; // SUN-OTHER-SIDE-01
+      else if (mira) t += f.priority === "repairs" ? `\n\nMira: We did those seals early, and that gives us a few minutes. I can vent the section, or I can try to cut them out. It isn't as likely to run as it would have been.`
         : `\n\nMira: I can vent the section, and nobody out here gets hurt. Or I can try to cut them out. A cut can run. If it runs, it comes through here, and we lose more than ${countWord.toLowerCase()}.`;
       if (elias) t += f.elias_power === "high" ? `\n\nElias: Vent it. It takes me nine seconds.`
         : f.elias_power === "limited" ? `\n\nElias: Vent it. I'm waiting on your order.` : `\n\nElias: Vent it. Quickly.`;
@@ -135,10 +136,12 @@ registerScenes({
       if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
       if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that you would not let them have me.`;
       if (isAlive("tomas")) t += `\n\nTomas looks at you, and at nobody else.`;
+      if (torchInside()) return `${t}\n\nMira: Sela could cut from that side, if she had longer. I can give them our air, and then we're the ones who are short.\n\nMira: They've got less than four minutes. Vent it, go in, or give them our air?`;
       return `${t}\n\n${mira ? `Mira: ` : ``}${mira ? `We've` : `You've`} got less than four minutes. Vent it, or go and get them?`;
     },
     get choices() { return [
-      { text: "Cut the door open, and get them out.", next: "cut_out", effects: { integrity: -14, cohesion: 12 }, flag: { crisis: "cut" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -6 } },
+      torchInside() ? { text: "Give them our air. Sela can cut her own way out.", next: "other_side", effects: { supplies: -8, cohesion: 8 }, flag: { crisis: "lent" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -4 } }
+        : { text: "Cut the door open, and get them out.", next: "cut_out", effects: { integrity: -14, cohesion: 12 }, flag: { crisis: "cut" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -6 } },
       { text: "Let the air out. They die, and the ship is safe.", next: "vent", effects: { integrity: 5, cohesion: -18 }, flag: { crisis: "vent" }, lean: { future: 5 }, affinity: { elias: 10, lena: -15, tomas: -12 } },
       { text: "Go in yourself, and get them out.", next: "self_risk", effects: { integrity: -7, cohesion: 8, supplies: -4 }, flag: { crisis: "self" }, lean: { living: 3 }, affinity: { mira: 6, lena: 8 } },
       ...ringChannelChoice() // SUN-RING-VOICES-01, src/scenes-107.js

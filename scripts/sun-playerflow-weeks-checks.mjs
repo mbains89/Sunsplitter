@@ -36,8 +36,11 @@ const out = run(`
   // After the crisis there is a week with everybody in it, and a visit mends it.
   state.crisisPath = "breath"; go(LATE); r.late = { left: weekLeft(), at: F().week_late, here: names("week_here"), cold: names("week_cold") }; const jiro = scenes[LATE].choices.find(c => freeDoWho(c).includes("jiro"));
   r.jiro = !!jiro; if (jiro) applied(jiro); r.end = scenes[LATE].choices.at(-1).flag; Object.assign(state.flags, r.end); r.mended = [names("week_cold").includes("jiro"), opinionReasons("jiro").some(x => x.words.includes("two weeks"))]; valid("the end");
-  // Leaving at once, at the turn of a week, is not a week gone by.
-  start(); state.crisisPath = "breath"; Object.assign(state.flags, { week_wait: "jiro", evenings: 6, week_at: 6, week_seen: "" }); go(LATE); r.atOnce = "week_cold" in scenes[LATE].choices.at(-1).flag;
+  // SUN-GEMINI-FULL-01: leaving free time without seeing anybody is a week gone by, before the crisis and after it. The weeks that only somebody
+  // you're with has a door in are not, and a line about who cooled isn't said again after the crisis.
+  start(); state.crisisPath = "breath"; Object.assign(state.flags, { week_wait: "jiro", evenings: 6, week_at: 6, week_seen: "" }); go(LATE); r.atOnce = [scenes[LATE].choices.at(-1).flag.week_cold || ""]; Object.assign(state.flags, { evenings: 9, week_at: 9 }); r.atOnce.push("week_cold" in scenes[LATE].choices.at(-1).flag);
+  start(); go(HUB); state.crisisPath = "breath"; go(LATE); r.skipped = [names("week_wait").length > 5, names("week_cold").length]; start(); Object.assign(state.flags, { evenings: 6, week_at: 6, week_new: "jiro", week_cold: "jiro" }); state.crisisPath = "breath"; go(LATE); r.stale = [F().week_new, F().week_cold];
+  start({ jiro_gap: undefined }); go(HUB); take("wrestle_elias"); r.back = words(HUB); start({ jiro_gap: undefined }); r.firstTime = words(HUB) === r.back;
   // The dead are in none of the lists.
   start(); Object.assign(state.flags, { evenings: 3, week_at: 0, week_here: weekJoin(LIVING_CREW_KEYS), week_wait: weekJoin(LIVING_CREW_KEYS), week_seen: "" }); kill("jiro", "his oxygen ran out"); go(HUB); r.dead = [F().week_cold.includes("jiro"), F().week_wait.includes("jiro"), F().week_here.includes("jiro"), words(HUB).includes("Jiro")];
   // With hardly anybody left, nobody else is said to be sitting next to Sela.
@@ -52,7 +55,7 @@ const out = run(`
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.first, [0, 0, 3, true]);
 assert.deepEqual(out.price, [1, 2]); assert.deepEqual(out.words, ["", "Takes two evenings"]);
-assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, "Takes your last evening this week"]);
+assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, ""]);
 assert.equal(out.gone, 0); assert.equal(out.two.left, 3); assert.deepEqual(out.two.cold, []);
 assert.ok(out.two.wait.includes("lena") && !out.two.wait.includes("elias") && !out.two.wait.includes("mira"), String(out.two.wait));
 assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*still waiting/); assert.match(out.two.text, /week/);
@@ -63,7 +66,7 @@ assert.match(out.three.text, /Tomas has gone back to calling you Commander\. Ama
 assert.ok(out.three.over && !out.three.lateOver); assert.ok(out.kept.length, "somebody you're with still has a door open");
 assert.equal(out.late.left, 3); assert.equal(out.late.at, 6); assert.ok(out.late.here.length > 3); assert.ok(out.late.cold.includes("jiro"));
 assert.ok(out.jiro); assert.deepEqual(out.mended, [false, false]); assert.ok("week_cold" in out.end);
-assert.deepEqual(out.sela, [[false, true], [false, true], [true, false]]); assert.equal(out.atOnce, false); assert.deepEqual(out.dead, [false, false, false, false]);
+assert.deepEqual(out.sela, [[false, true], [false, true], [true, false]]); assert.deepEqual(out.atOnce, ["jiro", false]); assert.deepEqual(out.skipped, [true, 0]); assert.deepEqual(out.stale, ["", "jiro"]); assert.equal(out.firstTime, false, "the first look at the corridor is told once"); assert.deepEqual(out.dead, [false, false, false, false]);
 assert.deepEqual(out.old, [0, false, true, "", ""]); assert.deepEqual(out.lines, []); assert.deepEqual(out.bad, [false, false, true, true]);
 
 // Whole runs. Half of them take every evening there is.

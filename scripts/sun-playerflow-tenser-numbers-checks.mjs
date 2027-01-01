@@ -57,10 +57,13 @@ const played = json(`(() => {
       buttons[pick].onclick();
     }
     for (const id of places) {
+      if (CALL_AT[id]) continue; // SUN-OTHER-FOUR-01: two of the late calls, whoever's they are
       const seen = runBacklog.entries.filter(e => e.s === id);
       if (seen.length !== 1 && !(id === "act3_vault_face" && sideWaits("manifest") && !seen.length)) // SUN-BIG-ORDERS-01: walked past, and told on the next screen
          wrong.push(label + " " + id + " is met " + seen.length + " times");
     }
+    const late = Object.keys(CALL_AT).filter(id => callWears(id) && runBacklog.entries.some(e => e.s === id)), due = flagList("calls_had").slice(0, 2);
+    if (callsMixed() && late.length !== due.length && !due.includes("tomas")) wrong.push(label + " wears at " + late + ", and its calls were " + due); // nobody may be left for his door to close on
     return document.getElementById("ending-title").textContent;
   };
   const realWear = lateWear;
@@ -69,7 +72,7 @@ const played = json(`(() => {
     realWear(id);
     for (const k of ["integrity", "supplies", "cohesion"]) {
       if (state[k] > was[k]) wrong.push(id + " adds " + k);
-      if (state[k] !== was[k] && !places.includes(id)) wrong.push(id + " wears " + k + " with no line");
+      if (state[k] !== was[k] && !wearsAt(id)) wrong.push(id + " wears " + k + " with no line");
       if (was[k] > 0 && state[k] === 0) wrong.push(id + " takes the last of " + k);
       if (slip[k] && state[k] !== was[k]) wrong.push(id + " charges " + k + " twice");
     }
@@ -81,9 +84,9 @@ const played = json(`(() => {
   }
   lateWear = realWear;
   // Every line, in every telling: plain words, nobody named, and on the screen where the wear happens.
-  for (const round of ["1", "2", "3"]) for (const id of places) {
-    resetRunState(); state.flags.round = round; state.flags.course_marks = "none";
-    const line = LATE_WEAR_LINES[id]();
+  for (const round of ["1", "2", "3"]) for (const id of [...places, ...Object.keys(CALL_WEAR_LINES)]) {
+    resetRunState(); state.flags.round = round; state.flags.course_marks = "none"; if (CALL_WEAR_LINES[id]) state.flags.calls_drawn = state.flags.calls_had = CALL_AT[id] + "-elias-" + (OWN_ALARMS[CALL_AT[id]] ? "mira" : "amara");
+    const line = lateWearLine(id);
     if (!line || /—|\\d{2}/.test(line) || Object.values(crew).some(c => line.includes(c.first))) wrong.push(id + " line: " + line);
     if (!lateWearText(id, "x").endsWith(line)) wrong.push(id + " does not print its line");
   }

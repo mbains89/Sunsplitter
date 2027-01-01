@@ -158,7 +158,7 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
 
 "That's the file," he says. "One page."`;
       const heard = f.tug && f.tug !== "shut";
-      if (heard && f.tug === "berthed") t += `\n\nNobody asks where the two of them are now. Everybody in the room has walked past berths thirty-one and thirty-two.`;
+      if (heard && f.tug === "berthed") t += `\n\nNobody asks where the two of them are now. ${{ planted: "Everybody in the room has walked past the bed where they're planted.", sent: "Everybody in the room has walked past two empty berths with clean sheets on them." }[f.tug_end] || "Everybody in the room has walked past berths thirty-one and thirty-two."}`;
       else if (heard) t += `\n\nSome of the room had part of this already, over a radio, from a tug with one lamp. They had not had your name in it.`;
       else if (isAlive("amara")) t += `\n\nAmara has put her cup down. "I know who they were," she says. "I'd a shelf cleared for them."`;
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) t += `\n\nLena is looking at the table. She has known for a while, and now everybody can see that too.`;
@@ -167,7 +167,7 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}"
+Elias: I want the keys. ${keysOnHook() ? "The ones for the stores are on a hook. I need the rest." : f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;
@@ -203,14 +203,15 @@ Everybody is looking at you. They haven't done that for a while.`;
       if (!fileCount().held) return [
         { text: "Put the keys on the table.", next: "file_watch", effects: { cohesion: 3 }, flag: { file: "outvoted" }, trust: { elias: 4 },
           reply: `There are five of them on the ring. The small one is for something nobody has ever found. Elias looks at it for a while, and then he puts it on the hook with the others.` },
-        { text: "Throw them to him.", next: "file_watch", effects: { cohesion: 1 }, flag: { file: "outvoted" }, affinity: { elias: 2 },
+        { text: "Throw Elias the keys.", next: "file_watch", effects: { cohesion: 1 }, flag: { file: "outvoted" }, affinity: { elias: 2 },
           reply: `He catches them. Of course he does. Somebody nearly laughs.` }
       ];
+      const hook = keysOnHook(), noKeys = hook || state.flags.packs === "keys" && state.flags.elias_power !== "high"; // he said so a minute ago: you took his over eight packs, or they're on the galley's hook
       return [
-        { text: "Leave him on the doors. He said he would do it, and he did it.", next: "faction_split", effects: { cohesion: 5 }, flag: { file: "held", file_end: "post" }, affinity: { elias: 4 }, trust: { elias: 8 },
+        { text: "Leave Elias on the doors. He said he would do it, and he did it.", next: "faction_split", effects: { cohesion: 5 }, flag: { file: "held", file_end: "post" }, affinity: { elias: 4 }, trust: { elias: 8 },
           reply: [{ who: "elias", text: `"You'd be in your rights to take me off the watch," says Elias. "I'd have done it." He is on the watch at 2200, the same as always.` }] },
-        { text: "Take his keys. He can stand a watch like everybody else.", next: "faction_split", effects: { integrity: 2 }, flag: { file: "held", file_end: "keys", elias_power: "limited" }, trust: { elias: -8 },
-          reply: [{ who: "elias", text: `He lays them out on the table in a row, largest to smallest. "Inventory's complete," he says. "Don't ask me about the small one. I've tried it in everything."` }] },
+        { text: noKeys ? "Take Elias off the doors. He can stand a watch like everybody else." : "Take Elias's keys. He can stand a watch like everybody else.", next: "faction_split", effects: { integrity: 2 }, flag: { file: "held", file_end: "keys", elias_power: "limited" }, trust: { elias: -8 },
+          reply: [{ who: "elias", text: hook ? `He puts one small key on the table. "This one never went on the hook," he says. "Nobody knew what to write next to it. I've tried it in everything."` : noKeys ? `He puts one small key on the table. "You missed this one," he says. "Don't ask me what it's for. I've tried it in everything."` : `He lays them out on the table in a row, largest to smallest. "Inventory's complete," he says. "Don't ask me about the small one. I've tried it in everything."` }] },
         { text: "Pin the page up by the hatch, where everybody has to pass it.", next: "faction_split", effects: { cohesion: 4 }, flag: { file: "held", file_end: "wall" }, lean: { living: 1 }, trust: { tomas: 5, amara: 5, jiro: 3 },
           reply: [`You use four pins. The two names are at the top, and yours is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }
       ];
@@ -249,25 +250,21 @@ He never sits in your chair. He stands next to it. From the corridor, late, you 
     image: "images/quiet_elias.jpg",
     onEnter: () => { if (!isAlive("elias")) return "faction_split"; },
     text: () => {
-      let t = `On the sixth night he knocks. It is 0210. He has the keys in one hand and a parts list in the other, and he hasn't slept.
+      let t = `On the sixth night Elias knocks on your door. He hasn't slept. He has the keys to the ship in one hand, and a list of parts in the other.
 
-"Heater's out in row B," he says. "Heater's out in row D. I've got parts for one."
-
-You wait.
-
-"Both rows have people in them. Both rows asked." He looks at the list. "I can make either one stick. I can't pick it. I went through your logs to see what rule you use."
+Elias: Heater's out in row B. Heater's out in row D. I've got parts for one. Both rows have people in them. Both rows asked.
 
 He sits down on the end of your bunk. In all this time you have never seen him sit on anything that wasn't his.
 
-"You haven't got one," he says. "You pick. Then you go and live in there with it."`;
-      if (state.flags.file_days === "watch") t += `\n\nHe turns the keys over. "Six days. They all did what I said. I kept waiting for somebody to come up at 0300 and tell me I was wrong. You came up. You didn't say it."`;
-      else t += `\n\nHe turns the keys over. "Six days. They all did what I said. I kept waiting for somebody to tell me I was wrong."`;
-      t += state.flags.file === "yielded" ? `\n\nHe puts the keys down on your blanket. "I'll want that receipt," he says.` : `\n\nHe puts the keys down on your blanket.`;
+Elias: I can make either one stick. I can't pick it. I went through your logs to see what rule you use. You haven't got one. You pick. Then you go and live in there with it.`;
+      if (state.flags.file_days === "watch") t += `\n\nElias: Six days. They all did what I said. I kept waiting for somebody to come up at 0300 and tell me I was wrong. You came up. You didn't say it.`;
+      else t += `\n\nElias: Six days. They all did what I said. I kept waiting for somebody to tell me I was wrong.`;
+      t += state.flags.file === "yielded" ? `\n\nHe puts the keys down on your blanket.\n\nElias: I'll want that receipt.` : `\n\nHe puts the keys down on your blanket.`;
       return t;
     },
     choices: [
       { text: "\"Row B. I sleep in row D.\"", next: "faction_split", effects: { cohesion: 5 }, flag: { file_end: "back" }, trust: { elias: 6 },
-        reply: [{ who: "elias", text: `"Yes," says Elias, as if it had been an inspection. He writes it down. Then he goes and does row B himself.` }, `You wear two pairs of socks that week, and so does everybody else in row D. You tell them why before they can ask.`] },
+        reply: [{ who: "elias", text: `"Yes," says Elias, as if it had been an inspection. He writes it down. Then he goes and does row B himself.` }, `By midnight the others have carried their mattresses over to row B. You told them why before they could ask. You stay in row D, in two pairs of socks.`] },
       { text: "\"Sit there. We'll pick it together. After this there are two keys.\"", next: "faction_split", effects: { cohesion: 3, integrity: 2 }, flag: { file_end: "shared" }, affinity: { elias: 6 }, trust: { elias: 8 },
         reply: [`It takes until four in the morning, and it is row B. Neither of you enjoys it.`, { who: "elias", text: `"Two keys," says Elias at the hatch. "Who breaks a tie?" You tell him you'll have to talk to each other. He looks at you for a long time. "I'd have preferred a third key," he says.` }] },
       { text: "\"Row B. And give me the page.\" Pin it up by the hatch yourself.", next: "faction_split", effects: { cohesion: 4 }, flag: { file_end: "wall" }, lean: { living: 1 }, trust: { tomas: 5, amara: 5, jiro: 3 },

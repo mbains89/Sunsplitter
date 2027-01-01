@@ -33,28 +33,28 @@ const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: 
 // [label, setup, from scene, choice text prefix, expected next scene, reply lines (exact), expected
 //  state writes besides the choice's declared effects/lean/affinity/trust/mark]
 const FOLDS = [
-  ["bolts again", ABOARD, "hold_bolts", "You'd sign it again?", "act3_spine_next",
-    [`"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."`], {}],
-  ["bolts silent", ABOARD, "hold_bolts", "Say nothing.", "act3_spine_next",
-    [`"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."`], {}],
-  ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
-    [`Tomas nods. He looks round, to see that everybody got that.`, `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."`], { breath_word: "given" }],
-  ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
-    [`You say it where people can hear. Nobody comes and stands next to you while you do.`, `There are still some ways to do this. None of them is a nice one.`], { breath_word: "given" }],
-  ["word refused, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"I make no promises', "breath_hub",
-    [`You haven't promised, and everybody heard you not do it.`, `Tomas doesn't argue. "Then it's your sum, Commander," he says. "I'll not do it for you."`, `People go on saying it. They only say it more quietly.`], { breath_word: "refused" }],
-  ["word refused, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"I make no promises', "breath_hub",
-    [`You haven't promised, and everybody heard you not do it.`, `People go on saying it. They only say it more quietly.`], { breath_word: "refused" }],
+  ["bolts again", ABOARD, "hold_bolts", '"Would you sign it again?"', "act3_spine_next",
+    [`"I don't know," says Tomas. "I'd like to say yes. Let me sleep on it, and I'll tell you the truth."`], {}],
+  ["bolts silent", ABOARD, "hold_bolts", "Say nothing. Let him get on.", "act3_spine_next",
+    [`"You can try them yourself, if you like," says Tomas. "They're tight. I know they're tight. I only come down here to think."`], {}],
+  ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", "Tear it down", "breath_hub",
+    [`Tomas nods. He looks round, to see that everybody got that.`, `Tomas: Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it.`], { breath_word: "given", breath_list: "torn" }],
+  ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", "Tear it down", "breath_hub",
+    [`You do it slowly, so that everybody sees. Nobody comes and stands next to you while you do.`, `There are still some ways to do this. None of them is a nice one.`], { breath_word: "given", breath_list: "torn" }],
+  ["word refused, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", "Leave it up", "breath_hub",
+    [`You walk past it. Everybody has seen you read it.`, `Tomas doesn't argue. "Then it's your sum, Commander," he says. "I'll not do it for you."`, `Behind you somebody straightens it, so that it hangs level.`], { breath_word: "refused", breath_list: "left" }],
+  ["word refused, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", "Leave it up", "breath_hub",
+    [`You walk past it. Everybody has seen you read it.`, `Behind you somebody straightens it, so that it hangs level.`], { breath_word: "refused", breath_list: "left" }],
   ["Sela's answer", ABOARD, "arc_living_2", "Ask what she'd like", "arc_living_3",
     [`Nobody has asked her that before. You can see her going to look. "I would like to be late for something," says Sela. "I have never been late. And I would like to be asked, before the next thing. It does not have to be a large thing."`], {}],
-  ["stencil luck", ABOARD, "filters_stencil", "Luck, then.", "offshift_sela",
+  ["stencil luck", ABOARD, "filters_stencil", '"Was that only luck?"', "offshift_sela",
     [`"I do not think so," says Sela. "I think that somebody there was ashamed, and could not say it. So they packed very well."`], {}],
   ["stencil silent", ABOARD, "filters_stencil", "Say nothing.", "offshift_sela",
     [`Sela puts the filter in, and she says how many that makes, out loud. Then she says how many are left. She has done it every time, and you'd always thought that it was a prayer.`], {}],
   ["Tomas stores, annex", ABOARD + "state.supplies = 40;", "act3_lethal_tomas_cost", "Cut the annex loose. The green", "act3_lethal_elias_order",
-    [`The bolts go, and the annex drops away, with everything green in it. You can see the strip of light for a long time.`, `Tomas: Then it's the mouths. Write that down. It wasn't me. Not this time.`], {}],
+    [`The bolts go, and the annex drops away, with everything green in it. You can see the strip of light for a long time.`, `Tomas: Then we'll all go hungrier, and I'm still here. I didn't expect that. Thank you.`], {}],
   ["Tomas structure, annex", ABOARD + "state.integrity = 60;", "act3_lethal_tomas_cost", "Twist the whole hull", "act3_lethal_elias_order",
-    [`The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`, `Tomas: Then it's the spine that paid. I'll bear it in mind when I'm watering.`], {}],
+    [`The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`, `Tomas: She'll never fly straight again, and I'm still here. I didn't expect that. Thank you.`], {}],
   ["Tomas stores, stranded Sela", ABOARD + "state.supplies = 40; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future';", "act3_lethal_tomas_cost", "Hold it open from the stores", "act3_lethal_elias_order",
     [`The oxygen goes in so hard that the wall rings. Sela comes through before it gives.`, `Tomas: That came out of the stores. Write the name next to it. Then people will know what they got for it.`], {}],
   ["Tomas structure, stranded Jiro", ABOARD + "state.embryos = 60; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future'; kill('sela', 'fold fixture');", "act3_lethal_tomas_cost", "Use the nitrogen from the outer rack", "act3_lethal_elias_order",
@@ -96,7 +96,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       expectFlags: writes, choiceFlag: choice.flag || {}, inSave: JSON.stringify(snapshotState()).includes(lines[0].slice(0, 24)) };
   });
   // Alive gates: a dead or unrecovered Tomas/Sela/Elias/Mira hides the folded choice (no reply to read).
-  const gates = [["hold_bolts", "tomas", "You'd sign it again?"], ["filters_stencil", "sela", "Luck, then."],
+  const gates = [["hold_bolts", "tomas", '"Would you sign it again?"'], ["filters_stencil", "sela", '"Was that only luck?"'],
     ["arc_living_2", "sela", "Ask what she'd like"], ["act3_lethal_elias_order", "elias", "Blow the brace off"],
     ["act3_lethal_mira_board", "mira", "Throw part of the drive away"]].map(([from, who, prefix]) => {
     resetRunState(); ${ABOARD} state.integrity = 60; kill(who, "fold gate fixture");

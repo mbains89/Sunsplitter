@@ -5,7 +5,7 @@
 #tone-screen {
   box-sizing: border-box;
   min-height: 100%;
-  padding: 28px 20px calc(18px + var(--safe-bottom, 0px));
+  padding: 28px 20px 18px;
   text-align: left;
 }
 
@@ -66,7 +66,7 @@
   align-items: stretch;
   min-height: 100%;
   gap: 0;
-  padding: 24px 20px calc(18px + var(--safe-bottom, 0px));
+  padding: 24px 20px 18px;
   text-align: left;
 }
 
@@ -368,8 +368,6 @@
   flex: none;
   width: 56px;
   height: 56px;
-  border-radius: 10px;
-  object-fit: cover;
 }
 
 .saved-runs-row-text {

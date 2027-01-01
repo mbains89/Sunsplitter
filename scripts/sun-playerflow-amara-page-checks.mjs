@@ -1,5 +1,5 @@
 // SUN-ROMANCE-ARC-04 (L-050, Wave 1) — Amara's arc runs to a named end state.
-// offshift_amara offers "Stay past the light." to a solo partner only; amara_page reads the run's
+// offshift_amara offers "Stay, after she's put the lamp out." to a solo partner only; amara_page reads the run's
 // entries and writes one flag ("open" | "closed" | "hers"), no resources; her reply follows; dead
 // and unpartnered Amara never render the pair; prom_vent and breath_garden carry the private debt
 // as text only; the ending footer cites the answer. The Amara route gates are untouched.
@@ -20,7 +20,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     row[name] = { exits: scenes.offshift_amara.choices.map(c => c.text + ">" + c.next) };
   }
   row.answers = {};
-  for (const [label, answer] of [["Leave it open.", "open"], ["Ask her to close it.", "closed"], ["Ask to see her own page.", "hers"]]) {
+  for (const [label, answer] of [['"Leave it open."', "open"], ['"Close it."', "closed"], ['"Show me your own page."', "hers"]]) {
     fresh(); state.romance.amara = true; state.flags.pursuit_amara_cost = "vent_delay"; state.flags.amara_vent_delayed = true; state.flags.hydro = "full"; state.flags.breath_answer = "garden"; state.promises.amara = "kept";
     showScene("amara_page");
     const before = resources();
@@ -57,10 +57,10 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   return row;
 })())`, 120_000));
 
-const base = ["Ask her to say it wasn't yours.>faction_split", "Ask what you owe.>faction_split", "Say nothing and drink.>faction_split"];
+const base = ["\"Tell me that it wasn't my fault.\">faction_split", "\"What do I owe?\">faction_split", "Say nothing. Drink your tea.>faction_split"];
 assert.deepEqual(out.other.exits, base, "offshift_amara: existing exits changed");
 assert.deepEqual(out.shared.exits, base, "offshift_amara: shared-bay-only run was offered the page (L-041)");
-assert.deepEqual(out.partner.exits, [...base, "Stay past the light.>amara_page"], "offshift_amara: partner choice missing or misrouted");
+assert.deepEqual(out.partner.exits, [...base, "Stay, after she's put the lamp out.>amara_page"], "offshift_amara: partner choice missing or misrouted");
 for (const answer of ["open", "closed", "hers"]) {
   const r = out.answers[answer];
   assert.equal(r.scene, "amara_page", `${answer}: the page did not render`);
@@ -75,7 +75,7 @@ for (const answer of ["open", "closed", "hers"]) {
 assert.ok(out.answers.open.replyText.includes("Interest runs") && out.answers.closed.replyText.includes("stopped counting") && out.answers.hers.replyText.includes("Lagos"), "reply text does not follow the answer");
 assert.ok(out.page.full.includes("One cycle of a contaminated vent") && out.page.full.includes("Margin given to the green") && out.page.full.includes("spent on breathing") && out.page.full.includes("Kept."), "page: full run entries missing");
 assert.ok(out.page.half.includes("Half a cycle") && out.page.half.includes("Broken.") && !out.page.half.includes("Margin given"), "page: half/broken entries wrong");
-assert.ok(out.page.blank.includes("Blank's honest") && out.page.blank.includes("Not called yet, so not read") && !out.page.blank.includes("Kept.") && !out.page.blank.includes("Broken."), "page: untested promise was read as tested (L-024)");
+assert.ok(out.page.blank.includes("nothing down against you here") && out.page.blank.includes("Not called yet, so not read") && !out.page.blank.includes("Kept.") && !out.page.blank.includes("Broken."), "page: untested promise was read as tested (L-024)");
 assert.ok(out.page.half.includes("drawing more than you return") === false, "page: withheld line shown while favored");
 assert.ok(!out.page.declined.includes("Kept.") && !out.page.declined.includes("Broken.") && !out.page.declined.includes("banked"), "page: declined promise was read as tested");
 assert.ok(out.page.withheld.includes("drawing more than you return"), "page: withheld line missing at low affinity");
@@ -91,4 +91,4 @@ assert.deepEqual(out.vent.debt.choices, out.vent.other.choices, "prom_vent choic
 assert.ok(out.garden.debt.includes("roots paying it back") && out.garden.partnerOnly.includes("Stand there breathing") && !out.garden.other.includes("love"), "breath_garden partner lines gated wrong");
 assert.ok(out.footer.open.includes("left it open") && out.footer.closed.includes("the same as forgiven") && out.footer.hers.includes("showed you hers"), "footer: answer not cited");
 assert.ok(!out.footer.none.includes("her ledger"), "footer: cited without a run fact");
-console.log("PASS sun-playerflow-amara-page: partner-only Stay past the light.; three answers, one flag, no resources; entries follow run facts and skip untested promises; dead, unpartnered and shared-bay-only never render; debt lines and footer gated on run facts");
+console.log("PASS sun-playerflow-amara-page: partner-only Stay, after she's put the lamp out; three answers, one flag, no resources; entries follow run facts and skip untested promises; dead, unpartnered and shared-bay-only never render; debt lines and footer gated on run facts");

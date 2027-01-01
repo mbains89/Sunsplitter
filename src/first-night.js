@@ -52,8 +52,8 @@ const NIGHT_CLUES = {
   // ── while the others are coming back ──
   bunks: { at: "debt_notice", get next() { return debtNoticeNext(); }, shows: "people",
     see: () => rescueSettled("tomas") ? `That rail is still warm, halfway along the berths.` // SUN-WHOLE-RUN-02: the second time the private hours end
-      : `You come back by way of the berths. Halfway down the row you put your hand on a rail, and it's warm.`,
-    look: "Count the warm ones.",
+      : `You come back by way of the berths. Halfway down the row you put your hand on the rail of an empty bunk, and it's warm.`,
+    look: "Count the warm bunks.",
     reply: [`There are twelve, all in a row, with the heaters on low. You ask the ship why. "An hour before arrival," it says, as if it were reading you a rule.`, `It has been an hour before arrival since the first night.`],
     board: `Twelve empty bunks have been kept warm since the first night. The ship does that for an hour before somebody arrives.`,
     not: { wreck: `The ship doesn't warm a bunk for wreckage.` } },
@@ -166,7 +166,8 @@ function nightText(sceneId, text) {
 function nightChoices(sceneId, choices) {
   const clue = nightClueAt(sceneId);
   if (!clue) return choices;
-  return [...choices, { text: clue.look, next: clue.next, reply: clue.reply, flag: { ...clue.flag, night_found: nightJoin([...nightList(state.flags.night_found), clue.id]) } }];
+  const exit = choices.find(c => c.next === clue.next && c.flag && "week_cold" in c.flag); // leaving the corridor ends the week, by this door too
+  return [...choices, { text: clue.look, next: clue.next, reply: clue.reply, flag: { ...(exit ? exit.flag : {}), ...clue.flag, night_found: nightJoin([...nightList(state.flags.night_found), clue.id]) } }];
 }
 
 // Has the right answer been given, with enough found to show it? `night` is the ship memory's record.

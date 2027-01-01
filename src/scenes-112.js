@@ -62,6 +62,7 @@ You stay. It takes twelve minutes.`,
   },
 
   event: {
+    head: "Main corridor | The crew want five things, in writing || What do you tell them?",
     image: "images/corridor_pressure_3.jpg",
     text: () => `There's a sheet of paper under your door. WE THE CREW, it says at the top. Then it has numbers.
 
@@ -131,7 +132,7 @@ Nobody crossed. You keep looking along the line, to make sure. They're all still
       { text: "Go down the line and thank them, one at a time.", trust: { elias: 4, mira: 4 },
         reply: `You never did that, either. You'd gone out of the side door. It takes ten minutes. They're all stiff from sitting, and they're embarrassed, and one or two of them say that they'd do it again.` }
     ],
-    after: `The pumps are back on. There's a round black mark on the deck in the spine, where the bucket was. People walk round it.`
+    get after() { return isAlive("elias") ? `The pumps are back on. There's a round black mark on the deck in the spine, where the bucket was. People walk round it.` : `The pumps are back on, and nobody has gone back to bed yet.`; }
   },
 
   custody: {
@@ -189,7 +190,7 @@ You wait for the rest of it.
         choices: [
           { end: "told", text: "Tell him what they'd offered you, that same Friday.", trust: { elias: 5 },
             reply: [{ who: "elias", text: `"Friday," says Elias. He works it out. "So I needn't have bothered." Then he starts to laugh. You've never heard it before. It sounds like something heavy being dragged across a yard.` }] },
-          { end: "vote", text: "\"There'll be a vote from now on. I want you to guard the box.\"", affinity: { elias: 5 },
+          { end: "vote", text: "\"There'll be a proper vote again, one day. I want you to guard the box.\"", affinity: { elias: 5 },
             reply: [{ who: "elias", text: `"Who from?" says Elias. "Me," you tell him. He looks into his cup for a while. "That's the first sensible order I've had out of you," he says.` }] }
         ]
       },

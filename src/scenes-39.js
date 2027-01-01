@@ -58,7 +58,7 @@ function rosterChoices(choices) {
     { text: "\"You decide.\" He runs security, and he sets the hours.",
       reply: [{ who: "elias", text: `NO SUPPER, he writes. He doesn't have to think about it. Then he puts the keys to the gun locker on his belt. "If there's a name, you hear it from me first," he says.` }] },
     { text: "\"Send them to me.\" Security stays with you.",
-      reply: [{ who: "elias", text: `COMES TO SEE THE COMMANDER, he writes. He reads it over. Then he takes the whole roster down off the wall, and gives it to you, with the pencil. "They'll come at three in the morning," says Elias. "They do."` }] }
+      reply: [{ who: "elias", text: `COMES TO SEE THE COMMANDER, he writes. He reads it over. Then he takes the whole roster down off the wall, and gives it to you, with the pencil, and the keys. "They'll come at three in the morning," says Elias. "They do."` }] }
   ]);
 }
 
@@ -97,7 +97,7 @@ registerScenes({
   // meets you differently for it. Text only; the facts and the choices are the same on every route.
   intro_lena: {
     asks: () => [
-      { who: "lena", say: "How long can you keep us going?", answer: "Lena: Until somebody gets ill. So nobody's to get ill." },
+      { who: "lena", say: "How long can you keep us going?", answer: "Lena: As long as nobody gets badly hurt. After two bad infections I've nothing left to give anybody." },
       { who: "lena", say: "Did Rourke have a chance?", answer: "Lena: No. He was in the docking ring when it tore. I counted for him anyway. Somebody should." }
     ],
     get text() {
@@ -133,7 +133,7 @@ There is a chart on the counter with everyone's name on it. She has you down as 
   intro_elias: {
     asks: () => [
       { who: "elias", say: "What would you do first?", answer: "Elias: Lock up the guns. Count the food. Then stand where people can see me." },
-      { who: "elias", say: "Do they trust you?", answer: "Elias: No. They trust that I'll be there. It's not the same." }
+      { who: "elias", say: "Do they trust you?", answer: "Elias: No. They do what I say, because I'm the one who turns up. Trust would be better." }
     ],
     get text() {
       if (toldAgain()) return toldOtherwise("intro_elias"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
@@ -203,6 +203,7 @@ There's blood on his cuff. He has tried to get it out with cold water.
       if (isAlive("amara")) roll.push(`Amara Vale, hydroponics.`);
       if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
       if (roll.length) t += `\n\n${roll.join(" ")}`;
+      if (isAlive("sela")) t += `\n\nSela: They are circles.`; // SUN-GEMINI-FULL-05: her first words
       if (isAlive("mira")) t += `\n\nMira: The main drive's off. Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", and that's counting what you gave it out of the vault" : state.flags.vault_priority === "future" ? ". It would be more if I were allowed to touch the vault" : ""}. There's food and water for ${thin ? "three" : "five"} weeks, on hard rations.
 
 Mira: The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. And we aren't going anywhere. There isn't anywhere that we've said.`;

@@ -48,7 +48,7 @@ const CHESS_NIGHTS = 3;
 
 // chess_who is always drawn before this is reached; the first of them stands in for a scene that is opened by itself.
 function chessPlayer() { return CHESS_PLAYERS[state.flags.chess_who] ? state.flags.chess_who : "elias"; }
-function chessTried() { return String(state.flags.chess_notes || "").split("-").filter(key => CHESS_TESTS[key]); }
+function chessTried() { return flagList("chess_notes").filter(key => CHESS_TESTS[key]); }
 function chessNotes() { return chessTried().map(key => CHESS_TESTS[key].notes[CHESS_PLAYERS[chessPlayer()][key] ? 0 : 1]).join("\n"); }
 function chessMoves() {
   const tried = chessTried();
@@ -67,12 +67,13 @@ function drawChess() {
 
 // One line in the ending. Text only.
 function chessEndingLine() {
+  const there = isAlive(chessPlayer());
   return {
     finished: `There's a chess set in the empty bunks, set up and ready. So far it's been a draw eleven times.`,
     galley: `There's a chess set in the galley, and a list of who has beaten whom. One of the pawns is a bolt.`,
     helped: `The seam behind the empty bunks has stopped ticking. The chess set's still in there, in the middle of a game.`,
-    quiet: `The game in the empty bunks is still going, at one move a night. Nobody has ever said who.`,
-    resigned: `There's a white king in the empty bunks who won't stay lying down. Every night somebody stands him up again.`,
+    quiet: there ? `The game in the empty bunks is still going, at one move a night. Nobody has ever said who.` : `The game in the empty bunks has stopped. It's been black's move for a long time.`,
+    resigned: there ? `There's a white king in the empty bunks who won't stay lying down. Every night somebody stands him up again.` : `There's a white king lying down in the empty bunks. Nobody stands him up again any more.`,
     left: `There's a chess set in the empty bunks, with a game half played. It has been white's move for as long as anyone can remember.`
   }[state.flags.chess] || "";
 }

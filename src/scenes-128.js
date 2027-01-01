@@ -83,8 +83,8 @@ function arcNext(who) {
   const f = state.flags, arc = arcOf(who), cold = closeCold(who);
   if (!cold && !f[`date_${who}`]) return homeWaits(who) ? null : "date"; // SUN-WHOLE-RUN-02: after the hour that hurt (src/scenes-141.js) she has that to talk about first, and perhaps no hands
   if (f.close === who || !f.close && arcPartners().length < 2) return null;
-  if (!arc.close_did) return cold ? null : "close";
-  if (cold) return arcCrisisOver() && !arc.close_end && who !== "vess" ? "late" : null;
+  if (cold) return arcCrisisOver() && !arc.close_end && who !== "vess" ? "late" : null; // SUN-ROMANCE-ARCS-01: also if nothing had begun
+  if (!arc.close_did) return "close";
   if (!arc.quarrel) return visibleLivingCrewCount() >= 3 ? "quarrel" : arcCrisisOver() && !arc.close_end ? "late" : null;
   if (!arcCrisisOver()) return null;
   return !arc.mend ? "mend" : !arc.close_end ? "late" : null;
@@ -148,7 +148,7 @@ function arcMorningText(who, text) { return ARC_MORNINGS[who] && closeOthers(who
 // Her last moment remembers the hour out.
 function dateLateLine(who) {
   const did = state.flags[`date_${who}`];
-  return did && !closeCold(who) ? {
+  return did && !closeCold(who) && !(who === "vess" && homeLateLine(who)) ? { // SUN-GEMINI-FULL-05: no washers while it's cold between you
     lena: `Your hair has grown out, and one side is still longer than the other. Lena looks at it whenever she thinks that you aren't looking.\n\n`,
     mira: `The drum is on the shelf over Mira's bunk now. She has a switch for it that you can reach with your foot.\n\n`,
     amara: `The swing is still up in the cargo well. There's a list at the bottom, with times on it, and your name's on it every day in Amara's writing.\n\n`,
@@ -177,7 +177,7 @@ function closingOthersLine(title, near) {
   if (!near || near.away || !near.partner) return "";
   const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
   if (!others.length) return "";
-  const names = whatRemainsJoinNames(others), one = others.length === 1;
+  const names = namesOf(others), one = others.length === 1;
   if (title === "The Quiet Ship") return `\n\n${names} ${one ? "was" : "were"} on your other side. Nobody had to ask whose turn it was.`;
   if (title === "Landfall") return `\n\n${names} ${one ? "has" : "have"} come round to your other side, out of the wind. There's one blanket, and it's been round everybody twice.`;
   if (title === "The Way Back") return ` ${names} ${one ? "has" : "have"} your other side, and nobody has had to ask for room.`;
@@ -394,14 +394,14 @@ She looks at you.
     image: "images/the_bunks.jpg",
     onEnter: () => { if (bunksPartners().length < 2) return "lives_back"; },
     text: () => {
-      const all = bunksPartners(), names = whatRemainsJoinNames(all);
+      const all = bunksPartners(), names = whatRemainsJoinNames(all), host = all.find(who => who !== "mira"); // Mira's under it
       let t = `Your bunk has gone. There's something else where it was.
 
 It's bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
 
-That's ${names}. They all look at you.
+That's ${names}. They ${all.length === 2 ? "both" : "all"} look at you.
 
-"We had a meeting about you," says ${all.length ? crew[all[0]].first : "somebody"}. "You ${all[0] === "sela" ? "were not" : "weren't"} invited."\n\n`;
+"We had a meeting about you," says ${host ? crew[host].first : "somebody"}. "You ${host === "sela" ? "were not" : "weren't"} invited."\n\n`;
       t += all.map(who => ({
         lena: `Lena is lying on it with her boots off, to see. "It turns out that we agree about hardly anything," she says. "We agree about your bunk. I've had patients come off stretchers wider than that."`,
         mira: `Mira is underneath. You can hear a ratchet. "It's rated for six," she says. "I don't have plans for six. I like a margin."`,
@@ -448,7 +448,11 @@ You sit.
 
 "Twice," says Lena.
 
-"Twice. Then I came back." He's looking at his hands. "She's got months. I'm not going to stand at a hatch and tell her who comes through it. That's what I'd got ready to say." He stops. It's a long stop. "It isn't the main thing. When you've been in here, she sleeps. I count it. I've no quarrel with anything that makes that number go up."
+Elias: Twice. Then I came back. She's got months. I'm not going to stand at a hatch and tell her who comes through it. That's what I'd got ready to say.
+
+He stops. It's a long stop.
+
+Elias: It isn't the main thing. When you've been in here, she sleeps. I count it. I've no quarrel with anything that makes that number go up.
 
 "He has one condition," says Lena.
 

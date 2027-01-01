@@ -53,12 +53,13 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
     tug_berths: { at: "last", line: () => `There's a slip of paper taped up under the lamp. You know it by the color. It's from the gym. There are two numbers on it, four hundred and six and four hundred and seven. They'd asked if they could come in together. You had said yes to that.` },
     act2_tether_sighting: { at: "end", line: () => `He hasn't asked you for anything. He doesn't know that there's anybody to ask. You find that you've started to count, all the same, and you're already at three minutes.` },
     vess_boarding: { at: "end", line: () => `"Who decides if I can stay?" she asks. They all look at you. It takes you about a second. You'd had no idea that it could be so quick.` },
-    faction_split: { at: "last", line: () => `Each table has kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
+    faction_split: { at: "last", line: () => `${closeSupper() || visibleLivingCrewCount() <= 4 ? `They've` : `Each table has`} kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
     file_spent: { at: "last", line: () => `You had heard both names before, on a Tuesday. You'd rung the bell in the middle of the second one.` },
     final_choice: { at: "last", line: () => `Nobody is going to ring a bell. You had always thought that it would be easier that way.` }
   },
 
   event: {
+    head: "Main corridor | They want you to settle a quarrel || How do you settle it?",
     image: "images/corridor_variant_2.jpg",
     text: () => `It starts with a blanket. ${isAlive("amara") && isAlive("elias") ? "Amara does you Elias's voice. \"That's ship's property.\" It's very good. Elias doesn't say anything. He has folded the blanket seam to seam." : "One of them says that it's theirs, and another says that it's the ship's."} They've both come to your cabin about it, and there's a queue behind them.
 
@@ -86,7 +87,7 @@ You look at that for a while.${beforeCrew({
 
 He has a folder on his knee, and he squares up the edges.
 
-"Then they offered you a berth. You'd told six hundred and eight people that there weren't any." He waits. It's about as long as you used to wait. "You didn't ask me where it had come from. You could have. I was only next door."${beforeLeakEnd()}`,
+"Then they offered you a berth. You'd told six hundred and eight people that there weren't any." He waits. It's about as long as you used to wait. "Two people came off my list, so that there'd be one. You didn't ask me who. You could have. I was only next door."${beforeLeakEnd()}`,
     choices: [
       { text: "\"I should have asked.\"", effects: { cohesion: -4 }, flag: { past: "owned" },
         reply: [{ who: "elias", text: `"Yes," says Elias. He writes that down, and the time. "That's all most of them wanted to hear, you know. I could have told you that, too."` }] },
@@ -214,7 +215,7 @@ He looks at his hands.
   quiet: `Nobody asks you for anything. After a while you notice that it has been a good deal longer than four minutes.`,
   ends: {
     names: () => `There's a list of numbers on the wall outside your cabin, from one to six hundred and eleven. When anybody remembers a name, they write it in.`,
-    yes: () => `People still come to your door and ask you for things. You say yes more often than you should. You've found that the ship can stand it.`,
+    yes: () => endingAhead() === "Fracture" ? `People stop at your door, and say what they want in four words. You say yes more often than you should. They've gone before you've said it.` : `People still come to your door and ask you for things. You say yes more often than you should. You've found that the ship can stand it.`,
     none: () => `Now and then somebody comes to your door, and stops, and says what they want very fast. You've told them that there isn't a bell. They look for it anyway.`
   }
 };

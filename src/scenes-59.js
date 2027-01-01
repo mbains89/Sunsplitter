@@ -54,7 +54,7 @@ Outside he is slow, and careful, and not graceful. He wants to know what is behi
   amara: {
     hull: `"Oh, I don't like it," says Amara, with all of herself still inside the lock. "I don't like it one bit. Where's the floor gone?" Then she is out, holding on to the rail and to your arm with exactly equal faith.
 
-She hums while she works, a little flat, and forgets that the radio carries it. She talks to the plates as well. "In you go, now. Nobody's going to hurt you."`,
+She hums while she works, a little flat, and forgets that the radio carries it. She talks to the plates as well.\n\nAmara: In you go, now. Nobody's going to hurt you.`,
     dark: `"There's nothing growing," Amara says. "In all of that. I knew it, sure. Everybody knows it. I'd only never stood in front of it." Her glove finds yours. "And here's us, squabbling over whose turn it is to scrub the pots. Would you look at the cheek of it."`,
     say: { text: "\"Something had to go first.\"", reply: `"Some bit of slime with notions," says Amara. She squeezes your hand through both gloves. "I'd like to think we're related."` },
     hush: `You hold on, and so does she. When the lamp comes back Amara lets go first, very brisk, and tells you that your welding is a disgrace.`
@@ -63,7 +63,7 @@ She hums while she works, a little flat, and forgets that the radio carries it. 
     hull: `Jiro stops with one boot out of the lock. He had nineteen days of this through a window. You wait. "It's the same sky," he says finally. "I was checking."
 
 Then he climbs out into it, and he is neat. Every plate goes down square to the one before. With the next one ready in his other hand he points his torch, without looking down, at a star like all the others. "That's the one I used," he says. "When I was down to one."`,
-    dark: `"I reported to it," Jiro says. "The star. Every four hours I gave it our position. It was the only other party on the channel." He squares up the page. "On day twelve I told it we'd be fine. I had no data for that."`,
+    dark: `"I reported to it," Jiro says. "The star. Every four hours I gave it our position. It was the only other party on the channel." You hear him check his clip. "On day twelve I told it we'd be fine. I had no data for that."`,
     say: { text: "\"You weren't wrong.\"", reply: `"I was early," Jiro says. "That's a separate category of error." And then, after a second or two: "Thank you."` },
     hush: `In the dark, quietly, Jiro gives the star your position. He gives the heading and the spin. At the end he adds one item that was never in the old reports: "Two aboard this section."`
   },
@@ -151,9 +151,9 @@ registerScenes({
     image: "images/corridor_variant_3.jpg",
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
-      let t = `The work order has been on the board since the week of the breach. Nine plates, outer skin, frame twenty to frame twenty-eight. It has never once been the most urgent thing on the list, so it has never been done, and every hard hour since then has gone through that piece of hull.\n\n`;
+      let t = `Nine plates on the outside of the ship have worn through. They've been on the work board since the week of the breach, and there was always something more urgent. Every hard hour since then has gone through that piece of the hull.\n\n`;
       if (state.integrity < 45) t += `With your palm on the inner wall, you can feel it tick.\n\n`;
-      t += `Two suits. One rail. A crate of plate, and a torch that works if you are polite to it. Nobody goes out alone.\n\nSomebody has to be on the other end of your line.`;
+      t += `Somebody has to go out there and weld new ones on. You'll do it yourself. There are two suits, and nobody goes out alone.\n\nWho do you want on the other end of your line?`;
       return t;
     },
     get choices() {
@@ -172,9 +172,9 @@ registerScenes({
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();
-      let t = `The ship turns, and out here the turning wants to be rid of you. Down is outward. You hang from the rail by your hands and your clip, with the hull over your head like a ceiling, and every star there is below your boots.`;
+      let t = `The ship turns, and out here the turning wants to be rid of you. You hang from the rail by your hands and your clip, with the hull over your head like a ceiling, and every star there is below your boots.`;
       if (who) t += `\n\n${OUTSIDE[who].hull}`;
-      t += `\n\nThere is good plate in the crate, enough for all nine. There is scrap, too, that would do for the worst of them. Past the last frame, the outer hatch of the dead section is hanging open.`;
+      t += `\n\nThere are nine bad plates. There's good plate in the crate for all of them, and some scrap that would do for the worst. Farther along, the hatch of the dead section is hanging open. Nobody has ever emptied the lockers in there.`;
       return t;
     },
     choices: [
@@ -194,7 +194,7 @@ registerScenes({
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();
-      let t = `Then the lamp cuts out. The pack does that. It wants four minutes to think, and there is nothing to be done but hang there.\n\nYour eyes let go of the ship. The hull stops being anything but a place without stars.`;
+      let t = `Then the lamp cuts out. The power pack does that. It wants four minutes to think, and the two of you can only hang there in the dark and wait.\n\nYour eyes let go of the ship. It's only a place without stars now.`;
       if (who) t += `\n\n${OUTSIDE[who].dark}`;
       return t;
     },

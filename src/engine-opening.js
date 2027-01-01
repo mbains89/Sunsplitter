@@ -23,7 +23,6 @@ function renderCinematicFrame(resetScroll = false) {
   const last = !intro && c.index + 1 === c.frames.length;
   screen.classList.toggle("cinematic-last", last && inkWords(c.frames[c.index]) <= 20);
   screen.classList.toggle("cinematic-end", last);
-  if (last) document.getElementById("cinematic-progress").textContent = c.heading;
   document.getElementById("cinematic-next").textContent = last ? "What remains" : "Read on";
   const back = document.getElementById("cinematic-back");
   back.classList.toggle("hidden", !intro && c.index === 0);
@@ -33,8 +32,20 @@ function renderCinematicFrame(resetScroll = false) {
     const img = document.getElementById("cinematic-image");
     setManagedImageSource(img, introSlideArt(c.index));
     if (img) img.alt = c.slides[c.index].alt || "";
-    if (c.index < c.slides.length - 1) warmPicture(introSlideArt(c.index + 1));
+    // SUN-IPHONE-PASS-01: two ahead, and after the last one the first scene. On a slow connection each of them came a second after its words.
+    const ahead = [...c.slides.map(slide => slide.art), resolveSceneImage(state.scene, scenes[state.scene])];
+    const next = () => ahead.slice(c.index + 1, c.index + 3).forEach(warmPicture);
+    if (img && img.complete === false && img.addEventListener) img.addEventListener("load", next, { once: true }); else next();
   }
+  cinematicUp();
+}
+// SUN-SCREENS-02: on a phone an ending's picture goes up as the words need, as a scene's does (turnFaceUp, src/turn.js).
+function cinematicUp() {
+  const img = document.getElementById("cinematic-image"), at = currentCinematic.kind === "ending" && pictureFaces(currentEndingArt);
+  if (!img?.style?.setProperty) return;
+  const tall = Math.max(img.clientHeight, img.clientWidth * (img.naturalHeight / img.naturalWidth || 1168 / 784)), words = document.querySelector(currentCinematic.index + 1 === currentCinematic.frames.length ? "#cinematic-heading" : ".cinematic-caption");
+  const under = at ? tall * at[1] / 100 + TURN_FACE_GAP - (words.getBoundingClientRect().top - document.getElementById("cinematic-body").getBoundingClientRect().top) : 0;
+  img.style.setProperty("--shot-up", `${-Math.round(Math.min(Math.max(0, under), at ? tall * at[0] / 100 : 0))}px`);
 }
 
 // SUN-OPENING-01: one line for each picture (INTRO_SLIDE_ART). Slide 1 uses the people-free bunks, because the reader has
@@ -58,12 +69,12 @@ const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags le
 // SUN-OPENING-PICTURES-02: so are opening_count, opening_hands, opening_listen, opening_seeds and opening_blister, the same day.
 // SUN-OPENING-PICTURES-03: and opening_hatch, approved on 2026-12-30: Lena, who came last, by the stairs (src/crew-word.js).
 // SUN-OPENING-FRAMING-01: `whole` shows the whole picture above the words on a phone, for a shot whose point is low in the picture.
-// Two shots start a run with no past; a picked past starts with its own two. Both end on their own third short slide.
+// A picked past starts with its own two slides, and ends on its own third.
+// SUN-FIRST-FIFTEEN-01: a run with no past has nine. The empty bunks and the dying man on the next table were said again by the title and by the
+// first scene, one tap away on either side. They're still in the short opening. So Lena goes in to get him, and then you wake up beside him.
 const OPENING_START = [
   { art: "images/opening_hatch.jpg", alt: "Lena stands at a big round hatch, shut behind her, one hand on its lock, looking at you.",
-    text: "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut." },
-  { art: INTRO_SLIDE_ART[0], alt: INTRO_SLIDE_ALT[0],
-    text: "Inside there are bunks made up for thousands, and bags on the floor, sent ahead by people who never reached the hatch." }
+    text: "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut." }
 ];
 const OPENING_CREW = [
   { who: ["elias"], art: "images/opening_count.jpg", alt: "Elias, from the side, one hand on a rack of bunks. Two people stand far behind him in the dark.",
@@ -73,11 +84,11 @@ const OPENING_CREW = [
   { who: ["mira"], art: "images/opening_listen.jpg", alt: "Mira sits against a wall of open pipes and cables, writing in a big logbook and looking at you.",
     text: "Mira Solis, the drive engineer, has the wall off. The ship is making a noise that isn't in the manual, and she's writing it in." },
   { who: ["amara", "sela"], art: "images/opening_names.jpg", alt: "Amara reads names off a sheet between rows of bunks. Sela sits on a crate in front of her.",
-    text: "Amara Vale is calling out names, one at a time, and waiting after each one. Sela is twenty. She sits on a crate at the end of the row, and listens to all of them." },
+    text: "Amara Vale, who grows the food, is calling out names, one at a time, and waiting after each one. Sela sits on a crate at the end of the row, and listens to all of them." },
   { who: ["tomas"], whole: true, art: "images/opening_seeds.jpg", alt: "Tomas leans over a tray of seedlings, his eyes down and one hand on the soil.",
-    text: "Brother Tomas has taken the last of the seeds out to the growing annex. He says good night to them." },
+    text: "Brother Tomas, who runs the growing annex, has taken the last of the seeds out there. He says good night to them." },
   { who: ["jiro"], art: "images/opening_blister.jpg", alt: "Jiro draws on a star chart under a dome of stars. Behind him, one small dark red world.",
-    text: "Jiro Okada is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
+    text: "Jiro Okada, the navigator, is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
   { who: ["rourke"], art: "images/opening_keys.jpg", alt: "Rourke in a dark corridor, a ring of keys in his hand, looking at something off to one side.",
     text: "Marcus Rourke, docking crew, is whistling in the tube. He stops. There's something at door six. He gets out his keys, and he goes to look." },
   { who: [], art: "images/opening_ring.jpg", alt: "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring.",
@@ -90,7 +101,7 @@ function markOpeningSeen() { openingSeenHere = true; try { localStorage.setItem(
 function introSlides() {
   const past = before(); // SUN-COMMANDER-PAST-01
   const short = past ? past.slides : INTRO_SLIDE_TEXT.map((text, n) => ({ text, art: INTRO_SLIDE_ART[n], alt: INTRO_SLIDE_ALT[n] }));
-  return openingSeen() ? short : [...(past ? short.slice(0, 2) : OPENING_START), ...OPENING_CREW, short[2]];
+  return openingSeen() ? short : past ? [...short.slice(0, 2), ...OPENING_CREW, short[2]] : [...OPENING_START, ...OPENING_CREW];
 }
 function introSlideArt(index) { return currentCinematic.slides[index].art; }
 function retreatCinematic() {
@@ -193,7 +204,7 @@ function showTutorialOverlay() {
   const overlay = document.getElementById("tutorial-overlay");
   if (!overlay) return false;
   const copy = document.getElementById("tutorial-copy");
-  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these four numbers. When one runs low, some choices close.";
+  if (copy && !copy.textContent) copy.textContent = "Under each answer you can see what it does to them. When one runs low, some answers close.";
   const list = document.getElementById("tutorial-topfields");
   if (list && !list.textContent) list.textContent = TUTORIAL_TOPFIELDS.join(" ");
   overlay.classList.remove("hidden");
@@ -201,20 +212,24 @@ function showTutorialOverlay() {
   focusModalDialog("tutorial-overlay");
   return true;
 }
-// SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene. Every
-// choice in wake moves cohesion, which is what the card's first sentence says.
+// SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene.
+// SUN-FIRST-FIFTEEN-01: and then for the first answers with a number under them, which is what it explains. It used to come a screen or two
+// before there was one, and say that the first order had moved a number. On a first run it hadn't.
 let tutorialAfterFirstOrder = false;
 // A reload before the first order comes back through Continue (loadSaveSlot), not the intro: wait for the order again.
-function askForTutorialAgain() { tutorialAfterFirstOrder = state.scene === "wake" && !tutorialSeen(); }
+function askForTutorialAgain() { tutorialAfterFirstOrder = !state.flags.vault_priority && !state.flags.priority && !tutorialSeen(); }
 function showTutorialAfterOrder(from) {
   // SUN-REVIEW-GPT-SCREENS-01: the orders under the card can be pressed while it's up. Pressing one is an answer to the card, too.
   if (isTutorialOpen() && state.scene !== from) { dismissTutorial(); return; }
+  showTutorialAtNumbers();
+}
+// Called too when the last page of a screen comes up, with its buttons (turnShow).
+function showTutorialAtNumbers() {
   const game = document.getElementById("game-screen");
-  if (!tutorialAfterFirstOrder || from !== "wake" || state.scene === "wake" || !game || game.classList.contains("hidden")) return;
+  if (!tutorialAfterFirstOrder || state.scene === "wake" || !game || game.classList.contains("hidden") || openModalDialogElement()) return;
+  if ((turnPages ? !turnPages[turnAt]?.last : sceneReveal) || !gameplayChoiceButtons().some(btn => btn.innerHTML.includes("choice-effects"))) return;
   tutorialAfterFirstOrder = false;
-  // SUN-GEMINI-UI-01: the answer to that order is read first.
-  if (turnPages?.[turnAt]?.answer) turnThen = showTutorialOverlay;
-  else showTutorialOverlay();
+  showTutorialOverlay();
 }
 onScreenChange({ after(id) {
   if (id === "game" || !isTutorialOpen()) return;

@@ -30,7 +30,7 @@ registerScenes({
   priority_planet: {
     get text() {
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `You ask for anywhere at all. For nine hours everything on the ship that can still look is pointed outward. There's nobody in the chair at the navigation board. It's still turned the way that its owner left it.`;
+      let t = `You ask for anywhere at all. For nine hours everything on the ship that can still look is pointed outward. There's nobody in the chair at the navigation board. It's still turned the way that Jiro Okada left it.`;
       if (mira) t += `\n\nMira: I have one. It's a planet, and it hasn't got a star. It's been going along in the dark by itself. It says 'possible subsurface ocean.' It doesn't say how possible.\n\nMira: It's fourteen months at current thrust, if I ever get you any.`;
       else t += `\n\nThe board has found one planet. It hasn't got a star, and it's fourteen months away.`;
       if (elias) t += `\n\nElias: I've had worse postings.${mira ? `\n\nMira: Name one.\n\nHe thinks about it for the rest of the meeting.` : ``}`;
@@ -62,14 +62,14 @@ Nobody cheers. But somebody sets the table, all of it, with a fork at every plac
 
 Amara Vale is going along the rows with a torch. She has the key to a house in Lagos on a cord round her neck, and it swings when she leans over to look.
 
-"I can light the whole bay again, but it comes off life support," she says. "Or I can light the one row, and it's paste for longer. This place was built to feed hundreds. There's six of us, and I've already caught two of you in here just standing."
+"I can light the whole bay again, but it comes off life support," she says. "Or I can light the one row, and it's paste for longer. This place was built to feed hundreds. My whole shift's still down on the pad, and I've already caught two of you in here just standing."
 
 She holds the torch out to you.
 
-"If it's the one row, you're to pick it. I planted these. I'll turn off the rest for you, love, but I won't choose."`;
+Amara: If it's the one row, you're to pick it. I planted these. I'll turn off the rest for you, love, but I won't choose.`;
     },
     choices: [
-      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning."` }] },
+      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching.\n\nAmara: You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning.` }] },
       { text: "Light one row, and lose the rest. You pick which.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `You put the light on the nearest row. It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
       { text: "Neither. Build a smaller garden out of the dead racks.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, love. You may as well be useful."` }] }
     ]
@@ -97,7 +97,7 @@ She holds the torch out to you.
       }[state.flags.hydro] || `Amara is in the common area with a cold cup.`} Two of the names on her boarding list haven't answered since the breach, and she looks up whenever the hatch goes.`);
       walk.push(`${{
         living: `The observation blister is warm again, on power that was the vault's until you moved it.`,
-        future: `In the observation blister you can see your breath. The vault has the heat.`
+        future: `In the observation blister you can see your breath. The vault has the power.`
       }[state.flags.vault_priority] || `In the observation blister, the daylight panels are putting on a sunrise for rows of empty seats.`} The star tracker is dark.`);
       if (isAlive("tomas") && isAlive("jiro") && !state.flags.pair_grudge && !state.flags.tomas_scapegoated) walk.push(`One of the trunk hatches is open. Tomas and Jiro are inside, mending the same seam. They've got one tool between them, and neither of them is going to ask for it.`);
       if (isAlive("elias")) walk.push(`Elias wants you for something. You've time to stop once before he finds you.`);
@@ -108,7 +108,7 @@ She holds the torch out to you.
         { text: "See Sela. She's painting by the sealed door.", next: "quiet_sela", effects: { cohesion: 2 }, affinity: { sela: 12 }, alive: "sela" },
         { text: "See Mira. Wake her gently.", next: "quiet_mira", effects: { cohesion: 1 }, affinity: { mira: 10 }, alive: "mira" },
         { text: "Sit with Tomas without asking for anything.", next: "quiet_tomas", effects: { cohesion: 3 }, affinity: { tomas: 10 }, alive: "tomas" },
-        { text: "See Amara, in the growing bay.", next: "quiet_amara", effects: { cohesion: 2 }, affinity: { amara: 10 }, alive: "amara" }
+        { text: "Go down to the growing bay with Amara.", next: "quiet_amara", effects: { cohesion: 2 }, affinity: { amara: 10 }, alive: "amara" }
       ];
       if (isAlive("tomas") && isAlive("jiro") && !state.flags.tomas_scapegoated && !state.flags.pair_grudge) {
         opts.push({ text: "Step into the trunk. Tomas and Jiro are already in each other's way.", next: "pair_grudge_settle", aliveAll: ["tomas", "jiro"] });
@@ -120,7 +120,7 @@ She holds the torch out to you.
         { text: "Go and look at the empty bunks.", next: "empty_berths", effects: { cohesion: 1 } },
         { text: "See nobody. Go straight to Elias.", alive: "elias", next: "lead_prompt", effects: { cohesion: -1 } }
       );
-      return opts;
+      return walkVisits(opts); // SUN-FREE-TIME-AGAIN-01
     }
   },
 

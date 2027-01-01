@@ -5,26 +5,27 @@
 // A scene that's told one way has its `asks` beside its text. The drawing is src/conversation.js. STATE WRITES: none.
 const SCENE_ASKS = {
   wake: () => [
-    { who: "elias", say: "Who's missing?", answer: "Elias: Brother Tomas, who grows things. Jiro Okada, who knows where we are. They both got aboard. Then the ring tore." }
+    { who: "elias", say: "Who's missing?", answer: "Elias: Brother Tomas, who runs the growing annex. Jiro Okada, our navigator. I counted them both aboard. Nobody's seen either of them since the ring tore." }
   ],
   vault_reveal: () => [
-    { who: "mira", say: "What happens to them if it warms up?", answer: "Mira: Some of them stop. They don't start again. I can tell you how many. I can't tell you which." },
+    { who: "mira", say: "What happens to them if it warms up?", answer: "Mira: Some of them die. The warmer it gets, the more we lose. I can tell you how many. I can't tell you which." },
     { who: "lena", say: "What does eleven degrees do to people?", answer: "Lena: They don't sleep. Then they get ill. Then they come to me, and you've seen my shelf." }
   ],
   status: () => [
-    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Then the hull. Then us. I could be wrong about the order of the last two." },
-    { who: "amara", say: "Can the food be made to last?", answer: "Amara: It can, love, if you halve it. They'll hate you for it. They'll be alive to, mind." }
+    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Life support's low already, and it won't get better by itself. After that, the patch on Deck 3." },
+    { who: "amara", say: "Can the food be made to last?", answer: "Amara: It can, love, if everybody goes on half. They'll hate you for it, but they'll be fed for longer." }
   ],
   lead_prompt: () => [
     { who: "elias", say: "What do they want to hear?", answer: "Elias: Some want rules. Some want to be asked. All of them want to know which it is." },
     { who: "elias", say: "What would you do?", answer: "Elias: Rules. They wouldn't like me. They'd sleep." }
   ],
   seal_or_food: () => [
-    { who: "elias", say: "How bad is that seal?", answer: "Elias: It whistles at night. Sometimes it stops. I don't like it when it stops." },
-    { who: "amara", say: "How hungry are they?", answer: "Amara: They've stopped talking about food, love. It's when they stop that I start counting." }
+    { who: "elias", say: "How bad is that seal?", answer: "Elias: Bad. You can hear it whistle at night, and that's our air going. It might hold a month. It might go tonight." },
+    { who: "amara", say: "How hungry are they?", answer: "Amara: Hungry enough that they've stopped talking about it, love. I don't like that. I'd sooner have them moaning." }
   ],
   crisis: () => [
-    { who: "mira", say: "Can you cut it without losing us all?", answer: "Mira: I've cut plenty of doors. I haven't cut one that was bent. I won't give you a number that I'd have to make up." },
+    torchInside() ? { who: "mira", say: "How short would we be?", answer: "Mira: About ten minutes. I don't like that figure. I've done it three times, and it keeps being ten minutes." } : // SUN-OTHER-SIDE-01
+    { who: "mira", say: "Can you cut it without losing us all?", answer: "Mira: I think so. I've cut plenty of doors, but never a bent one. I can't give you a number. I'd be making it up." },
     { who: "elias", say: "Could you really shut it on them?", answer: "Elias: Yes. I know what they're called. I'd still do it. Somebody has to say it out loud." }
   ],
   aftermath: () => [
@@ -34,25 +35,26 @@ const SCENE_ASKS = {
     { who: "elias", say: "Who else have you told?", answer: "Elias: Nobody. I'd rather have a commander that I know something about than no commander." }
   ],
   transmission: () => state.past_known_by?.elias ? [] : [
-    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd want to know. I'd also want the fuel. I've written both of those down." : "Mira: Go. Then I'd be cross about the fuel for a month. That isn't advice." }
+    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd go. We'll miss the fuel later, and I'd still go." : "Mira: Go. Then I'd be cross about the fuel for a month. That isn't advice." }
   ],
   vault_voice: () => [
     { who: "mira", say: "Is it alive?", answer: "Mira: No. I took the back off and looked. It's doing a job, and nobody has told it that the job's over." }
   ],
   vault_sacrifice: () => state.flags.vault_sacrifice ? [] : [
     { who: "mira", say: "How many embryos would we lose?", answer: "Mira: About a quarter of them. They don't come back." },
-    { who: "lena", say: "What happens to you all if the ring goes cold?", answer: "Lena: We live in our coats, in the dark, for as long as we live in here. I can keep people breathing. I can't make them like it." }
+    { who: "lena", say: "What happens to you all if the ring goes cold?", answer: "Lena: We live in our coats, in the dark, for as long as we live in here. I can keep people breathing. I can't make them like it." },
+    ...(behindOpen() ? [{ who: "elias", say: "Could we live in that gap?", answer: "Elias: We'd sleep in it. One way in, and one way out. The ring would freeze behind us, and whatever's stored there would go with it." }] : []) // SUN-BEHIND-VAULT-01
   ],
   lamp_on: () => livesTaken() ? [] : [
     { who: "lena", say: "Are you happy?", answer: "Lena: Don't be disgusting. Yes." }
   ],
   course_men: () => [
-    { who: "elias", say: "Could it be one of ours?", answer: "Elias: Two of ours were never found. I try not to do that sum before I've had a look." },
-    { who: "mira", say: "What if the other can't wait?", answer: "Mira: Then we were going to be late for one of them whatever we did. I'd rather that it wasn't me who picked." }
+    { who: "elias", say: "Could it be one of ours?", answer: "Elias: It could. Two of ours were never found. I'd rather not hope until I've had a look." },
+    { who: "mira", say: "What if the other can't wait?", answer: "Mira: Then we're too late for them. We've got the fuel for one. I'm glad that it isn't me who has to pick." }
   ],
   act2_tether_sighting: () => [
     { who: "elias", say: "Who's Brother Tomas?", answer: "Elias: The grower. He was a hospital chaplain before that. He's on my list, so he's ours." },
-    { who: "amara", say: "What's he got in there?", answer: "Amara: Everything I'd have brought myself, love, if I'd had longer arms. We'd eat properly." }
+    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." }
   ],
   act2_tether_manifest: () => [
     { who: "tomas", say: "Why are you telling me?", answer: "Tomas: Because you'd have found the gaps, and then you'd have wondered what else there was. There isn't anything else." },
@@ -61,14 +63,14 @@ const SCENE_ASKS = {
   act3_reckoning_pattern: () => [
     { who: "mira", say: "How can he still have air?", answer: "Mira: The blister scrubs its own. It was built for one person. Nobody thought that it would do nineteen days." },
     { who: "lena", say: "Will he know who we are?", answer: "Lena: He'll know. He'll be rude about how long we took, if I'm lucky." },
-    ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. That is either faith or arithmetic. With Jiro I am not certain that there is a difference." }] : [])
+    ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. I think that he must be very lonely. I would like to go and get him." }] : [])
   ],
   act3_reckoning_heading: () => [
     { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
-    { who: "lena", say: "How long has he got?", answer: "Lena: Less than he'd tell you." }
+    { who: "lena", say: "How long has he got?", answer: "Lena: I don't know. Nobody does. He'd tell you that he's fine, and I wouldn't believe him." }
   ],
   act3_reckoning_cut: () => [
-    { who: "jiro", say: "How did you stand it?", answer: "Jiro: I had an appointment every four hours. I was never late." },
+    { who: "jiro", say: "How did you stand it?", answer: "Jiro: I took a fix every four hours, and I sent the signal every six. It gave me something to get up for." },
     { who: "jiro", say: "Are you hurt?", answer: "Jiro: My knees. There wasn't anywhere to walk to." }
   ],
   act3_reckoning_briefing: () => [
@@ -82,7 +84,7 @@ const SCENE_ASKS = {
     whyNotHere("lena", "What have I done?", { who: "lena", say: "Which would you pick?", answer: "Lena: I'm the patient. You don't ask the patient. She's biased." })
   ],
   act3_vault_face: () => [
-    { who: isAlive("sela") ? "sela" : "elias", say: "How long will it take?", answer: isAlive("sela") ? "Sela: More than three hundred years. I have not made plans for after." : "Elias: Longer than I've got. I'll leave the list somewhere tidy." }
+    { who: isAlive("sela") ? "sela" : "elias", say: "How long will it take?", answer: isAlive("sela") ? "Sela: More than three hundred years. I have not made plans for after." : "Elias: More than three hundred years. I won't see it. I'll leave the list somewhere tidy." }
   ],
   observation_nightshift: () => [
     { who: "jiro", say: "Do you miss Earth?", answer: "Jiro: I miss knowing what day it was without having to work it out." }
@@ -114,7 +116,7 @@ const SCENE_ASKS = {
   good_night: () => [whyNotHere("vess", "Why won't you talk to it?")].filter(Boolean),
   act3_crisis_declare: () => [
     { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
-    { who: "elias", say: "What would you do?", answer: "Elias: Pick one. Then not talk about the other one until it's over." }
+    { who: "elias", say: "What would you do?", answer: "Elias: The air. I can't look after a vault if I can't breathe." }
   ],
   breath_hub: () => [
     { who: "mira", say: "How long have we got?", answer: "Mira: It eats a filter every six hours. A change takes me four. That holds until I need to sleep." }

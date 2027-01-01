@@ -52,9 +52,9 @@ export function epilogueChecks(runtime) {
     // Admit the recovered-Tomas/Jiro context; exercise Vess's actual boarding.
     state.recovered.tomas = state.recovered.jiro = true;
     display("vess_boarding");
-    for (const label of ["Get her through the collar", "Accept the offer",
+    for (const label of ["Get Vess through the collar", "Accept the offer",
       "Let her send them", "Let the hour end", "Go in to the growing bay",
-      "Say yes, out loud", "Get dressed, and go", "Stay in the bay with Amara", "Half a cycle, with your name",
+      "Say yes, out loud", "Get dressed, and go", "Go down to Amara in the bay", "Half a cycle, with your name",
       "Walk out of there with her"]) click(label);
     for (let i = 0; i < 12 && state.scene !== "debt_notice"; i++) {
       const b = gameplayChoiceButtons().find(b => !b.disabled);
@@ -139,7 +139,7 @@ export function epilogueChecks(runtime) {
         const before = snapshot(), text = html(), saved = snapshotState();
         const next = recovered === 2 ? "act3_spine_next" : recovered === 1 ? "act3_reckoning_pattern" : "act2_tether_sighting";
         const expectedChoices = [
-          { text: "Don't explain yourself.", next },
+          { text: "Don't explain yourself. It's nobody else's business.", next },
           { text: "Make up for it. Work an extra hour where they can see you.", next, effects: { cohesion: 3, integrity: 1 } }
         ];
         // exits and effects are pinned; the reply line (L-057) is prose, and flag holds only what was said (SUN-SMALL-ANSWERS-01)

@@ -24,7 +24,7 @@ const DRIFT_FIRST = {
   elias: `Elias looks up, and then he looks further up. The room has two more ways out of it than it did a minute ago. He does not care for that.`,
   mira: `Mira holds a wrench out at arm's length, opens her fingers, and watches it stay there. She takes it back and does it again. She has known that it would do that since she was nine years old.`,
   tomas: `Tomas lets go of the rail one finger at a time. When he gets to the last one he makes a noise that carries the length of the deck.`,
-  amara: `Amara's hair goes everywhere at once. "Oh, that's grand," she says, from somewhere inside it.`,
+  amara: `Amara's hair goes everywhere at once. "Oh, that's grand," says Amara, from somewhere inside it.`,
   jiro: `"Up is a convention," says Jiro, upside down. "It's been suspended."`,
   sela: `Sela has begun to tilt, very slowly, with her hands folded. She does not correct it. She appears to be waiting to see where it goes.`,
   vess: `Vess doesn't do anything. She was at this end of the corridor, and now she is at the other. Nobody saw her push.`
@@ -129,14 +129,14 @@ registerScenes({
   // IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
   drift_bell: {
     image: "images/corridor_variant_2.jpg",
-    text: () => `There is a bearing at the hub of the ship that wants dressing. It can't be dressed while it is turning, and the turning is what keeps everybody's feet on the deck.${state.flags.farewell ? ` She has been stopped once already, for the dead. Nobody thought about a bearing that night.` : ``}
+    text: () => `There's a work order pinned to your door. A bearing in the middle of the ship needs grease, and that can't be done while the ship's turning. The turning is what keeps everybody's feet on the deck. So for an hour nobody would weigh anything.${state.flags.farewell ? ` She has been stopped once already, for the dead. Nobody thought about a bearing that night.` : ``}
 
-An hour, says the work order. There is a list pinned under it of things to be tied down. The list runs to four pages, and somebody has written at the bottom: "and yourselves."
+Under it there's a list of things to be tied down. It runs to four pages, and somebody has written at the bottom: "and yourselves."
 
 It needs the Commander's initials.`,
     choices: [
-      { text: "Initial it. Stop the ship turning.", next: "drift_loose", effects: { integrity: 3 } },
-      { text: "Have it done on the night watch, with everybody strapped in their bunks.", next: "act3_spine_next", effects: { integrity: 3 }, flag: { drift: "none" }, reply: `It is done at three in the morning. You wake for a moment, feeling extraordinarily well, and then you go back to sleep.` }
+      { text: "Sign it. Stop the ship now, and let everybody float.", next: "drift_loose", effects: { integrity: 3 } },
+      { text: "Have it done at night, while everybody's strapped in.", next: "act3_spine_next", effects: { integrity: 3 }, flag: { drift: "none" }, reply: `It is done at three in the morning. You wake for a moment, feeling extraordinarily well, and then you go back to sleep.` }
     ]
   },
 
@@ -146,13 +146,13 @@ It needs the Commander's initials.`,
     image: "images/corridor_variant_3.jpg",
     text: () => {
       const lines = Object.keys(DRIFT_FIRST).filter(isAlive).map(who => who === "mira" && pressHands("mira") ? DRIFT_MIRA_HANDS : DRIFT_FIRST[who]);
-      return [`The hum that you have stopped hearing runs down the scale and goes out. Your stomach lifts. Then the rest of you does.`, ...lines,
-        `Nobody ever finds out who starts it. But there are ninety straight meters of empty spine between the bend and the vault door, and all at once everybody is holding on to the same end of it.`].join("\n\n");
+      return [`They've stopped the ship turning, so for an hour nobody weighs anything. The hum that you'd stopped hearing runs down the scale and goes out. Your stomach lifts. Then the rest of you does.`, ...lines,
+        `There are ninety straight meters of empty corridor between here and the vault door. All at once everybody is holding on to this end of it. It's going to be a race.`].join("\n\n");
     },
     get choices() {
       const who = driftWinner();
       const opts = [
-        { text: "Both feet on the bulkhead. Push as hard as you can.", next: "drift_race", flag: { drift: "hard" }, effects: { cohesion: 3 } },
+        { text: "Push off as hard as you can, with both feet.", next: "drift_race", flag: { drift: "hard" }, effects: { cohesion: 3 } },
         { text: "Aim first. Then push gently.", next: "drift_race", flag: { drift: "aim" }, effects: { cohesion: 2 } }
       ];
       if (who) opts.push({ text: `Take hold of ${crewFirstName(who)}'s belt.`, next: "drift_race", alive: who, flag: { drift: "belt" }, effects: { cohesion: 3 }, affinity: { [who]: 2 } });
@@ -231,7 +231,7 @@ It needs the Commander's initials.`,
   drift_medbay: {
     image: "images/medbay_dim_empty.jpg",
     onEnter: () => { if (!isAlive("lena")) return "act3_spine_next"; },
-    text: `She has not strapped anything down. There are rolls of gauze going by, unwinding. Lena is lying on her back a meter above the couch, with her arms a little way out from her sides and her eyes closed.
+    text: `Lena has not strapped anything down. There are rolls of gauze going by, unwinding. Lena is lying on her back a meter above the couch, with her arms a little way out from her sides and her eyes closed.
 
 "I'm not ill," she says. "Well."
 

@@ -34,7 +34,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
         for (const who of freeDoWho(c)) if (!isAlive(who)) bad["on a dead person's page: " + c.next] = 1;
       }
       if (!list.length) break;
-      if (freeTimeOn() && !hangoutsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next]) r.starts[state.flags.round][c.next] = 1;
+      if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && bayBare())) /* there's nothing left to sing to */ r.starts[state.flags.round][c.next] = 1;
       if (HANGOUTS[state.scene]) r.met[state.scene] = 1;
       const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next] || c.flag?.lives_next && !HANGOUTS[c.next]);
       const c = hang && hang.length && roll() < 0.6 ? hang[Math.floor(roll() * hang.length)] : list[Math.floor(roll() * list.length)];
@@ -45,7 +45,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
   }
   r.never = Object.keys(HANGOUTS).filter(id => !r.met[id]);
-  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && Object.values(HANGOUTS).filter(h => String(h.who) === String(HANGOUTS[id].who)).length > 1); // the baths are one evening each
+  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && HANGOUTS[id].friend); // the baths are one evening each
   // What you did together is remembered as you did it.
   r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.filter(c => c.next === "lives_back").map(c => c.remember); /* a private hour leaves its own */ return all.includes(undefined) || new Set(all).size !== all.length; });
   return { ...r, bad: Object.keys(bad), seen: seen.size, homes };
@@ -104,7 +104,7 @@ async function afterTheAnswer(page) {
   await page.evaluate(() => { showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); state.scene = "lives_back"; makeChoice({ text: "Go.", next: "crew_walk", reply: "Nobody answers." }); });
   assert.ok(!await page.locator("#free-time").isVisible(), "the faces wait for the answer");
   await page.locator("#reveal-all").tap();
-  assert.ok(await page.locator("#free-time .face-now").count() > 0 && await page.locator("#free-time .face-now").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
+  assert.ok(await page.locator("#free-time .ship-has").count() > 0 && await page.locator("#free-time .ship-has").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
   // On a picture that stands alone it brings back the button for the picture.
   await page.evaluate(() => { turnSeen.clear(); showScene("intro_lena"); });
   assert.ok(await page.evaluate(() => turnPictureAlone()), "the picture alone again");
@@ -150,10 +150,10 @@ async function firstOrders(browser, home) {
   await page.evaluate(() => { beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); state.flags.first = "unsigned"; tutorialAfterFirstOrder = true; while (sceneReveal) turnNext("pointer"); });
   await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
   await page.evaluate(() => makeChoice({ text: "Take command.", next: "intro_lena", reply: "Nobody answers." }));
-  assert.equal(await page.evaluate(() => isTutorialOpen()), false, "the card waits for the answer");
-  await page.evaluate(() => turnNext("pointer"));
-  assert.ok(await page.evaluate(() => isTutorialOpen()), "and comes after it");
-  await page.locator("#tutorial-dismiss").tap();
+  // SUN-FIRST-FIFTEEN-01: the card about the numbers comes with the first answers that have one under them, not before.
+  const early = await page.evaluate(() => { let seen = isTutorialOpen(); while (sceneReveal && turnNext("pointer")) seen ||= isTutorialOpen() && !gameplayChoiceButtons().some(b => b.innerHTML.includes("choice-effects")); return seen; });
+  assert.equal(early, false, "the card comes before there is a number to explain");
+  await page.evaluate(() => { tutorialAfterFirstOrder = false; dismissTutorial(); });
   await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
   await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
   const lena = await page.evaluate(() => document.getElementById("scene-image").src);
@@ -184,7 +184,7 @@ async function oneConversation(browser, home) {
   const bar = () => page.evaluate(() => [...document.querySelectorAll("#turn-bar button")].filter(b => b.offsetWidth && getComputedStyle(b).visibility === "visible").sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.textContent.replace("▾", "").trim()));
   if (await page.evaluate(() => turnPictureAlone())) { assert.deepEqual(await bar(), ["Show all", "Read on"], "on a new picture"); await page.evaluate(() => turnNext("pointer")); }
   assert.deepEqual(await bar(), ["Picture only", "Show all", "Read on"], "while there is more to read");
-  assert.equal(await page.locator("#story p.spoken > img").count(), 0, "no second face for somebody who is in the picture");
+  assert.equal(await page.locator("#story p.spoken > .face-crop").count(), 0, "no second face for somebody who is in the picture");
   for (let at = await page.evaluate(() => turnAt); await page.evaluate(() => !!sceneReveal); at++) {
     await page.locator("#main").tap({ position: { x: 190, y: 120 } });
     assert.equal(await page.evaluate(() => turnAt), at + 1, "a tap turns one page");

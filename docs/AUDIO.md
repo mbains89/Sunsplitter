@@ -6,7 +6,7 @@ Every sound but the spoken lines is made in the browser with Web Audio while the
 
 ## Ambient beds
 
-One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene must be added there or the check fails.
+One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene must be added there or the check fails. Go by where its words happen, not by its picture. In free time the bed also says which room on the ship the scene's door is in (`shipDoorPlace` in `src/ship-people.js`), so a wrong bed puts somebody in the wrong room.
 
 | Bed | Where | What you hear |
 |---|---|---|
@@ -30,7 +30,11 @@ One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene m
 
 A Commander's past can move one of its own scenes to another place (`SOUND_PAST_BEDS`): the strike turns the pumps off, and the bus driver opens a window at each end.
 
-Ten emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
+Fifteen emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
+
+**From one scene to the next (phone).** The answer to an order is read on the old picture, and the old room, its music and its alarm go on until it has been read. Then the new ones come in.
+
+**Looking into a room, in free time.** You hear the room (`soundRoomBed`), and the corridor again when you come out. A room that is still shut has the derelict bed: nothing runs in there. "Open it" puts the lamp on.
 
 ## Music
 
@@ -40,20 +44,21 @@ The cues share one figure (A, D, E).
 |---|---|
 | theme | Title, intro, every ending, What Remains, gallery, the memory board until the first night is shown |
 | close | Private hours, while the partner is alive and aboard. Tempo, pitch and lead instrument depend on who it is |
+| date | The same tune as close, 3 dB quieter: a date, an hour in the baths, the first time the two of you stand too near |
 | company | The crew in one room with nothing on fire, while at least three of them are left. Through a small speaker in `warmth_music` |
 | far | Stopped beside something that is not the ship, or looking a very long way. On the memory board, once the first night has been shown. In the cinema it is the film's own music, through a small speaker |
 | past | Only in a run where the Commander was given a past: the early event, Elias and his file, the late scene. A judge has a bell, a strike leader a squeezebox, a captain a swell with a knock in it, and the bus driver an engine ticking over |
 | play | A puzzle, a joke or a small mystery, with nobody in danger from it: the small games, the cat |
-| strain | An order is wanted and every answer costs somebody. On the asking, never on the result |
+| strain | An order is wanted and every answer costs somebody. Every emergency that is shown on the ship (`SHIP_ALARMS`) has it. On the asking, never on the result |
 | loss | Once, after a scene in which someone dies, when its last paragraph is on screen |
 
-A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_FAR_SCENES`, `SOUND_PAST_SCENES`, `SOUND_PLAY_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
+A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_DATE_SCENES`, `SOUND_FAR_SCENES`, `SOUND_PAST_SCENES`, `SOUND_PLAY_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
 
 ## Named sounds
 
-`SOUND_TOUCHES` pairs a few words of story text with one short sound: a knock, a radio clicking on, the drive winding down. The sound waits until those words are on the screen and there has been time to read as far as them. It plays once, not on a resume, and one at a time. Words that a run does not print make no sound, and the words may be in a reply.
+`SOUND_TOUCHES` pairs a few words of story text with one short sound: a knock, a radio clicking on, the drive winding down. The sound waits until those words are on the screen and there has been time to read as far as them. It plays once, not on a resume, and one at a time. When the page is turned first, it's heard then or not at all. Words that a run does not print make no sound, and the words may be in a reply.
 
-If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them. A scene told two or three ways (`src/tellings-*.js`) needs a row for each telling that names a sound.
+If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them, and none of the quotation marks or "says Vess" of a spoken line, because a conversation is printed without them. A scene told two or three ways (`src/tellings-*.js`) needs a row for each telling that names a sound.
 
 ## Rules
 
@@ -65,6 +70,8 @@ If you edit a line that carries one, the check names it. Update the words in `SO
 ## The setting
 
 Sound: on, low or off, on the title and in the in-run Menu, kept in `sunsplitter_sound_v1`. On is the default. Browsers allow sound only after a tap or a key, so the title is silent until then. While it is off, no audio is created. A hidden tab stops the audio clock. On an iPhone the silent switch is respected where Safari allows it.
+
+After a call or another app, Safari can come back saying that sound is running while its clock stands still, or never answer when it's asked to go on. So the player stops and starts the clock when you come back, and watches it after that: two seconds without moving, and it's stopped and started again; four, and the next tap makes a new one.
 
 ## Voices
 

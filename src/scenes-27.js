@@ -21,7 +21,7 @@ registerScenes({
       const orders = [
         { stayed: `You stayed with Rourke until the end.`, tried: `You spent supplies on Rourke, and he died anyway.` }[f.rourke],
         { living: `You put the living ahead of the vault.`, future: `You put the vault ahead of the living.` }[pri] || `You kept the vault and the living both on power.`,
-        { chase: { shut: `You went after the signal, and left its hatch shut.`, berthed: `You went after the signal, and brought two people to their berths.`, stripped: `You went after the signal, and stripped the tug that was sending it.`, answered: `You went after the signal, and answered it.` }[f.tug] || `You went after the signal.`, ignore: `You let the signal go by.`, study: `You had the signal studied, and held your course.` }[f.signal],
+        { chase: { shut: `You went after the signal, and left its hatch shut.`, berthed: `You went after the signal, and brought two people to their berths.`, stripped: `You went after the signal, and stripped the tug that was sending it.`, answered: `You went after the signal, and answered it.` }[f.tug] || `You went after the signal.`, ignore: `You let the signal go by.`, study: `You had the signal studied, and held your course.`, answer: `You answered the signal, and held your course.`, light: `You held your course, and left a light behind for the signal.` }[f.signal],
         { off: `You silenced the voice in the vault.`, on: `You let the voice in the vault go on talking.`, restricted: `You kept the voice in the vault behind two keys.` }[f.vault_voice],
         { present: `You sat with Sela at her circles.`, ignored: `You told Sela the ship runs on numbers, not pigment.` }[f.sela_attention],
         { opened: `You opened the sealed section.`, sealed: `You left the sealed section shut.`, scanned: `You scanned the sealed section, and left it shut.` }[f.abandoned],
@@ -58,7 +58,7 @@ registerScenes({
       const privateMemory = lastPrivateMemory();
       if (privateMemory) t += `\nThere isn't a box for this one. ${privateMemory}\n`;
       if (state.flags.sun_doctrine && lastOrderLooksBack()) t += `\n${lastOrderLooksBack()}\n`; // SUN-SHORT-HUBS-01
-      t += `\nAt the bottom there's a line for your name. Under that there's one more line, for the last order, and it's blank.`;
+      t += `\nAt the bottom there's a line for your name. Under that there's one more line, LAST ORDER, and it's blank.`;
       return t;
     },
     get choices() {

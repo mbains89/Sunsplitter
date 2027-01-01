@@ -56,7 +56,7 @@ registerScenes({
       });
     },
     asks: () => [
-      state.flags.list_read && { who: isAlive("jiro") ? "jiro" : "elias", say: "What happens if they cut one?", answer: isAlive("jiro") ? "Jiro: The ship goes round it. They'd have to cut all twenty-three. It's taken them this long to find a knife." : "Elias: Nothing. The ship goes round it. They'd have to do all twenty-three." },
+      !nearlyAlone() && state.flags.list_read && { who: isAlive("jiro") ? "jiro" : "elias", say: "What happens if they cut one?", answer: isAlive("jiro") ? "Jiro: The ship goes round it. They'd have to cut all twenty-three. It's taken them this long to find a knife." : "Elias: Nothing. The ship goes round it. They'd have to do all twenty-three." },
       !nearlyAlone() && { who: "sela", say: "Who do you think it was?", answer: "Sela: Somebody who was cold. I would sooner not know which of us it was." }
     ].filter(ask => ask && isAlive(ask.who)),
     get choices() {
@@ -83,14 +83,14 @@ registerScenes({
 
   patch_fails: {
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
-    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The ship has to be turned before the drive is lit, and she turns on Deck 4.
+    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `You've said to go down to the planet. The ship has to be turned to face it before the drive is lit, and all the strain of that comes on Deck 4.
 
-${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
+${state.flags.ship_memory === "open_wound" ? "The seam there never got its seal, and it" : "The patch there was cut thin, and it"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
 
-You can still hold the turn. You'd get your heading, and the ring would be open to it. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
+You can still finish the turn. You'd get to the planet, and the hull would be torn open on that side. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
     choices: [
-      { text: "Hold the turn. The hull will be damaged.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
-      { text: "Stop the turn. Find some other way to finish.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
+      { text: "Finish the turn. The hull will tear.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
+      { text: "Stop the turn. Give up on the planet.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
     ],
     image: "images/vent.jpg"
   },
@@ -160,7 +160,7 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
           : postedWindow ? `You still have no destination. Jiro's window at the rogue planet is still on the board, and the hard turn toward it has already failed once. Deck 4 will not carry it again.\n\n`
           : `You still have no destination. The hard turn toward one has already failed once, and Deck 4 will not carry it again.\n\n`;
       } else if (state.flags.planet === "committed") {
-        t += `The course is still locked on the rogue planet. You can hold it, change it, or give it up.\n\n`;
+        t += `The course is still locked on the rogue planet. That's only where she's pointed. It isn't the last order.\n\n`;
       } else {
         t += `You still have no destination. There's one planet that you could reach: no star, ice over rock.${postedWindow ? ` There is one pass at it, on the board.` : state.flags.planet === "deferred" ? ` You told it to wait.` : ``} You can set course for it, or decide that you don't need a destination.\n\n`;
       }
@@ -217,24 +217,30 @@ You can still hold the turn. You'd get your heading, and the ring would be open 
         const effects = { cohesion: -HUNGRY_COHESION - (order.by === "rough" ? 3 : 0) };
         if (order.by === "rough") effects.integrity = -4;
         if (state.supplies) effects.supplies = -state.supplies;
-        opts.push({ text: "Set a course. They'll go hungry to get there.", next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
+        opts.push({ text: `${committed ? "Keep going" : "Set a course"}. ${nearlyAlone() ? "You'll" : "They'll"} go hungry to get there.`, next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
           reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `Tomas: We'll have this on the ground. I'd like to know what it tastes like on the ground.` }]
+            : nearlyAlone() ? [`You say it in the mess, at supper. ${lastOneName() ? `${lastOneName()} says nothing, and takes the plates away` : `Then you take the plate away`}. ${lastOneName() ? "They're" : "It's"} still full.`]
             : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
       // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to the last scene of another ending
       // unless The Yellow Circle is ahead.
       // Comfort path needs living-side trust. Advertised supplies min is an immediate paid fuel cost.
-      if (!debt.includes("amara") && !debt.includes("tomas")) {
+      // SUN-LAST-ORDERS-OPEN-01: with too little for that, they can still be warm on what there is. Without it a worn ship on empty stores had one
+      // order left that anybody could press. It is paid with everything, and the crew can see the bottom of it.
+      const wary = debt.includes("amara") || debt.includes("tomas");
+      if (state.supplies < (wary ? 18 : 15)) {
+        opts.push({ text: `${committed ? "Give up on the planet. " : ""}Burn the last of the fuel, and be warm while it lasts.${wary ? " Some won't thank you." : ""}`, next: "circle_count", flag: { final: "comfort" }, effects: whatThereIs({ cohesion: wary ? 8 : 5, supplies: state.supplies }), lean: { living: 2 }, reply: orderAnswer("comfort") });
+      } else if (!wary) {
         opts.push({ text: (committed ? "Give up on the planet." : "Don't go anywhere.") + " Use the fuel to live well.", next: "circle_count", flag: { final: "comfort" }, effects: { supplies: -15 }, requires: { supplies: { min: 15 } }, lean: { living: 3 }, reply: orderAnswer("comfort") });
       } else {
-        opts.push({ text: "Use the fuel to live well anyway. Some won't thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { cohesion: -4, supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
+        opts.push({ text: "Use the fuel to live well anyway. Some won't thank you.", next: "circle_count", flag: { final: "comfort" }, effects: { ...whatThereIs({ cohesion: 4 }), supplies: -18 }, requires: { supplies: { min: 18 } }, lean: { living: 2 }, reply: orderAnswer("comfort") });
       }
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn round. Go back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
       if (!state.flags.last_tx_spent) {
         opts.push({ text: "Send one last message, and go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
       }
-      opts.push({ text: "Keep them alive, a day at a time. No destination.", next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
+      opts.push({ text: `${nearlyAlone() ? "Keep going" : "Keep them alive"}, a day at a time. No destination.`, next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
       // SUN-ENDINGS-EARNED-01: the form with the figures on it used to stand in front of every last order. Read it or don't.
       if (!state.flags.form && holdOffered) opts.push({ text: "First, look back at what you ordered, and who's left.", next: "reckon_summary" });
       return opts;

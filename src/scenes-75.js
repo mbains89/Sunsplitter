@@ -30,7 +30,7 @@ function stopsEndingLine(title) {
     if (title === "Landfall") lines.push(`There are eighty-four pairs of boots along the inside of the hatch, in order of size. Nobody here is small enough for any of them. They get dusted every week.`);
     else if (title === "The Way Back") lines.push(`The crate of boots is strapped down by the hatch, facing home. Nobody has said who they might fit.`);
     else lines.push(`There is a crate of small boots in the stores. Every so often somebody goes in to count them, and comes out in a better mood.`);
-  } else if (f.barge === "vault") lines.push(`One bank of the vault has another ship's number on it. It gets the same rounds as the rest.`);
+  } else if (f.barge === "vault") lines.push(f.turn_stop === "vault" ? `One bank of the vault went on without you with another ship's number on it. It'll keep the cold.` : `One bank of the vault has another ship's number on it. It gets the same rounds as the rest.`);
   return lines.join(" ");
 }
 
@@ -180,7 +180,8 @@ It's boots. They are children's boots, brown, with a lace and a strap. There are
       { text: "The vault parts.", next: "course_back", effects: { embryos: 10, integrity: 2 }, flag: { barge: "vault" }, lean: { future: 2 }, affinity: { elias: 3 },
         reply: [`The cooling bank slides into the empty place in the racks, and clicks. For the first time since you left, the vault stops asking for anything.`] },
       { text: "The seed and the tins.", next: "course_back", effects: { supplies: 11 }, flag: { barge: "seed" }, lean: { living: 1 }, affinity: { amara: 4 },
-        reply: [{ who: "amara", text: `"Peaches," says Amara, from inside the crate. There is a silence. "Nobody is to speak to me until I've counted them."` }] },
+        get reply() { return isAlive("amara") ? [{ who: "amara", text: `"Peaches," says Amara, from inside the crate. There is a silence. "Nobody is to speak to me until I've counted them."` }]
+          : [`It takes two trips. At the bottom there are tins of peaches, and the labels are still bright. One tin is put by for a bad day, and there's a vote on what counts as one.`]; } },
       { text: "The hull plate.", next: "course_back", effects: { integrity: 10 }, flag: { barge: "plate" }, affinity: { mira: 4 },
         reply: [`It goes on over the worst of the patches, and it's the wrong shade by about a year of sunlight. You can always tell, afterward, which part of your ship was meant for the other one.`] },
       { text: "The boots.", next: "course_back", effects: { cohesion: 7 }, flag: { barge: "boots" }, lean: { future: 1, living: 1 }, affinity: { mira: 3, lena: 3 },

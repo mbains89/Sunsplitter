@@ -5,8 +5,8 @@
 Object.assign(TOLD_AGAIN, {
   wake: () => {
     const lena = isAlive("lena") && isAlive("rourke"), elias = isAlive("elias");
-    let t = `You wake up on a cot in the medical bay of the Sunsplitter. She was built to carry thousands of people away from Earth. She left in the night, in a hurry, with nine.`;
-    if (lena) t += `\n\nA man is dying on the next cot. The docking ring tore open, with him in it. Dr. Lena Voss is counting his breaths for him, out loud.
+    let t = `You wake up on a cot in the medical bay${lena ? "" : " of the Sunsplitter"}.`; // the title has just said what ship she is
+    if (lena) t += ` A man is dying on the next one. The docking ring tore open, with him in it. Dr. Lena Voss is counting his breaths for him, out loud.
 
 Lena: This is Rourke. He's got an hour, if I'm lucky. You're awake, so that's one thing.`;
     if (elias) t += `\n\nElias Kane, from security, is at the hatch with his arms folded.
@@ -65,32 +65,31 @@ Mira: Embryos. A hundred and forty thousand and six. The ship was built round th
       : `There's a hatch here that isn't on your plan of the ship, and it's open. It's freezing in there. There are glass cylinders down both sides, as far as you can see. Every one of them has an embryo in it.`;
     if (isAlive("elias")) t += `\n\nElias: They're the next people there'll be. ${f.elias_power === "high" ? `You gave me the keys. I'd use them on this door.` : f.elias_power === "limited" ? `I'd keep this room running. Your call.` : `I'd keep this room running, whatever it costs.`}`;
     if (isAlive("lena")) t += `\n\nLena: ${f.lena_authority === true ? `You gave me the ones who are breathing.` : f.lena_authority === false ? `I suppose that you'll have to approve this as well.` : `There are people out here, too.`} It's eleven degrees in their bunks.`;
-    return `${t}\n\n${mira ? `Mira: There isn't the power for both. I could make it up out of the stores. What gets the heat: the vault, the bunks, or both?` : `There isn't the power to heat the vault and the bunks. Which one goes short?`}`;
+    return `${t}\n\n${mira ? `Mira: There isn't the power for both. I could make it up out of the stores. What gets it: the vault, the bunks, or both?` : `There isn't the power for the vault and the bunks. Which one goes short?`}`;
   },
 
   status: () => {
     const f = state.flags, terms = runTerms();
     const weak = !!(terms && terms.slip.integrity), thin = !!(terms && terms.slip.supplies);
     const n = visibleLivingCrewCount(), lena = isAlive("lena"), elias = isAlive("elias");
-    let t = `Everybody who can stand has come to hear your first order. There ${n === 1 ? "is" : "are"} ${["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][n]}, besides you.${isAlive("rourke") ? "" : ` There's one more behind the door, with a tag on.`}`;
+    let t = `Everybody who can stand has come to hear what you want done. There ${n === 1 ? "is" : "are"} ${["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][n]}, besides you.${isAlive("rourke") ? "" : ` There's one more behind the door, with a tag on.`}`;
     const people = [];
     if (isAlive("amara")) people.push(`Amara Vale, who grows the food, has soil up to her elbows.`);
     if (isAlive("sela")) people.push(`Sela is twenty, and nobody has given her a job. She's painting a yellow sun on the wall.`);
     if (people.length) t += `\n\n${people.join(" ")}`;
+    if (isAlive("sela")) t += `\n\nSela: It is not a sun. It is a circle.`;
     const life = weak ? "forty-six" : "sixty-two", weeks = thin ? "three" : "five";
     if (isAlive("mira")) {
-      t += `\n\nMira: Drive, none. Life support, ${life} percent. ${f.vault_priority === "living" ? `That's with what you took from the vault. ` : f.vault_priority === "future" ? `The vault has the rest. ` : ``}Food and water, ${weeks} weeks, if nobody enjoys it.
-
-Mira: The breach on Deck 3 is sealed${weak ? `, and it's coming open again at the edges` : `, for now`}. Under Destination there's nothing written.`;
+      t += `\n\nMira: Drive, none. Life support, ${life} percent. ${f.vault_priority === "living" ? `That's with what you took from the vault. ` : f.vault_priority === "future" ? `The vault has the rest. ` : ``}Food and water, ${weeks} weeks, if nobody enjoys it. The breach on Deck 3 is sealed, ${weak ? `and coming open again` : `for now`}. Under Destination there's nothing written.`;
     } else t += `\n\nThe rest of it is on the board: no drive, life support at ${life} percent, and ${weeks} weeks of food if nobody enjoys it. Next to DESTINATION there's nothing written at all.`;
     if (elias) t += `\n\nElias: And nobody's coming to help.${f.elias_power === "high" ? ` My work rota starts in forty minutes.` : f.elias_power === "limited" ? ` I haven't drawn up a rota. I'd like that noticed.` : ``}`;
-    const list = lena && f.lena_authority === true ? `My list's on the medical door. Nobody else had to sign it. ` : lena && f.lena_authority === false ? `My list's on the medical door. I've ruled a line for you to sign on. ` : ``;
+    const asked = lena && f.lena_authority === true ? `You said that the medicine's mine to decide. This isn't.` : lena && f.lena_authority === false ? `You wanted to be asked first. So I'm asking.` : `Well, Commander?`;
     if (terms && terms.promise) {
-      t += `\n\n${lena ? `Lena: ${list}Well? What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
+      t += `\n\n${lena ? `Lena: ${asked} What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
       if (elias) t += `\n\nElias: That isn't an order, Commander. It's a wish.\n\nYou: Then get it done.`;
       return `${t}\n\nIt gets half a laugh out of somebody at the back, and people stand up a little straighter.\n\n${lena ? `Lena: Good. And what comes first?` : `So what comes first?`}`;
     }
-    return `${t}\n\n${lena ? `Lena: ${list}Well, Commander? What comes first?` : `They're waiting. What comes first?`}`;
+    return `${t}\n\n${lena ? `Lena: ${asked} What comes first?` : `They're waiting. What comes first?`}`;
   },
 
   seal_or_food: () => {
@@ -127,7 +126,7 @@ Mira: The breach on Deck 3 is sealed${weak ? `, and it's coming open again at th
     if (isAlive("tomas") && isAlive("jiro") && !f.pair_grudge && !f.tomas_scapegoated) walk.push(`Tomas and Jiro are mending the same seam, with one wrench between them and a great deal of politeness.`);
     walk.push(`${{
       living: `It's warm in the corridors now, on what was the vault's power.`,
-      future: `There's frost on the inside of the observation window. The heat is in the vault, where you sent it.`
+      future: `There's frost on the inside of the observation window. The power is in the vault, where you sent it.`
     }[f.vault_priority] || `All round you there are rows of bunks, made up for people who never came.`}`);
     walk.push(isAlive("elias") ? `You've an hour before Elias wants a word with you. Who do you go and see?` : `You've an hour that nobody else wants. Who do you go and see?`);
     return walk.join("\n\n");
@@ -194,7 +193,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
       loop: ` The loop that you gave the coolant to is all that's still running in there.`,
       medical: ` The coolant that would have saved it is in Lena's sterile field.`,
       split: ` It had half a tank, and it needed a whole one.`
-    }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` You've had them on half rations for two days, so they'll use up the air fast.` : ``}`.trim();
+    }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` They've been on half rations, and they're weak already.` : ``}`.trim();
     if (why) t += `\n\n${why}`;
     if (mira) t += `\n\nMira: I can let the air out of that section. They die, and the rest of us are safe. Or I can cut the door. ${f.priority === "repairs" ? `We did those seals first, so if the cut runs, it'll run slowly.` : `If the cut runs, it takes this section too.`}`;
     if (isAlive("elias")) t += `\n\nElias: Vent it. ${f.elias_power === "high" ? `I can have it done before you've finished nodding.` : f.elias_power === "limited" ? `When you say, Commander.` : `Now.`}`;
@@ -202,7 +201,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
     if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that you would not let them have me.`;
     if (isAlive("tomas")) t += `\n\nTomas doesn't say anything. He's looking at you.`;
-    return `${t}\n\n${mira ? `Mira: ` : ``}${trapped.length ? `${trapped.length > 1 ? `Amara and Sela have` : `${crewFirstName(trapped[0])} has`} got less than four minutes of air. ` : ``}What do ${mira ? `I` : `you`} do?`;
+    return `${t}\n\n${mira ? `Mira: ` : ``}${trapped.length ? `${inWords(trapped)} ${trapped.length > 1 ? `have` : `has`} got less than four minutes of air. ` : ``}What do ${mira ? `I` : `you`} do?`;
   },
 
   // SUN-AFTER-THE-RING-01: the first quiet hour. What was done in the ring is told by the helpers that both tellings have.,
@@ -248,7 +247,7 @@ Lena: Any more days like this one, and it's fewer. You're allowed to say somethi
     }[f.leadership] || `He stands up when he sees you. He always does.`}
 
 Elias: I checked the names on the pad, Commander. Two people were taken off the list to get you aboard. They're still on the ground.${{
-      vent: `\n\nElias: You gave the order for the lower ring yourself. You didn't hide behind anybody. I noticed.`,
+      vent: f.ring === "fault" ? `\n\nElias: You gave the order for the lower ring yourself. Then we put down something else. I noticed that as well.` : `\n\nElias: You gave the order for the lower ring yourself. You didn't hide behind anybody. I noticed.`,
       cut: `\n\nElias: I nearly said it at the lower ring. You were spending hull on people I'd written off.`,
       self: `\n\nElias: You went into the lower ring on your stomach. That goes on the other side of the page. It doesn't come out even.`
     }[f.crisis] || ``}
@@ -353,6 +352,7 @@ ${mira ? `Mira: I can make one of them all right, the vault or the bunks. Say wh
     if (isAlive("amara")) people.push(`Amara Vale has a tray of seedlings, because there was nowhere warm to put it down.`);
     if (isAlive("sela")) people.push(`Sela is on the deck. She's twenty, and nobody has ever given her a post. There's a small yellow sun beside her, and the paint's still wet.`);
     if (people.length) t += `\n\n${people.join(" ")}`;
+    if (isAlive("sela")) t += `\n\nSela: That is a circle, Commander. Please mind the edge.`;
     if (isAlive("mira")) t += `\n\nMira: Worst first. We've got no destination, and no main drive. The breach on Deck 3 has a patch on it${weak ? `, and the edges are lifting` : `, and it's only a patch`}.
 
 Mira: Life support's at ${life} percent${f.vault_priority === "living" ? `, and some of that is the vault's` : f.vault_priority === "future" ? `, because you told me to leave the vault its share` : ``}. There's food and water for ${weeks} weeks, if we're strict.`;
@@ -411,8 +411,8 @@ Mira: Life support's at ${life} percent${f.vault_priority === "living" ? `, and 
       rebuild: `Amara has old couplings all over the common table. She's trying each of them on each of the others, to see who gets on.`
     }[f.hydro] || `Amara's in the common area with both hands round a cup. It's been cold since breakfast.`} There are two on her boarding list who haven't answered since the breach. Every morning she calls them on the intercom, and leaves it open for a minute afterward.`);
     walk.push(`${{
-      living: `Somebody has left a cup in the observation blister. It's warm enough to sit there now. The heat was the vault's, and you moved it.`,
-      future: `Nobody goes to the observation blister any more. The glass has gone white. The vault has the heat, because you gave it to them.`
+      living: `Somebody has left a cup in the observation blister. It's warm enough to sit there now. The power was the vault's, and you moved it.`,
+      future: `Nobody goes to the observation blister any more. The glass has gone white. The vault has the power, because you gave it to them.`
     }[f.vault_priority] || `In the observation blister the walls are putting on a dawn. They've got the pink right, and there's nobody there to tell them.`} The sign on the star tracker says BACK SOON.`);
     if (isAlive("tomas") && isAlive("jiro") && !f.pair_grudge && !f.tomas_scapegoated) walk.push(`There are two people in one of the trunks, not speaking. It's Tomas and Jiro. They've started on the same seam from both ends. There's one wrench between them, and each of them would sooner use his fingers than ask.`);
     if (isAlive("elias")) walk.push(`Elias is at the last hatch, and he wants you. "Finish your round," he says. "I can wait for one more."`);
@@ -541,7 +541,7 @@ Elias: ${{
     }[f.leadership] || `It won't take long.`}
 
 Elias: That seat of yours had somebody else's name on it. You decided something, and they stayed on the ground. I haven't shown this to anybody.${{
-      vent: `\n\nElias: Then there was the lower ring. You said that it was your order, so that everybody could hear. I've put that in here as well.`,
+      vent: f.ring === "fault" ? `\n\nElias: Then there was the lower ring. The log says pressure failure. In here I've put what happened.` : `\n\nElias: Then there was the lower ring. You said that it was your order, so that everybody could hear. I've put that in here as well.`,
       cut: `\n\nElias: Then there was the lower ring. You spent hull on two people. I'd have left them. I read all of this again that night.`,
       self: `\n\nElias: Then there was the lower ring. You went in on your own legs. I've written it on the back of this. It's a lot shorter than the front.`
     }[f.crisis] || ``}

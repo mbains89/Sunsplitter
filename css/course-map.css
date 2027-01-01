@@ -38,19 +38,16 @@
 .course-yellow { fill: #0b0d10; stroke: #ffcb3d; stroke-width: 1.7; }
 .course-button { fill: #0d2a33; fill-opacity: 0.82; stroke: #7fd6ea; stroke-width: 1.1; }
 .course-go { fill: none; stroke: #9be9fa; stroke-width: 1.8; }
-.course-map text,
-.deck-plan text { font-family: var(--font-ui); paint-order: stroke; stroke: #05070a; stroke-width: 3px; stroke-linejoin: round; }
+.course-map text { font-family: var(--font-ui); paint-order: stroke; stroke: #05070a; stroke-width: 3px; stroke-linejoin: round; }
 .course-label { font-size: 15.5px; font-weight: 600; fill: #eceff2; }
 .course-label-here { font-size: 17px; fill: #ffcf66; }
 .course-label-missed,
 .course-label-none { font-weight: 400; fill: #a3adb6; }
 .course-note { font-size: 12.5px; fill: #b4bdc6; }
 
-/* A mark or a shut room that can be tapped, and the button that it found. */
-.course-map [data-go],
-.deck-plan [data-go] { cursor: pointer; }
-.drawing-pointed .course-button,
-.drawing-pointed .deck-edge { stroke: var(--focus); stroke-width: 2.5; }
+/* A mark that can be tapped, and the button that it found. */
+.course-map [data-go] { cursor: pointer; }
+.drawing-pointed .course-button { stroke: var(--focus); stroke-width: 2.5; }
 #choices .drawing-picked { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* SUN-SELA-CARD-01 (L-098): Sela's card (listCardHtml, src/scenes-137.js). Real text, so it can be read, zoomed and read aloud.
@@ -79,17 +76,17 @@
 .blessing p.blessing-title { margin: 0 0 8px; text-align: center; font-size: 1.3em; }
 .blessing ol { margin: 0; padding: 0; list-style: none; }
 .blessing li { display: grid; grid-template-columns: 0.8em 1.7em 1fr auto; column-gap: 5px; align-items: baseline; }
-.blessing li::before { content: ""; color: #8a6400; }
+.blessing li::before { content: ""; color: #5c4200; }
 .blessing li.blessing-done::before { content: "\2713"; content: "\2713" / ""; }
 .blessing-paces { text-align: right; }
-.blessing-paces, .blessing-hymn { color: #4d4736; font-size: 0.88em; }
+.blessing-paces, .blessing-hymn { color: #3f3a2c; font-size: 0.88em; }
 .blessing-line { padding-left: 5px; }
 /* Once it has been read, the ticks make room for the rings. */
 .blessing-read li { grid-template-columns: 1.7em 1fr auto; }
 .blessing-read li::before { display: none; }
 /* The big letters have been gone over twice. */
 .blessing-line b { font-weight: 400; font-size: 1.18em; line-height: 1; -webkit-text-stroke: 0.6px currentColor; }
-.blessing-read .blessing-line b { display: inline-block; width: 1.1em; margin: 0 3px 0 0; text-align: center; border-radius: 50%; box-shadow: 0 0 0 1.5px #a87900; }
+.blessing-read .blessing-line b { display: inline-block; width: 1.1em; margin: 0 3px 0 0; text-align: center; border-radius: 50%; box-shadow: 0 0 0 1.5px #7d5a00; }
 
 /* Whoever has asked for another typeface gets print in place of handwriting. */
 html[data-reading-font] .blessing { font-family: var(--font-ui); font-size: calc(15px * var(--reader-size, 1)); }

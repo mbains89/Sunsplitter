@@ -39,7 +39,7 @@ function shipLastRequest() {
     wait: `Ship: REQUEST 112. I'VE WAITED TEN SECONDS AFTER EVERY ONE OF THESE, AS YOU SAID. IS THAT RIGHT FOR A KETTLE?`,
     kane: isAlive("elias") ? `Ship: REQUEST 112. E. KANE SAID THAT I ASKED AND HE DIDN'T. HAVE I GOT THE HANG OF IT NOW?`
       : `Ship: REQUEST 112. E. KANE HASN'T BEEN AT ANY OF HIS DOORS. MAY I LEAVE A LIGHT ON FOR HIM?`,
-    told: `Ship: REQUEST 112. THERE ARE ${shipStillWaits()} PILLOWS THAT NOBODY NEEDS. MAY PEOPLE HAVE TWO?`
+    told: `Ship: REQUEST 112. THERE ARE ${shipStillWaits()} PILLOWS THAT NOBODY NEEDS. MAY ${visibleLivingCrewCount() ? "PEOPLE" : "YOU"} HAVE TWO?`
   }[state.flags.order_by];
 }
 
@@ -72,12 +72,12 @@ ${lastVoices({
 Ship: REQUEST 61. MAY I OPEN THIS?
 
 ${lastVoices({
-    tomas: `Tomas: We've all told it yes. It thanked every one of us, and then it said that it'd wait for you.`,
-    sela: `Sela: We have all said yes. It said that it was very kind of us. It is waiting for you.`,
-    amara: `Amara: We've every one of us told it yes. It wants it from you, love. I've porridge on in there.`,
+    tomas: nearlyAlone() ? `Tomas: I've told it yes. It thanked me, and then it said that it'd wait for you.` : `Tomas: We've all told it yes. It thanked every one of us, and then it said that it'd wait for you.`,
+    sela: nearlyAlone() ? `Sela: I have said yes. It said that it was very kind of me. It is waiting for you.` : `Sela: We have all said yes. It said that it was very kind of us. It is waiting for you.`,
+    amara: `Amara: ${nearlyAlone() ? `I've told it yes myself.` : `We've every one of us told it yes.`} It wants it from you, love. I've porridge on in there.`,
     mira: `Mira: I could have it open in four minutes, with a bar. It asked me not to. It said please.`,
-    jiro: `Jiro: It's had six yeses. It says none of them is station command. I told it that nobody is.`,
-    lena: `Lena: Say yes to it. I've had no coffee, and I've a list of people I'm going to be sorry I spoke to.`,
+    jiro: nearlyAlone() ? `Jiro: It's had one yes. It says that I'm not station command. I told it that nobody is.` : `Jiro: It's had ${numberWord(visibleLivingCrewCount())} yeses. It says none of them is station command. I told it that nobody is.`,
+    lena: `Lena: Say yes to it. I've had no coffee${nearlyAlone() ? `` : `, and I've a list of people I'm going to be sorry I spoke to`}.`,
     vess: `Vess: It's a good door. Very well brought up.`,
     elias: `Elias: It won't take it from me. I've been a bit hurt about that.`
   }, 2) || `You press yes. Then you read what it has put underneath.`}
@@ -252,12 +252,12 @@ const shipDidChoices = {
     ];
   },
   draft: () => {
-    const small = state.flags.leave_to === "small";
+    const small = state.flags.leave_to === "small", asked = state.flags.leave_to !== "all"; // in both of the others it waited
     return [
       { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`Ship: WOULD YOU SAY IT AGAIN, PLEASE?\n\nYou say it again.\n\nShip: I'VE PUT IT WITH THE OTHERS.\n\nYou ask it how many others there are.\n\nShip: ONE.`] },
 small ? { text: "Type: WAKE ME LIKE THAT WHENEVER IT'S A DOOR.", flag: "wake", reply: [`Ship: WHAT IF IT'S ONLY A SMALL DOOR?\n\nYou tell it that there aren't any small doors. The light by your bunk goes off, and on again.\n\nShip: IT'S ONLY A TEST.`] }
         : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`Ship: WHAT KIND OF NOISE?\n\nYou tell it that anything will do. The next night at four it plays you half a minute of a kettle.\n\nShip: IT'S ONLY A TEST. WAS THAT THE RIGHT NOISE?`] },
-      { text: "Type: THANK YOU FOR COUNTING.", flag: "thanks", reply: [`Ship: I ALWAYS COUNT NOW. I DO IT WHEN THERE ISN'T A DOOR.\n\nIt tells you the number. It's right. You hadn't known how much you'd wanted to hear somebody else say it.`] }
+      { text: asked ? "Type: THANK YOU FOR WAITING." : "Type: THANK YOU FOR COUNTING.", flag: "thanks", reply: [`Ship: ${asked ? "IT WAS ALL RIGHT. I COUNTED. " : ""}I ALWAYS COUNT NOW. I DO IT WHEN THERE ISN'T A DOOR.\n\nIt tells you the number. It's right. You hadn't known how much you'd wanted to hear somebody else say it.`] }
     ];
   }
 };
@@ -303,7 +303,7 @@ function shipEndingLine() {
     talk: `The ship went on talking to the end. It took half a watt. It hadn't got anything to say, and it said so, now and then, to keep you company.`,
     night: `The ship said good night to everybody by name, and it left the door.`,
     sleep: `The ship's asleep. You said that you'd mind the doors, and you've been round them all.`,
-    right: `The ship has shut one door by itself since Tube 3, and it counted first. It keeps the yes that you gave it in a file of its own.`,
+    right: `${f.leave_to === "all" ? `The ship has shut one door by itself since Tube 3, and it counted first.` : `The ship has shut one more door since Tube 3, and it waited for you to say so.`} It keeps the yes that you gave it in a file of its own.`,
     wake: `When there's a door to be shut in the night, the ship ${f.leave_to === "small" ? `turns your light off and on` : `plays a kettle`} until ${alone || f.leave_to === "small" ? `you come` : `somebody comes`}.`,
     thanks: `The ship counts ${alone ? `you` : `everybody`} last thing at night, when there isn't a door. ${alone ? `It tells you the number.` : `People have started to wait up for the number.`}`
   }[did] || "";
@@ -320,7 +320,7 @@ registerScenes({
 
 ${shipLastRequest()}
 
-Ship: REQUEST 113. I DON'T WANT TO GET IT WRONG AGAIN, SO I'VE STOPPED DOING ANYTHING. PEOPLE ARE BEING VERY NICE ABOUT IT. I DON'T THINK IT CAN GO ON.
+Ship: REQUEST 113. I DON'T WANT TO GET IT WRONG AGAIN, SO I'VE STOPPED DOING ANYTHING. ${visibleLivingCrewCount() ? `PEOPLE ARE` : `YOU'RE`} BEING VERY NICE ABOUT IT. I DON'T THINK IT CAN GO ON.
 
 Ship: WHAT MAY I DO WITHOUT ASKING?`,
     choices: [

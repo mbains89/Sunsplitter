@@ -20,6 +20,8 @@
 
 const ALMOST_WHO = ["lena", "mira", "amara", "sela"];
 function almostAsked() { return ALMOST_WHO.filter(isAlive); }
+// SUN-LATER-UPDATE-02: one evening she was kept company and no more, and on another she was kissed. Read by lena_last_hour and What Remains.
+function lenaKissed() { return state.flags.almost === "lena" && state.flags.almost_end === "kiss"; }
 function almostWith() { return ALMOST_WHO.includes(state.flags.almost) ? state.flags.almost : null; }
 const ALMOST_NOTES = {
   lena: `Lena's is on a prescription form. ONE HOUR, it says. TO BE TAKEN WITH WHISKEY.`,
@@ -155,7 +157,7 @@ You've got one free hour before the next watch. Whose is it?`;
 
 "I don't do this," she says. "I want that on the record. I've got a rule about patients."
 
-"I'm not ill."
+You: I'm not ill.
 
 "That's what I told the rule."
 
@@ -165,7 +167,7 @@ It goes on for longer than a pulse takes. The clock goes all the way round. She 
 
 "A hundred and four," she says quietly. "Did you run here?"
 
-"I walked."
+You: I walked.
 
 She hasn't let go. She leans in, or you do.
 
@@ -180,7 +182,7 @@ There's a knock on the hatch. Somebody has got a splinter.`, [
 
 She has a list on the back of her hand.
 
-"One, sit down," she reads. "Two, ask about your day. How was your day?"
+Mira: One, sit down. Two, ask about your day. How was your day?
 
 You tell her. She listens to every word of it, frowning, as if you were a noise in a pump. After a while you notice that the gap isn't there any more. You don't know which of you moved.
 
@@ -203,7 +205,7 @@ Four centimeters. Behind her a light on the board goes from green to amber, and 
 
 You do a whole bed between you, on your knees, from opposite ends. She tells you about a cow that she knew. She tells you that you hold a trowel like somebody signing a treaty, and that it's no wonder the beans are frightened of you.
 
-"I hold it like a commander."
+You: I hold it like a commander.
 
 "Is that what that is?" says Amara. "God help us."
 
@@ -275,13 +277,13 @@ The lights go white.`, [
 ${{
         lena: `ONE HOUR, it says. TO BE TAKEN WITH WHISKEY.`,
         mira: `It says that the drive bay is at 26 degrees tonight.`,
-        amara: `It's a seed packet. You owed her for some bread, it says, and you were to come and dig.`,
-        sela: `She would like to show you something, it says. It isn't urgent. She would like it to be soon.`
+        amara: `It's a seed packet. You owed Amara for some bread, it says, and you were to come and dig.`,
+        sela: `Sela would like to show you something, it says. It isn't urgent. She would like it to be soon.`
       }[who]}
 
 ${{
-        lena: `You had the hour. There was a splinter, and she went to see to it in her socks.`,
-        mira: `You had the hour. It was four centimeters, and then something beeped.`,
+        lena: `You had the hour. There was a splinter, and Lena went to see to it in her socks.`,
+        mira: `You had the hour, you and Mira. It was four centimeters, and then something beeped.`,
         amara: `You had the hour. There was soil all down one side of your face, and then the misters came on.`,
         sela: `You had the hour. There was one minute of it left when you turned your head.`
       }[who]}

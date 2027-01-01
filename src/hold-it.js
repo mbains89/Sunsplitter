@@ -23,9 +23,9 @@ const HOLD_MOVES = {
 const HOLD_SLIPS = 0.055, HOLD_ENOUGH = 0.2; // of a full grip: lost at each tick, and the least that keeps a line going
 
 const HOLD_RIDER = {
-  elias: `"Steady," says Elias. "Steady."`,
-  mira: `"Nine hundred," says Mira. "Eight-fifty. Don't tell me that you're tired."`,
-  sela: `"I can see in at the windows," says Sela. "Something is moving."`
+  elias: `"Let go of it," says Elias. "That's an order, Commander."`,
+  mira: `"Nine hundred," says Mira. "A thousand and fifty. You ought to have let go."`,
+  sela: `"You are still there," says Sela. "I can tell, because it is still moving."`
 };
 const holdTether = who => ({
   label: "Bring in the line.", art: "rope", moves: () => ["down", state.flags.tether_rushed ? "down" : "side", "down", "down"], loose: "The drum's running. Take hold again.",
@@ -105,9 +105,21 @@ function holdDraw(id) {
 }
 // The answer is one of the buttons on the screen, with the numbers that are on it.
 function holdAnswer(kind) {
+  if (holdCovered()) return holdPause();
   const { id } = holdNow, list = gameplayChoiceButtons().map(button => button.__ssChoice).filter(Boolean);
   holdClear();
   if (state.scene === id) makeChoice(list.find(HOLDS[id][kind]));
+}
+// A page, the menu or the title is over the pad: nobody is letting go of anything. It waits, and says how to go on.
+function holdCovered() {
+  return document.getElementById("game-screen").classList.contains("hidden") || !!openModalDialogElement() || ["crew-panel", "stat-panel"].some(id => crewPanelIsOpen(document.getElementById(id)));
+}
+function holdPause() {
+  if (!holdNow) return;
+  clearTimeout(holdNow.timer);
+  holdNow.down = false; holdNow.finger = null; holdNow.grip = 0;
+  holdArt();
+  holdSay("", "Press here to take hold again");
 }
 function holdTick() {
   const now = holdNow, line = now.lines[now.at];
@@ -150,10 +162,10 @@ function holdDrag(x, y) {
 function holdUp(letGo) {
   const now = holdNow;
   if (!now || !now.down) return;
+  if (!letGo) return holdPause();
   clearTimeout(now.timer);
-  now.down = false; now.grip = 0;
+  now.down = false; now.finger = null; now.grip = 0;
   holdArt();
-  if (!letGo) return holdSay("", "Press here to take hold again");
   const line = now.held ? now.lines[now.at] : "";
   holdSay(line, holdMove().says);
   if (now.held < HOLD_MIN_MS) return;
@@ -169,13 +181,15 @@ whenPageReady(() => {
   pad.addEventListener("pointerdown", event => {
     if (event.button) return;
     event.preventDefault();
-    if (holdDown(event.clientX, event.clientY)) pad.setPointerCapture(event.pointerId);
+    if (holdDown(event.clientX, event.clientY)) { holdNow.finger = event.pointerId; pad.setPointerCapture(event.pointerId); }
   });
-  pad.addEventListener("pointermove", event => holdDrag(event.clientX, event.clientY));
-  pad.addEventListener("pointerup", () => holdUp(true));
-  pad.addEventListener("pointercancel", () => holdUp(false));
+  // Only the thumb that took hold: a second finger on the pad is nobody letting go.
+  const mine = event => !!holdNow && holdNow.finger === event.pointerId;
+  pad.addEventListener("pointermove", event => { if (mine(event)) holdDrag(event.clientX, event.clientY); });
+  pad.addEventListener("pointerup", event => { if (mine(event)) holdUp(true); });
+  pad.addEventListener("pointercancel", event => { if (mine(event)) holdUp(false); });
   // Safari: a long press would pick the words up, or open a menu, and a pull would move the page.
   for (const type of ["touchstart", "touchmove"]) pad.addEventListener(type, event => event.preventDefault(), { passive: false });
   pad.addEventListener("contextmenu", event => event.preventDefault());
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { holdUp(false); if (holdNow) clearTimeout(holdNow.timer); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && holdNow && (holdNow.down || holdNow.held)) holdPause(); });
 });

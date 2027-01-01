@@ -72,6 +72,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+.scene-text, .choice-btn, .ending-text { overflow-wrap: break-word; }
 
 .sr-only {
   position: absolute !important;
@@ -223,6 +224,8 @@ body::before {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   padding-bottom: 20px;
+  scrollbar-color: var(--border) transparent; /* on a computer: the browser's own bar is white, and stands beside the story */
+  scrollbar-width: thin;
 }
 
 #title-screen, #ending-screen, #tone-screen {
@@ -328,11 +331,13 @@ body::before {
 }
 
 /* ---- 0.32 PC readiness: widescreen scene composition ---- */
-@media (min-width: 1024px) and (min-height: 640px) {
+@media (min-width: 1024px) and (min-height: 501px) {
   #app {
-    max-width: 1320px;
+    /* SUN-SCREENS-01: the picture is as tall as the room between the bars, and the words start beside it. It was 360px on most laptops. */
+    --plate-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 140px) * 784 / 1168), 46vw, 784px);
+    max-width: calc(var(--plate-w) + 860px);
     display: grid;
-    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: calc(var(--plate-w) + 16px) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 32px;
   }
@@ -354,13 +359,14 @@ body::before {
     grid-column: 1;
     grid-row: 3;
     align-self: start;
-    justify-self: center;
-    width: min(calc(100% - 32px), 48dvh, 430px);
+    justify-self: end;
+    width: var(--plate-w);
     max-width: none;
     max-height: none;
-    margin: 24px 0;
+    margin: 12px 0;
   }
 
+  /* Nobody to look at beside the faces: they have the middle. */
   #main {
     grid-column: 1 / -1;
     grid-row: 3;
@@ -370,7 +376,7 @@ body::before {
     padding: 28px 36px 32px;
   }
 
-  #scene-image-wrap.visible + #main {
+  #app:not(.free-time) > #scene-image-wrap.visible + #main {
     grid-column: 2;
     max-width: 760px;
   }
@@ -504,7 +510,7 @@ body::before {
    strength, because a reader has to be able to read it; at 48% it was about 2:1 on a phone. */
 .choice-btn:disabled .choice-label,
 .choice-btn.disabled .choice-label {
-  opacity: 0.6;
+  opacity: 0.72;
 }
 
 .choice-btn:disabled,
@@ -1029,7 +1035,7 @@ body::before {
   gap: 8px;
   min-height: 60px;
   margin: auto 0 0;
-  padding: 0 0 var(--safe-bottom, 0px);
+  padding: 0;
   background: var(--bg);
   box-shadow: 540px 0 var(--bg), -540px 0 var(--bg), 1080px 0 var(--bg), -1080px 0 var(--bg); /* out to both edges of the screen */
 }

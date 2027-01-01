@@ -82,6 +82,7 @@ function hisEndingLine() {
   if (["worn", "owed", "shop"].includes(f.coat_end)) lines.push(`There's a gray coat on the back of your chair, and no two of its buttons match.${isAlive("elias") ? ` Elias counts them when he thinks that you aren't looking.` : ""}`);
   if (f.coat_end === "bag") lines.push(`There's a coat in a bag on your shelf. All of it is there. Nobody has sewn it.`);
   if (f.coat_end === "self") lines.push(`You're on the second sleeve of the coat. The stitches are getting smaller.`);
+  if (f.coat_end === "sewn") lines.push(`There's a gray coat on the back of your chair. You sewed the buttons on yourself, and the top one's straight.`);
   if (f.coat_end === "theirs") lines.push(`There's a gray coat on the back of your chair. Every button on it was sewn by somebody different, and you can tell.`);
   if (f.coat_end === "tin") lines.push(`You rattle when you walk. It's the tin of buttons in your coat.`);
   if (f.pot_end === "seed") lines.push(isAlive("amara") && f.breath_answer !== "garden" ? `There's groundsel all through the bean rows. Amara knows whose fault it is.` : `There are forty small weeds in tins along the spine. Nobody has thrown one out.`);
@@ -190,7 +191,7 @@ You put your hand in the pocket, and it goes right through, and out at the linin
         { text: "\"You should have had the shop.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { coat_end: "shop" }, affinity: { elias: 8 }, trust: { elias: 3 }, remember: "Elias made you a coat. There's a button on it from everybody.",
           reply: [{ who: "elias", text: `"Then somebody else would have had the list," says Elias. He thinks about that for longer than you'd meant him to. "I'd have liked the bell," he says.` }] },
         { text: "\"What do I owe you?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { coat_end: "owed" }, affinity: { elias: 4 }, trust: { elias: 7 }, remember: "Elias made you a coat. There's a button on it from everybody.",
-          reply: [{ who: "elias", text: `"'Wear it out,' my uncle used to say. He said it to every one of them." Elias brushes something off your shoulder that isn't there. "It took me years to see that he meant both."` }] }
+          reply: [{ who: "elias", text: `"Nothing," says Elias. He brushes something off your shoulder that isn't there. "My uncle used to tell people to wear it until it fell apart. So do that."` }] }
       ];
     }
   },
@@ -200,7 +201,7 @@ You put your hand in the pocket, and it goes right through, and out at the linin
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (isAlive("elias")) return "lives_back"; },
     get text() {
-      return `There's a gray coat on the hook by Elias's berth. Everybody has gone past it for days, and thought that it was his.
+      return `There's a gray coat on the hook by Elias's berth. ${nearlyAlone() ? `You've` : `Everybody has`} gone past it for days, and thought that it was his.
 
 You try it on. It fits you.
 
@@ -211,10 +212,10 @@ The right pocket has a hole in it. Your hand goes in, and comes out at the linin
     get choices() {
       const alone = visibleLivingCrewCount() < 2;
       return [
-        alone ? { text: "Sew them on yourself.", next: "lives_back", flag: { coat_end: "self" }, reply: [`It takes you most of the night, and there's blood on two of them. The top one's straight.`] }
+        alone ? { text: "Sew them on yourself.", next: "lives_back", flag: { coat_end: "sewn" }, reply: [`It takes you most of the night, and there's blood on two of them. The top one's straight.`] }
           : { text: "Take it down to supper, with the tin.", next: "lives_back", effects: { cohesion: 2 }, flag: { coat_end: "theirs" }, remember: "Elias left you a coat. The others sewed the buttons on.",
             reply: [`They pass it round the table, and they sew on one each. It takes all evening. There are some left over that aren't anybody's now, and nobody gets up until those are on as well.`] },
-        { text: "Leave the buttons in the tin.", next: "lives_back", flag: { coat_end: "tin" }, remember: "Elias left you a coat, and a tin of buttons.", reply: [`You wear it open. It's warm enough. It rattles when you walk, so people know that it's you.`] }
+        { text: "Leave the buttons in the tin.", next: "lives_back", flag: { coat_end: "tin" }, remember: "Elias left you a coat, and a tin of buttons.", reply: [`You wear it open. It's warm enough. It rattles when you walk${alone ? `` : `, so people know that it's you`}.`] }
       ];
     }
   },
@@ -293,7 +294,7 @@ You take it to Tomas. He puts his face down next to it, and he stays there. Then
       const amara = isAlive("amara");
       return `Something has come up in the tin. It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.
 
-You're halfway down the corridor to tell him before you remember.
+You're halfway down the corridor to tell Tomas before you remember.
 
 ${amara ? `You take it to Amara, since you're out there with it in your hands. She looks at it for a long time.
 
@@ -304,7 +305,7 @@ He ate thirty-one kinds of seed in that annex, and this was on the floor the who
     get choices() {
       const rows = isAlive("amara") && state.flags.breath_answer !== "garden";
       return [
-        { text: "Put it where he used to work.", next: "lives_back", effects: { cohesion: 1 }, flag: { pot_end: "trays" }, remember: "A weed came up in Tomas's tin, after he died.",
+        { text: "Put it where Tomas used to work.", next: "lives_back", effects: { cohesion: 1 }, flag: { pot_end: "trays" }, remember: "A weed came up in Tomas's tin, after he died.",
           reply: [rows ? { who: "amara", text: `Amara moves a tray of beans to make room, and then she moves the lamp. "The first person who tells me that's a weed," she says.` } : `It looks very small there. You find a lamp for it.`] },
         { text: "Keep it by your bunk.", next: "lives_back", flag: { pot_end: "shelf" }, remember: "A weed came up in Tomas's tin, after he died.", reply: [`You give it a spoonful of water. You start to give it another one, and you stop.`] }
       ];
@@ -324,7 +325,7 @@ You find Jiro at the chart table, with one shoe on. He has the same patch of sky
 
 "These don't change," says Jiro. "This one does."
 
-There were going to be eight in his section, he tells you, and they argued about that dot for three weeks. The other seven said that it had moved since the old tables were made, and so it had to be near. He said that the old tables were wrong. He put it in writing.
+${hasMark("jiro", "bonded") || state.flags.said_check ? "It's the star that the eight of them argued about for three weeks. He'd told you about the argument, and he hadn't told you which side he was on." : "There were going to be eight in his section, he tells you, and they argued about that dot for three weeks."} The other seven said that it had moved since the old tables were made, and so it had to be near. He said that the old tables were wrong. He put it in writing.
 
 "You'd have to go a very long way out to be sure," he says. "I'm a very long way out."
 
@@ -337,7 +338,7 @@ It's Jiro. He has two different shoes on. You've never seen him run.
 
 "It has moved," he says.
 
-He sits you down at the chart table, and he can't get the sheets flat fast enough. There were going to be eight in his section, and they argued about one star for three weeks. The other seven said that it had moved since the old tables were made, and so it had to be near. Jiro said that the old tables were wrong. He put it in writing.
+He sits you down at the chart table, and he can't get the sheets flat fast enough. ${hasMark("jiro", "bonded") || state.flags.said_check ? "It's the one that the eight of them argued about for three weeks. He'd told you about the argument, and he hadn't told you which side he was on." : "There were going to be eight in his section, and they argued about one star for three weeks."} The other seven said that it had moved since the old tables were made, and so it had to be near. Jiro said that the old tables were wrong. He put it in writing.
 
 "From here you can see it," he says. "The far ones haven't shifted. I've checked two hundred. That one has."
 

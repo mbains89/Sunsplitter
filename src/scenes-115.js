@@ -94,7 +94,7 @@ registerScenes({
         comfort: `You can hear the pipes knocking, all the way down the spine. That's your last order. People are asleep to the sound of it.`,
         transmission: `The lamp over the radio is out. You've sent what there was to send. Nobody has mentioned it, and somebody has hung a wet sock on the aerial lead.`
       }[f.final] || `Nobody has asked you today where you're going.`}`;
-      t += `\n\nThere's one light on in the long passage. It's the number over the vault, behind its glass. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
+      t += `\n\nThere's one light on in the long passage. It's the number behind the glass over the vault's door, that says how many of the embryos are still good. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
       t += third && who ? `\n\n${THIRD_LATE.last_warm_who(emb)[who]}` : {
         jiro: `\n\n"${emb.charAt(0).toUpperCase() + emb.slice(1)} percent," says Jiro. "It was ${emb} yesterday. The light behind it takes four watts, and three people have asked me for four watts." He doesn't tell you which three. "I said that I'd put it to you. I've put it."`,
         elias: `\n\n"The light on that takes four watts," says Elias. "It's been on the essential list since the yard. The galley wants it." He waits. "I was told to ask you, Commander. I wasn't told to like it."`,
@@ -107,7 +107,7 @@ registerScenes({
     choices: [
       { text: "Leave it lit. Put a chair in front of it.", next: "ending_check", flag: { last_night: "lit" } },
       { text: "Take the number down to the galley, and hang it where people eat.", next: "ending_check", flag: { last_night: "galley" } },
-      { text: "Let them have the light. We all know what it says.", next: "ending_check", flag: { last_night: "unlit" } }
+      { text: "Let the galley have the light. We all know what it says.", next: "ending_check", flag: { last_night: "unlit" } }
     ]
   },
 
@@ -120,9 +120,9 @@ registerScenes({
       const dead = new Set(state.dead).size;
       let t = `You come up for your watch, and it isn't yours.
 
-The rota's on the hatch, where it always is. Your name has been crossed out from ten at night until six in the morning, with a ruler. The hours are shared out underneath, in ${numberWord(visibleLivingCrewCount())} different kinds of handwriting. ${dead > 1 ? `There's a line for each of the dead as well. There is on every rota. Nobody has ever filled one in, and nobody has ever left one off.` : `There's a line for ${crewFirstName(state.dead[0] || "rourke")} as well. There is on every rota. Nobody has ever filled it in, and nobody has ever left it off.`}
+The rota's on the hatch, where it always is. Your name has been crossed out from ten at night until six in the morning, with a ruler. The hours are shared out underneath, in ${numberWord(visibleLivingCrewCount())} different kinds of handwriting. ${dead > 1 ? `There's a line for each of the dead as well, and nobody has filled those in.` : `There's a line for ${crewFirstName(state.dead[0] || "rourke")} as well, and nobody has filled it in.`}
 
-They've all found some reason to be on the bridge. `;
+They've taken your night watch off you, so that you can sleep. They've all found some reason to be on the bridge, to see how you take it. `;
       t += {
         hold: `The planet's up on the forward screen. It's about as big as a crumb. People keep going over to look at it, and coming back.`,
         comfort: `It's warm enough to sit about in your shirt. That was your last order, and they've all got their sleeves rolled up, as if to show you.`,
@@ -138,7 +138,7 @@ They've all found some reason to be on the bridge. `;
         jiro: `"Two until three," says Jiro. "I asked for it. Nothing has ever happened between two and three. I've looked."`,
         vess: `"Relieving the watch," says Vess. She leaves a gap. "This is where you go to bed."`
       }, 3);
-      t += `\n\nNobody has asked you for an order. It takes you a moment to work out what's missing.`;
+      t += `\n\nNobody has asked you for an order all evening. They're only waiting to see if you'll go to bed.`;
       return t;
     },
     choices: [
@@ -165,20 +165,20 @@ They've all found some reason to be on the bridge. `;
       }[state.flags.final] || `Nobody has said the word "tomorrow" all day. It used to be the order.`}`;
       t += `\n\nThere's a list of what's still running. It used to go to four pages. Now it's the vault, the fans, and three things that she'd run without: the heater, the radio, and the little speaker from the galley.\n\n`;
       t += lastVoices({
-        mira: `"There's enough for one of them until morning," says Mira. "Or all three, for an hour. I've done it both ways on paper. I'd like you to pick."`,
-        jiro: `"It adds up to one of them until morning," says Jiro. "Or all three for fifty minutes. I'm only telling you what it adds up to."`,
-        elias: `"One of them until morning," says Elias. "Or the lot for an hour. Say which, Commander. I'll do the switches."`,
-        lena: `"I can keep one of them going until morning," says Lena. "Or all three, for an hour. I've done this sum before, with people in it. This is the easy one."`,
-        tomas: `"It's one of them until the morning," says Tomas, "or it's all three for an hour, and I never saw the point of a supper that was over in an hour. But you say."`,
-        amara: `"One of them gets us to morning," says Amara. "Or we've all three for an hour, like a party. I'd not blame you, love. I'd like the morning, though."`,
-        sela: `"One of them will last until morning," says Sela. "Together they will last an hour. I do not mind which one it is. I would like it to be the same one for ${alone ? "both" : "all"} of us."`,
-        vess: `"One until morning," says Vess. "Or three, for an hour." She looks up. "I did this part by myself once. It's better with somebody to ask."`
-      }, 1) || `There's enough for one of them until morning, or all three for an hour. You read that out, though there's nobody to read it to.`;
+        mira: `"There's enough for one of them until morning," says Mira. "I've done it on paper three ways, and it's still one. I'd like you to pick."`,
+        jiro: `"It adds up to one of them until morning," says Jiro. "I did it again, and it's still one. I'm only telling you what it adds up to."`,
+        elias: `"One of them until morning," says Elias. "Not two. Say which, Commander. I'll do the switches."`,
+        lena: `"I can keep one of them going until morning," says Lena. "Don't ask me for two. I've done this sum before, with people in it. This is the easy one."`,
+        tomas: `"It's one of them until the morning," says Tomas. "With all three on, we'd be in the dark by nine, and I never saw the point of a supper that was over in an hour. But you say which."`,
+        amara: `"One of them gets us to morning," says Amara. "I'd have liked all three, like a party. But I'd like the morning more, love."`,
+        sela: `"One of them will last until morning," says Sela. "I do not mind which one it is. I would like it to be the same one for ${alone ? "both" : "all"} of us."`,
+        vess: `"One until morning," says Vess. She looks up. "I did this part by myself once. It's better with somebody to ask."`
+      }, 1) || `There's enough for one of them until morning. You read that out, though there's nobody to read it to.`;
       return t;
     },
     choices: [
       { text: "The heater.", next: "ending_check", flag: { last_night: "heater" } },
-      { text: "The radio. We'll say who we were.", next: "ending_check", flag: { last_night: "radio" } },
+      { get text() { return visibleLivingCrewCount() ? `The radio. We'll say who we were.` : `The radio. I'll say who we were.`; }, next: "ending_check", flag: { last_night: "radio" } },
       { text: "The speaker, and whatever's on it.", next: "ending_check", flag: { last_night: "songs" } }
     ]
   },
@@ -211,7 +211,7 @@ ${seats} They stop talking when you come in. They do it at exactly the same mome
 
 Your last order's on the wall. There are two copies of it, one at each end, and they've underlined different words.
 
-There's a plate for you at both ends. You can see from their faces that neither side had told the other.`;
+There's a plate for you at both ends. You can see from their faces that neither side had told the other. Where do you sit?`;
     },
     get choices() {
       return fractureObeys() ? [
@@ -219,7 +219,7 @@ There's a plate for you at both ends. You can see from their faces that neither 
         { text: "Ask about the work. They'll answer that.", next: "ending_check", flag: { last_night: "work" } },
         { text: "Finish quickly, and leave them to it.", next: "ending_check", flag: { last_night: "go" } }
       ] : [
-        { text: "Sit down at the nearer one.", next: "ending_check", flag: { last_night: "near" } },
+        { text: "Sit down at the nearer table.", next: "ending_check", flag: { last_night: "near" } },
         { text: "Eat standing up, in the middle.", next: "ending_check", flag: { last_night: "middle" } },
         { text: "Take both plates, and go and eat in your quarters.", next: "ending_check", flag: { last_night: "both" } }
       ];

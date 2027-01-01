@@ -31,7 +31,7 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
   act2_tether_hand_elias: {
     expected: "images/act2_tether_hand_elias.jpg",
     forbidden: ["images/self_risk.jpg", "images/tether_ride.jpg"],
-    textNeedle: "Elias suits up",
+    textNeedle: "Elias is going out on the line",
     deadFallback: "images/corridor_pressure_3.jpg"
   },
   act3_lethal_elias_order: {

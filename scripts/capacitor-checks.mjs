@@ -30,7 +30,7 @@ export function capacitorChecks(runtime) {
     }
     expect(state.scene === "power_crisis" && isAlive("mira"), "fresh route did not reach Mira");
     display(state.scene, { skipOnEnter: true });
-    expect(story().includes("Those capacitors are also what I need if we ever want the drive back."), "setup changed");
+    expect(story().includes("Those capacitors are also what I need if we ever want the whole of the drive back."), "setup changed");
     const button = burnButton();
     expect(button && button.innerHTML.includes(label), "drive-repair cost missing from rendered label");
     expect(!button.innerHTML.includes("protect the drive option"), "contradictory protection remains");

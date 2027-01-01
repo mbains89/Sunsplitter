@@ -80,7 +80,7 @@ const voices = run(names => {
   for (const dead of casts) {
     N.start({ dead, flags: { radio_one: "tick", radio_two: "hail" } }); N.show("radio_record");
     const offered = N.choices().some(c => c.next === "radio_round");
-    if (offered !== (dead.length < 7)) errors.push(`${dead}: everybody offered ${offered}`);
+    if (offered !== (dead.length < 6)) errors.push(`${dead}: everybody offered ${offered}`);
     if (!offered) continue;
     N.take("everybody"); const t = N.text();
     for (const who of names) if (t.includes(RADIO_VOICES[who].slice(0, 24)) === dead.includes(who)) errors.push(`${dead}: ${who}`);

@@ -6,11 +6,14 @@
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: wire, wire_after (Amara), rounded, rounded_after (Jiro), red_light, red_light_after (Sela), good_night, good_night_after (Vess)
 // SPINE: moments in LIVES_BEATS, left by lives_back. They are stories in OWN_STORIES (src/state.js), so one comes in the place of a quieter story of the
-//   same person's, and a run has one at most (OWN_ALARMS, drawOwn). A run with an alarm is no longer than one without.
+//   same person's, and a run has one at most of that kind (OWN_ALARMS, drawOwn). A run with an alarm is no longer than one without.
+//   SUN-OTHER-FOUR-01: one more of them is one of the run's three late calls (src/whose-alarms.js). It comes where a call does, and lives_back sends
+//   the run on to the next one. Its second half is the same.
 //   first half    the quiet stretch after the vault order (Amara, Sela), the vault at night (Jiro, Vess), or the corridor. Never next to one of the three late alarms.
 //   second half   two corridor hours later at the earliest, or after the late crisis, and always before the supper (LIVES_SECOND).
+//                 SUN-OTHER-FOUR-01: or between two late calls, when nothing else would stand there (alarmBreath, src/whose-alarms.js).
 //   To take them out: empty OWN_ALARMS, and take its four names out of OWN_STORIES.
-// PRECONDITIONS: whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, somebody else alive,
+// PRECONDITIONS (callOpen in src/whose-alarms.js has the same for a late call): whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, somebody else alive,
 //   and a ship that can pay for at least two of the three answers.
 // STATE WRITES: flags wire, rounded, red_light, good_night (what you ordered), the same with _end (what you did about them afterward), alarm_at (the
 //   corridor hour of the first half); integrity, supplies, cohesion, embryos; trust and affinity for the one person; one memory each.
@@ -29,7 +32,8 @@ function alarmDue(who, id) {
   if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (!corridor && !(OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id))) return false;
-  return scenes[key].choices.filter(c => choiceIsOpen({ ...c, requires: { ...c.requires, opinion: {} } })).length > 1; // never to a ship that can't pay for a choice of answers. What they won't do for you is still an answer (SUN-OPINIONS-03)
+  if (corridor && callsMixed() && callTurn() && scenes.act3_spine_next.choices.length < 2) return false; // SUN-OTHER-FOUR-01: the corridor would be walked past, straight into the next call
+  return alarmPays(key);
 }
 function alarmBack(who, id) {
   const key = OWN_ALARMS[who];
@@ -83,9 +87,9 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     get text() {
       return `The fire alarm goes off at four in the morning. There's no fire. There's Amara in the corridor, with a stopwatch.
 
-"Two minutes and ten seconds," she says. "You'd all be dead. Again tomorrow." It's the fifth night of it.${isAlive("elias") ? ` Elias has never looked happier.` : ""}
+"Two minutes and ten seconds," she says. "You'd all be dead. Again tomorrow." It's the fifth night of it.${isAlive("elias") ? state.dead.some(who => who !== "rourke") ? ` Elias has brought a stopwatch of his own.` : ` Elias has never looked happier.` : ""}
 
-She waits until the hatches have shut.
+She waits until ${visibleLivingCrewCount() > 2 ? `the hatches have` : `the other hatch has`} shut.
 
 "${{ shut: `You never said a word to me about that fire`, space: `You never said a word to me about that fire`, woke: `Not one of them has said a word to me about that fire` }[state.flags.wire] || "Nobody has said a word to me about that fire"}, love," says Amara. "I keep waiting for it."`;
     },
@@ -112,7 +116,7 @@ Jiro is standing at the chart with his pen down. He never puts his pen down.
 
 "I rounded a number," he says. "On Tuesday. I was tired. We aren't where I told you that we were. There's ice here, and the big pieces are four minutes away."
 
-${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart round to you. "This is the new number. It hasn't been checked."`}${ownOpinionLine("jiro")}`;
+${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart round to you.\n\nJiro: This is the new number. It hasn't been checked.`}${ownOpinionLine("jiro")}`;
     },
     get choices() {
       const checks = isAlive("mira") ? "mira" : null;
@@ -170,7 +174,7 @@ Sela is on the floor behind row six, with both hands inside the wall. "It has be
         { text: "\"Tell me what to hold.\"", next: "lives_back", effects: { embryos: -4 }, requires: willDo("sela"), flag: { red_light: "held" }, trust: { sela: 9 }, affinity: { sela: 5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You held the light for her.",
           reply: [{ who: "sela", text: `She tells you, and you hold it. It takes her twelve minutes, and it's two too many for the end of the row. The lamp goes green. "I did that," says Sela.` }] },
         { text: mends ? "\"Step back, Sela.\" Call Mira." : "\"Step back, Sela.\" Do it yourself.", next: "lives_back", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, flag: { red_light: "sent" }, trust: { sela: -5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You sent her away from it.",
-          reply: [{ who: "sela", text: `${mends ? `Mira does it in six minutes, with the last good relay in the box.` : `It takes you nine minutes, and the last good relay in the box.`} The lamp goes green. Sela has watched from the door. "Yes," she says. "That is what I thought that you would do."` }] },
+          reply: [{ who: "sela", text: `${mends ? `Mira does it in six minutes, with the last good relay in the box.` : `It takes you nine minutes, and the last good relay in the box.`} The lamp goes green. Sela has watched from the door.\n\nSela: Yes. That is what I thought that you would do.` }] },
         { text: "Carry the row out by hand.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, flag: { red_light: "moved" }, affinity: { sela: 4 }, trust: { sela: 3 }, remember: "Sela hid a red lamp in the vault. You and she carried the whole row to a colder one, in your arms.",
           reply: [{ who: "sela", text: `There isn't room, so you cut a hole in the wall of row seven. You carry them through it, tray after tray, and so does she. "None," says Sela, at the end. She counts again. "We have lost none."` }] },
         ...ownOpinionChoice("sela")
@@ -244,7 +248,7 @@ ${{ burned: `You think of that voice, asking for her.`, arm: `You think of it go
       { text: "Have her say it to you.", next: "lives_back", flag: { good_night_end: "you" }, affinity: { vess: 9 }, trust: { vess: 3 }, remember: "Vess needed somebody to say good night to. She says it to you.",
         reply: [{ who: "vess", text: `"Good night, Commander," says Vess. You say it back. She waits. "Nothing grabbed us," she says, half a second late, and she goes pink. "I'll do it again tomorrow. To be sure."` }] },
       { text: "Give her the crew list.", next: "lives_back", effects: { cohesion: 2 }, flag: { good_night_end: "all" }, affinity: { vess: 5 }, trust: { vess: 6 }, remember: "Vess used to read out the dead at night. Now she says good night to everybody who's alive, by name.",
-        reply: [{ who: "vess", text: `She does it on the intercom, by name, one after another. After each of them she stops, and somebody answers, from a bunk or a ladder. "That's all of them," says Vess. "ALL of them."` }] },
+        reply: [{ who: "vess", text: visibleLivingCrewCount() > 2 ? `She does it on the intercom, by name, one after another. After each of them she stops, and somebody answers, from a bunk or a ladder. "That's all of them," says Vess. "ALL of them."` : `There's one name on it that isn't hers. She says it on the intercom, and she stops, and somebody answers from a bunk. "That's all of them," says Vess. "ALL of them."` }] },
       { text: "Turn the radio on. Stay with her.", next: "lives_back", flag: { good_night_end: "log" }, trust: { vess: 9 }, affinity: { vess: 4 }, remember: "Vess was afraid of the radio. You sat with her while she turned it on again.",
         reply: [{ who: "vess", text: `There's nothing on it but the stars, hissing. You both listen to that. "Log," says Vess, after a while. "Twenty-three ten. Nobody there. Two people here." She turns it off by herself.` }] }
     ]

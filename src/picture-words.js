@@ -20,7 +20,7 @@ const PICTURE_WORDS = new Map([
   ["act3_lethal_elias_order", "Elias, one hand on a valve, looks down at you."],
   ["act3_lethal_mira_board", "Mira writes on a pad beside an open panel of dead screens."],
   ["act3_lethal_mira_reserve", "Mira stands at a wall of machinery in red light and steam."],
-  ["act3_lethal_tomas_cost", "Tomas, arms folded, in the suit room. Beyond the big window, a line of light cuts across a dark hull."],
+  ["act3_lethal_tomas_cost", "Tomas, arms folded, beside the hanging suits. Beyond the big window, a line of light cuts across a dark hull."],
   ["act3_reckoning_briefing", "Jiro points at a line on a table of lit star charts, Lena and Sela on either side of him."],
   ["act3_reckoning_burn_stale", "Mira stands at a rusted console with a tablet in one hand and looks at you."],
   ["act3_reckoning_burn_verified", "Mira shows you a tablet, Tomas at her shoulder. Behind them the needle of a round gauge stands upright."],

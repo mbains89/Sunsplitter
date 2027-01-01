@@ -68,11 +68,14 @@ function quarrelFact(who) {
   }
   if (who === "sela") return {
     future: `"You let the ring go dark," says Sela. "I paint suns on walls. You might have guessed what I would say about the dark."`,
+    behind: `"You moved all of us in behind the vault," says Sela. "I like it there. But somebody came and carried out my bed, and that is how I found out."`, // SUN-BEHIND-VAULT-01
     living: `"You kept the lights on," says Sela. "I would have said the same. But you do not know that. I am telling you now, and it is too late for it to have been any use."`
   }[f.vault_sacrifice] || `"You halved it," says Sela, "and both of the halves went bad. I do not know what I would have said. I would have liked to find out."`;
   return {
     chase: `"You turned this ship for a signal once," says Vess. "It's in the log. ${f.tug ? "There was nobody on it who could answer." : "It never got to be anybody."} You turned the ship for that."`,
     ignore: `"There was a signal before mine," says Vess. "It's in the log. You wrote it down, and you held your course. I know what that sounds like from the other end."`,
+    answer: `"There was a signal before mine," says Vess. "You answered it. It couldn't hear you, and you gave it the time anyway. I've read that page twice."`,
+    light: `"There was a signal before mine," says Vess. "You left it a lamp and a week of food. It's in the log, under losses. I'd have put it under something else."`,
     study: `"There was a signal before mine," says Vess. "It's in the log. You gave it three hours. It never got further than part of a name."`
   }[f.signal] || `"I called for six years, and nobody picked up," says Vess. "I was all right. I'd like that noted."`;
 }
@@ -109,7 +112,7 @@ Well, then, you say.
 
 ${quarrelFact("mira")}
 
-She's holding the washer. She turns it over, and turns it back. "When you tell me a thing, I stop checking it. I don't do that with anybody else. It was very restful. Now I've got to go back and check all of them."`,
+She's holding the washer. She turns it over, and turns it back.\n\nMira: When you tell me a thing, I stop checking it. I don't do that with anybody else. It was very restful. Now I've got to go back and check all of them.`,
     said: ["\"It was shut, Mira.\"", `"That's luck," says Mira. "I don't build on luck. I've seen what it looks like afterward." She puts the washer in her pocket, with the other washers. It was the only one that didn't have a job, and she'd given it one.`],
     sorry: ["\"I'm sorry. I should've said that I didn't know.\"", `"Yes," says Mira. She gets out her pencil. "How many others were there?" You have to think about it. "About five," you say. She has started to write it down, and she stops. "That's another one," says Mira.`],
     left: ["\"It's six in the morning.\" Turn over.", `"It's eight minutes to," says Mira. Then there's only the wall to look at. She stands there for a while. You know that she's still there, because she hasn't told you that she's going.`]
@@ -145,11 +148,11 @@ You ask her if something's the matter. People say no to that.
 
 It isn't nineteen hundred. She hasn't got any paper.
 
-"There were two things, and you could keep one," she says. "Everybody told you what they wanted. I did not say anything. You looked at me, and I thought, now I will be asked. Then you looked at the switch."
+"There were two things, and you could keep one," she says. "Everybody told you what they wanted, on the intercom. I did not say anything. It went quiet, and I thought, now I will be asked. Then I heard the switch."
 
 ${quarrelFact("sela")}
 
-She has folded the blanket so small that it won't go any smaller. "I was in the room. I would like to have been in it."`,
+She has folded the blanket so small that it won't go any smaller. "I was on the line the whole time. I would like to have been on it."`,
     said: ["\"You could have said something.\"", `"Yes," says Sela. "Everybody who is not asked could have said something." She's shaking a little. She looks at her hand, to see it do that. "This is not like the other argument," she says. "I do not like this one. I do not want to stop."`],
     sorry: ["\"I'm sorry. I should have asked you.\"", `"I know that you are," says Sela. She waits. You both wait. "I am still angry," she says. She sounds as if she'd put her foot down for a stair that wasn't there. "I had thought that it stopped when the person said it."`],
     left: ["\"It's done, Sela. I can't undo it.\" Go to your watch.", `"I did not ask you to undo it," says Sela. You've got one boot on. She puts the other one next to you, very straight, and goes out ahead of you. The circle looks at you until you've done up the laces.`]
@@ -248,6 +251,7 @@ You tell her that you're glad.
 "I am not sure that I am," she says. "I was right. I am still right. I do not know where a person puts that, when they are not angry anymore." She lines up two crumbs. "I have only read as far as the argument. I do not know what comes after it. The page had been used for something."`,
     made: ["\"What would you have said? At the vault?\"", () => ({
       future: `Sela tells you. It takes her some time. She'd have said to keep the lights, and to say every number out loud as it went, so that nobody could be a percentage. You wouldn't have done it, and you tell her so. "No," says Sela. "But you would have had to say no to me." She moves the crumbs over to your side. "That is where I will put it," she says.`,
+      behind: `Sela tells you. It takes her some time. She'd have said to ask the ones in the vault, out loud, because all of you were going to lie against their wall. "They would not have answered," says Sela. "But we would have asked." That night, before the lamp goes out, you ask them.`, // SUN-BEHIND-VAULT-01
       living: `Sela tells you. It takes her some time. She'd have said to keep the lights, and then to go down to the vault, and stay there while they went, so that somebody was with them. You never thought of that. "No," says Sela. "I went by myself." You ask her to take you. She gets your jacket.`
     }[state.flags.vault_sacrifice] || `Sela thinks about it for so long that you get up and make her something hot. "I would have said that I did not know," she says, "and that I would stay and not know it with you." She drinks some. "I think that would have been useful," says Sela.`)],
     hers: ["\"I think you get to ask me for something.\"", `She takes this very seriously. "The next time that there is a switch," says Sela, "you will look at me, and you will say, 'Sela?' That is all. I may say that I have nothing to say." You practice it. You look at her. "Sela?" you say. "I have nothing to say," says Sela. She's delighted.`],
@@ -285,13 +289,13 @@ function quarrelLateLine(who) {
 function quarrelRemainsLine(who) {
   const f = arcOf(who);
   if (!f.quarrel || f.close_end === "cold") return "";
-  const how = f.mend === "made" || f.mend === "hers" ? "mended" : isAlive(who) ? "open" : "lost";
+  const how = f.mend === "made" || f.mend === "hers" ? "mended" : isAlive(who) ? "open" : "lost", hers = f.mend === "hers";
   return {
-    lena: { mended: ` You quarreled once, about whether you should have let her sleep. After that you always woke her first.`, open: ` You quarreled once, about whether you should have let her sleep. You both still think that you were right.`, lost: ` The last real quarrel that you had was about letting her sleep.` },
+    lena: { mended: ` You quarreled once, about whether you should have let her sleep. ${hers ? `She took the pencil back after that, and gave you Wednesdays.` : `After that you always woke her first.`}`, open: ` You quarreled once, about whether you should have let her sleep. You both still think that you were right.`, lost: ` The last real quarrel that you had was about letting her sleep.` },
     mira: { mended: ` You quarreled once, over a valve that turned out to be shut. She kept the list.`, open: ` You quarreled once, over a valve that turned out to be shut. She has gone back to checking what you tell her.`, lost: ` You never settled the matter of the valve. It was shut. You've been to look at it more than once.` },
-    amara: { mended: ` You quarreled once, about an onion. There was a rule after that: nobody has eaten unless somebody saw.`, open: ` You quarreled once, about an onion. There's a bowl on a high shelf that neither of you will take down.`, lost: ` The last time that she was cross with you, it was because you hadn't eaten. You've eaten everything since.` },
-    sela: { mended: ` You quarreled once, about something that you never asked her. You ask her now, and mostly she has nothing to say.`, open: ` You quarreled once, about something that you never asked her. It stopped. It was never over.`, lost: ` There was a thing that you never asked her. She told you so, and she was right, and you hadn't finished talking about it.` },
-    vess: { mended: ` You quarreled once, about a switch. Now, whoever goes off the air says good night first.`, open: ` You quarreled once, about a switch. There's a drop of paint on it, so that you can find it in the dark. You leave it on.`, lost: ` You quarreled once, about a switch, and you never put it right. You leave the headset on at night. Nothing follows.` }
+    amara: { mended: ` You quarreled once, about an onion. ${hers ? `You sat on her feet until she'd finished her own bowl.` : `There was a rule after that: nobody has eaten unless somebody saw.`}`, open: ` You quarreled once, about an onion. There's a bowl on a high shelf that neither of you will take down.`, lost: ` The last time that she was cross with you, it was because you hadn't eaten. You've eaten everything since.` },
+    sela: { mended: ` You quarreled once, about something that you never asked her. ${hers ? `You ask her now, and mostly she has nothing to say.` : `You asked her in the end, and she told you.`}`, open: ` You quarreled once, about something that you never asked her. It stopped. It was never over.`, lost: ` There was a thing that you never asked her. She told you so, and she was right, and you hadn't finished talking about it.` },
+    vess: { mended: ` You quarreled once, about a switch. ${hers ? `She kept the headset, and when you were asleep she came and knocked.` : `Now, whoever goes off the air says good night first.`}`, open: ` You quarreled once, about a switch. There's a drop of paint on it, so that you can find it in the dark. You leave it on.`, lost: ` You quarreled once, about a switch, and you never put it right. You leave the headset on at night. Nothing follows.` }
   }[who][how].replace(/You ask her now, and mostly she has/, isAlive(who) ? "$&" : "You asked her after that, and mostly she had")
     .replace("Now, whoever goes off the air says good night first.", isAlive(who) ? "$&" : "After that, whoever went off the air said good night first.");
 }

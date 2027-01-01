@@ -5,6 +5,8 @@
 // - The scenes still say what can be done, as ever: the buttons in #choices are theirs, with their prices, flags and ways on. A button
 //   that belongs to somebody is put on that person's page (#crew-sheet-now) and hidden in the list. What belongs to nobody, and the way
 //   out, stay in the list under the faces. So nothing that a door offered is lost, and a save made here before opens the same.
+// - SUN-ALIVE-SHIP-01 (Manraj 2027-01-01): the faces are on the ship, each in a room (src/ship-alive.js). The row of them that is made here is
+//   for a phone held sideways.
 // - FREE_DO gives each way on a short name, and says whose it is where the button itself doesn't (`alive`, `aliveAll`). One that isn't
 //   in the table shows its own words. A way on that belongs to two people is on both their pages.
 // - Everybody is the same size and in the same place each time, and the dead come last. Somebody with nothing for you now is there, and says so. The dead have no
@@ -13,7 +15,7 @@
 
 // Where there is time to spend, and what the screen asks.
 const FREE_TIME = {
-  crew_walk: "Who do you look in on first?",
+  crew_walk: "Who do you look in on?",
   act3_spine_next: "Who do you want to see?",
   intimacy_window: "Whose door do you knock on?",
   spine_late: "Who do you want to see?",
@@ -50,24 +52,23 @@ const FREE_DO = {
 const FREE_AROUND = ["book_slate", "lead_prompt"];
 
 // SUN-HANG-OUT-01: things to do with somebody that can be picked at any time. A file of scenes adds its own: the scene's id, whose page it's
-// on (`who`, or a list of two), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
-// of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written, or the last
-// first in a second run (SUN-HANG-OUT-02), so that it doesn't begin with the same ones. Each scene leaves by lives_back.
+// on (`who`), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
+// of the corridor's hours, and it's there once a run. Of the things to do with a friend (`friend`) one waits on each page at a time: the one that you
+// haven't had, or had longest ago (friendRows, src/free-time-again.js). Each scene leaves by lives_back.
 const HANGOUTS = {};
-function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
+function hangoutsDone() { return flagList("hangouts"); }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
 // hisHours counts (src/scenes-136.js) have theirs already.
-function hangoutDoors() {
-  const done = hangoutsDone(), taken = new Set(), doors = [];
-  if (!spinePaced() || spineQuiet(state.scene === "spine_late" ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
+function hangoutDoors(late = state.scene === "spine_late") {
+  const done = hangoutsDone(), had = visitsDone(), taken = new Set(), doors = [];
+  if (!spinePaced() || spineQuiet(late ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
   for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
-  const rows = Object.entries(HANGOUTS);
-  if (state.flags.round === "2") rows.reverse();
-  for (const [id, h] of rows) {
-    const whose = [].concat(h.who);
-    if (done.includes(id) || whose.some(who => !isAlive(who) || taken.has(who)) || !h.open()) continue;
-    whose.forEach(who => taken.add(who));
-    doors.push({ text: h.text, next: id, aliveAll: whose, tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene } });
+  const open = id => !had.includes(id) && isAlive(HANGOUTS[id].who) && HANGOUTS[id].open(), door = (id, more) => doors.push({ text: HANGOUTS[id].text, next: id, aliveAll: [HANGOUTS[id].who], tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene, ...more } });
+  for (const id of Object.keys(HANGOUTS).filter(key => !HANGOUTS[key].friend && open(key))) door(id); // a partner's evening never waits for anything
+  for (const id of friendRows().filter(open)) {
+    if (taken.has(HANGOUTS[id].who)) continue;
+    taken.add(HANGOUTS[id].who);
+    door(id, visitFlag(id));
   }
   return doors;
 }
@@ -92,6 +93,8 @@ function paintFreeTime() {
   if (typeof story.prepend !== "function") return;
   const on = freeTimeOn();
   document.getElementById("app").classList.toggle("free-time", on);
+  document.getElementById("app").classList.remove("ship-in"); // whoever was being looked in on, that was another screen
+  document.getElementById("main").classList.remove("ship-read"); // and so were the words that lay open
   if (!on) return;
   const exit = gameplayChoiceButtons().filter(btn => !freeDoWho(btn.__ssChoice).length).pop(); // the way out is a scene's last button
   for (const btn of gameplayChoiceButtons()) {
@@ -108,20 +111,25 @@ function paintFreeTime() {
   if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
   const visits = weeksOn() ? 0 : freeTimeVisits(), weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene), board = document.createElement("div"), all = visibleCrewKeys().filter(who => who !== "rourke"), people = [...all.filter(isAlive), ...all.filter(who => !isAlive(who))]; // the dead come last
   board.id = "free-time";
-  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly ? weekLineHtml() : "") +
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (state.scene === "crew_walk" ? "<p>There's time for one visit</p>" : visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly && gameplayChoiceButtons().length > 1 ? weekLineHtml() : "") +
     `<div class="faces" style="--faces:${people.length === 5 ? 5 : 4}">${people.map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
-      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly ? weekFace(who) : "";
-      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
+      const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly && (now.length || weekFace(who) !== "waiting") ? weekFace(who) : "";
+      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? faceCrop(who) : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
+  const todo = shipTodo(gameplayChoiceButtons().filter(btn => btn !== exit && !freeDoWho(btn.__ssChoice).length)); // SUN-ALIVE-SHIP-01, src/ship-alive.js
+  board.insertAdjacentHTML("beforeend", shipFreeHtml(todo));
   story.prepend(board);
+  Object.values(todo).forEach(({ real }) => real.classList.add("in-a-room"));
+  paintShipFree(board, todo);
   if (visits && list.querySelector(".free-aboard:not(:last-child)")) {
     const note = document.createElement("p");
     note.className = "free-note"; note.textContent = "Or one of these. Each takes a visit too.";
     list.prepend(note);
   }
   // One line of the story is enough over a choice of people, and whatever somebody says. The Backlog has the rest.
-  sceneRevealBlocks().filter(p => !p.classList.contains("choice-reply")).forEach((p, index) => p.classList.toggle("free-past", index > 0 && !p.textContent.includes('"')));
+  const blocks = sceneRevealBlocks().filter(p => !p.classList.contains("choice-reply")), warns = dryWarned && blocks.find(p => p.textContent.includes(dryWarned.replace(/^[A-Z][a-z]+: /, "")));
+  blocks.forEach((p, index) => { p.classList.toggle("free-past", warns ? p !== warns : index > 0 && !p.textContent.includes('"')); p.classList.toggle("free-warns", p === warns); });
   board.querySelectorAll(".face").forEach(face => { face.onclick = event => { event.stopPropagation(); openCrewSheet(face.getAttribute("data-crew")); }; });
 }
 
@@ -130,15 +138,19 @@ function paintFreeTimeNow(who) {
   const box = document.getElementById("crew-sheet-now");
   if (!box || typeof box.append !== "function") return;
   box.replaceChildren();
-  if (!freeTimeOn() || !isAlive(who)) return;
-  const buttons = freeTimeButtons(who);
+  if (!freeTimeOn() || !isAlive(who) || document.getElementById("choices").classList.contains("reveal-pending")) return; // an answer is still being read
+  const buttons = freeTimeCopies(who, closeCrewSheet);
   if (!buttons.length) { box.innerHTML = `<p class="crew-none">${escapeHtml(crew[who].first)} is busy just now.</p>`; return; }
-  for (const real of buttons) {
-    const c = real.__ssChoice, copy = document.createElement("button");
-    copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
-    const label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
-    copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
-    copy.onclick = () => { closeCrewSheet(); activateGameplayChoice(real); };
-    box.append(copy);
-  }
+  if (weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene)) box.innerHTML = `<p class="week-left">${weekLeftWords()}</p>`; // the page covers the one under the question
+  box.append(...buttons);
+}
+// What the two of you can do now, as buttons for another place than the list. `leave` closes that place first.
+function freeTimeCopies(who, leave) { return freeTimeButtons(who).map(real => freeTimeCopy(real, leave)); }
+function freeTimeCopy(real, leave) {
+  const c = real.__ssChoice, copy = document.createElement("button"), short = real.classList.contains("free-aboard"); // that one has its short name on it already
+  const label = short ? `<span class="choice-label">${escapeHtml(c.text)}</span>${real.querySelector(".choice-reason")?.outerHTML || ""}` : real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
+  copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
+  copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
+  copy.onclick = event => { event?.stopPropagation?.(); leave(); activateGameplayChoice(real); };
+  return copy;
 }

@@ -155,7 +155,7 @@ function livesOrderLine() {
     : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`;
   if (f.refusal === "ring" && isAlive("mira")) t += f.refusal_end === "order"
     ? `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`
-    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. It is the first thing she has said to him since the tape.`;
+    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. She stands on his side of the deck to say it.`;
   return t;
 }
 // He goes in without being ordered when there is nobody left for him to go home to.
@@ -251,7 +251,7 @@ function livesRemainsLine(who) { return livesRemainsFirst(who) + (who === "sela"
 function livesRemainsFirst(who) {
   const f = state.flags;
   if (who === "lena" && livesLove()) return ` She and Elias kept a lamp on. She never found the form for it.`;
-  if (who === "elias" && f.packs) return ` He took eight sealed packs for her without an order, and signed for every one.`;
+  if (who === "elias" && f.packs) return ` He took eight sealed packs for Lena without an order, and signed for every one.`;
   if (who === "elias" && livesJealous()) return ` He mended the same pocket every week and let the laundry have the credit.`;
   if (who === "mira" && f.refusal === "ring") return ` She put a line of tape between herself and Elias, and measured what it cost him to go round.`;
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
@@ -278,6 +278,9 @@ registerScenes({
       const next = state.flags.lives_next;
       delete state.flags.lives_next;
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
+      const breath = alarmBreath(next); // SUN-OTHER-FOUR-01: something quiet, before whoever is next has theirs
+      if (breath) return breath;
+      if (callsMixed() && (OWN_ALARMS[state.flags.call_now] || Object.values(EVENT_GROUPS.calls.entries).includes(next))) return laterHandoff(eventHandoff(next)); // SUN-OTHER-FOUR-01: it was one of the late calls
       if (state.flags.lives_more) { // SUN-SELA-ARC-01, src/scenes-137.js: look again for whoever else's moment it stood in front of
         delete state.flags.lives_more;
         const more = livesHandoff(next);
@@ -329,6 +332,7 @@ Lena: Keep your voice down. That's four hours. He hasn't done four hours since l
       t += {
         self: `Lena: It started when you were in that bed with your lungs. He came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
         vent: `Lena: It started after the lower ring. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one.`,
+        lent: `Lena: It started after you gave the ring our air. He came in at three in the morning to tell me how much there was left. The next night he came in and told me the same.`,
         cut: `Lena: It started after you cut that wall. He came in at three in the morning to give me the hull figure. The next night he came in and gave me the same figure.`
       }[f.crisis] || `Lena: It started with him giving me the hull figure at three in the morning. The next night he gave me the same figure.`;
       if (isAlive("mira")) t += `\n\nLena: He still goes past engineering on his way here. Every night. He thinks I don't know why. I don't mind it. It's on the way.`;
@@ -387,7 +391,7 @@ Elias is standing at the foot of the cot. He still has the lid of the crate.
 Nobody says anything.
 
 "Eight packs," he says. "I signed for them. I'd sooner you had me up for it than ask you and hear no."`;
-      if (state.flags.vault_sacrifice === "future") t += `\n\nHe puts the lid down. "I've said feed the future. I've said it in front of everybody. I know what I've said."`;
+      if (state.flags.vault_sacrifice === "future") t += `\n\nHe puts the lid down.\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
       // SUN-THIRD-READING-01: the second key, in a run that opened with it (src/scenes-39.js).
       if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. You feel for it. It's for a different cupboard. It was meant to stop the same thing.`;
       t += `\n\nOn the screen her trace has come back under the red line. It is staying there.`;

@@ -4,7 +4,7 @@
 // SUN-ONE-EVENING-01: what each says when it is the second time. Also pursuit_window's (scenes-32).
 const PURSUIT_LABELS = {
   mira: "Stay with Mira in the drive bay. She has found you again.",
-  amara: "Stay in the bay with Amara. She has locked the hatch a second time.",
+  amara: "Go down to Amara in the bay. She'll lock the hatch again.",
   sela: "Go to Sela at the bulkhead. She's waiting, and the pigment is still wet.",
   lena: "Stop for Lena outside medical. It isn't about a report."
 };
@@ -33,7 +33,7 @@ function eveningText() {
   t += doors.length > 1
     ? `\n\nThere are doors that would open to you: ${names}. You've time for one of them. The rest will have to wait for another quiet night, and you'll have to hope that there is one.`
     : `\n\nThere's one door that would open to you: ${names}.`;
-  if (!n) t += `\n\nThere isn't any way to do it that nobody will notice. All the doors are on one corridor, and everybody aboard knows your step. They'll look at you differently in the morning, and it'll depend on whose door it was.`;
+  if (!n) t += `\n\nAll the doors are on one corridor, and everybody aboard knows your step. Whoever it is, they'll all know in the morning, and some of them will mind.`;
   return t;
 }
 
@@ -43,8 +43,8 @@ function eveningDoors() {
   const first = {
     mira: { text: "Find Mira in engineering.", next: "bond_mira" },
     amara: { text: "Find Amara alone among the trays.", next: "bond_amara" },
-    sela: { text: "Sit with Sela at the bulkhead without an agenda.", next: "bond_sela" },
-    lena: { text: "Return to Lena while there is still time.", next: "bond_lena" }
+    sela: { text: "Sit down with Sela. You don't want anything.", next: "bond_sela" },
+    lena: { text: "Go back to Lena, while there's still time.", next: "bond_lena" }
   };
   const tonight = who => eveningCounted() ? { flag: { evening_with: who } } : {};
   for (const who of EVENING_WHO) {
@@ -119,9 +119,9 @@ registerScenes({
     get choices() {
       // Return to the interrupted bond when possible (default-offer routes must remain reachable)
       const ret = state.flags.interrupt_return;
-      const canReturn = ret && scenes[ret] && (!scenes[ret].onEnter || true);
+      const canReturn = ret && scenes[ret];
       return [
-        { text: "Go back. The door might still be open.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
+        { text: state.flags.ship_interrupt !== "deferred" ? "Go back. The door might still be open." : /^bond_/.test(ret || "") ? "Go on to the door." : "Stay a little longer.", next: canReturn ? ret : eveningSpent() ? "pursuit_window" : (hasOpenRomanceGates() ? "intimacy_window" : "pursuit_window") },
         { text: "Leave it for tonight.", next: "debt_notice" }
       ];
     }
@@ -129,27 +129,26 @@ registerScenes({
 
   boarding_stories: {
     get text() {
-      let t = `There's more than one account of the same few hours, and they don't agree.\n\n`;
-      t += `The official one is still on the pads. It says that the cascade was sudden, and gave you two days at the most. It says that nine people got through the hatch, by good planning and luck.\n\n`;
-      if (isAlive("elias") || state.past_known) {
-        t += `Elias says that they were choosing people before anything went wrong with the sky. Some names came off the list so that others could go on it. He says that it's only luck if nobody showed you the list.\n\n`;
-      }
+      // SUN-WEAKEST-TEN-02: the log has one line for it, and two of the people who were there.
+      let t = `There's a box in the ship's log that nobody has filled in. REASON FOR LEAVING WITHOUT PASSENGERS, it says. There's room for one line.\n\nThe official account is still on the pads. It says that the cascade was sudden, and gave you two days at the most. It says that nine people got through the hatch, by good planning.\n\n`;
       if (state.flags.cascade_truth) {
         t += `The maintenance records have the forecasts in them, and they're dated before any warning went out. Whoever wrote the passenger lists had longer than the people on the pads were told.\n\n`;
+      } else if (!isAlive("elias") && state.past_known) {
+        t += `Elias told you that they were choosing people before anything went wrong with the sky. Some names came off the list so that others could go on it.\n\n`;
       }
-      if (isAlive("amara")) {
-        t += `Amara: I was on the station's secondary ring with the manifest in my hands. There was still a line, love, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
-      }
-      if (isAlive("tomas")) {
-        t += `Tomas will not call anyone evil. "I've sat with families," he says. "There'd be three stories of the one night, and nobody lying."\n\n`;
-      }
-      t += `The ship left with most of its people missing. Why it did depends on who you ask.`;
+      const both = isAlive("amara") && isAlive("elias");
+      if (isAlive("amara")) t += `Amara: I was out on the second ring, with the manifest in my hands. There was still a line, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
+      if (isAlive("elias")) t += both
+        ? `Elias: That was me.\n\nHe's reading the box, and not looking at her.\n\nElias: I had an order. Put my name in it.\n\nAmara: I don't want your name in it, Elias. I want theirs.\n\n`
+        : `Elias: There was still a line when I shut that tube. I had an order, and I'd do it again. But there was a line. I'd like it put in.\n\n`;
+      if (!both && isAlive("tomas")) t += `Tomas: I've sat with families. There'd be three stories of the one night, and nobody lying.\n\n`;
+      t += `What goes in the box?`;
       return t;
     },
     choices: [
-      { text: "Keep all of the stories.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, reply: [`You say that they can keep them, all of them. It doesn't please anybody. Nobody gets up and leaves, either.`] },
-      { text: "Go by the records.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`You say that the records are the version this ship is going to use.`, { who: "elias", text: `"Good," says Elias. "It has dates in it."` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
-      { text: "Leave it alone. The dead can't answer, and there's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You say that you won't argue for people who can't answer you.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
+      { text: "Write both. Let them disagree.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, get reply() { return [`CASCADE, SUDDEN, you write. Under it you write THERE WAS STILL A LINE. It goes over the edge of the box.`, ...(isAlive("elias") ? [{ who: "elias", text: `Elias reads it, and takes the pen, and puts his initials next to the second one.` }] : [])]; } },
+      { text: "Write the official account.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`CASCADE, SUDDEN, you write. It fits.`, { who: "elias", text: `"That's what the record says, then," says Elias. He sounds like somebody who has been let off, and hadn't asked to be.` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
+      { text: "Leave it blank. There's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You leave it blank. At midnight the log asks again. It asks every midnight, and somebody presses LATER.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
     ],
     image: "images/corridor.jpg"
   },
@@ -192,7 +191,7 @@ registerScenes({
         t += avail.length > 1
           ? `${names} would each still open a door to you, and there's time for more than one of them.\n\n`
           : `${names} would still open a door to you.\n\n`;
-        t += `There isn't any way to do it that nobody will notice. All the doors are on one corridor, and everybody aboard knows your step. They'll look at you differently in the morning, and it'll depend on whose door it was.`;
+        t += `All the doors are on one corridor, and everybody aboard knows your step. Whoever it is, they'll all know in the morning, and some of them will mind.`;
       } else {
         t += `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
       }

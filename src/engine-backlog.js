@@ -22,7 +22,8 @@
 // an answer there doesn't know what has only just happened.) Entries are never re-rendered from state.
 //
 // Where it lives: beside its slot's save, one key per slot, bound to that save by savedAt:
-//   { v: 1, savedAt: <the save's savedAt from the same persistSave>, gap: <bool>, entries: [...] }
+//   { v: 1, savedAt: <the save's savedAt from the same persistSave>, gap: <bool>, entries: [...],
+//     answer: what the last order did, while it hasn't been read to its end (L-124, src/choice-made.js) }
 // persistSave removes it before the save transaction, so it never takes the room the save needs, and
 // writes it again after the save itself has verified; a failed write removes the key and never
 // changes persistSave's result or messages (a save that fails leaves the slot's prior save with no
@@ -43,6 +44,7 @@ const BACKLOG_MAX_CHARS = 524_288;
 
 // This run's backlog, in memory. Replaced, never mutated in place, by a reset, a load or a restore.
 let runBacklog = { gap: false, entries: [] };
+let backlogAnswer = null; // the answer that was stored with the backlog last loaded
 
 // The slot's backlog key, or null for a value that names no slot.
 function backlogKey(slot) {
@@ -67,7 +69,7 @@ function backlogCopyEntry(entry) {
   copy.t = entry.t;
   if (entry.m) copy.m = entry.m;
   copy.c = entry.c;
-  for (const key of ["n", "w"]) if (Array.isArray(entry[key]) && entry[key].length === BACKLOG_MOVED.length && entry[key].every(Number.isFinite)) copy[key] = entry[key].slice();
+  for (const key of ["w", "n"]) if (Array.isArray(entry[key]) && entry[key].length === BACKLOG_MOVED.length && entry[key].every(Number.isFinite)) copy[key] = entry[key].slice();
   return copy;
 }
 
@@ -118,7 +120,7 @@ function backlogRecordOrder(sceneId, label) {
 // The stored value for a save written at savedAt. Past the character cap, the oldest screens are
 // dropped (in memory too) until it fits.
 function backlogSerialize(savedAt) {
-  const stored = () => JSON.stringify({ v: BACKLOG_VERSION, savedAt, gap: runBacklog.gap, entries: runBacklog.entries });
+  const answer = answerUnread() || undefined, stored = () => JSON.stringify({ v: BACKLOG_VERSION, savedAt, gap: runBacklog.gap, entries: runBacklog.entries, answer });
   let json = stored();
   while (json.length > BACKLOG_MAX_CHARS && runBacklog.entries.length) {
     let over = json.length - BACKLOG_MAX_CHARS;
@@ -160,6 +162,7 @@ function backlogValidEntry(entry) {
 // Continue / Load, after applySnapshot has succeeded: the slot's stored backlog if it belongs to the
 // save just loaded (same savedAt, v 1, well formed, within the caps); otherwise the gap.
 function backlogLoad(slot, savedAt) {
+  backlogAnswer = null;
   const key = backlogKey(slot);
   let stored = null;
   try {
@@ -177,6 +180,7 @@ function backlogLoad(slot, savedAt) {
     return false;
   }
   runBacklog = { gap: stored.gap, entries: stored.entries.map(backlogCopyEntry) };
+  backlogAnswer = stored.answer || null;
   return true;
 }
 

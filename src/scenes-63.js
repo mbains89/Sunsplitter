@@ -67,7 +67,7 @@ registerScenes({
     onEnter: () => { if (!isAlive("jiro") || state.flags.jiro_gap !== "watch") return jiroGapBack(); },
     get text() {
       if (!isAlive("jiro")) return `The charts are rolled and strapped. Nobody is at the table.`;
-      return `He shows you twice: three stars, the times, the ruler. Then there is nothing left to show you. He lies down on the deck under the table with his arms at his sides, like somebody waiting to be told that it isn't allowed.\n\nAt four you take the fix. It takes you most of an hour, and he can do it in three minutes. You write down the figure. Beside it you write how sure you are, which is not very.\n\nHe sleeps through it. He sleeps through the one after that as well. When he wakes, he is reaching for the pencil before his eyes are open, and what he finds is your sheet.\n\n"You have us nine minutes behind the ship," Jiro says. He reads it again. He does not correct it.\n\n"Eight hours," he says, to the glass. "And it's all still there."`;
+      return `Jiro shows you twice: three stars, the times, the ruler. Then there is nothing left to show you. He lies down on the deck under the table with his arms at his sides, like somebody waiting to be told that it isn't allowed.\n\nAt four you take the fix. It takes you most of an hour, and he can do it in three minutes. You write down the figure. Beside it you write how sure you are, which is not very.\n\nHe sleeps through it. He sleeps through the one after that as well. When he wakes, he is reaching for the pencil before his eyes are open, and what he finds is your sheet.\n\n"You have us nine minutes behind the ship," Jiro says. He reads it again. He does not correct it.\n\n"Eight hours," he says, to the glass. "And it's all still there."`;
     },
     get choices() { return [
       { text: "Give him back the pencil.", next: jiroGapBack(), reply: [{ who: "jiro", text: `He takes it, and he puts it behind his ear, and he does not run the fix. "In a minute," says Jiro.` }] },
@@ -110,7 +110,7 @@ registerScenes({
       let t = a === "carried"
         ? `It takes one trip${state.flags.dawn_door === "carried" ? ", with the door between you for a tray" : ""}. There is the blanket, and the registry, and more spoons than one person needs. She puts them on the bunk in a row and looks at them.\n\n"Is that it?" says Vess.\n\nYou tell her that it's usual to complain about the mattress.\n\nShe presses it with one hand. "It's too soft," she says, carefully. And then, to you: "How was that?"`
         : a === "captain"
-          ? `"Negative." Her voice cracks on it. She looks down at the blanket until her voice is level again. "${state.flags.dawn_end === "relieved" ? "You relieved her. At the collar. I've got the time written down." : "She's been on watch since she was sixteen. She's tired."} I was trying to ask as somebody else."\n\nNeither of you says anything.\n\n"You're supposed to say 'granted,'" says Vess.\n\nYou say it.`
+          ? `Vess: Negative.\n\nHer voice cracks on it. She looks down at the blanket until it's level again.\n\nVess: ${state.flags.dawn_end === "relieved" ? "You relieved her. At the collar. I've got the time written down." : "She's been on watch since she was sixteen. She's tired."} I was trying to ask as somebody else.\n\nNeither of you says anything.\n\n"You're supposed to say 'granted,'" says Vess.\n\nYou say it.`
           : `"Received," says Vess, at once. Then she stays where she is.\n\n"Say again?" she says.\n\nYou say it again. She doesn't write it down. She puts the blanket on the bunk, and she smooths it flat, and she goes on smoothing it after it is flat.`;
       const who = vessBunkSleeper();
       t += `\n\nWhen the watch turns, you go back along the row. The lamp over fourteen is buzzing. `;
@@ -134,7 +134,7 @@ registerScenes({
     get text() {
       if (!isAlive("amara")) return `The trays tick over by themselves. Nobody is with them.`;
       let t = `Amara is back among the trays before you catch up with her. The number on her hand is 181.\n\n`;
-      t += `"Everyone in that room did the same sum, love," she says. "They did it in air. I did it in crops."\n\n`;
+      t += `"Everyone in that room was counting the days of air, love," she says. "I was counting what I could get up and growing by then."\n\n`;
       t += `She has the last spare grow lamp under one arm. She sets it down between two trays. One is barley, a finger high. The other is a pepper plant, just the one, coming into flower.\n\n`;
       t += `"The barley's no use to anybody aboard. It's so that something gets there already growing, and not out of a freezer. The pepper is my mother's kind. There's no nourishment in it worth writing down. It would only make the paste taste of something, and make ${isAlive("elias") ? "Elias" : "grown adults"} cry."\n\n`;
       if (hasMark("amara", "plants_matter")) t += `She folds her arms. "You told me that living things matter. Well, there's two of them, and there's one lamp."`;

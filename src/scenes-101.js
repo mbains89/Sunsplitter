@@ -23,8 +23,7 @@
 // CHRONOLOGY: VC-10, inside the crisis.
 // ═════════════════════════════════════════════════════════════════
 
-const CRISIS_OTHERS = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-function crisisOthers() { return CRISIS_OTHERS.filter(isAlive); }
+function crisisOthers() { return LIVING_CREW_KEYS.filter(isAlive); }
 // Everybody aboard, with the Commander, as a word.
 function crisisHeads() { return ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][crisisOthers().length]; }
 function leftFirst() { return ["tomas", "jiro", "vess"].find(leftBehind) || ""; }
@@ -68,7 +67,7 @@ const CRISIS_WAY_AFTER = {
     custody: `The cut holds. You can't feel a cup in your left hand unless you look at it. People have started passing you things on the right.` },
   oneroom: { breath: `Everybody has gone back to their own bunks. Nobody slept very well. It was too quiet, and there was too much room.` },
   bled: { breath: `The rota is still up. All the hours on it have been ticked, in every sort of handwriting, and nobody has liked to take it down.` },
-  steam: { custody: `The tanks are down to the last third, and the recyclers are making it back a liter at a time. Until they have, there's a line on every cup aboard, in grease pencil, and it's lower than you would like.` },
+  steam: { custody: `The tanks are down to the last third, and nothing's going to put back what went out. There's a line on every cup aboard, in grease pencil, and it's lower than you would like.` },
   shares: { custody: `The hatch is cool. Every wall in the ship is still a little warm. It won't last the week, and until it goes people lean on them while they talk.` }
 };
 function crisisWayAfter(path) {
@@ -138,7 +137,7 @@ It takes thirty-one hours for the film to freeze, and dry, and die. You all spen
       return t;
     },
     get choices() { return [
-      { text: "Ask her how many she makes it.", next: "breath_after", affinity: { vess: 7 },
+      { text: "Ask Vess how many she makes it.", next: "breath_after", affinity: { vess: 7 },
         reply: [{ who: "vess", text: `"${crisisHeads()}," says Vess. "With you and me." She goes round the floor again, to be certain, and her lips move. "${crisisHeads()}," she says. "I've never had that many. I keep thinking I've done somebody twice."` }] },
       { text: "Take the next watch, so that she can lie down.", next: "breath_after", trust: { vess: 6 },
         reply: [{ who: "vess", text: `"I'm all right, I've done longer," says Vess. Then she lies down where she is, in the middle of everybody, with somebody's feet in her back. She is asleep before you've got as far as counting to three.` }] }
@@ -166,9 +165,9 @@ It has to be two. One turns, and one counts. If you do both you start to hurry.`
     },
     choices: [
       { text: "Do the last hour anyway, the way they would have.", next: "breath_after", trust: { mira: 4, amara: 4 },
-        reply: `It isn't needed. The fans are already running. Two of you go down the line all the same, a quarter turn, a count of nine, and close. Behind you the others have come out of their bunks to watch. Nobody has put the lights on.` },
+        get reply() { return `It isn't needed. The fans are already running. Two of you go down the line all the same, a quarter turn, a count of nine, and close. Behind you ${crisisOthers().length > 2 ? `the others have come out of their bunks` : `the third has come out`} to watch. Nobody has put the lights on.`; } },
       { text: "Write them into the log for it.", next: "breath_after", trust: { elias: 5, sela: 3 },
-        reply: [`"Method: two hydroponics specialists, ring crew," you write. "Deck two, berths thirty-one and thirty-two." The log wants to know if they're on duty.`, `You think about it. You put yes.`] }
+        get reply() { return [`"Method: two hydroponics specialists, ring crew," you write. "${{ planted: "Growing bay, the bed at the end.", sent: "Gone on ahead." }[state.flags.tug_end] || "Deck two, berths thirty-one and thirty-two."}" The log wants to know if they're on duty.`, `You think about it. You put yes.`]; } }
     ]
   },
 
@@ -224,7 +223,7 @@ It goes out behind the ship in one long white breath. Then it freezes, all at on
       return t;
     },
     choices: [
-      { text: "Ask her what she did after, with no bath.", next: "custody_after", affinity: { vess: 7 },
+      { text: "Ask Vess what she did after, with no bath.", next: "custody_after", affinity: { vess: 7 },
         reply: [{ who: "vess", text: `"Smelled," says Vess. "It was fine. There was only me." She looks round at everybody. It seems to come to her slowly. "Oh," she says.` }] },
       { text: "Stay at the glass until it's too far off to see.", next: "custody_after", trust: { vess: 4, sela: 4 },
         reply: `People come and stand, and don't talk. It goes from white to gold, and then it's a thread, and then you're only fairly sure of it. Somebody says that if there's anyone behind you, they'll think it was done on purpose.` }

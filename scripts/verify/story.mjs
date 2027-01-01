@@ -135,7 +135,7 @@ export function renderPurityChecks(runtime) {
     if (!fixture.reckoning.first.includes(needle)) errors.push(`reckoning promise allusion missing: ${needle}`);
   }
   if (fixture.spineRedirect || fixture.tomasFlag || !fixture.spineExitsSpend ||
-      !fixture.spine.first.includes("Names first, then numbers") || fixture.spineSpent.includes("Names first, then numbers")) {
+      !fixture.spine.first.includes("I've slept better since") || fixture.spineSpent.includes("I've slept better since")) {
     errors.push("Tomas promise allusion did not render on the non-redirected spine entry, or its exits do not spend it once");
   }
 
@@ -298,7 +298,7 @@ export function lastTransmissionChecks(runtime) {
   const fixture = runtime.evaluate(`(() => {
     const transmissionText = "Send one last message, and go quiet.";
     const finalTransmission = () => scenes.final_choice.choices.find(choice => choice.text === transmissionText);
-    const hasOffshiftAnswer = () => scenes.offshift_vess.choices.some(choice => choice.text === "Answer it.");
+    const hasOffshiftAnswer = () => scenes.offshift_vess.choices.some(choice => choice.text.startsWith("Answer it."));
 
     resetRunState();
     state.integrity = 20;
@@ -609,8 +609,8 @@ export function commanderIdentityChecks(runtime) {
     ["Amara afterglow", fixture.amaraAfterglow, "men make speeches", "you're meant to make a speech"],
     ["Lena promise", fixture.lenaPromise, "kind of man who reaches", "one of the numbers is somebody you like"],
     ["Tomas manifest", fixture.tomasManifest, "asking the man who shares my books", "asking the one who shares my books"],
-    ["Tomas declined", fixture.tomasDeclined, "difference between a man who won't answer and a man who hasn't yet", "difference between refusing an answer and not having one yet"],
-    ["Debt notice", fixture.debtNotice, "commander who has already rationed his attention", "You're getting exactly what you're owed"]
+    ["Tomas declined", fixture.tomasDeclined, "difference between a man who won't answer and a man who hasn't yet", "sooner have no answer than a wrong one"],
+    ["Debt notice", fixture.debtNotice, "commander who has already rationed his attention", "You had time for one person, and it wasn't them"]
   ];
   for (const [label, text, forbidden, required] of cases) {
     if (text.includes(forbidden)) errors.push(`${label} still genders the Commander: ${forbidden}`);

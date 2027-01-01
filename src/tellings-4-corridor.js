@@ -3,7 +3,7 @@
 // How the tellings take turns, and what has to be true in all of them: src/tellings.js.
 
 Object.assign(TOLD_AGAIN, {
-  bond_tomas: () => `There's a table in the grow bay with one short leg, and Tomas has fixed it with a folded seed packet. He's laying out cards on it. He puts seven down in front of you without asking if you know the rules.
+  bond_tomas: () => `There's a table in the galley with one short leg, and Tomas has fixed it with a folded seed packet. He's laying out cards on it. He puts seven down in front of you without asking if you know the rules.
 
 You don't, and it turns out that it doesn't matter, because he tells you each one as you break it. He loses the first hand on purpose, and you both see him do it.
 
@@ -11,49 +11,56 @@ You don't, and it turns out that it doesn't matter, because he tells you each on
 
 He looks up to see if it's your turn. It is.`,
 
-  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along so that there's room, and he doesn't say what for.
+  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along, so that there's room for you.
 
-"I've been trying to work out what I'm for," he says. "I grow things, but the plants do most of it, and everybody else can fix something. But I seem to be the one who remembers that there was a man called Rourke, and that he took the crusts off his bread. So I'll tell you things like that. You'll have the figures already, from everybody else, and I'd like you to have both."
+${tomasConfider() ? `Tomas: I've been told something, at four in the morning, by one of us. They'd waited until everybody else was asleep. I gave my word about it.
 
-It isn't a question. He wriggles his toes, and he waits, as if there might be all evening.`,
+Tomas: You get the figures from everybody, and you won't get this from anybody. I've broken my word on this ship before. I'd do it for you, if you asked me to.
+
+He wriggles his toes. He'd plainly sooner that you didn't. Do you ask him who it was?` : `Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
+
+Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.
+
+He wriggles his toes, and he waits, as if there might be all evening.`}`,
 
   prom_make_tomas: () => {
-    let t = `Tomas is taking out every other sprout, so that the ones in between have room. He doesn't throw them away. He says sorry to them, and puts them in a tin, for his supper.
+    let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}
 
-"I did this one with a pencil," he says. "Out there, in the annex, every morning. So much for the vault. So much for me. You'll have noticed that I'm here." He nips off another one. "A third of the seed isn't. I didn't fall over and find it had happened. I decided it. I was hungry, and I decided it."`;
-    if (state.flags.manifest_lie) t += `\n\n"And you wrote down that the breach got it," he says. "So there's two of us in that sum now. I'm not asking the Commander, then. I'm asking whoever it was that picked up the pen."`;
-    return t + `\n\nHe puts the lid on the tin, and puts the tin where he can look at it instead of at you. "It'll come round again," says Tomas. "It'll have faces on. I'd like to know which way you'd go, while it's only sprouts."`;
+Tomas: It was the seed or me, out there in the annex. I did it with a pencil, every morning. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
+    if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So you lied for me, and now there's two of us in it. I'm not asking the Commander, then. I'm only asking you.`;
+    return t + `\n\nHe puts the lid on the tin, and he looks at that instead of at you.\n\nTomas: One day you'll have to choose like that, and it'll be all of us. Which would you save, the people or the vault?`;
   },
 
   competence_watch: () => {
     let t = `For nine hours, nothing breaks. After the first two of them, people start to look worried.\n\n`;
-    if (isAlive("mira")) t += `Mira has the auxiliary grid balanced. She has pulled up a stool, and she's watching it the way you'd watch a dog that has gone too quiet.\n\n`;
-    if (isAlive("jiro")) t += `Jiro has taken a fix. The star catalog is nine years old, but nobody has told the stars. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
-    if (isAlive("amara")) t += `There's a tray that was written off as dead, and this morning it has eleven seedlings in it. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
-    if (isAlive("lena")) t += `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label, and put them in order, with a good deal of room in between.\n\n`;
-    if (isAlive("sela")) t += `Sela is wiping the frost off every canister in the cold rack, so that the labels can be read. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
-    return t + `The kettle works. It has a whistle, it turns out, and it goes right round the ring, and people come out of doors to look.`;
+    const say = {};
+    if (isAlive("mira")) say.mira = `Mira has the auxiliary grid balanced. She has pulled up a stool, and she's watching it the way you'd watch a dog that has gone too quiet.\n\n`;
+    if (isAlive("jiro")) say.jiro = `Jiro has taken a fix. The star catalog is nine years old, but nobody has told the stars. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
+    if (isAlive("amara")) say.amara = `There's a tray that was written off as dead, and this morning it has eleven seedlings in it. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
+    if (isAlive("lena")) say.lena = `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label, and put them in order, with a good deal of room in between.\n\n`;
+    if (isAlive("sela")) say.sela = `Sela is wiping the frost off every canister in the cold rack, so that the labels can be read. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
+    return t + voicesInTurn(say, 3) + `The kettle works. It has a whistle, it turns out, and it goes right round the ring, and people come out of doors to look.`;
   },
 
   pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
 
-Jiro is at the tracker board with a grease pencil, and he has drawn one line on it, with a mark at the end. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
+It's about where the ship is. Jiro has a grease pencil, and one line on the board. Vess has her night log open against her chest, facing out, like somebody holding up a baby.
 
-"Hull ID, bearing, signal strength," she says. "Every night for eleven months, and I didn't skip my birthday. That's you, going by. That's a track."
+Vess: Bearing and signal strength, for eleven months, and I didn't skip my birthday. That's you, going by.
 
-"It's three hundred and thirty bearings," says Jiro. "Taken from a wreck that was turning. This is one position." He puts the pencil on it. "Forty kilometers either way. I've got more than one source, and you're one of them."
+Jiro: It's three hundred and thirty bearings, taken from a wreck that was turning. This is one position. Forty kilometers either way.
 
-"I'm the one that was awake," says Vess. "Dawnbreak kept two logs, eyes and ears. When they split, we flew the one with somebody left to argue for it."
+Vess: It was a wreck with somebody awake in it.
 
 Nobody says anything to that. Jiro writes the time down, because it's what he does when nobody says anything.
 
-"There's only one helm," says Vess to you. "So whose is it?"`,
+Vess: There's only one helm. So whose log is it, Commander, his or mine?`,
 
-  patch_fails: () => `She has to be turned before the drive is lit. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
+  patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 
 ${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
-The heading is still good. You can have it, if you want it, and the ring will pay the rest. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
+You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if you want it, and the hull will pay for it. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
@@ -92,14 +99,15 @@ The heading is still good. You can have it, if you want it, and the ring will pa
       const gone = deadSinceTether();
       t += `It's paste. Tomas has laid the table for it, among the dead trays, with a cloth. "If we stop eating in here, it's a cupboard," he says.${gone.length ? ` There's a gap on the bench where ${whatRemainsJoinNames(gone)} would be. People have sat closer together on both sides of it so as to leave it alone.` : ``}\n\n`;
     }
-    if (isAlive("lena")) t += `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
-    if (isAlive("elias")) t += `Elias has the end of the bench, by the hatch, with one leg over it, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
-    if (isAlive("mira")) t += `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
-    if (isAlive("jiro")) t += f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
-    if (isAlive("amara")) t += `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
-    if (isAlive("sela")) t += `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
-    if (isAlive("vess")) t += `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.`;
-    return t.trim();
+    const say = {};
+    if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
+    if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
+    if (isAlive("mira")) say.mira = `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
+    if (isAlive("jiro")) say.jiro = f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
+    if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
+    if (isAlive("sela")) say.sela = `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
+    if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.\n\n`;
+    return (t + mealVoices(say)).trim() + mealAsks();
   },
 
   warmth_music: () => {
@@ -108,6 +116,7 @@ The heading is still good. You can have it, if you want it, and the ring will pa
       ? `Vess is on the deck at the end of the row, with her back against the last bunk. "I used to read them their names," she says. "Now I put this on. It's the same watch."\n\n`
       : `Nobody will tell you who put it there. It's on a timer, and it comes on by itself.\n\n`;
     if (isAlive("sela")) t += `Sela is at the other end with her eyes shut. One finger is moving. "They are one bed short of a full row," she says. "I am in it."\n\n`;
+    if (musicAsked()) return t + `Elias has his hand on the switch. He hasn't pressed it.\n\nElias: I do this row at four every morning, and I go by ear. I can't, with that. Does it stay on, Commander?`; // SUN-WEAKEST-TEN-01
     return t + `People come through on their way to somewhere else. They walk a little slower, and they leave it on.`;
   },
 
@@ -115,21 +124,22 @@ The heading is still good. You can have it, if you want it, and the ring will pa
     let t = `Somebody is about to tell a joke, round the corner from you. You stay where you are, because they'll stop if they see you.\n\n"It's one of Rourke's," they say first, the way you'd say grace. `;
     t += isAlive("vess") ? `It's Vess. She leaves all the gaps in the wrong places, very carefully, and she gets to the end.` : `They leave all the gaps in the wrong places, and they get to the end.`;
     t += ` It isn't a good joke. The other one laughs, and it's a terrible noise, like something falling down a ladder, and it goes on for longer than the joke did.`;
-    if (["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive).length <= 3) t += `\n\nThere used to be a whole table of them at this hour. You stand there, and you listen as hard as you can.`;
+    if (LIVING_CREW_KEYS.filter(isAlive).length <= 3) t += `\n\nThere used to be a whole table of them at this hour. You stand there, and you listen as hard as you can.`;
+    t += `\n\nThey get to their feet when you come into a room. They always have, and it finishes whatever they were doing. Do you go in?`; // SUN-WEAKEST-TEN-01
     return t;
   },
 
   outside_lock: () => {
-    let t = `Somebody has drawn a small face on the work order. It's been up on the board for so long that somebody else has drawn it a hat. Frames twenty to twenty-eight, outer skin, nine plates. There has always been something worse to do, and that piece of the hull has had to take all of it.\n\n`;
+    let t = `Somebody has drawn a small face on a work order. It has been up on the board for so long that somebody else has given it a hat. It's for nine plates on the outside of the hull, and they're wearing through.\n\n`;
     if (state.integrity < 45) t += `You put your hand on the wall there. It's ticking, like a car that's just been switched off.\n\n`;
-    return t + `The plates are in a crate by the lock. There are two suits, because nobody goes out alone. Whoever is in the other one has the far end of your line.`;
+    return t + `The new plates are in a crate by the lock, next to two suits. You're putting one of them on, and it's a job for two people on one line. Whose name goes next to yours?`;
   },
 
   radio_desk: () => `The relay bay is the only room on the ship that's darker when somebody's in it. Vess turns the lamps off so that she can hear.
 
 She has pulled the second chair out already. There's half a headset lying on it. "Twenty-three ten," she says, when you've sat down. "Nothing on any band. Commander present. I log you, you know. You come up as weather."
 
-The nothing sounds like rain a long way off. The two of you listen to it for some time. Then her foot finds a rack under the desk and pushes it across to you. It's full of spools, in rows, with dates on them. "Six years of Dawnbreak listening. Most of it sounds like this." The foot taps the rack. "Some of it doesn't. We've time for two."`,
+The nothing sounds like rain a long way off. The two of you listen to it for some time. Then her foot finds a rack under the desk and pushes it across to you. It's full of spools, in rows, with dates on them.\n\nVess: Six years of Dawnbreak listening. Most of it sounds like this. Some of it doesn't. We've time for two.`,
 
   radio_record: () => `There's a gap at the end of the rack, just wide enough for one more.
 
@@ -137,7 +147,7 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
 
   jiro_gap: () => {
     if (!isAlive("jiro")) return `There's nobody at the chart table. Somebody has put the lid on the pencils.`;
-    let t = `The tracker takes the fixes now, and it doesn't need any help with them. Jiro is at the chart table anyway. He gets up every four hours, and he comes and looks over its shoulder.\n\nHe has all nineteen of his days in a stack in front of him, and he has stopped at the fourteenth.\n\n`;
+    let t = `The tracker takes the fixes now, and it doesn't need any help with them. Jiro is at the chart table anyway. He gets up every four hours, and he comes and looks over its shoulder.\n\nHe has all ${blisterDays()} of his days in a stack in front of him, and he has stopped at the fourteenth.\n\n`;
     t += `He puts a finger under one line. "There are six to a day," he says. "Look at this one, at four in the morning." You look at it. It's in the same pencil as the others, and the error bar is just as narrow. "It's good work. It isn't mine. I was asleep. I woke up at twenty minutes to eight. I took the eight o'clock, and I looked at the midnight, and I wrote down what was halfway between."\n\n`;
     t += `The finger stays where it is.\n\n"When people ask me how I lived, I say that I did the numbers," says Jiro. "I missed a number, and I lived. So they were for something else. I've been trying to say what it is, and I can't get it to come out with a unit."\n\n`;
     return t + (state.flags.burn_unverified
@@ -158,21 +168,21 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
   book_slate: () => {
     const f = state.flags;
     if (f.book_pin) return `The page is pinned up again. Jiro is still in the hatch, and he's looking at the frame of it with great interest. That's all that either of you is going to say.\n\nYou've still got the slate, with your rank on it, and two lines at the bottom that nobody has settled.`;
-    let t = `Something has been rattling behind the galley heater for a week. You put your arm in as far as the shoulder, and you pull out a slate.\n\nIt says THE COMMANDER, and it's underlined twice. There's a column of things that you might do, and a column of numbers, and a good deal of rubbing out.\n\n`;
-    t += `Jiro has stopped in the hatch with an empty cup. "That," he says, and he thinks about it. "It was already going when I came aboard. I only keep it. When I got it, the odds didn't add up to anything."\n\n`;
+    let t = `Something has been rattling behind the galley heater for a week. You put your arm in as far as the shoulder, and you pull out a slate.\n\nIt says THE COMMANDER, and it's underlined twice. There's a column of things that you might do, and a column of odds. Your crew have been betting on your orders.\n\n`;
+    t += `Jiro has stopped in the hatch with an empty cup.\n\nJiro: It was already going when I came aboard. I only keep it. When I got it, the odds didn't add up to anything.\n\n`;
     const settled = [
       { vote: `"Asks everybody about the private stores." Nobody had a thing on that.`, seize: `"Takes the private stores." They'd nearly all gone for that one. They'd nearly all had something to hide.`, ignore: `"Keeps quiet about the private stores." It paid out in fish, and nobody would say whose.` }[f.stores],
       { self: `"Goes in there in person." It was nine to one against. Whoever won it hasn't had to wash a sock since.`, cut: `"Cuts them out." It was even money, and it was settled in desserts.`, vent: `There's one with nothing beside it. It only says "the valve." Nobody has rubbed it out, and nobody has put a mark on it.` }[f.crisis]
     ].filter(Boolean);
     if (settled.length) t += settled.join("\n\n") + `\n\n`;
-    t += `Two of them are still to come. One says "Yellow circles: lets them be, or paints over them." The other says "Last order: ${bookCommitted() ? "keeps the" : "gives a"} course for the rogue planet." They have you at ${bookHoldOdds()} in ten.\n\n`;
+    t += `Two bets are still open. One is whether you'll let the yellow circles be, or paint over them. The other is your very last order, and whether it'll be to ${bookCommitted() ? "keep the" : "set a"} course for the planet. They have that one at ${bookHoldOdds()} in ten.\n\n`;
     const stakes = Object.entries({
       elias: `Elias is on yes, with a jacket. It's been mended.`, mira: `Mira is on yes, for a week of going first in the hot shower.`, vess: `Vess is on yes, with a spoon.`,
       tomas: `Tomas is on no, with his good socks.`, amara: `Amara is on no, with a tomato that hasn't grown yet.`, lena: `Lena is on no. She has put up a whole night's sleep.`,
       sela: `Sela has the same blanket on yes and on no, and a note, in small tidy letters: "Either way, may I be there?"`
     }).filter(([who]) => isAlive(who)).map(([, line]) => line);
-    if (stakes.length) t += stakes.join(" ") + `\n\n`;
-    return t + `"Nobody is on there for dying," says Jiro. "Somebody asked me to put it in. I told them that the book was shut, and I went for a walk."${bookPinnedThere() ? `\n\nThere's one page folded back on itself, with a pin through it.` : ``}`;
+    if (stakes.length) t += bookSome(stakes).join(" ") + `\n\n`;
+    return t + `Jiro: Nobody is on there for dying. Somebody asked me to put it in. I told them that the book was shut, and I went for a walk.${bookPinnedThere() ? `\n\nThere's one page folded back on itself, with a pin through it.` : ``}`;
   },
 
   act3_lethal_elias_order: () => {
@@ -180,7 +190,7 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
     let t = {
       proper_seal: `You're on Deck 4, with Elias. The seal that you paid for is holding. It's the wall next to it that has folded. The door at Station B-four has jammed, and you can hear the air going.`,
       open_wound: `You're on Deck 4, with Elias. The seam that nobody mended has split. The door at Station B-four ought to shut it off, but it has jammed, and you can hear the air going.`
-    }[f.ship_memory] || `You're on Deck 4, with Elias. The patch has come off, one bolt at a time. The door at Station B-four ought to shut the hole off, but it has jammed, and you can hear the air going.`;
+    }[f.ship_memory] || (!f.ship_memory ? `You're on Deck 4, with Elias. The wall has split. The door at Station B-four ought to shut it off, but it has jammed, and you can hear the air going.` : "") || `You're on Deck 4, with Elias. The patch has come off, one bolt at a time. The door at Station B-four ought to shut the hole off, but it has jammed, and you can hear the air going.`;
     t += `
 
 Elias: Six minutes. Then it's in the bunks. The last of the good sealant would shut it. Or we blow the brace off, outside, and the door drops. The hull's never as strong again.
@@ -201,7 +211,7 @@ Mira: It has welded. ${{
 Mira: ${{
       loop: `Your tank bought this loop three weeks. `,
       medical: `The tank for it went on my arm. `,
-      split: `Half a tank lasted until yesterday. `
+      split: `Half a tank was never going to last. `
     }[f.coolant] || ``}The sealed reserve would break the weld, if we flood the bay with all of it. Or we throw the loop overboard, and a piece of the drive goes with it.
 
 ${miraByHand(`Mira: Or somebody goes in, and brings the pumps together by hand. That's the repair. The wall lasts that long. The suit doesn't.`)}`;
@@ -209,9 +219,9 @@ ${miraByHand(`Mira: Or somebody goes in, and brings the pumps together by hand. 
 
 She takes the command key off over her head. She puts it in your hand, and shuts your fingers on it.
 
-Mira: I'd go in. You've got two other ways to stop it. The rest is private, and that isn't a veto.`;
+Mira: I'd go in. You've got two other ways to stop it. Don't decide it because of the two of us.`;
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. It's still up on the board. I'd like to hear you read it out.`
-      : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one. I'm also the spare part.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one of them. I'm also the only one who can mend this.`
       : `
 
 Mira: It has to be me. Only I can tell which pump is lying. I meant to teach somebody.`; // SUN-FEWER-TAPS-01: one of the three
@@ -222,18 +232,19 @@ Mira: It has to be me. Only I can tell which pump is lying. I meant to teach som
     const f = state.flags;
     let t = `Tomas has washed the same bowl three times. When he turns round, his face isn't the one that he brings to supper.\n\n`;
     t += {
-      future: `Tomas: You'd settled it for the vault before I ever got here. So I went round the ring, to see who it was settled on. They've no lights at the far end. I said good night to them in the dark.`,
+      future: `Tomas: You'd settled it for the vault before I ever got here. So I went round the ring, to see who it was settled on. ${nearlyAlone() ? `There's nobody at the far end now, and no lights. I said good night to it in the dark.` : `They've no lights at the far end. I said good night to them in the dark.`}`,
       living: `Tomas: You picked us. I looked at the vault board, after, and it used to be a bigger number. I went to say thank you for it, and I couldn't. I don't know what that makes me.`
-    }[f.vault_sacrifice] || `Tomas: They tell me things, the ones who are dying, and the ones who'd just like to be let off. I say the right thing. I've a cupboard of it. I went to the cupboard this morning, and I could see the back.`;
+    }[f.vault_sacrifice] || `Tomas: ${nearlyAlone() ? `They told me things, the ones who were dying, and the ones who'd just have liked to be let off. I said the right thing.` : `They tell me things, the ones who are dying, and the ones who'd just like to be let off. I say the right thing.`} I've a cupboard of it. I went to the cupboard this morning, and I could see the back.`;
     t += `\n\n`;
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There are more bowls out than there are people.\n\nTomas: That's Amara's, and that's Sela's. I never sat down with either of them.${table.length ? ` I did with ${names}. I put ${table.length > 1 ? "those" : "that one"} out last.` : ``}\n\n`;
-    else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. You'd be amazed what you can hold up with a bowl.\n\n`;
-    return t + `Tomas: I can't go on telling them that it's free, being kind. One of these nights I'm going to cry into somebody's supper. I'd sooner that you knew first.
+    else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. I can't get out of the habit of setting a place.\n\n`;
+    return t + `Tomas: I can't go on ${nearlyAlone() ? `saying` : `telling them`} that it's free, being kind. One of these nights I'm going to cry into ${nearlyAlone() ? `your` : `somebody's`} supper. I'd sooner that you knew first.
 
-Tomas: Next time, don't tell me it's settled. Tell me who paid.
+${tomasAsks(name => `Tomas: ${name} came to me last night, to ask if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end of the question.`,
+  `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-Tomas: So when you shut a door on somebody, who are you doing it for?`;
+${leftSignTomasLine()}Tomas: I don't know what you'd do, though. Nobody does but you. Was I telling the truth?`;
   }
 });
 
@@ -243,7 +254,7 @@ Object.assign(TOLD_THIRD, {
     let t = `There's a sheet of paper on the deck outside Station B-four, and it's moving. ${{
       proper_seal: `Your seal is as good as the day that you paid for it. It's the frame beside it that has bent, and pushed the door out of its track.`,
       open_wound: `The seam that people have been walking past a little faster every week has cracked from end to end, and pushed the door out of its track.`
-    }[f.ship_memory] || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`} Elias puts his boot on the paper.
+    }[f.ship_memory] || (!f.ship_memory ? `The wall has cracked from end to end, and pushed the door out of its track.` : "") || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`} Elias puts his boot on the paper.
 
 Elias: Six minutes, and it's where people sleep. All of the good sealant would drive that door home. Or there are charges on the outside brace. Blow them, and it falls shut. That side of the ship's weaker for good.
 
@@ -266,14 +277,14 @@ Mira: The two pumps have fallen out, and they're shoving at each other. The cuto
 
 Mira: The sealed reserve goes in, all of it, and the cold cracks the weld. Or we cut the collar, and the whole loop goes over the side. We don't get that piece of the drive back.
 
-${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. That one mends it. It takes longer than the suit's good for. I've done the subtraction.`)}`;
+${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. That one mends it. It takes longer than the suit's good for, so I wouldn't come back out.`)}`;
     if (!isWary("mira") && state.romance.mira && state.pursuit.mira) t += `
 
 Her command key is on a cord round her neck. She takes it off, and puts it round yours, and gets it to hang straight.
 
 Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't ask.`;
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I wrote it on the board, because I agreed with you. I still do. It's harder to read from here.`
-      : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when it's one of the people who's the part.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when one of them's the only way to mend it.`
       : `
 
 Mira: You'd need to know what they sound like when they're about to stop. I'm the only one who's ever sat and listened.`; // SUN-FEWER-TAPS-01: one of the three
@@ -284,18 +295,19 @@ Mira: You'd need to know what they sound like when they're about to stop. I'm th
     const f = state.flags;
     let t = `Tomas asks you to help him carry something. When you get to the grow bay, there isn't anything to carry. He shuts the door behind you both, and his hands aren't steady.\n\n`;
     t += {
-      future: `Tomas: It was settled for the vault before I came aboard. I go round the cold end at night with a lamp, and they thank me for it. Last night I went out into the passage and swore.`,
+      future: `Tomas: It was settled for the vault before I came aboard. I go round the cold end at night with a lamp${nearlyAlone() ? `. There's nobody left there to thank me for it` : `, and they thank me for it`}. Last night I went out into the passage and swore.`,
       living: `Tomas: You kept us warm. I had a hot dinner on Tuesday, and I enjoyed it. Then I thought about what had paid for it, and I went on enjoying it. I've not been right since.`
-    }[f.vault_sacrifice] || `Tomas: Somebody came and cried at me last night, and I said the thing that I say. I was listening to me, and I thought, he's very good at this. I don't believe that he means a word of it.`;
+    }[f.vault_sacrifice] || `Tomas: ${nearlyAlone() ? `I said the thing that I say last night, to an empty bunk.` : `Somebody came and cried at me last night, and I said the thing that I say.`} I was listening to me, and I thought, he's very good at this. I don't believe that he means a word of it.`;
     t += `\n\n`;
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There's a crate by the door with cups on it. The tea in them has gone cold.\n\nTomas: One's for Amara, and one's for Sela. We were never at a table together, not on this ship.${table.length ? ` I was with ${names}. I pour ${table.length > 1 ? "theirs" : "that one"} last.` : ``}\n\n`;
-    else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it. The tea has gone cold.\n\nTomas: I still pour for ${names}. It's somewhere to put the tea.\n\n`;
-    return t + `Tomas: I'm who they come to. There isn't one of those for me. There's a bottom to this, and I've had my foot on it.
+    else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it. The tea has gone cold.\n\nTomas: I still pour for ${names}. It would feel rude to stop.\n\n`;
+    return t + `Tomas: ${nearlyAlone() ? `I was who they came to.` : `I'm who they come to.`} There isn't one of those for me. I don't think that I can do it for much longer.
 
-Tomas: So don't come and tell me that there was nothing else for it. Say who it cost. I can still stand up under that, if it's true.
+${tomasAsks(name => `Tomas: This time it was ${name}, wanting to know if the Commander would come. They all ask it, sooner or later, and I always say that you would.`,
+  `Tomas: They all wanted to know if the Commander would come for them, sooner or later, and I always said that you would. Now there's only me to ask.`)}
 
-Tomas: You could start now. When it's one or the other, who comes first with you?`;
+${leftSignTomasLine()}Tomas: I've never once asked you${state.flags.left_sign ? ", not out loud" : ""}. So I'm asking. Is it true?`;
   }
 });
 

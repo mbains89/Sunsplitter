@@ -1,5 +1,5 @@
 // SUN-ROMANCE-ARC-03 (L-050, Wave 1) — Vess's arc runs to a named end state.
-// offshift_vess offers "Solve it." to a partner only; vess_item_two writes one flag ("floor" |
+// offshift_vess offers "Stay, and solve item two." to a partner only; vess_item_two writes one flag ("floor" |
 // "chair") and no resources; her ruling follows; unrecovered, dead and unpartnered Vess never
 // render the pair; final_choice names the spent window; the ending footer cites the answer.
 import assert from "node:assert/strict";
@@ -14,14 +14,14 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const fresh = () => { resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.crisisPath = "breath"; state.flags.junctionChoice = "none"; };
   const story = () => document.getElementById("story").innerHTML;
   const row = {};
-  // offshift_vess: the existing exits stay; "Solve it." appears for a partner only.
+  // offshift_vess: the existing exits stay; "Stay, and solve item two." appears for a partner only.
   for (const [name, setup] of [["partner", () => { state.romance.vess = true; }], ["other", () => {}]]) {
     fresh(); setup(); showScene("offshift_vess");
     row[name] = { exits: scenes.offshift_vess.choices.map(c => c.text + ">" + c.next) };
   }
   // Each answer writes one flag, no resources, and reaches her ruling then faction_split.
   row.answers = {};
-  for (const [label, answer] of [["Take the deck", "floor"], ["Share the chair", "chair"]]) {
+  for (const [label, answer] of [["Sit on the deck", "floor"], ["Share the chair", "chair"]]) {
     fresh(); state.romance.vess = true; state.flags.vess_intimate = true; state.flags.last_tx_spent = true;
     showScene("vess_item_two");
     const before = resources();
@@ -56,8 +56,8 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   return row;
 })())`, 120_000));
 
-assert.deepEqual(out.other.exits, ["Tell the crew.>faction_split", "Hold it between you.>faction_split", "Answer it.>faction_split"], "offshift_vess: existing exits changed");
-assert.deepEqual(out.partner.exits, [...out.other.exits, "Solve it.>vess_item_two"], "offshift_vess: partner choice missing or misrouted");
+assert.deepEqual(out.other.exits, ["Tell the crew. They ought to hear it.>faction_split", "Keep it between the two of you.>faction_split", "Answer it. It'll use up the last long message.>faction_split"], "offshift_vess: existing exits changed");
+assert.deepEqual(out.partner.exits, [...out.other.exits, "Stay, and solve item two.>vess_item_two"], "offshift_vess: partner choice missing or misrouted");
 for (const answer of ["floor", "chair"]) {
   const r = out.answers[answer];
   assert.equal(r.scene, "vess_item_two", `${answer}: item two did not render`);

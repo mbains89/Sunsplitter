@@ -18,7 +18,8 @@ const drawn = run(`
   for (let i = 0; i < 60; i++) {
     beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); const f = state.flags, events = f.act1_left.split("-");
     if (!validImportedSnapshot(snapshotState())) wrong.push(i + ": a save that isn't taken");
-    if (events.filter(e => EARLY_ALARMS.includes(e)).length !== 1 || !events.includes("seal") || events.length > 3) wrong.push(i + ": events " + events);
+    const second = f.round === "2"; // SUN-OTHER-ORDERS-01: two alarms, and no seal
+    if (events.filter(e => EARLY_ALARMS.includes(e)).length !== (second ? 2 : 1) || events.includes("seal") === second || events.length > 3) wrong.push(i + ": events " + events);
     if (f.own.split("-").length !== 3) wrong.push(i + ": stories of their own " + f.own);
     if (!f.rooms_draw.includes("baths")) wrong.push(i + ": no baths among the doors");
     if (Object.keys(RESCUE_TROUBLES).filter(place => f[place + "_trouble"]).length !== 1) wrong.push(i + ": troubles");
@@ -80,7 +81,7 @@ const rest = run(`
     if (weighedChoices(id, list) !== list) wrong.push(id + ": an older run has other numbers");
     state.flags.orders = "big"; const now = weighedChoices(id, list); delete state.flags.orders;
     if (now.length !== list.length || now.some((c, i) => c.text !== list[i].text || JSON.stringify(c.trust) !== JSON.stringify(list[i].trust) || JSON.stringify(c.affinity) !== JSON.stringify(list[i].affinity))) wrong.push(id + ": an answer has changed");
-    if (now === list || BIG_NUMBERS[id] || STOP_SCENE.test(id) || OWN_NUMBERS.has(id)) continue;
+    if (BIG_NUMBERS[id] || STOP_SCENE.test(id) || OWN_NUMBERS.has(id)) continue;
     talk++; if (now.some(c => S.some(k => (c.effects || {})[k]))) wrong.push(id + ": talk moves a number");
   }
   const early = "dying intro_elias vault_reveal status lead_prompt hydroponics power_crisis private_stores coolant_trade event_cold seal_or_food crisis".split(" "), up = {};
@@ -90,6 +91,8 @@ const rest = run(`
     const seen = {}; for (const [name, row] of Object.entries(rows)) { const sum = row.map((v, i) => statChange(S[i], v, at)).join("/"); if (row.some(Boolean) && seen[sum]) wrong.push(id + ": " + seen[sum] + " and " + name + " both come to " + sum + " at " + at); seen[sum] = name; }
   }
   for (const id of Object.keys(BIG_NUMBERS)) if (!scenes[id]) wrong.push(id + " isn't a scene");
+  // What Lena says much later that you did by Rourke's bed is what the screen told (src/small-answers.js, bay).
+  for (const [id, told] of Object.entries({ silence: /"Status," you say/, rourke_end: /twelve minutes/, rourke_stop: /gone .* before anybody has closed his eyes/, rourke_try: /You thank Lena/ })) { state.flags.orders = "big"; if (!told.test(settledText(id, ""))) wrong.push(id + ": Lena will say something that never happened"); delete state.flags.orders; }
   for (const id of Object.keys(SETTLED)) { if (!scenes[id]) wrong.push(id + " isn't a scene"); state.flags.orders = "big"; if (!settledText(id, "").trim() || /undefined/.test(settledText(id, ""))) wrong.push(id + ": no words"); delete state.flags.orders; }
   // The slate is read when the button is pressed, not when it's drawn.
   state.flags.orders = "big"; let how = "hurt"; const [slate] = weighedChoices("posts", [{ text: "x", next: "y", get flag() { return { posts_end: how }; } }]); const before = slate.effects; how = "well"; if (JSON.stringify(before) === JSON.stringify(slate.effects)) wrong.push("the slate keeps its first answer");
@@ -101,5 +104,6 @@ const rest = run(`
   beginFreshCampaign({ persist: false, before: BEFORE_KEYS[0] }); const events = state.flags.act1_left.split("-"); if (!events.includes("before") || !events.some(e => EARLY_ALARMS.includes(e))) wrong.push("a past costs the alarm: " + events);
   return { wrong, talk, up };`);
 assert.deepEqual(rest.wrong, []);
+assert.equal(Object.keys(rest.up).length, 3, "a number that no order raises"); assert.ok(rest.talk > 100, `only ${rest.talk} scenes of talk`);
 for (const [key, { early, late }] of Object.entries(rest.up)) assert.ok(early >= 5 && late >= 10, `${key} can go up in ${early} early orders and ${late} later ones`);
 console.log(`PASS sun-playerflow-big-orders: ${line.join("; ")}; ${rest.talk} scenes of talk; orders that raise each number, early and late: ${Object.entries(rest.up).map(([k, v]) => `${k} ${v.early}+${v.late}`).join(", ")}`);

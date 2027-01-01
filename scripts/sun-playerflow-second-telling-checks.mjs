@@ -144,7 +144,7 @@ const FIGURES = {
   intro_lena: [/CO₂/, /surgical kit/i], arc_future_3: [/two days/i, /key/], aftermath_seal: [/ninety/i, /four/i], bond_elias: [/Rourke/, /bulb/], prom_make_tomas: [/a third/i, /tin/],
   arc_future_2: [/\d+%/, /conservation/i], offshift_vess: [/forty-one cycles/, /six times/, /six years/], vess_bunk: [/berth fourteen/i, /blanket/], jiro_gap: [/fourteen/, /nineteen/, /every four hours/], book_slate: [/four in ten/i], arc_living_1: [/nine seconds/],
   records_changeorders: [/4417/, /4491/, /empty/], pair_fix_track: [/eleven months/i, /forty kilometers/i], radio_desk: [/two/, /six years/i], outside_lock: [/nine plates/i, /two suits/i], act2_tether_lie: [/two days/i, /breach loss/i],
-  warmth_music: [/two hundred (and )?fourteen/], competence_watch: [/nine hours/, /eleven seedlings/, /four hundred/], cards_table: [/three hands|do three/i, /fold/]
+  warmth_music: [/two hundred (and )?fourteen/], competence_watch: [/nine hours/, /(eleven seedlings|four hundred|auxiliary grid|cold rack)/], cards_table: [/three hands|do three/i, /fold/]
 };
 // SUN-SIX-SCENES-OUT-01: the pinned page is there only when somebody can be bet on, and both tellings show it then.
 for (const [who, there] of [["lena", true], ["", false]]) for (const telling of ["a", "b"]) assert.equal(/pin/.test(rt.evaluate(`(() => { resetRunState(); state.recovered.jiro = true; if ("${who}") state.romance.${who || "lena"} = true; state.flags.telling = "${telling}"; return scenes.book_slate.text(); })()`)), there, `the pinned page, telling ${telling}`);

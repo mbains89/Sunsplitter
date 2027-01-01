@@ -46,7 +46,7 @@ const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 const slate = run((names) => {
   const B = globalThis.__tb, page = o => { B.start(o); B.show("book_slate"); return B.text(); }, errors = [];
   for (const who of Object.keys(names)) if (page({ dead: [who] }).includes(names[who])) errors.push(`${who} is dead and on the slate`);
-  if (!Object.values(names).every(n => page().includes(n))) errors.push("a living name is missing");
+  if (Object.values(names).filter(n => page().includes(n)).length !== 4) errors.push("four stakes are enough to read"); // SUN-EVERY-SCENE-01
   const orders = { self: "personally", cut: "Cuts them out", vent: "the valve" }, stores = { vote: "to a vote", seize: "Takes the private", ignore: "Says nothing about" };
   for (const crisis of [undefined, "self", "cut", "vent"]) for (const s of [undefined, "vote", "seize", "ignore"]) {
     const t = page({ flags: { crisis, stores: s } });
@@ -55,31 +55,31 @@ const slate = run((names) => {
   }
   const odds = {};
   for (const planet of ["committed", "deferred"]) for (const shape of ["living", "future", "split"]) {
-    const t = page({ flags: { planet, vault_sacrifice: shape } }); const m = t.match(/Last order: (holds|sets course) for the rogue planet\." (\w+) in ten/);
+    const t = page({ flags: { planet, vault_sacrifice: shape } }); const m = t.match(/will you (hold|set course) for the planet\? (\w+) in ten/);
     odds[`${planet} ${shape}`] = m && [m[1], m[2]];
   }
-  return { errors, odds, marks: page().includes("The yellow marks: leaves them") };
+  return { errors, odds, marks: page().includes("leave the yellow marks on the walls") };
 }, NAMES);
 assert.deepEqual(slate.errors, []); assert.ok(slate.marks);
-assert.deepEqual(slate.odds, { "committed living": ["holds", "Five"], "committed future": ["holds", "Seven"], "committed split": ["holds", "Six"],
-  "deferred living": ["sets course", "Three"], "deferred future": ["sets course", "Five"], "deferred split": ["sets course", "Four"] });
+assert.deepEqual(slate.odds, { "committed living": ["hold", "Five"], "committed future": ["hold", "Seven"], "committed split": ["hold", "Six"],
+  "deferred living": ["set course", "Three"], "deferred future": ["set course", "Five"], "deferred split": ["set course", "Four"] });
 
 // 3.
 const pinned = run(() => {
-  const B = globalThis.__tb, page = o => { B.start(o); B.show("book_slate"); B.take("Pull the pin"); return { t: B.text(), n: B.choices().length, scene: state.scene }; };
+  const B = globalThis.__tb, page = o => { B.start(o); B.show("book_slate"); B.take("Open the page"); return { t: B.text(), n: B.choices().length, scene: state.scene }; };
   const LINES = { lena: "Observation blister", mira: "exact figure", amara: "bet was on volume", sela: "none of our business", vess: "bet on herself" };
   const out = { errors: [] };
   for (const who of Object.keys(LINES)) {
     const mine = page({ romance: [who], flags: { vess_intimate: true } });
     for (const [k, line] of Object.entries(LINES)) if (mine.t.includes(line) !== (k === who)) out.errors.push(`${who}: "${line}"`);
     if (mine.n !== 2) out.errors.push(`${who}: ${mine.n} choices`);
-    const gone = page({ romance: [who], dead: [who] });
+    const gone = page({ romance: [who], dead: [who], flags: { vess_intimate: true } });
     if (gone.t.includes(LINES[who]) || !gone.t.includes("One line has been ruled through") || gone.n !== 1) out.errors.push(`${who} dead: ${gone.t}`);
   }
   out.two = page({ romance: ["lena", "mira"], dead: ["lena", "mira"] }).t.includes("Two of the lines have been ruled through");
   B.start({ romance: ["vess"] }); B.show("book_slate"); out.pending = B.choices().some(c => c.next === "book_pinned"); // no hour yet, nothing to bet on
   B.start({}); B.show("book_slate"); out.none = !B.text().includes("pinned") && !B.choices().some(c => c.next === "book_pinned"); // SUN-SIX-SCENES-OUT-01: nobody to bet on
-  page({ romance: ["lena"] }); B.take("Fold it."); out.back = state.scene; out.again = B.choices().some(c => c.next === "book_pinned"); out.short = B.text().includes("page is pinned again");
+  page({ romance: ["lena"] }); B.take("Pin it shut"); out.back = state.scene; out.again = B.choices().some(c => c.next === "book_pinned"); out.short = B.text().includes("page is pinned again");
   return out;
 });
 assert.deepEqual(pinned, { errors: [], two: true, pending: false, none: true, back: "book_slate", again: false, short: true });
@@ -87,7 +87,7 @@ assert.deepEqual(pinned, { errors: [], two: true, pending: false, none: true, ba
 // 4.
 const exits = run(() => {
   const B = globalThis.__tb, out = [];
-  for (const [planet, path] of [["committed", ["You never saw it"]], ["committed", ["Close it."]], ["committed", ["the house", "says I hold"]], ["deferred", ["the house", "says I set the course"]], ["deferred", ["the house", "says I don't"]], ["deferred", ["the house", "Think better"]]]) {
+  for (const [planet, path] of [["committed", ["You never saw it"]], ["committed", ["Close the book"]], ["committed", ["bet on yourself", "says I hold"]], ["deferred", ["bet on yourself", "says I set the course"]], ["deferred", ["bet on yourself", "says I don't"]], ["deferred", ["bet on yourself", "Think better"]]]) {
     B.start({ flags: { planet } }); B.show("act3_spine_next"); B.take("what's rattling");
     let free = true, kept = true;
     for (const step of path) { free = free && B.enabled() === B.choices().length; const t = B.text(); kept = kept && B.reload() && B.text().trim() === t.trim(); B.take(step); }
