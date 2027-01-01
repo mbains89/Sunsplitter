@@ -1338,7 +1338,8 @@ function beginSceneReveal(opts) {
   dimBlocksRead(blocks); // SUN-DIM-READ-01
   const shown = sceneRevealThrough(blocks, 1);
   if (readTextPace() !== "paced" || freeTimeOn() || blocks.length < 2 || shown >= blocks.length || !turnOn() && sceneRevealWordCount(blocks) < REVEAL_MIN_WORDS) {
-    noteBlocksRead(blocks);
+    // SUN-SCREENS-03: on a phone the answer is read over some pages before the faces come (turnShow notes it then). Noted here, its later pages were passed over.
+    noteBlocksRead(freeTimeOn() && turnOn() ? blocks.filter(block => !block.classList.contains("choice-reply")) : blocks);
     return false;
   }
   blocks.forEach((p, index) => {

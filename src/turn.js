@@ -321,6 +321,7 @@ function turnShow(source) {
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, room - tall)}px`;
   main.scrollTop = turnHome = 0;
+  shipBoardFits(); // src/ship-alive.js
   turnBar();
 }
 
@@ -372,6 +373,7 @@ function turnFaces() {
   main.classList.toggle("turn-tight", below());
   main.classList.toggle("turn-tightest", main.classList.contains("turn-tight") && document.getElementById("choices").getBoundingClientRect().bottom > main.getBoundingClientRect().bottom); // the line about the corridor, under the buttons, may run on
   main.scrollTop = 0;
+  shipBoardFits(); // src/ship-alive.js
   turnBar();
 }
 // Something was asked: the question and the answer stand over the list, and nothing else does. Without one, it's what has to be answered.
