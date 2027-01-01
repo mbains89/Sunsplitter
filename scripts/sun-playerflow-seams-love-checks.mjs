@@ -31,6 +31,12 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const amber = flags => { start(flags, ["sela"]); return value(scenes.sela_past_amber.text).includes("There was one night"); };
   is("one night", amber({})); is("more than one night", !amber({ date_sela: "minute" }) && !amber({ close: "sela", close_did: "argue" }));
 
+  // Somebody you broke your word to doesn't leave you the warm side of the bed, or have you in every evening.
+  for (const broken of [false, true]) {
+    start({ pregnancy_risk: false, almost: "amara", almost_end: "wait" }, ["amara"]); if (broken) state.promises.amara = "broken";
+    is("warm side " + broken, !!SMALL_ANSWERS.chart.lines.never === !broken); is("strawberry " + broken, !!livesAlmostEnding() === !broken);
+  }
+
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);
