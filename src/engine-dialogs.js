@@ -156,6 +156,20 @@ function armTitleDialog(panel) {
   }, 400);
 }
 
+// The same for everything else that changes under a finger: a double tap on a face in the ship pressed "Spend the night" in the room that came up, and one
+// on the Menu's Close gave the order behind it. A quick second tap in the same place counts only on what took the first.
+let lastTap = null;
+function tapIsEcho(event) {
+  if (!event || !(event.detail > 0) || typeof event.target?.closest !== "function") return false; // a key, or the game's own click()
+  const on = event.target.closest("button, a, summary, [data-go]"), before = lastTap, now = event.timeStamp; // when it was tapped: a slow phone hears of the second one late
+  if (before && on && on !== before.on && !(on.id && on.id === before.id) && now - before.at < 400 && Math.hypot(event.clientX - before.x, event.clientY - before.y) < 32) return true;
+  lastTap = { on, id: on?.id || "", at: now, x: event.clientX, y: event.clientY };
+  return false;
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("click", event => { if (tapIsEcho(event)) { event.stopImmediatePropagation(); event.preventDefault(); } }, true);
+}
+
 // Closing the Commander panel, however it closes, drops the chosen slot: only "Begin run" writes it.
 function hideCommanderCreate() {
   pendingNewRunSlot = null;
