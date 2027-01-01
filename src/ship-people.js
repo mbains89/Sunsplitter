@@ -126,6 +126,10 @@ const SHIP_DOOR_LINE = {
   quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.`,
   trolley_lena: `She's in the corridor, with two trolleys and no patients.`, drop_mira: `She's lying at the top of the ladder shaft, and looking down it.`, race_sela: `She's looking up the long ladder, and counting.`,
   run_vess: `She's in the corridor in her socks. She's measuring it in steps.`, tins_vess: `She's holding a tin up to the light. You can't see through a tin.`, kettle_mira: `She has the kettle on the bench, and a screwdriver in her teeth.`,
+  // src/hangouts-two.js
+  plaster_lena: `She's stirring a bucket, and looking round for somebody to use it on.`, boots_elias: `He has two pairs of boots on the table. One pair's yours.`, juggle_mira: `Something's going up and down over her head. She isn't looking at it.`,
+  hide_tomas: `He's in the corridor, with his hands over his eyes. He's counting.`, leaves_amara: `She has a teapot, and she's looking for somebody to drink it.`, blind_jiro: `He's in the corridor, with a tea towel over his eyes. He's walking into a wall, politely.`,
+  shirt_sela: `She's sitting in front of an open trunk. She hasn't touched anything.`, tea_vess: `She's putting a cloth on a tray. She's measuring how far it hangs down.`,
   // Over a button that says where she is, or what she's holding, and where the same scene has a second button, over either.
   date_amara: `She isn't working. She has somewhere to show you.`, date_vess: `She's up to something, and she's very bad at hiding it.`, date_sela: `She has put out two chairs, and she's waiting.`,
   quarrel_vess: `She's sitting on the floor, by your hatch.`, quarrel_mira: `She's in her boots, and she has her arms folded.`, quarrel_amara: `She has a pin in her mouth, and your jacket over her arm.`,
@@ -186,6 +190,14 @@ const SHIP_TRACES = [
   ["galley", "swear_sela", `There's a word written on the bottom of the galley table, in very good handwriting.`],
   ["berths", "run_vess", `There's a line of tape across the corridor, and a time next to it.`],
   ["galley", "tins_vess", `There's a card on the galley shelf. PLEASE LABEL YOUR TINS, it says. Somebody has written under it: PLEASE DON'T.`],
+  ["medbay", "plaster_lena", `There's a plaster leaf stuck on the medbay wall, over the light switch. There are more of them every week.`],
+  ["galley", "boots_elias", `There's a pair of boots by the galley hatch. You can see your face in them.`],
+  ["engine", "juggle_mira", `There's a mark on the ceiling in here, at two meters thirty. It's the shape of a nut.`],
+  ["berths", "hide_tomas", `There's a mop standing outside a locker. Somebody needed the room.`],
+  ["galley", "leaves_amara", `There's a cup on the shelf that hasn't been washed. A card in it says DO NOT. IT'S TELLING ME SOMETHING.`],
+  ["berths", "blind_jiro", `There's a bit of string tied to the corridor rail, and a number of steps, in very small writing.`],
+  ["berths", "shirt_sela", `There's an open trunk at the end of the row. The clothes in it have been folded again, loudest on top.`],
+  ["galley", "tea_vess", `There's a list on the galley wall of how you take your tea. It's been dated, and signed.`],
   ["baths", () => hangoutsDone().some(id => id.startsWith("bath_")), `There are two towels over the rail. They've been hung up very straight.`],
   ["engine", () => ["torn", "severed"].includes(state.flags.hull_end), `There's a hatch at the back that nobody opens now. The hold behind it has gone.`], // SUN-RUN-DRY-01
   ["engine", () => state.crisisPath != null, `The wall's still warm. Somebody has written the time on it in chalk, and stopped.`]
