@@ -6,12 +6,12 @@
 // table it stays her (flag chart_who), whoever is closest later on, and nobody else's if she has gone.
 function chartWho() {
   const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? vessNight() : state.romance[who] || who === "amara" && state.romance.amara_tomas));
-  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
+  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => !!state.pursuit[b] - !!state.pursuit[a] || (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const chartFlag = value => ({ pregnancy_risk: value, ...(chartWho() ? { chart_who: chartWho() } : {}) });
 const CHART_ASKS = {
   lena: `Lena: I've got less time left than a pregnancy takes. You can do that sum. I've done it, and the pill's still in my pocket. What do you want?`,
-  mira: `Mira: It's eight percent, for one night. I can carry eight percent. I don't know if you can. What do you want?`,
+  mira: `Mira: It's eight percent, for any one night. I can carry eight percent. I don't know if you can. What do you want?`,
   amara: `Amara: Everybody who ever called me family is gone, love. So I'm not the one to ask if it's sensible. What do you want?`,
   amara_tomas: `Amara: Tomas is out in the passage with soup. He wants whatever I want, he says, so he's no help at all. What about you, love? What do you want?`,
   sela: `Sela: I was taught that nobody should be born who has not been asked. I cannot ask. I have tried all night to think how. So I am asking you. What do you want?`,
@@ -75,7 +75,7 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       const stock = `This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. I can offer prevention after the fact, if it's today. After that it's a termination, or a pregnancy carried to term.`;
       if (!who) return `Lena stops you in the corridor. She has her work face on.\n\nLena: If you've been with anyone, we need to talk about the medical reality. ${stock}\n\nLena: A live one breathes the same air as the rest of us, and eats. So tell me what's true.`;
       if (hers) return `Lena has shut the medbay door, and she hasn't got her coat on.\n\nLena: I'm the doctor and I'm the patient, so be quick, before one of us walks out.\n\nLena: ${stock}\n\n${CHART_ASKS.lena}`;
-      return `Lena has sent for you. ${name} is sitting on the exam table, with her boots off.\n\nLena: ${stock}\n\nLena: It's her body, so it's her say. She wants to hear you first.\n\n${CHART_ASKS[who === "amara" && !state.romance.amara && isAlive("tomas") ? "amara_tomas" : who]}`;
+      return `Lena has sent for you. ${name} is sitting on the exam table, with her boots off.\n\nLena: ${stock}\n\nLena: It's her body, so it's her say. She wants to hear you first.\n\n${CHART_ASKS[who === "amara" && state.romance.amara_tomas && isAlive("tomas") ? "amara_tomas" : who]}`;
     },
     get choices() {
       // 0.25: after pregnancy resolve → tomas_break if recovered, else Elias lethal entry
@@ -128,10 +128,10 @@ ${firstSaid( // SUN-CALLBACKS-01, SUN-DEATH-REACTIONS-01: the ring's dead, and t
         table.length && `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves.\n\n`,
         leftSignTomasLine())}Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me.
 
-${tomasAsks(name => `Tomas: ${name} wanted to know if you'd come for us, if it was us or the vault. I said that you would. I said it as if I'd asked.`,
+${tomasAsks(name => `Tomas: ${name} wanted to know if you'd come for us, if it was us or the vault. I said that ${state.promises.tomas === "made" ? "you'd promised me. Then I lay awake as well" : "you would. I said it as if I'd asked"}.`,
   `Tomas: There's only me now to lie awake over it. If it was me or the vault, would you come? I've been telling myself that you would.`)}
 
-Tomas: So I'm asking now. Is it true, what I said?`;
+Tomas: ${state.promises.tomas === "made" ? "So I'm asking again. Is it still true?" : "So I'm asking now. Is it true, what I said?"}`;
     },
     get choices() {
       if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {

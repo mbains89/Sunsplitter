@@ -118,7 +118,7 @@ const SUPPER_FIRST = () => ({
   seats: ({ near, future, living }) => {
     const sit = names => `${inWords(names)} ${names.length === 1 ? "sits" : "sit"}`;
     if (!future.length && !living.length) return `Nobody sits by either of them for long enough to argue.`;
-    if (!future.length || !living.length) return `${sit([...future, ...living])} by the ${near ? "loud" : "first"} one.${near ? `` : ` Nobody sits by the other. Somebody still fills it.`}`;
+    if (!future.length || !living.length) return `${sit([...future, ...living])} by the ${near ? "loud" : "first"} one.${near ? `` : (isAlive("mira") ? ` Mira has the other to herself.` : ` Nobody sits by the other. Somebody still fills it.`)}`;
     return near ? `${sit(future)} at the far end. ${sit(living)} at this one.` : `${sit(future)} by the first one. ${sit(living)} by the other.`;
   },
   order: { future: ["jiro", "elias"], living: ["lena", "amara", "tomas", "sela"] },

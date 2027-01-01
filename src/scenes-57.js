@@ -151,7 +151,7 @@ registerScenes({
     },
     get choices() { return [
       { text: "Open the good stores. One meal, all of it, tonight.", next: "circle_evening", requires: { supplies: { min: 6 } }, effects: { supplies: -6, cohesion: 2 }, flag: { circle_table: "feast" },
-        reply: [`There are peaches. There have been peaches the whole time. For most of a minute nobody can speak, and then everybody does.`] },
+        reply: [`There are peaches. ${state.flags.stores_end ? "Somebody had kept them back, and has been ashamed of it ever since." : "There have been peaches the whole time."} For most of a minute nobody can speak, and then everybody does.`] },
       { text: "Say the vault count out loud, at the table, in the middle of supper.", next: "circle_evening", flag: { circle_table: "said" },
         reply: [`You say it. ${state.embryos} percent. It sits there among the bowls. After a while somebody passes the salt around it.`] },
       { text: "Cut a slice for Sela, and pass it down.", next: "circle_evening", effects: { cohesion: 1 }, flag: { circle_table: "knife" },

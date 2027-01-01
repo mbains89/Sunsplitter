@@ -130,7 +130,7 @@ It's one in the morning. You can't sleep for it, and when you get there it turns
       if (jiro) who.push(`"It's one every four seconds," says Jiro. "That's twenty-one thousand, six hundred a day. I've been lying there."`);
       return `${open}
 
-${who.join(" ")}
+${who.join("\n\n")}
 
 Everybody listens to it for a minute. That's fifteen.
 

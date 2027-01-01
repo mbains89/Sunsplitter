@@ -123,7 +123,7 @@ registerScenes({
     onEnter: () => aboardIsNot("aboard_pass"),
     text: () => `The planet goes by five days later, as it was always going to. Everybody has gone up to have a look, and there aren't enough chairs.
 
-There's no light on it. What you see is the stars going out, one by one, along a round edge, until it's as big as a table. You could have been down there.
+There's no light on it. What you see is the stars going out, one by one, along a round edge, until it's as big as a table. ${["vent", "hands"].includes(landfallObstacle()) ? "That's as near as any of you will ever get." : "You could have been down there."}
 
 ${aboardVoices({
     jiro: `"Nearest approach," says Jiro. He has his eye on his watch, and he keeps it there. "And now that's us going away," he says.`,

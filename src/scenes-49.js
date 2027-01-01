@@ -17,7 +17,7 @@ registerScenes({
       t += state.flags.custody_answer === "severed" ? `She does it with the hand that can still feel heat. The other one's for holding things. She doesn't mention it, so you don't.\n\n`
         : state.flags.alarm_mira === "both" ? `Mira: You can hold a thing where you're told to. I've seen you do it. That's why it's you.\n\n`
         : `She has put a folded coat on the deck next to her, for you to sit on. She has measured the gap.\n\n`;
-      t += `Mira: There's a weld behind this. I did it in the dark, on the bad day, with less than half the filler. It's sixty percent that it holds as far as landfall. I don't put sixty in the log.\n\n`;
+      t += `Mira: There's a weld behind this. I did it in the dark, on the bad day, with less than half the filler. It's sixty percent that it holds for the rest of the way. I don't put sixty in the log.\n\n`;
       t += `She gives you the lamp, and moves over, so that you can see what she's looking at.\n\nMira: This panel comes off in one move. Nobody else knows that. Now it's two of us. If it goes, you'll know what's behind the alarm before the alarm does.`;
       if (closeCold("mira") && state.romance.mira) {
         t += `\n\nMira: I'd have told whoever came. It isn't about the other thing. You gave our vote away, and I still can't close that one. Do I log this?`;

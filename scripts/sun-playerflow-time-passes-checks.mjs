@@ -1,4 +1,4 @@
-// SUN-TIME-PASSES-01 (L-094) — the ninety-one days in front of Lena's alarm, and the evening after somebody dies (src/scenes-135.js).
+// SUN-TIME-PASSES-01 (L-094) — the sixty-one days in front of Lena's alarm, and the evening after somebody dies (src/scenes-135.js).
 // Drives the real scripts through simulate.loadGame. Checks that:
 //   1. the months come once, in front of Lena's alarm only, in all three tellings, and go on to it (or to packs_gone);
 //   2. everybody offered is living, at most six of them, always the men who are there; and the one you chose says a line at their own alarm;
@@ -41,7 +41,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const list = value(scenes.long_middle.choices), who = list.map(c => c.flag.months); r.months[value(scenes.long_middle.text).slice(0, 24)] = 1;
     if (who.at(-1) !== "watch" || who.length > 7 || who.slice(0, -1).some(w => !isAlive(w))) r.errors.push(at + ": offers " + who);
     for (const man of ["elias", "tomas", "jiro"]) if (isAlive(man) && !who.includes(man)) r.errors.push(at + ": no " + man);
-    if (!/ninety-one/i.test(value(scenes.long_middle.text))) r.errors.push(at + ": no count of days");
+    if (!/sixty-one/i.test(value(scenes.long_middle.text))) r.errors.push(at + ": no count of days");
     for (let n = 0; n < list.length; n++) { const all = answer(at + "/" + n, "long_middle", CLOCK, n, o); for (const w of gone) if (all.includes(name(w))) r.errors.push(at + "/" + n + ": names " + w); if (who[n] === "sela") r.sela += all.slice(all.indexOf("Sela.")); }
   }
   for (const [what, o, from] of [["twice", { flags: { months: "watch" } }, CLOCK], ["two people", { dead: ["jiro", "vess", "tomas", "sela", "amara", "elias"] }, CLOCK], ["elsewhere", {}, "act3_lethal_mira_board"]]) { start(o); if (show(from) === "long_middle") r.errors.push("months: there, " + what); }

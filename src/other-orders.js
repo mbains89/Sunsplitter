@@ -103,7 +103,7 @@ const OTHER_ORDERS = {
   vault_sacrifice: {
     2: { key: "behind", row: [-14, 6, -10], alive: "mira", when: () => behindOpen(), next: "behind_vault", flag: { vault_sacrifice: "behind" }, trust: { mira: 8, elias: 8, jiro: 8, tomas: 4, amara: 4 }, lean: { future: 4, living: 4 },
       text: `Everybody moves in behind the vault. The ring can freeze.`,
-      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice in the showers.`, { who: "mira", text: `Mira: I've walked past that gap every day since the breach, and complained about the heat.` }] }
+      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice on the door handles.`, { who: "mira", text: `Mira: I've walked past that gap every day since we left, and complained about the heat.` }] }
   },
   // One more answer here, because there are only two: somebody else decides.
   act3_crisis_declare: {
@@ -269,7 +269,7 @@ Then she does the last bit of it, where you'd missed.` }] },
     2: { key: "tencount", instead: c => c.flag.order_by === "wait", alive: "elias", trust: { elias: 6 }, text: `Type: COUNT TO TEN FIRST. ALWAYS.`,
       reply: () => [`Ship: ONE. TWO. THREE.\n\nIt does all ten of them, and it doesn't hurry.`, { who: "elias", text: `Elias has been counting with it, under his breath. "That's what I had left on the clock," he says. "It's long. I'd forgotten how long it is."` }, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
     3: { key: "wecame", instead: c => c.flag.order_by === "told", alive: "elias", lean: { living: 1 }, text: `Type: NOBODY ELSE. BUT WE CAME.`,
-      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", text: `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.` }] }
+      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", get text() { return state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones. Say yes to it, Commander.\n\nHe has his gloves on, and both hands on the hatch. He takes them off it.` : `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.`; } }] }
   },
   // SUN-VESS-AGAIN-01: Vess on the radio, and the last long message.
   left_vess: {
