@@ -129,7 +129,7 @@ You haven't. It's mostly black. A little to the left of the middle, there's a do
       { text: "Scratch your names on the gold plate. All of you.", next: "course_back", effects: { cohesion: 5 }, flag: { probe: "names" }, affinity: { amara: 3, vess: 3 }, lean: { future: 1 },
         reply: `The plate is supposed to say who made it. There's a man on it, and a woman, waving, and a map, and a whale. There's room under the whale. You use a nail. Somebody who can't draw has drawn the ship.` },
       { text: "It's on its last battery. Give it one of ours.", next: "course_back", effects: { supplies: -4, cohesion: 6 }, flag: { probe: "battery" }, affinity: { mira: 6 }, trust: { jiro: 4 },
-        reply: `The fitting is a hundred and thirty years older than the battery, and somebody has to file a bit off. The voice comes up a little, like a person who's been given a chair. ALL SYSTEMS WORKING, it says. It said that before, too. This time it's nearly true.` }
+        reply: `The voice comes up a little, like a person who's been given a chair. ALL SYSTEMS WORKING, it says. It said that before, too. This time it's nearly true.` }
     ]
   },
 
@@ -171,7 +171,7 @@ There is an enormous amount of nothing all round it. You had known that. You had
     get choices() {
       return [
         { text: "Turn on every light we've got. Every window.", next: "course_back", effects: { supplies: -2, cohesion: 8 }, flag: { mirror: "lit" }, lean: { living: 1 }, affinity: { sela: 4, amara: 3 },
-          reply: [`${lastOneName() ? `You both run, one each way. You can hear the two of you` : visibleLivingCrewCount() ? `People run. You can hear them` : `You run. You can hear yourself`} going down the corridors, hitting switches with the flat of the hand. For four seconds it's only a wreck with its lights on inside. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, visibleLivingCrewCount() ? `Nobody says anything for a while. "That's us," says somebody at last.` : `"That's us," you say, after a while.`] },
+          reply: [`${lastOneName() ? `You both run, one each way. You can hear the two of you` : visibleLivingCrewCount() ? `People run. You can hear them` : `You run. You can hear yourself`} hitting switches with the flat of the hand. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, visibleLivingCrewCount() ? `"That's us," says somebody at last.` : `"That's us," you say, after a while.`] },
         { text: "Look at the hull. Draw every mark on it, while we can see them all.", next: "course_back", effects: { integrity: 7 }, flag: { mirror: "hull" }, trust: { mira: 6, elias: 3 },
           reply: isAlive("mira") ? [`It takes six hours. Nobody has ever been able to look at all of it at once.`, { who: "mira", text: `"There," says Mira, with her finger on a place that has been making a noise since the breach. "And there. That's the same noise. That's one noise." She's almost singing.` }]
             : [`It takes six hours. Nobody has ever been able to look at all of it at once. There are two places that have been making a noise since the breach, and from here you can see that they're the same crack.`] },

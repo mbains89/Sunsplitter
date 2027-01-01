@@ -37,11 +37,7 @@ Amara: Sixty-one. Do you know what I've never liked about this ship, love? Every
     get text() {
       if (!isAlive("amara")) return `The trays keep their own count.`;
       return state.promises.amara === "made"
-        ? `"Right so," says Amara. She wipes her hands. She gets a small book out of her apron, and writes in it, with the date. She lets you see that she's writing it, and she doesn't let you see the rest of the page.
-
-"Don't be asking me what it comes to," she says. "You'll know when I call it in."
-
-She goes back to the trays. The next row has fifty-eight.`
+        ? `"Right so," says Amara. She writes it in a small book, with the date, and doesn't let you see the rest of the page. "You'll know when I call it in."`
         : `"Well, I'd sooner have a gap than a lie," says Amara. She gets a small book out of her apron, and leaves one line of it empty, and shows you. "That's you, love. Mind that you chose it."`;
     },
     choices: [ { text: "Leave her to the trays.", next: "lead_prompt" } ]
@@ -117,10 +113,8 @@ Lena: You'd pull it out of them, and give it to me. Will you promise me that you
     get text() {
       if (!isAlive("lena")) return `Medical keeps its own hours.`;
       return state.promises.lena === "made"
-        ? `"Good," says Lena. She writes it down. You watch her look for the right box on the chart, and there isn't one, so she puts it under ALLERGIES.
-
-She keeps her back to you for rather longer than it takes to write. "You'll want to break that," she says. "You'll have a very good reason. Go and be the Commander somewhere."`
-        : `"That's honest," says Lena. "It's bad medicine, but it's honest." She puts the light on again. "Then I'll tell you what I'd want, and you can forget it until you need it. Not at that price. There. Now nobody can say that I didn't say."`;
+        ? `"Good," says Lena. There isn't a box for it on the chart, so she writes it down under ALLERGIES. "You'll want to break that. You'll have a very good reason."`
+        : `"It's bad medicine, but it's honest," says Lena. "Then I'll tell you what I'd want. Not at that price. There. Now nobody can say that I didn't say."`;
     },
     choices: [ { text: "Leave her to the charts.", next: "past_leak" } ]
   },

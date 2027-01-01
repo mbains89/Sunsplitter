@@ -114,9 +114,9 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
     get choices() {
       const opts = [
         { text: "Everybody gets ten minutes in the bath. Draw lots for the order.", next: "course_back", effects: { cohesion: 7 }, flag: { suite: "bath" }, affinity: { mira: 2, amara: 2, lena: 2 },
-          reply: [`By the end the water is gray, and nobody minds. People come out pink and quiet, and sit in a row along the edge of the bed with towels on their heads. It goes round with them. Nobody gets off.`] },
+          reply: [`People come out pink and quiet, and sit in a row along the edge of the bed with towels on their heads. It goes round with them. Nobody gets off.`] },
         { text: "Empty the fridge, and take the linen, the lamps and the tank.", next: "course_back", effects: { supplies: 9 }, flag: { suite: "bar" }, affinity: { elias: 3 },
-          reply: [`It's all useful. You leave the bed, because it won't go through the door, and the card, because it seems to belong to the bed.`] }
+          reply: [`You leave the bed, because it won't go through the door, and the card, because it seems to belong to the bed.`] }
       ];
       for (const who of suitePartners()) opts.push({ text: `Send the others back with the robes. Stay the night with ${suiteName(who)}.`, next: "suite_night", tag: "private", effects: { cohesion: 1 }, flag: { suite: "night", suite_with: who } });
       return opts;
@@ -136,7 +136,7 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
     text: () => suitePartners().includes(state.flags.suite_with) ? SUITE_NIGHTS[state.flags.suite_with] : `The room is empty. The lights have been left on.`,
     get choices() { return [
       { text: "Make the bed before you go.", next: "course_back",
-        reply: [`It takes a long time to make a round bed. You put the card back on the pillow. There's a pencil on a string, so you write under it: "It was lovely. Thank you, Jo."`] },
+        reply: [`It takes a long time to make a round bed. You write on the card: "It was lovely. Thank you, Jo."`] },
       { text: "Leave it as it is.", next: "course_back",
         reply: [`You leave it as it is, with the pillows on the floor. It was built for exactly that, and it had waited long enough.`] },
       ...leadOffer("suite_night")
@@ -160,7 +160,7 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
     choices: [
       { text: "Answer her.", next: "sail_talk" },
       { text: "Don't answer. There's nothing that you could tell her.", next: "course_back", flag: { sail: "silent" }, effects: { integrity: 2 },
-        reply: [`You use the five minutes to lean on the frames instead. She says "Hello?" twice more. Then she says, quite cheerfully, to herself, "It'll be my set."`] }
+        reply: [`She says "Hello?" twice more. Then she says, quite cheerfully, to herself, "It'll be my set."`] }
     ]
   },
 

@@ -42,7 +42,7 @@ The instruments are in the top drawer, in order of size. They're all left-handed
         reply: [`You leave the lamp on, because you can't find the switch. You check every so often that it's still pointing at the table.`] }]),
       { text: "Teach everybody to use it. An hour a day, on anything that's handy.", next: "rooms_on", effects: { cohesion: 5 }, flag: { room_surgery: "taught" }, affinity: { lena: 4, sela: 2 },
         reply: [`They learn on one of ${isAlive("elias") ? "Elias's" : "the"} old gloves. By the end of the week it has had its appendix out four times.`,
-          { who: "lena", text: `"It lived twice," says Lena. She counts the people round the table. "I've got a staff," she says.` }] }
+          { who: "lena", text: `"It lived twice," says Lena. "I've got a staff."` }] }
     ]; }
   },
 
@@ -95,9 +95,9 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
     },
     get choices() { return [
       { text: "Eat here, all together. One meal a day, and that includes you.", next: "rooms_on", effects: { cohesion: 6, supplies: 2 }, flag: { room_kitchen: "table" }, lean: { living: 1 }, affinity: { amara: 3, lena: 2 },
-        reply: [`The first night, you sit down at one end, and they all sit down at the other. There are twenty meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you, and sits. Then there's another one. It takes about ten minutes, and nobody ever says a word about it.`] },
+        reply: [`The first night, they all sit down at the other end. There are twenty meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you. Then there's another one.`] },
       { text: "Bake for the stores. Use up all the flour.", next: "rooms_on", effects: { supplies: 10 }, flag: { room_kitchen: "stores" }, lean: { future: 1 }, trust: { elias: 2 },
-        reply: [`The ovens take a night to get hot, and the flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
+        reply: [`The flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
           { who: "lena", text: `"They'll keep for nine years," says Lena. She has bitten one. She wraps up the other half, and puts it in her good pocket.` }] }
     ]; }
   },
@@ -142,7 +142,7 @@ Nobody moves the note. People work around it.`;
     },
     get choices() { return [
       { text: "Give it to Mira. She can make what the ship is short of.", next: "rooms_on", alive: "mira", effects: { integrity: 9 }, flag: { room_lathe: "hers" }, trust: { mira: 6 }, lean: { future: 1 },
-        reply: [{ who: "mira", text: `She's in there for two days. She comes out with brass in her hair, and a tray of things that nobody can put a name to. She goes round the ship with it, and stops at a pipe here and a hinge there. Wherever she has stopped, there's a noise that isn't there any more.` }] },
+        reply: [{ who: "mira", text: `She comes out in two days with brass in her hair. She stops at a pipe here and a hinge there. Wherever she has stopped, there's a noise that isn't there any more.` }] },
       { text: "Let everybody bring one broken thing.", next: "rooms_on", effects: { cohesion: 5, integrity: 3 }, flag: { room_lathe: "mending" }, lean: { living: 1 }, affinity: { mira: 3 },
         reply: [`By the evening there's a queue. There's a kettle, and two pairs of glasses, and a boot, and a music box that turns out to play a tune nobody likes.${isAlive("elias") ? ` Elias has brought a comb with one tooth missing. "It pulls," he says.` : ``}`] }
     ]; }

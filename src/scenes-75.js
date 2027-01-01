@@ -101,7 +101,7 @@ The locker is more than half full.`;
       { text: "Take half. Leave the rest, and switch the hatch lamp on.", next: "course_back", effects: { supplies: 4, cohesion: 5 }, flag: { lighter: "shared" }, affinity: { sela: 3, amara: 3 },
         reply: [`You leave the book on its string and the key on its hook. The lamp by the hatch still works. You can see it for longer than you'd have thought.`] },
       { text: "Take all of it. We have people who are alive.", next: "course_back", effects: { supplies: 11, cohesion: -4 }, flag: { lighter: "emptied" }, affinity: { elias: 4 }, lean: { future: 1 },
-        reply: [`It fills three crates. It's good stock, and all of it is in date. On the way out somebody hangs the key back on its hook, in front of the empty locker.`] }
+        reply: [`It fills three crates, and all of it is in date. On the way out somebody hangs the key back on its hook, in front of the empty locker.`] }
       ];
     }
   },

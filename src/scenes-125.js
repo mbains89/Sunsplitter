@@ -53,7 +53,7 @@ const ORDER_OUT = {
     },
     choices: () => {
       const who = orderHand(), name = who && crewFirstName(who), alone = nearlyAlone();
-      const burn = `For a quarter of an hour there's a hand in the middle of your back. A long way forward a pencil gets loose, and it comes down the whole length of the ship. You can hear it coming. ${alone ? `You wait for it to stop.` : `Nobody says anything until it stops.`}`;
+      const burn = `For a quarter of an hour there's a hand in the middle of your back. A pencil gets loose, and comes down the whole length of the ship. ${alone ? `You wait for it to stop.` : `Nobody says anything until it stops.`}`;
       const list = [{ text: "Turn it yourself.", flag: "self", reply: [`You turn it. It's no stiffer than the lock on a suitcase.`, burn] }];
       if (who) list.push({ text: who === "tomas" ? `Give the key to Tomas. He asked for ground.` : who === "jiro" ? `Give the key to Jiro. It's his date.` : `Give the key to ${name}.`, flag: "given", reply: [
         who === "tomas" ? `Tomas wipes his hand on his trousers first. Then he turns it, very gently, as if there were something asleep on the other side.`
@@ -63,7 +63,7 @@ const ORDER_OUT = {
         : { text: alone ? "Do it together." : "Everybody gets a finger on it.", flag: "all", reply: [
           alone ? `It's a small key for two hands. It turns.`
             : orderApart() ? `They do it, because you said to. Nobody's finger touches anybody else's. It turns.`
-            : `It's a small key. The last two have to reach it from behind, with an arm round whoever's in front. Somebody's elbow is in somebody's ear. It turns.`, burn] });
+            : `The last two have to reach it from behind. Somebody's elbow is in somebody's ear. It turns.`, burn] });
       return list;
     }
   },

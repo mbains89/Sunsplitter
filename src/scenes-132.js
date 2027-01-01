@@ -46,7 +46,7 @@ function aboardAfter() {
   if (!rest.length) return [`Later on, nobody goes home.`];
   const go = rest.length > 1 ? "the others go" : `${crewFirstName(rest[0])} goes`;
   if (who.length > 1) return [`Later on, ${go} home. ${names} don't.`];
-  return [`Later on, ${go} home, and ${names} is still sitting on the end of your bunk. ${who[0] === "sela" ? `"That one was from them," she says. "I have another one."` : `"That was from them," she says. "I've got you another one."`}`];
+  return [`Later on, ${go} home, and ${names} is still sitting on the end of your bunk. ${who[0] === "sela" ? `"That one was from them. I have another one."` : `"That was from them. I've got you another one."`}`];
 }
 
 // aboard_told: whose story it is. A living partner's, or several partners', or one that the crew are trying to remember.
@@ -104,7 +104,7 @@ const TOLD = {
     story: `There's a rule now. Everybody gets one story a night, and the others have to lie still and listen. Tonight it's an old one. By the second sentence the whole bed is saying it, under its breath, in time.`,
     stop: `Whoever's telling it stops. "That's mutiny," says somebody, in the dark.`,
     again: `So it gets told right through to the end, by everybody at once, and nobody's more than a word out. You all laugh a good deal, mostly at how good you are at it.`,
-    wrong: `Somebody else says that yours is wrong as well. By the time that it's settled there's a boat in it, and a bishop, and nobody can remember whose it was. It belongs to all of you now.`,
+    wrong: `By the time that it's settled there's a boat in it, and a bishop, and nobody can remember whose it was. It belongs to all of you now.`,
     heard: `Nobody says anything. When you've finished, it stays quiet for a while. Then somebody passes you the good pillow, from the far side, over everybody's heads.`
   }
 };
@@ -270,17 +270,17 @@ You didn't have the wrench. They've all turned round to look at you, and they're
       if (who) return [
         go("again", "\"Go on. I like how it ends.\"", [TOLD[who].again]),
         go("wrong", "Finish it. Get it wrong.", [TOLD[who].wrong]),
-        go("new", "Tell one that you've never told anybody.", [`You hadn't known that you were going to. It takes a long time, because you've never had to put it in order before.`, TOLD[who].heard])
+        go("new", "Tell one that you've never told anybody.", [`It takes a long time. You've never had to put it in order before.`, TOLD[who].heard])
       ];
       if (lost) return [
         go("again", "Tell it to them, the way that she did.", [`You put the gaps where she put them. You'd thought that you might not get to the end, but it's a good story, and it carries you. They laugh in the right place.`, `Then it's quiet, and somebody says, "Again."`]),
-        go("wrong", "Tell it, and get the end wrong.", [`You get it wrong, and then you wait. You hadn't known that you were going to wait.`, `Nobody puts you right. After a bit somebody says, "That can't be how it goes," and has a try at it, and then they all do. There are six endings by the time the lamps go down. She'd have been furious. She'd have wanted to hear every one of them.`]),
-        go("new", "\"I'll keep that one. I'll tell you another.\"", [`They don't mind. You tell them one with a ladder in it, and they laugh, and people start to look for their boots.`, `Later on, in your bunk, you go through hers from the beginning. You do it without any noise. Your lips are moving.`])
+        go("wrong", "Tell it, and get the end wrong.", [`Nobody puts you right. Somebody says, "That can't be how it goes," and has a try at it, and then they all do. There are six endings by the time the lamps go down. She'd have been furious.`]),
+        go("new", "\"I'll keep that one. I'll tell you another.\"", [`You tell them one with a ladder in it, and they laugh. Later on, in your bunk, you go through hers from the beginning, without any noise.`])
       ];
       return [
         go("again", "Let them tell it.", [`By the end of it you've put out a burning sock with your bare hands, and said something very dry. They're delighted with you. You have some more soup.`]),
-        go("wrong", "\"My boots were on the wrong feet. I was frightened to death.\"", [`There's a silence. "So was I," says somebody. "So was I," says somebody else, and it goes all the way round the table.`, `They put it in. It gets told like that from then on, and it's a better story.`]),
-        go("new", "\"I've got one. It's from before.\"", [`They've never had one of yours. Somebody who had got up sits down again. It isn't much of a story. There's a ladder in it, and it rains.`, `Nobody puts in a word. When you've finished, there's a long pause, and then they all want to know what happened to the ladder.`])
+        go("wrong", "\"My boots were on the wrong feet. I was frightened to death.\"", [`"So was I," says somebody. "So was I," says somebody else, and it goes all the way round the table. They put it in. It's a better story.`]),
+        go("new", "\"I've got one. It's from before.\"", [`They've never had one of yours. It isn't much of a story. There's a ladder in it, and it rains. When you've finished, they all want to know what happened to the ladder.`])
       ];
     }
   }

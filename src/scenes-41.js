@@ -5,7 +5,7 @@
 function tomasConfider() { return inTelling(["lena", "mira", "elias", "amara"], ["elias", "lena", "amara", "mira"], ["mira", "amara", "lena", "elias"]).find(isAlive); }
 const TOMAS_TELLS = {
   elias: `"It's Elias," says Tomas. "He wanted to know if God keeps a list. I said that I'd never been shown it."`,
-  lena: `"It's Lena," says Tomas. "She asked me if they were frightened, at the end, the people that I used to sit with. She's a doctor. She knows. She wanted to hear somebody else say it."`,
+  lena: `"It's Lena," says Tomas. "She asked me if the people that I used to sit with were frightened, at the end. She's a doctor. She wanted to hear somebody else say it."`,
   mira: `"It's Mira," says Tomas. "She wanted to know if it counts as praying, when it's to a pump."`,
   amara: `"It's Amara," says Tomas. "She told me that she was grand, for an hour and ten minutes, and then she cried."`
 };
@@ -69,7 +69,7 @@ The screen by the door would like three hundred and forty-one people to come and
     },
     text: () => {
       if (state.flags.manifest === "read") {
-        return `The names take a long time to go by. There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
+        return `There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
       }
       return `Amara puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
     },

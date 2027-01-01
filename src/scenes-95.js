@@ -154,7 +154,7 @@ The clock over the hatch gets to the hour. It pours the pot away, and it puts an
     },
     choices: [
       { text: "\"They're all in. They got home. You can close.\"", next: "course_back", effects: { cohesion: 2, integrity: 2 }, flag: { diner_end: "closed" }, trust: { lena: 4, amara: 3, mira: -2 },
-        reply: [`"Oh, good," it says. It fills in the forty-one spaces, and puts the pencil down. It turns the chairs up, and wipes the counter from one end to the other, and hangs up the cloth.`, `You're well away when the window goes dark, one lamp at a time. The one over the hatch goes last. You have never seen anything look so tired.`] },
+        reply: [`"Oh, good," it says. It fills in the forty-one spaces, and hangs up the cloth.`, `You're well away when the window goes dark, one lamp at a time. The one over the hatch goes last. You have never seen anything look so tired.`] },
       { text: "\"Not yet. Better leave the light on.\"", next: "course_back", effects: { cohesion: 3 }, flag: { diner_end: "open" }, trust: { sela: 4, tomas: 3 },
         reply: [`"That's what I thought," it says. It sounds as though it's glad to have been told. It gives you a paper cup each to take with you, with the lids pressed down.`, `You can see it from the bridge for three days, one yellow window with nothing at all around it.`] },
       { text: "\"I don't think that they're coming back.\"", next: "course_back", effects: { cohesion: 1 }, flag: { diner_end: "truth" }, trust: { elias: 5, mira: 4, jiro: 4 },

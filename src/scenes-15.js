@@ -79,7 +79,7 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
   observation_nightshift_leave: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro takes his hand off the book. He puts a rubber band round it, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
+    text: `Jiro puts a rubber band round the book, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
     choices: [ { text: "Say good night.", next: "act3_lethal_lena_clock" } ]
   },
 

@@ -475,11 +475,11 @@ She puts both hands behind her back.
 "So I am asking," says Sela. "What is it for?"`,
     choices: [
       { text: "\"I don't know. I've always done it.\"", next: "lives_back", flag: { frame: "mine" }, trust: { sela: 4 }, affinity: { sela: 3 },
-        reply: [{ who: "sela", text: `"Then nobody gave it to you," says Sela. "It is only yours." She thinks that's wonderful. "I will get one of my own." She tries a few, there and then. In the end she jumps, and touches the top of the frame with one finger. "That is for nothing at all," says Sela, and she does it again.` }] },
+        reply: [{ who: "sela", text: `"Then nobody gave it to you," says Sela. "I will get one of my own." She jumps, and touches the top of the frame with one finger. "That is for nothing at all," she says, and she does it again.` }] },
       { text: "\"So that the ship knows it's me.\"", next: "lives_back", flag: { frame: "ship" }, affinity: { sela: 6 }, effects: { cohesion: 1 },
-        reply: [{ who: "sela", text: `"Then I have been telling it a lie for a week," says Sela. She puts her hand on the wall. "I am sorry," she says to it. "That was me." She thinks for a moment, and then she taps three times. "Now it will know," she says. From then on you can always tell which of you is coming.` }] },
+        reply: [{ who: "sela", text: `"Then I have been telling it a lie for a week," says Sela. "I am sorry," she says to the wall. "That was me." Then she taps three times, and from then on you can tell which of you is coming.` }] },
       { text: "\"Somebody I knew used to do it.\"", next: "lives_back", flag: { frame: "someone" }, trust: { sela: 6 },
-        reply: [{ who: "sela", text: `She doesn't ask who. She looks at the frame, where the paint has gone. "Then there have been three of us," says Sela. She taps it twice, and waits, as if somebody might want to go first. "I would like to keep it, if they would not mind," she says. "This time I know what it is for."` }] }
+        reply: [{ who: "sela", text: `She doesn't ask who. "Then there have been three of us," says Sela. She taps the frame twice. "I would like to keep it, if they would not mind," she says. "This time I know what it is for."` }] }
     ]
   }
 });

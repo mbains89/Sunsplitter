@@ -140,7 +140,7 @@ It hasn't let the drive go above ninety-eight percent since you told it. It can'
       ];
       if (one === "truth") return [
         { text: "TRANSPORT. For every one of them.", next: "later_back", effects: { integrity: 2, cohesion: 2 }, flag: { matter_two: "transport" }, trust: { elias: 4 },
-          reply: `It's true, after all. The transport left. You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
+          reply: `You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
         { text: "OTHER. A stack each, and make them up.", next: "later_back", effects: { cohesion: 6 }, flag: { matter_two: "made" }, trust: { amara: 4, sela: 4 },
           reply: `One has gone to see about a boat. Two have eloped. It takes four evenings, and people read out the good ones. When it's done you know ${rollCount()} people, and not one of them is dead.` }
       ];
@@ -179,7 +179,7 @@ It'll wait all day.`;
         get reply() { return visibleLivingCrewCount() ? `You say the first one by yourself. ${new Set(state.dead).size > 1 ? "For the next, " : "It asks you to say again. This time "}${nearlyAlone() ? lastOneName() : "somebody else"} says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.`
           : `You say your own first. Then you say it for each of the others, and the ship waits for you every time. THANK YOU, it says. THAT'S EVERYONE.`; } },
       { get text() { return rollMany() ? `"They've died. Take them off, please."` : `"He's dead. Take him off, please."`; }, next: "later_back", effects: { cohesion: 2, integrity: 2 }, flag: { matter_end: "off" }, trust: { elias: 3, lena: 3 },
-        get reply() { return `It asks you to spell ${rollMany() ? `them` : `it`}. You had thought that it was a mistake, but it only wants to be certain which ${rollMany() ? `ones it's` : `one it's`} never to say again. You spell ${rollMany() ? `them` : `it`}. It gets every letter right the first time, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
+        get reply() { return `It asks you to spell ${rollMany() ? `them` : `it`}. It only wants to be certain which ${rollMany() ? `ones it's` : `one it's`} never to say again. It gets every letter right, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
       { text: "\"You've missed one. What about you?\"", next: "later_back", effects: { cohesion: 5, integrity: 1 }, flag: { matter_end: "ship" }, affinity: { mira: 4, sela: 3 },
         get reply() { return `It takes eleven seconds. ${!nearlyAlone() ? `All down the corridor people have put their heads out to listen.` : lastOneName() ? `${lastOneName()} has stopped in the corridor to listen.` : `You find that you're holding your breath.`} HERE, says the ship.`; } }
     ]

@@ -213,7 +213,7 @@ Behind his head the door slides open by the width of a hand. There's a face in t
       { text: "Close the report. Write: \"Leave where it is.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { sill: "closed" }, affinity: { tomas: 2, jiro: 2 },
         reply: [{ who: "jiro", text: `Jiro sends it back in the morning with one correction. After "obstruction" he has added, "load-bearing".` }] },
       { text: "\"Tomas. Knock, and go in.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { sill: "knock" }, trust: { tomas: 2, jiro: 2 },
-        reply: [{ who: "tomas", text: `He goes in, with his blanket. They lie there all night at opposite ends of the cabin, being polite. Neither of them sleeps at all. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
+        reply: [{ who: "tomas", text: `They lie there all night at opposite ends of the cabin, being polite. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
       { text: "\"It has to be kept clear. Go to your own berth.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { sill: "berth" }, trust: { tomas: -3, jiro: -3 },
         reply: [{ who: "jiro", text: `There's another report on your desk in the morning. The time on it is ten past four. OBSTRUCTION REMOVED, it says. REQUEST ITS RETURN.` }] }
     ]
@@ -322,7 +322,7 @@ You did. You didn't say so.`,
     },
     get choices() { const minutes_with = clubMembers().filter(isAlive).join("_"); return [
       { text: "\"No. I'll leave you to it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes: "left", minutes_with }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `"That's the right answer," says Vess. "Most people say that we're all alone, really. We've got a stamp for that." She shows you the stamp. It says NO. The door closes, and just before it does she says, "Thank you for knocking."` }] },
+        reply: [{ who: "vess", text: `"Most people say that we're all alone, really," says Vess. "We've got a stamp for that." The stamp says NO. Just before the door closes she says, "Thank you for knocking."` }] },
       { text: "\"Most nights. At about three.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes: "joined", minutes_with }, affinity: { vess: 4 },
         get reply() { return [{ who: "vess", text: `"That isn't consecutive," says Vess. She looks round at ${clubMembers().filter(isAlive).length > 1 ? "the others" : crewFirstName(clubMembers().find(isAlive))}, and then the door closes, and you stand there in the corridor for four minutes while they vote on you.` }, `It opens again. There's a crate. Nobody asks if you're all right. You hadn't known how tired you were of being asked.`]; } },
       { text: "\"That's an airlock, Vess. Hold it in the galley.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { minutes: "moved", minutes_with }, trust: { vess: -3 },

@@ -69,11 +69,11 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     },
     get choices() { return [
       { text: "Shut the bay. Let the seedlings burn.", next: "lives_back", effects: { supplies: -6 }, requires: { supplies: { min: 6 }, ...willDo("amara") }, flag: { wire: "shut" }, trust: { amara: 3 }, affinity: { amara: -4 }, remember: "Amara had taken the wire off the fire alarm. You shut the bay on the fire, and on her seedlings.",
-        reply: [{ who: "amara", text: `You have to pull her out by the belt. The door comes down, and the two of you watch through the glass. It takes four minutes. "They'd only just come up," says Amara.` }] },
+        reply: [{ who: "amara", text: `You have to pull her out by the belt. You watch through the glass, for four minutes. "They'd only just come up," says Amara.` }] },
       { text: "Open the duct to space.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { wire: "space" }, trust: { amara: 5 }, remember: "Amara had taken the wire off the fire alarm. You blew the fire out into space, and some of the ship went with it.",
-        reply: [{ who: "amara", text: `The fire goes down the duct and out into the dark, and so does the duct. It's over in two seconds. Amara is still holding the sack. "It's as well I'd hold of the shelf," she says.` }] },
+        reply: [{ who: "amara", text: `The fire goes out into the dark in two seconds, and so does the duct. "It's as well I'd hold of the shelf," says Amara.` }] },
       { text: "Wake everybody. Wet blankets, now.", next: "lives_back", effects: { cohesion: -3 }, flag: { wire: "woke" }, affinity: { amara: 4 }, remember: "Amara had taken the wire off the fire alarm. Everybody helped to put the fire out, and then she told them.",
-        reply: [{ who: "amara", text: `They all come out of the bunks in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same. It's very quiet after that.` }] },
+        reply: [{ who: "amara", text: `They all come in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same.` }] },
       ...ownOpinionChoice("amara")
     ]; }
   },
@@ -220,7 +220,7 @@ PERMISSION RECEIVED, says the radio. THANK YOU, VESS.${ownOpinionLine("vess")}`;
       { text: "Burn the engine in its face.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { good_night: "burned" }, trust: { vess: 2 }, remember: "Vess said good night to a salvage drone until it came for the ship. You burned your way out of its claw.",
         reply: [{ who: "vess", text: `It lets go. It turns over and over behind you, with one claw glowing. VESS? says the radio. VESS? She reaches out, and she turns the volume down to nothing. Her hand stays on it.` }] },
       { text: "Let it have the cargo arm.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { good_night: "arm" }, affinity: { vess: 5 }, trust: { vess: 4 }, remember: "Vess said good night to a salvage drone until it came for the ship. You gave it the cargo arm, and it went away.",
-        reply: [{ who: "vess", text: `You pull the bolts, and it takes the arm, and goes off with it. It sounds delighted. "It only wanted something to bring home," says Vess. She watches it for as long as there's a light to see.` }] },
+        reply: [{ who: "vess", text: `It takes the arm, and goes off with it. It sounds delighted. "It only wanted something to bring home," says Vess.` }] },
       ...ownOpinionChoice("vess")
     ]; }
   },

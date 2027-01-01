@@ -37,9 +37,9 @@ Lena: These needles are blunt. I can't use them on people.
 She throws one. It goes in just under his left eye.
 
 Lena: The nose is ten. Teeth are five. Your go.`, [
-    ["Aim for the nose.", `You get him in the ear.\n\nLena: He'll live.\n\nThen she gets the nose three times running, and she doesn't even look pleased. That's how you can tell.`, 6, 3, "You threw old needles at a poster with Lena. She never missed."],
-    ["Throw the whole handful.", `Eleven go into the door, and one goes into the light.\n\nLena: That's how my interns did it.\n\nShe's quiet for a second. Then she goes and gets you another handful.`, 7, 3, "You threw a whole handful of needles at once, the way that Lena's interns did."],
-    ["\"Who is he?\"", `Lena: Nobody. He came with the ship. He sleeps for eight hours, every night.\n\nShe throws another one.\n\nLena: I hate him.`, 5, 5, "Lena told you about the man on the poster, who sleeps for eight hours every night."]
+    ["Aim for the nose.", `You get him in the ear.\n\nLena: He'll live.\n\nThen she gets the nose three times running.`, 6, 3, "You threw old needles at a poster with Lena. She never missed."],
+    ["Throw the whole handful.", `Lena: That's how my interns did it.\n\nShe's quiet for a second. Then she goes and gets you another handful.`, 7, 3, "You threw a whole handful of needles at once, the way that Lena's interns did."],
+    ["\"Who is he?\"", `Lena: Nobody. He came with the ship. He sleeps for eight hours, every night. I hate him.`, 5, 5, "Lena told you about the man on the poster, who sleeps for eight hours every night."]
   ]),
   trolley_lena: hangoutScene("trolley_lena", "lena", "images/lena.jpg", `Lena has wheeled both of the trolleys out of medbay, and lined them up in the corridor.
 
@@ -59,9 +59,9 @@ Mira: It's the only thing aboard that has never gone wrong. I'd like to know why
 She gives you a screw to hold, and she tells you which finger to hold it with.
 
 Mira: I can't see what's different about it. Can you?`, [
-    ["\"It only has one job.\"", `She thinks about that for so long that you nearly say something else.\n\nMira: Nobody has ever asked it to do two.\n\nShe writes that down. Then she puts the kettle back together, in four minutes.`, 5, 6, "You told Mira why the kettle never breaks, and she wrote it down."],
+    ["\"It only has one job.\"", `Mira: Nobody has ever asked it to do two.\n\nShe writes that down. Then she puts the kettle back together, in four minutes.`, 5, 6, "You told Mira why the kettle never breaks, and she wrote it down."],
     ["Hold the screw. Say nothing.", `It takes an hour and ten minutes. When it's finished, there's one piece over. It's the screw. You've still got it.\n\nMira: You held it correctly, though.`, 7, 3, "You held a screw for Mira for an hour and ten minutes, and it was the one left over."],
-    ["\"Let's have a cup of tea.\"", `Mira: We can't. That's the kettle.\n\nYou both look at it for a while.\n\nMira: Oh.`, 7, 3, "You asked Mira for a cup of tea while the kettle was in nineteen pieces."]
+    ["\"Let's have a cup of tea.\"", `Mira: We can't. That's the kettle.\n\nYou both look at it.\n\nMira: Oh.`, 7, 3, "You asked Mira for a cup of tea while the kettle was in nineteen pieces."]
   ]),
   drop_mira: hangoutScene("drop_mira", "mira", "images/mira.jpg", `Mira is lying on her front at the top of the ladder shaft, with a box of bent nuts. There's a ring chalked on the deck, a long way down.
 
@@ -70,9 +70,9 @@ Mira: They don't fall straight. The ship turns while they're falling.
 She drops one. It misses by a meter and a half.
 
 Mira: Nobody has hit the middle yet. Nobody is me. Where would you let go?`, [
-    ["Right over the ring.", `It lands a long way to the left.\n\nMira: Everybody does that first.\n\nEverybody is her as well. She gives you another nut.`, 6, 3, "You dropped nuts down the ladder shaft with Mira, and you missed."],
+    ["Right over the ring.", `It lands a long way to the left.\n\nMira: Everybody does that first.\n\nEverybody is only her.`, 6, 3, "You dropped nuts down the ladder shaft with Mira, and you missed."],
     ["A long way to the right.", `There's a very small clank.\n\nMira: That's the middle.\n\nShe climbs all the way down to look at it, and all the way up again. She shakes your hand.`, 7, 4, "You hit the middle of Mira's ring from the top of the ladder shaft, and she shook your hand."],
-    ["\"You've done the sum, haven't you?\"", `Mira: Yes. Four times.\n\nShe turns her arm over. It's written all the way up the inside, from the wrist to the elbow.\n\nMira: It's more fun if I don't look.`, 5, 6, "Mira had the answer written on her arm. She said that it was more fun not to look."]
+    ["\"You've done the sum, haven't you?\"", `She turns her arm over. It's written all the way up the inside.\n\nMira: Four times. It's more fun if I don't look.`, 5, 6, "Mira had the answer written on her arm. She said that it was more fun not to look."]
   ]),
   song_amara: hangoutScene("song_amara", "amara", "images/hydroponics_amara.jpg", `Amara is singing to the third row of beans. She isn't good at it, and she isn't quiet.
 
@@ -83,7 +83,7 @@ She makes room for you on the edge of the tray.
 Amara: You take the sad ones, love. What'll you give them?`, [
     ["Sing the one song you know.", `You only know half of the words, so they get that half twice. Amara puts a low bit in underneath.\n\nAmara: Don't stop. Number six moved.`, 7, 3, "You sang half a song to the beans with Amara, twice. Number six moved."],
     ["Hum. You're no singer.", `Amara: That's all right, love. They're beans. They don't know what good is.\n\nYou hum for a quarter of an hour. She has stopped singing, so that she can hear it.`, 6, 5, "You hummed to the beans, and Amara stopped singing to listen."],
-    ["Read them the maintenance log.", `You do it with feeling. You do the part about the valve twice.\n\nAmara: Stop, stop. They'll never sleep.\n\nShe has to sit down on the floor.`, 8, 2, "You read the maintenance log aloud to the beans, and Amara had to sit down."]
+    ["Read them the maintenance log.", `You do the part about the valve twice.\n\nAmara: Stop, stop. They'll never sleep.\n\nShe has to sit down on the floor.`, 8, 2, "You read the maintenance log aloud to the beans, and Amara had to sit down."]
   ]),
   lies_amara: hangoutScene("lies_amara", "amara", "images/amara.jpg", `Amara turns her chair round to face yours.
 
@@ -94,7 +94,7 @@ She counts them on her fingers.
 Amara: I was thrown out of a choir. I was engaged to a priest. I was bitten by a swan. So which is it?`, [
     ["\"The choir.\"", `Amara: I was not. They begged me to leave. It's a different thing.\n\nIt was the swan. She shows you the mark on her elbow. You'd have said that it was a freckle.`, 7, 3, "Amara was never thrown out of a choir. They begged her to leave."],
     ["\"The priest.\"", `She looks at you for a long time.\n\nAmara: It was the swan, love. But thank you for thinking it of me.`, 7, 3, "You thought that Amara had been engaged to a priest. She was delighted."],
-    ["\"The swan.\"", `Amara: How did you know?\n\nShe pulls up her sleeve, and there it is, on her elbow.\n\nAmara: I tell people that it was a shark.`, 5, 6, "You guessed about the swan. Amara tells everybody else that it was a shark."]
+    ["\"The swan.\"", `She pulls up her sleeve, and there it is, on her elbow.\n\nAmara: I tell people that it was a shark.`, 5, 6, "You guessed about the swan. Amara tells everybody else that it was a shark."]
   ]),
   race_sela: hangoutScene("race_sela", "sela", "images/sela.jpg", `Sela is at the bottom of the long ladder, with chalk on her hands.
 
@@ -103,8 +103,8 @@ Sela: There are forty-four rungs. You become lighter the whole way up. At the to
 She moves over, so that there's room for two.
 
 Sela: I have practiced. I think that you should know that before you say yes.`, [
-    ["Race her. Don't hold back.", `You're level at thirty. At forty you both let go, and you float the rest of the way in a heap.\n\nSela: I touched it first.\n\nShe did. She touched it with her foot.`, 7, 3, "You raced Sela up the long ladder, and she won by a foot."],
-    ["Let her win.", `She stops at the top, and she looks down at you.\n\nSela: That was not a race. That was a person being kind.\n\nShe climbs all the way down again, and she waits for you at the bottom.`, 4, 5, "You let Sela win on the long ladder. She climbed down, and made you do it again."],
+    ["Race her. Don't hold back.", `You float the last stretch in a heap.\n\nSela: I touched it first.\n\nShe did. She touched it with her foot.`, 7, 3, "You raced Sela up the long ladder, and she won by a foot."],
+    ["Let her win.", `Sela: That was not a race. That was a person being kind.\n\nShe climbs all the way down again, and waits for you at the bottom.`, 4, 5, "You let Sela win on the long ladder. She climbed down, and made you do it again."],
     ["\"The loser carries your paint.\"", `She beats you by one rung. You carry her paint for two days. She's very fair about it. She only paints at the top of the ladder.`, 8, 3, "You lost to Sela by one rung, and you carried her paint for two days."]
   ]),
   swear_sela: hangoutScene("swear_sela", "sela", "images/sela.jpg", `Sela looks over her shoulder. Then she unfolds a piece of paper, under the edge of the table.
@@ -114,9 +114,9 @@ Sela: I never learned to swear. It was not allowed. I have written down what peo
 There are fourteen of them, in her best writing. Three of them are makes of pump.
 
 Sela: Which one should I have?`, [
-    ["\"Try 'bloody hell.'\"", `Sela: Bloody hell.\n\nShe says it the way that you'd say good evening. She tries it again, a little faster.\n\nSela: That is very good. I feel as if I had put something down.`, 7, 3, "You taught Sela to say \"bloody hell.\" She says it like \"good evening.\""],
+    ["\"Try 'bloody hell.'\"", `She says it the way that you'd say good evening.\n\nSela: Bloody hell. That is very good. I feel as if I had put something down.`, 7, 3, "You taught Sela to say \"bloody hell.\" She says it like \"good evening.\""],
     ["Whisper the worst one you know.", `She goes red to the ears. She writes it down, and she crosses it out, and she writes it down again.\n\nSela: I will save that one.`, 6, 4, "You told Sela the worst word that you know. She's saving it."],
-    ["\"Make up one of your own.\"", `It takes her until the next evening. She comes and finds you on purpose.\n\nSela: Custard.\n\nShe means it. You can hear that she means it.`, 7, 4, "Sela made up a swear word of her own. It's \"custard.\""]
+    ["\"Make up one of your own.\"", `It takes her until the next evening.\n\nSela: Custard.\n\nYou can hear that she means it.`, 7, 4, "Sela made up a swear word of her own. It's \"custard.\""]
   ]),
   run_vess: hangoutScene("run_vess", "vess", "images/vess.jpg", `Vess has taken her boots off. She's looking down the long straight of the corridor, with one eye shut.
 
@@ -127,7 +127,7 @@ She's bouncing on her toes.
 Vess: I don't know how fast I am. I've never had the room to find out. Will you help?`, [
     ["Time her.", `She comes back with her hair all over her face, and you tell her the number. She writes it down. She puts your name next to it, as the witness.\n\nVess: Again. I smiled for some of that. It slows you down.`, 6, 5, "You timed Vess over ninety meters. She put you down as the witness."],
     ["Run it with her.", `You've lost by the second hatch. She gets to the end, and she doesn't stop. She turns round and goes past you again, the other way.\n\nVess: Nobody said that it was like this!`, 8, 3, "You ran the long corridor with Vess, and she went past you twice."],
-    ["\"You won't do it in twelve.\"", `She does it in eleven point nine. She lies on the floor for some time.\n\nVess: 1904. I'm fast.\n\nThat's the whole entry.`, 7, 3, "You bet Vess that she couldn't run ninety meters in twelve seconds. She could."]
+    ["\"You won't do it in twelve.\"", `She does it in eleven point nine. She lies on the floor for some time.\n\nVess: 1904. I'm fast.`, 7, 3, "You bet Vess that she couldn't run ninety meters in twelve seconds. She could."]
   ]),
   tins_vess: hangoutScene("tins_vess", "vess", "images/vess.jpg", `There's a tin on the galley table, with no label. Vess has had it for two days, and she hasn't opened it.
 
@@ -137,7 +137,7 @@ She shakes it next to your ear. Something goes round in it, slowly.
 
 Vess: You say what it is, and I'll say what it is, and then we look. What is it?`, [
     ["\"Peaches.\"", `It's peaches. Vess has written down "buttons." She eats her half with her eyes shut.\n\nVess: 1930. The Commander can see through tin.`, 7, 3, "You told Vess that it was peaches, and it was. She thinks that you can see through tin."],
-    ["\"Dog food.\"", `It's peaches. You both look at them for a while, to be sure.\n\nVess: What's a dog like?\n\nYou tell her. It takes until midnight.`, 7, 5, "You told Vess what a dog is like. It took until midnight."],
+    ["\"Dog food.\"", `It's peaches.\n\nVess: What's a dog like?\n\nYou tell her. It takes until midnight.`, 7, 5, "You told Vess what a dog is like. It took until midnight."],
     ["\"Don't open it. Keep it.\"", `She thinks about that. Then she puts it back on the shelf, with the front facing out, though it hasn't got a front.\n\nVess: So it's still anything.`, 5, 6, "You and Vess never opened the tin. It's still anything."]
   ])
 });
