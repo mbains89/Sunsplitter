@@ -1,6 +1,17 @@
 // Sunsplitter — scenes-48.js
 // 0.28.1c size hygiene. Pure mechanical. crewpairs: open + lena + elias
 // Strict scene shape only: text | choices | onEnter | image
+const HOUR_DOORS = {
+  lena: ["Answer the medbay channel.", "offshift_lena"],
+  elias: ["Answer the two knocks.", "offshift_elias"],
+  mira: ["Go to junction seventeen.", "offshift_mira"],
+  tomas: ["Go up and eat with Tomas.", "offshift_tomas"],
+  amara: ["Go and see about the light in hydroponics.", "offshift_amara"],
+  jiro: ["Go and sit down, and hear Jiro's numbers.", "offshift_jiro"],
+  sela: ["Attend at yellow.", "filters_stencil"],
+  vess: ["Go and see what Vess is holding for you.", "offshift_vess"]
+};
+
 registerScenes({
 
   // L-026: zero-eligible bypass and one-eligible auto-route are defensive
@@ -18,37 +29,30 @@ registerScenes({
         return "faction_split";
       }
       if (eligible.length === 1) {
-        return eligible[0] === "sela" ? "filters_stencil" : "offshift_" + eligible[0];
+        return HOUR_DOORS[eligible[0]][1];
       }
       // ≥2: render asks
     },
     get text() {
       const told = toldOtherwise("offshift_open"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
-      const asks = hourAsks();
       let t = `The ship's quiet. It isn't that anything has stopped. Somebody has gone round and turned things down, so that you'd have an hour.\n\n`;
-      if (asks.includes("lena")) t += `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.\n\n`;
-      if (asks.includes("elias")) t += `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.\n\n`;
-      if (asks.includes("mira")) t += `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.\n\n`;
-      if (asks.includes("tomas")) t += bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
-        : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.\n\n`;
-      if (asks.includes("amara")) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.\n\n`;
-      if (asks.includes("jiro")) t += `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.\n\n`;
-      if (asks.includes("sela")) t += `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.\n\n`;
-      if (asks.includes("vess")) t += `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.\n\n`;
+      t += hourLines({
+        lena: `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.`,
+        elias: `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.`,
+        mira: `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.`,
+        tomas: bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.`
+          : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.`,
+        amara: `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.`,
+        jiro: `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.`,
+        sela: `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.`,
+        vess: `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.`
+      });
       t += lateHourToCome() ? `There'll be a light on under another door for a good while after this one.\n\nYou've got one hour. Whose door do you open first?` : `You've got one hour, and that's enough for one door. Whose?`;
       return t;
     },
     get choices() {
-      const c = [], asks = hourAsks();
-      if (asks.includes("lena")) c.push({ text: "Answer the medbay channel.", next: "offshift_lena" });
-      if (asks.includes("elias")) c.push({ text: "Answer the two knocks.", next: "offshift_elias" });
-      if (asks.includes("mira")) c.push({ text: "Go to junction seventeen.", next: "offshift_mira" });
-      if (asks.includes("tomas")) c.push({ text: "Go up and eat with Tomas.", next: "offshift_tomas" });
-      if (asks.includes("amara")) c.push({ text: "Go and see about the light in hydroponics.", next: "offshift_amara" });
-      if (asks.includes("jiro")) c.push({ text: "Go and sit down, and hear Jiro's numbers.", next: "offshift_jiro" });
-      if (asks.includes("sela")) c.push({ text: "Attend at yellow.", next: "filters_stencil" });
-      if (asks.includes("vess")) c.push({ text: "Go and see what Vess is holding for you.", next: "offshift_vess" });
+      const c = hourAsks().map(who => ({ text: HOUR_DOORS[who][0], next: HOUR_DOORS[who][1] }));
       // SUN-WATCH-EXIT-01 (pending item 22, ruled 2026-11-25): the hour can be declined, by the
       // zero-door route above (junctionChoice "none", an existing value, then faction_split). "none"
       // opens no late hour, so the exit shows only when no living partner has one still to come
@@ -74,24 +78,26 @@ registerScenes({
       t += `Lena has put the instruments away and made tea. It's real tea, and she won't say where she's been hiding it. She has poured it into two specimen cups. Nothing's ringing.\n\nThere are two folders on the exam table, in her handwriting.\n\n`;
       t += `Lena: This one's the crew. It says what keeps each of you running, in the order that somebody will need to know it. It's on paper, because paper doesn't mind a power cut.\n\nThe other folder is thinner.\n\n`;
       t += `Lena: This one's me. When the clock runs out, I don't want a last dose. I want a last hour, awake. Working, if I can stand up. If I can't, I'd like to watch somebody who knows what they're doing.\n\n`;
+      const wants = `Lena: When it gets bad I'm going to ask you for that dose, and I'll be very convincing. I want you to say no. Can you do that?`; // SUN-WEAKEST-TEN-01
       t += state.flags.lena_regen ? `Lena: The treatment bought me steady hands. It didn't buy me much time. I'd sign for it again.\n\n`
         : `Lena: I got this by going into that docking collar for Rourke. I'd go in again.\n\n`;
+      if (!state.romance.lena && !hasMark("lena", "held_only")) t += wants;
       if (state.romance.lena && closeCold("lena")) { // SUN-ROMANCE-ARCS-01: she asked you for one thing
-        t += `She waits until you've got both of them under your arm. She calls you Commander, in private, and she means that as well.\n\nLena: That's everything I know about keeping them alive. I asked you not to kill anybody to keep me, and you did. So I'm not asking you for the hour. I'd only have spent it looking at that bed.`;
+        t += `She waits until you've got both of them under your arm. She calls you Commander, in private, and she means that as well.\n\nLena: That's everything I know about keeping them alive. I asked you not to kill anybody to keep me, and you did. So I'm not asking you for the hour. I'd only have spent it looking at that bed.\n\n${wants}`;
       } else if (state.romance.lena) {
-        t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.`;
+        t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.\n\n${wants}`;
       } else if (hasMark("lena", "held_only")) {
         // SUN-ROMANCE-ARC-01 (L-050): the held-only partner is asked for the hour too. She initiates.
-        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.`;
+        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.\n\n${wants}`;
       }
       const close = lateHour("lena") ? "" : closingPartnerLine();
-      if (close) t += `\n\n` + close;
+      if (close) t = beforeQuestion(t, close);
       return t.trimEnd(); // SUN-EMPTY-PARAGRAPHS-01: no trailing "\n\n" when no folder line or close follows
     },
     get choices() {
       const c = [
-        { text: "Take both folders. Drink your tea.", next: afterHour("lena"), reply: [{ who: "lena", text: `"Don't read mine until you have to," says Lena. "The other one, you can start tonight."` }] },
-        { text: "\"What do you want us to say about you?\"", next: afterHour("lena"), reply: [{ who: "lena", text: `"Name, cause, time," Lena says. "The cause is the exposure. It did the work, so it can have the credit. Then one line: she was working. Nobody's to round that up to brave."` }] }
+        { text: "\"I'll say no.\"", next: afterHour("lena"), flag: { said_dose: "no" }, reply: [{ who: "lena", text: `Lena: Good. I'll hate you for it at the time, so I'm thanking you now. That's the only one you'll get.` }] },
+        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn.\n\nShe drinks some of her tea, and looks at you over the top of it.\n\nLena: Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] }
       ];
       // A broken medical line closes her offers (the existing romanceOpen rule); the hour follows it.
       if ((state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken") {
@@ -134,7 +140,8 @@ registerScenes({
       if (state.romance.lena) {
         t += `Then she says the name again, the private one. That's twice tonight, and she's meaner with it than she is with the ampoules. "Somebody will have counted that you spent this hour in here," says Lena. "Let them. I'm not going to spend it being sorry."\n\n`;
       } else {
-        t += `"You stayed with me once, and you didn't take the rest," she says. "Correct dose. Don't go changing it now because you're sorry for me. I'd notice, and I'd chart it."\n\n`;
+        t += lenaKissed() ? `"You stayed with me once, and you didn't take the rest," she says. "And you kissed me over a menu with the same soup on it three times. I've charted both. Don't go changing the dose now because you're sorry for me. I'd notice."\n\n` // SUN-LATER-UPDATE-02
+          : `"You stayed with me once, and you didn't take the rest," she says. "Correct dose. Don't go changing it now because you're sorry for me. I'd notice, and I'd chart it."\n\n`;
       }
       t += `You get to the bottom. She goes down your column and then down hers, with one finger, and she doesn't round anything. "Variance zero," she says. She shuts the cabinet with her hip, the way she does when both her hands are full. They aren't.\n\n`;
       t += `"One day somebody's going to stand where you're standing, and they'll want something out of here in a hurry," says Lena. "Now there's a person who can show them. That's what I wanted the hour for. There's a last one, and I'm keeping that. I'd like to watch them get it right."\n\n`;

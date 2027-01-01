@@ -64,6 +64,7 @@ const SHIP_SPOTS = {
     ["garden", "amara", `She's scrubbing out the trays. She won't be helped.`, { if: () => !shipGreen() }],
     ["berths", "amara_berths_list", `She's going round with the blanket list. It doesn't add up.`],
     ["galley", "amara", `She's cutting up one carrot for a lot of people.`, { idle: true }],
+    ["galley", "amara", `She has turned a chair round to face hers. Whoever comes in next will be sat in it.`],
     ["engine", "amara", `She has come down to get warm. She says that she's here to help.`, { idle: true }],
     ["kitchen", "amara", `She's feeding the jar on the shelf. It's sulking.`, { idle: true }],
     ["baths", "amara", `She's got a towel round her neck, and she's singing at the wall. It sings back.`]
@@ -85,6 +86,7 @@ const SHIP_SPOTS = {
     ["berths", "bond_sela", `She's mixing yellow.`],
     ["berths", "quiet_sela", `She's sitting by herself. She looks as though she's listening to something.`],
     ["galley", "sela", `She's eating her bread in eight pieces. She counts them first.`, { idle: true }],
+    ["galley", "sela", `She's writing something, and she has her arm round it, so that nobody can see.`],
     ["garden", "sela", `She's watching a bean. She says that it has moved.`, { idle: true, if: shipGreen }],
     ["bridge", "sela", `She's looking for the planet. It's the wrong window.`],
     ["cinema", "sela", `She's watching the screen. There's nothing on it. She'd like to see how it ends.`, { idle: true }],
@@ -119,7 +121,11 @@ const SHIP_DOOR_AT = {
   words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden"
 };
 // What somebody is doing, where the door itself says something else than their line for the room would.
-const SHIP_DOOR_LINE = { quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.` };
+const SHIP_DOOR_LINE = {
+  quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.`,
+  trolley_lena: `She's in the corridor, with two trolleys and no patients.`, drop_mira: `She's lying at the top of the ladder shaft, and looking down it.`, race_sela: `She's looking up the long ladder, and counting.`,
+  run_vess: `She's in the corridor in her socks. She's measuring it in steps.`, tins_vess: `She's holding a tin up to the light. You can't see through a tin.`, kettle_mira: `She has the kettle on the bench, and a screwdriver in her teeth.`
+};
 const SHIP_BED_AT = { relay: "bridge", corridor: "berths" };
 
 // What can be heard from the spine: [who, what, who has to be aboard for it]. After a death the first lines are SHIP_MISSED's.
@@ -155,7 +161,7 @@ const SHIP_LEFT = {
 };
 // What you did with somebody, and what it left behind: a thing you did together in free time (HANGOUTS), or a flag of the run. The last one that is true shows.
 const SHIP_TRACES = [
-  ["berths", () => state.flags.warmth_music, `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
+  ["berths", () => state.flags.warmth_music && state.flags.said_track !== "off", `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
   ["garden", () => state.flags.warmth_meal, `There's an empty bowl at the end of the trays. Nobody takes it away. It's owed.`],
   ["galley", "wrestle_elias", `There's a dent in the galley table, about the size of an elbow.`],
   ["berths", "rounds_elias", `Every door handle along here has been tried. They all point the same way.`],
@@ -163,6 +169,16 @@ const SHIP_TRACES = [
   ["berths", "ball_tomas", `There's a ball made of six socks on top of the lockers. Somebody wants one of them back.`],
   ["galley", "cards_jiro", `There's a score on the galley wall, in Jiro's writing. He's losing, by his own count.`],
   ["galley", "noodles_jiro", `There's a noodle drying on the back of a chair. It has been measured.`],
+  ["medbay", "darts_lena", `There's a poster on the door with nine needles in it. All nine of them are in his nose.`],
+  ["medbay", "trolley_lena", `One of the trolleys has a dent in the front. So has the other one.`],
+  ["engine", "kettle_mira", `There's a drawing of a kettle over the bench, in nineteen pieces. Somebody has written WHY under it.`],
+  ["berths", "drop_mira", `There's a chalk ring on the deck at the bottom of the ladder, and a bent nut in the middle of it.`],
+  ["garden", "song_amara", `There's a page pinned up over the trays, with half the words of a song on it. The other half says LA LA LA.`],
+  ["galley", "lies_amara", `There's a swan drawn on the galley wall. It has been given teeth.`],
+  ["berths", "race_sela", `There are two chalk handprints at the top of the ladder, one a little over the other.`],
+  ["galley", "swear_sela", `There's a word written on the bottom of the galley table, in very good handwriting.`],
+  ["berths", "run_vess", `There's a line of tape across the corridor, and a time next to it.`],
+  ["galley", "tins_vess", `There's a card on the galley shelf. PLEASE LABEL YOUR TINS, it says. Somebody has written under it: PLEASE DON'T.`],
   ["baths", () => hangoutsDone().some(id => id.startsWith("bath_")), `There are two towels over the rail. They've been hung up very straight.`],
   ["engine", () => ["torn", "severed"].includes(state.flags.hull_end), `There's a hatch at the back that nobody opens now. The hold behind it has gone.`], // SUN-RUN-DRY-01
   ["engine", () => state.crisisPath != null, `The wall's still warm. Somebody has written the time on it in chalk, and stopped.`]
@@ -212,8 +228,8 @@ function shipHeard() {
 function shipLost() { return LIVING_CREW_KEYS.filter(who => state.dead.includes(who) && visibleCrewKeys().includes(who)); }
 // What the run has left in a room, newest last.
 function shipTraces(place) {
-  const done = hangoutsDone(), lines = SHIP_TRACES.filter(([room, when]) => room === place && (typeof when === "string" ? done.includes(when) : when())).map(([, , line]) => line);
+  const done = visitsDone(), lines = SHIP_TRACES.filter(([room, when]) => room === place && (typeof when === "string" ? done.includes(when) : when())).map(([, , line]) => line);
   return [...lines, ...shipLost().filter(who => SHIP_LEFT[who][0] === place).map(who => SHIP_LEFT[who][1])];
 }
 // The room where you were last, while there's something of it to see.
-function shipFresh() { const last = SHIP_TRACES.find(([, id]) => id === hangoutsDone().slice(-1)[0]); return last ? last[0] : ""; }
+function shipFresh() { const last = SHIP_TRACES.find(([, id]) => id === visitsDone().slice(-1)[0]); return last ? last[0] : ""; }

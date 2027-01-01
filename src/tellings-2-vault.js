@@ -218,13 +218,17 @@ They're at the back of the commissioning log. She has marked the place with a fe
 
   bond_elias: () => `Elias has put two cups out in the common area. One of them is where he sits. The other one is where you'd have to sit, if you sat.
 
-There's a bulb of something next to them with a wax seal on it, and a customs stamp, and no label. "I confiscated it," he says. "In dock. I was going to do the paperwork."
+There's a bulb of something next to them with a wax seal on it, and a customs stamp, and no label.
+
+"I confiscated it," he says. "From Rourke. He said that we'd open it when I had an evening off. I told him that I didn't have those."
 
 He breaks the seal and pours. He's very exact about it. He bends down to see that they're level.
 
-"That was Rourke's seat," he says. "After a docking run he'd sit there and tell me that the ship was going to outlive the lot of us. He'd bang the table when he said it." He looks at the table. "He was right about one of us."
+"That was his seat," he says. "He'd bang the table and tell me that the ship was going to outlive the lot of us." He looks at the table. "He was right about one of us."
 
-He doesn't say anything after that. He isn't waiting for you to, either. The fans go round. It's the first time today that nobody has wanted a decision.`,
+He hasn't sat down. He's standing behind his own chair, with both hands on the back of it.
+
+"I'm not off until six," says Elias. "I think that somebody has to tell me."`,
 
   bond_elias_mending: () => {
     if (!isAlive("mira") && miraDiedByCommanderCall()) return `Elias has the mending box open on the next chair, so that nobody can sit there. The jacket on top of it has a torn cuff. He has threaded the needle, and that's as far as he's got.

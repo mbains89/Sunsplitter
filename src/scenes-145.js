@@ -33,7 +33,7 @@ function ownShut(who) { return ["elias", "tomas", "jiro"].includes(who) ? hisShu
 function ownStories() {
   if (!state.flags.own) return null;
   // An alarm that took somebody else's place stays this run's one, or a third person's would come after it.
-  const came = Object.values(OWN_ALARMS).find(key => state.flags[key] && !calledAlarm(key)), called = [...callsOf("calls_drawn"), ...callsOf("calls_had")]; // SUN-OTHER-FOUR-01
+  const came = Object.values(OWN_ALARMS).find(key => state.flags[key] && !calledAlarm(key)), called = [...flagList("calls_drawn"), ...flagList("calls_had")]; // SUN-OTHER-FOUR-01
   const drawn = state.flags.own.split("-").map(key => came && Object.values(OWN_ALARMS).includes(key) ? came : key).filter(key => !came || key === came || ownWho(key) !== ownWho(came)), spare = Object.keys(OWN_STORIES).filter(who => !drawn.some(key => ownWho(key) === who)).sort((a, b) => called.includes(a) - called.includes(b) || callsMixed() && ALWAYS_TOLD.indexOf(a) - ALWAYS_TOLD.indexOf(b)).map(who => OWN_STORIES[who][0]);
   const all = [...drawn, ...spare], begun = all.filter(key => state.flags[ownFlag(key)]);
   const four = [...begun, ...all.filter(key => !begun.includes(key) && !ownShut(ownWho(key)))].slice(0, bigRun() ? OWN_DRAW - 1 : OWN_DRAW), alarms = Object.values(OWN_ALARMS), has = key => alarms.includes(key);
@@ -268,6 +268,11 @@ He isn't asleep. He's at the bend in the corridor, in his socks, watching it bei
 You ask him how it's going.
 
 "I lay down," says Elias. "I looked at the ceiling. There's a bolt missing. Then I sat on the edge for a bit." He looks at the corridor, and at his own feet. "What do people do?"`;
+      if (keysOnHook()) return `Elias puts one key on your desk, and he lines it up with the edge.
+
+"I locked people in, so that I could sleep," he says. "The rest are on the hook, in the galley. This one does the berths, and nobody had thought to ask me for it. So I've brought it."
+
+He hasn't taken his finger off it yet. He looks as if he hasn't slept since.`;
       return `Elias puts all his keys on your desk, and he lines them up with the edge.
 
 "I locked people in, so that I could sleep," he says. "If it was anybody else, I'd have had the keys off them that night. You didn't ask for them. So I've brought them."

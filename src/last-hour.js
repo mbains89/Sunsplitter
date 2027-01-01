@@ -24,7 +24,7 @@ const withYou = who => !!state.romance[who] || hasMark(who, "held_only") || (["a
 const HOUR_OPEN = { lena: () => eligLena(), elias: () => eligElias(), mira: () => eligMira(), tomas: () => eligTomas(), amara: () => eligAmara(), jiro: () => eligJiro(), sela: () => eligSela(), vess: () => eligVess() };
 const HOUR_ASKS = 3; // one fewer beside somebody you're with
 function hourAsks() {
-  const open = Object.keys(HOUR_OPEN).filter(who => HOUR_OPEN[who]()), kept = open.filter(who => String(state.flags.hour_asks || "").split("-").includes(who));
+  const open = LIVING_CREW_KEYS.filter(who => HOUR_OPEN[who]()), kept = open.filter(who => flagList("hour_asks").includes(who));
   return kept.length ? kept : hourDraw(open);
 }
 function hourDraw(open) {
@@ -34,7 +34,9 @@ function hourDraw(open) {
   return open.filter(who => yours.includes(who) || rest.includes(who));
 }
 function hourBegins() { delete state.flags.hour_asks; const asks = hourAsks(); if (asks.length) state.flags.hour_asks = asks.join("-"); return asks; }
-function isHourAsks(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.join() === Object.keys(HOUR_OPEN).filter(who => list.includes(who)).join(); }
+function isHourAsks(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.join() === LIVING_CREW_KEYS.filter(who => list.includes(who)).join(); }
+// What a telling has for each of them, for those who ask.
+const hourLines = lines => hourAsks().map(who => `${lines[who]}\n\n`).join("");
 const hourAsked = who => hourAsks().includes(who);
 
 // ─── Whoever you didn't go to ───

@@ -443,6 +443,7 @@ function beginFreshCampaign(opts) {
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
+  const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -463,6 +464,7 @@ function beginFreshCampaign(opts) {
     if (lastRooms) state.flags.rooms_was = lastRooms;
     if (lastSideStories) state.flags.sides_was = lastSideStories;
     if (lastCalls) state.flags.alarms_was = lastCalls;
+    if (hadVisits) state.flags.visits_was = hadVisits;
   }
   state.flags.round = round; // SUN-OTHER-ORDERS-01: the draw asks which run this is
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
@@ -596,19 +598,24 @@ function markPictureWaiting(img, waiting) {
   if (img && img.classList && typeof img.classList.toggle === "function") img.classList.toggle("picture-waiting", waiting);
 }
 
-// The next picture, asked for before it is needed.
+// The next pictures, asked for before they are needed: one after the other, so that the nearest is there first. The last few are held on to, or the
+// browser may drop them again before they're shown (SUN-IPHONE-PASS-01).
+const warmPictures = [];
 function warmPicture(src) {
-  if (typeof Image !== "function" || !src) return;
-  const picture = new Image();
+  if (typeof Image !== "function" || !src || warmPictures.some(one => one.src === src)) return;
+  const picture = new Image(), before = warmPictures[warmPictures.length - 1];
   picture.fetchPriority = "low";
-  picture.src = lightPicture(src);
+  const there = new Promise(done => { picture.onload = picture.onerror = () => done(); });
+  warmPictures.push({ src, picture, there });
+  Promise.resolve(before && before.there).then(() => { picture.src = lightPicture(src); });
+  if (warmPictures.length > 4) warmPictures.shift();
 }
 
 // Someone with nothing to continue starts at the intro: its first picture is asked for once the page is in.
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("load", () => {
     const resume = document.getElementById("btn-resume");
-    if (resume && resume.classList.contains("hidden")) warmPicture(INTRO_SLIDE_ART[0]);
+    if (resume && resume.classList.contains("hidden")) introSlides().slice(0, 2).forEach(slide => warmPicture(slide.art)); // SUN-IPHONE-PASS-01: whichever opening it is
   });
 }
 
@@ -741,6 +748,7 @@ function prefetchChoicePlates(choices) {
     while (warmedPlates.length > 6) warmedPlateSet.delete(warmedPlates.shift());
     warmedThisPass++;
   }
+  if (!warmedThisPass) warmShip(); // src/ship-alive.js: nothing else is wanted, so the ship's own pictures come now
 }
 
 // SUN-REPLY-ENGINE-01 (proposed L-057): a choice may carry `reply`, one to three lines in which the
@@ -2043,8 +2051,7 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
   // SUN-GROK-REDOS-03: so did reckon_public, for a table with nobody at it.
   if (id === "faction_split_alt" || id === "reckon_summary") {
-    const eight = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-    const anyMissing = eight.some(k => !isAlive(k));
+    const anyMissing = LIVING_CREW_KEYS.some(k => !isAlive(k));
     if (anyMissing) {
       if (id === "faction_split_alt") {
         return "images/corridor_variant_3.jpg";

@@ -172,7 +172,7 @@ You call it out by lot and she says yes, or she says nothing until you've looked
 
 On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. She does it the way other people look at a watch. Then she takes the slate out of your hand and writes it down, with the time, and gives it back. Her writing goes downhill a little at the end. "Next shelf," she says.
 
-${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
+${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : lenaKissed() ? `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "And you kissed me across a menu. I've got them both down as the right call. I'm only saying so because it's late."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
 
 You add it up. She adds it up. The two numbers are the same, to the ampoule, and she writes a zero in the last column and draws a box round it.
 
@@ -528,7 +528,9 @@ Jiro: I've taken the night shift back. I like the ship better when it's only the
 
 Jiro: I wanted to know how long it took somebody to work out our launch. I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June.
 
-He turns a sheet of paper round, and puts his finger under the line for the name. There isn't one.
+He turns a sheet of paper round. There's a line for the name, and there isn't a name on it.
 
-Jiro: I haven't shown anybody else. What would you do with it?`
+Jiro: Look at the margins. That's my section. Seven people taught me to rule a margin like that, and one of them did this sum, and came to lunch.
+
+Jiro: I've kept something that each of them wrote. I could find out tonight. Should I?`
 });

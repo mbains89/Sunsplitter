@@ -42,6 +42,7 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   all({}); say(!/used the last of the heavy stabilizers/.test(buttons("aftermath").map(b => b.reply).join() + text("lena_dying")), "C: nobody treated Rourke");
   // D
   const known = JSON.stringify([HANDS_CREW.length, handsDownKeys()]); say(/"none"/.test(known) && handsDownKeys().includes("lena-tomas-elias") && !handsDownKeys().includes("tomas-lena"), "D: every set of hands, in order");
+  for (const kept of ["none", "lena", "lena-tomas-elias"]) { all({ vote: "cold", vote_down: kept }); const { all: here, down, up } = handsAgain(); say((down.join("-") || "none") === kept && down.length + up.length === here.length, "D: the second count starts from " + kept); }
   return wrong;
 })())`));
 assert.deepEqual(wrong, []);

@@ -20,6 +20,8 @@
 
 const ALMOST_WHO = ["lena", "mira", "amara", "sela"];
 function almostAsked() { return ALMOST_WHO.filter(isAlive); }
+// SUN-LATER-UPDATE-02: one evening she was kept company and no more, and on another she was kissed. Read by lena_last_hour and What Remains.
+function lenaKissed() { return state.flags.almost === "lena" && state.flags.almost_end === "kiss"; }
 function almostWith() { return ALMOST_WHO.includes(state.flags.almost) ? state.flags.almost : null; }
 const ALMOST_NOTES = {
   lena: `Lena's is on a prescription form. ONE HOUR, it says. TO BE TAKEN WITH WHISKEY.`,

@@ -41,7 +41,7 @@ const ENDING_MEMORIES = [
   [/^Tomas told you he was running out/, "Tomas told you once that he was running out of something, and that it wasn't faith. You never told anybody."],
   [/^You held Rourke's hand/, "You held Rourke's hand until you were the only one holding on. You still notice when your own are cold."],
   [/^You kept one name from a locker list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
-  [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest, and told you Rourke's name, and wanted nothing for either of them."],
+  [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest. He'd never said yes to Rourke, and he asked you."],
   [/^Elias admitted he was selection security/, "Elias told you once that he used to check names against berth lists. Some nights you think about the ones that weren't on them."],
   [/^Tomas dealt cards/, "Tomas dealt you cards one night, and told you the difference between a priest and a witness. You've been trying to be the second one."],
   [/^Tomas said he refuses to call/, "Tomas told you over cards that the living aren't a deposit on anybody. You hear it whenever somebody does the sums."],
@@ -162,7 +162,7 @@ function resolveEnding() {
   const debt = relationshipDebtors();
   if (debt.length) {
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
-    text += `\n\n${inWords(debt.map(crewFirstName))} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
+    text += `\n\n${namesOf(debt)} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
   }
   const words = endingLastWords(title), closing = endingClosing(title), others = notNamedLine(title, [text, words, closing].join(" "));
   if (others) text += `\n\n${others}`;
@@ -288,18 +288,19 @@ function landfallGate() {
 
 // SUN-NEW-PLAYER-01: whoever would fly it says, before the last order, whether setting the course can end on the ground.
 // It gives the reason and never the ending. need: the stores that the order asks for.
+const landfallAim = () => state.flags.planet === "committed" ? "I can keep us on it" : "I can point us at it";
 const LANDFALL_SAID = {
   jiro: {
     open: () => `Jiro: We could land there. One pass. I've checked it twice, and then I had Tomas check it, because he wants it more than I do.`,
     openAlone: () => `Jiro: We could land there. One pass. I've checked that twice. I'd like to.`,
-    vent: () => `Jiro: I can point us at it. Landing takes six people who answer when you call them. I've counted. I don't get to six.`,
-    hands: n => `Jiro: I can point us at it. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
-    spent: () => `Jiro: I can point us at it. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
-    embryos: n => `Jiro: I can point us at it. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
-    hull: () => `Jiro: I can point us at it. The hull won't stand the braking. We'd get there, and we'd break up.`,
-    crew: () => `Jiro: I can point us at it. Landing takes a crew who do what the next person tells them. I've been to supper lately. We haven't got one.`,
-    willing: n => `Jiro: I can point us at it. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
-    asked: () => `Jiro: I can point us at it. But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one.`,
+    vent: () => `Jiro: ${landfallAim()}. Landing takes six people who answer when you call them. I've counted. I don't get to six.`,
+    hands: n => `Jiro: ${landfallAim()}. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
+    spent: () => `Jiro: ${landfallAim()}. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
+    embryos: n => `Jiro: ${landfallAim()}. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
+    hull: () => `Jiro: ${landfallAim()}. The hull won't stand the braking. We'd get there, and we'd break up.`,
+    crew: () => `Jiro: ${landfallAim()}. Landing takes a crew who do what the next person tells them. I've been to supper lately. We haven't got one.`,
+    willing: n => `Jiro: ${landfallAim()}. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
+    asked: () => `Jiro: ${landfallAim()}. But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one.`,
     short: (need, have) => `Jiro: It needs ${need} in the stores before we go down. We have ${have}.`
   },
   mira: {
@@ -717,7 +718,7 @@ function endingArcLines() {
   else if (hasMark("lena", "held_only") && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed.`);
   else if (hasMark("lena", "held_only")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. You've still got that.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
-  if (hasMark("tomas", "broke")) later.push(`Tomas asked you who you'd shut a hatch for, people or the vault, and you said the vault. He took it the way he'd take a ration cut, and he didn't argue.`);
+  if (hasMark("tomas", "broke")) later.push(`Tomas had told people that you'd come for them before the vault. You said that it wasn't true. He didn't argue. He went round and took it back, one bunk at a time.`);
   else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(`Tomas is still holding. He told you he might not.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
@@ -919,7 +920,7 @@ function closestLiving() {
   const partner = k => !!(state.romance[k] || (k === "tomas" && state.romance.amara_tomas) || (k === "amara" && state.romance.amara_tomas));
   const affinity = k => state.affinity[k] || 0;
   const last = lastPrivateHour(), picked = pickedLastNight();
-  const near = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]
+  const near = LIVING_CREW_KEYS
     .filter(k => isAlive(k) && (partner(k) || affinity(k) >= 30))
     .sort((a, b) => (partner(b) - partner(a)) || ((b === picked) - (a === picked)) || (partner(a) ? sharedHistory(b) - sharedHistory(a) : (b === last) - (a === last)) || (affinity(b) - affinity(a)));
   // The night that Elias and you put it right (src/scenes-78.js) stands for the promise that was broken before it.

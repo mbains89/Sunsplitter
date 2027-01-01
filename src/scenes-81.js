@@ -34,13 +34,13 @@ function livesShut(key) { return (!isAlive("sela") && LIVES_WITH_SELA.includes(k
 // The late stories this run can play: the two that it drew, less the one whose place a past takes (SUN-COMMANDER-PAST-01),
 // and a spare for each that can't play any more.
 function livesLate() {
-  const late = LIVES_STORIES.late.of, drawn = String(state.flags.lives_draw || "").split("-").filter(key => late.includes(key));
+  const late = LIVES_STORIES.late.of, drawn = flagList("lives_draw").filter(key => late.includes(key));
   if (before()) drawn.splice(state.flags.telling === "b" ? -1 : -2, 1);
   const spare = late.filter(key => !livesShut(key) && !drawn.includes(key));
   return [...drawn, ...spare.slice(0, drawn.filter(livesShut).length)];
 }
 function livesHas(story) {
-  if (!LIVES_STORIES.late.of.includes(story)) return String(state.flags.lives_draw || "").split("-").includes(story);
+  if (!LIVES_STORIES.late.of.includes(story)) return flagList("lives_draw").includes(story);
   // SUN-ROMANCES-01, SUN-BEING-A-COUPLE-01: a romance has the place of one, and its quarrel of the other. SUN-AN-HOUR-AS-01: so has the
   // hour, and in a run with both the quarrel and the hour share that place.
   return ![closeTakes(), quarrelTakes(), hourTakes()].includes(story) && livesLate().includes(story);

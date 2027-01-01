@@ -11,7 +11,8 @@
 // STATE WRITES, by choice: others (the keys of those given, joined with "-"), priority ("sleep" | "count"), signal ("answer" | "light"), and what the order it replaces writes.
 
 function laterRound() { return bigRun() && ["2", "3"].includes(state.flags.round); }
-function gaveOther(key) { return String(state.flags.others || "").split("-").includes(key); }
+function gaveOther(key) { return flagList("others").includes(key); }
+// The five who are aboard from the start.
 function everybodyEarly() { return ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
 
 // Hands up, for the pump: the four who'd say people, the three who'd say the vault, and Mira as you have. Whoever is gone can't vote.
@@ -116,9 +117,9 @@ function plainOrder(choice) { return otherInsteadOf.get(choice) || choice; }
 function otherChoices(id, list) {
   const order = laterRound() && (OTHER_ORDERS[id] || {})[state.flags.round];
   if (!order || !Array.isArray(list) || order.when && !order.when()) return list;
-  const find = by => by ? list.findIndex(c => by({ ...c, flag: c.flag || {} })) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
+  const find = by => by ? list.findIndex(byOrder(by)) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
   if (order.instead && !was) return list;
-  const { text, key, next, alive, aliveAll, trust, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...String(state.flags.others || "").split("-"), key])].filter(Boolean).join("-") };
+  const { text, key, next, alive, aliveAll, trust, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...flagList("others"), key])].filter(Boolean).join("-") };
   for (const name of order.drop || []) delete flag[name];
   const made = { text, next: typeof next === "function" ? next() : next || was.next, flag, reply: order.reply() };
   for (const [name, value] of Object.entries({ alive, aliveAll, trust, lean: lean || was && was.lean })) if (value) made[name] = value;

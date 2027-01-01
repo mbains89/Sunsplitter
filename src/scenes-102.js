@@ -26,7 +26,7 @@ const WAKEUP_PARTS = [
   { kind: `Look in on whoever's next to you.`, brisk: `That's all. Go.`, odd: `If you find a left boot, it's mine.` }
 ];
 
-function wakeupSaid() { return String(state.flags.wakeup_say || "").split("-").filter(way => WAKEUP_WAYS.includes(way)); }
+function wakeupSaid() { return flagList("wakeup_say").filter(way => WAKEUP_WAYS.includes(way)); }
 function wakeupWords() { return wakeupSaid().slice(0, 3).map((way, n) => WAKEUP_PARTS[n][way]); }
 // What the message is mostly made of, or "mixed" when it's one of each.
 function wakeupTone() {
