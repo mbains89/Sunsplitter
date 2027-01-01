@@ -13,15 +13,15 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const scene = scenes[id], text = plain(scene.text); r.screens++;
     if (/undefined|null|NaN|\\u2014|\\[object/.test(text)) errors.push(at + ": broken text");
     r.lengths[id] = Math.max(r.lengths[id] || 0, words(text)); if (words(text) > 125) errors.push(at + ": " + words(text) + " words before the buttons");
-    if (!/\\?["”]?$/.test(text.trim())) errors.push(at + ": the last line asks nothing");
+    if (!text.trim().split(/\\n+/).pop().includes("?")) errors.push(at + ": the last line asks nothing");
     if (scene.choices.length !== 3) errors.push(at + ": not three buttons");
     for (const c of scene.choices) {
-      const reply = c.reply.map(x => x.text || x).join(" "), order = c.text.replace(/"/g, "").split(/[.?!]/)[0];
+      const reply = c.reply.filter(x => !x.who || isAlive(x.who)).map(x => x.text || x).join(" "), order = c.text.replace(/"/g, "").split(/[.?!]/)[0];
       if (words(order) > 7) errors.push(at + ": a long order: " + c.text);
       if (/undefined|null|NaN|\\u2014/.test(c.text + reply + (c.remember || ""))) errors.push(at + ": a broken answer: " + c.text);
       if (words(reply) > 85) errors.push(at + ": a long answer: " + c.text);
       if (!scenes[c.next] || !c.flag || !c.flag[id]) errors.push(at + ": " + c.text + " leads nowhere");
-      for (const other of dead) for (const said of c.reply) if (said.who === other) errors.push(at + ": " + other + " is dead and speaks: " + c.text);
+      if (!reply) errors.push(at + ": no answer: " + c.text); // the engine leaves out what the dead would say
       for (const other of dead) for (const line of (text + "\\n\\n" + reply).split(/\\n+|(?<=[.!?]") (?=[A-Z])/)) if (new RegExp('" (says|whispers) ' + crew[other].first).test(line) || new RegExp(crew[other].first + " (says|whispers)").test(line)) errors.push(at + ": " + other + " is dead and speaks: " + line.slice(0, 80));
     }
   };

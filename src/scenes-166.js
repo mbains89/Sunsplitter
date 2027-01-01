@@ -66,18 +66,18 @@ You've come because there's a sliver of steel deep in your right hand.
       }
       const open = {
         kept: `Sela still works in medbay, and she's still bad at it. Half of her knots hold now. Two people have asked Lena, out loud, for somebody else.`,
-        quiet: `Sela has worked in medbay for weeks, and she's kept quiet with the patients, as you told her to. People come in again. They look at her face to see how bad it is.`,
+        quiet: `Sela has worked in medbay for weeks, and she's kept quiet, as you told her to. People come in again. They look at her face to see how bad it is.`,
         out: `Lena has sent for you and Sela, and you're all in medbay. Since you took the apron away, Sela has practiced her stitches on a torn mattress every night.`
       }[was];
       return `${open}
 
-Today it's Lena who's hurt. There's a sliver of steel deep in her right hand, and she can't cut with her left.
+Today it's Lena who's hurt. There's a sliver of steel in her right hand, and she can't cut with her left.
 
 "Will it hurt, if you do it?" Lena asks Sela.
 
 "Yes," says Sela. "I will be slow, and I may have to cut twice. I would still like to do it."
 
-"If she slips, I can't sew for a month," says Lena. "If it stays in, it may come out by itself, or it may go bad." She holds out the knife, halfway between the two of you. "Who does it, Commander? Or does it stay in?"`;
+"If she slips, I can't sew for a month," says Lena. "If it stays in, it may come out, or it may go bad." She holds out the knife. "Who does it, Commander? Or does it stay in?"`;
     },
     choices: [
       { text: "Let Sela do it. She's told the truth about what it will cost.", next: "lives_back", flag: { two_sela_end: "cut" }, affinity: { sela: 6 }, trust: { sela: 7 },

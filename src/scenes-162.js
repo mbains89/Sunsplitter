@@ -36,7 +36,7 @@ Amara holds the sheet out to you.
         reply: [{ who: "amara", text: `Amara folds it up small and puts it down her top. "Nineteen lines," she says. "My own mother couldn't have told you nineteen things about me."` }, { who: "mira", text: `"I haven't got a copy," says Mira.` }] },
       { text: "Let Mira keep it. She'd get Amara wrong without it.", next: "two_mira_on", flag: { two_mira: "kept" }, affinity: { mira: 5, amara: -3 }, trust: { mira: 4, amara: -3 }, remember: "Mira kept a list on how to make Amara laugh. You let her keep it.",
         reply: [{ who: "amara", text: `"Grand," says Amara. She puts the sheet down on the bench. "Write this down, so. She left."` }, `Mira has the pencil in her hand. She puts it away again.`] },
-      { text: "Mira keeps it, and writes one about herself. Amara gets that one. Mira will hate it.", next: "two_mira_on", effects: { cohesion: 1 }, flag: { two_mira: "swap" }, affinity: { amara: 3, mira: -1 }, trust: { amara: 2, mira: 1 }, remember: "Mira kept a list on how to make Amara laugh. You had her write one about herself, for Amara.",
+      { text: "Have Mira write another, about herself. Amara gets that one, and Mira will hate it.", next: "two_mira_on", effects: { cohesion: 1 }, flag: { two_mira: "swap" }, affinity: { amara: 3, mira: -1 }, trust: { amara: 2, mira: 1 }, remember: "Mira kept a list on how to make Amara laugh. You had her write one about herself, for Amara.",
         reply: [{ who: "mira", text: `It takes Mira twenty minutes, and she gets four lines. She's red to the ears when she hands it over.` }, { who: "amara", text: `"Is that all there is?" says Amara. She isn't teasing. She reads it again on her way out.` }] }
     ]
   },
@@ -90,7 +90,7 @@ She looks at the pumps.
       }
       const open = {
         gave: `Amara marked the list like an exam, eleven right out of nineteen, and gave it back. Mira visits without it now. She has brought the wrong tea twice.`,
-        kept: `Amara has done the opposite of the list for weeks, to spite it. The list says milk in her tea, so she takes it black, and hates it. Last night Mira tore the list up in front of her.`,
+        kept: `Amara has done the opposite of the list for weeks, to spite it. It says milk in her tea, so she takes it black. Last night Mira tore it up.`,
         swap: `The first line of Mira's own list was LIKES QUIET. Amara kept to it, and they hardly spoke for weeks. Yesterday Mira crossed it out.`
       }[f.two_mira] || `Mira and Amara are speaking again.`;
       const him = {

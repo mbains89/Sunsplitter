@@ -334,6 +334,13 @@ knocks; the beehives; the all-night diner with 41 names; the old probe; the mirr
 in the run, and the way back to Earth passes one again. The machines out there are kind and out of date. No living person is ever
 met there but the woman in the sail boat, and she sails on.
 
+- **Second chapters (SUN-SECOND-CHAPTERS-01, `src/scenes-160.js` to `167.js`; calls 4200 to 4279).** In a later run, in the place of the first story, another of the crew is in the
+  middle of it. *Lena* still has her appendix (she was booked to have it out the week after the departure) and wants Mira able to take it out; medbay can numb the skin and no more, and has one strong course of
+  antibiotics left. *Elias* has Sela learn to put him on the floor, in case he gives a wrong order; his left knee is bad. *Mira* keeps a list on how to make Amara laugh, because she did it once ("The soup is safe").
+  *Tomas* reads Lena her bottles: she hasn't been able to read small print for a month, and has told only him. *Amara*'s good yellow dress went into the crew's glove linings in the first week, and Elias never said; there was a
+  tailor across the street from her in Lagos; Elias keeps a best uniform for the landing. *Jiro* bets Mira his four o'clock position against her calipers and wants to lose; she has built a star sight of her own. *Sela* works in medbay and is bad at it; at home, whatever she
+  did badly was taken from her the same day. *Vess* told Amara that she's afraid of the dark, which isn't true, and Amara told her a true secret back. What Amara's was stays unsaid.
+
 ## 6. The first night (L-070)
 
 True in every run, whether or not the player finds it out.

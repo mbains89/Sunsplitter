@@ -17,13 +17,13 @@ registerScenes({
     get text() {
       return `You're in observation with Jiro. He has a bet on with Mira, and he wants to lose it.
 
-"Tomorrow we each work out where the ship is, by hand," says Jiro. "If she's closer, she does my four o'clock position every second night, and checks mine. If I am, I get her good calipers."
+"We each work out where the ship is, by hand," says Jiro. "If she's closer, she does my four o'clock position every second night, and checks mine. If I am, I get her good calipers."
 
 You ask why he'd want to lose.
 
 "Everybody steers by my number, and nobody does their own," says Jiro. "I want to be told that I'm wrong, to my face."
 
-Mira has built her own star sight to measure with. He's seen that one of its screws is loose.
+Mira has built her own star sight for it. One of its screws is loose.
 
 "She'll be a whole degree out, and I'll win," says Jiro. "But she hates anybody going near her tools. What do I do about the screw?"`;
     },

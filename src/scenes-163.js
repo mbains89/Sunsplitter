@@ -16,9 +16,9 @@ registerScenes({
     onEnter: () => twoStart("tomas"),
     text: `Tomas stops you outside the medbay and pulls the hatch shut, with Lena, the doctor, on the other side of it. He wants to get rid of a secret.
 
-"Lena can't read the small print any more," whispers Tomas. "It's been a month. I come down every night and read her the bottles. The spare glasses don't help. She made me promise not to tell."
+"Lena can't read the small print any more," whispers Tomas. "It's been a month. I read her the bottles every night. She made me promise not to tell."
 
-"When I worked on the hospital wards, people told me their secrets, and after that I couldn't sit and eat with them. I'd like to eat my supper with Lena, but I sit there thinking about the bottles. Last week she picked up the wrong one, and I only just caught it. If the others hear that, they'll stop going to her."
+"I'd like to eat my supper with Lena, and I sit there thinking about the bottles. Last week she picked up the wrong one, and I only just caught it. If the others hear that, they'll stop going to her."
 
 "I've told you now," says Tomas. "What do I do about the others?"`,
     choices: [

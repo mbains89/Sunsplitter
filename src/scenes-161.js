@@ -15,18 +15,18 @@ registerScenes({
     image: "images/quiet_elias.jpg",
     onEnter: () => twoStart("elias"),
     get text() {
-      return `Elias and Sela come to you on the bridge at six in the morning. They've been fighting each other every night, for practice, and they want you to say if it goes on. He has a bruise under one eye. Her left wrist has swollen to twice its size.
+      return `Elias and Sela come to you on the bridge at six in the morning. They've been fighting every night, for practice, and they want you to say if it goes on. He has a bruise under one eye. Her left wrist has swollen to twice its size.
 
 "I asked her to learn to put me on the floor," says Elias. "I'm the strongest aboard. If I ever get an order wrong, nobody could stop me. I want somebody who can."
 
-"We have practiced for nine nights, and I have not put him on the floor once," says Sela. "I like it very much. I was never allowed to hit anything before."
+"We have practiced for nine nights, and I have not put him on the floor once," says Sela. "I was never allowed to hit anything before."
 
 "That wrist's sprained, and she won't rest it," says Elias. "Do we go on?"`;
     },
     choices: [
       { text: "Let them go on. She might need it before the wrist heals.", next: "lives_back", flag: { two_elias: "on" }, affinity: { sela: 5, elias: 2 }, trust: { sela: 3, elias: 2 }, remember: "Elias asked Sela to learn to put him on the floor. You let her go on with a sprained wrist.",
         reply: [{ who: "sela", text: `"Tonight, then," says Sela. She ties up the wrist with a strip of rag, and she pulls the knot tight with her teeth.` }, { who: "elias", text: `"I won't fall over to be kind," Elias tells her. He's looking at the wrist.` }] },
-      { text: "Go on, but he tells her where he's weak. She'll never win on strength.", next: "lives_back", flag: { two_elias: "knee" }, affinity: { sela: 3, elias: -2 }, trust: { sela: 2, elias: 3 }, remember: "You made Elias tell Sela where he's weak. It's his left knee.",
+      { text: "Go on. But he has to tell her where he's weak, or she'll never win.", next: "lives_back", flag: { two_elias: "knee" }, affinity: { sela: 3, elias: -2 }, trust: { sela: 2, elias: 3 }, remember: "You made Elias tell Sela where he's weak. It's his left knee.",
         reply: [{ who: "elias", text: `"Left knee," says Elias, after a long time. "It goes sideways. It isn't in my medical file."` }, { who: "sela", text: `Sela looks at the knee. "Thank you," she says. "I will use it." He goes out ahead of her, and then he stops, and lets her go first.` }] },
       { text: "Stop it until she's healed. You need her with two hands.", next: "lives_back", flag: { two_elias: "rest" }, affinity: { sela: -4, elias: 1 }, trust: { sela: -1, elias: 3 }, remember: "Elias asked Sela to learn to put him on the floor. You stopped it, because of her wrist.",
         reply: [{ who: "sela", text: `"No," says Sela. Elias holds the door open for her. She goes, in the end, and she doesn't look at either of you.` }, { who: "elias", text: `"Then nobody can stop me yet," says Elias. "I'll strap the wrist."` }] }

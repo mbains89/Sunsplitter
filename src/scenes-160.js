@@ -42,20 +42,20 @@ registerScenes({
       const mira = isAlive("mira");
       const open = (mira ? {
         ordered: `Lena is lying on the table in medbay with a pain in her side, and Mira is scrubbing her hands. Mira has had nine lessons, because you ordered it. She was sick before every one.`,
-        excused: `Lena is lying on the table in medbay with a pain in her side, under a mirror on a pole. You let Mira say no, so Lena has been practicing on herself, with a pen. Now it hurts too much to sit up and reach, so Mira has picked up the knife after all.`,
-        built: `Lena is lying on the table in medbay with a pain in her side, and Mira is beside her. Mira has cut open her rubber stomach thirty-one times, and mended it after each one. Then she said yes. She's never done a person.`
+        excused: `Lena is lying on the table in medbay with a pain in her side, under a mirror on a pole. You let Mira say no, so Lena was going to do it herself. She can't sit up to reach, so Mira has picked up the knife after all.`,
+        built: `Lena is lying on the table in medbay with a pain in her side, and Mira is beside her. Mira cut open her rubber stomach thirty-one times, and then she said yes. She's never done a person.`
       } : {
         ordered: `Lena is lying on the table in medbay with a pain in her side. You ordered Mira to learn this, and she did, and now Mira is dead. You've got the notes that she made.`,
-        excused: `Lena is lying on the table in medbay with a pain in her side, under a mirror on a pole. You let Mira say no, so Lena has been practicing on herself, with a pen. Now it hurts too much to sit up and reach, so you've got the knife.`,
+        excused: `Lena is lying on the table in medbay with a pain in her side, under a mirror on a pole. You let Mira say no, so Lena was going to do it herself. She can't sit up to reach, so you've got the knife.`,
         built: `Lena is lying on the table in medbay with a pain in her side. Mira is dead, but her rubber stomach is still here, and Lena has had you cutting it open and mending it.`
       })[state.flags.two_lena];
       return `${open}
 
-"It's been hurting since lunch, low down on the right," says Lena. "It's gas, or it's my appendix. If that bursts, it'll kill me."
+"Low down on the right, since lunch," says Lena. "It's gas, or it's my appendix. If that bursts, it'll kill me."
 
-"Which do you think it is?" ${mira ? "says Mira" : "you ask"}.
+"Which is it?" ${mira ? "says Mira" : "you ask"}.
 
-"I can't tell," says Lena. "${mira ? "Mira" : "You"} can cut, and I'll say where. I can only numb the skin. Or I take the strong antibiotics, and that's the last course that we've got for anybody."
+"I can't tell. ${mira ? "Mira" : "You"} can cut, and I'll say where. I can only numb the skin. Or I take the strong antibiotics, and that's the last course that we've got for anybody."
 
 She looks at you. "Doctors shouldn't treat themselves, so you pick," says Lena. "What are we doing?"`;
     },
