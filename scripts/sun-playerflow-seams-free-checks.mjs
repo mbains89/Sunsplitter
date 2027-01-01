@@ -2,6 +2,7 @@
 // Free time where two features meet. Drives the real scripts.
 // - Nobody is asked to race up a ladder with an arm in a sling, or to arm wrestle with bandaged hands, after the late crisis.
 // - Tomas doesn't say good night "out of habit" to somebody who had died before he came aboard.
+// - "An evening mends it" is said only while one of those who have cooled can be visited.
 // - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -32,6 +33,9 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // Tomas and whoever died before he came.
   const says = (dead, missed) => { start({ tomas_missed: missed }); state.crisisPath = "breath"; for (const who of dead) kill(who, "test"); hangSay("tomas"); return hangNow("tomas"); };
   is("somebody he knew", says(["sela"], "").includes("good night to Sela")); is("somebody he never met", !says(["amara", "sela"], "amara_sela").includes("good night"));
+
+  // Somebody has cooled, and has nothing for you any more.
+  for (const week_here of ["mira", "sela"]) { start({ evenings: 6, week_at: 6, week_new: "mira-tomas", week_cold: "mira-tomas", week_here }); const said = weekLineHtml(); is("an evening mends it: " + week_here, said.includes("has cooled") && said.includes("An evening mends it") === (week_here === "mira")); }
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);
