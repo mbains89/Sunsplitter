@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Where the emergencies, the votes, the last order and the endings meet something else. Drives the real scripts.
 // - Jiro doesn't read out the position, and the days that are left, on the screen where he asks for somebody else to do it.
+// - Whoever has just come over to you there is standing near you.
 // - What ran a ship dry isn't an order that the crew carried the price of.
 // - When the vault has been cut loose, no ending has it still aboard.
 import assert from "node:assert/strict";
@@ -19,6 +20,12 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     start({ telling, both: "count_off", position_certain: true, course_briefed: true }); state.crisisPath = "breath"; state.trust.jiro = trust;
     const t = words("final_choice"), no = t.includes("if somebody else read it to you"), reads = /Jiro: (I can|We could)/.test(t) || t.includes("Jiro tells you the number himself");
     is("the last order, telling " + telling + ", " + (trust < 0 ? "wary" : "not wary") + ": " + no + reads, trust < 0 ? isWary("jiro") && no && !reads : !no && reads);
+  }
+
+  for (const telling of ["a", "b", "c"]) for (const affinity of [60, 0]) {
+    start({ telling }); state.affinity.elias = affinity; state.trust.lena = -80;
+    const t = words("final_choice"), came = t.includes("Elias gets to you before you give the order");
+    is("who is standing near, telling " + telling + ", " + affinity, came === (affinity > 0) && t.includes(came ? "Nobody else is standing very near you" : "Nobody is standing very near you"));
   }
 
   // The vault went on without them, so nothing that the ending says has it still aboard.
