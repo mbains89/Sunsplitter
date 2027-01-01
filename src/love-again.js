@@ -590,7 +590,11 @@ for (const id of Object.keys(LOVE_WAYS)) {
     const at = (list, k) => list && call(list[k - (plain.length - list.length)]);
     return plain.map((c, k) => ({ ...c, ...(at(way.labels, k) ? { text: at(way.labels, k) } : {}), ...(at(way.replies, k) ? { reply: at(way.replies, k) } : {}) }));
   }));
-  if (image) Object.defineProperty(scene, "image", instead(image, plain => other()?.image || plain));
+  if (image && LOVE_WAYS[id].more.some(way => way.image)) {
+    const field = instead(image, plain => other()?.image || plain);
+    field.get.first = image.get || image.value; // the gallery reads the first way's pictures from it (src/ship-gallery.js)
+    Object.defineProperty(scene, "image", field);
+  }
   scene.onEnter = entry => {
     const to = onEnter && was(onEnter)(entry);
     if (to) return to;
