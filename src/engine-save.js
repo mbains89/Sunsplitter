@@ -58,6 +58,11 @@
 // an export. A save that needs the room takes it, and "Forget this ship" clears it.
 //   sunsplitter_read_before_v1
 //
+// Notes written while playing (SUN-PLAY-NOTES-01, play-notes.js), and whether this browser shows their button. One of each per
+// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them.
+//   sunsplitter_play_notes_v1
+//   sunsplitter_play_notes_on_v1
+//
 // Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
 // export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
 // isolation check keeps it out of every other file); the storage-keys check records it too.
