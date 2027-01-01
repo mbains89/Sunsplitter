@@ -160,7 +160,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
           : postedWindow ? `You still have no destination. Jiro's window at the rogue planet is still on the board, and the hard turn toward it has already failed once. Deck 4 will not carry it again.\n\n`
           : `You still have no destination. The hard turn toward one has already failed once, and Deck 4 will not carry it again.\n\n`;
       } else if (state.flags.planet === "committed") {
-        t += `The course is still locked on the rogue planet. You can hold it, change it, or give it up.\n\n`;
+        t += `The course is still locked on the rogue planet. That's only where she's pointed. It isn't the last order.\n\n`;
       } else {
         t += `You still have no destination. There's one planet that you could reach: no star, ice over rock.${postedWindow ? ` There is one pass at it, on the board.` : state.flags.planet === "deferred" ? ` You told it to wait.` : ``} You can set course for it, or decide that you don't need a destination.\n\n`;
       }

@@ -211,7 +211,7 @@ There's a label on each of them. JUNIE, 8. JUNIE, 9. They go up to 18. He got be
       return [
         { text: cut ? "Share it out. No one's going to come for it." : "Share them out. No one's going to come for them.", next, effects: { cohesion: cut ? 4 : 5, supplies: 2 }, flag: { locker_end: "shared" }, lean: { living: 1 },
           reply: [cut ? `You break it with a hammer. It's the best thing that anybody has eaten in weeks. Nobody can look at the labels.`
-            : `You all have one, and then you all have another. It's the best thing that anybody has eaten in weeks. That leaves eighteen, and nobody will open eighteen.`] },
+            : `You open ten of them, and pass them round until they're gone. It's the best thing that anybody has eaten in weeks. That leaves eighteen, and nobody will open eighteen.`] },
         { text: cut ? "Give her a berth, and put it on the shelf there." : "Give her a berth, and put them on it.", next, effects: { cohesion: 4, supplies: -1 }, flag: { locker_end: "berth" },
           reply: [cut ? `You find an empty one, with a window. Somebody writes JUNIE on the card. It goes on the shelf in one piece, and the eleven labels go along in front of it, in order.`
             : `You find an empty one, with a window. Somebody writes JUNIE on the card. The parcels go along the shelf in order, with room at the end.`] },

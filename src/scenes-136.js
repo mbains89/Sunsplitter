@@ -82,6 +82,7 @@ function hisEndingLine() {
   if (["worn", "owed", "shop"].includes(f.coat_end)) lines.push(`There's a gray coat on the back of your chair, and no two of its buttons match.${isAlive("elias") ? ` Elias counts them when he thinks that you aren't looking.` : ""}`);
   if (f.coat_end === "bag") lines.push(`There's a coat in a bag on your shelf. All of it is there. Nobody has sewn it.`);
   if (f.coat_end === "self") lines.push(`You're on the second sleeve of the coat. The stitches are getting smaller.`);
+  if (f.coat_end === "sewn") lines.push(`There's a gray coat on the back of your chair. You sewed the buttons on yourself, and the top one's straight.`);
   if (f.coat_end === "theirs") lines.push(`There's a gray coat on the back of your chair. Every button on it was sewn by somebody different, and you can tell.`);
   if (f.coat_end === "tin") lines.push(`You rattle when you walk. It's the tin of buttons in your coat.`);
   if (f.pot_end === "seed") lines.push(isAlive("amara") && f.breath_answer !== "garden" ? `There's groundsel all through the bean rows. Amara knows whose fault it is.` : `There are forty small weeds in tins along the spine. Nobody has thrown one out.`);
@@ -200,7 +201,7 @@ You put your hand in the pocket, and it goes right through, and out at the linin
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (isAlive("elias")) return "lives_back"; },
     get text() {
-      return `There's a gray coat on the hook by Elias's berth. Everybody has gone past it for days, and thought that it was his.
+      return `There's a gray coat on the hook by Elias's berth. ${nearlyAlone() ? `You've` : `Everybody has`} gone past it for days, and thought that it was his.
 
 You try it on. It fits you.
 
@@ -211,10 +212,10 @@ The right pocket has a hole in it. Your hand goes in, and comes out at the linin
     get choices() {
       const alone = visibleLivingCrewCount() < 2;
       return [
-        alone ? { text: "Sew them on yourself.", next: "lives_back", flag: { coat_end: "self" }, reply: [`It takes you most of the night, and there's blood on two of them. The top one's straight.`] }
+        alone ? { text: "Sew them on yourself.", next: "lives_back", flag: { coat_end: "sewn" }, reply: [`It takes you most of the night, and there's blood on two of them. The top one's straight.`] }
           : { text: "Take it down to supper, with the tin.", next: "lives_back", effects: { cohesion: 2 }, flag: { coat_end: "theirs" }, remember: "Elias left you a coat. The others sewed the buttons on.",
             reply: [`They pass it round the table, and they sew on one each. It takes all evening. There are some left over that aren't anybody's now, and nobody gets up until those are on as well.`] },
-        { text: "Leave the buttons in the tin.", next: "lives_back", flag: { coat_end: "tin" }, remember: "Elias left you a coat, and a tin of buttons.", reply: [`You wear it open. It's warm enough. It rattles when you walk, so people know that it's you.`] }
+        { text: "Leave the buttons in the tin.", next: "lives_back", flag: { coat_end: "tin" }, remember: "Elias left you a coat, and a tin of buttons.", reply: [`You wear it open. It's warm enough. It rattles when you walk${alone ? `` : `, so people know that it's you`}.`] }
       ];
     }
   },

@@ -4,7 +4,7 @@
 // SUN-ONE-EVENING-01: what each says when it is the second time. Also pursuit_window's (scenes-32).
 const PURSUIT_LABELS = {
   mira: "Stay with Mira in the drive bay. She has found you again.",
-  amara: "Stay in the bay with Amara. She has locked the hatch a second time.",
+  amara: "Go down to Amara in the bay. She'll lock the hatch again.",
   sela: "Go to Sela at the bulkhead. She's waiting, and the pigment is still wet.",
   lena: "Stop for Lena outside medical. It isn't about a report."
 };
