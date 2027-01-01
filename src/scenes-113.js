@@ -62,6 +62,7 @@ Elias hasn't been watching the table. He has been watching your hands.
   },
 
   event: {
+    head: "Main corridor | You run a drill at three in the morning || What do you tell them?",
     image: "images/corridor_variant_3.jpg",
     text: () => `At three in the morning you sound the alarm, on every deck. You're standing at the end of the corridor with a stopwatch.
 
@@ -167,7 +168,7 @@ On the fourth day you put your hand on the vault hatch, and it's cold all the wa
       { text: "Take the helm for the last night, so that everybody else can lie down.", trust: { lena: 4, elias: 3 },
         reply: `You bring her out of it at about five in the morning, so gently that nobody wakes up. The stars slow down, and stop. Then you hear somebody be sick, quite quietly, a long way off. It has waited until it was over.` }
     ],
-    after: `She's flying straight again. People still lean a little, coming round the corners, every four minutes. It's wearing off.`
+    after: `The ship's flying straight again. People still lean a little, coming round the corners, every four minutes. It's wearing off.`
   },
 
   late: {

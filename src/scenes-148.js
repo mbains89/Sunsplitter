@@ -83,7 +83,7 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     get text() {
       return `The fire alarm goes off at four in the morning. There's no fire. There's Amara in the corridor, with a stopwatch.
 
-"Two minutes and ten seconds," she says. "You'd all be dead. Again tomorrow." It's the fifth night of it.${isAlive("elias") ? ` Elias has never looked happier.` : ""}
+"Two minutes and ten seconds," she says. "You'd all be dead. Again tomorrow." It's the fifth night of it.${isAlive("elias") ? state.dead.some(who => who !== "rourke") ? ` Elias has brought a stopwatch of his own.` : ` Elias has never looked happier.` : ""}
 
 She waits until the hatches have shut.
 

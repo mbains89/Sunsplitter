@@ -59,6 +59,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
   },
 
   event: {
+    head: "Main corridor | They want you to settle a quarrel || How do you settle it?",
     image: "images/corridor_variant_2.jpg",
     text: () => `It starts with a blanket. ${isAlive("amara") && isAlive("elias") ? "Amara does you Elias's voice. \"That's ship's property.\" It's very good. Elias doesn't say anything. He has folded the blanket seam to seam." : "One of them says that it's theirs, and another says that it's the ship's."} They've both come to your cabin about it, and there's a queue behind them.
 

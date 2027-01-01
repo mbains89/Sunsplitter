@@ -1,6 +1,14 @@
 // Sunsplitter — scenes-19.js
 // 0.28.1c size hygiene. Pure mechanical. late: lena clock + sterile
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-WHOLE-RUN-SLIPS-01: the pump with one line (prom_line) comes right before her alarm. Say how she got from the one to the other.
+function lenaSincePump() {
+  const who = state.flags.prom_line_other;
+  if (!who || !crew[who]) return "";
+  if (state.promises.lena === "broken") return `The line that ${crew[who].first} died for kept Lena going for a week.\n\n`;
+  return state.promises.lena === "kept" ? `Lena was up two days after the pump stopped. She has told everybody that she's mended.\n\n` : "";
+}
+
 registerScenes({
 
 // SUN-PROMISE-FORWARD-01 (decision 27c): Lena's shared-line test runs here, before her clock, when her
@@ -16,11 +24,12 @@ act3_lethal_lena_clock: {
   },
   get text() {
     if (!isAlive("lena")) return `Medical is empty. The watch continues.`;
-    if (lenaSaysNo()) return lenaSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
+    const since = lenaSincePump();
+    if (lenaSaysNo()) return since + lenaSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
     const told = toldOtherwise("act3_lethal_lena_clock"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
-    if (told) return told;
+    if (told) return since + told;
 
-    let t = `An alarm goes off in medbay. It's the one for patients, and there aren't any patients. Lena has got hold of the edge of the bench. She looks round the room for whoever it is.
+    let t = since + `An alarm goes off in medbay. It's the one for patients, and there aren't any patients. Lena has got hold of the edge of the bench. She looks round the room for whoever it is.
 
 There's only one trace up on the wall, and it has gone over the red line. She drew that line herself, ${leftBehind("jiro") ? "and she wouldn't say what it was for" : "on the day that Jiro did her sum for her"}.
 
