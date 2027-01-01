@@ -58,7 +58,7 @@ function dryText(id, raw, resumed) {
   Object.assign(state.flags, { dry_told: [...told, kind].join("-"), dry_now: kind });
   return beforeQuestion(raw, dryWarned = dryWarning(kind));
 }
-// SUN-FAIR-NUMBERS-01: two things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
+// SUN-FAIR-NUMBERS-01: things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
 // that warns of the hull or the food. "crew": under CREW_SPLITS they end as two crews. "land": the vault was kept, and the ship or the crew isn't fit to land.
 const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
 const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6 && state.embryos >= LANDING_VAULT;
@@ -76,6 +76,12 @@ const AHEAD = {
     return isAlive("mira") ? `Mira: We kept the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
       : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
         : `Somebody has written on the board, under the planet: TO LAND, HULL ${hullAt}, CREW ${crewAt}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
+  } },
+  // The embryos never come back, so it's said while one more order like the last would be too many (call 4172). Not in a run that can't land anyway.
+  vault: { due: id => id !== "vault_sacrifice" && state.embryos <= LANDING_VAULT + 12 && state.flags.crisis !== "vent" && state.flags.vault_sacrifice !== "living" && state.survivors >= 6, says: () => {
+    const has = numberWord(state.embryos), asks = numberWord(LANDING_VAULT), late = state.embryos < LANDING_VAULT, who = isAlive("mira") ? "Mira" : isAlive("jiro") && isRecovered("jiro") ? "Jiro" : "";
+    return !who ? `Somebody has written on the vault door: TO LAND, ${LANDING_VAULT}. WE HAVE ${state.embryos}. ${late ? "WE CAN NEVER LAND NOW." : "UNDER THAT, WE NEVER LAND."}`
+      : late ? `${who}: The vault's at ${has}. Starting a town takes ${asks}. We can never land now.` : `${who}: The vault's at ${has}. Starting a town takes ${asks}. If we lose many more of them, we can never land.`;
   } }
 };
 function aheadText(id, raw) {
