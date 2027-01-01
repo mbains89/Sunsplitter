@@ -130,6 +130,16 @@ Sela: Is this it? Is it going well?`;
   }
 };
 
+// Her answers, for whichever way the evening goes (ALMOST_DATES here, ALMOST_DATES_AGAIN in src/love-again-almost.js).
+function almostLateChoices(who, date) {
+  const [kiss, first, then] = date.kiss, been = !!state.romance[who];
+  return [
+    { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
+    { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
+    ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
+  ];
+}
+
 registerScenes({
 
   // PRE: before time_pass, two or more of the four living | WRITES: almost by choice | DEATH: none
@@ -252,16 +262,12 @@ The lights go white.`, [
   almost_late: {
     get image() { return (ALMOST_DATES[almostWith()] || ALMOST_DATES.lena).image; },
     onEnter: () => { if (!almostWith() || !isAlive(almostWith())) return "lives_back"; },
-    text: () => almostWith() ? ALMOST_DATES[almostWith()].text() : `The watch goes on.`,
+    text: () => almostWith() ? `It has been quiet for a few days, and tonight you have the evening off.\n\n${ALMOST_DATES[almostWith()].text()}` : // SUN-DATE-ASK-01: it can follow straight on a rescue
+      `The watch goes on.`,
     get choices() {
       const who = almostWith();
       if (!who) return [{ text: "Go on.", next: "lives_back" }];
-      const date = ALMOST_DATES[who], [kiss, first, then] = date.kiss, been = !!state.romance[who];
-      return [
-        { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
-        { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
-        ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
-      ];
+      return almostLateChoices(who, ALMOST_DATES[who]);
     }
   },
 
