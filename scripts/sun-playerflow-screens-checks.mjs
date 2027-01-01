@@ -4,6 +4,8 @@
 //    free time is in sight. Then the four posts with everybody aboard, Sela's card, and the name of an ending.
 // C, on a laptop: the picture is tall, and stays so when the words are scrolled. In free time what the last order did is over the faces.
 // D, endings: the ship and the light of Landfall stand clear of the words, and sideways a full page begins at the top.
+// E, the ship, on a small phone and with the largest text: in free time and where a shut room is picked, no words and no button stand on a room, and
+//    no tag on its name. An answer of some pages that ends in free time is read page by page (SUN-SCREENS-03).
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -148,10 +150,74 @@ async function endings(browser, home) {
   await page.context().close();
 }
 
+async function ship(browser, home, width, height, text) {
+  const page = await (await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage(), size = `${width}x${height} ${text}`;
+  await page.addInitScript(START + `localStorage.setItem("sunsplitter_text_size_v1", "${text}");`);
+  await page.goto(home, { waitUntil: "load" });
+  const over = () => page.evaluate(() => {
+    const at = el => el.getBoundingClientRect(), on = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1, sight = what => [...document.querySelectorAll(what)].filter(el => el.offsetHeight && getComputedStyle(el).visibility !== "hidden");
+    const words = sight("#free-time > :is(h2, p), #choices > button").concat(sight(freeTimeOn() ? "#story > .scene-text" : "#story > .scene-text > p")), rooms = sight("#free-time .ship-room, #ship-board .ship-room"), found = [];
+    for (const room of rooms) {
+      for (const el of words) if (on(at(el), at(room))) found.push(`"${el.textContent.trim().slice(0, 24)}" on ${room.getAttribute("data-place")}`);
+      const name = document.createRange(), tag = room.querySelector("small");
+      name.selectNodeContents(room.querySelector("b"));
+      if (tag?.offsetHeight && on(at(tag), name.getBoundingClientRect())) found.push(`the tag on the name of ${room.getAttribute("data-place")}`);
+    }
+    return { rooms: rooms.length, words: words.length, doors: sight("#ship-board .ship-door").length, low: Math.min(...rooms.map(room => room.offsetHeight)), found };
+  });
+  const set = `cancelCinematic(); commanderWaits = () => false; document.getElementById("title-screen").classList.add("hidden"); resetRunState(); kill("rourke", "died with company"); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });
+    Object.assign(state, { integrity: 60, cohesion: 60, supplies: 40, survivors: 8 }); Object.assign(state.flags, { orders: "big", evenings: 3, week_at: 0, act1_left: "none", calls_left: "none", lena_regen: true, leadership: "together", rooms_draw: "surgery-baths-kitchen-suits-archive" }); showScreen("game");`;
+  const last = `for (let n = 0; n < 40 && turnPages && turnAt < turnPages.length - 1; n++) turnNext("pointer");`;
+  // The longest line that can stand over it.
+  await page.evaluate(`${set} Object.assign(state.flags, { rooms_fixed: "suits-kitchen", rooms_stop: "2" }); weekLineHtml = () => '<p class="week-left">Three evenings left this week</p><p class="week-wait">Two weeks went by, and somebody has cooled toward you. An evening mends it.</p>'; showScene("act3_spine_next", { resume: true }); ${last}`);
+  await page.waitForTimeout(250);
+  let now = await over();
+  assert.ok(now.rooms >= 7 && now.words >= 4, `${size}: the ship was not looked at in free time: ${JSON.stringify(now)}`);
+  assert.deepEqual(now.found, [], `${size}, free time`);
+  assert.ok(now.low >= 30, `${size}: a room is only ${now.low}px tall in free time`);
+  // The words under it, opened with a tap, lie over the ship. And it has its size again after a room, whatever the window did in between.
+  const plan = () => page.evaluate(() => { const el = document.querySelector("#free-time .ship-plan"); return [el.offsetTop, el.offsetHeight]; }), was = await plan();
+  await page.evaluate(() => document.querySelector("#story > .scene-text").click());
+  await page.waitForTimeout(150);
+  assert.deepEqual([await page.evaluate(() => document.getElementById("main").classList.contains("ship-read")), await plan()], [true, was], `${size}: the ship changes when the words under it are opened`);
+  await page.evaluate(() => document.querySelector("#story > .scene-text").click());
+  await page.evaluate(() => document.querySelector("#free-time .ship-has").click());
+  await page.waitForTimeout(500);
+  for (const tall of [height + 56, height]) { await page.setViewportSize({ width, height: tall }); await page.waitForTimeout(150); }
+  await page.evaluate(() => document.querySelector(".ship-back").click());
+  await page.waitForTimeout(600);
+  assert.deepEqual([await plan(), (await over()).found], [was, []], `${size}: the ship has another size after a room`);
+  await page.setViewportSize({ width, height: height + 56 }); // and the other way: it changed while the room was open, and stayed so
+  await page.waitForTimeout(150);
+  const tall = await plan();
+  await page.setViewportSize({ width, height });
+  await page.waitForTimeout(150);
+  await page.evaluate(() => document.querySelector("#free-time .ship-has").click());
+  await page.waitForTimeout(500);
+  await page.setViewportSize({ width, height: height + 56 });
+  await page.waitForTimeout(150);
+  await page.evaluate(() => document.querySelector(".ship-back").click());
+  await page.waitForTimeout(600);
+  assert.deepEqual(await plan(), tall, `${size}: the ship doesn't follow a window that changed while a room was open`);
+  await page.setViewportSize({ width, height });
+  await page.evaluate(`${set} showScene("rooms_plan", { resume: true }); ${last}`);
+  await page.waitForTimeout(250);
+  now = await over();
+  assert.equal(now.doors, 5, `${size}: five doors to pick from`);
+  assert.deepEqual(now.found, [], `${size}, a shut room`);
+  assert.ok(now.low >= 30, `${size}: a door is only ${now.low}px tall`);
+  if (text === "standard") {
+    await page.evaluate(`${set} state.integrity = 8; state.flags.crisis = "cut"; showScene("dry_hull", { resume: true }); ${last} revealSettledAt = 0; activateGameplayChoice(gameplayChoiceButtons().find(btn => /Try to hold it/.test(btn.textContent)));`);
+    await page.waitForFunction(() => state.scene !== "dry_hull" && turnPages);
+    assert.deepEqual(await page.evaluate(() => { const first = [freeTimeOn(), turnPages.length > 2, turnAt]; turnNext("pointer"); return [...first, turnAt]; }), [true, true, 0, 1], "a page of the answer is passed over on the way to free time");
+  }
+  await page.context().close();
+}
+
 const playwright = await loadPlaywright();
 if (!playwright) console.log("NOT_AVAILABLE sun-playerflow-screens: the browser half needs Playwright");
 else {
   const { server, home } = await serveGame(), browser = await playwright.chromium.launch();
-  try { await Promise.all([wholeRun(browser, home), laptop(browser, home), endings(browser, home)]); } finally { await browser.close(); server.close(); }
+  try { await Promise.all([wholeRun(browser, home), laptop(browser, home), endings(browser, home), ship(browser, home, 375, 553, "standard"), ship(browser, home, 390, 664, "largest")]); } finally { await browser.close(); server.close(); }
 }
 console.log("PASS sun-playerflow-screens");
