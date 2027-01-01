@@ -56,12 +56,14 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       resetRunState();
       state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
       if (r % 4 === 1) Object.assign(state.flags, { lives_was: "almost-eaten-half", own_was: drawnOrder(Object.values(OWN_STORIES).map(keys => keys[0])) }); // SUN-SLOW-BURN-01, SUN-OWN-STORY-01: half of those have been played before, and have the other stories
+      if (r % 8 === 3) state.flags.sides_was = "months"; // SUN-LATE-BOAT-PAYS-01: the second runs, below, are where Sela's card leads somewhere
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
       if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
       if (r % 8 > 3) state.flags.telling = "b"; // SUN-TEN-MINUTES-01: half of them are told the second way
       if (r % 8 === 3) state.flags.round = "2"; // SUN-OTHER-SIDE-01: some of the drawn runs are a second run, which has screens of its own
       if (r % 16 === 7) state.flags.round = "3"; // SUN-CHANGE-PLACES-01: and some are a third
+      if (r % 8 === 5) drawNight([{ night_known: nightJoin(NIGHT_IDS) }], ""); // SUN-LATE-BOAT-PAYS-01: and some come after everything about the first night was found
       showScene("wake");
       // Every other pair of runs keeps close to one person, as a player would; the private rooms open only to somebody close.
       const close = r % 4 < 2 ? "" : ["lena", "amara", "mira", "sela", "elias", "tomas", "jiro", "vess"][Math.floor(rnd() * 8)];
