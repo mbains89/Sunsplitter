@@ -34,7 +34,7 @@ const read = (scene, flags, dead = []) => {
 const LINES = [
   { scene: "status", who: "elias", flag: "elias_power", high: "Everybody's hours are on it", limited: "I'm waiting to be asked for one" },
   { scene: "status", who: "lena", flag: "lena_authority", true: "I've signed it by myself", false: "There's a line on it for you, and it's empty" },
-  { scene: "private_stores", who: "elias", flag: "elias_power", high: "You gave me security", limited: "You said no freelancing" },
+  { scene: "private_stores", who: "elias", flag: "elias_power", high: "You gave me security", limited: "You said to ask you first" },
   { scene: "act3_lethal_lena_clock", who: "lena", flag: "lena_authority", true: "I'll sign for it. You said that I'd never have to ask", false: "You wanted your name on anything big" }
 ];
 for (const { scene, who, flag, ...lines } of LINES) {

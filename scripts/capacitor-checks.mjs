@@ -6,7 +6,7 @@ export function capacitorChecks(runtime) {
   const check = (label, source) => {
     try {
       assert.equal(runtime.evaluate(`(() => {
-        const label = "Use the drive's spare parts. Everybody keeps their lights.";
+        const label = "Burn the drive capacitors. Everybody keeps their lights.";
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const story = () => document.getElementById("story").innerHTML;

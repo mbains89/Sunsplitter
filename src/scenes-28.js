@@ -171,7 +171,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       }
       // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
       if (state.flags.last_tx_spent && !formRead) {
-        t += state.flags.vess_intimate && isAlive("vess") ? `There's no last message left to send. Vess had the last window: one burst, and then it closed.\n\n`
+        t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed.\n\n`
           : state.flags.vess_intimate ? `There is no final transmission left to send. Vess had the last window. The record is yours now.\n\n`
           : state.flags.vess_logs ? `There is no final transmission left to send. Vess's logs went out through the last window.\n\n`
           : `There is no final transmission left to send. The last window went to a dead ship's beacon.\n\n`;
