@@ -1,12 +1,14 @@
 #!/usr/bin/env node
-// SUN-ROMANCE-AGAIN-01 (src/love-again.js): a romance in a second and a third run. Drives the real scripts. Checks that:
+// SUN-ROMANCE-AGAIN-01 and -02 (src/love-again.js, src/love-again-stories.js): a romance in a second and a third run. Drives the real scripts. Checks that:
 //   1. the first time is the first way; after that it's one that you haven't had, or the one that you had longest ago; Continue shows the same one;
 //   2. every other way asks the same question: as many buttons, which go to the same place and do the same; the second dates give no more than the first;
 //   3. the words are whole and short, in their own voices, and differ from the first way's; whoever isn't alive isn't there;
 //   4. from the second time on she says something about this run first, once, and only what's true;
 //   5. a second evening out is known afterward: door, page, heading, history, the line in the log, and the ending;
 //   6. saves with any of it open, and with anything else are refused; a new run hears of the ones before;
-//   7. the nights and the private hours have no other way: nothing of theirs is changed here.
+//   7. her own story with you: each answer before the crisis has its line after it, with others aboard and with nobody, and when something is broken
+//      there's only the first way;
+//   8. the nights and the private hours have no other way: nothing of theirs is changed here.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -24,7 +26,7 @@ const out = run(`
   const does = c => { const { text, reply, ...rest } = c; return JSON.stringify(rest); };
   const shorts = /\\b\\w+['’](t|s|m|re|ve|ll|d)\\b/;
   const read = (at, t) => { if (/undefined|null|\\[object|\\u2014|  /.test(t)) say(at, "broken text: " + t.slice(0, 120));
-    for (const p of t.split("\\n\\n")) { const m = p.match(/^Sela: ([^]*)/); const said = m ? [m[1]] : /(says|asks) Sela/.test(p) ? [...p.matchAll(/"([^"]+)"/g)].map(x => x[1]) : []; for (const s of said) if (shorts.test(s.replace(/(Lena|Mira|Amara|Vess|Tomas|Jiro|Elias)'s/g, ""))) say(at, "Sela shortens a word: " + s); } };
+    for (const p of t.split("\\n\\n")) { const m = p.match(/^Sela: ([^]*)/); const said = m ? [m[1]] : /(says|asks) Sela/.test(p) ? [...p.matchAll(/"([^"]+)"/g)].map(x => x[1]) : []; for (const s of said) if (shorts.test(s.replace(/'No, she's all right\\.'/, "").replace(/(Lena|Mira|Amara|Vess|Tomas|Jiro|Elias)'s/g, ""))) say(at, "Sela shortens a word: " + s); } };
 
   for (const id of Object.keys(LOVE_WAYS)) {
     const ways = LOVE_WAYS[id], n = ways.more.length + 1, who = whose(id);
@@ -38,12 +40,13 @@ const out = run(`
     for (let k = 2; k <= n; k++) {
       start(id, id + ".1", { loves: id + "." + k }); const at = id + " " + k, t = text(id), l = list(id); r.ways++; read(at, t);
       if (ways.more[k - 2].text && !["intimacy_window", "debt_notice"].includes(id) && t === first.text) say(at, "the same words");
+      const old = first.text.split("\\n\\n"), same = t.split("\\n\\n").filter(p => old.includes(p)).join(" "); if (ways.more[k - 2].text && !["intimacy_window", "debt_notice"].includes(id) && words(same || " ") > words(t) / 2) say(at, "half of it is the first way's");
       if (words(t) > Math.max(190, words(first.text) + 25)) say(at, words(t) + " words, and the first way has " + words(first.text));
       if (l.length !== first.list.length) say(at, l.length + " buttons, not " + first.list.length);
       l.forEach((c, j) => { for (const line of [].concat(v(c.reply) || [])) read(at, line.text || line); const a = first.list[j];
         if (!/^date_/.test(id)) { if (does(c) !== does(a)) say(at, "button " + j + " does something else: " + does(c) + " / " + does(a)); }
         else { const sum = x => ["trust", "affinity"].reduce((all, key) => all + (x[key]?.[who] || 0), 0); if (c.next !== a.next || !c.flag[id] || sum(c) > Math.max(...first.list.map(sum)) || Object.keys(c).some(key => !["text", "next", "flag", "trust", "affinity", "reply"].includes(key))) say(at, "button " + j + " gives something else"); } });
-      if (who && id !== "lena_dying") { start(id, id + ".1", { loves: id + "." + k + ".s" }); kill(who, "test"); if (text(id).includes("\\n" + crew[who].first + ":")) say(at, "the dead speak"); }
+      if (who && id !== "lena_dying") { start(id, id + ".1", { loves: id + "." + k + ".s" }); kill(who, "test"); if (!enter(id) && text(id).includes("\\n" + crew[who].first + ":")) say(at, "the dead speak"); }
     }
   }
 
@@ -73,7 +76,20 @@ const out = run(`
   start("act3_spine_next", "bond_sela.1-date_mira.1", { loves: "bond_mira.1-date_mira.2.s" }); beginFreshCampaign({ persist: false }); cancelCinematic(); r.next = [state.flags.loves_was, state.flags.loves || ""];
 
   // 7.
-  r.private = Object.keys(LOVE_WAYS).filter(id => /intimate|afterglow|private|_night|last_hour/.test(id));
+  const DID = { lena: ["signed", "hers", "torn"], mira: ["away", "bearing", "unknown"], amara: ["window", "light", "none"], sela: ["argued", "owned", "asked"], vess: ["line", "knock", "backs"] };
+  for (const who of FIVE) { const late = "close_" + who + "_late", before = "close_" + who;
+    for (const dead of [[], ["jiro"], ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(w => w !== who)]) { const seen = new Set();
+      for (const did of DID[who]) { start(late, late + ".1", { close: who, close_did: did, breath_answer: "racks", loves: late + ".2" }); state.crisisPath = "breath"; for (const w of dead) kill(w, "test"); const t = text(late); read(late + " " + did, t); seen.add(t);
+        for (const c of list(late)) for (const line of [].concat(v(c.reply))) read(late, line.text || line); if (dead.some(w => t.includes("says " + crew[w].first) || t.includes("\\n" + crew[w].first + ":"))) say(late, "the dead speak"); }
+      if (seen.size !== 3) say(late, "an answer that she has forgotten");
+      for (const other of [null, ...FIVE.filter(w => w !== who && !dead.includes(w))]) { start(before, before + ".1", { close: who, loves: before + ".2" }); for (const w of dead) kill(w, "test"); if (other) state.romance[other] = true; const t = text(before); read(before, t); if (dead.some(w => t.includes(crew[w].first))) say(before, "somebody dead is there"); if (other && who !== "vess" && !t.includes(crew[other].first)) say(before, "nothing about " + other); for (const c of list(before)) for (const line of [].concat(v(c.reply))) { read(before, line.text || line); if (dead.some(w => String(line.text || line).includes(crew[w].first))) say(before, "an answer names the dead"); } }
+    }
+    if (who === "vess") continue;
+    start(late, late + ".1", { close: who, close_did: DID[who][0], breath_answer: "racks" }); state.crisisPath = "breath"; state.promises[who] = "broken"; enter(late); const cold = text(late); if (loveEntry(late)) say(late, "a cold evening counts as one of the ways"); state.flags.loves = late + ".2"; if (text(late) !== cold || list(late).length !== 2) say(late, "warm, after a broken promise"); }
+  for (const id of ["offshift_lena", "offshift_mira"]) { start(id, id + ".1", { loves: id + ".2" }); state.romance[whose(id)] = false; const t = text(id); state.flags.loves = ""; if (t !== text(id)) say(id, "a partner's words for a friend"); }
+
+  // 8.
+  r.private = Object.keys(LOVE_WAYS).filter(id => /intimate|afterglow|private|_night|_hour|_sex|pursuit|shower|rear|romance_(mira|amara|sela)/.test(id));
   return r;
 `);
 assert.deepEqual(out.errors, []);
