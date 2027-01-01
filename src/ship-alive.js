@@ -275,7 +275,7 @@ function shipShortStory() {
   if (!said || typeof said.querySelectorAll !== "function") return;
   said.querySelector(".ship-short")?.remove(); said.classList.remove("ship-cut");
   if (!freeTimeOn() || sceneReveal || !app.classList.contains("turning") || app.classList.contains("turn-whole") || main.classList.contains("ship-read") || said.querySelector(".free-warns")) return;
-  const all = [...said.querySelectorAll("p")].filter(p => !p.matches(".turn-past, .turn-ahead, .reveal-hidden, .free-past") && p.textContent.trim()), first = all[0];
+  const all = [...said.querySelectorAll("p")].filter(p => !p.closest("#choice-made, .turn-past, .turn-ahead, .reveal-hidden, .free-past") && p.textContent.trim()), first = all[0];
   if (!first || all.length < 2 && first.scrollHeight <= first.clientHeight + 2) return;
   const line = first.cloneNode(true); line.querySelector(".face-crop")?.remove();
   const name = line.querySelector(".speaker")?.textContent || "", parts = (line.querySelector(".line") || line).textContent.trim().match(/[^.?!]+[.?!]+["”]?\s*|[^.?!]+$/g) || [], short = document.createElement("p"), words = document.createElement("span"), more = document.createElement("b");
