@@ -9,7 +9,8 @@
 //    that you had longest ago. It goes by what you've had, and not by which run it is, so a player who falls for somebody else misses nothing.
 // 3. From the second time on she says something about this run first (LOVE_NOW, and HANG_NOW in src/free-time-again.js), where LOVE_SAYS has her.
 // 4. love: a way that's only for the two of you, and not when something is broken (loveShut). Those of src/love-again-stories.js.
-// 5. Each of the five has a second evening out (date_<name>), with three answers of its own.
+// 5. Each of the five has a second evening out (date_<name>), with three answers of its own, and a third in src/love-evenings.js. That one comes
+//    first, from the second time on (`order`).
 // STATE WRITES: flags loves (this run's, "bond_mira.2-date_mira.1.s"; s: she has said something) and loves_was (the runs before, the latest first); hang_now.
 
 const LOVES_KEPT = 80;
@@ -23,7 +24,7 @@ function loveNext(id) {
   const ways = LOVE_WAYS[id];
   if (ways.when) return ways.when();
   const had = flagList("loves_was").filter(entry => entry.split(".")[0] === id).map(entry => Number(entry.split(".")[1]));
-  const all = [1, ...ways.more.map((way, at) => at + 2)], open = all.filter(n => !had.includes(n));
+  const all = ways.order || [1, ...ways.more.map((way, at) => at + 2)], open = all.filter(n => !had.includes(n));
   return open.length ? open[0] : all.reduce((a, b) => had.indexOf(b) > had.indexOf(a) ? b : a);
 }
 // Once, when it begins (onEnter), so that Continue shows the same.
@@ -552,16 +553,21 @@ You go up one ladder and down another. You go through the long store, and twice 
   }
 };
 for (const who of Object.keys(LOVE_DATES)) {
-  const d = LOVE_DATES[who];
-  LOVE_WAYS[`date_${who}`] = { more: [{ image: d.image, text: () => d.text, choices: () => d.answers.map(([text, did, gains, reply]) => ({ text, next: "lives_back", flag: { [`date_${who}`]: did },
-    ...Object.fromEntries(Object.entries(gains).map(([key, n]) => [key, { [who]: n }])), reply: [{ who, text: reply }] })) }] };
+  LOVE_WAYS[`date_${who}`] = { order: [1, 3, 2], more: [LOVE_DATES[who], LOVE_EVENINGS[who]].map(d => ({ image: d.image, text: () => d.text, choices: () => d.answers.map(([text, did, gains, reply]) => ({ text, next: "lives_back", flag: { [`date_${who}`]: did },
+    ...Object.fromEntries(Object.entries(gains).map(([key, n]) => [key, { [who]: n }])), reply: [{ who, text: reply }] })) })) };
 }
-function secondDate(who) { const d = LOVE_DATES[who], did = state.flags[`date_${who}`]; return d && Object.prototype.hasOwnProperty.call(d.ends, did) ? d : null; }
-// The door, the page, the heading and the history of whichever of the two it is.
-function loveDate(id) { const d = /^date_/.test(id) && LOVE_DATES[id.slice(5)]; return d && loveNext(id) === 2 ? d : null; }
+// What is said afterward, if it wasn't the first one; in src/love-evenings.js it goes by your answer.
+function secondDate(who) {
+  const did = state.flags[`date_${who}`], has = d => !!d && Object.prototype.hasOwnProperty.call(d.ends, did), d = LOVE_EVENINGS[who];
+  return has(d) ? { ...d, late: d.late[did], shared: () => d.shared[did] } : has(LOVE_DATES[who]) ? LOVE_DATES[who] : null;
+}
+// The door, the page, the heading and the history of whichever of the three it is; null for the first.
+function loveDate(id) { return /^date_/.test(id) && LOVE_DATES[id.slice(5)] ? { 2: LOVE_DATES, 3: LOVE_EVENINGS }[loveNext(id)]?.[id.slice(5)] || null : null; }
+// SUN-QUARREL-AGAIN-01: the same for any way that has a door, a heading or a place in the history of its own (src/love-again-quarrels.js).
+function loveOwn(id) { return loveDate(id) || (Object.prototype.hasOwnProperty.call(LOVE_WAYS, id) && !loveShut(id) && LOVE_WAYS[id].more[loveNext(id) - 2]) || null; }
 
 // The longer stories and the third ways: src/love-again-stories.js
-Object.assign(LOVE_WAYS, LOVE_STORIES);
+Object.assign(LOVE_WAYS, LOVE_STORIES, LOVE_QUARRELS, LOVE_ALMOST); // src/love-again-quarrels.js, src/love-again-almost.js
 for (const id of Object.keys(LOVE_THIRDS)) LOVE_WAYS[id].more.push(LOVE_THIRDS[id]);
 // Whose scene it is, by its id; "" for one that isn't anybody's in particular.
 function loveWhose(id) { return /(^|_)(lena|mira|amara|sela|vess)(_|$)/.exec(id)?.[2] || ""; }

@@ -583,9 +583,9 @@ function validImportedSnapshot(data) {
     lander: ["go", "watch", "secret"], lander_by: ["elias-jiro", "tomas-jiro", "elias-tomas-jiro"], lander_how: ["shout", "out", "bet"], lander_end: ["like", "list", "sat"], // SUN-IN-ON-IT-01
     blue: ["blue", "new", "like"], blue_end: ["manners", "move", "birthday"], // SUN-IN-ON-IT-01
     // SUN-FIRST-DATES-01
-    date_lena: ["looked", "swapped", "dreadful", "read", "told", "tested"], date_mira: ["left_in", "capella", "home", "again", "catch", "nothing"],
-    date_amara: ["two_up", "higher", "caught", "dance", "wet", "door"], date_sela: ["faceless", "turned", "minute", "note", "kiss", "tune"],
-    date_asked: ["lena", "mira", "amara", "sela"], date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
+    date_lena: ["looked", "swapped", "dreadful", "read", "told", "tested", "drove", "both", "blame"], date_mira: ["left_in", "capella", "home", "again", "catch", "nothing", "all", "back", "space"],
+    date_amara: ["two_up", "higher", "caught", "dance", "wet", "door", "mine", "home", "bite"], date_sela: ["faceless", "turned", "minute", "note", "kiss", "tune", "terrible", "even", "still"],
+    date_asked: ["lena", "mira", "amara", "sela"], date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led", "bins", "tired", "hello"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
     supper_now: LIVING_CREW_KEYS, hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
