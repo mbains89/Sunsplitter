@@ -147,5 +147,5 @@ function opinionEndingLine(near = {}) {
   // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
   const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who) && !(state.romance[who] && (state.promises[who] === "broken" || who === "sela" && state.flags.sun_doctrine === "scrubbed")));
   const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${namesOf(sure)} stood by you.` : `Nobody has said that they stood by you.`;
-  return [stood, ...no.slice(0, 2).map(who => (state.flags.round === "2" ? OPINION_AFTER_AGAIN : OPINION_AFTER)[who]), no.length > 2 ? `${namesOf(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
+  return [stood, ...no.slice(0, 2).map(who => yearAway(who) ? `${crewFirstName(who)} lives at the other lamp, and doesn't ask for you on the radio.` : (state.flags.round === "2" ? OPINION_AFTER_AGAIN : OPINION_AFTER)[who]), no.length > 2 ? `${namesOf(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
 }

@@ -100,7 +100,7 @@ const HOUSE_SEVERAL = {
   mira: { says: `Mira: I asked everybody how much room they need. Then I measured them, and they'd all lied. The bed's as wide as the house. There wasn't another way to do it.`,
     one: `Mira: I allowed for everybody lying straight. Nobody lies straight. I'll have to do it again with curves.`,
     two: `Mira: Then it's two beds, and one door. I won't put names on them. I tried a chart, and it was rude.` },
-  amara: { says: `Amara: We've had it all out, love, over a pot of tea, and you can stop looking like a dog at a wedding. You're not a prize. Nobody won. I want a window.`,
+  amara: { says: `Amara: We've had it all out, love, over a pot of tea, and you can stop looking like a dog at a wedding. There was shouting. It was only about the window. I want a window.`,
     one: `Amara: Whose foot is that? No, don't tell me. Leave it where it is.`,
     two: `Amara: I like a door. You're not a cake, love, we're not cutting you up. Some nights I'll want the lot of you, and some nights I'll want my sleep.` },
   sela: { says: `Sela: I asked each person what they were afraid of, and I wrote it down. Then I read it out. It was the same thing every time, so we have crossed it off.`,
@@ -109,9 +109,9 @@ const HOUSE_SEVERAL = {
   vess: { says: `Vess: Status: everybody's fine! We talked for three hours. I've never been in an argument with more than one other person before. It wasn't even an argument. I was quite ready for one.`,
     one: `Vess: I snore? Since when? Nobody ever told me. There wasn't anybody! Do it again, somebody, do how it goes.`,
     two: `Vess: So I can be in this one, and hear that there's somebody in that one. That's better than being in either of them. Is that odd? I think it's better.` },
-  amara_tomas: { says: `Tomas: We talked about it over supper, like people. Nobody's a prize. I did ask who'd be cooking, and there was a silence, so I think that's settled as well.`,
+  amara_tomas: { says: `Tomas: We talked about it over supper, like people. I did ask who'd be cooking, and there was a silence, so I think that's settled as well.`,
     one: `Tomas: I've counted the feet, and there's one too many. I don't want to know. I'm only saying that there's soup, if it's hungry.`,
-    two: `Tomas: A door's a fine thing, so long as somebody's on the other side of it. I'll put the pot in the middle, and then everybody has to come past.` }
+    two: `Tomas: Two rooms will do nicely. I'll put the pot in the middle, and then everybody has to come past.` }
 };
 
 // Nobody: what people say when they've built it for the Commander. Two of whoever is left.
@@ -157,7 +157,7 @@ function houseGuest() {
 const HOUSE_THANKS = {
   lena: `Lena: I'm cold, I'm not homeless. Which wall's the heater on? That one's wrong. Move it, and I'll think about it. I've thought about it. Yes.`,
   jiro: `Jiro: I'd want it turned eleven degrees, to face the hill. It makes no difference. There's no sun. I'd know, that's all. Thank you. I should have said that first.`,
-  tomas: `Tomas: For me? I'd only fill it with people. You know that I would. You'd never get another evening's peace out of it. Oh. I see. That's why.`,
+  tomas: `Tomas: For me? I'd only fill it with people. You know that I would. You'd never get another evening's peace out of it. Oh. That's why. Then yes, please.`,
   sela: `Sela: A house, for one person. I will not be in it very much. I will leave the door open and the lamp on, and people can come and be warm.`,
   vess: `Vess: Mine? With nobody in it? I've had that. Can I have it with people? Can I just say come in, and they come in?`,
   elias: `Elias: I've slept next to a door for half a year. This one's got an inside. Fine. I'll take it. You'd better come and show me what you do in one.`,
@@ -225,7 +225,7 @@ function houseGiveReply() {
   if (pair.length) return [`You give them the chalk. ${whatRemainsJoinNames(pair)} look at the plan, and then at each other, and then they both start to rub out the same wall.`,
     `It's up in two days. Nobody sees them until the day after that. When they come out they've got each other's socks on.`, you];
   if (!who) return [`There's nobody here who isn't asked in already. So it goes up, and whoever's coldest has it for the night. There's a good deal of shivering at supper, and some of it's real.`];
-  if (!yearWill(who)) return [`You ask ${crewFirstName(who)}. It goes quiet.`, `${crew[who].first}: No, thank you. ${yearWhy(who) || "I'm all right where I am."}`.trim(),
+  if (!yearWill(who)) return [`You ask ${crewFirstName(who)}. It goes quiet.`, `${crew[who].first}: No, thank you. ${[yearNo(), warmFinder()].includes(who) ? "You know why." : yearWhy(who) || "I'm all right where I am."}`.trim(),
     `So it goes up, and it stands empty. You leave the heater on, and you don't say anything. On the third night there's a light in it.`];
   return [HOUSE_THANKS[who], `It's up in two days. By the end of the first evening everybody has been round to see it, and most of them have stopped for supper.`, you];
 }

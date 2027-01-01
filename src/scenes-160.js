@@ -35,6 +35,10 @@ function yearWhy(who) {
   const words = held.words.replace(/\bher (lamp|circles)\b/, "my $1").replace("threatened him", "threatened me").replace("blame him", "blame me");
   return who !== "sela" ? words : words.replace(/didn't/g, "did not").replace(/wouldn't/g, "would not").replace(/couldn't/g, "could not").replace(/you'd/g, "you had").replace(/You'd/g, "You had").replace(/isn't/g, "is not");
 }
+// They've said it already, at the supper when they said no (day forty-one), and it isn't said again.
+function yearWhyAgain(who) { return who === yearNo() && isWary(who) ? "You know why. I said it at supper." : yearWhy(who); }
+// Who lives at the other lamp, once the houses have split (src/scenes-165.js).
+function yearAway(who) { return !!state.flags.year_split && isAlive(who) && yearSplit()[yearSplit().you === "ship" ? "warm" : "ship"].includes(who); }
 function yearDoc() { return isAlive("lena") ? "lena" : state.flags.year_doc || ""; }
 
 // Who says no first: somebody who means it, if anybody does. Otherwise it's whoever has the least practice.
@@ -45,7 +49,7 @@ function yearNo() {
 const YEAR_NO = {
   lena: { easy: `No. I'm not doing filters. I've got eleven good hours in a day, and that isn't one of them. Give it to somebody with lungs.`, hard: `No.` },
   elias: { easy: `No. I've walked round this ship every night since we landed. There's nobody out there. I'd like to sleep.`, hard: `No. Put somebody else down.` },
-  mira: { easy: `No. The filters were done on Tuesday. You've read out the same list three days running. I'd like to do something that needs doing.`, hard: `No. I'll do it if it needs doing. I won't do it because you read it out.` },
+  mira: { easy: `No. You've read out the same list three days running, and half of it was done on Tuesday. I'd like to do something that needs doing.`, hard: `No. I'll do it if it needs doing. I won't do it because you read it out.` },
   tomas: { easy: `Do you know, I don't think I will. I'd like to sit down tomorrow. I haven't sat down since the landing, and I've been looking at that chair.`, hard: `No, thank you, Commander. I think that I'd rather not.` },
   amara: { easy: `No, love. I'll not. I've beans to talk to, and everybody else here knows how to change a filter.`, hard: `No, Commander. I don't believe I will.` },
   jiro: { easy: `I'd rather not. I've done it eleven times out of forty. That's more than my share. I've got a chart, if anybody would like to see it.`, hard: `No. I've nothing to add to that.` },
@@ -93,7 +97,7 @@ registerScenes({
 
 Forty days. Everybody who came down with you is still alive. It's a good place for a story to stop.
 
-It isn't over, though. The winter has months to run, and nobody needs a commander to live next door to. Do you stop here, or stay for the year?`,
+It isn't over, though. The winter has months to run, and there's no ship left to command. Do you stop here, or stay for the year?`,
     choices: [
       { text: "Stay for the year. You want to see what becomes of everybody.", next: "year_no", flag: { year: "go" },
         reply: [`You go back in. Somebody has kept your place on the bench, by putting their feet on it.`] },

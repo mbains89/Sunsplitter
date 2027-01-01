@@ -41,7 +41,7 @@ const WARM_YES = {
   jiro: `Jiro: It's 9,040 meters. I've written out the bearings, there and back. The bottles want changing at the halfway mark. I've got a bag packed. Yes.`,
   mira: `Mira: Yes. I want to see what the runners do after four kilometers. I'd also like to go with you. Those are two separate reasons.`,
   lena: `Lena: Yes. Don't look at me like that. I've got some months, and I'm not spending all of them in a room. You'll carry the bag.`,
-  elias: `Elias: It's a bad idea. Two days out, two days of air, nothing spare. Yes. I'll check your suit myself.`,
+  elias: `Elias: It's a bad idea. Two days outside, two days of air, nothing spare. Yes. I'll check your suit myself.`,
   tomas: `Tomas: I'd like that. I've never walked nine kilometers to anywhere without somebody giving me supper at the end, so I'll bring the supper.`,
   amara: `Amara: Ah, go on, so. Two days with nobody asking me when the beans are ready. I'd have gone with you for less, love.`,
   sela: `Sela: Yes. I have not been asked to go anywhere before. I have only been sent. I would like to go with you.`,
@@ -178,7 +178,9 @@ const ICE_THERE = {
 function iceReply(how) {
   const who = state.flags.year_walk, lost = iceLost();
   if (!ICE_OPENS[who]) return [ICE_THERE[how]];
-  return [{ who, text: (lost ? ICE_LOST : ICE_GAVE)[how][who](lost ? crewFirstName(lost) : iceGave().it) }, ICE_AFTER[how](who), ICE_THERE[how]];
+  const his = who === "tomas" && !lost && how === "ask" && iceGave().it === "the garden"; // it was for him
+  return [{ who, text: his ? `Tomas: You gave up the garden for me. I've never known how to thank anybody for a thing that size. I don't think that you were wrong, but I'm not the one to ask.`
+    : (lost ? ICE_LOST : ICE_GAVE)[how][who](lost ? crewFirstName(lost) : iceGave().it) }, ICE_AFTER[how](who), ICE_THERE[how]];
 }
 
 registerScenes({
@@ -193,8 +195,8 @@ registerScenes({
       out.push(isAlive("mira") && finder !== "mira"
         ? `Mira: The sled carries air for two people, for two days. I've tested it once, for 400 meters. It pulls to the left. I built it, and I'd like it back.`
         : `There's a sled now, for the long walk. It carries air in bottles, for two people, for two days. Nobody has taken it farther than four hundred meters, and it pulls to the left.`);
-      if (isAlive("elias") && finder !== "elias") out.push(`Elias: If the sled breaks, it's nine minutes. Somebody should say so.`);
-      else if (isAlive("lena") && finder !== "lena") out.push(`Lena: If that sled breaks, you've got nine minutes in a suit. I can't treat that. I'm only mentioning it.`);
+      if (isAlive("elias") && finder !== "elias") out.push(`Elias: If the sled breaks, you've got the air in your suit. That's ${roomFixed("suits") ? "an hour" : "nine minutes"}. Somebody should say so.`);
+      else if (isAlive("lena") && finder !== "lena") out.push(`Lena: If that sled breaks, you've got ${roomFixed("suits") ? "an hour" : "nine minutes"} in a suit. I can't treat that. I'm only mentioning it.`);
       out.push({ table: `You could have a vote on it, but nobody can be voted across nine kilometers of ice. They'd have to want to.`,
         you: `They've let you go on deciding. This is their own air, though, and everybody in the room knows it. Nobody moves.`,
         own: `It isn't on anybody's list of work. Everybody looks at the map, and then at you.` }[lead] || `You can't send anybody. They'd have to want to.`);
@@ -203,7 +205,7 @@ registerScenes({
     },
     get choices() {
       const finder = warmFinder(), walker = warmWalker(), pair = warmPair(), name = finder ? crewFirstName(finder) : "somebody";
-      const no = who => `${crewFirstName(who)}: No. ${yearWhy(who)}`, asked = [];
+      const no = who => `${crewFirstName(who)}: No. ${yearWhyAgain(who)}`, asked = [];
       if (walker && walker === finder && yearWill(finder)) asked.push({ who: finder, text: WARM_YES[finder] });
       else if (walker && walker === finder) asked.push({ who: finder, text: no(finder) }, `Nobody else says anything at all. It goes on for some time.`, { who: finder, text: WARM_ANYWAY[finder] });
       else if (walker) asked.push({ who: finder, text: no(finder) }, yearWill(walker) ? `That's a no. You look down at the map. Then somebody pulls out a chair.` : `That's a no. You ask the others, one at a time, and it's no all the way round the table. Then somebody stands up.`,

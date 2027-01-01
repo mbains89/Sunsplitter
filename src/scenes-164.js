@@ -30,7 +30,7 @@ const ROLL = {
     rope: `"I'd dropped the handle," says Mira. "Two pulls would have told you that I was all right. I didn't think of it. That's my fault, and I'll fix it."`,
     no: `"No," says Mira, and the hatch shuts behind her.`,
     why: `"If you'd had a number, I'd have listened," says Mira. "I had five minutes, and I needed four. You can be cross with me sitting down. My legs have gone."`,
-    out: `"I had five minutes, and I needed four," says Mira. "I came out because you're the one who decides. Don't talk to me until tomorrow."`
+    out: `"I had five minutes, and I needed four," says Mira. "I stayed in because you're the one who decides. Don't talk to me until tomorrow."`
   },
   elias: {
     table: `Put it on the list for supper. I'll be back by then. The gap's sixty centimeters. I need forty.`,
@@ -40,7 +40,7 @@ const ROLL = {
     rope: `"I dropped the handle," says Elias. "I had to find it by feel. Forty seconds." He looks at the rope, and then at your hands. "You didn't pull," he says. "Good."`,
     no: `"No," says Elias, and the hatch shuts behind him.`,
     why: `"You were wrong," says Elias. "I'm only going to say it once. There were five minutes. It took four." Then he sits down on the floor, in his suit, and he stays there.`,
-    out: `"Understood," says Elias. He takes off the gloves, and he folds them. "It needed four minutes," he says. "There were five. You were wrong, and I've done it."`
+    out: `"Understood," says Elias. He takes off the gloves, and he folds them. "It needed four minutes," he says. "There were five. You were wrong, and I did as you said."`
   },
   amara: {
     table: `We'll have the vote after, love, and you can all vote that I was grand. Somebody pass me that other glove.`,
@@ -50,7 +50,7 @@ const ROLL = {
     rope: `"I dropped the bloody handle," says Amara. "It's as black as a boot under there. I was on my belly in the dark, saying things to it that I'd not say to a goat."`,
     no: `"I will not," says Amara, and the hatch shuts behind her.`,
     why: `"I heard you, love. I'm not deaf," says Amara. "But we carried every sheet of that out there by hand. I wasn't going to stand in my socks and listen to it go."`,
-    out: `"There you are, Commander," says Amara. "I'm out. I hope that it was worth a wall." She hangs the jack on its hook, and misses, and hangs it again.`
+    out: `"There you are, Commander," says Amara. "I stayed in. I hope that it was worth a wall." She hangs the jack on its hook, and misses, and hangs it again.`
   },
   vess: {
     table: `Status: not voting. There isn't time, and I fit. I've measured. Well, I've looked.`,
@@ -151,7 +151,7 @@ registerScenes({
     text: () => {
       const who = rollWho(), name = crewFirstName(who), she = rollShe(who), built = rollBuilt();
       return [
-        `On the sixty-third night you wake up because the floor is leaning. A cup slides the whole length of a shelf, and goes off the end. By the time that you get to the low hatch, most of the others are there, in their socks.`,
+        `${["one", "two"].includes(state.flags.year_house) ? `On the sixty-third night a groan wakes you, through the wall of the new house. You open the door. The lamp over the ship's hatch isn't where you left it.` : `On the sixty-third night you wake up because the floor is leaning. A cup slides the whole length of a shelf, and goes off the end.`} By the time that you get to the low hatch, most of the others are there, in their socks.`,
         isAlive("jiro") ? `Jiro: She has rolled two degrees. She's still going, at a centimeter a minute. She's leaning on the ${built}. That wall can take nine centimeters. She has done four.`
           : `The ship has rolled two degrees on the ice, and she's still going, a centimeter a minute. She's leaning on the ${built}. Its wall can take nine centimeters. She has done four.`,
         `${name} is in a suit already, with a jack under one arm. Nobody told ${she.her} to. ${who === "elias" ? "He" : "She"} means to crawl in under the edge of the ship, and stop her there.`,
@@ -165,8 +165,8 @@ registerScenes({
       return [
         { text: `Go under with ${name}. There's a second jack, and two are faster.`, next: "year_after", flag: { year_roll: "with" }, affinity: { [who]: 3 },
           reply: [`You lie on your backs in the dark, with the ship a hand's width above your faces, and you turn the handles. Her weight comes onto the jacks a little at a time. At seven centimeters she stops.`,
-            ...winterSaid(who, says.with), `It's only when you're back inside, and somebody is pulling off your gloves, that you find out about your fingers.`] },
-        { text: `Hold the rope. You'd be in ${she.hers} way down there.`, next: "year_after", flag: { year_roll: "rope" }, affinity: { [who]: 2 },
+            ...winterSaid(who, who === "mira" && isWary(who) && !doorPeople().includes(who) ? `"Thirty-eight turns," says Mira, in your ear. "You did forty. It doesn't matter." For a bit there's only breathing. "I'm still angry with you," says Mira. "I'm glad that there were two of us."` : says.with), `It's only when you're back inside, and somebody is pulling off your gloves, that you find out about your fingers.`] },
+        { text: `Hold ${name}'s rope, at the hatch. You'd be in ${she.hers} way down there.`, next: "year_after", flag: { year_roll: "rope" }, affinity: { [who]: 2 },
           reply: [`You can feel ${she.her} through the rope, a little at a time. Then the rope stops moving. You count to forty. The ${built} groans, and goes on groaning, and quits. Then the rope moves.`, ...winterSaid(who, says.rope)] },
         { text: `Tell ${name} to stay in. We can build another ${state.flags.winter_built === "hall" ? "room" : built}.`, next: "year_after", flag: { year_roll: "stop" },
           reply: rollLead() === "you"

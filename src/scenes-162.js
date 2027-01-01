@@ -31,6 +31,12 @@ const YEAR_RAISE = {
   vess: { says: `Status: volunteering. I was a child on a ship, so I know what you miss. It's mostly other people. And puddles. I've read about puddles.`,
     reply: `Received. Oh, that's, yes. Received! I'll need to learn everything. How long have I got? Don't tell me.` }
 };
+// Amara has heard Elias; and he says it if he's angry with you.
+function yearRaiseSays(who) {
+  if (who === "elias" && isWary("elias")) return `I'd do it. I'm still angry with you. That's nothing to do with her. I don't know any songs. I can learn four by the time she's here.`;
+  if (who === "amara" && yearRaisers().includes("elias")) return `Four? I know forty, love, and thirty of them aren't fit for a child. I'd have her. I'm joking about the songs. I'm not joking about the having her.`;
+  return YEAR_RAISE[who].says;
+}
 // Whoever has a child coming already isn't asked to take on another.
 const yearRaisers = () => yearBookHere(Object.keys(YEAR_RAISE)).filter(who => who !== childWho()).slice(0, 2);
 
@@ -126,9 +132,9 @@ registerScenes({
           : `You don't begin a child and then look round for somebody. You find the somebody first. I'd like it done while I'm here to be rude to them.`)
           : coming ? `${crewFirstName(coming)}'s baby has people already, and has had since before it kicked. Noor has a number, a rack and a page with a line on it.`
           : `There's a pencil on a string. Someone has sharpened it. Under the line there are marks where a name has been put in, and rubbed out, and put in again.`,
-        ...yearRaisers().map(who => yearBookSays(who, YEAR_RAISE[who].says)),
+        ...yearRaisers().map(who => yearBookSays(who, yearRaiseSays(who))),
         ...(doubt ? [yearBookSays(doubt, YEAR_DOUBT[doubt])] : []),
-        begun ? `They've both said it out loud now. Whose name goes in the book?` : `Somebody does want to. Do you write a name, or leave her asleep?`
+        begun ? `They've both said it out loud now. Whose name goes in the book?` : `Somebody does want to. Do you write a name for Noor, or leave her asleep?`
       ].join("\n\n");
     },
     get choices() {
