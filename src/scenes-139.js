@@ -148,9 +148,9 @@ Everybody listens to it for a minute. That's fifteen.
     }
   },
 
-  // PRE: tap answered | WRITES: tap_over by choice | DEATH: none | IMAGE: REUSE images/work_elias.jpg, or the galley with nobody in it
+  // PRE: tap answered | WRITES: tap_over by choice | DEATH: none | IMAGE: images/tap_flood.jpg for the three of them, REUSE images/work_elias.jpg for Elias, or the galley with nobody in it
   tap_flood: {
-    get image() { return bandBy("tap").includes("elias") && isAlive("elias") ? "images/work_elias.jpg" : "images/after_supper_cold.jpg"; },
+    get image() { return ["elias", "tomas", "jiro"].every(k => bandBy("tap").includes(k) && isAlive(k)) ? "images/tap_flood.jpg" : bandBy("tap").includes("elias") && isAlive("elias") ? "images/work_elias.jpg" : "images/after_supper_cold.jpg"; },
     onEnter: () => { if (!state.flags.tap || bandBy("tap").length < 2 || bandLost("tap").length) return "lives_back"; },
     get text() {
       const by = bandBy("tap"), elias = by.includes("elias"), tomas = by.includes("tomas"), jiro = by.includes("jiro"), hand = elias ? "Elias" : "Tomas";

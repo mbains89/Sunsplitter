@@ -179,9 +179,9 @@ function supperTruthEndingLine() {
 registerScenes({
 
   // PRE: faction_split, briefed, the berth untold | WRITES: berth_told by choice | DEATH: none
-  // IMAGE: REUSE images/observation_reckon.jpg (two people from behind)
+  // IMAGE: REUSE images/after_supper_cold.jpg (people-free)
   reckon_confess: {
-    image: "images/observation_reckon.jpg",
+    image: "images/after_supper_cold.jpg",
     text: () => {
       const f = state.flags, name = supperOne(), heard = berthHeard(), elias = isAlive("elias");
       let t = f.rooms_supper === "film" ? `"There's one more thing," you say.` : `You wait until the plates have gone, and then you stand up. You'd written it on a card. You don't look at the card.`;

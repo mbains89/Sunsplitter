@@ -114,9 +114,9 @@ AND WHO IS WITH THE CHILDREN?`;
   },
 
   // PRE: customs_table | WRITES: customs by choice; declared supplies and cohesion | DEATH: none
-  // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
+  // IMAGE: images/customs_form.jpg (people-free)
   customs_minors: {
-    image: "images/art_r2_vault_racks.jpg",
+    image: "images/customs_form.jpg",
     text: () => {
       let t = `It has read your manifest. It has counted.
 
