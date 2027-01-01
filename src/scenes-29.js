@@ -43,8 +43,8 @@ function eveningDoors() {
   const first = {
     mira: { text: "Find Mira in engineering.", next: "bond_mira" },
     amara: { text: "Find Amara alone among the trays.", next: "bond_amara" },
-    sela: { text: "Sit with Sela at the bulkhead without an agenda.", next: "bond_sela" },
-    lena: { text: "Return to Lena while there is still time.", next: "bond_lena" }
+    sela: { text: "Sit down with Sela. You don't want anything.", next: "bond_sela" },
+    lena: { text: "Go back to Lena, while there's still time.", next: "bond_lena" }
   };
   const tonight = who => eveningCounted() ? { flag: { evening_with: who } } : {};
   for (const who of EVENING_WHO) {

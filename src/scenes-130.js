@@ -120,7 +120,7 @@ const HANDS_UP = {
 const HANDS_DOWN = {
   elias: `Elias has his flat on the table.\n\nElias: It was an order.`,
   jiro: `Jiro's are in his lap.\n\nJiro: I've no objection to it. I'm objecting to it being this easy.`,
-  mira: `Mira hasn't put down her fork.\n\nMira: You don't take a pump apart while it's running.`,
+  mira: `Mira hasn't put down her fork.\n\nMira: It's working. I don't like to change a thing while it's working.`,
   lena: `Lena has her arms folded.\n\nLena: I've seen what a ward's like when everybody's in charge.`,
   tomas: `Tomas is looking at his plate.\n\nTomas: I know, I know. I only thought that somebody ought to sit here with them.`,
   amara: `Amara has hers round her cup.\n\nAmara: Somebody has to be on your side, love, or it's just bullying.`,
@@ -134,7 +134,7 @@ const HANDS_PAST = {
   up: {
     lena: [
       ["rourke", f => f.rourke === "stopped", `Lena: You told me to stop, that first day. I did. I've wondered since what else you'd stop.`],
-      ["ring", f => f.ring === "fault", `Lena: You had the lower ring put down as a pressure failure, and I signed it. There's one thing with my name on it that I never got to read out loud. I'm not having a second.`],
+      ["ring", f => f.ring === "fault", `Lena: You had the lower ring put down as a pressure failure, and I signed it. It wasn't one. I'd like the next thing that I sign to be true.`],
       ["ring", f => f.crisis === "vent", `Lena: You gave an order at the lower ring, and nobody said a word until it was over. I was there. I didn't either. I'm saying one now.`],
       ["rourke", f => f.rourke === "ignored", `Lena: There was a man dying on the next table, and you asked me for a report. I've been over it a few times. It was a good question.`],
       ["stores", f => f.stores === "seize", `Lena: You had the food out of their bunks and on to this table. I'd have done the same. They haven't come to me with a headache since.`]
@@ -175,7 +175,7 @@ const HANDS_PAST = {
     ],
     vess: [
       ["found", f => f.said_mass === "fine", `Vess: I asked what I'd cost, and you said nothing that you'd miss. I've read the tables since. I'd like the next one out loud.`],
-      ["ring", f => f.ring === "fault", `Vess: There's a pressure failure in your log. I've logged a few of those. They don't look like that.`]
+      ["ring", f => f.ring === "fault", `Vess: There's a pressure failure in your log. I've logged a few of those, and they don't look like that. I don't think it was one.`]
     ]
   },
   down: {
@@ -184,10 +184,10 @@ const HANDS_PAST = {
       ["rourke", f => f.rourke === "stayed", `Lena has her arms folded.\n\nLena: You sat with a dying man, on the first day, when you had a ship to run. I've been voting for you ever since.`],
       ["ring", f => f.crisis === "self", `Lena has her arms folded.\n\nLena: You went into the lower ring on your stomach, with one mask. I've got the scans. You can have this one.`],
       ["ring", f => f.crisis === "cut", `Lena has her arms folded.\n\nLena: You cut a hole in the ship to get two people out of it. I had two patients that night. I'd been getting ready for none.`],
-      ["ring", f => f.ring === "named", `Lena has her arms folded.\n\nLena: You put your own name in the log, under the lower ring. I'd sooner have one of those than a hook full of keys, or anything else.`]
+      ["ring", f => f.ring === "named", `Lena has her arms folded.\n\nLena: You put your own name in the log, under the lower ring. You didn't hide it from anybody. That's enough for me.`]
     ],
     elias: [
-      ["ring", f => f.crisis === "self", `Elias has his flat on the table.\n\nElias: You went into the ring yourself, and I took the bar. I haven't put it down.`],
+      ["ring", f => f.crisis === "self", `Elias has his flat on the table.\n\nElias: You went into the ring yourself. I won't vote against you after that.`],
       ["rourke", f => f.rourke === "stopped", `Elias has his flat on the table.\n\nElias: You gave the hard one in the first hour. I haven't had to wonder since.`],
       ["leadership", f => f.leadership === "hard", `Elias has his flat on the table.\n\nElias: You put up six rules, and you put your name under them. I know where I stand. I've stood in worse places.`],
       ["ring", f => f.crisis === "vent", `Elias has his flat on the table.\n\nElias: It had to be the whole ring. You said it, so nobody else had to. I don't vote on that.`]
@@ -216,7 +216,7 @@ const HANDS_PAST = {
     sela: [
       ["ring", f => handsRing(f) === "amara", `Sela has both hands under the table.\n\nSela: I said that I could wait, and you believed me. Not many people do.`],
       ["ring", f => handsRing(f) === "both", `Sela has both hands under the table.\n\nSela: They asked you which of us, and you said both. I would like to be a person who says that.`],
-      ["ring", f => handsRing(f) === "mask_sela", `Sela has both hands under the table.\n\nSela: I have breathed your air. I would feel that I was voting with it.`],
+      ["ring", f => handsRing(f) === "mask_sela", `Sela has both hands under the table.\n\nSela: You gave me your mask, and I have breathed your air. I could not vote against you.`],
       ["ring", f => handsRing(f) === "mask_amara", `Sela has both hands under the table.\n\nSela: I told you to pull, in there, and you did what I said. I think that I have had my turn.`],
       ["power", f => f.power === "cut", `Sela has both hands under the table.\n\nSela: You came yourself, before six, to tell me about the sun. You could have let me find out.`]
     ],

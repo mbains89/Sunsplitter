@@ -94,7 +94,7 @@ Lena: I can offer prevention after the fact if we're early. If we're late, it's 
       else if (table.length) t += `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves. If I made them stop, I'd have to think about why.\n\n`;
       t += `Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me than came in and found it.
 
-Tomas: When a hatch gets shut on somebody, somebody's paying. So who does it have to be for?`;
+Tomas: When a hatch gets shut on somebody, somebody's paying. So who do we shut it for: us, or the vault?`;
       return t;
     },
     get choices() {

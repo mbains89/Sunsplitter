@@ -9,11 +9,11 @@ Object.assign(TOLD_AGAIN, {
     if (sac === "living") t += `You gave the vault's power to the corridors, at the fault, and it's been making do since then. This is what making do looks like.\n\n`;
     else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the air has been making do since then. This is what making do looks like.\n\n`;
     else t += `Each of them got half of what it needed, at the fault, and has been making do since then.\n\n`;
-    t += isAlive("mira") ? `Mira: I have a pump. One. It fits both. I wish that it didn't. The one that gets it is mended. The other one gets us, with our sleeves rolled up.\n\n`
+    t += isAlive("mira") ? `Mira: I have a pump. One. It fits both. I wish that it didn't. The one that gets it is mended. The other one, we'll have to do by hand.\n\n`
       : `There's one spare pump in engineering, and it fits both. The other job gets all of you, with your sleeves rolled up.\n\n`;
-    if (isAlive("lena") && isAlive("jiro")) t += `Lena: I'd like it noted that I'm breathing.\n\nJiro: I'd like it noted that they aren't yet. They were going to.\n\n`;
+    if (isAlive("lena") && isAlive("jiro")) t += `Lena: I'd like it noted that I'm breathing.\n\nJiro: I'd like it noted that they haven't had the chance to.\n\n`;
     else if (isAlive("lena")) t += `Lena: I'd like it noted that I'm breathing.\n\n`;
-    else if (isAlive("jiro")) t += `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us. I've checked it twice. I keep getting as far as our names.\n\n`;
+    else if (isAlive("jiro")) t += `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us. I've done that sum twice, and I still can't choose.\n\n`;
     if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one.\n\n`;
     else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
     t += isAlive("mira") ? `Mira: One pump. Do I put it on the air, or on the vault?` : `There's one pump. Does it go on the air, or on the vault?`;
@@ -182,8 +182,8 @@ You're still looking at it when the other alarm goes, up at the bow. That one's 
     if (sac === "living") t += `At the fault you moved the vault's power to the corridors. It's had nothing in hand from that day to this.\n\n`;
     else if (sac === "future") t += `At the fault you moved the corridors' power to the vault. The air has had nothing in hand from that day to this.\n\n`;
     else t += `They both came out of the fault with less than they'd gone in with.\n\n`;
-    t += isAlive("mira") ? `Mira is standing halfway between the two, with a pump in her arms. It's heavy, and she won't put it down.\n\nMira: I've got one of these. It'll cure whichever I put it on. The rest of us will have to go and be the pump for the other one.\n\n`
-      : `There's one good pump left in the stores. It would cure whichever you put it on. The rest of you would have to go and be the pump for the other one, for as long as it took.\n\n`;
+    t += isAlive("mira") ? `Mira is standing halfway between the two, with a pump in her arms. It's heavy, and she won't put it down.\n\nMira: I've got one of these. It'll cure whichever I put it on. We'll have to do the other one by hand.\n\n`
+      : `There's one good pump left in the stores. It would cure whichever you put it on. You'd all have to do the other one by hand, for as long as it took.\n\n`;
     if (isAlive("lena") && isAlive("jiro")) t += `Lena: One of those is people breathing. I'm not going to be fair about it. Somebody else can be fair.\n\nJiro: The other one's a hundred and forty thousand who can't say it. So I'll be fair.\n\n`;
     else if (isAlive("lena")) t += `Lena: One of those is people breathing. I'm not going to be fair about it. Somebody else can be fair.\n\n`;
     else if (isAlive("jiro")) t += `Jiro: I've timed the two of them. They'd both get there within the same ten minutes. I'd hoped that it would be a help.\n\n`;

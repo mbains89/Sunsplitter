@@ -222,7 +222,7 @@ There's a bulb of something next to them with a wax seal on it, and a customs st
 
 He breaks the seal and pours. He's very exact about it. He bends down to see that they're level.
 
-"That was Rourke's seat," he says. "After a docking run he'd sit there and tell me that the ship was going to outlive the lot of us. He'd bang the table when he said it." He looks at the table. "He got as far as himself."
+"That was Rourke's seat," he says. "After a docking run he'd sit there and tell me that the ship was going to outlive the lot of us. He'd bang the table when he said it." He looks at the table. "He was right about one of us."
 
 He doesn't say anything after that. He isn't waiting for you to, either. The fans go round. It's the first time today that nobody has wanted a decision.`,
 
@@ -453,7 +453,7 @@ Halfway through a sentence about cargo, it starts on the dead. ${vented
       ? ` Then there are two more, off the tug, and it has the numbers of their berths.` : ``}`;
     const why = { living: `You took some of its power, and that woke it up.`, future: `You left its power on when you turned everything else down, so it never went to sleep.` }[f.vault_priority]
       || `The power dipped, and that woke it up.`;
-    if (isAlive("mira")) t += `\n\nMira: ${why} It's meant to tell somebody at the other end how the cargo is. It hasn't been told that this isn't the place.`;
+    if (isAlive("mira")) t += `\n\nMira: ${why} It thinks that we've landed. It's meant to tell somebody there how the cargo is.`;
     else t += `\n\nAt the other end, there'd have been a crew here who wanted to know how the cargo was. The power dipped, and that woke it up, and so it's telling them. It has a job, and it hasn't been told that this isn't the place.`;
     if (isAlive("tomas")) t += `\n\nTomas gets up when he sees you. He'd been sitting in the dark, a little way along.\n\nTomas: I only come to keep it company. I'd be obliged if that didn't get about.`;
     if (who) {
