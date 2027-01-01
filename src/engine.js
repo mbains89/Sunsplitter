@@ -452,7 +452,7 @@ function beginFreshCampaign(opts) {
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
-  const nightRuns = lastRuns(slot).map(flags => unopened ? { ...flags, night: undefined } : flags); // SUN-FIRST-NIGHT-01: nobody has walked past what was in an unopened one
+  const nightRuns = lastRuns(slot).map(flags => unopened && !flags.night_met && !flags.night_found ? { ...flags, night: undefined } : flags); // SUN-FIRST-NIGHT-01: nobody has walked past what was in an unopened one
   const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const hadLoves = lastLoves(slot); // SUN-ROMANCE-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
