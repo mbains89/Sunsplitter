@@ -57,6 +57,14 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // Amara's house, told another way (a later run): a cat lies on you only where somebody has seen one.
   const house = cat => { fresh("2", "a"); if (cat) state.flags.cat = cat; return LOVE_STORIES.close_amara.more[0].replies[0]().map(l => l.text).join(" "); };
   if (!/the cat on you/.test(house("fed"))) told("close_amara", "the cat has gone"); if (/the cat on you/.test(house(""))) told("close_amara", "a cat, on a ship without one");
+
+  // The third way at the vault is on a button in every second run, told either way: somebody has to have said what it is.
+  for (const telling of ["a", "b"]) {
+    fresh("2", telling).power = "risk"; if (!at("vault_sacrifice").some(c => c.next === "behind_vault")) told("vault_sacrifice " + telling, "the third way isn't offered");
+    if (!/gap/.test(words("vault_sacrifice"))) told("vault_sacrifice " + telling, "a third way on the button, and nobody has spoken of it");
+    if (/I looked for a third way|no third option/.test(words("vault_sacrifice"))) told("vault_sacrifice " + telling, "Mira looked for a third way, and there's one on the button");
+    fresh("2", telling).vault_sacrifice = "behind"; if (/got half|both hurt/.test(words("act3_crisis_declare")) || !/behind the vault|back of the vault/.test(words("act3_crisis_declare"))) told("act3_crisis_declare " + telling, "the vault kept all its power, and is said to have gone short");
+  }
   return wrong;
 })())`, 60_000));
 assert.deepEqual(wrong, []);
