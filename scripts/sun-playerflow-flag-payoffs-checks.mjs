@@ -13,9 +13,9 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const EMBRYO = "The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.";
-const LENA_ALIVE = " Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.";
-const LENA_DEAD = " Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.";
-const SELA = " One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.";
+const LENA_ALIVE = " You have her succession notes, for whoever does her job next, in her handwriting; the thinner folder is about herself, and it still says no last dose.";
+const LENA_DEAD = " You had her succession notes, for whoever would do her job next, in her handwriting.";
+const SELA = " You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.";
 const ELIAS_ALIVE = " His manifest count has a second column, one entry long, in your name.";
 const ELIAS_DEAD = " His manifest count had a second column, one entry long, in your name.";
 const ORDER = ["rourke", "lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
@@ -184,7 +184,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     }
     const epi = crewEpilogues().join("\\n");
     rows.push({ ended, embryoShown, selaAtRead, log, f: { e: state.flags.embryo_ceiling, l: !!state.flags.lena_notes, v: !!state.flags.vault_face_read, face: state.flags.vault_face },
-      lena: epi.includes("succession notes"), sela: epi.includes("vault manifest was said"), elias: epi.includes("manifest count") });
+      lena: epi.includes("succession notes"), sela: epi.includes("one line out of the vault's list"), elias: epi.includes("manifest count") });
   }
   kill = realKill;
   return rows;
