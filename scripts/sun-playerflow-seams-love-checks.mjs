@@ -26,6 +26,10 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     is("closing " + telling + bath_vess, endingClosing("Still Burning").includes("She hasn't asked when that is") === waits);
   }
 
+  // "There was one night, and afterward neither of us asked the other for anything": not after the walk, the argument and the quarrel.
+  const amber = flags => { start(flags, ["sela"]); return value(scenes.sela_past_amber.text).includes("There was one night"); };
+  is("one night", amber({})); is("more than one night", !amber({ date_sela: "minute" }) && !amber({ close: "sela", close_did: "argue" }));
+
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);

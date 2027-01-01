@@ -291,6 +291,7 @@ She has a form on her knee. It's the one for the end of a watch. She has put the
     text: first => loveSwap(first, [
       [/It's the end of Sela's evening with the lamp\.[^\n]*\n\nSela: The ritual is finished\.[^\n]*/, `The lamp goes down to amber. That's when people say good night to her, and find their cups, and go. Sela gets up, and shuts the hatch, and comes back. She sits down a good deal closer than she was.\n\nSela: That was for the ship. This is not. I will talk in the usual way now.`],
       [/Sela: There was one night, and afterward[^\n]*/, `Sela: We had one night, and since then we have both been very polite about it. I would like you to know that I was not being polite at the time.`],
+      [/Sela: Neither of us has asked the other for a vow\.[^\n]*/, `Sela: I have been very polite with you, some of the time. I was not being polite on the first night. I would like you to know that.`],
       [/She starts on another sentence[^\n]*\n\nSela: I have one that I do not say\.[^\n]*/, `She takes a breath, as if she were going to say something long. Then she lets it go again.\n\nSela: There was a sentence there. I do not say that one. Is there anything that you would like to ask me?`]
     ])
   }] },

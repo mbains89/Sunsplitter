@@ -115,6 +115,8 @@ She holds one up to the lamp, and looks through it.
         t += `Sela: You said our vow to me, and not to the ship. If anybody ever asks, there is nothing written down that I can show them. There is only what I say. I keep what I say.\n\n`;
       } else if (state.flags.sela_vault_vow === "refused") {
         t += `Sela: I asked you for a vow, and you refused it, and you told me so. I counted that as honest. I still do.\n\n`;
+      } else if (arcSteps("sela") || state.flags.bath_sela) { // there has been a good deal since
+        t += `Sela: Neither of us has asked the other for a vow. I have not changed my mind about the first night.\n\n`;
       } else {
         t += `Sela: There was one night, and afterward neither of us asked the other for anything. I have not changed my mind about the night.\n\n`;
       }
