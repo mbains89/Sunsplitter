@@ -131,7 +131,7 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
 
 She has pulled the second chair out already. There's half a headset lying on it. "Twenty-three ten," she says, when you've sat down. "Nothing on any band. Commander present. I log you, you know. You come up as weather."
 
-The nothing sounds like rain a long way off. The two of you listen to it for some time. Then her foot finds a rack under the desk and pushes it across to you. It's full of spools, in rows, with dates on them. "Six years of Dawnbreak listening. Most of it sounds like this." The foot taps the rack. "Some of it doesn't. We've time for two."`,
+The nothing sounds like rain a long way off. The two of you listen to it for some time. Then her foot finds a rack under the desk and pushes it across to you. It's full of spools, in rows, with dates on them.\n\nVess: Six years of Dawnbreak listening. Most of it sounds like this. Some of it doesn't. We've time for two.`,
 
   radio_record: () => `There's a gap at the end of the rack, just wide enough for one more.
 

@@ -275,7 +275,7 @@ You can turn off everything that people would only miss. Or you can burn the dri
 
 "The cure is to turn off eleven percent," she says. "It's the blister, half the lamps, and the daylight panels. I came to do it at six this morning.${isAlive("sela") ? ` The panel was running its sunrise. Sela was in front of it with her eyes shut, and one hand up, to feel whether it was warm." She looks at the breaker. "It isn't. I went away again.` : ` I went away again.`} I'd like it to be an order."
 
-Or she can burn the drive capacitors, and everybody keeps their lights. "Those capacitors are also what I need if we ever want the whole of the drive back."`;
+Or she can burn the drive capacitors, and everybody keeps their lights.\n\nMira: Those capacitors are also what I need if we ever want the whole of the drive back.`;
     },
     get choices() {
       return [

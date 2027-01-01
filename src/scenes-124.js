@@ -155,7 +155,7 @@ You've got one free hour before the next watch. Whose is it?`;
 
 "I don't do this," she says. "I want that on the record. I've got a rule about patients."
 
-"I'm not ill."
+You: I'm not ill.
 
 "That's what I told the rule."
 
@@ -165,7 +165,7 @@ It goes on for longer than a pulse takes. The clock goes all the way round. She 
 
 "A hundred and four," she says quietly. "Did you run here?"
 
-"I walked."
+You: I walked.
 
 She hasn't let go. She leans in, or you do.
 
@@ -180,7 +180,7 @@ There's a knock on the hatch. Somebody has got a splinter.`, [
 
 She has a list on the back of her hand.
 
-"One, sit down," she reads. "Two, ask about your day. How was your day?"
+Mira: One, sit down. Two, ask about your day. How was your day?
 
 You tell her. She listens to every word of it, frowning, as if you were a noise in a pump. After a while you notice that the gap isn't there any more. You don't know which of you moved.
 

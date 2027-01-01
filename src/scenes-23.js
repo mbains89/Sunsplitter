@@ -186,7 +186,7 @@ It was his own rule. You stand there for all eleven.`;
     const reply = livesEliasEndReply() || (isAlive("mira") // SUN-CREW-LIVES-01
       ? { who: "mira", text: `Mira has read the small gauge down to nothing twice. "The door held," she says. "He'd checked it three times. It held, and he was on the wrong side of it."` }
       : isAlive("tomas")
-        ? { who: "tomas", text: `Tomas is looking at the hatch that Elias always sat facing. "He watched that at every meal, so that the rest of us could eat," he says. "Who's going to watch it now?"` }
+        ? { who: "tomas", text: `Tomas is looking at the hatch that Elias always sat facing.\n\nTomas: He watched that at every meal, so that the rest of us could eat. Who's going to watch it now?` }
         : isAlive("jiro")
           ? { who: "jiro", text: `Jiro enters it in the nav log, where nobody will look for it. "Elias Kane. Deck four, Station B-four. Final position."` }
           : `The next roster has a gap in it where his name was. Nobody writes in it.`);

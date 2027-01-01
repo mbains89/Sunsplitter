@@ -110,7 +110,7 @@ The circuit won't hold its pressure, and then it won't again, and then it does. 
 
 She counts the empty wrappers before she'll sit down.
 
-"I'm not mended," she says. "I'll do. Who's next?"`;
+Lena: I'm not mended. I'll do. Who's next?`;
   },
   get choices() {
     return [{ text: state.flags.alarm_lena === "half" ? "Leave the sign up on the door." : "Leave the shelf empty, where people can see it.", next: "act3_vault_face" }];

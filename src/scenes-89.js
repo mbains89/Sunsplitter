@@ -408,7 +408,9 @@ She pinches out a leaf.
 
 "I'd have told you, only I wasn't asked about that pocket either. There was somebody breathing in it. You gave me your word on that, and I'd put it somewhere safe." She pinches out another one. "It's only a house. There's a very nice family in it now. They've no children, and they're quiet, and they've never promised me a thing."`;
       const did = state.flags.close_did;
-      let t = dateLateLine("amara") + quarrelLateLine("amara") + homeLateLine("amara") + `${arcGuest() ? `When things were tight` : `While ${closeCrisis()} was bad`}, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too. "I'd sooner you were hungry than talked about," she told you afterward.
+      let t = dateLateLine("amara") + quarrelLateLine("amara") + homeLateLine("amara") + `${arcGuest() ? `When things were tight` : `While ${closeCrisis()} was bad`}, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too.
+
+Amara: I'd sooner you were hungry than talked about.
 
 There's something new on the end of the bean rack. It's a floor plan, on the back of a seed packet. Several people have been at it.${isAlive("jiro") ? ` There's a north arrow, and it's correct.` : ``}${isAlive("elias") ? ` Both doors have been marked in red.` : ``}${isAlive("sela") ? ` There's a very small yellow circle in the kitchen.` : ``}\n\n`;
       t += {
@@ -542,7 +544,7 @@ You tell her what it's called.
       { text: "Walk down there, and knock on the hatch.", next: "lives_back", flag: { close_did: "knock" }, affinity: { vess: 6 },
         reply: [{ who: "vess", text: `"You're coming in very loud," says the radio. "You're at eight meters. You're at two." You knock. She turns round, and opens it, and she's gone pink to the ears. "Hello," says Vess, into the radio.` }] },
       { text: "Go down there, and sit with your back to the other side.", next: "lives_back", flag: { close_did: "backs" }, trust: { vess: 4 }, affinity: { vess: 4 },
-        reply: [{ who: "vess", text: `You sit down with the hatch between your back and hers. It's cold, and then there's a patch of it that isn't. "I can't see your face," says Vess. "No," you say. "That's very good," she says. "Whose idea was that?"` }] }
+        reply: [{ who: "vess", text: `You sit down with the hatch between your back and hers. It's cold, and then there's a patch of it that isn't.\n\nVess: I can't see your face.\n\nYou: No.\n\nVess: That's very good. Whose idea was that?` }] }
     ]
   },
 

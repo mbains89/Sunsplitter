@@ -109,7 +109,7 @@ Well, then, you say.
 
 ${quarrelFact("mira")}
 
-She's holding the washer. She turns it over, and turns it back. "When you tell me a thing, I stop checking it. I don't do that with anybody else. It was very restful. Now I've got to go back and check all of them."`,
+She's holding the washer. She turns it over, and turns it back.\n\nMira: When you tell me a thing, I stop checking it. I don't do that with anybody else. It was very restful. Now I've got to go back and check all of them.`,
     said: ["\"It was shut, Mira.\"", `"That's luck," says Mira. "I don't build on luck. I've seen what it looks like afterward." She puts the washer in her pocket, with the other washers. It was the only one that didn't have a job, and she'd given it one.`],
     sorry: ["\"I'm sorry. I should've said that I didn't know.\"", `"Yes," says Mira. She gets out her pencil. "How many others were there?" You have to think about it. "About five," you say. She has started to write it down, and she stops. "That's another one," says Mira.`],
     left: ["\"It's six in the morning.\" Turn over.", `"It's eight minutes to," says Mira. Then there's only the wall to look at. She stands there for a while. You know that she's still there, because she hasn't told you that she's going.`]

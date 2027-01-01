@@ -422,9 +422,9 @@ She tucks the blanket in. It was tucked in already.
   sela: {
     sent: gone => `${pressAir() ? `Sela has to stop in the middle of her sentences now, to breathe. She won't make them any shorter.` : `Sela can't hold a brush by herself yet. There's half a circle on the wall over the bunk, from before, and she sits and looks at it with her bandages in her lap.`}
 
-"I ${gone ? "went in there, and you let me stay" : "put my circle on the slate, and you left it"}," says Sela. "All my life I had wanted to be asked for something. I had thought that it would feel larger.
+Sela: I ${gone ? "went in there, and you let me stay" : "put my circle on the slate, and you left it"}. All my life I had wanted to be asked for something. I had thought that it would feel larger.
 
-"I said the names, to pass the time. I mean the ones who have names. When I had got to the end I thought, the Commander is outside this door, and knows that I am here, and is not coming in. I thought that this was right. I was glad that you were somebody who could do it."
+Sela: I said the names, to pass the time. Then I thought, the Commander is outside this door, and is not coming in. I thought that this was right. I was glad that you could do it.
 
 She thinks about the next part for so long that you wonder if there is one.
 

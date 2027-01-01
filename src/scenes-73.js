@@ -64,7 +64,7 @@ registerScenes({
     onEnter: () => { if (isRecovered("tomas") || leftBehind("tomas")) return "act2_spine_next"; },
     text: () => {
       if (toldThird()) return THIRD_LATE.left_tomas(); // SUN-THIRD-RUN-05
-      let t = `You've said no, and the ship goes on the way it was going. Tomas's green light is still there, aft and a little below. Each time you look it's only slightly smaller.`;
+      let t = `You've kept your course, and the ship goes on the way it was going. Tomas's green light is still there, aft and a little below. Each time you look it's only slightly smaller.`;
       if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. "Read that back to me." You do. She leaves the board on that page.`;
       if (isAlive("jiro")) t += `\n\n"I could have done it on half," says Jiro. He says it to the plot, and not to you.`; // the blister was reached first (SUN-COURSE-MAP-01)
       t += `

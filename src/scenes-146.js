@@ -115,7 +115,7 @@ ${crowd.text}
 
 Jiro is in the middle of it with his arm up, and nobody's looking.
 
-"The error is enormous," he tells you, over the noise. You've never seen anybody so happy about a number.`;
+Jiro: The error is enormous.\n\nYou've never seen anybody so happy about a number.`;
       if (state.flags.want_jiro === "sent" && sent) return `You sent ${crew[sent].first} to hold Jiro's lamp, one night when you couldn't. That was weeks ago, and ${crew[sent].first} has gone every night since.
 
 You go up at four to see. They're arguing about rulers. There's a cup on the chart, and nobody has ever been allowed to put a cup on the chart.

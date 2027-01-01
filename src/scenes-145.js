@@ -321,7 +321,7 @@ She's wet to the shoulders. ${state.flags.months ? `"I said nine days," says Mir
 
 She doesn't look pleased.
 
-"I should have told you that I was frightened. I thought you'd see it from the number."`;
+Mira: I should have told you that I was frightened. I thought you'd see it from the number.`;
       if (state.flags.want_mira === "apart") return `There was a crack in the heater, as long as a fingernail. Mira mended it, and the water has been hot for weeks. Tonight you find her on the floor in front of it, in the dark.
 
 "It isn't doing anything," says Mira.
