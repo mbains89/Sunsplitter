@@ -167,7 +167,7 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-"I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}"
+Elias: I want the keys. ${f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;
@@ -249,20 +249,16 @@ He never sits in your chair. He stands next to it. From the corridor, late, you 
     image: "images/quiet_elias.jpg",
     onEnter: () => { if (!isAlive("elias")) return "faction_split"; },
     text: () => {
-      let t = `On the sixth night he knocks. It is 0210. He has the keys in one hand and a parts list in the other, and he hasn't slept.
+      let t = `On the sixth night Elias knocks on your door. He hasn't slept. He has the keys to the ship in one hand, and a list of parts in the other.
 
-"Heater's out in row B," he says. "Heater's out in row D. I've got parts for one."
-
-You wait.
-
-"Both rows have people in them. Both rows asked." He looks at the list. "I can make either one stick. I can't pick it. I went through your logs to see what rule you use."
+Elias: Heater's out in row B. Heater's out in row D. I've got parts for one. Both rows have people in them. Both rows asked.
 
 He sits down on the end of your bunk. In all this time you have never seen him sit on anything that wasn't his.
 
-"You haven't got one," he says. "You pick. Then you go and live in there with it."`;
-      if (state.flags.file_days === "watch") t += `\n\nHe turns the keys over. "Six days. They all did what I said. I kept waiting for somebody to come up at 0300 and tell me I was wrong. You came up. You didn't say it."`;
-      else t += `\n\nHe turns the keys over. "Six days. They all did what I said. I kept waiting for somebody to tell me I was wrong."`;
-      t += state.flags.file === "yielded" ? `\n\nHe puts the keys down on your blanket. "I'll want that receipt," he says.` : `\n\nHe puts the keys down on your blanket.`;
+Elias: I can make either one stick. I can't pick it. I went through your logs to see what rule you use. You haven't got one. You pick. Then you go and live in there with it.`;
+      if (state.flags.file_days === "watch") t += `\n\nElias: Six days. They all did what I said. I kept waiting for somebody to come up at 0300 and tell me I was wrong. You came up. You didn't say it.`;
+      else t += `\n\nElias: Six days. They all did what I said. I kept waiting for somebody to tell me I was wrong.`;
+      t += state.flags.file === "yielded" ? `\n\nHe puts the keys down on your blanket.\n\nElias: I'll want that receipt.` : `\n\nHe puts the keys down on your blanket.`;
       return t;
     },
     choices: [

@@ -142,7 +142,7 @@ Except for thirty-three.`;
 
 She lets you look at her for as long as you need to.
 
-"They were growers. They'd have a right laugh at this, the pair of them, laid out like fish. I've a bed at the end lying empty. It's the best soil I have. I've been saving it, and I never knew for what."`;
+Amara: They were growers. They'd have a right laugh at this, laid out like fish. I've a bed at the end lying empty. It's the best soil I have. I've been saving it, and I never knew for what.`;
       else t += `\n\nOn the pillow of thirty-one there is a page out of the growing manual. The heading is SOIL, IMPROVEMENT OF. Somebody has underlined four words in pencil: anything once alive will.`;
       if (isAlive("sela")) t += `\n\n"They asked for a berth," says Sela. "I have been thinking about the word. It is also what one gives a ship, when it has finished."`;
       return t;

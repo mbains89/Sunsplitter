@@ -39,17 +39,17 @@ Tomas: It was the seed or me, out there in the annex. I did it with a pencil, ev
 
   pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
 
-Jiro is at the tracker board with a grease pencil, and he has drawn one line on it, with a mark at the end. Vess has brought her night log. She has it open against her chest, facing out, like somebody holding up a baby.
+It's about where the ship is. Jiro has a grease pencil, and one line on the board. Vess has her night log open against her chest, facing out, like somebody holding up a baby.
 
-"Hull ID, bearing, signal strength," she says. "Every night for eleven months, and I didn't skip my birthday. That's you, going by. That's a track."
+Vess: Bearing and signal strength, for eleven months, and I didn't skip my birthday. That's you, going by.
 
-"It's three hundred and thirty bearings," says Jiro. "Taken from a wreck that was turning. This is one position." He puts the pencil on it. "Forty kilometers either way. I've got more than one source, and you're one of them."
+Jiro: It's three hundred and thirty bearings, taken from a wreck that was turning. This is one position. Forty kilometers either way.
 
-"I'm the one that was awake," says Vess. "Dawnbreak kept two logs, eyes and ears. When they split, we flew the one with somebody left to argue for it."
+Vess: It was a wreck with somebody awake in it.
 
 Nobody says anything to that. Jiro writes the time down, because it's what he does when nobody says anything.
 
-"There's only one helm," says Vess to you. "So whose is it?"`,
+Vess: There's only one helm. So whose log is it, Commander, his or mine?`,
 
   patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 

@@ -170,7 +170,9 @@ You're the only one who has it. There's a small light on the panel, to tell you 
 
 "That's Reyes, talking," he says. "The others I only knew to nod to. I know what they're called now."
 
-By second shift everybody has heard it. He plays it in the mess, once, as loud as it'll go, and he stands next to the speaker. "They'd got them in a line," he tells the room, when it's over. "They were doing it properly. That's the report."
+By second shift everybody has heard it. He plays it in the mess, once, as loud as it'll go, and he stands next to the speaker until it's over.
+
+Elias: They'd got them in a line. They were doing it properly. That's the report.
 
 Nobody gets much done that day.`;
     },
@@ -199,7 +201,9 @@ Elias plays it three times. He has spent his life standing next to doors. "There
 
 Elias is in the mess when it plays. He hears it standing up, holding a tray, with everybody else.
 
-"You said: if Deck Four comes back, I hear it from you first." He isn't loud about it. "I heard it from the wall."`;
+Elias: You said: if Deck Four comes back, I hear it from you first. I heard it from the wall.
+
+He isn't loud about it.`;
     },
     get choices() { return [ { text: "Take it. He's right.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },

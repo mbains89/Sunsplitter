@@ -78,7 +78,7 @@ registerScenes({
       let t = lateHour("lena") ? `Down-corridor, the medbay channel light is still burning past cycle-turn. The prescription stands.\n\n` : ``;
       t += `The sterilizer hood is dark for once, and the medbay smells like tea instead of antiseptic — real leaves, hoarded from somewhere, steaming in two specimen cups. That's the hour, right there: steam you can watch rise, going nowhere, answering no alarm.\n\n`;
       t += `Two paper folders on the exam table, her handwriting on both. "Succession notes," she says. "Every living body on this ship, what keeps it running, in the order the next person will need to know it. Handwriting, because handwriting survives power loss and I won't."\n\n`;
-      t += `Then the other folder, thinner. "How I want the clock to end. Short version: when it runs out, no last dose. I want the last hour, not the last treatment. Awake. Working if I can stand, watching someone competent work if I can't. Cause of death gets logged as the exposure. It did the work; it gets the credit."\n\n`;
+      t += `Then the other folder, thinner.\n\nLena: How I want the clock to end. Short version: when it runs out, no last dose. I want the last hour, not the last treatment. Awake. Working if I can stand, watching someone competent work if I can't.\n\nLena: Cause of death gets logged as the exposure. It did the work; it gets the credit.\n\n`;
       if (state.flags.lena_regen) {
         t += `"The treatment bought me steadiness, not distance. Worth it. I'd sign for it again."\n\n`;
       } else {

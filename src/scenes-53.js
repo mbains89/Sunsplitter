@@ -83,7 +83,7 @@ registerScenes({
       const next = state.promises.sela === "made" && isAlive("sela") ? "prom_price" : "breath_hub";
       const given = isAlive("tomas")
         ? [{ who: "tomas", text: `Tomas nods. He looks round, to see that everybody got that.` },
-           { who: "tomas", text: `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."` }]
+           { who: "tomas", text: `Tomas: Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it.` }]
         : [accusers ? `You say it where people can hear. Nobody comes and stands next to you while you do.`
              : `You say it out loud. It's very quiet afterward.`,
            `There are still some ways to do this. None of them is a nice one.`];

@@ -154,9 +154,9 @@ Vess is four paces behind him. She has been there for three nights. He hasn't tu
 
 "She checks what I've checked," says Elias. "Every one."
 
-"He missed one."
+Vess: He missed one.
 
-"I didn't miss it."
+Elias: I didn't miss it.
 
 "He logs twelve exits," says Vess. "There are thirteen. The last one's the collar I came in by. He logs it as a wall."
 

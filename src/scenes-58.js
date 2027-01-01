@@ -85,7 +85,7 @@ function cardsResult(outcome) {
 const CARD_TALK = {
   lena: {
     real: `Lena reads her cards the way she reads a scan, once and fast. "It's terminal," she says. "Your hand, not mine. Eighty-five percent, give or take four. I'd tell the family to come now."`,
-    realAgain: `"You want a second opinion? Same doctor, same chart. Eighty-five. You should have come in sooner."`,
+    realAgain: `Lena: You want a second opinion? Same doctor, same chart. Eighty-five. You should have come in sooner.`,
     bluff: `Lena looks at her cards, and then at you. "Don't worry about a thing," she says. "Everything will be fine."`,
     bluffAgain: `"Really," Lena says, and pats the table near your hand. "It's nothing. You'll be fine."`,
     won: `She turns them over. There is nothing there, in four suits.\n\n"I told you it would be fine," Lena says. "When have I ever told anybody that?"`,
@@ -125,7 +125,7 @@ const CARD_TALK = {
     bluff: `Mira arranges her cards, and then arranges them back.\n\n"This is probably a strong hand," she says.`,
     bluffAgain: `"Probably," Mira says again. She is looking at the wall.`,
     won: `She turns over a straight with a hole in the middle of it.\n\n"There's a fault in this hand," Mira says. "It's in the middle. It was there when I spoke."`,
-    lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\n"I gave you the figure. You called against the figure. I'd like to understand the mechanism."`,
+    lost: `She lays down the hand, and then she lays down the arithmetic, which is worse.\n\nMira: I gave you the figure. You called against the figure. I'd like to understand the mechanism.`,
     fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I'm allowed to be disappointed about the data."`,
     ask: [
       { text: "Ask about the best thing she ever fixed.", reply: `"A music box," Mira says. "I was nine. The root cause was a hair. It played for four seconds, and then I took it apart again, to find out why it had made my mother cry." She squares her cards. "I didn't isolate that fault."` },
@@ -234,9 +234,11 @@ const CARD_PRIVATE = {
 
 You take the first hand, and the second. On the third she looks at her cards, and then at you over the top of them, and says very sweetly, "Everything is going to be fine."
 
-"That's a bluff."
+You: That's a bluff.
 
-"That's a symptom." By then she is down to her watch. She takes it off last and lays it on its face, where neither of you can read it. Then she clears the couch of cards with one foot and pulls you down onto it by the collar.
+Lena: That's a symptom.
+
+By then she is down to her watch. She takes it off last and lays it on its face, where neither of you can read it. Then she clears the couch of cards with one foot and pulls you down onto it by the collar.
 
 She is thorough. She has opinions about pace, and she gives them against your ear until she loses the thread, and then she has to put her own hand over her own mouth, because the ward is quiet and sound carries.
 
@@ -284,7 +286,7 @@ She is warm all the way down. She keeps her eyes on yours and moves your hands w
 
 On the seventh she checks her cards, and then she checks you. She does not hurry the answer. "I feel lucky," she says.
 
-"Is that a report?"
+You: Is that a report?
 
 "Yes." It comes slowly, at human speed, and a flush climbs her neck with it. "It isn't about the cards."
 
@@ -312,7 +314,7 @@ registerScenes({
         if (isAlive("elias")) t += `Elias has taken the seat that faces the hatch.\n\n`;
         if (isAlive("vess")) t += `Vess sits very straight, like somebody waiting for a briefing on fun.\n\n`;
         t += `"House rules," Tomas says. "You sit across from one person. They look at their cards and tell you one thing about them, out loud, and it's allowed to be a lie. Then you call it or you fold. Whoever wins the hand asks one question, and the other one answers it straight. Three hands, because people have shifts."\n\n`;
-        t += `He cuts the deck. "I'll give you this for nothing. I've sat up nights with a great many people, and not one of them could lie in their own voice. They have to borrow somebody else's. So listen for the stranger."`;
+        t += `He cuts the deck.\n\nTomas: I'll give you this for nothing. I've sat up nights with a great many people, and not one of them could lie in their own voice. They have to borrow somebody else's. So listen for the stranger.`;
         return t;
       }
       if (!cardsOver()) {
@@ -373,8 +375,8 @@ registerScenes({
       const who = cardsAcross();
       if (!who) return [{ text: "Turn back to the table.", next: "cards_table" }];
       const opts = [
-        { text: "Call it.", next: "cards_show", flag: cardsResult(cardsBluffing() ? "won" : "lost") },
-        { text: "Fold.", next: "cards_table", flag: cardsResult("fold"), reply: [{ who, text: CARD_TALK[who].fold }] }
+        { text: "Call it. You think it's a lie.", next: "cards_show", flag: cardsResult(cardsBluffing() ? "won" : "lost") },
+        { text: "Fold. You think it's true.", next: "cards_table", flag: cardsResult("fold"), reply: [{ who, text: CARD_TALK[who].fold }] }
       ];
       if (!state.flags.cards_tell) opts.push({ text: "\"Say that again.\" The table allows it once a night.", next: "cards_hand", flag: { cards_tell: state.flags.cards_vs } });
       return opts;

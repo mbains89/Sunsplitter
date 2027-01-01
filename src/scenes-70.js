@@ -96,11 +96,11 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
     onEnter: () => { if (!tugCompanion()) return "vault_voice"; },
     text: () => {
       const who = tugCompanion();
-      let t = `The cabin is about the size of a lift. There is frost on every surface.
+      let t = `The cabin is about the size of a lift, and there's frost on everything.
 
-There are two seats and there are two people in them, belted in, facing forward. They have green shoulder patches: ring hydroponics. A thermal blanket has been tucked around them both.
+There are two people in the two seats, belted in, facing forward. They've been dead for a long time. They have green shoulder patches: ring hydroponics. There's one thermal blanket round them both.
 
-There was one suit aboard. They didn't use it for themselves. Its heater pack is strapped to a work boot on the deck between the seats. Its helmet is upside down on top of the boot, with the last air line taped in at the collar. The boot is full of soil. In the soil, under the helmet, there is a lemon tree. It is as tall as your hand is long, and it has nine leaves.
+There was one suit aboard, and neither of them is wearing it. Its heater is strapped to a work boot on the deck between the seats. Its helmet is upside down on top of the boot, with the last air line taped in. The boot is full of soil. In the soil, under the helmet, there is a lemon tree, as tall as your hand is long. It has nine leaves.
 
 It is alive.
 
@@ -124,16 +124,14 @@ They did the sums on the wall, in pencil. One suit, two people: twenty hours eac
       const who = tugCompanion();
       let t = `The sender is taped up beside the left-hand seat. It says two things, turn about.
 
-The first is a crew ID. There are three hundred and forty-one of them in your own inventory system, and it asks for them politely every morning.
+The first is a crew number, off your own ship's list. There are three hundred and forty-one people on that list, and the ship asks for all of them, politely, every morning.
 
-The second is the coordinates. They don't match any star, because they were never meant for a star. Deck two. Row C. Berths thirty-one and thirty-two.
-
-They were docking the way they had been taught to. You give the ship your berth number, and the ship opens the door.`;
+The second is a berth. Deck two. Row C. Thirty-one and thirty-two. They were docking the way they'd been taught to. You give the ship your berth number, and the ship opens the door.`;
       if (isAlive("elias")) {
-        t += who === "elias" ? `\n\nElias has read the tags on their coveralls. He reads them again.` : `\n\n"Read me the berths," Elias says over the radio. You read them. The channel stays open for some time with nothing on it.`;
+        t += who === "elias" ? `\n\nElias has read the tags on their coveralls. He reads them again.` : `\n\nYou read the berths out to Elias, over the radio. The channel stays open for some time with nothing on it.`;
         t += state.past_known_by && state.past_known_by.elias
-          ? `\n\n"I told you two specialists never made the ring," he says. "I had that wrong. They made it. We'd gone."`
-          : `\n\n"I struck those two," he says. "Two names came off the list so that yours could clear. I had it that they never made the ring. I had that wrong. They made it. We'd gone."`;
+          ? `\n\nElias: I told you two specialists never made the ring. I had that wrong. They made it. We'd gone.`
+          : `\n\nElias: I struck those two. Two names came off the list so that yours could clear. I had it that they never made the ring. I had that wrong. They made it. We'd gone.`;
       }
       if (who && TUG_COMPANY[who].berths) t += `\n\n${TUG_COMPANY[who].berths}`;
       t += `\n\nThe lamp blinks. The sender goes round again, and asks.`;

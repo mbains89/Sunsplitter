@@ -223,7 +223,9 @@ He's in the lock with his helmet under his arm. The second key is in the panel. 
 
 You did say two.
 
-"It'll go in a hard burn. You know it will. You took it off because it was me." He isn't angry. He's stating the position. "You don't get to do that with two keys. That's what the other one's for."`,
+Elias: It'll go in a hard burn. You know it will. You took it off because it was me. You don't get to do that with two keys. That's what the other one's for.
+
+He isn't angry. He's stating the position. It takes both keys to open the lock.`,
     choices: [
       { text: "\"Go on, then. I'll hold the line.\"", next: "later_back", effects: { integrity: 4 }, flag: { file_late: "his" }, trust: { elias: 8 },
         reply: [{ who: "elias", text: `It takes him fifty minutes. You don't talk. When he comes in, there's frost on his eyebrows, and he looks ten years younger. "Strut's done," says Elias. He takes the key out, and wipes it, and puts it in his top pocket. "I'd have done it anyway," he says. "It was better like that."` }] },

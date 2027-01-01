@@ -138,8 +138,8 @@ registerScenes({
       let t = `Amara doesn't look at you while she cuts the old plants down. She does the oldest ones first, and she does them with her own knife.\n\n`;
       t += `"These were to be the first thing planted, wherever we got to," she says. "Now they're a filter, the creatures."\n\n`;
       // SUN-ROMANCE-ARC-04 (L-050): the private debt lands inside the hard decision. Text only.
-      if (state.romance.amara && state.flags.amara_vent_delayed) t += `"I kept roots alive on your name once, love, and the ship paid for it on the board. This is the roots paying it back. Don't you go feeling even."\n\n`;
-      else if (state.romance.amara) t += `"Don't stand there owing me, love. Stand there breathing."\n\n`;
+      if (state.romance.amara && state.flags.amara_vent_delayed) t += `Amara: I kept roots alive on your name once, love, and the ship paid for it on the board. This is the roots paying it back. Don't you go feeling even.\n\n`;
+      else if (state.romance.amara) t += `Amara: Don't stand there owing me, love. Stand there breathing.\n\n`;
       t += `It's loud. Nobody had told you that it would be loud. There are the blowers, and there are the stems going through the grille. Half the bay's a brown mat already, and the air has begun to turn. The ration boards aren't going to get over it.`;
       return t;
     },
