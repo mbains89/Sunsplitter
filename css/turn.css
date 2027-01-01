@@ -86,6 +86,7 @@
 #app.turn-over > #scene-image-wrap.picture-covered::after { top: 10px; bottom: auto; }
 #app.turn-over > #main { z-index: 1; padding: 0 14px; background: none; overscroll-behavior: contain; scrollbar-width: none; }
 #app.turn-over > #main::-webkit-scrollbar { display: none; }
+#app.turn-over > #main.turn-fades { --fade: linear-gradient(#0000, #0003 calc(var(--fade-top) * 0.45), #000 var(--fade-top), #000 calc(100% - var(--fade-foot)), #0002); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
 #app.turn-over #game-screen { position: relative; min-height: 100%; max-width: 600px; margin: 0 auto; padding: 8px 0 10px; justify-content: flex-end; }
 #app.turn-over #main #story { margin: 0; padding: 0; cursor: pointer; }
 #app.turn-over #main #choices { margin-top: 12px; }
@@ -109,6 +110,7 @@
 #app.turn-over:not(.turn-back) .scene-text > * { transition: none; } /* what has been read is gone at once: it would slide over the faces on its way out */
 #app.turn-over .scene-text > .turn-past.spoken:has(> .face-crop) { display: grid; }
 #app.turn-over:is(.turn-back, .turn-whole) .scene-text > * { opacity: 1; }
+#app.turn-over.turn-back .scene-text > * { transition: opacity 0.5s; }
 #app.turn-over #choices > button { background: var(--choice); border-color: transparent; }
 #app.turn-over #choices > button.disabled { background: #171c22f7; }
 #app.turn-over #choice-question { padding: 5px 12px 6px; border-radius: 8px; background: var(--bubble); }
