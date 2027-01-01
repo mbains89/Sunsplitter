@@ -134,7 +134,7 @@ Mira: That's a crack. It holds for ten months, plus or minus four.
 
 Mira: If I report the crack, I report what I did. Every third night I look for an engineering reason not to. There isn't one.
 
-Mira: I haven't found one. What do I do?`,
+Mira: So what do I do?`,
     kept: { text: "\"Mend it at night. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
       reply: `Mira: One bead every third night. It'll take fifteen weeks. I can do that without being asked a question.
 

@@ -85,18 +85,20 @@ registerScenes({
     image: "images/observation_reckon_3.jpg",
     onEnter: () => { if (!wayBackAhead()) return lastScene(); },
     text: () => {
-      let t = `You say it on the open channel, so that nobody has to hear it from somebody else. We're turning around. We're going back to Earth.
-
-For a while there is only the sound of the fans. Then people start to come up to the bridge. Nobody has called them.\n\n`;
-      t += isAlive("jiro") ? `"I have the heading," Jiro says. "I've run it every night since the blister, after the real one. I don't log it." He puts it on the board. "It's longer back than it was out, and I can't give you a date that I'd sign."\n\n`
-        : `The heading isn't hard. It's the one you came out on, read backwards. First she has to stop, and then she has to fall. It's longer back than it was out, and there is nobody aboard who could sign you a date.\n\n`;
-      if (isAlive("mira")) t += `"The drive has one burn in it that's long enough to stop us," says Mira. "One. I want everyone to have heard me say the number."\n\n`;
-      if (isAlive("lena")) t += `"It's longer than I've got, probably," Lena says. She says it to the whole room, in the voice that she uses for other people's results. "That isn't a vote. I just don't want anybody to find it out by doing the sum. I'd still like to be pointed at it."\n\n`;
-      if (isAlive("tomas")) t += `"There might be soil," says Tomas. "There might not. I've planted on worse odds than that."\n\n`;
-      if (isAlive("amara")) t += `"I've kept their trays going," says Amara. "My shift's. Their names are still on the ends. I'd like to hand somebody back their own lettuce, love, and say sorry about the wait."\n\n`;
-      if (isAlive("vess")) t += `"I've never been," says Vess. Everybody looks at her. "What? I was born on a ship. My mother had a mug with it on."\n\n`;
-      if (isAlive("elias")) t += `Elias has been counting who came up and who didn't. "Not everybody," he says to you quietly. "They're not angry. They'd packed, that's all. In their heads. They'd packed for the other place."\n\n`;
-      t += `What nobody says is what they are all looking at you to say. You left because it was ending. Nobody aboard saw the end of it.`;
+      // SUN-EVERY-SCENE-02: Jiro and Mira have the facts, and two of the others answer. Which two goes round from run to run.
+      let t = `You say it on the open channel, so that nobody has to hear it from somebody else. You're turning round. You're going back to Earth. After a minute people start to come up to the bridge.\n\n`;
+      t += isAlive("jiro") ? `Jiro: I have the heading. I've run it every night since the blister, after the real one. It's longer back than it was out, and I can't give you a date that I'd sign.\n\n`
+        : `The heading isn't hard. It's the one you came out on, read backwards. It's longer back than it was out, and there's nobody aboard who could sign you a date.\n\n`;
+      if (isAlive("mira")) t += `Mira: The drive has one burn in it that's long enough to stop us. One. I want everybody to have heard me say the number.\n\n`;
+      const say = {
+        lena: `Lena: It's longer than I've got, probably. That isn't a vote. I'd still like to be pointed at it.`,
+        tomas: `Tomas: There might be soil, and there might not. I've planted on worse odds than that.`,
+        amara: `Amara: I've kept their trays going, my shift's. I'd like to hand somebody back their own lettuce, love, and say sorry about the wait.`,
+        vess: `Vess: I've never been. What? I was born on a ship. My mother had a mug with it on.`
+      }, here = Object.keys(say).filter(isAlive), at = runRound() * 2 % (here.length || 1);
+      for (const who of [...here.slice(at), ...here.slice(0, at)].slice(0, 2)) t += `${say[who]}\n\n`;
+      if (isAlive("elias")) t += `Elias: They haven't all come up, Commander. They're not angry. They'd packed for the other place, that's all.\n\n`;
+      t += `You left because the Earth was ending, and nobody aboard saw the end of it. They're all looking at you. Why are you going back?`;
       return t;
     },
     get choices() {
@@ -107,7 +109,7 @@ For a while there is only the sound of the fans. Then people start to come up to
         { text: `"I want to go home. I don't have a better reason."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "home" },
           reply: isAlive("tomas") ? [`Somebody at the back sits down on the deck and puts a sleeve across their face.`, { who: "tomas", text: `"There isn't a better one," says Tomas.` }]
             : [`Somebody at the back sits down on the deck and puts a sleeve across their face.`] },
-        { text: `"I don't know what's there. I won't guess, and I won't let you think I'm not guessing."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "unknown" },
+        { text: `"I don't know what's there. I won't guess."`, next: "turn_over", effects: { cohesion: 1 }, flag: { turn_why: "unknown" },
           reply: isAlive("jiro") ? [{ who: "jiro", text: `"Insufficient data," says Jiro. It is the kindest that you have ever heard him sound. "Thank you, Commander. I was going to have to say it if you didn't."` }]
             : [`It isn't what they came up here for. All the same, nobody goes back down until you do.`] }
       ];
@@ -120,27 +122,25 @@ For a while there is only the sound of the fans. Then people start to come up to
     image: "images/ship_exterior_2.jpg",
     text: () => {
       const out = turnStillOutbound(), names = inWords(out), vault = state.flags.vault_sacrifice !== "living";
-      let t = `She goes over end for end with the drive shut down, so slowly that it takes a whole watch. The stars slide the wrong way along the glass. ${state.flags.patch === "aborted" ? `Everybody's listening for Deck 4. At this speed it doesn't make a sound.` : `People hold on to things, though there's no need to.`}
+      let t = `The ship goes over end for end, so slowly that it takes a whole watch. ${state.flags.patch === "aborted" ? `Everybody's listening for Deck 4. At this speed it doesn't make a sound.` : `People hold on to things, though there's no need to.`} When she stops, there's a light in the forward window that has been behind you since the day you left.
 
-When she stops, there is a light in the forward window with no size to it at all. It has been behind you since the day you left. It's bright enough to put the shadow of your hand on the console.
-
-Turning her was free. She is still going the other way, tail first, as fast as she ever was.\n\n`;
-      if (out.length) t += `So is everything else that this ship ever let go of. ${isAlive("jiro") ? `"${names} ${out.length > 1 ? "are" : "is"} still on the old heading," Jiro says. He has them on the plot. He always has. "${out.length > 1 ? "They" : "That one"} won't slow down. We're the ones who turned."` : `${names} ${out.length > 1 ? "are" : "is"} still out there on the old heading, and won't slow down. You're the ones who turned.`}\n\n`;
-      t += isAlive("mira") ? `"Now we stop her," says Mira. "I can do it hard, and the frame pays. I can do it soft, and it takes so long that the stores pay. Or I can do it with less ship." She doesn't look at anyone. "The vault is the heaviest thing aboard that nobody lives in."\n\n`
-        : `Now you have to stop her. Do it hard, and the frame pays. Do it soft, and it takes so long that the stores pay. Or do it with less ship. The vault is the heaviest thing aboard that nobody lives in.\n\n`;
-      t += `Anything you unbolt before the burn will not stop when you do. It will go on along the old course by itself, all the way out to the cold world on the chart, with ${vault ? "everyone in it" : "whoever is still in it"} asleep.`;
-      if (isAlive("sela")) t += `\n\n"They were always going there," Sela says. "It is we who were only taking them." She has gone a bad color. "I am not advising you. I am telling you that I would understand it."`;
+That was the easy part. She's pointing at home now, and she's still going the other way, as fast as she ever was.\n\n`;
+      if (out.length) t += `So is everything else that this ship ever let go of. ${isAlive("jiro") ? `"${names} ${out.length > 1 ? "are" : "is"} still on the old heading," says Jiro. He has them on the plot. He always has. "${out.length > 1 ? "They" : "That one"} won't slow down. We're the ones who turned."` : `${names} ${out.length > 1 ? "are" : "is"} still out there on the old heading, and won't slow down. You're the ones who turned.`}\n\n`;
+      t += isAlive("mira") ? `Mira: Now we have to stop her. I can do it hard, and it hurts the hull. I can do it gently, and it takes so long that we go hungry.\n\nShe doesn't look at anybody.\n\nMira: Or I can do it with less ship. The vault's the heaviest thing that we've got.\n\n`
+        : `Now you have to stop her. Do it hard, and it hurts the hull. Do it gently, and it takes so long that you go hungry. Or do it with less ship. The vault's the heaviest thing that you've got.\n\n`;
+      t += `Whatever you unbolt won't stop when you do. The vault would go on by itself, all the way out to the cold world on the chart, with ${vault ? "everyone in it" : "whoever is still in it"} asleep.`;
+      if (isAlive("sela")) t += `\n\nSela: They were always going there. It is we who were only taking them. I am not advising you. I am telling you that I would understand it.`;
       return t;
     },
     get choices() {
       return [
-        { text: "Hard. Let the frame pay for it.", next: "turn_cost", requires: { integrity: { min: 24 } }, effects: { integrity: -8 }, flag: { turn_stop: "frame" },
+        { text: "Stop hard. The hull takes the damage.", next: "turn_cost", requires: { integrity: { min: 24 } }, effects: { integrity: -8 }, flag: { turn_stop: "frame" },
           reply: isAlive("mira") ? [`It lasts a quarter of an hour. In the eighth minute something aft lets go with a bang, and everybody waits to find out what it was.`, { who: "mira", text: `"That was a door," says Mira, at last. "We can live without that door."` }]
             : [`It lasts a quarter of an hour. In the eighth minute something aft lets go with a bang, and everybody waits to find out what it was. It was a door. You can live without it.`] },
-        { text: "Soft. We'll eat less, and take longer.", next: "turn_cost", requires: { supplies: { min: 10 } }, effects: { supplies: -10 }, flag: { turn_stop: "stores" },
+        { text: "Stop gently. It takes longer, and we eat less.", next: "turn_cost", requires: { supplies: { min: 10 } }, effects: { supplies: -10 }, flag: { turn_stop: "stores" },
           reply: isAlive("tomas") ? [{ who: "tomas", text: `"I've fed people on less," says Tomas. "Not nicer people." He takes the chalk, and he changes the board himself, so that nobody has to watch you do it.` }]
             : [`The board in the galley is changed that night. The burn is so soft that a cup of water on the table hardly leans.`] },
-        { text: "Cut the vault loose. Let it go on without us.", next: "turn_cost", flag: { turn_stop: "vault" },
+        { text: "Cut the vault loose. It goes on without us.", next: "turn_cost", flag: { turn_stop: "vault" },
           reply: isAlive("sela") ? [`Sela asks to close it herself. She is in there for an hour. When she comes out, there is yellow on her fingers.`, { who: "sela", text: `"I have left them one," she says. "On the inside, where they will see it first."`}, `The bolts go. For a moment the vault hangs there beside you. Then your own drive lights, and the vault draws ahead along the old road, dark, in no hurry. It isn't leaving. You are.`]
             : [`It takes four hours to unbolt. Somebody has written on the outer hatch, in grease pencil: GO ON, WE FORGOT SOMETHING.`, `The bolts go. For a moment the vault hangs there beside you. Then your own drive lights, and the vault draws ahead along the old road, dark, in no hurry. It isn't leaving. You are.`] }
       ];
@@ -152,29 +152,27 @@ Turning her was free. She is still going the other way, tail first, as fast as s
   turn_watch: {
     image: "images/time_pass.jpg",
     text: () => {
-      let t = `It takes as long as it takes. Nobody puts a count on the wall. After a while you find out that everybody has one, and that no two of them agree.
-
-People change. Hair is cut, badly. A child's coat turns up at the bottom of a locker, belonging to nobody aboard, and it gets washed and hung up with the others.\n\n`;
+      let t = `It takes months to get back. Nobody puts a count on the wall. After a while you find out that everybody has one, and that no two of them agree.\n\n`;
       if (isAlive("lena")) t += `Lena has stopped telling you her number, and you've stopped asking. She's thinner, and she is never late for a shift. "I'm being very interesting," she says. "Medically. I'm taking notes."\n\n`;
       if (isAlive("jiro")) t += `One night Jiro logs that the Sun has a width. He measures it four times. Then he goes and wakes people up to tell them, one door after another, and nobody minds.\n\n`;
       else t += `One night the Sun has a width. Whoever is on watch goes and wakes people up to tell them, one door after another, and nobody minds.\n\n`;
-      t += `The dish points forward now, on the old channel. There is hiss on it. `;
-      t += isAlive("vess") ? `"It's what you'd hear if there was nobody," Vess tells anyone who asks. "It's also what you'd hear if there was, from here, with this dish. I know that's annoying." They ask her again the next day.\n\n`
+      t += `The dish points at the Earth now. There's only hiss on it. `;
+      t += isAlive("vess") ? `"It's what you'd hear if there was nobody," Vess tells anybody who asks. "It's also what you'd hear if there was, from here, with this dish. I know that's annoying."\n\n`
         : `It's what you would hear if there was nobody. It's also what you would hear if there was, from here, with this dish. That has been explained to everyone, and everyone comes back the next day to ask.\n\n`;
-      t += landfallPartners().length ? `Tonight nobody needs an order from you. You could go and find somebody.` : `Tonight nobody needs an order from you.`;
+      t += landfallPartners().length ? `Nobody needs an order from you tonight. You could go and find somebody.` : `Nobody needs an order from you tonight.`;
       return t;
     },
     get choices() {
       const names = { amara_tomas: "Amara and Tomas" }, vault = state.flags.turn_stop === "vault";
       const opts = landfallPartners().map(who => ({ text: `Spend it with ${names[who] || crewFirstName(who)}.`, next: "turn_watch_hour", tag: "private", flag: { turn_watch: who } }));
       if (nightAll()) opts.unshift({ text: "Go home, and wait for all of them to come in.", next: "turn_watch_hour", tag: "private", flag: { turn_watch: "all" } }); // SUN-FIRST-DATES-01
-      opts.push({ text: "Sit up with the hiss, so that somebody is.", next: "turn_who", effects: { cohesion: 1 }, flag: { turn_watch: "listen" },
+      opts.push({ text: "Sit up with the radio, in case somebody answers.", next: "turn_who", effects: { cohesion: 1 }, flag: { turn_watch: "listen" },
         reply: isAlive("elias") ? [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone.`, { who: "elias", text: `"I get that too," Elias says, from the hatch. "About three."` }]
           : [`About three in the morning you're certain that there is a voice in it. You turn it up, and it's gone. In the log you find that everybody who sits here gets that, at about three.`] });
       opts.push(vault ? { text: "Go down and stand where the vault was.", next: "turn_who", flag: { turn_watch: "walk" },
         reply: [`There are eight bolt holes and a very clean piece of floor. It's still colder there than anywhere else. You work out how far they've got by now, and you wish them a good night.`] }
-        : { text: "Go down to the vault and tell them.", next: "turn_who", flag: { turn_watch: "walk" },
-          reply: [`You feel stupid for about a minute. Then you tell them where you're going, and that it's a change of plan, and that you'll wake them when you know. It takes longer than you meant it to.`] });
+        : { text: "Go down to the vault. Tell them where you're going.", next: "turn_who", flag: { turn_watch: "walk" },
+          reply: [`You feel stupid for about a minute. Then you tell them that there's been a change of plan, and that you'll wake them when you know. It takes longer than you meant it to.`] });
       return opts;
     }
   },
@@ -208,12 +206,12 @@ People change. Hair is cut, badly. A child's coat turns up at the bottom of a lo
       if (isAlive("sela")) t += `Sela has painted a circle on the bulkhead where it falls. At the end of each watch she compares them. "Mine was too kind," she says. She doesn't change it.\n\n`;
       else if (state.flags.sun_doctrine !== "scrubbed") t += `It falls on one of the yellow circles for about an hour in every watch. Nobody painted it there on purpose.\n\n`;
       if (isAlive("lena")) t += `Lena has the only chair. It was put there for her, with a blanket on it, and she is furious about the blanket.\n\n`;
-      t += `Beside the Sun, and a little below it, there is something that isn't a star. It's been there for a week. It got brighter, and then it got wider, and now it is a thin bright curve with a great deal of dark inside it.\n\n`;
-      t += isAlive("jiro") ? `"There's only one way in that I trust," says Jiro, "and it comes round the night side first." He has clearly been putting off saying it. "So we'll see the dark half before anything else. All of it at once. In about twenty minutes."\n\n`
+      t += `Beside the Sun, and a little below it, is the Earth. It's a thin bright curve, with a great deal of dark inside it.\n\n`;
+      t += isAlive("jiro") ? `Jiro: There's only one way in that I trust, and it comes round the night side first. So we'll see the dark half before anything else. All of it at once. In about twenty minutes.\n\n`
         : `The only way in that you trust comes round the night side first. You'll see the dark half before anything else, all of it at once, in about twenty minutes.\n\n`;
       t += shipNote("turn_light"); // SUN-SHIP-WRITES-01
       t += `If there are lights, you'll see them. If there aren't, you'll see that.\n\n`;
-      t += isAlive("elias") ? `"Twenty minutes, Commander," Elias says. He has come to stand beside you, where he can't see any of the doors.` : `You have twenty minutes, and they are all looking at you.`;
+      t += isAlive("elias") ? `Elias has come to stand beside you, where he can't see any of the doors.\n\nElias: Twenty minutes, Commander. What do you want to do with them?` : `You have twenty minutes, and they're all looking at you. What do you do with them?`;
       return t;
     },
     get choices() {

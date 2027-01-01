@@ -656,7 +656,7 @@ const SCENE_HEADS = {
   circle_evening_hour: "A private hour",
   circle_log: "Bridge | What goes in the log?",
   turn_count: "On the radio | You tell them you're going back to Earth || What do you tell them?",
-  turn_over: "Bridge | Turning the ship round || How do you turn her?",
+  turn_over: "Bridge | Turning the ship round || How do you stop the ship?",
   turn_watch: "The way back | Months go by || Where do you spend the night?",
   turn_watch_hour: "The way back | A private hour",
   turn_cost: "The way back | What the stop has cost you || What do you do now?",

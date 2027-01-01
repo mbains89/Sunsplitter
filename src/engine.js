@@ -858,7 +858,6 @@ const SPARE_PARAGRAPHS = {
   minutes: [10, ["You ask her what it's a club for"]],
   act3_reckoning_briefing: [6, ["His voice is steadier than his hands"]],
   turn_who: [9, ["Nobody made them, and everybody knows them"]],
-  turn_count: [8, ["there is only the sound of the fans"]],
   rounds: [10, ["You can see him wanting to use it", "She checks what I've checked"]],
   chess_table: [7, ["You go over what you've got"]],
   half_second: [8, ["Tonight he looks in, and counts two"]],
