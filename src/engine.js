@@ -1346,7 +1346,7 @@ function sceneRevealThrough(blocks, from) {
   return shown;
 }
 function noteBlocksRead(blocks) {
-  if (blocks.length) noteRead(blocks.map(block => block.textContent));
+  if (blocks.length) noteRead(blocks.flatMap(block => block.__whole ? [block.textContent, block.__whole] : [block.textContent])); // __whole: cut in pieces for a phone (turnPieces, src/turn.js)
 }
 
 function beginSceneReveal(opts) {

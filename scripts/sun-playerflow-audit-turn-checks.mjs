@@ -3,6 +3,7 @@
 // - on a computer, Space and Enter don't end free time while somebody still has something for you, and still press a button that is alone;
 //   the number that a button there is announced with is its key;
 // - a double tap on an order leaves the first page of its answer up, and a tap half a second later reads on;
+// - a long paragraph that a small phone cuts in pieces is dimmed when it's met again, like the short ones;
 // - after a load, the top bar has the number of people aboard in the run that was loaded.
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -68,6 +69,25 @@ try {
   await phone.evaluate(() => document.querySelector("#story p:not(.turn-past):not(.turn-ahead)").click());
   assert.ok((await shown())[0] > 0, "a tap after that reads on");
 
+  const small = await open({ viewport: { width: 375, height: 553 }, hasTouch: true, isMobile: true });
+  const bright = await small.evaluate(() => {
+    const memory = shipMemoryRead, again = { skipOnEnter: true, firstView: true }, out = { cut: 0, bright: [], early: [] };
+    shipMemoryRead = () => ({ ...memory(), runs: 1 });
+    for (const id of ["crisis", "transmission", "vault_reveal"]) {
+      showScene(id, again);
+      const pieces = sceneRevealBlocks().filter(p => p.__whole);
+      out.cut += pieces.length;
+      if (pieces.some(p => hasReadBefore(p.__whole))) out.early.push(id);
+      for (let n = 0; sceneReveal && n < 60; n++) advanceSceneReveal("pointer");
+      showScene(id, again);
+      if (sceneRevealBlocks().some(p => !p.classList.contains("read-before"))) out.bright.push(id);
+    }
+    return out;
+  });
+  assert.ok(bright.cut > 0, "a long paragraph is cut in pieces on a small phone");
+  assert.deepEqual(bright.early, [], "a paragraph counts as read before it has been");
+  assert.deepEqual(bright.bright, [], "screens with a paragraph that was read and isn't dimmed");
+
   const bar = await phone.evaluate(() => {
     const other = snapshotState();
     turnLost = 99; // somebody died of the last order of this run, and its words weren't read
@@ -79,4 +99,4 @@ try {
   });
   assert.deepEqual(bar, [0, 0], "another run's number of people aboard waits for the top bar");
 } finally { await browser.close(); server.close(); }
-console.log(`PASS ${NAME}: Space leaves free time alone while somebody waits, a double tap keeps the answer up, and a load has its own number aboard`);
+console.log(`PASS ${NAME}: Space leaves free time alone while somebody waits, a double tap keeps the answer up, long paragraphs are known again, and a load has its own number aboard`);

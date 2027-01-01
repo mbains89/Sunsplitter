@@ -152,7 +152,7 @@ function turnDied(body) {
   turnPages.slice(0, at).forEach(page => { page.before = true; if (body) page.still = true; });
 }
 function turnPictureAlone() { return !!(turnPages && turnPages[turnAt]?.picture); }
-function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return !page.told && words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
+function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return !page.told && words.length > 0 && words.every(p => hasReadBefore(p.textContent) || !!p.__whole && hasReadBefore(p.__whole)); }
 
 // The pieces that the text comes in.
 function turnCut(text, room, wrap) {
@@ -451,6 +451,7 @@ function turnPieces(all, room) {
       groups[groups.length - 1].push(one); sum += one.text.length;
     }
     let last = p;
+    const uncut = p.__whole || p.textContent; // it counts as read under these words: in another size it's cut elsewhere (SUN-READ-BEFORE-01)
     groups.forEach((group, index) => {
       const piece = index ? p.cloneNode(false) : p;
       if (p.__line) {
@@ -459,6 +460,7 @@ function turnPieces(all, room) {
         piece.__line = { who: p.getAttribute("data-who"), parts };
         piece.innerHTML = spokenHtml(piece.__line);
       } else piece.textContent = group.map(one => one.text).join(" ");
+      piece.__whole = uncut;
       if (index) { last.after(piece); last = piece; }
     });
   }
