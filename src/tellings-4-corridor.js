@@ -3,25 +3,21 @@
 // How the tellings take turns, and what has to be true in all of them: src/tellings.js.
 
 Object.assign(TOLD_AGAIN, {
-  bond_tomas: () => `There's a table in the galley with one short leg, and Tomas has fixed it with a folded seed packet. He's laying out cards on it. He puts seven down in front of you without asking if you know the rules.
+  bond_tomas: () => `Tomas puts seven cards down in front of you without asking if you know the rules. He tells you each one as you break it. He loses the first hand on purpose, and you both see him do it.
 
-You don't, and it turns out that it doesn't matter, because he tells you each one as you break it. He loses the first hand on purpose, and you both see him do it.
-
-"I used to do nights on a hospital ward where people came to die," he says, sorting what he's been dealt. "It was a nice ward. It had a garden. I'd bring a pack of cards along, and I learned to ask before I sat down whether they wanted a priest or a witness. Nearly everybody wanted the witness, and nearly everybody was embarrassed to ask for one."
+"I used to do nights on a hospital ward where people came to die," he says. "I learned to ask before I sat down whether they wanted a priest or a witness. Nearly everybody wanted the witness, and nearly everybody was embarrassed to ask for one."
 
 He looks up to see if it's your turn. It is.`,
 
-  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along, so that there's room for you.
+  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry.
 
 ${tomasConfider() ? `Tomas: I've been told something, at four in the morning, by one of us. They'd waited until everybody else was asleep. I gave my word about it.
 
-Tomas: You get the figures from everybody, and you won't get this from anybody. I've broken my word on this ship before. I'd do it for you, if you asked me to.
+Tomas: I've broken my word on this ship before. I'd do it for you, if you asked me to.
 
-He wriggles his toes. He'd plainly sooner that you didn't. Do you ask him who it was?` : `Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
+He'd plainly sooner that you didn't. Do you ask him who it was?` : `Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
 
-Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.
-
-He wriggles his toes, and he waits, as if there might be all evening.`}`,
+Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.`}`,
 
   prom_make_tomas: () => {
     let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}
@@ -56,11 +52,11 @@ Nobody says anything to that. Jiro writes the time down, because it's what he do
 
 Vess: There's only one helm. So whose log is it, Commander, his or mine?`,
 
-  patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
+  patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning, and the whole ship leans on Deck 4.
 
-${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
+${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} On the big board, the figure for the hull starts to change.
 
-You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if you want it, and the hull will pay for it. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
+You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if you want it, and the hull will pay for it.`,
 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
@@ -137,13 +133,15 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
 
   radio_desk: () => `The relay bay is the only room on the ship that's darker when somebody's in it. Vess turns the lamps off so that she can hear.
 
-She has pulled the second chair out already. There's half a headset lying on it. "Twenty-three ten," she says, when you've sat down. "Nothing on any band. Commander present. I log you, you know. You come up as weather."
+"Twenty-three ten," she says, when you've sat down. "Nothing on any band. Commander present. I log you, you know. You come up as weather."
 
-The nothing sounds like rain a long way off. The two of you listen to it for some time. Then her foot finds a rack under the desk and pushes it across to you. It's full of spools, in rows, with dates on them.\n\nVess: Six years of Dawnbreak listening. Most of it sounds like this. Some of it doesn't. We've time for two.`,
+Her foot finds a rack under the desk and pushes it across to you. It's full of spools, with dates on them.\n\nVess: Six years of Dawnbreak listening. Most of it sounds like this. Some of it doesn't. We've time for two.`,
 
   radio_record: () => `There's a gap at the end of the rack, just wide enough for one more.
 
-"That one's this year's," says Vess. She has the blank in her hand already. "We did one every year. It was so there'd be something to find. Most of them are just me. On one of them I'm asking if it's on." She looks at the blank. "I've loaded it twice since I came aboard, and I've taken it out twice. Choosing's the captain's job, and the last one was me. So it's you." She puts it into the machine, and she doesn't press anything. "What do we sound like, Commander?"`,
+"That one's this year's," says Vess. "We did one every year. It was so there'd be something to find. Most of them are just me. On one of them I'm asking if it's on."
+
+Vess: Choosing's the captain's job. So it's you. What do we sound like, Commander?`,
 
   jiro_gap: () => {
     if (!isAlive("jiro")) return `There's nobody at the chart table. Somebody has put the lid on the pencils.`;

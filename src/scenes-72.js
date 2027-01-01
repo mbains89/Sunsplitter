@@ -44,19 +44,15 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: () => {
-      let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I wouldn't go to sleep in there."`
+      let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it."`
         : `The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
       t += `
 
-You've come aboard for the relay core. Vess goes first. She touches the frame on the way through, twice, and doesn't notice that she has done it.
-
-There isn't much of Dawnbreak. There's one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Past that there is nothing. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
+You've come aboard for the relay core. There's one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
 
 Vess: Corridor. Galley. Comms. Air's good. Mind the third plate, it's loose.
 
-She says it very fast, like somebody reading a label before it's taken away.
-
-Beside the hatch there's a duty roster, with the same name in every square. At the bottom, once a year, somebody has applied for leave. It has been turned down each time, in the same handwriting.
+There's a duty roster, with the same name in every square. At the bottom, once a year, somebody has applied for leave. It has been turned down each time, in the same handwriting.
 
 On the wall there's a box marked COMPLAINTS. After the box there's a door that she walked past without reading it out.`;
       return t;
@@ -76,24 +72,18 @@ On the wall there's a box marked COMPLAINTS. After the box there's a door that s
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: `"Two hundred and six," says Vess. "All answered. It's policy."
 
-You take out a handful. They're on the backs of ration labels.
-
-Number fourteen says the soup is the same. The answer is "Noted."
-
-Number sixty-one says there is nobody to play cards with. The answer is "See 14."
-
-Number ninety says the captain is unfair about leave. The answer is "The captain has been spoken to."
+Number fourteen says the soup is the same. The answer is "Noted." Number sixty-one says there is nobody to play cards with. The answer is "See 14." Number ninety says the captain is unfair about leave. The answer is "The captain has been spoken to."
 
 Number one hundred and eighteen says: "I would like somebody to tell me off." There isn't an answer on that one.
 
 "I was coming back to that," says Vess.`,
     choices: [
       { text: "Take the pen and answer it. \"You left the galley light on.\"", next: "dawn_door", flag: { dawn_box: "answered" }, affinity: { vess: 5 }, trust: { vess: 3 },
-        reply: [{ who: "vess", text: `Vess reads it. She looks down the corridor. She did leave it on. She goes all the way back and switches it off, and stands there in the dark with her hand on the switch. "Thank you," she says.` }] },
+        reply: [{ who: "vess", text: `She did leave it on. She goes all the way back and switches it off, and stands there in the dark with her hand on the switch. "Thank you," she says.` }] },
       { text: "File number two hundred and seven. \"The captain never takes a day off.\"", next: "dawn_door", flag: { dawn_box: "filed" }, affinity: { vess: 4 }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `She takes the pen off you and thinks about it, for about as long as the policy allows. Then she writes "Upheld," and the time.` }] },
+        reply: [{ who: "vess", text: `She thinks about it, for about as long as the policy allows. Then she writes "Upheld," and the time.` }] },
       { text: "Take the box off the wall. \"We'll want this.\"", next: "dawn_door", effects: { cohesion: 1 }, flag: { dawn_box: "kept" }, affinity: { vess: 4 },
-        reply: [{ who: "vess", text: `"You get complaints?" says Vess. You tell her she'll have to empty it twice a day. She holds it against her chest with both arms, all the way back down the corridor.` }] }
+        reply: [{ who: "vess", text: `"You get complaints?" says Vess. You tell her she'll have to empty it twice a day. She holds it against her chest with both arms.` }] }
     ]
   },
 
@@ -102,19 +92,13 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
   dawn_door: {
     image: "images/abandoned_sealed.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
-    text: `The label on the door says PRESSURE FAULT. DO NOT OPEN. There is a gauge beside it. The gauge is normal. There's a clean ring on the glass, where a thumb has been wiping it.
+    text: `The label on the door says PRESSURE FAULT. DO NOT OPEN. There is a gauge beside it. The gauge is normal.
 
-Vess sees you look at the gauge.
-
-"It's a good gauge," she says. And then, much too quickly, "It was my mother's cabin. It isn't a pressure fault. I had to log it as something."
-
-You ask her how long it has been shut.
-
-"Six years," says Vess. "I say good night to it. That's not in the log."`,
+"It was my mother's cabin," says Vess, much too quickly. "It isn't a pressure fault. I had to log it as something. Six years. I say good night to it. That's not in the log."`,
     choices: [
       { text: "\"Open it. I'll be right behind you.\"", next: "dawn_room", trust: { vess: 3 } },
       { text: "\"It's a good label. Leave it shut.\"", next: "dawn_loose", flag: { dawn_door: "left" }, trust: { vess: 5 }, affinity: { vess: 3 },
-        reply: [{ who: "vess", text: `Vess nods several times. Then she peels the label off, all in one piece, and folds it, and puts it in her pocket. "Fault cleared," she says. She puts her palm flat on the door for a second. It isn't to check anything.` }] }
+        reply: [{ who: "vess", text: `She peels the label off, and puts it in her pocket. "Fault cleared," she says. She puts her palm flat on the door for a second. It isn't to check anything.` }] }
     ]
   },
 
@@ -151,23 +135,19 @@ Then she turns round, and puts her heels against the door, and stands up straigh
       const seen = ["measured", "carried", "waited"].includes(state.flags.dawn_door);
       return `It's one lever, on the ship's side of the collar. There's a plate over it that says RELEASE. MASTER'S ORDER ONLY.
 
-Vess has her hand on it, and nothing is happening.
+Vess has her hand on it. "I've drilled this," she says. "Every year. I'm fast. In the drill I'm on the other side."
 
-"I've drilled this," she says. "Every year. I'm fast." She looks through the hatch, at the line down the middle of the deck. "In the drill I'm on the other side."
+She does the names first, in order of loss, with a single fact for each. One of them couldn't whistle. One owed her a pencil. The pilot cheated at dice, and was so bad at it that they let him.
 
-She does the names first. She has them by heart, in order of loss, and she gives each one a single fact, because that is how it's done. One of them couldn't whistle. One of them took sugar. One owed her a pencil. The pilot cheated at dice, and was so bad at it that they let him.
-
-"My mother," says Vess. ${seen ? `She waits, and it comes. "Stand up straight," she says.` : `She waits, and nothing comes. "I'll file that one later," she says.`}
-
-It is quiet in the collar. Her hand is still on the lever.`;
+"My mother," says Vess. ${seen ? `She waits, and it comes. "Stand up straight," she says.` : `She waits, and nothing comes. "I'll file that one later," she says.`} Her hand is still on the lever.`;
     },
     choices: [
       { text: "Put your hand over hers.", next: "vess_offer", effects: { cohesion: 2 }, flag: { dawn_end: "hand" }, affinity: { vess: 6 }, trust: { vess: 3 },
-        reply: [`It goes down easily. There's a bump, and then a gap, and then the gap is wider. It turns a little as it goes, so that you see all of it.`, { who: "vess", text: `"Dawnbreak is clear of the collar," says Vess, and gives the time. "Crew of—" She stops there. After a while she says, "Clear."` }] },
+        reply: [`There's a bump, and then a gap, and then the gap is wider.`, { who: "vess", text: `"Dawnbreak is clear of the collar," says Vess, and gives the time. "Crew of—" She stops there. After a while she says, "Clear."` }] },
       { text: "\"I relieve you, Captain.\" Say it properly.", next: "vess_offer", flag: { dawn_end: "relieved" }, affinity: { vess: 3 }, trust: { vess: 9 },
-        reply: [{ who: "vess", text: `"I stand relieved," says Vess. It comes out at once, the way everything does with her. Then it catches up with her, and she has to hold on to the plate. "Say again?" she says. You say it again. She gives you the lever.` }] },
+        reply: [{ who: "vess", text: `"I stand relieved," says Vess, at once. Then it catches up with her, and she has to hold on to the plate. "Say again?" she says. She gives you the lever.` }] },
       { text: "\"Not yet. What's on the salvage list?\" Strip it first.", next: "vess_offer", effects: { supplies: 7, integrity: 1 }, flag: { dawn_end: "stripped" }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `"Filters. Cells. Forty meters of good wire," says Vess, without taking a breath, and she is through the hatch before you are. It takes the whole of the two hours. When the lever goes down there's nothing left in there but paint. "That's a clean handover," she says. She sounds almost pleased. "She'd have wanted to be used."` }] }
+        reply: [{ who: "vess", text: `"Filters. Cells. Forty meters of good wire," says Vess. When the lever goes down there's nothing left in there but paint. "That's a clean handover," she says. "She'd have wanted to be used."` }] }
     ]
   }
 });

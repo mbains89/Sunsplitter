@@ -41,59 +41,47 @@ function monthsWho() {
 // The button, what the two of you did, and how it came out.
 const MONTHS_WITH = {
   lena: ["Lena. She was teaching you to stitch.",
-    `Lena: That's a boot. That's dreadful. He'll live. If anybody asks, you taught yourself.\n\nYou do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
-    `Lena: Good. That's two of us who can.\n\nShe has been sitting down for all of this, and she'd like you not to mention it.`],
+    `You do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
+    `Lena: Good. That's two of us who can.`],
   elias: ["Elias. He was teaching you to fall over.",
-    `Elias: Everybody wants to learn how to hit. Nobody learns how to fall.\n\nSo you fall over every evening, for an hour, off a box. In the last week he pushes you in the queue for supper. You go down, and you come up again, and you've still got the bowl.`,
-    `Elias: That's it. That's all I know.\n\nHe looks so pleased that two people ask him what's wrong.`],
+    `You fall off a box every evening. Then he pushes you in the queue for supper. You come up again, and you've still got the bowl.`,
+    `Elias: That's it. That's all I know.`],
   mira: ["Mira. You held the torch.",
-    `She's going through the ship from one end to the other, with the deck plates up. She wants somebody who'll hold the light still and not talk. In about the seventh week she starts to say what she's doing.\n\nMira: That one's only tired. That one's my fault.`,
-    `Mira: You never asked how long it would take. Everybody asks me that. I'd have had to tell you that I was making it last.`],
+    `She goes through the whole ship, with the deck plates up. In about the seventh week she starts to say what she's doing.`,
+    `Mira: You never asked how long it would take. I'd have had to tell you that I was making it last.`],
   tomas: ["Tomas. You read to him.",
-    `His eyes aren't right for print yet. He wants the manual for the air pumps, because nobody can have told him how it ends. So you do ten pages every night, after supper. By the third month there are people sitting on the floor.`,
-    `Tomas: You've left out a diagram. Go back. I want to know what it looks like when it's working.\n\nYou go back, and you tell him.`],
+    `His eyes aren't right for print yet. He wants the manual for the air pumps. By the third month there are people sitting on the floor.`,
+    `Tomas: You've left out a diagram. Go back.`],
   amara: ["Amara. You did her washing-up.",
-    `Amara: You're a terrible washer, love. But you stay till the end, and there's many a good one doesn't.\n\nOn the last night she gets out her ledger, and draws a line under your name. You ask her what it was that you owed her.`,
+    `On the last night she draws a line under your name in her ledger. You ask her what it was that you owed her.`,
     `Amara: Not a thing. I couldn't think how else to get you in out of the corridor.`],
   sela: ["Sela. She wanted to learn to cheat at cards.",
-    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nShe's terrible. She puts the card up her sleeve, and then she looks at the sleeve. In the twelfth week she takes fourteen biscuits off you, and you never see how.`,
-    `Sela: You may have them back. I only wanted to know that I could. It is extremely enjoyable. I do not think that I should do it again.`],
+    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
+    `Sela: It is extremely enjoyable. I do not think that I should do it again.`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
-    `He was nineteen days in a chair, so now he walks. He does the spine for two hours every evening, and he hardly says anything. He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the ninetieth he stops outside the laundry.`,
-    `Jiro: It's this one. With the blue gate.\n\nThe two of you stand and look at the laundry. You ask him how far it was.\n\nJiro: I never counted it. She used to leave the light on.`],
+    `He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the ninetieth he stops outside the laundry.`,
+    `Jiro: It's this one. With the blue gate. She used to leave the light on.`],
   vess: ["Vess. She was practicing small talk.",
-    `Vess: Twenty minutes. Subject, weather. Go.\n\nYou tell her that there isn't any weather.\n\nVess: No. It's been like that all week.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
+    `Vess: Twenty minutes. Subject, weather. Go.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
     `Vess: That wasn't on a card.`]
 };
 
 function monthsText() {
   const f = state.flags, jiro = isAlive("jiro"), lena = isAlive("lena"), elias = isAlive("elias");
   let t = inTelling(
-    `It's the quiet that wakes you up. There has been something every night since the pad, and tonight there isn't. There isn't the next night, either.
+    `It's the quiet that wakes you up. There has been something every night since the pad, and tonight there isn't. There isn't the next night, either. Your cuffs wear through.
 
-You don't see the time go. You see that your cuffs have worn through. There's a dip in the deck outside the galley, where people stand and wait for the kettle.
-
-${jiro ? `You: How long has it been?
-
-Jiro: Ninety-one days. You could have asked me yesterday, and it would have been ninety.` : `You look it up in the log, in the end. It has been ninety-one days.`}`,
+${jiro ? `Jiro: It's been ninety-one days. You could have asked me yesterday, and it would have been ninety.` : `You look it up in the log, in the end. It has been ninety-one days.`}`,
     `Nothing happens. You lie there that night and wait for it. After about a week you notice that you've been taking your boots off.
 
-${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count.
-
-${jiro ? `Jiro: It's ninety-one. You've done the third row twice.` : `There are ninety-one.`}
-
-${lena ? `Everybody's hair has grown. Lena has the scissors from the trauma kit ready, and nobody has dared to sit down.` : `Everybody's hair has grown, and nobody will let anybody else near it with the scissors.`}`,
+${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count. ${jiro ? `\n\nJiro: It's ninety-one. You've done the third row twice.` : `There are ninety-one.`}`,
     `For ninety-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
 
-There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word. Everybody has got a chair.${elias ? `
-
-Elias sat down for a whole supper with a door behind him. Nobody said a word, in case he heard himself.` : ``}${jiro ? `
-
-Jiro: I have us at the end of the quiet part. That isn't a forecast. I just don't like the look of it.` : ``}`);
+${elias ? `Elias sat down for a whole supper with a door behind him. Nobody said a word, in case he heard himself.` : `There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word.`}`);
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
-There's a strip of paper inside the medicine cabinet, with a hundred and twenty boxes on it. Lena crosses one off every morning. Yesterday she got to the last thirty.`;
-  return `${t}\n\nWhen you think about it afterward, it's mostly one person. Who was it?`;
+There's a strip of paper in the medicine cabinet. Lena crosses a box off it every morning. Yesterday she got to the last thirty.`;
+  return `${t}\n\nAfterward, you think mostly of one person. Who was it?`;
 }
 
 // The alarm that each of them has, and what the two of you did all that time. In front of the last paragraph. Text only.
@@ -320,7 +308,7 @@ registerScenes({
         ...monthsWho().map(who => ({ text: MONTHS_WITH[who][0], next: "lives_back", flag: { months: who }, effects: { cohesion: 1 }, trust: { [who]: 5 }, affinity: { [who]: 4 },
           reply: [read(MONTHS_WITH[who][1]), { who, text: MONTHS_WITH[who][2] }] })),
         { text: "Nobody. You took the night watch.", next: "lives_back", flag: { months: "watch" }, effects: { integrity: 2 },
-          reply: `It's a good watch. You get to know the ship the way that you'd know a house, by where it creaks.\n\nAfter a few weeks somebody starts to leave a cup of something hot on the rail outside, at two in the morning. You never see who. You always find it too late, and drink it cold.` }
+          reply: `Somebody starts to leave a cup of something hot on the rail outside. You never see who. You always find it too late, and drink it cold.` }
       ];
     }
   },

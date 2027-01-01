@@ -368,32 +368,23 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
       delete state.dying.lena;
     },
     text: () => {
-      let t = `The alarm is in medbay. By the time you get there it has stopped.
+      let t = `There are eight empty wrappers on the deck in medbay. They're from the sterile packs, the ones that need your order. Lena is on the cot with a line in each arm. On the screen her trace has come back under the red line.
 
-There are eight empty wrappers on the deck. They're from the sterile packs, the sealed ones, the ones that need your order. Lena is on the cot with a line in each arm. She is gray, and awake, and so angry that you can see it on her readings.
+"I was going to put it to you tonight," she says. "There's a procedure." She turns her head. "That was my death, Elias, and I had it in order."
 
-"My blood went over the red line at noon," she says. "I was going to put it to you tonight. There's a procedure." She turns her head. "That was mine, Elias. That was my death, and I had it in order."
-
-Elias is standing at the foot of the cot. He still has the lid of the crate.
-
-"You put me on the doors, Commander," he says. "Stores is a door."
-
-Nobody says anything.
-
-"Eight packs," he says. "I signed for them. I'd sooner you had me up for it than ask you and hear no."`;
-      if (state.flags.vault_sacrifice === "future") t += `\n\nHe puts the lid down.\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
+"Eight packs," says Elias. "You put me on the doors, Commander. Stores is a door. I'd sooner you had me up for it than ask you and hear no."`;
+      if (state.flags.vault_sacrifice === "future") t += `\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
       // SUN-THIRD-READING-01: the second key, in a run that opened with it (src/scenes-39.js).
-      if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. You feel for it. It's for a different cupboard. It was meant to stop the same thing.`;
-      t += `\n\nOn the screen her trace has come back under the red line. It is staying there.`;
+      if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. It's for a different cupboard. It was meant to stop the same thing.`;
       return t;
     },
     choices: [
       { text: "\"It was the right call. Ask me next time.\"", next: "lives_back", effects: { supplies: -8, cohesion: 1 }, flag: { packs: "stood" }, trust: { elias: 8, lena: 4 },
-        reply: [{ who: "elias", text: `"No," says Elias. He has thought about it. "I don't think I would, Commander. I'm telling you now so that it isn't a surprise."` }] },
+        reply: [{ who: "elias", text: `"No," says Elias. "I don't think I would, Commander. I'm telling you now so that it isn't a surprise."` }] },
       { text: "\"You took eight packs that belong to everybody. Tell them so, at supper.\"", next: "lives_back", effects: { supplies: -8, cohesion: 3 }, flag: { packs: "table" }, trust: { elias: -2 },
-        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `For a while there is only the sound of spoons. Then somebody moves along the bench, and there is a gap, and Elias sits down in it. He only does it the once.`] },
+        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `Nobody speaks. Then somebody moves along the bench, and Elias sits down in the gap.`] },
       { text: "\"Hand me your keys. You're off stores.\"", next: "lives_back", effects: { supplies: -8, cohesion: -2 }, flag: { packs: "keys", elias_power: "limited" }, trust: { elias: -6 },
-        reply: [{ who: "elias", text: `The keys are warm. "Worth it," says Elias.` }, { who: "lena", text: `Lena tells him to get out of her medbay. He gets as far as the other side of the door.` }] }
+        reply: [{ who: "elias", text: `The keys are warm. "Worth it," says Elias.` }, { who: "lena", text: `Lena tells him to get out. He gets as far as the other side of the door.` }] }
     ]
   },
 
