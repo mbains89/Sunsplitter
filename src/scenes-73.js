@@ -227,7 +227,7 @@ That night at 0250 the relay picks her up again, fainter. She isn't calling anyb
 
 She does it every night. People find that they are awake. Somebody has started to write the names down.
 
-On the twelfth night it's 0250, and there is only hiss. Somebody turns it up.`;
+On the twelfth night it's 0250, and there is only hiss. Somebody turns it up. Vess has stopped.`;
       if (isAlive("jiro")) t += `\n\n"It could be range," Jiro says. "Insufficient data." You have seen the range. So has he.`;
       else if (isAlive("lena")) t += `\n\n"It could be range," Lena says. She's a doctor. She says it to the board, and not to any of you.`;
       t += leftWeightLine();
@@ -238,7 +238,7 @@ On the twelfth night it's 0250, and there is only hiss. Somebody turns it up.`;
         reply: `You give each one its fact. When you get to the end there is one more. You say that she kept a ship going by herself for six years, and that you heard her.` },
       { text: "Log it. What she asked for, and what you decided.", flag: { said_relay: "log" }, next: "act3_spine_next", trust: { elias: 3, mira: 3 },
         reply: `It comes to four lines. You put her name in the first one, and your own in the last.` },
-      { text: "Take the relay off the night watch.", flag: { said_relay: "off" }, next: "act3_spine_next", effects: { integrity: 1 },
+      { text: "Switch the radio off at night. Let people sleep.", flag: { said_relay: "off" }, next: "act3_spine_next", effects: { integrity: 1 },
         reply: `Nobody mentions it. At 0250 you wake up anyway.` }
     ]
   }

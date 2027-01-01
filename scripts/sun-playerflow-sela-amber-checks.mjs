@@ -19,7 +19,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     row[name] = { exits: scenes.offshift_sela.choices.map(c => c.text + ">" + c.next) };
   }
   row.answers = {};
-  for (const [label, answer] of [["Ask what the ritual means", "meaning"], ["Ask her for the sentence", "sentence"], ["Say nothing.", "silence"]]) {
+  for (const [label, answer] of [['"What does the lamp mean', "meaning"], ['"What is the sentence', "sentence"], ["Say nothing.", "silence"]]) {
     fresh(); state.romance.sela = true; state.flags.pursuit_sela_cost = "vow"; state.flags.sela_vault_vow = "accepted"; state.promises.sela = "kept";
     showScene("sela_past_amber");
     const before = resources();
@@ -61,20 +61,20 @@ for (const answer of ["meaning", "sentence", "silence"]) {
   const r = out.answers[answer];
   assert.equal(r.scene, "sela_past_amber", `${answer}: the scene did not render`);
   assert.ok(r.entryClean, `${answer}: entry wrote a flag or a resource`);
-  assert.ok(r.text.includes("not a claim on the next watch either"), `${answer}: scene text missing`);
+  assert.ok(r.text.includes("I have one that I do not say"), `${answer}: scene text missing`);
   assert.equal(r.flag, answer, `${answer}: flag not written`);
   assert.equal(r.reply, "sela_past_amber_reply", `${answer}: did not reach her reply`);
   assert.ok(r.resourcesUnchanged, `${answer}: a resource changed`);
-  assert.ok(r.replyText.includes("lit for the ship again"), `${answer}: reply text missing`);
+  assert.ok(r.replyText.includes("light it for everybody again"), `${answer}: reply text missing`);
   assert.equal(r.after, "faction_split", `${answer}: exit did not reach faction_split`);
 }
-assert.ok(out.answers.meaning.replyText.includes("counted on purpose") && out.answers.sentence.replyText.includes("one sentence unfinished") && out.answers.silence.replyText.includes("correct amount of speech"), "reply text does not follow the answer");
-assert.ok(out.text.vow.includes("where the ship could log it") && out.text.vow.includes("first key") && out.text.vow.includes("one does not thank a kept promise"), "text: logged vow / key / kept entries missing");
-assert.ok(out.text.privateVow.includes("not to the ship") && out.text.privateVow.includes("I said the word spent"), "text: private vow / broken entries missing");
-assert.ok(out.text.refused.includes("A refusal is also a complete sentence") && !out.text.refused.includes("first key") && !out.text.refused.includes("kept promise") && !out.text.refused.includes("word spent"), "text: refused branch or untested promise wrong (L-024)");
-assert.ok(out.text.measurement.includes("one measurement") && !out.text.measurement.includes("vow"), "text: never-pursued branch wrong");
+assert.ok(out.answers.meaning.replyText.includes("counted you on purpose") && out.answers.sentence.replyText.includes("You may stand near it") && out.answers.silence.replyText.includes("correct amount of talking"), "reply text does not follow the answer");
+assert.ok(out.text.vow.includes("where the ship could write it down") && out.text.vow.includes("first key") && out.text.vow.includes("You had promised it, so I did not thank you"), "text: logged vow / key / kept entries missing");
+assert.ok(out.text.privateVow.includes("not to the ship") && out.text.privateVow.includes("I have not forgiven it"), "text: private vow / broken entries missing");
+assert.ok(out.text.refused.includes("I counted that as honest") && !out.text.refused.includes("first key") && !out.text.refused.includes("You had promised") && !out.text.refused.includes("not forgiven"), "text: refused branch or untested promise wrong (L-024)");
+assert.ok(out.text.measurement.includes("There was one night") && !out.text.measurement.includes("vow"), "text: never-pursued branch wrong");
 assert.notEqual(out.dead.scene, "sela_past_amber", "dead Sela rendered the scene");
-assert.ok(!out.dead.text.includes("not a claim on the next watch"), "dead Sela's text rendered");
+assert.ok(!out.dead.text.includes("I have one that I do not say"), "dead Sela's text rendered");
 assert.equal(out.dead.flag, false, "dead Sela wrote the flag");
 assert.notEqual(out.notPartner.scene, "sela_past_amber", "non-partner rendered the scene");
 assert.notEqual(out.replyWithoutAnswer.scene, "sela_past_amber_reply", "reply rendered without an answer");

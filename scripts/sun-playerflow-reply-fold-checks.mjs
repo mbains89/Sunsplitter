@@ -47,7 +47,7 @@ const FOLDS = [
     [`You haven't promised, and everybody heard you not do it.`, `People go on saying it. They only say it more quietly.`], { breath_word: "refused" }],
   ["Sela's answer", ABOARD, "arc_living_2", "Ask what she'd like", "arc_living_3",
     [`Nobody has asked her that before. You can see her going to look. "I would like to be late for something," says Sela. "I have never been late. And I would like to be asked, before the next thing. It does not have to be a large thing."`], {}],
-  ["stencil luck", ABOARD, "filters_stencil", "Luck, then.", "offshift_sela",
+  ["stencil luck", ABOARD, "filters_stencil", '"Was that only luck?"', "offshift_sela",
     [`"I do not think so," says Sela. "I think that somebody there was ashamed, and could not say it. So they packed very well."`], {}],
   ["stencil silent", ABOARD, "filters_stencil", "Say nothing.", "offshift_sela",
     [`Sela puts the filter in, and she says how many that makes, out loud. Then she says how many are left. She has done it every time, and you'd always thought that it was a prayer.`], {}],
@@ -96,7 +96,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       expectFlags: writes, choiceFlag: choice.flag || {}, inSave: JSON.stringify(snapshotState()).includes(lines[0].slice(0, 24)) };
   });
   // Alive gates: a dead or unrecovered Tomas/Sela/Elias/Mira hides the folded choice (no reply to read).
-  const gates = [["hold_bolts", "tomas", '"Would you sign it again?"'], ["filters_stencil", "sela", "Luck, then."],
+  const gates = [["hold_bolts", "tomas", '"Would you sign it again?"'], ["filters_stencil", "sela", '"Was that only luck?"'],
     ["arc_living_2", "sela", "Ask what she'd like"], ["act3_lethal_elias_order", "elias", "Blow the brace off"],
     ["act3_lethal_mira_board", "mira", "Throw part of the drive away"]].map(([from, who, prefix]) => {
     resetRunState(); ${ABOARD} state.integrity = 60; kill(who, "fold gate fixture");

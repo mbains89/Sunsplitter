@@ -211,7 +211,7 @@ ${seats} They stop talking when you come in. They do it at exactly the same mome
 
 Your last order's on the wall. There are two copies of it, one at each end, and they've underlined different words.
 
-There's a plate for you at both ends. You can see from their faces that neither side had told the other.`;
+There's a plate for you at both ends. You can see from their faces that neither side had told the other. Where do you sit?`;
     },
     get choices() {
       return fractureObeys() ? [
@@ -219,7 +219,7 @@ There's a plate for you at both ends. You can see from their faces that neither 
         { text: "Ask about the work. They'll answer that.", next: "ending_check", flag: { last_night: "work" } },
         { text: "Finish quickly, and leave them to it.", next: "ending_check", flag: { last_night: "go" } }
       ] : [
-        { text: "Sit down at the nearer one.", next: "ending_check", flag: { last_night: "near" } },
+        { text: "Sit down at the nearer table.", next: "ending_check", flag: { last_night: "near" } },
         { text: "Eat standing up, in the middle.", next: "ending_check", flag: { last_night: "middle" } },
         { text: "Take both plates, and go and eat in your quarters.", next: "ending_check", flag: { last_night: "both" } }
       ];
