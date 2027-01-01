@@ -37,7 +37,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], W = 
   start(); kill("lena", "kept working until the clock ran out"); say(/come about Lena/.test(text("offshift_amara")), "B: a death on you still comes first");
   // C.
   const ways = { alarm_lena: ["half", "taught", "ordered", "vault", "herself"], said_lena: ["power", "sterile"], alarm_mira: ["both", "cold"], said_mira: ["reserve", "collar"], alarm_tomas: ["carried", "line", "loose", "hull", "less"], said_tomas: ["annex", "hull"],
-    tomas: ["living", "future", "hold"], wire: ["beer", "woke", "space", "shut"], crisis: ["cut", "self", "vent"], rounded: ["his", "checked", "burned", "list"], red_light: ["held", "sent", "moved", "hands"], good_night: ["talked", "burned", "arm", "word"] };
+    tomas: ["living", "future", "hold"], wire: ["beer", "woke", "space", "shut", "flood", "mattress"], crisis: ["cut", "self", "vent"], rounded: ["his", "checked", "burned", "list", "crates", "eyes"], red_light: ["held", "sent", "moved", "hands", "ice", "shared"], good_night: ["talked", "burned", "arm", "word", "paid", "tow"] };
   const lines = new Map(); // text -> who
   for (const trust of [5, 60]) for (const [flag, values] of [["none", ["x"]], ...Object.entries(ways)]) for (const value of values) { start({ crisis: "vent", [flag]: value, junctionChoice: "none" }); for (const who of W) { state.trust[who] = trust; lines.set(LEFT_LINES[who]?.(state.flags) || "", who); } }
   start({ junctionChoice: "vess" }); say(/left a gap/.test(LEFT_LINES.sela(state.flags)) === hourAsks().includes("sela"), "C: Sela says it only when she asked");
