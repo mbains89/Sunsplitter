@@ -2,6 +2,7 @@
 // script, and the page is opened again:
 //   A. on the answer: the same words, the same numbers and names beside them, the picture that the order was given under, and the run as it was;
 //   B. once it has been read on from: the screen opens without it, as it always did;
+//      After some hours, the first tap only puts "Where you left off" away;
 //   C. a damaged answer, or another screen's, is left out; "Cover nudity" switched on since leaves out its picture; the save holds nothing of it.
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -54,6 +55,18 @@ try {
     gone++;
   }
   assert.ok(again >= 10 && gone >= 2 && stills >= 3, `too few to tell: ${again} again, ${gone} read, ${stills} pictures`);
+
+  // After some hours "Where you left off" stands over the answer: the first tap puts that away, and doesn't pass over what is under it.
+  do assert.ok(await order(), "no answer to come back to"); while (!(await seen()).replies.length);
+  const before = await seen();
+  await page.evaluate(() => {
+    for (const key of [SAVE_KEY, backlogKey(1)]) { const kept = JSON.parse(localStorage.getItem(key)); kept.savedAt -= 5 * 3600e3; localStorage.setItem(key, JSON.stringify(kept)); }
+    persistSave = () => true;
+  });
+  await reopen();
+  const tapped = await page.evaluate(() => { const up = !!document.getElementById("where-you-were"); turnNext("pointer"); return [up, !!document.getElementById("where-you-were"), turnAt]; });
+  assert.deepEqual(tapped, [true, false, 0], "the tap that puts the card away passes over the answer");
+  assert.equal((await seen()).here[0], before.here[0]);
 
   while (!(await seen()).replies.length) assert.ok(await order(), "no answer to try the rest on");
   const wrong = await page.evaluate(() => {

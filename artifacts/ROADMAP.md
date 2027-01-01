@@ -135,10 +135,11 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - Scenes remain pure data registered through JavaScript globals. A scene contains only `text | choices | onEnter | image` plus its registration key.
 - `onEnter` is the scene-level write hook. Rendering is side-effect-free.
 - **L-057 (2026-11-06), choice replies:** a choice may carry `reply`: one to three short lines shown once at the top of the next screen. Each line is narration or `{ who, text }` for a crew key.
-  - It is presentation only: never written to state or the save, not replayed on Continue or a re-render, and dropped when the choice ends the run.
+  - It is presentation only: never written to state or the save, not replayed on Continue (but for one that had not been read yet, L-124) or a re-render, and dropped when the choice ends the run.
   - The engine drops a line whose speaker is dead or unrecovered when the screen renders. Narration never names someone who may be absent.
   - No other choice key is added, and a scene still contains only `text | choices | onEnter | image`.
 - The engine stays thin. No TypeScript, framework, bundler, or component rewrite before 1.0, and no mechanical split of `src/state.js` before 1.0.
+- **L-124 (2027-01-01), an answer that wasn't read is shown again:** if the phone closes the game while the answer to an order is being read, the run opens on it again, with what was chosen and what it moved. It is kept with the run's backlog, beside the save and not in it, only until the reader has gone on. No scene, ending or export reads it.
 - **L-043 (2026-11-11, confirmed 2026-11-14), engine split:** `src/engine.js` may be split into several plain script files. `index.html` loads them as classic scripts; there is still no bundler and no build step.
 - **L-101 (2026-12-30), a light copy for the live site:** the files that go to the live site may be a copy of the repository's own without the comments and the spaces that lines begin with, made by `scripts/build-live-copy.mjs` with nothing to install. The repository still runs exactly as it is written, and nobody needs the copy to work on the game or to play it. The copy changes no name, string or picture.
 - **L-102 (2026-12-30), one script file on the live site:** the same copy may also put the scripts of `src/` one after the other into one file, in the order that `index.html` loads them. That is all it does: no module system, no renaming, nothing left out. In the repository they stay separate files, and "no bundler" stands there.
