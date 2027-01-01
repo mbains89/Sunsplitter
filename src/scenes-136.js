@@ -293,7 +293,7 @@ You take it to Tomas. He puts his face down next to it, and he stays there. Then
       const amara = isAlive("amara");
       return `Something has come up in the tin. It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.
 
-You're halfway down the corridor to tell him before you remember.
+You're halfway down the corridor to tell Tomas before you remember.
 
 ${amara ? `You take it to Amara, since you're out there with it in your hands. She looks at it for a long time.
 
@@ -304,7 +304,7 @@ He ate thirty-one kinds of seed in that annex, and this was on the floor the who
     get choices() {
       const rows = isAlive("amara") && state.flags.breath_answer !== "garden";
       return [
-        { text: "Put it where he used to work.", next: "lives_back", effects: { cohesion: 1 }, flag: { pot_end: "trays" }, remember: "A weed came up in Tomas's tin, after he died.",
+        { text: "Put it where Tomas used to work.", next: "lives_back", effects: { cohesion: 1 }, flag: { pot_end: "trays" }, remember: "A weed came up in Tomas's tin, after he died.",
           reply: [rows ? { who: "amara", text: `Amara moves a tray of beans to make room, and then she moves the lamp. "The first person who tells me that's a weed," she says.` } : `It looks very small there. You find a lamp for it.`] },
         { text: "Keep it by your bunk.", next: "lives_back", flag: { pot_end: "shelf" }, remember: "A weed came up in Tomas's tin, after he died.", reply: [`You give it a spoonful of water. You start to give it another one, and you stop.`] }
       ];

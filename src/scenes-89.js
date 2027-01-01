@@ -243,7 +243,7 @@ It's how to look after you, in block capitals. MAKE THEM EAT${eat ? ` has ${crew
     choices: [
       { text: "Sign it. Let her have it settled.", next: "lives_back", flag: { close_did: "signed" }, trust: { lena: 5 },
         reply: [{ who: "lena", text: `You sign it. She looks at the signature for some time, as if it might be somebody else's. "Good," says Lena. "That's one thing off my list." She leaves the last line blank, and she doesn't put the clipboard away.` }] },
-      { text: "Write her own name on the last line.", next: "lives_back", flag: { close_did: "hers" }, affinity: { lena: 6 },
+      { text: "Write Lena's own name on the last line.", next: "lives_back", flag: { close_did: "hers" }, affinity: { lena: 6 },
         reply: [{ who: "lena", text: `"That isn't a plan," says Lena. "I can do that one until Thursday, at a push." She takes the pen off you and writes it in, after her name: UNTIL THURSDAY. "There. Now it's a plan."` }] },
       { text: "Tear it up.", next: "lives_back", flag: { close_did: "torn" }, affinity: { lena: 4 },
         reply: [{ who: "lena", text: `You tear it across, and then across again. "I've a copy," says Lena. She has three copies. She gives you one of them. "But do that again," she says. "I liked it."` }] }

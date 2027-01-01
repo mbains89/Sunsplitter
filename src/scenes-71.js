@@ -203,14 +203,14 @@ Everybody is looking at you. They haven't done that for a while.`;
       if (!fileCount().held) return [
         { text: "Put the keys on the table.", next: "file_watch", effects: { cohesion: 3 }, flag: { file: "outvoted" }, trust: { elias: 4 },
           reply: `There are five of them on the ring. The small one is for something nobody has ever found. Elias looks at it for a while, and then he puts it on the hook with the others.` },
-        { text: "Throw them to him.", next: "file_watch", effects: { cohesion: 1 }, flag: { file: "outvoted" }, affinity: { elias: 2 },
+        { text: "Throw Elias the keys.", next: "file_watch", effects: { cohesion: 1 }, flag: { file: "outvoted" }, affinity: { elias: 2 },
           reply: `He catches them. Of course he does. Somebody nearly laughs.` }
       ];
       const noKeys = state.flags.packs === "keys" && state.flags.elias_power !== "high"; // he said so a minute ago: you took his over eight packs
       return [
-        { text: "Leave him on the doors. He said he would do it, and he did it.", next: "faction_split", effects: { cohesion: 5 }, flag: { file: "held", file_end: "post" }, affinity: { elias: 4 }, trust: { elias: 8 },
+        { text: "Leave Elias on the doors. He said he would do it, and he did it.", next: "faction_split", effects: { cohesion: 5 }, flag: { file: "held", file_end: "post" }, affinity: { elias: 4 }, trust: { elias: 8 },
           reply: [{ who: "elias", text: `"You'd be in your rights to take me off the watch," says Elias. "I'd have done it." He is on the watch at 2200, the same as always.` }] },
-        { text: noKeys ? "Take him off the doors. He can stand a watch like everybody else." : "Take his keys. He can stand a watch like everybody else.", next: "faction_split", effects: { integrity: 2 }, flag: { file: "held", file_end: "keys", elias_power: "limited" }, trust: { elias: -8 },
+        { text: noKeys ? "Take Elias off the doors. He can stand a watch like everybody else." : "Take Elias's keys. He can stand a watch like everybody else.", next: "faction_split", effects: { integrity: 2 }, flag: { file: "held", file_end: "keys", elias_power: "limited" }, trust: { elias: -8 },
           reply: [{ who: "elias", text: noKeys ? `He puts one small key on the table. "You missed this one," he says. "Don't ask me what it's for. I've tried it in everything."` : `He lays them out on the table in a row, largest to smallest. "Inventory's complete," he says. "Don't ask me about the small one. I've tried it in everything."` }] },
         { text: "Pin the page up by the hatch, where everybody has to pass it.", next: "faction_split", effects: { cohesion: 4 }, flag: { file: "held", file_end: "wall" }, lean: { living: 1 }, trust: { tomas: 5, amara: 5, jiro: 3 },
           reply: [`You use four pins. The two names are at the top, and yours is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }

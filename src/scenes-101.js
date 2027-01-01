@@ -138,7 +138,7 @@ It takes thirty-one hours for the film to freeze, and dry, and die. You all spen
       return t;
     },
     get choices() { return [
-      { text: "Ask her how many she makes it.", next: "breath_after", affinity: { vess: 7 },
+      { text: "Ask Vess how many she makes it.", next: "breath_after", affinity: { vess: 7 },
         reply: [{ who: "vess", text: `"${crisisHeads()}," says Vess. "With you and me." She goes round the floor again, to be certain, and her lips move. "${crisisHeads()}," she says. "I've never had that many. I keep thinking I've done somebody twice."` }] },
       { text: "Take the next watch, so that she can lie down.", next: "breath_after", trust: { vess: 6 },
         reply: [{ who: "vess", text: `"I'm all right, I've done longer," says Vess. Then she lies down where she is, in the middle of everybody, with somebody's feet in her back. She is asleep before you've got as far as counting to three.` }] }
@@ -224,7 +224,7 @@ It goes out behind the ship in one long white breath. Then it freezes, all at on
       return t;
     },
     choices: [
-      { text: "Ask her what she did after, with no bath.", next: "custody_after", affinity: { vess: 7 },
+      { text: "Ask Vess what she did after, with no bath.", next: "custody_after", affinity: { vess: 7 },
         reply: [{ who: "vess", text: `"Smelled," says Vess. "It was fine. There was only me." She looks round at everybody. It seems to come to her slowly. "Oh," she says.` }] },
       { text: "Stay at the glass until it's too far off to see.", next: "custody_after", trust: { vess: 4, sela: 4 },
         reply: `People come and stand, and don't talk. It goes from white to gold, and then it's a thread, and then you're only fairly sure of it. Somebody says that if there's anyone behind you, they'll think it was done on purpose.` }

@@ -49,3 +49,8 @@ const PICTURE_FACES = {
   vess_transmission: [18, 33], vess_window_night: [30, 43], warmth_laughter: [25, 35], warmth_music: [25, 35], work_elias: [31, 44],
   work_jiro_nav: [22, 35]
 };
+function pictureFaces(src) { return PICTURE_FACES[String(src || "").split("/").pop().replace(/\.\w+$/, "")]; }
+
+// SUN-SCREENS-02: the same for three endings, which have nobody in them: what each is a picture of. Under a long page Landfall was black,
+// with the ship and the light in the ice behind the words (cinematicUp, src/engine-opening.js).
+Object.assign(PICTURE_FACES, { ending_landfall_ice: [36, 61], ending_ship: [40, 72], ending_way_back: [44, 76] });

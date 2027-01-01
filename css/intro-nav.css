@@ -36,7 +36,11 @@
   width: 100%;
   height: calc(100% - 56px); /* the page itself stands clear of the bar at the bottom of the phone */
   object-fit: cover;
-  object-position: center top;
+  object-position: center var(--shot-up, 0px);
+  transition: object-position 0.28s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  #cinematic-image { transition: none; }
 }
 
 /* SUN-OPENING-FRAMING-01: a shot whose point is low in the picture stands whole, above the words. */
@@ -160,13 +164,13 @@
 @media (min-width: 1024px) and (min-height: 501px), (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
   #cinematic-screen {
     --shot-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 72px) * 784 / 1168), 48vw);
+    --shot-side: 50%;
   }
   .cinematic-body {
-    justify-content: center;
-    padding: 24px 32px 24px calc(50% + 16px);
+    padding: 24px 32px 24px calc(var(--shot-side) + 16px);
   }
   #cinematic-image {
-    inset: 8px auto auto calc(50% - 24px - var(--shot-w));
+    inset: 8px auto auto calc(var(--shot-side) - 24px - var(--shot-w));
     width: var(--shot-w);
     height: calc(var(--shot-w) * 1168 / 784);
     border-radius: 12px;
@@ -175,8 +179,10 @@
   .cinematic-caption,
   .cinematic-end #cinematic-heading {
     max-width: 32rem;
-    margin: 0;
+    margin: auto 0; /* in the middle, and a page that is too long begins at the top, where it can be scrolled to (SUN-SCREENS-02) */
   }
+  .cinematic-end #cinematic-heading { margin-bottom: 10px; }
+  .cinematic-end #cinematic-body .cinematic-caption { margin: 0 0 auto; }
   .cinematic-caption {
     padding: 0 8px;
     background: none;
@@ -191,4 +197,10 @@
     margin-bottom: 18px;
     font-size: calc(46px * var(--reader-size, 1));
   }
+}
+/* SUN-SCREENS-02: held sideways, a full page of an ending has the room for its ten lines. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
+  #cinematic-screen { --shot-side: max(40%, calc(var(--shot-w) + 32px)); }
+  .cinematic-body { padding-block: 4px; }
+  #cinematic-body .cinematic-caption { padding-block: 4px; font-size: calc(1rem * var(--reader-size, 1)); line-height: calc(1.4 * var(--reader-leading, 1)); }
 }

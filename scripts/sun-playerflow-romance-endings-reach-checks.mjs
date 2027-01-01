@@ -17,8 +17,8 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const choicesOf = id => { const sc = scenes[id]; const raw = sc.choices; return (typeof raw === "function" ? raw.call(sc) : raw) || []; };
   const LAST = { lena: "lena_last_hour", amara: "amara_page", sela: "sela_past_amber", vess: "vess_item_two" };
   const FLAG = { lena: "lena_last_hour", amara: "amara_page", sela: "sela_amber", vess: "vess_item_two" };
-  const BRIDGE = { lena: "The prescription stands.", amara: "the light in hydroponics is still on", sela: "She has not let it reach yellow.", vess: "Query, non-urgent, still open." };
-  const CLOSE = { lena: "medbay channel light burns past cycle-turn", amara: "hydroponics light outlasts you", sela: "reaches amber on schedule", vess: "Shut by morning." };
+  const BRIDGE = { lena: "still a light on in medbay", amara: "still a light on in the growing bay", sela: "She has not let it reach yellow.", vess: "ONE ITEM, says the screen" };
+  const CLOSE = { lena: "Lena hasn't gone to bed.", amara: "Amara hasn't gone to bed either.", sela: "a yellow lamp still lit", vess: "Vess is still up." };
   // The junction pick's own hour: its scene and how to make it eligible.
   const PICKS = {
     lena: () => {}, elias: () => kill("mira", "vented with the lower ring"),
@@ -111,7 +111,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   showScene("offshift_lena"); makeChoice(choicesOf("offshift_lena").find(c => c.next === "lena_last_hour"));
   makeChoice(choicesOf("lena_last_hour")[0]);
   const vessOpener = story().includes("Past cycle-turn, the relay bay light");
-  makeChoice(choicesOf("offshift_vess").find(c => c.text === "Hold it between you."));
+  makeChoice(choicesOf("offshift_vess").find(c => c.text === "Keep it between the two of you."));
   row.declined = { scene: state.scene, last: lastPrivateHour(), vessOpener };
   fresh(); ["lena", "amara", "sela", "vess"].forEach(partner); state.flags.junctionChoice = "jiro";
   row.openers = ["lena", "amara", "sela", "vess"].map(lateHourOpener);

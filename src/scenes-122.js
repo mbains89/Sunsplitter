@@ -96,7 +96,7 @@ registerScenes({
     text: () => {
       if (!isAlive("lena")) return `Medical is empty. The watch continues.`;
       const hand = ["mira", "elias", "amara", "sela", "tomas", "jiro"].find(isAlive);
-      let t = `She does it awake. There isn't another way, when she's the only one who knows how it goes. She has had a mirror put up over the table, so that she can see her own hip.
+      let t = `Lena does it awake. There isn't another way, when she's the only one who knows how it goes. She has had a mirror put up over the table, so that she can see her own hip.
 
 It's your marrow. You were the only match aboard. She read the result three times, and then she said, "Well, that's embarrassing." You've already been done. You're face down on the next table, with a hole in you, and it feels as though you've been kicked by a very small horse.
 

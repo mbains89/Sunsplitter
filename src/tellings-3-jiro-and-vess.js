@@ -139,7 +139,7 @@ She writes her own name on the triage slate, and after it she writes RED. Then s
 
   // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.,
 
-  act3_lethal_lena_sterile: () => `Eight packs. She opens them herself, because you'd only tear them, and it takes her two goes to find the corner of the first.
+  act3_lethal_lena_sterile: () => `Eight packs. Lena opens them herself, because you'd only tear them, and it takes her two goes to find the corner of the first.
 
 The circuit leaks. She swears at it, quietly, and for some time. The second time it leaks less. The third time, the trace on the wall comes down under the red line, and Lena watches it for a whole minute, in case it's lying.
 

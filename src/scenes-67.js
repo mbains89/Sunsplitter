@@ -175,7 +175,7 @@ You won't be able to stop beside it. There'll be about five minutes when the two
   sail_talk: {
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
-      let t = `She is delighted. She doesn't stop for some time. She has read all her books twice, and she's read one of them aloud to the kettle. She had a spider for the first year. She's sixty-eight now, unless she's sixty-nine. She has seventeen weeks to go, and there'll be nobody to meet her, because she told them all not to fuss, and she rather hopes that they haven't listened.
+      let t = `The woman in the boat is delighted. She doesn't stop for some time. She has read all her books twice, and she's read one of them aloud to the kettle. She had a spider for the first year. She's sixty-eight now, unless she's sixty-nine. She has seventeen weeks to go, and there'll be nobody to meet her, because she told them all not to fuss, and she rather hopes that they haven't listened.
 
 "My receiver's no good," she says. "It went very quiet all at once, a while ago. I thought, well, that's the end of that. I can only hear you because you're on top of me." There's a clink, like a cup being put down. "So go on. What have I missed?"
 

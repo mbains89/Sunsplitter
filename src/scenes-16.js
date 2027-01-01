@@ -352,7 +352,7 @@ registerScenes({
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
     },
     get choices() {
-      return weekChoices([...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: visibleLivingCrewCount() ? "Go and see who else is awake." : "Go back to the boards.", next: "faction_split", flag: { spine_late: "done" } }]);
+      return weekChoices([...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: visibleLivingCrewCount() ? "No more visits. Get on with the evening." : "Go back to the boards.", next: "faction_split", flag: { spine_late: "done" } }]);
     }
   },
 
@@ -502,8 +502,8 @@ registerScenes({
       return t;
     },
     get choices() { return saidOtherwise([
-      { text: "Bring her aboard. Spend the fuel.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Bring her aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour.\n\nMira: Rough. Not failing. Rough is a condition I can live with. I'll check it again in the night.` }] },
+      { text: "Bring Vess aboard. Spend the fuel.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
+      { text: "Bring Vess aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour.\n\nMira: Rough. Not failing. Rough is a condition I can live with. I'll check it again in the night.` }] },
       // SUN-LEFT-BEHIND-01 (L-066)
       { text: "Don't answer. Leave her out there.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ], [

@@ -240,7 +240,7 @@ It needs two signatures, and there's only one on it. She never asked you. She'd 
 
 Elias did it every night, going by. You'd never once heard it. You can hear it now.`}
 
-His list is on the wall by the berths, with a pencil on a string. The last tick is from the night before he died.`,
+Elias's list is on the wall by the berths, with a pencil on a string. The last tick is from the night before he died.`,
         mira: `There's a tag on the water heater, in Mira's writing. DO NOT TRUST THIS. M. SOLIS.
 
 Under it she has written down the days, and crossed them off, one by one. She was still coming down here to check on it. She'd got as far as the day before she died.
@@ -267,7 +267,7 @@ The last page of her log is about somebody who had left rice in the pan. She'd u
       const who = ownGone() || "lena";
       const [did, didReply, left, leftReply] = {
         lena: ["Sign it. Better late.", `You date it from today. You put down as long as it takes.`, "Put it back under the bandages.", `You take the bandage that you came for. You sit down while you put it on, since nobody's going to tell you to.`],
-        elias: ["Do his round for him.", `They're all shut. You write it down, every one. In the morning somebody has done the ones for the next night.`, "Go back to bed, and listen.", `You leave your own door open a hand's width. He'd have hated that. Nobody goes by.`],
+        elias: ["Do Elias's round for him.", `They're all shut. You write it down, every one. In the morning somebody has done the ones for the next night.`, "Go back to bed, and listen.", `You leave your own door open a hand's width. He'd have hated that. Nobody goes by.`],
         mira: ["Open it up. Find out if she was right.", `It takes you a week. There's a crack in the back seam, as long as a fingernail. You mend it, badly. Then you take the tag off.`, "Carry on with her list.", `You come back tomorrow, and you do the next one. After a few days there's somebody else's writing on it as well.`],
         tomas: ["Open them, and pass them round.", `It's peaches. Everybody gets one and a half. Nobody can swallow, for a minute, and then they can.`, "Put them back in the stores.", `You put them behind the flour, where they'd been. You leave the paper on the shelf.`],
         jiro: ["Take the four o'clock fix.", `It takes you an hour and ten minutes, and it's wrong. You write it in his book anyway. Next to it you put ONE. Then you look at the other chair, and you cross that out.`, "Turn off the lamp.", `You leave the chair where it is. You're there in the dark for longer than you meant to be.`],

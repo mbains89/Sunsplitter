@@ -852,7 +852,7 @@ const SPARE_PARAGRAPHS = {
   breath_after: [4, ["just because they can", "waits, and goes on.", "It was too quiet, and there was too much room", "People have started keeping a seat for", "They've stopped asking you where you stand", "Nobody talks about who came aboard last", "they stop if Tomas comes in"]],
   custody_after: [4, ["People have started keeping a seat for", "The pipes tick all night", "Nobody puts a hand on it", "at about the height of a hand"]],
   turn_light: [7, ["The panels have all turned themselves down", "she is furious about the blanket"]],
-  offshift_vess: [7, ["with all her weight on one elbow", "kept alive past its design life", "It lives in berth fourteen"]],
+  offshift_vess: [7, ["while she checks that the joke's allowed", "It lives in berth fourteen"]],
   ten_minutes: [10, ["Everybody waits for the rest of it"]],
   ifme: [9, ["people have been standing in front of that bit of wall"]],
   minutes: [10, ["You ask her what it's a club for"]],

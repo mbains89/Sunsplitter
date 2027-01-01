@@ -112,7 +112,7 @@ registerScenes({
       return [
         { text: "Find out which number it is. There's time to ask two people.", next: "locker_ask" },
         { text: "Cut it open.", next: "locker_open", effects: { supplies: -1 }, flag: { locker: "cut" } },
-        { text: "Leave it shut. It's his.", next, effects: { cohesion: 1 }, flag: { locker: "left" },
+        { text: "Leave it shut. It's Rourke's.", next, effects: { cohesion: 1 }, flag: { locker: "left" },
           reply: [`You hang the tag on the handle. By evening the light has gone out, and somebody has polished the door.`] }
       ];
     }
@@ -123,7 +123,7 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     text: () => {
       const notes = lockerNotes();
-      return `${lockerNumbers().join("   ·   ")}\n\n${notes ? `${notes}\n\nThere's time for one more.` : `Everybody aboard knew him a little. Nobody knew him well. You can catch two of them before the light goes out.`}`;
+      return `${lockerNumbers().join("   ·   ")}\n\n${notes ? `${notes}\n\nThere's time for one more.` : `Everybody aboard knew Rourke a little. Nobody knew him well. You can catch two of them before the light goes out.`}`;
     },
     get choices() {
       const asked = lockerAsked();
@@ -158,7 +158,7 @@ registerScenes({
     text: () => {
       const f = state.flags, cut = f.locker === "cut";
       let t = cut ? `It takes the torch four minutes. The door comes off with its edges glowing, and there's smoke, and you have to beat something out with your sleeve.\n\n`
-        : `The light goes green. It makes a small, pleased noise. The door swings open by itself, and it doesn't squeak. He'd oiled it.\n\n`;
+        : `The light goes green. It makes a small, pleased noise. The door swings open by itself, and it doesn't squeak. Rourke had oiled it.\n\n`;
       if (f.locker_holds === "pin") t += cut ? `There's a letter. There's half a letter. It's addressed to you.
 
 COMMANDER. CLAMP FOUR ON THE DOCKING RING HAS GOT A BENT PIN. IT WAS ME THAT
@@ -233,7 +233,7 @@ It was ${lockerCode()}. You work that out on the way back, when it's no use to a
     get choices() {
       const next = asideExit();
       return [
-        { text: "Hang his tag on the handle, and go back to work.", next },
+        { text: "Hang Rourke's tag on the handle, and go back to work.", next },
         { text: "Knock on it, once, before you go.", next, effects: { cohesion: 1 },
           reply: [`Something inside it shifts, and settles. It isn't anything. It's just a shelf.`] }
       ];

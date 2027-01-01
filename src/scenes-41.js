@@ -63,7 +63,7 @@ The screen by the door would like three hundred and forty-one people to come and
       if (state.flags.manifest === "read") {
         return `The names take a long time to go by. There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
       }
-      return `She puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
+      return `Amara puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
     },
     choices: [
       { text: "Go back.", next: "lead_prompt" }
@@ -137,7 +137,7 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
   // DEATH: none | DEAD SPEECH: entry gates require living, recovered Tomas | IMAGE: REUSE quiet_tomas.jpg
   quiet_tomas: {
     onEnter: () => { state.flags.quiet_tomas_done = true; },
-    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap. You sit down next to him.
+    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the growing bay where the lamp doesn't reach, and he's sitting there with his hands in his lap. You sit down next to him.
 
 He hasn't got a rank, or a screen to look at. ${bayBare() ? "There's nothing left for him to grow. He still" : "He grows the food, and he"} goes round and finds out how everybody is.
 
