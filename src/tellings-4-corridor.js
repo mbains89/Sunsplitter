@@ -13,14 +13,14 @@ He looks up to see if it's your turn. It is.`,
 
   quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along, so that there's room for you.
 
-Tomas: I've been trying to work out what I'm for. The plants do most of the growing. But I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
+Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
 
 Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.
 
 He wriggles his toes, and he waits, as if there might be all evening.`,
 
   prom_make_tomas: () => {
-    let t = `Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin.
+    let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}
 
 Tomas: It was the seed or me, out there in the annex. I did it with a pencil, every morning. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
     if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So there's two of us in that sum now. I'm not asking the Commander, then. I'm asking whoever it was that picked up the pen.`;

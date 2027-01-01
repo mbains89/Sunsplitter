@@ -12,7 +12,7 @@ registerScenes({
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.prom_make_tomas(); // SUN-SECOND-TELLING-03
-      let t = `Tomas is thinning sprouts into a tin, for his supper, because nothing green dies twice on his watch.
+      let t = `${bayBare() ? "Tomas is going through an empty tray, in case something lived. Nothing did. He puts the dead sprouts in a tin." : "Tomas is thinning sprouts into a tin, for his supper, because nothing green dies twice on his watch."}
 
 Tomas: In the annex I did the arithmetic every day. The vault on one side, and me on the other. I know exactly what I decided, because I'm standing here, and a third of the seed isn't.`;
       if (state.flags.manifest_lie) {

@@ -139,15 +139,15 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
     onEnter: () => { state.flags.quiet_tomas_done = true; },
     text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap. You sit down next to him.
 
-He hasn't got a rank, or a screen to look at. He grows the food, and he goes round and finds out how everybody is.
+He hasn't got a rank, or a screen to look at. ${bayBare() ? "There's nothing left for him to grow. He still" : "He grows the food, and he"} goes round and finds out how everybody is.
 
 Tomas: They'll come to you with numbers. I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other.
 
 That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`,
-    choices: [
+    get choices() { return [
       { text: "\"Bring me the names. I'll listen.\"", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
-      { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to the beans.` }] }
-    ]
+      { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to ${bayBare() ? "the empty racks" : "the beans"}.` }] }
+    ]; }
   },
 
 

@@ -100,9 +100,9 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
 
 There are two people in the two seats, belted in, facing forward. They've been dead for a long time. They have green shoulder patches: ring hydroponics. There's one thermal blanket round them both.
 
-There was one suit aboard, and neither of them is wearing it. Its heater is strapped to a work boot on the deck between the seats. Its helmet is upside down on top of the boot, with the last air line taped in. The boot is full of soil. In the soil, under the helmet, there is a lemon tree, as tall as your hand is long. It has nine leaves.
+There was one suit aboard, and neither of them is wearing it. Its heater is strapped to a work boot on the deck between the seats. Its helmet is upside down on top of the boot, with the last air line taped in.
 
-It is alive.
+The boot is full of soil. In the soil, under the helmet, there is a lemon tree, as tall as your hand is long. It has nine leaves. It is alive.
 
 They did the sums on the wall, in pencil. One suit, two people: twenty hours each. One suit, one person: two days. One suit, one tree: four months. The last one is underlined.`;
       if (who) t += `\n\n${TUG_COMPANY[who].cabin}`;
