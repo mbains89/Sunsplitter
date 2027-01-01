@@ -6,14 +6,15 @@
 .ship.ship-in > .ship-plan { transform: scale(3); opacity: 0; }
 .ship-room { position: absolute; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button.ship-room { cursor: pointer; }
-.ship-room :is(b, small) { position: absolute; left: 6px; right: 2px; color: #eef1f4; font: 600 13px/1.15 var(--font-ui); text-shadow: 0 0 3px #000, 0 1px 4px #000, 0 0 9px #000; pointer-events: none; }
+.ship-room :is(b, small) { position: absolute; left: 6px; right: 2px; color: #eef1f4; font: 600 min(calc(13px * var(--reader-size, 1)), max(13px, 2.35dvh))/1.15 var(--font-ui); text-shadow: 0 0 3px #000, 0 1px 4px #000, 0 0 9px #000; pointer-events: none; }
 .ship-room b { top: 4px; }
 .ship-room small { bottom: 4px; font-weight: 400; color: #c7d6dc; }
 .ship-shut b { color: #b3c1c9; }
 .ship-gone b { color: #dff2fa; }
 .ship-new b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--gold); vertical-align: 2px; }
 .ship-todo { box-shadow: inset 0 0 0 1.5px var(--gold); }
-.ship-todo small { right: auto; padding: 1px 7px 2px; border-radius: 6px; background: var(--gold); color: #17110a; font-weight: 600; text-shadow: none; }
+.ship-todo b { top: 2px; }
+.ship-todo small { right: auto; bottom: 3px; padding: 0 7px 1px; font-size: 13px; white-space: nowrap; border-radius: 6px; background: var(--gold); color: #17110a; font-weight: 600; text-shadow: none; }
 .ship-door { box-shadow: 0 0 0 1.5px #ffcf7d, 0 0 16px #f2b96166; animation: ship-glow 2.4s ease-in-out infinite; }
 .ship-door b { color: #fff; }
 .ship-door small { color: #ffd9a0; }
@@ -84,7 +85,7 @@ button.ship-room { cursor: pointer; }
 #app.turning.ship-in #free-time > :is(h2, p), #app.turning.ship-in #free-time::before, #app.turning.ship-in :is(#choices, .scene-text) { visibility: hidden; }
 #app.turning.free-time #main.turn :is(.scene-text, #choices) { position: relative; z-index: 3; margin: 0; }
 #app.turning.free-time #main.turn #game-screen { flex-flow: row wrap; align-items: flex-end; justify-content: space-between; align-content: flex-end; }
-#app.turning.free-time #main.turn .scene-text { order: 1; flex: 1 1 170px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--text); }
+#app.turning.free-time #main.turn .scene-text { order: 1; flex: 1 1 130px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--text); }
 #app.turning.free-time #main.turn .scene-text:not(:has(> p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))) { visibility: hidden; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 /* Three lines in all, whatever the scene has to say. A tap shows the rest. */
@@ -93,6 +94,7 @@ button.ship-room { cursor: pointer; }
 #app.turning.free-time #main.ship-read .scene-text { max-height: 60dvh; overflow-y: auto; }
 #app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
 #app.turning.free-time #main.turn .scene-text p { margin: 0; font-size: 0.86em; line-height: calc(1.3 * var(--reader-leading, 1)); }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p > .face-crop { display: none; }
 #app.turning.free-time #main.turn .scene-text p + p:not(.turn-past, .free-past) { margin-top: 4px; }
 #app.turning.free-time #main.turn #choices { flex: 1 1 100%; }
 #app.turning.free-time #main.turn #choices:not(:has(> button:not(.on-a-page, .in-a-room, :last-child))) { flex: 0 0 auto; display: block; }
@@ -111,6 +113,12 @@ button.ship-room { cursor: pointer; }
 #app.turning.ship-asks:not(.turn-whole) .scene-text > p:not(.turn-past, .turn-ahead) { display: block; max-width: none; margin: 0; padding: 6px 12px 7px; font-size: calc(0.92rem * var(--reader-size, 1)); line-height: 1.3; }
 #app.turning.ship-asks .scene-text > p > .face-crop { display: none; }
 #app.turning.ship-asks #choices > button { min-height: 44px; padding-block: 6px; }
+.ship-low .ship-room small { display: none; }
+.ship-low .ship-room b { top: 50%; font-size: 13px; transform: translateY(-50%); white-space: nowrap; }
+@media (max-height: 600px) { /* the largest text would leave no room for the doors between the question and the buttons */
+  #app.turning.ship-asks { --reader-size: 1; }
+  #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { -webkit-line-clamp: 2; }
+}
 
 /* "Show all": the words first, then the ship, as tall as the screen, and it all scrolls. */
 #app.turning.turn-whole:is(.free-time, .ship-rooms) > #main.turn { overflow-y: auto; }
