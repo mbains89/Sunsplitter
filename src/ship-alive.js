@@ -231,6 +231,7 @@ function shipGoIn(box, place, from, pic, light, fill) {
   look.onkeydown = event => { if (event.key === "Escape") { event.stopPropagation(); shipGoOut(box); } };
   shipLitRoom(look, pic, light); fill(look);
   requestAnimationFrame(() => look.classList.add("ship-on"));
+  if (app.classList.contains("turn-whole")) box.scrollIntoView({ block: "center" }); // all of it was asked for, and the ship is a long way down
   look.querySelector("button")?.focus({ preventScroll: true });
   return look;
 }
