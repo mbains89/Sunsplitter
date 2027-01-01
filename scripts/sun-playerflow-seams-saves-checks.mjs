@@ -2,6 +2,7 @@
 // SUN-SEAMS-SAVES-01: a run that is closed and opened again, or brought over in a file, shows the screen that it was left on.
 // - Whole runs, three in a row on one device: every screen's words, buttons, picture and numbers, after Continue on the same device and after an
 //   import into one that has never seen the game. What the ship remembers from other runs stays on its device, and is left out here.
+// - What an order did is kept until it has been read, and a new picture on its own before it is no reading of it.
 // - A warning that the hull or the food is going belongs to the screen that it was given on. It isn't given again by another one that is opened.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -31,6 +32,14 @@ for (const [first, next] of warned) {
   assert.ok(words(first[1]).includes(says), "the warning is gone from its own screen");
   assert.ok(!words(next[1]).includes(says), "the warning is given again by the next screen");
 }
+
+// What an order did stands on the first page with words. Where a new picture comes before that page, it hasn't been read yet either.
+const unread = JSON.parse(live.evaluate(`JSON.stringify((() => {
+  answerNow = { scene: state.scene, made: { chosen: "x", only: false, statsBefore: {}, statsOrdered: {}, feltBefore: {} }, still: null }; turnPages = [{ els: [], picture: true }, { els: [{ id: "choice-made" }] }, { els: [], last: true }];
+  const at = [0, 1, 2].map(page => { turnAt = page; return !!answerUnread(); });
+  turnPages = answerNow = null; turnAt = 0; return at;
+})())`));
+assert.deepEqual(unread, [true, true, false]);
 
 let screens = 0, runs = 0, endings = 0;
 const wrong = [];

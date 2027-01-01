@@ -45,8 +45,8 @@ function noteChoiceMade(from) {
 // until the reader has gone on from it, and the run then opens on it again. Only there: never in the save, and read by no scene.
 let answerNow = null; // { scene, made, still }: the last order, as makeChoice carried it out
 function answerUnread() {
-  const page = turnPages?.[turnAt], made = answerNow?.scene === state.scene && answerNow.made;
-  if (!made || !page || !page.answer && !page.els.some(el => el.id === "choice-made")) return null;
+  const made = answerNow?.scene === state.scene && answerNow.made;
+  if (!made || !turnPages?.slice(turnAt).some(page => page.answer || page.els.some(el => el.id === "choice-made"))) return null; // a new picture can stand before it
   return { s: answerNow.scene, chosen: String(made.chosen), only: made.only, before: made.statsBefore, ordered: made.statsOrdered, felt: made.feltBefore, still: answerNow.still?.source };
 }
 // The same, as it was read back; null if it isn't whole, or belongs to another screen.
