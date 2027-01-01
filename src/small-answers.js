@@ -350,7 +350,7 @@ const SMALL_ANSWERS = {
     amara_read: { who: ["amara"], text: `"You read out what those two were sending, on the tug," says Amara, "and I never heard a word of it, love. I was watching nine leaves. You'll have to tell me again what it said."` },
     sela_air: { who: ["sela"], text: `"You gave the tree your own air before you knew why they had," says Sela. "I have thought about it. I believe that it is the same reason. You only had less time to write it down."` },
     sela_read: { who: ["sela"], text: `"You read their words first, on the tug, and then you saw to the tree," says Sela. "I was glad. They had been saying them for a week. Nobody had let them finish."` } } },
-  almost: { at: ["almost_late", "corridor", "course_open", "offshift_open"], when: () => state.flags.almost_end !== "friend" && hangTold(almostWith()), value: () => (pair => pair && almostWay() === 2 ? `${pair}_again` : pair)(hangPair(almostWith(), state.flags.almost_did)), lines: { // almost_lena, almost_mira, almost_amara, almost_sela
+  almost: { at: ["almost_late", "corridor", "course_open", "offshift_open"], when: () => state.flags.almost_end !== "friend" && hangTold(almostWith()), value: () => hangPair(almostWith(), state.flags.almost_did), lines: { // almost_lena, almost_mira, almost_amara, almost_sela
     lena_near: { who: ["lena"], text: `"You gave me your other wrist, the night of the splinter," says Lena. "A hundred and twelve. I've looked it up. You were sitting still. There's nothing in the book for it."` },
     lena_talk: { who: ["lena"], text: `"You asked me what my pulse was, the night of the splinter," says Lena. "I told you that it was confidential. It was a hundred and nineteen. Don't let it go to your head."` },
     lena_slow: { who: ["lena"], text: `"'Same dose next week,' you said," says Lena. "I've kept the form. I've kept the cups as well. I haven't washed them, and I'm a doctor."` },
@@ -362,20 +362,7 @@ const SMALL_ANSWERS = {
     amara_slow: { who: ["amara"], text: `There's a thumbprint on the end of Amara's nose. It's yours, and it's a few days old. "I've been washing round it, love," she says. "It's evidence. You started that."` },
     sela_near: { who: ["sela"], text: `"You told me to be brave anyway, when the lights went white," says Sela. "I did the first part. I have gone over the rest of it since, by myself. It is shorter than I had thought."` },
     sela_talk: { who: ["sela"], text: `"You asked me who I had hoped it would be, under the steps," says Sela. "I gave you a long answer. The short one was 'you.' I thought of it on the way home."` },
-    sela_slow: { who: ["sela"], text: `"You told me that the circle comes on again every evening," says Sela. "I went to see. It does. I lay on my own side, and I left room."` },
-    // SUN-ALMOST-AGAIN-01: after the other way of that hour (src/love-again-almost.js)
-    lena_near_again: { who: ["lena"], text: `"You pulled that curtain shut with somebody bleeding on the other side of it," says Lena. "I've thought about it as a doctor. It was ten seconds. They'd plenty left."` },
-    lena_talk_again: { who: ["lena"], text: `"I told you about the chip pan," says Lena. "Everybody else thinks that it was something heroic, and I've let them. Don't you dare be nice about it."` },
-    lena_slow_again: { who: ["lena"], text: `"How many scars did you say?" says Lena. "You said that they'd need an hour each. I've started clearing my evenings."` },
-    mira_near_again: { who: ["mira"], text: `"You only got as far as the wrist," says Mira, "the night that the valve hissed. I've mended the valve. It won't do that again. I thought that you'd want to know."` },
-    mira_talk_again: { who: ["mira"], text: `"You asked me what the wrench was called," says Mira. "People don't ask that. I've put labels on the rest of them, in case you come back."` },
-    mira_slow_again: { who: ["mira"], text: `"You said that you'd know my hand anywhere," says Mira. She has it in her pocket. "I've been more careful with it since then. I've worn the gloves twice."` },
-    amara_near_again: { who: ["amara"], text: `"You never let go, when the lamps went out," says Amara. "I've been to look at that timer, love. It could go off at half past eight, if a person leaned on it."` },
-    amara_talk_again: { who: ["amara"], text: `"You let me go through that whole row in the dark," says Amara. "The aunt, and the bus driver, and all of them. I told them that you'd been asking."` },
-    amara_slow_again: { who: ["amara"], text: `"There's a bean out there with no name on it," says Amara. "You said that you'd tell me when it came up. It's up, love. I've been waiting for you to notice."` },
-    sela_near_again: { who: ["sela"], text: `"You lay still until the boots had gone," says Sela, "and I put paint on your nose. I have thought about the rest, as I said that I would. I have it nearly ready."` },
-    sela_talk_again: { who: ["sela"], text: `"You asked me why I had not finished that circle without you," says Sela. "I said that it was uncomfortable. I have been to look at it every day. I would do it again."` },
-    sela_slow_again: { who: ["sela"], text: `"There is still an inch to do, under the steps," says Sela. "You asked me to leave it. I go past it, and I think, 'Next time.' I had not had one of those."` } } },
+    sela_slow: { who: ["sela"], text: `"You told me that the circle comes on again every evening," says Sela. "I went to see. It does. I lay on my own side, and I left room."` } } },
   weld: { who: ["mira"], at: ["reply_ready", "sun_payoff", "final_choice"], lines: { // offshift_mira
     two: `"Two of us know about the weld behind seventeen," says Mira. "You kept it off the log. I went to look at it an hour ago. I said that I was from both of us."`,
     log: `"You had me log that weld," says Mira. "I thought that people would shout. I've been asked if I'd like a hand with it, twice. I don't know what to do about that. I said yes."`,
