@@ -37,6 +37,7 @@ function bookSettledLines() {
   else if (f.stores === "seize") lines.push(`"Takes the private stores." Called correctly by everyone who had any.`);
   else if (f.stores === "ignore") lines.push(`"Says nothing about the private stores." Paid out, you suspect, in private stores.`);
   if (f.crisis === "self") lines.push(`"Goes in after them personally." Nine to one against. Somebody got very rich in socks.`);
+  else if (f.crisis === "lent") lines.push(`"Gives them everybody's air." Nobody had put anything on that. The whole pot went to Sela.`);
   else if (f.crisis === "cut") lines.push(`"Cuts them out." Even money, paid in dessert.`);
   else if (f.crisis === "vent") lines.push(`One old line has no odds beside it and no names. It says "the valve." Nobody ever took that one up.`);
   return lines;

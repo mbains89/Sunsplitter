@@ -100,6 +100,7 @@ She comes with her head back against the stars and her mouth open, looking furio
 Elias: I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records.${{
       vent: `\n\nElias: When the lower ring had to be vented, you gave the order yourself. You didn't look round for help. So I've kept them quiet.`,
       cut: `\n\nElias: I kept them quiet over the lower ring too. You spent the hull on two people. I counted it.`,
+      lent: `\n\nElias: At the lower ring you spent our air on two people. I'd have done that sum the other way. I've still got the headache.`, // SUN-OTHER-SIDE-01
       self: `\n\nElias: You went into the lower ring yourself. I know what it cost. That goes on the other side of the page. It doesn't fill it.`
     }[state.flags.crisis] || ``}
 

@@ -50,7 +50,8 @@ Nobody says anything, on either side of the wall.
       return [
         { ...self, text: "Tell them that you're coming in yourself.", reply: [{ who: "sela", text: `"That is not sensible," says Sela. Then, quite quickly, "Please hurry."` }] },
         { ...vent, text: "Tell them. Then vent the section." },
-        { ...cut, text: "Tell them that you're cutting.", reply: [{ who: "amara", text: `"There'll be some noise, so," says Amara. She says it to Sela, and not to you. "That's the good noise."` }] }
+        cut.next === "other_side" ? { ...cut, text: "Tell Sela to light the torch. You're giving them our air.", reply: [{ who: "sela", text: `"I have only used it on a tin," says Sela. "Which end is hot?"` }, { who: "amara", text: `"She's joking," says Amara. Nobody says anything. "Sela, love. Tell them that you're joking."` }] } // SUN-OTHER-SIDE-01
+          : { ...cut, text: "Tell them that you're cutting.", reply: [{ who: "amara", text: `"There'll be some noise, so," says Amara. She says it to Sela, and not to you. "That's the good noise."` }] }
       ];
     }
   }

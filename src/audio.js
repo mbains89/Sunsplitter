@@ -64,7 +64,7 @@ const SOUND_SCENE_BEDS = {
     prom_price prom_price_keep prom_price_break breath_racks custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine: `good_night six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+  engine: `good_night six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk other_side priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board mira_root_cause mira_root_cause_logged patch_fails
@@ -101,7 +101,7 @@ const SOUND_SCENE_BEDS = {
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
 const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_hub
-  act3_lethal_mira_board act3_lethal_elias_order packs_gone cut_out self_risk rounded red_light good_night`.trim().split(/\s+/));
+  act3_lethal_mira_board act3_lethal_elias_order packs_gone cut_out self_risk other_side rounded red_light good_night`.trim().split(/\s+/));
 // The close cue: private hours that have begun.
 const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira_1 romance_amara_1
   romance_sela_1 romance_amara_tomas romance_amara_tomas_sex pursuit_mira pursuit_mira_sex pursuit_amara
@@ -124,7 +124,7 @@ const SOUND_FAR_SCENES = new Set(`outside_hull drift_blister stop_relay stop_sai
 // what came of it, so it says nothing about who will live.
 const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_hub posts file_spent
   file_count act3_crisis_declare ship_interrupt act3_lethal_lena_clock act3_lethal_mira_board
-  act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk wire rounded red_light good_night`.trim().split(/\s+/));
+  act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk other_side wire rounded red_light good_night`.trim().split(/\s+/));
 // The play cue: a puzzle, a joke or a small mystery, with nobody in any danger from it.
 const SOUND_PLAY_SCENES = new Set(`event_mouse event_course course_test locker_ask locker_try shop_open shop_crate shop_bill
   duct_noise duct_fork chess_board chess_night chess_table wakeup_box wakeup_play book_slate book_pinned cat cat_late sill

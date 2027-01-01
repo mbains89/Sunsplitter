@@ -95,6 +95,7 @@ const SCENE_HEADS = {
   cut_out: "The lower ring | Who comes out first?",
   vent: "The lower ring | You let the air out",
   self_risk: "The lower ring | One mask. Who wears it?",
+  other_side: "The lower ring | There isn't air for everybody || Who sleeps through it?",
   aftermath: "Afterward | Lena has something to tell you",
   lena_dying: "Observation window | Lena is dying || What do you give Lena?",
   romance_lena_1: "Observation window | Alone with Lena",
