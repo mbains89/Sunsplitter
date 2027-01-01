@@ -120,7 +120,7 @@ Mira: Somebody goes in, and brings the pumps together by hand. I can do it befor
 
 She takes the command key off over her head. She puts it in your hand, and she shuts your fingers on it.
 
-Mira: Private isn't a veto. I'd pick the third one. If you want to stop me, you've got the other two.`;
+Mira: I'd pick the third one. If you want to stop me, you've got the other two. Don't do it because of what happened between us.`;
   else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
   else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I'm one. I'm also the repair. I wanted to see how long I could just be the first.`;
   return `${t}${livesBoardLine()}${miraTakesYouLine()}\n\nMira: So now you've got all three. Which one is it?`;
@@ -244,7 +244,7 @@ Tomas: You took food off two people once, so that it'd go round. That was before
 
 Tomas: You put the stores to a vote once. Don't put this one to a vote. Somebody'd be brave.` : ``}${state.promises.tomas === "made" ? `
 
-Tomas: You told me what kind of answer you are. I've been sitting here hoping that I'd remembered it right.` : ``}
+Tomas: You promised me once that the living would come first. I've been sitting here hoping that you meant it.` : ``}
 
 ${isWary("tomas") ? `He has the key in his hand. He sees you looking at it, and he puts it in his pocket.` : `He has the key in his hand. He holds it out, not very far.`}${tomasCarryLine()}
 

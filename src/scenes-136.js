@@ -190,7 +190,7 @@ You put your hand in the pocket, and it goes right through, and out at the linin
         { text: "\"You should have had the shop.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { coat_end: "shop" }, affinity: { elias: 8 }, trust: { elias: 3 }, remember: "Elias made you a coat. There's a button on it from everybody.",
           reply: [{ who: "elias", text: `"Then somebody else would have had the list," says Elias. He thinks about that for longer than you'd meant him to. "I'd have liked the bell," he says.` }] },
         { text: "\"What do I owe you?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { coat_end: "owed" }, affinity: { elias: 4 }, trust: { elias: 7 }, remember: "Elias made you a coat. There's a button on it from everybody.",
-          reply: [{ who: "elias", text: `"'Wear it out,' my uncle used to say. He said it to every one of them." Elias brushes something off your shoulder that isn't there. "It took me years to see that he meant both."` }] }
+          reply: [{ who: "elias", text: `"Nothing," says Elias. He brushes something off your shoulder that isn't there. "My uncle used to tell people to wear it until it fell apart. So do that."` }] }
       ];
     }
   },

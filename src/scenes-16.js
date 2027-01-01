@@ -429,7 +429,7 @@ registerScenes({
       }
       // 0.27.2 Tomas allusion carrier — one-shot after make (bond return re-enters here)
       if (act3SpineTomasAllusionDue()) {
-        t += `\n\nTomas finds you in the corridor on the way past. "Names first, then numbers. You put the order of mercy on record once. I count easier since."`;
+        t += `\n\nTomas finds you in the corridor on the way past. "You promised me that the living would come first," he says. "I've slept better since."`;
       }
       return t;
     },

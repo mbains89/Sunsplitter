@@ -129,7 +129,7 @@ const CARD_TALK = {
     fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I'm allowed to be disappointed about the data."`,
     ask: [
       { text: "Ask about the best thing she ever fixed.", reply: `"A music box," Mira says. "I was nine. The root cause was a hair. It played for four seconds, and then I took it apart again, to find out why it had made my mother cry." She squares her cards. "I didn't isolate that fault."` },
-      { text: "Ask if she has a name for the ship, when nobody is listening.", reply: `"No," Mira says. Then: "Yes." She checks with Tomas, who nods. "Then I've answered. You asked whether. You didn't ask what."` }
+      { text: "Ask if she has a name for the ship, when nobody is listening.", reply: `"No," Mira says. She looks at Tomas, who waits. "Yes. 'Old girl.' I say, 'Come on, old girl,' when a pump won't start." She has gone pink. "It works. I've kept a count."` }
     ],
     question: `"You tap the frame twice before you go through a hatch," Mira says. "Every hatch. I've logged forty-one. What's the function?"`,
     answers: [
@@ -219,7 +219,7 @@ const CARD_TALK = {
     fold: `Vess has the cards back in the deck before you can lean. "Contact lost," she says. "No second window on that one."`,
     ask: [
       { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Tomas turns and looks at the cutlery tin.` },
-      { text: "Ask if she still keeps her own ship's time.", reply: `This one she answers slowly. "Left wrist. Yours is on the right," Vess says. "They're eleven minutes apart. Some nights I stand in the gap for a while."` }
+      { text: "Ask if she still keeps her own ship's time.", reply: `This one she answers slowly. "Yes," Vess says. "It's on my left wrist, and yours is on the right. They're eleven minutes apart. I can't make myself change it."` }
     ],
     question: `"Query," Vess says. "When somebody on this ship says 'see you tomorrow,' is that a forecast or an order?"`,
     answers: [

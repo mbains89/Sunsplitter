@@ -75,7 +75,7 @@ for (const answer of ["open", "closed", "hers"]) {
 assert.ok(out.answers.open.replyText.includes("Interest runs") && out.answers.closed.replyText.includes("stopped counting") && out.answers.hers.replyText.includes("Lagos"), "reply text does not follow the answer");
 assert.ok(out.page.full.includes("One cycle of a contaminated vent") && out.page.full.includes("Margin given to the green") && out.page.full.includes("spent on breathing") && out.page.full.includes("Kept."), "page: full run entries missing");
 assert.ok(out.page.half.includes("Half a cycle") && out.page.half.includes("Broken.") && !out.page.half.includes("Margin given"), "page: half/broken entries wrong");
-assert.ok(out.page.blank.includes("Blank's honest") && out.page.blank.includes("Not called yet, so not read") && !out.page.blank.includes("Kept.") && !out.page.blank.includes("Broken."), "page: untested promise was read as tested (L-024)");
+assert.ok(out.page.blank.includes("nothing down against you here") && out.page.blank.includes("Not called yet, so not read") && !out.page.blank.includes("Kept.") && !out.page.blank.includes("Broken."), "page: untested promise was read as tested (L-024)");
 assert.ok(out.page.half.includes("drawing more than you return") === false, "page: withheld line shown while favored");
 assert.ok(!out.page.declined.includes("Kept.") && !out.page.declined.includes("Broken.") && !out.page.declined.includes("banked"), "page: declined promise was read as tested");
 assert.ok(out.page.withheld.includes("drawing more than you return"), "page: withheld line missing at low affinity");

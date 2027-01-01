@@ -108,7 +108,7 @@ for (const p of PAIRS) {
   assert.ok(row.retired, `${p.id}: the old answer screen is not retired to ${p.exit}`);
 }
 const t = out.text;
-assert.ok(t.rourkeStopped.includes("Treatment stopped, by order.") && t.rourkeStopped.includes("The order changed what time it was"), "triage: stopped branch missing");
+assert.ok(t.rourkeStopped.includes("Treatment stopped, by order.") && t.rourkeStopped.includes("The order changed when he died"), "triage: stopped branch missing");
 assert.ok(t.rourkeTried.includes("Forty-three minutes") && t.rourkeTried.includes("minute one"), "triage: tried branch missing");
 assert.ok(t.rourkeStayed.includes("somebody sat with him") && t.rourkeStayed.includes("it isn't medical"), "triage: stayed branch missing");
 assert.ok(t.rourkeNone.includes("sorting out who was in charge") && !t.rourkeNone.includes("by order"), "triage: no-order branch wrong");

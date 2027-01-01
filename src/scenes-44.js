@@ -18,7 +18,7 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
       if (state.flags.manifest_lie) {
         t += `\n\nTomas: You logged my hunger as breach loss. I carry that with you now. So this is me asking the one who shares my books, not the Commander who keeps them.`;
       }
-      t += `\n\nHe sets the tin down.\n\nTomas: One day the ship will put that sum in front of you, with all of us in it. Who comes first, us or the vault?`;
+      t += `\n\nHe sets the tin down.\n\nTomas: One day you'll have to choose like that, with all of us in it. Who comes first, us or the vault?`;
       return t;
     },
     choices: [
@@ -42,8 +42,8 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
       return state.promises.tomas === "made"
         ? `Tomas takes the sprouts up again, slower, like the work got lighter and he doesn't trust it.
 
-"Then I'll hold the vault to it too. It's outlived every promise anyone made near it. Not this one. I'll see to that."`
-        : `Tomas nods at the tin, not at you. "Fair. The annex taught me the difference between refusing an answer and not having one yet. I'll wait. The vault's patient. Hunger isn't."`;
+"Thank you," he says. "I won't let you forget it, mind. But thank you."`
+        : `Tomas nods at the tin, not at you. "That's fair," he says. "I'd sooner have no answer than a wrong one. Think about it, though."`;
     },
     get choices() {
       const back = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";

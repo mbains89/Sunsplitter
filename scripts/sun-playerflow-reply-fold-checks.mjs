@@ -34,9 +34,9 @@ const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: 
 //  state writes besides the choice's declared effects/lean/affinity/trust/mark]
 const FOLDS = [
   ["bolts again", ABOARD, "hold_bolts", '"Would you sign it again?"', "act3_spine_next",
-    [`"Ask me on a day when the trays are full," says Tomas. "You'll get a cleaner answer, and it'll be worth less."`], {}],
+    [`"I don't know," says Tomas. "I'd like to say yes. Let me sleep on it, and I'll tell you the truth."`], {}],
   ["bolts silent", ABOARD, "hold_bolts", "Say nothing. Let him get on.", "act3_spine_next",
-    [`"You can try them yourself, if you like," says Tomas. "The bolts hold. That was never the question."`], {}],
+    [`"You can try them yourself, if you like," says Tomas. "They're tight. I know they're tight. I only come down here to think."`], {}],
   ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
     [`Tomas nods. He looks round, to see that everybody got that.`, `Tomas: Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it.`], { breath_word: "given" }],
   ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
@@ -52,9 +52,9 @@ const FOLDS = [
   ["stencil silent", ABOARD, "filters_stencil", "Say nothing.", "offshift_sela",
     [`Sela puts the filter in, and she says how many that makes, out loud. Then she says how many are left. She has done it every time, and you'd always thought that it was a prayer.`], {}],
   ["Tomas stores, annex", ABOARD + "state.supplies = 40;", "act3_lethal_tomas_cost", "Cut the annex loose. The green", "act3_lethal_elias_order",
-    [`The bolts go, and the annex drops away, with everything green in it. You can see the strip of light for a long time.`, `Tomas: Then it's the mouths. Write that down. It wasn't me. Not this time.`], {}],
+    [`The bolts go, and the annex drops away, with everything green in it. You can see the strip of light for a long time.`, `Tomas: Then we'll all go hungrier, and I'm still here. I didn't expect that. Thank you.`], {}],
   ["Tomas structure, annex", ABOARD + "state.integrity = 60;", "act3_lethal_tomas_cost", "Twist the whole hull", "act3_lethal_elias_order",
-    [`The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`, `Tomas: Then it's the spine that paid. I'll bear it in mind when I'm watering.`], {}],
+    [`The Sunsplitter rolls over, the way that she doesn't want to go. A long way aft something cracks. Then the collar goes home, with a thump.`, `Tomas: She'll never fly straight again, and I'm still here. I didn't expect that. Thank you.`], {}],
   ["Tomas stores, stranded Sela", ABOARD + "state.supplies = 40; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future';", "act3_lethal_tomas_cost", "Hold it open from the stores", "act3_lethal_elias_order",
     [`The oxygen goes in so hard that the wall rings. Sela comes through before it gives.`, `Tomas: That came out of the stores. Write the name next to it. Then people will know what they got for it.`], {}],
   ["Tomas structure, stranded Jiro", ABOARD + "state.embryos = 60; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future'; kill('sela', 'fold fixture');", "act3_lethal_tomas_cost", "Use the nitrogen from the outer rack", "act3_lethal_elias_order",
