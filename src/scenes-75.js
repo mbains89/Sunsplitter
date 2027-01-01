@@ -57,9 +57,9 @@ They are the beds. Somebody went out with a pot of red paint every time, so that
   },
 
   // PRE: stop_lighter | WRITES: none | DEATH: none
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: images/lighter_ward.jpg (SUN-GPT-PICTURES-11; people-free)
   lighter_ward: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/lighter_ward.jpg",
     text: () => {
       let t = `There are twenty-two beds, and every one has been made, with a pair of paper slippers ready on the pillow for the next person.
 
