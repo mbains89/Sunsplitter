@@ -148,7 +148,7 @@ You've got one free hour before the next watch. Whose is it?`;
     get choices() {
       return [...almostAsked().map(who => ({ text: ALMOST_GO[who], next: `almost_${who}`, flag: { almost: who } })),
         { text: `Your own. Put them all in your pocket, and go to sleep.`, next: "lives_back", flag: { almost: "none" }, effects: { integrity: 1 },
-          reply: [`You sleep for the whole hour. In the morning you tell each of them the same thing, that you were asleep, and each of them says that she only meant if you were passing.`] }];
+          reply: [`You sleep for the whole hour. In the morning each of them says that she only meant if you were passing.`] }];
     }
   },
 
@@ -172,8 +172,8 @@ You: I walked.
 She hasn't let go. She leans in, or you do.
 
 There's a knock on the hatch. Somebody has got a splinter.`, [
-    ["near", `Give her your other wrist. "Better check."`, 2, 6, [{ who: "lena", text: `"Go away," says Lena, to the hatch. "Hold it under the cold tap." She does check the other one. She gets a hundred and twelve. "I'd keep an eye on that," she says, and then she really does have to go and see about the splinter.` }]],
-    ["talk", `"What's yours?"`, 6, 2, [{ who: "lena", text: `Lena puts two fingers on her own neck, and counts, and her eyebrows go up. "I'm not telling you that," she says. "It's confidential." She goes to the hatch in her socks. You hear her being extremely nice to somebody about a splinter.` }]],
+    ["near", `Give her your other wrist. "Better check."`, 2, 6, [{ who: "lena", text: `"Go away," says Lena, to the hatch. "Hold it under the cold tap." She does check the other one. She gets a hundred and twelve. "I'd keep an eye on that," she says.` }]],
+    ["talk", `"What's yours?"`, 6, 2, [{ who: "lena", text: `Lena puts two fingers on her own neck, and counts, and her eyebrows go up. "I'm not telling you that," she says. "It's confidential." She goes to the hatch in her socks.` }]],
     ["slow", `Do up your cuff. "Same dose next week?"`, 4, 4, [{ who: "lena", text: `"Repeat as needed," says Lena. She writes it on the form, and signs it, and folds it into your top pocket. She pats the pocket flat. Then she shouts at the hatch that she's coming.` }]]
   ]) },
 
@@ -195,7 +195,7 @@ She looks at the back of her hand. She goes pink, all the way down to the collar
 "I left three blank," she says. "I thought it would be obvious by then." She turns her face to you. "It is quite obvious."
 
 Four centimeters. Behind her a light on the board goes from green to amber, and something begins to beep.`, [
-    ["near", `"Leave it for ten seconds."`, 2, 6, [{ who: "mira", text: `Mira shuts her eyes and puts her forehead against yours, and she counts to ten out loud. At ten she's up and across the bay. "It's a real one," she calls back, from inside the panel. She sounds furious. "I was hoping that it wouldn't be."` }]],
+    ["near", `"Leave it for ten seconds."`, 2, 6, [{ who: "mira", text: `Mira shuts her eyes and puts her forehead against yours, and she counts to ten out loud. At ten she's up and across the bay. "It's a real one," she calls back. She sounds furious.` }]],
     ["talk", `Pass her the wrench. "What does it say?"`, 6, 2, [{ who: "mira", text: `It says that a valve has stuck. You hold the light for her. It takes most of the hour. "This is what I'd have asked for," says Mira, from underneath, "if I'd known that you could ask for it."` }]],
     ["slow", `Write "Continued" next to number three.`, 4, 4, [{ who: "mira", text: `You have to hold her hand still to do it. Mira reads it while she's opening the panel. She reads it again. For the next three days she washes round it.` }]]
   ]) },
@@ -219,7 +219,7 @@ She does it with her thumb, along your cheekbone. Her thumb's dirtier than you a
 
 Then it's nine o'clock, and the misters come on.`, [
     ["near", `Stay exactly where you are.`, 2, 6, [{ who: "amara", text: `The water's freezing. Neither of you moves. It runs down her nose, and drips off the end. "You're a stubborn article," says Amara, with her teeth chattering, and she holds out for about four seconds more. Then she screams, and runs for the towels.` }]],
-    ["talk", `"What happened to the cow?"`, 6, 2, [{ who: "amara", text: `You sit it out under the bench, with your knees up, sharing a sack. "She'd open gates," says Amara. "She'd let all the others out, and then she'd go back in herself, and lie down." She tells you all of it. The misters stop after ten minutes, and it's a lot longer than that before either of you notices.` }]],
+    ["talk", `"What happened to the cow?"`, 6, 2, [{ who: "amara", text: `You sit it out under the bench, with your knees up, sharing a sack. "She'd open gates," says Amara. "She'd let all the others out, and then she'd go back in herself, and lie down." The misters stop after ten minutes, and it's a lot longer than that before either of you notices.` }]],
     ["slow", `Put a thumbprint on her nose. "Now we're even."`, 4, 4, [{ who: "amara", text: `"We are not," says Amara. "I'm keeping an account." She leaves it on. She's still got it at breakfast, and she looks everybody straight in the eye.` }]]
   ]) },
 
@@ -243,7 +243,7 @@ You turn your head. She has turned hers. She's upside down, and very close, and 
 "It is the eighth," says Sela. "I have been putting it off."
 
 The lights go white.`, [
-    ["near", `Stay there in the white light. "Be brave anyway."`, 2, 6, [{ who: "sela", text: `Sela looks at you for some time. Then she puts one finger on the end of your nose, quickly, as if it might be hot. "That was the first part of it," she says. "The rest needs the lights." She gets up very fast, and walks into the stairs.` }]],
+    ["near", `Stay there in the white light. "Be brave anyway."`, 2, 6, [{ who: "sela", text: `Sela looks at you for some time. Then she puts one finger on the end of your nose, quickly, as if it might be hot. "That was the first part of it," she says. She gets up very fast, and walks into the stairs.` }]],
     ["talk", `"Who did you hope it would be?"`, 6, 2, [{ who: "sela", text: `"Somebody who would lie down when I asked, and not say why," says Sela. She thinks. "You did not say why. I had to stop myself from explaining." You stay until the deck gets too cold, and she explains it anyway.` }]],
     ["slow", `"It comes on again tomorrow."`, 4, 4, [{ who: "sela", text: `"Yes," says Sela. "It does it every day. I had forgotten that I could rely on that." She lies there for a moment longer. "I will aim for the fourth minute," she says. "Then I will have some to spare."` }]]
   ]) },
