@@ -44,6 +44,21 @@ function callTurn() {
   return null;
 }
 
+// Elias's, Mira's and Tomas's calls each have a screen after the answer, and the other four's have none. So when nothing else would stand between one of
+// theirs and the next alarm, its own second half does (scenes-148.js, some weeks later). It was still to come in any case, so no run is longer.
+function alarmBreath(next, key = OWN_ALARMS[state.flags.call_now]) {
+  const f = state.flags, after = `${key}_after`;
+  if (!key || !f[key] || f[`${key}_end`] || nearlyAlone() || !livesCast(after)) return null;
+  if (f.call_back === "out" && scenes.act3_spine_next.choices.length > 1) return null; // the corridor comes first
+  f.lives_next = next; f.lives_last = after;
+  return after;
+}
+// And behind one of theirs whose answer leads straight on, if somebody's second half is owed.
+function alarmOwed() {
+  const on = Object.keys(EVENT_GROUPS.calls.entries).find(who => who !== state.flags.call_now); // it only means "whoever is next"
+  return callsMixed() && CALL_AT[state.scene] && Object.values(OWN_ALARMS).map(key => key !== state.scene && alarmBreath(EVENT_GROUPS.calls.entries[on], key)).find(Boolean) || null;
+}
+
 // The ship wears at two of its late calls (LATE_WEAR, src/state.js). It was always Elias's and Mira's. Now it's the first two that come, whoever's they are.
 // Each line says both: the hull, and the food.
 const CALL_WEAR_LINES = {

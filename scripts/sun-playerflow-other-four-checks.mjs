@@ -5,7 +5,8 @@
 //   C. somebody who can't have theirs gives the place to somebody who can, and nobody has two;
 //   D. a save in the middle comes back to the same run, a made-up order is refused, and a run from before this plays its own three;
 //   E. Tomas has an emergency with no garden left to save, and the last order only looks back on a breach that happened;
-//   F. whole runs, three in a row: they all end, and every late alarm that came is finished.
+//   F. whole runs, three in a row: they all end, every late alarm that came is finished, none comes twice, and something quiet stands between one of the
+//      other four's and the next person's.
 import assert from "node:assert/strict";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -20,7 +21,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = 
   // From the corridor's way out to whatever comes after the calls. Never an answer that kills.
   const walk = () => { const seen = []; showScene("act3_lethal_elias_order");
     for (let i = 0; i < 40; i++) { if (WHO[state.scene] && seen[seen.length - 1] !== WHO[state.scene]) seen.push(WHO[state.scene]);
-      if (!WHO[state.scene] && !/^(act3_lethal|prom_|mira_root|lives_back)/.test(state.scene)) return [seen, state.scene];
+      if (!WHO[state.scene] && !/^(act3_lethal|prom_|mira_root|lives_back)|_after$/.test(state.scene)) return [seen, state.scene];
       const c = weighedChoices(state.scene, scenes[state.scene].choices).filter(pay).find(x => !/_end$/.test(x.next)); if (!c) { bad.push("no way on from " + state.scene); return [seen, state.scene]; } makeChoice(c); }
     return [seen, "lost"]; };
   const orders = eventOrders("calls").filter(o => o.split("-").length === 3 && o.split("-").filter(k => OWN_ALARMS[k]).length === 1);
@@ -74,11 +75,15 @@ assert.deepEqual(saves.bad, []);
 const rt2 = createStressRuntime(ROOT), whole = JSON.parse(rt2.evaluate(`JSON.stringify((() => { const bad = [], t = { runs: 0, fresh: 0, pairs: 0 };
   for (let p = 0; p < 20; p++) { localStorage.clear(); resetRunState(); let before = null;
     for (let n = 0; n < 3; n++) { const rnd = seededRandom(p * 701 + n * 13 + 3); Math.random = rnd; cancelCinematic(); document.getElementById("ending-title").textContent = ""; beginFreshCampaign({ persist: false });
+      const seen = [];
       for (let i = 0; i < 500 && !document.getElementById("ending-title").textContent; i++) { cancelCinematic(); const open = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick), kind = open.filter(b => !whoDiesOf(b.__ssChoice || {}).length);
+        if (seen[seen.length - 1] !== state.scene) seen.push(state.scene);
         if (!open.length) { bad.push(p + "." + n + " stuck at " + state.scene); break; } const from = kind.length ? kind : open; from[Math.floor(rnd() * from.length)].onclick(); }
       t.runs++; if (!document.getElementById("ending-title").textContent) bad.push(p + "." + n + " has no ending");
       const f = state.flags, had = CALL_KEYS.filter(who => callsOf("calls_had").includes(who) || f[OWN_ALARMS[who]]);
       for (const who of Object.keys(OWN_ALARMS)) if (f[OWN_ALARMS[who]] && !f[OWN_ALARMS[who] + "_end"] && isAlive(who) && !nearlyAlone()) bad.push(p + "." + n + ": " + OWN_ALARMS[who] + " has no second half");
+      const alarms = Object.keys(CALL_AT), twice = alarms.filter(id => seen.filter(x => x === id).length > 1), straight = seen.filter((id, i) => i && alarms.includes(id) && Object.values(OWN_ALARMS).includes(seen[i - 1]));
+      if (twice.length || straight.length) bad.push(p + "." + n + ": twice " + twice + ", straight after another's " + straight);
       if (before) { t.pairs++; t.fresh += had.filter(who => !before.includes(who)).length / had.length; } before = had; } }
   return { bad, t }; })())`, 250_000));
 assert.deepEqual(whole.bad, []);

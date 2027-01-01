@@ -296,6 +296,8 @@ function eventHandoff(id) {
       delete state.flags.arc_last; // SUN-WHOLE-RUN-02: the corridor has the alarm to talk about, whoever's door was the last one before it
       return "act3_spine_next";
     }
+    const breath = name === "calls" && alarmOwed(); // SUN-OTHER-FOUR-01: straight from one alarm to the next
+    if (breath) return breath;
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];

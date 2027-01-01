@@ -11,6 +11,7 @@
 //   the run on to the next one. Its second half is the same.
 //   first half    the quiet stretch after the vault order (Amara, Sela), the vault at night (Jiro, Vess), or the corridor. Never next to one of the three late alarms.
 //   second half   two corridor hours later at the earliest, or after the late crisis, and always before the supper (LIVES_SECOND).
+//                 SUN-OTHER-FOUR-01: or between two late calls, when nothing else would stand there (alarmBreath, src/whose-alarms.js).
 //   To take them out: empty OWN_ALARMS, and take its four names out of OWN_STORIES.
 // PRECONDITIONS (callOpen in src/whose-alarms.js has the same for a late call): whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, somebody else alive,
 //   and a ship that can pay for at least two of the three answers.
