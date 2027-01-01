@@ -578,7 +578,7 @@ function loveDate(id) { return /^date_/.test(id) && LOVE_DATES[id.slice(5)] ? { 
 function loveOwn(id) { return loveDate(id) || (Object.prototype.hasOwnProperty.call(LOVE_WAYS, id) && !loveShut(id) && LOVE_WAYS[id].more[loveNext(id) - 2]) || null; }
 
 // The longer stories and the third ways: src/love-again-stories.js
-Object.assign(LOVE_WAYS, LOVE_STORIES, LOVE_QUARRELS); // src/love-again-quarrels.js
+Object.assign(LOVE_WAYS, LOVE_STORIES, LOVE_QUARRELS, LOVE_ALMOST); // src/love-again-quarrels.js, src/love-again-almost.js
 for (const id of Object.keys(LOVE_THIRDS)) LOVE_WAYS[id].more.push(LOVE_THIRDS[id]);
 // Whose scene it is, by its id; "" for one that isn't anybody's in particular.
 function loveWhose(id) { return /(^|_)(lena|mira|amara|sela|vess)(_|$)/.exec(id)?.[2] || ""; }

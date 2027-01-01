@@ -9,6 +9,7 @@
 //   7. her own story with you: each answer before the crisis has its line after it, with others aboard and with nobody, and when something is broken
 //      there's only the first way;
 //   9. the making up goes with the quarrel that you had, and knows how that one was left; the corridor, the heading and her page say which it was;
+//  10. the slow beginning: the evening goes with the hour that you had, for each of the four, and what she says between the two knows which it was;
 //   8. the nights and the private hours have no other way: nothing of theirs is changed here.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -21,7 +22,7 @@ const out = run(`
   const start = (id, was = "", flags = {}) => { cancelCinematic(); localStorage.clear(); Math.random = seededRandom(7); resetRunState(); kill("rourke", "died with company"); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true;
     const who = whose(id) || "lena"; Object.assign(state, { scene: id, integrity: 60, cohesion: 60, supplies: 40, embryos: 60 }); for (const w in state.trust) state.trust[w] = 60;
     if (!/^bond|dying|prom_make_lena$|prom_r_lena$/.test(id)) state.romance[who] = true; if (/bunks|debt/.test(id)) for (const w of ["lena", "sela"]) state.romance[w] = true;
-    if (/^prom_r/.test(id)) state.promises[who] = "made";
+    if (/^prom_r/.test(id)) state.promises[who] = "made"; if (/^almost/.test(id)) { Object.assign(state.flags, { almost: who, almost_did: "near" }); if (id === "almost_left") kill(who, "test"); }
     Object.assign(state.flags, { telling: "b", round: "2", vault_sacrifice: "split", vess_item_two: "chair" }, was ? { loves_was: was } : {}, flags); };
   const enter = id => scenes[id].onEnter({ resume: false }), text = id => v(scenes[id].text), list = id => v(scenes[id].choices);
   const does = c => { const { text, reply, ...rest } = c; return JSON.stringify(rest); };
@@ -42,7 +43,7 @@ const out = run(`
     for (let k = 2; k <= n; k++) {
       start(id, id + ".1", { loves: id + "." + k }); const at = id + " " + k, t = text(id), l = list(id); r.ways++; read(at, t);
       if (ways.more[k - 2].text && !["intimacy_window", "debt_notice"].includes(id) && t === first.text) say(at, "the same words");
-      const old = first.text.split("\\n\\n"), same = t.split("\\n\\n").filter(p => old.includes(p)).join(" "); if (ways.more[k - 2].text && !["intimacy_window", "debt_notice"].includes(id) && words(same || " ") > words(t) / 2) say(at, "half of it is the first way's");
+      const old = first.text.split("\\n\\n"), same = t.split("\\n\\n").filter(p => old.includes(p)).join(" "); if (ways.more[k - 2].text && !["intimacy_window", "debt_notice", "almost_left"].includes(id) && words(same || " ") > words(t) / 2) say(at, "half of it is the first way's");
       if (words(t) > Math.max(190, words(first.text) + 25)) say(at, words(t) + " words, and the first way has " + words(first.text));
       if (l.length !== first.list.length) say(at, l.length + " buttons, not " + first.list.length);
       l.forEach((c, j) => { for (const line of [].concat(v(c.reply) || [])) read(at, line.text || line); const a = first.list[j];
@@ -103,6 +104,15 @@ const out = run(`
     if (texts.size !== 6) say(m, "a quarrel that she has forgotten: " + texts.size);
     for (const id of [q, m]) { const way = LOVE_QUARRELS[id].more[0]; for (const x of [way.door, way.kept, way.head || ""]) read(id, x); }
     start(q, q + ".1"); if (loveOwn(q) !== LOVE_QUARRELS[q].more[0]) say(q, "the corridor doesn't know"); start(q); if (loveOwn(q)) say(q, "the second way comes first"); }
+
+  // 10.
+  for (const who of ["lena", "mira", "amara", "sela"]) { const hour = "almost_" + who, seen = new Set(), lines = new Set();
+    for (const n of [1, 2]) { const set = (been, did = "near") => { start("almost_late", hour + ".1"); state.romance = { ...state.romance, lena: false, [who]: been }; Object.assign(state.flags, { almost: who, almost_did: did, loves: hour + "." + n }); };
+      for (const been of [false, true]) { set(been); if (enter("almost_late")) say("almost_late", who + " isn't there"); const t = text("almost_late"), l = list("almost_late"); if (loveWay("almost_late") !== n) say("almost_late", who + ": not way " + n); read("almost_late " + who + n, t); seen.add(t); if (l.map(c => c.flag.almost_end).join() !== (been ? "kiss,wait" : "kiss,wait,friend")) say("almost_late", who + ": other answers");
+        for (const c of l) { seen.add(c.text); for (const line of [].concat(v(c.reply))) read("almost_late " + who + n, line.text || line); } }
+      for (const did of ["near", "talk", "slow"]) { set(false, did); const key = SMALL_ANSWERS.almost.value(); const row = SMALL_ANSWERS.almost.lines[key]; if (!row || !row.who.includes(who) || /_again$/.test(key) !== (n === 2)) say("between", who + did + n); else { read("between " + key, row.text); lines.add(row.text); } }
+      set(false); kill(who, "test"); if (enter("almost_left")) say("almost_left", who + ": not found"); const t = text("almost_left"); read("almost_left", t); seen.add(t); }
+    if (seen.size !== 10 || lines.size !== 6) say("almost", who + ": " + seen.size + " of 10, " + lines.size + " of 6"); }
 
   // 8.
   r.private = Object.keys(LOVE_WAYS).filter(id => /intimate|afterglow|private|_night|_hour|_sex|pursuit|shower|rear|romance_(mira|amara|sela)/.test(id));
