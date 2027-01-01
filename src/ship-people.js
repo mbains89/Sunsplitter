@@ -11,14 +11,14 @@
 const shipGreen = () => !bayBare();
 
 // who: [room, picture, what they're doing, more]. more.idle: only when they've nothing for you; more.if: a condition;
-// more.hands: not with bandaged hands, or an arm in a sling.
+// more.hands: not with bandaged hands, or an arm in a sling; more.others: not when they're the last one aboard with you.
 // A room that was shut is used once it has been opened. Each has a line in every room that a door of theirs is in (sun-playerflow-alive-ship-checks.mjs).
 const SHIP_SPOTS = {
   lena: [
     ["medbay", "lena", `She's counting pills into a tray. She doesn't look up until she has finished.`, { hands: true }],
     ["medbay", "offshift_lena", `She has put her feet up on the other chair. She says that it's for her back.`],
-    ["galley", "lena", `She's eating standing up, and looking into everybody else's bowl.`],
-    ["berths", "lena", `She's going along the bunks, feeling foreheads. Nobody has dared to say no.`],
+    ["galley", "lena", `She's eating standing up, and looking into everybody else's bowl.`, { others: true }],
+    ["berths", "lena", `She's going along the bunks, feeling foreheads. Nobody has dared to say no.`, { others: true }],
     ["bridge", "offshift_lena", `She has come up here so that nobody can ask her anything.`, { idle: true }],
     ["garden", "lena", `She's looking at the beans as if they'd come in with a cough.`, { idle: true, if: shipGreen }],
     ["surgery", "lena", `She's washing down the table in here. It was clean.`, { idle: true, hands: true }],
@@ -55,16 +55,16 @@ const SHIP_SPOTS = {
     ["garden", "tomas", `He's sweeping out the empty trays. He's nearly at the end.`, { if: () => !shipGreen(), hands: true }],
     ["berths", "quiet_tomas_2", `He's sitting on the end of a bunk, with his hands in his lap.`],
     ["vault", "tomas_vault_bolts", `He's tightening the deck bolts. Nobody asked him to.`, { hands: true }],
-    ["bridge", "tomas", `He has brought somebody's supper up here. Whoever it was for has gone.`, { idle: true }],
+    ["bridge", "tomas", `He has brought somebody's supper up here. Whoever it was for has gone.`, { idle: true, others: true }],
     ["kitchen", "tomas", `He's laying the long table. He does one end, and then he goes back and does it again.`, { idle: true }],
-    ["baths", "tomas", `He's mopping. There are footprints, and they keep coming.`, { idle: true, hands: true }]
+    ["baths", "tomas", `He's mopping. There are footprints, and they keep coming.`, { idle: true, hands: true, others: true }]
   ],
   amara: [
     ["garden", "quiet_amara", `She's talking to the beans. She stops when she sees you.`, { if: shipGreen }],
     ["garden", "hydroponics_amara", `She has picked one leaf, and she's asking it what's the matter.`, { if: shipGreen }],
     ["garden", "amara", `She's scrubbing out the trays. She won't be helped.`, { if: () => !shipGreen(), hands: true }],
     ["berths", "amara_berths_list", `She's going round with the blanket list. It doesn't add up.`],
-    ["galley", "amara", `She's cutting up one carrot for a lot of people.`, { idle: true, hands: true }],
+    ["galley", "amara", `She's cutting up one carrot for a lot of people.`, { idle: true, hands: true, others: true }],
     ["galley", "amara", `She has turned a chair round to face hers. Whoever comes in next will be sat in it.`],
     ["engine", "amara", `She has come down to get warm. She says that she's here to help.`, { idle: true }],
     ["kitchen", "amara", `She's feeding the jar on the shelf. It's sulking.`, { idle: true }],
@@ -136,14 +136,14 @@ const SHIP_DOOR_LINE = {
 };
 const SHIP_BED_AT = { relay: "bridge", corridor: "berths" };
 
-// What can be heard from the spine: [who, what, who has to be aboard for it]. After a death the first lines are SHIP_MISSED's.
+// What can be heard from the spine: [who, what, more]; more.others as in SHIP_SPOTS. After a death the first lines are SHIP_MISSED's.
 const SHIP_HEARD = [
-  ["lena", `That's not a rash. That's jam.`], ["tomas", `I've dealt four hands. There's only me. I'm losing.`], ["mira", `It said four point one. It's four point two.`], ["sela", `Six thousand, one hundred and nine. No name.`],
-  ["jiro", `I had forty-one pencils. I have forty.`], ["vess", `2140. Music. Source: me.`], ["elias", `Door four was open. Again.`], ["amara", `Who sleeps with four blankets? Who has four of anything?`],
-  ["lena", `Whoever's coughing, I can hear you.`], ["mira", `Who did this one up? It's been done up with a spoon.`], ["tomas", `I asked it nicely, and then I hit it. It's working.`], ["vess", `Somebody's whistling on Deck 3. Do the next bit.`],
-  ["elias", `That's my chair.`], ["sela", `Who has moved my yellow? It was next to the other yellow.`], ["jiro", `You've put your thumb on it. You've put your thumb on the ink.`], ["amara", `I'm not singing, love. That's the pipes.`],
-  ["mira", `Nineteen hours, four minutes. It's never gone that long.`], ["lena", `Sit down before you fall down. I'm not carrying you.`], ["vess", `Is it always soup?`], ["jiro", `It's out by a third of a degree. I'll say so in the log.`],
-  ["tomas", `There's a bowl left, if anybody's only pretending to be full.`], ["sela", `I have eight. I had nine.`], ["elias", `All quiet. I don't like it.`], ["amara", `Somebody's had my good scissors, and I know who.`]
+  ["lena", `That's not a rash. That's jam.`, { others: true }], ["tomas", `I've dealt four hands. There's only me. I'm losing.`], ["mira", `It said four point one. It's four point two.`], ["sela", `Six thousand, one hundred and nine. No name.`],
+  ["jiro", `I had forty-one pencils. I have forty.`], ["vess", `2140. Music. Source: me.`], ["elias", `Door four was open. Again.`], ["amara", `Who sleeps with four blankets? Who has four of anything?`, { others: true }],
+  ["lena", `Whoever's coughing, I can hear you.`, { others: true }], ["mira", `Who did this one up? It's been done up with a spoon.`, { others: true }], ["tomas", `I asked it nicely, and then I hit it. It's working.`], ["vess", `Somebody's whistling on Deck 3. Do the next bit.`, { others: true }],
+  ["elias", `That's my chair.`, { others: true }], ["sela", `Who has moved my yellow? It was next to the other yellow.`, { others: true }], ["jiro", `You've put your thumb on it. You've put your thumb on the ink.`, { others: true }], ["amara", `I'm not singing, love. That's the pipes.`, { others: true }],
+  ["mira", `Nineteen hours, four minutes. It's never gone that long.`], ["lena", `Sit down before you fall down. I'm not carrying you.`, { others: true }], ["vess", `Is it always soup?`], ["jiro", `It's out by a third of a degree. I'll say so in the log.`],
+  ["tomas", `There's a bowl left, if anybody's only pretending to be full.`, { others: true }], ["sela", `I have eight. I had nine.`], ["elias", `All quiet. I don't like it.`], ["amara", `Somebody's had my good scissors, and I know who.`, { others: true }]
 ];
 const SHIP_TALK = [
   [["jiro", `That's eleven grams over.`], ["elias", `It's soup.`]], [["vess", `Lena. Lena. What's the purple bit?`], ["lena", `Ask me in ten minutes. Ask me in an hour.`]],
@@ -199,7 +199,8 @@ const SHIP_NOBODY = {
 // ─── Working it out ───
 
 // Whether they can do it as they are now: the late crisis may have hurt their hands or an arm (pressHands, postsHurt), as in hangoutHurts.
-function shipCan(who, more) { return !(more?.hands && (pressHands(who) || postsHurt().some(at => at.who === who))); }
+// A line about the others waits for a ship that has some.
+function shipCan(who, more) { return !(more?.hands && (pressHands(who) || postsHurt().some(at => at.who === who))) && !(more?.others && nearlyAlone()); }
 // One more with every visit.
 function shipTurn() { return spineWalks() + (Number(state.flags.evenings) || 0) + ({ act3_spine_next: 1, intimacy_window: 2, spine_late: 4, offshift_open: 6 }[state.scene] || 0); }
 function shipDoorPlace(c) {
@@ -230,7 +231,7 @@ function shipWhere(doors = who => freeTimeButtons(who).map(btn => btn.__ssChoice
 function shipHeard() {
   const turn = shipTurn(), here = list => list.every(([who]) => isAlive(who)), from = (list, at) => list.length ? [...list.slice(at % list.length), ...list.slice(0, at % list.length)] : [];
   const worn = SHIP_WORN.filter(([who, , when]) => isAlive(who) && when()).map(line => [line]), missed = shipLost().length ? LIVING_CREW_KEYS.filter(isAlive).map(who => [[who, SHIP_MISSED[who]]]) : [];
-  const ones = from(SHIP_HEARD, turn * 5).filter(([who]) => isAlive(who)).map(line => [line]), talks = from(SHIP_TALK, turn * 3).filter(here);
+  const ones = from(SHIP_HEARD, turn * 5).filter(([who, , more]) => isAlive(who) && shipCan(who, more)).map(line => [line]), talks = from(SHIP_TALK, turn * 3).filter(here);
   if (missed.length) return [...from(missed, turn).slice(0, 2), ...worn.slice(turn % 2, turn % 2 + 1), ones[0], talks[0], ones[1]].filter(Boolean);
   return [ones[0], talks[0], ...worn.slice(turn % 2, turn % 2 + 1), ones[1], talks[1], ones[2]].filter(Boolean);
 }

@@ -2,7 +2,8 @@
 // Checks that:
 //   1. on the ship, nobody with bandaged hands or an arm in a sling does a thing that needs two good ones, and nobody is without a line;
 //   2. a second visit has no button for what somebody is hurt too badly to do;
-//   3. Tomas has no card game while his hands are in bandages.
+//   3. Tomas has no card game while his hands are in bandages;
+//   4. the last one aboard with you has no line about people who aren't there.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -38,6 +39,16 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const cards = flags => { start(flags); state.marks.tomas = "bonded"; state.crisisPath = "custody"; state.scene = "spine_late"; return eveningOffers().some(c => c.next === "cards_table"); };
   r.cards = [cards({}), cards({ press: "spared", press_for: "tomas" })];
 
+  // 4.
+  const OTHERS = /everybody else|feeling foreheads|somebody's supper|footprints|for a lot of people|Whoever's coughing|a rash|four blankets|did this one up|whistling|my chair|moved my yellow|your thumb|love\\. That's the pipes|before you fall|pretending to be full|good scissors/;
+  r.alone = []; r.crowd = 0;
+  for (const who of LIVING_CREW_KEYS) for (const dead of [[], LIVING_CREW_KEYS.filter(other => other !== who)]) for (let evenings = 0; evenings < 24; evenings++) {
+    start({ evenings }, dead); state.scene = "act3_spine_next"; const { line } = shipWhere(() => [])[who], heard = shipHeard();
+    if (!line || !heard.length) r.lost.push(who + " has nothing to say");
+    for (const said of [line, ...heard.flat().map(([, words]) => words)]) if (OTHERS.test(said)) dead.length ? r.alone.push(who + ": " + said) : r.crowd++;
+  }
+  r.alone = [...new Set(r.alone)];
+
   return r;
 })())`, 60000));
 
@@ -47,4 +58,6 @@ assert.ok(out.well > 50, "the same lines are there for somebody who isn't hurt")
 assert.equal(out.door, "She's at the table, on your side of it.", "a door's own words stay");
 assert.deepEqual([out.more, out.hurt], [[1, 1], [0, 0, 0]], "one more button in a second visit, unless they are hurt");
 assert.deepEqual(out.cards, [true, false], "the card game waits for Tomas's hands");
+assert.deepEqual(out.alone, [], "the last one aboard talks as if there were others");
+assert.ok(out.crowd > 20, "the same lines are there on a full ship");
 console.log("PASS sun-playerflow-audit-free");
