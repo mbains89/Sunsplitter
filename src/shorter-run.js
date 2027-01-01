@@ -53,6 +53,7 @@ function drawBigOrders() {
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.
   const own = f.own.split("-"), alarm = own.find(key => Object.values(OWN_ALARMS).includes(key)), gives = [...own].reverse().find(key => key !== alarm);
   f.own = own.filter(key => key !== gives).join("-");
+  if (f.round === "1" && !f.day && !was.length) f.calm = "on"; // SUN-FEWER-EMERGENCIES-01, src/first-run.js
   drawAlarms(); // SUN-OTHER-FOUR-01, src/whose-alarms.js
   if (MATTERS[f.side_long]) f.matter = f.side_long; else delete f.matter;
   // Something goes wrong at one of the three rescues, not at all of them.

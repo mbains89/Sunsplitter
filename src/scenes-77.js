@@ -75,7 +75,7 @@ function laterHandoff(id) {
 
 // The endings. Text only; tugEndingLine and dawnEndingLine in src/scenes-70.js and 72 put these in.
 function tugLaterLine(title) {
-  const f = state.flags, tree = !!f.tug_tree;
+  const f = state.flags, tree = !!lemonTree();
   if (f.tug_end === "planted") return !tree ? `There is a bed in hydroponics with two names on it. Things do well there.`
     : title === "Landfall" ? `The lemon tree stands inside the open hatch, in a cubic meter of its own soil. What is in the soil has come all the way too. It has fourteen leaves, and since Tuesday there is a fifteenth.`
     : `The lemon tree is out of its boot. It has the bed at the end of hydroponics, with two names on it, and it has put out a fifteenth leaf.`;
@@ -148,7 +148,7 @@ Amara: They were growers. They'd have a right laugh at this, laid out like fish.
       return t;
     },
     get choices() {
-      const amara = isAlive("amara"), tree = !!state.flags.tug_tree;
+      const amara = isAlive("amara"), tree = !!lemonTree();
       return [
         { text: tree ? "Plant them. The lemon tree goes in with them." : "Plant them.", next: "later_back", effects: { supplies: 3, cohesion: 3 }, flag: { tug_end: "planted" }, lean: { living: 1 }, affinity: { amara: 5 }, trust: { tomas: 4 },
           reply: [`It takes a whole rest day, because everyone turns up, and there is only one spade. The rest of them bring spoons.${tree ? ` The tree goes in last. Without the boot it looks very small, and quite certain.` : ``}`,

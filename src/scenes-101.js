@@ -322,7 +322,7 @@ It has to be two. One turns, and one counts. If you do both you start to hurry.`
       if (tugCompanion() === "amara") t += `\n\nAmara has the Tuesday. She asked for it. She does all twenty-four of them, and she won't be relieved.`;
       if (isAlive("tomas")) t += `\n\nTomas counts out loud, and people lie in their bunks and listen to him get to nine.`;
       else if (isAlive("sela")) t += `\n\nSela counts out loud, and people lie in their bunks and listen to her get to nine.`;
-      if (state.flags.tug_tree && state.flags.tug_end !== "planted") t += `\n\nThe lemon tree has a line of its own, taped to the top of its boot. It was the first thing anybody connected.`;
+      if (lemonTree() && state.flags.tug_end !== "planted") t += `\n\nThe lemon tree has a line of its own, taped to the top of its boot. It was the first thing anybody connected.`;
       t += `\n\nOn the sixth day the loop comes back up, clean. There are eleven minutes left in the tanks.`;
       return t;
     },

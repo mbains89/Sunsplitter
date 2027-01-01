@@ -837,6 +837,7 @@ function aboardFeatureLines(title) {
     bothEndingLine(), // SUN-BOTH-RIGHT-01
     courseEndingLine(), // SUN-COURSE-MAP-01 (L-068)
     stopsEndingLine(title), // SUN-COURSE-STOPS-01 (L-066)
+    givenEndingLine(), // SUN-FEWER-EMERGENCIES-01
     earlyEventsEndingLine(title), // SUN-EARLY-EVENTS-01 (L-067)
     troubleEndingLine(), // SUN-RESCUE-TROUBLE-01 (L-067)
     morePlacesEndingLine(title), // SUN-MORE-PLACES-01 (L-068)

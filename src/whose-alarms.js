@@ -97,12 +97,13 @@ function lastAlarms(slot) {
 const ALWAYS_TOLD = ["sela", "lena", "elias"], ALWAYS_TOLD_WAIT = { sela: 3, lena: 6, elias: 6 }; // in stories told since
 function drawAlarms() {
   const f = state.flags, was = flagList("alarms_was"), turn = keys => drawnOrder([...keys]).split("-").sort((a, b) => was.includes(a) - was.includes(b));
-  const two = turn(Object.keys(EVENT_GROUPS.calls.entries)).slice(0, 2), [call, own] = turn(Object.keys(OWN_ALARMS));
+  const calm = calmRun(); // SUN-FEWER-EMERGENCIES-01: one and one, and nobody's own besides
+  const two = turn(Object.keys(EVENT_GROUPS.calls.entries)).slice(0, calm ? 1 : 2), [call, own] = turn(Object.keys(OWN_ALARMS)).slice(0, calm ? 1 : 2);
   f.calls_left = f.calls_drawn = drawnOrder([...two, call]);
   const told = flagList("own_was"), lately = told.slice(0, OWN_LATELY), waited = who => { const at = lately.findIndex(key => ownWho(key) === who); return at < 0 ? lately.length : at; };
   // SUN-WHOLE-STORIES-01: Lena's illness, Elias's file and Sela's circles are in every run already, so those three wait longer for a quiet one.
   const wait = who => waited(who) - (ALWAYS_TOLD_WAIT[who] || 0);
   const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a))
-    .reduce((two, who) => two.length < OWN_DRAW - 2 && !(OWN_LATE.includes(who) && [own, ...two].filter(one => OWN_LATE.includes(one)).length > 1) ? [...two, who] : two, []); // never all three who come aboard late: there isn't room for it
-  f.own = [OWN_ALARMS[own], ...quiet.map(who => quietStory(who, told))].join("-");
+    .reduce((two, who) => two.length < OWN_DRAW - (calm ? 1 : 2) && !(OWN_LATE.includes(who) && [own, ...two].filter(one => OWN_LATE.includes(one)).length > 1) ? [...two, who] : two, []); // never all three who come aboard late: there isn't room for it
+  f.own = [...(own ? [OWN_ALARMS[own]] : []), ...quiet.map(who => quietStory(who, told))].join("-");
 }
