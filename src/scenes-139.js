@@ -501,12 +501,12 @@ Jiro: You won't tell anybody, will you?`;
 Jiro: That's faster than I've ever done it. Go again.
 
 It's the two of you laughing that gives it away.`,
-        watch: `He hits the field. He hits it again. You don't say a word. You do breathe in, the fifth time, just before the end.
+        watch: `Jiro hits the field. He hits it again. You don't say a word. You do breathe in, the fifth time, just before the end.
 
 Jiro: I know.
 
 You keep it quiet. It's the crunch that gives it away.`,
-        secret: `You don't tell anybody. He doesn't, either. It's the crunch. You can hear it all along the berth row, and people have begun to lie awake for it.`
+        secret: `You don't tell anybody. Jiro doesn't, either. It's the crunch. You can hear it all along the berth row, and people have begun to lie awake for it.`
       }[state.flags.lander];
       const bits = [];
       if (elias) bits.push(`Elias: One way in. No cover. I'm not putting it down there.

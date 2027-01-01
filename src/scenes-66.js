@@ -195,7 +195,7 @@ There isn't one for Sela. You go through the whole four hundred and eleven to be
   relay_sela: {
     image: "images/sela.jpg",
     onEnter: () => { if (!isAlive("sela")) return "course_back"; },
-    text: `She is in the corridor, sitting under one of her own suns, where she can hear everybody reading.
+    text: `Sela is in the corridor, sitting under one of her own suns, where she can hear everybody reading.
 
 "There was not one," Sela says. She has worked it out from how long you took to get here. "That is all right. I did not know many people who could spell."`,
     choices: [

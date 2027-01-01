@@ -78,7 +78,7 @@ registerScenes({
       return [
         { text: "Drink it. Don't turn it into a briefing.", next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back." },
         { text: "Ask one question about what he was before the lists.", next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `Elias turns his cup a quarter turn. "Selection security. Pad side. I checked names against berth lists. Long before the cascade." He drinks. "The lists were the job before they were the ship. That was one question, Commander."` }] },
-        { text: "Leave the bulb where it is. You're still the Commander.", next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" } }
+        { text: "Leave the cup where it is. You're still the Commander.", next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" }, reply: [{ who: "elias", text: `"Commander," says Elias. He puts a saucer over your cup, so that it will keep.` }] }
       ];
     },
     image: "images/bond_elias.jpg"
@@ -107,8 +107,8 @@ registerScenes({
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
         { text: "Sit down, and help him with the dull part.", next: "bond_jiro_distance", affinity: { jiro: 12 }, trust: { jiro: 10 }, effects: { integrity: 2, cohesion: 2 }, mark: { jiro: "bonded" }, remember: "Jiro let you into the dull half of a star fix. He trained for a crew of eight." },
-        { text: "Ask what heading he would choose if you never gave him one.", next: "bond_jiro_distance", affinity: { jiro: 8 }, trust: { jiro: 8 }, effects: { cohesion: 1 }, mark: { jiro: "bonded" }, remember: "Jiro said if command went silent he would still hold a usable fix — not a destination, a refusal to be lost." },
-        { text: "Leave him to it. You're no navigator.", next, affinity: { jiro: 2 }, mark: { jiro: "bond_skipped" } }
+        { text: "Ask what heading he would choose if you never gave him one.", next: "bond_jiro_distance", affinity: { jiro: 8 }, trust: { jiro: 8 }, effects: { cohesion: 1 }, mark: { jiro: "bonded" }, remember: "Jiro said if command went silent he would still hold a usable fix — not a destination, a refusal to be lost.", reply: [{ who: "jiro", text: `"None," says Jiro. "I'd hold a good fix. Every four hours. I wouldn't know where we were going, but whoever asked could know where we were."` }] },
+        { text: "Leave him to it. You're no navigator.", next, affinity: { jiro: 2 }, mark: { jiro: "bond_skipped" }, reply: [{ who: "jiro", text: `"Good night, Commander," says Jiro. He has found his place again before you've got to the hatch.` }] }
       ];
     },
     image: "images/bond_jiro.jpg"

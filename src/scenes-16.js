@@ -352,7 +352,7 @@ registerScenes({
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
     },
     get choices() {
-      return weekChoices([...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: visibleLivingCrewCount() ? "Go and see who else is awake." : "Go back to the boards.", next: "faction_split", flag: { spine_late: "done" } }]);
+      return weekChoices([...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: visibleLivingCrewCount() ? "No more visits. Get on with the evening." : "Go back to the boards.", next: "faction_split", flag: { spine_late: "done" } }]);
     }
   },
 

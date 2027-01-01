@@ -123,7 +123,7 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     text: () => {
       const notes = lockerNotes();
-      return `${lockerNumbers().join("   ·   ")}\n\n${notes ? `${notes}\n\nThere's time for one more.` : `Everybody aboard knew him a little. Nobody knew him well. You can catch two of them before the light goes out.`}`;
+      return `${lockerNumbers().join("   ·   ")}\n\n${notes ? `${notes}\n\nThere's time for one more.` : `Everybody aboard knew Rourke a little. Nobody knew him well. You can catch two of them before the light goes out.`}`;
     },
     get choices() {
       const asked = lockerAsked();
@@ -158,7 +158,7 @@ registerScenes({
     text: () => {
       const f = state.flags, cut = f.locker === "cut";
       let t = cut ? `It takes the torch four minutes. The door comes off with its edges glowing, and there's smoke, and you have to beat something out with your sleeve.\n\n`
-        : `The light goes green. It makes a small, pleased noise. The door swings open by itself, and it doesn't squeak. He'd oiled it.\n\n`;
+        : `The light goes green. It makes a small, pleased noise. The door swings open by itself, and it doesn't squeak. Rourke had oiled it.\n\n`;
       if (f.locker_holds === "pin") t += cut ? `There's a letter. There's half a letter. It's addressed to you.
 
 COMMANDER. CLAMP FOUR ON THE DOCKING RING HAS GOT A BENT PIN. IT WAS ME THAT
