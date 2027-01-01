@@ -145,6 +145,7 @@ const PRELUDE = `
       if (typeof isTutorialOpen === "function" && isTutorialOpen()) dismissTutorial();
       bars.push(__bar());
     }
+    chapterClose(); // SUN-CHAPTERS-01: a player goes on from the page between two chapters
     return { made, threw, bars, scene: state.scene, game: __shown("game-screen") };
   };
 `;
@@ -619,6 +620,10 @@ async function browserChecks(errors, summary, requireBrowser) {
           .catch(() => fail(`choice ${pick} on ${view.scene} did not render a new screen`));
         played++;
         await page.waitForTimeout(450); // the engine's double-click guard between pointer commits
+        if (await page.evaluate(() => chapterOpen())) { // SUN-CHAPTERS-01: the page between two chapters says it too
+          if (await page.textContent("#chapter-saved") !== "Saving is off in this tab.") fail("the page between two chapters says that the run is saved");
+          await page.click("#chapter-go");
+        }
         const after = await page.evaluate(VIEW);
         if (after.screen === "game-screen") checkBar(after, fail, `after choice ${played} (${after.scene})`);
       }
