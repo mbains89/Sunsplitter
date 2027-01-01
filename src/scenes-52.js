@@ -39,7 +39,7 @@ Then there's only one crate left, and it takes two. They pick it up. They aren't
     },
     choices: [
       { text: "Leave them to it.", flag: { said_corner: "left" }, next: "act3_spine_next", reply: [`You leave them to it. From the far end of the corridor you can still hear the argument about the weight. Neither of them is winning, and neither of them wants to.`] },
-      { text: "Carry the third corner.", flag: { said_corner: "carried" }, next: "act3_spine_next", reply: [`You take the third corner without asking.`, { who: "jiro", text: `"Load per person down a third," Jiro reports, flat. "The argument about the weight continues at the same volume."` }, { who: "tomas", text: `Tomas takes some of the weight off your corner when he thinks you are not looking.` }] }
+      { text: "Carry the third corner.", flag: { said_corner: "carried" }, next: "act3_spine_next", reply: [{ who: "jiro", text: `"Load per person down a third," Jiro reports, flat. "The argument about the weight continues at the same volume."` }] }
     ]
   },
 
@@ -105,7 +105,7 @@ He squares up the report with the edge of the desk. After that it's "Commander,"
 His hatch is open when you go by that night. There's a jacket on the table, torn at the shoulder, with his sewing kit next to it. The kit's shut.`;
     },
     choices: [ // SUN-WEAKEST-TEN-02: he still says it once (L-020). Going in gets you no more words out of him.
-      { text: "Go in. Hold the edge for him.", flag: { said_open: "in" }, next: "faction_split", reply: [{ who: "elias", text: `You hold the torn shoulder flat. Elias opens the kit. He threads the needle, and he gets as far as that. After a while he folds the jacket over it, and shuts the lid. "Commander," he says. He doesn't ask you to go, so you don't.` }] },
+      { text: "Go in. Hold the edge for him.", flag: { said_open: "in" }, next: "faction_split", reply: [{ who: "elias", text: `Elias threads the needle, and he gets as far as that. After a while he shuts the lid. "Commander," he says. He doesn't ask you to go, so you don't.` }] },
       { text: "Go on past.", flag: { said_open: "past" }, next: "faction_split" }
     ]
   },
@@ -171,8 +171,8 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
             `Lena turns the board round again. She looks at the line for a bit, and runs her thumb along it, from one end to the other.`] },
         { text: "\"Tomas's is. Put Rourke on it, by name.\"", next: "act3_reckoning_pattern", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 },
           remember: "put Rourke in Tomas's count by name, in Lena's margin",
-          reply: [`Lena turns the board back, and writes it in the margin: Marcus Rourke. She has to write it quite small. "It won't do him any good," she says.`,
-            `"It isn't for him," says Tomas. He copies it onto his own list, with a stub of pencil, and holds it up close to his eyes to check. "${state.dead.length > 1 ? "It's longer than I'd like" : "That's one"}," he says. "Thank you${own ? `." He says your name after it.` : `, Commander." He hasn't thanked you before.`}`] },
+          reply: [`Lena writes it in the margin: Marcus Rourke. "It won't do him any good," she says.`,
+            `"It isn't for him," says Tomas. He copies it onto his own list. "${state.dead.length > 1 ? "It's longer than I'd like" : "That's one"}," he says. "Thank you${own ? `." He says your name after it.` : `, Commander." He hasn't thanked you before.`}`] },
         { text: "\"Keep one each.\"", next: "act3_reckoning_pattern", flag: { pair_triage: "open" },
           remember: "left Lena's chart and Tomas's count to disagree about Rourke",
           reply: [`You tell them that they can have one each. Tomas thinks it over. He puts his in his pocket, and goes. Lena turns the board back the right way.`,
@@ -227,8 +227,7 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       return [
         { text: "Put it under the bulkhead. Leave people out of it.", next: "act3_spine_next", flag: { pair_seal: "bulkhead" }, affinity: { elias: 2, tomas: -1 },
           remember: "ruled the Deck 4 feedstock a bulkhead line, not a name",
-          reply: [`"Bulkhead," says Elias. He takes his hand off the door, and he goes on with his round.`,
-            `Tomas writes it at the bottom, under the last name. It's the shortest thing on the slate. "I've put it down, Commander," he says. "When it eats something, I'll put that down as well."`] },
+          reply: [`Tomas writes BULKHEAD at the bottom, under the last name. "I've put it down, Commander," he says. "When it eats something, I'll put that down as well."`] },
         { text: `Put ${spend} under people's names.`, next: "act3_spine_next", flag: { pair_seal: "names" }, affinity: { tomas: 2, elias: -1 },
           remember: "put the Deck 4 feedstock on Tomas's slate under names",
           reply: [`Tomas writes it down name by name, with the days next to each one. It takes him some time. Elias stands and watches him do it.`,
@@ -295,8 +294,8 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
             `"We're in the same place that we were before," says Jiro. "I only know it better."`] },
         { text: "Both ways. Let the log disagree with itself.", next: "act3_spine_next", flag: { pair_burn: "both" },
           remember: "let the burn stand in two logs that disagree",
-          reply: [`So there are two entries, at the same minute. Hers has ${rootCause ? "a figure and a reason" : "a percentage"}. His has a distance.`,
-            `"The log disagrees with itself now," says Mira. "That's accurate." She moves up, so that he can get at the keys.`,
+          reply: [`There are two entries. Hers has ${rootCause ? "a figure and a reason" : "a percentage"}. His has a distance.`,
+            `"The log disagrees with itself now," says Mira. "That's accurate."`,
             `Jiro types with two fingers. "Ask us again on day one hundred and eighty-one," he says.`] }
       ];
     }

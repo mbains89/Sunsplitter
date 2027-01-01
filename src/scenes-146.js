@@ -218,7 +218,7 @@ She isn't pink this time. She looks tired.
         { text: "Take the mugs away. Tell her that's enough.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_vess: "enough" }, affinity: { vess: 6 }, trust: { vess: 8 }, remember: "Vess wanted somebody to tell her to stop. You told her.",
         reply: [{ who: "vess", text: `You say it in the voice that you use on everybody. All the breath goes out of her. "Right," says Vess. "Yes. Sorry." She gets as far as the hatch. "Can I have one back? To drink out of?"` }] },
         { text: "Break one with her. You may as well.", next: "lives_back", effects: { cohesion: 2 }, flag: { had_vess: "together" }, affinity: { vess: 9 }, trust: { vess: 4 }, get remember() { return nearlyAlone() ? "You broke a mug with Vess, and then you shouted at her." : "You broke a mug with Vess. You were both shouted at."; },
-        reply: [`It makes a very good noise. You both look at it. ${visibleLivingCrewCount() > 1 ? `Somebody comes in and shouts at the two of you for a quarter of an hour. Vess holds your sleeve the whole time. She's trying not to laugh.` : `"VESS!" you shout. She has to sit down on the deck, because she's laughing so much.`}`] }
+        reply: [`It makes a very good noise. ${visibleLivingCrewCount() > 1 ? `Somebody comes in and shouts at the two of you. Vess holds your sleeve the whole time. She's trying not to laugh.` : `"VESS!" you shout. She has to sit down on the deck, because she's laughing so much.`}`] }
       ];
     }
   },

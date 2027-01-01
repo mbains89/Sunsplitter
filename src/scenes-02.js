@@ -52,11 +52,11 @@ registerScenes({
       if (!ringBothInside()) return [{ text: "Send them to triage. The cut is already paid.", next: "aftermath" }];
       return [
         { text: "\"Get Sela out first.\"", next: "aftermath", flag: { ring: "sela" }, trust: { amara: 6 }, affinity: { sela: 2 },
-          reply: [`Sela comes through with her arms over her head, the way you'd dive, and leaves a sleeve behind. Then she turns round and puts both hands back into the hole. She gets hold of Amara's wrist, and she keeps hold of it until the rest of the metal goes.`] },
+          reply: [`Sela comes through like a diver, and leaves a sleeve behind. Then she puts both hands back into the hole, and holds Amara's wrist until the rest of the metal goes.`] },
         { text: "\"Get Amara out first.\"", next: "aftermath", flag: { ring: "amara" }, trust: { sela: 6 }, affinity: { amara: 2 },
-          reply: [`Amara calls you something you haven't been called since school, and she comes. It takes two people to pull. Then there is only Sela in there, for as long as it takes to cut one more strip. When it falls, she's standing in the middle of the floor with her eyes shut. She's counting.`] },
+          reply: [`Amara calls you something you haven't been called since school, and she comes. When the last strip falls, Sela's standing in the middle of the floor with her eyes shut, counting.`] },
         { text: "\"Cut a bigger hole, and bring them both.\"", next: "aftermath", effects: { integrity: -2 }, flag: { ring: "both" }, trust: { amara: 3, sela: 3 },
-          reply: [`${isAlive("mira") ? "Mira goes" : "The torch goes"} straight through a frame that was holding up the deck above. It takes a minute and ten. When they come they come together, with their arms round each other, and it's a while before anybody can see which of them is hurt.`] }
+          reply: [`${isAlive("mira") ? "Mira goes" : "The torch goes"} straight through a frame that was holding up the deck above. They come out together, with their arms round each other, and it's a while before anybody can see which of them is hurt.`] }
       ];
     }
   },
@@ -144,7 +144,7 @@ Lena: Who sleeps?`;
         { text: "Elias. He said to vent it.", next: "aftermath", flag: { ring: "slept_elias" }, trust: { elias: 5, amara: 4 }, affinity: { amara: 2 },
           reply: [{ who: "elias", text: `Elias already has his sleeve rolled up. "I said to vent it," he says. "So it's me." He lies down on the deck, with his boots together.` }, { who: "amara", text: `"I can hear you through this door, you know," says Amara. "All of you."` }] },
         { text: "Nobody. We all lie down.", next: "aftermath", flag: { ring: "slept_none" }, trust: { elias: 3, mira: 3, lena: -2, amara: 2, sela: 2 },
-          reply: [`You lie in the corridor in a row, and nobody talks. At thirty minutes your fingers go blue. At thirty-eight a square of wall falls out, and Amara comes through it backward, and treads on Elias.`] }
+          reply: [`At thirty minutes your fingers go blue. At thirty-eight a square of wall falls out, and Amara comes through it backward, and treads on Elias.`] }
       ];
     }
   }

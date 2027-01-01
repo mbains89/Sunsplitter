@@ -75,7 +75,7 @@ Nobody has announced it. The bowls are out, and there's somebody behind each of 
     },
     get choices() { const cabin = state.flags.hull_end === "cabin", two = visibleLivingCrewCount() === 2; return [
       { text: "Open the vault's feed tanks. It's meant for the children, and it's food.", next: "later_back", effects: { embryos: -4, supplies: 8 }, flag: { stores_end: "gel" }, lean: { living: 2 }, trust: { sela: -4, lena: 3 },
-        reply: [`It's pink, and it tastes of vitamins, and it was going to be somebody's first week. Everybody gets a mugful. Nobody says what it is, so you say it again.`,
+        reply: [`It's pink, and it tastes of vitamins. Everybody gets a mugful. Nobody says what it is, so you say it again.`,
           { who: "sela", text: `Sela drinks hers standing up. "I have written down how many first weeks that was," she says. "I would like somebody other than me to know the number."` }] },
       { text: cabin ? "Search the lockers. Everybody's." : "Search the lockers. Everybody's. Start with mine.", next: "later_back", effects: { supplies: 7, cohesion: -6 }, flag: { stores_end: "lockers" }, lean: { future: 1 }, trust: { elias: 3 },
         reply: [`It takes an hour, and nobody talks. There are twenty-six sugar cubes, and half a cheese, and forty-one packets of mustard, all from the same locker. Nobody says whose.${state.flags.stores === "ignore" && !isAlive("sela") && String(state.flags.stores_who || "").includes("sela") ? ` There's a tin in Sela's, with fourteen sweets in it. Everybody knew the number. You shut that one again.` : ``}`,

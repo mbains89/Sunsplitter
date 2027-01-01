@@ -101,11 +101,9 @@ Elias: It's air the rest of you aren't breathing. I don't dispute it. What are y
 
 He locks it, and tries the handle once. Then he puts the second key in your hand, and closes your fingers on it, and says nothing about it at all.` },
     told: { text: "\"Tell them it exists. One suit, one pack, and no name on it.\"", effects: { cohesion: -3, integrity: 2 }, trust: { elias: -2 }, lean: { living: 1 },
-      reply: () => `He does it at supper.
+      reply: () => `Elias: There's one suit. Nine days' air. It has no name.
 
-Elias: There's one suit. Nine days' air. It has no name.
-
-${isAlive("mira") ? `Mira looks at him. She looks at the stitching. She goes back to her food, and it's a while before she remembers to chew.` : `Nobody asks whose it was.`}` },
+${isAlive("mira") ? `Mira looks at the stitching. It's a while before she remembers to chew.` : `Nobody asks whose it was.`}` },
     ended: { text: "\"Break it up. The air goes back to everybody.\"", effects: { supplies: 4, integrity: 2 }, trust: { elias: -8 }, lean: { living: 1 },
       reply: `He strips the pack himself, and signs it into stores. In the morning your jacket is back on its hook, the one that you'd left out for him to mend. The cuff is still torn.` },
     found: () => `Nobody has touched the breaker since Elias died. You follow the spine trunk to the last suit locker in the row, and the second key on his ring opens it.

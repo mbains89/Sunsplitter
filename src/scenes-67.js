@@ -167,7 +167,7 @@ You won't be able to stop beside it. There'll be about five minutes when the two
     choices: [
       { text: "Answer her.", next: "sail_talk" },
       { text: "Don't answer. There's nothing that you could tell her.", next: "course_back", flag: { sail: "silent" }, effects: { integrity: 2 },
-        reply: [`You use the five minutes to lean on the frames instead. She says "Hello?" twice more. Then she says, quite cheerfully, to herself, "It'll be my set."`] }
+        reply: [`She says "Hello?" twice more. Then she says, quite cheerfully, to herself, "It'll be my set."`] }
     ]
   },
 

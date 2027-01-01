@@ -46,7 +46,7 @@ function aboardAfter() {
   if (!rest.length) return [`Later on, nobody goes home.`];
   const go = rest.length > 1 ? "the others go" : `${crewFirstName(rest[0])} goes`;
   if (who.length > 1) return [`Later on, ${go} home. ${names} don't.`];
-  return [`Later on, ${go} home, and ${names} is still sitting on the end of your bunk. ${who[0] === "sela" ? `"That one was from them," she says. "I have another one."` : `"That was from them," she says. "I've got you another one."`}`];
+  return [`Later on, ${go} home, and ${names} is still sitting on the end of your bunk. ${who[0] === "sela" ? `"That one was from them. I have another one."` : `"That was from them. I've got you another one."`}`];
 }
 
 // aboard_told: whose story it is. A living partner's, or several partners', or one that the crew are trying to remember.
@@ -136,11 +136,11 @@ ${aboardVoices({
 It takes forty minutes. Nobody goes to get on with anything.`,
     choices: [
       { text: "Wave.", next: "aboard_alarm", flag: { aboard_pass: "wave" },
-        reply: [`You feel stupid. Then somebody else does it, and then you're all standing at a window, waving at a rock. Nobody wants to be the first to stop. You're still at it when it's the size of a button.`] },
+        reply: [`Then somebody else does it, and then you're all standing at a window, waving at a rock. You're still at it when it's the size of a button.`] },
       { text: "\"We never gave it a name.\"", next: "aboard_alarm", flag: { aboard_pass: "name" },
-        reply: [`They argue about it for so long that it has gone by the time they've finished. It's in the log as THE ONE WE MISSED. By the evening somebody has crossed out MISSED and put DIDN'T NEED. In the morning somebody has crossed that out, and put MISSED back.`] },
+        reply: [`It's in the log as THE ONE WE MISSED. By the evening somebody has crossed out MISSED and put DIDN'T NEED. In the morning it says MISSED again.`] },
       { text: "\"Put the lights out. Let's see it properly.\"", next: "aboard_alarm", flag: { aboard_pass: "dark" },
-        reply: [`The lamps go off, all the way down the ship. You wait for your eyes. It isn't quite black after all. It's ice, from one side to the other, and there are stars in the ice, very small, and upside down.`, `You'd never have seen that if you had landed on it.`] }
+        reply: [`It isn't quite black after all. It's ice, from one side to the other, and there are stars in the ice, very small, and upside down. You'd never have seen that if you had landed on it.`] }
     ]
   },
 
@@ -173,11 +173,11 @@ Somebody turns it off. In the quiet you can see that there's one pair of hands s
     },
     choices: [
       { text: "\"Find it another sound. One that we wouldn't mind waking up to.\"", next: "aboard_day", flag: { aboard_alarm: "laugh" },
-        reply: [`It takes four days to agree about it. In the end they use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
+        reply: [`They use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
       { text: "\"Leave it. We were all here in fifty-one seconds.\"", next: "aboard_day", flag: { aboard_alarm: "keep" },
         reply: [`Somebody chalks 51 SECONDS on the wall of the spine. A few days later there's 48 SECONDS under it. It was only a drill. People had stretched first.`] },
       { text: "\"Switch it off at night. Somebody can sit up instead.\"", next: "aboard_day", flag: { aboard_alarm: "chair" },
-        reply: [`So there's a chair by the panel, and whoever has the chair has a saucepan and a spoon. Nobody has had to hit it yet. They've all sat there holding the spoon, though, just to see.`] }
+        reply: [`So whoever has the chair by the panel has a saucepan and a spoon. Nobody has had to hit it yet. They've all sat there holding the spoon, though, just to see.`] }
     ]
   },
 
@@ -205,9 +205,9 @@ ${aboardVoices({
 They've all found somewhere to lean, and they're looking at you. They'd just like to know what you want to do.`,
     choices: [
       { text: "\"Carry the table out into the spine. We'll have dinner there.\"", next: "aboard_birthday", flag: { aboard_day: "table" },
-        reply: [`It doesn't go through the hatch. It takes everybody, and most of the morning, and one of its legs. You eat in the long passage, at three legs and a crate, with the dark going away in both directions. The next week people turn up early, to help with the table.`] },
+        reply: [`It takes most of the morning, and one of its legs. You eat in the long passage, at three legs and a crate. The next week people turn up early, to help with the table.`] },
       { text: "\"A market. Everybody brings one thing that they don't want.\"", next: "aboard_birthday", flag: { aboard_day: "swap" },
-        reply: [`There isn't any money, so you pay for things with other things, or by telling how you came to have them. You go in with a belt buckle, and you come out with half of a mouth organ. The other half's on the next blanket along. They won't sell.`] },
+        reply: [`There isn't any money, so you swap. You go in with a belt buckle, and you come out with half of a mouth organ. The other half's on the next blanket. They won't sell.`] },
       { text: "\"A school. Everybody teaches one thing.\"", next: "aboard_birthday", flag: { aboard_day: "class" },
         reply: [`There's a timetable up by supper. MONDAY, KNOTS. TUESDAY, HOW TO TELL IF AN EGG IS OFF, FROM MEMORY. They've put you down for Thursday. Next to your name it says WHAT DO YOU ACTUALLY DO.`] }
     ]
@@ -248,11 +248,11 @@ They're waiting for you to do something about the lamp.`;
     },
     get choices() { return [
       { text: "Blow it out.", next: "aboard_told", flag: { aboard_birthday: "take" },
-        reply: [`You blow at the lamp. It stays on. Somebody has to reach round the back of the ration block and feel about for the switch. Then it goes dark, and they clap for much longer than you'd think.`, ...aboardAfter()] },
+        reply: [`You blow at the lamp. It stays on. Somebody has to feel about for the switch. Then it goes dark, and they clap for much longer than you'd think.`, ...aboardAfter()] },
       { text: "Tell them when it really is.", next: "aboard_told", flag: { aboard_birthday: "tell" },
-        reply: [`You tell them. There's a silence, while they all count on their fingers. They've missed it by six days. "Well, there's always next year," says somebody. It's a little while before anybody hears what they've just said.`, ...aboardAfter()] },
+        reply: [`You tell them. They've missed it by six days. "Well, there's always next year," says somebody, and it's a little while before anybody hears it.`, ...aboardAfter()] },
       { text: "\"Let's make it everybody's. We'll all get older on the same day.\"", next: "aboard_told", flag: { aboard_birthday: "share" },
-        reply: [`Somebody finds the paint, and the sheet gets an S on the end. It takes a long time to sing, because everybody's name has to go in. When they've done the living they keep going, and they do the others. It doesn't scan. Nobody minds.`, ...aboardAfter()] }
+        reply: [`The sheet gets an S on the end. Everybody's name has to go in the song. When they've done the living they keep going, and do the others. It doesn't scan.`, ...aboardAfter()] }
     ]; }
   },
 
@@ -288,17 +288,17 @@ You didn't have the wrench. They've all turned round to look at you, and they're
       if (who) return [
         go("again", "\"Go on. I like how it ends.\"", [TOLD[who].again]),
         go("wrong", "Finish it. Get it wrong.", [TOLD[who].wrong]),
-        go("new", "Tell one that you've never told anybody.", [`You hadn't known that you were going to. It takes a long time, because you've never had to put it in order before.`, TOLD[who].heard])
+        go("new", "Tell one that you've never told anybody.", [`It takes a long time. You've never had to put it in order before.`, TOLD[who].heard])
       ];
       if (lost) return [
         go("again", "Tell it to them, the way that she did.", [`You put the gaps where she put them. You'd thought that you might not get to the end, but it's a good story, and it carries you. They laugh in the right place.`, `Then it's quiet, and somebody says, "Again."`]),
-        go("wrong", "Tell it, and get the end wrong.", [`You get it wrong, and then you wait. You hadn't known that you were going to wait.`, `Nobody puts you right. After a bit somebody says, "That can't be how it goes," and has a try at it, and then they all do. There are six endings by the time the lamps go down. She'd have been furious. She'd have wanted to hear every one of them.`]),
-        go("new", "\"I'll keep that one. I'll tell you another.\"", [`They don't mind. You tell them one with a ladder in it, and they laugh, and people start to look for their boots.`, `Later on, in your bunk, you go through hers from the beginning. You do it without any noise. Your lips are moving.`])
+        go("wrong", "Tell it, and get the end wrong.", [`Nobody puts you right. Somebody says, "That can't be how it goes," and has a try at it, and then they all do. There are six endings by the time the lamps go down. She'd have been furious.`]),
+        go("new", "\"I'll keep that one. I'll tell you another.\"", [`You tell them one with a ladder in it, and they laugh. Later on, in your bunk, you go through hers from the beginning, without any noise.`])
       ];
       return [
         go("again", "Let them tell it.", [`By the end of it you've put out a burning sock with your bare hands, and said something very dry. They're delighted with you. You have some more soup.`]),
-        go("wrong", "\"My boots were on the wrong feet. I was frightened to death.\"", [`There's a silence. "So was I," says somebody. "So was I," says somebody else, and it goes all the way round the table.`, `They put it in. It gets told like that from then on, and it's a better story.`]),
-        go("new", "\"I've got one. It's from before.\"", [`They've never had one of yours. Somebody who had got up sits down again. It isn't much of a story. There's a ladder in it, and it rains.`, `Nobody puts in a word. When you've finished, there's a long pause, and then they all want to know what happened to the ladder.`])
+        go("wrong", "\"My boots were on the wrong feet. I was frightened to death.\"", [`"So was I," says somebody. "So was I," says somebody else, and it goes all the way round the table. They put it in. It's a better story.`]),
+        go("new", "\"I've got one. It's from before.\"", [`They've never had one of yours. It isn't much of a story. There's a ladder in it, and it rains. When you've finished, they all want to know what happened to the ladder.`])
       ];
     }
   }

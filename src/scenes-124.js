@@ -219,7 +219,7 @@ She does it with her thumb, along your cheekbone. Her thumb's dirtier than you a
 
 Then it's nine o'clock, and the misters come on.`, [
     ["near", `Stay exactly where you are.`, 2, 6, [{ who: "amara", text: `The water's freezing. Neither of you moves. It runs down her nose, and drips off the end. "You're a stubborn article," says Amara, with her teeth chattering, and she holds out for about four seconds more. Then she screams, and runs for the towels.` }]],
-    ["talk", `"What happened to the cow?"`, 6, 2, [{ who: "amara", text: `You sit it out under the bench, with your knees up, sharing a sack. "She'd open gates," says Amara. "She'd let all the others out, and then she'd go back in herself, and lie down." She tells you all of it. The misters stop after ten minutes, and it's a lot longer than that before either of you notices.` }]],
+    ["talk", `"What happened to the cow?"`, 6, 2, [{ who: "amara", text: `"She'd open gates," says Amara. "She'd let all the others out, and then she'd go back in herself, and lie down." She tells you all of it. The misters stop after ten minutes, and it's a lot longer than that before either of you notices.` }]],
     ["slow", `Put a thumbprint on her nose. "Now we're even."`, 4, 4, [{ who: "amara", text: `"We are not," says Amara. "I'm keeping an account." She leaves it on. She's still got it at breakfast, and she looks everybody straight in the eye.` }]]
   ]) },
 

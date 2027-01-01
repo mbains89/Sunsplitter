@@ -50,7 +50,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     },
     get choices() { return [
       { text: "\"Get some rest, all of you. You too, Jiro.\"", flag: { said_brief: "rest" }, next: "observation_nightshift" },
-      { text: "\"What's down there?\"", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`Jiro: A surface I can chart, and whatever is under it, which I can't. It may be water. I have no figure for that.`, `He begins to roll up the charts, and stops.`, `Jiro: I can tell you to the hour when we'd find out.`] },
+      { text: "\"What's down there?\"", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`Jiro: A surface I can chart, and whatever is under it, which I can't. It may be water. I have no figure for that. I can tell you to the hour when we'd find out.`] },
       { text: "Go after Amara.", next: "amara_rows", alive: "amara" },
       ...talkOffer("brief")
     ]; }
@@ -79,14 +79,14 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `It takes him six minutes. He lays the sheet next to the third page, and then he doesn't get out any of the others.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. This was in the drawer.\n\nHe puts both pages back in the book, next to each other.\n\nJiro: I'd have wanted to be told. I don't know what I'd have done.`,
+    text: `Jiro lays the sheet next to the third page. It takes him six minutes.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. I'd have wanted to be told.`,
     choices: [ { text: "Sit up with him for a bit.", next: "act3_lethal_lena_clock" } ]
   },
 
   observation_nightshift_leave: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro takes his hand off the book. He puts a rubber band round it, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
+    text: `Jiro puts a rubber band round the book, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
     choices: [ { text: "Say good night.", next: "act3_lethal_lena_clock" } ]
   },
 

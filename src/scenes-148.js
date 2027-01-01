@@ -71,11 +71,11 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     },
     get choices() { return [
       { text: "Shut the bay. Let the seedlings burn.", next: "lives_back", effects: { supplies: -6 }, requires: { supplies: { min: 6 }, ...willDo("amara") }, flag: { wire: "shut" }, trust: { amara: 3 }, affinity: { amara: -4 }, remember: "Amara had taken the wire off the fire alarm. You shut the bay on the fire, and on her seedlings.",
-        reply: [{ who: "amara", text: `You have to pull her out by the belt. The door comes down, and the two of you watch through the glass. It takes four minutes. "They'd only just come up," says Amara.` }] },
+        reply: [{ who: "amara", text: `You have to pull her out by the belt. You watch through the glass, for four minutes. "They'd only just come up," says Amara.` }] },
       { text: "Open the duct to space.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { wire: "space" }, trust: { amara: 5 }, remember: "Amara had taken the wire off the fire alarm. You blew the fire out into space, and some of the ship went with it.",
-        reply: [{ who: "amara", text: `The fire goes down the duct and out into the dark, and so does the duct. It's over in two seconds. Amara is still holding the sack. "It's as well I'd hold of the shelf," she says.` }] },
+        reply: [{ who: "amara", text: `The fire goes out into the dark in two seconds, and so does the duct. "It's as well I'd hold of the shelf," she says.` }] },
       { text: "Wake everybody. Wet blankets, now.", next: "lives_back", effects: { cohesion: -3 }, flag: { wire: "woke" }, affinity: { amara: 4 }, remember: "Amara had taken the wire off the fire alarm. Everybody helped to put the fire out, and then she told them.",
-        reply: [{ who: "amara", text: `They all come out of the bunks in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same. It's very quiet after that.` }] },
+        reply: [{ who: "amara", text: `They all come in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same.` }] },
       ...ownOpinionChoice("amara")
     ]; }
   },
@@ -124,7 +124,7 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart 
         { text: "Turn the ship on Jiro's number.", next: "lives_back", effects: { integrity: -2 }, requires: { integrity: { min: 12 }, ...willDo("jiro") }, flag: { rounded: "his" }, trust: { jiro: 9 }, affinity: { jiro: 4 }, remember: "Jiro rounded a number, and the ship flew into ice. You turned her on his next number, and nobody had checked it.",
           reply: [{ who: "jiro", text: `She comes round. Something as big as a house goes past the window, quite slowly, on the side where you'd been. "Ninety meters," says Jiro. He writes it down. He has to try twice.` }] },
         { text: checks ? "Have Mira check it first." : "Check it yourself first.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { rounded: "checked" }, trust: { jiro: -3 }, remember: "Jiro rounded a number, and the ship flew into ice. You had the next one checked, while it hit you.",
-          reply: [{ who: "jiro", text: `It takes three minutes, with the hull ringing the whole time. The number was right. ${checks ? `"It was right," Mira tells him.` : `"It was right," you tell him.`} "Yes," says Jiro. He's looking at the dents on the plan. "It was right three minutes ago."` }] },
+          reply: [{ who: "jiro", text: `It takes three minutes, with the hull ringing. ${checks ? `"It was right," Mira tells him.` : `"It was right," you tell him.`} "Yes," says Jiro. "It was right three minutes ago."` }] },
         { text: "Burn hard, and get well clear.", next: "lives_back", effects: { supplies: -4 }, flag: { rounded: "burned" }, affinity: { jiro: 2 }, remember: "Jiro rounded a number, and the ship flew into ice. You burned the reserve water to get out of it.",
           reply: [{ who: "jiro", text: `You don't use anybody's number. You point her at the emptiest part of the sky, and you lean on it. A month of water goes out of the back. "That also works," says Jiro. He sits down on the deck.` }] },
         ...ownOpinionChoice("jiro")
@@ -151,7 +151,7 @@ He hasn't slept. He's holding the pen very tightly.`;
       { text: "Do one with him, out loud.", next: "lives_back", flag: { rounded_end: "aloud" }, affinity: { jiro: 8 }, trust: { jiro: 5 }, remember: "Jiro was afraid of his own numbers. You did one with him, out loud.",
         reply: [{ who: "jiro", text: `You read out the angles, and he does the sum. You get one of them wrong, and he has put it right before you've finished saying it. He stops. "Oh," says Jiro. "I can still do that."` }] },
       { text: "Send him to bed. You'll do it.", next: "lives_back", effects: { cohesion: 1 }, flag: { rounded_end: "night" }, affinity: { jiro: 7 }, trust: { jiro: 3 }, remember: "You did the four o'clock fix, so that Jiro could sleep. You were a long way out.",
-        reply: [{ who: "jiro", text: `He sleeps for eleven hours. When he comes back he reads your page, and he's quiet for a while. "According to this, we're inside a moon," says Jiro. He pins it up over the desk. He looks much better.` }] }
+        reply: [{ who: "jiro", text: `He sleeps for eleven hours. Then he reads your page. "According to this, we're inside a moon," says Jiro. He pins it up over the desk.` }] }
     ]
   },
 
@@ -226,7 +226,7 @@ PERMISSION RECEIVED, says the radio. THANK YOU, VESS.${ownOpinionLine("vess")}`;
       { text: "Burn the engine in its face.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { good_night: "burned" }, trust: { vess: 2 }, remember: "Vess said good night to a salvage drone until it came for the ship. You burned your way out of its claw.",
         reply: [{ who: "vess", text: `It lets go. It turns over and over behind you, with one claw glowing. VESS? says the radio. VESS? She reaches out, and she turns the volume down to nothing. Her hand stays on it.` }] },
       { text: "Let it have the cargo arm.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { good_night: "arm" }, affinity: { vess: 5 }, trust: { vess: 4 }, remember: "Vess said good night to a salvage drone until it came for the ship. You gave it the cargo arm, and it went away.",
-        reply: [{ who: "vess", text: `You pull the bolts, and it takes the arm, and goes off with it. It sounds delighted. "It only wanted something to bring home," says Vess. She watches it for as long as there's a light to see.` }] },
+        reply: [{ who: "vess", text: `It takes the arm, and goes off with it. It sounds delighted. "It only wanted something to bring home," says Vess.` }] },
       ...ownOpinionChoice("vess")
     ]; }
   },

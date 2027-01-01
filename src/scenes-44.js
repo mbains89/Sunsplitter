@@ -87,11 +87,7 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
     get text() {
       if (!isAlive("elias")) return `The seal keeps its own watch.`;
       return state.promises.elias === "made"
-        ? `"Right," says Elias. He picks up the lamp. He gets as far as the corner, and stops there, and doesn't turn round.
-
-"First," he says. "Not first after the officers."
-
-You say that you know what first means. He goes off down the corridor, at the same speed as always.`
+        ? `"Right," says Elias. He gets as far as the corner, and doesn't turn round. "First," he says. "Not first after the officers."`
         : `"Understood," says Elias. He turns the lamp on again, and starts to check the seal, from the top, all the way round. He had just finished checking it when you came.`;
     },
     get choices() {
@@ -136,9 +132,7 @@ Sela: I am the nearest. I paint circles on the walls, and nobody can say what th
     get text() {
       if (!isAlive("sela")) return `The lamp finishes its cycle alone.`;
       return state.promises.sela === "made"
-        ? `Sela is twenty. For a moment she looks it, and she can't find anywhere to put her hands.
-
-"I do not keep many of the things that people say to me," she says. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
+        ? `"I do not keep many of the things that people say to me," she says. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
         : `"I see," says Sela. "Thank you. It is better to know what to pack."
 
 She isn't angry. She goes back to the lamp, and turns the collar by a very small amount, and looks at the wall.`;
@@ -180,9 +174,7 @@ Mira: So who decides what happens to us? The people who built her, or the people
     get text() {
       if (!isAlive("mira")) return `The panel closes on schedule.`;
       return state.promises.mira === "made"
-        ? `Mira takes the printout down. She folds it in half, and then in half again, and puts it in her top pocket, and does up the button.
-
-"I'm writing down the time that you said that," she says. She does. "I'll hold you to it. I'm not going to allow any tolerance, plus or minus. They can have a memorial. They can't have the controls."`
+        ? `Mira folds up the printout, and buttons it into her top pocket. "I'm writing down the time that you said that," she says. "They can have a memorial. They can't have the controls."`
         : `"A vote," says Mira. She works it out. "There's a handful of us. There are several billion of them." She looks at the panel. "Then I already know how it comes out. It comes out like this."`;
     },
     choices: [ { text: "Leave her the panel.", next: "pursuit_window" } ]

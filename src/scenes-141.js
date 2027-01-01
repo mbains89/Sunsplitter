@@ -242,11 +242,11 @@ function pressText(who) {
 
 // How it went. The first words of the next screen.
 const PRESS_SENT = {
-  lena: () => `She does the whole hour. Every five minutes she reads you her own pulse, as if it belonged to somebody who was being difficult. ${pressAir() ? `They pull her out by the ankles, and she's gray, and she won't lie down.` : `She comes out with both of her hands held up in front of her, like a surgeon, and she won't let anybody look.`} "A hundred and thirty," says Lena. "Nobody's to tell the doctor."`,
-  mira: () => `Mira talks for the first forty minutes, and it's all numbers. Then she stops, and there's only the ${pressAir() ? `flap, creaking` : `wheel, creaking`}. You look at the clock so hard that it seems to go slower. At sixty-one minutes she comes out${pressAir() ? `, backward, on her elbows` : `, with her hands held away from her sides`}. "I did an extra one," says Mira. "In case your clock was wrong."`,
-  amara: () => `She sings. It's a song with twelve verses, and by the tenth there are only some of the words left in it. Nobody in the corridor looks at you. Then the hour's up, and she comes out ${pressAir() ? `coughing, and as gray as a dishcloth` : `as red as a beet, with her hands tucked up under her arms`}. "There's a thirteenth," says Amara, "but it isn't decent."`,
-  sela: () => `She says nothing for an hour. Twice you ask her if she's all right, and she says, "Yes," and you can hear what it costs her, so you don't ask again. When she comes out ${pressAir() ? `she's the same color as the trunk` : `she's holding her hands as if they were full of water`}. She goes straight past you, and she looks at the circle, to see if it's still there. "That is done," says Sela. Then her knees go.`,
-  vess: () => `She calls it every ten minutes. At forty there's nothing, and the whole corridor looks at the speaker. "Sorry," says Vess. "I was calling it to the wrong ship." She does the hour. When you get her out she ${pressAir() ? `can't put her arm down. It has been up for so long that it thinks it lives there` : `can't let go of the wheel. She has brought the handle out with her, and it takes two of you to open her fingers`}.`
+  lena: () => `Every five minutes she reads you her own pulse. ${pressAir() ? `They pull her out by the ankles, and she's gray, and she won't lie down.` : `She comes out with both of her hands held up in front of her, like a surgeon, and she won't let anybody look.`} "A hundred and thirty," says Lena. "Nobody's to tell the doctor."`,
+  mira: () => `Mira talks for the first forty minutes, and it's all numbers. Then there's only the ${pressAir() ? `flap, creaking` : `wheel, creaking`}. At sixty-one minutes she comes out${pressAir() ? `, backward, on her elbows` : `, with her hands held away from her sides`}. "I did an extra one," says Mira. "In case your clock was wrong."`,
+  amara: () => `She sings. It's a song with twelve verses, and by the tenth there are only some of the words left in it. Then she comes out ${pressAir() ? `coughing, and as gray as a dishcloth` : `as red as a beet, with her hands tucked up under her arms`}. "There's a thirteenth," says Amara, "but it isn't decent."`,
+  sela: () => `She says nothing for an hour. When she comes out ${pressAir() ? `she's the same color as the trunk` : `she's holding her hands as if they were full of water`}. She looks at the circle, to see if it's still there. "That is done," says Sela. Then her knees go.`,
+  vess: () => `She calls it every ten minutes. At forty there's nothing. "Sorry," says Vess. "I was calling it to the wrong ship." When you get her out she ${pressAir() ? `can't put her arm down. It has been up for so long that it thinks it lives there` : `can't let go of the wheel. She has brought the handle out with her, and it takes two of you to open her fingers`}.`
 };
 const PRESS_TOUCH = {
   lena: `Lena takes your pulse on her way in, and doesn't tell you what it is.`,
@@ -320,8 +320,8 @@ function pressInChoices() {
   return [
     { text: "Don't let go.", next: "lives_back", flag: { press_held: "all" }, reply: [{ who, text: pressMinutes(PRESS_SELF[who]) }] },
     { text: "Let go. Let her have the rest.", next: "lives_back", flag: { press_held: "shared" }, trust: { [who]: 4 },
-      reply: [pressAir() ? `The flap comes down. For about four seconds there isn't any air going anywhere. Then there's an arm next to yours, and it goes up again.`
-        : `The wheel stops. For about four seconds nothing's going round. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who]() }] }
+      reply: [pressAir() ? `The flap comes down. Four seconds. Then there's an arm next to yours, and it goes up again.`
+        : `The wheel stops. Four seconds. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who]() }] }
   ];
 }
 

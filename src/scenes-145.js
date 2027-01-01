@@ -190,7 +190,7 @@ registerScenes({
     },
     choices: [
       { text: "Go to bed. She can have the ship for a day.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_lena: "slept" }, affinity: { lena: 5 }, trust: { lena: 5 }, remember: "Lena took you off duty for a day, on paper, and you went.",
-        reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom. No, they can't talk to the Commander, and does it hurt when they press on it?` }] },
+        reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom, telling somebody that they can't talk to the Commander.` }] },
       { text: "Tear it up. You're still in command.", next: "lives_back", effects: { cohesion: -1 }, flag: { want_lena: "torn" }, trust: { lena: -4 }, remember: "Lena tried to take you off duty, and you tore it up.",
         reply: [{ who: "lena", text: `Lena picks up both halves, and she puts them in her pocket. "Of course," she says. She's polite to you for nine days.` }] },
       { text: "Send her to bed instead. She hasn't slept either.", next: "lives_back", flag: { want_lena: "first" }, affinity: { lena: 6 }, trust: { lena: 2 }, remember: "Lena tried to take you off duty. You sent her to bed instead.",

@@ -129,21 +129,20 @@ registerScenes({
     get choices() {
       if (bothPair() === "sit") return [
         { text: "\"Every other night, Tomas.\"", next: "lives_back", effects: { cohesion: -7 }, flag: { both: "sit_half" }, affinity: { lena: -2, tomas: -2 },
-          reply: [`They both say yes, so politely that you know what it has cost them.`,
-            { who: "lena", text: `Lena: It's been a week. When he's there, I can hear him not turning the pages. When he isn't, I can hear that as well.` },
+          reply: [{ who: "lena", text: `Lena: It's been a week. When he's there, I can hear him not turning the pages. When he isn't, I can hear that as well.` },
             `Tomas goes to sleep in his soup.`] },
         { text: "\"Let him sit there, Lena.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "sit_let" }, trust: { tomas: 5, lena: -6 }, affinity: { tomas: 4, lena: -6 },
-          reply: [{ who: "lena", text: `Lena: Fine.\n\nIt isn't. She does her charts with the hatch shut now. She sits up straight to do them, in case.` },
-            { who: "tomas", text: `Tomas has brought a cushion. He's on page forty of the pump.\n\nTomas: She coughed at three. I didn't go in. I only stood up.` }] },
+          reply: [{ who: "lena", text: `Lena: Fine.\n\nIt isn't. She does her charts with the hatch shut now.` },
+            { who: "tomas", text: `Tomas: She coughed at three. I didn't go in. I only stood up.` }] },
         { text: "\"Go to bed, Tomas.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "sit_stop" }, trust: { lena: 5, tomas: -6 }, affinity: { lena: 4, tomas: -6 },
-          reply: [{ who: "tomas", text: `Tomas: You're probably right.\n\nHe goes. He leaves the chair where it is, with the book on it, face down, to keep his place.` },
-            `You go past medbay at two in the morning, and somebody's humming in there. You didn't know that Lena hummed.\n\nYou go past the berths. Tomas's lamp is on. He's lying on top of the blankets with his boots on.`] },
+          reply: [{ who: "tomas", text: `Tomas: You're probably right.\n\nHe leaves the book on the chair, face down, to keep his place.` },
+            `At two in the morning Lena's humming in medbay. In the berths Tomas is lying on top of the blankets with his boots on.`] },
         ...talkOffer("sit")
       ];
       if (bothPair() === "count") return [
         { text: "\"Wipe it off, Amara.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "count_off" }, trust: { amara: 5, jiro: -6 }, affinity: { amara: 4, jiro: -6 },
-          reply: [`Amara does it herself, slowly, as if it were somebody's face. That night the plates come back clean.`,
-            { who: "jiro", text: `Jiro: Good morning, Commander.\n\nThat's the next day. He waits, as though there had been something after that. He used to have something after that.` }] },
+          reply: [`Amara does it herself, slowly. That night the plates come back clean.`,
+            { who: "jiro", text: `Jiro: Good morning, Commander.\n\nHe waits, the next day. He used to have something after that.` }] },
         { text: "\"Put it on the inside of the cupboard. Whoever wants it can look.\"", next: "lives_back", effects: { cohesion: -7 }, flag: { both: "count_in" }, affinity: { amara: -2, jiro: -2 },
           reply: [`They all want to. By breakfast there's a queue for the cupboard, and nobody can get at the cups.`,
             { who: "jiro", text: `Jiro: They only used to see it once a day.` }, { who: "amara", text: `Amara: I know, love. I've been counting them.` }] },

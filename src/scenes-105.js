@@ -64,7 +64,7 @@ Somebody is running a tap. Somebody has dropped a pan lid, and it goes round and
         { text: "Sit down on the bottom step.", next: "later_back", effects: { cohesion: 1 }, flag: { lull: "sat" },
           reply: `It's warm. There's a pipe behind it. Somebody goes by with a bucket, and says good evening, and doesn't ask you for anything. You'd forgotten that they could do that.` },
         { text: "Mend something that isn't on fire.", next: "later_back", effects: { integrity: 1 }, flag: { lull: "mended" },
-          reply: `It's the third rung of the ladder. It has been loose since the launch. You give it four turns, and stand on it, and it doesn't move. It's the first thing in weeks that you've mended before it hurt somebody.` }
+          reply: `It's the third rung of the ladder, loose since the launch. You give it four turns. It's the first thing in weeks that you've mended before it hurt somebody.` }
       ];
     }
   },
@@ -97,7 +97,7 @@ You can be at one of them soon enough.`;
         reply: [`You get there with two bolts left out of eight. It's enough. When you come up again, there's a warm row in the vault, and a smell from the stores.`,
           { who: "elias", text: `"Two bolts," says Elias. He has gone down to count them. "I walked past that plate yesterday."` }] },
       { text: "The food. We've been hungry before.", next: "later_back", effects: { integrity: -4, embryos: -3 }, flag: { green_end: "store" }, lean: { living: 1 }, trust: { tomas: 4 },
-        reply: [`You carry the cold store out into the corridor, and stack it up against the outside wall, where it's colder than any machine. It keeps. The other two didn't wait for you.`,
+        reply: [`You stack the cold store against the outside wall, where it's colder than any machine. It keeps. The other two didn't wait for you.`,
           { who: "tomas", text: `"It'd have been the beans first," says Tomas, with his arms full of them. "They'd never have said a word."` }] },
       { text: "All three. Wake everybody up. Use a pan.", next: "later_back", get effects() { return spareable("cohesion", 4); }, flag: { green_end: "pan" },
         reply: [`You go the whole length of the spine in your socks, hitting a pan with a ladle. They come out with one boot on. Nobody asks you what it is. In four minutes there's somebody at every one of the three, and all three of them hold.`,

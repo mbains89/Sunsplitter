@@ -97,7 +97,7 @@ registerScenes({
     get choices() {
       const c = [
         { text: "\"I'll say no.\"", next: afterHour("lena"), flag: { said_dose: "no" }, reply: [{ who: "lena", text: `Lena: Good. I'll hate you for it at the time, so I'm thanking you now. That's the only one you'll get.` }] },
-        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn.\n\nShe drinks some of her tea, and looks at you over the top of it.\n\nLena: Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] }
+        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn. Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] }
       ];
       // A broken medical line closes her offers (the existing romanceOpen rule); the hour follows it.
       if ((state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken") {

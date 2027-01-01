@@ -89,7 +89,7 @@ Today it has sent you a note. It's sorry to bother you, it says, but you're down
     },
     choices: [
       { text: "\"All present.\"", next: "later_back", effects: { supplies: 6 }, flag: { matter_one: "present" },
-        reply: `OH, GOOD, says the ship. Somewhere aft, a locker that nobody has ever found the key to opens by itself. It's full of breakfast. There's a great deal of it. The ship says that it has some forms for everybody, but that they can wait.` },
+        reply: `OH, GOOD, says the ship. Somewhere aft, a locker that nobody has ever found the key to opens by itself. It's full of breakfast.` },
       { text: "\"They're not coming. This is all of us.\"", next: "later_back", effects: { integrity: 4 }, flag: { matter_one: "truth" },
         reply: `It takes eleven seconds. It has never needed that long for anything. I SEE, it says. All along deck two the heaters go off, one at a time. You can hear them ticking as they cool.` },
       { text: "\"They're running late.\"", next: "later_back", effects: { cohesion: 4 }, flag: { matter_one: "late" }, lean: { living: 1 },
@@ -138,13 +138,13 @@ It hasn't let the drive go above ninety-eight percent since you told it. It can'
         { text: "Do the shifts. All of them, in their names.", next: "later_back", effects: { cohesion: 5, supplies: 2 }, flag: { matter_two: "shifts" },
           reply: `It takes nine days. You're each about forty people. You find that P. Adeyemi walks quite fast, and hums. By the end the laundry has never been so clean, and people have begun to ask after each other by the wrong names, and to answer.` },
         { text: `Send it ${rollCount()} sick notes.`, next: "later_back", effects: { supplies: 4, integrity: 2 }, flag: { matter_two: "sick" },
-          reply: `${isAlive("lena") ? `Lena signs them all. "There's something going round," she writes.` : `You write them all out. "There's something going round," you put.`} The ship is terribly concerned. It gives back the suits and the galley and the second sitting. That evening there's soup outside every door on deck two, and for once it's real, so you eat it.` }
+          reply: `${isAlive("lena") ? `Lena signs them all. "There's something going round," she writes.` : `You write them all out. "There's something going round," you put.`} The ship gives back the suits and the galley and the second sitting. That evening there's soup outside every door, and for once it's real.` }
       ];
       if (one === "truth") return [
         { text: "TRANSPORT. For every one of them.", next: "later_back", effects: { integrity: 2, cohesion: 2 }, flag: { matter_two: "transport" }, trust: { elias: 4 },
           reply: `It's true, after all. The transport left. You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
         { text: "OTHER. A stack each, and make them up.", next: "later_back", effects: { cohesion: 6 }, flag: { matter_two: "made" }, trust: { amara: 4, sela: 4 },
-          reply: `One has gone to see about a boat. Two have eloped. One had to go back because of the oven. It takes four evenings, and people read out the good ones. When it's done you know ${rollCount()} people, and not one of them is dead.` }
+          reply: `Two have eloped. One had to go back because of the oven. It takes four evenings. When it's done you know ${rollCount()} people, and not one of them is dead.` }
       ];
       return [
         { text: "Close the gate.", next: "later_back", effects: { integrity: 4 }, flag: { matter_two: "closed" }, trust: { mira: 3 },
@@ -183,7 +183,7 @@ It's a very polite machine. It'll wait all day.`;
         get reply() { return visibleLivingCrewCount() ? `You say the first one by yourself. ${new Set(state.dead).size > 1 ? "For the next, " : "It asks you to say again. This time "}${nearlyAlone() ? lastOneName() : "somebody else"} says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.`
           : `You say your own first. Then you say it for each of the others, and the ship waits for you every time. THANK YOU, it says. THAT'S EVERYONE.`; } },
       { get text() { return rollMany() ? `"They've died. Take them off, please."` : `"He's dead. Take him off, please."`; }, next: "later_back", effects: { cohesion: 2, integrity: 2 }, flag: { matter_end: "off" }, trust: { elias: 3, lena: 3 },
-        get reply() { return `It asks you to spell ${rollMany() ? `them` : `it`}. You had thought that it was a mistake, but it only wants to be certain which ${rollMany() ? `ones it's` : `one it's`} never to say again. You spell ${rollMany() ? `them` : `it`}. It gets every letter right the first time, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
+        get reply() { return `It asks you to spell ${rollMany() ? `them` : `it`}. It only wants to be certain which ${rollMany() ? `ones it's` : `one it's`} never to say again. It gets every letter right, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
       { text: "\"You've missed one. What about you?\"", next: "later_back", effects: { cohesion: 5, integrity: 1 }, flag: { matter_end: "ship" }, affinity: { mira: 4, sela: 3 },
         get reply() { return `It takes eleven seconds. ${!nearlyAlone() ? `All down the corridor people have put their heads out to listen.` : lastOneName() ? `${lastOneName()} has stopped in the corridor to listen.` : `You find that you're holding your breath.`} HERE, says the ship.`; } }
     ]

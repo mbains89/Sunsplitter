@@ -74,8 +74,8 @@ Mira's in the hatch when you look up. "You'd slept," she says. "Two nights in a 
 
 Nobody asks you anymore how you slept.` },
         { text: "Tell them what you've been leaving out.", next: "later_back", effects: { cohesion: -3, integrity: 2 }, flag: { said_news: "told" }, trust: { mira: 5 },
-          reply: [`You hadn't thought that there was much. It goes on for some time. People come and stand in the hatch, and hear the rest of it from there.`,
-            { who: "mira", text: toldAgain() ? `When you've finished, Mira crosses out NOT FOR THE COMMANDER, and gives you the pencil.` : `When you've finished, Mira picks up her report again. She crosses out "about the same", and she writes in the figure. By supper there's a list on the back of the galley door, with a pencil on a string.` }] },
+          reply: [`It goes on for some time. People come and stand in the hatch to hear it.`,
+            { who: "mira", text: toldAgain() ? `When you've finished, Mira crosses out NOT FOR THE COMMANDER, and gives you the pencil.` : `Mira crosses out "about the same", and she writes in the figure. By supper there's a list on the back of the galley door, with a pencil on a string.` }] },
         { text: "Say nothing to the others. Go round at night and look for yourself.", next: "later_back", effects: { cohesion: 2, integrity: -3 }, flag: { said_news: "night" }, lean: { living: 1 },
           reply: `Mira says that she won't tell them. You get to know the ship quite well, at three in the morning, in your socks. You find most of it. You can't very well ask anybody to help you mend it.
 

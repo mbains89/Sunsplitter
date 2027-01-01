@@ -89,7 +89,7 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
 "I was coming back to that," says Vess.`,
     choices: [
       { text: "Take the pen and answer it. \"You left the galley light on.\"", next: "dawn_door", flag: { dawn_box: "answered" }, affinity: { vess: 5 }, trust: { vess: 3 },
-        reply: [{ who: "vess", text: `Vess reads it. She looks down the corridor. She did leave it on. She goes all the way back and switches it off, and stands there in the dark with her hand on the switch. "Thank you," she says.` }] },
+        reply: [{ who: "vess", text: `Vess looks down the corridor. She did leave it on. She goes all the way back and switches it off, and stands there in the dark. "Thank you," she says.` }] },
       { text: "File number two hundred and seven. \"The captain never takes a day off.\"", next: "dawn_door", flag: { dawn_box: "filed" }, affinity: { vess: 4 }, trust: { vess: 4 },
         reply: [{ who: "vess", text: `She takes the pen off you and thinks about it, for about as long as the policy allows. Then she writes "Upheld," and the time.` }] },
       { text: "Take the box off the wall. \"We'll want this.\"", next: "dawn_door", effects: { cohesion: 1 }, flag: { dawn_box: "kept" }, affinity: { vess: 4 },
@@ -163,11 +163,11 @@ It is quiet in the collar. Her hand is still on the lever.`;
     },
     choices: [
       { text: "Put your hand over hers.", next: "vess_offer", effects: { cohesion: 2 }, flag: { dawn_end: "hand" }, affinity: { vess: 6 }, trust: { vess: 3 },
-        reply: [`It goes down easily. There's a bump, and then a gap, and then the gap is wider. It turns a little as it goes, so that you see all of it.`, { who: "vess", text: `"Dawnbreak is clear of the collar," says Vess, and gives the time. "Crew of—" She stops there. After a while she says, "Clear."` }] },
+        reply: [`It goes down easily. It turns a little as it goes, so that you see all of it.`, { who: "vess", text: `"Dawnbreak is clear of the collar," says Vess, and gives the time. "Crew of—" She stops there. After a while she says, "Clear."` }] },
       { text: "\"I relieve you, Captain.\" Say it properly.", next: "vess_offer", flag: { dawn_end: "relieved" }, affinity: { vess: 3 }, trust: { vess: 9 },
-        reply: [{ who: "vess", text: `"I stand relieved," says Vess. It comes out at once, the way everything does with her. Then it catches up with her, and she has to hold on to the plate. "Say again?" she says. You say it again. She gives you the lever.` }] },
+        reply: [{ who: "vess", text: `"I stand relieved," says Vess, at once. Then it catches up with her, and she has to hold on to the plate. She gives you the lever.` }] },
       { text: "\"Not yet. What's on the salvage list?\" Strip it first.", next: "vess_offer", effects: { supplies: 7, integrity: 1 }, flag: { dawn_end: "stripped" }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `"Filters. Cells. Forty meters of good wire," says Vess, without taking a breath, and she is through the hatch before you are. It takes the whole of the two hours. When the lever goes down there's nothing left in there but paint. "That's a clean handover," she says. She sounds almost pleased. "She'd have wanted to be used."` }] }
+        reply: [{ who: "vess", text: `"Filters. Cells. Forty meters of good wire," says Vess, without taking a breath. When the lever goes down there's nothing left in there but paint. "She'd have wanted to be used," she says.` }] }
     ]
   }
 });

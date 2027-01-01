@@ -289,8 +289,8 @@ They're in three different hands.`;
       { text: "Write: \"Upheld.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "upheld" }, affinity: { vess: 4 }, trust: { vess: 4 },
         reply: [{ who: "vess", text: `"You can't uphold that," says Vess. "It's a question." She reads it again. You can see it arrive. "Oh," she says. Then she pins it to the outside of the box, where people will see it, and stands in front of it for a bit.` }] },
       { text: "Ask for your nine.", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "nine" }, affinity: { vess: 6 },
-        reply: [`You never sit down. You walk heavily past row D. You say "we" when you mean "you". You never sit down. You check the galley clock as if it were lying. You never, ever sit down.`,
-          { who: "vess", text: `The ninth one says thank you. "That's in the wrong box," says Vess. "We haven't got another box." She waits, a bit longer than she needs to. "It's not one of mine. I'd have signed it."` }] }
+        reply: [`You never sit down. You walk heavily past row D. You say "we" when you mean "you". You never, ever sit down.`,
+          { who: "vess", text: `The ninth one says thank you. "That's in the wrong box," says Vess. "We haven't got another box. It's not one of mine. I'd have signed it."` }] }
     ]
   },
 
@@ -375,7 +375,7 @@ Vess is outside in the corridor. You can see her elbow. She's standing at attent
       { text: "\"Granted.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "leave" }, trust: { vess: 7 },
         reply: [{ who: "vess", text: `She salutes, and goes. Twenty minutes later she's back. "What do people do?" says Vess. You tell her that some of them lie in. She thinks about that as though it were a course correction. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her very carefully and shushing each other.` }] },
       { text: "\"Granted. I've got one owing too.\" Take it with her.", next: "later_back", effects: { integrity: -1, cohesion: 1 }, flag: { dawn_late: "together" }, affinity: { vess: 8 },
-        reply: [`You do nothing from 0900 until 2100. It's harder than it looks. She keeps a log of it.`, { who: "vess", text: `"1114, nothing," Vess reads out. "1115, nothing. 1130, the Commander asked if we should check on anything. Refused. 1131, nothing." She is lying on her back on the observation deck with her head beside yours, upside down. "1132," she says, more slowly. "Still nothing. It's getting quite good."` }] },
+        reply: [{ who: "vess", text: `"1115, nothing," Vess reads out. "1130, the Commander asked if we should check on anything. Refused." She is lying on the observation deck with her head beside yours, upside down. "1132," she says, more slowly. "Still nothing. It's getting quite good."` }] },
       { text: "\"Refused. We're short of crew.\"", next: "later_back", effects: { integrity: 3 }, flag: { dawn_late: "refused" }, trust: { vess: -6 },
         reply: [{ who: "vess", text: `Vess takes the form back and reads it. She nods. "That's consistent," she says. She files it with the others, in order, and she's early for her shift.` }] }
     ]

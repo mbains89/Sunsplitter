@@ -156,11 +156,11 @@ mira_root_cause_logged: {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
     let t;
     if (state.flags.mira_root_cause === "drive") {
-      t = `Mira writes it in the log. ROOT CAUSE: THE DRIVE.\n\nMira: I'd say that I believe that about sixty percent. Don't help me with the other forty.\n\nShe reads it over, and she puts the cap back on the pen.\n\nMira: Sixty's more than I had.`;
+      t = `Mira writes it in the log. ROOT CAUSE: THE DRIVE.\n\nMira: I believe that about sixty percent. Don't help me with the other forty. Sixty's more than I had.`;
     } else if (state.flags.mira_root_cause === "you") {
-      t = `She says it to the board, and not to you, in the voice that she keeps for the fault log.\n\nMira: Mira. Error. The whole ship paid, and the root cause was me. Corrective action: none available. Status: operating.\n\nShe doesn't turn round for a bit. When she does, her ears are red, and she's quite steady.`;
+      t = `She says it to the board.\n\nMira: Mira. Error. The whole ship paid, and the root cause was me. Corrective action: none available. Status: operating.`;
     } else {
-      t = `Mira writes it on the board, next to what it cost. VARIANCE UNRESOLVED.\n\nMira: That only means that you don't know. I can work next to somebody who doesn't know. I couldn't work next to a rumor.`;
+      t = `Mira writes it on the board, next to what it cost. VARIANCE UNRESOLVED.\n\nMira: I can work next to somebody who doesn't know. I couldn't work next to a rumor.`;
     }
     t += `\n\nBehind her the line on the board stays flat.`;
     return t;

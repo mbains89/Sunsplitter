@@ -42,7 +42,7 @@ The instruments are in the top drawer, in order of size. They're all left-handed
         reply: [`You leave the lamp on, because you can't find the switch. You check every so often that it's still pointing at the table.`] }]),
       { text: "Teach everybody to use it. An hour a day, on anything that's handy.", next: "rooms_on", effects: { cohesion: 5 }, flag: { room_surgery: "taught" }, affinity: { lena: 4, sela: 2 },
         reply: [`They learn on one of ${isAlive("elias") ? "Elias's" : "the"} old gloves. By the end of the week it has had its appendix out four times.`,
-          { who: "lena", text: `"It lived twice," says Lena. She counts the people round the table. "I've got a staff," she says.` }] }
+          { who: "lena", text: `"It lived twice," says Lena. "I've got a staff."` }] }
     ]; }
   },
 
@@ -97,7 +97,7 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
       { text: "Eat here, all together. One meal a day, and that includes you.", next: "rooms_on", effects: { cohesion: 6, supplies: 2 }, flag: { room_kitchen: "table" }, lean: { living: 1 }, affinity: { amara: 3, lena: 2 },
         reply: [`The first night, you sit down at one end, and they all sit down at the other. There are twenty meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you, and sits. Then there's another one. It takes about ten minutes, and nobody ever says a word about it.`] },
       { text: "Bake for the stores. Use up all the flour.", next: "rooms_on", effects: { supplies: 10 }, flag: { room_kitchen: "stores" }, lean: { future: 1 }, trust: { elias: 2 },
-        reply: [`The ovens take a night to get hot, and the flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
+        reply: [`The flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
           { who: "lena", text: `"They'll keep for nine years," says Lena. She has bitten one. She wraps up the other half, and puts it in her good pocket.` }] }
     ]; }
   },
@@ -169,9 +169,9 @@ M. DAS is about as high as your elbow.`;
     },
     get choices() { return [
       { text: "Leave the names on them. We're borrowing.", next: "rooms_on", effects: { cohesion: 4 }, flag: { room_suits: "names" }, lean: { living: 1 }, affinity: { sela: 3, amara: 3 },
-        reply: [`People begin to say it when they put one on. "Excuse me, Mr. Okafor." They hang him up again afterward, too, instead of leaving him on the bench. M. DAS doesn't fit anybody. Somebody has started keeping the glass clean.`] },
+        reply: [`People begin to say it when they put one on. "Excuse me, Mr. Okafor." M. DAS doesn't fit anybody. Somebody has started keeping the glass clean.`] },
       { text: "Take the names off, and put ours on.", next: "rooms_on", effects: { integrity: 4, supplies: 2 }, flag: { room_suits: "ours" }, lean: { future: 1 }, trust: { elias: 5 },
-        reply: [`It takes an afternoon, and a razor blade, and nobody talks much. The old names come off in one piece, if you're patient, and nobody can think what to do with them, so they're in a drawer.`, `Somebody has already done yours. It says COMMANDER, and underneath, in smaller letters, IF FOUND.`] }
+        reply: [`The old names come off in one piece. Nobody can think what to do with them, so they're in a drawer.`, `Somebody has already done yours. COMMANDER, it says, and in smaller letters, IF FOUND.`] }
     ]; }
   },
 
@@ -197,9 +197,9 @@ It's full of dates. There are boarding windows in it, and lists of who mattered,
       { text: "Put it back in the box. Nobody's ready to read that.", next: "records_changeorders", effects: { cohesion: 2, integrity: 2 }, flag: { cascade_truth: "sealed" }, lean: { future: 2 }, affinity: { elias: 5 },
         reply: [`You put it back, and you put the box back, and you push the cabinet up against it. ${isAlive("elias") ? `Elias helps you to push. He doesn't ask what he's to say if anybody wants to know.` : `It's a good heavy cabinet. You can hear the box in there all the way back to the bridge.`}`] },
       { text: "Tell the officers, with the door shut.", next: "records_changeorders", effects: { cohesion: -2 }, flag: { cascade_truth: "senior" }, lean: { living: 1 }, affinity: { lena: 4, jiro: 3 },
-        reply: [`You read it out to them, and it takes eleven minutes.`, { who: "lena", text: `"I signed eighty death certificates in the week before we left," says Lena. "I put 'unforeseen.'" She holds out her hand for the page. She'd like to see the date again.` }] },
+        reply: [{ who: "lena", text: `"I signed eighty death certificates in the week before we left," says Lena. "I put 'unforeseen.'" She'd like to see the date again.` }] },
       { text: "Pin it up by the galley door, all of it.", next: "records_changeorders", effects: { cohesion: -7 }, flag: { cascade_truth: "open" }, lean: { living: 3 }, affinity: { tomas: 6, amara: 3, elias: -4 }, trust: { elias: -5, tomas: 6 },
-        reply: [`They read it standing up. Nobody says very much. By the next morning somebody has gone down the whole list with a pencil, and put a small tick next to everyone who's dead. It's most of the list. It didn't do them any good.`] }
+        reply: [`By the next morning somebody has gone down the whole list with a pencil, and put a small tick next to everyone who's dead. It's most of the list.`] }
     ]; }
   }
 

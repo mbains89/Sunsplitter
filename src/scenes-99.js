@@ -21,7 +21,7 @@ const TOOTH_PULLERS = {
   elias: { text: "Elias. A door and a length of line.", trust: { elias: 5 },
     reply: `He ties the knot himself, and checks it twice. "On three," says Elias. "One." He shuts the door. After a time you're able to ask him what happened to two. "Nobody's ever ready for three," he says. He has picked you up off the deck, and he hasn't quite put you down.` },
   amara: { text: "Amara. She's good with roots.", trust: { amara: 5 },
-    reply: `"You don't pull," says Amara. "If you pull, you leave the half of it behind. You've to talk it round." She rocks it, and she sings something under her breath with a great many verses, and there's a warm hand on the back of your neck the whole time. When it comes you don't even notice. She's got it on her palm, and she's telling it that it did very well.` },
+    reply: `"You don't pull," says Amara. "You've to talk it round." She sings something under her breath, with a warm hand on the back of your neck. Then she's got it on her palm, and she's telling it that it did very well.` },
   tomas: { text: "Tomas. He did it on the wards.", trust: { tomas: 5 },
     reply: `"I used to do the ones who had nobody," says Tomas. He gives you his free hand to hold. Afterward you find you've broken the skin on it. He says that they always do, and that he's got a whole set. He has a look at the marks, as another man might look at a photograph.` },
   vess: { text: "Vess. She's done her own.", trust: { vess: 5 },
@@ -66,7 +66,7 @@ There's one bottle of clove oil aboard. It's a small one. It's on the medical sh
         { text: "Say nothing. Chew on the right.", next: "later_back", effects: { integrity: 2 }, flag: { matter_one: "hid" },
           reply: `You've got a ship to run. You walk the whole spine that night, twice, because it's better when you're moving. You find three loose clamps and a slow leak. Everybody remarks on how thorough you've become.` },
         { text: "Take the clove oil. Put it back exactly as it was.", next: "later_back", requires: { supplies: { min: 2 } }, effects: { supplies: -1, cohesion: 1 }, flag: { matter_one: "oil" },
-          reply: `One drop, on a bit of rag. The pain goes away like somebody closing a door on a party. You could cry. You turn the bottle so that the label faces the way it did. You decide that it's just this once.` }
+          reply: `The pain goes away like somebody closing a door on a party. You turn the bottle so that the label faces the way it did. It's just this once.` }
       ];
     }
   },

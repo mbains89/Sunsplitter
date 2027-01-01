@@ -96,8 +96,8 @@ registerScenes({
       { text: "\"Then everybody else will have to get better.\"", next: "circle_brush", requires: { supplies: { min: 1 } }, effects: { supplies: -1 }, flag: { circle_rule: "better" },
         reply: [`It goes up on the duty board. TEN ON SCRAP BEFORE YOU TOUCH A WALL. By the end of the shift there's yellow on the kettle, and on the ladder, and on the back of nearly everybody's neck.`] },
       { text: "Go round Sela's tonight, when nobody's about, and smudge them.", next: "circle_brush", flag: { circle_rule: "thumb" },
-        reply: [`You do it with your thumb, out of her own tin of yellow. It feels like drawing on somebody's book. At number fourteen, at two in the morning, there's a person on her knees with a lamp.`,
-          { who: "sela", text: `"I came to do that one," says Sela. "I have been here for an hour. I cannot make myself." She looks at your thumb. Then she shuts her eyes and says, "Please."` }] }
+        reply: [`You do it with your thumb, out of her own tin of yellow. At number fourteen, at two in the morning, Sela's on her knees with a lamp.`,
+          { who: "sela", text: `"I have been here for an hour," she says. "I cannot make myself." She shuts her eyes. "Please."` }] }
     ]
   },
 
@@ -155,7 +155,7 @@ registerScenes({
       { text: "Say the vault count out loud, at the table, in the middle of supper.", next: "circle_evening", flag: { circle_table: "said" },
         reply: [`You say it. ${state.embryos} percent. It sits there among the bowls. After a while somebody passes the salt around it.`] },
       { text: "Cut a slice for Sela, and pass it down.", next: "circle_evening", effects: { cohesion: 1 }, flag: { circle_table: "knife" },
-        reply: [`It goes down the whole length of the table. By the time it gets to her it has jam on it, and a bean, and nobody will admit to either.`, { who: "sela", text: `Sela eats all of it. "I was once told that I would be back for supper," she says. She looks along the table. "What time is it?" Somebody tells her. "Then I am not late," says Sela.` }] }
+        reply: [`By the time it gets to her it has jam on it, and a bean.`, { who: "sela", text: `"I was once told that I would be back for supper," says Sela. "What time is it?" Somebody tells her. "Then I am not late."` }] }
     ]; }
   },
 

@@ -46,7 +46,7 @@ registerScenes({
           next: "seal_or_food",
           effects: { integrity: 8, supplies: -2, cohesion: -3 },
           flag: { coolant: "loop" },
-          reply: patient ? [`You hold Mira's arm flat on the bench. She reads the temperature of the pump out loud the whole time, and it goes down. She only stops reading once.`, `"She'll get the use of them back," says Lena, and ties off the thread. "It won't be this month." She has to undo your hand from Mira's arm, one finger at a time.`]
+          reply: patient ? [`You hold Mira's arm flat. She reads the temperature of the pump out loud, and it goes down. She only stops reading once.`, `"She'll get the use of them back," says Lena. "It won't be this month."`]
             : [`The pump has the tank inside the hour. The shaking in the deck goes down to something that you can sleep through.`],
           lean: { future: 1 },
           requires: { trust: { mira: 30 } },
@@ -68,7 +68,7 @@ registerScenes({
           next: "seal_or_food",
           effects: { integrity: 2, cohesion: 1, supplies: -3 },
           flag: { coolant: "split" },
-          reply: patient ? [`Lena does it in twenty minutes, and the table is warm by the end of it. "She keeps them," she says. "I'd have liked the hour."`, `"Half a tank is a week," says Mira, with her good hand on the pump. "In a week I'll come and ask you again, and there won't be a tank."`]
+          reply: patient ? [`"She keeps them," says Lena. "I'd have liked the hour."`, `"Half a tank is a week," says Mira. "In a week I'll come and ask you again, and there won't be a tank."`]
             : [`The pump gets a week out of its half. The table stays cold for about as long.`]
         },
         ...talkOffer("coolant")

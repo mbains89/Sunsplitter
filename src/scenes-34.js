@@ -28,7 +28,7 @@ function debtNoticeNext() {
 // What they say to each answer: `data` (you don't explain) and `panel` (you make up for it).
 const DEBT_ASKS = {
   elias: { asks: `Elias: I knocked at your cabin at four, about a seal. You weren't in it. If that had been an alarm, whose door do I knock on?`,
-    data: `Elias: Understood. Then I'll knock on all of them.`, panel: `Elias stops on his round and hands you the right driver without being asked.\n\nElias: Your own door, then. That's where I'll knock.` },
+    data: `Elias: Understood. Then I'll knock on all of them.`, panel: `Elias hands you the right driver without being asked.\n\nElias: Your own door, then. That's where I'll knock.` },
   mira: { asks: `Mira: I had the fault list ready for you last night. Nineteen lines. You went past at a quarter past eleven, nearly running. I did them by myself. Do I wait for you tonight, or don't I?`,
     data: `Mira tears the list off the pad. She gives you the bottom half of it, and goes.`, panel: `Mira watches you do one screw, and then she takes the driver off you.\n\nMira: I'll do it. You read me the list. There are four new ones.` },
   amara: { asks: `Amara: I'd your supper on the warm pipe until eleven, Commander. Then I ate it myself, for spite. Will I keep you one tonight, or will I not bother?`,
@@ -36,7 +36,7 @@ const DEBT_ASKS = {
   lena: { asks: `Lena: I don't care whose bed it was. I had a dose to ask you about at two this morning, and I couldn't find you, so I guessed. I guessed right. Do I go on guessing?`,
     data: `Lena: Fine. I'll go on guessing, and you go on hoping that I'm good at it.`, panel: `Lena holds the lamp for you, for nine minutes.\n\nLena: That's you forgiven. Don't tell anybody that it only took nine.` },
   sela: { asks: `Sela: I heard you go past my door, and I heard where you stopped. I had something to ask you. Is there a list, for when you visit people? I would like to know where I am on it.`,
-    data: `Sela: Then I am not on it.\n\nShe nods. She isn't being rude. She only wanted to know.`, panel: `Sela sits down on the deck next to you.\n\nSela: I was going to ask how one can tell that a person is only being polite. I think that I know now.` },
+    data: `Sela: Then I am not on it.\n\nShe only wanted to know.`, panel: `Sela sits down on the deck next to you.\n\nSela: I was going to ask how one can tell that a person is only being polite. I think that I know now.` },
   jiro: { asks: `Jiro: I had your footsteps at 2310, going forward, and again at 0555. I log everything. There's a column for the reason, and it's empty. What do I put?`,
     data: `Jiro: "Private."\n\nHe writes it down. It takes him some time. He has never used that one before.`, panel: `Jiro reads you the wire numbers off the cover, so that you needn't look round.\n\nJiro: I've put "late." It's true, and it isn't anybody's business.` }
 };
@@ -188,7 +188,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       return [
         ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
         { text: "Don't explain yourself. It's nobody else's business.", flag: { said_door: "data" }, next, reply: says("data") || [`You go to work. You can see who looks up when you pass, and who doesn't. By the next watch it's only one more thing that everybody knows.`] },
-        { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, with the cover off and your sleeves pushed back, where anybody can see.`, ...(says("panel") || [{ who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }])] }
+        { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, with your sleeves pushed back.`, ...(says("panel") || [{ who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops, hands you the right driver, and keeps walking.` }])] }
       ];
     }
   },

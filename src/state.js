@@ -905,7 +905,7 @@ function runTermsDeath(key) {
 const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 55 };
 const LATE_WEAR_LINES = {
   act3_vault_face: () => inTelling(
-    `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
+    `On the way back up you pass two patched frames and the dry store.`,
     `The frames creak with the cold down here, and there was less on the supper list this week.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(

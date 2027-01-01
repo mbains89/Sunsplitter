@@ -107,11 +107,11 @@ The pen has been chewed.`;
     },
     choices: [
       { text: "Tick YES, all the way down. Sign it.", next: "later_back", effects: { cohesion: 5 }, flag: { left_sign: "yes" }, lean: { living: 1 },
-        reply: [`You do them one at a time, and you say each name as you do it. When you've signed, you find that somebody has been standing behind you. They don't say anything. They go and hang their suit up. It has been lying ready on their bunk for a week.`] },
+        reply: [`You say each name as you do it. Somebody has been standing behind you. They go and hang their suit up. It has been lying ready on their bunk for a week.`] },
       { text: "Take it down. \"I don't promise what I can't be sure of.\"", next: "later_back", effects: { integrity: 2, cohesion: -3 }, flag: { left_sign: "down" }, lean: { future: 1 }, trust: { mira: 3, elias: 3, jiro: 2 },
         reply: [`It comes away cleanly. They'd used good tape.`, `The next day three people turn down a shift on the hull.`] },
       { text: "Write your own name at the bottom, and leave the boxes for them.", next: "later_back", effects: { cohesion: 3 }, flag: { left_sign: "mine" },
-        reply: [`You don't look at it for the rest of the day. It's surprisingly difficult.`, `By morning it has been ticked by everybody. One of them has pressed so hard on YES that it has gone through the paper. One has ticked it, crossed it out, and ticked it again.`] }
+        reply: [`By morning everybody has ticked it. One of them has pressed so hard on YES that it has gone through the paper. One has ticked it, crossed it out, and ticked it again.`] }
     ]
   },
 
@@ -135,9 +135,9 @@ You look for a letter. Everybody does. You undo every twist and turn it over. It
       { text: "Plant them. All forty, the way it says.", next: "later_back", effects: { supplies: 6 }, flag: { left_crate: "planted" }, lean: { living: 1 }, affinity: { amara: 5 }, trust: { sela: 3 },
         reply: `It takes until the end of the month, because some of them have to wait for others. The beans go in on a Sunday. Several people come down to see it who don't, as a rule, have anything to do with beans.` },
       { text: "Read them out at supper.", next: "later_back", effects: { cohesion: 5 }, flag: { left_crate: "read" }, trust: { amara: 4, lena: 3 },
-        reply: `It takes an hour. On eleven of them it says NOT WITH THE BEANS, underlined, and by the fifth of those people are waiting for it. By the ninth they're saying it with you. Then you come to the last one, and you have to fold it up, and there isn't anything to say after that.` },
+        reply: `On eleven of them it says NOT WITH THE BEANS, underlined. By the ninth of those they're saying it with you. Then you fold up the last one, and there isn't anything to say.` },
       { text: "Put them down in the vault. They'll keep there.", next: "later_back", effects: { integrity: 2 }, flag: { left_crate: "vault" }, lean: { future: 1 }, trust: { elias: 2, mira: 2 },
-        reply: `There's an empty drawer between two racks of people who haven't been born. It's the right temperature. There is a card on the front for whoever the drawer belongs to. You hold the pen for a while, and then you leave it blank.` }
+        reply: `There's an empty drawer between two racks of people who haven't been born. There's a card on the front for a name. You hold the pen for a while, and then you leave it blank.` }
     ]
   },
 
@@ -170,7 +170,7 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
     get choices() {
       if (state.flags.left_jiro === "locked") return [
         { text: "Unlock the ring. Play them back, on the hour, from the first one.", next: "later_back", effects: { integrity: 5 }, flag: { left_heading: "played" }, trust: { mira: 5, tomas: 5, sela: 3 },
-          reply: `Four, a pause, four. It goes on for four days. Nobody was told when it would start, and nobody asks what it is. On the last one, everyone who can be is standing in the corridor. It is inside a tenth of a degree.` },
+          reply: `Four, a pause, four. It goes on for four days. On the last one, everyone who can be is standing in the corridor. It is inside a tenth of a degree.` },
         { text: "Do our own sums. It'll cost fuel.", next: "later_back", effects: { supplies: -3, integrity: 3 }, flag: { left_heading: "own" }, trust: { elias: 3 },
           reply: `It takes a day and a half, and ${visibleLivingCrewCount() > 2 ? `three people checking each other` : `you do every line of it twice`}. When it's done, you compare it with the last number on the list. You were out by a sixth of a degree. You put the difference right, and don't write down where you got it.` },
         { text: "Leave it. Two degrees won't kill us this week.", next: "later_back", flag: { left_heading: "off" }, trust: { mira: -4 },
@@ -182,7 +182,7 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
         { text: "Let it fly. But damp the ring, so that nobody has to feel it.", next: "later_back", effects: { integrity: 3 }, flag: { left_heading: "muffled" }, trust: { lena: 3 },
           reply: `It takes a strip of rubber and ten minutes. At the top of the sixth hour nothing moves. You find that you have woken up anyway, to make sure.` },
         { text: "Move it ten minutes. He was never late.", next: "later_back", effects: { integrity: 2, cohesion: 3 }, flag: { left_heading: "moved" }, trust: { mira: 3, sela: 4 },
-          reply: `At the top of the sixth hour everything is still, and ${nearlyAlone() ? "you notice, and let go of the rail" : "everybody notices, and lets go of whatever they were holding on to"}. Ten minutes later the ship puts itself right. That one's only a machine. You can go back to sleep after that one.` }
+          reply: `At the top of the sixth hour everything is still, and ${nearlyAlone() ? "you notice, and let go of the rail" : "everybody notices, and lets go of whatever they were holding on to"}. Ten minutes later the ship puts itself right.` }
       ];
     }
   },
@@ -210,7 +210,7 @@ They've left a space after it, and the pencil's on the ledge.`;
       { text: "Write: \"Kept a ship going for six years, by herself.\"", next: "later_back", effects: { cohesion: 2 }, flag: { left_fact: "kept" }, trust: { mira: 3, elias: 3 },
         reply: `After that people look after the relay better. Nobody has asked them to. There's a cloth next to it now, folded in four.` },
       { text: "Write: \"I heard her.\" Sign it.", next: "later_back", effects: { cohesion: 3 }, flag: { left_fact: "me" }, trust: { elias: 5, tomas: 4 },
-        reply: `It's the only line on the wall with two names on it. At 0250 that night the relay is hissing to itself, and somebody is standing there reading the list out loud. They read yours the same as the others.` }
+        reply: `It's the only line on the wall with two names on it. At 0250 that night somebody is standing there reading the list out loud. They read yours the same as the others.` }
     ]
   },
 

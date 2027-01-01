@@ -427,7 +427,7 @@ There is a yellow circle on the underside of her console. She's standing in fron
 Elias puts the tray down on the deck. He pushes it across the tape with his foot, and keeps the foot on his own side.`,
     choices: [
       { text: "\"It was my order. Be angry at me.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "ring", refusal_end: "mine" }, affinity: { elias: 4 }, trust: { mira: -8 },
-        reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer."` }, `She peels up the tape. She doesn't throw it away. She sticks it down again along the edge of her own desk, on the side nearest the door you came in by.`] },
+        reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer." She peels up the tape, and sticks it down again along the edge of her own desk.` }] },
       { text: "\"There are four of us to run this ship. You'll work with him. That's an order.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { refusal: "ring", refusal_end: "order" }, trust: { mira: -3 },
         reply: [`Mira takes up the tape and works with him. She passes him tools handle first. She never tells him what any of them are for.`, { who: "elias", text: `"It's fine," says Elias, when you ask. He has started eating before he goes down there.` }] },
       { text: "\"Keep the tape. I'll carry things across it.\"", next: "lives_back", effects: { cohesion: 1, integrity: -2 }, flag: { refusal: "ring", refusal_end: "apart" }, trust: { mira: 6 },

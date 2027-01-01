@@ -53,7 +53,7 @@ There isn't a name on it.${isAlive("mira") ? `\n\n"I was," says Mira, after a wh
       { text: "Read it out at supper.", effects: { cohesion: 6 },
         reply: `Nobody owns up to the sandwich until the plates are being cleared. Then somebody tells their plate. "It was egg. I hope it was all right." After that it's a rule aboard that whoever is last out of a room turns off the kettle, and says so.` },
       { text: "Write back. \"Thank you. It wasn't silly.\"", effects: { cohesion: 4 }, affinity: { sela: 3 }, trust: { elias: 3 },
-        reply: `You send it by the same road that it came by. It'll be stamped four times, and it'll be very late. You can't put a name on it, so you put THE PAD CREW, and then, because it looks a bit bare, you put TURN LEFT AT THE JACKETS.` }
+        reply: `It'll be stamped four times, and it'll be very late. You can't put a name on it, so you put THE PAD CREW, and under that, TURN LEFT AT THE JACKETS.` }
     ]
   },
   lighter: {
@@ -103,7 +103,7 @@ It does it the next day as well. It isn't a recording of the same thing. She mus
 On Thursday it's: "Good morning. It's seven. I've met someone, actually."`,
     choices: [
       { text: "Put it on every speaker.", effects: { cohesion: 6 },
-        reply: `Nobody's late for breakfast any more. They stand about with their cups and look up. On the sixth day she doesn't mention him, and nobody can eat. On the seventh she says, "Good morning! Sorry about yesterday. It's fine," and somebody actually cheers.` },
+        reply: `Nobody's late for breakfast any more. On the sixth day she doesn't mention him, and nobody can eat. On the seventh she says, "Good morning! Sorry about yesterday. It's fine," and somebody actually cheers.` },
       { text: "Keep it to yourself.", effects: { cohesion: 3, integrity: 2 },
         reply: `It's four minutes a day, and nobody wants anything from you in it. You lie there with your arm over your eyes. She's thinking of going back to college. She thinks that she'll probably never do it. "You should," you say, every morning, to the ceiling.` }
     ]
@@ -124,7 +124,7 @@ There's nothing on your own board at all. There won't be until it's here.${isAli
       { text: "Everything off. Everybody in the middle.", effects: { integrity: 5, cohesion: 3 },
         reply: () => `It goes over you a little before supper. There isn't a sound. Every dial on the ship lies down flat, and after a bit, one by one, they get up. ${state.flags.sail === "silent" ? `When it's gone you find that you've got the handset in your hand. "It wasn't your set," you tell her. She can't hear you from here. You tell her twice more.` : `"Well, I'm still here," says the radio, at about eight. "So are we," everybody says, though she can't hear it.`}` },
       { text: "Turn the vault away from it first. Then us.", effects: { cohesion: 4, integrity: 2 }, trust: { sela: 5, elias: 3 },
-        reply: `It takes five of the six hours to bring her round, and you spend it with your back against the vault door, because there isn't time to get to anywhere better. It goes over. Afterward the radio comes on by itself. "I lost my kettle," she says, to nobody in particular. "It's all right. We weren't speaking."` }
+        reply: `It takes five of the six hours to bring her round. The flare goes over. Afterward the radio comes on by itself. "I lost my kettle," she says, to nobody in particular. "It's all right. We weren't speaking."` }
     ]
   },
   customs: {
@@ -136,9 +136,9 @@ FOR THE JOURNEY, it says. ONE EACH.
 It's activity sheets. There's a maze, and a rocket to color in, and a word search. There are eight crayons to a packet, and a paper hat that says I'M GOING TO THE STARS. There are one hundred and forty thousand and six of them.${isAlive("amara") ? `\n\nAmara sits down on the deck, and laughs until she has to be thumped on the back. Then she's not laughing. "There's a hat for every one of them," she says.` : `\n\nNobody laughs, though it looks for a time as though somebody might.`}`,
     choices: [
       { text: "Take one each. The rest are for the vault.", effects: { cohesion: 6 }, trust: { sela: 4, amara: 4 },
-        reply: () => `You stack them outside the vault door. It takes a day and a half. For supper everybody wears the hat, and nobody says anything about it. ${isAlive("elias") ? `Elias has done his rocket in black, right up to the lines. It's extremely good.` : `Somebody has done their rocket in black, right up to the lines. It's extremely good.`}` },
+        reply: () => `It takes a day and a half. For supper everybody wears the hat, and nobody says anything about it. ${isAlive("elias") ? `Elias has done his rocket in black, right up to the lines. It's extremely good.` : `Somebody has done their rocket in black, right up to the lines. It's extremely good.`}` },
       { text: "It's paper and wax. We can burn it.", effects: { integrity: 4, supplies: 3 }, trust: { mira: 4 },
-        reply: `It burns for two weeks, very evenly, and it keeps the frost off the aft frame. The flame goes blue, and then red, and then a sort of orange. People find that they need to go and check on it. You've kept back one box, and you haven't told anyone what's in it.` }
+        reply: `It burns for two weeks, and it keeps the frost off the aft frame. People find that they need to go and check on it. You've kept back one box, and you haven't told anyone what's in it.` }
     ]
   },
   knock: {

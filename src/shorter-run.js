@@ -84,11 +84,11 @@ const walked = step => sideWaits("steps") ? step : null;
 // Each gives where the run goes on, and may write a flag and tell a line or two at the top of the next screen. Null shows the screen after all.
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
-  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
+  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch.`] } : null,
   act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", ...(lateWearTakes("act3_vault_face") && { told: [LATE_WEAR_LINES.act3_vault_face()] }) } : null, // the wear is taken here all the same
   hold_bolts: () => sideWaits("manifest") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
   // The second of the two rescues begins with the order: what was found is told over it.
-  act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") && !nightClueAt("act3_reckoning_pattern") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the astrogation blister is doing it by hand.`, `The blister went in the breach, on the end of a piece of the spine, and it was crossed off in the first count. It was Jiro's station.`] } : null,
+  act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") && !nightClueAt("act3_reckoning_pattern") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days, to within a second. A fault doesn't keep time. Somebody in the astrogation blister is doing it by hand.`, `The blister went in the breach. It was Jiro's station.`] } : null,
   observation_nightshift: () => sideWaits("night") && !nightClueAt("observation_nightshift") && state.promises.lena !== "made" ? { next: "act3_lethal_lena_clock" } : null,
   // Nobody has to choose which of the two comes first: the ship is nearer to one of them.
   course_men: () => { const annex = String(state.flags.course_marks).length % 2 === 0; return { next: annex ? "act2_tether_sighting" : "act3_reckoning_pattern", flag: { course: annex ? "annex" : "blister" } }; },

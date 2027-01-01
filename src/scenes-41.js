@@ -69,7 +69,7 @@ The screen by the door would like three hundred and forty-one people to come and
     },
     text: () => {
       if (state.flags.manifest === "read") {
-        return `The names take a long time to go by. There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
+        return `There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
       }
       return `Amara puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
     },
@@ -155,7 +155,7 @@ Tomas: They'll come to you with numbers. I'll come to you with names. I'd only a
 
 That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`}`,
     get choices() { const confider = tomasConfider(); return confider ? [
-      { text: "\"Keep your word. Look after them.\"", flag: { said_names: "kept", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `Tomas breathes out. "I'd have told you," he says. "I want you to know that. I'd have told you, and I'd have been sorry." He stays where he is for a good while, and so do you.` }] },
+      { text: "\"Keep your word. Look after them.\"", flag: { said_names: "kept", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `Tomas breathes out. "I'd have told you," he says, "and I'd have been sorry." He stays where he is for a good while, and so do you.` }] },
       { text: "\"Tell me. I ought to know.\"", flag: { said_names: "told", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: TOMAS_TELLS[confider] }, `He gets up. "I'll have to go and say that I told you," he says.`] }
     ] : [
       { text: "\"Bring me the names. I'll listen.\"", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },

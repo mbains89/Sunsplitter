@@ -71,7 +71,7 @@ She holds one up to the lamp, and looks through it.
           // before afterHour() opens any late hour.
           { text: "Stay past the yellow. Hear her question.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
             { who: "sela", text: `Sela: This is the question. When I perform the ritual for the ship again, may I keep one place in it that is only yours?` },
-            `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
+            `The lamp holds at yellow longer than the ritual needs, and she watches it instead of you.`,
             { who: "sela", text: `Sela: That is an answer. I will not ask again.` }
           ] },
           { text: "Step back. Let the lamp go amber.", next: afterHour("sela"), mark: { sela: "declined" }, reply: [{ who: "sela", text: `Sela: Then I have not asked it. Good night, Commander.` }] }
@@ -208,7 +208,7 @@ She holds one up to the lamp, and looks through it.
           next: afterHour("vess"),
           flag: { last_tx_spent: true },
           remember: "spent the last long-range window answering a dead ship's beacon",
-          reply: [`Vess spends the last long-range window on it in one directed burst: your ship's designator, sent back at the beacon's own patient interval.`, { who: "vess", text: `Vess: Transmitted. No reply expected. That isn't why you answer.` }]
+          reply: [`Vess spends the last long-range window on it: your ship's designator, sent back at the beacon's own interval.`, { who: "vess", text: `Vess: Transmitted. No reply expected. That isn't why you answer.` }]
         });
       }
       // SUN-ROMANCE-ARC-03 (L-050): item two has a scene behind it. Partner only; she initiated above.

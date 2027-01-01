@@ -117,9 +117,9 @@ It doesn't flicker. It goes from one end of the strip to the other, a row at a t
       { text: "Every lamp on this side of the hull. All of them, at once.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 4 }, flag: { annex_end: "lights" },
         reply: [`Half of them blow. The other half light up four kilometers of nothing, with one small person hanging in the middle of it. Then one lamp comes back on in the strip, and there's a face up against the glass, with a hand over its eyes. Then they all come on.`] },
       { text: "Keep going. Do it by feel.", next: "act2_tether_dock", flag: { annex_end: "dark" },
-        reply: [`It's done by hand, a meter at a time, in the pitch dark. At the end of it somebody knocks on a hatch. Nothing happens for so long that they knock again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
+        reply: [`It's done by hand, a meter at a time. At the end somebody knocks on a hatch, and knocks again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
       { text: "Find Tomas's channel. Everybody talk until he hears.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 3 }, flag: { annex_end: "talk" }, lean: { living: 1 },
-        reply: [`Nobody can think of what to say, so they say whatever there is. There's the soup, and somebody's sister, and the words of half a song. It goes on for nine minutes. In the middle of the sister, the lights come on.`] }
+        reply: [`They say whatever there is. There's the soup, and somebody's sister, and the words of half a song. In the middle of the sister, the lights come on.`] }
     ]
   },
 

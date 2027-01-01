@@ -164,12 +164,11 @@ No one says anything for a bit.`;
     get choices() { return [
       { text: "Everybody sleeps in the galley. Every blanket, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
       { text: "Heat the ship off the vault's power until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
-        reply: [`It comes through the vents at about midnight, and it smells faintly of metal.`,
-          { who: "sela", text: `By one o'clock Sela is shivering so hard that the bench rattles. ${isAlive("lena") ? `"There she is," says Lena. She sits down, all at once, on the deck.` : `It's the best thing that you've heard all night.`}` },
-          `In the morning the number on the vault board has gone down. Nobody asks where the heat came from.`] },
+        reply: [{ who: "sela", text: `By one o'clock Sela is shivering so hard that the bench rattles. ${isAlive("lena") ? `"There she is," says Lena.` : `It's the best thing that you've heard all night.`}` },
+          `In the morning the number on the vault board has gone down. Nobody asks why.`] },
       { text: "Everybody up. We chip the ice off by hand.", next: "seal_or_food", effects: { integrity: 9, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
-        reply: [{ who: "sela", text: `Sela holds the lamp. ${isAlive("lena") ? `Lena makes her sing the whole time, so that somebody will know if she stops.` : `You make her sing the whole time, so that you'll know if she stops.`} It's hymns. There are a great many verses.` },
-          `It's done by twenty to three. You all stand round the vent with your hands out, and nobody has any feeling in them. There's soup. It's most of tomorrow's.`] }
+        reply: [{ who: "sela", text: `Sela holds the lamp. ${isAlive("lena") ? `Lena makes her sing the whole time, so that somebody will know if she stops.` : `You make her sing the whole time, so that you'll know if she stops.`} It's hymns.` },
+          `It's done by twenty to three. Nobody has any feeling in their hands. There's soup. It's most of tomorrow's.`] }
     ]; }
   },
 

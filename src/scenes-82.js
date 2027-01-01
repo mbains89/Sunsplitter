@@ -105,7 +105,7 @@ Sela has never been asked that by a grown man. She looks at you.`;
     },
     choices: [
       { text: "\"Read them out at yellow, with the rest of the names.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { eaten: "read" }, affinity: { sela: 2 },
-        reply: [{ who: "sela", text: `She reads out all thirty-one, after the people, and at the same speed as the people.` }, { who: "tomas", text: `Tomas stands at the back. When she gets to the bean he says, "That was a good one." Then he has to go and stand in the corridor.` }] },
+        reply: [{ who: "sela", text: `She reads out all thirty-one, after the people.` }, { who: "tomas", text: `Tomas stands at the back. When she gets to the bean he says, "That was a good one." Then he has to go and stand in the corridor.` }] },
       { text: "\"Give him thirty-one pots. He can pay it back one at a time.\"", next: "lives_back", effects: { supplies: -4, cohesion: 2 }, flag: { eaten: "owed" }, trust: { tomas: 4 },
         reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be the ones that came afterward. I do not think that anybody is offered more than that." She is already counting out the pots.` }] },
       { text: "\"He was starving. Tear it up.\"", next: "lives_back", flag: { eaten: "torn" }, affinity: { tomas: 3 }, trust: { sela: -3 },
@@ -168,7 +168,7 @@ Elias tries the handle. He tries it a second time, which he never does.
 He has a pencil behind his ear. You can see him wanting to use it.`,
     choices: [
       { text: "\"Give her half the route.\"", next: "lives_back", effects: { integrity: 2, cohesion: 1 }, flag: { rounds: "half" }, trust: { elias: 3, vess: 5 },
-        reply: [{ who: "elias", text: `"Which half?" says Elias.` }, { who: "vess", text: `"The half with the wall in it," says Vess.` }, `They start from opposite ends. At twenty to five they meet in the middle of the ship. They both say "Clear", and they keep walking.`] },
+        reply: [{ who: "vess", text: `"The half with the wall in it," says Vess.` }, `At twenty to five they meet in the middle of the ship. They both say "Clear", and they keep walking.`] },
       { text: "\"She's done six years of nights. Send her to bed, Elias.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { rounds: "bed" }, affinity: { vess: 3 },
         reply: [{ who: "elias", text: `"You heard," says Elias, and Vess goes, faster than she means to. He finishes the round. Then he comes back and sits down on the deck outside her hatch with his sewing. "Thirteen," he says, when you go past. "I'm watching the wall."` }] },
       { text: "Wait until Vess has gone ahead. \"What are you training her for?\"", next: "lives_back", effects: { integrity: 1 }, flag: { rounds: "asked" }, trust: { elias: 5 },
@@ -243,7 +243,7 @@ Elias goes past the hatch. He goes past it every night. Tonight he looks in, and
       { text: "\"You both fixed this on the second night.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half: "told" }, affinity: { mira: 2, jiro: 2 },
         reply: [{ who: "mira", text: `"Then there's no technical reason for these meetings," says Mira, after a while. "No," says Jiro. Nobody gets up.` }, { who: "mira", text: `"Twenty-three hundred tomorrow?" says Mira.` }, { who: "jiro", text: `"And half a second," says Jiro.` }] },
       { text: "\"One ship, one time. Set them both now, while I'm here.\"", next: "lives_back", effects: { integrity: 3, cohesion: -2 }, flag: { half: "one" }, trust: { mira: -2, jiro: -2 },
-        reply: [`It takes them under a minute. Both clocks say 23:14.`, { who: "jiro", text: `"That's that, then," says Jiro, and closes his log.` }, { who: "mira", text: `Mira stays on the bench after he's gone. She checks the reading again. It's correct.` }] }
+        reply: [`It takes them under a minute. Both clocks say 23:14.`, { who: "jiro", text: `"That's that, then," says Jiro, and closes his log. Mira stays on the bench, and checks the reading again. It's correct.` }] }
     ]
   },
 
@@ -288,7 +288,7 @@ On Deck 2 the alarm is still going. You could see to it yourself. Or you could w
         { text: "Leave them there. See to the valve yourself.", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { half_end: "slept" }, affinity: { mira: 2, jiro: 3 },
           reply: [`It takes you forty minutes, and you do it badly.`, { who: "mira", text: `In the morning Mira does it again. She doesn't say anything about it. Your wrench is on your bunk when you get back, and somebody has cleaned it.` }] },
         { text: "Wake her.", next: "lives_back", effects: { integrity: 3 }, flag: { half_end: "woke" },
-          reply: [{ who: "mira", text: `Mira is on her feet before you've finished her name. She reads the gauge, and then she looks at Jiro's arm. "You should have woken me at two hours," she tells him. "That's nerve damage." She rubs it until the color comes back. The alarm goes on for the whole time, and she lets it. Then she goes and fixes your valve in his shirt.` }] },
+          reply: [{ who: "mira", text: `"You should have woken me at two hours," Mira tells him. "That's nerve damage." She rubs his arm until the color comes back, and lets the alarm go on. Then she goes and fixes your valve in his shirt.` }] },
         { text: "\"You could log it, Jiro.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "logged" }, trust: { jiro: 5 },
           reply: [{ who: "jiro", text: `He thinks about how. He has to do it with the wrong hand. He writes down the time. Then, where the position goes, he writes "here". By then the alarm has stopped by itself, the way the small ones do.` }] }
       ];
