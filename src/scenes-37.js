@@ -128,9 +128,9 @@ It's a long time before she says when.`;
       if (!isAlive("amara") || !state.romance.amara) {
         return `The bay is empty. The trays keep their own time.`;
       }
-      return `Amara goes off down between the beds with nothing on, to see how everything's getting along. ${state.flags.trays_dead ? "She puts a finger in the dirt, and she moves a label" : "She turns a leaf over, and she pinches the top out of something"}. There's soil on the backs of her knees${state.pursuit.amara ? ", and a red line across her hips in the shape of a tray rail" : ", and a perfect print of your hand on her behind"}, and she couldn't be more at home. She looks back at you over her shoulder.
+      return `Amara goes off down between the beds with nothing on, to see how everything's getting along. ${bayBare() ? "She puts a finger in the dirt, and she moves a label" : "She turns a leaf over, and she pinches the top out of something"}. There's soil on the backs of her knees${state.pursuit.amara ? ", and a red line across her hips in the shape of a tray rail" : ", and a perfect print of your hand on her behind"}, and she couldn't be more at home. She looks back at you over her shoulder.
 
-"Is it my ${state.flags.trays_dead ? "dirt" : "beans"} you're looking at, or my backside?" says Amara.
+"Is it my ${bayBare() ? "dirt" : "beans"} you're looking at, or my backside?" says Amara.
 
 You tell her.
 

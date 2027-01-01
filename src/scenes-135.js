@@ -93,6 +93,9 @@ Jiro: I have us at the end of the quiet part. That isn't a forecast. I just don'
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
 There's a strip of paper inside the medicine cabinet, with a hundred and twenty boxes on it. Lena crosses one off every morning. Yesterday she got to the last thirty.`;
+  if (f.trays_dead) t += `\n\n${isAlive("amara") ? `Amara's second lot is up. For weeks she wouldn't let anybody say so in front of it. Now there are beans on three racks, and the bay smells like a bay again.` // SUN-RING-AND-GARDEN-01: bayBare() ends here
+    : isAlive("tomas") ? `Tomas has filled the racks again, out of the one tray that he wouldn't put down. There are beans on three of them. He still says sorry to each one that he thins.`
+    : `Somebody has gone on watering what Tomas carried in under his arm. There are beans on three racks by now, and nobody will own up to it.`}`;
   return `${t}\n\nWhen you think about it afterward, it's mostly one person. Who was it?`;
 }
 
