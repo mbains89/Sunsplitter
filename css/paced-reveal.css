@@ -83,6 +83,25 @@
 [data-move="turn"] #hold-art i { inset: 6px; width: auto; border: 12px solid #b3bcc6; border-radius: 50%; transform: rotate(var(--turned)); background: linear-gradient(#b3bcc6, #b3bcc6) center / 100% 8px no-repeat, linear-gradient(#b3bcc6, #b3bcc6) center / 8px 100% no-repeat, var(--panel); }
 [data-move="turn"] #hold-art b { inset: 38px; width: auto; height: auto; }
 [data-move="turn"] #hold-art::after { display: none; }
+/* SUN-MORE-HANDS-01: aim (a ring to bring onto a cross), keep (somewhere to lay your thumb) and dial. --x, --y, --all and --near are set by src/hold-it.js. */
+#hold-pad:is([data-move="aim"], [data-move="keep"]) { grid-template-columns: 1fr 120px; }
+:is([data-move="aim"], [data-move="keep"]) #hold-art { width: 120px; height: 120px; }
+[data-move="aim"] #hold-art { border-radius: 12px; overflow: hidden; background: linear-gradient(var(--dim), var(--dim)) center / 2px 44px no-repeat, linear-gradient(var(--dim), var(--dim)) center / 44px 2px no-repeat, var(--bg); }
+[data-move="aim"] #hold-art i { display: none; }
+[data-move="aim"] #hold-art b { left: calc(50% - 22px + var(--x) * 30px); top: calc(50% - 22px + var(--y) * 30px); background: #f2b96130; border: 4px solid var(--pull); box-sizing: border-box; }
+:is([data-move="aim"], [data-move="keep"]) #hold-art::after { display: none; }
+[data-move="keep"] #hold-art { border-radius: 50%; background: conic-gradient(var(--pull) calc(var(--all) * 360deg), var(--border) 0); box-shadow: none; }
+[data-move="keep"] #hold-art i { inset: 8px; width: auto; border-radius: 50%; background: var(--panel); }
+[data-move="keep"] #hold-art b { inset: 20px; width: auto; height: auto; opacity: 0.45; }
+#hold-pad.held[data-move="keep"] #hold-art b { opacity: 1; }
+#hold-pad[data-move="dial"] { grid-template: 1fr auto auto auto 1fr / 1fr; }
+[data-move="dial"] #hold-art { grid-area: 4 / 1; width: 100%; height: 56px; margin-top: 8px; }
+[data-move="dial"] #hold-art b { top: 6px; left: calc(var(--pos) * (100% - 44px)); }
+[data-move="dial"] #hold-art i { left: 22px; right: 22px; top: 18px; bottom: auto; width: auto; height: 20px; border-radius: 0; background: linear-gradient(var(--pull), var(--pull)) center / 100% calc(2px + var(--near) * 18px) no-repeat; -webkit-mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 9px); mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 9px); opacity: calc(0.35 + var(--near) * 0.65); }
+[data-move="dial"] #hold-art::after { display: none; }
+[data-art="water"] { --pull: #8fc3dd; }
+[data-art="water"] #hold-art b { background: radial-gradient(circle at 35% 30%, #e6f6ff 0 12%, #8fc3dd 30%, #3f7391 100%); }
+[data-art="button"] #hold-art b { background: radial-gradient(circle at 38% 50%, #2b2013 0 4px, transparent 5px), radial-gradient(circle at 62% 50%, #2b2013 0 4px, transparent 5px), var(--pull); }
 
 /* SUN-POSTS-01 (src/scenes-144.js): the slate. Four places, and the people who are left. */
 #posts-board { margin: 0 0 16px; }
