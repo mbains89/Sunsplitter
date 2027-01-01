@@ -226,7 +226,7 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
       relieved: ` "I'd three hours with nothing to do," she tells the window. "So there were drafts."`,
       stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`,
       hand: ``
-    }[f.dawn_end] ?? ` You let Dawnbreak go this morning. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
+    }[f.dawn_end] ?? ` You let Dawnbreak go ${courted("vess") ? "on the day that she came" : "this morning"}. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
 "I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "When it was the vault or the bunks, you picked the vault. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
@@ -427,11 +427,11 @@ It goes wrong on "answered." She puts it right, and says it again.`;
     const f = state.flags;
     let t = `"Hold on," says Vess. "I've got it written down." She turns her hand over, and looks at the palm of it, and then she shuts it again. She has washed her hair. It has run.
 
-You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. It's the first time that you've seen where her shoulders are. Everything that she has on is clean, and it's all been folded in the same places for years.${{
+You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. ${courted("vess") ? `She looks as if she'd put down something heavy.` : `It's the first time that you've seen where her shoulders are.`} Everything that she has on is clean, and it's all been folded in the same places for years.${{
       relieved: ` "Somebody took my watch," she says. "I'd three hours with my hands empty. This is what came of it."`,
       stripped: ` She has hung her coil of good wire on the rail, where other people would put a coat.`,
       hand: ``
-    }[f.dawn_end] ?? ` Dawnbreak went at noon. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
+    }[f.dawn_end] ?? ` Dawnbreak went ${courted("vess") ? "on her first day" : "at noon"}. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
 
 "It said, good evening," says Vess. "Then it said that I'd like to be with you, if you'd like that. There was a bit in the middle about the statistics. They're terrible. I read all of the manuals, and there's a table." She rubs her hand on her leg. "I know that it's early. I did six years of not early. If it's no, you say no, and I'll log it, and I'll still save you a seat."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;

@@ -257,6 +257,8 @@ with a smiling man on it, and Lena throws old needles at him; she sleeps in two 
 side, because the ship turns. Amara sings to one row of beans and not to the other. A swan bit her on the elbow; at nineteen she ate a beeswax candle for a bet, and won a bicycle; nobody has asked her to be a bridesmaid. The long ladder
 has forty-four rungs, and at the top you weigh as much as a cat. Sela was never taught to swear. Dawnbreak's longest corridor was twenty meters, round the table. Elias learned to arm wrestle from his uncle, the tailor. What somebody says first is
 about this run (`HANG_NOW`, `src/free-time-again.js`).
+**Date first** (every partner, L-127, `src/date-first.js`): nobody spends the night with you before the two of you have been out. Her first evening is her date, and the first night is a later one. Lena gives you her hand when she tells you how long she has, and you ask her for an evening. Vess asks you on a later evening, and not on the day that she comes aboard. So a date's own words never know of a night, and nothing after a date alone may say that you're together (`courted`).
+
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,

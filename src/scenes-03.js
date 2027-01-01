@@ -130,7 +130,7 @@ Lena: I have months, not years. Fewer, if we keep taking risks. That's my report
         { text: "Ask her if the vault should come before her treatment.", flag: { said_months: "outrank" }, next: "prom_make_lena", reply: [{ who: "lena", text: `"A good doctor would say yes," says Lena. "I can't. You'll have to be the one who says it." She takes your wrist, and counts your pulse, and then she counts it again.` }], effects: { cohesion: -2 }, lean: { future: 2 } }
       ];
       if (!state.romance.lena && !hasMark("lena", "declined")) {
-        opts.unshift({ text: "Keep hold of her hand, and stay the night.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
+        opts.unshift(dateFirst("lena") ? LENA_HAND : { text: "Keep hold of her hand, and stay the night.", next: "romance_lena_1", effects: { cohesion: 4 }, affinity: { lena: 8 } });
       }
       return opts;
     }
@@ -147,11 +147,12 @@ Lena: I have months, not years. Fewer, if we keep taking risks. That's my report
       return `You don't let go of it.\n\nIt's a while before she says anything. She turns your hand over, and tilts it to the light. "You've got a splinter in there," says Lena. It's steel. She has it out before you've found the place.\n\n${ventShadow("lena")}"I'm not asking you to save me," she says. "I had that one out with myself, and I was quite firm. I'd like to spend tonight with somebody who isn't bleeding." She looks at your thumb. "Not much, anyway. And if it's pity, I've got plenty of my own, thank you. So if it's that, go. If it isn't, I've had my boots off for ten minutes, and you haven't noticed."\n\nIt's cold up here in the blister, and very quiet. The hatch is shut. One of you must have shut it.`;
     },
     get choices() {
-      if (!isAlive("lena")) return [{ text: "Move on.", next: "past_leak" }];
+      const next = state.past_known ? "debt_notice" : "past_leak"; // SUN-DATE-FIRST-01: on a later evening it ends as any evening does
+      if (!isAlive("lena")) return [{ text: "Move on.", next }];
       return [
         { text: "It isn't pity. Show her.", next: "romance_lena_sex", effects: { cohesion: 3 }, affinity: { lena: 10 }, trust: { lena: 8 } },
-        { text: "Hold her hand, and only that.", next: "past_leak", effects: { cohesion: 4 }, affinity: { lena: 12 }, trust: { lena: 10 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `Her fingers are cold, and after a while they aren't. "Somebody'll be looking for you," says Lena. Neither of you does anything about it.` }] },
-        { text: "Say that she's frightened, and that you'd better go.", next: "past_leak", effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" }, reply: [{ who: "lena", text: `She takes her hand back, and looks at it, and puts it in her pocket. "That's decent of you," says Lena. "I'm not sure that I wanted decent."` }] }
+        { text: "Hold her hand, and only that.", next, effects: { cohesion: 4 }, affinity: { lena: 12 }, trust: { lena: 10 }, mark: { lena: "held_only" }, reply: [{ who: "lena", text: `Her fingers are cold, and after a while they aren't. "Somebody'll be looking for you," says Lena. Neither of you does anything about it.` }] },
+        { text: "Say that she's frightened, and that you'd better go.", next, effects: { cohesion: 1 }, affinity: { lena: 4 }, trust: { lena: 2 }, mark: { lena: "declined" }, reply: [{ who: "lena", text: `She takes her hand back, and looks at it, and puts it in her pocket. "That's decent of you," says Lena. "I'm not sure that I wanted decent."` }] }
       ];
     },
     image: "images/lena_star_window.jpg"
