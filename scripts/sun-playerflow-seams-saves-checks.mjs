@@ -3,7 +3,7 @@
 // - Whole runs, three in a row on one device: every screen's words, buttons, picture and numbers, after Continue on the same device and after an
 //   import into one that has never seen the game. What the ship remembers from other runs stays on its device, and is left out here.
 // - What an order did is kept until it has been read, and a new picture on its own before it is no reading of it.
-// - A run that was left before its first order doesn't use up a telling.
+// - A run that was left from the first page of its opening doesn't use up a telling.
 // - On a phone: from any screen of one run into another run's free time, without opening the page again. It was the old screen with the new run under it,
 //   and its buttons gave their orders in the new run.
 // - A warning that the hull or the food is going belongs to the screen that it was given on. It isn't given again by another one that is opened.
@@ -53,13 +53,12 @@ const looked = JSON.parse(live.evaluate(`JSON.stringify((() => {
 assert.ok(open(fresh, looked).words.includes("There's a gap in them"), "what was looked at is gone from its screen");
 assert.deepEqual(JSON.parse(fresh.evaluate(`const asks = nightAsks(state.scene).map(ask => ask.say); showScene("past_leak"); JSON.stringify([asks, nightAsks(state.scene).length])`)), [["Which key is missing?"], 0]);
 
-// A run that was left before its first order is no run yet: the next one is told what that one would have been.
+// A run that was left from the first page of its opening is no run yet: the next one from that title is told what that one would have been.
 const turns = JSON.parse(live.evaluate(`JSON.stringify((() => {
-  closed(); resetRunState(); const told = [], begin = () => { beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); told.push(state.flags.round + state.flags.telling); };
-  const order = () => { [...document.getElementById("choices").children].find(b => !b.disabled && b.onclick).onclick(); cancelCinematic(); };
-  begin(); begin(); resetRunState(); begin(); order(); begin(); order(); resetRunState(); begin(); return told;
+  closed(); resetRunState(); const told = [], begin = () => { beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); told.push(state.flags.round + state.flags.telling); }, back = () => { showCinematic("intro"); retreatCinematic(); };
+  begin(); back(); begin(); back(); begin(); begin(); back(); begin(); back(); resumeGame(); begin(); return told;
 })())`, 20_000));
-assert.deepEqual(turns, ["1b", "1b", "1b", "2a", "3b"]);
+assert.deepEqual(turns, ["1b", "1b", "1b", "2a", "2a", "3b"]);
 
 const playwright = await loadPlaywright();
 if (!playwright) console.log("NOT_AVAILABLE sun-playerflow-seams-saves, the two runs on a phone (no browser)");
