@@ -167,6 +167,7 @@ function livesMiraTries() {
 // act3_lethal_elias_end: Lena, if they were together.
 function livesEliasEndReply() {
   if (!livesLove() || !isAlive("lena")) return null;
+  if (state.flags.lamp === "apart") return { who: "lena", text: `Lena asks what time it was. You tell her, and she writes it down. "We had nine minutes, when the watch changed," she says. "I never told him that I counted them."` };
   return { who: "lena", text: `Lena asks what time it was. You tell her, and she writes it down. "He did five hours on Tuesday," she says. "Straight through. I never told him. I was saving it up."` };
 }
 
@@ -250,9 +251,9 @@ function livesClosingLine(who) {
 function livesRemainsLine(who) { return livesRemainsFirst(who) + (who === "sela" ? listRemainsLine() : "") + monthsRemainsLine(who); } // SUN-SELA-ARC-01, src/scenes-137.js; SUN-TIME-PASSES-01, src/scenes-135.js
 function livesRemainsFirst(who) {
   const f = state.flags;
-  if (who === "lena" && livesLove()) return ` ${toldEnding("remains_lamp")}`;
+  if (who === "lena" && livesLove()) return f.lamp === "apart" ? ` She had the days and Elias had the nights, on your order, and the lamp in medbay was out by ten.` : ` ${toldEnding("remains_lamp")}`;
   if (who === "elias" && f.packs) return ` He took eight sealed packs for Lena without an order, and signed for every one.`;
-  if (who === "elias" && livesJealous()) return f.lamp === "asked" ? ` He mended the same pocket of Lena's every week, and in the end he took the coat to her himself.` : ` He mended the same pocket every week and let the laundry have the credit.`;
+  if (who === "elias" && livesJealous()) return f.lamp === "asked" ? ` He mended the same pocket of Lena's every week, and in the end he took the coat to her himself.` : f.lamp === "carried" ? ` He mended the same pocket of Lena's every week, until you told her whose stitches they were.` : ` He mended the same pocket of Lena's every week, until you told him to leave it alone.`;
   if (who === "mira" && f.refusal === "ring") return ` She put a line of tape between herself and Elias, and measured what it cost him to go round.`;
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
@@ -328,9 +329,9 @@ Elias Kane is asleep on the second cot, on his back with his mouth open. His boo
 
 Lena is in the chair next to him, in her coat and not much else. She doesn't cover up, and she doesn't get up.
 
-Lena: Keep your voice down. That's four hours. He hasn't done four hours since launch. I'd like to see what happens at five.\n\n`;
+Lena: Keep your voice down. ${hasMark("lena", "declined") ? "That's forty minutes. He came in as you went out. I'd like to see what happens at an hour." : "That's four hours. He hasn't done four hours since launch. I'd like to see what happens at five."}\n\n`;
       t += {
-        self: `Lena: It started when you were in that bed with your lungs. He came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
+        self: `Lena: It started when I had you in that bed${f.ring === "mask_kept" ? " for a day" : " with your lungs"}. He came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
         vent: `Lena: It started after the lower ring. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one.`,
         lent: `Lena: It started after you gave the ring our air. He came in at three in the morning to tell me how much there was left. The next night he came in and told me the same.`,
         cut: `Lena: It started after you cut that wall. He came in at three in the morning to give me the hull figure. The next night he came in and gave me the same figure.`

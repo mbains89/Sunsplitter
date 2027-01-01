@@ -210,7 +210,7 @@ They've left a space after it, and the pencil's on the ledge.`;
       { text: "Write: \"Kept a ship going for six years, by herself.\"", next: "later_back", effects: { cohesion: 2 }, flag: { left_fact: "kept" }, trust: { mira: 3, elias: 3 },
         reply: `After that people look after the relay better. Nobody has asked them to. There's a cloth next to it now, folded in four.` },
       { text: "Write: \"I heard her.\" Sign it.", next: "later_back", effects: { cohesion: 3 }, flag: { left_fact: "me" }, trust: { elias: 5, tomas: 4 },
-        reply: `It's the only line on the wall with two names on it. At 0250 that night the relay is hissing to itself, and somebody is standing there reading the list out loud. They read yours the same as the others.` }
+        reply: `It's the only line on the wall with two names on it. At 0250 that night ${state.flags.said_relay === "off" ? "somebody has switched the relay on again, and is standing there" : "the relay is hissing to itself, and somebody is standing there"} reading the list out loud. They read yours the same as the others.` }
     ]
   },
 
@@ -249,7 +249,7 @@ He isn't angry. He's stating the position. It takes both keys to open the lock.`
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: () => `The small key turns out to open the decorations.
 
-You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
+You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || gaveOther("hook") || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
 
 It's full of paper hats.
 

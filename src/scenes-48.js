@@ -88,7 +88,7 @@ registerScenes({
         t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.\n\n${wants}`;
       } else if (hasMark("lena", "held_only")) {
         // SUN-ROMANCE-ARC-01 (L-050): the held-only partner is asked for the hour too. She initiates.
-        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.\n\n${wants}`;
+        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.\n\n${wants}`;
       }
       const close = lateHour("lena") ? "" : closingPartnerLine();
       if (close) t = beforeQuestion(t, close);

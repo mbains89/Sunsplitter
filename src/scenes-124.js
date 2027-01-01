@@ -35,7 +35,7 @@ const ALMOST_GO = {
 
 Object.assign(LIVES_BEATS, {
   almost: { cast: [], due: id => id === "time_pass" && livesHas("almost") && !state.flags.almost && almostAsked().length > 1 },
-  almost_late: { cast: [], due: id => id === "course_open" && !!almostWith() && isAlive(almostWith()) && !state.flags.almost_end },
+  almost_late: { cast: [], due: id => id === "course_open" && !!almostWith() && isAlive(almostWith()) && !(almostWith() === "lena" && livesLove()) && !state.flags.almost_end },
   almost_left: { cast: [], due: id => livesVaultPlace(id) && !!almostWith() && !isAlive(almostWith()) && !state.flags.almost_end }
 });
 

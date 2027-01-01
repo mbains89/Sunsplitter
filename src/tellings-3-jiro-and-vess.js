@@ -72,7 +72,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
     }
     return `${t}\n\n${mira ? `Mira: He thinks that nobody has noticed. What do you want to do?` : `He thinks that nobody has noticed. What do you do?`}`;
   },
@@ -267,7 +267,7 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
     }[f.dawn_end] ?? ` You let Dawnbreak go this morning. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
 "I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
-    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "When it was the vault or the bunks, you picked the vault. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
     if (lost.length) t += `\n\n"And I saw who isn't here. ${whatRemainsJoinNames(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
@@ -347,7 +347,7 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
     }
     return `${t}\n\n${mira ? `Mira: I haven't touched anything. What do I do?` : `Nobody has touched anything. What do you do?`}`;
   },
@@ -505,10 +505,10 @@ You've come up to the observation blister to look at the stars, and she was here
     }[f.dawn_end] ?? ` Dawnbreak went at noon. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
 
 "It said, good evening," says Vess. "Then it said that I'd like to be with you, if you'd like that. There was a bit in the middle about the statistics. They're terrible. I read all of the manuals, and there's a table." She rubs her hand on her leg. "I know that it's early. I did six years of not early. If it's no, you say no, and I'll log it, and I'll still save you a seat."`;
-    if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept all of them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I saw the vault order go by," she says. "You took from the vault, and you kept your people warm. I didn't know that anybody was still doing that. I looked up who'd signed it."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
-    if (lost.length) t += `\n\n"I've put ${whatRemainsJoinNames(lost)} on my list," she says. "The one that I read out at night. I never met ${lost.length === 1 ? "that one" : "any of them"}. I hope that's all right."`;
+    if (lost.length && !gaveOther("ourdead")) t += `\n\n"I've put ${whatRemainsJoinNames(lost)} on my list," she says. "The one that I read out at night. I never met ${lost.length === 1 ? "that one" : "any of them"}. I hope that's all right."`;
     const warm = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
     t += warm.length
       ? `\n\n"And there's ${whatRemainsJoinNames(warm)}," she says. "I do comms. I'd have to be very bad at it not to know. I wouldn't want you to stop. I've shared one cupboard with nobody for six years. I think that I could share."`

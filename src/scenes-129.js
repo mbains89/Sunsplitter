@@ -53,7 +53,7 @@ You type yes. The light comes on. You go to wash your face.
 
 Ship: REQUEST 2. MAY I RUN THE TAP?
 
-It has been thinking about Tube 3 all night. So now it asks about everything, and it waits for the answer.
+It has been thinking about Tube 3 ever since. So now it asks about everything, and it waits for the answer.
 
 ${lastVoices({
     lena: `Lena: It asked if it could open the medicine cabinet. I was bleeding at the time.`,

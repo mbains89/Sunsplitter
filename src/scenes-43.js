@@ -80,7 +80,7 @@ She props herself on an elbow, all attention, nothing soft about it. "Every vent
         ? `"Entered," she says, and it has the weight of a signature. "One line, banked. The interest is that I believe it."
 
 She settles back against you. Neither of you performs sleep.`
-        : `"Then we keep clean books. Better a true blank than false credit, love." She reaches past you for the key on the shelf, unoffended, exact about it.`;
+        : `"Then we keep clean books. Better a true blank than false credit, love." She shuts her hand round the key on its string, unoffended, exact about it.`;
     },
     choices: [ { text: "Go, before the corridor invents the rest.", next: "debt_notice" } ]
   },

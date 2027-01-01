@@ -269,7 +269,7 @@ Then she does the last bit of it, where you'd missed.` }] },
     2: { key: "tencount", instead: c => c.flag.order_by === "wait", alive: "elias", trust: { elias: 6 }, text: `Type: COUNT TO TEN FIRST. ALWAYS.`,
       reply: () => [`Ship: ONE. TWO. THREE.\n\nIt does all ten of them, and it doesn't hurry.`, { who: "elias", text: `Elias has been counting with it, under his breath. "That's what I had left on the clock," he says. "It's long. I'd forgotten how long it is."` }, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
     3: { key: "wecame", instead: c => c.flag.order_by === "told", alive: "elias", lean: { living: 1 }, text: `Type: NOBODY ELSE. BUT WE CAME.`,
-      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", text: `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.` }] }
+      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", get text() { return state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones. Say yes to it, Commander.\n\nHe has his gloves on, and both hands on the hatch. He takes them off it.` : `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.`; } }] }
   },
   // SUN-VESS-AGAIN-01: Vess on the radio, and the last long message.
   left_vess: {

@@ -185,7 +185,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
     },
     asks: () => [
       whyNotAsk(), // SUN-OPINIONS-01
-      { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
+      !refusers().includes("elias") && { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
       { who: "jiro", say: "What if we don't go anywhere?", answer: "Jiro: Then this is where we live. I'd have to stop calling it a position, and start calling it an address." },
       !nearlyAlone() && { who: "lena", say: "How much more can they take?", answer: "Lena: One more hard thing. Anybody can do one. Don't ask me about two." }
     ].filter(ask => ask && isAlive(ask.who)).slice(0, 2),

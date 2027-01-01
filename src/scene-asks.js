@@ -66,7 +66,7 @@ const SCENE_ASKS = {
     ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. I think that he must be very lonely. I would like to go and get him." }] : [])
   ],
   act3_reckoning_heading: () => [
-    { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
+    { who: "mira", say: "Can we still land without that fuel?", answer: state.flags.vault_sacrifice === "living" ? "Mira: Not land. We burned what we'd have landed with. We could still stop there. Once, and fast." : "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
     { who: "lena", say: "How long has he got?", answer: "Lena: I don't know. Nobody does. He'd tell you that he's fine, and I wouldn't believe him." }
   ],
   act3_reckoning_cut: () => [
@@ -90,7 +90,7 @@ const SCENE_ASKS = {
     { who: "jiro", say: "Do you miss Earth?", answer: "Jiro: I miss knowing what day it was without having to work it out." }
   ],
   vess_signal: () => [
-    { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Six years is a long time to keep up a trick." }
+    { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Eleven months is a long time to keep up a trick." }
   ],
 
   // the late alarms (SUN-LATE-ALARMS-TALK-01)
@@ -116,7 +116,7 @@ const SCENE_ASKS = {
   good_night: () => [whyNotHere("vess", "Why won't you talk to it?")].filter(Boolean),
   act3_crisis_declare: () => [
     { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
-    { who: "elias", say: "What would you do?", answer: "Elias: The air. I can't look after a vault if I can't breathe." }
+    { who: "elias", say: "What would you do?", answer: "Elias: The vault. We can fight for the air. We're awake." }
   ],
   breath_hub: () => [
     { who: "mira", say: "How long have we got?", answer: "Mira: It eats a filter every six hours. A change takes me four. That holds until I need to sleep." }

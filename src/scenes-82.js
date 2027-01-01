@@ -92,7 +92,7 @@ registerScenes({
 It is a list of everything he ate.
 
 "Thirty-one kinds," he says. "The rice went first. You know about the rice. Then the rye, because it looked like food, and then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I know because I read the card. I read every card before I did it. I thought that somebody ought to."\n\n`;
-      if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "A third of the seed vault. They know how much. Nobody has asked me what it was."\n\n`;
+      if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "It's been up on the board, next to the rations. Nobody has asked me about one of them."\n\n`;
       else if (state.flags.manifest_lie) t += `Sela reads down to the bottom of the last sheet. "The log says that these were lost in the breach," she says. She is looking at you when she says it. "A breach does not have handwriting."\n\n`;
       t += `Sela squares the four sheets against the edge of the rack.
 

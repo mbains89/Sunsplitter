@@ -32,7 +32,7 @@ function pressDue(who, id) {
     (!!state.flags.quarrel_for || !before());
 }
 function homeDue(who, id) {
-  return ["spine_late", ...LATE_WATCH].includes(id) && pressOn(who) && state.flags.press_who === who && !!state.flags.press && !state.flags.home_end && arcCrisisOver();
+  return ["spine_late", ...LATE_WATCH].includes(id) && !["prom_line_break", "prom_vent_break"].includes(state.scene) && pressOn(who) && state.flags.press_who === who && !!state.flags.press && !state.flags.home_end && arcCrisisOver();
 }
 // Her last moment waits for it, the way that it waits for the making up.
 function homeWaits(who) { return state.flags.press_who === who && !!state.flags.press && !state.flags.home_end; }

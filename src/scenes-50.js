@@ -205,7 +205,7 @@ registerScenes({
       else if (state.flags.jiro_gap === "kept") t += `"Day fourteen is under all of this. You and I know where. It holds."\n\n`;
       else if (state.flags.jiro_gap === "watch") t += `"I slept until six. I'm told that's ordinary. The figures are better for it, and I can prove that."\n\n`;
       t += `He turns the page face down. There's a book underneath it, Celestial Navigation, with a library's stamp on the edge.\n\n`;
-      t += `"I took it out the week that I was picked," says Jiro. "I was going to hand it in on the way to the pad, and ${state.flags.before === "coat" ? "your bus" : "the bus"} went the other way." He finds you a page. Somebody has done the exercises, in pencil, as far as chapter six. "I don't know who that was. They got the last one wrong. I've had it open at that page forty-one times."\n\n`;
+      t += `"I took it out the week that I was picked," says Jiro. "I was going to hand it in on the way to the pad, and ${state.flags.before === "coat" && (state.flags.before_end === "told" || state.flags.before_with === "jiro") ? "your bus" : "the bus"} went the other way." He finds you a page. Somebody has done the exercises, in pencil, as far as chapter six. "I don't know who that was. They got the last one wrong. I've had it open at that page forty-one times."\n\n`;
       t += `He looks at the pencil, and he doesn't pick it up.`;
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

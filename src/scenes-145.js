@@ -75,7 +75,7 @@ livesAhead({ // scenes-139.js
   unfit_hers: { cast: ["lena"], due: id => ownBack("lena", id) },
   off_duty: { cast: ["elias"], due: id => ownBack("elias", id) },
   six_percent: { cast: ["mira"], due: id => ownBack("mira", id) },
-  her_voice: { cast: ["amara"], due: id => ownBack("amara", id) },
+  her_voice: { cast: ["amara"], due: id => state.promises.amara !== "broken" && ownBack("amara", id) },
   ladle_hers: { cast: ["sela"], due: id => ownBack("sela", id) },
   penance: { cast: ["tomas"], due: id => ownBack("tomas", id) },
   full_house: { cast: ["jiro"], due: id => ownBack("jiro", id) },

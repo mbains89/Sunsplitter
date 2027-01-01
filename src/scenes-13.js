@@ -62,7 +62,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       }
       if (isAlive("sela") && state.promises.sela === "made" &&
           (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
-        t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+        t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
       }
       t += `\n\n${mira ? `Mira: Nobody has ever answered him. What are your orders?` : `Nobody has ever answered him. What are your orders?`}`;
       return t;

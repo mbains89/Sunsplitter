@@ -24,7 +24,7 @@ Object.assign(LIVES_BEATS, {
 });
 
 // How many it's still waiting for: the two from the tug are in, if they were laid in their berths (src/scenes-70.js).
-function shipStillWaits() { return state.flags.tug === "berthed" ? "339" : "341"; }
+function shipStillWaits() { return state.flags.tug === "berthed" || state.flags.tug_end === "shelved" ? "339" : "341"; }
 
 // SUN-VOTES-FINALE-01: the ship speaks, a paragraph at a time, and what it wants to know comes last, over the answers.
 function shipReply() {
@@ -65,7 +65,7 @@ registerScenes({
 
 Elias shut that hatch on the pad, with people still in the tube, because an order came down that said STATION COMMAND. Afterwards it turned out that station command had been dead for an hour.
 
-So on the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? You put in his number for him.
+So on the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? The panel wants his number before it'll show you the answer. You put it in for him.
 
 ${shipReply()}
 

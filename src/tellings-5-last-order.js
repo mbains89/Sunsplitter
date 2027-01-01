@@ -47,7 +47,7 @@ Elias: They'd come right up to the glass. Four of them, I knew. The rest I'd onl
   offshift_open: () => {
     let t = `Nothing is on fire. You check, and then you check the thing that tells you. The board gives you an hour, and it doesn't say what for.\n\n`;
     t += hourLines({
-      lena: `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.`,
+      lena: state.promises.lena === "broken" ? `The medbay channel opens.\n\nLena: There are two folders that you ought to have. It won't take the hour.` : `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.`,
       elias: `Somebody knocks on your hatch, and waits exactly as long as a person should, and knocks once more. Only Elias would time it.`,
       mira: `Mira has sent you an appointment. It's for junction seventeen, on deck two. It's for nine minutes. Under PURPOSE she has put a dash.`,
       tomas: bayBare() ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.`
@@ -168,7 +168,7 @@ Under that there's a bright line cut into the yellow, about as long as your fing
       : f.planet === "committed" ? `She's pointed at the planet, where you put her. That's only where she's pointed. Nobody has written it down as the last order.`
         : `She isn't pointed at anything. You could set a course for the planet, the one with no star${window ? `. There's one way in, and it's on the board` : f.planet === "deferred" ? `, that you told to wait` : ``}. You could also say that a ship doesn't have to be going anywhere.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
-    if (f.last_tx_spent) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them. Somebody out there might be reading them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
+    if (f.last_tx_spent && !again) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them. Somebody out there might be reading them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`
       : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
     if (!again) parts.push(lastOrderPerson(), whoIsWithYou());
     parts.push(`So what do you write?`);
@@ -315,7 +315,7 @@ You move the blanket. The panel has had its screws taken out, and it's only lean
       : f.planet === "committed" ? `She's on the line for the planet. That was one of yours. You can hold her to it, or put something else.`
         : `There's a planet that she could reach, ice over rock, without a star.${window ? ` The way in is chalked up in the corner.` : f.planet === "deferred" ? ` You told it to wait.` : ``} You could also decide that this is a place, and that you've been living in it.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
-    if (f.last_tx_spent) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs. You said yes to that, and you'd say it again.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a beacon. It was a dead ship, telling nobody its name, and you thought that somebody ought to answer.`
+    if (f.last_tx_spent && !again) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs. You said yes to that, and you'd say it again.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a beacon. It was a dead ship, telling nobody its name, and you thought that somebody ought to answer.`
       : isAlive("vess") ? `You've no last message to send with it. Vess had the window. She got one burst out of it, and she said what she'd wanted to.` : `You've no last message to send with it. Vess had the window. She got one burst out of it. It's in the record, and so is her voice.`);
     if (!again) parts.push(lastOrderPerson(), whoIsWithYou());
     parts.push(`What goes up on the board?`);
@@ -452,7 +452,7 @@ function lastOrderLooksBack() {
   const f = state.flags, breached = !isGameVersionBefore(loadedGameVersion, "0.25") && metDeckFour(), parts = [];
   if (toldThird()) {
     const hull = [{
-      jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and been put back. It won't like being turned.`
+      jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and ${["out", "pulled", "shut"].includes(f.alarm_elias) ? "there's a door shut on that now" : "been put back"}. It won't like being turned.`
         : `Deck 4 is still on its thin patch, and it's been singing to itself since the weekend. It won't like being turned.`,
       open_wound: breached ? `Deck 4 never did get mended. It has opened once, and ${["out", "pulled", "shut"].includes(f.alarm_elias) ? "the corridor at B-four" : "B-four"} has been shut on it since, and shut isn't mended. A long burn would go looking for that.`
         : `Deck 4 never did get mended. There's a valve, and there's luck. A long burn would go looking for that.`,

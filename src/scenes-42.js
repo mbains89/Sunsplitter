@@ -316,7 +316,7 @@ Or she can burn the drive capacitors, and everybody keeps their lights.\n\nMira:
       t += ` ${f.priority === "ration" ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
         : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.`
           : `It wouldn't feed the ship for a morning.`}`;
-      if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them yourself, all at once."`;
+      if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : gaveOther("hook") ? "I said that I'd ask you first, so I'm asking. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them yourself, all at once."`;
       const last = {
         together: `You said that this crew would hold together. You hadn't thought that it would come down to this.`,
         hard: `There are six rules on the wall, and your name is under them.`,

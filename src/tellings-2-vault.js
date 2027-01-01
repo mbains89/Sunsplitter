@@ -584,7 +584,7 @@ Mira: To match it, we'd have to throw eleven hundred liters out of the back of u
         chase: { berthed: dead, stripped: dead, answered: dead,
           shut: `We went all the way to that tug, and we never looked inside. I'd like to look inside this.` }[f.tug]
           || `That signal never told us who it was. I know who this is.`,
-        ignore: `I told you to leave that voice on the radio. I had a lot to say about fuel. I haven't today.`
+        ignore: `You left that voice on the radio, and I was glad of the fuel. I'm not going to talk about fuel today.`
       }[f.signal] || `It's nine hours, and I want one of them for the suits. You can have the other eight to think.`}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
         t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;

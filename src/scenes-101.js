@@ -403,11 +403,11 @@ It goes out behind the ship in one long white breath. Then it freezes, all at on
 
 There are a hundred and twelve hand valves between the vault and the bow. Nobody has touched most of them since the ship was built. On the hour, every hour, somebody walks the whole line and gives each of them a quarter turn, and counts to nine, and shuts it again. Then the next one.
 
-It goes on for eight days. It's thirty-nine degrees in the medbay, and in the galley, and on the bridge. It's thirty-nine degrees in your cabin. You made sure of that one.`;
+It goes on for two days and two nights. It's thirty-nine degrees in the medbay, and in the galley, and on the bridge. It's thirty-nine degrees in your cabin. You made sure of that one.`;
       if (isAlive("elias")) t += `\n\nElias checks that it's the same in every room. He goes round with a thermometer, and writes it on the doors. "Nobody gets a cool one," he says. "Me included. Me first."`;
       if (isAlive("amara")) t += `\n\nAmara has given up on clothes from the waist up, and she has told everybody else to grow up about it.`;
       if (isAlive("jiro")) t += `\n\nJiro has the 0300, and he has not missed a valve. He says the numbers as he passes your door. You've started to find it restful.`;
-      t += `\n\nOn the ninth day there's frost on the vault hatch. No room on the ship was ever too hot to stand in. Every one of them was too hot to like.`;
+      t += `\n\nOn the third morning there's frost on the vault hatch. No room on the ship was ever too hot to stand in. Every one of them was too hot to like.`;
       return t;
     },
     choices: [

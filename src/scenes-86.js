@@ -275,7 +275,7 @@ ${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes
     text: () => isAlive("jiro")
       ? `Jiro has come to amend a report.${state.flags.sill === "closed" ? ` It's one that you closed.` : ``}
 
-"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}He puts the sheet down on your desk, and lines it up. "I open it at 23:00 every night, and I close it at 05:00. I've got it down as absent for six nights. It isn't accurate." He takes out his pencil. "An obstruction is a thing that stops you getting out. I can get out. I open the door, and I can walk straight out."
+"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}He puts the sheet down on your desk, and lines it up. "I open it at 23:00 every night, and I close it at 05:00. I've got it down as absent, every night since. It isn't accurate." He takes out his pencil. "An obstruction is a thing that stops you getting out. I can get out. I open the door, and I can walk straight out."
 
 You wait.
 

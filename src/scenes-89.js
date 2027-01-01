@@ -93,7 +93,7 @@ function closeRemainsLine(who) {
     torn: ` You tore up her plan for who would look after you. She had copies.`,
     away: ` She made you stay away for four nights, to be sure that it was you. It was you.`,
     bearing: ` You told her that it was only the bearing. She kept the old one by her bunk, to compare.`,
-    unknown: ` She never found out why she slept better. It's the one fault she left open on purpose.`,
+    unknown: f.close_end ? ` She stopped filling in the graph. By then she knew why she slept.` : ` She never found out why she slept better. It's the one fault she left open on purpose.`,
     window: ` You had the side by the window, in a house that you never saw.`,
     light: ` You were going to mend the light on her stairs.`,
     none: ` You told her that there wasn't a house. She knew. She'd had the key round her neck.`,

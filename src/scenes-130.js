@@ -210,7 +210,7 @@ const HANDS_PAST = {
       ["ring", f => f.crisis === "vent", `Elias has his flat on the table.\n\nElias: It had to be the whole ring. You said it, so nobody else had to. I don't vote on that.`]
     ],
     mira: [
-      ["rourke", f => f.rourke === "stayed", `Mira: You held on to him until the end. I was in the hatch.\n\nHer hand is flat on the table.`],
+      ["rourke", f => f.rourke === "stayed", `Mira: You held on to Rourke until the end. I saw.\n\nHer hand is flat on the table.`],
       ["ring", f => f.crisis === "self", `Mira's is flat on the table.\n\nMira: I talked you through that service hatch. You did every step, in order. Hardly anybody does.`],
       ["ring", f => f.crisis === "cut", `Mira's is flat on the table.\n\nMira: You said to cut, and I'd already lit the torch. I don't often get to be early with somebody.`],
       ["ring", f => f.crisis === "lent", `Mira's is flat on the table.\n\nMira: My torch was on the wrong side of a wall, and that was my fault. You didn't ask me whose fault it was. You asked what we could do.`],

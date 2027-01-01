@@ -203,7 +203,7 @@ const SCENE_HEADS = {
   sela_rear: "A private hour with Sela",
   favor_mira: "Engineering | A favor, and what it costs || Do you open the cage?",
   debt_notice: "The next morning | The crew know where you were || How do you face the crew?",
-  lamp_on: "Medbay | Elias, asleep on the second cot || What do you do about it?",
+  lamp_on: "Medbay | Elias, after two in the morning || What do you do about it?",
   ship_interrupt: "Emergency | Deck 4, in the middle of your hour || Do you turn back for it?",
   ship_interrupt_resolve: "Deck 4 | Mended, for now || Do you go back to your evening?",
   boarding_stories: "The records | Nobody agrees on why you left || What goes in the log?",
@@ -296,7 +296,7 @@ const SCENE_HEADS = {
   observation_nightshift: "Observation window | The night shift with Jiro || Does he look?",
   observation_nightshift_ask: "Observation window | Jiro knows the writing",
   observation_nightshift_leave: "Observation window | Jiro keeps the book shut",
-  long_middle: "Around the ship | Three quiet months",
+  long_middle: "Around the ship | The quiet months",
   left_heading: "Bridge | The ship is moving by itself || Do you let the ship steer itself?",
 
   // Lena's clock, the vault at night, Vess

@@ -649,7 +649,7 @@ function buildStillBurningText(crisis, shape, final) {
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (shape === "future") text += `${endingLeanLine(shape)} People remember how cold it was. ${toldEnding("burn_future")}\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} The number outside the vault is lower than it was. ${toldEnding("burn_living")}\n\n`;
-  else text += `You never did say which side you were on. ${toldEnding("burn_split")}\n\n`;
+  else if (!["room", "vault"].includes(state.flags.side)) text += `You never did say which side you were on. ${toldEnding("burn_split")}\n\n`;
   text += buildShipAfterText();
   const done = orderEndingLine();
   if (final === "hold") {
@@ -1080,6 +1080,7 @@ const CLOSING_AMARA_BARLEY = `Amara carries a tray of the barley down to the hat
 const CLOSING_AMARA_GRAINS = `Amara stands at the open hatch and undoes a twist of paper, just far enough. There is barley in it, forty grains or so. "There, now," she tells it. "That's a place. You'll only have heard of places."`;
 // You said yes to her, and kept the window for the ship. There has been no night.
 const CLOSING_VESS_WAITING = `Vess sits next to you on watch now. For the first week she left a chair between. She has six years of logs ready, in order, for when you've got the time. She hasn't asked when that is. She has asked whether you'd like tea.`;
+const CLOSING_VESS_READING = `Vess sits next to you on watch now. For the first week she left a chair between. The two of you have got as far as the third year of her logs, and she still waits to see if you'll laugh at the right valve. She has asked whether you'd like tea.`; // you read them yourself
 const CLOSING_VESS_BUNK = `When you call Vess on watch, she answers at once. When her watch is over, she leaves the channel open, and all that comes down it is snoring. She is in berth fourteen, under the bad lamp, and there is somebody else listening.`;
 const CLOSING_TOMAS_WITHOUT_AMARA = `Tomas eats late now, so that you don't have to eat alone. He puts out two bowls and calls you by your name instead of your rank. There is a third bowl on the shelf. He leaves it there, and he does not say whose it is.`;
 function endingClosing(title) {
@@ -1105,7 +1106,7 @@ function endingClosing(title) {
   const closing = (near.who !== "vess" || vessNight()) && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
-    : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
+    : near.who === "vess" && near.partner && !vessNight() ? gaveOther("second") ? CLOSING_VESS_READING : CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);

@@ -6,12 +6,12 @@
 // table it stays her (flag chart_who), whoever is closest later on, and nobody else's if she has gone.
 function chartWho() {
   const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? f.vess_intimate : state.romance[who] || who === "amara" && state.romance.amara_tomas));
-  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
+  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => !!state.pursuit[b] - !!state.pursuit[a] || (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const chartFlag = value => ({ pregnancy_risk: value, ...(chartWho() ? { chart_who: chartWho() } : {}) });
 const CHART_ASKS = {
   lena: `Lena: I've got less time left than a pregnancy takes. You can do that sum. I've done it, and the pill's still in my pocket. What do you want?`,
-  mira: `Mira: It's eight percent, for one night. I can carry eight percent. I don't know if you can. What do you want?`,
+  mira: `Mira: It's eight percent, for any one night. I can carry eight percent. I don't know if you can. What do you want?`,
   amara: `Amara: Everybody who ever called me family is gone, love. So I'm not the one to ask if it's sensible. What do you want?`,
   amara_tomas: `Amara: Tomas is out in the passage with soup. He wants whatever I want, he says, so he's no help at all. What about you, love? What do you want?`,
   sela: `Sela: I was taught that nobody should be born who has not been asked. I cannot ask. I have tried all night to think how. So I am asking you. What do you want?`,
@@ -129,10 +129,10 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       else if (table.length) t += `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves. If I made them stop, I'd have to think about why.\n\n`;
       t += `Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me than came in and found it.
 
-${tomasAsks(name => `Tomas: ${name} can't sleep, and wanted to know why I was so sure that you'd come for us, if it was us or the vault. I said that I knew you. I said it as if I'd asked.`,
+${tomasAsks(name => `Tomas: ${name} can't sleep, and wanted to know why I was so sure that you'd come for us, if it was us or the vault. I said that ${state.promises.tomas === "made" ? "you'd promised me. Then I lay awake as well" : "I knew you. I said it as if I'd asked"}.`,
   `Tomas: There's only me now to lie awake over it. If it was me or the vault, would you come? I've been telling myself that you would.`)}
 
-${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
+${leftSignTomasLine()}Tomas: ${state.promises.tomas === "made" ? "So I'm asking again. Is it still true?" : "So I'm asking now. Is it true, what I said?"}`;
       return t;
     },
     get choices() {

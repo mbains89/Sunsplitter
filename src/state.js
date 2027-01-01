@@ -926,7 +926,7 @@ const LATE_WEAR_LINES = {
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
     `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
     `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
-    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+    `There's less in the pot, and you can hear the hull. People have begun to finish each other's sentences, and not kindly.`)
 };
 
 function wearsAt(id) {
@@ -1170,7 +1170,7 @@ const CREW_MARK_WORDS = {
   lena: [
     [["watched_vent", "She watched you vent the lower ring."]],
     [["dying_held", "She said the sex did not change the math, and that she was glad it happened."],
-      ["held_only", "You held her hand one night, and only that."],
+      ["held_only", "You sat up with her one night, and only that."],
       ["declined", "She offered; you stepped back."]],
     [["pursuit_declined", "She asked a second time; you would not spend the last dose."]]
   ],
@@ -1333,7 +1333,7 @@ function relationshipDebtors() {
   }
   // Cap so debt stays readable. SUN-RECAP-HONESTY-01: then drop anyone whose own numbers say they
   // are fine, so the list only ever loses names the old rule printed.
-  return debtors.slice(0, 4).filter(k => (state.trust[k] || 0) < 60 && (state.affinity[k] || 0) < 30 && k !== state.flags.junctionChoice && !hasMark(k, "held_only"));
+  return debtors.slice(0, 4).filter(k => (state.trust[k] || 0) < 60 && (state.affinity[k] || 0) < 30 && k !== state.flags.junctionChoice && !hasMark(k, "held_only") && !(k === "lena" && livesLove()));
 }
 
 // ═══ CONTENT-BLOCK DECLARATION ══════════════════════════════════
@@ -1641,7 +1641,7 @@ function crewEpilogues() {
   const pick = f.junctionChoice, late = !pickedLastNight() && LIVING_CREW_KEYS.includes(pick) && lastPrivateHour() !== pick ? lastPrivateHour() : null;
   const stayedLate = late && LATE_HOURS[late].done();
   const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went and stayed with her.` : ""
-    : (late && !stayedLate ? pick : lastPrivateHour()) === k ? ` ${toldEnding("remains_hour_" + her)}`
+    : (late && !stayedLate ? pick : lastPrivateHour()) === k ? late && !stayedLate ? ` When there was one free hour left, you gave it to ${her === "his" ? "him" : "her"}.` : ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
   const out = [];
@@ -1669,7 +1669,7 @@ function crewEpilogues() {
     if (state.promises.lena === "kept") p += ` When there was one medical line for two patients, you left it with the other patient, as she had asked.`;
     else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When there was one medical line for two patients, you gave it to her.` : ` When there was one medical line for two patients, you gave it to her, and the other patient died.`;
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
-    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You held her hand one night, and only that, and you kissed her on another.` : ` You held her hand one night, and only that.`;
+    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You sat up with her one night, and only that, and you kissed her on another.` : ` You sat up with her one night, and only that.`;
     else if (hasMark("lena", "declined")) p += ` She asked you to stay once, and you didn't.`;
     p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena") + homeRemainsLine("lena") + bathRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` You said that Rourke didn't belong on her list, because it was for the living.`;
@@ -1682,7 +1682,7 @@ function crewEpilogues() {
   // Elias — by what he covers.
   {
     let p;
-    if (dead("elias")) p = `${gone("elias")} Nobody counts the doors on his round now.`;
+    if (dead("elias")) p = `${gone("elias")}${f.before_end || ["mine", "shared", "turns", "handles"].includes(f.night_elias) ? "" : " Nobody counts the doors on his round now."}`;
     else p = `Elias was alive when the run ended, ${toldEnding("remains_elias")}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
     // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
@@ -1693,14 +1693,14 @@ function crewEpilogues() {
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, ${gaveOther("panel") ? "beside a panel out of your cabin" : "because the patch was only half done"}.`;
-    if (f.past && !f.file && !f.file_end && f.berth_told) p += ` You told everybody what was in the file that he kept on you, before he had to.`;
+    if (f.past && !f.file && !f.file_end && f.berth_told) p += ` You told everybody what was in the file that he kept on you. Nobody had made you.`;
     else if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` You took him the Deck Four recording before anybody else, as you had promised.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He read the Deck Four recording when everybody did, with the worst of it taken out.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` You never told him about the Deck Four recording; he heard it from the ship.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate, what the Deck 4 repair cost is down under one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When you sent the heat through the ring to save the vault, he counted who was sleeping there, and said that the vault was full anyway.`;
+    if (f.vault_sacrifice === "future" && f.custody_answer === "possession" && !dead("elias")) p += ` When you sent the heat through the ring to save the vault, he counted who was sleeping there, and said that the vault was full anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias"); p += hourRemainsLine("elias");
     p += lastHour("elias", "his");
@@ -1721,7 +1721,7 @@ function crewEpilogues() {
     if (f.custody_answer === "severed") p += ` She cut the melted junction by hand, out in the cold, and it hurt her for good.`;
     else if (f.changeorders === "logged") p += ` The papers that show the launch was moved up went into the log, with nothing written under REASON.`;
     else if (f.changeorders === "buried") p += ` You kept the papers that show the launch was moved up out of the log.`;
-    if (hasMark("mira", "drive_first")) p += ` You had told her early on that the ship came first, and at her board she held you to it.`;
+    if (hasMark("mira", "drive_first")) p += ` You had told her early on that the ship came first.`;
     else if (hasMark("mira", "people_first")) p += ` You had told her early on that she was a person, and not only the repair, and at her board she reminded you.`;
     if (state.promises.mira === "kept") p += ` You said no to the founders' rules, and she took their names off every lock.`;
     else if (state.promises.mira === "broken") p += ` You let the founders' rules run the ship, and she watched the rations change that night.`;
@@ -1751,7 +1751,7 @@ function crewEpilogues() {
     else if (f.trays_dead) p += ` His trays were lost when the annex was caught in a hurry, and the log says so.`;
     else if (f.stores === "seize") p += ` You had taken everybody's private food before he came aboard.`;
     else if (f.stores === "vote") p += ` The others had voted for one common store before he came aboard.`;
-    if (f.tomas === "living") p += ` When he asked, you told him that the living come first, and it was enough for him.`;
+    if (f.tomas === "living") p += tomasCrisisResult() === "kept" ? "" : ` When he asked, you told him that the living come first, and it was enough for him.`; // the promise below says it
     else if (f.tomas === "future") p += ` When he asked, you told him that the future was worth it; he went very calm, and he didn't argue.`;
     else if (f.tomas === "hold") p += ` When he asked, you told him to hold on a little longer, and he did.`;
     const tomasTest = tomasCrisisResult();
@@ -1761,7 +1761,7 @@ function crewEpilogues() {
     else if (f.vault_sacrifice === "future") p += ` The power had gone to the vault before he came aboard; he counted who had been cold because of it.`;
     if (f.pair_triage === "count") p += ` You had Rourke put on his list, by name.`;
     else if (f.pair_seal === "names") p += ` What the Deck 4 repair cost is on his slate, under people's names.`;
-    else if (f.pair_grudge) p += ` He and Jiro stopped fighting about the aft duct, and nobody said sorry.`;
+    else if (f.pair_grudge) p += ` He and Jiro made up their quarrel, and nobody said sorry.`;
     p += livesRemainsLine("tomas"); p += hourRemainsLine("tomas"); // SUN-CREW-LIVES-01
     p += lastHour("tomas", "his");
     out.push(p);

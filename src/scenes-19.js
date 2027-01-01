@@ -113,7 +113,7 @@ act3_lethal_lena_sterile: {
     if (!isAlive("lena")) return `Medical is empty. The expenditure remains on the board.`;
     if (state.flags.alarm_lena) return lenaTreatedText(); // SUN-TWO-REFUSALS-01
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_sterile(); // SUN-AFTER-THE-RING-01
-    return `The number for the stores goes down by eight. There's paper all over the floor.
+    return `The number for the stores goes down while you watch. There's paper all over the floor.
 
 The circuit won't hold its pressure, and then it won't again, and then it does. On the wall, Lena's trace comes back under the red line. You both watch it for a while, in case it was only being polite.
 

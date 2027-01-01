@@ -25,7 +25,7 @@ const supperBriefed = () => !!state.flags.position_certain;
 // The berth is still a secret: the Commander knows that Elias has the file, nobody has read it out, and there's somebody here
 // who hasn't heard.
 function berthUntold() {
-  return !!state.past_known && !state.flags.file && !state.flags.berth_told && Object.keys(BERTH_ANSWERS).some(who => isAlive(who) && !berthHeard().includes(who));
+  return !!state.past_known && (!["boat", "yard"].includes(state.flags.before) || !!state.past_known_by?.elias) && !state.flags.file && !state.flags.berth_told && Object.keys(BERTH_ANSWERS).some(who => isAlive(who) && !berthHeard().includes(who));
 }
 
 // What each person would do with the ship. `order` is the last order that gives it to them. `put` is on the list by the

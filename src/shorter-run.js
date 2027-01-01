@@ -84,7 +84,7 @@ const walked = step => sideWaits("steps") ? step : null;
 // Each gives where the run goes on, and may write a flag and tell a line or two at the top of the next screen. Null shows the screen after all.
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
-  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
+  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for two months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
   act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", ...(lateWearTakes("act3_vault_face") && { told: [LATE_WEAR_LINES.act3_vault_face()] }) } : null, // the wear is taken here all the same
   hold_bolts: () => sideWaits("manifest") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
   // The second of the two rescues begins with the order: what was found is told over it.

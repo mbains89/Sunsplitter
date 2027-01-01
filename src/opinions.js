@@ -68,7 +68,7 @@ function opinionReasons(who) {
   const all = OPINION_REASONS.filter(([is, moves]) => moves[who] && is(state.flags)).map(([, moves, words]) => ({ by: moves[who], words }));
   if (state.promises[who] === "broken") all.push({ by: -30, words: "You broke your promise." });
   if (state.promises[who] === "kept") all.push({ by: 14, words: "You kept your promise." });
-  if (weekList("week_cold").includes(who) && !weekSeen().includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
+  if (weekList("week_cold").includes(who) && !weekSeen().includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by once, and didn't come." }); // SUN-WEEKS-01
   return all.sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
 }
 function opinionScore(who) {
@@ -115,11 +115,13 @@ const LAST_ORDER_NO = {
   sela: `Sela: No. I have thought about it for a long time, and it is still no.`,
   vess: `Vess: One order, declined. I've put the time next to it.`
 };
+// Elias read your file out, and asked for your keys: he isn't counted as standing by you (SUN-ONE-GAME-01).
+const askedForKeys = who => who === "elias" && !!state.flags.file;
 // Who is with you, before the order is given: one paragraph, and one voice from whoever is furthest from you.
 function whoIsWithYou() {
   if (nearlyAlone() || !opinionCrew().length) return "";
   const away = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
-  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
+  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who) && !askedForKeys(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
   const are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1), near = closestLiving(), came = near && !near.away && !homeLastOrderLine(near); // somebody has just come over to you (beforeLastOrderLine)
@@ -145,7 +147,7 @@ const OPINION_AFTER = {
 function opinionEndingLine(near = {}) {
   if (nearlyAlone()) return "";
   // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
-  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who) && !(state.romance[who] && (state.promises[who] === "broken" || who === "sela" && state.flags.sun_doctrine === "scrubbed")));
+  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !askedForKeys(who) && !(near.away && who === near.who) && !(state.romance[who] && (state.promises[who] === "broken" || who === "sela" && state.flags.sun_doctrine === "scrubbed")));
   const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${namesOf(sure)} stood by you.` : `Nobody has said that they stood by you.`;
   return [stood, ...no.slice(0, 2).map(who => (state.flags.round === "2" ? OPINION_AFTER_AGAIN : OPINION_AFTER)[who]), no.length > 2 ? `${namesOf(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
 }

@@ -159,7 +159,7 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
       let t = `Nine plates on the outside of the ship have worn through. They've been on the work board since the week of the breach, and there was always something more urgent. Every hard hour since then has gone through that piece of the hull.\n\n`;
       if (state.integrity < 45) t += `With your palm on the inner wall, you can feel it tick.\n\n`;
-      t += `Somebody has to go out there and weld new ones on. You'll do it yourself. There are two suits, and nobody goes out alone.\n\nWho do you want on the other end of your line?`;
+      t += `Somebody has to go out there and weld new ones on. You'll do it yourself. ${state.flags.room_suits ? "You take your suits out of their cases" : "There are two suits"}, and nobody goes out alone.\n\nWho do you want on the other end of your line?`;
       return t;
     },
     get choices() {

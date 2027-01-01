@@ -75,15 +75,15 @@ You don't see the time go. You see that your cuffs have worn through. There's a 
 
 ${jiro ? `You: How long has it been?
 
-Jiro: Ninety-one days. You could have asked me yesterday, and it would have been ninety.` : `You look it up in the log, in the end. It has been ninety-one days.`}`,
+Jiro: Sixty-one days. You could have asked me yesterday, and it would have been sixty.` : `You look it up in the log, in the end. It has been sixty-one days.`}`,
     `Nothing happens. You lie there that night and wait for it. After about a week you notice that you've been taking your boots off.
 
 ${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count.
 
-${jiro ? `Jiro: It's ninety-one. You've done the third row twice.` : `There are ninety-one.`}
+${jiro ? `Jiro: It's sixty-one. You've done the third row twice.` : `There are sixty-one.`}
 
 ${lena ? `Everybody's hair has grown. Lena has the scissors from the trauma kit ready, and nobody has dared to sit down.` : `Everybody's hair has grown, and nobody will let anybody else near it with the scissors.`}`,
-    `For ninety-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
+    `For sixty-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
 
 There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word. Everybody has got a chair.${elias ? `
 
@@ -92,7 +92,7 @@ Elias sat down for a whole supper with a door behind him. Nobody said a word, in
 Jiro: I have us at the end of the quiet part. That isn't a forecast. I just don't like the look of it.` : ``}`);
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
-There's a strip of paper inside the medicine cabinet, with a hundred and twenty boxes on it. Lena crosses one off every morning. Yesterday she got to the last thirty.`;
+There's a strip of paper inside the medicine cabinet, with a hundred and twenty boxes on it. Lena crosses one off every morning. Yesterday she got to the last sixty.`;
   return `${t}\n\nWhen you think about it afterward, it's mostly one person. Who was it?`;
 }
 
@@ -207,7 +207,7 @@ ${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he t
     roster: () => !!state.flags.rounds || state.flags.telling === "a",
     text: () => {
       const here = livesOthers(""), a = here.find(who => !(who === "lena" && livesLove())) || here[0], b = here.find(who => ![a, "lena"].includes(who));
-      const lamp = livesLove() && isAlive("lena") ? `\n\nLena's lamp is on. There are two pairs of boots under the second cot, side by side, and one pair of feet.` : ``;
+      const lamp = livesLove() && state.flags.lamp !== "apart" && isAlive("lena") ? `\n\nLena's lamp is on. There are two pairs of boots under the second cot, side by side, and one pair of feet.` : ``;
       if (NIGHTS.elias.roster()) return `Elias is dead, and his roster is still on the wall outside medical. He did it on Sunday, in pencil, and he used the edge of his badge to rule the lines. It goes on for six weeks.
 
 It says who has got the galley, and who has got the filters. He's put everybody down for a morning off. At the bottom of every day there's the same line. DOORS, MIDNIGHT TO SIX. KANE.
@@ -301,8 +301,8 @@ function monthsRemainsLine(who) {
   if (state.flags.months !== who) return "";
   return {
     lena: ` She taught you to stitch, on a boot. You've kept the boot.`, elias: ` He taught you how to fall over.`,
-    mira: ` You held the torch for her for ninety-one nights, and she made it last.`, tomas: ` You read him the manual for the air pumps, and he worried about the valve.`,
-    amara: ` You did her washing-up for ninety-one nights, and she had you down as straight.`, sela: ` She learned to cheat at cards, and gave back all the biscuits.`,
+    mira: ` You held the torch for her for sixty-one nights, and she made it last.`, tomas: ` You read him the manual for the air pumps, and he worried about the valve.`,
+    amara: ` You did her washing-up for sixty-one nights, and she had you down as straight.`, sela: ` She learned to cheat at cards, and gave back all the biscuits.`,
     jiro: ` He walked home once, along the spine, and you went with him.`, vess: ` She got very good at the weather.`
   }[who] || "";
 }
