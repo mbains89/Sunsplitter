@@ -211,7 +211,7 @@ house, the argument or the radio, and says which promise it was that ended it.
 
 The endings say how each of the dead died and which order of yours it was, by the cause that the game wrote (`src/fate-endings.js`), and name one of the living
 who is alive because of something you gave up. They also say how you said you'd lead them, in the first week. A new way to die, or a new answer in somebody's
-emergency, needs a line there.
+emergency, needs a line there. What is the same in every run is told three ways (`src/endings-retold.js`): change one, and change all three.
 
 **A real quarrel** (the same, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked

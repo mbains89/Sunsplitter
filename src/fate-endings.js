@@ -62,7 +62,7 @@ function lostEndingLines(title) {
   const partner = lostPartnerLine(dead);
   const list = state.flags.berth_told === "names" && !nearlyAlone(); // supperTruthEndingLine: two more names in the same list
   if (quiet) return [...lines, partner].filter(Boolean).join(" ");
-  const said = nearlyAlone() ? "You still say" : "Somebody still says", end = list ? `, and then the other two.` : ``;
+  const said = nearlyAlone() ? "You still say" : toldEnding("supper_name"), end = list ? `, and then the other two.` : ``;
   if (title === "Fracture" && dead.length > 1) return [...lines, partner, `There are two lists of the dead, and they aren't in the same order.`].filter(Boolean).join(" ");
   if (dead.length > 1) return [...lines, partner, `${said} all of the names at supper${end || "."}`].filter(Boolean).join(" ");
   return [...lines, partner, `${said} the name at supper${end || !nearlyAlone() && LOST_ROURKE_NAME[cause(dead[0])] || "."}`].filter(Boolean).join(" ");

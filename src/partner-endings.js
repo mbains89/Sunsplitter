@@ -76,9 +76,9 @@ function sharedEndingLine(near, title = "") {
   if (!near || near.away || !near.partner || !state.romance[near.who]) return "";
   const who = near.who, name = crewFirstName(who), arc = arcOf(who);
   if (f.press && f.press_who === who) return {
-    sent: `There was one job that nobody could do without getting hurt. You sent ${name}, and you waited outside.`,
-    spared: `There was one job that nobody could do without getting hurt. It should have been ${name}'s, and you sent somebody else.`,
-    self: `There was one job that nobody could do without getting hurt. ${name}'s name was down for it, and you went yourself.`
+    sent: `${toldEnding("worst_job")} You sent ${name}, and you waited outside.`,
+    spared: `${toldEnding("worst_job")} It should have been ${name}'s, and you sent somebody else.`,
+    self: `${toldEnding("worst_job")} ${name}'s name was down for it, and you went yourself.`
   }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` It's the one thing that the two of you don't talk about.`));
   if (quiet) return "";
   if (arc.quarrel && arc.mend) return ["made", "hers"].includes(arc.mend) ? SHARED_QUARREL[who] : `You and ${name} had one real quarrel, and you never finished it. You've both got very good at going round it.`;
