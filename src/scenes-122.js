@@ -66,7 +66,7 @@ function roomsWayChoice(call, next) {
 
 // What Remains, by way of livesWayRemains: how they came out of it. Text only.
 const ROOMS_WAY_REMAINS = {
-  lena: { surgery: ` She went on for as long as she did with some of your bones in hers.` },
+  lena: { surgery: ` You gave her some of your bone marrow, and it bought her some more time.` },
   tomas: { suits: ` He came back from the annex collar with forty-one minutes of air that he hadn't needed.` },
   elias: { archive: ` He came through Station B-four because somebody had once drawn a handle on a plan in pencil, in case.`, suits: ` He sat on the handle at Station B-four for fourteen minutes, and hummed.` },
   mira: { lathe: ` She finished another man's gear, nine teeth out of forty, and it kept her out of the bay.` }
