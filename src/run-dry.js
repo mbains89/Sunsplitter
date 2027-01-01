@@ -61,7 +61,7 @@ function dryText(id, raw, resumed) {
 // SUN-FAIR-NUMBERS-01: two things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
 // that warns of the hull or the food. "crew": under CREW_SPLITS they end as two crews. "land": the vault was kept, and the ship or the crew isn't fit to land.
 const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
-const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6;
+const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6 && state.embryos >= LANDING_VAULT;
 // What the ship has to have on the day: what the landing asks for, and what the order itself will take (holdOrder, src/scenes-28.js).
 const landingNeeds = stat => LANDING_TAKES[stat] + holdOrder().cost[stat];
 const AHEAD = {
