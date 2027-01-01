@@ -4,8 +4,11 @@
 //   import into one that has never seen the game. What the ship remembers from other runs stays on its device, and is left out here.
 // - What an order did is kept until it has been read, and a new picture on its own before it is no reading of it.
 // - A run that was left before its first order doesn't use up a telling.
+// - On a phone: from any screen of one run into another run's free time, without opening the page again. It was the old screen with the new run under it,
+//   and its buttons gave their orders in the new run.
 // - A warning that the hull or the food is going belongs to the screen that it was given on. It isn't given again by another one that is opened.
 import assert from "node:assert/strict";
+import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
@@ -49,6 +52,33 @@ const turns = JSON.parse(live.evaluate(`JSON.stringify((() => {
   begin(); begin(); resetRunState(); begin(); order(); begin(); order(); resetRunState(); begin(); return told;
 })())`, 20_000));
 assert.deepEqual(turns, ["1b", "1b", "1b", "2a", "3b"]);
+
+const playwright = await loadPlaywright();
+if (!playwright) console.log("NOT_AVAILABLE sun-playerflow-seams-saves, the two runs on a phone (no browser)");
+else {
+  const { server, home } = await serveGame(), browser = await playwright.chromium.launch();
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, serviceWorkers: "block", reducedMotion: "reduce" }), page = await context.newPage(), errors = [];
+    await context.route(/\.mp3$/, route => route.abort());
+    page.on("pageerror", error => errors.push(error.message));
+    await context.addInitScript(() => { for (const key of ["tone_ack", "tutorial_seen", "opening_seen"]) localStorage.setItem(`sunsplitter_${key}_v1`, "1"); });
+    await page.goto(home);
+    const into = await page.evaluate(() => {
+      commanderWaits = () => false;
+      const words = () => document.getElementById("story").textContent, order = () => makeChoice(gameplayChoiceButtons().find(btn => !btn.disabled).__ssChoice), read = () => { while (turnPages && turnAt < turnPages.length - 1) turnNext("pointer"); }, out = [];
+      beginFreshCampaign({ persist: true, slot: 2 }); order(); showScene("crew_walk"); persistSave({ silent: true });
+      const free = gameplayChoiceButtons().map(btn => btn.textContent);
+      beginFreshCampaign({ persist: true, slot: 1 }); order(); read();
+      const one = { scene: state.scene, words: words() };
+      for (const slot of [2, 1, 2]) {
+        menuReturnToTitle(); loadSaveSlot(slot); read();
+        out.push(slot === 1 ? state.scene === one.scene && !document.getElementById("free-time") : state.scene === "crew_walk" && !!document.getElementById("free-time") && JSON.stringify(gameplayChoiceButtons().map(btn => btn.textContent)) === JSON.stringify(free));
+      }
+      return out;
+    }).catch(error => [error.message]);
+    assert.deepEqual([into, errors], [[true, true, true], []]);
+  } finally { await browser.close(); server.close(); }
+}
 
 let screens = 0, runs = 0, endings = 0;
 const wrong = [];
