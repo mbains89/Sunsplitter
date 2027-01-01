@@ -28,7 +28,7 @@ const r = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   for (let seed = 1; seed <= ${RUNS}; seed++) {
     Math.random = seededRandom(seed * 7919); const pick = seededRandom(seed);
     beginFreshCampaign({ persist: false, before: null }); if (seed % 3) delete state.flags.first;
-    let was = null; const seen = new Set();
+    let was = null, last = ""; const seen = new Set();
     for (let step = 0; step < 400 && state.scene !== "ending_check"; step++) {
       const id = state.scene, at = seed + " " + id, now = { romance: { ...state.romance }, stand: {}, ahead: {} };
       for (const who of LIVING_CREW_KEYS) {
@@ -38,8 +38,9 @@ const r = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
         if (id === "final_choice" && now.ahead[who].length) wrong.push(at + ": still listed with " + who + ": " + now.ahead[who].join(" / "));
         if (was && isAlive(who) && now.romance[who] && !was.romance[who]) { tally.began++; if (!was.stand[who][2]) wrong.push(at + ": romance with " + who + " was called closed: " + was.stand[who][1]); }
       }
-      if (listed[id] && was && !seen.has(id)) { tally.came++; if (!was.ahead[whose[id]].some(line => new RegExp(listed[id]).test(line))) wrong.push(at + ": wasn't listed: " + was.ahead[whose[id]].join(" / ")); }
-      seen.add(id); was = now;
+      if (listed[id] && was && !seen.has(id) && id !== last + "_after") { // SUN-OTHER-FOUR-01: straight behind its own alarm, it wasn't owed yet on the screen before
+        tally.came++; if (!was.ahead[whose[id]].some(line => new RegExp(listed[id]).test(line))) wrong.push(at + ": wasn't listed: " + was.ahead[whose[id]].join(" / ")); }
+      seen.add(id); was = now; last = id;
       const open = orderedChoices(id, scenes[id].choices).filter(choiceIsOpen); if (!open.length) { wrong.push(at + ": no way on"); break; }
       const kind = open.findIndex(c => /knock|lamp|hour|Stay|yes/i.test(c.text));
       makeChoice(open[seed % 2 && kind >= 0 && pick() < 0.6 ? kind : Math.floor(pick() * open.length)]);

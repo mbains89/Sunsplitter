@@ -20,7 +20,7 @@ const out = run(`
   const bad = [];
   const orders = name => {
     const { entries, always, draw } = EVENT_GROUPS[name];
-    if (!draw) return eventOrders(name).filter(o => o.split("-").length === Object.keys(entries).length);
+    if (!draw) return eventOrders(name).filter(o => o.split("-").length === Object.keys(entries).length && o.split("-").every(k => entries[k])); // SUN-OTHER-FOUR-01: the other orders of the late calls have a check of their own
     // SUN-EARLY-EVENTS-01: over a thousand can be drawn; every fifteenth of them, and all that hold only the first four
     return eventOrders(name).filter(o => o.split("-").length === draw && always.every(k => o.split("-").includes(k)))
       .filter((o, i) => i % 15 === 0 || o.split("-").every(k => ["power", "stores", "coolant", "seal"].includes(k)));

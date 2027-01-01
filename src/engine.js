@@ -441,6 +441,7 @@ function beginFreshCampaign(opts) {
   const lastTroubles = Object.keys(RESCUE_TROUBLES).map(place => [place, lastTrouble(slot, place)]);
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
+  const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
@@ -461,6 +462,7 @@ function beginFreshCampaign(opts) {
     if (lastOwns) state.flags.own_was = lastOwns; // SUN-OWN-STORY-01
     if (lastRooms) state.flags.rooms_was = lastRooms;
     if (lastSideStories) state.flags.sides_was = lastSideStories;
+    if (lastCalls) state.flags.alarms_was = lastCalls;
   }
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {

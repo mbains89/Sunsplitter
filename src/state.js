@@ -95,8 +95,8 @@ const EVENT_ORDER_FLOOR = { cohesion: 25, supplies: 20, integrity: 15 };
 const orderedPicks = (keys, most = keys.length) => most < 1 ? [] : keys.flatMap(key => [key, ...orderedPicks(keys.filter(k => k !== key), most - 1).map(rest => `${key}-${rest}`)]);
 const eventOrdersMade = {}; // worked out once for each group
 function eventOrders(group) {
-  const { entries, draw } = EVENT_GROUPS[group];
-  return eventOrdersMade[group] || (eventOrdersMade[group] = ["none", ...orderedPicks(Object.keys(entries), draw)]);
+  const { entries, draw } = EVENT_GROUPS[group], keys = Object.keys(entries), most = draw || keys.length;
+  return eventOrdersMade[group] || (eventOrdersMade[group] = ["none", ...orderedPicks(group === "calls" ? CALL_KEYS : keys, most)]); // SUN-OTHER-FOUR-01
 }
 
 // SUN-COURSE-MAP-01 (L-068): the marks the map can offer. Each is a scene group that opens on stop_<key> and
@@ -203,7 +203,7 @@ function drawEventOrder() {
 // is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who have waited longest, and each of them has the story that hasn't been
 // told lately. own_was is what earlier runs really got to, the latest first, so that somebody who was drawn and never got here is next.
 const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar", "wire"], jiro: ["two_for_it", "jiro_gap", "rounded"], sela: ["ladle", "red_light"], vess: ["mugs", "words", "good_night"] };
-// SUN-WHOSE-ALARM-01 (L-109), src/scenes-148.js: the ones that are an emergency. A run has one at most.
+// SUN-WHOSE-ALARM-01 (L-109), src/scenes-148.js: the ones that are an emergency. A run has one at most as an own story (and another as a late call, src/whose-alarms.js).
 const OWN_ALARMS = { amara: "wire", jiro: "rounded", sela: "red_light", vess: "good_night" };
 const OWN_DRAW = 4;
 // Never more than two of the three who come aboard later, or three of the five who are here from the start: there isn't room for more.
@@ -215,8 +215,10 @@ function drawOwn() {
   // The alarm goes to somebody who hasn't had theirs lately, and first of all to whoever has nothing else that's new.
   const quiet = who => OWN_STORIES[who].filter(key => key !== OWN_ALARMS[who]), open = four.filter(who => OWN_ALARMS[who] && !was.includes(OWN_ALARMS[who]));
   const alarm = open.find(who => quiet(who).every(key => was.includes(key))) || open[0];
-  return four.map(who => who === alarm ? OWN_ALARMS[who] : quiet(who).find(key => !was.includes(key)) || quiet(who).sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]).join("-");
+  return four.map(who => who === alarm ? OWN_ALARMS[who] : quietStory(who, was)).join("-");
 }
+// The one that they haven't told lately.
+function quietStory(who, was) { const quiet = OWN_STORIES[who].filter(key => key !== OWN_ALARMS[who]); return quiet.find(key => !was.includes(key)) || quiet.sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]; }
 function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return [OWN_DRAW, OWN_DRAW - 1].includes(list.length) && new Set(list.map(ownWho)).size === list.length; }
 function isOwnList(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.length <= OWN_DRAW * 2 && new Set(list).size === list.length && list.every(ownWho); }
 
@@ -249,6 +251,7 @@ function eventsLeft(group) {
 }
 // The next event, read without moving on.
 function eventNext(name) {
+  if (name === "calls" && callsMixed()) return (callTurn() || {}).next; // SUN-OTHER-FOUR-01, src/whose-alarms.js
   const group = EVENT_GROUPS[name], left = eventsLeft(group);
   const short = name === "act1" && Object.entries(EVENT_ORDER_FLOOR).some(([key, floor]) => state[key] < floor);
   return short ? Object.keys(group.entries).find(key => left.includes(key)) : left[0];
@@ -269,7 +272,9 @@ function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
   const late = Object.keys(group.entries).length - left.length; // how many have been
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas")) && act3SpineOffers().length > 0;
+  if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
+  const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -277,7 +282,7 @@ function eventHandoff(id) {
   // SUN-LATE-ALARMS-01, SUN-SPACED-ALARMS-01: the first two of the three calls come while there are still doors open in the corridor.
   if (id === "act3_spine_next" && corridorCallDue()) {
     state.flags.call_back = "out";
-    id = EVENT_GROUPS.calls.entries[eventNext("calls")];
+    id = EVENT_GROUPS.calls.entries[eventNext("calls")] || EVENT_GROUPS.calls.entries.elias; // SUN-OTHER-FOUR-01: any of their screens means "whoever is next"
   }
   for (const [name, group] of Object.entries(EVENT_GROUPS)) {
     if (!eventOrderDrawn(name)) continue;
@@ -291,14 +296,19 @@ function eventHandoff(id) {
       delete state.flags.arc_last; // SUN-WHOLE-RUN-02: the corridor has the alarm to talk about, whoever's door was the last one before it
       return "act3_spine_next";
     }
+    const breath = name === "calls" && alarmOwed(); // SUN-OTHER-FOUR-01: straight from one alarm to the next
+    if (breath) return breath;
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
       return group.exit;
     }
-    state.flags[group.left] = eventsLeft(group).filter(key => key !== next).join("-") || "none";
+    const mixed = name === "calls" && callsMixed();
+    state.flags[group.left] = (mixed ? callTurn().left : eventsLeft(group).filter(key => key !== next)).join("-") || "none";
     state.flags[group.now] = next;
-    return group.entries[next];
+    if (mixed) state.flags.calls_had = [...callsOf("calls_had"), next].join("-"); // SUN-OTHER-FOUR-01
+    if (!group.entries[next]) state.flags.lives_next = group.entries.elias; // theirs leave by lives_back, which sends the run on to whoever is next
+    return group.entries[next] || OWN_ALARMS[next];
   }
   return id;
 }
@@ -319,6 +329,8 @@ function eventHandoff(id) {
 //   SUN-LATE-ALARMS-01: call_back ("out" while a call has broken into the corridor, then how much of the corridor had
 //   been spent when the player came back to it). Read by act3_spine_next. SUN-GEMINI-FULL-01: call_walk, every visit counted (spineWalks) at that moment, so that the alarm is spoken of once.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
+//   SUN-OTHER-FOUR-01, src/whose-alarms.js: in a run with big orders the late calls are any three of seven people (calls_drawn, calls_left, call_now).
+//   calls_had: whose really came, in order. alarms_was: whose came last run, late calls and own alarms together.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
 //   "ice"), cold_by (who you slept beside), birthday ("off" | "cake" | "answered"), hum ("mended" | "kept" | "tuned"). Read by
@@ -897,7 +909,11 @@ const LATE_WEAR_LINES = {
     `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
 };
 
-function wearsAt(id) { return state.flags.course_marks !== undefined && Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id); }
+function wearsAt(id) {
+  const call = callWears(id); // SUN-OTHER-FOUR-01
+  return state.flags.course_marks !== undefined && (call === null ? Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id) : call);
+}
+function lateWearLine(id) { return (LATE_WEAR_LINES[id] || CALL_WEAR_LINES[id])(); }
 
 // SUN-GEMINI-FULL-04: a start that loses hull and food at its own places is charged for neither here, so it isn't told of any.
 function lateWearTakes(id) { const slip = (runTerms() || { slip: {} }).slip; return id === "faction_split" || !slip.integrity || !slip.supplies; }
@@ -921,7 +937,7 @@ function voicesInTurn(say, most, due = []) {
 
 function lateWearText(id, raw) {
   if (!wearsAt(id) || !lateWearTakes(id)) return raw;
-  return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
+  return beforeQuestion(raw, lateWearLine(id), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
 }
 // SUN-LATE-ALARMS-TALK-01: a line that joins a screen's text at its end. A screen that ends on a question keeps the question last.
 // SUN-FEWER-TAPS-01: of the things that somebody could say about your past orders, the first that's true, and only that one.
