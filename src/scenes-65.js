@@ -285,7 +285,7 @@ function courseMapHtml(near) {
     const glow = { light: ["blue", 27], boat: ["yellow", 22], here: ["amber", 48] }[at.kind];
     const drawn = (at.side ? `<path class="course-spur" d="M${at.x} ${y + 16} Q${at.x + 8} ${y + 2} ${x} ${y}"/>` : "") +
       (glow ? `<circle cx="${x}" cy="${y}" r="${glow[1]}" fill="url(#map-glow-${glow[0]})"/>` : "") +
-      (at.kind === "here" ? `<image class="course-shape" href="images/map_ship.webp" x="${x - 50}" y="${y - 36}" width="100" height="73"/><path class="course-ring" transform="translate(${x - 54} ${y - 54}) scale(4.5)" d="M12.6 2.9C6.8 2.7 2.9 6.9 3 12.2c.1 5.3 4.3 8.9 9.3 8.8 5.2-.1 8.8-4.1 8.7-9.2C20.9 6.9 17.3 3.3 11.5 3.3"/>` : "") +
+      (at.kind === "here" ? `<image class="course-shape" href="images/map_ship.webp" x="${x - 42}" y="${y - 31}" width="84" height="62"/><path class="course-ring" transform="translate(${x - 54} ${y - 54}) scale(4.5)" d="M12.6 2.9C6.8 2.7 2.9 6.9 3 12.2c.1 5.3 4.3 8.9 9.3 8.8 5.2-.1 8.8-4.1 8.7-9.2C20.9 6.9 17.3 3.3 11.5 3.3"/>` : "") +
       (at.kind === "reached" || at.kind === "missed" ? courseShapeHtml(at, x) : "") +
       (at.kind === "light" || at.kind === "boat" ? `<circle class="course-dot course-${at.kind}" cx="${x}" cy="${y}" r="4"/>` : "") +
       (at.kind === "light" ? `<path class="course-sight" d="M${x} ${y - 19} v9 m0 20 v9 M${x - 19} ${y} h9 m20 0 h9 M${x - 12} ${y} a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0"/>` : "") +
