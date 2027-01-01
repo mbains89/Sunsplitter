@@ -32,10 +32,10 @@ const out = run(`
     start({ stats: low, flags: { [end]: kind === "hull" ? "seams" : "box" } }); if (go("act3_spine_next") === scene) errors.push(scene + ": after the old one");
     for (const left of [[], ["lena"]]) { start({ stats: low, dead: ALL.filter(who => !left.includes(who)) }); if (go("act3_spine_next") === scene) errors.push(scene + ": for a crew of " + left.length); }
     // The warning comes first, and the crisis the next time. It's there again on Continue.
-    start({ stats: low, told: false }); if (go("aftermath_seal") === scene || state.flags.dry_told !== kind || !html().includes(kind === "hull" ? "aft hold" : "no supper")) errors.push(scene + ": no warning first");
+    start({ stats: low, told: false }); if (go("vess_signal") === scene || state.flags.dry_told !== kind || !html().includes(kind === "hull" ? "aft hold" : "no supper")) errors.push(scene + ": no warning first");
     showScene(state.scene, { resume: true }); if (!html().includes(kind === "hull" ? "aft hold" : "no supper")) errors.push(scene + ": the warning is gone on Continue");
     if (go("aftermath_seal") !== scene) errors.push(scene + ": not after the warning");
-    for (const who of ["mira", "tomas", "elias"]) { start({ stats: low, told: false, dead: who === "elias" ? ["mira", "tomas", "elias"] : [who] }); go("aftermath_seal"); if (new RegExp("<b[^>]*>" + crewFirstName(who) + "|" + crewFirstName(who) + ":").test(html())) errors.push(scene + ": " + who + " warns you, and is dead"); }
+    for (const who of ["mira", "tomas", "elias"]) { start({ stats: low, told: false, dead: who === "elias" ? ["mira", "tomas", "elias"] : [who] }); go("vess_signal"); if (new RegExp("<b[^>]*>" + crewFirstName(who) + "|" + crewFirstName(who) + ":").test(html())) errors.push(scene + ": " + who + " warns you, and is dead"); }
     // At half of them it works.
     for (let n = 0; n <= 8; n++) {
       start({ stats: low, friends: n }); go("act3_spine_next"); const ok = n >= 4, first = scenes[scene].choices[0], button = buttons()[0].innerHTML;

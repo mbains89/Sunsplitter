@@ -24,7 +24,7 @@ const DRY = {
 };
 const DRY_AT = 10, DRY_WARNS_AT = 20;
 const DRY_PLACES = [...BARE_CORRIDORS, "aftermath_seal", "sun_payoff"]; // the last two: after the alarms, and before the last order
-const DRY_TOLD_IN = [...BARE_CORRIDORS, "aftermath_seal", "rooms_plan", "vault_sacrifice", "course_open", "vess_signal", "breath_hub", "custody_hub", "faction_split"]; // where there's time to say so
+const DRY_TOLD_IN = [...BARE_CORRIDORS, "rooms_plan", "vault_sacrifice", "course_open", "vess_signal", "breath_hub", "custody_hub", "faction_split"]; // where there's time to say so
 const dryOpen = kind => bigRun() && !state.flags[DRY[kind].end] && !nearlyAlone();
 for (const kind in DRY) LATER_SCENES[DRY[kind].scene] = { due: id => DRY_PLACES.includes(id) && dryOpen(kind) && state[DRY[kind].stat] <= DRY_AT && dryToldOf().includes(kind) }; // never without a warning: that comes first
 for (const old of ["stores_bare", "hull_spent"]) { const { due } = LATER_SCENES[old]; LATER_SCENES[old].due = id => !bigRun() && due(id); }
