@@ -258,10 +258,12 @@ The lights go white.`, [
       const who = almostWith();
       if (!who) return [{ text: "Go on.", next: "lives_back" }];
       const date = ALMOST_DATES[who], [kiss, first, then] = date.kiss, been = !!state.romance[who];
+      const friend = { text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] };
+      if (who === "lena" && !been && livesLove() && !shareAgreed("lena")) return [friend]; // she's with Elias, as in romanceOpen (src/state.js)
       return [
         { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
         { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
-        ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
+        ...(been ? [] : [friend])
       ];
     }
   },

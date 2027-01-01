@@ -83,8 +83,8 @@ function journalThreads() {
     const ordered = { hold: "You've ordered her to the planet with no star.", comfort: "You're staying out here, and using the last of the fuel to live well.", transmission: "You're sending one last message, and then going quiet.",
       turn: "You've turned her round, for Earth.", endure: "No destination. You're keeping everybody alive, a day at a time." }[f.final];
     add("course", "", "Where the ship is going", again ? "You gave up on the planet. You have to choose again." : ordered || (saw("act3_reckoning_briefing") || f.course_briefed
-      ? `There's one planet that you can reach. It has no star. The ship can try it once, between day 181 and day 184. ${f.vault_sacrifice === "living" ? "You can't land there any more, but you could still go." : "Before then, you have to decide if you'll go."}`
-      : f.planet === "committed" ? "You've set a course for a planet that has no star. It's a long way off, and nobody knows yet if you can land."
+      ? `There's one planet that you can reach. It has no star. The ship can try it once, between day 181 and day 184. ${f.vault_sacrifice === "living" || f.crisis === "vent" ? "You can't land there any more, but you could still go." : "Before then, you have to decide if you'll go."}`
+      : f.planet === "committed" ? `You've set a course for a planet that has no star. It's a long way off, and ${f.crisis === "vent" ? "you can't land there any more" : "nobody knows yet if you can land"}.`
         : "Nobody has chosen a place to go yet. There's nothing written under Destination."), !!f.final, "priority_planet commit_planet act3_reckoning_briefing final_choice");
   }
   if (f.vault_priority || f.vault_sacrifice || saw("vault_reveal")) {

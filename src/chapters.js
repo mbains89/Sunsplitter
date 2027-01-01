@@ -36,7 +36,7 @@ function chapterBegins(from, id) {
 
 // showScene asks here before the next screen is entered, so what that screen writes isn't known yet.
 function chapterGate(id, opts) {
-  if (opts.resume || id === "wake") { chapterClosing = null; chapterFrom = ""; } // another run
+  if (opts.resume || id === "wake") { chapterClosing = null; chapterFrom = ""; chapterClose(false); } // another run
   if (opts.resume || opts.skipOnEnter) return;
   const was = chapterNow(), next = chapterBegins(chapterFrom, id);
   if (next <= was) return;
@@ -75,6 +75,7 @@ function chapterShow() {
   const page = chapterClosing, el = document.getElementById("chapter-page"), body = document.getElementById("chapter-body");
   chapterClosing = null;
   if (!page || !el || !body) return;
+  chapterClose(false); // never two at once: what was inert before the first one has to be known
   body.innerHTML = chapterHtml(page);
   document.getElementById("chapter-saved").textContent = savingIsOff() ? "Saving is off in this tab." : "Your run is saved. This is a good place to stop.";
   document.getElementById("chapter-go").textContent = `Start chapter ${page.next}`;
@@ -87,14 +88,16 @@ function chapterShow() {
   const heading = document.getElementById("chapter-heading");
   if (heading && typeof heading.focus === "function") heading.focus({ preventScroll: true });
 }
-function chapterClose() {
+function chapterClose(focus = true) {
   const el = document.getElementById("chapter-page");
   if (!el || !chapterOpen()) return;
   el.classList.add("hidden");
   el.classList.remove("visible");
   chapterInert.forEach(([child, inert]) => { child.inert = inert; });
   chapterInert = [];
-  const main = document.getElementById("main");
+  const main = focus && document.getElementById("main");
   if (main && typeof main.focus === "function") main.focus({ preventScroll: true });
 }
 function chapterStop() { chapterClose(); menuReturnToTitle(); }
+// Whatever else takes the screen (the title, an ending, another tab's run), the page doesn't stay lying over it.
+onScreenChange({ before() { chapterClose(false); } });

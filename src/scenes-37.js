@@ -22,8 +22,8 @@ She turns the water off herself. She stands there dripping, and listens to it go
         return [{ text: "Leave.", next }];
       }
       return [
-        { text: "\"I'll find you some more time.\"", next, effects: { cohesion: 2 }, affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
-        { text: "Don't say anything. Find her a towel.", next }
+        { text: "\"I'll find you some more time.\"", next, flag: { said_rinse: "time" }, effects: { cohesion: 2 }, affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
+        { text: "Don't say anything. Find her a towel.", next, flag: { said_rinse: "towel" } }
       ];
     },
     onEnter: () => {
@@ -52,8 +52,8 @@ It cuts out by itself. She gets the water log down off its hook, with nothing on
         return [{ text: "Leave.", next: "pursuit_window" }];
       }
       return [
-        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
-        { text: "Stay in the steam until it's gone.", next: "pursuit_window" }
+        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", flag: { said_steam: "known" }, effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
+        { text: "Stay in the steam until it's gone.", next: "pursuit_window", flag: { said_steam: "gone" } }
       ];
     },
     onEnter: () => {
