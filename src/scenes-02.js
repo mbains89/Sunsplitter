@@ -12,6 +12,12 @@ function ringBothInside() { return isAlive("amara") && isAlive("sela"); }
 // air, so that Sela has time to do it from hers, stands in the place of cutting. A first run and a third have the order that they always had.
 function torchInside() { return bigRun() && state.flags.round === "2" && everybodyEarly(); }
 
+// SUN-CUT-CLEAR-01: who is behind the wall, why there's a hurry, and what you have just ordered, before anybody talks.
+function cutWhy() {
+  const mira = isAlive("mira");
+  return `${ringBothInside() ? "Amara and Sela are" : "There are people"} shut in the lower ring, behind a wall that has bent. The air in there is going bad, and they have less than four minutes. You've ${mira ? "told Mira to" : "given the order to"} cut a hole in the wall and get them out.`;
+}
+
 // One line in an ending. Each is about somebody, so it goes with them.
 function ringEndingLine() {
   const pair = isAlive("amara") && isAlive("sela");
@@ -41,11 +47,11 @@ registerScenes({
   cut_out: {
     get text() {
       const mira = isAlive("mira");
-      let t = `You order the cut.\n\n${mira ? `Mira has the torch lit before you've finished saying it.` : `The torch is lit before you've finished saying it.`} The bulkhead has to come out a strip at a time, and every strip screams.`;
+      let t = `${cutWhy()}\n\n${mira ? `Mira starts cutting before you've finished saying it.` : `The cutting starts before you've finished saying it.`} The wall comes out a strip at a time, and every strip screams.`;
       if (!ringBothInside()) return `${t}\n\nThey come out alive.`;
-      t += `\n\nAt two minutes there's a hole. It's about as big as a tea tray. Amara has Sela by the back of the collar, and she's pushing.\n\nAmara: Take Sela. She's half the size of me. She'll go through it like a letter.\n\nSela: She has breathed more of it than I have. She is not telling you that. I can wait. I am good at it.\n\nHer lips are gray.`;
-      if (isAlive("jiro")) t += `\n\nJiro is behind them both, holding the lamp. Nobody has had to ask him to go last.`;
-      t += `\n\n${mira ? `Mira: There's room for one. In another minute there's room for two, if they've got another minute. Who's first?` : `There's room for one. In another minute there'll be room for two, if they have another minute. Who's first?`}`;
+      t += `\n\nAfter two minutes there's a hole as big as a tea tray. Amara pushes Sela up to it.\n\nAmara: Take Sela first. She's half my size. She'll fit through it now.\n\nSela: Take Amara first. She has breathed more of the bad air than I have, and she is not telling you. I can wait. I am good at it.\n\nAmara's lips are gray.`;
+      if (isAlive("jiro")) t += `\n\nJiro is in there too, holding the lamp for them. He has already said that he'll go last.`;
+      t += `\n\n${mira ? `Mira: Only one of them fits through now. In another minute it'll be big enough for both, if they can last another minute. Who comes out first?` : `Only one of them fits through now. In another minute it'll be big enough for both, if they can last another minute. Who comes out first?`}`;
       return t;
     },
     get choices() {
@@ -100,7 +106,7 @@ registerScenes({
   // IMAGE: unchanged binding
   self_risk: {
     get text() {
-      let t = `You go yourself.\n\n${isAlive("mira") && isAlive("elias") ? `Mira talks you through it, and Elias takes the other bar.` : `You find a bar, and something to lean on.`} There's a service hatch at the back of the section. It opens about a foot, and stops. You go in on your stomach.\n\n`;
+      let t = `${ringBothInside() ? `You go into the lower ring yourself, to get Amara and Sela out.` : `You go into the lower ring yourself, to get them out.`}\n\n${isAlive("mira") && isAlive("elias") ? `Mira talks you through it, and Elias takes the other bar.` : `You find a bar, and something to lean on.`} There's a service hatch at the back of the section. It opens about a foot, and stops. You go in on your stomach.\n\n`;
       if (!ringBothInside()) return `${t}You get them out. The ones who were behind the bulkhead are breathing.`;
       t += `Inside, you can't see your own hands. You find Sela by crawling into her feet. Amara is on the floor, and she's still giving instructions.\n\nYou've got one mask, and it's on your face. There are about three minutes in it. The hatch is eleven meters behind you.\n\nWho wears the mask?`;
       return t;
@@ -124,9 +130,9 @@ registerScenes({
     image: "images/press_wheel.jpg",
     get text() {
       if (!everybodyEarly()) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
-      return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. There are sparks behind the hatch, and then there aren't.
+      return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. Behind the bent wall, Sela starts to cut their way out with Mira's torch. You can see the sparks, and then you can't.
 
-Sela: It has gone out. Please tell me which way it turns.
+Sela: The torch has gone out. Please tell me which way it turns.
 
 Mira: Left. Then don't stop. It'll take you forty minutes.
 

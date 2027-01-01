@@ -674,7 +674,7 @@ export function resourceFeedbackChecks(runtime) {
   for (const [label, buttons] of [["fresh render", fixture.costsOn], ["in-place toggle", fixture.costsToggledOn]]) {
     const disable = byText(buttons, "Turn the voice off.");
     const restrict = byText(buttons, "Lock the voice.");
-    const untouched = byText(buttons, "Do nothing about it.");
+    const untouched = byText(buttons, "Don't decide. Walk away from it.");
     if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects"><span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span></span>')) {
       errors.push(`setting ON (${label}): Turn the voice off lost its honest cost label: ${JSON.stringify(disable)}`);
     }
@@ -690,7 +690,7 @@ export function resourceFeedbackChecks(runtime) {
     }
   }
   // SUN-TENSER-NUMBERS-01: four points at 98 are worth one, and the button says one.
-  const leaveClamped = byText(fixture.clampedRendered, "Leave it on,");
+  const leaveClamped = byText(fixture.clampedRendered, "Leave it on.");
   if (!leaveClamped || leaveClamped.disabled || !leaveClamped.html.includes('<span class="effect-pro">+1 Cohesion</span>')) {
     errors.push(`setting ON: rendered clamped label changed: ${JSON.stringify(leaveClamped)}`);
   }

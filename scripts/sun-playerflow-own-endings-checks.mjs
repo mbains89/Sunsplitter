@@ -5,6 +5,8 @@
 //   3. with more dead than Rourke they come straight after the ending's first words; in Fracture there are two lists of them;
 //   4. how you led them is in every ending with a crew left in it, and nothing here writes the run;
 //   5. nobody is wary of you and wishes for more of your time in one ending, and nobody is a partner at the door who has stopped looking for you.
+//   6. SUN-COURSE-SAID-01: who ordered the planet and can't land is told so in every ending, once, with the reason that the crew gave; and what
+//      What Remains says of Lena, Elias and the last free hour is what the player did.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { loadGame } from "./simulate.mjs";
@@ -40,8 +42,21 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   start({}); for (const who of ["lena", "mira"]) state.romance[who] = true; state.trust.mira = 0; kill("rourke", "died with company"); state.affinity.lena = 60;
   if (!isWary("mira")) errors.push("Mira isn't wary"); else if (closingOthersLine("Still Burning", { who: "lena", partner: true, away: false })) errors.push("wary, and still on the list on the door");
+  for (const [title, more, flags, why] of [["The Living Ship", {}, { vault_sacrifice: "living" }, /start a town/], ["Fracture", { cohesion: 10 }, {}, /haven't got one/], ["The Long Dark", { cohesion: 40 }, {}, /haven't got one/],
+    ["Still Burning", { cohesion: 70, integrity: 30 }, {}, /break up/], ["The Quiet Ship", { survivors: 4, embryos: 20 }, {}, /Landing takes six people, and there are/]]) for (const round of ["1", "2", "3"]) for (const last of ["all", undefined]) {
+    start({ final: "hold", leadership: "together", last_order: last, round, ...flags }); Object.assign(state, { integrity: 60, cohesion: 60, embryos: 70 }, more); kill("rourke", "died with company");
+    const [got, text] = end(), at = title + ", run " + round; if (got !== title) { errors.push("wanted " + at + ", got " + got); continue; }
+    if (text.split(ENDING_TOLD.course_on[round - 1]).length !== 2 || !why.test(text)) errors.push(at + ": not told what became of the course: " + text.slice(0, 300));
+    start({ final: "comfort", round, ...flags }); if (courseLine("comfort")) errors.push(at + ": a course that nobody set");
+  }
+  start({ junctionChoice: "mira", lamp: "asked", past: "owned", berth_told: "said", way_lena: "surgery" }); state.romance.lena = state.romance.mira = true;
+  const page = who => crewEpilogues().find(p => p.startsWith(who)) || "", hour = /private hour|free hour/;
+  if (!hour.test(page("Mira")) || hour.test(page("Lena"))) errors.push("Mira had the last free hour: " + page("Lena"));
+  state.flags.lena_last_hour = true; if (!/Mira had your last free hour, and then you went and stayed with her/.test(page("Lena"))) errors.push("you stayed with Lena afterward: " + page("Lena"));
+  if (!/bone marrow/.test(page("Lena")) || /laundry|stayed shut/.test(page("Elias")) || !/told everybody/.test(page("Elias"))) errors.push("the marrow, the coat or the file: " + page("Lena") + page("Elias"));
+  state.flags.alarm_lena = "hers"; kill("lena", "resources diverted to the vault"); if (!/said no to being treated/.test(whatRemainsDeathClause("lena", state.deathCause.lena)) || opinionReasons("tomas").some(r => /medicine/.test(r.words))) errors.push("Lena's own no is called your order");
   return { errors, r };
 })())`, 60_000));
 assert.deepEqual(out.errors, [], out.errors.join("\n"));
-assert.ok(out.r.causes > 30 && out.r.kept > 30 && out.r.endings === 3, JSON.stringify(out.r));
+assert.ok(out.r.causes > 30 && out.r.kept > 30 && out.r.endings === 33, JSON.stringify(out.r));
 console.log(`own endings: ${out.r.causes} deaths, ${out.r.kept} ways to have been saved, ${out.r.endings} endings read.`);

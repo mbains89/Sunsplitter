@@ -118,13 +118,20 @@ const SHIP_TOGETHER = [
 // Which room a door leads to, where the sound of its scene (soundBedOf) doesn't say, or says another than its words do.
 const SHIP_DOOR_AT = {
   bond_tomas: "galley", share_mira: "bridge", pair_grudge_settle: "vault", pair_seal_ledger: "vault", pursuit_mira: "engine", tune: "vault", cold_water: "engine", quiet_sela: "vault", red_light_after: "vault", filters_stencil: "vault",
-  words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden"
+  words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden",
+  quarrel_vess: "berths", mend_mira: "berths", close_mira_late: "berths", mend_sela: "galley", close_sela_late: "galley"
 };
 // What somebody is doing, where the door itself says something else than their line for the room would.
 const SHIP_DOOR_LINE = {
   quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.`,
   trolley_lena: `She's in the corridor, with two trolleys and no patients.`, drop_mira: `She's lying at the top of the ladder shaft, and looking down it.`, race_sela: `She's looking up the long ladder, and counting.`,
-  run_vess: `She's in the corridor in her socks. She's measuring it in steps.`, tins_vess: `She's holding a tin up to the light. You can't see through a tin.`, kettle_mira: `She has the kettle on the bench, and a screwdriver in her teeth.`
+  run_vess: `She's in the corridor in her socks. She's measuring it in steps.`, tins_vess: `She's holding a tin up to the light. You can't see through a tin.`, kettle_mira: `She has the kettle on the bench, and a screwdriver in her teeth.`,
+  // Over a button that says where she is, or what she's holding, and where the same scene has a second button, over either.
+  date_amara: `She isn't working. She has somewhere to show you.`, date_vess: `She's up to something, and she's very bad at hiding it.`, date_sela: `She has put out two chairs, and she's waiting.`,
+  quarrel_vess: `She's sitting on the floor, by your hatch.`, quarrel_mira: `She's in her boots, and she has her arms folded.`, quarrel_amara: `She has a pin in her mouth, and your jacket over her arm.`,
+  mend_mira: `She's outside your hatch, with a list. It has forty-one lines on it.`, mend_vess: `She's at your hatch, with your headset in her hand.`, mend_sela: `She's at the table, on your side of it.`,
+  close_mira_late: `She has a graph rolled up under her arm.`, close_sela_late: `She's still at the table, with her bowl in front of her.`, offshift_elias: `He's at your hatch. He has knocked twice.`,
+  ladle: `She has something behind her back.`, mugs: `She has a mug in her hand, and she's looking at you.`
 };
 const SHIP_BED_AT = { relay: "bridge", corridor: "berths" };
 
