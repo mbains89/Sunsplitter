@@ -28,6 +28,8 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const who of ALL) { begin(2, [who]); const first = crew[who].first, text = words("behind_vault"); if (text.includes(first)) wrong.push(who + " is dead, and in there"); if (list("behind_vault").some(c => new RegExp("\\b" + first + "\\b").test(c.text))) wrong.push(who + " is dead, and on a button"); }
   const read = { tether: () => words("act2_tether_sighting"), opinion: () => String(OPINION_REASONS.filter(([is]) => is(state.flags)).length), dry: () => dryCause("hull"), cold: () => dryCause("food") };
   for (const [name, get] of Object.entries(read)) { begin(); const plain = get(); state.flags.vault_sacrifice = "behind"; if (get() === plain) wrong.push(name + " doesn't know of it"); }
+  const warned = how => { begin(); Object.assign(state.flags, { vault_sacrifice: how }); state.recovered.tomas = true; state.trust.tomas = state.affinity.tomas = 40; const was = [state.trust.tomas || 0, state.affinity.tomas || 0]; scenes.tomas_break.onEnter(); return [state.trust.tomas - was[0], state.affinity.tomas - was[1]]; };
+  if (warned("behind").some(n => n <= 0) || !/nobody had to lose/.test(words("tomas_break"))) wrong.push("Tomas blames you for an order that nobody lost by"); if (warned("future").some(n => n >= 0)) wrong.push("Tomas doesn't mind the vault coming first");
   return wrong; })())`, 60_000));
 assert.deepEqual(wrong, []);
 console.log("SUN-BEHIND-VAULT PASS: every second run, beside the two answers that every run has, with three ways to live in there");
