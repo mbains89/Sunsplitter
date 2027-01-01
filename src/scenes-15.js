@@ -37,7 +37,7 @@ Jiro: Position, confirmed to inside forty kilometers. ${f.planet ? `Forget the f
         : f.planet !== "committed" ? `\n\nNobody asks where. The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Going there would be an order, and nobody has given that one.`
           : `\n\nYou picked that planet when it was a smudge on a sweep. Now there's a window three days wide, and three days can be missed.`;
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
-      t += `\n\nJiro: Going down needs ten percent in the stores, over a third of a hull, two thirds of a vault, and six of us who'll do as you say. ${f.crisis === "vent" ? `We haven't got that, since the lower ring. We can go there. We can't land.` : f.vault_sacrifice === "living" ? `And the restart package, which we burned.` : `It's all at the bottom of the sheet.`}`;
+      t += `\n\nJiro: Going down needs ten percent in the stores, over a third of a hull, two thirds of a vault, and six of us who'll do as you say.${f.crisis === "vent" ? `\n\nJiro: We haven't got that, since the lower ring. We can go there. We can't land.` : f.vault_sacrifice === "living" ? ` And the restart package, which we burned.` : ` It's all at the bottom of the sheet.`}`;
       if (isAlive("lena")) {
         t += `\n\nLena: He did my math while he was at it. Ninety to a hundred and twenty days, and he refused to give me the kind number.
 
