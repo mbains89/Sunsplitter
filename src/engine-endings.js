@@ -1104,6 +1104,7 @@ function endingClosing(title) {
   const racksEmpty = near.who === "amara" && state.flags.breath_answer === "garden";
   const others = closingOthersLine(title, near); // SUN-FIRST-DATES-01
   if (title === "The Quiet Ship") return (racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who]) + others;
+  if (title === "Landfall" && state.flags.year_split) return YEAR_CLOSING[near.who] + others; // SUN-PLANET-YEAR-01
   if (title === "Landfall" && state.flags.winter_cradle) return (state.flags.round === "2" ? WINTER_CLOSING_AGAIN : WINTER_CLOSING)[near.who] + others; // SUN-FIRST-WINTER-01
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)

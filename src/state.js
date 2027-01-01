@@ -48,6 +48,8 @@ const VERSION = "0.36";
 //   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
 //   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
+//   SUN-PLANET-YEAR-01, src/scenes-160.js to 165: year ("go" | "stop"), year_lead ("table" | "you" | "own"), year_walk (who walked with you | "pair" | "wait"), year_ice ("say" | "stand" | "ask"),
+//   year_raise (a crew key | "all" | "later"), year_doc (a crew key | "you"), year_house ("one" | "two" | "give" | "none"), year_roll ("with" | "rope" | "stop"), year_split ("go" | "wait" | "along").
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.

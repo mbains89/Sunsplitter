@@ -499,6 +499,8 @@ function validImportedSnapshot(data) {
     months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat", "home"], night_tomas: ["crate", "racks", "read", "asked", "home"],
     night_elias: ["handles", "turns", "bed", "mine", "shared", "left", "home"], night_mira: ["fork", "aloud", "supper", "side", "home"], // SUN-TIME-PASSES-01
     winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
+    year: ["go", "stop"], year_lead: ["table", "you", "own"], year_walk: [...YEAR_KEYS, "pair", "wait"], year_ice: ["say", "stand", "ask"], year_raise: [...YEAR_KEYS, "all", "later"], year_doc: [...YEAR_KEYS, "you"],
+    year_house: ["one", "two", "give", "none"], year_roll: ["with", "rope", "stop"], year_split: ["go", "wait", "along"], // SUN-PLANET-YEAR-01
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["worse", "better", "thumb", "walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "knife", "paste"],

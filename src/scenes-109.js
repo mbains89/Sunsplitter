@@ -139,9 +139,9 @@ You wouldn't have to wake them all. The book says to begin with one. ${state.fla
       return `${t}\n\n${shipNote("winter_cradle")}`.trim();
     },
     choices: [
-      { text: "Begin with Noor.", next: "ending_check", flag: { winter_cradle: "noor" } },
-      { text: "Put the pencil down next to the list, and go out. It isn't an order.", next: "ending_check", flag: { winter_cradle: "asked" } },
-      { text: "Not yet. Let her sleep until there's something to wake up to.", next: "ending_check", flag: { winter_cradle: "wait" } }
+      { text: "Begin with Noor.", next: "year_begin", flag: { winter_cradle: "noor" } },
+      { text: "Put the pencil down next to the list, and go out. It isn't an order.", next: "year_begin", flag: { winter_cradle: "asked" } },
+      { text: "Not yet. Let her sleep until there's something to wake up to.", next: "year_begin", flag: { winter_cradle: "wait" } }
     ]
   }
 });
@@ -151,6 +151,7 @@ You wouldn't have to wake them all. The book says to begin with one. ${state.fla
 function winterEndingText() {
   const f = state.flags, place = winterPlace();
   if (!f.winter_cradle) return "";
+  if (f.year_split) return yearEndingText(); // SUN-PLANET-YEAR-01
   let t = `It has been forty days.\n\n`;
   t += {
     porch: `There are two doors to go through now, with a space between them. It has boots in it, and a bench, and somebody's drawing of a dog.`,
