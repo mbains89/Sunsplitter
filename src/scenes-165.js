@@ -16,7 +16,8 @@ const YEAR_LEAN = { jiro: 6, vess: 5, elias: 4, amara: 3, tomas: 2, mira: 0, sel
 function yearLeavers() {
   const f = state.flags, here = Object.keys(YEAR_LEAN).filter(isAlive);
   const walked = who => f.year_walk === who || (f.year_walk === "pair" && (who === "jiro" || who === "vess"));
-  const score = who => YEAR_LEAN[who] + (walked(who) ? 3 : 0) - (f.year_doc === who ? 4 : 0) - (f.year_raise === who ? 3 : 0)
+  // Whoever has a child coming stays near the medbay.
+  const score = who => YEAR_LEAN[who] - (who === childWho() ? 20 : 0) + (walked(who) ? 3 : 0) - (f.year_doc === who ? 4 : 0) - (f.year_raise === who ? 3 : 0)
     - (who === "elias" && isAlive("lena") && livesLove() ? 4 : 0);
   return here.sort((a, b) => score(b) - score(a)).slice(0, here.length > 6 ? 3 : here.length > 2 ? 2 : 1);
 }
@@ -29,6 +30,7 @@ function yearSplit(how = state.flags.year_split) {
   if (how === "along") {
     const extra = yearLoves().filter(who => !going.includes(who) && who !== "lena" && state.flags.year_doc !== who && yearWill(who));
     warm = [...going, ...extra];
+    if (doorPeople().includes("tomas") && warm.includes("amara") && !warm.includes("tomas") && warm.length + 1 < all.length) warm.push("tomas"); // he goes where Amara goes
     if (warm.length >= all.length && extra.length) warm = warm.slice(0, -1); // somebody has to stay with the vault
   }
   return { ship: all.filter(who => !warm.includes(who)), warm, you: how === "along" ? "warm" : "ship" };
@@ -99,7 +101,7 @@ registerScenes({
     text: () => {
       const going = yearLeavers(), rest = Object.keys(YEAR_LEAN).filter(who => isAlive(who) && !going.includes(who));
       const loved = yearLoves().filter(who => going.includes(who)), stay = ["sela", "mira", "lena", "tomas", "amara", "elias", "jiro", "vess"].find(who => rest.includes(who));
-      const out = [`On day seventy there ${going.length === 1 ? "is one bag" : `are ${going.length === 2 ? "two" : "three"} bags`} by the galley door. ${yearNames(going)} ${yearIs(going)} moving to the warm ground, nine kilometers off, for good. They want the sled, and a third of the vault.`];
+      const out = [`On day seventy there ${going.length === 1 ? "is one bag" : `are ${going.length === 2 ? "two" : "three"} bags`} by the galley door. ${yearNames(going)} ${yearIs(going)} moving to the warm ground, nine kilometers off, for good. They want the sled, and a third of the vault.${state.flags.year_walk === "wait" ? ` Since the runner was mended the sled has been there and back twice. The rock's warm.` : ``}`];
       going.forEach(who => out.push(`${crewFirstName(who)}: ${YEAR_GO[who][yearWalked(who) ? 0 : 1]}`));
       if (loved.length) out.push(loved.length > 1 ? `${yearNames(loved)} told you last night, in the dark, so that you wouldn't hear it first in here. It hasn't helped much.`
         : `${yearNames(loved)} told you last night, in the dark, so that you wouldn't hear it first in here. It hasn't helped much. She's holding your sleeve under the table.`);
@@ -113,7 +115,7 @@ registerScenes({
       const says = (from, who) => who ? [{ who, text: from[who] }] : [];
       const lovedGo = loves.filter(who => going.includes(who));
       const wait = at("wait"), kept = going.filter(who => !wait.warm.includes(who)), along = at("along");
-      const come = loves.filter(who => along.warm.includes(who)), left = loves.filter(who => along.ship.includes(who));
+      const come = doorPeople().filter(who => along.warm.includes(who)), left = doorPeople().filter(who => along.ship.includes(who));
       return [
         { text: "Help them load the sled. It's right, and they'd go anyway.", next: "year_month", flag: { year_split: "go" }, reply: [
           ...says(YEAR_THANKS, first),
@@ -126,7 +128,7 @@ registerScenes({
             : `Nobody stays. You did ask, and they did listen. The vault stays whole for now, and they take the sled.` ] },
         { text: "Say that you're coming too. You want to live on warm ground.", next: "year_month", flag: { year_split: "along" }, reply: [
           `Nobody speaks. Then somebody gets up, and fetches another bag, and puts it down by the door with the rest.`,
-          come.length || left.length ? `${come.length ? `${yearNames(come)} ${yearIs(come)} going where you're going.` : ""}${come.length && left.length ? " " : ""}${left.length ? `${yearNames(left)} ${yearIs(left)} staying on the ship. You've promised to walk over every week. It's nine kilometers, and you'll do it.` : ""}`
+          come.length || left.length ? `${come.length ? `${yearNames(come)} ${yearIs(come)} going where you're going.${come.includes(childWho()) ? ` ${crewFirstName(childWho())} rides on the sled, because of the baby.` : ``}` : ""}${come.length && left.length ? " " : ""}${left.length ? `${yearNames(left)} ${yearIs(left)} staying on the ship. You've promised to walk over every week. It's nine kilometers, and you'll do it.` : ""}`
             : `"Well, I'm not carrying your boots," somebody says. That seems to settle it.`,
           along.ship.length ? `${yearNames(along.ship)} ${along.ship.length === 1 ? "comes" : "come"} out as far as the end of the lamps to see you go. When you look back there's still a light there.` : `You leave one lamp on in the hatch.` ] }
       ];
@@ -155,8 +157,8 @@ function yearMonthText() {
   const walk = [];
   if (alive(f.year_walk)) walk.push(`You walked to the warm ground with ${crewFirstName(f.year_walk)}, and you both felt the heat in the rock.`);
   else if (f.year_walk === "pair") walk.push(`Two of the others made the first walk, without you, and came back with the news that the rock is warm.`);
-  else if (f.year_walk === "wait") walk.push(`You had the sled tested first. It cost some days, and it hasn't broken down yet.`);
-  if (alive(f.year_walk)) walk.push({ say: `Out on the ice you said that you'd been wrong, and it's been easier to sit at a table together since.`, stand: `Out on the ice you said that you'd do the same again. You weren't forgiven, but you were believed.`, ask: `Out on the ice you asked, and then you listened. You know some things now that aren't in the log.` }[f.year_ice]);
+  else if (f.year_walk === "wait") walk.push(`You had the sled tested first, and a runner came off beside the ship, where it could be mended. It has been to the warm ground since.`);
+  if (alive(f.year_walk)) walk.push({ say: `Out on the ice you said that you'd been wrong, and it's been easier to sit at a table together since.`, stand: `Out on the ice you said that you'd do the same again. ${iceLost() ? `You weren't forgiven. You were believed.` : `Nobody told you that you were wrong.`}`, ask: `Out on the ice you asked, and then you listened. You know some things now that aren't in the log.` }[f.year_ice]);
   if (walk.filter(Boolean).length) out.push(walk.filter(Boolean).join(" "));
 
   const care = [], doc = f.year_doc;
@@ -169,11 +171,11 @@ function yearMonthText() {
   else if (f.year_raise === "later") care.push(`The line in the book next to Noor's name is still empty. ${begun ? `There are months yet.` : `There's no hurry.`}`);
   if (care.length) out.push(care.join(" "));
 
-  const built = [{ one: `The first house has one room, and it's never cold.`, two: `The first house has two rooms and a door between them, and the door gets used.`, give: `You gave the first house away, and you've been thanked for it more than you like.`, none: `Nobody built a house by the ship. The plate's still stacked beside the hatch.` }[f.year_house],
-    { with: `When the ship rolled you went under her with the jack. She hasn't moved since.`, rope: `When the ship rolled you held the rope. Everybody who was on the end of it is still here.`, stop: `When the ship rolled you said stop. You still get told about that.` }[f.year_roll]].filter(Boolean);
+  const built = [{ one: `The first house has one room, and it's never cold.`, two: `The first house has two rooms and a door between them, and the door gets used.`, give: `You gave the first house away. There's a light in it most nights.`, none: `Nobody lives in the first house. It's got a lamp and somewhere to sit, and there's usually somebody in there.` }[f.year_house],
+    { with: `When the ship rolled you went under her with the jack. She hasn't moved since.`, rope: `When the ship rolled you held the rope, and ${crewFirstName(rollWho())} came back in on the end of it.`, stop: f.year_lead === "you" ? `When the ship rolled you told ${crewFirstName(rollWho())} to stay in, and the wall was lost.` : `When the ship rolled you told ${crewFirstName(rollWho())} to stay in. ${crewFirstName(rollWho())} went anyway, and saved the wall.` }[f.year_roll]].filter(Boolean);
   if (built.length) out.push(built.join(" "));
 
-  const far = yearLoves().filter(who => (you === "ship" ? warm : ship).includes(who));
+  const far = doorPeople().filter(who => (you === "ship" ? warm : ship).includes(who));
   out.push(far.length ? `At twenty-two hundred you go out and hold up your lamp. Nine kilometers off a small light goes up, and down, and up again. That's ${yearNames(far)}. You stay out until your feet hurt.`
     : `At twenty-two hundred somebody at each house goes out and holds up a lamp. Tonight it's your turn. Nine kilometers off a small light goes up, and down, and up again.`);
   return out.join("\n\n");

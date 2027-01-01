@@ -31,7 +31,8 @@ const YEAR_RAISE = {
   vess: { says: `Status: volunteering. I was a child on a ship, so I know what you miss. It's mostly other people. And puddles. I've read about puddles.`,
     reply: `Received. Oh, that's, yes. Received! I'll need to learn everything. How long have I got? Don't tell me.` }
 };
-const yearRaisers = () => yearBookHere(Object.keys(YEAR_RAISE)).slice(0, 2);
+// Whoever has a child coming already isn't asked to take on another.
+const yearRaisers = () => yearBookHere(Object.keys(YEAR_RAISE)).filter(who => who !== childWho()).slice(0, 2);
 
 // Somebody who isn't offering, and isn't Lena, says what's wrong with the question.
 const YEAR_DOUBT = {
@@ -78,6 +79,12 @@ const YEAR_DOC = {
 };
 // Lena is the one who teaches, so a grudge of hers is no reason for her to stand aside.
 function yearDocNo() { const who = yearAngriest(); return who && who !== "lena" && isAlive(who) && !yearWill(who) ? who : ""; }
+// They've said what they hold against you, over the filters. It isn't said again here.
+const YEAR_DOC_NO = {
+  elias: `Not me. I'd learn it. I won't learn it because you asked.`, mira: `Not me. Ask me in a month. I'm still angry, and I'd sew like it.`, tomas: `Not me, thank you, Commander. I'm sure that you'll find somebody.`,
+  amara: `Not me, Commander. I'd do it for any of them. I'll not do it for you.`, jiro: `Not me. It isn't the blood. I'd sooner not say what it is, in front of a patient.`,
+  sela: `Not me. I am not afraid of the needle. I am still angry with you, and I do not think that the two should be mixed.`, vess: `Not me. Status: still cross with you. It's nothing to do with the needle.`
+};
 function yearLearners() {
   const all = yearBookHere(Object.keys(YEAR_DOC)).filter(who => who !== yearDocNo());
   return [...all.filter(yearWill), ...all.filter(who => !yearWill(who))].slice(0, 2);
@@ -129,7 +136,7 @@ registerScenes({
       const out = yearRaisers().map(who => ({ text: `Write ${crewFirstName(who)}'s name. ${begun ? `The rest of us can help, but she'll know who to shout for.` : `Noor is begun when ${crewFirstName(who)} is ready.`}`,
         next: "year_doc", alive: who, flag: { year_raise: who }, affinity: { [who]: 2 }, reply: yearRaiseReply(who) }));
       const helper = yearRaisers()[0];
-      if (begun) out.push({ text: "Write everybody's name. The book has never met us.", next: "year_doc", flag: { year_raise: "all" },
+      if (begun) out.push({ text: "Write everybody's name. She'll have all of us, whatever the book says.", next: "year_doc", flag: { year_raise: "all" },
         reply: [`It takes up the whole line and goes down the margin. The book gives a small beep. THAT IS A COMMITTEE, it says. Somebody writes YES next to it.`,
           ...(helper ? [yearBookSays(helper, { elias: `Then there's a rota. If it's everybody, it has to be somebody at four in the morning. I've put myself down for four.`, amara: `Grand. So when she's sick down somebody, it's whoever's nearest. I'll be standing well back.`,
             tomas: `Then she'll have a great many people to say good night to. We'd better start at about three in the afternoon.`, sela: `Then I would like us to agree now that nobody will say, I thought that you had her.`,
@@ -153,7 +160,7 @@ registerScenes({
         isAlive("lena") ? yearBookSays("lena", `Nobody's dying. I am, but slowly, and not of this. I've got months, and a doctor takes years. So from today I talk, and somebody else holds the needle.`)
           : `There isn't a doctor here. There are Lena's books, and a drawer of her cards, all in capitals. STITCHES, says the top one. WASH. WASH AGAIN. IF YOU FEEL CLEVER, STOP.`,
         ...yearLearners().map(who => yearBookSays(who, YEAR_DOC[who].says)),
-        ...(no && no !== hand ? [yearBookSays(no, `Not me. You can ask, and the answer is no. ${yearWhy(no)}`)] : hand ? [yearBookSays(hand, YEAR_HAND[hand])] : []),
+        ...(no && no !== hand ? [yearBookSays(no, YEAR_DOC_NO[no])] : hand ? [yearBookSays(hand, YEAR_HAND[hand])] : []),
         `The needle's on the tray. Who's going to be the doctor?`
       ].join("\n\n");
     },
@@ -162,7 +169,7 @@ registerScenes({
       return [
         ...yearLearners().map(who => ({ text: `Give ${crewFirstName(who)} the needle. ${lena ? `Lena can start teaching today.` : `Somebody else can hold up the card.`}`,
           next: "year_house", alive: who, flag: { year_doc: who }, affinity: { [who]: 1 }, reply: yearDocReply(who) })),
-        { text: `Pick it up yourself. ${lena ? `Lena can shout at you. She's had practice.` : `You'll read her books at night.`}`, next: "year_house", flag: { year_doc: "you" },
+        { text: `Pick it up yourself. ${lena ? `Lena can shout at you. She's had practice.` : `You'll read Lena's books at night.`}`, next: "year_house", flag: { year_doc: "you" },
           reply: [`You wash, and you wash again. The first stitch takes you longer than landing the ship did. Nobody in the room says a word until the fourth.`,
             lena ? yearBookSays("lena", `Your hands shake, and you didn't let that stop you. That's most of it. The rest is in those nine books. Start with the fat one.`)
               : `There's a card at the back of the drawer with COMMANDER on it. SO IT'S YOU, it says. EAT SOMETHING FIRST. THEN READ THE FAT BOOK.`,

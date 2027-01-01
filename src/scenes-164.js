@@ -195,7 +195,7 @@ registerScenes({
     },
     get choices() {
       const who = rollWho(), name = crewFirstName(who), she = rollShe(who), end = rollEnd(), voice = afterVoice(end, who), id = who === "sela" ? "I would" : "I'd";
-      const She = who === "elias" ? "He" : "She";
+      const She = who === "elias" ? "He" : "She", why = { with: `You can't carry a bowl with those fingers.`, rope: `You can't close your hands on a bowl.` }[end] || `You two would only have the argument again.`;
       return [
         { text: `Take it along yourself. Bring one spoon.`, next: "year_leave", affinity: { [who]: 2 },
           reply: {
@@ -204,7 +204,7 @@ registerScenes({
             refuse: [`${name} is on the floor by the low hatch. ${She} moves over, so that there's room. "${id} do it again," ${she.she} says.`, `You say that you know. You say that you'd tell ${she.her} to stop again, too. ${name} looks into the bowl for a bit. "All right," ${she.she} says, and gives you first go with the spoon.`],
             obey: [`${name} is in the passage, hammering bent plate flat. ${She} doesn't stop when you come. You put the bowl down by the lamp, and you hold the other end of the sheet.`, `You're there for an hour. "Left a bit," says ${name}, at last. It's the first thing that ${she.she} has said to you all day.`]
           }[end] },
-        { text: `${voice ? `Ask ${crewFirstName(voice)} to take it` : `Put it back on the stove`}. ${name} has seen enough of you.`, next: "year_leave", ...(voice ? { affinity: { [voice]: 1 } } : {}),
+        { text: `${voice ? `Ask ${crewFirstName(voice)} to take it` : `Put it back on the stove`}. ${why}`, next: "year_leave", ...(voice ? { affinity: { [voice]: 1 } } : {}),
           reply: [voice ? (end === "obey" ? `${crewFirstName(voice)} takes the bowl, and doesn't say anything. For a while you can hear one hammer, along the passage. Then you can hear two.`
             : `${crewFirstName(voice)} is gone for an hour. You can hear the two of them laughing, all the way along the passage. You'd like to know what about.`) : `In the morning the bowl's empty, and it has been washed.`] },
         { text: `Go and look at the mark. The soup can wait.`, next: "year_leave",

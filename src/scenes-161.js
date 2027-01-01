@@ -129,12 +129,12 @@ const ICE_LOST = {
     tomas: n => `Tomas: I'd have asked everybody, and made them something hot, and by the time that we'd all agreed it would have been over. I'm not proud of it.`,
     amara: n => `Amara: I'd have roared at somebody. Then I'd have done just what you did, or the other thing, and I'd have cried after. I don't know, love. I'm glad it wasn't me.`,
     sela: n => `Sela: I would have refused to choose. I was proud of that, for a long time. I think now that it is also a choice, and that somebody else pays for it.`,
-    vess: n => `Vess: I had nobody to lose, where I was. That's the one thing that was easy about it. I don't know what I'd have done. I think I'd have asked you.`
+    vess: n => `Vess: I was by myself for six years. I never had to choose for anybody else. I don't know what I'd have done. I think I'd have asked you.`
   }
 };
 const ICE_GAVE = {
   say: {
-    jiro: n => `Jiro: I had it down as correct. I can change it. I'd sooner not, if it's all the same to you. Everybody's on the list at night.`,
+    jiro: n => `Jiro: I had it down as the right decision, and I'd sooner not change it. I count everybody at night. It comes to the same number every time.`,
     mira: n => `Mira: You weren't wrong. It cost a lot. Those are different columns. You keep adding them together.`,
     lena: n => `Lena: No. You weren't. I've counted heads every night since, and it always comes out right. Do you know how often I've had that? Never. Once.`,
     elias: n => `Elias: No. Nobody died of it. I've checked. I miss ${n}. I'd miss a person more.`,
@@ -203,14 +203,14 @@ registerScenes({
     },
     get choices() {
       const finder = warmFinder(), walker = warmWalker(), pair = warmPair(), name = finder ? crewFirstName(finder) : "somebody";
-      const no = who => `${crewFirstName(who)}: ${yearWhy(who)}`, asked = [];
+      const no = who => `${crewFirstName(who)}: No. ${yearWhy(who)}`, asked = [];
       if (walker && walker === finder && yearWill(finder)) asked.push({ who: finder, text: WARM_YES[finder] });
       else if (walker && walker === finder) asked.push({ who: finder, text: no(finder) }, `Nobody else says anything at all. It goes on for some time.`, { who: finder, text: WARM_ANYWAY[finder] });
       else if (walker) asked.push({ who: finder, text: no(finder) }, yearWill(walker) ? `That's a no. You look down at the map. Then somebody pulls out a chair.` : `That's a no. You ask the others, one at a time, and it's no all the way round the table. Then somebody stands up.`,
         { who: walker, text: (yearWill(walker) ? WARM_YES : WARM_ANYWAY)[walker] });
       const grudge = pair.find(who => !yearWill(who));
       return [
-        { text: `Ask ${name} to come with you. ${finder ? yearHe(finder) === "he" ? "He found it, so he" : "She found it, so she" : "They"} can say no to your face.`, next: "year_ice", flag: { year_walk: walker || "wait" },
+        { text: `Ask ${name} to come with you. It's two days on the ice, and ${finder ? yearHe(finder) : "anybody"} can say no.`, next: "year_ice", flag: { year_walk: walker || "wait" },
           ...(walker ? { affinity: { [walker]: 2 } } : {}), reply: asked.length ? asked : [`Nobody wants to go. The map stays on the table.`] },
         { text: `Ask ${pair.length > 1 ? whatRemainsJoinNames(pair.map(crewFirstName)) : "two others"} to go. You'd stay here, and wait up.`, next: "year_ice", flag: { year_walk: "pair" },
           reply: [grudge ? { who: grudge, text: `${no(grudge)}\n\nThen ${yearHe(grudge)} looks at the map again. ${yearHe(grudge) === "he" ? "He goes" : "She goes"}, and tells you that it's for the rock, and not for you.` } : `They both say yes, and then they both look surprised. Nobody had asked them for anything so nicely before.`,
@@ -243,7 +243,7 @@ registerScenes({
       const lost = iceLost(), about = lost ? crewFirstName(lost) : iceGave().it, who = state.flags.year_walk, near = ICE_OPENS[who] ? { affinity: { [who]: 2 } } : {};
       const go = (how, text, more = {}) => ({ text, next: "year_book", flag: { year_ice: how }, ...more, reply: iceReply(how) });
       return [
-        go("say", lost ? `Say that you were wrong. It was your order, and ${about} isn't here.` : `Say that you were wrong. They all paid for it, and you never asked.`, near),
+        go("say", lost ? `Say that you were wrong. The choice was yours, and ${about} isn't here.` : `Say that you were wrong. They all paid for it, and you never asked.`, near),
         go("stand", lost ? `Say you'd do it again. You had the others to think of.` : `Say you'd do it again. Nobody died of it, and that's what it bought.`),
         go("ask", `Ask ${ICE_OPENS[who] ? `what ${yearHe(who)}'d` : "what they'd"} have done. You've never asked anybody that.`, near)
       ];

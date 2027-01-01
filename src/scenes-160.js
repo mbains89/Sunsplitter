@@ -24,9 +24,9 @@ function yearAngriest() { return YEAR_KEYS.filter(isAlive).sort((a, b) => opinio
 // Would they, if you asked? Whoever is wary of you says no. Everybody else can be talked to.
 function yearWill(who) { return isAlive(who) && !isWary(who); }
 const YEAR_NO_REASON = {
-  lena: "I've got a list as long as your arm, and you're not on it today.", elias: "I've got my reasons. They're about the air.", mira: "I'd be thinking about the pump the whole time.",
-  tomas: "I'd rather not, if it's all the same to you.", amara: "I've my hands full, and you never looked to see what with.", jiro: "I've thought about it, and it comes out as no.",
-  sela: "I do not want to. That is the whole reason.", vess: "I don't want to. I'm practicing saying it."
+  lena: "There's no one thing. There's a list of small ones, and you never asked to see it.", elias: "No one reason. A lot of small ones. You never asked.", mira: "I can't give you one cause. It's a lot of small ones, and you never asked about any of them.",
+  tomas: "Oh, it isn't any one thing. It was a good many little ones, and you never came and asked.", amara: "It's no one thing. It's a hundred small ones, and you never once asked me.", jiro: "It isn't one thing. I counted nineteen small ones. You hadn't asked, so I didn't say.",
+  sela: "It is not one thing. It was a lot of small ones, and you never came to ask.", vess: "It isn't one thing. It's lots of little ones. You never asked, so I put them in the log."
 };
 // Why not, in their own mouth and in one line: the heaviest thing that they hold against you in this run.
 function yearWhy(who) {
@@ -48,10 +48,10 @@ const YEAR_NO = {
   elias: { easy: `No. I've walked round this ship every night since we landed. There's nobody out there. I'd like to sleep.`, hard: `No. Put somebody else down.` },
   mira: { easy: `No. The filters were done on Tuesday. You've read out the same list three days running. I'd like to do something that needs doing.`, hard: `No. I'll do it if it needs doing. I won't do it because you read it out.` },
   tomas: { easy: `Do you know, I don't think I will. I'd like to sit down tomorrow. I haven't sat down since the landing, and I've been looking at that chair.`, hard: `No, thank you, Commander. I think that I'd rather not.` },
-  amara: { easy: `No, love. I'll not. I've beans to talk to, and there's seven people here who can change a filter.`, hard: `No, Commander. I don't believe I will.` },
+  amara: { easy: `No, love. I'll not. I've beans to talk to, and everybody else here knows how to change a filter.`, hard: `No, Commander. I don't believe I will.` },
   jiro: { easy: `I'd rather not. I've done it eleven times out of forty. That's more than my share. I've got a chart, if anybody would like to see it.`, hard: `No. I've nothing to add to that.` },
-  sela: { easy: `No. I would like to go outside instead. I have stood on the ground for nineteen minutes, and I have been here for forty-one days.`, hard: `No. I will not.` },
-  vess: { easy: `No, thank you. Status: I'd like to go outside instead. I've stood on the ground for nineteen minutes, total, in forty-one days. It's a very small mutiny.`, hard: `No. I've never said it to you before. I've been saying it to the log.` }
+  sela: { easy: `No. I would like to go outside instead. I do not want to fetch ice, or to mend anything. I only want to stand on the ground.`, hard: `No. I will not.` },
+  vess: { easy: `No, thank you. Status: I'd like to go outside instead. Not to fetch ice. Only to stand on the ground, and look at it. It's a very small mutiny.`, hard: `No. I've been practicing that on the log all day.` }
 };
 // What it comes to, said by somebody else at the table.
 const YEAR_ASKS = {
@@ -138,7 +138,7 @@ ${{ noor: `In the vault there's one light that's a different color from the othe
 const YEAR_CLOSING = {
   lena: `Lena signs off on the radio at twenty-two hundred, wherever you both are. "Still here," she says. She used to say it as a joke. "You?"`,
   elias: `Elias has made two keys for the same door. "One for each house," he says. He gives you yours. There's nobody on this world to lock out, and you both know it.`,
-  mira: `Mira has written down how long it takes to walk from one lamp to the other. She has done it nine times. "It's shorter when you're at the end of it," she says. "I can't find the error."`,
+  mira: `Mira has worked out how long it takes to walk from one lamp to the other, each way. "It's shorter coming back to you," she says. "I can't find the error."`,
   tomas: `Tomas lays your place every night, whether you're there or not. "It isn't for you," he tells you. "It's so that the others leave you some."`,
   amara: `Amara has a row of beans with your name on a stick at the end. They're the worst beans in the place. "They'll come on," she says. "You did."`,
   jiro: `Jiro has put both of the houses on the map, and a line between them. He has gone over the line so many times that it has come through onto the next page. "That's only the way home," he says.`,

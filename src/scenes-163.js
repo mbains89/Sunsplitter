@@ -74,7 +74,7 @@ const HOUSE = {
     oneSays: [`It's up in two days. Vess wants to know which side of the bed is hers. You tell her that she can pick. She tries them both, and then she tries the middle, which has you in it.`,
       `Vess: Log entry. Position: here. Heading: none. Speed: none. Crew, two, and one of them has very cold hands.`,
       `A bit later, in the dark, she laughs. The joke was hers. She'd only just got it.`],
-    twoSays: [`It's up in two days. At twenty-two hundred there's a knock on your side. You let her wait, as she once said that she'd like to do to somebody.`,
+    twoSays: [`It's up in two days. At twenty-two hundred there's a knock on your side. You take your time getting there. She likes it that there's a door to wait at.`,
       `Vess: It's me! It's only me. I've come a long way. It was nearly a meter. Can I stop the night?`]
   },
   amara_tomas: {
@@ -209,7 +209,7 @@ function houseVoices(lines, n) {
 function houseExtra() {
   const third = doorThird(), also = houseAlso(), out = [];
   if (third && isAlive(third)) out.push(`${crewFirstName(third)} is leaning on the wall outside the chalk, and hasn't been forgotten. The bed has been drawn for three.`);
-  if (also) out.push(`There's one shelf, over the bed. ${HOUSE_KEPT[also].charAt(0).toUpperCase() + HOUSE_KEPT[also].slice(1)} is on the plan for it already. You didn't ask for that.`);
+  if (also) out.push(`There's one shelf, over the bed. Somebody has already drawn what goes on it: ${HOUSE_KEPT[also]}. You didn't ask for that.`);
   return out.join(" ");
 }
 // Spoken lines are written "Name: words". The reply wants to know whose they are.
@@ -221,7 +221,7 @@ function houseReply(lines) {
 }
 function houseGiveReply() {
   const pair = housePair(), who = houseGuest(), mine = doorPeople();
-  const you = mine.length ? `You go back to ${state.flags.winter_door === "ours" ? `the room with the door on it` : `the bunk and the blanket on a wire`}. ${mine.length > 1 ? `Nobody minds. There's some complaining about elbows.` : `${crewFirstName(mine[0])} says that it was the right thing to do, and that your elbows are a disgrace.`}` : `You go back to your own bunk. Somebody has left the cake on it.`;
+  const you = mine.length ? `You go back to ${state.flags.winter_door === "ours" ? `the room with the door on it` : `the bunk and the blanket on a wire`}. ${mine.length > 1 ? `Nobody minds. There's some complaining about elbows.` : `${crewFirstName(mine[0])} says that it was the right thing to do, and that your elbows are a disgrace.`}` : `You go back to your own bunk. Somebody has made it for you, and put an extra blanket on.`;
   if (pair.length) return [`You give them the chalk. ${whatRemainsJoinNames(pair)} look at the plan, and then at each other, and then they both start to rub out the same wall.`,
     `It's up in two days. Nobody sees them until the day after that. When they come out they've got each other's socks on.`, you];
   if (!who) return [`There's nobody here who isn't asked in already. So it goes up, and whoever's coldest has it for the night. There's a good deal of shivering at supper, and some of it's real.`];
@@ -282,7 +282,7 @@ registerScenes({
       if (kind === "lost") {
         const on = crewFirstName(lost);
         return [
-          go("one", `I do. Put ${on}'s name up. It was going to be for both of us.`, [`It's up in two days. There's one shelf, and you put ${HOUSE_KEPT[lost]} on it. You sleep on your own side. You'd thought that you might not.`,
+          go("one", `I do. Put ${on}'s name up. It was going to be for both of us.`, [`It's up in two days. There's one shelf, and there's one thing on it: ${HOUSE_KEPT[lost]}. You sleep on your own side. You'd thought that you might not.`,
             `In the morning there are two cups of tea on the step. Somebody made the second one out of habit, and then hadn't the heart to take it away. You drink them both.`]),
           give,
           go("none", `Nobody lives in it. Anybody can go in and sit with a name.`, [`It's up in two days. There's a bench in it, and a lamp, and ${HOUSE_KEPT[lost]}. For two days nobody goes in.`,
