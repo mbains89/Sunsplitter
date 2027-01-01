@@ -104,8 +104,8 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
       : `But the lock was put in by one department, and the wall was put in by Maintenance, and there's a panel. It ought to be drive tables in there, and it isn't.\n\n`;
     t += `It's a guest list. It has drafts. There's a timetable for the boarding, and a column that says who goes first, and a graph of the air running out. The graph has a date on it, and the date is weeks before the sirens. The people at the pads were told hours. A few of them were told two days, to stop them running. Somebody upstairs had already done the seating.\n\n`;
     if (isAlive("jiro")) t += `Jiro goes down the column with a pencil. "It isn't a list of who was near," he says. "It's a spread. One of each. You'd do the same with rocks."\n\n`;
-    if (isAlive("elias")) t += `"So nobody forgot the ones in the empty bunks," says Elias. "Somebody left them out. I can work with that. It's when it's nobody's fault that people go to pieces."\n\n`;
-    if (isAlive("lena")) t += `"You can call them what you like," says Lena. "They all bleed the same. Mind how you tell them."\n\n`;
+    if (isAlive("elias")) t += `"So nobody forgot the ones in the empty bunks," says Elias. "Somebody left them out. I can work with that. They'll want a name, and it'll keep them busy for a week."\n\n`;
+    if (isAlive("lena")) t += `"You can call them what you like," says Lena. "I'll be calling them patients. Mind how you tell them."\n\n`;
     return t + `The vault is on the first page. It has the good berth. Everybody else is under OTHER.`;
   },
 
@@ -138,7 +138,7 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
     if (!isAlive("sela")) return `There's half a yellow circle on the bulkhead. It was going to be number eleven. When people wipe the wall down, they go round it.\n\nThen one morning the other half is there. It's a bit flat at the bottom. Whoever did it has taken the tin along to where number twelve goes.`;
     const f = state.flags; // SUN-SELA-ARC-01
     let t = `You go past Sela on Tuesday, and she's painting a yellow circle. You go past her again on Wednesday, and it's the same one.\n\n"It is number twenty-three," says Sela. She's using a very small brush. "It is the last on the card, and then that will be all that I was given to do. The man who was to tell me what came next did not get aboard." She does a little more of it, and stops, and lets it dry.\n\n`;
-    t += f.power === "cut" ? `"There was a sunrise here every morning, on the panels," she says. "You asked me, and I turned it off. I still wake up for it. So I may as well do some of this."\n\n` : `Behind her the panels start on their sunrise. She waits politely until it's over. "It is not true," says Sela, "but it is always on time."\n\n`;
+    t += f.power === "cut" ? `"There was a sunrise here every morning, on the panels," she says. "You asked me, and I turned it off. I still wake up for it. So I may as well do some of this."\n\n` : `Behind her the panels start on their sunrise. She waits politely until it's over. "It is only a lamp," says Sela, "but I do not like to talk over it."\n\n`;
     if (f.sela_attention === "ignored") t += `You came past her here once, and you kept going. She has moved her things in to the wall, so that there's more room to do it.\n\n`;
     if (f.sela_attention === "present" || hasMark("sela", "spoken")) t += `There's a second cloth folded on the deck beside hers. It's for your knees.\n\n`;
     t += `"I have been in to look at the vault," she says. "It is very quiet, and there are a great many of them. I thought that I might read to them. One name every day, or the number, if there is not a name. It is not on the card. Nobody has said that I should." She turns round to look at you. "Can one do that? Can one just decide?"`;
@@ -313,7 +313,7 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
       isAlive("lena") && f.crisis === "vent" && `Lena: I can treat thin, and I can treat half blind. I couldn't treat the lower ring.`,
       was)}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-      t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
+      t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "I looked you up in the book, love, when the air got thin. I'd still lend to you."`;
     }
     return `${t}\n\n${mira ? `Mira: Do we go back for him?` : `Do you go back for him?`}`;
   },
@@ -552,7 +552,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
       isAlive("sela") && `Sela: He has been keeping a garden for people who could not see it. I would like to tell him that we can see it now.`,
       was)}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-      t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
+      t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "Your page is as well. I'd a look at it last night, when I couldn't get a breath."`;
     }
     return `${t}\n\n${mira ? `Mira: Nine hours. Do I open the valve?` : `Nine hours. Do you open the valve?`}`;
   },

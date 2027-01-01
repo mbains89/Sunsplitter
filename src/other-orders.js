@@ -200,7 +200,7 @@ Then she does the last bit of it, where you'd missed.` }] },
     2: { key: "would", instead: c => c.flag && c.flag.said_brief === "down", flag: { said_brief: "would" }, alive: "jiro", affinity: { jiro: 3 }, text: `"What would you do, Jiro?"`,
       reply: () => [`Nobody has asked him that for a long time. He looks at the chart, and then at the stores, and then at all of you.`, { who: "jiro", text: `Jiro: I'd go and look. I've had nineteen days of it out of one window. It's the only thing out there that stayed where I'd put it.` }] },
     3: { key: "ten", instead: c => c.flag && c.flag.said_brief === "rest", flag: { said_brief: "ten" }, alive: "jiro", affinity: { jiro: 4 }, text: `"I'll remember the ten."`,
-      reply: () => [`You write it on the back of your hand, with his pencil. TEN.`, { who: "jiro", text: `Jiro: That's two of us, then. A number's a good deal safer with two.` }] }
+      reply: () => [`You write it on the back of your hand, with his pencil. TEN.`, { who: "jiro", text: `Jiro: That's two of us, then. It washes off. I'll ask you again tomorrow.` }] }
   },
   tomas_break: {
     2: { key: "nightly", instead: c => c.flag.tomas === "living", alive: "tomas", mark: { tomas: "held" }, affinity: { tomas: 4 }, text: `"Always. Ask me every night, if you like."`,

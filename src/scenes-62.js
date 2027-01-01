@@ -25,7 +25,7 @@ const DRIFT_FIRST = {
   mira: `Mira holds a wrench out at arm's length, opens her fingers, and watches it stay there. She takes it back and does it again. She has known that it would do that since she was nine years old.`,
   tomas: `Tomas lets go of the rail one finger at a time. When he gets to the last one he makes a noise that carries the length of the deck.`,
   amara: `Amara's hair goes everywhere at once. "Oh, that's grand," says Amara, from somewhere inside it.`,
-  jiro: `"Up is a convention," says Jiro, upside down. "It's been suspended."`,
+  jiro: `"You're a hundred and seventy degrees out," says Jiro, upside down. "Or I am."`,
   sela: `Sela has begun to tilt, very slowly, with her hands folded. She does not correct it. She appears to be waiting to see where it goes.`,
   vess: `Vess doesn't do anything. She was at this end of the corridor, and now she is at the other. Nobody saw her push.`
 };
@@ -35,7 +35,7 @@ const DRIFT_MIRA_HANDS = `Mira holds a wrench out between her two bandages, and 
 
 // How each of them wins it. Vess would win every time, so she gives the others a start and comes second.
 const DRIFT_WIN = {
-  jiro: `Jiro wins. He touched the wall once, at a place that he had marked beforehand with tape. "I don't race," he says. "I arrive."`,
+  jiro: `Jiro wins. He touched the wall once, at a place that he had marked beforehand with tape. "I wasn't racing," he says. "I was checking the tape."`,
   amara: `Amara wins, sideways, with her eyes shut. She would like it known that she doesn't recall any of it.`,
   tomas: `Tomas wins. He is a big man, and once he's going there is nothing on that ship that could stop him, and it turns out that this includes Tomas.`,
   mira: `Mira wins by four meters. "Everyone else was steering," she says. "There's nothing to steer with."`,
@@ -221,7 +221,7 @@ It needs the Commander's initials.`,
       const who = isAlive("jiro") ? "jiro" : "sela";
       return [
         { text: "Pick one. Look at it until the bell.", next: "act3_spine_next", trust: { [who]: 4 }, effects: { cohesion: 2 }, reply: [`You pick one that isn't bright, low down, on the left. You look at it for thirty-one minutes. You will know it again.`, DRIFT_DOWN] },
-        { text: isAlive("jiro") ? "Ask Jiro which one is home." : "Ask Sela to choose one for the ship.", next: "act3_spine_next", affinity: { [who]: 5 }, reply: [{ who, text: isAlive("jiro") ? `He doesn't point at the Sun. He thinks about it, and then he raps with one knuckle on the frame of the window. "Plus or minus nothing," says Jiro.` : `She takes a long time over it. The one she chooses is small and quite yellow. "That one," Sela says. "It is the only one that I can see without moving my head. I think that is how most homes are chosen."` }, DRIFT_DOWN] }
+        { text: isAlive("jiro") ? "Ask Jiro which one is home." : "Ask Sela to choose one for the ship.", next: "act3_spine_next", affinity: { [who]: 5 }, reply: [{ who, text: isAlive("jiro") ? `He doesn't point at the Sun. He thinks about it, and then he raps with one knuckle on the frame of the window. "Plus or minus nothing," says Jiro.` : `She takes a long time over it. The one she chooses is small and quite yellow. "That one," Sela says. "It is the only one that I can see without moving my head. I would like home to be easy to find."` }, DRIFT_DOWN] }
       ];
     }
   },

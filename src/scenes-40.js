@@ -18,7 +18,7 @@ registerScenes({
   priority_ration: {
     get text() {
       let t = `You read out the rations yourself, standing up. It's half portions, and the water is measured, and nobody keeps anything back.`;
-      if (isAlive("lena")) t += `\n\nLena: Good. And if anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient.`;
+      if (isAlive("lena")) t += `\n\nLena: Good. And if anybody goes without to be noble, I want the name. I'll feed them myself, with a spoon.`;
       if (isAlive("sela")) t += `\n\nSela: This does not taste of anything.\n\nShe tries it again, to be fair to it.${isAlive("amara") ? `\n\nAmara: It's not meant to, love. It's when it does that you want to tell me.` : ` Nobody argues.`}`;
       return t + `\n\nAt supper you're served last. ${isAlive("elias") ? `Elias looks into your bowl, and he doesn't hide it. ` : `Everybody looks into your bowl. `}It's half full, like the others. After that, people start to eat.`;
     },
@@ -34,8 +34,8 @@ registerScenes({
       if (mira) t += `\n\nMira: I have one. It's a planet, and it hasn't got a star. It's been going along in the dark by itself. It says 'possible subsurface ocean.' It doesn't say how possible.\n\nMira: It's fourteen months at current thrust, if I ever get you any.`;
       else t += `\n\nThe board has found one planet. It hasn't got a star, and it's fourteen months away.`;
       if (elias) t += `\n\nElias: I've had worse postings.${mira ? `\n\nMira: Name one.\n\nHe thinks about it for the rest of the meeting.` : ``}`;
-      if (isAlive("lena")) t += `\n\nLena: Fourteen months. That's a prognosis. I can work with a prognosis.`;
-      if (isAlive("sela")) t += `\n\nSela: It has no sun. Then it is as well that somebody is bringing one.`;
+      if (isAlive("lena")) t += `\n\nLena: Fourteen months. That's longer than I usually get to give people.`;
+      if (isAlive("sela")) t += `\n\nSela: It has no sun. I will have to bring more paint.`;
       return `${t}\n\n${mira ? `Mira: Do I set the course?` : `Do you set the course?`}`;
     },
     choices: [
@@ -65,7 +65,7 @@ Amara: I can light the whole bay again, but it comes off life support. Or I can 
 Amara: If it's the one row, you're to pick it. I'll turn off the rest for you, love, but I won't choose.`;
     },
     choices: [
-      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `Amara stands in the light for a moment with her eyes closed.\n\nAmara: You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning.` }] },
+      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `Amara stands in the light for a moment with her eyes closed.\n\nAmara: You saw nothing. And it wasn't free, love. You'll see the lights in the ring by morning, and you'll hear about it.` }] },
       { text: "Light one row, and lose the rest. You pick which.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says.` }] },
       { text: "Neither. Build a smaller garden out of the dead racks.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck. "Smaller and smarter," says Amara. "Like the rest of us. Pass me that coupling, love. You may as well be useful."` }] }
     ]

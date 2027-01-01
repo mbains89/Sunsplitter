@@ -270,7 +270,7 @@ It should take four people a shift. It takes you three days. You come out to sle
       { text: "Do frame twelve as well. It isn't on the list.", next: "breath_after", trust: { mira: 5, elias: 4 },
         reply: [`It takes you another four hours. When they pull you out by the ankles you can't open your hand, so the scraper comes with you.`, { who: "mira", text: `"Twelve was clean before you started," says Mira. She writes it on the board anyway, with the time, and your name.` }] },
       { text: "Come out.", next: "breath_after", trust: { lena: 5 },
-        reply: [`You come out backward, a hand's width at a time. The people in the corridor move back to let you through, and somebody has put a chair there.`, { who: "lena", text: `"Sit," says Lena. "That isn't a suggestion, it's the only order you're getting today."` }] }
+        reply: [`You come out backward, a hand's width at a time. The people in the corridor move back to let you through, and somebody has put a chair there.`, { who: "lena", text: `"Sit," says Lena. "I'm giving the orders today."` }] }
     ]
   },
 

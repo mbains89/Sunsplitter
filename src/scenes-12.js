@@ -34,8 +34,8 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       // SUN-WEAK-SCENES-01: how the lower ring was written up is the first thing he has read about you
       if (state.flags.ring === "fault") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure.`;
       else if (state.flags.ring === "carried") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and that you went in afterward and carried them out yourself. I don't know what I think of you. I know that you went back.`; // SUN-REVIEW-STORY-01
-      else if (state.flags.ring === "named") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down.`;
-      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: What you tell the others is up to you, and what I've told you is true. Those two don't have to match. What will you tell them?`;
+      else if (state.flags.ring === "named") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what to make of you yet. Most people would have left that word out.`;
+      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: That's the truth, and now you've had it from me. I won't ask you to tell the others the same. What will you tell them?`;
       return t;
     },
     choices: [
@@ -69,7 +69,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
         t += `\n\n${firstSaid(
           isAlive("amara") && `Amara gets in first. "A third of it's gone, and two-thirds of it's green," she says. "I've had worse than that off people who'd nothing to be sorry for."`,
           voice("elias", `"He's alive," says Elias. "That's worth some seeds." He nods at Tomas, once, and that's him finished with it.`),
-          voice("sela", `"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I think that the seeds would have agreed to it. They cannot say so. I am saying it for them."`),
+          voice("sela", `"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I would have eaten them too. I would have said their names first."`),
           `Nobody says anything. Somebody has put a cup of something hot where he can reach it.`)}`; // SUN-GEMINI-FULL-01
         t += `\n\nTomas had got himself ready for something else. He thanks you afterward, by the sink, and he calls you by your name.`;
       }

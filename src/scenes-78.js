@@ -182,7 +182,7 @@ After each name there is one fact. Couldn't whistle. Took sugar. Cheated at dice
 
 At the bottom somebody has written "Vess". They've left a space after it, and the pencil.`;
       if (isAlive("jiro")) t += `\n\n"It should be exact," Jiro says. He's looking at the pencil, and not at you. "Hers were."`;
-      else if (isAlive("sela")) t += `\n\n"It should be true," says Sela. "It does not have to be kind."`;
+      else if (isAlive("sela")) t += `\n\n"You may put a rude one," says Sela. "It should be true."`;
 
       return t;
     },

@@ -27,7 +27,7 @@ const AWAY_NOTES = {
     [c => c.crisis, "You've been out for {away}. I'd have woken you if I'd thought it would help. Everybody's pulse is too fast, and nobody has moved. They're waiting for you, and so am I."],
     [c => c.loss, "Let them sleep, I told everybody. You've had {away}. Nothing got worse, I looked. Drink the water before you stand up."],
     [c => c.here, "You stopped in the middle, and you've been out for {away}. Your pulse is fine. Mine isn't. I haven't gone anywhere."],
-    [c => c.answered, "You've been out for {away}. That isn't idleness, it's treatment. I've told the others that it's catching."],
+    [c => c.answered, "You've been out for {away}. Good. I've told the others that it's catching."],
     [c => c.love, "You've been out for {away}. I took your pulse. Then I took it again, for no medical reason. Eat something, and come and find me."],
     [null, "You've been out for {away}, and you needed it. Nobody has bothered you, because I stood in the door. Eat something before you decide anything."]
   ],
@@ -35,15 +35,15 @@ const AWAY_NOTES = {
     [c => c.crisis, "You were gone for {away}. I held the door. Nothing came through it. It's still your order."],
     [c => c.loss, "You were gone for {away}. I did the doors. I told them to leave you be."],
     [c => c.answered, "You were gone for {away}. It was quiet. I walked the ship twice. I sat down once."],
-    [c => c.ring, "You were gone for {away}. Nothing moved. I don't like it when nothing moves. Your boots are by the hatch."],
+    [c => c.ring, "You were gone for {away}. Nothing moved. I went round again, to be sure. Your boots are by the hatch."],
     [null, "You were gone for {away}. Nobody came in. I was by the door."]
   ],
   mira: [
     [c => c.crisis, "You were out for {away}. I've read every gauge twice, and they've all stayed where you left them. I don't understand it. I've decided not to touch anything."],
     [c => c.loss, "You were out for {away}. I turned off the loud pump, so that you could sleep. We don't need it until tonight. I checked."],
-    [c => c.here, "You stopped, and it's been {away}. I've kept everything at temperature. That isn't a figure of speech. I turned the heater up."],
+    [c => c.here, "You stopped, and it's been {away}. You weren't moving, so I turned the heater up two degrees. I'll turn it down now."],
     [c => c.answered, "You were out for {away}, and nothing broke. I've written that down. It's a record."],
-    [c => c.love, "You were out for {away}. You said my name once, and 'coolant' twice. I've decided that the two are related."],
+    [c => c.love, "You were out for {away}. You said my name once, and 'coolant' twice. So I went and checked the coolant."],
     [c => c.ring, "You were out for {away}. I mended your chair. You were in it. Two screws, and you didn't wake up."],
     [null, "You were out for {away}. I came to ask you about a valve, and I've worked it out since. It was a good question, though."]
   ],
@@ -63,9 +63,9 @@ const AWAY_NOTES = {
     [null, "You've been out for {away}, love. I ate your toast. Nobody saw me do it, so it's your word against mine."]
   ],
   jiro: [
-    [c => c.crisis, "Elapsed: {away}. Everybody has held position. I didn't know that people could. There's a chair for you by the chart."],
+    [c => c.crisis, "Elapsed: {away}. Nobody has moved. I've been round twice to check. There's a chair for you by the chart."],
     [c => c.loss, "Elapsed: {away}. I didn't know what to write to you, so I've written the time. The rest will keep."],
-    [c => c.answered, "Elapsed: {away}. Drift: none. I checked it by the stars, and then I checked it by you. You hadn't moved either."],
+    [c => c.answered, "Elapsed: {away}. Drift: none. I took the fix three times. I only needed the one."],
     [null, "Elapsed: {away}. We're where we were. I left the hatch open, so that you'd hear people."]
   ],
   sela: [
@@ -79,7 +79,7 @@ const AWAY_NOTES = {
   vess: [
     [c => c.crisis, "Log. No orders for {away}. All hands holding. Nobody has mutinied. I did ask."],
     [c => c.loss, "Log. Commander asleep, {away}. Nothing to report. I've got the next watch as well. Stay where you are."],
-    [c => c.here, "Log. Commander stopped mid-maneuver, {away} ago. I'm holding position. I'd like it noted that I'm very good at holding position."],
+    [c => c.here, "Log. Commander stopped mid-maneuver, {away} ago. I'm holding position. My foot has gone to sleep. Still holding."],
     [c => c.answered, "Log. Commander asleep, {away}. No alarms. No callers. Some snoring. I've entered it as engine noise."],
     [c => c.love, "Log. Commander asleep on my good arm, {away}. I can't feel it. The arm, I mean."],
     [null, "Log. Commander asleep, {away}. All quiet. I had your chair for a bit. It's better than mine. You can have it back."]

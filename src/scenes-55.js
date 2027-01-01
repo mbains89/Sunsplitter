@@ -217,7 +217,7 @@ registerScenes({
       if (state.promises.tomas === "broken" && isAlive("tomas"))
         t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says.\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
-        t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
+        t += `Tomas reads down what it cost, to the bottom of the page. "Whatever you want done next, you need only ask me the once," he says.\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
       t += postsAfterLine(); // SUN-POSTS-01
       t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. Nobody puts a hand on it.`

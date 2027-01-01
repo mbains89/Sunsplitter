@@ -292,7 +292,7 @@ You tell her that you got one. You think that it was a boat.
 
 Half a beat.
 
-"I know what kind sounds like," says Vess. "It has a gap in front of it."
+"There was a gap first," says Vess. "I do radio, Commander. I notice a gap."
 
 She gives you the paper, and stands with her hands behind her back.
 

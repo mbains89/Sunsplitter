@@ -132,16 +132,16 @@ registerScenes({
       } else if (state.flags.pursuit_amara_cost === "half") {
         t += `Amara: Half a cycle of a contaminated vent, held back for the roots. You beat me down to that. It cost the ship a little, and it got you a little. It's an honest half, love.\n\n`;
       } else {
-        t += `Amara: There's nothing down against you here, love. There's only the date.\n\n`;
+        t += `Amara: There's nothing down against you here, love. I've put the date, and I'm still waiting.\n\n`;
       }
       if (state.flags.hydro === "full") t += `Amara: Margin given to the green, when the ship wanted it for something else. That's to your credit.\n\n`;
       if (state.flags.breath_answer === "garden") t += `Amara: The garden, spent on breathing. That's to your credit as well, and it took me two goes to write it.\n\n`;
-      if (state.promises.amara === "kept") t += `Amara: You gave me your word about the vent, and then there was somebody behind it. Kept. That isn't credit, love. That's only what a word's for.\n\n`;
+      if (state.promises.amara === "kept") t += `Amara: You gave me your word about the vent, and then there was somebody behind it. Kept. I went over that one twice, love, so it'd come out darker.\n\n`;
       else if (state.promises.amara === "broken") t += `Amara: You vented a pocket, and there was somebody breathing in it. Broken. I don't put that on your page. I put it on mine, with the things that I'll not forget.\n\n`;
       else if (state.promises.amara === "made") t += `Amara: And there's a promise. Not called yet, so not read.\n\n`;
       t += `She puts her hand down flat on the page.\n\n`;
       // Same read as the absolution hour: a withheld Amara says the harder thing.
-      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'm saying it kindly. I'm still saying it.\n\n`;
+      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'd not bother telling you if I didn't like you.\n\n`;
       t += `Amara: I'll not add it up for you. I only wanted you to know that somebody's keeping it. Do I leave it open?`;
       return t;
     },
@@ -173,7 +173,7 @@ registerScenes({
       if (state.flags.amara_page === "open") {
         t = `Amara: Open, then. Interest runs on an open page, and I'll not pretend that it doesn't. I'll not charge it tonight.\n\nShe marks the place with a seed packet, and she puts the book back behind the trays.`;
       } else if (state.flags.amara_page === "closed") {
-        t = `She rules a line under the last entry. She has a ruler that's only for that.\n\nAmara: Closed isn't forgiven, love. It only means that I've stopped counting. You'll learn the difference the first time that you want me to start again.`;
+        t = `She rules a line under the last entry. She has a ruler that's only for that.\n\nAmara: I've stopped counting, love, and that's all I've done. Don't go thinking that you're forgiven.`;
       } else {
         t = `She turns the book round. Her own page goes on and on, and nobody on it is aboard.\n\nAmara: That's one street in Lagos, mostly. They all owed me something. None of them paid, because they're dead. I'm not complaining. It's what the book's for.${state.promises.amara === "broken" ? ` And there's one off this ship, and the ink's not dry.` : ""}\n\nShe takes it back before you can read the names.\n\nAmara: Yours is short. Keep it short.`;
       }

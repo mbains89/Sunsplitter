@@ -126,7 +126,7 @@ Lena: That'll be me. ${firstSaid(
 
   act3_lethal_lena_sterile: () => `Lena opens the packs herself, because you'd only tear them. The circuit leaks, and she swears at it, quietly, and for some time. The third time, the trace on the wall comes down under the red line.
 
-"That'll do," she says. "I'm not better. I'm working." She looks past you, at the hatch. "Is that somebody waiting? Send them in."`,
+"That'll do," she says. "I'm still ill, but I can stand up." She looks past you, at the hatch. "Is that somebody waiting? Send them in."`,
 
   act3_lethal_lena_power: () => `You can hear the outer pumps stopping, one after another, all the way down in the vault. The number there drops by ten. In medical the lamps get brighter, and Lena's trace comes down under the red line.
 
@@ -143,7 +143,7 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
 
 "You're the hands tonight," she says. "I'm the auditor. There's one person aboard who can find things in here with the lights off, and that's bad practice."
 
-You call it out by lot and she says yes, or she says nothing until you've looked again. There's a box marked DO NOT USE. "It's not a warning," she says. "It's a lot number with an opinion."
+You call it out by lot and she says yes, or she says nothing until you've looked again. There's a box marked DO NOT USE. "It's stock," she says. "It can be as rude as it likes."
 
 On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. Then she writes it down, with the time. Her writing goes downhill a little at the end. "Next shelf," she says.
 
@@ -249,7 +249,7 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
     let t = `${second ? `Somebody has been round the small tanks with a dipstick again. It comes to one more trip.` : `The small tanks have a hand's width of fuel in the bottom. It's enough to go and look at something.`} There are two somethings. ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
     if (second && f.course === "blister" && isAlive("jiro")) t += `\n\nJiro: Two positions. They're very good ones. Nobody ever says so.`;
     else if (isAlive("jiro")) t += `\n\nJiro: They're both exactly where I say they are. I've never liked guessing out loud.`;
-    else if (second && isAlive("elias")) t += `\n\nElias: Pick one. I still think about the last lot.`;
+    else if (second && isAlive("elias")) t += `\n\nElias: Pick one. Don't ask me next week what the other one was. I won't know.`;
     else if (isAlive("elias")) t += `\n\nElias: There's fuel for one. So we'll never know if it was the right one.`;
     return `${t}\n\n${mira ? second && courseSeen().length ? `Mira: Or the hull could have it. There's a frame aft that moves. Which is it?` : `Mira: Or the hull could have it. Which is it?` : `Which one do you spend it on?`}`;
   },
@@ -283,7 +283,7 @@ Mira: It's the ring, being nudged, every six hours. A sensor can go wrong, but i
     } else if (isAlive("elias")) {
       t = `Elias has taken on the wear log, because nobody else had the hours for it.
 
-Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six hours, and then it does it again. It's done it for nineteen days. Nobody told it to. Somebody's telling it to.`;
+Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six hours, and then it does it again. It's done it for nineteen days. Nobody aboard is doing it. I've asked them all.`;
     } else {
       t = `There's a flag on the wear log. The ring has been moving, a hair at a time: four nudges, a gap, four more, and then nothing for six hours. It has done that for nineteen days. Nobody aboard has told it to.`;
     }

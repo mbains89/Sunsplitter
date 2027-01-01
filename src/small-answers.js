@@ -126,7 +126,7 @@ const SMALL_ANSWERS = {
     sela_living: { who: ["sela"], text: `"Brother Tomas told me that you would come for me," says Sela. "He said that he had gone and asked you. I had not known that one could."` },
     sela_future: { who: ["sela"], text: `"Brother Tomas had told me something about you that was not true, and he was sorry," says Sela. She does up your top button. "I would still open it for you."` },
     sela_hold: { who: ["sela"], text: `"Brother Tomas says that you would come for me," says Sela. "He says it every evening now. He looks at the wall while he is saying it."` },
-    vess_living: { who: ["vess"], text: `"Tomas says that if I was behind a hatch, you'd come," says Vess. Half a beat. "I've logged it. It's got a page to itself."` },
+    vess_living: { who: ["vess"], text: `"Tomas says that if I was behind a hatch, you'd come," says Vess. Half a beat. "I asked him how fast. He hadn't got a figure."` },
     vess_future: { who: ["vess"], text: `"Tomas came and took something back," says Vess. "About hatches. About you. I had six years of nobody coming. I know how it's done."` },
     vess_hold: { who: ["vess"], text: `"Tomas says that you'd come for me," says Vess. "He's got a voice for things that are true, and that wasn't it."` },
     amara_living: { who: ["amara"], text: `"I hear that you'd come for me, love," says Amara. "Tomas is telling people as if he'd won it in a raffle."` },
@@ -252,7 +252,7 @@ const SMALL_ANSWERS = {
     go: `Your bowl from that first green supper is back on its shelf. "I went and fetched it," says Tomas. "That's half of what I asked for."` } },
   joke: { who: ["vess"], at: ["corridor"], lines: { // warmth_laughter
     listened: `"You were round the corner, the other night," says Vess. "You left before the third one." Half a beat. "You didn't miss much."`,
-    joined: `"You laughed, the second time through," says Vess. "I've got it in the log, with the time." Half a beat. "I'm working on another one."`,
+    joined: `"You laughed, the second time through," says Vess. "I'm working on another one. It's about a valve. Don't ask me yet."`,
     moved: `"Somebody came as far as the bend, the other night," says Vess. "If that was you, it wasn't a private joke. It wasn't a good one, either."` } },
   track: { at: ["corridor"], lines: { // warmth_music; "on" and "off" since SUN-WEAKEST-TEN-01
     on: { who: ["elias"], text: `Elias has a chair next to the little speaker in the berth row. "If that's on, somebody has to listen for the rest," he says. One of his feet is moving.` },
@@ -264,7 +264,7 @@ const SMALL_ANSWERS = {
     carried: `There's a strip of tape on the frame of berth fourteen. VESS, it says. Under that, in smaller letters, it says ONE TRIP.`,
     captain: `"Captain on deck," says somebody, as Vess comes along the berth row in her socks. "At ease," she tells them. She's pleased about it all day.` } },
   lamp: { who: ["vess"], at: ["corridor"], lines: { // vess_bunk_night
-    lamp: `Somebody has offered to mend the lamp over berth fourteen. "Negative," says Vess. "It isn't a fault. It's an address."`,
+    lamp: `Somebody has offered to mend the lamp over berth fourteen. "Negative," says Vess. "It's how I find my bunk in the dark."`,
     number: `"You gave me a number that wasn't yours to give," says Vess. "I've been using it. It works, as long as I don't check."` } },
   cup: { who: ["elias"], at: ["corridor", "offshift_open", "sun_payoff"], lines: { // bond_elias, SUN-WEAKEST-TEN-02
     drank: `Elias is sitting down in the middle of his watch, with a cup in front of him. "Twenty minutes," he says. "I put it on the rota."`,
@@ -334,10 +334,10 @@ const SMALL_ANSWERS = {
     sela_talk: { who: ["sela"], text: `"You asked me which star was mine," says Sela. "I have found it again, through the small window by the stores. I told it that somebody had asked."` },
     sela_hush: { who: ["sela"], text: `"You watched me cover a star with my thumb, outside, and you did not ask me why," says Sela. "I was seeing if I could put it back. I have been doing it with lamps."` },
     vess_talk: { who: ["vess"], text: `"You told me to sing, out there," says Vess. "I've remembered the second verse." She sings it. It's about freight. Half a beat. "There's a third."` },
-    vess_hush: { who: ["vess"], text: `"I did a radio check, outside, and you said that you read me," says Vess. "That was the whole message." Half a beat. "I've had longer ones. They weren't as good."` } } },
+    vess_hush: { who: ["vess"], text: `"I did a radio check, outside, and you said that you read me," says Vess. "That was the whole message. You can say it again, if you like. I'm only over here."` } } },
   dawn: { who: ["vess"], at: ["corridor", "lull", "offshift_open", "reply_ready", "sun_payoff", "final_choice"], when: () => hangTold("vess"), lines: { // dawn_hatch
-    box: `"You opened my complaints box, on Dawnbreak," says Vess. "I'd answered every one of those. I'd never had anybody read the answers." Half a beat. "I've got some more, if you've time."`,
-    door: `"You asked me about the door, on Dawnbreak," says Vess. "I'd gone past it fast, so that you wouldn't." Half a beat. "Go on being nosy. I don't always know how to bring things up."`,
+    box: `"You opened my complaints box, on Dawnbreak," says Vess. "I'd answered every one of those. I'd never had anybody read the answers. You only got through a handful. I know the rest by heart."`,
+    door: `"You asked me about the door, on Dawnbreak," says Vess. "I'd gone past it fast, so that you wouldn't. There are other things that I go past fast. You'll have to keep up."`,
     left: `"You left the box and the door alone, on Dawnbreak," says Vess. "You never asked me what they were." Half a beat. "It was complaints, in the box. I'm still working up to the door."` } },
   seat: { at: ["corridor", "act2_spine_next", "course_open", "course_men", "lull", "offshift_open", "reply_ready", "sun_payoff"], when: () => hangTold(tugCompanion()), value: () => hangPair(tugCompanion(), state.flags.said_seat), lines: { // tug_cabin
     elias_air: { who: ["elias"], text: `"You gave that tree your own air first, on the tug," says Elias. "I had my eye on your gauge. It cost you six minutes. I'd have stopped you at ten."` },
@@ -368,7 +368,7 @@ const SMALL_ANSWERS = {
     log: `"You had me log that weld," says Mira. "I thought that people would shout. I've been asked if I'd like a hand with it, twice. I don't know what to do about that. I said yes."`,
     stay: `"You held the lamp, and I took eleven minutes over a panel," says Mira. "I've done six others since. Four minutes each. I timed them. I like the long one best."` } },
   plain: { who: ["vess"], at: ["offshift_open", "reply_ready", "sun_payoff", "final_choice"], when: () => hangTold("vess"), value: () => ["nothing", "small"].includes(state.flags.close_end) ? state.flags.close_end : "", lines: { // close_vess_late
-    nothing: `"I've had nothing to report for a whole day," says Vess. "You told me that that's all it is." Half a beat. "I didn't log it. It took some doing."`,
+    nothing: `"I've had nothing to report for a whole day," says Vess. "You told me that that's all it is." Half a beat. "I didn't log it. I got the pencil out twice."`,
     small: `"Left sock," says Vess, when she sees you. "Is there still a hole in it?" There is. "Received," she says. You told her one small thing, and she asks after it every day.` } },
   rota: { who: ["elias"], at: ["offshift_open", "reply_ready", "sun_payoff", "final_choice"], when: () => hangTold("elias"), value: () => state.flags.file_days || "", lines: { // file_watch
     work: `"You did your shift, when I had the ship, and then you did the next one on the list," says Elias. "I've still got the sheet. It's the only week when nobody was late."`,

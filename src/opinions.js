@@ -110,7 +110,7 @@ const LAST_ORDER_NO = {
   elias: `Elias: I'll stand my watch. I won't stand this one. You can log that I said so.`,
   mira: `Mira: I'll keep the drive running, because there are people on it. I won't do the rest. Not for you.`,
   tomas: `Tomas: I'll see that everybody's fed, Commander. I'd sooner not have a hand in the other thing.`,
-  amara: `Amara: Not this time, Commander. Write that down, if you're writing.`,
+  amara: `Amara: Not this time, Commander. I'd never get my dinner down after it.`,
   jiro: `Jiro: The position's on the board. I'd prefer it if somebody else read it to you.`,
   sela: `Sela: No. I have thought about it for a long time, and it is still no.`,
   vess: `Vess: One order, declined. I've put the time next to it.`

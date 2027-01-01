@@ -105,7 +105,7 @@ Mira: ${isWary("mira") ? `Somebody goes in. It takes longer than the suit's got.
   if (state.romance.mira && state.pursuit.mira) t += `
 
 Mira: I'd pick that one. Don't stop me because of what happened between us.`;
-  else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
+  else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. The reserve's part of the ship, and so is the collar. I'm not.`;
   else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I wanted to see how long I could just be one.`;
   return `${t}${livesBoardLine()}${miraTakesYouLine()}\n\nMira: I left it off the list. I've never done that. Which one is it?`;
 }

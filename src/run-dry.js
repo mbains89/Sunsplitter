@@ -41,7 +41,7 @@ function dryWarning(kind) {
 }
 function dryHere(kind) {
   const says = kind === "hull" ? { mira: `Mira: We're past the last good plates. The aft hold is going to come off the back of the ship, and it won't be long.`, elias: `Elias: The hull's as good as gone. We're going to lose the aft hold.` }
-    : { tomas: `Tomas: I've done the sums for the food again. There's going to be no supper soon, for anybody.`, elias: `Elias: The stores are as good as gone. Soon there's no supper. I've counted twice.` };
+    : { tomas: `Tomas: I've done the sums for the food again. There's going to be no supper soon, for anybody.`, elias: `Elias: The stores are as good as gone. I've been along every shelf with a lamp. Soon there's no supper.` };
   const who = Object.keys(says).find(isAlive);
   return says[who] || (kind === "hull" ? `Somebody has written on the board: WE ARE GOING TO LOSE THE AFT HOLD.` : `Somebody has written on the slate: SOON THERE'S NO SUPPER.`);
 }
@@ -64,7 +64,7 @@ const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
 const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6;
 const AHEAD = {
   crew: { due: () => state.cohesion <= CREW_SPLITS_TOLD && visibleLivingCrewCount() > 3, says: () =>
-    isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or we finish this as two crews.`
+    isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or by the end it's two crews, and I've only got one roster.`
       : isAlive("amara") ? `Amara: The table goes quiet when I sit down, love, because I still talk to you. Do something for them soon, or there'll be two crews on this ship.`
         : `Somebody has written on the board: DO SOMETHING FOR US SOON, OR WE'LL DO IT WITHOUT YOU.` },
   land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < LANDING_TAKES.integrity || state.cohesion < LANDING_TAKES.cohesion), says: () => {
@@ -153,7 +153,7 @@ const HELD_SAYS = {
   vess: `Vess: Log, 0600. One ship. All of it still attached.`
 };
 const GAVE_SAYS = {
-  lena: `Lena: Chocolate. It's medical chocolate. Don't write that down.`,
+  lena: `Lena: Chocolate. I told everybody that we'd run out. I lied.`,
   elias: `Elias: It's food for one person, for nine days. So that's supper.`,
   mira: `Mira: It's 1.4 kilos of raisins. I was keeping them for the day that something stayed mended.`,
   tomas: `Tomas: I've put a spoonful by at every supper since I came aboard. I never knew who it was for, and now I do.`,

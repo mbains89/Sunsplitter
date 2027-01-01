@@ -85,8 +85,8 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       }
       return [
         { text: "\"I'd want it. Let's be ready for either.\"", next: after, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: chartFlag(true), requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 }, reply: [{ who: "lena", text: `Lena: Then I stock for a pregnancy carried to term, and for a termination if one is asked for. No names on the board.` }, ...chartSays("want")] },
-        { text: "\"I don't want it. Not out here.\"", next: after, effects: { supplies: -3, cohesion: 1 }, flag: chartFlag(false), reply: [...chartSays("not"), { who: "lena", text: `Lena: Chart closed. Not because it was small. Because it belongs to the people in it.` }] },
-        { text: chartWho() === "lena" ? "\"Ask me when you're off duty.\"" : "\"That's private. We'll talk without a doctor.\"", next: after, effects: { cohesion: -5, integrity: -1 }, flag: chartFlag("unknown"), reply: [{ who: "lena", text: `Lena: ${chartWho() === "lena" ? "I'm never off duty. That's why I asked you now." : "Then talk fast."} Early is a pill. Late is a termination or a birth. That isn't a threat. That's obstetrics.` }] },
+        { text: "\"I don't want it. Not out here.\"", next: after, effects: { supplies: -3, cohesion: 1 }, flag: chartFlag(false), reply: [...chartSays("not"), { who: "lena", text: `Lena: Then I'm shutting the chart. What's in it belongs to the people in it.` }] },
+        { text: chartWho() === "lena" ? "\"Ask me when you're off duty.\"" : "\"That's private. We'll talk without a doctor.\"", next: after, effects: { cohesion: -5, integrity: -1 }, flag: chartFlag("unknown"), reply: [{ who: "lena", text: `Lena: ${chartWho() === "lena" ? "I'm never off duty. That's why I asked you now." : "Then talk fast."} Early is a pill. Late is a termination or a birth. So don't tell me late.` }] },
         { text: "Say nothing. You don't know.", next: after, flag: chartFlag("unknown"), reply: [...chartSays("quiet"), { who: "lena", text: `Lena: My hatch is open until ten.` }] }
       ];
     }
@@ -121,7 +121,7 @@ Tomas: ${{
         future: `You'd chosen the vault before I was here to argue about it. I've been round the ring, where there aren't any lights now.`,
         living: `You chose the living, and I was glad of it. Then I read the gauges, and I was still glad. I'd hoped to be sorrier than that.`,
         behind: `You found a way through that nobody had to lose by. So I told them that you always will.`
-      }[state.flags.vault_sacrifice] || `Last night I could hear myself telling people what I always tell them. There's something that I'm running out of, and I don't think it's faith.`}
+      }[state.flags.vault_sacrifice] || `Last night I could hear myself telling people what I always tell them. It used to come by itself, being kind. Now I have to go and look for it.`}
 
 ${firstSaid( // SUN-CALLBACKS-01, SUN-DEATH-REACTIONS-01: the ring's dead, and the dead he ate beside after the tether, through a present habit
         state.flags.crisis === "vent" && `Tomas: I put a plate out for Amara at supper, and one for Sela${table.length ? `, and for ${tableNames}` : ``}. My hands do it by themselves.\n\n`,
@@ -147,7 +147,7 @@ Tomas: So I'm asking now. Is it true, what I said?`;
           lean: { living: 4 },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas: Always is a long word. I'm going to hold you to every letter of it.\n\nThe calm takes a while to come back, but it does, and this time it stays.` }]
+          reply: [{ who: "tomas", text: `Tomas: Always? You're sure? Only I'll be holding you to it.\n\nThe calm takes a while to come back, but it does, and this time it stays.` }]
         },
         {
           text: "\"It isn't true. The vault comes first.\"",

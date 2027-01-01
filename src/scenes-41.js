@@ -84,7 +84,7 @@ The screen by the door would like three hundred and forty-one people to come and
       let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
       const say = {};
       if (isAlive("mira")) say.mira = `Mira has got the auxiliary grid to balance. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
-      if (isAlive("jiro")) say.jiro = `Jiro has got a fix out of the star tracker. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
+      if (isAlive("jiro")) say.jiro = `Jiro has got a fix out of the star tracker. "We know where we are," he says, to anybody who comes past. "I can show you, if you like."\n\n`;
       if (isAlive("amara")) say.amara = `Amara has found eleven seedlings alive in a tray that was marked dead. She has hard things to say about whoever marked it. It was her.\n\n`;
       if (isAlive("lena")) say.lena = `Lena is putting labels on vials. There are nine, in a cabinet that was built for four hundred.\n\n`;
       if (isAlive("sela")) say.sela = `"Two of the canisters had begun to warm up, and nobody had noticed," says Sela. "They are cold again. It was not difficult. It was only slow."\n\n`;
@@ -139,7 +139,7 @@ Sela: The daylight panels think that it is a morning in spring, on Earth. Nobody
 
 ${tomasConfider() ? `Tomas: Somebody came and talked to me last night. It's nothing that'll hurt the ship. But they aren't right, and I said that I wouldn't tell anybody.
 
-Tomas: You'd be good to them, if you knew. And they'd never come to me again. Do you want me to tell you?` : `Tomas: They'll come to you with numbers. I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other.
+Tomas: You'd be good to them, if you knew. And they'd never come to me again. Do you want me to tell you?` : `Tomas: The others will bring you numbers, and I'd like to come along behind them with the names. I only ask that you hear me out before you do the sum.
 
 He's waiting to see whether you can sit there without giving somebody an order.`}`,
     get choices() { const confider = tomasConfider(); return confider ? [
