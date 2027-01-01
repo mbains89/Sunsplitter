@@ -67,7 +67,7 @@ const AHEAD = {
         : `Somebody has written on the board: DO SOMETHING FOR US SOON, OR WE'LL DO IT WITHOUT YOU.` },
   land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < LANDING_TAKES.integrity || state.cohesion < LANDING_TAKES.cohesion), says: () => {
     const hull = state.integrity < LANDING_TAKES.integrity && [`the hull at ${numberWord(LANDING_TAKES.integrity)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < LANDING_TAKES.cohesion && [`the crew at ${numberWord(LANDING_TAKES.cohesion)}`, `they're at ${numberWord(state.cohesion)}`];
-    const needs = [hull, them].filter(Boolean), take = needs.map(n => n[0]).join(" and "), have = needs.map(n => n[1]).join(", and ");
+    const needs = [hull, them].filter(Boolean), take = needs.map(n => n[0]).join(" and "), have = needs.length > 1 ? `we've got ${numberWord(state.integrity)} and ${numberWord(state.cohesion)}` : needs[0][1];
     return isAlive("mira") ? `Mira: We kept the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
       : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
         : `Somebody has written on the board, under the planet: TO LAND, HULL ${LANDING_TAKES.integrity}, CREW ${LANDING_TAKES.cohesion}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
