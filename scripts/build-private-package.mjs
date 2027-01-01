@@ -128,8 +128,10 @@ export function runtimeClosure(commit, tracked, root = ROOT) {
   for (const match of indexText.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)) {
     const value = match[1].replace(/^\.\//, "");
     if (/^(?:https?:)?\/\//i.test(value) || value.startsWith("data:") || value.startsWith("#")) continue;
-    if (/\.(?:css|js)$/i.test(value)) required.add(value);
+    if (/\.(?:css|js|png|webmanifest)$/i.test(value)) required.add(value);
   }
+  // What the game names piece by piece while it runs, such as images/face/${who}.jpg, and the second icon, which only app.webmanifest names.
+  for (const path of byPath.keys()) if (/^(?:images\/face\/[^/]+\.jpg|images\/(?:map|ship)_[^/]+\.webp|icons\/[^/]+\.png)$/.test(path)) required.add(path);
   const codePaths = [...required].filter(path => /\.(?:html|css|js)$/i.test(path));
   for (let index = 0; index < codePaths.length; index += 1) {
     const path = codePaths[index];
@@ -161,7 +163,7 @@ export function runtimeClosure(commit, tracked, root = ROOT) {
   }
   const paths = [...required].sort(canonicalPathCompare);
   for (const path of paths) {
-    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|images\/(?:light\/)?[^/]+\.[A-Za-z0-9]+|voices\/[a-z0-9-]+\.mp3|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
+    if (!/^(?:index\.html|VERSION\.md|css\/[^/]+\.css|src\/[^/]+\.js|app\.webmanifest|icons\/[^/]+\.png|images\/(?:light\/|face\/)?[^/]+\.[A-Za-z0-9]+|voices\/[a-z0-9-]+\.mp3|fonts\/[A-Za-z0-9._-]+\.woff2|fonts\/OFL(?:-[A-Za-z0-9-]+)?\.txt)$/.test(path)) {
       throw new Error(`runtime closure escaped the package allowlist: ${path}`);
     }
     if (!byPath.has(path)) throw new Error(`runtime closure path is missing from exact tree: ${path}`);
@@ -536,6 +538,8 @@ function phoneServerMimeLines(packagedPaths = []) {
   ];
   const extensions = new Set(packagedPaths.map(path => `.${extension(path)}`));
   if (extensions.has(".webp")) entries.push([".webp", "image/webp"]);
+  if (extensions.has(".png")) entries.push([".png", "image/png"]);
+  if (extensions.has(".webmanifest")) entries.push([".webmanifest", "application/manifest+json"]);
   if (extensions.has(".woff2")) entries.push([".woff2", "font/woff2"]);
   if (extensions.has(".txt")) entries.push([".txt", "text/plain; charset=utf-8"]);
   return entries.map(([ext, mime], index) => `  [${JSON.stringify(ext)}, ${JSON.stringify(mime)}]${index < entries.length - 1 ? "," : ""}`);
