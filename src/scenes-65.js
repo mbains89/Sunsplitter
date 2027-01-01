@@ -303,7 +303,7 @@ function courseMapHtml(near) {
     `<path class="course-line course-line-ahead" d="${line}"/>${worlds}<path class="course-line course-line-glow" d="${line}" pathLength="${rows.length - 1}" stroke-dasharray="0 ${here} ${rows.length}"/><path class="course-line" d="${line}" pathLength="${rows.length - 1}" stroke-dasharray="0 ${here} ${rows.length}"/>${beads}${marks}</svg>`;
 }
 
-// SUN-MAP-LOOK-01: a tap on a mark, or on a shut room (src/scenes-120.js), finds its button: data-go is its place in the scene's own list, before
+// SUN-MAP-LOOK-01: a tap on a mark finds its button: data-go is its place in the scene's own list, before
 // orderedChoices. The buttons are the order; the drawing only points.
 function drawingTap(event) {
   const spot = event.target && event.target.closest ? event.target.closest("#story [data-go]") : null, list = document.getElementById("choices");

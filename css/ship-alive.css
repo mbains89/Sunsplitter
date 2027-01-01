@@ -1,0 +1,145 @@
+/* Sunsplitter — ship-alive.css
+   SUN-ALIVE-SHIP-01: the ship cut open (src/ship-alive.js). In free time, on the screen where a shut room is opened, over an emergency as it begins, and in the Menu. */
+.ship { position: relative; overflow: hidden; width: 100%; max-width: 26rem; margin: 0 auto; aspect-ratio: 780 / 1140; background: #030509; font-family: var(--font-ui); }
+.ship-plan { position: absolute; inset: 0; transition: transform 0.45s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.35s; }
+.moving-light { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ship.ship-in > .ship-plan { transform: scale(3); opacity: 0; }
+.ship-room { position: absolute; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button.ship-room { cursor: pointer; }
+.ship-room :is(b, small) { position: absolute; left: 6px; right: 2px; color: #eef1f4; font: 600 13px/1.15 var(--font-ui); text-shadow: 0 0 3px #000, 0 1px 4px #000, 0 0 9px #000; pointer-events: none; }
+.ship-room b { top: 4px; }
+.ship-room small { bottom: 4px; font-weight: 400; color: #c7d6dc; }
+.ship-shut b { color: #b3c1c9; }
+.ship-gone b { color: #dff2fa; }
+.ship-new b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--gold); vertical-align: 2px; }
+.ship-todo { box-shadow: inset 0 0 0 1.5px var(--gold); }
+.ship-todo small { right: auto; padding: 1px 7px 2px; border-radius: 6px; background: var(--gold); color: #17110a; font-weight: 600; text-shadow: none; }
+.ship-door { box-shadow: 0 0 0 1.5px #ffcf7d, 0 0 16px #f2b96166; animation: ship-glow 2.4s ease-in-out infinite; }
+.ship-door b { color: #fff; }
+.ship-door small { color: #ffd9a0; }
+.ship-red::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #ff3b1f; mix-blend-mode: screen; animation: ship-alarm 0.9s ease-in-out infinite; }
+@keyframes ship-glow { 50% { box-shadow: 0 0 0 1.5px #ffcf7d, 0 0 5px #f2b96122; } }
+@keyframes ship-alarm { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.1; } }
+
+/* Everybody aboard. All of one size. Gold: they have something for you. */
+.ship-one { position: absolute; z-index: 2; left: 0; top: 0; width: var(--ship-face, 44px); height: var(--ship-face, 44px); padding: 0; border: 0; border-radius: 10px; background: #11161b; box-shadow: 0 2px 10px #000a; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ship-one .face-crop { display: block; width: 100%; --zoom: 2.1; --tall: 1; aspect-ratio: 1; border-radius: 10px; }
+.ship-one::before { content: ""; position: absolute; inset: -3px; }
+.ship-one::after { content: ""; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 0 0 1px #aab4be88; }
+.ship-has::after { box-shadow: 0 0 0 2px var(--gold); }
+.ship-cooler::after { box-shadow: 0 0 0 2px #9db4d3; }
+.ship-waiting::after { animation: ship-wait 1.8s ease-in-out infinite; }
+@keyframes ship-wait { 50% { box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px #f2b96155; } }
+.ship-one b { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 9px; border-radius: 0 0 10px 10px; background: linear-gradient(#0000, #000c 55%); color: #fff; font: 600 min(13px, calc(var(--ship-face, 44px) * 0.285))/15px var(--font-ui); text-align: center; }
+.ship-lost { background: none; box-shadow: none; }
+.ship-lost b { background: none; color: #a8b2bb; }
+.ship-lost::after { box-shadow: inset 0 0 0 1px #7c878f99; }
+.ship-said { position: absolute; z-index: 3; max-width: 230px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--bright); font-size: 14px; line-height: 1.28; box-shadow: 0 3px 14px #000b; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+.ship-said.ship-on { opacity: 1; }
+.ship-said b { color: var(--gold); font-weight: 600; }
+.ship-in > .ship-said { opacity: 0; }
+
+/* In a room. */
+.ship-look { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: #030509; opacity: 0; transition: opacity 0.35s; }
+.ship-look.ship-on { opacity: 1; }
+.ship-where { position: absolute; z-index: 1; left: 12px; top: 10px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); color: var(--dim); font-size: 14px; }
+.ship-words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-height: 78%; padding: 30px 12px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ship-words p { flex: none; max-width: 95%; margin: 0; padding: 8px 14px 9px; border-radius: 14px; background: var(--bubble); color: #d3d8de; font-size: calc(1.06rem * var(--reader-size, 1)); line-height: 1.36; }
+.ship-words p > b { display: block; color: var(--gold); font-size: 0.9em; font-weight: 600; line-height: 1.3; }
+.ship-words p.ship-old { color: var(--dim); font-size: calc(0.94rem * var(--reader-size, 1)); }
+.ship-words .choice-btn { flex: none; width: 100%; min-height: 48px; margin: 0; padding: 9px 14px; border-color: transparent; border-radius: 10px; background: var(--choice); line-height: 1.28; text-align: left; }
+.ship-words .choice-btn > b { display: block; color: var(--bright); font-weight: 600; }
+.ship-words .choice-btn .choice-label > b { color: var(--bright); font-weight: 600; }
+.ship-bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 5px 12px; background: #0c0f13; }
+.ship-bar button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--bright); font: 400 15px/1.2 var(--font-ui); cursor: pointer; touch-action: manipulation; }
+.ship-bar .ship-back { margin-right: auto; }
+.ship-bar .ship-page { color: var(--dim); }
+.ship-bar .ship-other { width: 44px; flex: none; padding: 0; }
+.ship-bar .ship-other .face-crop { display: block; --zoom: 2.1; --tall: 1; aspect-ratio: 1; border-radius: 10px; }
+.ship-lights :is(.ship-words, .ship-bar) { opacity: 0; transition: opacity 0.3s; }
+
+/* Where the ship is, the row of faces isn't, and what stands in a room or on a door isn't in the list. */
+#free-time .faces, #choices > :is(.in-a-room, .on-a-door) { display: none !important; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #free-time > .ship, #ship-board { display: none; }
+  #free-time .faces { display: grid !important; }
+  #choices > :is(.in-a-room, .on-a-door) { display: block !important; }
+}
+#free-time > .ship { margin-top: 14px; }
+#ship-board { margin-bottom: 14px; }
+#main.reveal-active #ship-board { pointer-events: none; } /* it's still being read: a tap anywhere reads on */
+#course-view .ship { margin-top: 18px; border: 1px solid var(--border); }
+
+/* On a phone it fills the room between the bars, and the words stand on it. */
+#app.turning:is(.free-time, .ship-rooms) > #main.turn { position: relative; padding: 0; overflow: hidden; background: #030509; }
+#app.turning:is(.free-time, .ship-rooms) #game-screen { position: static; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; max-width: none; min-height: 100% !important; margin: 0; padding: 0 12px 10px; }
+#app.turning:is(.free-time, .ship-rooms) #story { display: contents; }
+#app.turning.free-time #main.turn #free-time, #app.turning #ship-board { position: absolute; inset: 0; margin: 0; }
+#app.turning :is(#free-time, #ship-board) > .ship { position: absolute; inset: 0; max-width: none; height: 100%; margin: 0; aspect-ratio: auto; }
+#app.turning :is(#free-time, #ship-board) .ship-plan { inset: -1% -9%; } /* the hull goes off the edges, so that the rooms are as wide as they can be */
+#app.turning #free-time > :is(h2, p) { position: relative; z-index: 3; margin: 0; padding: 0 16px; pointer-events: none; }
+#app.turning #free-time > h2 { padding-top: 9px; }
+#app.turning #free-time > p { font-size: 14px; line-height: 1.3; }
+#app.turning #free-time::before { content: ""; position: absolute; inset: 0 0 auto; height: 15%; min-height: 84px; z-index: 2; background: linear-gradient(#030509f2, #030509a0 65%, #0000); pointer-events: none; }
+#app.turning.ship-in #free-time > :is(h2, p), #app.turning.ship-in #free-time::before, #app.turning.ship-in :is(#choices, .scene-text) { visibility: hidden; }
+#app.turning.free-time #main.turn :is(.scene-text, #choices) { position: relative; z-index: 3; margin: 0; }
+#app.turning.free-time #main.turn #game-screen { flex-flow: row wrap; align-items: flex-end; justify-content: space-between; align-content: flex-end; }
+#app.turning.free-time #main.turn .scene-text { order: 1; flex: 1 1 170px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--text); }
+#app.turning.free-time #main.turn .scene-text:not(:has(> p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))) { visibility: hidden; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+/* Three lines in all, whatever the scene has to say. A tap shows the rest. */
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty) ~ p { display: none; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty):has(~ p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))::after { content: " …"; }
+#app.turning.free-time #main.ship-read .scene-text { max-height: 60dvh; overflow-y: auto; }
+#app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
+#app.turning.free-time #main.turn .scene-text p { margin: 0; font-size: 0.86em; line-height: calc(1.3 * var(--reader-leading, 1)); }
+#app.turning.free-time #main.turn .scene-text p + p:not(.turn-past, .free-past) { margin-top: 4px; }
+#app.turning.free-time #main.turn #choices { flex: 1 1 100%; }
+#app.turning.free-time #main.turn #choices:not(:has(> button:not(.on-a-page, .in-a-room, :last-child))) { flex: 0 0 auto; display: block; }
+#app.turning.free-time #main.turn #choices > button { margin: 0; background: var(--choice); border-color: transparent; }
+#app.turning.ship-rooms #story > .scene-text { position: relative; z-index: 3; }
+#app.turning.ship-rooms .scene-text > p, #app.turning.ship-rooms #choice-made { align-self: flex-start; max-width: 94%; margin: 0 0 7px; padding: 9px 14px 10px; border: 0; border-radius: 14px; background: var(--bubble); color: #d3d8de; font-size: calc(1.06rem * var(--reader-size, 1)); line-height: 1.36; }
+#app.turning.ship-rooms .scene-text .scene-head { display: inline-block; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); }
+#app.turning.ship-rooms #choices { position: relative; z-index: 3; margin: 0; }
+#app.turning.ship-rooms #choices > button { background: var(--choice); border-color: transparent; }
+#app.turning.ship-rooms:not(.ship-asks) #ship-board { opacity: 0.55; }
+#app.turning #ship-board { transition: opacity 0.4s; }
+/* The question goes up to the bow, and nothing stands on a door. */
+#app.turning #ship-board .ship-plan { inset: 4% -9% -6%; }
+#app.turning.ship-asks.turn-words #main.turn #game-screen { justify-content: space-between; padding-top: 8px; }
+#app.turning.ship-asks .scene-text .scene-head { display: none; }
+#app.turning.ship-asks:not(.turn-whole) .scene-text > p:not(.turn-past, .turn-ahead) { display: block; max-width: none; margin: 0; padding: 6px 12px 7px; font-size: calc(0.92rem * var(--reader-size, 1)); line-height: 1.3; }
+#app.turning.ship-asks .scene-text > p > .face-crop { display: none; }
+#app.turning.ship-asks #choices > button { min-height: 44px; padding-block: 6px; }
+
+/* "Show all": the words first, then the ship, as tall as the screen, and it all scrolls. */
+#app.turning.turn-whole:is(.free-time, .ship-rooms) > #main.turn { overflow-y: auto; }
+#app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn #game-screen { flex-flow: column nowrap; align-items: stretch; justify-content: flex-start; min-height: 0 !important; padding-top: 10px; }
+#app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn .scene-text { order: 1; visibility: visible; flex: none; padding: 0; background: none; }
+#app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn :is(#free-time, #ship-board) { position: relative; inset: auto; order: 2; flex: none; height: 74dvh; margin: 0 -12px; opacity: 1; }
+#app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn #choices { order: 3; }
+#app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn #choices-more { order: 4; }
+
+/* On a computer it stands where the picture does, and the words beside it. */
+@media (min-width: 1024px) and (min-height: 501px) {
+  #app:is(.free-time, .ship-rooms) > #main { position: relative; max-width: none; padding-left: calc(var(--plate-w) + 64px); }
+  #app:is(.free-time, .ship-rooms) #game-screen { margin: 0; }
+  #app :is(#free-time, #ship-board) > .ship { position: absolute; left: 0; top: 12px; width: var(--plate-w); max-width: none; margin: 0; aspect-ratio: 784 / 1168; border-radius: 10px; }
+  #app.free-time:not(.turning) #choices { grid-template-columns: 1fr; }
+}
+
+/* An emergency, as it begins. */
+#ship-alarm { position: fixed; z-index: 30; inset: 0; max-width: none; height: 100%; aspect-ratio: auto; background: #020304; animation: ship-in 0.2s; }
+#ship-alarm > .ship-plan { inset: 0; margin: auto; width: min(100%, 68dvh); height: 100%; max-height: 1100px; }
+#ship-alarm .moving-light { filter: brightness(0.38) saturate(0.7); }
+#ship-alarm .ship-room:not(.ship-red) b { opacity: 0.35; }
+#ship-alarm .ship-one { z-index: 3; }
+.ship-call { position: absolute; left: 0; right: 0; top: calc(var(--safe-top, 0px) + 4%); margin: 0; color: #ffb3a6; font-size: 15px; text-align: center; }
+.ship-call b { display: block; color: #fff; font-size: 22px; line-height: 1.2; }
+#ship-alarm.ship-over { opacity: 0; transition: opacity 0.3s; }
+@keyframes ship-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ship-plan, .ship-look, .ship-said, .ship-lights :is(.ship-words, .ship-bar), #ship-board { transition: none !important; }
+  .ship-door, .ship-waiting::after, .ship-red::after { animation: none; }
+}
