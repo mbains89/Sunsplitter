@@ -541,6 +541,7 @@ const SCENE_HEADS = {
   mend_amara: "Making up with Amara || What do you do about Amara's dinner?",
   mend_sela: "Making up with Sela || What do you say to Sela?",
   mend_vess: "Your cabin | Making up with Vess || What do you tell Vess?",
+  date_ask: "The galley | A note under your cup || Do you go?",
   date_lena: "Medbay | An hour out with Lena || What do you say to Lena?",
   date_mira: "The dark storeroom | An hour out with Mira || What do you say to Mira?",
   date_amara: "The old cargo well | An hour out with Amara",
@@ -698,7 +699,7 @@ const SCENE_HEADS = {
 
 // { place, title, ask } for a scene, or null. A line with no bar is a title by itself.
 function sceneHead(id) {
-  const [line, ask] = (loveDate(id)?.head || (Object.prototype.hasOwnProperty.call(SCENE_HEADS, id) ? SCENE_HEADS[id] : "")).split(" || "); // loveDate: src/love-again.js
+  const [line, ask] = (loveOwn(id)?.head || (Object.prototype.hasOwnProperty.call(SCENE_HEADS, id) ? SCENE_HEADS[id] : "")).split(" || "); // loveOwn: src/love-again.js
   if (!line) return null;
   const at = line.indexOf(" | "), title = at < 0 ? line : line.slice(at + 3);
   return { place: at < 0 ? "" : line.slice(0, at), title, ask: ask || (title.endsWith("?") ? title : "") };

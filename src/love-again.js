@@ -9,7 +9,8 @@
 //    that you had longest ago. It goes by what you've had, and not by which run it is, so a player who falls for somebody else misses nothing.
 // 3. From the second time on she says something about this run first (LOVE_NOW, and HANG_NOW in src/free-time-again.js), where LOVE_SAYS has her.
 // 4. love: a way that's only for the two of you, and not when something is broken (loveShut). Those of src/love-again-stories.js.
-// 5. Each of the five has a second evening out (date_<name>), with three answers of its own.
+// 5. Each of the five has a second evening out (date_<name>), with three answers of its own, and a third in src/love-evenings.js. That one comes
+//    first, from the second time on (`order`).
 // STATE WRITES: flags loves (this run's, "bond_mira.2-date_mira.1.s"; s: she has said something) and loves_was (the runs before, the latest first); hang_now.
 
 const LOVES_KEPT = 80;
@@ -23,7 +24,7 @@ function loveNext(id) {
   const ways = LOVE_WAYS[id];
   if (ways.when) return ways.when();
   const had = flagList("loves_was").filter(entry => entry.split(".")[0] === id).map(entry => Number(entry.split(".")[1]));
-  const all = [1, ...ways.more.map((way, at) => at + 2)], open = all.filter(n => !had.includes(n));
+  const all = ways.order || [1, ...ways.more.map((way, at) => at + 2)], open = all.filter(n => !had.includes(n));
   return open.length ? open[0] : all.reduce((a, b) => had.indexOf(b) > had.indexOf(a) ? b : a);
 }
 // Once, when it begins (onEnter), so that Continue shows the same.
@@ -72,11 +73,7 @@ const LOVE_WAYS = {
   // Lena's news, in the observation blister. Everybody has this one in every run, so there are three.
   lena_dying: { more: [
     {
-      text: () => `You stay.
-
-Lena has brought two cups of tea up to the window. She gives you both of them to hold, because she wants to show you something.
-
-She shuts her eyes, and touches the end of her nose with one finger, and then with the other one. She does it fast.
+      text: () => `You stay. Lena gives you two cups of tea to hold, because she wants to show you something. She shuts her eyes, and touches the end of her nose with one finger, and then with the other one.
 
 Lena: That's the test. I do it every morning. On the day that I miss, I put the knife down, and I tell you. You won't have to watch me and wonder.
 
@@ -91,9 +88,7 @@ You put down the cups. She lets you have one of her hands, to see for yourself. 
       ]
     },
     {
-      text: () => `You stay.
-
-"Good," says Lena. "Then you can be useful." She sits you down on the edge of the window, and gives you a pen, and the back of a chart. "Write this down. I'm only going to say it once."
+      text: () => `You stay. "Good," says Lena. "Then you can be useful." She sits you down on the edge of the window, and gives you a pen, and the back of a chart. "Write this down."
 
 Lena: One. I work until my hands go. Two. When they go, you hear it from me, the same day. Three. Nobody's to be nice to me at breakfast.
 
@@ -112,26 +107,21 @@ She holds out her hand for the pen. You give her the pen, and you keep the hand.
   // What she asks of you after that.
   prom_make_lena: { more: [
     {
-      text: () => `There's one bed in medbay that nobody's allowed to put a coat on. Lena takes you over to look at it. There's a pump next to it, with one clear tube.
+      text: () => `There's one bed in medbay that nobody's allowed to put a coat on. There's a pump next to it, with one clear tube.
 
 Lena: That's the med-loop. When somebody's going, and nothing else will hold them for an hour, that will hold them for days. We had four. This is the one that works, and it only does one person.
 
-She runs her thumb along the tube, feeling for a crack. She has done that already today. You can see where the dust isn't.
 
 Lena: So think it through, because I have. Somebody's on that. I go over in the corridor. And there's you, with your hand on the clamp.
 
 Lena: You don't take it out of them and give it to me. Will you promise me that?`
     },
     {
-      text: () => `Lena has put a strip of tape on the med-loop. ONE PERSON, it says. She's standing next to it with the roll still round her wrist.
+      text: () => `Lena has put a strip of tape on the med-loop. ONE PERSON, it says.
 
-Lena: That's so that nobody has to ask. We had four of these, and this one works. It'll hold on to somebody who's going, for as long as we can feed it. It won't hold two.
+Lena: That's so that nobody has to ask. We had four of these, and this one works. It'll hold on to somebody who's going. It won't hold two.
 
-You ask her who she's worried about.
-
-Lena: You. One day there'll be somebody on it, and I'll be on the floor. You'll be quick, and you'll be very sorry, and you'll swap us over.
-
-She tears off another strip of tape, and then she can't think what to write on it.
+Lena: One day there'll be somebody on it, and I'll be on the floor. You'll be quick, and you'll be very sorry, and you'll swap us over.
 
 Lena: I won't have it. Say that you won't.`
     }
@@ -563,16 +553,21 @@ You go up one ladder and down another. You go through the long store, and twice 
   }
 };
 for (const who of Object.keys(LOVE_DATES)) {
-  const d = LOVE_DATES[who];
-  LOVE_WAYS[`date_${who}`] = { more: [{ image: d.image, text: () => d.text, choices: () => d.answers.map(([text, did, gains, reply]) => ({ text, next: "lives_back", flag: { [`date_${who}`]: did },
-    ...Object.fromEntries(Object.entries(gains).map(([key, n]) => [key, { [who]: n }])), reply: [{ who, text: reply }] })) }] };
+  LOVE_WAYS[`date_${who}`] = { order: [1, 3, 2], more: [LOVE_DATES[who], LOVE_EVENINGS[who]].map(d => ({ image: d.image, text: () => d.text, choices: () => d.answers.map(([text, did, gains, reply]) => ({ text, next: "lives_back", flag: { [`date_${who}`]: did },
+    ...Object.fromEntries(Object.entries(gains).map(([key, n]) => [key, { [who]: n }])), reply: [{ who, text: reply }] })) })) };
 }
-function secondDate(who) { const d = LOVE_DATES[who], did = state.flags[`date_${who}`]; return d && Object.prototype.hasOwnProperty.call(d.ends, did) ? d : null; }
-// The door, the page, the heading and the history of whichever of the two it is.
-function loveDate(id) { const d = /^date_/.test(id) && LOVE_DATES[id.slice(5)]; return d && loveNext(id) === 2 ? d : null; }
+// What is said afterward, if it wasn't the first one; in src/love-evenings.js it goes by your answer.
+function secondDate(who) {
+  const did = state.flags[`date_${who}`], has = d => !!d && Object.prototype.hasOwnProperty.call(d.ends, did), d = LOVE_EVENINGS[who];
+  return has(d) ? { ...d, late: d.late[did], shared: () => d.shared[did] } : has(LOVE_DATES[who]) ? LOVE_DATES[who] : null;
+}
+// The door, the page, the heading and the history of whichever of the three it is; null for the first.
+function loveDate(id) { return /^date_/.test(id) && LOVE_DATES[id.slice(5)] ? { 2: LOVE_DATES, 3: LOVE_EVENINGS }[loveNext(id)]?.[id.slice(5)] || null : null; }
+// SUN-QUARREL-AGAIN-01: the same for any way that has a door, a heading or a place in the history of its own (src/love-again-quarrels.js).
+function loveOwn(id) { return loveDate(id) || (Object.prototype.hasOwnProperty.call(LOVE_WAYS, id) && !loveShut(id) && LOVE_WAYS[id].more[loveNext(id) - 2]) || null; }
 
 // The longer stories and the third ways: src/love-again-stories.js
-Object.assign(LOVE_WAYS, LOVE_STORIES);
+Object.assign(LOVE_WAYS, LOVE_STORIES, LOVE_QUARRELS, LOVE_ALMOST); // src/love-again-quarrels.js, src/love-again-almost.js
 for (const id of Object.keys(LOVE_THIRDS)) LOVE_WAYS[id].more.push(LOVE_THIRDS[id]);
 // Whose scene it is, by its id; "" for one that isn't anybody's in particular.
 function loveWhose(id) { return /(^|_)(lena|mira|amara|sela|vess)(_|$)/.exec(id)?.[2] || ""; }

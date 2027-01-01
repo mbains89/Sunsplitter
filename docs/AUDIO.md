@@ -6,7 +6,7 @@ Every sound but the spoken lines is made in the browser with Web Audio while the
 
 ## Ambient beds
 
-One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene must be added there or the check fails. Go by where its words happen, not by its picture. In free time the bed also says which room on the ship the scene's door is in (`shipDoorPlace` in `src/ship-people.js`), so a wrong bed puts somebody in the wrong room.
+One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`. One that is in no table yet goes by its heading in `SCENE_HEADS` (`soundBedOf`, `soundMusicOf`): the place gives the bed, "Emergency" the strain cue, a row in `PRIVATE_HOURS` the close cue, and `date_<who>` that partner's tune. So a new scene needs nothing here, and a row of its own only where the heading is wrong. Go by where its words happen, not by its picture. In free time the bed also says which room on the ship the scene's door is in (`shipDoorPlace` in `src/ship-people.js`), so a wrong bed puts somebody in the wrong room.
 
 | Bed | Where | What you hear |
 |---|---|---|
@@ -30,11 +30,13 @@ One bed per place. Each scene names its bed in `SOUND_SCENE_BEDS`; a new scene m
 
 A Commander's past can move one of its own scenes to another place (`SOUND_PAST_BEDS`): the strike turns the pumps off, and the bus driver opens a window at each end.
 
-Fifteen emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains.
+Fifteen emergency scenes add a far-off two-note alarm, which stops insisting after half a minute. When hull integrity is 30 or less, every bed aboard this ship also rattles, whistles and complains, and at 15 or less it does so louder.
 
 **From one scene to the next (phone).** The answer to an order is read on the old picture, and the old room, its music and its alarm go on until it has been read. Then the new ones come in.
 
 **Looking into a room, in free time.** You hear the room (`soundRoomBed`), and the corridor again when you come out. A room that is still shut has the derelict bed: nothing runs in there. "Open it" puts the lamp on.
+
+**After a death.** Once the loss cue has begun, the small sounds of the ship stop: no drip, no tick, no monitor, only the hum and the air, and quieter. It lasts for the scene of the death and the two after it, and in those nobody plays anything: no company, date, play or far cue. An emergency and a private hour still have their music. Coming back from a saved run ends it.
 
 ## Music
 
@@ -42,15 +44,28 @@ The cues share one figure (A, D, E).
 
 | Cue | When |
 |---|---|
-| theme | Title, intro, every ending, What Remains, gallery, the memory board until the first night is shown |
+| theme | Title, intro, gallery, the memory board until the first night is shown; and every ending with its What Remains, where each has a place and a player of its own (below) |
 | close | Private hours, while the partner is alive and aboard. Tempo, pitch and lead instrument depend on who it is |
 | date | The same tune as close, 3 dB quieter: a date, an hour in the baths, the first time the two of you stand too near |
 | company | The crew in one room with nothing on fire, while at least three of them are left. Through a small speaker in `warmth_music` |
 | far | Stopped beside something that is not the ship, or looking a very long way. On the memory board, once the first night has been shown. In the cinema it is the film's own music, through a small speaker |
 | past | Only in a run where the Commander was given a past: the early event, Elias and his file, the late scene. A judge has a bell, a strike leader a squeezebox, a captain a swell with a knock in it, and the bus driver an engine ticking over |
 | play | A puzzle, a joke or a small mystery, with nobody in danger from it: the small games, the cat |
-| strain | An order is wanted and every answer costs somebody. Every emergency that is shown on the ship (`SHIP_ALARMS`) has it. On the asking, never on the result |
+| strain | An order is wanted and every answer costs somebody, or people are out there doing it now. Every emergency that is shown on the ship (`SHIP_ALARMS`) has it. Never on the result. It has three steps (`SOUND_HEAT`): slow and bare when the trouble starts, then as it has always been, then quick and without a rest. It climbs from scene to scene without starting again. When it's over the pulse slows down, five beats, and stops, whoever lived |
 | loss | Once, after a scene in which someone dies, when its last paragraph is on screen |
+
+**The endings.** The same tune at the same pace, and as loud, to within 2 dB (the check measures it). What differs is where you hear it and who plays it, and neither says that one ending is better:
+
+| Ending | Where | Who plays |
+|---|---|---|
+| The Yellow Circle | the corridor | the worn piano, by itself |
+| Landfall | outside | the piano, and a glass note that comes back off the ice |
+| The Living Ship | the galley | the string from the card table |
+| The Quiet Ship | adrift: the hum has gone | the glass |
+| Still Burning | the engine | a squeezebox |
+| Fracture | the vault | the piano at one end and the string at the other, in turns |
+| The Long Dark | the berths | somebody humming |
+| The Way Back | the bridge | glass and piano together, the two that play it on the title |
 
 A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCENES`, `SOUND_DATE_SCENES`, `SOUND_FAR_SCENES`, `SOUND_PAST_SCENES`, `SOUND_PLAY_SCENES`, `SOUND_STRAIN_SCENES`). Most scenes are in none. A scene with the close cue needs a row in `PRIVATE_HOURS`, which is where its partner is read from.
 
@@ -60,9 +75,11 @@ A scene is in one music table at most (`SOUND_CLOSE_SCENES`, `SOUND_COMPANY_SCEN
 
 If you edit a line that carries one, the check names it. Update the words in `SOUND_TOUCHES`, or drop the row. Use words with no `${...}` inside them, and none of the quotation marks or "says Vess" of a spoken line, because a conversation is printed without them. A scene told two or three ways (`src/tellings-*.js`) needs a row for each telling that names a sound.
 
+**The handle.** Where you pull something yourself (`HOLDS` in `src/hold-it.js`), it clicks for each 24 pixels that the thumb moves it, and knocks when a line of it is done: a rope, a wheel, a flap, and water under your hands at the leak.
+
 ## Rules
 
-- Every ending gets the same music. Sound never grades a run.
+- Every ending gets the same tune, as fast and as loud as the others. Sound never grades a run.
 - No sound tells the player something before the text does: the loss cue waits for the last paragraph, a named sound waits for its words, and the strain cue does not depend on who will live.
 - The dead are not scored as present: an empty room gets its bed and no music, and two survivors do not get the company tune.
 - Nothing about sound enters run state, a save or an export. It has its own random numbers, so seeded runs do not move.

@@ -28,14 +28,14 @@ registerScenes({
       const f = state.flags, mira = isAlive("mira"), lena = isAlive("lena");
       const below = ["amara", "sela"].filter(isAlive).map(who => ({ amara: "Amara", sela: "Sela" })[who]);
       let t = mira && lena ? `Mira and Lena are arguing over the last tank of coolant${{
-        cut: `, by hand lamp, because you had the lights in this corridor cut`,
-        burn: `. The rack behind them, where the drive capacitors used to be, is empty, and neither of them has mentioned it`,
+        cut: `, by hand lamp, because you had the lights cut`,
+        burn: `. Behind them is the empty rack where the drive capacitors used to be`,
         risk: `. Behind them the cross-tie is running hot, and it could use the tank as well`
       }[f.power] || ``}.` : `There's one tank of coolant left, and two places it could go.`;
-      if (mira) t += `\n\n"The pump for the lower ring is overheating," says Mira. "With this I can promise you three weeks. Without it I can't promise you tonight.${below.length ? ` ${below.join(" and ")} ${below.length > 1 ? "work" : "works"} down there.` : ``}"`;
+      if (mira) t += `\n\nMira: The pump for the lower ring is overheating. This buys it three weeks. Without it I can't promise you tonight.${below.length ? ` ${below.join(" and ")} ${below.length > 1 ? "work" : "works"} down there.` : ``}`;
       else t += `\n\nThe pump for the lower ring is overheating.`;
-      if (lena) t += `\n\n"${{ true: "You gave me medical without question. This is the question. ", false: "You approve the big things, so approve this. " }[f.lena_authority] || ``}I need one cold table, ${mira ? `for one patient," says Lena. "Cold, I can take an hour over it. Warm, I get four minutes, and she feels all of them. Ask her to show you her arm."` : `and then I can still operate," says Lena.`}`;
-      if (mira && lena) t += `\n\nMira pushes up her sleeve. There's a piece of wire under the skin above her wrist. It has been there since the breach. Two of her fingers have stopped working.\n\n"It isn't relevant to the pump," she says.`;
+      if (lena) t += `\n\nLena: ${{ true: "You gave me medical without question. This is the question. ", false: "You approve the big things, so approve this. " }[f.lena_authority] || ``}I need a cold table${mira ? `, for one patient. Warm, I get four minutes, and she feels all of them.` : `, and then I can still operate.`}`;
+      if (mira && lena) t += `\n\nMira pushes up her sleeve. There's wire under the skin, and two of her fingers have stopped working.\n\nMira: It isn't relevant to the pump. Who gets the tank?`;
       return t;
     },
     get choices() {
@@ -46,7 +46,7 @@ registerScenes({
           next: "seal_or_food",
           effects: { integrity: 8, supplies: -2, cohesion: -3 },
           flag: { coolant: "loop" },
-          reply: patient ? [`You hold Mira's arm flat on the bench. She reads the temperature of the pump out loud the whole time, and it goes down. She only stops reading once.`, `"She'll get the use of them back," says Lena, and ties off the thread. "It won't be this month." She has to undo your hand from Mira's arm, one finger at a time.`]
+          reply: patient ? [`You hold Mira's arm down. She reads the temperature of the pump out loud the whole time. She only stops once.`, `"She'll get the use of them back," says Lena. "It won't be this month."`]
             : [`The pump has the tank inside the hour. The shaking in the deck goes down to something that you can sleep through.`],
           lean: { future: 1 },
           requires: { trust: { mira: 30 } },
@@ -57,7 +57,7 @@ registerScenes({
           next: "seal_or_food",
           effects: { cohesion: 4, integrity: -4, supplies: -2 },
           flag: { coolant: "medical" },
-          reply: patient ? [`It takes an hour, and Lena doesn't hurry any of it. She drops the wire in a dish. "Ten fingers," she says. "Move them."`, `Mira moves them. Then she goes back to the pump with her arm strapped up, and she writes down the temperature. It's higher than it was when she left.`]
+          reply: patient ? [`It takes an hour, and Lena doesn't hurry any of it. "Ten fingers," she says. "Move them."`, `Mira moves them. Then she goes back to the pump. It's hotter than it was when she left.`]
             : [`Lena seals the sterile field, and she labels it in her own hand. "I can still operate," she says. "Try not to make me prove it."`],
           lean: { living: 1 },
           requires: { trust: { lena: 30 } },
@@ -68,7 +68,7 @@ registerScenes({
           next: "seal_or_food",
           effects: { integrity: 2, cohesion: 1, supplies: -3 },
           flag: { coolant: "split" },
-          reply: patient ? [`Lena does it in twenty minutes, and the table is warm by the end of it. "She keeps them," she says. "I'd have liked the hour."`, `"Half a tank is a week," says Mira, with her good hand on the pump. "In a week I'll come and ask you again, and there won't be a tank."`]
+          reply: patient ? [`Lena does it in twenty minutes. "She keeps them," she says. "I'd have liked the hour."`, `"Half a tank is a week," says Mira. "Then I'll ask you again, and there won't be a tank."`]
             : [`The pump gets a week out of its half. The table stays cold for about as long.`]
         },
         ...talkOffer("coolant")
@@ -89,19 +89,19 @@ registerScenes({
       const told = toldOtherwise("seal_or_food"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
       const f = state.flags;
-      let t = `There's one drum of feedstock left. It could be a patch, and the patch would hold the Deck 4 seal for months. Or it could be paste, and that would feed everybody for another ten days.`;
+      let t = `There's one drum of feedstock left. It could be a patch for the Deck 4 seal, and hold for months, or ten days of paste.`;
       t += {
-        seize: `\n\nThe food you had Elias take has been counted in already.`,
-        ignore: `\n\nNobody mentions the private tins, and everybody is thinking about them.`,
-        vote: `\n\nSomebody asks whether this one goes to a vote as well. It doesn't.`
+        seize: ` The food you had Elias take has been counted in already.`,
+        ignore: ` Everybody is thinking about the private tins.`,
+        vote: ` Somebody asks whether this one goes to a vote as well. It doesn't.`
       }[f.stores] || ``;
-      if (isAlive("elias")) t += `\n\nYou go down to look at the seal, and there's a blanket on the deck, up against the door, with a tin of thread on it.\n\nElias: The board says it's fine. I sleep here. If it goes, I'll hear it, and I'll shut the next one.\n\nThe next door is the one that you came in by. He'd be on the wrong side of it.`;
-      if (isAlive("amara")) t += `\n\nYou go up to look at the food. Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}.\n\nAmara: I ate earlier, love. ${{
-        full: `The trays won't be long now.`,
-        minimal: `And I've my one row to look at.`,
-        rebuild: `And the little garden's coming on.`
-      }[f.hydro] || `I'm never hungry in the evenings.`}\n\nShe has to hold on to the table to get up.`;
-      t += isAlive("elias") && isAlive("amara") ? `\n\nThere's enough in the drum for one of them to stop. Which one?` : `\n\nIt'll only do one of the two. Which one?`;
+      if (isAlive("elias")) t += `\n\nElias: The board says that seal's fine. There's a blanket on the deck by it. That's mine. If it goes, I'll shut the next door.\n\nHe'd be on the wrong side of it.`;
+      if (isAlive("amara")) t += `\n\nIn the galley Amara's bowl is clean, and ${isAlive("sela") ? "Sela has two" : "it has been clean all week"}. Amara has to hold on to the table to get up.\n\nAmara: I ate earlier, love. ${{
+        full: `The trays won't be long.`,
+        minimal: `And I've my one row.`,
+        rebuild: `The little garden's coming on.`
+      }[f.hydro] || `I'm never hungry.`}`;
+      t += isAlive("elias") && isAlive("amara") ? `\n\nThere's enough in the drum to help one of them. Which?` : `\n\nIt'll only do one of the two. Which one?`;
       return t;
     },
     get choices() {

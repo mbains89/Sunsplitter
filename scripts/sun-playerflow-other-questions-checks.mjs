@@ -19,7 +19,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   };
   const textOf = id => { const t = scenes[id].text; return String(typeof t === "function" ? t() : t); };
   const rule = c => JSON.stringify([c.next, c.effects, Object.entries(c.flag || {}).filter(([k]) => !k.startsWith("said_")), c.requires, c.alive, c.lean, c.trust, c.affinity]);
-  const NEW = { transmission: "middle of the table with a wet finger", vault_voice: "Have we arrived?", lead_prompt: "WHO SAID YOU COULD", vess_signal: "What would I cost you?" };
+  const NEW = { transmission: "drawn a line down the table", vault_voice: "Have we arrived?", lead_prompt: "WHO SAID YOU COULD", vess_signal: "What would I cost you?" };
   for (const id of IDS) {
     const read = o => { start(o); state.scene = id; return textOf(id); };
     if (!read().includes(NEW[id])) errors.push(id + ": not asked"); for (const telling of ["b", ""]) if (read({ telling }).includes(NEW[id])) errors.push(id + ": asked in telling " + telling);
@@ -38,7 +38,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     }
   }
   // SUN-OTHER-OPENING-01: the first orders, over a key, a roster and a fuse (src/scenes-39.js).
-  const OPENING = { intro_lena: "the drug cabinet", intro_elias: "It's a roster.", vault_reveal: "She gives you a fuse." };
+  const OPENING = { intro_lena: "the drug cabinet", intro_elias: "taped a roster to the wall", vault_reveal: "She gives you a fuse." };
   for (const id of Object.keys(OPENING)) for (const past of ["", ...Object.keys(BEFORE)]) for (const rourke of ["stayed", "stopped", "tried", "ignored"]) for (const lena_authority of [true, false]) for (const elias_power of ["high", "limited"]) {
     const set = telling => { start({ telling, flags: { rourke, lena_authority, elias_power, ...(past ? { before: past } : {}) } }); if (past && rourke === "ignored") state.memories = [BEFORE[past].wake.memory]; state.scene = id; return beforeText(id, scenes[id].text); };
     const mine = set("a"), orders = scenes[id].choices, theirs = set("b") && scenes[id].choices, where = [id, past, rourke, lena_authority, elias_power].join(" ");

@@ -1,6 +1,7 @@
 // SUN-DAYS-LEFT-01 — the days until the window, on three late screens and in the ending. Drives the real scripts through
 // simulate.loadGame. Checks that:
-//   1. the number goes down, 44, 16, 5, in every telling, always in front of the paragraph that asks for an answer;
+//   1. the number goes down, 44, 16, 5, in every telling, in front of the paragraph that asks for an answer, or, at the last
+//      order, at the end of the first paragraph;
 //   2. it is there only after the crisis and only when there's a date; the last order's short form doesn't have it;
 //   3. nobody dead chalks it, and one person alone isn't "people" or "somebody";
 //   4. after the order the number is 3 for a ship that holds course, 0 for the others, and nothing for one that landed;
@@ -36,8 +37,11 @@ for (const { id, dead, flags, line, text } of out.rows) {
   const at = `${id} ${JSON.stringify(flags)} without ${dead.join(", ") || "nobody"}`, parts = text.split("\n\n");
   assert.match(line, NUMBER[id], at);
   if (id === "faction_split" && !parts.includes(line)) { full++; continue; } // SUN-FEWER-TAPS-01: a supper that has enough on it leaves the number out
-  assert.equal(parts.filter(p => p === line).length, 1, `${at}: once`);
-  assert.equal(parts.indexOf(line), parts.length - 2, `${at}: in front of the question`);
+  if (id === "final_choice") { assert.equal(text.split(line).length, 2, `${at}: once`); assert.ok(parts.length > 1 && parts[0].endsWith(` ${line}`), `${at}: beside what the order is about`); } // SUN-LESS-SLOG-01
+  else {
+    assert.equal(parts.filter(p => p === line).length, 1, `${at}: once`);
+    assert.equal(parts.indexOf(line), parts.length - 2, `${at}: in front of the question`);
+  }
   if (dead.includes("jiro")) assert.doesNotMatch(line, /Jiro takes/, at);
   if (dead.length >= 8 && id !== "final_choice") assert.doesNotMatch(line, /people|somebody|jiro/i, at);
 }

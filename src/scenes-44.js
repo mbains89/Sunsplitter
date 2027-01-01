@@ -14,11 +14,11 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.prom_make_tomas(); // SUN-SECOND-TELLING-03
       let t = `${bayBare() ? "Tomas is going through an empty tray, in case something lived. Nothing did. He puts the dead sprouts in a tin." : "Tomas is thinning sprouts into a tin, for his supper, because nothing green dies twice on his watch."}
 
-Tomas: In the annex I did the arithmetic every day. The vault on one side, and me on the other. I know exactly what I decided, because I'm standing here, and a third of the seed isn't.`;
+Tomas: In the annex I did the arithmetic every day, the vault on one side and me on the other. I know what I decided, because I'm standing here, and a third of the seed isn't.`;
       if (state.flags.manifest_lie) {
-        t += `\n\nTomas: You logged my hunger as breach loss. I carry that with you now. So this is me asking the one who shares my books, not the Commander who keeps them.`;
+        t += `\n\nTomas: You logged my hunger as breach loss. So this is me asking the one who shares my books, not the Commander who keeps them.`;
       }
-      t += `\n\nHe sets the tin down.\n\nTomas: One day you'll have to choose like that, with all of us in it. Who comes first, us or the vault?`;
+      t += `\n\nTomas: One day you'll have to choose like that, with all of us in it. Who comes first, us or the vault?`;
       return t;
     },
     choices: [
@@ -60,13 +60,13 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
       if (!isAlive("elias") || state.promises.elias) return state.flags.signal ? "vault_voice" : "transmission";
     },
     get text() {
-      let t = `Elias is down at the Deck Four seal with a hand lamp, and his ear against the frame. Four of his people were on the other side when he shut it, on the day you left.`;
+      let t = `Elias has his ear to the Deck Four seal. Four of his people were on the other side when he shut it.`;
       if (state.flags.ship_memory) {
-        t += `\n\nElias: The ship recorded what was said at this door that day. The recording was damaged, and it's mending itself. Last night I got three pieces: half a voice, half of a crew list, and one that I can't make out.`;
+        t += `\n\nElias: The ship recorded what was said at this door that day. The recording was damaged, and it's mending itself. Last night I got half a voice, and half of a crew list.`;
       } else {
-        t += `\n\nElias: The ship recorded what was said at this door that day, when the boarding tube was still on the other side of it. The recording was damaged. Now it's coming back, in pieces. Nobody built it to do that.`;
+        t += `\n\nElias: The ship recorded what was said at this door that day. The recording was damaged. Now it's coming back, in pieces. Nobody built it to do that.`;
       }
-      t += `\n\nHe turns the lamp off.\n\nElias: There are four names of mine in there somewhere. If it gives one back, I don't want to read it off a notice.\n\nHe'd like to be told first, and he isn't going to ask. What do you say?`;
+      t += `\n\nElias: There are four names of mine in there. If it gives one back, I don't want to read it off a notice.\n\nHe'd like to be told first, and he isn't going to ask. What do you say?`;
       return t;
     },
     choices: [
@@ -87,11 +87,7 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
     get text() {
       if (!isAlive("elias")) return `The seal keeps its own watch.`;
       return state.promises.elias === "made"
-        ? `"Right," says Elias. He picks up the lamp. He gets as far as the corner, and stops there, and doesn't turn round.
-
-"First," he says. "Not first after the officers."
-
-You say that you know what first means. He goes off down the corridor, at the same speed as always.`
+        ? `"Right," says Elias. He gets as far as the corner, and doesn't turn round. "First," he says. "Not first after the officers."`
         : `"Understood," says Elias. He turns the lamp on again, and starts to check the seal, from the top, all the way round. He had just finished checking it when you came.`;
     },
     get choices() {
@@ -108,13 +104,13 @@ You say that you know what first means. He goes off down the corridor, at the sa
     get text() {
       let t = `Sela is adjusting her lamp. She turns the collar by a very small amount, and looks at the wall, and turns it back.
 
-Sela: I have been watching people go past the vault. They go without things for what is in it, and they cannot be angry with it. So one day they will need somebody else to be angry with.
+Sela: People go without things for what is in the vault, and they cannot be angry with it. So one day they will need somebody else to be angry with.
 
 Sela: I am the nearest. I paint circles on the walls, and nobody can say what they are for.`;
       if (state.flags.sela_vault_vow === "accepted") {
-        t += `\n\nSela: You have promised that you will not use your rank to put me inside the vault. I am speaking now of the other direction. One day a number of people may ask you to put me out.`;
+        t += `\n\nSela: You have promised that you will not use your rank to put me inside the vault. I am speaking now of the other direction.`;
       }
-      t += `\n\nShe sets the lamp to yellow.\n\nSela: It is not today. But when they want somebody to blame, will you let them have me?`;
+      t += `\n\nSela: It is not today. But when they want somebody to blame, will you let them have me?`;
       return t;
     },
     choices: [
@@ -136,9 +132,7 @@ Sela: I am the nearest. I paint circles on the walls, and nobody can say what th
     get text() {
       if (!isAlive("sela")) return `The lamp finishes its cycle alone.`;
       return state.promises.sela === "made"
-        ? `Sela is twenty. For a moment she looks it, and she can't find anywhere to put her hands.
-
-"I do not keep many of the things that people say to me," she says. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
+        ? `"I do not keep many of the things that people say to me," says Sela. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
         : `"I see," says Sela. "Thank you. It is better to know what to pack."
 
 She isn't angry. She goes back to the lamp, and turns the collar by a very small amount, and looks at the wall.`;
@@ -152,13 +146,11 @@ She isn't angry. She goes back to the lamp, and turns the collar by a very small
     onEnter: () => {
       if (!isAlive("mira") || state.promises.mira) return "pursuit_window";
     },
-    text: () => `Mira has a panel open, and a printout taped up next to it. She has her sleeve rolled up, and there's a bruise the whole way round her arm.
+    text: () => `Mira has a printout taped up next to an open panel. There's a bruise the whole way round her arm.
 
 Mira: Junction eleven shut at 0413, with me in the door. There's a safety rule. It had decided that I was the fault.
 
-Mira: A committee wrote that, eight years before any of this, and they're all dead. At 0446 I got the door open my way. It checks my work twice. It never checks theirs.
-
-She has gone quite pink.
+Mira: A committee wrote that, and they're all dead. It checks my work twice. It never checks theirs.
 
 Mira: So who decides what happens to us? The people who built her, or the people in her?`,
     choices: [
@@ -180,10 +172,8 @@ Mira: So who decides what happens to us? The people who built her, or the people
     get text() {
       if (!isAlive("mira")) return `The panel closes on schedule.`;
       return state.promises.mira === "made"
-        ? `Mira takes the printout down. She folds it in half, and then in half again, and puts it in her top pocket, and does up the button.
-
-"I'm writing down the time that you said that," she says. She does. "I'll hold you to it. I'm not going to allow any tolerance, plus or minus. They can have a memorial. They can't have the controls."`
-        : `"A vote," says Mira. She works it out. "There's a handful of us. There are several billion of them." She looks at the panel. "Then I already know how it comes out. It comes out like this."`;
+        ? `Mira folds up the printout, and buttons it into her top pocket. "I'm writing down the time that you said that," she says. "They can have a memorial. They can't have the controls."`
+        : `"A vote," says Mira. She works it out. "There's a handful of us. There are several billion of them. Then I already know how it comes out. It comes out like this."`;
     },
     choices: [ { text: "Leave her the panel.", next: "pursuit_window" } ]
   },

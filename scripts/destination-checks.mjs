@@ -57,7 +57,7 @@ function exerciseDestination(fixtures, mode) {
       "setup lost committed-course truth");
     // SUN-DIET-MEMORY-FOLD-01: the folded ship_memory_payoff text opens the first arrival only; the
     // aborted-burn return has already collected those debts.
-    expect(html().includes("There is one order left to give, and it settles where the ship goes.") === (state.flags.patch !== "aborted"),
+    expect(html().includes("There's one order left to give: where the ship goes.") === (state.flags.patch !== "aborted"),
       "memory preamble printed on the wrong arrival");
     // SUN-RECAP-HONESTY-01: from 0.25 the run has met the B-four breach, and the preamble says so.
     const memoryLines = { proper_seal: "Deck 4's proper seal still holds.", jury_rig: "Deck 4's thin patch has already let go once, at B-four.",

@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], ALL = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], rnd = seededRandom(37001), pick = list => list[Math.floor(rnd() * list.length)];
-  const NEW = "The log is open at a clean page|open at a clean page|one line on the page in the log";
+  const NEW = "The log is open at a clean page|open at a clean page|one line on the page in the log|one more order to write in the log";
   let n = 0;
   for (let i = 0; i < 1500; i++) {
     const dead = ALL.filter(() => rnd() < i / 1500), flags = { ship_memory: pick(["jury_rig", "open_wound", "proper_seal", undefined]), alarm_elias: pick(["out", undefined]), mira_fault_known: pick([true, undefined]), outside_weld: pick(["nine", "four", "lockers", undefined]),

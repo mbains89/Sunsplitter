@@ -148,7 +148,7 @@ ${{
       const next = asideExit(), who = chessPlayer();
       return [
         { text: "Play it out tonight, just the two of you.", next, effects: { cohesion: 3 }, affinity: { [who]: 6 }, flag: { chess: "finished" },
-          reply: [`It takes until two in the morning. Neither of you says very much. It's a draw. You both look at it for a while, and then you set them all up again.`] },
+          reply: [`It takes until two in the morning, and it's a draw. Then you set them all up again.`] },
         { text: "Bring the board down to the galley, so that everyone can have a turn.", next, effects: { cohesion: 6, supplies: -2 }, affinity: { [who]: 2 }, flag: { chess: "galley" }, lean: { living: 1 },
           reply: [`By the evening there's a list on the wall, and an argument about whether you can take a move back. You can, it's decided. Once.`] },
         { text: "Ask what else goes on in there at night.", next, effects: { integrity: 7, supplies: -1 }, affinity: { [who]: 3 }, flag: { chess: "helped" }, lean: { future: 1 },
