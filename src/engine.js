@@ -1146,7 +1146,7 @@ function setTextPace(mode) {
   try { localStorage.setItem(TEXT_PACE_KEY, next); } catch (e) { /* storage blocked: this session only */ }
   syncTextPaceControls();
   // Switching to instant mid-scene shows the rest now; focus stays on the toggle.
-  if (next === "instant") finishSceneReveal("setting");
+  if (next === "instant" && sceneReveal) { turnShowWhole(); finishSceneReveal("setting"); turnBar(); } // as "Show all": the pages hold back what hasn't been read
   return next;
 }
 
@@ -1879,7 +1879,11 @@ function refreshChoiceCostLabels() {
   const show = showCostsOnChoices();
   for (const btn of gameplayChoiceButtons()) {
     if (btn.disabled || typeof btn.__ssChoiceLabelHtml !== "string") continue;
-    btn.innerHTML = btn.__ssChoiceLabelHtml + (show ? (btn.__ssChoiceEffectsHtml || "") : "");
+    // Only the numbers come and go: free time and the phone have their own words on a button by now ("End free time", what it takes of the week).
+    const at = typeof btn.querySelector === "function" && (btn.querySelector(".choice-fate") || btn.querySelector(".choice-label"));
+    if (!at || typeof at.insertAdjacentHTML !== "function") { btn.innerHTML = btn.__ssChoiceLabelHtml + (show ? (btn.__ssChoiceEffectsHtml || "") : ""); continue; }
+    btn.querySelector(".choice-effects")?.remove();
+    if (show) at.insertAdjacentHTML("afterend", btn.__ssChoiceEffectsHtml || "");
   }
 }
 
