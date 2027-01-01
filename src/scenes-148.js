@@ -141,7 +141,7 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart 
 
 He has done it six times. There are six pages on the desk, side by side, and all six have the same answer.
 
-"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"You steered by my list, and the list was right. It doesn't say what I do on a day when I'm not tired."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
+"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"You steered by my list, and the list was right. It doesn't say what I do on a day when I'm not tired."`, eyes: `"You had me put down the chart, and look. I'd like to know what the chart would have said."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
 
 He hasn't slept. He's holding the pen very tightly.`;
     },
@@ -189,7 +189,7 @@ Sela is on the floor behind row six, with both hands inside the wall. "It has be
     get text() {
       return `There's red tape all over the ship. It's on a valve, and on a hinge, and on the third stair.
 
-"${{ held: `You held the light for me, and you were not angry`, sent: `You sent me away, because I had hidden it`, moved: `We lost none, but we might have`, hands: `I let everybody see it, and nobody was angry` }[state.flags.red_light] || "I hid a lamp from you"}," says Sela. "So now I tell you everything that is wrong. There are thirty-one things."
+"${{ held: `You held the light for me, and you were not angry`, sent: `You sent me away, because I had hidden it`, moved: `We lost none, but we might have`, hands: `I let everybody see it, and nobody was angry`, ice: `You did not ask me why I hid the lamp`, shared: `You stayed until the morning, and you were not angry` }[state.flags.red_light] || "I hid a lamp from you"}," says Sela. "So now I tell you everything that is wrong. There are thirty-one things."
 
 She puts a piece of tape on your sleeve.
 

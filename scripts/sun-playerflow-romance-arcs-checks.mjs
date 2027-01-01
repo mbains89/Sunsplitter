@@ -70,7 +70,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const seen = new Set();
   for (const who of CLOSE_PARTNERS) for (const c of scenes["close_" + who].choices) {
     start([who], { close: who, close_did: c.flag.close_did }); const t = pure(() => endingClosing("The Living Ship")); if (!t.includes(crew[who].first) && who !== "lena" || seen.has(t) || /undefined/.test(t)) errors.push(who + " " + c.flag.close_did + ": " + t); seen.add(t); r.pictures++; shortened(who, t);
-    for (const [flags, want] of [[{ press: "self", press_who: who, home_end: "rule" }, /worst hour/], [{ quarrel: "said", mend: "made" }, /real quarrel/], [{ quarrel: "said", mend: "not" }, /never finished/], [{ ["date_" + who]: "x" }, /./]]) {
+    for (const [flags, want] of [[{ press: "self", press_who: who, home_end: "rule" }, /without getting hurt/], [{ quarrel: "said", mend: "made" }, /real quarrel/], [{ quarrel: "said", mend: "not" }, /never finished/], [{ ["date_" + who]: "x" }, /./]]) {
       start([who], { close: who, close_did: c.flag.close_did, ...flags }); const line = pure(() => sharedEndingLine(closestLiving())); if (!want.test(line) || !line.includes(crew[who].first) || /undefined/.test(line)) errors.push(who + ": " + line); }
   }
   for (const who of ["lena", "elias", "mira", "tomas", "amara", "sela"]) for (const title of ["Fracture", "Landfall"]) { start([], {}, [who]); state.affinity[who] = 60; const t = pure(() => endingClosing(title)); if (/you both know when|undefined/.test(t) || !/That stopped/.test(t)) errors.push(who + ": " + title + " doesn't say why: " + t); }
