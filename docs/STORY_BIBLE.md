@@ -331,7 +331,9 @@ and everyone took it for the twelfth strike.
 
 - What Rourke was trying to say before he died is never told.
 - The twelve are never named.
-- Nobody aboard works it out in a run. Only the player does, on the memory board, across runs.
+- Nobody aboard works it out in a run. Only the player does, on the page after a run or the memory board, across runs. In the run after there is enough to show it, the
+  Commander wakes one night and knows, goes down to door six (`door_six`, src/scenes-149.js), and may tell the crew (`door_told`). Then his name, or twelve circles and one more, is put on the door.
+- The ship still has the twelve on hold, and has been playing them music. What it was told is that there are twelve, and that they asked if there was still room.
 - The two in the tug are not among the twelve. They left on their own, and arrived days later.
 
 ## 7. Who the Commander was (L-071)
@@ -361,7 +363,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
 | Who gave the order to seal Tube 3: the ship. It asked station command if it could shut the door for a moment, nobody answered, and it took that for a yes (L-075) | Elias and the Commander, or the Commander alone if he is dead. Before that, nobody | `reply_ready`, scenes-118, after the late crisis |
 | That the ship now asks before it does anything (L-083) | Everybody, because it asks them too. Why it does is on the panels, for anyone who reads them | `ship_asks`, scenes-129 |
-| What tore the ring | Nobody aboard | §6 |
+| What tore the ring | Nobody aboard. In one run, the Commander, and the crew if they're told | `door_six`, late in the run after the player has found enough (§6) |
 
 **Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for
 something else answers the last order. Jiro and Tomas: the planet. Amara: back, to look for the shift she left on the pad. Elias: back, to ask who

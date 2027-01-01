@@ -335,8 +335,10 @@ function turnBar() {
   back.classList.toggle("hidden", !!sceneReveal || card || asking || !up && document.getElementById("main").scrollHeight - document.getElementById("main").clientHeight < 24 && turnIsOver() || !turnIsOver() && !turnPages);
   back.textContent = up ? "Your answer" : "Read back";
   ask.classList.toggle("hidden", !!sceneReveal || !waits.length && !card || up);
-  ask.className = `${ask.classList.contains("hidden") ? "hidden " : ""}${card || asking ? "turn-gold" : [...waits].every(btn => btn.classList.contains("asked")) ? "asked" : ""}`.trim();
-  ask.textContent = card ? "Put it away" : asking ? "Back to choices" : document.getElementById("asks")?.getAttribute("data-label") || "";
+  // SUN-LATE-BOAT-PAYS-01: the same gold words wherever there is something about the first night to look at.
+  const closer = !card && !asking && !!document.querySelector("#asks [data-closer]:not(.asked)");
+  ask.className = `${ask.classList.contains("hidden") ? "hidden " : ""}${card || asking ? "turn-gold" : closer ? "turn-closer" : [...waits].every(btn => btn.classList.contains("asked")) ? "asked" : ""}`.trim();
+  ask.textContent = card ? "Put it away" : asking ? "Back to choices" : closer ? "Look closer" : document.getElementById("asks")?.getAttribute("data-label") || "";
 }
 // At the choice: everything on this screen up to here, and back down to the buttons.
 function turnReadBack() {
@@ -344,13 +346,14 @@ function turnReadBack() {
   if (!turnIsOver()) { turnShowWhole(); return turnBar(); }
   main.scrollTo({ top: app.classList.contains("turn-back") ? turnHome : 0, behavior: revealPrefersReducedMotion() ? "auto" : "smooth" });
 }
-// "Ask Sela": a list of what you can ask. The order waits until you come back to it. One thing to ask is asked at once.
+// "Ask Sela": a list of what you can ask. The order waits until you come back to it. One thing to ask is asked at once, and so is "Look closer".
 function turnAskPressed() {
   const app = document.getElementById("app"), waits = [...document.querySelectorAll("#asks button")];
   if (app.classList.contains("turn-card")) { app.classList.remove("turn-card"); return turnAsked(null); }
   if (app.classList.contains("turn-asks")) { app.classList.remove("turn-asks"); return turnAsked(null); }
+  const closer = waits.find(btn => btn.hasAttribute("data-closer") && !btn.classList.contains("asked")) || waits.length === 1 && waits[0];
   app.classList.toggle("turn-asks", !waits[0].hasAttribute("data-card") || waits.length > 1);
-  if (waits.length === 1) waits[0].click(); else turnAsked(null);
+  if (closer) closer.click(); else turnAsked(null);
 }
 
 // Short buttons stand two in a row, when there are many: "Ask Lena.", "Ask Elias."
