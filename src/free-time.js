@@ -24,7 +24,7 @@ const FREE_TIME = {
 const FREE_DO = {
   bond_elias: ["Sit with him"], bond_tomas: ["Play cards"], quiet_tomas: ["Sit with him"], bond_jiro: ["Watch the stars"], jiro_gap: ["He's up late"],
   cards_table: ["Join his card game"], radio_desk: ["Share her radio watch"], vess_bunk: ["Find her a bunk"],
-  bond_mira: ["Spend the night"], bond_amara: ["Spend the night"], bond_sela: ["Spend the night"], bond_lena: ["Spend the night"],
+  bond_mira: ["Spend the night"], bond_amara: ["Spend the night"], bond_sela: ["Spend the night"], bond_lena: ["Spend the night"], romance_lena_1: ["Spend the night"], vess_offer: ["Go up to the blister"],
   pursuit_mira: ["Another night"], pursuit_amara: ["Another night"], pursuit_sela: ["Another night"], pursuit_lena: ["Another night"],
   romance_amara_tomas: ["Join them, late", "amara", "tomas"],
   date_lena: ["Let her cut your hair"], date_mira: ["Go on a date"], date_amara: ["Go on a date"], date_sela: ["Let her draw you"], date_vess: ["Go on a date"],
