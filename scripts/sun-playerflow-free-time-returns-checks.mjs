@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SUN-FREE-TIME-RETURNS-01 (src/hang-back.js): what you said or did in an hour with one of the crew comes back. Drives the real scripts.
-//   A. each of the sixteen things to do with a friend has a line for each answer, told either way, short, by the same person, also when they're wary of you;
+//   A. each of the twenty-four things to do with a friend has a line for each answer, told either way, short, by the same person, also when they're wary of you;
 //   B. the next hour with the same person begins with it, once, by the answer that was given; not by the dead, nor after a broken promise; a resume says the same;
 //   C. the second thing to do with somebody has one more button only after the answers that it belongs to, and it pays and leaves like the others;
 //   E. so do the minutes outside, the tug, Dawnbreak's hatch, the near misses, the weld, Vess's quiet evening and Elias's six days;
@@ -13,10 +13,10 @@ const rt = createStressRuntime(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], say = (ok, what) => { if (!ok) bad.push(what); }, friends = Object.keys(HANGOUTS).filter(id => HANGOUTS[id].friend), words = s => s.trim().split(/\\s+/).length;
   const start = (flags = {}) => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); Object.assign(state, { integrity: 70, cohesion: 60, supplies: 60, embryos: 70 });
     for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; Object.assign(state.flags, { orders: "big", act1_left: "none", round: "1", vault_sacrifice: "split", lives_next: "spine_late" }, flags); for (const who of LIVING_CREW_KEYS) state.trust[who] = 60; };
-  const other = id => friends.find(key => key !== id && HANGOUTS[key].who === HANGOUTS[id].who), given = id => { const made = []; for (const way of [id, id + "2"]) { start({ visits: way }); made.push(...scenes[id].choices.slice(0, 3).map(c => c.flag)); } return made; };
+  const other = id => friends.find(key => key !== id && HANGOUTS[key].who === HANGOUTS[id].who), given = id => { const made = []; for (const way of [id, id + "2"]) { start({ visits: way }); made.push(...(scenes[id + HANG_THEN] || scenes[id]).choices.slice(0, 3).map(c => c.flag)); } return made; };
   let lines = 0;
   // A.
-  say(friends.length === 16 && friends.every(id => HANG_BACK[id]) && Object.keys(HANG_BACK).length === 16, "A: a line for each of them");
+  say(friends.length === 24 && friends.every(id => HANG_BACK[id]) && Object.keys(HANG_BACK).length === 24, "A: a line for each of them");
   for (const id of friends) { const who = hangWho(id), flags = given(id), values = flags.map(f => f && f["said_" + hangWord(id)]);
     say(JSON.stringify(values) === JSON.stringify(Object.keys(HANG_BACK[id])), "A: " + id + " writes " + values);
     for (const [value, line] of Object.entries(HANG_BACK[id])) { lines++; for (const trust of [60, 0]) { start({ ["said_" + hangWord(id)]: value }); state.trust[who] = trust;

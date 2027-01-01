@@ -25,7 +25,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const opened = [], came = []; let from = null, own = null;
     for (let n = 0; n < 330 && state.scene !== "ending_check"; n++) {
       const scene = scenes[state.scene], all = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [], list = all.filter(choiceIsOpen);
-      if (from && !["baths_hour", "baths_slow", "lead_tonight"].includes(state.scene)) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
+      if (from && !["baths_hour", "baths_slow", "lead_tonight", from + HANG_THEN].includes(state.scene)) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
       // Somebody's own story, begun from their page: it's over in a few screens, and back where it was begun or at somebody else's moment.
       if (own && (state.scene === own.home || LIVES_BEATS[state.scene] || ++own.screens > 8)) { if (own.screens > 8) bad["does not come back: " + own.id] = 1; else r.own[own.id] = 1; own = null; }
       if (freeTimeOn()) for (const c of list.filter(c => c !== all[all.length - 1])) {

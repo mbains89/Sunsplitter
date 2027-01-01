@@ -26,7 +26,7 @@ const AMARA_KEY_TEXT = `Amara: Sit down, love. I'll make the tea.
 
 There's a key on the table, on its cord. It's big and old, and she always has it round her neck. There's a mark where it was.
 
-Amara: It's for my door, in Lagos. There isn't a door. Mira wants it for the water pump, because there's no steel like it aboard, and she asked me very nicely. I can't say yes, and I can't think of one good reason to say no.
+Amara: It's for my door, in Lagos. There isn't a door. Mira wants it for the water pump, because there's no steel like it aboard. I can't say yes, and I can't think of one good reason to say no.
 
 Amara: So you say it. Does Mira get my key?`;
 function amaraKeyChoices() {

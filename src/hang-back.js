@@ -1,6 +1,6 @@
 // Sunsplitter — hang-back.js
 // SUN-FREE-TIME-RETURNS-01: what you said or did in an hour with one of the crew comes back. Measured over 56 runs, not one of the answers in the
-// sixteen things to do with a friend (src/hangouts-men.js, src/hangouts-women.js) was ever felt again.
+// sixteen things to do with a friend (src/hangouts-men.js, src/hangouts-women.js) was ever felt again. Since then also the eight of src/hangouts-two.js.
 //
 // - HANG_BACK[scene] has a line for each answer, in the order of the scene's buttons: three for the scene as it's first told, and three for the
 //   other way (HANG_AGAIN). A choice writes said_<the first word of the scene>, as in src/small-answers.js.
@@ -139,6 +139,70 @@ const HANG_BACK = {
     heavy: `Vess: You picked the heavy tin, and I had a whole tomato. I've dreamed about it since, twice. It's just red. I'd have it again.`,
     light: `Vess: You picked the light tin, and there was nothing in it. I keep things in it now. I've got a button, and two screws, and the lid.`,
     noisy: `Vess: You opened the noisy tin. I've washed four times since. I found rice pudding behind my ear yesterday. 1800. Still finding it.`
+  },
+  plaster_lena: {
+    grapes: `Lena: You had me put plaster grapes over that bed. One fell on me in the night. I've stuck it back. My father would've charged for that.`,
+    leaf: `Lena: Have you still got that plaster leaf? Don't tell me if you've lost it. I've done six more since. They're in a drawer. It says Dressings on it.`,
+    hip: `Lena: You asked me if my father ever forgave me. I've been looking at the ceilings on this ship ever since. He's right. They're all a disgrace.`,
+    doctor: `Lena: You'd have told my father to be a doctor. I've been thinking about him on a ward, fainting. He'd have had lovely manners. I don't know where I got mine.`,
+    hands: `Lena: You said that my father was scared, when he did my finger. I had something fiddly to do today, and I watched my hands stop shaking. I thought of you. It was very annoying.`,
+    rain: `Lena: That finger that you had hold of ached all last night. It thinks that it's going to rain. I haven't the heart to tell it.`
+  },
+  boots_elias: {
+    happy: `Elias: You said that I'd have been happy as a doorman. I oiled the galley hatch last night. It opens with one finger now. I stood there for a bit.`,
+    need: `Elias: You said that you need me here. At the hotel I looked at the street. Here I look at who's inside. I like this better.`,
+    guest: `Elias: You had me open a hatch for you, like at the hotel. I keep doing it now. I told a crate to mind the step.`,
+    kept: `Elias: You'd have kept that dog. I've thought about it. I had a room with one chair. He'd have had the chair.`,
+    ten: `Elias: You'd have given that man his ten back, for the dog. It was all that I had on me. I walked home that night. I didn't mind.`,
+    sergeant: `Elias: You asked what that dog was called. Nobody had before. I said it out loud on my round last night. Sergeant. It's a good name to say.`
+  },
+  juggle_mira: {
+    quiet: `Mira: You said that juggling keeps my head quiet. I tried it before I went to bed. I slept for five hours and ten minutes. I've written down the cause.`,
+    kind: `Mira: You said that the old man with the oranges was being kind. So I've been back over everybody I had down as odd. There are six. I think that four of them were kind.`,
+    nine: `Mira: I told you that I'd saved up nine things to tell you. It's eleven now. This is one of them. The other ten can wait.`,
+    try: `Mira: You said that people want to see you try. So now I say 'this is difficult' out loud, when it is. I feel stupid. The job goes eight percent faster.`,
+    drop: `Mira: You had me drop one on purpose. I can still hear it. I've been practicing. I can nearly do it without minding.`,
+    cheat: `Mira: You told me that I'd cheated, outside that station. Nobody else has ever noticed. I've felt much better since. I don't know why that works.`
+  },
+  hide_tomas: {
+    last: `Tomas: You knew what that girl on the ward was up to. I've thought about her all week. She'd be nearly grown by now, and I hope that she still cheats.`,
+    boots: `Tomas: You thought that the girl couldn't see my boots. So I tried them behind a curtain this morning. You can see them from the far end of the corridor.`,
+    count: `Tomas: You looked straight at my boots, and you said that I wasn't there. Nobody had done that for me since the ward. I find that I'm not tired of it.`,
+    pie: `Tomas: You guessed it, about the fellow with the bell, that he sat down with me. I've tried to do as he did ever since. It's easier when you've got a pork pie.`,
+    bell: `Tomas: You thought that he'd have rung the bell with me behind it. I remembered that this morning, in the middle of grace, and I had to turn it into a cough.`,
+    man: `Tomas: You asked if they'd had the wrong man, the day that I hid behind the bell. I said that I'd sleep on it, and I slept very well. I think that's an answer.`
+  },
+  leaves_amara: {
+    soon: `Amara: You'd have told that man that his wife was coming home, love. So did I, and I was the one who slept badly. I'm glad that there's two of us.`,
+    home: `Amara: You'd have sent that man home the first Saturday, love. It took me five. I've been trying it your way. I told myself the truth this morning, about the biscuits.`,
+    hers: `Amara: You read my cup, love, and I haven't washed it since. There's a woman in there with a goat, and I look in on her.`,
+    sorry: `Amara: You'd have said sorry to that widow, love, the same as I did. I kept every one of her cards. She'd a terrible hand, and she never once mentioned the quarry.`,
+    drive: `Amara: You said that the man in the hearse wanted a drive, love. I've been happier about him ever since. I have him looking out of the window the whole way.`,
+    quarry: `Amara: You asked me how you'd lose a funeral, love. I've drawn the map again, and it was the third left. The second left was a pond.`
+  },
+  blind_jiro: {
+    sea: `Jiro: You said that the train wasn't a mistake, because I saw the sea. So I've taken it off my list of mistakes. I keep looking at the gap.`,
+    year: `Jiro: You said that getting on that train was a mistake. I liked that you said so. I've put it on my list, in ink. Next to it I've put 'would do again.'`,
+    told: `Jiro: You said that I could own up about the exam. It's in the log. Nobody has written back. I hadn't expected them to. I do check.`,
+    thursday: `Jiro: You'd have let that boy straight in. I've been practicing. There was a knock last night, and I had the door open in four seconds. It was a pipe.`,
+    checked: `Jiro: You'd have asked that boy what he thought of my map. I've left a mistake in today's figures. It's a small one. You don't have to look for it.`,
+    map: `Jiro: I drew you a map to my bunk, and it's three steps out. I've moved a crate. I've corrected my copy, in case you'd like to bring yours.`
+  },
+  shirt_sela: {
+    taste: `Sela: You said that I have good taste. I have been round the ship again, to use it. I do not like the chairs. I did not know that I could not like a chair.`,
+    freckle: `Sela: You said that there is nothing wrong with me. I have found a second freckle. I was not looking for it. I had only gone to say good morning.`,
+    like: `Sela: I went back to that steel door, where you asked me who was there. She was still there. She had paint on her chin. I let her keep it.`,
+    name: `Sela: You told me to sew my name in that shirt. I have done my coat as well, and my blanket, and a spoon. The spoon was difficult.`,
+    letter: `Sela: You asked me for the first letter of that name. I had not told it to anybody. I say good night to R now. I have decided on Ruth.`,
+    only: `Sela: You said that it was only a shirt. I have spilled soup on it, and I was not sorry. I have spilled soup before. I was always sorry.`
+  },
+  tea_vess: {
+    five: `Vess: I'm number five. Half milk, far too much sugar. You wrote it down for me. I've had it eleven times since, to be sure. It's still me.`,
+    asked: `Vess: You asked me how I take my tea. I made it up. I've stuck to it, though, because it's on a form, in your writing. I think that I'm getting to like it.`,
+    tomorrow: `Vess: You said that I needn't pick. Monday was milk. Tuesday was nothing. Wednesday was a mistake. I'm having a very good week.`,
+    knew: `Vess: I closed that case, about the salt, because you said that he knew. I keep looking at the page. It says CLOSED. He'd have liked the stamp. I made a stamp.`,
+    liked: `Vess: You said that he really did like salt in his tea. I tried it. I lasted one mouthful. He was very kind, or he was very odd. I've logged both.`,
+    salt: `Vess: You drank salt tea for me. I watched your face, and your left eye went. So did his. I'd forgotten that, until I saw yours.`
   }
 };
 const hangWord = id => id.split("_")[0], hangWho = id => id.split("_")[1];

@@ -11,7 +11,7 @@
 // STATE WRITES: flags visits (this run's, "a-b"), visits_was (the runs before, the latest first) and hang_now (what has been said, "who.key-who.key").
 
 const FRIEND_VISITS = { quiet_sela: "sela", quiet_mira: "mira", quiet_amara: "amara", quiet_tomas: "tomas", bond_tomas: "tomas", bond_elias: "elias", bond_jiro: "jiro" };
-const VISITS_KEPT = 30;
+const VISITS_KEPT = 40; // there are 31 to have
 function isVisitList(value) { return typeof value === "string" && /^[a-z0-9_]+(-[a-z0-9_]+)*$/.test(value) && value.split("-").length <= VISITS_KEPT * 2; }
 // "drink_tomas2" is drink_tomas, told the other way (HANG_AGAIN, src/hangouts-again.js).
 function visitIds(key) { return flagList(key).map(id => id.replace(/2$/, "")); }
@@ -207,10 +207,23 @@ function withHangNow(who, text, after) {
 // ─── How a visit is written (src/hangouts-men.js and src/hangouts-women.js) ───
 
 // answers: [button, reply, affinity, trust, what you'll remember].
+const hangAnswer = (who, next, [text, reply, affinity, trust, remember], more) => ({ text, next, ...more, affinity: { [who]: affinity }, trust: { [who]: trust }, ...(remember ? { remember } : {}), reply: [{ who, text: typeof reply === "function" ? reply() : reply }] });
 function hangoutScene(id, who, image, text, answers, after) {
   return {
     image, text: () => withHangNow(who, hangoutAgain(id) ? HANG_AGAIN[id][0] : text, after),
     onEnter: () => { if (!isAlive(who)) return "lives_back"; laterHangSay(who); },
-    get choices() { return [...(hangoutAgain(id) ? HANG_AGAIN[id][1] : answers), ...hangMore(id)].map(([button, reply, affinity, trust, remember], at) => ({ text: button, next: "lives_back", ...hangBackFlag(id, at), effects: { cohesion: 1 }, affinity: { [who]: affinity }, trust: { [who]: trust }, remember, reply: [{ who, text: typeof reply === "function" ? reply() : reply }] })); }
+    get choices() { return [...(hangoutAgain(id) ? HANG_AGAIN[id][1] : answers), ...hangMore(id)].map((row, at) => hangAnswer(who, "lives_back", row, { ...hangBackFlag(id, at), effects: { cohesion: 1 } })); }
+  };
+}
+// One in two screens (src/hangouts-two.js): what you do together, and what they tell you then. It's the second answer that is kept, and that pays.
+const HANG_THEN = "_then";
+function hangoutStart(id, who, image, text, answers) {
+  return { ...hangoutScene(id, who, image, text, answers), get choices() { return (hangoutAgain(id) ? HANG_AGAIN[id][1] : answers).map(row => hangAnswer(who, id + HANG_THEN, row)); } };
+}
+function hangoutThen(id, who, image, text, answers) {
+  return {
+    image, text: () => hangoutAgain(id) ? HANG_AGAIN[id][2] : text,
+    onEnter: () => { if (!isAlive(who)) return "lives_back"; },
+    get choices() { return (hangoutAgain(id) ? HANG_AGAIN[id][3] : answers).map((row, at) => hangAnswer(who, "lives_back", row, { ...hangBackFlag(id, at), effects: { cohesion: 1 } })); }
   };
 }
