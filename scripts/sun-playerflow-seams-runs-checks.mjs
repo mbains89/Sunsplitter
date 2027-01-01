@@ -65,6 +65,9 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (/I looked for a third way|no third option/.test(words("vault_sacrifice"))) told("vault_sacrifice " + telling, "Mira looked for a third way, and there's one on the button");
     fresh("2", telling).vault_sacrifice = "behind"; if (/got half|both hurt/.test(words("act3_crisis_declare")) || !/behind the vault|back of the vault/.test(words("act3_crisis_declare"))) told("act3_crisis_declare " + telling, "the vault kept all its power, and is said to have gone short");
   }
+
+  // The sixth run has the third telling and the roster on the wall, which he has just given you.
+  for (const [telling, waits] of [["b", true], ["a", false]]) { fresh("3", telling).elias_power = "limited"; if (/told if there's a roster/.test(words("status")) !== waits) told("status 3" + telling, "Elias and his roster"); }
   return wrong;
 })())`, 60_000));
 assert.deepEqual(wrong, []);
