@@ -172,6 +172,15 @@ const SHIP_LEFT = {
 };
 // What you did with somebody, and what it left behind: a thing you did together in free time (HANGOUTS), or a flag of the run. The last one that is true shows.
 const SHIP_TRACES = [
+  // SUN-PAIR-HANGOUTS-01
+  ["medbay", "pulse_lena_tomas", `Two numbers in pencil on the sheet by the medbay bed. One of them is crossed out, hard.`],
+  ["galley", "chair_elias_amara", `There's a tape measure on the galley table, locked at two inches.`],
+  ["berths", "bell_mira_vess", `There's a red button on the end of Vess's bunk, and a card: RING. THEN WAIT.`],
+  ["berths", "lids_jiro_sela", `There's a chalk cross at the far end of the corridor, with yellow scrapes all the way up to it.`],
+  ["medbay", "ill_lena_vess", `There's a chart on the end of the medbay bed. Under COMPLAINT, Lena has written: none, she's enjoying it.`],
+  ["galley", "password_elias_sela", `A broom is standing by the galley door, where a guard can reach it.`],
+  ["galley", "bread_mira_tomas", `There's half a loaf on the galley table, under a cloth, with a thermometer still stuck in it.`],
+  ["garden", "dance_amara_jiro", `Chalk footprints on the deck, numbered one to thirty-two. From nine on, they're smeared.`],
   ["berths", () => state.flags.warmth_music && state.flags.said_track !== "off", `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
   ["garden", () => state.flags.warmth_meal, `There's an empty bowl at the end of the trays. Nobody takes it away. It's owed.`],
   ["galley", "wrestle_elias", `There's a dent in the galley table, about the size of an elbow.`],
@@ -215,6 +224,7 @@ function shipDoorPlace(c) {
   const bed = soundBedOf(c.next), place = SHIP_DOOR_AT[c.next] || SHIP_BED_AT[bed] || bed;
   return shipPlaceOpen(place) ? place : place === "suits" ? "engine" : "berths";
 }
+const shipDoorLine = (id, who) => PAIR_SCENES[id]?.doing[PAIR_SCENES[id].who.indexOf(who)] || SHIP_DOOR_LINE[id];
 // Everybody aboard: { who: { place, pic, line, with } }.
 function shipWhere(doors = who => freeTimeButtons(who).map(btn => btn.__ssChoice)) {
   const turn = shipTurn(), people = LIVING_CREW_KEYS.filter(isAlive), out = {}, busy = {};
@@ -224,7 +234,7 @@ function shipWhere(doors = who => freeTimeButtons(who).map(btn => btn.__ssChoice
     const all = theirs[who], both = all.find(c => freeDoWho(c).length > 1), c = both || all[0];
     if (!c) continue;
     const place = shipDoorPlace(c), here = SHIP_SPOTS[who].filter(([room, , , more]) => room === place && !more?.idle && (!more?.if || more.if()));
-    put(who, here.length ? SHIP_DOOR_LINE[c.next] ? [place, here[0][1], SHIP_DOOR_LINE[c.next]] : here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
+    put(who, here.length ? shipDoorLine(c.next, who) ? [place, here[0][1], shipDoorLine(c.next, who)] : here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
   }
   const free = people.filter(who => !out[who]), pairs = SHIP_TOGETHER.filter(([a, b, place]) => free.includes(a) && free.includes(b) && !busy[place] && !shipNarrow(place) && (place !== "garden" || shipGreen()));
   if (pairs.length && turn % 3 !== 2) { const [a, b, ...spot] = pairs[turn % pairs.length]; put(a, spot, b); put(b, spot, a); }

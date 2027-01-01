@@ -79,9 +79,9 @@ function hangoutDoors(late = state.scene === "spine_late") {
     taken.add(HANGOUTS[id].who);
     door(id, visitFlag(id));
   }
-  return doors;
+  return [...doors, ...pairDoors()]; // src/hangouts-pairs.js
 }
-function freeDoName(c) { return loveDate(c.next)?.page || HANGOUTS[c.next]?.title || FREE_DO[c.next]?.[0] || ""; }
+function freeDoName(c) { return loveDate(c.next)?.page || (HANGOUTS[c.next] || PAIR_SCENES[c.next])?.title || FREE_DO[c.next]?.[0] || ""; }
 
 function freeTimeOn() { return !!FREE_TIME[state.scene]; }
 function freeDoWho(c) {

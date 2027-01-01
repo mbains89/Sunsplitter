@@ -25,6 +25,7 @@ for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^(scenes-\d
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 // The hours with a friend write theirs by where the answer stands: hangBackFlag, src/hang-back.js, and its own check (free-time-returns).
 Object.assign(written, Object.fromEntries(Object.entries(run(`return HANG_BACK;`)).map(([id, lines]) => [`said_${id.split("_")[0]}`, new Set(Object.keys(lines))])));
+Object.assign(written, Object.fromEntries(Object.entries(run(`return Object.fromEntries(PAIR_IDS.map(id => [id, Object.keys(PAIR_SCENES[id].back)]));`)).map(([id, keys]) => [`said_${id.split("_")[0]}`, new Set(keys)]))); // src/hangouts-pairs.js
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
   Object.fromEntries(Object.keys(written).sort().map(id => [id, [...written[id]].sort()])), "the choices and the table disagree");
 const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"], yellow: ["rourke"], sixth: ["rourke"], wrestle: ["rourke"] }; // the dead, spoken of as dead
