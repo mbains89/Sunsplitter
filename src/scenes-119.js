@@ -142,7 +142,7 @@ registerScenes({
       if (bothPair() === "count") return [
         { text: "\"Wipe it off, Amara.\"", next: "lives_back", effects: { cohesion: -4 }, flag: { both: "count_off" }, trust: { amara: 5, jiro: -6 }, affinity: { amara: 4, jiro: -6 },
           reply: [`Amara does it herself, slowly. That night the plates come back clean.`,
-            { who: "jiro", text: `Jiro: Good morning, Commander.\n\nHe waits, the next day. He used to have something after that.` }] },
+            { who: "jiro", text: `Jiro: Good morning, Commander.\n\nThat's the next day. He waits. He used to have something after that.` }] },
         { text: "\"Put it on the inside of the cupboard. Whoever wants it can look.\"", next: "lives_back", effects: { cohesion: -7 }, flag: { both: "count_in" }, affinity: { amara: -2, jiro: -2 },
           reply: [`They all want to. By breakfast there's a queue for the cupboard, and nobody can get at the cups.`,
             { who: "jiro", text: `Jiro: They only used to see it once a day.` }, { who: "amara", text: `Amara: I know, love. I've been counting them.` }] },

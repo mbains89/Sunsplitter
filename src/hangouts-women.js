@@ -61,7 +61,7 @@ She gives you a screw to hold, and she tells you which finger to hold it with.
 Mira: I can't see what's different about it. Can you?`, [
     ["\"It only has one job.\"", `Mira: Nobody has ever asked it to do two.\n\nShe writes that down. Then she puts the kettle back together, in four minutes.`, 5, 6, "You told Mira why the kettle never breaks, and she wrote it down."],
     ["Hold the screw. Say nothing.", `It takes an hour and ten minutes. When it's finished, there's one piece over. It's the screw. You've still got it.\n\nMira: You held it correctly, though.`, 7, 3, "You held a screw for Mira for an hour and ten minutes, and it was the one left over."],
-    ["\"Let's have a cup of tea.\"", `Mira: We can't. That's the kettle. Oh.`, 7, 3, "You asked Mira for a cup of tea while the kettle was in nineteen pieces."]
+    ["\"Let's have a cup of tea.\"", `Mira: We can't. That's the kettle.\n\nYou both look at it.\n\nMira: Oh.`, 7, 3, "You asked Mira for a cup of tea while the kettle was in nineteen pieces."]
   ]),
   drop_mira: hangoutScene("drop_mira", "mira", "images/mira.jpg", `Mira is lying on her front at the top of the ladder shaft, with a box of bent nuts. There's a ring chalked on the deck, a long way down.
 
