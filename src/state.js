@@ -1744,7 +1744,7 @@ function crewEpilogues() {
     let p;
     const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
-    else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
+    else if (bare) p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He ate the paste with everybody else, so that it was a meal." : toldEnding("remains_paste")}`;
     else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` His trays were lost when the annex was caught in a hurry, and people blamed him for it.`;
     else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says that they were lost in the breach.`;

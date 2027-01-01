@@ -4,7 +4,8 @@
 //   2. a second visit has no button for what somebody is hurt too badly to do;
 //   3. Tomas has no card game while his hands are in bandages;
 //   4. the last one aboard with you has no line about people who aren't there;
-//   5. Amara has planted nothing again in an ending where the garden was used up.
+//   5. Amara has planted nothing again in an ending where the garden was used up;
+//   6. after The Quiet Ship, Tomas's page has the paste in the past.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -53,6 +54,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // 5.
   r.amara = ["", "garden"].map(breath_answer => { start({ wire: "shut", breath_answer }); return notNamedLine("The Long Dark", "Lena Elias Mira Tomas Jiro Sela Vess"); });
 
+  // 6.
+  const tomas = dead => { start({ trays_dead: true }, dead); const page = crewEpilogues().find(p => p.startsWith("Tomas")); return [endingAhead(), /He ate the paste with everybody else/.test(page), /still/.test(page.split(".")[1])]; };
+  r.paste = [tomas(["lena", "elias", "mira", "jiro"]), tomas([])];
+
   return r;
 })())`, 60000));
 
@@ -66,4 +71,7 @@ assert.deepEqual(out.alone, [], "the last one aboard talks as if there were othe
 assert.ok(out.crowd > 20, "the same lines are there on a full ship");
 assert.match(out.amara[0], /planted the same ones again/);
 assert.match(out.amara[1], /^Amara goes in and out of the empty growing bay/);
+assert.deepEqual(out.paste[0], ["The Quiet Ship", true, false]);
+assert.notEqual(out.paste[1][0], "The Quiet Ship");
+assert.deepEqual(out.paste[1].slice(1), [false, true], "the other endings keep the present");
 console.log("PASS sun-playerflow-audit-free");
