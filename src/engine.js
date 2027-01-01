@@ -923,6 +923,7 @@ function showScene(id, opts) {
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
   if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = postsHandoff(laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes; SUN-POSTS-01: the slate, once the crisis has its answer
+  chapterGate(id, opts); // SUN-CHAPTERS-01
   state.scene = id;
   if (commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
@@ -2531,6 +2532,7 @@ function makeChoice(choice) {
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   turnHeld = still || true;
+  chapterFrom = from; // SUN-CHAPTERS-01
   try { showScene(choice.next); } finally { turnHeld = false; }
   backlogRecordMoves("w", afterOrder, state.scene);
   if (made) made.statsOrdered = afterOrder;
@@ -2544,6 +2546,7 @@ function makeChoice(choice) {
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
   showTutorialAfterOrder(from);
+  chapterShow(); // SUN-CHAPTERS-01
 }
 
 // iOS Safari: pagehide is the reliable background/close signal; visibilitychange for switch-away
