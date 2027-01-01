@@ -418,12 +418,12 @@ That's ${names}. They ${all.length === 2 ? "both" : "all"} look at you.
           reply: [`It creaks from one end to the other, and it holds. Somebody's elbow is in your ribs, and somebody's cold feet are on your shins, and they aren't the same somebody. There's an argument about the blanket. It goes on over the top of you, in whispers, until long after the lights go down. You've no idea who wins.`] },
         { text: "\"Does anybody mind? Really?\"", next: "lives_back", flag: { bunks: "asked" }, ...to("trust", 3),
           reply: [...all.map(who => ({ who, text: {
-            lena: `"About ten minutes at a time," says Lena. "Then I remember my calendar, and I'd rather have the company."`,
-            mira: `"I've measured it," says Mira. "It goes down when I'm told things. So tell me things."`,
-            amara: `"I mind the washing-up as well," says Amara, "and I've never once wished there was nobody to eat with."`,
-            sela: `"I minded on Tuesday," says Sela. "I said so, and I was given some tea."`,
+            lena: `"Sometimes," says Lena. "About ten minutes at a time. Then I remember what my calendar looks like, and I'd rather have the company."`,
+            mira: `"I've measured it," says Mira. "It's there. It goes down when I'm told things, and it goes up when I have to work them out. So tell me things."`,
+            amara: `"I do, of course," says Amara. "I mind the washing-up as well, and I've never once wished there was nobody to eat with."`,
+            sela: `"I minded on Tuesday," says Sela. "I said so, and I was given some tea. I had not known that you could do that with it."`,
             vess: `"I had six years of nobody," says Vess. "I'd need to look up how you have too many."`
-          }[who] })), `Nobody gets up off the bed.`] },
+          }[who] })), `Nobody gets up off the bed. You take that as the rest of the answer.`] },
         { text: "\"A night each, and one for sleeping.\"", next: "lives_back", flag: { bunks: "rota" }, ...to("trust", 2),
           reply: [`It turns out that they already have a list. It's on the back of the door. The one for sleeping is underlined twice, and somebody has put next to it, WE ALL AGREED ON THIS ONE FIRST.`] }
       ];
