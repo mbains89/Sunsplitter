@@ -162,8 +162,14 @@ registerScenes({
 });
 // SUN-SAY-NO-LANDING-01: after this order nobody answers fast enough to land the ship (landfallObstacle, "vent"). It's said before the order, in front of the question.
 function saysNoLanding(text) {
-  const line = isAlive("mira") ? `Mira: If we vent it, we can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`
-    : `If you vent it, you can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`;
-  const at = text.lastIndexOf("\n\n");
+  // Each telling in its own words: with Mira, and without her.
+  const [hers, plain] = inTelling(
+    [`Mira: If we vent it, we can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`,
+      `If you vent it, you can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`],
+    [`Mira: You should know what else goes. To set her down, I need six of you answering at once. Nobody answers at once to somebody who opened that valve. We'd never land.`,
+      `Something else goes with them. To set her down takes six people answering at once. Nobody answers at once to somebody who opened that valve. You'd never land.`],
+    [`Mira: There's something else. Six people have to jump when you speak, or nobody puts us down on a planet. If you do this, the rest won't jump. So that's no landing, ever.`,
+      `And it's the end of any landing. Six people have to jump when you speak, or nobody puts a ship down on a planet. If you do this, the rest won't jump.`]);
+  const line = isAlive("mira") ? hers : plain, at = text.lastIndexOf("\n\n");
   return `${text.slice(0, at)}\n\n${line}${text.slice(at)}`;
 }
