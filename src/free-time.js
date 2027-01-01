@@ -15,7 +15,7 @@
 
 // Where there is time to spend, and what the screen asks.
 const FREE_TIME = {
-  crew_walk: "Who do you look in on first?",
+  crew_walk: "Who do you look in on?",
   act3_spine_next: "Who do you want to see?",
   intimacy_window: "Whose door do you knock on?",
   spine_late: "Who do you want to see?",
@@ -111,7 +111,7 @@ function paintFreeTime() {
   if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
   const visits = weeksOn() ? 0 : freeTimeVisits(), weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene), board = document.createElement("div"), all = visibleCrewKeys().filter(who => who !== "rourke"), people = [...all.filter(isAlive), ...all.filter(who => !isAlive(who))]; // the dead come last
   board.id = "free-time";
-  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly && gameplayChoiceButtons().length > 1 ? weekLineHtml() : "") +
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (state.scene === "crew_walk" ? "<p>There's time for one visit</p>" : visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly && gameplayChoiceButtons().length > 1 ? weekLineHtml() : "") +
     `<div class="faces" style="--faces:${people.length === 5 ? 5 : 4}">${people.map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
       const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly && (now.length || weekFace(who) !== "waiting") ? weekFace(who) : "";

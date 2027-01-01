@@ -150,10 +150,10 @@ async function firstOrders(browser, home) {
   await page.evaluate(() => { beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); state.flags.first = "unsigned"; tutorialAfterFirstOrder = true; while (sceneReveal) turnNext("pointer"); });
   await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
   await page.evaluate(() => makeChoice({ text: "Take command.", next: "intro_lena", reply: "Nobody answers." }));
-  assert.equal(await page.evaluate(() => isTutorialOpen()), false, "the card waits for the answer");
-  await page.evaluate(() => turnNext("pointer"));
-  assert.ok(await page.evaluate(() => isTutorialOpen()), "and comes after it");
-  await page.locator("#tutorial-dismiss").tap();
+  // SUN-FIRST-FIFTEEN-01: the card about the numbers comes with the first answers that have one under them, not before.
+  const early = await page.evaluate(() => { let seen = isTutorialOpen(); while (sceneReveal && turnNext("pointer")) seen ||= isTutorialOpen() && !gameplayChoiceButtons().some(b => b.innerHTML.includes("choice-effects")); return seen; });
+  assert.equal(early, false, "the card comes before there is a number to explain");
+  await page.evaluate(() => { tutorialAfterFirstOrder = false; dismissTutorial(); });
   await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
   await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
   const lena = await page.evaluate(() => document.getElementById("scene-image").src);
