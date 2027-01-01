@@ -40,6 +40,7 @@ const VERSION = "0.36";
 //   want_<who> (what you said to what they did) and had_<who> (what you said the second time; "done" | "left" when they had died): the values are in those files and in src/engine-save.js. want_at (the corridor hour of
 //   the last first half). Read by those files, the supper, the crew sheet and the endings.
 //   SUN-WHOSE-ALARM-01 (L-109), src/scenes-148.js: wire, rounded, red_light, good_night (the order in that emergency), the same with _end, alarm_at (its corridor hour). Read there too.
+//   SUN-NEW-ALARMS-01, src/other-alarms.js: bad_bread, touchdown, spots, last_drill, the same with _end; alarm_two ("none", or who has the second of their two in this run, joined with "-").
 //   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
 //   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
 //   and lander_end ("like" | "list" | "sat"), tap_by and lander_by (which of Elias, Tomas and Jiro were in on it, joined with "-"), band_at (the corridor hour of the last first half).
@@ -82,8 +83,9 @@ const EVENT_GROUPS = {
       mouse: "event_mouse", course: "event_course", cold: "event_cold", birthday: "event_birthday", hum: "event_hum",
       // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
       before: "event_before",
+      knock_out: "event_knock_out", spin: "event_spin", water: "event_water", // SUN-EARLY-DANGERS-01: src/early-alarms.js, the same
       plants: "hydroponics" }, // SUN-BIG-ORDERS-01: only in a run with big orders, which draws its own events (src/big-orders.js)
-    always: ["seal"], apart: ["before", "plants"], draw: 4 }, // a run with big orders draws its own: every second one has no seal (src/shorter-run.js)
+    always: ["seal"], apart: ["before", "plants", "knock_out", "spin", "water"], draw: 4 }, // a run with big orders draws its own: every second one has no seal (src/shorter-run.js)
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -202,9 +204,13 @@ function drawEventOrder() {
 // SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
 // is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who have waited longest, and each of them has the story that hasn't been
 // told lately. own_was is what earlier runs really got to, the latest first, so that somebody who was drawn and never got here is next.
-const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar", "wire"], jiro: ["two_for_it", "jiro_gap", "rounded"], sela: ["ladle", "red_light"], vess: ["mugs", "words", "good_night"] };
+const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar", "wire", "bad_bread"], jiro: ["two_for_it", "jiro_gap", "rounded", "touchdown"], sela: ["ladle", "red_light", "spots"], vess: ["mugs", "words", "good_night", "last_drill"] };
 // SUN-WHOSE-ALARM-01 (L-109), src/scenes-148.js: the ones that are an emergency. A run has one at most as an own story (and another as a late call, src/whose-alarms.js).
-const OWN_ALARMS = { amara: "wire", jiro: "rounded", sela: "red_light", vess: "good_night" };
+// SUN-NEW-ALARMS-01: each of the four has two, and a run has one of each pair: the second for whoever is in alarm_two. OWN_ALARMS says which it is in this run.
+const ALARM_PAIRS = { amara: ["wire", "bad_bread"], jiro: ["rounded", "touchdown"], sela: ["red_light", "spots"], vess: ["good_night", "last_drill"] };
+const OWN_ALARMS = { get amara() { return alarmNow("amara"); }, get jiro() { return alarmNow("jiro"); }, get sela() { return alarmNow("sela"); }, get vess() { return alarmNow("vess"); } };
+function alarmNow(who) { return ALARM_PAIRS[who][flagList("alarm_two").includes(who) ? 1 : 0]; }
+function isOwnAlarm(key) { return Object.values(ALARM_PAIRS).some(pair => pair.includes(key)); }
 const OWN_DRAW = 4, OWN_LATELY = OWN_DRAW * 2; // the stories told since, for whose turn it is; own_was has them all, for which of somebody's own
 // Never more than two of the three who come aboard later, or three of the five who are here from the start: there isn't room for more.
 const OWN_LATE = ["tomas", "jiro", "vess"];
@@ -213,12 +219,12 @@ function drawOwn() {
   const order = drawnOrder(Object.keys(OWN_STORIES)).split("-").sort((a, b) => waited(b) - waited(a)), four = [];
   for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
   // The alarm goes to somebody who hasn't had theirs lately, and first of all to whoever has nothing else that's new.
-  const quiet = who => OWN_STORIES[who].filter(key => key !== OWN_ALARMS[who]), open = four.filter(who => OWN_ALARMS[who] && !was.includes(OWN_ALARMS[who]));
+  const quiet = who => OWN_STORIES[who].filter(key => !isOwnAlarm(key)), open = four.filter(who => OWN_ALARMS[who] && !was.includes(OWN_ALARMS[who]));
   const alarm = open.find(who => quiet(who).every(key => was.includes(key))) || open[0];
   return four.map(who => who === alarm ? OWN_ALARMS[who] : quietStory(who, told)).join("-");
 }
 // The one that they haven't told lately.
-function quietStory(who, was) { const quiet = OWN_STORIES[who].filter(key => key !== OWN_ALARMS[who]); return quiet.find(key => !was.includes(key)) || quiet.sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]; }
+function quietStory(who, was) { const quiet = OWN_STORIES[who].filter(key => !isOwnAlarm(key)); return quiet.find(key => !was.includes(key)) || quiet.sort((a, b) => was.indexOf(b) - was.indexOf(a))[0]; }
 function isOwnDraw(value) { const list = isOwnList(value) ? value.split("-") : []; return [OWN_DRAW, OWN_DRAW - 1].includes(list.length) && new Set(list.map(ownWho)).size === list.length; }
 function isOwnList(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && new Set(list).size === list.length && list.every(ownWho); }
 

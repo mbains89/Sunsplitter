@@ -475,6 +475,7 @@ function validImportedSnapshot(data) {
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
     birthday: ["off", "cake", "answered"], hum: ["mended", "kept", "tuned"], // SUN-EARLY-EVENTS-01
+    live_charge: ["a", "b", "c"], too_fast: ["a", "b", "c"], bad_water: ["a", "b", "c"], // SUN-EARLY-DANGERS-01
     locker_code: LOCKER_CODES, locker_holds: LOCKER_HOLDS, locker_was: LOCKER_HOLDS, locker: ["found", "left", "cut", "opened", "jammed"],
     locker_asked: orderedPicks(Object.keys(LOCKER_CLUES), 2), locker_end: LOCKER_ENDS.flat(), aside: ASIDES, aside_was: ASIDES,
     shop: ["open", ...SHOP_ENDS], shop_limit: SHOP_LIMITS, shop_round: ["1", "2", "3", "4"], duct: ["in", ...DUCT_ENDS], duct_rule: DUCT_RULES, duct_step: ["1", "2", "3"], duct_wrong: ["0", "1"], // SUN-SMALL-GAMES-01
@@ -575,6 +576,8 @@ function validImportedSnapshot(data) {
     want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "shout", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
     wire: ["shut", "space", "woke", "beer", "flood", "mattress"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned", "list", "crates", "eyes"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
     red_light: ["held", "sent", "moved", "hands", "ice", "shared"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm", "word", "paid", "tow"], good_night_end: ["you", "all", "log"],
+    alarm_two: alarmTwos, bad_bread: ["handed", "emptied", "locked", "coffee"], bad_bread_end: ["slice", "ears", "beans"], touchdown: ["truth", "off", "cargo", "guests"], touchdown_end: ["pinned", "seen", "receipt"], // SUN-NEW-ALARMS-01
+    spots: ["nursed", "dosed", "opened", "glass"], spots_end: ["boiled", "lamp", "glass"], last_drill: ["answered", "cut", "rung", "mother"], last_drill_end: ["doorway", "middle", "signs"],
     want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
     want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
     sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01

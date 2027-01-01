@@ -17,7 +17,7 @@ const SIDE_SMALL = { vote: ["hands_after"], names: ["names_up"], both: ["both_ri
 // What every run used to have, and now has in turn. `steps`: the small steps around the two rescues have their own screens again, with their pictures.
 const SIDE_TURN = { boat: ["list_string", "list_chart"], months: [], manifest: [], drift: [], steps: [] };
 const SIDE_EVENTS = { mouse: "mouse", hum: "hum", birthday: "birthday", locked: "course" }; // the ones that are an early event of their own
-const EARLY_ALARMS = ["power", "stores", "coolant", "plants", "cold"];
+const EARLY_ALARMS = ["power", "stores", "coolant", "plants", "cold", "knock_out", "spin", "water"];
 const SIDES_KEPT = 40; // how many of the last ones a run remembers: all of them, so that whichever waited longest is next
 
 function sidesOf(f) { return [f.early_side, f.side_long, f.side_small, f.side_turn]; }

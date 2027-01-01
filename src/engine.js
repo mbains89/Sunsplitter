@@ -394,7 +394,7 @@ let leftInOpening = null;
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side", "side_long", "side_small", "side_turn"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side", "side_long", "side_small", "side_turn", "alarm_two"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -450,6 +450,7 @@ function beginFreshCampaign(opts) {
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
+  const alarmTwo = nextAlarmTwo(slot); // SUN-NEW-ALARMS-01
   const nightRuns = lastRuns(slot).map(flags => unopened ? { ...flags, night: undefined } : flags); // SUN-FIRST-NIGHT-01: nobody has walked past what was in an unopened one
   const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const hadLoves = lastLoves(slot); // SUN-ROMANCE-AGAIN-01
@@ -473,6 +474,7 @@ function beginFreshCampaign(opts) {
     if (lastRooms) state.flags.rooms_was = lastRooms;
     if (lastSideStories) state.flags.sides_was = lastSideStories;
     if (lastCalls) state.flags.alarms_was = lastCalls;
+    if (alarmTwo) state.flags.alarm_two = alarmTwo;
     if (hadVisits) state.flags.visits_was = hadVisits;
     if (hadLoves) state.flags.loves_was = hadLoves;
   }

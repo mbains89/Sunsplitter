@@ -114,6 +114,9 @@ const SCENE_ASKS = {
   rounded: () => [whyNotHere("jiro", "Why won't you give it to me?")].filter(Boolean),
   red_light: () => [whyNotHere("sela", "Why won't you, with me?")].filter(Boolean),
   good_night: () => [whyNotHere("vess", "Why won't you talk to it?")].filter(Boolean),
+  bad_bread: () => [whyNotHere("amara", "Why won't you take it?")].filter(Boolean),
+  touchdown: () => [whyNotHere("jiro", "Why won't you tell it?")].filter(Boolean),
+  spots: () => [whyNotHere("sela", "Why can't I come in?")].filter(Boolean),
   act3_crisis_declare: () => [
     { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
     { who: "elias", say: "What would you do?", answer: "Elias: The air. I can't look after a vault if I can't breathe." }

@@ -17,7 +17,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = 
   const start = (drawn, extra = {}) => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); Object.assign(state, { integrity: 90, cohesion: 90, supplies: 90, embryos: 90 });
     for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
     Object.assign(state.flags, { orders: "big", evenings: 0, own: "unfit-locked_in-cold_water", vault_sacrifice: "living", ship_memory: "jury_rig", coolant: "split", act1_left: "none", calls_left: drawn, calls_drawn: drawn, lull: "sat" }, extra); };
-  const SCREEN = { ...EVENT_GROUPS.calls.entries, ...OWN_ALARMS }, WHO = Object.fromEntries(Object.entries(SCREEN).map(([who, id]) => [id, who]));
+  const WHO = Object.fromEntries([...Object.entries(EVENT_GROUPS.calls.entries), ...Object.entries(ALARM_PAIRS)].flatMap(([who, ids]) => [ids].flat().map(id => [id, who])));
   // From the corridor's way out to whatever comes after the calls. Never an answer that kills.
   const walk = () => { const seen = []; showScene("act3_lethal_elias_order");
     for (let i = 0; i < 40; i++) { if (WHO[state.scene] && seen[seen.length - 1] !== WHO[state.scene]) seen.push(WHO[state.scene]);
@@ -59,7 +59,7 @@ assert.deepEqual(walks.bad, []);
 
 const saves = run(`
   for (const order of ["amara-elias-tomas", "elias-sela-mira", "tomas-mira-vess"]) { start(order); showScene("act3_lethal_elias_order"); const at = state.scene;
-    if (at !== SCREEN[order.split("-")[0]]) bad.push(order + " opens on " + at);
+    if (WHO[at] !== order.split("-")[0]) bad.push(order + " opens on " + at);
     persistSave({ silent: true }); const held = JSON.stringify(state.flags); loadGame(); if (state.scene !== at || JSON.stringify(state.flags) !== held) bad.push(order + ": a reload moves on to " + state.scene);
     const snap = JSON.parse(JSON.stringify(snapshotState())); if (!validImportedSnapshot(snap)) bad.push(order + " doesn't import");
     for (const [key, wrong] of [["calls_drawn", "amara-amara"], ["calls_had", "lena"], ["alarms_was", "vess-tomas"], ["call_now", "wire"]]) { const was = snap.flags[key]; snap.flags[key] = wrong; if (validImportedSnapshot(snap)) bad.push("imports " + key + " " + wrong); if (was === undefined) delete snap.flags[key]; else snap.flags[key] = was; } }

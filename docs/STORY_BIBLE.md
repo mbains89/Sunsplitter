@@ -176,6 +176,9 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The wire in Mira's arm | Above the left wrist, from the breach. It comes out when you settle the coolant tank, warm or cold. She keeps all her fingers either way (`coolant_trade`) |
 | Why both were in the lower ring | It was Amara's shift. Sela had no reason to be there but Amara. Sela is the one who knocks (`crisis`) |
 | The vault order | Elias is at the vault, and Lena is in the berths with whoever is left, on the intercom. Mira has the two breakers, by the vault door (`vault_sacrifice`) |
+| The charge in Elias's hands (drawn) | Twelve old crowd-control charges, and one armed itself while he counted them. He had stood there for twenty minutes, and hadn't liked to shout (`event_knock_out`) |
+| The ship that turned too fast (drawn) | Mira told the spin motor to take out a wobble. It has one fuse, at floor height, and a switch that nobody could reach (`event_spin`) |
+| The locked water (drawn) | Something grew on one gasket. Lena locked up the drinking water without asking you, and went without as well (`event_water`) |
 | The night without heat (drawn) | The exchanger thaws by itself by six. Sela stops shivering, and Lena knows what that means (`event_cold`) |
 | The locked doors (drawn) | Amara is shut in the cold store, at nine below, without her coat (`event_course`) |
 | The food in the drawers (drawn) | Elias found it. He goes past it hungry at four every morning, and has never touched it (`private_stores`) |
@@ -303,6 +306,11 @@ other four's, and each is their own mistake. *Amara* took the wire off the fire 
 Later she puts red tape on everything that's wrong aboard, the Commander included. *Vess* said good night on the radio every night to something that she took for a buoy. It was a salvage drone, and it took that for permission.
 Nobody can die in them. Somebody who trusts the Commander says one thing more: *Amara* has forty liters of beer behind the tanks, for the day of the landing; *Jiro* has kept a list of his own mistakes for eleven years, and he
 always rounds down when he's tired; *Sela* would let other people help; *Vess* thinks that she knows the word that makes the drone let go. It is "Sugarplum".
+
+**The other one of each pair** (SUN-NEW-ALARMS-01, `src/other-alarms.js`). Each of those four has two emergencies, and a run has one of the two. *Amara*'s bread had mold in it, off the barley, and for a night everybody saw
+things but her, because she'd given hers away. Later nobody will eat her bread. *Jiro* put in the numbers for the landing, to see what they looked like, and the ship thought that it had arrived. He has kept the paper: he'd like to
+get there, and he has told nobody. *Sela* slept with a doll that a child had put in her crate, from a house with a fever, and shut herself in the aft lock. Later she has to decide about the doll. *Vess* shut Dawnbreak's decks down
+every night for six years, to save the air, and she has done it here in her sleep. It doesn't say what happened to Dawnbreak. Nobody can die in any of the eight.
 
 **The last free hour, and after it** (SUN-WHOLE-STORIES-01, `src/last-hour.js`). It is asked for by whoever has had nothing of the Commander since the late crisis. Mira can ask in any run: the weld behind
 junction seventeen is there whether or not her hand was hurt. So can Amara. With no death between you, she wants to know what she owes you for fetching her out of the lower ring. Whoever is still owed after it has one
