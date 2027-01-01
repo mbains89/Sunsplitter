@@ -59,7 +59,7 @@ const RADIO_VOICES = {
   mira: `"This is a test," says Mira. "It's working. I can see that it's working. Why am I still talking?"`,
   tomas: `Tomas starts a joke, laughs in the middle of it, and has to be told that he never got to the end.`,
   amara: `"Is it on, love?" says Amara. "Has anybody fed it?"`,
-  jiro: `Jiro reads out the ship's position, and then the error on it. \n\nJiro: Which will be wrong by the time you hear this. Everything on there will be. That's what it's for.`,
+  jiro: `Jiro reads out the ship's position, and then the error on it.\n\nJiro: Which will be wrong by the time you hear this. Everything on there will be. That's what it's for.`,
   sela: `Sela looks at the microphone for so long that Vess checks the needle. "That was mine," Sela says. "I would like it kept."`
 };
 
