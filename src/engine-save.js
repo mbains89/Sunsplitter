@@ -471,6 +471,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
+    ...JIRO_ANSWERS, // SUN-JIRO-TRIAL-01
     orders: ["big"], early_side: Object.keys(SIDE_EARLY), side_long: Object.keys(SIDE_LONG), side_small: Object.keys(SIDE_SMALL), side_turn: Object.keys(SIDE_TURN), // SUN-BIG-ORDERS-01
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),

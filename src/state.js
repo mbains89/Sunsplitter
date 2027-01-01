@@ -392,6 +392,7 @@ function eventHandoff(id) {
 // SUN-SMALL-MATTERS-01 (L-067), src/scenes-97.js to 99: matter ("roll" | "dream" | "tooth"), drawn with the event order and absent in an
 //   older save; matter_was (last run's); matter_one, matter_two and matter_end (MATTERS lists the answers). Read by that
 //   group and the endings.
+// SUN-JIRO-TRIAL-01, src/jiro-course.js: jiro_one and jiro_two (JIRO_ANSWERS lists the answers), only in a run whose side_long is "helm".
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // SUN-OTHER-SIDE-01: crisis is "cut" | "vent" | "self", or "lent" in every second run (the ship's air given to the ring; torchInside, src/scenes-02.js).
 // SUN-BEHIND-VAULT-01: vault_sacrifice is "living" | "future" | "split", or "behind" in every second run; behind ("garden" | "curtain" | "flat") is what came in

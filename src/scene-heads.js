@@ -118,6 +118,8 @@ const SCENE_HEADS = {
   dream_one: "Breakfast | They've all had the same dream || What do you say about the dream?",
   dream_two: "The shared dream | You've been pretending || What do you do about the dream?",
   dream_three: "The shared dream | The house || Do you go in?",
+  course_one: "The helm, at night | Somebody is burning fuel || Does Jiro go on?",
+  course_two: "Your cabin | Jiro says what he wants || Does he get the helm back?",
   roll_one: "Six in the morning | The ship calls for 341 people || What do you answer?",
   roll_two: "Deck 2 airlock | The ship is holding the door || What do you do about it?",
   roll_three: "Six in the morning | The ship has been thinking || What do you answer?",
