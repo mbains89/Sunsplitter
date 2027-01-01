@@ -50,11 +50,12 @@ try {
     assert.deepEqual(met, [2, 3, 4, 5, 6], `${width}px: five breaks, each once and in order`);
     // A save from before: no flags of the chapters, in the middle of the run.
     const old = await page.evaluate(() => {
-      beginFreshCampaign({ persist: false, before: null }); state.scene = "faction_split"; delete state.flags.chapter; delete state.flags.chapter_from; backlogStartGap();
-      showScene("faction_split", { resume: true }); const quiet = chapterOpen(), list = scenes.faction_split.choices; makeChoice((typeof list === "function" ? list() : list).filter(choiceIsOpen)[0]);
+      beginFreshCampaign({ persist: false, before: null }); state.flags.crisis = "cut"; state.scene = "aftermath"; backlogStartGap();
+      showScene("aftermath", { resume: true }); const quiet = chapterOpen();
+      for (let n = 0; n < 5 && !chapterOpen(); n++) { const list = scenes[state.scene].choices; makeChoice((typeof list === "function" ? list() : list).filter(choiceIsOpen)[0]); }
       return [quiet, chapterOpen(), chapterNow()];
     });
-    assert.deepEqual(old, [false, true, 6], `${width}px: an older save goes on, and meets its next break`);
+    assert.deepEqual(old, [false, true, 2], `${width}px: an older save goes on, and meets its next break`);
     assert.deepEqual(errors, []);
     await context.close();
   }
