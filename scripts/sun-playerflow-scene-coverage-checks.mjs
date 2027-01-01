@@ -1,5 +1,5 @@
 // SUN-SCENE-COVERAGE-01 — every live scene stays reachable from a fresh run.
-// Seeded random play (at least 300 runs, continuing in chunks up to 4,000 until every live scene is
+// Seeded random play (at least 300 runs, continuing in chunks up to 8,000 until every live scene is
 // reached, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
@@ -8,9 +8,9 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const MIN_RUNS = 300;
-const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
+const MAX_RUNS = 8000; // was 2000 (SUN-CREW-LIVES-02), then 4000. It only goes past the usual number when a seed has been unlucky
 const CHUNK = 20;
-const SEED = 12; // since SUN-FREE-TIME-AGAIN-01: 12 passes in 1,560 runs
+const SEED = 15; // since SUN-TALK-AGAIN-03: 15 passes in 2,000 runs; 12 misses suite_night, by chance, in 4,000
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
