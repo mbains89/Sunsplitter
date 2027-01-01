@@ -72,6 +72,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const [who, spot] of Object.entries(where)) if (/waiting for somebody/.test(spot.line)) say(at, who + " has no line for " + spot.place + " (" + freeTimeButtons(who).map(btn => btn.__ssChoice.next) + ")");
   }
 
+  // What you can walk in on without being asked for by anybody has a room to itself: a second one in the same room would lie over the ship.
+  for (const fixed of ["", "suits"]) {
+    start({ fixed }); const rooms = ["warmth_meal", "warmth_music", "warmth_laughter", "book_slate", "outside_lock", "drift_bell"].map(next => shipDoorPlace({ next }));
+    if (new Set(rooms).size < rooms.length) say("rooms", "two things to walk in on in one room: " + rooms);
+  }
+
   // 5. What a run has left.
   start({ flags: { hangouts: "wrestle_elias-drink_tomas", warmth_music: true } });
   if (shipTraces("galley").length !== 2 || shipTraces("berths").length !== 1 || shipFresh() !== "galley") say("traces", "an evening left nothing");

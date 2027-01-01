@@ -116,7 +116,7 @@ const SHIP_TOGETHER = [
 // Which room a door leads to, where the sound of its scene (SOUND_BED_BY_SCENE) doesn't say, or says another than its words do.
 const SHIP_DOOR_AT = {
   bond_tomas: "galley", share_mira: "bridge", pair_grudge_settle: "vault", pair_seal_ledger: "vault", pursuit_mira: "engine", tune: "vault", cold_water: "engine", quiet_sela: "vault", red_light_after: "vault", filters_stencil: "vault",
-  words: "bridge", offshift_mira: "engine", warmth_meal: "galley", warmth_music: "berths", warmth_laughter: "berths", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden"
+  words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden"
 };
 // What somebody is doing, where the door itself says something else than their line for the room would.
 const SHIP_DOOR_LINE = { quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.` };
@@ -156,7 +156,7 @@ const SHIP_LEFT = {
 // What you did with somebody, and what it left behind: a thing you did together in free time (HANGOUTS), or a flag of the run. The last one that is true shows.
 const SHIP_TRACES = [
   ["berths", () => state.flags.warmth_music, `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
-  ["galley", () => state.flags.warmth_meal, `There's one bowl too many on the rack. It has soil in it.`],
+  ["garden", () => state.flags.warmth_meal, `There's an empty bowl at the end of the trays. Nobody takes it away. It's owed.`],
   ["galley", "wrestle_elias", `There's a dent in the galley table, about the size of an elbow.`],
   ["berths", "rounds_elias", `Every door handle along here has been tried. They all point the same way.`],
   ["galley", "drink_tomas", `There's a bottle on the top shelf with no label on it. There's less in it than there was.`],

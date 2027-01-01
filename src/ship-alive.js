@@ -203,6 +203,10 @@ function paintShipFree(board, todo) {
   const placed = () => { if (shipNow?.box === box && box.clientWidth) { const first = !box.__placed; box.__placed = true; shipStand(plan, where, { walk: first }); } };
   if (typeof ResizeObserver === "function") new ResizeObserver(placed).observe(box); else placed();
   shipOverhear();
+  // Three lines of the story are in sight under the ship. A tap on them shows the rest, and another puts it away.
+  const main = document.getElementById("main"), said = document.querySelector("#story > .scene-text");
+  main.classList.remove("ship-read");
+  if (said) said.onclick = event => { if (!freeTimeOn()) return; event.stopPropagation(); main.classList.toggle("ship-read"); };
   box.onclick = event => {
     const tap = event.target.closest("button");
     if (!tap || tap.closest(".ship-look")) return;
