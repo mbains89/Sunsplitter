@@ -2,6 +2,7 @@
 // SUN-BUG-HUNT-UI: a double tap counts only on what took the first tap. On a phone, in a real browser.
 // - On a face in the ship it doesn't also press "Spend the night" in the room that comes up under the finger.
 // - On the Menu's Close it doesn't also give the order behind it. Either one works again after a moment.
+// - "Text: instant", turned on in the middle of a scene, puts all of its words on the screen. Only the buttons came.
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 
@@ -30,5 +31,12 @@ try {
   const close = `${free} openMenuSheet(); const r = document.getElementById("menu-body-close").getBoundingClientRect(), last = gameplayChoiceButtons().pop(); Object.assign(last.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });`;
   assert.equal(await tapTwice(close, "#menu-body-close", 60), "intimacy_window", "a double tap on the Menu's Close gives no order");
   assert.notEqual(await tapTwice(close, "#menu-body-close", 500), "intimacy_window", "a tap after a moment does");
-  console.log("PASS sun-playerflow-seams-ui: a double tap counts on what took the first");
+  const words = await page.evaluate(() => {
+    resetRunState(); setTextPace("paced"); showScene("wake"); turnBegins(""); const pages = turnPages.length;
+    openMenuSheet(); openMenuView("settings"); toggleTextPace(); closeBacklogView(); closeMenuSheet();
+    const all = [...document.querySelectorAll("#story .scene-text > p")]; setTextPace("paced");
+    return [pages > 1, all.length, all.filter(p => p.getClientRects().length).length];
+  });
+  assert.deepEqual(words, [true, words[1], words[1]], "all of a scene is there once it's to be shown at once");
+  console.log("PASS sun-playerflow-seams-ui: a double tap counts on what took the first, and Text: instant shows the whole scene");
 } finally { await browser.close(); server.close(); }

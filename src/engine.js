@@ -1138,7 +1138,7 @@ function setTextPace(mode) {
   try { localStorage.setItem(TEXT_PACE_KEY, next); } catch (e) { /* storage blocked: this session only */ }
   syncTextPaceControls();
   // Switching to instant mid-scene shows the rest now; focus stays on the toggle.
-  if (next === "instant") finishSceneReveal("setting");
+  if (next === "instant" && sceneReveal) { turnShowWhole(); finishSceneReveal("setting"); turnBar(); } // as "Show all": the pages hold back what hasn't been read
   return next;
 }
 
