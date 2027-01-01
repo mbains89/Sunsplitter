@@ -181,17 +181,15 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
 
   act3_lethal_elias_order: () => {
     const f = state.flags;
-    let t = `You're on Deck 4, with Elias. ${{
-      proper_seal: `The seal that you paid for is holding. The wall next to it has folded,`,
-      open_wound: `The seam that nobody mended has split,`
-    }[f.ship_memory] || (!f.ship_memory ? `The wall has split,` : "") || `The patch has come off, one bolt at a time,`} and the door at Station B-four has jammed.
+    let t = `On Deck 4 ${{
+      proper_seal: `the wall next to your good seal has folded,`,
+      open_wound: `the seam that nobody mended has split,`
+    }[f.ship_memory] || (!f.ship_memory ? `the wall has split,` : "") || `the patch has come off, one bolt at a time,`} and the door at Station B-four has jammed.
 
-Elias: Six minutes, and the air's gone from the bunks. The last of the good sealant would shut it.
-
-Elias: Or we blow the brace off, outside, and the door drops. The hull's never as strong again.
+Elias: Six minutes, and the air's gone from the bunks. The last of the good sealant would shut it. Or we blow the brace off, outside, and the hull's never as strong again.
 
 ${eliasByHand(`Elias: Or I go in, and hold the handle down. That takes longer than there's air in the suit.`)}`;
-    return t + eliasHidOneLine() + firstSaid(livesRoundsOrderLine(), livesOrderLine(), leftSignOrderLine()) + roomsWayLine("elias") + `\n\nElias: What's the order, Commander?`;
+    return t + eliasMoreLines() + `\n\nElias: What's the order, Commander?`;
   },
 
   act3_lethal_mira_board: () => {
@@ -218,7 +216,7 @@ Mira: You've got two other ways to stop it. Don't decide it because of the two o
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. I'd like to hear you say it now.`
       : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one of them.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: So do we spend something${isWary("mira") ? `, or throw something away` : `, or do you send me in`}?`;
+    return t + (roomsWayLine("mira") + miraTakesYouLine() || livesBoardLine()) + `\n\nMira: So do we spend something${isWary("mira") ? `, or throw something away` : `, or do you send me in`}?`;
   },
 
   tomas_break: () => {
@@ -256,7 +254,7 @@ Elias: Six minutes, and it's where people sleep. All of the good sealant would d
 Elias: Or we blow the outside brace, and it falls shut. That side of the ship's weaker for good.
 
 ${eliasByHand(`Elias: Or it's me, in there, on the handle. The suit hasn't got the air for it. If I knock, you don't open.`)}`;
-    return t + eliasHidOneLine() + firstSaid(livesRoundsOrderLine(), livesOrderLine(), leftSignOrderLine()) + roomsWayLine("elias") + `\n\nElias: Right. Is it the sealant, ${isWary("elias") ? `or the brace` : `the brace, or me`}?`;
+    return t + eliasMoreLines() + `\n\nElias: Right. Is it the sealant, ${isWary("elias") ? `or the brace` : `the brace, or me`}?`;
   },
 
   act3_lethal_mira_board: () => {
@@ -283,7 +281,7 @@ Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I agreed with you. I still do. It's harder to read from here.`
       : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when one of them's the only way to mend it.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: It's your order. How do I stop this?`;
+    return t + (roomsWayLine("mira") + miraTakesYouLine() || livesBoardLine()) + `\n\nMira: It's your order. How do I stop this?`;
   },
 
   tomas_break: () => {

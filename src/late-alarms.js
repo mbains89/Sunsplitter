@@ -135,7 +135,7 @@ function tomasSaysNo() { return secondTellingOnly() && isAlive("tomas") && !toma
 
 function lenaSaysNoText() {
   const f = state.flags, some = visibleLivingCrewCount() > 2;
-  return `Lena is busy with ${some ? `somebody's` : `your`} thumb, and her own chart is up on the wall. It has a red line on it, where she said she'd stop work. She has moved that line higher, three times, and she's over it again.
+  return `Lena is busy with ${some ? `somebody's` : `your`} thumb. Her own chart is on the wall, over the red line where she said she'd stop work. She has moved that line three times.
 
 ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit and hold her where she is. Or it could be run off the vault.` : `There aren't enough sterile packs left to build a circuit, but it could be run off the vault.`}
 
@@ -147,7 +147,7 @@ Lena: You gave me the last word on who gets treated. That's the word.`, f.lena_a
 
 Lena: You wanted your name on every major intervention. This is me not having one. Sign for that.`, f.lena_regen && `
 
-Lena: And I've had one dose already that somebody else could have had.`)}${livesClockLine()}${lenaNoOpinionLine()}
+Lena: And I've had one dose already that somebody else could have had.`)}${lenaNoOpinionLine() || livesClockLine()}
 
 Lena: If I'm lying in there with a tube in my arm, who does a thumb?`;
 }

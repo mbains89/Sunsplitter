@@ -159,7 +159,7 @@ registerScenes({
     },
     text: () => {
       let t = `Lena sets the doses herself. The weakest lungs go under first.\n\n`;
-      if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him, and he lies down as if it were an appointment.\n\n`;
+      if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him. "Then I'll want a fix when I wake," he says, and he lies down as if it were an appointment.\n\n`;
       t += `${visibleLivingCrewCount() > 2 ? "One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count." : "The talk in the medbay stops. What is left is one person breathing, slow, on a count."}\n\n`;
       t += `"I won't sleep until the loop is stable," she says. "If the numbers drift, I correct. If I drift, hit me."`;
       return t;

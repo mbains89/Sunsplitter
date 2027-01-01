@@ -23,6 +23,11 @@ function eliasHidOneLine() {
   return !trustsYou("elias") ? "" : eliasInside() ? `\n\nElias: There's one more cartridge, in my locker, behind the boots. I wouldn't tell just anybody that.`
     : `\n\nElias: There's one more. I kept a cartridge back. I wouldn't tell just anybody that.`;
 }
+// SUN-LESS-SLOG-01: what leads to a way out is always said. Who is standing near him only when there's nothing like that to say.
+function eliasMoreLines() {
+  const ways = eliasHidOneLine() + roomsWayLine("elias");
+  return ways && !livesMiraTries() ? ways : ways + firstSaid(livesRoundsOrderLine(), livesOrderLine(), leftSignOrderLine());
+}
 function eliasOpinionChoices(others) {
   const next = "act3_lethal_mira_board", inside = eliasInside(), out = [];
   if (trustsYou("elias")) out.push({ text: "Use the one that he hid. Everybody will hear about it.", flag: { alarm_elias: "kept" }, next, alive: "elias", least: true, effects: spareable("cohesion", 2), reply: [

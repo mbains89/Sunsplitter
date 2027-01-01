@@ -74,7 +74,7 @@ registerScenes({
         ? `You say it to them first. It takes five words. Then you give the order. The section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
         : `You give the order. The section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + ` Then only the sound of the ship.\n\n${inWords(names)} are dead.${state.promises.amara === "made" ? ` You'd promised Amara that you wouldn't vent anybody who was still breathing. It's in her book, with the date. The book is in there with her.` : ""}\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
       if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
-      if (isAlive("elias")) t += `\n\nElias: I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}\n\nElias: It wants writing up, Commander. What do I write?`;
+      if (isAlive("elias")) t += `\n\nElias: I can put it down as a pressure failure. Only the people in this room know different. What do I write?`;
       else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
       return t;
     },

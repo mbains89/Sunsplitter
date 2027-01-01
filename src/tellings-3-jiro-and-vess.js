@@ -131,7 +131,7 @@ Lena: That'll be me. ${firstSaid(
       `I set that limit high, so that it'd be a surprise.`)}`; // SUN-FEWER-TAPS-01
     t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit that'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
       : `There aren't enough sterile packs left to build a circuit that'd keep me on my feet. There's the vault's power, and then the vault drops by ten.`}`;
-    t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
+    t += (livesBloodLine() + roomsWayLine("lena") || livesClockLine()); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`); // SUN-OPINIONS-02
   },
 
@@ -387,7 +387,7 @@ Lena: Would you turn that off? It's only me. ${firstSaid(
       `Write me down as RED.`)}`; // SUN-FEWER-TAPS-01
     t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Use up the sterile packs on a sealed circuit, and I'd work. I wouldn't be well. Or run me off the vault's line, and it loses one in ten.`
       : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses one in ten.`}`;
-    t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
+    t += (livesBloodLine() + roomsWayLine("lena") || livesClockLine()); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02
   },
 

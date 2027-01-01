@@ -207,12 +207,11 @@ The lock is a long way back. When you get there it's already open, and it looks 
 
 "You have to let it scream first," she says. The pipes begin to hum. Then there's a note, thin and very high, and it climbs until your teeth hurt. "Now," says Vess, pleased, and opens the window.
 
-It goes out behind the ship in one long white breath. Then it freezes, all at once. For most of an hour there's a road of ice back there, a thousand kilometers long, and all of it is glittering.`;
+It goes out behind the ship in one long white breath. Then it freezes, all at once. For most of an hour there's a road of ice back there, a thousand kilometers long, and all of it is glittering. The vault's hatch is cold under your palm.`;
       t += firstSaid(
         isAlive("amara") && `\n\n"That's every bath I'll ever want, out there," says Amara. "Look at the state of it. It's gorgeous."`,
         isAlive("sela") && `\n\n"We were going to drink that," says Sela. She doesn't say it as though it were a pity.`,
         isAlive("lena") && `\n\n"One cup in the morning and one at night," says Lena. "Nobody washes anything that isn't a wound."`);
-      t += `\n\nWhen you put your palm on the vault hatch, it's cold.`;
       return t;
     },
     choices: [

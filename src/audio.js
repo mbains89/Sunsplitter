@@ -238,7 +238,7 @@ const SOUND_TOUCHES = [
   ["Four taps, and a rest, and four taps", "taps"],
   ["a groan that goes from one end to the other", "complain"],
   ["The speakers over your head are all talking", "click"],
-  ["The patch has come off, one bolt at a time", "spoons"],
+  ["patch has come off, one bolt at a time", "spoons"],
   ["It still has the shape of a patch", "spoons"],
   ["politely, one rivet after another", "spoons"],
   ["Two pumps in there are pushing against each other", "pumps"],

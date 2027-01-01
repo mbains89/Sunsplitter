@@ -6,7 +6,7 @@ function lenaSincePump() {
   const who = state.flags.prom_line_other;
   if (!who || !crew[who]) return "";
   if (state.promises.lena === "broken") return `The line that ${crew[who].first} died for kept Lena going for a week. `;
-  return state.promises.lena === "kept" ? `Lena has told everybody that she's mended. ` : "";
+  return state.promises.lena === "kept" ? `Lena was up two days after the pump stopped. ` : "";
 }
 
 registerScenes({
@@ -40,7 +40,7 @@ Lena: Oh. It's me. ${firstSaid(
       `Well, put me down.`)}`;
     t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Nearly all of the sterile packs would build a circuit, and that'd hold me up. Or run it off the vault's cradles, and they lose ten.`
       : `There aren't enough sterile packs left to build a circuit that'd hold me up. Run it off the vault's cradles, and they lose ten.`}`;
-    t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
+    t += (livesBloodLine() + roomsWayLine("lena") || livesClockLine()); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: If it's neither, I can finish the watch. I won't be starting another one. What do I write?`); // SUN-OPINIONS-02
   },
   get choices() {

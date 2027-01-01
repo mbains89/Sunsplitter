@@ -35,7 +35,7 @@ Elias: The board says that the door there's closed. The board's lying. Six minut
 Elias: I've got sealant for one door. Or the brace comes off the outside, and so does that piece of the ship.
 
 ${eliasByHand(`Elias: Or I do it by hand, from the inside. The suit runs out before the leak does.`)}`;
-    return t + eliasHidOneLine() + firstSaid(livesRoundsOrderLine(), livesOrderLine(), leftSignOrderLine()) + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
+    return t + eliasMoreLines() + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("elias")) {
