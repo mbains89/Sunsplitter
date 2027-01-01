@@ -63,6 +63,7 @@ assert.equal(out.heard, 15);
 
 const played = run(`
   const wrong = [], met = {};
+  calmRun = () => false; // SUN-FEWER-EMERGENCIES-01: each of these is somebody's first run, which has fewer alarms on purpose; played as a later one
   for (let seed = 1; seed <= 50; seed++) {
     const rnd = seededRandom(seed * 5003);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "a"; cancelCinematic();
