@@ -53,7 +53,7 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   return wrong;
 })())`));
 // A
-const strip = /movedNumbers\(statsBefore, ordered\), then = movedNumbers\(ordered, stats\)/.test(readFileSync(`${ROOT}/src/choice-made.js`, "utf8")) && /made\.statsOrdered = afterOrder/.test(readFileSync(`${ROOT}/src/engine.js`, "utf8"));
+const strip = /movedNumbers\(statsBefore, ordered\), then = movedNumbers\(\{ \.\.\.ordered, survivors: /.test(readFileSync(`${ROOT}/src/choice-made.js`, "utf8")) && /made\.statsOrdered = afterOrder/.test(readFileSync(`${ROOT}/src/engine.js`, "utf8"));
 if (!strip) wrong.push("A: the strip");
 assert.deepEqual(wrong, []);
 console.log("GEMINI RULES CHECKS PASS");

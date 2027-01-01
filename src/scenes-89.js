@@ -108,7 +108,7 @@ function closeRemainsLine(who) {
 
 // reckon_summary, the form: who you have been with, under ANY OTHER BUSINESS.
 function closeFormLines() {
-  const took = CLOSE_PARTNERS.filter(who => who === "vess" ? state.flags.vess_intimate : state.romance[who]);
+  const took = CLOSE_PARTNERS.filter(who => who === "vess" ? vessNight() : state.romance[who]);
   const lines = [];
   if (took.length) {
     const lost = took.filter(who => !isAlive(who)), one = took.length === 1;
@@ -117,7 +117,7 @@ function closeFormLines() {
     else lines.push(`NEXT OF KIN is one line, so you've had to write small.${lost.length ? ` You've left ${whatRemainsJoinNames(lost)} on it.` : ``}${bunksFormLine()}`);
   }
   if (state.romance.amara_tomas) lines.push(`You spent a night with Amara and Tomas. ${isAlive("amara") && isAlive("tomas") ? `Under WITNESSED BY, somebody has put "each other."` : `There were three of you, and now it takes some explaining.`}`);
-  if (state.romance.vess && !state.flags.vess_intimate) lines.push(`You said yes to Vess.${isAlive("vess") ? ` She has attached her copy.` : ` Her copy is attached.`}`);
+  if (state.romance.vess && !vessNight()) lines.push(`You said yes to Vess.${isAlive("vess") ? ` She has attached her copy.` : ` Her copy is attached.`}`);
   return lines;
 }
 
@@ -557,7 +557,7 @@ Afterward she stays where she is.
 
 You say that you can hear her. You can also see her. She's ten meters away, on the far side of the hatch, with her back against the window.
 
-"It goes better like this," says the radio. "I did all of my talking like this. When you're in the room, your face does things, and I lose my place." There's a gap. "I had a manual, up to ${state.flags.vess_intimate ? "the first night" : "where you say yes"}. It doesn't say what people do after that. I've looked in the index."
+"It goes better like this," says the radio. "I did all of my talking like this. When you're in the room, your face does things, and I lose my place." There's a gap. "I had a manual, up to ${vessNight() ? "the first night" : "where you say yes"}. It doesn't say what people do after that. I've looked in the index."
 
 You ask her what she'd like to do.
 

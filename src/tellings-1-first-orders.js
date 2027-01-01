@@ -360,7 +360,7 @@ Mira: Life support's at ${life} percent${f.vault_priority === "living" ? `, and 
     if (elias) {
       t += `\n\nElias: And there's no ship behind us. I've looked.`;
       if (f.elias_power === "high") t += ` I've got the roster. You're at the top.`;
-      else if (f.elias_power === "limited") t += ` I'm waiting to be told if there's a roster.`;
+      else if (f.elias_power === "limited") t += opensOtherwise() ? ` You've got the roster. I've kept the ruler.` : ` I'm waiting to be told if there's a roster.`;
     }
     const list = lena && f.lena_authority === true ? `The treatment list's up. I've signed it, and I've cut off the line where anybody else would. ` : lena && f.lena_authority === false ? `I've brought the treatment list, and a pen for you to sign it with. ` : ``;
     if (terms && terms.promise) {

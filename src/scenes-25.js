@@ -132,7 +132,7 @@ const SUPPER_FIRST = () => ({
   },
   room: {
     future: `The power went to the vault, and people come in here in their coats.`,
-    behind: `They've all come in from behind the vault, in their coats, and the whole way up the corridor they kept in step. ${{ garden: `Somebody has a bean leaf in their hair.`, curtain: `Two of them were late, and nobody has asked.`, flat: `They've slept.` }[state.flags.behind] || ``}`, // SUN-BEHIND-VAULT-01
+    behind: `They've all come in from behind the vault, in their coats, and the whole way up the corridor they kept in step. ${{ garden: state.flags.breath_answer === "garden" ? `There's nothing left at the foot end now but the soil, and it's on everybody's socks.` : `Somebody has a bean leaf in their hair.`, curtain: `Two of them were late, and nobody has asked.`, flat: `They've slept.` }[state.flags.behind] || ``}`, // SUN-BEHIND-VAULT-01
     living: `It's warm, because you took it from the vault. ${isAlive("jiro") ? `The number that it cost is up on the wall, and Jiro sits with his back to it.` : `The number that it cost is up on the wall.`}`,
     leansVault: `They all know which one you'd sit at. It has been getting colder in the corridors to prove it.`,
     leansCrew: `They all know which one you'd sit at. The number for the vault is up on the wall, and it only goes one way.`,

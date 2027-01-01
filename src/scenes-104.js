@@ -35,7 +35,8 @@ function bareShipEndingLine() {
     hungry: `Nobody on this ship leaves anything in a bowl.`,
     box: `The box is still outside your door.${nearlyAlone() ? `` : ` Things still turn up in it.`}`
   }[state.flags.stores_end], {
-    jacket: `The vault has one jacket now. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`,
+    jacket: state.flags.turn_stop === "vault" ? `The vault went on without you, with one jacket. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`
+      : `The vault has one jacket now. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`,
     cabin: `There's no lining on the walls of your cabin. One of the pipes hums.`,
     held: `There are hand marks in the paint on frame nine. Nobody has painted over them.`,
     severed: `The ship ends at frame nine now. It's a very straight cut, and you made it.`,

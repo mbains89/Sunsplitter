@@ -141,7 +141,7 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart 
 
 He has done it six times. There are six pages on the desk, side by side, and all six have the same answer.
 
-"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"You steered by my list, and the list was right. It doesn't say what I do on a day when I'm not tired."`, eyes: `"You had me put down the chart, and look. I'd like to know what the chart would have said."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
+"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"You steered by my list, and the list was right. It doesn't say what I do on a day when I'm not tired."`, eyes: `"You had me put down the chart, and look. I'd like to know what the chart would have said."` }[state.flags.rounded] || `"We didn't use my number, in the ice. I'd like to be sure that I would have."`}
 
 He hasn't slept. He's holding the pen very tightly.`;
     },
