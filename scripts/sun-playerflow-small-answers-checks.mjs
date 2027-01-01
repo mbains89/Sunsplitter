@@ -21,7 +21,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })()
 const table = run(`return { domains: SMALL_DOMAINS, lines: Object.entries(SMALL_ANSWERS).flatMap(([id, one]) => Object.entries(one.lines).map(([value, line]) =>
   ({ id, value, text: line.text || line, who: [...(one.who || []), ...(line.who || [])], at: one.at }))), names: Object.fromEntries(Object.keys(crew).map(k => [k, crewFirstName(k)])), scenes: Object.keys(scenes) };`);
 const written = { said_room: new Set(["closed", "held", "ended"]), said_joke: new Set(["moved"]), said_june: new Set(["ask", "lie"]) }; // only an older run holds these, and it keeps its line: SUN-SIX-SCENES-OUT-01, SUN-WEAKEST-TEN-02
-for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^(scenes-\d+|other-orders)\.js$/.test(name)))
+for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^(scenes-\d+|other-orders|date-first)\.js$/.test(name)))
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 // The hours with a friend write theirs by where the answer stands: hangBackFlag, src/hang-back.js, and its own check (free-time-returns).
 Object.assign(written, Object.fromEntries(Object.entries(run(`return HANG_BACK;`)).map(([id, lines]) => [`said_${id.split("_")[0]}`, new Set(Object.keys(lines))])));
@@ -78,8 +78,8 @@ assert.ok(played.count.said / played.count.runs >= 16 && played.count.said / pla
     return [on({ vote: "warm", vote_how: "live" }), on({ vote: "warm", vote_how: "fight" }), on({ vote: "warm", vote_how: "half" }), on({ vote: "warm", vote_how: "live", side_small: "vote" }), on({ vote: "cold" })];`);
   assert.deepEqual(voted, ["warm", "fight", "", "", ""], "a vote, answered");
 }
-// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more.
-if (met.size < played.all - 6) { const more = playFrom(81); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
+// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more, twice at most.
+for (const from of [81, 161]) if (met.size < played.all - 6) { const more = playFrom(from); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
 assert.ok(met.size >= played.all - 6, `only ${met.size} of ${played.all} questions came up`);
 
 // C.

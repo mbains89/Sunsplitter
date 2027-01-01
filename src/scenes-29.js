@@ -11,7 +11,7 @@ const PURSUIT_LABELS = {
 
 // The corridor at night, when there is one hour to give away. Whose doors, and that the rest will have to wait.
 function eveningText() {
-  const doors = [...EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first), ...(vessEvening() ? ["Vess"] : []), ...(eveningWalkIn() ? ["the hydroponics bay"] : [])];
+  const doors = [...EVENING_WHO.filter(who => eveningHers(who) && (eveningFirst(who) || eveningAgain(who))).map(who => crew[who].first), ...(vessEvening() ? ["Vess"] : []), ...(eveningHers("amara_tomas") && eveningWalkIn() ? ["the hydroponics bay"] : [])];
   if (!doors.length) return `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
   const names = inWords(doors);
   // SUN-ONE-EVENING-02: back from a door that was closed tonight, the hour is still there. The evening is not begun again.
@@ -21,7 +21,7 @@ function eveningText() {
       ? `Not that one, either. You still have some of the hour left, and it's getting hard to look like somebody who's only out for a walk.`
       : `That took four minutes. You still have the rest of the hour, and you're back at the turn of the corridor with it.`}\n\n${doors.length > 1 ? `There are still doors that would open to you: ${names}. You've time for one of them.` : `There's still one door that would open to you: ${names}.`}`;
   }
-  const n = state.flags.evening || 0;
+  const n = state.flags.evening || (state.flags.night_back === "open" ? 1 : 0);
   let t = n
     ? [`It's another quiet night, or it's what the board calls one. Somebody has left a lamp on for you at the turn of the corridor.`,
       `The lamp at the turn of the corridor is on again. Nobody says who does it. Two people have asked you, separately, whether you're sleeping.`,
@@ -47,12 +47,12 @@ function eveningDoors() {
     lena: { text: "Go back to Lena, while there's still time.", next: "bond_lena" }
   };
   const tonight = who => eveningCounted() ? { flag: { evening_with: who } } : {};
-  for (const who of EVENING_WHO) {
+  for (const who of EVENING_WHO.filter(eveningHers)) {
     if (eveningFirst(who)) opts.push(dateFirstDoor(who, first[who], tonight(who)));
     else if (eveningAgain(who)) opts.push({ text: PURSUIT_LABELS[who], next: `pursuit_${who}`, alive: who, tag: "private", ...tonight(who) });
   }
   if (vessEvening()) opts.push(dateFirstDoor("vess", VESS_NIGHT_DOOR, tonight("vess"))); // SUN-DATE-FIRST-01
-  if (eveningWalkIn()) {
+  if (eveningHers("amara_tomas") && eveningWalkIn()) {
     // SUN-READY-PLAYTEST-01: with her own door open as well, she isn't alone and in company on one screen.
     opts.push({ text: opts.some(c => c.alive === "amara") ? "Go to the growing bay late, when Amara won't be alone." : "Go in to the growing bay. The light's on, and that's Amara laughing.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private", ...tonight("amara_tomas") });
   }
@@ -202,7 +202,7 @@ registerScenes({
       const opts = eveningDoors();
       // On one of the corridor's evenings the way out is the corridor. It pays nothing, and it is said once.
       if (state.flags.evening) return [...opts, { text: "Walk on. Ask whoever it is to leave the lamp off from now on.", next: "act3_spine_next", flag: { evening_off: true } }];
-      opts.push({ text: "Go back to work instead.", next: "debt_notice", effects: { integrity: 1 } });
+      opts.push({ text: "Go back to work instead.", next: state.flags.night_back === "open" ? "course_open" : "debt_notice", effects: { integrity: 1 } });
       return opts;
     }
   },

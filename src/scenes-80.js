@@ -57,6 +57,7 @@ function livesVaultPlace(id) { return id === (state.flags.vault_sacrifice ? "int
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
+  if (secondEvening(id)) return "intimacy_window"; // SUN-DATE-FIRST-01
   const isDue = key => livesCast(key) && LIVES_BEATS[key].due(id), last = livesLastPlace(id), again = state.scene === "lives_back", owed = hisLate(id) ? livesOwed(id) : [];
   // SUN-LAST-STRETCH-01: at the last place before the supper, whatever the crew still owe you comes ahead of the rest of the evening.
   let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : (!again && ownTurn(id)) || Object.keys(LIVES_BEATS).find(isDue); // ownTurn: scenes-145.js

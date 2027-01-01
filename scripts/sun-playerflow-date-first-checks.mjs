@@ -5,7 +5,8 @@
 //      empty corridor;
 //   3. Lena's hand in the blister is only her hand, the blister is where you go back for it, and her own words there aren't said twice;
 //   4. Vess asks on a later evening and doesn't talk about her first day as today; Sela and Vess don't ask for a cabin while you're going out with one;
-//   5. a save in which the two of you have begun goes on as it was, and Continue on a date comes back to the same date and the same way out.
+//   5. a second quiet evening stands in front of the map, once, when somebody's night is owed, so that she can come along as your partner;
+//   6. a save in which the two of you have begun goes on as it was, and Continue on a date comes back to the same date and the same way out.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -41,7 +42,7 @@ for (const [at, who] of [...WHO, ...WHO].entries()) {
 }
 assert.ok(seen.runs >= 8 && seen.before === seen.runs, `${seen.before} of ${seen.runs} got there before the crisis`);
 
-// 2 to 5.
+// 2 to 6.
 const out = vm(`
   persistSave(); const r = { errors: [] }, say = (ok, what) => { if (!ok) r.errors.push(what); };
   const start = (flags = {}, love = []) => { localStorage.clear(); resetRunState(); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true; for (const w of love) state.romance[w] = true; state.past_known = true;
@@ -60,11 +61,19 @@ const out = vm(`
     say(!privateEvening(true).some(c => c.next === night[who]), who + ": the night comes straight after"); say(privateEvening(false).some(c => c.next === night[who]), who + ": an empty corridor loses the night");
     state.flags.warmth_meal = true; say(privateEvening(true).some(c => c.next === night[who]), who + ": the night isn't there after another visit");
     say(/been out/.test(crewRomance(who)[0]), who + ": her page doesn't know"); say(!livesLove(), who + ": Lena is taken");
-    // 5.
+    // 6.
     start({ evening: 1, evening_at: 0 }, [who]); say(!dateFirst(who) && door(who)?.next !== "date_" + who, who + ": an old save goes back to a first date"); say(arcNext(who) === "date", who + ": an old save loses its date");
   }
   // On the first quiet evening it ends as an evening does.
   start(); state.recovered = {}; go("intimacy_window"); take(list().find(c => c.next === "date_mira")); take(list()[0]); say(state.scene === "debt_notice" && onlySatUp() && /where you spent the evening/.test(scenes.debt_notice.text), "the morning after a date");
+  // A second quiet evening in front of the map, once, and only if somebody's night is owed.
+  const map = (flags = {}) => { start({ course_marks: "suite-sail-hive-diner", course: "annex", course_leg: "first", lamp: "told", date_mira: "home", ...flags }); state.recovered.jiro = state.recovered.vess = false; state.scene = "act2_tether_dock"; return go("course_open"); };
+  say(map() === "intimacy_window", "no second evening: " + state.scene); say(/^It's another quiet night/.test(body("intimacy_window").trim()) && validImportedSnapshot(snapshotState()), "the second evening begins like the first, or can't be saved");
+  say(list().map(c => c.next).join() === "bond_mira,course_open", "the second evening's doors: " + list().map(c => c.next));
+  take(list().at(-1)); say(state.scene !== "intimacy_window" && state.flags.night_back === "done", "the second evening comes twice"); say(go("course_open") !== "intimacy_window", "and again");
+  map(); take(list().find(c => c.next === "bond_mira")); state.flags.ship_interrupt_fired = true; go("bond_mira"); take(list()[0]); say(state.romance.mira && suitePartners().includes("mira"), "she can't come along to the honeymoon ship");
+  go("debt_notice"); say(state.scene === "course_open" || state.scene === "debt_notice" && list().every(c => c.next === "course_open"), "the morning after doesn't go on to the map: " + state.scene);
+  map({ date_mira: undefined }); say(state.scene !== "intimacy_window", "a second evening with nobody waiting");
   // While Amara expects you by herself, the bay isn't somewhere to walk in on.
   start({ hydro: "full" }); say(eveningWalkIn(), "the bay is shut"); state.flags.date_amara = "higher"; say(!eveningWalkIn(), "the bay is open on her evening"); state.romance.amara = true; say(eveningWalkIn(), "the bay stays shut");
   // 3.
