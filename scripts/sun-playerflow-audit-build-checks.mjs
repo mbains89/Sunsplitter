@@ -48,4 +48,4 @@ try {
   assert.equal(guard(renamed, "big-delete-ok").status, 0, "the label does not let a deleted check through");
 } finally { rmSync(work, { recursive: true, force: true }); }
 
-console.log(`PASS sun-playerflow-audit-build: ${drawn.length} drawn pictures in the private package; every workflow read; skips say NOT_AVAILABLE; a deleted check is stopped`);
+console.log(`PASS sun-playerflow-audit-build: ${drawn.length} drawn pictures in the private package; every workflow read; a skipped browser half says so; a deleted check is stopped`);
