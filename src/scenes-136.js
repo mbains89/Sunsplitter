@@ -293,7 +293,7 @@ You take it to Tomas. He puts his face down next to it, and he stays there. Then
       const amara = isAlive("amara");
       return `Something has come up in the tin. It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.
 
-You're halfway down the corridor to tell him before you remember.
+You're halfway down the corridor to tell Tomas before you remember.
 
 ${amara ? `You take it to Amara, since you're out there with it in your hands. She looks at it for a long time.
 

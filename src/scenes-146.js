@@ -240,7 +240,7 @@ It needs two signatures, and there's only one on it. She never asked you. She'd 
 
 Elias did it every night, going by. You'd never once heard it. You can hear it now.`}
 
-His list is on the wall by the berths, with a pencil on a string. The last tick is from the night before he died.`,
+Elias's list is on the wall by the berths, with a pencil on a string. The last tick is from the night before he died.`,
         mira: `There's a tag on the water heater, in Mira's writing. DO NOT TRUST THIS. M. SOLIS.
 
 Under it she has written down the days, and crossed them off, one by one. She was still coming down here to check on it. She'd got as far as the day before she died.

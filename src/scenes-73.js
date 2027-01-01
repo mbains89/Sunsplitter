@@ -153,10 +153,10 @@ Nobody has told him. There isn't a signal for it. At the top of the sixth hour t
 
 Six hours later a light comes on at the helm. Four requests, a pause, four requests. REFUSED, says the board, eight times.
 
-It says it again six hours after that. He never sends anything else. He tries for four days, on the hour, and every one of them is inside a tenth of a degree.
+It says it again six hours after that. Jiro never sends anything else. He tries for four days, on the hour, and every one of them is inside a tenth of a degree.
 
 Then the board is clear.${mira ? ` "No faults," says Mira. That's what it says. She reads it aloud because that's the procedure.` : ` NO FAULTS, it says.`}`
-        : `He flies it for four more days. The ship has never held a truer line. By the second day everybody is living by it. People put the kettle on by it. Four, a pause, four, and it's time for somebody to get up.
+        : `Jiro flies it for four more days. The ship has never held a truer line. By the second day everybody is living by it. People put the kettle on by it. Four, a pause, four, and it's time for somebody to get up.
 
 On the fifth day, in the small hours, the ring twitches four times, and pauses.
 
@@ -184,7 +184,7 @@ It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. 
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => { if (isRecovered("vess") || leftBehind("vess")) return "act3_spine_next"; },
     text: () => {
-      let t = `You don't answer her. The board waits.
+      let t = `You don't answer Vess. The board waits.
 
 She asks again. She leaves the full interval first, to the second, as you would if you had only ever had yourself to be polite to. It is the same request, in the same flat voice.`;
       if (isAlive("elias")) t += `\n\nElias: She's got our hull number, Commander. She knows there's a ship. She doesn't know there's anybody on it.`;
@@ -215,10 +215,10 @@ She asks again. She leaves the full interval first, to the second, as you would 
     text: () => {
       const told = state.flags.left_vess !== "silent";
       let t = told
-        ? `You tell her. You give her the numbers, since she would only ask for them. It takes two minutes, and she doesn't interrupt.
+        ? `You tell Vess. You give her the numbers, since she would only ask for them. It takes two minutes, and she doesn't interrupt.
 
 The answer comes back at once. Received, she says. Then there is a gap, a good deal longer than the distance needs. She thanks you for answering. She says that it's useful to know the beacon worked.`
-        : `She asks eleven times. After that she logs it, out loud, in the same voice. No contact. She gives the time. She says that she'll try again tomorrow.`;
+        : `Nobody answers Vess, and she asks eleven times. After that she logs it, out loud, in the same voice. No contact. She gives the time. She says that she'll try again tomorrow.`;
       t += `
 
 That night at 0250 the relay picks her up again, fainter. She isn't calling anybody. She is reading out names, in order, with one fact for each. It takes four minutes. ${told ? `At the end she gives your hull ID, and says that it answered.` : `At the end she adds your hull ID, and puts it with the rest.`}

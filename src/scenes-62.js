@@ -231,7 +231,7 @@ It needs the Commander's initials.`,
   drift_medbay: {
     image: "images/medbay_dim_empty.jpg",
     onEnter: () => { if (!isAlive("lena")) return "act3_spine_next"; },
-    text: `She has not strapped anything down. There are rolls of gauze going by, unwinding. Lena is lying on her back a meter above the couch, with her arms a little way out from her sides and her eyes closed.
+    text: `Lena has not strapped anything down. There are rolls of gauze going by, unwinding. Lena is lying on her back a meter above the couch, with her arms a little way out from her sides and her eyes closed.
 
 "I'm not ill," she says. "Well."
 

@@ -54,7 +54,7 @@ registerScenes({
     get choices() {
       // No death to absolve: the cup, or her stay choice. The ledger is behind the stay, as always.
       if (!firstDeathOnYou()) {
-        const c = [ { text: "Say nothing. Drink your tea.", next: afterHour("amara") } ];
+        const c = [ { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] } ];
         if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
         return c;
       }
@@ -91,7 +91,7 @@ registerScenes({
     get text() {
       if (!isAlive("amara")) return `The light in hydroponics is off. Nobody left it on.`;
       // SUN-EVERY-SCENE-04: what each line of the book is for, in plain words. The entries are the same.
-      let t = `The kettle has gone cold, and she doesn't fill it again. So this isn't about tea now.\n\nShe gets a book down from behind the seed trays. It has a cloth cover, and the damp has got into it. She opens it at a page with your rank on top, and no name.\n\n`;
+      let t = `The kettle has gone cold, and Amara doesn't fill it again. So this isn't about tea now.\n\nShe gets a book down from behind the seed trays. It has a cloth cover, and the damp has got into it. She opens it at a page with your rank on top, and no name.\n\n`;
       t += `Amara: I keep a book of who's owed what aboard. It's in ink, so that nobody can argue with it. This is your page.\n\nShe reads it out to you as if it was the yield.\n\n`;
       if (state.flags.pursuit_amara_cost === "vent_delay") {
         t += `Amara: One cycle of a contaminated vent, held back for the roots. You put your name to that on the board while you were inside me. I said I'd never edit the line, and I haven't.\n\nAmara: It cost the ship food, and hull, and a good few tempers. The roots lived. I've put down both sides of it.\n\n`;

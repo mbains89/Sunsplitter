@@ -6,7 +6,7 @@
 function priceTestExit() {
   return state.crisisPath === "breath"
     ? { text: "Back to the air loop.", next: "breath_hub" }
-    : { text: "Open the custody question.", next: "custody_hub" };
+    : { text: "Back to the vault. It's getting hotter.", next: "custody_hub" };
 }
 
 // SUN-NEW-PLAYER-01: there are eight people aboard at most, so a petition is a few marks, and everybody can work out
@@ -95,7 +95,7 @@ Sela steps up beside you. Not behind.
     },
     get text() {
       if (!isAlive("sela")) return `The petition stands unanswered. The room takes that as its answer.`;
-      return `You leave it on the board. Nobody goes to take the job off her. It turns out that nobody wants to be the one to tell her. But it stays up through two suppers, and she eats both of them underneath it, and you were there.
+      return `You leave it on the board. Nobody goes to take the job off Sela. It turns out that nobody wants to be the one to tell her. But it stays up through two suppers, and she eats both of them underneath it, and you were there.
 
 "Spent, then," says Sela.
 

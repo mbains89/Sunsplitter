@@ -88,7 +88,7 @@ const CARD_TALK = {
     realAgain: `Lena: You want a second opinion? Same doctor, same chart. Eighty-five. You should have come in sooner.`,
     bluff: `Lena looks at her cards, and then at you. "Don't worry about a thing," she says. "Everything will be fine."`,
     bluffAgain: `"Really," Lena says, and pats the table near your hand. "It's nothing. You'll be fine."`,
-    won: `She turns them over. There is nothing there, in four suits.\n\n"I told you it would be fine," Lena says. "When have I ever told anybody that?"`,
+    won: `Lena turns them over. There is nothing there, in four suits.\n\n"I told you it would be fine," Lena says. "When have I ever told anybody that?"`,
     lost: `She turns over three queens.\n\n"I gave you the prognosis," Lena says. "Nobody ever listens to the number."`,
     fold: `Lena slides her cards back into the deck face down. "Patient declined treatment," she says. "No, I won't tell you what it was. That's confidential."`,
     ask: [
@@ -179,7 +179,7 @@ const CARD_TALK = {
     bluff: `Jiro lines up the edges of his cards.\n\n"I would guess about half," he says. "Roughly. It might go well for you."`,
     bluffAgain: `"Half or so," says Jiro. "Who can say?"`,
     won: `He shows you five cards that have never met.\n\n"Position confirmed," says Jiro. "Nowhere."`,
-    lost: `He lays down five cards in sequence, evenly spaced.\n\n"As stated," Jiro says.`,
+    lost: `Jiro lays down five cards in sequence, evenly spaced.\n\n"As stated," Jiro says.`,
     fold: `Jiro returns the hand to the deck. "The outcome is now unobservable," he says. He seems to be enjoying that more than he would have enjoyed winning.`,
     ask: [
       { text: "Ask if he has ever been lost.", reply: `"Once. In a department store. I was five," Jiro says. "I gave the guard my height, my last known position and my rate of travel. They located my father. He was the one who had moved."` },

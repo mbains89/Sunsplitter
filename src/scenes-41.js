@@ -63,7 +63,7 @@ The screen by the door would like three hundred and forty-one people to come and
       if (state.flags.manifest === "read") {
         return `The names take a long time to go by. There are two hundred and fourteen of them. Next to some there's a code, and no two of the codes are alike.\n\n"It could be who paid for them," says Amara. "It could be who was ill. I've decided not to decide."`;
       }
-      return `She puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
+      return `Amara puts it back against her leg. "It'll keep," says Amara. She might mean the list.`;
     },
     choices: [
       { text: "Go back.", next: "lead_prompt" }

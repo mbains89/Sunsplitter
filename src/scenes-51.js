@@ -73,10 +73,10 @@ She holds one up to the lamp, and looks through it.
             `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
             { who: "sela", text: `Sela: That is an answer. I will not ask again.` }
           ] },
-          { text: "Step back. Let the lamp go amber.", next: afterHour("sela"), mark: { sela: "declined" } }
+          { text: "Step back. Let the lamp go amber.", next: afterHour("sela"), mark: { sela: "declined" }, reply: [{ who: "sela", text: `Sela: Then I have not asked it. Good night, Commander.` }] }
         ];
       }
-      const c = [ { text: "Stand with her until amber.", next: afterHour("sela") } ];
+      const c = [ { text: "Stand with her until amber.", next: afterHour("sela"), reply: [{ who: "sela", text: `Sela: You did not speak, and you did not look at a clock. That is how it is done.` }] } ];
       // SUN-ROMANCE-ARC-05 (L-050): a partner may stay past amber; what follows is not the ritual.
       if (state.romance.sela) c.push({ text: "Stay past amber.", next: "sela_past_amber", tag: "private" });
       return c;
@@ -238,7 +238,7 @@ She holds one up to the lamp, and looks through it.
     },
     get text() {
       if (!isAlive("vess")) return `The relay bay runs on console light and nobody.`;
-      let t = `She doesn't get up. That's the problem, the way she has put it.\n\nIt's a chair for one person. The arm has worn pale where her elbow goes. The other seat's on the far side of the rack, and neither of you looks at it.\n\n`;
+      let t = `Vess doesn't get up. That's the problem, the way she has put it.\n\nIt's a chair for one person. The arm has worn pale where her elbow goes. The other seat's on the far side of the rack, and neither of you looks at it.\n\n`;
       t += `Vess: Item one stays on my page until you've dealt with it, Captain.\n\nShe hears it a beat after you do.\n\nVess: Commander. It'll keep. It has kept for forty-one cycles.\n\n`;
       if (state.flags.vess_intimate) {
         t += `Vess: I said that I would not ask again, and I'm not asking. I'm telling you that this chair takes one, and I'm in it. There's a procedure. It's called a rota, and it needs two people. Solve it.`;

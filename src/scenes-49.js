@@ -95,8 +95,8 @@ registerScenes({
         ];
       }
       return [
-        { text: "Eat with him.", next: afterHour("tomas") },
-        { text: "Take your bowl and go.", next: afterHour("tomas") }
+        { text: "Eat with him.", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"You've finished it," says Tomas. He looks into your bowl, to be sure. "You'd be surprised how few people do."` }] },
+        { text: "Take your bowl and go.", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"Mind the step," says Tomas. He goes on eating, by himself, between the rows.` }] }
       ];
     }
   },
@@ -116,9 +116,9 @@ registerScenes({
     get text() {
       let t = "";
       if (state.flags.prom_tomas) {
-        t = `He nods, the way he does at a seedling that has taken.\n\nTomas: Heard. There's me for a witness, and there's ${bayBare() ? "the paste" : "the chard"}.\n\nFor the rest of the hour he calls you by your name, and not by your rank.`;
+        t = `Tomas nods, the way he does at a seedling that has taken.\n\nTomas: Heard. There's me for a witness, and there's ${bayBare() ? "the paste" : "the chard"}.\n\nFor the rest of the hour he calls you by your name, and not by your rank.`;
       } else {
-        t = `He goes back to ${bayBare() ? "his paste" : "his bowl"}.\n\nTomas: Then I'll go on keeping the count, Commander. Somebody had better.\n\nThat's your rank, and not your name. ${bayBare() ? "It was a cold room already." : "It's still the warmest room on the ship. You wouldn't know it."}`;
+        t = `Tomas goes back to ${bayBare() ? "his paste" : "his bowl"}.\n\nTomas: Then I'll go on keeping the count, Commander. Somebody had better.\n\nThat's your rank, and not your name. ${bayBare() ? "It was a cold room already." : "It's still the warmest room on the ship. You wouldn't know it."}`;
       }
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

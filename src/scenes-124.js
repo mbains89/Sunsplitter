@@ -275,13 +275,13 @@ The lights go white.`, [
 ${{
         lena: `ONE HOUR, it says. TO BE TAKEN WITH WHISKEY.`,
         mira: `It says that the drive bay is at 26 degrees tonight.`,
-        amara: `It's a seed packet. You owed her for some bread, it says, and you were to come and dig.`,
-        sela: `She would like to show you something, it says. It isn't urgent. She would like it to be soon.`
+        amara: `It's a seed packet. You owed Amara for some bread, it says, and you were to come and dig.`,
+        sela: `Sela would like to show you something, it says. It isn't urgent. She would like it to be soon.`
       }[who]}
 
 ${{
-        lena: `You had the hour. There was a splinter, and she went to see to it in her socks.`,
-        mira: `You had the hour. It was four centimeters, and then something beeped.`,
+        lena: `You had the hour. There was a splinter, and Lena went to see to it in her socks.`,
+        mira: `You had the hour, you and Mira. It was four centimeters, and then something beeped.`,
         amara: `You had the hour. There was soil all down one side of your face, and then the misters came on.`,
         sela: `You had the hour. There was one minute of it left when you turned your head.`
       }[who]}

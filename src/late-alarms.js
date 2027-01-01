@@ -221,7 +221,7 @@ You tell her that you did.
 "Ten," says Lena. She takes down her own chart, and writes that on it, and hangs it up again. "That's what I cost. I'd have liked to be asked twice."`;
 }
 function lenaHersText(keptVault) {
-  return `You stayed for the whole watch. She gave you a stool, and told you to hold the lamp still.
+  return `You stayed for the whole watch. Lena gave you a stool, and told you to hold the lamp still.
 
 There was a burn, and a cough${visibleLivingCrewCount() > 2 ? `, and somebody who hadn't got anything and only wanted to talk. She saw them all.` : `. She saw to them both.`} In between she showed you where things were kept, and made you say it back. You thought that she was making conversation.
 
