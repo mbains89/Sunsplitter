@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The code audit of 2027-01-01, its part about costs and warnings (src/run-dry.js):
 //   1. the hull and the crew that a landing needs, in the warning and in the menus, are enough once the order itself has taken its share;
-//   2. nobody says that you could still land once the vault has too little in it.
+//   2. nobody says that you could still land once the vault has too little in it;
+//   3. an ending doesn't blame you for a worn hull over an order that the crew carried for you, and still does when they didn't.
 import assert from "node:assert/strict";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -30,6 +31,14 @@ const errors = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const vault_sacrifice of ["future", "behind"]) for (const embryos of [65, 64]) {
     start({ integrity: 30, cohesion: 40, embryos }, { vault_sacrifice }); const open = landfallObstacle() !== "embryos", told = [AHEAD.land.due("breath_hub"), /To land/.test(statPanelHtml("integrity")), /To land/.test(statPanelHtml("cohesion"))];
     if (open !== (embryos === 65) || told.some(one => one !== open)) errors.push("the vault at " + embryos + ": " + open + ", " + told);
+  }
+  // 3. The same answer, given as the crew's own way and as yours.
+  for (const [id, flag] of [["power_crisis", "power"], ["hydroponics", "hydro"]]) for (const carried of [true, false]) {
+    start({ integrity: 60 }, { round: "1" }); state.scene = "wake"; showScene(id, { skipOnEnter: true }); cancelCinematic();
+    const list = gameplayChoiceButtons().map(b => b.__ssChoice), asked = list.find(c => c.tag === "carried"); if (!asked) { errors.push(id + ": nobody offers"); continue; }
+    const answer = asked.flag[flag], pick = carried ? asked : list.find(c => c !== asked && c.flag && c.flag[flag] === answer); if (!pick) { errors.push(id + ": no order of your own"); continue; }
+    makeChoice(pick); cancelCinematic(); state.integrity = 12; const line = wornShipLine();
+    if (state.flags[flag] !== answer || /Part of that was you/.test(line) === carried) errors.push(id + (carried ? ", carried: " : ", yours: ") + line);
   }
   return [...new Set(errors)]; })())`, 60_000));
 assert.deepEqual(errors, []);

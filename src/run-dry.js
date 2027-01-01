@@ -130,7 +130,7 @@ function wornShipLine() {
   if (at >= WORN_THIN) return `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.`;
   const life = at >= WORN_OUT ? again ? `Every month or so you shut another door for good. People hang the number off it on a wall in the galley.` : `Every month or so you shut another door for good, and whoever lived behind it moves in with somebody else.`
     : again ? `At night it creaks from one end to the other. People have learned to sleep through that, and to wake up when it stops.` : `You all sleep along one corridor now, and somebody always stays up to listen to the walls.`;
-  const cause = DRY_CAUSES.hull.find(([flag, answer]) => !["crisis", "vault_sacrifice"].includes(flag) && state.flags[flag] === answer);
+  const cause = DRY_CAUSES.hull.find(([flag, answer]) => !["crisis", "vault_sacrifice"].includes(flag) && state.flags[flag] === answer && !dryCarried(flag, answer));
   return `${hullSaid()} ${life}${cause ? ` Part of that was you: you ${cause[3]}.` : ``}`;
 }
 
