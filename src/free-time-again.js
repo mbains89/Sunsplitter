@@ -64,6 +64,7 @@ function friendRows() {
   const now = visitIds("visits").map(id => HANGOUTS[id]?.who);
   const rows = Object.keys(HANGOUTS).filter(id => HANGOUTS[id].friend && (visitAge(id) === Infinity || !now.includes(HANGOUTS[id].who)));
   if (state.flags.round === "2") rows.reverse();
+  if (state.flags.round === "3") rows.sort((a, b) => !!scenes[b + HANG_THEN] - !!scenes[a + HANG_THEN]); // the ones in two screens first, SUN-NEW-HANGOUTS-01
   return rows.sort(byVisitAge);
 }
 
