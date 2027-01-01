@@ -45,7 +45,7 @@ registerScenes({
       if (granted) {
         t += `Amara: When the names are read out, I'll say that one with you, every time, for as long as I'm here. It doesn't wash anything, love. You'd just not be on your own with it. Will you have that?`;
       } else {
-        t += `Amara: The rest of it you haven't earned back. You've had no hour for anybody since, and no face on you at meals. I can't pour that out for you, love. It has to grow. Mind, I said back. I didn't say never.`;
+        t += `Amara: You've to earn back the rest. There's been no hour for anybody since, and no face on you at meals. I can't pour that, love. It has to grow. Mind, I said back. I didn't say never.`;
       }
       const close = lateHour("amara") ? "" : closingPartnerLine();
       if (close) t = beforeQuestion(t, close);
@@ -72,7 +72,7 @@ registerScenes({
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
   // SCENE_ID: amara_page                 TICKET: SUN-ROMANCE-ARC-04 (L-050, Wave 1)
   // PRE: Amara living and romance.amara (solo shape only; the shared bay is untouched under
-  //   L-041); reached only from offshift_amara "Stay past the light.", in the junction pick's hour
+  //   L-041); reached only from offshift_amara "Stay, after she's put the lamp out.", in the junction pick's hour
   //   or in her late hour (SUN-ROMANCE-ENDINGS-REACH-01). junctionChoice is "amara" or that other pick.
   //   Text reads pursuit_amara_cost, hydro, breath_answer and promises.amara (kept/broken only;
   //   untested promises are not read aloud, L-024).

@@ -95,9 +95,9 @@ assert.notEqual(out.dead.scene, "mira_root_cause", "dead Mira rendered the quest
 assert.ok(!out.dead.text.includes("Say it anyway"), "dead Mira's question text rendered");
 assert.notEqual(out.notPartner.scene, "mira_root_cause", "non-partner rendered the question");
 assert.notEqual(out.loggedWithoutAnswer.scene, "mira_root_cause_logged", "logged scene rendered without an answer");
-assert.ok(out.offshift.you.text.includes("fault I filed"), "offshift: open fault not cited");
-assert.ok(out.offshift.both.text.includes("variance from the phase board"), "offshift: variance not cited");
-assert.ok(out.offshift.drive.text.includes("had a root cause"), "offshift: drive callback missing");
+assert.ok(out.offshift.you.text.includes("fault that I filed"), "offshift: open fault not cited");
+assert.ok(out.offshift.both.text.includes("the one with two causes"), "offshift: variance not cited");
+assert.ok(out.offshift.drive.text.includes("had a cause"), "offshift: drive callback missing");
 assert.ok(!out.offshift.none.text.includes("phase board"), "offshift: callback leaked without an answer");
 assert.deepEqual(out.offshift.you.choices, out.offshift.none.choices, "offshift: choices changed");
 assert.ok(out.footer.drive.includes("it was the drive") && out.footer.you.includes("filed a fault") && out.footer.both.includes("some of each"), "footer: answer not cited");

@@ -107,7 +107,7 @@ registerScenes({
 
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
   // SCENE_ID: lena_last_hour            TICKET: SUN-ROMANCE-ARC-01 (L-050, Wave 1)
-  // PRE: Lena living; reached only from offshift_lena "Stay the hour." (romance.lena or the
+  // PRE: Lena living; reached only from offshift_lena "Stay the hour with her." (romance.lena or the
   //   held_only mark). junctionChoice is "lena", or another crew member's when offshift_lena was
   //   her late hour (SUN-ROMANCE-ENDINGS-REACH-01); exits go to afterHour("lena").
   // WRITES: flags.lena_last_hour = true on first entry, plus one memory. No resource change.

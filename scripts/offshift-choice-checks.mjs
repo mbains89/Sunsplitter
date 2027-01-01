@@ -36,7 +36,7 @@ export function offshiftChoiceChecks(runtime) {
           return step === 148 && isAlive("tomas") && !isAlive("sela") &&
             state.promises.sela === "made" && state.promises.tomas === "kept" &&
             scenes.offshift_tomas.text.includes("He doesn't ask for anything.") &&
-            scenes.offshift_tomas.choices.map(c => c.text).join("|") === "Eat with him.|Take yours and go.";
+            scenes.offshift_tomas.choices.map(c => c.text).join("|") === "Eat with him.|Take your bowl and go.";
         }
         if (state.scene === "ending_check") return false;
         const scene = scenes[state.scene], raw = scene.choices;
@@ -71,9 +71,9 @@ export function offshiftChoiceChecks(runtime) {
       showScene("offshift_tomas");
       const before = JSON.stringify(state), promises = JSON.stringify(state.promises);
       const choices = scenes.offshift_tomas.choices;
-      const expected = fixture.ask ? ["Agree to weigh it in daylight.", "Tell him a promise is a promise."] :
-        ["Eat with him.", "Take yours and go."];
-      if (JSON.stringify(choices) !== JSON.stringify(expected.map(text => ({ text, next: "faction_split" })))) return false;
+      const expected = fixture.ask ? ["\\"I'll think about it. You'll be there.\\"", "\\"A promise is a promise.\\""] :
+        ["Eat with him.", "Take your bowl and go."];
+      if (JSON.stringify(choices.map(({ text, next }) => ({ text, next }))) !== JSON.stringify(expected.map(text => ({ text, next: "faction_split" })))) return false;
       if (scenes.offshift_tomas.text.includes("He doesn't ask for anything.") === fixture.ask) return false;
       if (JSON.stringify(state) !== before) return false;
       const saved = snapshotState(); saved.sceneEntered = true;

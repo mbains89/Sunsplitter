@@ -13,7 +13,7 @@ registerScenes({
     get text() {
       // SUN-EVERY-SCENE-04: a conversation, with the same facts.
       let t = `Mira is on the deck at junction seventeen, with the panel off and a lamp clipped to her collar. She's soldering. It's the first smoke on this ship for weeks that doesn't mean anything.\n\nShe does it with the hand that can still feel heat. The other one's for holding things. She doesn't mention it, so you don't.\n\n`;
-      t += `Mira: There's a weld behind this. I did it in the dark, on the bad day, with less than half of the filler that it ought to have. It's sixty percent that it holds as far as landfall. I don't put sixty in the log.\n\n`;
+      t += `Mira: There's a weld behind this. I did it in the dark, on the bad day, with less than half the filler. It's sixty percent that it holds as far as landfall. I don't put sixty in the log.\n\n`;
       t += `She gives you the lamp, and moves over, so that you can see what she's looking at.\n\nMira: This panel comes off in one move. Nobody else knows that. Now it's two of us. If it goes, you'll know what's behind the alarm before the alarm does.`;
       if (state.romance.mira) {
         // SUN-ROMANCE-ARC-02 (L-050): the answer she filed at the board is still open. Text only.

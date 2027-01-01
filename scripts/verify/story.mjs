@@ -298,7 +298,7 @@ export function lastTransmissionChecks(runtime) {
   const fixture = runtime.evaluate(`(() => {
     const transmissionText = "Send one last message, and go quiet.";
     const finalTransmission = () => scenes.final_choice.choices.find(choice => choice.text === transmissionText);
-    const hasOffshiftAnswer = () => scenes.offshift_vess.choices.some(choice => choice.text === "Answer it.");
+    const hasOffshiftAnswer = () => scenes.offshift_vess.choices.some(choice => choice.text.startsWith("Answer it."));
 
     resetRunState();
     state.integrity = 20;

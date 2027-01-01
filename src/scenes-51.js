@@ -212,7 +212,7 @@ She holds one up to the lamp, and looks through it.
       }
       // SUN-ROMANCE-ARC-03 (L-050): item two has a scene behind it. Partner only; she initiated above.
       if (state.romance.vess) {
-        c.push({ text: "See about item two.", next: "vess_item_two", tag: "private" });
+        c.push({ text: "Stay, and solve item two.", next: "vess_item_two", tag: "private" });
       }
       return c;
     }
@@ -220,7 +220,7 @@ She holds one up to the lamp, and looks through it.
 
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
   // SCENE_ID: vess_item_two              TICKET: SUN-ROMANCE-ARC-03 (L-050, Wave 1)
-  // PRE: Vess recovered and living, romance.vess; reached only from offshift_vess "Solve it.";
+  // PRE: Vess recovered and living, romance.vess; reached only from offshift_vess "Stay, and solve item two.";
   //   junctionChoice is "vess", or another pick when offshift_vess was her late hour
   //   (SUN-ROMANCE-ENDINGS-REACH-01). Text branches on flags.vess_intimate.
   // WRITES: none on entry. The two answers write flags.vess_item_two ("floor" | "chair") plus
