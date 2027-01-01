@@ -1,10 +1,10 @@
-// SUN-HOLD-IT-01 — an order that you hold on to, and letting go as an answer (src/hold-it.js). Checks that:
-//   A. every pad stands for two different buttons of its scene, both free and always there, and every way through that hour leaves whole:
-//      the line comes in whoever rides it, and in press_in she's told apart in what follows by whether she had the rest of it;
-//   B. in Chromium at 390 px, with a finger (SUN-HAND-MOVES-01): a tap is nothing, and so is a thumb that lies still or goes the wrong way;
-//      the right move to the end is `held`, in each of the four moves; lifting for a new grip is part of it; letting go gives a moment, and
-//      then it's `letGo`; a gesture that the phone takes away isn't letting go; the pad stays where the thumb is and as high as it was, is
-//      gone on other screens and while there is text to read, and is hidden from a screen reader.
+// SUN-HOLD-IT-01 — an order that you do with your hands (src/hold-it.js). Checks that:
+//   A. every pad stands for one button of its scene, free and always there, and every way through that hour leaves whole: the line comes in
+//      whoever rides it, and in press_in she's told apart in what follows by whether she had the rest of it;
+//   B. in Chromium at 390 px, with a finger (SUN-PULL-HANDLE-01): the handle goes where the thumb goes; a tap, a thumb that lies still and one
+//      that goes the wrong way do nothing; each of the four moves, to the end of its way once a line, is `held`, with the thumb lifted in between
+//      or not; letting go halfway loses only that pull, however long it lasts, and never answers; the pad stays where it is and as high as it was,
+//      is gone on other screens and while there is text to read, and is hidden from a screen reader.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -17,13 +17,13 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const start = ${START}, r = { errors: [], lines: [], in: [] };
   const looks = [["elias", {}], ["elias", { tether_rushed: true }], ...CLOSE_PARTNERS.filter(w => LEADS[w]).flatMap(who => ["breath", "custody"].map(path => [who, { press: "self", press_who: who, press_how: "asked", path }]))];
   for (const id of Object.keys(HOLDS)) for (const [who, flags] of looks.filter(([, f]) => !!f.press === (id === "press_in"))) {
-    start(id, flags); const at = [id, who, flags.path || ""].join(" "), list = scenes[id].choices, held = list.filter(HOLDS[id].held), letGo = list.filter(HOLDS[id].letGo);
-    if (held.length !== 1 || letGo.length !== 1 || held[0].text === letGo[0].text) r.errors.push(at + ": " + held.length + " held, " + letGo.length + " let go");
-    for (const c of [held[0], letGo[0]]) if (!choiceIsOpen(c) || c.requires || !scenes[c.next]) r.errors.push(at + ": not always there: " + c.text);
-    const lines = HOLDS[id].lines(), moves = HOLDS[id].moves(); if (moves.length !== lines.length || !moves.every(m => HOLD_MOVES[m]) || !HOLDS[id].art) r.errors.push(at + ": a line without a move"); r.lines.push(...lines); if (lines.reduce((ms, line) => ms + holdLineMs(line), 0) > 18000) r.errors.push(at + ": too long to hold");
+    start(id, flags); const at = [id, who, flags.path || ""].join(" "), list = scenes[id].choices, held = list.filter(HOLDS[id].held), others = list.filter(c => !HOLDS[id].held(c));
+    if (held.length !== 1 || !others.length) r.errors.push(at + ": " + held.length + " held, " + others.length + " others");
+    for (const c of [held[0], others.at(-1)]) if (!choiceIsOpen(c) || c.requires || !scenes[c.next]) r.errors.push(at + ": not always there: " + c.text);
+    const lines = HOLDS[id].lines(), moves = HOLDS[id].moves(); if (moves.length !== lines.length || !moves.every(m => HOLD_MOVES[m]) || !HOLDS[id].art) r.errors.push(at + ": a line without a move"); r.lines.push(...lines); if (lines.length > 5) r.errors.push(at + ": too many pulls");
     if (id !== "press_in") continue;
     r.in.push([who, scenes[id].text()]);
-    for (const c of [held[0], letGo[0]]) {
+    for (const c of [held[0], others[0]]) {
       start(id, flags); r.in.push([who, c.reply.map(l => l.text || l).join(" ")]); document.getElementById("choices").children = []; makeChoice(c);
       if (state.flags.press_held !== c.flag.press_held || state.scene === "press_in") r.errors.push(at + ": " + state.scene);
       const after = pressAfterLine() + homeText(who) + homeChoices(who).map(x => x.reply[0].text).join(" ") + homeRemainsLine(who); r.in.push([who, after]);
@@ -63,36 +63,36 @@ else {
       return box; };
     const down = async () => { const b = await still(); await send("touchStart", [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]); return b; };
 
-    // One stroke is 60 px in 200 ms, from where the thumb is, and half the strokes go back without lifting.
-    let x = 0, y = 0, way = 0;
-    const move = async (dx, dy) => { x += dx; y += dy; await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] }); };
+    // The thumb takes hold in the middle of the pad, wherever the handle is, except for the wheel: that goes round its own middle.
+    let x = 0, y = 0;
+    const to = async (nx, ny) => { x = nx; y = ny; await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] }); };
     const take = async () => { const b = await down(); x = b.x + b.width / 2; y = b.y + b.height / 2; return b; };
-    const strokes = { down: () => move(0, 60), up: () => move(0, -60), side: () => move((way = -way || 1) * 80, 0), turn: async () => { for (let i = 0; i < 3; i++) { way += .5; await move(Math.cos(way) * 14, Math.sin(way) * 14); } } };
-    const line = () => page.locator("#hold-line").innerText(), moveNow = () => page.evaluate(() => holdNow && holdNow.moves[holdNow.at]);
-    // Do what the pad says for this long, or until the scene is over; between two pulls the thumb comes up.
-    const work = async (ms, kind) => {
-      for (let t = 0; t < ms; t += 200) {
-        const now = await moveNow(); if (!now) return;
-        await strokes[kind || now](); await page.clock.runFor(200);
-        if (["down", "up"].includes(now) && t % 600 === 400 && await moveNow()) { await send("touchEnd"); await page.clock.runFor(300); await take(); }
-      }
+    const now = () => page.evaluate(() => holdNow && { at: holdNow.at, move: holdNow.moves[holdNow.at], pos: holdNow.pos });
+    const line = () => page.locator("#hold-line").innerText(), how = () => page.locator("#hold-how").innerText();
+    const reached = async at => { for (let i = 0; i < 80; i++) { const is = await now(); if (!is || is.at >= at) return; await new Promise(done => setTimeout(done, 25)); } assert.fail(`the pull to ${at} didn't count: ${JSON.stringify(await now())}`); };
+    const pull = async () => {
+      const is = await now(), art = await page.locator("#hold-art").boundingBox();
+      if (is.move === "turn") for (let i = 0; i <= 14; i++) await to(art.x + art.width / 2 + Math.cos(i / 2) * 40, art.y + art.height / 2 + Math.sin(i / 2) * 40);
+      else if (is.move === "side") await to(x + (is.pos > 0.5 ? -1 : 1) * art.width, y);
+      else { const way = is.move === "down" ? 1 : -1; if (is.pos > 0.5) await to(x, y - way * 90); await to(x, y + way * 90); }
+      await reached(is.at + 1);
     };
 
-    await start("act2_tether_hand_elias"); assert.equal(await page.locator("#hold-it").getAttribute("aria-hidden"), "true"); assert.match(await page.locator("#hold-how").innerText(), /Pull down/);
-    await take(); await page.clock.runFor(500); await send("touchEnd"); await page.clock.runFor(6000); assert.equal(await at(), "act2_tether_hand_elias", "a tap isn't a hold");
-    const first = await take(); await page.clock.runFor(4000); await work(1000, "up"); assert.equal(await page.evaluate(() => holdNow.held), 0, "a thumb that lies still, or goes the wrong way, brings in line"); await send("touchEnd");
-    await take(); await work(4200); const later = await pad.boundingBox(); assert.match(await line(), /swing/); assert.match(await page.locator("#hold-how").innerText(), /Slide your thumb/);
-    assert.ok(Math.abs(first.y - later.y) < 1 && Math.abs(first.height - later.height) < 1, `the pad moved ${first.y - later.y} px from under the thumb`);
-    await send("touchEnd"); await page.clock.runFor(1500); assert.match(await line(), /Take hold again/); assert.equal(await at(), "act2_tether_hand_elias");
-    await take(); await work(600); await send("touchCancel"); await page.clock.runFor(9000); assert.equal(await at(), "act2_tether_hand_elias", "the phone took it away");
-    await take(); await work(20000); await send("touchEnd"); assert.equal(await at(), "act2_tether_dock", "pulled in to the end"); assert.ok(!await pad.isVisible(), "still there on the next screen");
-    await start("act2_tether_hand_mira"); await take(); await work(2400); await send("touchEnd"); await page.clock.runFor(4000);
-    assert.equal(await at(), "act2_tether_dock"); assert.match(await page.locator("#story").innerText(), /why I'm cross|by herself/, "letting go");
+    await start("act2_tether_hand_elias"); assert.equal(await page.locator("#hold-it").getAttribute("aria-hidden"), "true"); assert.match(await how(), /all the way down . 4 to go/);
+    await take(); await page.clock.runFor(4000); await send("touchEnd"); await page.clock.runFor(9000); assert.deepEqual([await at(), await line(), (await now()).pos], ["act2_tether_hand_elias", "", 0], "a tap isn't a pull");
+    const first = await take(); await to(x, y - 90); await to(x + 60, y); assert.deepEqual((await now()).pos, 0, "the wrong way");
+    await to(x, y + 40); await new Promise(done => setTimeout(done, 100)); const half = await now(); assert.ok(half.at === 0 && half.pos > 0.4 && half.pos < 0.6, `40 px is half of the way: ${half.pos}`); assert.match(await line(), /comes tight/);
+    await send("touchEnd"); assert.equal((await now()).pos, 0, "it slides back"); await page.clock.runFor(60000); assert.equal(await at(), "act2_tether_hand_elias", "letting go is no answer");
+    await take(); await pull(); await send("touchEnd"); assert.match(await line(), /swing/); assert.match(await how(), /Slide it across . 3 to go/);
+    const later = await pad.boundingBox(); assert.ok(Math.abs(first.y - later.y) < 1 && Math.abs(first.height - later.height) < 1, `the pad moved ${first.y - later.y} px from under the thumb`);
+    await take(); await touch.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] }); await page.clock.runFor(9000); assert.deepEqual([await at(), (await now()).at], ["act2_tether_hand_elias", 1], "the phone took it away");
+    for (let i = 0; i < 200 && await page.evaluate(() => holdNow.down); i++) await new Promise(done => setTimeout(done, 25));
+    await take(); await pull(); await pull(); await pull(); await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); assert.equal(await at(), "act2_tether_dock", "pulled in to the end, without lifting"); assert.ok(!await pad.isVisible(), "still there on the next screen");
+    await start("water_joint"); for (let i = 0; i < 4; i++) { await take(); await pull(); await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await new Promise(done => setTimeout(done, 100)); } assert.equal(await page.evaluate(() => state.flags.water_joint), "held", "across and back");
     for (const path of ["breath", "custody"]) {
-      const self = { press: "self", press_who: "amara", press_how: "asked", path };
-      await start("press_in", self); await take(); await work(22000); await send("touchEnd"); assert.equal(await page.evaluate(() => state.flags.press_held), "all", `${path}: to the end`);
+      await start("press_in", { press: "self", press_who: "amara", press_how: "asked", path }); await take(); for (let i = 0; i < 5; i++) await pull();
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); assert.equal(await page.evaluate(() => state.flags.press_held), "all", `${path}: to the end`);
     }
-    await start("press_in", { press: "self", press_who: "amara", press_how: "asked", path: "breath" }); await take(); await work(2400); await send("touchEnd"); await page.clock.runFor(4000); assert.equal(await page.evaluate(() => state.flags.press_held), "shared");
     await page.evaluate(`(${START})("act2_tether_hand_elias")`); await page.evaluate(() => setSceneRevealChrome(true)); assert.ok(!await pad.isVisible(), "there while there's text to read");
     assert.deepEqual(errors, []);
   } finally { await browser.close(); server.close(); }
