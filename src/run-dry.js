@@ -117,7 +117,7 @@ function dryCause(kind) {
 // it went on. The lower ring and the vault aren't in it, because the endings tell those already. Under 22 (hullWorn), as before.
 const WORN_THIN = 15, WORN_OUT = 8;
 function wornShipLine() {
-  const at = state.integrity, again = endedOnce();
+  const at = state.integrity, again = state.flags.round === "2";
   if (at >= WORN_THIN) return `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.`;
   const life = at >= WORN_OUT ? again ? `Every month or so you shut another door for good. People hang the number off it on a wall in the galley.` : `Every month or so you shut another door for good, and whoever lived behind it moves in with somebody else.`
     : again ? `At night it creaks from one end to the other. People have learned to sleep through that, and to wake up when it stops.` : `You all sleep along one corridor now, and somebody always stays up to listen to the walls.`;
