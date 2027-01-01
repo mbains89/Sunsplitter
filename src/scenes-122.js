@@ -16,7 +16,7 @@
 //   custody_answer "bath", with custody_roll; declared effects, trust and affinity. clock_marrow clears dying.lena.
 // DEATH EXPOSURE: none.
 // DEAD SPEECH/APPEARANCE: each way needs the person it saves living. Everybody else is read from isAlive.
-// IMAGE: REUSE medbay_dim_empty, custody_onset, corridor_variant_2 (people-free).
+// IMAGE: REUSE medbay_dim_empty, room_baths (Manraj, 2027-01-01), corridor_variant_2 (people-free).
 // CHRONOLOGY: with the scenes that they answer.
 // ═════════════════════════════════════════════════════════════════
 
@@ -136,9 +136,9 @@ In the morning her trace is back under the red line. It isn't by much. Lena says
   },
 
   // PRE: breath_hub, the baths open | WRITES: breath_answer; declared cohesion, trust | DEATH: none
-  // IMAGE: REUSE images/custody_onset.jpg (people-free)
+  // IMAGE: REUSE images/room_baths.jpg (people-free)
   breath_bath: {
-    image: "images/custody_onset.jpg",
+    image: "images/room_baths.jpg",
     onEnter: () => { state.flags.breath_answer = "bath"; },
     text: () => {
       let t = `It takes a night to move the pipes. Then somebody opens a valve, and the whole of the ship's air goes into the bottom of the baths and comes up again at the top.
@@ -164,9 +164,9 @@ The clean air comes up first by the painted beach, so that's where ${lastOneName
   },
 
   // PRE: custody_hub, the baths open | WRITES: custody_answer, custody_roll; declared cohesion, trust | DEATH: none
-  // IMAGE: REUSE images/custody_onset.jpg (people-free)
+  // IMAGE: REUSE images/room_baths.jpg (people-free)
   custody_bath: {
-    image: "images/custody_onset.jpg",
+    image: "images/room_baths.jpg",
     onEnter: () => {
       state.flags.custody_answer = "bath";
       state.flags.custody_roll = true;
