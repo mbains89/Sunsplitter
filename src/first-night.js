@@ -66,6 +66,7 @@ const NIGHT_CLUES = {
   // ── while the others are coming back ──
   bunks: { at: "debt_notice", shows: "people", does: true,
     see: () => rescueSettled("tomas") ? `That rail is still warm, halfway along the berths.` // SUN-WHOLE-RUN-02: the second time the private hours end
+      : state.flags.vault_sacrifice === "behind" ? `You go and fetch something from the ring, in your coat. It's dark, and there's ice on the handles. Halfway along the empty bunks you put your hand on a rail, and it's warm.` // SUN-LATER-UPDATE-03: nobody sleeps there now
       : `You come back by way of the berths. Halfway down the row you put your hand on the rail of an empty bunk, and it's warm.`,
     look: "Count the warm bunks.",
     answer: `There are twelve, all in a row, with the heaters on low. You ask the ship why. "An hour before arrival," it says, as if it were reading you a rule.\n\nIt has been an hour before arrival since the first night.`,

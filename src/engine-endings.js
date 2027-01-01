@@ -850,6 +850,14 @@ function endingLaterText(later) {
 // Text only, from flags and numbers the run already holds. No flag, no resource, no effect on which
 // ending is reached.
 
+// SUN-LATER-UPDATE-03: what was put on door six (door_told, src/scenes-149.js). What Remains has the rest of it.
+function doorSixEndingLine() {
+  const f = state.flags;
+  if (!f.door_mark || nearlyAlone()) return "";
+  return `${f.door_mark === "name" ? `There's a name cut into door six.` : f.sun_doctrine === "scrubbed" ? `Nobody would paint over the twelve round door six.`
+    : f.sun_doctrine === "silent" && gaveOther("labels") ? `The twelve round door six don't say anything.` : `There are twelve circles round door six.`} People knock on it, going by.`;
+}
+
 // What two or three of the run's orders look like on an ordinary day afterward.
 function buildShipAfterText({ reckon = true, vault = true } = {}) {
   const f = state.flags;
@@ -870,8 +878,9 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
       doctrine: `There are four hundred yellow circles aboard, and nobody could tell you which of them matter. Nobody has touched number nine again. They'd have to find it.`,
       scrubbed: `If you know where to look, you can still see where the yellow was.`,
       silent: gaveOther("labels") ? `Next to every yellow circle it says what it feeds, in capitals. Anybody aboard could turn off anything. Nobody has.` : isAlive("sela") ? `You left the circles as they were, where anybody could count them. There's usually somebody sitting by number nine. Mostly they've got a cup of something.`
-        : `The yellow circles are still up, where anybody could count them. There's usually somebody sitting by number nine. Sela's pigment is on the deck there, and nobody has opened it.`
+        : `The yellow circles are still up, where anybody could count them. There's usually somebody sitting by number nine. ${f.door_mark === "circles" ? `Sela's pigment is on the deck there. You put the lid back on it after door six, and nobody has opened it since.` : `Sela's pigment is on the deck there, and nobody has opened it.`}`
     }[f.sun_doctrine],
+    doorSixEndingLine(),
     vault && state.flags.vault_sacrifice !== "living" && sideSaidLine(), // once it has been cut loose there has been a next time
     vault && behindEndingLine(), // SUN-BEHIND-VAULT-01
     crisisAfterLine(false, vault)
