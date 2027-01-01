@@ -252,7 +252,8 @@ The lights go white.`, [
   almost_late: {
     get image() { return (ALMOST_DATES[almostWith()] || ALMOST_DATES.lena).image; },
     onEnter: () => { if (!almostWith() || !isAlive(almostWith())) return "lives_back"; },
-    text: () => almostWith() ? ALMOST_DATES[almostWith()].text() : `The watch goes on.`,
+    text: () => almostWith() ? `It has been quiet for a few days, and tonight you have the evening off.\n\n${ALMOST_DATES[almostWith()].text()}` : // SUN-DATE-ASK-01: it can follow straight on a rescue
+      `The watch goes on.`,
     get choices() {
       const who = almostWith();
       if (!who) return [{ text: "Go on.", next: "lives_back" }];
