@@ -33,9 +33,9 @@ function aboardNext() {
 const aboardIsNot = id => { const next = aboardNext(); return next === id ? undefined : next || lastScene(); };
 
 // Two of the living, starting further down the list in each scene, so that it isn't the same two each time.
-function aboardVoices(lines, from) {
+function aboardVoices(lines, from, most = 2) {
   const here = Object.keys(lines).filter(isAlive), at = (from + 2 * runRound()) % (here.length || 1);
-  return [...here.slice(at), ...here.slice(0, at)].slice(0, 2).map(who => lines[who]).join("\n\n");
+  return [...here.slice(at), ...here.slice(0, at)].slice(0, most).map(who => lines[who]).join("\n\n");
 }
 // The others go home, and whoever the Commander is with doesn't.
 function aboardAfter() {
@@ -116,11 +116,9 @@ registerScenes({
   aboard_pass: {
     image: "images/observation_bridge_alt_2.jpg",
     onEnter: () => aboardIsNot("aboard_pass"),
-    text: () => `The planet goes by five days later, as it was always going to.
+    text: () => `The planet goes by five days later, as it was always going to. Everybody has gone up to have a look, and there aren't enough chairs.
 
-Nobody has called a meeting about it. You go up to have a look, and you find that everybody else has gone up to have a look as well. There aren't enough chairs.
-
-There's no light on it, so you can't see it. What you see is the stars going out, one by one, along a round edge. It gets to be as big as a plate, and then as big as a table. You could have been down there.
+There's no light on it. What you see is the stars going out, one by one, along a round edge, until it's as big as a table. You could have been down there.
 
 ${aboardVoices({
     jiro: `"Nearest approach," says Jiro. He has his eye on his watch, and he keeps it there. "And now that's us going away," he says.`,
@@ -131,16 +129,16 @@ ${aboardVoices({
     elias: `Elias has looked all the way round the edge of it. "No lights," he says. "I'd have liked there to be somebody to tell that we weren't stopping."`,
     sela: `"It does not know that we were thinking of it," says Sela. "I find that I would like to tell it."`,
     vess: `Vess has had the headset on since breakfast. "Nobody in," she says. Half a beat. "I left a message."`
-  }, 0)}
+  }, 0, 1)}
 
 It takes forty minutes. Nobody goes to get on with anything.`,
     choices: [
       { text: "Wave.", next: "aboard_alarm", flag: { aboard_pass: "wave" },
-        reply: [`You feel stupid. Then somebody else does it, and then you're all standing at a window, waving at a rock. Nobody wants to be the first to stop. You're still at it when it's the size of a button.`] },
+        reply: [`You feel stupid. Then you're all standing at a window, waving at a rock. You're still at it when it's the size of a button.`] },
       { text: "\"We never gave it a name.\"", next: "aboard_alarm", flag: { aboard_pass: "name" },
-        reply: [`They argue about it for so long that it has gone by the time they've finished. It's in the log as THE ONE WE MISSED. By the evening somebody has crossed out MISSED and put DIDN'T NEED. In the morning somebody has crossed that out, and put MISSED back.`] },
+        reply: [`They argue for so long that it has gone by the time they've finished. It's in the log as THE ONE WE MISSED. By the evening somebody has changed MISSED to DIDN'T NEED. In the morning it's back.`] },
       { text: "\"Put the lights out. Let's see it properly.\"", next: "aboard_alarm", flag: { aboard_pass: "dark" },
-        reply: [`The lamps go off, all the way down the ship. You wait for your eyes. It isn't quite black after all. It's ice, from one side to the other, and there are stars in the ice, very small, and upside down.`, `You'd never have seen that if you had landed on it.`] }
+        reply: [`The lamps go off, all the way down the ship. It isn't quite black after all. It's ice, from one side to the other, and there are stars in the ice, very small, and upside down.`] }
     ]
   },
 
@@ -158,26 +156,22 @@ It takes forty minutes. Nobody goes to get on with anything.`,
     amara: `"When my mother wanted us in, she'd bang on a pot," says Amara. "It was every bit as loud. You never once thought that you were going to die."`,
     jiro: `"Three notes," says Jiro. "Then there's a gap. I've been lying awake in that gap since the yard."`,
     sela: `"I do not like what it says," says Sela. "It says run. It has never once said where."`
-  }, 0);
-      return toldThird() ? THIRD_LATE.aboard_alarm(voices) : `For most of a month nothing goes wrong. Then one night the alarm goes off.
+  }, 0, 1);
+      return toldThird() ? THIRD_LATE.aboard_alarm(voices) : `For most of a month nothing goes wrong. Then the alarm goes off. You're all in the spine in under a minute, with your boots on the wrong feet, and somebody has brought the big wrench. The board says FIRE, GALLEY.
 
-Everybody does it right. You're all in the spine in under a minute, with your boots on the wrong feet. Somebody has brought the big wrench. The board says FIRE, GALLEY.
-
-It's a sock. It was hung up over the heater to dry.
-
-The alarm's still going. Then somebody starts to laugh, and has to sit down on the deck, and after that none of you can help it.
+It's a sock. It was hung up over the heater to dry. Somebody starts to laugh, and after that none of you can help it.
 
 ${voices}
 
-Somebody turns it off. In the quiet you can see that there's one pair of hands still shaking. You look to see whose they are, and they're yours.`;
+Somebody turns it off. There's one pair of hands still shaking, and they're yours.`;
     },
     choices: [
       { text: "\"Find it another sound. One that we wouldn't mind waking up to.\"", next: "aboard_day", flag: { aboard_alarm: "laugh" },
-        reply: [`It takes four days to agree about it. In the end they use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
+        reply: [`In the end they use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
       { text: "\"Leave it. We were all here in fifty-one seconds.\"", next: "aboard_day", flag: { aboard_alarm: "keep" },
         reply: [`Somebody chalks 51 SECONDS on the wall of the spine. A few days later there's 48 SECONDS under it. It was only a drill. People had stretched first.`] },
       { text: "\"Switch it off at night. Somebody can sit up instead.\"", next: "aboard_day", flag: { aboard_alarm: "chair" },
-        reply: [`So there's a chair by the panel, and whoever has the chair has a saucepan and a spoon. Nobody has had to hit it yet. They've all sat there holding the spoon, though, just to see.`] }
+        reply: [`So there's a chair by the panel, with a saucepan and a spoon. Nobody has had to hit it yet. They've all sat there holding the spoon, though.`] }
     ]
   },
 
@@ -185,11 +179,7 @@ Somebody turns it off. In the quiet you can see that there's one pair of hands s
   aboard_day: {
     image: "images/empty_list.jpg",
     onEnter: () => aboardIsNot("aboard_day"),
-    text: () => `There's a list on the galley door of everything that has to be done before anybody can stop. It has been there since the first day. At its worst it went to four pages.
-
-The week after the sock, you come down in the morning, and there's nothing on it.
-
-People keep coming to look. One of them turns it over, in case it goes on on the back.
+    text: () => `There's a list on the galley door of everything that has to be done before anybody can stop. At its worst it went to four pages. The week after the sock, you come down in the morning, and there's nothing on it.
 
 ${aboardVoices({
     mira: `"There aren't any errors," says Mira. She writes FINISHED, FOR NOW at the bottom. Then she rubs out the last two words.`,
@@ -202,14 +192,14 @@ ${aboardVoices({
     jiro: `"I can tie eight knots," says Jiro. Everybody looks at him. "It hasn't come up," he says.`
   }, 2)}
 
-They've all found somewhere to lean, and they're looking at you. They'd just like to know what you want to do.`,
+They've all found somewhere to lean. What would you like to do?`,
     choices: [
       { text: "\"Carry the table out into the spine. We'll have dinner there.\"", next: "aboard_birthday", flag: { aboard_day: "table" },
-        reply: [`It doesn't go through the hatch. It takes everybody, and most of the morning, and one of its legs. You eat in the long passage, at three legs and a crate, with the dark going away in both directions. The next week people turn up early, to help with the table.`] },
+        reply: [`It doesn't go through the hatch. It takes everybody, and most of the morning, and one of its legs. You eat at three legs and a crate. The next week people turn up early, to help with the table.`] },
       { text: "\"A market. Everybody brings one thing that they don't want.\"", next: "aboard_birthday", flag: { aboard_day: "swap" },
-        reply: [`There isn't any money, so you pay for things with other things, or by telling how you came to have them. You go in with a belt buckle, and you come out with half of a mouth organ. The other half's on the next blanket along. They won't sell.`] },
+        reply: [`You pay for things with other things. You go in with a belt buckle, and you come out with half of a mouth organ. The other half's on the next blanket along. They won't sell.`] },
       { text: "\"A school. Everybody teaches one thing.\"", next: "aboard_birthday", flag: { aboard_day: "class" },
-        reply: [`There's a timetable up by supper. MONDAY, KNOTS. TUESDAY, HOW TO TELL IF AN EGG IS OFF, FROM MEMORY. They've put you down for Thursday. Next to your name it says WHAT DO YOU ACTUALLY DO.`] }
+        reply: [`There's a timetable up by supper. MONDAY, KNOTS. TUESDAY, HOW TO TELL IF AN EGG IS OFF, FROM MEMORY. You're down for Thursday. Next to your name it says WHAT DO YOU ACTUALLY DO.`] }
     ]
   },
 
@@ -230,17 +220,9 @@ They've all found somewhere to lean, and they're looking at you. They'd just lik
         tomas: `Tomas has made you a spoon, out of a crate. It still says THIS WAY UP on the handle. "That's in case you're tired," he says.`
       }, 1);
       if (toldThird()) return THIRD_LATE.aboard_birthday(who ? crewFirstName(who) : "somebody", voices); // SUN-THIRD-RUN-05
-      return `For a week now, people have been going quiet when you come in. There's wet paint somewhere. Nobody will tell you what it's for.
+      return `For a week people have gone quiet when you come in. Then you open your own door, and they're all in there. HAPPY BIRTHDAY, it says, on a sheet, over your bunk. There's a suit lamp stuck in the top of a ration block.
 
-Then one night you open your own door, and they're all in there.
-
-HAPPY BIRTHDAY, it says, on a sheet, over your bunk. There's a ration block on a plate, with a suit lamp stuck in the top of it.
-
-You tell them that it isn't your birthday.
-
-"We know," says ${who ? crewFirstName(who) : "somebody"}. "We looked you up. The yard left it blank. So we had a vote. We know. We could've asked."
-
-There are presents.
+"We know it isn't," says ${who ? crewFirstName(who) : "somebody"}. "The yard left it blank. So we had a vote. We know. We could've asked."
 
 ${voices}
 
@@ -248,11 +230,11 @@ They're waiting for you to do something about the lamp.`;
     },
     get choices() { return [
       { text: "Blow it out.", next: "aboard_told", flag: { aboard_birthday: "take" },
-        reply: [`You blow at the lamp. It stays on. Somebody has to reach round the back of the ration block and feel about for the switch. Then it goes dark, and they clap for much longer than you'd think.`, ...aboardAfter()] },
+        reply: [`You blow at the lamp. It stays on. Somebody has to feel about for the switch. Then it goes dark, and they clap for much longer than you'd think.`, ...aboardAfter()] },
       { text: "Tell them when it really is.", next: "aboard_told", flag: { aboard_birthday: "tell" },
-        reply: [`You tell them. There's a silence, while they all count on their fingers. They've missed it by six days. "Well, there's always next year," says somebody. It's a little while before anybody hears what they've just said.`, ...aboardAfter()] },
+        reply: [`They all count on their fingers. They've missed it by six days. "Well, there's always next year," says somebody. It's a little while before anybody hears what they've just said.`, ...aboardAfter()] },
       { text: "\"Let's make it everybody's. We'll all get older on the same day.\"", next: "aboard_told", flag: { aboard_birthday: "share" },
-        reply: [`Somebody finds the paint, and the sheet gets an S on the end. It takes a long time to sing, because everybody's name has to go in. When they've done the living they keep going, and they do the others. It doesn't scan. Nobody minds.`, ...aboardAfter()] }
+        reply: [`The sheet gets an S on the end. It takes a long time to sing, because everybody's name has to go in. When they've done the living they keep going, and they do the others.`, ...aboardAfter()] }
     ]; }
   },
 

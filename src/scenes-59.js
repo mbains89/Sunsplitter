@@ -176,7 +176,7 @@ registerScenes({
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();
-      let t = `Then the lamp cuts out. The power pack does that. It wants four minutes to think, and the two of you can only hang there in the dark and wait.\n\nYour eyes let go of the ship. It's only a place without stars now.`;
+      let t = `Then the lamp cuts out. The power pack wants four minutes to think, and the two of you can only hang there in the dark. The ship's only a place without stars now.`;
       if (who) t += `\n\n${OUTSIDE[who].dark}`;
       return t;
     },

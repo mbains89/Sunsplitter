@@ -849,11 +849,9 @@ const SPARE_PARAGRAPHS = {
   sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "Nobody has asked whose blanket", "Anybody can count to twenty-three",
     "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
     "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
-  final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
+  final_choice: [6, ["Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
   left_sign: [8, ["in case it helps", "She has underlined the question", "Tomas has ticked YES, in ink"]],
   dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
-  aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
-  rob: [9, ["You wait for the rest of it", "You ask him if he'd say that again"]],
   lander_crowd: [9, ["so he writes STILL UP", "I'm not putting it down there", "that gives it away"]],
   blue: [7, ["She turns the lid round again.", "whether to tell you the rest"]],
 
@@ -865,12 +863,8 @@ const SPARE_PARAGRAPHS = {
   offshift_vess: [7, ["while she checks that the joke's allowed", "It lives in berth fourteen"]],
   ten_minutes: [10, ["Everybody waits for the rest of it"]],
   ifme: [9, ["people have been standing in front of that bit of wall"]],
-  minutes: [10, ["You ask her what it's a club for"]],
-
   turn_who: [9, ["Nobody made them, and everybody knows them"]],
-  rounds: [10, ["You can see him wanting to use it", "She checks what I've checked"]],
   chess_table: [7, ["You go over what you've got"]],
-  half_second: [8, ["Tonight he looks in, and counts two"]],
   reckon_confess: [7, ["It takes about ten seconds"]],
   // SUN-LATE-ALARMS-TALK-01: what goes first is what doesn't bear on the order.
   act3_lethal_mira_board: [145, ["half a second out"]],
