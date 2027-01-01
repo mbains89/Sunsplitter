@@ -18,7 +18,8 @@ const drawn = run(`
   for (let i = 0; i < 60; i++) {
     beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); const f = state.flags, events = f.act1_left.split("-");
     if (!validImportedSnapshot(snapshotState())) wrong.push(i + ": a save that isn't taken");
-    if (events.filter(e => EARLY_ALARMS.includes(e)).length !== 1 || !events.includes("seal") || events.length > 3) wrong.push(i + ": events " + events);
+    const second = f.round === "2"; // SUN-OTHER-ORDERS-01: two alarms, and no seal
+    if (events.filter(e => EARLY_ALARMS.includes(e)).length !== (second ? 2 : 1) || events.includes("seal") === second || events.length > 3) wrong.push(i + ": events " + events);
     if (f.own.split("-").length !== 3) wrong.push(i + ": stories of their own " + f.own);
     if (!f.rooms_draw.includes("baths")) wrong.push(i + ": no baths among the doors");
     if (Object.keys(RESCUE_TROUBLES).filter(place => f[place + "_trouble"]).length !== 1) wrong.push(i + ": troubles");

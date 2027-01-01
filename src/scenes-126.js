@@ -73,6 +73,8 @@ function quarrelFact(who) {
   return {
     chase: `"You turned this ship for a signal once," says Vess. "It's in the log. ${f.tug ? "There was nobody on it who could answer." : "It never got to be anybody."} You turned the ship for that."`,
     ignore: `"There was a signal before mine," says Vess. "It's in the log. You wrote it down, and you held your course. I know what that sounds like from the other end."`,
+    answer: `"There was a signal before mine," says Vess. "You answered it. It couldn't hear you, and you gave it the time anyway. I've read that page twice."`,
+    light: `"There was a signal before mine," says Vess. "You left it a lamp and a week of food. It's in the log, under losses. I'd have put it under something else."`,
     study: `"There was a signal before mine," says Vess. "It's in the log. You gave it three hours. It never got further than part of a name."`
   }[f.signal] || `"I called for six years, and nobody picked up," says Vess. "I was all right. I'd like that noted."`;
 }
