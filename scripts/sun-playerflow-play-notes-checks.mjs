@@ -20,7 +20,7 @@ assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, "the 
 assert.doesNotMatch(await readFile(join(ROOT, "index.html"), "utf8"), /name="play-notes"/, "the notes are switched on for everybody");
 
 const chromium = (await loadPlaywright())?.chromium;
-if (!chromium) { console.log("PASS sun-playerflow-play-notes (static half; no browser here)"); process.exit(0); }
+if (!chromium) { console.log("PASS sun-playerflow-play-notes (static half); browser half NOT_AVAILABLE, no browser here"); process.exit(0); }
 
 const { server, home } = await serveGame();
 const browser = await chromium.launch();

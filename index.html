@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="Sunsplitter">
 <title>Sunsplitter</title>
 <script>
+// The browser lists 250 loaded files and then stops, and the game has that many. src/offline.js reads the pictures off that list.
+if (window.performance && performance.setResourceTimingBufferSize) performance.setResourceTimingBufferSize(1000);
 // SUN-LOAD-FAILURE-01: a dropped file used to leave a game that started and broke partway. If any of the
 // page's own scripts or stylesheets does not arrive, cover the game and offer a reload. It is inline, and
 // styles itself, so that it needs none of the files it reports on. It reads and writes no save.

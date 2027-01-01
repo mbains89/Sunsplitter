@@ -25,9 +25,11 @@ export function plainText(html) {
 // Deliberately high-confidence present-tense attribution. Historical mentions,
 // death descriptions and recollections are not active speakers (L-048).
 // Unmatched prose is not a claim that every semantic dead-speech case is covered.
+// The same after the words themselves: "Hold on," says Lena. Two kinds of this are right, and the run marks them: last words
+// in the scene that somebody dies in (`dying`), and somebody who isn't aboard yet but is on the radio (`elsewhere`).
 export function speechFailures(text, absent) {
   const failures = [];
-  for (const { key, name } of absent) {
+  for (const { key, name, dying, elsewhere } of absent) {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const attribution = new RegExp(`\\b${escaped}(?:\\s+(?:(?:says|asks|replies|answers|whispers|murmurs|calls|shouts|adds|interrupts|nods|shakes|steps|stands|waits|watches|leans|looks|turns|takes|puts|sends|slides|offers|hands|touches|reaches)\\b|(?:is|are)\\s+(?:still\\s+)?(?:saying|asking|waiting|standing|watching|speaking)\\b)|:\\s+["“A-Z])`, "g");
     for (const match of text.matchAll(attribution)) {
@@ -35,6 +37,15 @@ export function speechFailures(text, absent) {
       const prefix = text.slice(start, match.index);
       if (/\b(?:remember|remembered|memory|memories|recording|recorded|used to|once|last time|before|if|when|would|could|will|watching how)\b/i.test(prefix)) continue;
       failures.push({ rule: "absent_crew_active_attribution", crew: key, excerpt: text.slice(start, Math.min(text.length, match.index + 150)).trim() });
+    }
+    if (dying) continue;
+    const after = new RegExp(`["”]\\s+(?:says|asks|replies|answers|whispers|murmurs|calls|shouts|adds)\\s+${escaped}\\b(?!['’])`, "g");
+    for (const match of text.matchAll(after)) {
+      if (elsewhere && /^, (?:on|over) the (?:radio|channel|link)\b/.test(text.slice(match.index + match[0].length))) continue;
+      const line = text.slice(text.lastIndexOf("\n", match.index) + 1, match.index);
+      const lead = line.replace(/["“][^"“”]*["”]/g, "").replace(/["“][^"“”]*$/, ""); // what stands before the words, without anything else that is said
+      if (/\b(?:remember|remembered|memory|memories|recording|recorded|used to|last time)\b/i.test(lead)) continue;
+      failures.push({ rule: "absent_crew_active_attribution", crew: key, excerpt: text.slice(Math.max(0, match.index - 80), match.index + 80).trim() });
     }
   }
   return failures;

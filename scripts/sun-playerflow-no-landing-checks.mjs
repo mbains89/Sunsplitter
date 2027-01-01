@@ -9,8 +9,9 @@ const errors = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const tellings = id => [() => scenes[id].text, TOLD_AGAIN[id], TOLD_THIRD[id]].filter(Boolean).map(tell => { const t = tell(); return typeof t === "function" ? t() : t; });
   for (const dead of [[], ["mira"]]) {
     start(dead);
-    for (const text of [scenes.crisis.text, saysNoLanding(TOLD_AGAIN.crisis()), saysNoLanding(TOLD_THIRD.crisis())]) {
-      if (!/never land this ship/.test(text)) errors.push("crisis: nobody says why");
+    for (const [telling, round] of [["a", "1"], ["b", "2"], ["b", "3"]]) {
+      start(dead); state.flags.telling = telling; state.flags.round = round; const text = scenes.crisis.text;
+      if (!/never land|end of any landing|no landing, ever/.test(text)) errors.push("crisis: nobody says why");
       if (dead.length && /Mira:/.test(text)) errors.push("crisis: Mira is dead, and speaks");
       if (!/\\?$/.test(text.trim())) errors.push("crisis: doesn't end on its question");
     }

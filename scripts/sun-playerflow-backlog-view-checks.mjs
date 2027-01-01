@@ -128,7 +128,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       });
       await page.goto(home + "index.html");
       await page.waitForFunction(() => typeof openBacklogView === "function" && typeof beginFreshCampaign === "function");
-      await page.evaluate(`${PLAY} beginFreshCampaign({ persist: true }); __play(30);`);
+      await page.evaluate(`${PLAY} beginFreshCampaign({ persist: true }); __play(30); chapterClose();`);
       const press = selector => touch ? page.tap(selector) : page.click(selector);
       await press("#btn-menu");
       await press("#menu-backlog-open");

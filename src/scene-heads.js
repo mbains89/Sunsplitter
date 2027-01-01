@@ -121,7 +121,7 @@ const SCENE_HEADS = {
   roll_one: "Six in the morning | The ship calls for 341 people || What do you answer?",
   roll_two: "Deck 2 airlock | The ship is holding the door || What do you do about it?",
   roll_three: "Six in the morning | The ship has been thinking || What do you answer?",
-  tune: "Engineering | Mira's music box || How do you play it?",
+  tune: "The records | Mira's music box || How do you play it?",
   hair: "Mira's bunk | What was wrong with the music box || What do you say to Mira?",
   tune_left: "Your cabin | Mira's music box || What do you do with it?",
   jar: "Your cabin | Amara is hiding something || Does it stay in your cabin?",
