@@ -79,8 +79,8 @@ for (const name of ["unrecovered", "dead"]) {
 }
 assert.notEqual(out.notPartner.scene, "vess_item_two", "non-partner rendered item two");
 assert.notEqual(out.rulingWithoutAnswer.scene, "vess_item_two_logged", "ruling rendered without an answer");
-assert.ok(out.final.logs.text.includes("Vess had the last window: one burst") && out.final.logs.text.includes("She has the window") && !out.final.logs.tx, "final: spent-on-burst line wrong");
-assert.ok(out.final.logsDead.text.includes("She had the window") && !out.final.logsDead.tx, "final: dead-partner line wrong");
+assert.ok(out.final.logs.text.includes("Vess had the last window: one burst") && !out.final.logs.text.includes("The record is yours now") && !out.final.logs.tx, "final: spent-on-burst line wrong");
+assert.ok(out.final.logsDead.text.includes("The record is yours now") && !out.final.logsDead.tx, "final: dead-partner line wrong");
 assert.ok(out.final.beacon.text.includes("dead ship's beacon") && !out.final.beacon.tx, "final: beacon line wrong");
 assert.ok(!out.final.unspent.text.includes("no final transmission left") && out.final.unspent.tx, "final: unspent window lost its order");
 assert.ok(out.footer.floor.includes("sat on the deck") && out.footer.chair.includes("shared it") && out.footer.floor.includes("didn't correct it"), "footer: answer not cited");

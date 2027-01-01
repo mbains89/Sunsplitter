@@ -18,7 +18,7 @@ const errors = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const vented of [true, false]) for (const id of ["vault_sacrifice", "act3_reckoning_briefing", "act3_reckoning_heading"]) {
       start(vented ? [...dead, "amara", "sela"] : dead); state.flags.crisis = vented ? "vent" : "cut"; state.flags.planet = "committed";
       const all = tellings(id); if (all.length < 3) errors.push(id + ": a telling is missing");
-      for (const text of all) if (/lower ring/.test(text) !== vented && /land|stop/.test(text)) errors.push(id + (vented ? ": talks as if they could still land" : ": forgets that they still can"));
+      for (const text of all) if (/since the lower ring|at the lower ring|before the lower ring|can't land/.test(text) !== vented && /land|stop/.test(text)) errors.push(id + (vented ? ": talks as if they could still land" : ": forgets that they still can"));
     }
   }
   return [...new Set(errors)]; })())`, 60_000));

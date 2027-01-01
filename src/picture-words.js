@@ -126,7 +126,7 @@ const PICTURE_WORDS = new Map([
   ["elias_waiting_hatch", "Elias stands beside an open hatch, looking straight at you."],
   ["empty_berths", "Amara stands between rows of empty bunks, facing you."],
   ["empty_list", "A blank sheet of paper clipped to a door. Behind the door, two mugs on a galley table."],
-  ["ending_fracture", "The side of the ship split open, glowing red inside."],
+  ["ending_fracture", "The Sunsplitter breaking in two across the middle, glowing red inside."],
   ["ending_landfall", "The Sunsplitter coming down over a sea of cloud."],
   ["ending_landfall_ice", "The Sunsplitter lying on a plain of ice and black rock, its front torn open, one small hatch lit."],
   ["ending_living_ship", "The Sunsplitter's dark hull, close, with one band of windows lit warm and green."],

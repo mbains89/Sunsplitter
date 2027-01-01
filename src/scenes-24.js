@@ -24,30 +24,30 @@ act3_lethal_mira_board: {
     if (miraLeftOneOut()) return miraLeftOneOutText(); // SUN-TWO-ALARMS-01, src/late-alarms.js
     if (toldAgain()) return toldOtherwise("act3_lethal_mira_board"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
 
-    let t = `There's a hum in the handrail outside the drive bay. Two pumps in there are pushing against each other. The board says that the cutoff between them is OPEN. It isn't, and the bay's getting hotter by the minute.
+    let t = `There's a hum in the handrail outside the drive bay. Two pumps in there are pushing against each other, and the cutoff has welded itself shut.
 
-Mira: The contactor has welded itself shut. ${{
+Mira: ${{
       loop: `You gave this loop the tank, once. That bought it three weeks. `,
       medical: `The tank that would have cooled it went on my arm. `,
       split: `Half a tank was never going to last. `
-    }[state.flags.coolant] || ``}${{
+    }[state.flags.coolant] || {
       burn: `The capacitors would have thrown it clear, and we burned the capacitors. `,
       risk: `It carried all that load for us, for as long as it could. `
     }[state.flags.power] || ``}Twelve minutes. Then the heat gets to the wall.
 
-Mira: If we let the reserve into the bay, all of it, that knocks it open. If we cut the transfer collar off, a piece of the drive goes with it, for good.
+Mira: The reserve knocks it open, if we let all of it into the bay. Or we cut the collar off, and lose a piece of the drive for good.
 
-${miraByHand(`Mira: Or somebody mends it, by hand, at the board in there, with the door sealed. It takes longer to bring them together than a suit will last.`)}`;
+${miraByHand(`Mira: Or I mend it by hand, in there, with the door sealed. It takes longer than a suit will last.`)}`;
 
     if (!isWary("mira") && state.romance.mira && state.pursuit.mira) {
       t += `\n\nMira takes off her command key, and puts it in your hand.
 
-Mira: I'm going in. You can stop me with the reserve, or with the collar. You can't stop me because of the two of us. I told you that it isn't a veto.`;
+Mira: I'd go. You can stop me with the reserve, or with the collar. You can't stop me because of the two of us.`;
     }
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`
-      : hasMark("mira", "people_first") ? `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair. I've done that sum twice, and it comes out different.`
-      : `\n\nMira: I can do it before the wall goes. Nobody else can. I can't send myself, though. You'd have to say it.`; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: That's eleven minutes now. What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
+      : hasMark("mira", "people_first") ? `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair.`
+      : ""; // SUN-FEWER-TAPS-01: one of the three
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("mira")) {
@@ -156,11 +156,11 @@ mira_root_cause_logged: {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
     let t;
     if (state.flags.mira_root_cause === "drive") {
-      t = `Mira writes it in the log. ROOT CAUSE: THE DRIVE.\n\nMira: I'd say that I believe that about sixty percent. Don't help me with the other forty.\n\nShe reads it over, and she puts the cap back on the pen.\n\nMira: Sixty's more than I had.`;
+      t = `Mira writes it in the log. ROOT CAUSE: THE DRIVE.\n\nMira: I believe that about sixty percent. Don't help me with the other forty. Sixty's more than I had.`;
     } else if (state.flags.mira_root_cause === "you") {
-      t = `She says it to the board, and not to you, in the voice that she keeps for the fault log.\n\nMira: Mira. Error. The whole ship paid, and the root cause was me. Corrective action: none available. Status: operating.\n\nShe doesn't turn round for a bit. When she does, her ears are red, and she's quite steady.`;
+      t = `She says it to the board.\n\nMira: Mira. Error. The whole ship paid, and the root cause was me. Corrective action: none available. Status: operating.`;
     } else {
-      t = `Mira writes it on the board, next to what it cost. VARIANCE UNRESOLVED.\n\nMira: That only means that you don't know. I can work next to somebody who doesn't know. I couldn't work next to a rumor.`;
+      t = `Mira writes it on the board, next to what it cost. VARIANCE UNRESOLVED.\n\nMira: I can work next to somebody who doesn't know. I couldn't work next to a rumor.`;
     }
     t += `\n\nBehind her the line on the board stays flat.`;
     return t;
@@ -213,16 +213,16 @@ act3_lethal_mira_end: {
   },
   get text() {
     // SUN-LATE-ALARMS-01
-    let t = `On the board the two lines come together, until there's only one line. The shudder goes out of the deck. It's a clean repair. It will still be a clean repair in ten years.
+    let t = `On the board the two lines come together, until there's only one line. It's a clean repair. It will still be a clean repair in ten years. The bay is too hot to open for longer than there's air in a suit.
 
-The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.
+Mira is dead.
 
-Mira is dead.`;
+When the door does open, the screen says COMPLETE. Her tools are back in their roll, in order of size. `;
 
     if (state.dying && state.dying.mira === "would not leave the board") {
-      t += `\n\nYou're still holding her command key. You've held it so hard that you can read the number off your palm.`;
+      t += `You're still holding her command key, so hard that you can read the number off your palm.`;
     } else {
-      t += `\n\nThe order is in the log, with the time on it, and your name.`;
+      t += `The order is in the log, with your name.`;
     }
     return t;
   },

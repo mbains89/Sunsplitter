@@ -19,6 +19,9 @@ const SCENE_ASKS = {
     { who: "elias", say: "What do they want to hear?", answer: "Elias: Some want rules. Some want to be asked. All of them want to know which it is." },
     { who: "elias", say: "What would you do?", answer: "Elias: Rules. They wouldn't like me. They'd sleep." }
   ],
+  hydroponics: () => [
+    { who: "amara", say: "Who else works in here?", answer: "Amara: Nobody, love. It was built to feed hundreds. My whole shift's still down on the pad." }
+  ],
   seal_or_food: () => [
     { who: "elias", say: "How bad is that seal?", answer: "Elias: Bad. You can hear it whistle at night, and that's our air going. It might hold a month. It might go tonight." },
     { who: "amara", say: "How hungry are they?", answer: "Amara: Hungry enough that they've stopped talking about it, love. I don't like that. I'd sooner have them moaning." }
@@ -54,7 +57,8 @@ const SCENE_ASKS = {
   ],
   act2_tether_sighting: () => [
     { who: "elias", say: "Who's Brother Tomas?", answer: "Elias: The grower. He was a hospital chaplain before that. He's on my list, so he's ours." },
-    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." }
+    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." },
+    { who: "jiro", say: "How has he kept up with us?", answer: "Jiro: He's been venting his own water. He's just run out." } // SUN-COURSE-MAP-01: somebody was flying it
   ],
   act2_tether_manifest: () => [
     { who: "tomas", say: "Why are you telling me?", answer: "Tomas: Because you'd have found the gaps, and then you'd have wondered what else there was. There isn't anything else." },
@@ -66,7 +70,8 @@ const SCENE_ASKS = {
     ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. I think that he must be very lonely. I would like to go and get him." }] : [])
   ],
   act3_reckoning_heading: () => [
-    { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
+    state.flags.crisis === "vent" ? { who: "mira", say: "What if we can't stop?", answer: "Mira: We couldn't land there anyway, not since the lower ring. We'd go past it, and we don't come round again." }
+      : { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
     { who: "lena", say: "How long has he got?", answer: "Lena: I don't know. Nobody does. He'd tell you that he's fine, and I wouldn't believe him." }
   ],
   act3_reckoning_cut: () => [

@@ -191,7 +191,7 @@ registerScenes({
     },
     choices: [
       { text: "Go to bed. She can have the ship for a day.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_lena: "slept" }, affinity: { lena: 5 }, trust: { lena: 5 }, remember: "Lena took you off duty for a day, on paper, and you went.",
-        reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom. No, they can't talk to the Commander, and does it hurt when they press on it?` }] },
+        reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom, telling somebody that they can't talk to the Commander.` }] },
       { text: "Tear it up. You're still in command.", next: "lives_back", effects: { cohesion: -1 }, flag: { want_lena: "torn" }, trust: { lena: -4 }, remember: "Lena tried to take you off duty, and you tore it up.",
         reply: [{ who: "lena", text: `Lena picks up both halves, and she puts them in her pocket. "Of course," she says. She's polite to you for nine days.` }] },
       { text: "Send her to bed instead. She hasn't slept either.", next: "lives_back", flag: { want_lena: "first" }, affinity: { lena: 6 }, trust: { lena: 2 }, remember: "Lena tried to take you off duty. You sent her to bed instead.",
@@ -381,7 +381,7 @@ ${nearlyAlone() ? "She has written you a note" : "She has written a note to ever
 
 "This is the Commander," says your voice. "Everybody is to stop work at noon. That's an order."
 
-It's Amara, in the growing bay, with the microphone in her lap. "I do everybody, love," she says. "For the beans."
+It's Amara, in the growing bay, with the microphone in her lap. "I do everybody, love," she says. "${bayBare() ? "It does for company in here." : "For the beans."}"
 
 You ask her why today.
 
@@ -402,7 +402,7 @@ You ask her why today.
     image: "images/quiet_amara.jpg",
     onEnter: () => { if (!livesCast("her_voice")) return "lives_back"; },
     get text() {
-      if (state.flags.want_amara === "asked") return `Amara has been practicing her own voice, since you asked for it. "Don't look at me," she says. So you look at the beans.
+      if (state.flags.want_amara === "asked") return `Amara has been practicing her own voice, since you asked for it. "Don't look at me," she says. So you look at the ${bayBare() ? "empty racks" : "beans"}.
 
 It's quiet and slow, and there aren't any jokes in it.
 
@@ -429,7 +429,7 @@ It's been like this since you had them sing. ${crew[asks].first} wants to know w
     get choices() {
       if (state.flags.want_amara === "asked") return [
         { text: "Ask to hear more of her.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "told" }, affinity: { amara: 9 }, trust: { amara: 4 }, remember: "Amara does everybody's voice. You've heard her own.",
-        reply: [{ who: "amara", text: `So you get the time that he fell in the slurry pit, and the time that she did. It's an hour before one of the jokes gets back in. "There, now," says Amara. "I was wondering where I'd got to."` }] },
+        reply: [{ who: "amara", text: `You get the time that he fell in the slurry pit, and the time that she did. It's an hour before one of the jokes gets back in. "There, now," says Amara. "I was wondering where I'd got to."` }] },
         { text: "Sing it to her. Flat.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "flat" }, affinity: { amara: 8 }, trust: { amara: 6 }, remember: "You sang to Amara, flat, the way her brother did.",
         reply: [{ who: "amara", text: `She lets you get to the end of it. She has both hands over her mouth. "Flatter," says Amara, when she can. You do it again. It isn't hard.` }] }
       ];

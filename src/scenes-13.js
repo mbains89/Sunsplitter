@@ -29,13 +29,13 @@ registerScenes({
         // SUN-SECOND-RUN-01: the second repeating signal is heard through what was done with the first.
         t = `${{
           chase: `${state.flags.tug === "shut" ? `The last time something repeated, it was a dead tug, still asking.` // SUN-TUG-BRANCH-01
-            : state.flags.tug ? `The last time something repeated, it was two people asking for their berths, and you were four days late.`
-            : `The last time something repeated, you turned the ship for it, and it thinned out to nothing.`} So Mira sits with the attitude log for an hour before she says it out loud.`,
-          ignore: `The last time something repeated, you logged it and held course. So Mira sits with the attitude log for an hour, until she has something nobody can just log.`,
-          study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it. That is why she is an hour deep in the attitude log when she finally says it.`
+            : state.flags.tug ? `The last time something repeated, it was two people, and you were four days late.`
+            : `The last time something repeated, you turned the ship for it, and it thinned out to nothing.`} So Mira sits with this for an hour before she says it out loud.`,
+          ignore: `The last time something repeated, you logged it and held course. So Mira brings you something that nobody can just log.`,
+          study: `Mira has never stopped reading the noise since you gave her three hours of spare power to do it.`
         }[state.flags.signal] || `Mira has been staring at the attitude log for an hour when she finally says it.`}
 
-Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the blister is doing it by hand.`;
+Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to the second. A fault doesn't keep time. Somebody in the blister does.`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.mira === "made" &&
             (act3ReckoningAllusionsOnEntry.mira || (renderingSavedScene && state.flags.prom_mira_alluded))) {
@@ -48,13 +48,13 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       } else {
         t = `It turns up when you check the ring for wear: four small corrections, a pause, four more, every six hours, to the second. A fault doesn't keep time. Somebody in the blister is doing it by hand.`;
       }
-      t += `\n\nThe astrogation blister went in the breach, on the end of a piece of the spine. It has its own air and no radio, and it was crossed off in the first count. It was Jiro's station.`;
+      t += `\n\nThe astrogation blister went in the breach. It has its own air and no radio, and it was crossed off in the first count. It was Jiro's station.`;
       if (leftBehind("tomas")) t += `\n\nFor a moment nobody looks at anybody. The last one was four kilometers away.`; // SUN-LEFT-BEHIND-01
       // SUN-FEWER-TAPS-01: one of the three says something, and what Sela thinks of it can be asked for (src/scene-asks.js).
       t += firstSaid(
-        isAlive("tomas") && state.recovered.tomas && `\n\nTomas: If that's Jiro, he's been alive out there the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}. There's more that I think about it, and he can be the one to hear it.`,
+        isAlive("tomas") && state.recovered.tomas && `\n\nTomas: If that's Jiro, he's been alive the whole time ${state.flags.priority === "ration" ? "you grieved him at half-rations" : "you had him down as dead. I know something about that"}.`,
         isAlive("sela") && `\n\nSela: He has corrected our course for nineteen days. Has anybody told him that we noticed?`,
-        isAlive("lena") && `\n\nLena: Nineteen days of the same air. ${state.flags.crisis === "self" ? "You had four minutes of it, and I kept you a day. " : ""}He'll be half poisoned, dried out, and right about everything. Bring him in before the first two kill him.`);
+        isAlive("lena") && `\n\nLena: Nineteen days of the same air. ${state.flags.crisis === "self" ? "You had four minutes of it, and I kept you a day. " : ""}He'll be half poisoned, dried out, and right about everything.`);
       // 0.27.2 allusion carriers: one-shot, anti-gotcha only
       if (isAlive("lena") && state.promises.lena === "made" &&
           (act3ReckoningAllusionsOnEntry.lena || (renderingSavedScene && state.flags.prom_lena_alluded))) {
@@ -69,7 +69,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
     },
     choices: [
       { text: "Go and get him.", flag: { said_hello: "going" }, next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `Mira: Good. I'd already started.` }] },
-      { text: "Answer Jiro first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back: four, a pause, four more. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `Mira: That isn't navigation. That's hello.` }] }
+      { text: "Answer Jiro first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `Mira: That isn't navigation. That's hello.` }] }
     ]
   },
 
@@ -83,20 +83,18 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       const told = toldOtherwise("act3_reckoning_heading"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `The blister hangs off the hull on a piece of the spine that has buckled. One good push from the ship would swing it back in against the wall, where you could cut him out. There's only fuel for one, and it's the fuel that you've been keeping to stop with. Without that there's one way in to a planet, and it's narrow.
-
-${state.flags.planet === "committed" ? state.flags.crisis === "vent" ? `You promised these people a landing, and lost it at the lower ring. Now you'd be betting the arrival on numbers that you haven't seen.` : `You promised these people a landing. You'd be betting it on numbers that you haven't seen.` : `You'd be betting the arrival on numbers that you haven't seen.`}`;
-      if (mira) t += `\n\nMira: Give me forty minutes, and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, I can't even tell you how wrong we are. I hate that.`;
+      let t = `The blister hangs on a piece of the spine that has buckled. One good push would swing it back in against the wall, where you could cut him out. It takes the fuel that you've been keeping to stop with.${state.flags.planet === "committed" ? state.flags.crisis === "vent" ? ` You promised these people a landing, before the lower ring.` : ` You promised these people a landing.` : isAlive("tomas") && state.recovered.tomas ? `` : ` Without that there's one way in to a planet, and it's narrow.`}`;
+      if (mira) t += `\n\nMira: Give me forty minutes with his last telemetry. Before that, I can't even tell you how wrong we are.`;
       if (elias) {
         t += state.flags.tether_rushed
-          ? `\n\nElias: You caught the last one fast and paid for it. This time Jiro's air loop is the clock, and we can't read it. Every hour is his.`
+          ? `\n\nElias: You caught the last one fast and paid for it. This time it's Jiro's air, and we can't read the gauge. Every hour is his.`
           : state.flags.water_vented
-            ? `\n\nElias: For the last one we could read the clock. Nine hours. This time the clock is Jiro's air, and we can't read it. Every hour is his.`
+            ? `\n\nElias: The last one had nine hours. This time the clock is Jiro's air, and we can't read it. Every hour is his.`
             : leftBehind("tomas")
-              ? `\n\nElias: You let the last one go. I'm not arguing it. This one is on his own air loop, and we can't read the clock. Every hour is his.` // SUN-LEFT-BEHIND-01
-              : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.\n\nHe says it to you. He won't say it to Mira.` : ``}`;
+              ? `\n\nElias: You let the last one go. I'm not arguing it. This one's on his own air. Every hour is his.` // SUN-LEFT-BEHIND-01
+              : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.` : ``}`;
       }
-      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: Commander, I'd like this in the log. ${state.flags.crisis === "vent" ? `We can't land, not since the lower ring. That fuel's still the only way we have to stop.` : `That fuel is the difference between landing on soil and starving in orbit over it.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ` The stars will still be there. The food won't.`}`;
+      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${state.flags.crisis === "vent" ? `We can't land now, but that fuel's the only way we have to stop.` : `That fuel is the difference between landing on soil and starving in orbit over it.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
       t += `\n\n${mira ? `Mira: Forty minutes, or now, or not at all?` : elias ? `Elias: Now, or not at all?` : `Is it now, or not at all?`}`;
       return t;
     },
@@ -113,7 +111,7 @@ ${state.flags.planet === "committed" ? state.flags.crisis === "vent" ? `You prom
       // SUN-REVIEW-STORY-01: it was free, and came to the same as the burn that wasn't. The wait costs something, and never the way out (L-021).
       opts.push({ text: "Go slowly, and save some fuel. It'll take a day longer.", next: "act3_reckoning_cut", effects: spareable("cohesion", 2), flag: { burn_unverified: true, course_option_lost: true, margin_committed: true },
         remember: "Committed a slow correction burn on unverified blister telemetry.", // SUN-GPT-DIALOGUE-01: its answer was the fast burn's, and spent the fuel that it saves
-        reply: [`It's a small burn, on numbers that are eleven days old. When it ends there's still a little fuel in the tanks.`, `It takes a day longer, and that's another day of breathing his own air.`] });
+        reply: [`It's a small burn. When it ends there's still a little fuel in the tanks.`, `It takes a day longer, and that's another day of breathing his own air.`] });
       // SUN-LEFT-BEHIND-01 (L-066)
       opts.push({ text: "Keep the fuel. Leave Jiro out there.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
       return opts;

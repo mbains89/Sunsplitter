@@ -158,7 +158,7 @@ You wait.
 
 Tonight Amara has followed him. You find them in the corridor outside stores. He has his back against a door, because it's the only way he'll stand, and she's in front of him with a second plate.
 
-"You think I don't know why," says Amara. "The intercom was open, Elias. You'd your thumb on it. I was behind that wall with Sela's head in my lap, and I heard you. 'Vent it.' You've a very clear voice."
+"You think I don't know why," says Amara. "The intercom was open, Elias. You'd your thumb on it. I was behind that wall with Sela beside me, and I heard you. 'Vent it.' You've a very clear voice."
 
 "Yes," says Elias.
 
