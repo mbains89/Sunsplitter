@@ -1454,7 +1454,8 @@ function whatRemainsCrisisFact() {
     window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
   };
   const custodyClauses = {
-    possession: ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 // SUN-OPEN-PATHS-01
+    possession: state.flags.vault_sacrifice === "behind" ? "the thermal-spine overload ended with the heat dumped through that same ring, with people asleep at the near end of it" // SUN-BEHIND-VAULT-01
+      : ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 // SUN-OPEN-PATHS-01
       ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
       : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
@@ -1687,7 +1688,7 @@ function crewEpilogues() {
     if (hasMark("elias", "approved_vent")) p += ` He approved the vent.`;
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
-    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
+    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside ${gaveOther("panel") ? "a panel out of your cabin" : "half a patch"}.`;
     if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
