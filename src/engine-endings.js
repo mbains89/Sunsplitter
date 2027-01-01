@@ -1094,6 +1094,7 @@ function endingClosing(title) {
   if (!near) {
     return title === "The Quiet Ship" && !lastOneName() ? `There wasn't another hand in the dark. You felt about for one all the same.`
       : title === "The Quiet Ship" ? `Nobody reached for your hand in the dark. You did not reach for anyone's.`
+      : title === "Landfall" && state.flags.year_split ? YEAR_CLOSING.nobody // SUN-PLANET-YEAR-01
       : title === "Landfall" ? `You stand a little way off from the others, on the ground you brought them to. Nobody comes over. You do not call to anyone.`
       : `Nobody waits for you at the end of the watch. They would tell you that you did the job. You would have to ask them.`;
   }

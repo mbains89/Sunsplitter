@@ -135,6 +135,7 @@ ${{ table: `Everything gets decided at supper, by whoever turns up. You've lost 
 ${{ noor: `In the vault there's one light that's a different color from the others. People still tell it what's for supper.`, asked: `In the vault there's one light that's a different color from the others. People still tell it what's for supper.`, wait: `In the vault all of the lights are still the same color. There's a chair in front of them, and there's nearly always somebody in it.` }[f.winter_cradle]}`;
 }
 const YEAR_CLOSING = {
+  nobody: `At supper there's a gap on the bench, on both sides of you. Nobody has told you to sit somewhere else. Somebody has put the salt where you can reach it.`,
   lena: `Lena signs off on the radio at twenty-two hundred, wherever you both are. "Still here," she says. She used to say it as a joke. "You?"`,
   elias: `Elias has made two keys for the same door. "One for each house," he says. He gives you yours. There's nobody on this world to lock out, and you both know it.`,
   mira: `Mira has worked out how long it takes to walk from one lamp to the other, each way. "It's shorter coming back to you," she says. "I can't find the error."`,
