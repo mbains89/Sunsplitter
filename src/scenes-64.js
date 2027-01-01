@@ -99,7 +99,7 @@ Elias: It's air the rest of you aren't breathing. What are your orders?`,
 
 He locks it. Then he puts the second key in your hand, and closes your fingers on it.` },
     told: { text: "\"Tell them it exists. One suit, one pack, and no name on it.\"", effects: { cohesion: -3, integrity: 2 }, trust: { elias: -2 }, lean: { living: 1 },
-      reply: () => `Elias: There's one suit. Nine days' air. It has no name.
+      reply: () => `He does it at supper.
 
 Elias: There's one suit. Nine days' air. It has no name.
 
