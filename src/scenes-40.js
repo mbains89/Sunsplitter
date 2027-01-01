@@ -120,7 +120,7 @@ Amara: If it's the one row, you're to pick it. I planted these. I'll turn off th
         { text: "Go and look at the empty bunks.", next: "empty_berths", effects: { cohesion: 1 } },
         { text: "See nobody. Go straight to Elias.", alive: "elias", next: "lead_prompt", effects: { cohesion: -1 } }
       );
-      return opts;
+      return walkVisits(opts); // SUN-FREE-TIME-AGAIN-01
     }
   },
 

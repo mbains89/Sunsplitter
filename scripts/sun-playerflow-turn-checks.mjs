@@ -34,7 +34,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
         for (const who of freeDoWho(c)) if (!isAlive(who)) bad["on a dead person's page: " + c.next] = 1;
       }
       if (!list.length) break;
-      if (freeTimeOn() && !hangoutsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next]) r.starts[state.flags.round][c.next] = 1;
+      if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && bayBare())) /* there's nothing left to sing to */ r.starts[state.flags.round][c.next] = 1;
       if (HANGOUTS[state.scene]) r.met[state.scene] = 1;
       const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next] || c.flag?.lives_next && !HANGOUTS[c.next]);
       const c = hang && hang.length && roll() < 0.6 ? hang[Math.floor(roll() * hang.length)] : list[Math.floor(roll() * list.length)];
@@ -45,7 +45,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
   }
   r.never = Object.keys(HANGOUTS).filter(id => !r.met[id]);
-  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && Object.values(HANGOUTS).filter(h => String(h.who) === String(HANGOUTS[id].who)).length > 1); // the baths are one evening each
+  r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && HANGOUTS[id].friend); // the baths are one evening each
   // What you did together is remembered as you did it.
   r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.filter(c => c.next === "lives_back").map(c => c.remember); /* a private hour leaves its own */ return all.includes(undefined) || new Set(all).size !== all.length; });
   return { ...r, bad: Object.keys(bad), seen: seen.size, homes };

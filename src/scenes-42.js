@@ -68,9 +68,9 @@ registerScenes({
   // DEAD SPEECH/APPEARANCE: original living-gated entry; follow-through guards its own renders.
   // IMAGE: unchanged bond_elias.jpg. CHRONOLOGY: VC-02 / VC-09, same quiet interval.
   bond_elias: {
+    onEnter: () => laterHangSay("elias"), // SUN-FREE-TIME-AGAIN-01
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.bond_elias(); // SUN-SECOND-TELLING-03
-      return `Elias doesn't do small talk. It turns out that he does do this. He has a sealed bulb of something that the ship never issued to anybody, and he pours out two without asking if you drink.\n\nThere's nobody else in the common area. You could both have found somewhere to be.\n\n"Rourke used to sit here after docking runs," he says. "He never stopped talking. I asked him to, once." He moves his cup a little to the left. "He did, too. It was horrible."\n\nHe doesn't ask you about before. He doesn't tell you about his. You've each done something lately that you won't be telling anybody about, and it's quite restful to sit next to someone in the same position.`;
+      return withHangNow("elias", toldAgain() ? TOLD_AGAIN.bond_elias() : `Elias doesn't do small talk. It turns out that he does do this. He has a sealed bulb of something that the ship never issued to anybody, and he pours out two without asking if you drink.\n\nThere's nobody else in the common area. You could both have found somewhere to be.\n\n"Rourke used to sit here after docking runs," he says. "He never stopped talking. I asked him to, once." He moves his cup a little to the left. "He did, too. It was horrible."\n\nHe doesn't ask you about before. He doesn't tell you about his. You've each done something lately that you won't be telling anybody about, and it's quite restful to sit next to someone in the same position.`); // SUN-SECOND-TELLING-03
     },
     get choices() {
       // 0.23.3: early exit stays lead_prompt; post-vault (recovered path) returns to act3_spine_next
@@ -85,7 +85,8 @@ registerScenes({
   },
 
   bond_tomas: {
-    text: () => toldAgain() ? TOLD_AGAIN.bond_tomas() : `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Some of them wanted a priest and some of them only wanted a witness, and you had to ask, because it was never the ones you'd think."\n\nHe does not recruit you. He plays the next card.`,
+    onEnter: () => laterHangSay("tomas"),
+    text: () => withHangNow("tomas", toldAgain() ? TOLD_AGAIN.bond_tomas() : `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Some of them wanted a priest and some of them only wanted a witness, and you had to ask, because it was never the ones you'd think."\n\nHe does not recruit you. He plays the next card.`),
     get choices() {
       return [
         { text: "Play until the deck runs out. Give no orders.", flag: { said_deal: "witness" }, next: "prom_make_tomas", affinity: { tomas: 12 }, trust: { tomas: 10 }, effects: { cohesion: 3 }, mark: { tomas: "bonded" }, lean: { living: 1 }, remember: "Tomas dealt cards and named the difference between a priest and a witness.", reply: [`You play until the deck runs out, and then he shuffles and it runs out again.`, { who: "tomas", text: `At the end Tomas squares the worn cards. "You watched every hand and wanted nothing from any of them," he says. "That's a witness. I'd forgotten what one looks like from this side of the table."` }] },
@@ -102,7 +103,8 @@ registerScenes({
   // DEAD SPEECH/APPEARANCE: original living-gated entry; follow-through guards its own renders.
   // IMAGE: unchanged bond_jiro.jpg. CHRONOLOGY: VC-09, same quiet interval; recovery ledger applies.
   bond_jiro: {
-    text: `Jiro is trying to get the star tracker to agree with the sky. The catalog in it was made for a ship that was going somewhere else.\n\nHe doesn't look up. After a while he hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "We trained together. There was an argument about one star that went on for three weeks. It had moved, or it hadn't." He writes down a number. "I argue with the catalog now. It's dead, so I win. It's very quiet."\n\nHe turns the page round, to let you see the fix. It's right to within the width of his pencil.`,
+    onEnter: () => laterHangSay("jiro"),
+    text: () => withHangNow("jiro", `Jiro is trying to get the star tracker to agree with the sky. The catalog in it was made for a ship that was going somewhere else.\n\nHe doesn't look up. After a while he hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "We trained together. There was an argument about one star that went on for three weeks. It had moved, or it hadn't." He writes down a number. "I argue with the catalog now. It's dead, so I win. It's very quiet."\n\nHe turns the page round, to let you see the fix. It's right to within the width of his pencil.`),
     get choices() {
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
