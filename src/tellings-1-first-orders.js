@@ -83,12 +83,13 @@ Mira: Embryos. A hundred and forty thousand and six. The ship was built round th
       t += `\n\nMira: Drive, none. Life support, ${life} percent. ${f.vault_priority === "living" ? `That's with what you took from the vault. ` : f.vault_priority === "future" ? `The vault has the rest. ` : ``}Food and water, ${weeks} weeks, if nobody enjoys it. The breach on Deck 3 is sealed, ${weak ? `and coming open again` : `for now`}. Under Destination there's nothing written.`;
     } else t += `\n\nThe rest of it is on the board: no drive, life support at ${life} percent, and ${weeks} weeks of food if nobody enjoys it. Next to DESTINATION there's nothing written at all.`;
     if (elias) t += `\n\nElias: And nobody's coming to help.${f.elias_power === "high" ? ` My work rota starts in forty minutes.` : f.elias_power === "limited" ? ` I haven't drawn up a rota. I'd like that noticed.` : ``}`;
+    const asked = lena && f.lena_authority === true ? `You said that the medicine's mine to decide. This isn't.` : lena && f.lena_authority === false ? `You wanted to be asked first. So I'm asking.` : `Well, Commander?`;
     if (terms && terms.promise) {
-      t += `\n\n${lena ? `Lena: Well? What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
+      t += `\n\n${lena ? `Lena: ${asked} What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
       if (elias) t += `\n\nElias: That isn't an order, Commander. It's a wish.\n\nYou: Then get it done.`;
       return `${t}\n\nIt gets half a laugh out of somebody at the back, and people stand up a little straighter.\n\n${lena ? `Lena: Good. And what comes first?` : `So what comes first?`}`;
     }
-    return `${t}\n\n${lena ? `Lena: Well, Commander? What comes first?` : `They're waiting. What comes first?`}`;
+    return `${t}\n\n${lena ? `Lena: ${asked} What comes first?` : `They're waiting. What comes first?`}`;
   },
 
   seal_or_food: () => {
