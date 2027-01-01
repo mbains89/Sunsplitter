@@ -175,6 +175,31 @@ async function ship(browser, home, width, height, text) {
   assert.ok(now.rooms >= 7 && now.words >= 4, `${size}: the ship was not looked at in free time: ${JSON.stringify(now)}`);
   assert.deepEqual(now.found, [], `${size}, free time`);
   assert.ok(now.low >= 30, `${size}: a room is only ${now.low}px tall in free time`);
+  // The words under it, opened with a tap, lie over the ship. And it has its size again after a room, whatever the window did in between.
+  const plan = () => page.evaluate(() => { const el = document.querySelector("#free-time .ship-plan"); return [el.offsetTop, el.offsetHeight]; }), was = await plan();
+  await page.evaluate(() => document.querySelector("#story > .scene-text").click());
+  await page.waitForTimeout(150);
+  assert.deepEqual([await page.evaluate(() => document.getElementById("main").classList.contains("ship-read")), await plan()], [true, was], `${size}: the ship changes when the words under it are opened`);
+  await page.evaluate(() => document.querySelector("#story > .scene-text").click());
+  await page.evaluate(() => document.querySelector("#free-time .ship-has").click());
+  await page.waitForTimeout(500);
+  for (const tall of [height + 56, height]) { await page.setViewportSize({ width, height: tall }); await page.waitForTimeout(150); }
+  await page.evaluate(() => document.querySelector(".ship-back").click());
+  await page.waitForTimeout(600);
+  assert.deepEqual([await plan(), (await over()).found], [was, []], `${size}: the ship has another size after a room`);
+  await page.setViewportSize({ width, height: height + 56 }); // and the other way: it changed while the room was open, and stayed so
+  await page.waitForTimeout(150);
+  const tall = await plan();
+  await page.setViewportSize({ width, height });
+  await page.waitForTimeout(150);
+  await page.evaluate(() => document.querySelector("#free-time .ship-has").click());
+  await page.waitForTimeout(500);
+  await page.setViewportSize({ width, height: height + 56 });
+  await page.waitForTimeout(150);
+  await page.evaluate(() => document.querySelector(".ship-back").click());
+  await page.waitForTimeout(600);
+  assert.deepEqual(await plan(), tall, `${size}: the ship doesn't follow a window that changed while a room was open`);
+  await page.setViewportSize({ width, height });
   await page.evaluate(`${set} showScene("rooms_plan", { resume: true }); ${last}`);
   await page.waitForTimeout(250);
   now = await over();

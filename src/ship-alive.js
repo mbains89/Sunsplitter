@@ -249,6 +249,7 @@ async function shipLitRoom(look, pic, light) {
 function shipGoOut(box) {
   const look = box.querySelector(".ship-look");
   box.classList.remove("ship-in"); document.getElementById("app").classList.remove("ship-in"); box.querySelector(".ship-plan").inert = false;
+  shipBoardFits(); // the window may have changed in the meantime. It's still drawn large here: offsetHeight doesn't mind
   if (!look) return;
   look.classList.remove("ship-on"); look.inert = true;
   setTimeout(() => look.remove(), shipStillness() ? 0 : 350);
@@ -293,11 +294,11 @@ function shipDoorButton(place) { return gameplayChoiceButtons().find(btn => btn.
 // large text, they lay on the first room and on the last one. The ship goes down by as much as it takes, and is made lower where there isn't the height.
 function shipBoardFits() {
   const plan = document.querySelector("#ship-board .ship-plan, #free-time .ship-plan"), app = document.getElementById("app"), at = el => el.getBoundingClientRect(), edges = (what, edge) => [...document.querySelectorAll(what)].filter(el => el.offsetHeight && getComputedStyle(el).visibility !== "hidden").map(el => at(el)[edge]);
-  if (!plan?.style) return;
+  if (!plan?.style || app.classList.contains("ship-in") || document.getElementById("main").classList.contains("ship-read")) return; // in a room, or the words lie open over it: as it was, until that is put away
   plan.style.top = plan.style.bottom = plan.style.height = ""; plan.classList.remove("ship-low");
   const free = app.classList.contains("free-time");
   if (!app.classList.contains("turning") || !(free || app.classList.contains("ship-asks")) || !plan.clientHeight) return;
-  const box = at(plan.parentNode), now = at(plan), over = edges(free ? "#free-time > :is(h2, p)" : "#story .scene-text > p", "bottom"), under = edges(free ? app.classList.contains("turn-whole") ? "#choices > button" : "#choices > button, #story > .scene-text" : "#choices > button", "top");
+  const box = at(plan.parentNode), now = { top: box.top + plan.offsetTop, height: plan.offsetHeight }, over = edges(free ? "#free-time > :is(h2, p)" : "#story .scene-text > p", "bottom"), under = edges(free ? app.classList.contains("turn-whole") ? "#choices > button" : "#choices > button, #story > .scene-text" : "#choices > button", "top");
   const top = Math.max(now.top + now.height * SHIP_SHAPE.y, ...over.map(y => y + 7)), high = Math.min(now.height, (Math.min(...under.map(y => y - 7), box.bottom) - top) / SHIP_SHAPE.tall), from = top - high * SHIP_SHAPE.y;
   if (Math.abs(from - now.top) < 1 && high > now.height - 1) return;
   Object.assign(plan.style, { top: `${from - box.top}px`, bottom: "auto", height: `${high}px` });
