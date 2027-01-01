@@ -322,7 +322,7 @@ function paintShipBoard() {
 // Whoever is aboard runs for it. Who doesn't fit in there any more is next door, on the nearest deck that has room.
 function shipRunTo(at, many) {
   const rects = shipRects(shipWhere(() => [])), decks = SHIP_DECKS.map(([place]) => place), far = place => Math.min(...at.map(one => Math.abs(decks.indexOf(one) - decks.indexOf(place))));
-  const fits = place => Math.max(1, Math.floor(rects[place].w / 0.118)), to = [];
+  const fits = place => Math.max(1, Math.floor(rects[place].w / 0.135)), to = [];
   for (let n = 0; to.length < many && n < 8; n++) for (const place of at) if (n < fits(place)) to.push(place);
   for (const place of decks.filter(one => !at.includes(one)).sort((a, b) => far(a) - far(b))) for (let n = 0; n < fits(place); n++) to.push(place);
   return to.slice(0, many);
