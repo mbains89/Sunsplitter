@@ -19,6 +19,7 @@ const CHAPTERS = [
 ];
 const CHAPTER_ORDERS_SHOWN = 3, CHAPTER_THREADS_SHOWN = 4;
 let chapterClosing = null; // what the page will say, from the break until the page is closed
+let chapterFrom = "";      // the screen that the last order was given on: a scene that only hands on to another is never one
 let chapterInert = [];
 
 function chapterNow() { const n = state.flags.chapter; return Number.isInteger(n) && n >= 2 && n <= CHAPTERS.length ? n : 1; }
@@ -35,9 +36,9 @@ function chapterBegins(from, id) {
 
 // showScene asks here before the next screen is entered, so what that screen writes isn't known yet.
 function chapterGate(id, opts) {
-  if (opts.resume || id === "wake") chapterClosing = null; // another run
+  if (opts.resume || id === "wake") { chapterClosing = null; chapterFrom = ""; } // another run
   if (opts.resume || opts.skipOnEnter) return;
-  const was = chapterNow(), next = chapterBegins(state.scene, id);
+  const was = chapterNow(), next = chapterBegins(chapterFrom, id);
   if (next <= was) return;
   const entries = runBacklog.entries || [], from = Number.isInteger(state.flags.chapter_from) ? state.flags.chapter_from : 0;
   chapterClosing = chapterPage(next - 1, next, entries.slice(from < entries.length ? from : 0));

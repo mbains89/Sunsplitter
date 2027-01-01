@@ -2,7 +2,7 @@
 //   Chromium at phone size: whole runs by their own buttons. Every break opens one page that fits, with a way on and a way to stop; the saved run
 //   goes on at the next screen; and a save from before the chapters loads and meets its next break.
 import assert from "node:assert/strict";
-import { loadPlaywright, serveGame } from "./sun-playerflow-browser.mjs";
+import { loadPlaywright, serveGame } from "./check-helpers.mjs";
 
 const playwright = await loadPlaywright();
 if (!playwright) { console.log("NOT_AVAILABLE sun-playerflow-chapters: no Playwright"); process.exit(0); }
@@ -46,6 +46,7 @@ try {
       await page.tap("#chapter-go");
       assert.deepEqual(await page.evaluate(was => [chapterOpen(), JSON.stringify(state) === was, document.getElementById("main").closest("[inert]") === null], before), [false, true, true], where + "the way on closes it and changes nothing");
     }
+    if (process.env.CHAPTER_TRAIL) console.log(await page.evaluate(() => runBacklog.entries.map(e => e.s).join(" ")));
     assert.deepEqual(met, [2, 3, 4, 5, 6], `${width}px: five breaks, each once and in order`);
     // A save from before: no flags of the chapters, in the middle of the run.
     const old = await page.evaluate(() => {
