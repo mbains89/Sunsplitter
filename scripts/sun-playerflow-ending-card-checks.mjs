@@ -72,7 +72,7 @@ for (const engine of ["chromium", "webkit"]) {
       assert.ok(made.widest <= made.room, `${at}: a line runs off the picture (${made.widest} of ${made.room})`);
       assert.ok(made.height <= 1620 * 0.62, `${at}: the words cover the picture (${made.height})`);
       assert.equal(made.state, before, `${at}: making the picture changed the run`);
-      assert.ok(made.facts.closing && made.ending.trim().endsWith(made.facts.closing), `${at}: the last words are not the ending's`);
+      assert.ok(made.facts.closing && made.ending.trim().replace(/\s+/g, " ").endsWith(made.facts.closing.replace(/\s+/g, " ")), `${at}: the last words are not the ending's`);
       assert.ok(made.alt.includes(title) && made.alt.includes(made.facts.closing), `${at}: the picture's description`);
       assert.equal(made.facts.aboard.length, made.living, `${at}: who is aboard`);
       assert.equal(made.facts.lost.length, made.dead, `${at}: who is lost`);

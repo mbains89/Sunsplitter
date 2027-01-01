@@ -34,7 +34,7 @@ const ENDING_MEMORIES = [
   [/^Lena came back while her clock/, "Lena came back to you for a second night, with her clock still running. She could have spent it on anything."],
   [/^Sela chose a second series/, "Sela came back for a second night, and made you a vow about it. You've never repeated it to anybody."],
   [/^Sela said refusal is half/, "Sela told you once that refusing is half of what the yellow is for. You're still working on the other half."],
-  [/^Sela decided to read to the vault/, "Sela asked you once if a person could simply decide a thing. She's still reading to the vault, one name a day. She's nowhere near done."],
+  [/^Sela decided to read to the vault/, "Sela asked you once if a person could simply decide a thing. Then she went down and read to the vault, one name a day."],
   [/^Sela called the Earth sunrise panels/, "Sela told you that nobody has ever told the sunrise panels the truth. You can't walk past one now without feeling sorry for it."],
   [/^Amara put a living leaf/, "Amara put a living leaf in your hand once. It's gone brown, and you've still got it."],
   [/^Elias named the cost of your seat/, "Elias told you once what your seat on this ship had cost. Some days you think about it when you sit down."],
@@ -461,7 +461,7 @@ function buildLandfallRouteText(shape, planet) {
   const dead = [...new Set(state.dead)].map(crewFirstName);
   text += f.landfall_first === "lamp" ? `The first light on this world was a yellow lamp at shoulder height, carried by someone who did not explain it.\n\n`
     : f.landfall_first === "noor" ? `The first word spoken on this world was a name. Noor hasn't been born, and she was here before any of you.\n\n`
-    : f.landfall_first === "dead" ? `The first words spoken on this world were the names of people who did not reach it. ${dead.length > 1 ? `They were let through the hatch ahead of you, one at a time.` : `${dead[0]} went through the hatch ahead of you.`}\n\n`
+    : f.landfall_first === "dead" ? `${dead.length > 1 ? `The first words spoken on this world were the names of people who did not reach it. They were let through the hatch ahead of you, one at a time.` : `The first word spoken on this world was the name of somebody who did not reach it. ${dead[0]} went through the hatch ahead of you.`}\n\n`
     : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
   text += `There's enough left in the vault to begin with, and there are ${numberWord(visibleLivingCrewCount() + 1)} of you to begin it.`;
   if (shape === "future") text += ` When there was power for only one, you gave it to the vault, and people were cold for a long time. Now they're carrying it down the ramp, a rack at a time, by hand. Nobody lets anybody hurry.`;
@@ -710,6 +710,7 @@ function endingArcLines() {
   // SUN-ROMANCE-ARC-01 (L-050): the arc's end state is cited from run facts only. lena_last_hour
   // is written after her only death site, so it always describes a living Lena.
   if (state.flags.lena_last_hour && hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena hasn't got long, and she spent some of it with you. One hour went on counting the cabinet. Nothing was missing.`);
+  else if (state.flags.lena_last_hour && isAlive("lena") && !hasMark("lena", "held_only")) later.push(`Lena had an hour to herself, and she spent it with you. One hour went on counting the cabinet. Nothing was missing.`);
   else if (state.flags.lena_last_hour && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. One hour went on counting the cabinet. Nothing was missing.`);
   else if (hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena hasn't got long, and she spent some of it with you.`);
   else if (hasMark("lena", "dying_held")) later.push(`Lena hadn't got long, and she spent some of it with you. You've still got that.`);
@@ -870,8 +871,8 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
       silent: isAlive("sela") ? `You left the circles as they were, where anybody could count them. There's usually somebody sitting by number nine. Mostly they've got a cup of something.`
         : `The yellow circles are still up, where anybody could count them. There's usually somebody sitting by number nine. Sela's pigment is on the deck there, and nobody has opened it.`
     }[f.sun_doctrine],
-    state.flags.vault_sacrifice !== "living" && sideSaidLine(),
-    crisisAfterLine()
+    vault && state.flags.vault_sacrifice !== "living" && sideSaidLine(), // once it has been cut loose there has been a next time
+    crisisAfterLine(false, vault)
   ].filter(Boolean);
   return lines.length ? `${lines.join(" ")}\n\n` : "";
 }
@@ -887,8 +888,8 @@ function sideSaidLine() {
 }
 
 // SUN-ENDINGS-EARNED-01: how you got them through the air or the heat, as it is on an ordinary day afterward. It was the last
-// big thing that you decided before the last order, and no ending mentioned it. ground: The Sunsplitter is down.
-function crisisAfterLine(ground) {
+// big thing that you decided before the last order, and no ending mentioned it. ground: The Sunsplitter is down. vault: it's still aboard.
+function crisisAfterLine(ground, vault = true) {
   const f = state.flags, sela = isAlive("sela");
   return {
     racks: `Somebody has written on the housing of the air loop, in pencil, very small. It's the numbers of the cylinders that went into it. They're all there.`,
@@ -901,9 +902,9 @@ function crisisAfterLine(ground) {
     bath: `When people can't sleep, they still go and lie down on the tiles in the baths, with their faces to the painted sea. That's where the air was good first.`
   }[f.breath_answer] || {
     possession: `You sent the heat through the ring where they slept. The paint has never stuck there since, and nobody goes barefoot.`,
-    thawed: `The outer racks are empty, where the heat went. Somebody dusts them.`,
+    thawed: vault && `The outer racks are empty, where the heat went. Somebody dusts them.`,
     severed: isAlive("mira") ? `Mira still picks up hot pans with the wrong hand. Somebody has to tell her.` : `Mira's cut is still there in the spine, very straight. People put a hand on it as they go by.`,
-    shared: sela ? `There are two keys to the vault. Sela wears hers. You've never had to ask her for it, and you've both thought about what you'd say.` : `There are two keys to the vault. You have both of them now. It isn't what either of you meant.`,
+    shared: !vault ? (sela ? `Sela still wears her key to the vault. There's nothing aboard that it opens.` : `You still have both keys to the vault. There's nothing aboard that they open.`) : sela ? `There are two keys to the vault. Sela wears hers. You've never had to ask her for it, and you've both thought about what you'd say.` : `There are two keys to the vault. You have both of them now. It isn't what either of you meant.`,
     alone: `You can't feel two of the fingers on your left hand. You left that on the outside of the ship, with the junction.`,
     steam: ground ? `You boiled off two-thirds of the water to save her. There's ice here as far as you can see. People keep laughing about it.` : `You boiled off most of the water to save her. Everybody washes on Sundays now, in an order, and there's a draw for who goes first.`,
     bath: `You ran the vault's heat off into the baths, and they went up to forty-one. The water has cooled down since. Somebody has stuck the needle, so that it still says forty-one.`,
@@ -935,7 +936,7 @@ const BEFORE_LAST_ORDER = {
   elias: `Elias gets to you before you give the order, and stands closer than he does on watch.\n\nElias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
   mira: `Mira gets to you before you give the order.\n\nMira: I can give you load figures for every order on that board. I can't give you any for after. I'd like to see it. You can put my initials under that.`,
   tomas: `Tomas gets to you before you give the order, with a bowl.\n\nTomas: Eat first, and then decide. I've had mine. I sat down for it, with everybody else, and I didn't count it.\n\nHe stays until the bowl is empty, and he does not ask what you will say.`,
-  amara: `Amara gets to you before you give the order.\n\nAmara: I'd go back, love. There's a whole shift of mine on that pad with their bags packed. But you'll pick, and the beans will want water whichever way we go.`,
+  get amara() { return `Amara gets to you before you give the order.\n\nAmara: I'd go back, love. There's a whole shift of mine on that pad with their bags packed. But you'll pick, and ${state.flags.breath_answer === "garden" ? "there's a tin of seed that will want" : "the beans will want"} water whichever way we go.`; },
   jiro: `Jiro gets to you before you give the order.\n\nJiro: I have a fix, an error bar, and no opinion. Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
   sela: `Sela gets to you before you give the order.\n\nSela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
   vess: `Vess gets to you before you give the order.\n\nVess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`
@@ -1005,7 +1006,7 @@ const CLOSING_BACK = {
   elias: `Elias's shoulder is against yours. "I'm not counting," he says. You hadn't asked. A little later he says it again, as if he were checking.`,
   mira: `Mira has hold of your sleeve. She hasn't noticed. "I don't have a figure," she says, very quietly. "I don't have a figure for this at all."`,
   tomas: `Tomas has washed his hands and put on a clean shirt, as if he were visiting. He says your name, and then he finds that he had nothing to put after it.`,
-  amara: `Amara has brought a plant up with her, a small one, so that it can see. She's holding the pot against her chest with one arm, and she's holding on to you with the other.`,
+  get amara() { return `Amara has brought ${state.flags.breath_answer === "garden" ? "a pot up with her, with one seed in it" : "a plant up with her, a small one"}, so that it can see. She's holding the pot against her chest with one arm, and she's holding on to you with the other.`; },
   jiro: `Jiro has the plot in his hand, and he isn't looking at it. "Position confirmed," he says. His voice goes. He tries again. "We're exactly where I said."`,
   sela: `Sela has let the lamp go out. "We will not need it for this," she says. Her hand finds yours without her looking down. "In either case."`,
   vess: `Vess has her nose almost on the glass. "It's enormous," she says. "Nobody said. All those logs, and nobody ever said." She reaches back for you without turning round, and gets you by the collar.`
@@ -1059,7 +1060,8 @@ function endingClosing(title) {
   if (title === "The Quiet Ship") return (racksEmpty ? CLOSING_AMARA_SEED.quiet : CLOSING_QUIET[near.who]) + others;
   if (title === "Landfall" && state.flags.winter_cradle) return WINTER_CLOSING[near.who] + others; // SUN-FIRST-WINTER-01
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
-    ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY) : CLOSING_LANDFALL[near.who]) + others;
+    ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
+    : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
   const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH

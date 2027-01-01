@@ -595,7 +595,7 @@ const SHIP_ECHO_FINAL = {
   comfort: "The last time you stood here, you gave the ship no heading at all, and told them to be comfortable.",
   transmission: "The last time you stood here, you turned the ship around and spoke into the dark.",
   endure: "The last time you stood here, you asked for one more day.",
-  turn: "The last time you stood here, you took them back the way they had come."
+  turn: "The last time you stood here, you ordered the ship turned around."
 };
 const SHIP_ECHO_LOST = {
   intro_lena: ["lena", "For a second you are so glad to see her that you do not know what to do with your face. You cannot think why."],

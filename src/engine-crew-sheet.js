@@ -11,6 +11,7 @@ const OFFICIAL_BODYSUIT = {
 function officialBodysuitSrc(key) { return OFFICIAL_BODYSUIT[key] || ""; }
 let crewSheetBackground = [];
 let crewSheetReturnFocus = null;
+let crewSheetOverBoard = false; // whether the crew board was open under it
 function closeCrewSheet() {
   const sheet = document.getElementById("crew-sheet");
   if (!sheet) return;
@@ -20,7 +21,8 @@ function closeCrewSheet() {
   crewSheetBackground = [];
   const returnFocus = crewSheetReturnFocus;
   crewSheetReturnFocus = null;
-  if (returnFocus && returnFocus.isConnected !== false && typeof returnFocus.focus === "function") {
+  if (returnFocus && !modalFocusUsable(returnFocus)) firstStoryControl()?.focus?.(); // what opened it is gone, or out of sight
+  else if (returnFocus && typeof returnFocus.focus === "function") {
     returnFocus.focus();
     // SUN-CREW-BOARD-LANDSCAPE-01: focusing the chip can scroll the board back up; keep the facts in view.
     const board = document.getElementById("crew-panel");
@@ -38,12 +40,15 @@ function closeCrewSheet() {
   else if (img && typeof img.removeAttribute === "function") img.removeAttribute("src");
   if (img) img.alt = "";
 }
+// Their chip on the board, while the board is open. Behind a closed board there's nothing to go back to.
+function crewSheetChip(key) { return crewPanelIsOpen(document.getElementById("crew-panel")) ? document.querySelector(`#crew-panel [data-crew="${key}"]`) : null; }
 function openCrewSheet(key) {
   const sheet = document.getElementById("crew-sheet");
   if (!sheet || !crew[key]) { closeCrewSheet(); return; }
   if (!sheet.classList.contains("visible")) {
     // renderCrewPanel rebuilds the opener; return to its replacement chip.
-    crewSheetReturnFocus = document.querySelector(`#crew-panel [data-crew="${key}"]`) || document.activeElement;
+    crewSheetOverBoard = crewPanelIsOpen(document.getElementById("crew-panel"));
+    crewSheetReturnFocus = crewSheetChip(key) || document.activeElement;
     crewSheetBackground = Array.from(document.getElementById("app")?.children || [])
       .filter(el => el !== sheet).map(el => [el, !!el.inert]);
     crewSheetBackground.forEach(([el]) => { el.inert = true; });
@@ -101,7 +106,7 @@ function turnCrewSheet(by) {
   const key = keys[(at + by + keys.length) % keys.length];
   paintCrewPanel(key);
   openCrewSheet(key);
-  crewSheetReturnFocus = document.querySelector(`#crew-panel [data-crew="${key}"]`) || crewSheetReturnFocus;
+  crewSheetReturnFocus = crewSheetChip(key) || crewSheetReturnFocus;
   document.getElementById(by < 0 ? "crew-sheet-prev" : "crew-sheet-next")?.focus();
 }
 // The portrait on its own, all of it, and back.
@@ -168,8 +173,9 @@ function crewWordButtons() {
     if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
     if (typeof event.stopPropagation === "function") event.stopPropagation();
     if (event.key !== "Escape") return;
-    closeCrewSheet();
     const panel = document.getElementById("crew-panel");
+    closeCrewSheet();
+    if (!crewSheetOverBoard) return; // opened from free time, or from what came of an order
     if (panel) { panel.classList.add("visible"); panel.classList.remove("hidden"); }
     const toggle = document.getElementById("btn-crew");
     if (toggle) toggle.setAttribute("aria-expanded", "true");

@@ -15,12 +15,12 @@
 // ═════════════════════════════════════════════════════════════════
 
 Object.assign(HANGOUTS, {
-  wrestle_elias: { who: "elias", title: "Arm wrestle", text: "Arm wrestle him. He says that he's never lost.", open: () => !hisShut("elias") },
-  rounds_elias: { who: "elias", title: "Walk his rounds", text: "Walk his rounds with him. He starts at four in the morning.", open: () => !hisShut("elias") },
-  drink_tomas: { who: "tomas", title: "Have a drink", text: "Have a drink with him. He made it himself.", open: () => true },
-  ball_tomas: { who: "tomas", title: "Kick a ball", text: "Kick a ball about. He'll go in goal.", open: () => true },
-  cards_jiro: { who: "jiro", title: "Play cards", text: "Play cards with him. He's a bad loser.", open: () => true },
-  noodles_jiro: { who: "jiro", title: "Make noodles", text: "Make noodles with him. He has a ruler.", open: () => true }
+  wrestle_elias: { who: "elias", title: "Arm wrestle", text: "Arm wrestle Elias. He says that he's never lost.", open: () => !hisShut("elias") },
+  rounds_elias: { who: "elias", title: "Walk his rounds", text: "Walk Elias's rounds with him. He starts at four in the morning.", open: () => !hisShut("elias") },
+  drink_tomas: { who: "tomas", title: "Have a drink", text: "Have a drink with Tomas. He made it himself.", open: () => true },
+  ball_tomas: { who: "tomas", title: "Kick a ball", text: "Kick a ball about with Tomas. He'll go in goal.", open: () => true },
+  cards_jiro: { who: "jiro", title: "Play cards", text: "Play cards with Jiro. He's a bad loser.", open: () => true },
+  noodles_jiro: { who: "jiro", title: "Make noodles", text: "Make noodles with Jiro. He has a ruler.", open: () => true }
 });
 
 registerScenes((() => {

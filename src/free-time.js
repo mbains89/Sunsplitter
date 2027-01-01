@@ -130,7 +130,7 @@ function paintFreeTimeNow(who) {
   const box = document.getElementById("crew-sheet-now");
   if (!box || typeof box.append !== "function") return;
   box.replaceChildren();
-  if (!freeTimeOn() || !isAlive(who)) return;
+  if (!freeTimeOn() || !isAlive(who) || document.getElementById("choices").classList.contains("reveal-pending")) return; // an answer is still being read
   const buttons = freeTimeButtons(who);
   if (!buttons.length) { box.innerHTML = `<p class="crew-none">${escapeHtml(crew[who].first)} is busy just now.</p>`; return; }
   if (weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene)) box.innerHTML = `<p class="week-left">${weekLeftWords()}</p>`; // the page covers the one under the question

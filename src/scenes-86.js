@@ -196,7 +196,7 @@ So at half past eleven you go and look. It's Tomas. He's lying on the deck in a 
 
 ${state.flags.pair_grudge ? `You tell him you'd heard that the two of them had settled it.
 
-"We have," says Tomas. "We're settled. We still don't chat."` : `You tell him you'd heard that he wasn't speaking to Jiro.
+"We have," says Tomas. "We're settled. We still don't chat."` : `You tell him you'd heard that he wasn't speaking to Jiro, on account of Rourke.
 
 "I'm not speaking to him now," says Tomas. "I'm asleep."`}
 

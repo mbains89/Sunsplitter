@@ -86,7 +86,7 @@ const kept = run(`
     if (one.value) continue;
     const spot = one.at[0] === "corridor" ? "spine_late" : one.at.includes("corridor") ? "spine_late" : one.at[0], flags = { ["said_" + id]: value };
     if (at(spot, flags) !== id) wrong.push(id + "/" + value + ": is not said at " + spot);
-    for (const who of new Set([...(one.who || []), ...(line.who || [])])) {
+    for (const who of line.who && !line.who.length ? [] : new Set([...(one.who || []), ...(line.who || [])])) { // an empty list is a line about the one who's gone
       if (spot === "act3_lethal_lena_clock" || spot === "tomas_break" || spot === "act3_reckoning_cut") continue; // that person's own scene
       if (at(spot, flags, [who])) wrong.push(id + "/" + value + ": said with " + who + " dead");
     }
