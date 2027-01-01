@@ -80,7 +80,7 @@ const rt2 = createStressRuntime(ROOT), whole = JSON.parse(rt2.evaluate(`JSON.str
         if (seen[seen.length - 1] !== state.scene) seen.push(state.scene);
         if (!open.length) { bad.push(p + "." + n + " stuck at " + state.scene); break; } const from = kind.length ? kind : open; from[Math.floor(rnd() * from.length)].onclick(); }
       t.runs++; if (!document.getElementById("ending-title").textContent) bad.push(p + "." + n + " has no ending");
-      const f = state.flags, had = CALL_KEYS.filter(who => callsOf("calls_had").includes(who) || f[OWN_ALARMS[who]]);
+      const f = state.flags, had = CALL_KEYS.filter(who => flagList("calls_had").includes(who) || f[OWN_ALARMS[who]]);
       for (const who of Object.keys(OWN_ALARMS)) if (f[OWN_ALARMS[who]] && !f[OWN_ALARMS[who] + "_end"] && isAlive(who) && !nearlyAlone()) bad.push(p + "." + n + ": " + OWN_ALARMS[who] + " has no second half");
       const alarms = Object.keys(CALL_AT), twice = alarms.filter(id => seen.filter(x => x === id).length > 1), straight = seen.filter((id, i) => i && alarms.includes(id) && Object.values(OWN_ALARMS).includes(seen[i - 1]));
       if (twice.length || straight.length) bad.push(p + "." + n + ": twice " + twice + ", straight after another's " + straight);

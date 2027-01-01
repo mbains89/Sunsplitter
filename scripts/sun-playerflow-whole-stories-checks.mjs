@@ -52,6 +52,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], W = 
   for (const who of two) { if (who === "tomas") continue; state.romance[who] = true; say(!leftOwed().some(l => l.who === who), "D: a partner is owed " + who); state.romance[who] = false; kill(who, "test"); say(!leftOwed().some(l => l.who === who), "D: the dead " + who); }
   start({ junctionChoice: "none", had_sela: "asked", had_tomas: "too" }, ["act3_crisis_declare", "offshift_open", "ladle_hers"]);
   say(nowAtSupper() === "tomas" && !leftOwed().some(l => l.who === "tomas") && /eating while it's hot/.test(text("faction_split")), "D: the supper tells of whoever is owed, and nobody has both: " + nowAtSupper());
+  for (const who of W) if (!["tomas", "amara"].includes(who)) kill(who, "test"); // so few that he would be among those shown
+  say(nowAtSupper() === "tomas" && leftOwed().map(l => l.who).join() === "amara", "D: two are left, and the supper has one of them: " + leftOwed().map(l => l.who));
   // E.
   const quiet = {}; for (let i = 0; i < 200; i++) { Math.random = seededRandom(i * 131 + 3); beginFreshCampaign({ persist: false }); cancelCinematic(); for (const key of state.flags.own.split("-")) if (!Object.values(OWN_ALARMS).includes(key)) quiet[ownWho(key)] = (quiet[ownWho(key)] || 0) + 1; }
   for (const who of ["lena", "elias", "sela"]) for (const other of ["mira", "tomas", "amara", "jiro", "vess"]) say((quiet[who] || 0) < (quiet[other] || 0), "E: " + who + " before " + other + " " + JSON.stringify(quiet));

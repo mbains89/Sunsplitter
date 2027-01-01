@@ -20,6 +20,7 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       begin(Number(round)); delete state.flags.orders; const own = at(id); if (others(own).length) wrong.push(name + ": in a run without the big orders");
       state.flags.orders = "big"; const list = at(id), mine = others(list)[0]; if (!mine) { wrong.push(name + ": isn't there"); continue; }
       if (list.length !== own.length + (order.instead ? 0 : 1)) wrong.push(name + ": another number of buttons");
+      for (const flag of order.drop || []) if (flag in mine.flag) wrong.push(name + ": writes " + flag + ", as the order that it replaces does");
       if (first(mine.text) > 6) wrong.push(name + ": too many words on the button");
       if (!scenes[mine.next]) wrong.push(name + ": goes to " + mine.next);
       if (own.some(c => c.text === mine.text)) wrong.push(name + ": the words of another order");

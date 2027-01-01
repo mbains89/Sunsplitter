@@ -59,7 +59,7 @@ function crewIsClose() { return bigRun() && state.cohesion >= CLOSE_CREW; }
 // The scene's buttons, with the crew's own way next to the order that it copies (showScene, src/engine.js).
 function askTheCrew(id, list) {
   const ask = crewIsClose() && visibleLivingCrewCount() >= 3 && Object.prototype.hasOwnProperty.call(ASK_THE_CREW, id) && ASK_THE_CREW[id];
-  const at = ask ? list.findIndex(c => !c.tag && ask.as({ ...c, flag: c.flag || {} })) : -1;
+  const at = ask ? list.findIndex(c => !c.tag && byOrder(ask.as)(c)) : -1;
   if (at < 0 || list.some(c => otherRow(id, c)) || list.filter(choiceHasItsPeople).length >= ASK_ROOM_FOR || !choiceHasItsPeople(list[at]) || ![...ask.who, ...ask.near || []].every(isAlive)) return list;
   const { effects, requires, reply, ...order } = list[at], carried = Math.min(CREW_CARRIED_MAX, Number(state.flags.crew_carried || 0) + 1);
   const made = { ...order, text: ask.text, reply: ask.reply, tag: "carried", flag: { ...order.flag, crew_carried: String(carried) } };

@@ -216,7 +216,7 @@ He stands there with the wet cloth, and he looks at the place. Then he looks rou
 // One of the scene's own answers, in other words. What it costs and what it writes stay as they are unless `other` says so.
 function sameOrder(id, n, text, other) { return { ...scenes[id].choices[n], text, ...other }; }
 function talkNow() {
-  const [name, n] = String(state.flags.talk || "").split("-"), key = TALKS[name] ? name : "stores", at = Math.min(Number(n) || 1, TALKS[key].says.length);
+  const [name, n] = flagList("talk"), key = TALKS[name] ? name : "stores", at = Math.min(Number(n) || 1, TALKS[key].says.length);
   return { key, ...TALKS[key], last: at === TALKS[key].says.length, now: TALKS[key].says[at - 1] };
 }
 // The button that starts it, for the end of the scene's own list. An older run hasn't got it.

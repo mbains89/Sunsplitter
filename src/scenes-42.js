@@ -48,7 +48,7 @@ function drawStoresKeepers() {
 }
 // The living ones. Empty in a run that never had the scene, or that had it before they were named.
 function storesKeepers() {
-  return String(state.flags.stores_who || "").split("-").filter(who => STORES_KEPT[who] && isAlive(who));
+  return flagList("stores_who").filter(who => STORES_KEPT[who] && isAlive(who));
 }
 // time_pass: what became of it.
 function storesPassedText() {

@@ -177,7 +177,7 @@ function closingOthersLine(title, near) {
   if (!near || near.away || !near.partner) return "";
   const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
   if (!others.length) return "";
-  const names = inWords(others.map(crewFirstName)), one = others.length === 1;
+  const names = namesOf(others), one = others.length === 1;
   if (title === "The Quiet Ship") return `\n\n${names} ${one ? "was" : "were"} on your other side. Nobody had to ask whose turn it was.`;
   if (title === "Landfall") return `\n\n${names} ${one ? "has" : "have"} come round to your other side, out of the wind. There's one blanket, and it's been round everybody twice.`;
   if (title === "The Way Back") return ` ${names} ${one ? "has" : "have"} your other side, and nobody has had to ask for room.`;

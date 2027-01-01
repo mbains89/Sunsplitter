@@ -31,7 +31,7 @@ for (const old of ["stores_bare", "hull_spent"]) { const { due } = LATER_SCENES[
 
 // ─── Seen coming ───
 
-const dryToldOf = () => String(state.flags.dry_told || "").split("-").filter(Boolean);
+const dryToldOf = () => flagList("dry_told");
 function dryWarning(kind) {
   const says = kind === "hull" ? { mira: `Mira: We're down to the last good plates. If the hull gets to ten, the aft hold comes off the back of the ship.`, elias: `Elias: The hull's nearly gone. At ten percent we lose the aft hold.` }
     : { tomas: `Tomas: I do the sums for the food every night, and they've started to frighten me. If the stores get to ten, there's no supper, for anybody.`, elias: `Elias: The stores are nearly gone. At ten percent there's no supper. I've counted twice.` };
@@ -82,11 +82,10 @@ function dryCause(kind) {
 
 const dryTrusting = () => opinionCrew().filter(trustsYou).sort((a, b) => opinionScore(b) - opinionScore(a));
 const dryEnough = () => dryTrusting().length * 2 >= opinionCrew().length;
-const dryNames = list => inWords(list.map(crewFirstName));
 // Who would, and whether that's enough of you; `away` is where whoever is wary of you has got to.
 function dryWho(would, tooFew, away) {
   const yes = dryTrusting(), no = refusers();
-  return `${yes.length ? `${dryNames(yes)} would ${would}. ${dryEnough() ? "That's enough." : tooFew}` : `Nobody would ${would}.`}${no.length ? ` ${dryNames(no)} ${no.length > 1 ? "are" : "is"} ${away}` : ``}`;
+  return `${yes.length ? `${namesOf(yes)} would ${would}. ${dryEnough() ? "That's enough." : tooFew}` : `Nobody would ${would}.`}${no.length ? ` ${namesOf(no)} ${no.length > 1 ? "are" : "is"} ${away}` : ``}`;
 }
 // What one of them says when it's over: whoever trusts you most, and somebody else in the other crisis.
 function drySays(lines, not) { const yes = dryTrusting(), who = yes.find(key => key !== not) || yes[0]; return who ? [{ who, text: lines[who] }] : []; }
@@ -142,7 +141,7 @@ ${says ? `${crewFirstName(says)}: So it's hands, or a wall off the vault, or we 
     },
     asks: () => [whyNotAsk()].filter(Boolean),
     get choices() {
-      const enough = dryEnough(), no = refusers(), away = no.length ? `${dryNames(no)} ${no.length > 1 ? "come" : "comes"} out to look at it, and then at you.` : `Everybody comes out to look at it. Nobody looks at you.`;
+      const enough = dryEnough(), no = refusers(), away = no.length ? `${namesOf(no)} ${no.length > 1 ? "come" : "comes"} out to look at it, and then at you.` : `Everybody comes out to look at it. Nobody looks at you.`;
       return [
         enough ? { text: "Hold the frame together. All night.", next: "later_back", effects: { integrity: 14, ...whatThereIs({ supplies: 4 }) }, flag: { hull_end: "held" },
           reply: [`You take it in turns, an hour each on the jacks. At four it gets very loud, and nobody lets go. By six it's mended.`, ...drySays(HELD_SAYS)] }

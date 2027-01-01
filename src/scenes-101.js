@@ -23,8 +23,7 @@
 // CHRONOLOGY: VC-10, inside the crisis.
 // ═════════════════════════════════════════════════════════════════
 
-const CRISIS_OTHERS = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-function crisisOthers() { return CRISIS_OTHERS.filter(isAlive); }
+function crisisOthers() { return LIVING_CREW_KEYS.filter(isAlive); }
 // Everybody aboard, with the Commander, as a word.
 function crisisHeads() { return ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][crisisOthers().length]; }
 function leftFirst() { return ["tomas", "jiro", "vess"].find(leftBehind) || ""; }

@@ -1,6 +1,17 @@
 // Sunsplitter — scenes-48.js
 // 0.28.1c size hygiene. Pure mechanical. crewpairs: open + lena + elias
 // Strict scene shape only: text | choices | onEnter | image
+const HOUR_DOORS = {
+  lena: ["Answer the medbay channel.", "offshift_lena"],
+  elias: ["Answer the two knocks.", "offshift_elias"],
+  mira: ["Go to junction seventeen.", "offshift_mira"],
+  tomas: ["Go up and eat with Tomas.", "offshift_tomas"],
+  amara: ["Go and see about the light in hydroponics.", "offshift_amara"],
+  jiro: ["Go and sit down, and hear Jiro's numbers.", "offshift_jiro"],
+  sela: ["Attend at yellow.", "filters_stencil"],
+  vess: ["Go and see what Vess is holding for you.", "offshift_vess"]
+};
+
 registerScenes({
 
   // L-026: zero-eligible bypass and one-eligible auto-route are defensive
@@ -18,37 +29,30 @@ registerScenes({
         return "faction_split";
       }
       if (eligible.length === 1) {
-        return eligible[0] === "sela" ? "filters_stencil" : "offshift_" + eligible[0];
+        return HOUR_DOORS[eligible[0]][1];
       }
       // ≥2: render asks
     },
     get text() {
       const told = toldOtherwise("offshift_open"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
-      const asks = hourAsks();
       let t = `The ship's quiet. It isn't that anything has stopped. Somebody has gone round and turned things down, so that you'd have an hour.\n\n`;
-      if (asks.includes("lena")) t += `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.\n\n`;
-      if (asks.includes("elias")) t += `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.\n\n`;
-      if (asks.includes("mira")) t += `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.\n\n`;
-      if (asks.includes("tomas")) t += bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
-        : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.\n\n`;
-      if (asks.includes("amara")) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.\n\n`;
-      if (asks.includes("jiro")) t += `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.\n\n`;
-      if (asks.includes("sela")) t += `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.\n\n`;
-      if (asks.includes("vess")) t += `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.\n\n`;
+      t += hourLines({
+        lena: `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.`,
+        elias: `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.`,
+        mira: `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.`,
+        tomas: bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.`
+          : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.`,
+        amara: `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.`,
+        jiro: `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.`,
+        sela: `Sela has put a note where you'd be sure to step on it.\n\nSela: I will perform the ritual at yellow. I am asking you to attend. I have never asked anyone before.`,
+        vess: `Vess: Query from the relay bay, non-urgent. One item, held for your review. It'll keep. Until it doesn't.`
+      });
       t += lateHourToCome() ? `There'll be a light on under another door for a good while after this one.\n\nYou've got one hour. Whose door do you open first?` : `You've got one hour, and that's enough for one door. Whose?`;
       return t;
     },
     get choices() {
-      const c = [], asks = hourAsks();
-      if (asks.includes("lena")) c.push({ text: "Answer the medbay channel.", next: "offshift_lena" });
-      if (asks.includes("elias")) c.push({ text: "Answer the two knocks.", next: "offshift_elias" });
-      if (asks.includes("mira")) c.push({ text: "Go to junction seventeen.", next: "offshift_mira" });
-      if (asks.includes("tomas")) c.push({ text: "Go up and eat with Tomas.", next: "offshift_tomas" });
-      if (asks.includes("amara")) c.push({ text: "Go and see about the light in hydroponics.", next: "offshift_amara" });
-      if (asks.includes("jiro")) c.push({ text: "Go and sit down, and hear Jiro's numbers.", next: "offshift_jiro" });
-      if (asks.includes("sela")) c.push({ text: "Attend at yellow.", next: "filters_stencil" });
-      if (asks.includes("vess")) c.push({ text: "Go and see what Vess is holding for you.", next: "offshift_vess" });
+      const c = hourAsks().map(who => ({ text: HOUR_DOORS[who][0], next: HOUR_DOORS[who][1] }));
       // SUN-WATCH-EXIT-01 (pending item 22, ruled 2026-11-25): the hour can be declined, by the
       // zero-door route above (junctionChoice "none", an existing value, then faction_split). "none"
       // opens no late hour, so the exit shows only when no living partner has one still to come

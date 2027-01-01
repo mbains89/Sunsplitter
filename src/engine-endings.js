@@ -162,7 +162,7 @@ function resolveEnding() {
   const debt = relationshipDebtors();
   if (debt.length) {
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
-    text += `\n\n${inWords(debt.map(crewFirstName))} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
+    text += `\n\n${namesOf(debt)} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
   }
   const words = endingLastWords(title), closing = endingClosing(title), others = notNamedLine(title, [text, words, closing].join(" "));
   if (others) text += `\n\n${others}`;
@@ -920,7 +920,7 @@ function closestLiving() {
   const partner = k => !!(state.romance[k] || (k === "tomas" && state.romance.amara_tomas) || (k === "amara" && state.romance.amara_tomas));
   const affinity = k => state.affinity[k] || 0;
   const last = lastPrivateHour(), picked = pickedLastNight();
-  const near = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]
+  const near = LIVING_CREW_KEYS
     .filter(k => isAlive(k) && (partner(k) || affinity(k) >= 30))
     .sort((a, b) => (partner(b) - partner(a)) || ((b === picked) - (a === picked)) || (partner(a) ? sharedHistory(b) - sharedHistory(a) : (b === last) - (a === last)) || (affinity(b) - affinity(a)));
   // The night that Elias and you put it right (src/scenes-78.js) stands for the promise that was broken before it.
