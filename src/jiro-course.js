@@ -25,7 +25,7 @@ Mira: It's down again. A little every night, and nobody signed for it. Is that y
 
 Jiro: Yes. The ship drifts. I burn a little, and then we can still reach the planet.
 
-Jiro: I read the number out at supper, every evening. Elias said "thank you".
+Jiro: I read the number out at supper, every evening. Elias thanked me for it.
 
 Mira: You read out a number. You never said that you were spending my fuel.
 
