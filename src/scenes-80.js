@@ -503,16 +503,16 @@ Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT
       const told = toldOtherwise("names_up"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
       return namesText({
-        start: `The all-ship speaker wakes you. It's Vess, reading out everybody who was on her ship. She reads a name, and then she says one thing about them. After each one there's a gap, and in the gap there's a small wet scraping sound.
+        start: `The all-ship speaker wakes you. It's Vess, reading out everybody who was on her ship, with one thing about each of them. In the gaps there's a small wet scraping sound.
 
 Vess: Couldn't whistle. Took sugar. Owed me a pencil.`,
         dawn: `You have heard this once before, with your hand on a cold lever. Nobody else has.`,
-        found: `You find them in the spine. Vess is walking backward with the handset on a long wire. Sela's on her knees in front of her with a brush. There's a yellow circle on the wall for each name. They go back round the bend, and you can't see where they start.
+        found: `You find them in the spine. Vess has the handset on a long wire, and Sela has a brush. There's a yellow circle on the wall for each name, all the way back round the bend.
 
-Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually. I don't know why I said that.`,
+Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually.`,
         both: `Sela: We have also compared notes about you.\n\nVess: It was very informative.`,
-        straight: `There's one left. Vess presses the key.\n\nVess: My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
-        silent: `There's one left. Vess presses the key.\n\nVess: My mother.\n\nThen she doesn't say anything. The whole ship can hear her not saying it. Sela waits with the brush up. She looks as if she could wait all night.`,
+        straight: `Vess: There's one left. My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
+        silent: `Vess: There's one left. My mother.\n\nThe whole ship can hear her not saying anything else. Sela waits with the brush up.`,
         ask: `Sela: We did not ask you first. May we finish?`
       });
     },
@@ -523,11 +523,11 @@ Vess: I used to do this by myself. It takes half as long with two. No. It takes 
     ].filter(ask => isAlive(ask.who)),
     choices: [
       { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },
-        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. It doesn't come out round.\n\nSela: It is recognizable.` }] },
+        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go.\n\nSela: It is recognizable.` }] },
       { text: "\"When you've done hers, do ours.\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "ours" }, lean: { living: 1 }, trust: { sela: 4, vess: 4 },
-        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `Vess: Noted.\n\nShe presses the key and reads his name again, with that after it.` }] },
+        reply: [`They start with Rourke, and nobody has a fact ready. Then somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `Vess: Noted.` }] },
       { text: "\"Turn it off. People are asleep. And scrub the wall.\"", next: "lives_back", effects: { integrity: 2, cohesion: -3 }, flag: { names_up: "scrubbed" }, trust: { sela: -6, vess: -6 },
-        reply: [`They scrub from opposite ends. When they meet in the middle they look at each other and start to laugh, and they can't stop. Neither of them will tell you why. The yellow doesn't all come off.`] }
+        reply: [`They scrub from opposite ends. When they meet in the middle they start to laugh, and neither of them will tell you why. The yellow doesn't all come off.`] }
     ]
   }
 });

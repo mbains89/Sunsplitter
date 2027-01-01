@@ -60,9 +60,9 @@ for (const { dead, text, choices, telling } of out.rows) {
     assert.doesNotMatch(all, new RegExp(`(says|asks) ${NAMES[w]}|^${NAMES[w]}: |${NAMES[w]} (says|asks|counts|worked)`, "m"), `${at}: ${w} is dead and speaks`);
   }
   const left = 8 - dead.length;
-  assert.equal(/you've all come down|Nobody has owned up/.test(text), left > 1, `${at}: the crowd`);
+  assert.equal(/You've all come down|Nobody has owned up/.test(text), left > 1, `${at}: the crowd`);
   assert.equal(/There was nobody to take the other end/.test(text), left === 0, `${at}: alone`);
-  assert.equal(/Everybody has gone round|somebody else in it/.test(all), left > 1, `${at}: the crowd in the answers`);
+  assert.equal(/with somebody else in it/.test(all), left > 1, `${at}: the crowd in the answers`);
   assert.equal(/The lower ring is still shut/.test(text), dead.includes("sela") && dead.includes("amara") && dead.includes("lena") && dead.length === 3, `${at}: the ring`);
   assert.equal(choices.length, 3);
 }

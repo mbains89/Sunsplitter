@@ -921,9 +921,9 @@ const LATE_WEAR_LINES = {
     `The heat has got into the dry store. You can smell which crates.`,
     `A frame at the bow has gone soft already, and the dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
-    `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
-    `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
-    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+    `The pot's smaller, and the hull creaks through supper.`,
+    `The pot's half-empty, and you can hear the hull.`,
+    `There's less soup, more draft, and people are snapping.`)
 };
 
 function wearsAt(id) {
