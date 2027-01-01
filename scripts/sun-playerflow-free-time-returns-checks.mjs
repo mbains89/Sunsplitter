@@ -21,7 +21,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], say 
     say(JSON.stringify(values) === JSON.stringify(Object.keys(HANG_BACK[id])), "A: " + id + " writes " + values);
     for (const [value, line] of Object.entries(HANG_BACK[id])) { lines++; for (const trust of [60, 0]) { start({ ["said_" + hangWord(id)]: value }); state.trust[who] = trust;
       const told = hangBackLine(hangWord(id)), quoted = hangQuoted(told), at = "A: " + id + "." + value + (trust ? "" : ", wary") + ": ";
-      say(told.startsWith(crew[who].first.replace("Brother ", "") + ": "), at + "who says it"); say(words(told) <= (trust ? 41 : 52), at + words(told) + " words"); say(isWary(who) === !trust, at + "not wary");
+      say(told.startsWith(crew[who].first.replace("Brother ", "") + ": "), at + "who says it"); say(words(told) <= 41 && !/"/.test(told), at + words(told) + " words"); say(isWary(who) === !trust, at + "not wary");
       say(quoted.includes(" says " + crewFirstName(who) + ".") && (quoted.match(/"/g) || []).length % 2 === 0 && !/,,|\\.,/.test(quoted), at + quoted); say(!/\\u2014/.test(told), at + "a long dash");
       if (who === "sela") say(!/\\w'(t|s|m|d|ll|re|ve)\\b/.test(told), at + "Sela shortens a word"); if (who === "amara") say(/\\blove\\b/.test(told) === !!trust, at + "love"); } } }
   // B.

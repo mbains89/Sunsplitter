@@ -42,7 +42,7 @@ const HANG_BACK = {
     gentle: `Tomas: You let me save one. I knew it, and you knew that I knew. I've decided to count it. That's one save, for the whole voyage.`,
     straight: `Tomas: You shot straight at me, and I saved it with my stomach. There's a mark, the shape of a sock. I've shown it to the beans. They were the nearest.`,
     told: `Tomas: You told me which way to dive, and I didn't believe you. You weren't lying to me. I've thought about that more than you'd suppose, for a game with socks.`,
-    shut: `Tomas: We played with our eyes shut, you and I, and the ship found the ball. It has told me where it is three times since. I've left it there. It likes to be asked.`
+    shut: `Tomas: We played with our eyes shut, you and I, and the ship found the ball. It has told me where three times since. I've left it there. It likes to be asked.`
   },
   cards_jiro: {
     beat: `Jiro: You beat me at cards, and I measured the pack. It was one card thin. I'd been sitting on it. It was a two. You'd still have won.`,
@@ -72,7 +72,7 @@ const HANG_BACK = {
     push: `Lena: You lost to me on the trolleys, and you did every one of the bedpans. You did them properly, too. I've had interns cry over less.`,
     grab: `Lena: You grabbed my trolley, and we both went into the wall. One of my wheels squeaks now. Patients can hear me coming. It's ruining me.`,
     should: `Lena: You asked me if I ought to be racing trolleys, and I said no. I've asked myself the same about the stairs since. I went up them anyway.`,
-    faster: `Lena: You said "faster," so I ran the whole corridor with you on a trolley. My legs hurt for two days. I've written it down as exercise. It was fun.`,
+    faster: `Lena: You said 'faster,' so I ran the whole corridor with you on a trolley. My legs hurt for two days. I've written it down as exercise. It was fun.`,
     patient: `Lena: You pushed me down the corridor, and I told you how to steer. You were too wide on the bend. I've been waiting to tell you since.`,
     corner: `Lena: Show me that elbow. I drove you into a corner on a trolley, so it's mine to look at. It's gone yellow. Yellow's good. You can have it back.`
   },
@@ -110,16 +110,16 @@ const HANG_BACK = {
   },
   race_sela: {
     race: `Sela: I beat you up the long ladder with my foot. I have thought about whether a foot counts. I have decided that it does. I wanted to tell you in person.`,
-    let: `Sela: You let me win on the ladder, and I made you race me again. I have been let off things before. I have not often been let win. I did not know what it was.`,
+    let: `Sela: You let me win on the ladder, and I made you race me again. I have been let off things. I had not been let win before. I did not know what it was.`,
     paint: `Sela: You carried my paint for two days, because you lost to me. I carry it myself now. It is heavier than I remembered. You did not once say so.`,
     bolt: `Sela: I beat you to the bolt, and I rang it three times. I have been asked not to ring it again. I rang it once more, to say that I had heard.`,
-    spoon: `Sela: You threw your spoon at the bolt from the ninth rung, and I had to let it count. I have practiced throwing since. I have hit the bolt once. I have also hit a lamp.`,
+    spoon: `Sela: You threw your spoon at the bolt from the ninth rung, and I let it count. I have practiced since. I have hit the bolt once. I have also hit a lamp.`,
     sure: `Sela: You told me that I was very sure of myself. I was sure of something else this morning, and I was wrong. I still liked it better than not being sure.`
   },
   swear_sela: {
-    bloody: `Sela: You taught me "bloody hell." I have said it to a hatch that had stuck. It opened. I said good evening to it afterward, to be fair.`,
+    bloody: `Sela: You taught me 'bloody hell.' I have said it to a hatch that had stuck. It opened. I said good evening to it afterward, to be fair.`,
     worst: `Sela: I still have the word that you whispered to me. I nearly used it on Tuesday. I looked at what had happened, and I decided that it was not bad enough.`,
-    own: `Sela: You told me to make up a swear word of my own. I hit my thumb yesterday, and I said "custard." It helped. I do not think that I could eat any now.`,
+    own: `Sela: You told me to make up a swear word of my own. I hit my thumb yesterday, and I said 'custard.' It helped. I do not think that I could eat any now.`,
     bang: `Sela: You showed me that swearing is in the hand. I have hit the table twice since. The second time there was nothing wrong. I only liked it.`,
     sleeve: `Sela: You taught me to swear into my sleeve. It is very useful at supper. Lately I am asked if I have a cough.`,
     need: `Sela: You told me that I do not have to swear. I have sworn once every day since. I like it best on the days when nothing has gone wrong.`
@@ -147,8 +147,8 @@ const HANG_WORDS = Object.fromEntries(Object.keys(HANG_BACK).map(id => [hangWord
 function hangBackFlag(id, at) { const key = at < 3 && Object.keys(HANG_BACK[id] || {})[at + (hangoutAgain(id) ? 3 : 0)]; return key ? { flag: { [`said_${hangWord(id)}`]: key } } : {}; }
 // Somebody who is wary of you says so first, and Amara stops saying "love". A broken promise is another matter: then nobody chats about a game.
 const HANG_COLD = {
-  lena: `I'm still not speaking to you. This is medical.`, elias: `We don't agree, you and I. This is separate.`, mira: `I'm still angry with you. This is about something else.`, tomas: `I can't say that I'm easy with you, Commander. I can still say this.`,
-  amara: `Commander. Don't go thinking that this is me being nice.`, jiro: `I still don't agree with you. This is another subject.`, sela: `I have not decided about you. This is something else.`, vess: `Logged: I'm still cross with you. Next item.`
+  lena: `I'm still cross. This is medical.`, elias: `We don't agree, you and I.`, mira: `I'm still angry. Different subject.`, tomas: `Commander. I'm not easy with you yet.`,
+  amara: `Commander. This isn't me being nice.`, jiro: `I still don't agree with you. Separately.`, sela: `I have not decided about you.`, vess: `Logged: still cross with you. Next item.`
 };
 function hangLine(id, line) {
   const who = hangWho(id);
@@ -163,7 +163,7 @@ function hangMaySay(word) {
 // `Lena: One. Two.` as a screen that isn't a conversation has it.
 function hangQuoted(line) {
   const [, name, first, rest] = line.match(/^(\w+): (.+?[.?!])(?: (?=[A-Z])(.+))?$/);
-  return `"${first.replace(/"/g, "'").replace(/\.$/, ",")}" says ${name}.${rest ? ` "${rest.replace(/"/g, "'")}"` : ""}`;
+  return `"${first.replace(/\.$/, ",")}" says ${name}.${rest ? ` "${rest}"` : ""}`;
 }
 // The rows of SMALL_ANSWERS. The supper before the last day (faction_split) is a conversation, so there they say it as it's written.
 const HANG_ROWS = Object.fromEntries(Object.entries(HANG_BACK).map(([id, lines]) => [hangWord(id), {
