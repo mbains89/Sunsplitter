@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Things that an order spent, moved or let die, and what is still said about them. Drives the real scripts.
+// - When everybody has moved in behind the vault, the frozen ring isn't where they all sleep, but somebody may.
 // - With the garden gone into the air, nobody talks to the plants, and nobody has a leaf in their hair.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -17,6 +18,10 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     start({ breath_answer, reckon: "suppress" }); is("talking to the plants, " + breath_answer, text("reckon_suppress").includes("talks to the plants") === !dead);
     start({ breath_answer, round: "2", vault_sacrifice: "behind", behind: "garden" }); is("a bean leaf, " + breath_answer, text("faction_split").includes("bean leaf") === !dead);
   }
+
+  // Everybody sleeps behind the vault, and one heater is left on in the ring.
+  start({ round: "2", vault_sacrifice: "behind" }); is("somewhere to lie down in the ring", text("behind_vault").includes("one heater")); is("the heat through a frozen ring", !text("custody_hub").includes("where we sleep"));
+  start({}); is("the heat through the ring", text("custody_hub").includes("the ring's where we sleep"));
   return errors;
 })())`));
 assert.deepEqual(errors, []);
