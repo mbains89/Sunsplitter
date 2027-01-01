@@ -62,7 +62,7 @@ assert.match(out.seen["act3_lethal_mira_end love"], /holding her command key/);
 assert.equal(out.heard, 15);
 
 const played = run(`
-  const wrong = [], met = {};
+  const wrong = [], met = {}; calmRun = () => false; // SUN-FEWER-EMERGENCIES-01: with a later run's emergencies; a first run has fewer, and a check of its own
   for (let seed = 1; seed <= 50; seed++) {
     const rnd = seededRandom(seed * 5003);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "a"; cancelCinematic();
