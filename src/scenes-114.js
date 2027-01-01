@@ -18,7 +18,7 @@ BEFORE.coat = {
   slides: [
     { art: "images/art_r2_empty_berths.jpg", alt: "Two rows of made-up bunks with no one in them, bags left on the floor.",
       text: "You drove the pad bus for nineteen years. You took people out to the ships, and you told them to mind the step, and then you went back for the next lot." },
-    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, its hull plates torn open.",
+    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, a wide, short hull with its front torn open.",
       text: "On the last run the Commander got off to make a call, and didn't get back on. The jacket was still on the seat. It was a cold night, so you'd put it on. At the gate somebody said, \"Commander?\" You looked behind you. Then you said yes." },
     { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table. Somebody has hung the jacket up for you, where you'll see it when you open your eyes." }
