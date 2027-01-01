@@ -15,7 +15,7 @@
 // DEAD SPEECH/APPEARANCE: baths_hour redirects unless the partner is living and aboard. Everybody else is gated by isAlive.
 // CONSENT: everyone aboard is an adult, and every hour is asked for or agreed to on the page. Not a reward for a choice.
 // IMAGE: REUSE the partner's own shower plate. shower_amara.jpg and shower_vess.jpg are shown here for the first time.
-//   baths_evening REUSE custody_onset.jpg, cinema_evening room_cinema.jpg, or time_pass.jpg without Sela (people-free).
+//   baths_evening REUSE room_baths.jpg (Manraj, 2027-01-01), cinema_evening room_cinema.jpg, or time_pass.jpg without Sela (people-free).
 // CHRONOLOGY: VC-07 to VC-11, any evening after the vault.
 // ═════════════════════════════════════════════════════════════════
 
@@ -122,9 +122,9 @@ function roomsSupperChoices() {
 registerScenes({
 
   // PRE: the baths open, either corridor stop | WRITES: baths_night by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/custody_onset.jpg (people-free)
+  // IMAGE: REUSE images/room_baths.jpg (people-free)
   baths_evening: {
-    image: "images/custody_onset.jpg",
+    image: "images/room_baths.jpg",
     onEnter: () => { if (state.flags.baths_night) return "act3_spine_next"; },
     text: () => {
       const f = state.flags;

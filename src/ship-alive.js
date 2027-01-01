@@ -14,7 +14,7 @@
 // STATE WRITES: none.
 
 // In parts of the picture's width and height. y and tall: the cut, from the bow down. bow and drive: how wide it is at each end. lane: the spine.
-const SHIP_SHAPE = { wide: 780, high: 1140, y: 0.158, tall: 0.635, bow: 0.565, drive: 0.675, lane: 0.046, gap: 0.007 };
+const SHIP_SHAPE = { wide: 780, high: 1140, y: 0.172, tall: 0.645, bow: 0.64, drive: 0.64, lane: 0.046, gap: 0.007 };
 // A room that people live in, and the shut one beside it, from the bow to the drive.
 const SHIP_DECKS = [["bridge", "suits"], ["medbay", "surgery"], ["galley", "kitchen"], ["berths", "cinema"], ["garden", "baths"], ["vault", "archive"], ["engine", "lathe"]];
 const SHIP_ROOMS = { // what it's called, and the picture that you look into
