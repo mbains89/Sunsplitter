@@ -139,7 +139,7 @@ registerScenes({
       const both = isAlive("amara") && isAlive("elias");
       if (isAlive("amara")) t += `Amara: I was out on the second ring, with the manifest in my hands. There was still a line, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
       if (isAlive("elias")) t += both
-        ? `Elias: That was me. <He's reading the box, and not looking at her.> I had an order. Put my name in it.\n\nAmara: I don't want your name in it, Elias. I want theirs.\n\n`
+        ? `Elias: That was me.\n\nHe's reading the box, and not looking at her.\n\nElias: I had an order. Put my name in it.\n\nAmara: I don't want your name in it, Elias. I want theirs.\n\n`
         : `Elias: There was still a line when I shut that tube. I had an order, and I'd do it again. But there was a line. I'd like it put in.\n\n`;
       if (!both && isAlive("tomas")) t += `Tomas: I've sat with families. There'd be three stories of the one night, and nobody lying.\n\n`;
       t += `What goes in the box?`;
