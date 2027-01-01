@@ -331,6 +331,7 @@ function pulseChangedStatus(before) {
 function resetRunState() {
   cancelCinematic();
   turnPages = leftInOpening = null; // as in applySnapshot
+  turnLost = 0;
   loadedGameVersion = VERSION;
   Object.keys(state).forEach(k => { delete state[k]; });
   Object.assign(state, freshState());
