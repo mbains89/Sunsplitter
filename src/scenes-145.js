@@ -352,7 +352,7 @@ She has written a note to everybody aboard. I WAS WRONG ABOUT THE HEATER. M. SOL
         { text: "Tell everybody that she was right. You'll say so at supper.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_mira: "right" }, affinity: { mira: 4 }, trust: { mira: 9 }, remember: "Mira was right about the heater, and you said so in front of everybody.",
         reply: [{ who: "mira", text: `She listens to all of it with her head down. "It was ten past four," says Mira, when you've finished. "You left that out." She's red to the ears.` }] },
         { text: "Tell her to shout, next time. Numbers don't sound frightened.", next: "lives_back", flag: { had_mira: "shout" }, affinity: { mira: 7 }, trust: { mira: 5 }, remember: "Mira was right about the heater. You told her to shout next time.",
-        reply: [{ who: "mira", text: `"How loud?" says Mira. You tell her to try it. It brings two people running with fire extinguishers. "I see," she says. "That's much quicker."` }] }
+        reply: [{ who: "mira", text: `"How loud?" says Mira. You tell her to try it. ${livesOthers("mira").length > 1 ? `It brings two people running with fire extinguishers.` : livesOthers("mira").length ? `It brings ${crewFirstName(livesOthers("mira")[0])} running with a fire extinguisher.` : `Afterward you can both still hear it.`} "I see," she says. "That's much quicker."` }] }
       ];
       if (state.flags.want_mira === "apart") return [
         { text: "Sit down and listen to it. She could use the company.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_mira: "listen" }, affinity: { mira: 9 }, trust: { mira: 4 }, remember: "You sat in the dark with Mira, and listened to something that stayed mended.",

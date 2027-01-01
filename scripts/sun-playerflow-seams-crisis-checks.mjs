@@ -42,6 +42,12 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     is("nobody else, " + [alone, breath_word, breath_answer], /somebody|people|everyone/i.test(t) === !alone);
     is("the hull, " + alone, eveningOffers().some(c => c.next === "outside_lock") === !alone);
   }
+  for (const two of [true, false]) {
+    start({ want_mira: "on", evening: true }, {}, two ? LIVING_CREW_KEYS.filter(who => who !== "mira") : []);
+    const t = JSON.stringify([...scenes.six_percent.choices, ...scenes.offshift_mira.choices].map(c => c.reply));
+    is("the two of you, " + two, /two people running|there are people walking/.test(t) === !two);
+    is("the morning after, " + two, (scenes.debt_notice.onEnter() === "act3_spine_next") === two);
+  }
   // An order that the crew carried for you took nothing from the hull, so it isn't what broke it.
   for (const ask of [true, false]) {
     start({ hydro: "full", power: "burn", dry_told: "hull" }, { integrity: 4 });
