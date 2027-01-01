@@ -116,7 +116,7 @@ const SHIP_TOGETHER = [
   ["mira", "jiro", "bridge", "", `They're arguing about a number. It's the third one after the point.`],
   ["tomas", "sela", "garden", "", `Tomas is showing Sela how deep a seed goes. She's using a ruler.`]
 ];
-// Which room a door leads to, where the sound of its scene (SOUND_BED_BY_SCENE) doesn't say, or says another than its words do.
+// Which room a door leads to, where the sound of its scene (soundBedOf) doesn't say, or says another than its words do.
 const SHIP_DOOR_AT = {
   bond_tomas: "galley", share_mira: "bridge", pair_grudge_settle: "vault", pair_seal_ledger: "vault", pursuit_mira: "engine", tune: "vault", cold_water: "engine", quiet_sela: "vault", red_light_after: "vault", filters_stencil: "vault",
   words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden",
@@ -204,7 +204,7 @@ function shipCan(who, more) { return !(more?.hands && (pressHands(who) || postsH
 // One more with every visit.
 function shipTurn() { return spineWalks() + (Number(state.flags.evenings) || 0) + ({ act3_spine_next: 1, intimacy_window: 2, spine_late: 4, offshift_open: 6 }[state.scene] || 0); }
 function shipDoorPlace(c) {
-  const bed = SOUND_BED_BY_SCENE[c.next] || "corridor", place = SHIP_DOOR_AT[c.next] || SHIP_BED_AT[bed] || bed;
+  const bed = soundBedOf(c.next), place = SHIP_DOOR_AT[c.next] || SHIP_BED_AT[bed] || bed;
   return shipPlaceOpen(place) ? place : place === "suits" ? "engine" : "berths";
 }
 // Everybody aboard: { who: { place, pic, line, with } }.

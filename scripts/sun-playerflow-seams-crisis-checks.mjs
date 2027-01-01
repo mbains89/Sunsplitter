@@ -25,7 +25,7 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
 
   for (const telling of ["a", "b", "c"]) for (const affinity of [60, 0]) {
     start({ telling }); state.affinity.elias = affinity; state.trust.lena = -80;
-    const t = words("final_choice"), came = t.includes("Elias gets to you before you give the order");
+    const t = words("final_choice"), came = t.includes("Say it and I'll hold it, Commander");
     is("who is standing near, telling " + telling + ", " + affinity, came === (affinity > 0) && t.includes(came ? "Nobody else is standing very near you" : "Nobody is standing very near you"));
   }
 

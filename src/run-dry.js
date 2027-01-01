@@ -94,7 +94,7 @@ function aheadText(id, raw) {
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
 function aheadRule(stat) {
   if (!bigRun()) return "";
-  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${landingNeeds(stat)}% or more.` : "");
+  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${landingNeeds(stat)}% or more.${stat === "integrity" && holdOrder().deck4 && state.flags.patch !== "aborted" ? ` Turning for the planet will take ${holdOrder().cost.integrity}% first, because Deck 4 was never mended properly, and the landing needs the other ${LANDING_TAKES.integrity}%.` : ""}` : "");
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {
@@ -238,14 +238,14 @@ They look into the bowls, and then they look at you.`,
         dryEnough() ? { text: "Ask them what they've hidden.", next: "later_back", effects: { supplies: 14, cohesion: 2 }, flag: { stores_end: "asked" },
           reply: [`It goes on the table, one thing at a time. There's half a cheese, and forty-one packets of mustard. By the end of it people are laughing.`, ...drySays(GAVE_SAYS, state.flags.hull_end === "held" && dryTrusting()[0])] }
           : { text: "Ask them what they've hidden. Few of them will say.", next: "later_back", effects: { supplies: 2, ...whatThereIs({ cohesion: 10, integrity: 6 }) }, flag: { stores_end: "hungry" },
-            reply: [`You get a heel of bread and eleven sugar cubes. It goes round the table once. After that nobody has the strength to mend anything.`,
-              { who: fell, text: `On the sixth day ${her} falls off a ladder. ${her} had been giving that bowl away every night, and telling everybody that it was empty already.` },
+            reply: [`You get a heel of bread and eleven sugar cubes. After that nobody has the strength to mend anything.`,
+              { who: fell, text: `On the sixth day ${her} falls off a ladder. ${her} had been giving that bowl away every night.` },
               ...(isAlive("lena") && fell !== "lena" ? [{ who: "lena", text: `Lena: Nobody's going to die of it. But they'll remember it.` }] : [])] },
         { text: "Open the vault's feed tanks. It's the children's food.", next: "later_back", effects: { embryos: -8, supplies: 12 }, flag: { stores_end: "gel" }, lean: { living: 2 },
-          reply: [`It's pink, and it tastes of vitamins, and it was going to be somebody's first week. Everybody gets a mugful.`,
+          reply: [`It's pink, and it tastes of vitamins. Everybody gets a mugful.`,
             { who: "sela", text: `Sela: I have written down how many first weeks that was. I would like somebody other than me to know the number.` }] },
         { text: "Half bowls, and everybody rests. Nothing gets mended.", next: "later_back", effects: { supplies: 10, integrity: -8, cohesion: -2 }, flag: { stores_end: "half" }, lean: { living: 1 },
-          reply: [`For nine days the whole ship lies down. You can hear it creak, and nobody gets up to see what it was.`,
+          reply: [`For nine days the whole ship lies down. You can hear it creak.`,
             { who: "tomas", text: `Tomas: I read to them in the evenings. I got through two whole books, and nobody can remember the second one.` }] },
         ...(bareCabinet() ? [{ text: "Open Amara's cabinet. This is the very good reason.", next: "later_back", effects: { supplies: 11, cohesion: 3 }, flag: { stores_end: "cabinet" }, trust: { amara: 5 },
           reply: [isAlive("amara") ? { who: "amara", text: `Amara: It's six days, and there's a share for everybody, and they're all the same size. I did think that it'd be a grander reason, love.` }

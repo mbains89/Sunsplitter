@@ -307,6 +307,7 @@ const LANDFALL_SAID = {
     hands: n => `Jiro: ${landfallAim()}. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
     spent: () => `Jiro: ${landfallAim()}. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
     embryos: n => `Jiro: ${landfallAim()}. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
+    turn: (have, cost) => `Jiro: ${landfallAim()}. The hull's at ${have}. The turn takes ${cost} of that${thinDeck4()}. Braking needs thirty-five. We'd break up.`, // SUN-NEW-PLAYERS-02
     hull: () => `Jiro: ${landfallAim()}. The hull won't stand the braking. We'd get there, and we'd break up.`,
     crew: () => `Jiro: ${landfallAim()}. Landing takes a crew who do what the next person tells them. I've been to supper lately. We haven't got one.`,
     willing: n => `Jiro: ${landfallAim()}. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
@@ -319,6 +320,7 @@ const LANDFALL_SAID = {
     hands: n => `Mira: The drive will take us there. Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time.`,
     spent: () => `Mira: The drive will take us there. There's nothing to land. We spent the restart package on heat. I'm warm, so I can't complain about it accurately.`,
     embryos: n => `Mira: The drive will take us there. There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}.`,
+    turn: (have, cost) => `Mira: The drive will take us there. The hull's at ${have}. The turn costs ${cost}${thinDeck4()}. Braking needs thirty-five. I've tried that sum in every order there is.`,
     hull: () => `Mira: The drive will take us there. The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull.`,
     crew: () => `Mira: The drive will take us there. Landing takes people who hand each other numbers. This crew isn't handing each other the salt.`,
     willing: n => `Mira: The drive will take us there. Landing needs six people who'll do what you tell them. I asked everybody. It's ${n}.`,
@@ -331,6 +333,7 @@ const LANDFALL_SAID = {
     hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
     spent: () => `The landing plan is on the board. The first line of it asks for the restart package, and you spent that on keeping people warm.`,
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
+    turn: (have, cost) => `The landing plan is on the board. It says hull, ${have}. Turn, minus ${cost}${thinDeck4()}. Braking, thirty-five or more. Somebody has underlined the last one.`,
     hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
     crew: () => `The landing plan is on the board, in six columns, one for each station. People have put their names down, and other people have crossed them out.`,
     willing: n => `The landing plan is on the board, in six columns, one for each station. ${n === "none" ? "There are no names on it." : n === "one" ? "There's one name on it." : `There are ${n} names on it.`} The others have been asked.`,
@@ -341,11 +344,13 @@ const LANDFALL_SAID = {
 const NUMBER_WORDS = "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // up to a hundred
+// SUN-NEW-PLAYERS-02: the menu of the hull says thirty-five, so whoever has that, and loses it in the turn, is told where it goes.
+function thinDeck4() { return state.flags.ship_memory === "open_wound" ? ", because Deck 4 never got its seal" : state.flags.ship_memory === "jury_rig" ? ", because the patch on Deck 4 was cut thin" : ""; }
 function landfallSaid(cost, need) {
   // Somebody else reads it out when Jiro is wary of you: on the same screen he asks for that (LAST_ORDER_NO, src/opinions.js).
   const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !isWary("jiro"), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
-  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
+  if (why) return `${why === "hull" && state.integrity >= LANDING_TAKES.integrity ? said.turn(numberWord(state.integrity), numberWord(cost.integrity)) : said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
   return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }
@@ -838,6 +843,7 @@ function aboardFeatureLines(title) {
     bothEndingLine(), // SUN-BOTH-RIGHT-01
     courseEndingLine(), // SUN-COURSE-MAP-01 (L-068)
     stopsEndingLine(title), // SUN-COURSE-STOPS-01 (L-066)
+    givenEndingLine(), // SUN-FEWER-EMERGENCIES-01
     earlyEventsEndingLine(title), // SUN-EARLY-EVENTS-01 (L-067)
     troubleEndingLine(), // SUN-RESCUE-TROUBLE-01 (L-067)
     morePlacesEndingLine(title), // SUN-MORE-PLACES-01 (L-068)
@@ -979,14 +985,14 @@ function closestLiving() {
 
 // Said to the Commander just before the last order (final_choice, first arrival only).
 const BEFORE_LAST_ORDER = {
-  lena: `Lena gets to you before you give the order.\n\nLena: I'm not going to tell you what to order. I'm going to tell you I want to be awake for it. Whatever it is.\n\nShe straightens your collar, which was straight.`,
-  elias: `Elias gets to you before you give the order, and stands closer than he does on watch.\n\nElias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
-  mira: `Mira gets to you before you give the order.\n\nMira: I can give you load figures for every order on that board. I can't give you any for after. I'd like to see it. You can put my initials under that.`,
-  tomas: `Tomas gets to you before you give the order, with a bowl.\n\nTomas: Eat first, and then decide. I've had mine. I sat down for it, with everybody else, and I didn't count it.\n\nHe stays until the bowl is empty, and he does not ask what you will say.`,
-  get amara() { return `Amara gets to you before you give the order.\n\nAmara: I'd go back, love. There's a whole shift of mine on that pad with their bags packed. But you'll pick, and ${state.flags.breath_answer === "garden" ? "there's a tin of seed that will want" : "the beans will want"} water whichever way we go.`; },
-  jiro: `Jiro gets to you before you give the order.\n\nJiro: I have a fix, an error bar, and no opinion. Correction. I have one. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
-  sela: `Sela gets to you before you give the order.\n\nSela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
-  vess: `Vess gets to you before you give the order.\n\nVess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`
+  lena: `Lena: I'm not going to tell you what to order. I'm going to tell you I want to be awake for it. Whatever it is.`,
+  elias: `Elias: Say it and I'll hold it, Commander. Make it one you can sleep on.`,
+  mira: `Mira: I can give you load figures for every order on that board. I can't give you any for after. I'd like to see it.`,
+  tomas: `Tomas: Eat first, and then decide. I've had mine. I sat down for it, with everybody else, and I didn't count it.`,
+  get amara() { return `Amara: I'd go back, love. There's a whole shift of mine on that pad. But you'll pick, and ${state.flags.breath_answer === "garden" ? "there's a tin of seed that will want" : "the beans will want"} water whichever way we go.`; },
+  jiro: `Jiro: I have a fix, an error bar, and one opinion. You've been awake for thirty-one hours. Decide, and then go to sleep.`,
+  sela: `Sela: When it is done, come and sit with me at yellow. You do not have to tell me why you chose it. I will ask only whether you have eaten.`,
+  vess: `Vess: When you've decided, tell me before you log it. I've had enough last orders arrive as text.`
 };
 function beforeLastOrderLine() {
   const near = closestLiving(), home = homeLastOrderLine(near); // SUN-UNDER-PRESSURE-01
@@ -994,7 +1000,7 @@ function beforeLastOrderLine() {
   return near && !near.away ? `${BEFORE_LAST_ORDER[near.who]}\n\n` : "";
 }
 // SUN-SHORT-HUBS-01: one voice before the last order. Whoever is closest, or the crew about their vote, or the ship.
-function lastOrderPerson() { return (beforeLastOrderLine() || handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice"))).trim(); }
+function lastOrderPerson() { return (beforeLastOrderLine() || (refusers().length ? "" : handsFinalLine() || (nearlyAlone() ? "" : shipNote("final_choice")))).trim(); } // SUN-LESS-SLOG-01: a no is the voice, when there is one
 
 // The closing image, aboard: one for a partner, one for someone close who is not.
 const CLOSING_PARTNER = {
@@ -1115,7 +1121,7 @@ function endingClosing(title) {
     : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
-    : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);
+    : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || friendClosing(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);
   return title === "Fracture" && opinionCrew().filter(trustsYou).length * 2 < visibleLivingCrewCount() ? `Not everyone has pulled away. ${closing}${others}` : closing + others;
 }
 

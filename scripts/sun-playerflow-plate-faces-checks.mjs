@@ -27,7 +27,9 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       checked += 1;
       if (src) rendered.add(src);
       const faces = PLATE_FACES[src];
-      if (faces && !faces.every(isAlive)) bad.push(roster.label + " " + id + " -> " + src);
+      // SUN-BETTER-PICTURES-01: rourke_try tells the forty-three minutes before he dies, though entering it already counts him as dead. Only he is let through, only there.
+      const shownAlive = k => isAlive(k) || (id === "rourke_try" && k === "rourke");
+      if (faces && !faces.every(shownAlive)) bad.push(roster.label + " " + id + " -> " + src);
     }
   }
   // SUN-ART-R2-FALLBACKS-01: per-setting fallbacks are people-free plates and are actually reached.

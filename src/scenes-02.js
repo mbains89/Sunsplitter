@@ -58,11 +58,11 @@ registerScenes({
       if (!ringBothInside()) return [{ text: "Send them to triage. The cut is already paid.", next: "aftermath" }];
       return [
         { text: "\"Get Sela out first.\"", next: "aftermath", flag: { ring: "sela" }, trust: { amara: 6 }, affinity: { sela: 2 },
-          reply: [`Sela comes through with her arms over her head, the way you'd dive, and leaves a sleeve behind. Then she turns round and puts both hands back into the hole. She gets hold of Amara's wrist, and she keeps hold of it until the rest of the metal goes.`] },
+          reply: [`Sela comes through like a diver, and leaves a sleeve behind. Then she puts both hands back into the hole, and holds Amara's wrist until the rest of the metal goes.`] },
         { text: "\"Get Amara out first.\"", next: "aftermath", flag: { ring: "amara" }, trust: { sela: 6 }, affinity: { amara: 2 },
-          reply: [`Amara calls you something you haven't been called since school, and she comes. It takes two people to pull. Then there is only Sela in there, for as long as it takes to cut one more strip. When it falls, she's standing in the middle of the floor with her eyes shut. She's counting.`] },
+          reply: [`Amara calls you something you haven't been called since school, and she comes. When the last strip falls, Sela's standing in the middle of the floor with her eyes shut, counting.`] },
         { text: "\"Cut a bigger hole, and bring them both.\"", next: "aftermath", effects: { integrity: -2 }, flag: { ring: "both" }, trust: { amara: 3, sela: 3 },
-          reply: [`${isAlive("mira") ? "Mira goes" : "The torch goes"} straight through a frame that was holding up the deck above. It takes a minute and ten. When they come they come together, with their arms round each other, and it's a while before anybody can see which of them is hurt.`] }
+          reply: [`${isAlive("mira") ? "Mira goes" : "The torch goes"} straight through a frame that was holding up the deck above. They come out together, with their arms round each other, and it's a while before anybody can see which of them is hurt.`] }
       ];
     }
   },
@@ -77,10 +77,10 @@ registerScenes({
       names.push("Sela");
       // SUN-RING-VOICES-01: she had asked to be told.
       let t = (state.flags.said_wall === "asked"
-        ? `You say it to them first. It takes five words. Then you give the order.\n\nThe section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
-        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${inWords(names)} are dead.${state.promises.amara === "made" ? ` You'd promised Amara that you wouldn't vent anybody who was still breathing. It's in her book, with the date. The book is in there with her.` : ""}\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
+        ? `You say it to them first. It takes five words. Then you give the order. The section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
+        : `You give the order. The section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + ` Then only the sound of the ship.\n\n${inWords(names)} are dead.${state.promises.amara === "made" ? ` You'd promised Amara that you wouldn't vent anybody who was still breathing. It's in her book, with the date. The book is in there with her.` : ""}\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
       if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
-      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there.\n\nElias: I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}\n\nElias: It wants writing up, Commander. What do I write?`;
+      if (isAlive("elias")) t += `\n\nElias: I can put it down as a pressure failure. Only the people in this room know different. What do I write?`;
       else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
       return t;
     },
@@ -130,17 +130,15 @@ registerScenes({
     image: "images/press_wheel.jpg",
     get text() {
       if (!everybodyEarly()) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
-      return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. Behind the bent wall, Sela starts to cut their way out with Mira's torch. You can see the sparks, and then you can't.
+      return `You turn the wheel yourself. The ship's air starts to go to the lower ring. Behind the bent wall, Sela starts to cut their way out with Mira's torch. You can see the sparks, and then you can't.
 
 Sela: The torch has gone out. Please tell me which way it turns.
 
 Mira: Left. Then don't stop. It'll take you forty minutes.
 
-Lena: They've got air for that now. We haven't. Out here it's thirty minutes, for the four of us. I can put one of us to sleep. Asleep, you only use a third.
+Lena: They've got air for that now. We haven't. Out here it's thirty minutes, for the four of us. Asleep, you only use a third.
 
-She has the needle ready.
-
-Lena: Who sleeps?`;
+Lena: I can put one of us to sleep. Who is it?`;
     },
     get choices() {
       if (!everybodyEarly()) return [{ text: "Go and count everybody.", next: "aftermath" }];
@@ -150,7 +148,7 @@ Lena: Who sleeps?`;
         { text: "Elias. He said to vent it.", next: "aftermath", flag: { ring: "slept_elias" }, trust: { elias: 5, amara: 4 }, affinity: { amara: 2 },
           reply: [{ who: "elias", text: `Elias already has his sleeve rolled up. "I said to vent it," he says. "So it's me." He lies down on the deck, with his boots together.` }, { who: "amara", text: `"I can hear you through this door, you know," says Amara. "All of you."` }] },
         { text: "Nobody. We all lie down.", next: "aftermath", flag: { ring: "slept_none" }, trust: { elias: 3, mira: 3, lena: -2, amara: 2, sela: 2 },
-          reply: [`You lie in the corridor in a row, and nobody talks. At thirty minutes your fingers go blue. At thirty-eight a square of wall falls out, and Amara comes through it backward, and treads on Elias.`] }
+          reply: [`At thirty minutes your fingers go blue. At thirty-eight a square of wall falls out, and Amara comes through it backward, and treads on Elias.`] }
       ];
     }
   }

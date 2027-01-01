@@ -49,9 +49,7 @@ act3_lethal_tomas_end: {
   get text() {
     if (state.dying && state.dying.tomas === "refused the order and paid for it") {
       // SUN-LATE-ALARMS-01
-      return `The seal goes home by itself, the way you ordered. Then somebody opens it by hand, from the far side.
-
-One person comes back through, on hands and knees, and is alive. There were two. Each of the suits has a lamp on the board by the hatch. One of them is green. Tomas's was green a moment ago.
+      return `The seal goes home by itself. Then somebody opens it by hand, from the far side. One person comes back through, and is alive. There were two. Tomas's suit lamp was green a moment ago.
 
 Tomas is dead.
 
@@ -59,13 +57,11 @@ It will go down in one report as a disobeyed order, and in another as exposure. 
     }
 
     if (state.flags.alarm_tomas === "ordered") return tomasOrderedText(); // SUN-TWO-REFUSALS-01
-    return `The collar goes home. You hear it all along the hull, like a cork going back into a bottle. The annex is still there, with everything green in it, and the ship hasn't paid for it with anything on the board.
-
-It had to be pushed the last part of the way, by hand, from the outside. That took twelve minutes, and there were nine in the suit.
+    return `The collar goes home. You hear it all along the hull, like a cork going back into a bottle. It had to be pushed by hand, from outside. That took twelve minutes, and there were nine in the suit.
 
 Tomas is dead.
 
-There's a row of hooks by the hatch for the suit tags. Tomas's hook has soil on it, and no tag.`;
+The annex is still there, with everything green in it. There's a row of hooks by the hatch for the suit tags. Tomas's hook has soil on it, and no tag.`;
   },
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {

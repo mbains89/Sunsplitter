@@ -472,6 +472,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
+    calm: ["on"], given: orderedPicks(Object.keys(GIVEN), 4), // SUN-FEWER-EMERGENCIES-01
     orders: ["big"], early_side: Object.keys(SIDE_EARLY), side_long: Object.keys(SIDE_LONG), side_small: Object.keys(SIDE_SMALL), side_turn: Object.keys(SIDE_TURN), // SUN-BIG-ORDERS-01
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
@@ -586,7 +587,7 @@ function validImportedSnapshot(data) {
     // SUN-FIRST-DATES-01
     date_lena: ["looked", "swapped", "dreadful", "read", "told", "tested"], date_mira: ["left_in", "capella", "home", "again", "catch", "nothing"],
     date_amara: ["two_up", "higher", "caught", "dance", "wet", "door"], date_sela: ["faceless", "turned", "minute", "note", "kiss", "tune"],
-    date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
+    date_asked: ["lena", "mira", "amara", "sela"], date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
     supper_now: LIVING_CREW_KEYS, hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],

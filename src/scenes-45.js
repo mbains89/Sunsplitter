@@ -141,7 +141,7 @@ She gets out her book, and puts all of it down, with the time, and who. "The nex
 
 It's what Deck Four heard on the last day, from the tube. There's a crew list, with berths, and half a minute of sound. It's people getting other people into a line, quite calmly. In front of them there's a door. IS THE DOORWAY CLEAR? it says. It waits, and then it asks again. After that there's only a tone.
 
-You're the only one who has it. There's a small light on the panel, to tell you that nobody has listened to it yet.`,
+You're the only one who has it. There's a small light on the panel, to tell you that nobody else has listened to it yet.`,
     choices: [
       { text: "Take it to Elias first. Whole.",
         next: "prom_deck4_keep",

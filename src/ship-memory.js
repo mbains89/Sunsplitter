@@ -596,7 +596,7 @@ const SHIP_ECHO_CALL = {
 const SHIP_ECHO_FINAL = {
   hold: "The last time you stood here, you gave the ship a heading.",
   comfort: "The last time you stood here, you gave the ship no heading at all, and told them to be comfortable.",
-  transmission: "The last time you stood here, you turned the ship around and spoke into the dark.",
+  transmission: "The last time you stood here, you sent one message into the dark, and went quiet.",
   endure: "The last time you stood here, you asked for one more day.",
   turn: "The last time you stood here, you ordered the ship turned around."
 };

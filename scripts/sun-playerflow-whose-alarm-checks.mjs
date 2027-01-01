@@ -11,7 +11,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   for (let run = 0; run < 60; run++) {
     Math.random = seededRandom(300 + run * 17); beginFreshCampaign({}); // SUN-OTHER-FOUR-01: with the last run's in mind (alarms_was)
     const keys = state.flags.own.split("-"), alarms = keys.filter(key => ALARMS.includes(key));
-    if (alarms.length > 1) errors.push("two alarms in one run: " + keys); if (!alarms.length) without++;
+    if (alarms.length > 1) errors.push("two alarms in one run: " + keys); if (!alarms.length && !calmRun()) without++; // SUN-FEWER-EMERGENCIES-01: the first run has none on purpose
     for (const key of alarms) drawn[key] = (drawn[key] || 0) + 1;
     last = [{ ...state.flags, ...Object.fromEntries(keys.map(key => [ownFlag(key), "x"])) }];
   }
@@ -63,6 +63,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   // Whole runs: what was drawn as an own story (the one that's a late call is in sun-playerflow-other-four) comes at most once, never next to one of the three late alarms, and is always finished before the supper.
   const tally = { runs: 0, came: 0, finished: 0 }, value = v => typeof v === "function" ? v() : v, LATE = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"];
   lastRuns = () => [];
+  calmRun = () => false; // SUN-FEWER-EMERGENCIES-01: each of these is somebody's first, which has none of theirs; played as a later one
   for (let run = 0; run < 40; run++) { Math.random = seededRandom(5000 + run * 71); beginFreshCampaign({}); const seq = [];
     for (let i = 0; i < 500 && state.scene !== "ending_check"; i++) { seq.push(state.scene); let open = value(scenes[state.scene].choices).filter(choiceIsOpen); if (!open.length) break;
       const stay = open.filter(c => c.text !== SPINE_LEAVE); if (stay.length) open = stay; makeChoice(open[Math.floor(Math.random() * open.length)]); }

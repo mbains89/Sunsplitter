@@ -95,7 +95,7 @@ function coldReason(who) {
     amara: `That stopped when you opened a vent with somebody breathing behind it. You'd given her your word.`,
     sela: `That stopped when you let frightened people take the vault away from her. You'd told her that you wouldn't.`,
     elias: `That stopped over the recording from Deck Four. He'd asked to have it from you, first and whole, and he didn't get it.`,
-    tomas: f.crisisPath === "breath" || state.crisisPath === "breath" ? `That stopped when you sent people into the trunks. You'd promised him that the vault would pay first.` : `That stopped when you took the heat out of the berths to save the vault. You'd promised him that people would come first.`
+    tomas: f.crisisPath === "breath" || state.crisisPath === "breath" ? `That stopped when you sent people into the trunks. You'd promised him that the vault would pay first.` : `That stopped when you sent the vault's heat through the berths to save it. You'd promised him that people would come first.`
   }[who] || `That stopped, and you both know when.`;
   if (who === "sela" && f.sun_doctrine === "scrubbed") return `That stopped on the day that you painted over her circles.`;
   if (who === "tomas" && hasMark("tomas", "broke")) return `That stopped on the day that he told you he was going to pieces, and you told him about the future.`;

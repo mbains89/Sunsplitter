@@ -3,10 +3,10 @@
 // Strict scene shape only: text | choices | onEnter | image
 // time_pass, the first telling: the days, and what your orders have made of them. The second is in src/tellings-1-first-orders.js.
 function daysPassText() {
-  let base = `The days go by. There isn't any sun, so you have to take the clock's word for it.${{
-    together: ` People have started to turn up for meals at the same time. Nobody told them to.`,
-    hard: ` Every shift starts on the minute. Nobody stays at the table afterward.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
-    watch: ` People stop talking a little before you come in, and start again a little after you've gone.`
+  let base = `There isn't any sun, so you take the clock's word for what day it is.${{
+    together: ` People have started to turn up for meals at the same time.`,
+    hard: ` Every shift starts on the minute.${state.flags.rules === "please" ? " Somebody has gone over the PLEASE in ink." : ""}`,
+    watch: ` People stop talking a little before you come in.`
   }[state.flags.leadership] || ``}\n\nSomething in the dark part of the ship goes knock, now and then. It's the metal, getting cold. Everybody has been to see who it was, once.`;
 
   if (state.flags.priority === "repairs") {
@@ -58,6 +58,19 @@ function daysPassText() {
   return base;
 }
 
+// SUN-LESS-SLOG-01: in a run that draws its emergencies this screen has one button, so it's two taps: how the crew is, and the two
+// paragraphs that matter most. What is found here (the hole in the power log) goes first, then what the drive cost, then what the emergencies left behind,
+// then what has become of the last orders. Everything else is still told in the undrawn run, and in the scenes that use it.
+const DAYS_FIRST = [/hole in the power log/, /drive back to full power|off her list|FOR OTHER THINGS|about the drive/, /blanket|beans|certificates|The doors open when|chip marks|WARM|birthday again|has said its name|sing over their work|one low note/, /your own voice comes out/,
+  /locked cabinet|were where they|are where they were|galley shelf now/, /Lena.s? coat|pocket of Lena|underside of/];
+function daysToTwoTaps(text) {
+  const all = text.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+  if (!eventOrderDrawn("act1") || all.length < 4) return all.join("\n\n");
+  const rank = p => { const at = DAYS_FIRST.findIndex(what => what.test(p)); return /only the hull|metal, getting cold/.test(p) ? 99 : at < 0 ? DAYS_FIRST.length : at; };
+  const room = ["sleep", "count"].includes(state.flags.priority) ? 1 : 2; // those two orders have a line of their own here (src/other-orders.js)
+  return [all[0], ...all.slice(1).sort((a, b) => rank(a) - rank(b)).slice(0, room).sort((a, b) => a.length - b.length)].join("\n\n"); // the short one goes beside the first
+}
+
 // SUN-GRIPPING-ALARMS-01: why the alarm was late or the ring was dark, when it was one of the early orders. One line at most,
 // and only where the coolant hasn't said it already. Text only.
 function ringWhyText(sung, dark) {
@@ -95,8 +108,7 @@ registerScenes({
       base += wakeupDaysLine(); // SUN-WAKE-UP-CALL-01
       base += livesEarlyLine(); // SUN-CREW-LIVES-01
       base += secretLogText(); // SUN-CREW-SECRET-01: the first clue
-      base += `\n\nThen the alarm sounds.`;
-      return base;
+      return `${daysToTwoTaps(base)}\n\nThen the alarm sounds.`;
     },
     choices: [
       { text: "Answer the alarm.", next: "crisis" }
@@ -109,7 +121,7 @@ registerScenes({
   crisis: {
     get text() {
       const told = toldOtherwise("crisis"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
-      if (told) return told;
+      if (told) return saysNoLanding(told);
       // 0.22.0: Jiro/Tomas may still be missing; name only the living trapped
       const trapped = [];
       if (isAlive("amara")) trapped.push("Amara Vale");
@@ -136,15 +148,22 @@ registerScenes({
       if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
       if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that you would not let them have me.`;
       if (isAlive("tomas")) t += `\n\nTomas looks at you, and at nobody else.`;
-      if (torchInside()) return `${t}\n\nMira: Sela could cut from that side, if she had longer. I can give them our air, and then we're the ones who are short.\n\nMira: They've got less than four minutes. Vent it, go in, or give them our air?`;
-      return `${t}\n\n${mira ? `Mira: ` : ``}${mira ? `We've` : `You've`} got less than four minutes. Vent it, or go and get them?`;
+      if (torchInside()) return saysNoLanding(`${t}\n\nMira: Sela could cut from that side, if she had longer. I can give them our air, and then we're the ones who are short.\n\nMira: They've got less than four minutes. Vent it, go in, or give them our air?`);
+      return saysNoLanding(`${t}\n\n${mira ? `Mira: ` : ``}${mira ? `We've` : `You've`} got less than four minutes. Vent it, or go and get them?`);
     },
     get choices() { return [
       torchInside() ? { text: "Give them our air. Sela can cut her own way out.", next: "other_side", effects: { supplies: -8, cohesion: 8 }, flag: { crisis: "lent" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -4 } }
         : { text: "Cut the door open, and get them out.", next: "cut_out", effects: { integrity: -14, cohesion: 12 }, flag: { crisis: "cut" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -6 } },
-      { text: "Let the air out. They die, and the ship is safe.", next: "vent", effects: { integrity: 5, cohesion: -18 }, flag: { crisis: "vent" }, lean: { future: 5 }, affinity: { elias: 10, lena: -15, tomas: -12 } },
+      { text: "Let the air out. They die, and we can never land.", next: "vent", effects: { integrity: 5, cohesion: -18 }, flag: { crisis: "vent" }, lean: { future: 5 }, affinity: { elias: 10, lena: -15, tomas: -12 } },
       { text: "Go in yourself, and get them out.", next: "self_risk", effects: { integrity: -7, cohesion: 8, supplies: -4 }, flag: { crisis: "self" }, lean: { living: 3 }, affinity: { mira: 6, lena: 8 } },
       ...ringChannelChoice() // SUN-RING-VOICES-01, src/scenes-107.js
     ]; }
   },
 });
+// SUN-SAY-NO-LANDING-01: after this order nobody answers fast enough to land the ship (landfallObstacle, "vent"). It's said before the order, in front of the question.
+function saysNoLanding(text) {
+  const line = isAlive("mira") ? `Mira: If we vent it, we can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`
+    : `If you vent it, you can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`;
+  const at = text.lastIndexOf("\n\n");
+  return `${text.slice(0, at)}\n\n${line}${text.slice(at)}`;
+}
