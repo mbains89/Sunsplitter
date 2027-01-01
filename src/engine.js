@@ -1017,7 +1017,7 @@ function showScene(id, opts) {
   choicesEl.innerHTML = "";
 
   const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
-    : habitsPay(id, weighedChoices(id, nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))))); // SUN-BUTTON-ORDER-01
+    : habitsPay(id, weighedChoices(id, nightChoices(id, askTheCrew(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))))); // SUN-BUTTON-ORDER-01; SUN-ASK-THE-CREW-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1866,7 +1866,7 @@ function refreshChoiceCostLabels() {
 /** Quiet discoverability cue for romance / non-sexual bond offers. */
 function formatTagHtml(tag) {
   if (!tag || typeof tag !== "string") return "";
-  const allowed = { private: "private", bond: "bond" };
+  const allowed = { private: "private", bond: "bond", carried: "they'll carry it" }; // carried: SUN-ASK-THE-CREW-01
   const label = allowed[tag] || (HABITS[tag] ? HABITS[tag].name.toLowerCase() : ""); // SUN-TWO-HABITS-01
   if (!label) return "";
   return ` <span class="choice-tag">[${label}]</span>`;

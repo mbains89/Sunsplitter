@@ -84,6 +84,7 @@ function stopNumbers(effects) {
   return ["integrity", "cohesion", "supplies"].map(key => { const v = (effects || {})[key] || 0; return Math.sign(v) * Math.min(16, Math.round(Math.abs(v) * (v < 4 ? 2 : 1.7))); });
 }
 function orderRow(id, choice) {
+  const asked = askedRow(id, choice); if (asked) return asked; // SUN-ASK-THE-CREW-01
   const table = BIG_NUMBERS[id];
   if (table) return table[typeof table.by === "function" ? table.by(choice) : table.by === "next" ? choice.next : (choice.flag || {})[table.by]] || table.any || null;
   return STOP_SCENE.test(id) && choice.effects ? stopNumbers(choice.effects) : null;
