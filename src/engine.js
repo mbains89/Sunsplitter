@@ -596,19 +596,24 @@ function markPictureWaiting(img, waiting) {
   if (img && img.classList && typeof img.classList.toggle === "function") img.classList.toggle("picture-waiting", waiting);
 }
 
-// The next picture, asked for before it is needed.
+// The next pictures, asked for before they are needed: one after the other, so that the nearest is there first. The last few are held on to, or the
+// browser may drop them again before they're shown (SUN-IPHONE-PASS-01).
+const warmPictures = [];
 function warmPicture(src) {
-  if (typeof Image !== "function" || !src) return;
-  const picture = new Image();
+  if (typeof Image !== "function" || !src || warmPictures.some(one => one.src === src)) return;
+  const picture = new Image(), before = warmPictures[warmPictures.length - 1];
   picture.fetchPriority = "low";
-  picture.src = lightPicture(src);
+  const there = new Promise(done => { picture.onload = picture.onerror = () => done(); });
+  warmPictures.push({ src, picture, there });
+  Promise.resolve(before && before.there).then(() => { picture.src = lightPicture(src); });
+  if (warmPictures.length > 4) warmPictures.shift();
 }
 
 // Someone with nothing to continue starts at the intro: its first picture is asked for once the page is in.
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("load", () => {
     const resume = document.getElementById("btn-resume");
-    if (resume && resume.classList.contains("hidden")) warmPicture(INTRO_SLIDE_ART[0]);
+    if (resume && resume.classList.contains("hidden")) introSlides().slice(0, 2).forEach(slide => warmPicture(slide.art)); // SUN-IPHONE-PASS-01: whichever opening it is
   });
 }
 
@@ -741,6 +746,7 @@ function prefetchChoicePlates(choices) {
     while (warmedPlates.length > 6) warmedPlateSet.delete(warmedPlates.shift());
     warmedThisPass++;
   }
+  if (!warmedThisPass) warmShip(); // src/ship-alive.js: nothing else is wanted, so the ship's own pictures come now
 }
 
 // SUN-REPLY-ENGINE-01 (proposed L-057): a choice may carry `reply`, one to three lines in which the

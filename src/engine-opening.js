@@ -32,7 +32,10 @@ function renderCinematicFrame(resetScroll = false) {
     const img = document.getElementById("cinematic-image");
     setManagedImageSource(img, introSlideArt(c.index));
     if (img) img.alt = c.slides[c.index].alt || "";
-    if (c.index < c.slides.length - 1) warmPicture(introSlideArt(c.index + 1));
+    // SUN-IPHONE-PASS-01: two ahead, and after the last one the first scene. On a slow connection each of them came a second after its words.
+    const ahead = [...c.slides.map(slide => slide.art), resolveSceneImage(state.scene, scenes[state.scene])];
+    const next = () => ahead.slice(c.index + 1, c.index + 3).forEach(warmPicture);
+    if (img && img.complete === false && img.addEventListener) img.addEventListener("load", next, { once: true }); else next();
   }
   cinematicUp();
 }
