@@ -39,7 +39,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const RUNS = [{}, { numbers: { supplies: 15, integrity: 30, cohesion: 20 }, crisis: "breath" }, { numbers: { supplies: 80, integrity: 90, cohesion: 90 }, crisis: "custody" }, { love: CLOSE_PARTNERS }, { love: ["mira"] }];
   let n = 0;
   for (const cast of CASTS) for (const more of RUNS) for (const fixed of ["", "surgery-baths-kitchen", "cinema-lathe-suits", "archive"]) {
-    start({ ...cast, ...more, fixed, flags: { rooms_draw: fixed !== "archive" && n % 2 ? "surgery-baths-kitchen-cinema-lathe" : ROOM_KEYS.join("-"), room_baths: "swim", night: ["twelve", "key", "light"][n++ % 3] } });
+    start({ ...cast, ...more, fixed, flags: { rooms_draw: fixed !== "archive" && n % 2 ? "surgery-baths-kitchen-cinema-lathe" : ROOM_KEYS.join("-"), room_baths: "swim", night: ["twelve", "key", "light"][n % 3], round: String(1 + Math.floor(n++ / 3) % 3) } });
     const at = JSON.stringify([cast, more, fixed]), had = new Set(), before = JSON.stringify({ ...state, flags: { ...state.flags, evenings: 0, looked: 0 } });
     for (let evenings = 0; evenings < 14; evenings++) {
       state.flags.evenings = evenings; visits++;

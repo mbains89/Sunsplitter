@@ -7,8 +7,9 @@
 //   a shut door    a torch to the glass. Each look at one shows a little more of what is behind it, three in all, one to a visit.
 //
 // - It takes none of your time, changes no number and no outcome, and nothing waits for it.
-// - At most two finds and one aside to a visit: one find that is about what has happened in this run (`when`, `lost`), and one that isn't.
-//   Nothing comes twice in a run. Which ones come, and in what order, is worked out from the run, so another run has others.
+// - At most two finds and one aside to a visit: one find that is about what has happened in this run (`when`, `lost`), if there is one, and one that isn't.
+//   Nothing comes twice in a run. Which ones come, and in what order, is worked out from the run. Of those that any run can have, every third one comes first in
+//   the first run, the next third in the second, and the last in the third (flag round), so that they're new for three runs.
 // - A find is there while somebody who can answer for it (`say`) is aboard. `and`: who else its words name. `lost`: it's something of somebody who has died.
 //   An aside names nobody but by what the two of them call each other, and says nothing of the room, because they may be in any.
 // - docs/STORY_BIBLE.md §8: nothing here answers what is left unsaid there.
@@ -52,6 +53,36 @@ const SHIP_FINDS = {
     say: { vess: `I've seen four people do it. They walk into the door, and then they apologize to it.\n\nI've started. The door has been very good about it.` } },
   v_snore: { at: "berths", see: `On the pipe over berth fourteen somebody has written, very small: 0300. SOMEBODY SNORING. NICE.`, ask: "Ask about the snoring",
     say: { vess: `It isn't a complaint. I hadn't heard any for six years.\n\nI stay awake for it. Don't tell them, or they'll stop.` } },
+  l_card: { at: "medbay", see: `There's a card on the wall over the cot. YOU ARE NOT DYING, it says. IF YOU ARE, I'LL TELL YOU.`, ask: "Ask about the card",
+    say: { lena: `It saves me about an hour a day.\n\nNobody reads it the first time. They're too busy dying.` } },
+  l_stitches: { at: "medbay", and: ["elias"], see: `There's a square of cloth in the sewing tray, with a row of stitches by Lena on it, and a row by Elias. Somebody has given them marks out of ten. Elias is ahead.`, ask: "Ask about the stitches",
+    say: { lena: `He marked them himself.\n\nThey're fair marks. I'd like it if you didn't tell him that I said so.` } },
+  l_tongue: { at: "garden", when: () => shipGreen(), plain: true, see: `There's a thermometer stuck in the soil of the third tray. It's the sort that goes under a tongue.`, ask: "Ask about the thermometer",
+    say: { lena: `That tray looked pale.\n\nI've washed it since. I'm nearly sure which end I washed.` } },
+  e_page: { at: "vault", see: `There's a chair by the big door, and a book on the chair. The corner of page nine has been turned down a good many times. It's the only one that has.`, ask: "Ask about the book",
+    say: { elias: `I read a page. Then I check the door. Then I've forgotten the page.\n\nIt's a good page.` } },
+  m_list: { at: "engine", see: `Mira's list is on its nail by the door, with forty jobs on it. There's a forty-first, in somebody else's writing: EAT SOMETHING.`, ask: "Ask about number forty-one",
+    say: { mira: `I don't know who wrote it. I did it, so that I could cross it out.\n\nIt was back the next day. I've started to do it before I look.` } },
+  m_frost: { at: "vault", see: `Somebody has drawn a small square in the frost by the door, and ticked it. Next to it is written: STILL COLD. GOOD.`, ask: "Ask about the tick",
+    say: { mira: `It's the only gauge in there that can't go wrong.\n\nI draw it again every morning. It takes four seconds. I look forward to it.` } },
+  a_socks: { at: "engine", see: `There's a row of socks drying on the hot pipe, in order of how much is left of them.`, ask: "Ask about the socks",
+    say: { amara: `That's the whole crew, love, from left to right. I can tell you who's looking after themselves.\n\nYours is the one with no heel.` } },
+  a_sign: { at: "garden", when: () => shipGreen(), plain: true, see: `One row of beans is shorter than the rest. It has a sign of its own: DON'T MIND THE OTHERS. YOU'RE LOVELY.`, ask: "Ask about the sign",
+    say: { amara: `They're behind, love, and they know it.\n\nI'd say it to anybody who was behind.` } },
+  s_blink: { at: "garden", when: () => shipGreen(), plain: true, see: `One of the beans has a ruler standing beside it, and a page of times and lengths. The last line says: I BLINKED.`, ask: "Ask about the blink",
+    say: { sela: `I am told that they grow when nobody is looking. I would like to catch one.\n\nI need somebody to watch it while I blink.` } },
+  s_dots: { at: "berths", see: `There's a line of small yellow dots on the deck, from the bunks to the washroom. You'd only see them if you had your head down, in the dark.`, ask: "Ask about the dots",
+    say: { sela: `People walked into the wall at night. Now they do not.\n\nI have not told them about the dots. They think that they have got better at walking.` } },
+  t_bird: { at: "bridge", see: `There's a napkin on the edge of your board, folded into a bird. It wasn't there yesterday. Yesterday's was a boat.`, ask: "Ask about the bird",
+    say: { tomas: `I can do a bird, a boat and a hat.\n\nYou'd had a bad night. I didn't like to think of you coming up here to nothing but numbers.` } },
+  t_star: { at: "vault", see: `There's a paper star hanging from the first of the racks, on a thread. It turns round when you breathe.`, ask: "Ask about the paper star",
+    say: { tomas: `There are a hundred and forty thousand of them in there, and nothing for them to look at.\n\nI know that they can't see it. I can, though.` } },
+  j_sliver: { at: "medbay", and: ["lena"], see: `There's a splinter in a glass tube on the shelf, with a label. It gives the length to three places, and the date.`, ask: "Ask about the splinter",
+    say: { jiro: `Lena said that it was tiny. Now there's a record.\n\nIt's eleven millimeters, if you count the part that broke off.` } },
+  j_snores: { at: "berths", see: `There's a plan of the bunks pinned up by the hatch. It has arrows on it for who keeps whom awake, and it advises moving one bunk by four meters.`, ask: "Ask about the plan",
+    say: { jiro: `It's only about the sound. I haven't put any names on it. They're numbered.\n\nYou're number two.` } },
+  v_hum: { at: "engine", and: ["mira"], see: `Somebody has chalked a small face on the biggest of the pumps. Next to it there's a column of times. They're all 0400.`, ask: "Ask about the pump's face",
+    say: { vess: `It hums at four. I hum back.\n\nMira says that it's a bearing. I haven't told it.` } },
 
   // ─── About this run ───
   w_lena: { at: "medbay", when: shipLoves("lena"), see: `There are two cups on the shelf over the desk now. There's a strip of tape on one of them. It says NOT A SPECIMEN.`, ask: "Ask about the cup",
@@ -229,11 +260,16 @@ function shipRunKey() { return [state.flags.rooms_draw, state.flags.rooms_frail,
 function shipDrawSpots(where) {
   const run = shipRunKey(), key = `${run}/${shipTurn()}/${state.scene}`;
   if (shipSpots.key === key) return;
-  const seen = shipLooked(), lot = ids => ids.filter(id => !seen.includes(id)).sort((a, b) => shipLot(run + a) - shipLot(run + b));
-  const open = lot(Object.keys(SHIP_FINDS).filter(shipFindOpen)), own = open.filter(shipFindOwn), finds = [];
-  for (const id of [own[0], ...open.filter(one => !own.includes(one)), ...own.slice(1)]) if (id && finds.length < 2 && !finds.some(had => SHIP_FINDS[had].at === SHIP_FINDS[id].at)) finds.push(id);
-  const asides = lot(Object.keys(SHIP_ASIDES).filter(id => shipAsideOpen(id, where)));
-  shipSpots = { key, finds, aside: asides.find(id => id[0] !== "q") || asides[0] || "" };
+  const seen = shipLooked(), round = Number(state.flags.round) || 0, third = ids => Object.fromEntries(ids.map((id, n) => [id, (n + 3 - round % 3) % 3]));
+  const lot = (ids, turns) => ids.filter(id => !seen.includes(id)).sort((a, b) => (turns ? turns[a] - turns[b] : 0) || shipLot(run + a) - shipLot(run + b));
+  const all = Object.keys(SHIP_FINDS), any = all.filter(id => !shipFindOwn(id)), own = lot(all.filter(id => shipFindOwn(id) && shipFindOpen(id))), finds = [];
+  const some = lot(any.filter(shipFindOpen), third(any)), other = id => !finds.some(had => SHIP_FINDS[had].at === SHIP_FINDS[id].at);
+  if (own.length) finds.push(own[0]);
+  const next = some.find(other) || own.slice(1).find(other);
+  if (next) finds.push(next);
+  const talks = Object.keys(SHIP_ASIDES), plain = talks.filter(id => id[0] === "q"), open = ids => ids.filter(id => shipAsideOpen(id, where));
+  const asides = [...lot(open(talks.filter(id => id[0] !== "q"))), ...lot(open(plain), third(plain))];
+  shipSpots = { key, finds, aside: asides[0] || "" };
 }
 // What is still to be seen in a room: the ids, an aside first, because those two won't wait.
 function shipToSee(place, where) {
