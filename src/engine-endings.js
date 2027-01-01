@@ -466,9 +466,9 @@ function buildLandfallRouteText(shape, planet) {
     : f.landfall_first === "noor" ? `The first word spoken on this world was a name. Noor hasn't been born, and she was here before any of you.\n\n`
     : f.landfall_first === "dead" ? `${dead.length > 1 ? `The first words spoken on this world were the names of people who did not reach it. They were let through the hatch ahead of you, one at a time.` : `The first word spoken on this world was the name of somebody who did not reach it. ${dead[0]} went through the hatch ahead of you.`}\n\n`
     : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
-  text += `There's enough left in the vault to begin with, and there are ${numberWord(visibleLivingCrewCount() + 1)} of you to begin it.`;
+  text += `There's ${state.embryos < 100 ? `enough left in the vault` : `a full vault`} to begin with, and there are ${numberWord(visibleLivingCrewCount() + 1)} of you to begin it.`;
   if (shape === "future") text += ` When there was power for only one, you gave it to the vault, and people were cold for a long time. Now they're carrying it down the ramp, a rack at a time, by hand. Nobody lets anybody hurry.`;
-  else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and they're both thin.`;
+  else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and ${state.embryos < 100 ? `they're both` : `only one of them is`} thin.`;
   const crisis = crisisAfterLine(true);
   if (crisis) text += `\n\n${crisis}`;
   if (winterEndingText()) text += `\n\n${winterEndingText()}`; // SUN-FIRST-WINTER-01

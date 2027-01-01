@@ -42,6 +42,11 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     is("nobody else, " + [alone, breath_word, breath_answer], /somebody|people|everyone/i.test(t) === !alone);
     is("the hull, " + alone, eveningOffers().some(c => c.next === "outside_lock") === !alone);
   }
+  // A vault that lost nobody hasn't got thin.
+  for (const embryos of [100, 80]) {
+    start({ landfall_first: "walk" }, { embryos });
+    is("the vault on the ground, " + embryos, /enough left in the vault|they're both thin/.test(buildLandfallRouteText("split", "")) === embryos < 100);
+  }
   for (const two of [true, false]) {
     start({ want_mira: "on", evening: true }, {}, two ? LIVING_CREW_KEYS.filter(who => who !== "mira") : []);
     const t = JSON.stringify([...scenes.six_percent.choices, ...scenes.offshift_mira.choices].map(c => c.reply));
