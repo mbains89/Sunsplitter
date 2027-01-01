@@ -1528,7 +1528,7 @@ function loadGame() {
   // enter the exit and render it as a live entry, exactly as that screen's Continue did.
   const retiredResume = state.scene !== data.scene;
   const sceneEntered = data.sceneEntered === true && !retiredResume;
-  showScene(state.scene, { skipOnEnter: sceneEntered, resume: !retiredResume });
+  resumeScene({ skipOnEnter: sceneEntered, resume: !retiredResume }, sceneEntered ? answerFrom(backlogAnswer) : null); // src/choice-made.js
   // Older snapshots predate the scene-entry marker. Preserve their one-time
   // compatibility entry, then adopt the marker so later resumes stay pure.
   if (!sceneEntered && !persistSave({ silent: true, slot })) {
