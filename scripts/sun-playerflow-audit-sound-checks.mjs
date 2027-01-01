@@ -12,7 +12,8 @@ for (const id of ["amara_page", "amara_page_reply"]) {
   if (here.music !== "close" || here.tint !== "amara") errors.push(`A: ${id} must play Amara's music: ${JSON.stringify(here)}`);
   if (gone.music) errors.push(`A: ${id} plays ${gone.music} without Amara`);
 }
-const tune = game.evaluate(`sceneHead("tune").place`);
+const fact = plan("left_fact").bed, tune = game.evaluate(`sceneHead("tune").place`);
+if (fact !== "relay") errors.push(`A: left_fact is in the radio room, and sounds like the ${fact}`);
 if (tune !== "The records") errors.push(`A: Mira's music box is in the records room, and the heading says ${tune}`);
 
 const playwright = await loadPlaywright();
