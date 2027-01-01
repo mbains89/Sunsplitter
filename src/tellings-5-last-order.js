@@ -129,7 +129,7 @@ Elias: They'd come right up to the glass. Four of them, I knew. That's all there
       wall: `The vault's power runs behind number nine, by the laundry. There's pencil on the wall next to it. HOW LONG WOULD IT TAKE TO CUT, it says.${others > 1 ? ` In another hand it says, TEN MINUTES.` : ``}${others > 2 ? ` In a third it says, I MEASURED IT. IT'S EIGHT.` : ``}
 
 Under that there's a bright line cut into the yellow, about as long as your finger. Somebody has washed the bread knife, and not very well.`,
-      sela: `None of that is my writing. I would have said. But it is a cold ship. I have thought about it myself.`,
+      sela: `None of that is my writing. I would have said. But ${state.flags.vault_sacrifice === "living" ? "it has been a cold ship" : "it is a cold ship"}. I have thought about it myself.`,
       kept: `You stood up at the petition, and I was very glad of it. I had my back to a wall that time. Now it is the wall.`,
       broken: `There was a page about me, and you left it up. This is only a wall. I do not know if that makes it easier for you.`,
       count: `They were made to be found, and there are only twenty-three. If there were four hundred, I could not find them myself.`,
@@ -271,7 +271,7 @@ Sela: I wanted to know who she reads to at night. She said that it was everybody
     wall: `It turns out that the warmest bit of wall on the ship is number nine, by the laundry, because the power to the vault goes past behind it. There's a blanket on the deck in front of it, and some cups.
 
 You move the blanket. The panel has had its screws taken out, and it's only leaning there. The screws are in a saucer. The bread knife is next to the saucer, and the tip of it is bent.`,
-    sela: `They have kept all the screws. I do not think that you keep the screws if you are never going to put them back. That is what I have been telling myself.`,
+    sela: `${state.flags.vault_sacrifice === "living" ? "They have kept all the screws. The ring has its heat now, so perhaps they will put them back." : "They have kept all the screws. I do not think that you keep the screws if you are never going to put them back."} That is what I have been telling myself.`,
     kept: `You would not let them have me. I do not think that they want me now. They only want to be warm, and it is behind there.`,
     broken: `When it was me that they were cold about, you did not say anything. I am not cross. I would like you to say something this time.`,
     count: `It was made very easy for them. There are twenty-three, and they are all so neat. I have been thinking that there ought to be four hundred.`,

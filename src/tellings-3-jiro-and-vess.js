@@ -18,15 +18,15 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way down to a planet, and it's about as wide as a door.`}`;
+    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
 
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. We can't see his air gauge.`
       : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We let the last one go. I'm not bringing it up. We can't see this one's air gauge.`
           : `\n\nElias: He's on his own air. We can't see the gauge. I'd go now.`;
     if (isAlive("tomas") && state.recovered.tomas) t += f.trays_dead
-      ? `\n\nTomas: You've lost one garden already getting a man home, and I was the man. But if we can't stop, there'll be good ground going past the window.`
-      : `\n\nTomas: I'd go too. But if we can't stop, there'll be good ground going past the window, and him looking at it with us.`;
+      ? `\n\nTomas: You've lost one garden already getting a man home, and I was the man. But if we can't stop, there'll be ${f.vault_sacrifice === "living" ? "a whole planet" : "good ground"} going past the window.`
+      : `\n\nTomas: I'd go too. But if we can't stop, there'll be ${f.vault_sacrifice === "living" ? "a whole planet" : "good ground"} going past the window, and him looking at it with us.`;
     return `${t}\n\n${mira ? `Mira: Do I get forty minutes to check my figures?` : elias ? `Elias: So do we go, Commander?` : `Do you go and get him?`}`;
   },
 
@@ -262,7 +262,7 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
       : f.water_vented ? `\n\nElias: We knew that Tomas had nine hours. Nobody knows what Jiro has. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We didn't go for the last one. That's done. I don't know how much air this one's got.`
           : `\n\nElias: I don't know how much air he's got. I'd go now, before it runs out.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`;
+    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} But that fuel's for ${f.vault_sacrifice === "living" ? "stopping. There may come a day when there's somewhere to do it, and we go past." : "landing. There may come a day when there's the ground, and we can't stop."}`;
     return `${t}\n\n${elias ? `Elias: Do we cross that line, Commander?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
   },
 
