@@ -553,7 +553,7 @@ You go up one ladder and down another. You go through the long store, and twice 
   }
 };
 for (const who of Object.keys(LOVE_DATES)) {
-  LOVE_WAYS[`date_${who}`] = { order: [1, 3, 2], more: [LOVE_DATES[who], LOVE_EVENINGS[who]].map(d => ({ image: d.image, text: () => d.text, choices: () => d.answers.map(([text, did, gains, reply]) => ({ text, next: "lives_back", flag: { [`date_${who}`]: did },
+  LOVE_WAYS[`date_${who}`] = { order: [1, 3, 2], more: [LOVE_DATES[who], LOVE_EVENINGS[who]].map(d => ({ image: d.image, text: () => (state.flags.vault_sacrifice === "behind" && d.behind ? `${d.behind}\n\n` : "") + d.text, choices: () => d.answers.map(([text, did, gains, reply]) => ({ text, next: "lives_back", flag: { [`date_${who}`]: did },
     ...Object.fromEntries(Object.entries(gains).map(([key, n]) => [key, { [who]: n }])), reply: [{ who, text: reply }] })) })) };
 }
 // What is said afterward, if it wasn't the first one; in src/love-evenings.js it goes by your answer.

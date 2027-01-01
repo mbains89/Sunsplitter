@@ -99,7 +99,7 @@ You can be at one of them soon enough.`;
       { text: "The food. We've been hungry before.", next: "later_back", effects: { integrity: -4, embryos: -3 }, flag: { green_end: "store" }, lean: { living: 1 }, trust: { tomas: 4 },
         reply: [`You stack the food against the outside wall, where it's colder than any machine. It keeps. The other two didn't wait for you.`,
           { who: "tomas", text: `"It'd have been the beans first," says Tomas, with his arms full of them. "They'd never have said a word."` }] },
-      { text: "All three. Wake everybody up. Use a pan.", next: "later_back", get effects() { return spareable("cohesion", 4); }, flag: { green_end: "pan" },
+      { text: "All three. Wake everybody up. Use a pan.", next: "later_back", least: true, get effects() { return spareable("cohesion", 4); }, flag: { green_end: "pan" },
         reply: [`You go the whole length of the spine in your socks, hitting a pan with a ladle. They come out with one boot on. Nobody asks you what it is. In four minutes there's somebody at every one of the three, and all three of them hold.`,
           `Nobody takes their boots off that night, or the night after.`] }
     ]

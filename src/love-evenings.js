@@ -50,6 +50,7 @@ Lena: Because I've been sensible all my life, and look what it got me. I'd like 
     image: "images/mira_bunk_lamp.jpg", head: "Mira's cabin | An hour out with Mira || What do you tell Mira?",
     door: "Go and see Mira. She has a list of things that you've said to her.", page: "Answer her questions", kept: "The third column",
     note: `Mira: There's no fault. I've got eleven questions, and they're all about you. Please bring a pencil.`,
+    behind: `Nobody sleeps in the old cabins now. Mira has hung a heater on the door of hers, for the evening. She says that it's good for one hour and fifty minutes.`,
     text: `Mira is on her bunk with a sheet of paper on her knees. There's a space next to her, and it's the width of one person. "I measured it," she says.
 
 Mira: These are things that you've said to me this month. I've got a column for orders, and a column for jokes. I can't sort the rest.
@@ -130,6 +131,7 @@ Amara: Go on, so. What are you making me?`,
     image: "images/quiet_sela.jpg", head: "An empty cabin | An hour out with Sela || What do you do about your foot?",
     door: "Go to the empty cabin next to Sela's. She would like to be bad at something.", page: "Dance with her, badly", kept: "Dancing, badly",
     note: `Sela: I would like to be bad at something. Please come to the empty cabin next to mine, and shut the door behind you.`,
+    behind: `Nobody sleeps in the old cabins now. Sela has carried a heater up here in both arms, and there's still frost on the inside of the lamp.`,
     text: `It's the empty cabin next to Sela's. She shuts the door behind you, and tries it. "Nobody is to see this," she says.
 
 There's a handset on the floor, turned up as far as it goes. The ship is playing something on it, with a crackle.
@@ -169,6 +171,7 @@ Sela: Well? Was that bad?`,
   vess: {
     image: "images/vess.jpg", head: "Your cabin | An hour out with Vess || What do you say when you come in?",
     door: "Go back to your cabin. Vess is in there, being ordinary.", page: "Have an ordinary evening", kept: "An ordinary evening",
+    behind: `Nobody sleeps in the old cabins now. There's a heater on in yours tonight, all the same, and the door is open.`,
     text: `Vess is on the end of your bunk, with her hands on her knees. She has hung your other jacket on the back of the chair. She has made you a cup of something, and it has gone cold.
 
 Vess: I'd like an ordinary evening, please. I listened to other people's for six years, on the old recordings. They come in. They're tired. They don't even look at each other. It sounded wonderful.
