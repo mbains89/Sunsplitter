@@ -764,6 +764,8 @@ async function main() {
     await import("./sun-bughunt-01-checks.mjs").then(() => [], error => [error.stack || error.message]));
   add("SUN-FREE-TIME-RETURNS-01 what you did in an hour with one of the crew comes back",
     await import("./sun-playerflow-free-time-returns-checks.mjs").then(() => [], error => [error.stack || error.message]));
+  add("SUN-CRISIS-AFTER-01 the late crisis is remembered before the last order",
+    await import("./sun-playerflow-crisis-after-checks.mjs").then(() => [], error => [error.stack || error.message]));
   add("SUN-FIX-VENT-BUNKS-01 aftermath bunk and living counts", ventBunksChecks(loadGame(ROOT)));
   add("SUN-CREW-BOARD-FOLLOW-CLARITY-01 first Crew tap shows the board", playtestCrewBoardFollowClarity01Checks(loadGame(ROOT)));
 

@@ -22,6 +22,7 @@
 function smallStores() { return state.supplies <= 0 ? (state.flags.stores_end || nearlyAlone() || !eventOrderDrawn("act1") ? "bare" : "") : state.supplies <= 6 ? "thin" : ""; }
 function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <= 20 ? "torn" : ""; }
 
+const sheetFirst = (a, b) => ["jiro", "vess", "tomas"].indexOf(a) - ["jiro", "vess", "tomas"].indexOf(b);
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
 const SMALL_ANSWERS = {
   wall: { who: ["amara"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // crisis, SUN-RING-VOICES-01
@@ -30,6 +31,17 @@ const SMALL_ANSWERS = {
     first: { who: ["mira"], text: `"Bad news first," says Mira, and she tells you. It takes four minutes. When she's done she looks at the page again. "I'd meant to bring you one thing that had stayed mended," she says.` },
     told: { who: ["mira"], text: `"What are you leaving out?" says Mira. She has got her pencil ready. You tell her, and she writes it down under hers.` },
     night: `Somebody has left a torch outside your door, with new cells in it. You'd thought that nobody knew you went round at night.` } },
+  // SUN-CRISIS-AFTER-01: which of the two the pump went on, and the list by the mask locker. The way that you took through the crisis itself
+  // is told at the supper (PAID, src/scenes-101.js).
+  sheet: { at: ["reply_ready", "ship_asks", "sun_payoff", "final_choice"], value: () => state.crisisPath === "breath" && state.flags.breath_list || "", lines: { // breath_onset
+    get torn() { return { jiro: { who: ["jiro"], text: `"I've kept half of that list that you tore down," says Jiro. "It's the half with my name on. I use it to keep my place in the book."` },
+      vess: { who: ["vess"], text: `"Item," says Vess. "You tore down the list with my name under the line. I've logged it as weather damage." She waits. "We don't have weather."` },
+      tomas: { who: ["tomas"], text: `"They all watched you tear that list down," says Tomas. "Since then somebody always sits next to me at breakfast. It's never the same one. I think that they've got a rota."` } }[breathLate().sort(sheetFirst)[0]] ||
+      { who: ["elias"], text: `"The ruler's back in stores," says Elias. He means the one for the list that you tore down. "I signed it in. Nobody has asked for it."` }; },
+    get left() { return { jiro: { who: ["jiro"], text: `"You left that list up, with me under the line," says Jiro. "So I use the mask locker on deck two. It's ninety steps further. I've done it both ways."` },
+      vess: { who: ["vess"], text: `Vess has a mask on her belt, and it stays there. "You left the list up, and I'm under the line," she says. "I've saved everybody the awkward bit."` },
+      tomas: { who: ["tomas"], text: `"That list is still up," says Tomas, "because you left it up. I go past it every day, and I read the names over the line, and I hope that they never have to use it."` } }[breathLate().sort(sheetFirst)[0]] ||
+      { who: ["elias"], text: `"The list's still up by the masks," says Elias. "You left it, so I've left it. People have stopped reading it. They still walk on the other side."` }; } } },
   // ── kept for one place ──
   key: { at: ["sun_payoff", "final_choice"], lines: { // offshift_amara, SUN-WEAKEST-TEN-01
     keep: { who: ["mira", "amara"], text: `Mira has mended the water pump with half a soup spoon. "It's ugly," she says. She looks at the key round Amara's neck, and then somewhere else. "It works."` },
@@ -52,6 +64,11 @@ const SMALL_ANSWERS = {
     none: { who: ["mira"], text: `"They never changed back," says Mira. "I used to know which side people were on by the kettle. Now I have to ask them."` } } },
   place: { who: ["sela"], at: ["sun_payoff", "final_choice"], lines: { // offshift_sela, SUN-LAST-DAY-01
     kept: `Sela said the names for the ship this morning. After the last one she waited, for about as long as a breath, and then she turned the lamp down. "That was the place that I am keeping," she says to you afterward. "Nobody asked me what it was."` } },
+  pump: { at: ["reply_ready", "ship_asks", "sun_payoff", "final_choice"], value: () => state.flags.breath_list || flagList("others").some(key => ["hands", "herpick"].includes(key)) ? "" : state.flags.breath_answer ? "vault" : state.flags.custody_answer ? "air" : "", lines: { // act3_crisis_declare
+    get vault() { return isAlive("mira") ? { who: ["mira"], text: `"The pump's still on the vault, where you put it," says Mira. "I climb over it to get to the air filters. I've measured how much I mind. It's less than it was."` }
+      : { who: ["jiro"], text: `"We had the one pump, and you put it on the vault," says Jiro. "The vault hasn't moved by a tenth of a degree since. I check it when I can't sleep."` }; },
+    get air() { return isAlive("mira") ? { who: ["mira"], text: `"The pump's still on the air, where you put it," says Mira. "So the vault's only got me. I go down there every four hours and feel the pipe."` }
+      : { who: ["lena"], text: `"You put the pump on us, and not on the vault," says Lena. "I've had nobody in with a headache since. I thought that you'd like a number. It's none."` }; } } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     get asked() { return state.flags.order_by ? `"That one's been answered," says Elias, next to you. It takes you a moment. He means his question.` : `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`; }, // reply_ready, src/scenes-118.js
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
