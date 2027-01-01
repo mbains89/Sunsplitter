@@ -11,20 +11,19 @@
 // STATE WRITES: calls_drawn and calls_left (by the names of people), own, calls_had (whose have been), alarms_was (carried over from the last run).
 
 const CALL_KEYS = [...Object.keys(EVENT_GROUPS.calls.entries), ...Object.keys(OWN_ALARMS)];
-const callsOf = flag => { const list = state.flags[flag]; return typeof list === "string" && list !== "none" ? list.split("-") : []; };
 // Does this run have its own emergencies?
-function callsMixed() { return callsOf("calls_drawn").some(who => OWN_ALARMS[who]); }
+function callsMixed() { return flagList("calls_drawn").some(who => OWN_ALARMS[who]); }
 // Is this one of the late calls in this run, and not a story of their own?
-function calledAlarm(key) { return callsOf("calls_had").some(who => OWN_ALARMS[who] === key); }
+function calledAlarm(key) { return flagList("calls_had").some(who => OWN_ALARMS[who] === key); }
 // Has the door at B-four gone in this run? Every run had that once.
-function metDeckFour() { return !callsMixed() || callsOf("calls_had").includes("elias"); }
+function metDeckFour() { return !callsMixed() || flagList("calls_had").includes("elias"); }
 
 function alarmPays(key) { // never to a ship that can't pay for a choice of answers. What they won't do for you is still an answer (SUN-OPINIONS-03)
   return payableChoices(key, scenes[key].choices.map(c => ({ ...c, requires: { ...c.requires, opinion: {} } }))).filter(choiceIsOpen).length > 1;
 }
 function callOpen(who) {
   const key = OWN_ALARMS[who];
-  if (!isAlive(who) || (["tomas", "jiro", "vess"].includes(who) && !isRecovered(who)) || callsOf("calls_had").includes(who)) return false;
+  if (!isAlive(who) || (["tomas", "jiro", "vess"].includes(who) && !isRecovered(who)) || flagList("calls_had").includes(who)) return false;
   return !key || !state.flags[key] && !ownShut(who) && !nearlyAlone() && (who !== "sela" || state.embryos >= 20) && alarmPaysWorn(key);
 }
 // The same, once the ship has worn a little more (lateWear), which it does as the alarm goes off.
@@ -35,8 +34,8 @@ function alarmPaysWorn(key) {
 }
 // Whose is next, and who is left after that. Somebody who can't have theirs gives the place to the next who can.
 function callTurn() {
-  const left = eventsLeft(EVENT_GROUPS.calls), own = callsOf("own").find(key => Object.values(OWN_ALARMS).includes(key)), was = callsOf("alarms_was"), quiet = (ownStories() || []).map(ownWho);
-  const spare = CALL_KEYS.filter(who => !callsOf("calls_drawn").includes(who) && OWN_ALARMS[who] !== own).sort((a, b) => quiet.includes(a) - quiet.includes(b) || !!OWN_ALARMS[b] - !!OWN_ALARMS[a] || was.includes(a) - was.includes(b));
+  const left = eventsLeft(EVENT_GROUPS.calls), own = flagList("own").find(key => Object.values(OWN_ALARMS).includes(key)), was = flagList("alarms_was"), quiet = (ownStories() || []).map(ownWho);
+  const spare = CALL_KEYS.filter(who => !flagList("calls_drawn").includes(who) && OWN_ALARMS[who] !== own).sort((a, b) => quiet.includes(a) - quiet.includes(b) || !!OWN_ALARMS[b] - !!OWN_ALARMS[a] || was.includes(a) - was.includes(b));
   for (let i = 0; i < left.length; i++) {
     const next = callOpen(left[i]) ? left[i] : spare.find(callOpen);
     if (next) return { next, left: left.slice(i + 1) };
@@ -85,7 +84,7 @@ const CALL_WEAR_LINES = {
 };
 const CALL_AT = { act3_lethal_tomas_cost: "tomas", act3_lethal_elias_order: "elias", act3_lethal_mira_board: "mira", ...Object.fromEntries(Object.entries(OWN_ALARMS).map(([who, key]) => [key, who])) };
 // true or false for the screen of a late call, and null for any other, or in a run from before this.
-function callWears(id) { return CALL_AT[id] && callsMixed() ? [0, 1].includes(callsOf("calls_had").indexOf(CALL_AT[id])) : null; }
+function callWears(id) { return CALL_AT[id] && callsMixed() ? [0, 1].includes(flagList("calls_had").indexOf(CALL_AT[id])) : null; }
 
 // The last run's: whose late calls came, and whose own alarm.
 const alarmLists = [1, 2, 3, 4, 5, 6, 7].flatMap(n => listsOf(CALL_KEYS, n)).map(keys => keys.join("-"));
@@ -97,12 +96,13 @@ function lastAlarms(slot) {
 }
 const ALWAYS_TOLD = ["sela", "lena", "elias"], ALWAYS_TOLD_WAIT = { sela: 3, lena: 6, elias: 6 }; // in stories told since
 function drawAlarms() {
-  const f = state.flags, was = callsOf("alarms_was"), turn = keys => drawnOrder([...keys]).split("-").sort((a, b) => was.includes(a) - was.includes(b));
+  const f = state.flags, was = flagList("alarms_was"), turn = keys => drawnOrder([...keys]).split("-").sort((a, b) => was.includes(a) - was.includes(b));
   const two = turn(Object.keys(EVENT_GROUPS.calls.entries)).slice(0, 2), [call, own] = turn(Object.keys(OWN_ALARMS));
   f.calls_left = f.calls_drawn = drawnOrder([...two, call]);
-  const told = String(f.own_was || "").split("-").filter(Boolean), waited = who => { const at = told.findIndex(key => ownWho(key) === who); return at < 0 ? told.length : at; };
+  const told = flagList("own_was"), waited = who => { const at = told.findIndex(key => ownWho(key) === who); return at < 0 ? told.length : at; };
   // SUN-WHOLE-STORIES-01: Lena's illness, Elias's file and Sela's circles are in every run already, so those three wait longer for a quiet one.
   const wait = who => waited(who) - (ALWAYS_TOLD_WAIT[who] || 0);
-  const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a)).slice(0, OWN_DRAW - 2);
+  const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a))
+    .reduce((two, who) => two.length < OWN_DRAW - 2 && !(OWN_LATE.includes(who) && [own, ...two].filter(one => OWN_LATE.includes(one)).length > 1) ? [...two, who] : two, []); // never all three who come aboard late: there isn't room for it
   f.own = [OWN_ALARMS[own], ...quiet.map(who => quietStory(who, told))].join("-");
 }

@@ -35,6 +35,8 @@ function earlyEventsText() {
   else if (f.course_done === "you") lines.push(`All six certificates came out of the printer by your desk, one after another. Nobody has asked you what was in the course.`);
   else if (f.course_done === "broken") lines.push(`The doors open when you walk up to them now. They also open when you don't.`);
   if (f.cold === "together") lines.push(`The heat has been back for days. There are still more blankets in the galley than there are in the berths.`);
+  else if (f.cold === "ice") lines.push(`There are chip marks all the way round the vent in the galley. The heat has been back for days. People still hold their hands out to it when they go by.`);
+  else if (f.cold === "vault") lines.push(`The heat has been back for days. Under the number on the vault board, somebody has written: THAT WAS US, KEEPING WARM.`);
   if (f.birthday === "cake") lines.push(`There was a birthday again this morning. Somebody had already put the kettle on.`);
   else if (f.birthday === "answered") lines.push(`Every morning, when the speaker has said its name, whoever is nearest says "thank you." It has started to leave a gap for it.`);
   if (f.hum === "kept") lines.push(`People have begun to sing over their work. They're all in the same key, and they haven't noticed.`);

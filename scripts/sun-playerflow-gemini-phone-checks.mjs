@@ -72,9 +72,10 @@ try {
   assert.deepEqual(pad, { scene: true, down: true, second: true, up: true, waits: true, goes: true }, "D");
 
   // E
-  const card = await page.evaluate(() => { setTextPace("paced"); let shown = 0; openMenuSheet(); turnThen = () => shown++; turnNowThen(); const under = shown; closeMenuSheet(); turnNowThen(); const then = shown;
-    turnThen = () => shown++; showScreen("title"); return { under, then, kept: !!turnThen }; });
-  assert.deepEqual(card, { under: 0, then: 1, kept: false }, "E");
+  const card = await page.evaluate(() => { setTextPace("paced"); state.scene = "dying"; showScene("dying"); while (turnPages && !turnPages[turnAt].last) turnNext("pointer"); tutorialAfterFirstOrder = true;
+    openMenuSheet(); showTutorialAtNumbers(); const under = isTutorialOpen(); closeMenuSheet(); showTutorialAtNumbers(); const then = isTutorialOpen();
+    showScreen("title"); const kept = isTutorialOpen(); return { under, then, kept }; });
+  assert.deepEqual(card, { under: false, then: true, kept: false }, "E");
 
   // I
   await open("crew_walk");

@@ -8,11 +8,12 @@
 // - who: whoever it hangs on. One of them who is wary of you won't do it (willDo, src/opinion-alarms.js): the button is there, and shut, and says so (L-113).
 //   near: anybody else that the answer names. Without one of all these the button isn't there.
 // - Each row gives the ship as much as the hard order on its screen does, costs more cohesion, and hurts nobody: the price is that they're tired.
+// - ONE NEW THING A SCREEN (SUN-LATER-UPDATE-01): it isn't there beside an order that only a later run has (other-orders.js), or where the screen has ASK_ROOM_FOR buttons already.
 // - embryos: only for the vault, whose orders have a price of their own in them.
 // PRECONDITIONS: a run with big orders. STATE WRITES: crew_carried ("1" to "9"), how many times they've done it; otherwise only what the copied order writes.
 // READ BY: What Remains (whatRemainsCarriedFact). DEATH EXPOSURE: none.
 
-const CLOSE_CREW = 75, CREW_CARRIED_MAX = 9;
+const CLOSE_CREW = 75, CREW_CARRIED_MAX = 9, ASK_ROOM_FOR = 5;
 const crewSays = (who, text) => ({ who, text });
 
 const ASK_THE_CREW = {
@@ -28,9 +29,9 @@ const ASK_THE_CREW = {
   seal_or_food: { as: c => c.flag.feedstock === "food", who: ["amara"], near: ["elias"], row: [6, -16, 14], text: `Make the food. Ask everybody to take a night at the seal.`,
     reply: [`There are two people at the Deck 4 door every night now, with a mallet and a roll of tape. It isn't mended, but it doesn't get any worse. At supper they fall asleep over full bowls.`,
       crewSays("amara", `Amara: It was my turn last night. Elias gave me his blanket, and then he stood there for an hour, in case I did it wrong.`)] },
-  vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring. Ask everybody to take a tray to bed.`,
-    reply: [`They come up out of the vault in a line, with a tray each, and they get into their bunks with them. Nobody's allowed to turn over. It isn't enough for all of the rows, but it's enough for most of them.`,
-      crewSays("sela", `Sela: I have told mine all of our names. Nobody has slept. I do not think that you can ask them for this twice.`)] },
+  vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring. Ask everybody to pump for the vault by hand.`,
+    reply: [`There's a handle on the end of every rack, for when there's no power. Nobody had ever thought of doing all of them, all night. It isn't enough for every row, but it's enough for most.`,
+      crewSays("sela", `Sela: I have told my row all of our names. Nobody has slept. I do not think that you can ask them for this twice.`)] },
   act2_tether_sighting: { as: c => c.next === "act2_tether_rush", who: ["amara"], row: [8, -16, 4], text: `Catch it fast. Ask everybody for their mattress.`,
     reply: [`They go past you down the corridor, each with a mattress over their head, and they lash them round the collar, where the garden's going to hit. Nobody will sleep on one of those again.`,
       crewSays("amara", `Amara: Mine's the one with the tea on it. I'm to lie on the floor for the rest of my life, so, and he'd better be worth it.`)] },
@@ -58,8 +59,8 @@ function crewIsClose() { return bigRun() && state.cohesion >= CLOSE_CREW; }
 // The scene's buttons, with the crew's own way next to the order that it copies (showScene, src/engine.js).
 function askTheCrew(id, list) {
   const ask = crewIsClose() && visibleLivingCrewCount() >= 3 && Object.prototype.hasOwnProperty.call(ASK_THE_CREW, id) && ASK_THE_CREW[id];
-  const at = ask ? list.findIndex(c => !c.tag && !otherInsteadOf.has(c) && ask.as({ ...c, flag: c.flag || {} })) : -1;
-  if (at < 0 || !choiceHasItsPeople(list[at]) || ![...ask.who, ...ask.near || []].every(isAlive)) return list;
+  const at = ask ? list.findIndex(c => !c.tag && byOrder(ask.as)(c)) : -1;
+  if (at < 0 || list.some(c => otherRow(id, c)) || list.filter(choiceHasItsPeople).length >= ASK_ROOM_FOR || !choiceHasItsPeople(list[at]) || ![...ask.who, ...ask.near || []].every(isAlive)) return list;
   const { effects, requires, reply, ...order } = list[at], carried = Math.min(CREW_CARRIED_MAX, Number(state.flags.crew_carried || 0) + 1);
   const made = { ...order, text: ask.text, reply: ask.reply, tag: "carried", flag: { ...order.flag, crew_carried: String(carried) } };
   const no = ask.who.find(isWary); if (no) made.requires = willDo(no);

@@ -31,12 +31,19 @@ for (const old of ["stores_bare", "hull_spent"]) { const { due } = LATER_SCENES[
 
 // ─── Seen coming ───
 
-const dryToldOf = () => String(state.flags.dry_told || "").split("-").filter(Boolean);
+const dryToldOf = () => flagList("dry_told");
 function dryWarning(kind) {
+  if (state[DRY[kind].stat] <= DRY_AT) return dryHere(kind); // one order took it from over twenty to under ten
   const says = kind === "hull" ? { mira: `Mira: We're down to the last good plates. If the hull gets to ten, the aft hold comes off the back of the ship.`, elias: `Elias: The hull's nearly gone. At ten percent we lose the aft hold.` }
     : { tomas: `Tomas: I do the sums for the food every night, and they've started to frighten me. If the stores get to ten, there's no supper, for anybody.`, elias: `Elias: The stores are nearly gone. At ten percent there's no supper. I've counted twice.` };
   const who = Object.keys(says).find(isAlive);
   return says[who] || (kind === "hull" ? `Somebody has written on the board: AT TEN PERCENT WE LOSE THE AFT HOLD.` : `Somebody has written on the slate: AT TEN PERCENT THERE'S NO SUPPER.`);
+}
+function dryHere(kind) {
+  const says = kind === "hull" ? { mira: `Mira: We're past the last good plates. The aft hold is going to come off the back of the ship, and it won't be long.`, elias: `Elias: The hull's as good as gone. We're going to lose the aft hold.` }
+    : { tomas: `Tomas: I've done the sums for the food again. There's going to be no supper soon, for anybody.`, elias: `Elias: The stores are as good as gone. Soon there's no supper. I've counted twice.` };
+  const who = Object.keys(says).find(isAlive);
+  return says[who] || (kind === "hull" ? `Somebody has written on the board: WE ARE GOING TO LOSE THE AFT HOLD.` : `Somebody has written on the slate: SOON THERE'S NO SUPPER.`);
 }
 // A scene's text with the warning in it, the first time that somebody has to give one. `resumed`: the same screen again.
 let dryWarned = ""; // the warning on this screen. Free time shows one paragraph of its scene, and then it's this one (src/free-time.js)
@@ -69,8 +76,8 @@ function dryFate(choice) {
 const DRY_CAUSES = {
   hull: [["crisis", "cut", 14, "cut the lower ring open to get people out"], ["vault_sacrifice", "behind", 14, "let the ring freeze, and moved everybody in behind the vault"], ["hydro", "full", 10, "took power from the ship to light the growing bay"], ["crisis", "self", 8, "went in through the lower ring yourself"],
     ["power", "burn", 8, "used up the drive's spare parts"], ["coolant", "medical", 8, "gave the coolant to the medbay, and not to the pump"], ["feedstock", "food", 8, "made food out of what could have sealed the hull"],
-    ["vault_sacrifice", "future", 7, "kept the vault warm, and let the rest of the ship freeze"], ["power", "risk", 6, "ran the power on a repair that wasn't safe"], ["signal", "chase", 4, "turned the ship round for a voice on the radio"]],
-  food: [["crisis", "lent", 12, "gave the ship's air to the lower ring"], ["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["vault_sacrifice", "behind", 10, "let the stores in the ring freeze"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
+    ["vault_sacrifice", "future", 7, "kept the vault running, and let the rest of the ship freeze"], ["power", "risk", 6, "ran the power on a repair that wasn't safe"], ["priority", "sleep", 6, "let everybody sleep, and let the hull wait"], ["signal", "chase", 4, "turned the ship round for a voice on the radio"]],
+  food: [["crisis", "lent", 12, "spent the stores on getting two people out of the lower ring"], ["signal", "light", 10, "left a week of food out there for a voice on the radio"], ["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["vault_sacrifice", "behind", 10, "let the stores in the ring freeze"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
     ["feedstock", "seal", 8, "sealed the hull with what could have been food"], ["crisis", "self", 8, "used up the stores getting people out of the lower ring"], ["priority", "repairs", 6, "put the repairs first"], ["vault_sacrifice", "future", 6, "kept the vault warm, and let the rest of the ship go short"]]
 };
 function dryCause(kind) {
@@ -82,11 +89,10 @@ function dryCause(kind) {
 
 const dryTrusting = () => opinionCrew().filter(trustsYou).sort((a, b) => opinionScore(b) - opinionScore(a));
 const dryEnough = () => dryTrusting().length * 2 >= opinionCrew().length;
-const dryNames = list => inWords(list.map(crewFirstName));
 // Who would, and whether that's enough of you; `away` is where whoever is wary of you has got to.
 function dryWho(would, tooFew, away) {
   const yes = dryTrusting(), no = refusers();
-  return `${yes.length ? `${dryNames(yes)} would ${would}. ${dryEnough() ? "That's enough." : tooFew}` : `Nobody would ${would}.`}${no.length ? ` ${dryNames(no)} ${no.length > 1 ? "are" : "is"} ${away}` : ``}`;
+  return `${yes.length ? `${namesOf(yes)} would ${would}. ${dryEnough() ? "That's enough." : tooFew}` : `Nobody would ${would}.`}${no.length ? ` ${namesOf(no)} ${no.length > 1 ? "are" : "is"} ${away}` : ``}`;
 }
 // What one of them says when it's over: whoever trusts you most, and somebody else in the other crisis.
 function drySays(lines, not) { const yes = dryTrusting(), who = yes.find(key => key !== not) || yes[0]; return who ? [{ who, text: lines[who] }] : []; }
@@ -142,7 +148,7 @@ ${says ? `${crewFirstName(says)}: So it's hands, or a wall off the vault, or we 
     },
     asks: () => [whyNotAsk()].filter(Boolean),
     get choices() {
-      const enough = dryEnough(), no = refusers(), away = no.length ? `${dryNames(no)} ${no.length > 1 ? "come" : "comes"} out to look at it, and then at you.` : `Everybody comes out to look at it. Nobody looks at you.`;
+      const enough = dryEnough(), no = refusers(), away = no.length ? `${namesOf(no)} ${no.length > 1 ? "come" : "comes"} out to look at it, and then at you.` : `Everybody comes out to look at it. Nobody looks at you.`;
       return [
         enough ? { text: "Hold the frame together. All night.", next: "later_back", effects: { integrity: 14, ...whatThereIs({ supplies: 4 }) }, flag: { hull_end: "held" },
           reply: [`You take it in turns, an hour each on the jacks. At four it gets very loud, and nobody lets go. By six it's mended.`, ...drySays(HELD_SAYS)] }

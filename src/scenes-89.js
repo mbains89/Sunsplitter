@@ -235,18 +235,27 @@ registerScenes({
     image: "images/lena.jpg",
     onEnter: () => closeEnter("lena"),
     text: () => {
-      const others = closeOthers("lena"), eat = closeFirst("tomas", "amara", "mira", "sela"), wrong = closeFirst("elias", "mira", "amara", "jiro", "vess");
+      const others = closeOthers("lena"), eat = closeFirst("tomas", "amara", "mira", "sela"), wrong = closeFirst("elias", "mira", "amara", "jiro", "vess"), rest = livesOthers("lena");
       let t = `Lena takes her pills at eighteen minutes past. She has put out a second chair for it. There's a clipboard on the chair, so you have to pick it up to sit down.
 
 HANDOVER, it says. Under PATIENT, she has put your name.
 
 "I do one for everybody I'm not going to be able to finish," says Lena. "Don't make a face. Read it."
 
-It's how to look after you, in block capitals. MAKE THEM EAT${eat ? ` has ${crew[eat].first} next to it` : ` has a question mark next to it`}. SAY SO WHEN THEY'RE WRONG${wrong ? ` has ${crew[wrong].first}` : ` has another`}. The last line is SIT UP WITH THEM, and `;
+It's how to look after you, in block capitals. MAKE THEM EAT${eat ? ` has ${crew[eat].first} next to it` : ` has a question mark next to it`}. SAY SO WHEN THEY'RE WRONG${wrong ? ` has ${crew[wrong].first}` : ` has ${eat ? "a question mark" : "another"}`}. The last line is SIT UP WITH THEM, and `;
       t += others.length
         ? `it used to say ${crew[others[0]].first}. You can still read it.
 
 "She'd be good at it," says Lena. "That's why I crossed it out."`
+        : !rest.length ? `it's blank.
+
+"I'd nobody left to write in," says Lena. "I did look."`
+        : rest.length === 1 ? `it used to say ${crew[rest[0]].first}. You can still read it.
+
+"${crew[rest[0]].first} would have been good at it," says Lena. "It turns out that I mind."`
+        : rest.length === 2 ? `there have been two names on it, and she has crossed out both.
+
+"They'd both have been good at it," says Lena. "It turns out that I mind."`
         : `there have been three names on it, and she has crossed out all three.
 
 "They'd each have been good at it," says Lena. "It turns out that I mind."`;
@@ -269,17 +278,19 @@ It's how to look after you, in block capitals. MAKE THEM EAT${eat ? ` has ${crew
     text: () => {
       if (closeCold("lena")) return `There's one chair out at eighteen minutes past.
 
-${state.flags.close_did ? `Lena gives you the handover sheet. She has typed it. Every line has a name on it now` : `That's when Lena takes her pills. She gives you a typed sheet. HANDOVER, it says, and under PATIENT she has put you. It's for when she's gone. Every line has a name on it`}, and SIT UP WITH THEM has WHOEVER IS ON WATCH.
+${state.flags.close_did ? `Lena gives you the handover sheet. She has typed it. Every line has ${livesOthers("lena").length ? "a name" : "your own name"} on it now` : `That's when Lena takes her pills. She gives you a typed sheet. HANDOVER, it says, and under PATIENT she has put you. It's for when she's gone. Every line has ${livesOthers("lena").length ? "a name" : "your own name"} on it`}, and SIT UP WITH THEM ${livesOthers("lena").length ? `has WHOEVER IS ON WATCH` : `has been crossed out`}.
 
 "I asked you for one thing," says Lena. "I asked you not to kill anybody to keep me. I'm still here. I look at that bed, and I'm still here." She takes the two pills, one after the other. "I'll treat you. I'll treat you as well as I've ever treated anybody. I'd just rather not be looked at while I take these."`;
-      const did = state.flags.close_did;
-      let t = dateLateLine("lena") + quarrelLateLine("lena") + homeLateLine("lena") + `${arcGuest() ? `On the worst of the nights` : `While ${closeCrisis()} was bad`}, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," said Lena, and went to see to number one.
+      const did = state.flags.close_did, rest = livesOthers("lena").length;
+      let t = dateLateLine("lena") + quarrelLateLine("lena") + homeLateLine("lena") + `${arcGuest() ? `On the worst of the nights` : `While ${closeCrisis()} was bad`}, ${rest ? `Lena put a number on everyone, for who she'd get to first. She told you yours. It was ${rest >= 5 ? "six" : "the last one"}. "I'd like you to know that I didn't cheat," said Lena, and went to see to number one.
 
-Now it's late, and nobody has a number. You've had your boots off for an hour. She has told you the whole of a very long story about a surgeon and a goat. `;
+Now it's late, and nobody has a number.` : `Lena took your pulse every hour, and then her own. "You're number one," said Lena. "Don't be flattered. It's a short list."
+
+Now it's late, and she has put the bag away.`} You've had your boots off for an hour. She has told you the whole of a very long story about a surgeon and a goat. `;
       t += {
         signed: `The clipboard is on the wall behind her. The last line is still blank.`,
         hers: `The clipboard is on the wall behind her. LENA, it says, UNTIL THURSDAY. That Thursday has been crossed out, and so have the four after it.`,
-        torn: `The handover sheet is on the wall behind her, taped back together. She has taped over most of the names.`
+        torn: `The handover sheet is on the wall behind her, taped back together.${rest ? ` She has taped over most of the names.` : ``}`
       }[did] || ``;
       return t + `
 
@@ -350,7 +361,7 @@ She doesn't say what the test was. You've never known her not to say what the te
 
 She shuts the drawer. There was nothing in it.`;
       const did = state.flags.close_did;
-      let t = dateLateLine("mira") + quarrelLateLine("mira") + homeLateLine("mira") + `${arcGuest() ? `Mira called you Commander for days` : `The whole time that ${closeCrisis()} was bad, Mira called you Commander`}, and told you twice in front of everybody that you were wrong. She was right once. She has come to find you${arcGuest() ? `` : `, now that it's over`}, with the graph rolled up under her arm.\n\n`;
+      let t = dateLateLine("mira") + quarrelLateLine("mira") + homeLateLine("mira") + `${arcGuest() ? `Mira called you Commander for days` : `The whole time that ${closeCrisis()} was bad, Mira called you Commander`}, and told you twice${livesOthers("mira").length ? ` in front of everybody` : ``} that you were wrong. She was right once. She has come to find you${arcGuest() ? `` : `, now that it's over`}, with the graph rolled up under her arm.\n\n`;
       t += {
         away: `"There's a hole in it four nights wide," she says. She unrolls it, and there is. "It isn't the bearing." She says it as if she were reporting a crack. "It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
         bearing: `"I kept the old bearing," she says. "It's been by my bunk. I've been comparing you." She puts it into your hand. It's cold, and it weighs about as much as a tin of peas. "It isn't the bearing. It's you. So if you aren't there, I don't sleep, and if I don't sleep, I make mistakes, and I'm the one who mends the air."`,
@@ -386,12 +397,12 @@ She rolls the graph up again, quite tight.
     image: "images/hydroponics.jpg",
     onEnter: () => closeEnter("amara"),
     text: () => {
-      const others = closeOthers("amara");
+      const others = closeOthers("amara"), rest = livesOthers("amara");
       let t = `Amara has both hands in the dirt, so she has you hold the key. It's the first time that you've had it in your hand. It's a big, stupid key, for a big, old door.
 
 "Twenty-two stairs," says Amara. "And the light on them never worked, so you'd have broken your neck. You'd have met Mrs. Bankole on the first landing. She'd have had your whole life out of you by the second."
 
-She takes you through it. There's a blue kitchen. There's a tap that you have to talk to. People keep coming in for their trays, and stopping, and nobody pretends that they aren't listening.\n\n`;
+She takes you through it. There's a blue kitchen. There's a tap that you have to talk to.${rest.length > 1 ? ` People keep coming in for their trays, and stopping, and nobody pretends that they aren't listening.` : rest.length ? ` ${crew[rest[0]].first} comes in for a tray, and stops to listen.` : ``}\n\n`;
       if (isAlive("elias")) t += `"How many doors?" says Elias.\n\n"Two, and a roof," says Amara. He nods. He seems to think that it'll do.\n\n`;
       if (isAlive("tomas")) t += `"Did it get the sun?" says Tomas.\n\n"It got nothing else," says Amara.\n\n`;
       t += others.length
@@ -399,14 +410,17 @@ She takes you through it. There's a blue kitchen. There's a tap that you have to
         : ``;
       return t + `"The bed's under the window," she says. "I have the left. So what would you do with yourself, in my house?"`;
     },
-    choices: [
-      { text: "\"I'd want the side by the window.\"", next: "lives_back", flag: { close_did: "window" }, affinity: { amara: 6 },
-        reply: [{ who: "amara", text: `"You would not," says Amara. "That's my side." It goes on for ten minutes. She brings up the draft, and her back, and a cat. By the end there are four people in the doorway, and two of them are on your side.` }] },
-      { text: "\"I'd mend the light on the stairs.\"", next: "lives_back", flag: { close_did: "light" }, trust: { amara: 6 },
-        reply: [{ who: "amara", text: `Amara stops digging. "Eleven years, I lived there," she says. "I'd a brother, and a landlord, and three different fellas say they'd do that." She doesn't say anything else for a bit. She takes the key back with her teeth, because of the dirt.` }] },
-      { text: "\"Amara. There isn't a house.\"", next: "lives_back", flag: { close_did: "none" }, trust: { amara: 2 }, affinity: { amara: -4 },
-        reply: [{ who: "amara", text: `The people in the doorway find that they have things to do. "I know there isn't, love," says Amara. "I'd the key round my neck when there stopped being." She goes back to the beans. "You could've just picked a side of the bed."` }] }
-    ]
+    get choices() {
+      const rest = livesOthers("amara"), first = rest.length ? crew[rest[0]].first : "";
+      return [
+        { text: "\"I'd want the side by the window.\"", next: "lives_back", flag: { close_did: "window" }, affinity: { amara: 6 },
+          reply: [{ who: "amara", text: `"You would not," says Amara. "That's my side." It goes on for ten minutes. She brings up the draft, and her back, and a cat. ${rest.length > 1 ? `By the end there are ${rest.length > 3 ? "four" : rest.length > 2 ? "three" : "two"} people in the doorway, and ${rest.length > 2 ? "two of them are" : "one of them is"} on your side.` : rest.length ? `By the end ${first} is on your side.` : `You don't win.`}` }] },
+        { text: "\"I'd mend the light on the stairs.\"", next: "lives_back", flag: { close_did: "light" }, trust: { amara: 6 },
+          reply: [{ who: "amara", text: `Amara stops digging. "Eleven years, I lived there," she says. "I'd a brother, and a landlord, and three different fellas say they'd do that." She doesn't say anything else for a bit. She takes the key back with her teeth, because of the dirt.` }] },
+        { text: "\"Amara. There isn't a house.\"", next: "lives_back", flag: { close_did: "none" }, trust: { amara: 2 }, affinity: { amara: -4 },
+          reply: [{ who: "amara", text: `${rest.length > 1 ? `The people in the doorway find that they have things to do. ` : rest.length ? `${first} takes the tray and goes. ` : ``}"I know there isn't, love," says Amara. "I'd the key round my neck when there stopped being." She goes back to the beans. "You could've just picked a side of the bed."` }] }
+      ];
+    }
   },
 
   // PRE: close is amara and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/amara.jpg
@@ -421,12 +435,14 @@ ${state.flags.close_did ? `"I let your side of the bed," she says.` : `"I'd the 
 She pinches out a leaf.
 
 "I'd have told you, only I wasn't asked about that pocket either. There was somebody breathing in it. You gave me your word on that, and I'd put it somewhere safe." She pinches out another one. "It's only a house. There's a very nice family in it now. They've no children, and they're quiet, and they've never promised me a thing."`;
-      const did = state.flags.close_did;
-      let t = dateLateLine("amara") + quarrelLateLine("amara") + homeLateLine("amara") + `${arcGuest() ? `When things were tight` : `While ${closeCrisis()} was bad`}, Amara did the shares, and you got the same as everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too.
+      const did = state.flags.close_did, rest = livesOthers("amara").length;
+      let t = dateLateLine("amara") + quarrelLateLine("amara") + homeLateLine("amara") + `${arcGuest() ? `When things were tight` : `While ${closeCrisis()} was bad`}, Amara did the shares, and you got the same as ${rest ? `everybody. She made sure that you saw her weigh it. She made sure that everybody else did, too.
 
-Amara: I'd sooner you were hungry than talked about.
+Amara: I'd sooner you were hungry than talked about.` : `she did. She made sure that you saw her weigh it.
 
-There's something new on the end of the bean rack. It's a floor plan, on the back of a seed packet. Several people have been at it.${isAlive("jiro") ? ` There's a north arrow, and it's correct.` : ``}${isAlive("elias") ? ` Both doors have been marked in red.` : ``}${isAlive("sela") ? ` There's a very small yellow circle in the kitchen.` : ``}\n\n`;
+Amara: I'd sooner you were hungry than spoiled.`}
+
+There's something new on the end of the bean rack. It's a floor plan, on the back of a seed packet. ${rest > 1 ? `Several people have been` : rest ? `Two people have been` : `Amara has been`} at it.${isAlive("jiro") ? ` There's a north arrow, and it's correct.` : ``}${isAlive("elias") ? ` Both doors have been marked in red.` : ``}${isAlive("sela") ? ` There's a very small yellow circle in the kitchen.` : ``}\n\n`;
       t += {
         window: `Somebody has drawn the bed in. Your name is on the side by the window, in Amara's writing. She has put "ON TRIAL" next to it.`,
         light: `Somebody has drawn a lamp on the stairs. You didn't say anything about it, but last week you mended the one on the ladder down to here. Nobody had been able to see their feet on that ladder since the launch.`,
@@ -570,7 +586,7 @@ You tell her what it's called.
     onEnter: () => quarrelEnter("vess"),
     text: () => {
       const did = state.flags.close_did;
-      let t = dateLateLine("vess") + quarrelLateLine("vess") + homeLateLine("vess") + `${arcGuest() ? `Vess ran the channel for twenty-two hours in one go` : `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours`}. She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking. You found her still sitting there with her hand up to her ear.
+      let t = dateLateLine("vess") + quarrelLateLine("vess") + homeLateLine("vess") + `${arcGuest() ? `Vess ran the channel for twenty-two hours in one go` : `While ${closeCrisis()} was bad, Vess ran the channel for twenty-two hours`}. ${livesOthers("vess").length ? `She had everybody aboard talking in her ear at once, and she never lost anybody, and she never once called you by the wrong rank. Then it was over, and they all stopped talking.` : `There was only you on the other end of it, and she never once called you by the wrong rank. Then it was over, and you stopped talking.`} You found her still sitting there with her hand up to her ear.
 
 Tonight she has come to where you are. `;
       t += {

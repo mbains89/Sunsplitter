@@ -35,14 +35,14 @@ function lastSides(slot) {
   return [...had, ...(isSideList(last.sides_was) ? last.sides_was.split("-").filter(key => !had.includes(key)) : [])].slice(0, SIDES_KEPT).join("-");
 }
 function drawBigOrders() {
-  const f = state.flags, was = String(f.sides_was || "").split("-"), events = String(f.act1_was || "").split("-");
+  const f = state.flags, was = flagList("sides_was"), events = flagList("act1_was");
   // One that hasn't been for longest: never had, by chance, and then whichever is furthest down the list.
   const pick = (keys, had) => { const fresh = keys.filter(key => !had.includes(key)); return fresh.length ? fresh[Math.floor(chance() * fresh.length)] : [...keys].sort((a, b) => had.indexOf(b) - had.indexOf(a))[0]; };
   f.orders = "big";
   f.evenings = 0; // SUN-WEEKS-01, src/weeks.js
   // The notes on your door are an evening with somebody already, so a run that has them has no other side story in its first days.
   const lastEarly = was.find(key => key in SIDE_EARLY), early = Object.keys(SIDE_EARLY).filter(key => key !== "almost" && (!lastEarly || SIDE_MANY.includes(key) !== SIDE_MANY.includes(lastEarly)));
-  f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(early, was);
+  f.early_side = flagList("lives_draw").includes("almost") ? "almost" : pick(early, was);
   f.side_long = pick(Object.keys(SIDE_LONG), was);
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
   f.side_turn = pick(Object.keys(SIDE_TURN), was);
@@ -59,7 +59,7 @@ function drawBigOrders() {
   // The baths are always one of the five doors, now that only one of them is opened.
   const rooms = f.rooms_draw.split("-");
   if (!rooms.includes("baths")) {
-    const had = String(f.rooms_was || "").split("-"), out = drawnOrder(rooms.filter(key => key !== f.rooms_frail)).split("-").sort((a, b) => had.includes(b) - had.includes(a))[0]; // one that the last run had, if it can be
+    const had = flagList("rooms_was"), out = drawnOrder(rooms.filter(key => key !== f.rooms_frail)).split("-").sort((a, b) => had.includes(b) - had.includes(a))[0]; // one that the last run had, if it can be
     f.rooms_draw = ROOM_KEYS.filter(key => key === "baths" || rooms.includes(key) && key !== out).join("-");
   }
 }

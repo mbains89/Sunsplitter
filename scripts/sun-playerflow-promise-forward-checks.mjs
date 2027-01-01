@@ -84,7 +84,7 @@ for (const who of ["lena", "elias", "mira"]) out[who].forEach((r, i) => {
   expect(r.outcome.startsWith(test + "_"), `${who}[${i}]: outcome ${r.outcome}`);
   expect(r.back === lethal, `${who}[${i}]: outcome returned to ${r.back}, not ${lethal}`);
 });
-for (const [key, text] of [["plainClock", "An alarm goes off in medbay"], ["plainOrder", "The thin patch on Deck 4"], ["plainBoard", "There's a hum in the handrail outside"]]) {
+for (const [key, text] of [["plainClock", "An alarm goes off in medbay"], ["plainOrder", "There's a hole in the wall on Deck 4"], ["plainBoard", "There's a hum in the handrail outside"]]) {
   expect(out[key].startsWith(text), `${key} opens on something else: ${out[key]}`);
 }
 expect(out.ladder[0] === "prom_line" && out.ladder[1] === "prom_direct" && !/^act3_lethal/.test(out.ladder[2]),

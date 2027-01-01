@@ -209,8 +209,8 @@ She isn't pink this time. She looks tired.
         reply: [{ who: "vess", text: `"SORRY!" shouts Vess. She claps both hands over her mouth. She's smiling behind them. In the log it says 0314, TOLD OFF, with a line under it.` }] }
       ];
       if (state.flags.want_vess === "rota") return [
-        { get text() { return nearlyAlone() ? "Tell her you hate it too." : "Tell her that everybody hates it. She's one of you."; }, next: "lives_back", effects: { cohesion: 1 }, flag: { had_vess: "boring" }, affinity: { vess: 9 }, trust: { vess: 5 }, remember: "Vess hates the washing-up, like everybody else.",
-        reply: [{ who: "vess", text: `"Everybody?" says Vess. She looks at her hands, which have gone like prunes. "I've got to go," she says. "There's a pan soaking." She sounds terribly important.` }] },
+        { get text() { return nearlyAlone() ? "Tell her you hate it too." : "Tell her that everybody hates it. She's one of you."; }, next: "lives_back", effects: { cohesion: 1 }, flag: { had_vess: "boring" }, affinity: { vess: 9 }, trust: { vess: 5 }, get remember() { return nearlyAlone() ? "Vess hates the washing-up, and so do you." : "Vess hates the washing-up, like everybody else."; },
+        reply: [{ who: "vess", text: `"${nearlyAlone() ? "You too" : "Everybody"}?" says Vess. She looks at her hands, which have gone like prunes. "I've got to go," she says. "There's a pan soaking." She sounds terribly important.` }] },
         { text: "Offer to take her off it.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_vess: "list" }, affinity: { vess: 7 }, trust: { vess: 6 }, remember: "Vess hates the washing-up. She won't be taken off the list.",
         reply: [{ who: "vess", text: `"Don't you DARE," says Vess. She goes straight to the galley to look, and her name's still there. She goes over it again in ink.` }] }
       ];

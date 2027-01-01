@@ -132,10 +132,10 @@ function payableChoices(id, list) {
 // What became of an order. `take` is the place, in the scene's own list, of the answer that is taken as given; its flags and what people think of it stand.
 // `next` sends the run on where that answer doesn't.
 const SETTLED = {
-  silence: { take: 1, told: () => [`You don't say anything. They each think that one of the others is going to start.`, `Somewhere in the middle of that, Rourke dies. It's a moment before anybody notices.`, `Elias: Commander. We need orders. Now.`] },
+  silence: { take: 1, told: () => [`You don't say anything. They each think that one of the others is going to start.`, `Somewhere in the middle of that, Rourke dies. It's a moment before anybody notices.`, `"Status," you say, to the whole room.`, `Elias: One dead. The hull's holding, for now. We need orders, Commander.`] },
   rourke_end: { take: 0, told: () => [`You take his hand, and it holds on. It lasts for twelve minutes, and then you're the only one who's holding on.`, `Lena covers his face. She looks at you as if she'd got you wrong.`] },
-  rourke_stop: { take: 1, told: () => [`Lena's hands stop. Rourke makes one small sound, and it isn't a word. After that you can hear the lamp.`, `She writes on his chart: TREATMENT STOPPED, BY ORDER, and the time.`] },
-  rourke_try: { take: 0, told: () => [`It takes forty-three minutes, and Rourke dies anyway. Half of what was on the shelf has gone with him.`, `Lena: I told you. I'm putting him down as tried, though. I'm not putting him down as wasted.`] },
+  rourke_stop: { take: 1, told: () => [`Lena's hands stop. Rourke makes one small sound, and it isn't a word. After that you can hear the lamp.`, `She writes on his chart: TREATMENT STOPPED, BY ORDER, and the time. You've gone to see to the others before anybody has closed his eyes.`] },
+  rourke_try: { take: 0, told: () => [`It takes forty-three minutes, and Rourke dies anyway. Half of what was on the shelf has gone with him. You thank Lena for trying.`, `Lena: Don't thank me. I'm putting him down as tried, though. I'm not putting him down as wasted.`] },
   priority_repairs: { take: 1, next: "crew_walk", told: () => [`You put Mira and Amara on the hull and the life support. Neither of them had ever mended a hull.`, `Elias: That'll hold a month. Then what?`, `Amara: Then we've had a month, love. Hold the torch.`] },
   priority_ration: { take: 1, next: "crew_walk", told: () => [`At supper you're served last. Everybody looks into your bowl. It's half full, like theirs, and after that they start to eat.`, `Lena: If anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient.`] },
   priority_planet: { take: 0, next: "crew_walk", told: () => [`Mira: I have one. It's a planet, and it hasn't got a star. Fourteen months, if I ever get you any thrust. Jiro's the navigator. He'd have given you the hour, if he'd got aboard.`, `Elias: I've had worse postings.`, `Mira: Name one.`, `You set the course. Elias thinks about it for the rest of the meeting.`] },
@@ -144,7 +144,9 @@ const SETTLED = {
   lead_watch: { take: 0, told: () => [`Elias: Lena. She'd say it to your face. Amara. Sela, though you'd have to ask her. That's three.`, `There are four people it could be. He's looking at something on the wall.`, `By the end of the watch, everybody knows that you asked.`] },
   cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take Sela. She's half the size of me. She'll go through it like a letter.`, `Sela says that she can wait. Nobody's listening. Amara has her by the back of the collar, and she pushes.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
 };
-function settledHere(id) { return bigRun() && !!SETTLED[id] && !(id === "cut_out" && laterRound()) && ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
+// A table picks one of a scene's orders by what it writes (habits, other-orders, ask-the-crew), and an order needn't write anything.
+const byOrder = by => c => by({ ...c, flag: c.flag || {} });
+function settledHere(id) { return bigRun() && !!SETTLED[id] && !(id === "cut_out" && laterRound()) && everybodyEarly(); }
 // The one way on, with everything that the settled answer wrote except the ship's numbers.
 function settledChoices(id, list) {
   if (!settledHere(id)) return list;

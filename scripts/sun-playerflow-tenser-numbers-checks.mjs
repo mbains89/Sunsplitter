@@ -62,7 +62,7 @@ const played = json(`(() => {
       if (seen.length !== 1 && !(id === "act3_vault_face" && sideWaits("manifest") && !seen.length)) // SUN-BIG-ORDERS-01: walked past, and told on the next screen
          wrong.push(label + " " + id + " is met " + seen.length + " times");
     }
-    const late = Object.keys(CALL_AT).filter(id => callWears(id) && runBacklog.entries.some(e => e.s === id)), due = callsOf("calls_had").slice(0, 2);
+    const late = Object.keys(CALL_AT).filter(id => callWears(id) && runBacklog.entries.some(e => e.s === id)), due = flagList("calls_had").slice(0, 2);
     if (callsMixed() && late.length !== due.length && !due.includes("tomas")) wrong.push(label + " wears at " + late + ", and its calls were " + due); // nobody may be left for his door to close on
     return document.getElementById("ending-title").textContent;
   };

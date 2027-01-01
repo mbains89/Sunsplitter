@@ -30,8 +30,8 @@ function noteChoiceMade(from) {
     const way = felt[who].by > feltBefore[who].by ? "warmer" : "colder", name = crew[who].first, words = felt[who].is !== feltBefore[who].is ? `${OPINION_WORDS[felt[who].is]} now` : way; // SUN-OPINIONS-01
     return `<button type="button" data-crew="${who}" aria-label="${name}: ${words}. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${words}</span></button>`;
   });
-  // The words of an only button are there when it moved something, or the numbers would have no reason.
-  const chosen = only && !numbers.length && !people.length ? "" : from.chosen;
+  // The words of an only button are there when it moved something, or the numbers would have no reason. "Go on." is no reason.
+  const chosen = only && (from.chosen === "Go on." || !numbers.length && !people.length) ? "" : from.chosen;
   if (!chosen && !numbers.length && !then.length && !people.length) return;
   const box = document.createElement("div");
   box.id = "choice-made";

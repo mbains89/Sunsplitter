@@ -32,7 +32,10 @@ function renderCinematicFrame(resetScroll = false) {
     const img = document.getElementById("cinematic-image");
     setManagedImageSource(img, introSlideArt(c.index));
     if (img) img.alt = c.slides[c.index].alt || "";
-    if (c.index < c.slides.length - 1) warmPicture(introSlideArt(c.index + 1));
+    // SUN-IPHONE-PASS-01: two ahead, and after the last one the first scene. On a slow connection each of them came a second after its words.
+    const ahead = [...c.slides.map(slide => slide.art), resolveSceneImage(state.scene, scenes[state.scene])];
+    const next = () => ahead.slice(c.index + 1, c.index + 3).forEach(warmPicture);
+    if (img && img.complete === false && img.addEventListener) img.addEventListener("load", next, { once: true }); else next();
   }
   cinematicUp();
 }
@@ -66,12 +69,12 @@ const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags le
 // SUN-OPENING-PICTURES-02: so are opening_count, opening_hands, opening_listen, opening_seeds and opening_blister, the same day.
 // SUN-OPENING-PICTURES-03: and opening_hatch, approved on 2026-12-30: Lena, who came last, by the stairs (src/crew-word.js).
 // SUN-OPENING-FRAMING-01: `whole` shows the whole picture above the words on a phone, for a shot whose point is low in the picture.
-// Two shots start a run with no past; a picked past starts with its own two. Both end on their own third short slide.
+// A picked past starts with its own two slides, and ends on its own third.
+// SUN-FIRST-FIFTEEN-01: a run with no past has nine. The empty bunks and the dying man on the next table were said again by the title and by the
+// first scene, one tap away on either side. They're still in the short opening. So Lena goes in to get him, and then you wake up beside him.
 const OPENING_START = [
   { art: "images/opening_hatch.jpg", alt: "Lena stands at a big round hatch, shut behind her, one hand on its lock, looking at you.",
-    text: "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut." },
-  { art: INTRO_SLIDE_ART[0], alt: INTRO_SLIDE_ALT[0],
-    text: "Inside there are bunks made up for thousands, and bags on the floor, sent ahead by people who never reached the hatch." }
+    text: "On the last night it got light at two in the morning, and people took photographs. By twenty past four the door was shut." }
 ];
 const OPENING_CREW = [
   { who: ["elias"], art: "images/opening_count.jpg", alt: "Elias, from the side, one hand on a rack of bunks. Two people stand far behind him in the dark.",
@@ -98,7 +101,7 @@ function markOpeningSeen() { openingSeenHere = true; try { localStorage.setItem(
 function introSlides() {
   const past = before(); // SUN-COMMANDER-PAST-01
   const short = past ? past.slides : INTRO_SLIDE_TEXT.map((text, n) => ({ text, art: INTRO_SLIDE_ART[n], alt: INTRO_SLIDE_ALT[n] }));
-  return openingSeen() ? short : [...(past ? short.slice(0, 2) : OPENING_START), ...OPENING_CREW, short[2]];
+  return openingSeen() ? short : past ? [...short.slice(0, 2), ...OPENING_CREW, short[2]] : [...OPENING_START, ...OPENING_CREW];
 }
 function introSlideArt(index) { return currentCinematic.slides[index].art; }
 function retreatCinematic() {
@@ -201,7 +204,7 @@ function showTutorialOverlay() {
   const overlay = document.getElementById("tutorial-overlay");
   if (!overlay) return false;
   const copy = document.getElementById("tutorial-copy");
-  if (copy && !copy.textContent) copy.textContent = "Your first order has already moved one of these four numbers. When one runs low, some choices close.";
+  if (copy && !copy.textContent) copy.textContent = "Under each answer you can see what it does to them. When one runs low, some answers close.";
   const list = document.getElementById("tutorial-topfields");
   if (list && !list.textContent) list.textContent = TUTORIAL_TOPFIELDS.join(" ");
   overlay.classList.remove("hidden");
@@ -209,20 +212,24 @@ function showTutorialOverlay() {
   focusModalDialog("tutorial-overlay");
   return true;
 }
-// SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene. Every
-// choice in wake moves cohesion, which is what the card's first sentence says.
+// SUN-FIRST-SCENE-CLEAR-01: the card waits for the first order, so nothing covers the first scene.
+// SUN-FIRST-FIFTEEN-01: and then for the first answers with a number under them, which is what it explains. It used to come a screen or two
+// before there was one, and say that the first order had moved a number. On a first run it hadn't.
 let tutorialAfterFirstOrder = false;
 // A reload before the first order comes back through Continue (loadSaveSlot), not the intro: wait for the order again.
-function askForTutorialAgain() { tutorialAfterFirstOrder = state.scene === "wake" && !tutorialSeen(); }
+function askForTutorialAgain() { tutorialAfterFirstOrder = !state.flags.vault_priority && !state.flags.priority && !tutorialSeen(); }
 function showTutorialAfterOrder(from) {
   // SUN-REVIEW-GPT-SCREENS-01: the orders under the card can be pressed while it's up. Pressing one is an answer to the card, too.
   if (isTutorialOpen() && state.scene !== from) { dismissTutorial(); return; }
+  showTutorialAtNumbers();
+}
+// Called too when the last page of a screen comes up, with its buttons (turnShow).
+function showTutorialAtNumbers() {
   const game = document.getElementById("game-screen");
-  if (!tutorialAfterFirstOrder || from !== "wake" || state.scene === "wake" || !game || game.classList.contains("hidden")) return;
+  if (!tutorialAfterFirstOrder || state.scene === "wake" || !game || game.classList.contains("hidden") || openModalDialogElement()) return;
+  if ((turnPages ? !turnPages[turnAt]?.last : sceneReveal) || !gameplayChoiceButtons().some(btn => btn.innerHTML.includes("choice-effects"))) return;
   tutorialAfterFirstOrder = false;
-  // SUN-GEMINI-UI-01: the answer to that order is read first.
-  if (turnPages?.[turnAt]?.answer) turnThen = showTutorialOverlay;
-  else showTutorialOverlay();
+  showTutorialOverlay();
 }
 onScreenChange({ after(id) {
   if (id === "game" || !isTutorialOpen()) return;

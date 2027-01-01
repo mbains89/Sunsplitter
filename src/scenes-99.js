@@ -146,7 +146,7 @@ It's the middle of the night. You can't open your mouth properly, and you can't 
 
 There's a pair of pliers. They've been boiled. You look at the pliers, and you look at all of them.
 
-${Object.keys(TOOTH_PULLERS).some(isAlive) ? `"Well?" somebody says. "Who do you want?"` : `Nobody moves. Then somebody holds out a mirror.`}`;
+${Object.keys(TOOTH_PULLERS).some(isAlive) ? `"Well?" somebody says. "Who do you want?"` : `Nobody moves.`}`;
     },
     get choices() {
       const opts = Object.keys(TOOTH_PULLERS).filter(isAlive).slice(0, 3).map(who => ({ text: TOOTH_PULLERS[who].text, next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: who }, trust: TOOTH_PULLERS[who].trust, reply: TOOTH_PULLERS[who].reply }));

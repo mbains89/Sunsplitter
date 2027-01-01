@@ -96,11 +96,11 @@ function courseNext() {
 }
 // The marks offered after a rescue, and the ones already reached.
 function courseOffers(leg) {
-  const marks = String(state.flags.course_marks || "").split("-").filter(key => COURSE_PLACES[key]);
+  const marks = flagList("course_marks").filter(key => COURSE_PLACES[key]);
   return leg === "first" ? marks.slice(0, 2) : leg === "second" && !bigRun() ? marks.slice(2, 4) : []; // SUN-BIG-ORDERS-01: one trip to a run
 }
 function courseSeen() {
-  return String(state.flags.course_seen || "").split("-").filter(Boolean);
+  return flagList("course_seen");
 }
 // The marks there is still fuel for: one stop after each rescue, and one more on the tender's fuel.
 function courseReach() {

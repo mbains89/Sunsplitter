@@ -330,7 +330,7 @@ You ask her what it's a club for.
 
 "People who've been by themselves," says Vess. "You need seven days to get in. We voted on it."\n\n`;
       if (jiro) t += `"Nineteen," says Jiro, from his crate.\n\n`;
-      if (tomas) t += `"I lost count," says Tomas. "${isRecovered("jiro") ? "They" : "Vess"} let me in on the seeds."\n\n`;
+      if (tomas) t += `"I lost count," says Tomas. "${jiro ? "They" : "Vess"} let me in on the seeds."\n\n`;
       t += `"I'm in the chair," says Vess. "I've got two thousand one hundred and ninety-one." She has a notebook. She turns it round so that you can see the agenda.
 
 1. NOISES THAT TURNED OUT TO BE NOBODY.

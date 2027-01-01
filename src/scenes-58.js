@@ -129,7 +129,7 @@ const CARD_TALK = {
     fold: `Mira returns the cards to the deck. "You have withdrawn from the experiment," she says. "I'm allowed to be disappointed about the data."`,
     ask: [
       { text: "Ask about the best thing she ever fixed.", reply: `"A music box," Mira says. "I was nine. The root cause was a hair. It played for four seconds, and then I took it apart again, to find out why it had made my mother cry." She squares her cards. "I didn't isolate that fault."` },
-      { text: "Ask if she has a name for the ship, when nobody is listening.", reply: `"No," Mira says. She looks at Tomas, who waits. "Yes. 'Old girl.' I say, 'Come on, old girl,' when a pump won't start." She has gone pink. "It works. I've kept a count."` }
+      { text: "Ask if she has a name for the ship, when nobody is listening.", reply: `"No," Mira says. She looks at Tomas, who waits. "Yes. I say it when a pump won't start." She has gone pink. "It works. I've kept a count. I'm not telling you what it is."` }
     ],
     question: `"You tap the frame twice before you go through a hatch," Mira says. "Every hatch. I've logged forty-one. What's the function?"`,
     answers: [

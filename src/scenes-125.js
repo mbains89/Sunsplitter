@@ -35,7 +35,7 @@ const ORDER_OUT = {
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
       const third = toldThird(); // SUN-THIRD-RUN-05
-      let t = third ? THIRD_LATE.order_hold(alone, name) : `You've given the order, and the ship's going down to the planet. The drive has to be lit by hand. There's a key in the wall behind the pilot's seat, about as long as your finger, and it turns once.\n\n`;
+      let t = third ? THIRD_LATE.order_hold(alone, name) : `You've given the order, and the ship's ${endingAhead() === "Landfall" ? "going down to" : "turning for"} the planet. The drive has to be lit by hand. There's a key in the wall behind the pilot's seat, about as long as your finger, and it turns once.\n\n`;
       if (!third) t += !alone ? `Everything that was loose has been tied down. People have found a wall to sit against, with their backs to the stern. For a quarter of an hour it's going to be a floor.`
         : `Everything that was loose has been tied down. ${name ? `You and ${name} have` : `You've`} picked a wall to sit against, with your ${name ? "backs" : "back"} to the stern. For a quarter of an hour it's going to be a floor.`;
       if (["names", "lamps"].includes(state.flags.farewell)) t += `\n\nThe dead are still outside, keeping up. They won't be, after this.`;

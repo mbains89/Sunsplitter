@@ -5,7 +5,7 @@ import { ROOT as root } from "./verify/shared.mjs";
 
 const saveKey = "sunsplitter_save_v3";
 const legacyKey = "sunsplitter_save_v2";
-const prevention = "\"Make sure that it doesn't happen.\"";
+const prevention = "\"I don't want it. Not out here.\"";
 let passed = 0;
 let failed = 0;
 

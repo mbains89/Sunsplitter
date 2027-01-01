@@ -10,7 +10,7 @@ function ringBothInside() { return isAlive("amara") && isAlive("sela"); }
 
 // SUN-OTHER-SIDE-01: in every second run Mira's cutting torch is in there with them, so nobody can cut from this side. Giving them the rest of the ship's
 // air, so that Sela has time to do it from hers, stands in the place of cutting. A first run and a third have the order that they always had.
-function torchInside() { return bigRun() && state.flags.round === "2" && ringBothInside() && ["lena", "elias", "mira"].every(isAlive); }
+function torchInside() { return bigRun() && state.flags.round === "2" && everybodyEarly(); }
 
 // One line in an ending. Each is about somebody, so it goes with them.
 function ringEndingLine() {
@@ -111,7 +111,7 @@ registerScenes({
         { text: "Give Sela your mask.", next: "aftermath", flag: { ring: "mask_sela" }, trust: { sela: 8 }, affinity: { sela: 4 },
           reply: [`She shakes her head, and you put it on her anyway. It's a long eleven meters. You do the first eight with your eyes shut. You don't remember the last three.`, { who: "elias", text: `Elias does. He had you by the belt.` }] },
         { text: "Give Amara your mask.", next: "aftermath", flag: { ring: "mask_amara" }, trust: { amara: 8 }, affinity: { amara: 4 },
-          reply: [`She stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so. "Pull," she says. "Pull. Pull."`] },
+          reply: [`Amara stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so.`, { who: "sela", text: `Sela: Pull. Pull. Pull.` }] },
         { text: "Keep it on. You need it to carry them out.", next: "aftermath", flag: { ring: "mask_kept" }, trust: { mira: 4, elias: 4 },
           reply: [`You get Amara over one shoulder, and you take Sela by the hand. You don't look at their faces. They're both looking at the mask. It takes ninety seconds, and all three of you come out of the hatch, and you're the only one who can stand up.`] }
       ];
@@ -123,7 +123,7 @@ registerScenes({
   other_side: {
     image: "images/self_risk.jpg",
     get text() {
-      if (!ringBothInside() || !["lena", "elias", "mira"].every(isAlive)) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
+      if (!everybodyEarly()) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
       return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. There are sparks behind the hatch, and then there aren't.
 
 Sela: It has gone out. Please tell me which way it turns.
@@ -137,7 +137,7 @@ She has the needle ready.
 Lena: Who sleeps?`;
     },
     get choices() {
-      if (!ringBothInside() || !["lena", "elias", "mira"].every(isAlive)) return [{ text: "Go and count everybody.", next: "aftermath" }];
+      if (!everybodyEarly()) return [{ text: "Go and count everybody.", next: "aftermath" }];
       return [
         { text: "Me. Mira has the ship.", next: "aftermath", flag: { ring: "slept_you" }, trust: { mira: 6, sela: 4 }, affinity: { sela: 2 },
           reply: [`Lena tells you to count back from ten. Through the hatch you can hear Sela counting too, out loud, and she's only on four hundred. You get to seven.`] },

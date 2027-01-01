@@ -123,7 +123,7 @@ const roomsNamed = keys => inWords(keys.map(key => ROOMS[key].name));
 
 // Drawn with the event order. The two that last run lacked are never missing twice.
 function drawRooms() {
-  const was = String(state.flags.rooms_was || "").split("-").filter(key => ROOMS[key]);
+  const was = flagList("rooms_was").filter(key => ROOMS[key]);
   const missing = drawnOrder(was.length ? [...was] : [...ROOM_KEYS]).split("-").slice(0, ROOM_KEYS.length - ROOMS_DRAWN);
   const drawn = ROOM_KEYS.filter(key => !missing.includes(key));
   state.flags.rooms_draw = drawn.join("-");

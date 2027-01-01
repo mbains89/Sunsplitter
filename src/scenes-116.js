@@ -189,7 +189,7 @@ registerScenes({
       if (["berthed", "answered"].includes(f.tug) || (f.tug === "stripped" && f.tug_end)) t += name ? `\n\n"The two in the tug," says ${name}. It isn't a question.` : `\n\n"The two in the tug," says somebody. It isn't a question.`;
       if (elias) t += `\n\nElias has the page in his inside pocket. He has carried it there since the ground. He takes it out, and looks at it, and finds that he hasn't got a use for it. "That's all of it," he tells the others. "I've checked."`;
       else if (!heard.length) t += `\n\nThe only other person who knew was Elias. If you'd sat still, nobody would ever have found out. You watch ${name || "them"} work that out.`;
-      if (heard.length) t += `\n\n${inWords(heard.map(crewFirstName))} knew already, and ${heard.length > 1 ? "have" : "has"} been waiting for you to say it ever since.`;
+      if (heard.length) t += `\n\n${namesOf(heard)} knew already, and ${heard.length > 1 ? "have" : "has"} been waiting for you to say it ever since.`;
       const said = berthAnswers(heard);
       if (said.length) t += `\n\n${said.join("\n\n")}`;
       return t + (name ? `\n\nNeither of you gets up.` : `\n\nNobody tells you to sit down. Nobody tells you to go, either.`);

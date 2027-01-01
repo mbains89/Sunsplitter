@@ -28,7 +28,7 @@ act3_lethal_elias_order: {
     let t = {
       proper_seal: `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes. The wall folds up round Station B-four, quite slowly, like somebody shutting a book.`,
       open_wound: `Deck 4 opens along the seam that never got its patch. The plate behind it has begun to lean, and it's leaning on Station B-four.`
-    }[state.flags.ship_memory] || `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
+    }[state.flags.ship_memory] || !state.flags.ship_memory ? `There's a hole in the wall on Deck 4 that wasn't there this morning. It's about as long as your arm, and Station B-four is behind it.` : `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
     t += `
 
 Elias has the map against the wall, and one finger on B-four. The board says that the door there is CLOSED.

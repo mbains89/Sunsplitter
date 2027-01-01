@@ -48,7 +48,7 @@ function drawStoresKeepers() {
 }
 // The living ones. Empty in a run that never had the scene, or that had it before they were named.
 function storesKeepers() {
-  return String(state.flags.stores_who || "").split("-").filter(who => STORES_KEPT[who] && isAlive(who));
+  return flagList("stores_who").filter(who => STORES_KEPT[who] && isAlive(who));
 }
 // time_pass: what became of it.
 function storesPassedText() {
@@ -68,24 +68,25 @@ registerScenes({
   // DEAD SPEECH/APPEARANCE: original living-gated entry; follow-through guards its own renders.
   // IMAGE: unchanged bond_elias.jpg. CHRONOLOGY: VC-02 / VC-09, same quiet interval.
   bond_elias: {
+    onEnter: () => laterHangSay("elias"), // SUN-FREE-TIME-AGAIN-01
     get text() {
-      if (toldAgain()) return TOLD_AGAIN.bond_elias(); // SUN-SECOND-TELLING-03
-      return `Elias doesn't do small talk. It turns out that he does do this. He has a sealed bulb of something that the ship never issued to anybody, and he pours out two without asking if you drink.\n\nThere's nobody else in the common area. You could both have found somewhere to be.\n\n"Rourke used to sit here after docking runs," he says. "He never stopped talking. I asked him to, once." He moves his cup a little to the left. "He did, too. It was horrible."\n\nHe doesn't ask you about before. He doesn't tell you about his. You've each done something lately that you won't be telling anybody about, and it's quite restful to sit next to someone in the same position.`;
+      return withHangNow("elias", toldAgain() ? TOLD_AGAIN.bond_elias() : `Elias doesn't do small talk. It turns out that he does do this. He has a sealed bulb of something that the ship never issued to anybody, and he has poured out two.\n\nThere's nobody else in the common area.\n\n"Rourke used to sit there, after docking runs," he says. "He'd ask me to have one with him. I said that I was on duty. I said it nineteen times. I counted them up, after."\n\nHe moves the other cup across to your side, until it's level with the edge.\n\n"You're on duty," says Elias. "I know that. I'm asking."`); // SUN-SECOND-TELLING-03
     },
     get choices() {
       // 0.23.3: early exit stays lead_prompt; post-vault (recovered path) returns to act3_spine_next
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
-        { text: "Drink it. Don't turn it into a briefing.", next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back." },
-        { text: "Ask one question about what he was before the lists.", next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `Elias turns his cup a quarter turn. "Security, where they picked people for the ships. I stood at a gate, and I checked names against a list. That was years before this." He drinks. "It's the same job now. The list's shorter. That was one question, Commander."` }] },
-        { text: "Leave the cup where it is. You're still the Commander.", next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" }, reply: [{ who: "elias", text: `"Commander," says Elias. He puts a saucer over your cup, so that it will keep.` }] }
+        { text: "Sit down. Drink it with him.", flag: { said_cup: "drank" }, next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back.", get reply() { return [toldAgain() ? `Elias sits down. He looks surprised that the chair's there. It tastes of pears and paint. "He'd have been very loud about this," he says.` : `It tastes of pears and paint. Elias drinks his in two goes, and looks at the bottom of the cup. "Nineteen," he says.`]; } },
+        { text: "\"Why did you always say no?\"", flag: { said_cup: "drank" }, next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `Elias turns his cup a quarter turn. "I was security, where they picked people for the ships. I checked names against a list. You don't drink with somebody and then look them up." He drinks. "It's the same job now. The list's shorter. Sit down, Commander."` }] },
+        { text: "\"Not tonight. I'm on duty.\"", flag: { said_cup: "duty" }, next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" }, reply: [{ who: "elias", text: `"Yes," says Elias. "That's how it goes." He puts a saucer over your cup, so that it will keep.` }] }
       ];
     },
     image: "images/bond_elias.jpg"
   },
 
   bond_tomas: {
-    text: () => toldAgain() ? TOLD_AGAIN.bond_tomas() : `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Some of them wanted a priest and some of them only wanted a witness, and you had to ask, because it was never the ones you'd think."\n\nHe does not recruit you. He plays the next card.`,
+    onEnter: () => laterHangSay("tomas"),
+    text: () => withHangNow("tomas", toldAgain() ? TOLD_AGAIN.bond_tomas() : `Tomas has a thin pack of cards that have survived more washes than sense.\n\nHe deals without sermon. The game is simple enough that neither of you needs to pretend it matters. When he loses a hand he almost smiles.\n\n"Before the ship I sat with people who were dying slower than this," he says. "Different building. Some of them wanted a priest and some of them only wanted a witness, and you had to ask, because it was never the ones you'd think."\n\nHe does not recruit you. He plays the next card.`),
     get choices() {
       return [
         { text: "Play until the deck runs out. Give no orders.", flag: { said_deal: "witness" }, next: "prom_make_tomas", affinity: { tomas: 12 }, trust: { tomas: 10 }, effects: { cohesion: 3 }, mark: { tomas: "bonded" }, lean: { living: 1 }, remember: "Tomas dealt cards and named the difference between a priest and a witness.", reply: [`You play until the deck runs out, and then he shuffles and it runs out again.`, { who: "tomas", text: `At the end Tomas squares the worn cards. "You watched every hand and wanted nothing from any of them," he says. "That's a witness. I'd forgotten what one looks like from this side of the table."` }] },
@@ -102,13 +103,14 @@ registerScenes({
   // DEAD SPEECH/APPEARANCE: original living-gated entry; follow-through guards its own renders.
   // IMAGE: unchanged bond_jiro.jpg. CHRONOLOGY: VC-09, same quiet interval; recovery ledger applies.
   bond_jiro: {
-    text: `Jiro is trying to get the star tracker to agree with the sky. The catalog in it was made for a ship that was going somewhere else.\n\nHe doesn't look up. After a while he hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "We trained together. There was an argument about one star that went on for three weeks. It had moved, or it hadn't." He writes down a number. "I argue with the catalog now. It's dead, so I win. It's very quiet."\n\nHe turns the page round, to let you see the fix. It's right to within the width of his pencil.`,
+    onEnter: () => laterHangSay("jiro"),
+    text: () => withHangNow("jiro", `Jiro is trying to get the star tracker to agree with the sky. The catalog in it was made for a ship that was going somewhere else.\n\nHe doesn't look up. After a while he hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "We trained together. We argued about one star for three weeks. Whatever I wrote down, there were seven people to tell me that it was wrong." He writes down a number. "I've done four hundred fixes since we left. Nobody has said a word."\n\nHe turns the page round, so that it faces you. He puts the pencil down on your side of it.`),
     get choices() {
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
-        { text: "Sit down, and help him with the dull part.", next: "bond_jiro_distance", affinity: { jiro: 12 }, trust: { jiro: 10 }, effects: { integrity: 2, cohesion: 2 }, mark: { jiro: "bonded" }, remember: "Jiro let you into the dull half of a star fix. He trained for a crew of eight." },
-        { text: "Ask what heading he would choose if you never gave him one.", next: "bond_jiro_distance", affinity: { jiro: 8 }, trust: { jiro: 8 }, effects: { cohesion: 1 }, mark: { jiro: "bonded" }, remember: "Jiro said if command went silent he would still hold a usable fix — not a destination, a refusal to be lost.", reply: [{ who: "jiro", text: `"None," says Jiro. "I'd hold a good fix. Every four hours. I wouldn't know where we were going, but whoever asked could know where we were."` }] },
-        { text: "Leave him to it. You're no navigator.", next, affinity: { jiro: 2 }, mark: { jiro: "bond_skipped" }, reply: [{ who: "jiro", text: `"Good night, Commander," says Jiro. He has found his place again before you've got to the hatch.` }] }
+        { text: "Sit down. Check every line.", flag: { said_check: "checked" }, next: "bond_jiro_distance", affinity: { jiro: 12 }, trust: { jiro: 10 }, effects: { integrity: 2, cohesion: 2 }, mark: { jiro: "bonded" }, remember: "Jiro let you into the dull half of a star fix. He trained for a crew of eight.", reply: [{ who: "jiro", text: `It takes an hour and ten minutes. On the fourth page there's a seven that ought to be a one. Jiro looks at it for a long time. "That's wrong," he says. You haven't seen him so happy since he came aboard.` }] },
+        { text: "\"That star's off by a hair.\"", flag: { said_check: "argued" }, next: "bond_jiro_distance", affinity: { jiro: 8 }, trust: { jiro: 8 }, effects: { cohesion: 1 }, mark: { jiro: "bonded" }, remember: "You told Jiro that a star was off. It wasn't.", reply: [{ who: "jiro", text: `You've no idea whether it is. "It isn't," says Jiro. He has the catalog open before you've finished. "Which one? Show me. It isn't." He argues with you for forty minutes. He wins, and he's delighted.` }] },
+        { text: "\"I trust you. It'll be right.\"", flag: { said_check: "trusted" }, next, affinity: { jiro: 2 }, mark: { jiro: "bond_skipped" }, reply: [{ who: "jiro", text: `"Yes," says Jiro. "It will." He turns the page back round. You've got as far as the hatch before he picks up the pencil.` }] }
       ];
     },
     image: "images/bond_jiro.jpg"

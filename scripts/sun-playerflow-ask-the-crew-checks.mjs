@@ -1,6 +1,7 @@
 // SUN-ASK-THE-CREW-01 — while cohesion is high, the crew can carry the price of a kind order (src/ask-the-crew.js). Checks that:
 //   1. in every telling each button stands next to the order that it copies, goes and writes what that one does, and has a price of its own: no
 //      other order on the screen gives the ship more and costs less cohesion, unless somebody is hurt by it, and no two come to the same;
+//      It isn't there beside an order that only a later run has, or on a screen with five buttons already (SUN-LATER-UPDATE-01);
 //   2. it isn't there below CLOSE_CREW, in an older run, or without somebody whom it names; it can always be paid; and whoever is wary of you won't do it, and it says so;
 //   3. the count is saved, survives Continue, stops at its highest value, and What Remains has it; the menu of cohesion says what it's for;
 //   4. the words: short buttons, nobody named who isn't asked for, and Sela never shortens a word;
@@ -14,7 +15,7 @@ const rt = loadGame(ROOT), S = ["integrity", "cohesion", "supplies"];
 const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { const S = ${JSON.stringify(S)}; ${body} })())`, 100_000));
 
 const out = run(`
-  const r = { errors: [], words: {}, rows: 0 }, again = toldAgain, third = toldThird, plain = ({ next, trust, lean, affinity }) => JSON.stringify([next, trust, lean, affinity]);
+  const r = { errors: [], words: {}, rows: 0, later: 0 }, again = toldAgain, third = toldThird, plain = ({ next, trust, lean, affinity }) => JSON.stringify([next, trust, lean, affinity]);
   let round = "1";
   const ready = () => { cancelCinematic(); localStorage.clear(); resetRunState(); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; Object.assign(state, { integrity: 60, cohesion: 90, supplies: 60 }); state.flags.orders = "big"; state.flags.round = round; };
   const own = id => { const c = scenes[id].choices; return orderedChoices(id, typeof c === "function" ? c() : c); };
@@ -25,6 +26,7 @@ const out = run(`
     for (const [id, { as, who, near = [], row, text, reply }] of Object.entries(ASK_THE_CREW)) {
       const where = id + " (telling " + (telling + 1) + ")"; ready(); state.scene = id; r.rows++;
       const list = drawn(id), at = mine(list), c = list[at], from = own(id).filter(o => as({ ...o, flag: o.flag || {} }));
+      if (list.some(o => otherRow(id, o))) { r.later++; if (at >= 0) r.errors.push(where + ": two new things on one screen"); continue; }
       if (at < 1 || from.length !== 1) { r.errors.push(where + ": " + from.length + " orders to copy, button " + at); continue; }
       const { crew_carried, ...flags } = c.flag; if (crew_carried !== "1" || plain(c) !== plain(from[0]) || JSON.stringify(flags) !== JSON.stringify(from[0].flag || {})) r.errors.push(where + ": it isn't the order that it copies");
       if (!choiceIsOpen(c)) r.errors.push(where + ": it can't be paid");
@@ -38,7 +40,10 @@ const out = run(`
       for (const name of who) { ready(); state.scene = id; state.trust[name] = -60; const shut = drawn(id)[mine(drawn(id))]; if (!shut || choiceIsOpen(shut) || formatRequiresReason(shut.requires) !== opinionRefusal(name)) r.errors.push(where + ": " + name + " is wary, and does it all the same"); gone("without " + name, () => kill(name, "x")); }
     }
   }
-  toldAgain = again; toldThird = third;
+  toldAgain = again; toldThird = third; round = "1";
+  // A screen that is nearly full has no room for it.
+  ready(); kill("rourke", "x"); state.scene = "rounded"; const more = own("rounded"), spare = { text: "x", next: "later_back" }; while (more.length < ASK_ROOM_FOR) more.push(spare);
+  if (mine(askTheCrew("rounded", more)) >= 0 || mine(askTheCrew("rounded", more.slice(0, -1))) < 0 || mine(askTheCrew("rounded", [...more.slice(0, -1), { ...spare, alive: "rourke" }])) < 0) r.errors.push("it doesn't look for room");
   // Pressed, saved and read again; and the ninth is the last that is counted.
   ready(); state.flags.orders = "big"; state.scene = "red_light"; const c = drawn("red_light").find(o => o.tag === "carried"), was = S.map(k => state[k]); makeChoice(c); cancelCinematic();
   S.forEach((k, i) => { if (state[k] !== was[i] + statChange(k, c.effects[k], was[i])) r.errors.push("paid " + k + " wrong"); });
@@ -48,6 +53,7 @@ const out = run(`
   r.menu = [CLOSE_CREW, CLOSE_CREW - 1].map(n => { state.cohesion = n; return statPanelHtml("cohesion"); });
   return r;`);
 assert.deepEqual([...new Set(out.errors)], []);
+assert.ok(out.later >= 3, "no screen where a later run has an order of its own");
 assert.deepEqual(out.said, ["Once, your crew carried the price of an order for you.", "Your crew carried the price of your orders for you, twice.", "Your crew carried the price of your orders for you, nine times."]);
 assert.match(out.menu[0], /kind orders bring them back/); assert.match(out.menu[1], /At 75% or more, they'll sometimes carry/);
 const NAMES = "Lena Elias Mira Amara Sela Tomas Jiro Vess".split(" "), count = line => line.split(/\s+/).length;
@@ -92,7 +98,7 @@ else {
     page.on("pageerror", error => errors.push(String(error))); await page.goto(home);
     await page.evaluate(() => { beginFreshCampaign({ persist: false }); cancelCinematic(); Object.assign(state, { integrity: 40, cohesion: 90, supplies: 50 }); showScene("vault_sacrifice"); finishSceneReveal("setting"); });
     const button = page.locator(".choice-btn", { hasText: "they'll carry it" }); await button.scrollIntoViewIfNeeded();
-    assert.ok((await button.textContent()).includes("Save the ring. Ask everybody to take a tray to bed."));
+    assert.ok((await button.textContent()).includes("Save the ring. Ask everybody to pump for the vault by hand."));
     for (const part of ["+4 Hull", "-18 Cohesion", "+4 Supplies", "-12% Embryos"]) assert.ok((await button.textContent()).includes(part), part);
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
     const box = await button.boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= 390, "the button is wider than the phone");
