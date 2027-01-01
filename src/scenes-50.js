@@ -36,16 +36,16 @@ registerScenes({
       const hers = !isAlive("mira") && ["quiet", "cough", "sign"].includes(state.flags.spoon_end);
       if (hers) t += `There's a pair of socks on the warming cabinet, folded one on top of the other. They're too small for Amara. She sees you see them. "I keep them warm," she says. "I know. But I do."\n\n`;
       // No death to absolve (a partner's late hour only): the kettle and the stay, nothing else.
-      if (!first) return t + `Amara: Sit down, love. The kettle's honest, even when the company isn't.`;
+      if (!first) return t + `Amara: Sit down, love. I'll make the tea.`;
       if (hers && first.who === "mira") t += `"You'll have come about Mira," says Amara. She has to put the kettle down to say it. "Sit. I'll not make it easy for you, and I'll not put you out."\n\n`;
-      else t += `Amara: You'll have come about ${first.who === "rourke" ? "Rourke" : crewFirstName(first.who)}. Sit. The kettle's honest, even when the company isn't.\n\n`;
+      else t += `Amara: You'll have come about ${first.who === "rourke" ? "Rourke" : crewFirstName(first.who)}. Sit down. I'll make the tea.\n\n`;
       t += `She lets you get to the bottom of the first cup.\n\nAmara: I'll not tell you it wasn't your doing. I'll tell you that I'm still here. Mind the difference.\n\n`;
       // Granted vs withheld from favoritism / debt read
       const granted = stillFavoring("amara") || (state.affinity.amara || 0) >= 20;
       if (granted) {
         t += `Amara: When the names are read out, I'll say that one with you, every time, for as long as I'm here. It doesn't wash anything, love. You'd just not be on your own with it. Will you have that?`;
       } else {
-        t += `Amara: You've to earn back the rest. There's been no hour for anybody since, and no face on you at meals. I can't pour that, love. It has to grow. Mind, I said back. I didn't say never.`;
+        t += `Amara: You've to earn back the rest. There's been no hour for anybody since, and no face on you at meals. It'll take a good while, love. I'm not saying never.`;
       }
       const close = lateHour("amara") ? "" : closingPartnerLine();
       if (close) t = beforeQuestion(t, close);
@@ -98,7 +98,7 @@ registerScenes({
       } else if (state.flags.pursuit_amara_cost === "half") {
         t += `Amara: Half a cycle of a contaminated vent, held back for the roots. You beat me down to that. It cost the ship a little, and it got you a little. It's an honest half, love.\n\n`;
       } else {
-        t += `Amara: There's nothing under this bay but the date. Blank's honest.\n\n`;
+        t += `Amara: There's nothing down against you here, love. There's only the date.\n\n`;
       }
       if (state.flags.hydro === "full") t += `Amara: Margin given to the green, when the ship wanted it for something else. That's to your credit.\n\n`;
       if (state.flags.breath_answer === "garden") t += `Amara: The garden, spent on breathing. That's to your credit as well, and it took me two goes to write it.\n\n`;
@@ -165,7 +165,7 @@ registerScenes({
       if (state.flags.margin_spent_extra || state.flags.margin_committed) t += ` It's thinner than it was, by what you burned to cut me out of the blister. I was on the other end of that burn. I've read that line a good many times.`;
       if (state.flags.burn_unverified) t += ` There's one burn in there that I never got to check, so the bars are wider than I'd like.`;
       t += `"\n\n`;
-      if (state.flags.clock_known && isAlive("lena")) t += `"It's inside Lena's clock," says Jiro. "Only just. It took me four days to be able to say that sitting down."\n\n`;
+      if (state.flags.clock_known && isAlive("lena")) t += `"We'd be there while Lena's still alive," says Jiro. "Only just. It took me four days to be able to say that sitting down."\n\n`;
       // SUN-CREW-ARCS-01: what came of day fourteen.
       if (state.flags.jiro_gap === "marked") t += `"One entry in the log behind those numbers says 'estimated.' I'd expected to mind that more. The numbers are the same."\n\n`;
       else if (state.flags.jiro_gap === "kept") t += `"Day fourteen is under all of this. You and I know where. It holds."\n\n`;

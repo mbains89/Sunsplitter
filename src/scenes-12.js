@@ -63,7 +63,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
           t += `\n\n"He didn't kill the trays," says Mira. "That was fourteen millibars a second, at the collar. I gave you the number before we did it. What he ate goes on a different line." She says it to the whole room. Nobody is looking at her.`;
         }
         if (isAlive("sela") && !state.flags.tether_hand_sela) {
-          t += `\n\n"It was two things," says Sela. Nobody has asked her. "They will remember it as one."`;
+          t += `\n\n"He did one of those things, and not the other," says Sela. Nobody has asked her. "I do not think that people will remember which."`;
         }
         t += `\n\nTomas stands there until they've finished looking. Then he says one word to you. It's "Commander."`;
       } else {
@@ -71,7 +71,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
           t += `\n\nAmara gets in first. "A third of it's gone, and two-thirds of it's green," she says. "I've had worse than that off people who'd nothing to be sorry for."`;
         }
         if (isAlive("elias") && !state.flags.tether_hand_elias) {
-          t += `\n\n"He's alive," says Elias. "We're a column short." He nods at the board, once, and that's him finished with it.`;
+          t += `\n\n"He's alive," says Elias. "That's worth some seeds." He nods at Tomas, once, and that's him finished with it.`;
         }
         if (isAlive("sela") && !state.flags.tether_hand_sela) {
           t += `\n\n"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I think that the seeds would have agreed to it. They cannot say so. I am saying it for them."`;

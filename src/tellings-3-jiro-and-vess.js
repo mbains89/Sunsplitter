@@ -28,7 +28,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     if (f.planet === "committed") t += `\n\nYou told these people that they'd walk on that planet. This is what you were going to do it with.`;
     if (mira) t += `\n\nMira: I ran a cable right past him, that first night, and I didn't know he was in there. My figures are eleven days old. I want forty minutes. I'm not missing him twice.`;
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. He's on his own air, and we can't see the gauge.`
-      : f.water_vented ? `\n\nElias: Last time we had the clock. Nine hours. This time he's got it, and he can't tell us what it says. I'd go now.`
+      : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know how long there is. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We let the last one go. I'm not bringing it up. This one's on his own air, and we can't see the gauge.`
           : `\n\nElias: He's on his own air. We can't see the gauge. I'd go now.`;
     if (isAlive("tomas") && state.recovered.tomas) t += f.trays_dead
@@ -305,10 +305,10 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
 A bent piece of the spine is all that holds the blister on. It would take nearly all of what's under that line to swing it back in against the wall, where you could cut Jiro out. ${f.planet === "committed" ? `You've promised these people a planet, and you'd be coming in to it at a run.` : `Wherever you go after that, you'd be coming in at a run.`}`;
     if (mira) t += `\n\nMira: The last thing that I had from that blister is eleven days old. I haven't checked it. Give me forty minutes. Then there's a figure, and if it's wrong, you can be angry with me.`;
     if (elias) t += f.tether_rushed ? `\n\nElias: We hit the last one too hard. I know. I'd still go now. It's his air, and he's the only one who can read the gauge.`
-      : f.water_vented ? `\n\nElias: We knew what the last one had. It was nine hours. Ask me what this one has.`
+      : f.water_vented ? `\n\nElias: We knew that Tomas had nine hours. Nobody knows what Jiro has. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We didn't go for the last one. That's done. There's a man breathing in there, and I don't know how much he's got to breathe.`
-          : `\n\nElias: I don't know how much air he's got. He does. I'd go before he has to do the sum.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander, so I know how it looks when it's me that says it.` : `You came for me, Commander, and I'd be out there yet if you hadn't.`} But whoever painted that line was thinking about a day when there's the ground, and we can't stop.`;
+          : `\n\nElias: I don't know how much air he's got. I'd go now, before it runs out.`;
+    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander, so I know how it looks when it's me that says it.` : `You came for me, Commander, and I'd be out there yet if you hadn't.`}\n\nTomas: But that fuel's for landing. If we use it now, there may come a day when there's the ground, and we can't stop.`;
     return `${t}\n\n${elias ? `Elias: It's your line to cross, Commander. Do we cross it?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
   },
 
@@ -396,7 +396,7 @@ Lena: Would you turn that off? It's only me.
 
 It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd picked the limit herself.` : `She'd picked the limit herself, on the night that Jiro gave her the number.`} She has you pass her the triage slate. She writes her name on it, and RED, and the time, and she gets the time right.`;
     t += firstSaid(
-      state.romance.lena && `\n\nLena: I won't have it be on account of the ${state.pursuit.lena ? "nights" : "night"}. Do it for the ship's doctor, or leave it. The other one couldn't stand to be a reason.`,
+      state.romance.lena && `\n\nLena: I won't have it be on account of the ${state.pursuit.lena ? "nights" : "night"}. Do it because you need a doctor, or leave it. I couldn't stand to be saved because of that.`,
       f.lena_authority === true && `\n\nHer initials go next to it. You'd told her on the first day that she needn't ask, and she isn't asking.`,
       f.lena_authority === false && `\n\nLena: You'd better sign. You've signed for everybody else. If I leave you off mine, it'll look like favoritism.`,
       f.lena_regen && `\n\nLena: I've had the regenerative. It was very good. It got me to about here.`); // SUN-FEWER-TAPS-01

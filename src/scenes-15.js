@@ -190,9 +190,9 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
       { text: "\"Would you sign it again?\"", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"Ask me on a day when the trays are full," says Tomas. "You'll get a cleaner answer, and it'll be worth less."` }] },
+        reply: [{ who: "tomas", text: `"I don't know," says Tomas. "I'd like to say yes. Let me sleep on it, and I'll tell you the truth."` }] },
       { text: "Say nothing. Let him get on.", flag: { said_bolts: "nothing" }, next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"You can try them yourself, if you like," says Tomas. "The bolts hold. That was never the question."` }] }
+        reply: [{ who: "tomas", text: `"You can try them yourself, if you like," says Tomas. "They're tight. I know they're tight. I only come down here to think."` }] }
     ]
   },
 

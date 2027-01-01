@@ -16,7 +16,7 @@ const LINES = {
   amara: { scene: "crisis", marker: "You told me you'd never open that valve" },
   sela: { scene: "crisis", marker: "I can hear that you are all afraid out there" },
   tomas_annex: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "It's the annex again" },
-  tomas_throat: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "I said that I'd hold the vault to it" }
+  tomas_throat: { holder: "tomas", scene: "act3_lethal_tomas_cost", marker: "I'm asking you for it now" }
 };
 const failures = [];
 const expect = (ok, message) => { if (!ok) failures.push(message); };
