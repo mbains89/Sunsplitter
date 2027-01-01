@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Code audit 2027-01-01, the screens and their buttons. Drives the real page in Chromium:
 // - on a computer, Space and Enter don't end free time while somebody still has something for you, and still press a button that is alone;
+//   the number that a button there is announced with is its key;
 // - a double tap on an order leaves the first page of its answer up, and a tap half a second later reads on;
 // - after a load, the top bar has the number of people aboard in the run that was loaded.
 import assert from "node:assert/strict";
@@ -28,6 +29,8 @@ try {
     return people.length;
   }, keep);
   assert.ok(await free(1) > 0, "somebody has something for you at act3_spine_next");
+  const numbers = await desk.evaluate(() => gameplayChoiceButtons().filter(btn => !btn.classList.contains("on-a-page")).map(btn => parseInt(btn.getAttribute("aria-keyshortcuts"), 10)));
+  assert.deepEqual(numbers, numbers.map((_, at) => at + 1), "the number that is read out is the key that presses the button");
   for (const key of ["Space", "Enter"]) {
     await desk.keyboard.press(key);
     assert.equal(await desk.evaluate(() => state.scene), "act3_spine_next", `${key} ended free time with a visit still open`);
