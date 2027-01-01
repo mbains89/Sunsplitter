@@ -133,9 +133,11 @@ function crewRomance(who) {
   if (who === "amara" && romance.amara_tomas) return ["a night, with Tomas", "You've had a night with her and Tomas."];
   if (who === "lena" && livesLove() && !isAlive("elias") && !romanceOpen(who)) return ["was with Elias", "She was with Elias, and he's dead. She isn't looking for anybody else."]; // call 4171
   if (!romanceOpen(who)) return ["with somebody", `${her} is with somebody else.`];
-  if (who === "vess") return ["romance open", "Romance is open. She'll ask you herself.", true];
-  if (!eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
+  if (who === "vess" && !vessEvening()) return ["romance open", "Romance is open. She'll ask you herself.", true];
+  if (who !== "vess" && !eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
   if (crewEveningsOver()) return ["", "Nothing began between you, and the quiet evenings are over for this run."];
+  if (courted(who)) return ["been out together", `You've been out with ${her} once. Go to her on a quiet evening, when her lamp is on.`, true]; // SUN-DATE-FIRST-01
+  if (dateFirst(who)) return ["romance open", who === "lena" && !state.past_known ? "Romance is open. Ask her for an evening when she tells you how she is, or go to her on a quiet one." : "Romance is open. Go out with her on a quiet evening, when her lamp is on.", true];
   return ["romance open", who === "lena" && !state.past_known ? "Romance is open. Stay with her when she tells you how she is, or go to her on a quiet night." : "Romance is open. Go to her on a quiet night, when her lamp is on.", true];
 }
 // Two of them who have talked about you, or still might.

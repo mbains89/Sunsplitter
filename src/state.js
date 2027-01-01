@@ -275,7 +275,8 @@ function corridorCallDue() {
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
   if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
+  // SUN-DATE-FIRST-01: an evening out with her counts as one of the hours before the first call.
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() + (f.date_at > 0 ? 1 : 0) >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -1297,7 +1298,7 @@ function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 // SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the
 // ship interrupted). Read from existing romance/marks/flags only.
 function privateHourTaken() {
-  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
+  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only") || courted(k)) ||
     !!state.romance.amara_tomas ||
     hourInterrupted();
 }
@@ -1922,18 +1923,19 @@ function eveningSpent() { return eveningCounted() && privateHours() > state.flag
 function eveningFirst(who) {
   return romanceOpen(who) && !(who !== "lena" && state.dying[who]) && !(who === "amara" && state.flags.breath_answer === "garden");
 }
-// Who would open it again. Lena's price is the last treatment, and that is settled before the corridor's evenings begin.
+// Who would open it again. Lena's price is the last treatment. In an older save that was settled before the corridor's evenings began.
 function eveningAgain(who) {
   if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
   if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
-  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
+  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro") && !eventOrderDrawn("act1"))) return false; // SUN-DATE-FIRST-01: her first night comes later now, so her second does too
   if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
   if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
   return !(who === "amara" && bayBare());
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
-  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
+  // SUN-DATE-FIRST-01: nor while she's expecting you by herself, after the two of you have been out.
+  return isAlive("amara") && isAlive("tomas") && !(courted("amara") && eveningFirst("amara")) && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
 }
 
 

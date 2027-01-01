@@ -14,7 +14,7 @@
 
 const WEEK_EVENINGS = 3, WEEKS_BEFORE = 2, WEEK_COLD_BY = -8;
 const WEEK_LISTS = ["week_here", "week_seen", "week_wait", "week_cold", "week_new"];
-const WEEK_LONG = /^(bond_\w+|pursuit_\w+|date_\w+|share_\w+|romance_amara_tomas|cards_table|outside_lock|drift_bell|book_slate|radio_desk|cinema_evening)$/;
+const WEEK_LONG = /^(bond_\w+|pursuit_\w+|date_\w+|share_\w+|romance_amara_tomas|vess_offer|cards_table|outside_lock|drift_bell|book_slate|radio_desk|cinema_evening)$/;
 
 function weeksOn() { return typeof state.flags.evenings === "number"; }
 function weekList(key) { return String(state.flags[key] || "").split("-").filter(who => who && isAlive(who)); }
