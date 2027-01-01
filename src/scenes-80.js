@@ -155,7 +155,7 @@ function livesOrderLine() {
     : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`;
   if (f.refusal === "ring" && isAlive("mira")) t += f.refusal_end === "order"
     ? `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`
-    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. It is the first thing she has said to him since the tape.`;
+    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. She stands on his side of the deck to say it.`;
   return t;
 }
 // He goes in without being ordered when there is nobody left for him to go home to.

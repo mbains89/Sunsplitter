@@ -74,10 +74,10 @@ const SMALL_ANSWERS = {
     sealant: `Elias has written a line in the stores book under his own name. It says what the last of the sealant was spent on. "Me," he says. "I've put it down as a loan."`,
     brace: `There's a new noise from the hull at B-four, where the brace used to be. Elias stands and listens to it for a while. "Seven percent," he says. "That's me."` } },
   mira: { who: ["mira"], at: ["corridor"], lines: { // act3_lethal_mira_board
-    reserve: `"It was nine off the stores, to open one door," says Mira. "I've worked out what I eat. I'll have paid it back in two years and a month."`,
+    reserve: `"All of that reserve, to unstick one switch," says Mira. "I've worked out what I eat. I'll have paid it back in two years and a month."`,
     collar: `"The drive will never go as hard as it did," says Mira. "That was the price of me. I've checked it three times." She thinks about it. "I wouldn't have paid it. I'm glad that nobody asked me."` } },
   lena: { who: ["lena"], at: ["corridor"], lines: { // act3_lethal_lena_clock
-    sterile: `Lena clicks when she walks. It's the trauma circuit. "Eight off the stores, and a pump," she says. "I'm the most expensive thing in the medbay. Don't tell the vials."`,
+    sterile: `Lena clicks when she walks. It's the trauma circuit. "Every sterile pack aboard, and a pump," she says. "I'm the most expensive thing in the medbay. Don't tell the vials."`,
     power: { who: ["sela"], text: `Sela still reads out a name every day in the vault, and lately Lena goes along, and stands at the back. "A tenth of them went on me," she says. "I thought I'd better come and be polite."` } } },
 
   // ── said in the corridor, or over the board, oldest first ──
@@ -131,7 +131,7 @@ const SMALL_ANSWERS = {
     fine: `"You said it was nothing that you'd miss," says Vess. "The reaction mass. I've read your tables now. Correction for the log: you'd miss it." She gets as far as the hatch. "I've left your entry in as well," she says.`,
     much: `"You said that I cost more than you'd got," says Vess. "It's the first thing you ever told me. I logged it." There's half a beat. "I'm trying to get it down."` } },
   relay: { at: ["corridor"], lines: { // left_vess_night
-    read: `You wake at 0250. Somebody is in the relay bay, reading out names, very quietly, with one fact for each. They've learned them from you. They get to the last one, the one that you added.`,
+    read: `You wake at 0250. Somebody is in the relay bay, reading out names, very quietly, with one fact for each. They've learned them from you. At the end there's a gap. They've left the last one for you.`,
     log: `Somebody has written a fifth line under your four in the log. "0250," it says. "Nothing heard." There's another for the next night, and for the night after that.`,
     off: `You wake at 0250, as you always do now. Two doors along, somebody else is awake. Neither of you says anything about it.` } },
   ring: { at: ["corridor"], lines: { // left_jiro_quiet
@@ -210,9 +210,9 @@ function smallGiven(id) { return SMALL_ANSWERS[id].value ? SMALL_ANSWERS[id].val
 function smallLine(id) {
   const one = SMALL_ANSWERS[id], line = one && one.lines[smallGiven(id)];
   if (!line) return null;
-  const { who = [], text } = typeof line === "string" ? { text: line } : line;
-  const needs = [...(one.who || []), ...who];
-  if (!needs.length && nearlyAlone()) return null; // SUN-STORY-BIBLE-01: "somebody" and "everybody" want people to be them
+  const { who, text } = typeof line === "string" ? { text: line } : line;
+  const needs = who && !who.length ? [] : [...(one.who || []), ...(who || [])]; // an empty list: nobody, not even whom the others need
+  if (nearlyAlone() && (!needs.length || /\b(?:somebody|everybody|everyone|people)\b/i.test(text))) return null; // SUN-STORY-BIBLE-01: "somebody" and "everybody" want people to be them
   return needs.every(isAlive) ? { text } : null;
 }
 function smallDue(id, sceneId) {

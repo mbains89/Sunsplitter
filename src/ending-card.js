@@ -25,7 +25,7 @@ function endingCardFacts() {
     title: text("ending-title"),
     commander: callsign ? `Commander ${callsign}${before() ? `, ${before().card}` : ""}` : "", // SUN-COMMANDER-PAST-01
     day: runDayWords(state.flags.day), // SUN-DAYS-RUN-01
-    closing: paragraphs[paragraphs.length - 1] || "",
+    closing: paragraphs.slice(text("ending-title") === "The Way Back" ? -3 : -1).join(" "), // that one ends on two words
     aboard: Object.keys(crew).filter(isAlive).map(crewFirstName),
     lost: [...new Set(state.dead)].map(crewFirstName),
     art: currentEndingArt

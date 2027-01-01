@@ -387,7 +387,7 @@ He waits until the hatch has shut, and then he pushes a notebook across the blan
 Tomas: It was me. I ate a third of the seed vault, near enough. The rice was meant for the first field that anybody plowed, and it didn't taste of anything at all.
 
 Tomas: ${lena && f.vault_sacrifice === "future"
-      ? `Your doctor tells me that you left the corridors cold sooner than touch the vault. So you'll know what I was supposed to do.`
+      ? `Your doctor tells me that there was a night when the corridors went cold so that the vault wouldn't. So you'll know what I was supposed to do.`
       : lena && f.vault_sacrifice === "living"
         ? `Your doctor tells me that you took from the vault yourself, so that people could breathe. So I'm not the first. I'm only the first who chewed.`
         : `You'd have had it from the stock count by Friday, and I wanted to get in ahead of it.`}

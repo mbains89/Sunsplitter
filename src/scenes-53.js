@@ -63,7 +63,7 @@ registerScenes({
           : `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = firstAttributableDeath();
-        if (first && leftBehind(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, who never got as far as a plate. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
+        if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
         else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I haven't been able to stop. I'd not like to have to do it for anybody else."`;
       } else {
         t += accusers && noLateArrivals() ? `There's talk already. There are no late arrivals to point it at, so it's going round the rest of you, one name at a time. Nobody has told it to stop.` // SUN-LEFT-BEHIND-01

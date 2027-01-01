@@ -129,6 +129,10 @@ function showMoreChoices() {
         }, PLATE_TAP_MS);
       });
     }
+    // A tap on something else, another screen or another app: the picture isn't what they want now.
+    document.addEventListener("click", event => { if (plateTapTimer !== null && !event.target?.closest?.("#scene-image-wrap, #ending-image-wrap, #what-remains-image-wrap")) cancelPlateTap(); }, true);
+    document.addEventListener("visibilitychange", cancelPlateTap);
+    onScreenChange({ after: cancelPlateTap });
     const main = document.getElementById("main");
     const game = document.getElementById("game-screen");
     if (!main || !game || typeof ResizeObserver !== "function" || typeof requestAnimationFrame !== "function") return;

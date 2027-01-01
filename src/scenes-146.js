@@ -236,9 +236,9 @@ She isn't pink this time. She looks tired.
 PATIENT, it says. VOSS, L. Under REASON she has written TIRED, crossed it out, and written it again.
 
 It needs two signatures, and there's only one on it. She never asked you. She'd put it under the bandages, where you'd find it if you ever looked after yourself.`,
-        elias: `You're awake, and nobody else is. It takes you some time to work out why. Nobody has tried your door.
+        elias: `${state.flags.night_elias ? `You're awake at four again, out of habit, and nobody else is. You go for a walk along the berths in your socks.` : `You're awake, and nobody else is. It takes you some time to work out why. Nobody has tried your door.
 
-Elias did it every night, going by. You'd never once heard it. You can hear it now.
+Elias did it every night, going by. You'd never once heard it. You can hear it now.`}
 
 His list is on the wall by the berths, with a pencil on a string. The last tick is from the night before he died.`,
         mira: `There's a tag on the water heater, in Mira's writing. DO NOT TRUST THIS. M. SOLIS.

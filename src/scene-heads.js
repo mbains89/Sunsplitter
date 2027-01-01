@@ -658,7 +658,7 @@ const SCENE_HEADS = {
   turn_over: "Bridge | Turning the ship round || How do you turn her?",
   turn_watch: "The way back | Months go by || Where do you spend the night?",
   turn_watch_hour: "The way back | A private hour",
-  turn_cost: "The way back | The vault you cut loose still calls || What do you do now?",
+  turn_cost: "The way back | What the stop has cost you || What do you do now?",
   turn_pass: "The way back | The places you passed before || Do you stop at one of them?",
   turn_again: "The way back | Something you've seen before || What do you do about it?",
   turn_who: "The way back | What will you do first?",
@@ -667,7 +667,7 @@ const SCENE_HEADS = {
   aboard_alarm: "Main corridor | An alarm, a month later || What happens to the alarm?",
   aboard_day: "Galley | Nothing left on the list || What do you want to do with the day?",
   aboard_birthday: "Your cabin | They've picked you a birthday || What do you do about the birthday?",
-  aboard_told: "Galley | The story about the sock || What do you tell them?",
+  aboard_told: "A few weeks later | An old story, told again || What do you tell them?",
   child_coming: "Medbay | There's going to be one more of you || What do you do first?",
 };
 

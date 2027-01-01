@@ -121,6 +121,7 @@ function crewRomance(who) {
     return ["", "There's no romance with him, only friendship."];
   }
   if (romance[who]) return ["together", promises[who] === "broken" ? "You're together, and you broke your promise to her." : "You're together."];
+  if (promises[who] === "broken" && who === "amara" && romance.amara_tomas) return ["let down", "You've had a night with her and Tomas, and you broke your promise to her."];
   if (promises[who] === "broken") return ["let down", "You broke your promise to her. Nothing can begin between you now, in this run."];
   if (shareToCome(who)) return ["perhaps", `${her} is with ${crew[ARC_SHARES[who].with].first}. They may both ask you in.`, true];
   if (who === "vess" && hasMark("vess", "declined")) return shareToCome("sela") || !f.share_sela && !state.romance.sela && isAlive("sela") && !crewHoursOver()
@@ -185,7 +186,7 @@ function crewWordFor(who) {
   if (who === "rourke") return "";
   const [word] = crewRomance(who);
   if (word) return word;
-  if (state.promises[who] === "broken") return "let down";
+  if (state.promises[who] === "broken" && !(who === "elias" && state.flags.file_late)) return "let down"; // he and you put it right (src/scenes-78.js)
   if (hasMark(who, "bonded")) return "a friend";
   const now = opinionOf(who);
   return now === "unsure" ? "" : OPINION_WORDS[now]; // SUN-OPINIONS-01, src/opinions.js
@@ -199,7 +200,7 @@ function crewHistoryHtml(who) {
   const past = done.slice().reverse(), rest = past.slice(CREW_HOURS_SHOWN); // the newest first: that is what is looked for
   const marks = alive ? crewMarkWords(who) : "";
   return `<h3>You and ${escapeHtml(her)}</h3>` +
-    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` + (alive ? opinionWhyHtml(who) : "") +
+    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` + (alive ? opinionWhyHtml(who) : "") +
     (alive ? `<h4>What's left</h4>${ahead.length ? `<ul class="crew-ahead">${ahead.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : `<p class="crew-none">Nothing more that you can start, in this run.</p>`}` : "") +
     `<h4>What you've done</h4>` +
     (done.length ? `<ol class="crew-past" reversed>${past.slice(0, CREW_HOURS_SHOWN).map(row).join("")}</ol>${rest.length ? `<details class="crew-past-more"><summary>Show ${rest.length} more</summary><ol class="crew-past">${rest.map(row).join("")}</ol></details>` : ""}` : `<p class="crew-none">No time alone together yet.</p>`) +
