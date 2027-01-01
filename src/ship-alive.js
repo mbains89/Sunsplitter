@@ -11,7 +11,8 @@
 // The scenes say what can be done, as ever: every order here is a button of theirs in #choices (src/free-time.js). On a phone held sideways there
 // isn't the height for a ship, and the faces stand in a row.
 // TO CHANGE THE SHIP: the picture is images/ship_hull.webp, and SHIP_SHAPE is where the cut in its side is. Nothing else knows its shape.
-// STATE WRITES: none.
+//   looking round  a gold dot by a room's name: there's something in it to see, or two people to overhear (src/ship-finds.js).
+// STATE WRITES: none of its own. What has been seen is written by src/ship-finds.js.
 
 // In parts of the picture's width and height. y and tall: the cut, from the bow down. bow and drive: how wide it is at each end. lane: the spine.
 const SHIP_SHAPE = { wide: 780, high: 1140, y: 0.172, tall: 0.645, bow: 0.64, drive: 0.64, lane: 0.046, gap: 0.007 };
@@ -122,9 +123,9 @@ function shipHtml({ where = {}, tap = false, todo = {}, alarm = [] } = {}) {
   const rooms = Object.entries(rects).map(([place, r]) => {
     const kind = shipPlaceState(place), frail = asks && roomsStop() === 1 && state.flags.rooms_frail === place, order = todo[place];
     const note = kind === "gone" ? "Frozen" : asks && kind === "shut" ? (frail ? "Won't keep" : "") : order ? order.name : "";
-    const cls = ["ship-room", kind === "open" ? "" : `ship-${kind}`, kind === "shut" && !asks && Object.keys(where).length ? "ship-plain" : "", asks && kind === "shut" ? "ship-door" : "", order ? "ship-todo" : "", alarm.includes(place) ? "ship-red" : "", tap && !order && shipFresh() === place ? "ship-new" : ""].filter(Boolean).join(" ");
+    const cls = ["ship-room", kind === "open" ? "" : `ship-${kind}`, kind === "shut" && !asks && Object.keys(where).length ? "ship-plain" : "", asks && kind === "shut" ? "ship-door" : "", order ? "ship-todo" : "", alarm.includes(place) ? "ship-red" : "", tap && (shipToSee(place, where).length || !order && shipFresh() === place) ? "ship-new" : ""].filter(Boolean).join(" ");
     const said = { shut: ", shut", gone: ", lost to the frost" }[kind] || "";
-    return `<${el}${tap ? ` type="button"` : ""} class="${cls}" data-place="${place}" style="left:${pc(r.x)};top:${pc(r.y)};width:${pc(r.w)};height:${pc(r.h)}"${tap ? ` aria-label="${escapeHtml(order ? order.says : SHIP_ROOMS[place][0] + said)}"` : ""}><b>${SHIP_ROOMS[place][0]}</b>${note ? `<small>${escapeHtml(note)}</small>` : ""}</${el}>`;
+    return `<${el}${tap ? ` type="button"` : ""} class="${cls}" data-place="${place}" style="left:${pc(r.x)};top:${pc(r.y)};width:${pc(r.w)};height:${pc(r.h)}"${tap ? ` aria-label="${escapeHtml((order ? order.says : SHIP_ROOMS[place][0] + said) + (shipToSee(place, where).length ? ", something to look at" : ""))}"` : ""}><b>${SHIP_ROOMS[place][0]}</b>${note ? `<small>${escapeHtml(note)}</small>` : ""}</${el}>`;
   }).join("");
   return `<div class="ship-plan">${rooms}</div>`;
 }
@@ -246,8 +247,25 @@ function paintShipFree(board, todo) {
     if (who) return shipLookAt(box, where, place, who, tap);
     if (todo[place]) return shipLookAt(box, where, place, null, tap, todo[place].real); // what it is and what it takes, before you do it
     if (shipPlaceOpen(place)) return shipLookAt(box, where, place, null, tap);
-    shipKnock(tap, shipPlaceState(place) === "gone" ? "Frozen solid" : tap.classList.contains("ship-plain") ? "Shut" : "Still shut");
+    tap.classList.add("ship-knocked"); // from now on its name is on it
+    shipPeekIn(box, place, tap);
   };
+}
+// Something has been seen: its room has no dot any more.
+function shipDots(box, where) {
+  for (const room of box.querySelectorAll(".ship-room.ship-new")) {
+    const place = room.getAttribute("data-place");
+    if (shipToSee(place, where).length || !room.classList.contains("ship-todo") && shipFresh() === place) continue;
+    room.classList.remove("ship-new"); room.setAttribute("aria-label", room.getAttribute("aria-label").replace(/, something to look at$/, ""));
+  }
+}
+// A torch to the glass of a door that stays shut.
+function shipPeekIn(box, place, from) {
+  const gone = shipPlaceState(place) === "gone";
+  shipGoIn(box, place, from, SHIP_ROOMS[place][1], { aim: 0.3, dark: gone ? 0.82 : 0.68, amp: 0.7 }, look => {
+    look.innerHTML = `<span class="ship-where">${SHIP_ROOMS[place][0]} · ${gone ? "lost to the frost" : "shut"}</span><div class="ship-words"><p>${escapeHtml(shipPeekText(place))}</p></div><div class="ship-bar"><button type="button" class="ship-back">Back to the ship</button></div>`;
+    look.querySelector(".ship-back").onclick = event => { event.stopPropagation(); shipGoOut(box); };
+  });
 }
 function shipKnock(room, words) { room.classList.add("ship-knocked"); const note = room.querySelector("small") || room.appendChild(document.createElement("small")); note.textContent = words; }
 
@@ -276,7 +294,7 @@ function shipGoIn(box, place, from, pic, light, fill) {
   plan.inert = true; box.append(look); box.classList.add("ship-in"); app.classList.add("ship-in");
   look.onkeydown = event => { if (event.key === "Escape") { event.stopPropagation(); shipGoOut(box); } };
   shipLitRoom(look, pic, light); fill(look);
-  shipSoundPlayer.roomShown(place, shipPlaceState(place) === "shut"); // src/audio.js
+  shipSoundPlayer.roomShown(place, shipPlaceState(place) !== "open"); // src/audio.js
   requestAnimationFrame(() => look.classList.add("ship-on"));
   if (app.classList.contains("turn-whole")) box.scrollIntoView({ block: "center" }); // all of it was asked for, and the ship is a long way down
   look.querySelector("button")?.focus({ preventScroll: true });
@@ -301,22 +319,45 @@ function shipGoOut(box) {
   setTimeout(() => look.remove(), shipStillness() ? 0 : 350);
   look.__from?.focus({ preventScroll: true });
 }
-// `real`: something to do in the room that is nobody's in particular.
-function shipLookAt(box, where, place, who, from, real) {
+// What somebody says, for the words in a room.
+function shipSpoken(who, text) { return text.split("\n\n").map((part, n) => `<p>${n ? "" : `<b>${crew[who].first}</b>`}${escapeHtml(part)}</p>`).join(""); }
+// `real`: something to do in the room that is nobody's in particular. `asked`: the find that `who` has just been asked about.
+function shipLookAt(box, where, place, who, from, real, asked) {
   const here = Object.keys(where).filter(one => where[one].place === place);
   if (!real) who ||= here.find(one => freeTimeButtons(one).length) || here[0];
   const hides = src => !!src && coverNudityInPictures() && pictureShowsNudity(`images/${src}.jpg`);
   const pic = who ? (hides(where[who].pic) ? who : where[who].pic) : SHIP_ROOMS[place][1], dark = !who && (place === "galley" && state.supplies <= 25 || ["engine", "vault"].includes(place) && state.integrity <= 45);
   shipGoIn(box, place, from, pic, { aim: who ? 0.12 : 0.3, dark: dark ? 0.5 : 0 }, look => {
     const words = [], trace = shipTraces(place).slice(-1)[0], name = who && crew[who].first, buttons = who ? freeTimeButtons(who) : [], week = who ? weekFace(who) : "";
-    if (week === "waiting" && buttons.length) words.push(`<p class="ship-old">${name} waited for you last week.</p>`);
+    const found = !who && !real && shipToSee(place, where)[0] || "";
+    if (asked) { shipLook(`${asked}_said`); words.push(shipSpoken(who, SHIP_FINDS[asked].say[who])); }
+    else if (week === "waiting" && buttons.length) words.push(`<p class="ship-old">${name} waited for you last week.</p>`);
     else if (week === "cooler") words.push(`<p class="ship-old">${escapeHtml(weekColdLine(who))}</p>`);
     else if (trace && who) words.push(`<p class="ship-old">${escapeHtml(trace)}</p>`);
-    if (!real) words.push(who ? `<p><b>${where[who].with ? `${name} and ${crew[where[who].with].first}` : name}</b>${escapeHtml(where[who].line)}</p>` : `<p>${escapeHtml(trace || (shipSideRoom(place) ? byRound(ROOMS[place].seen) : SHIP_NOBODY[place]))}</p>`);
+    if (found) { shipLook(found); words.push(`<p>${escapeHtml(SHIP_FINDS[found].see)}</p>`); }
+    else if (!real && !asked) words.push(who ? `<p><b>${where[who].with ? `${name} and ${crew[where[who].with].first}` : name}</b>${escapeHtml(where[who].line)}</p>` : `<p>${escapeHtml(trace || (shipSideRoom(place) ? byRound(ROOMS[place].seen) : SHIP_NOBODY[place]))}</p>`);
     const weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene) && (real || buttons.length);
     look.innerHTML = `<span class="ship-where">${SHIP_ROOMS[place][0]}${weekly ? ` · ${weekLeftWords()}` : ""}</span><div class="ship-words">${words.join("")}</div><div class="ship-bar"><button type="button" class="ship-back">Back to the ship</button></div>`;
     const list = look.querySelector(".ship-words"), bar = look.querySelector(".ship-bar");
     for (const copy of real ? [freeTimeCopy(real, () => shipGoOut(box))] : freeTimeCopies(who, () => shipGoOut(box))) list.append(copy);
+    // Looking round. In an empty room it's what you see first; with somebody there it's a button, out of the way of what the two of you can do.
+    const ask = id => { const teller = shipFindTeller(id), btn = document.createElement("button"); btn.type = "button"; btn.className = "choice-btn ship-ask"; btn.innerHTML = `<b>${teller === who ? escapeHtml(SHIP_FINDS[id].ask) : `Go and ask ${crew[teller].first}`}</b>`; btn.onclick = event => { event.stopPropagation(); shipLookAt(box, where, where[teller].place, teller, from, null, id); }; list.append(btn); };
+    const see = who || real ? shipToSee(place, where)[0] : "";
+    if (found) ask(found); else if (who && !asked && shipToAsk(who)) ask(shipToAsk(who));
+    if (see) {
+      const btn = document.createElement("button"), heard = !!SHIP_ASIDES[see];
+      btn.type = "button"; btn.className = "ship-round"; btn.textContent = heard ? "Listen" : "Look round";
+      btn.onclick = event => {
+        event.stopPropagation(); btn.remove(); shipLook(see);
+        list.innerHTML = heard ? SHIP_ASIDES[see].map(([one, line]) => shipSpoken(one, line)).join("") : `<p>${escapeHtml(SHIP_FINDS[see].see)}</p>`;
+        if (!heard) ask(see);
+        const on = document.createElement("button"); on.type = "button"; on.className = "choice-btn ship-ask"; on.innerHTML = `<b>${heard ? "Go in" : who ? `Turn back to ${name}` : "Go on"}</b>`;
+        on.onclick = back => { back.stopPropagation(); shipLookAt(box, where, place, who, from, real); };
+        list.append(on); shipDots(box, where); list.querySelector("button").focus({ preventScroll: true });
+      };
+      look.append(btn);
+    }
+    shipDots(box, where);
     for (const other of here.filter(one => one !== who).slice(0, 3)) {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "ship-other"; btn.setAttribute("aria-label", `${crew[other].first} is here too`); btn.innerHTML = faceCrop(other);

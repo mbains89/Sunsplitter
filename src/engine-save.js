@@ -59,7 +59,8 @@
 //   sunsplitter_read_before_v1
 //
 // Notes written while playing (SUN-PLAY-NOTES-01, play-notes.js), and whether this browser shows their button. One of each per
-// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them.
+// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them. A second copy of the
+// notes is in IndexedDB (database "sunsplitter-play-notes").
 //   sunsplitter_play_notes_v1
 //   sunsplitter_play_notes_on_v1
 //
@@ -636,6 +637,7 @@ function validImportedSnapshot(data) {
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "visits" || key === "visits_was") return isVisitList(value); // SUN-FREE-TIME-AGAIN-01
+    if (key === "looked") return isLookedList(value); // SUN-SHIP-FINDS-01
     if (key === "hang_now") return isHangNow(value);
     if (key === "loves" || key === "loves_was") return isLoveList(value); // SUN-ROMANCE-AGAIN-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
@@ -1873,6 +1875,7 @@ function paintRunCard(prefix, row) {
   old.forEach(el => el.remove());
   const meta = row.meta, words = label.querySelector(".saved-runs-row-text");
   words.classList.toggle("sr-only", !!meta);
+  label.classList.toggle("is-empty", row.kind === "empty"); // SUN-PLAIN-SCREENS-01
   if (!meta) return;
   const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
   words.insertAdjacentHTML("beforebegin", (face ? `<span class="run-face">${faceCrop(face)}</span>` : "") +
