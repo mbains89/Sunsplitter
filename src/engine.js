@@ -330,6 +330,7 @@ function pulseChangedStatus(before) {
 
 function resetRunState() {
   cancelCinematic();
+  turnPages = leftInOpening = null; // as in applySnapshot
   loadedGameVersion = VERSION;
   Object.keys(state).forEach(k => { delete state[k]; });
   Object.assign(state, freshState());
@@ -385,6 +386,10 @@ function lastRuns(slot) {
   return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
 }
 
+// SUN-SEAMS-SAVES-01: the run that was just left from the first page of its opening (retreatCinematic, src/engine-opening.js). Nobody has been told
+// anything of it, so a run begun from that title takes its turn. Null once another run is taken up.
+let leftInOpening = null;
+
 // SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
@@ -433,8 +438,9 @@ function beginFreshCampaign(opts) {
   const lastOwns = lastOwn(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
-  const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = nextTelling(lastTelling);
-  const round = nextRound(lastRunFlag(slot, "round", v => RUN_ROUNDS.includes(v)), lastTelling); // SUN-THIRD-RUN-01
+  const unopened = leftInOpening;
+  const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = unopened ? unopened.telling : nextTelling(lastTelling);
+  const round = unopened ? unopened.round : nextRound(lastRunFlag(slot, "round", v => RUN_ROUNDS.includes(v)), lastTelling); // SUN-THIRD-RUN-01
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
@@ -444,7 +450,7 @@ function beginFreshCampaign(opts) {
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
-  const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
+  const nightRuns = lastRuns(slot).map(flags => unopened ? { ...flags, night: undefined } : flags); // SUN-FIRST-NIGHT-01: nobody has walked past what was in an unopened one
   const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const hadLoves = lastLoves(slot); // SUN-ROMANCE-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
@@ -1000,7 +1006,7 @@ function showScene(id, opts) {
   raw = tightText(id, settledText(id, raw)); // SUN-TIGHT-RUN-01, SUN-BIG-ORDERS-01
   raw = dryText(id, lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
-  raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
+  raw = nightText(id, raw, !!opts.resume); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line

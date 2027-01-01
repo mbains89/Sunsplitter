@@ -49,11 +49,13 @@ function dryHere(kind) {
 let dryWarned = ""; // the warning on this screen. Free time shows one paragraph of its scene, and then it's this one (src/free-time.js)
 function dryText(id, raw, resumed) {
   dryWarned = "";
+  if (!resumed) delete state.flags.dry_now;
   if (!DRY_TOLD_IN.includes(id)) return raw;
-  const told = dryToldOf(), low = Object.keys(DRY).filter(kind => dryOpen(kind) && state[DRY[kind].stat] <= DRY_WARNS_AT);
-  const kind = low.find(key => !told.includes(key)) || resumed && low[0];
-  if (!kind) return aheadText(id, raw, resumed);
-  if (!told.includes(kind)) state.flags.dry_told = [...told, kind].join("-");
+  const now = state.flags.dry_now; // after Continue: the one that stood on this screen, or none
+  if (resumed) return now ? beforeQuestion(raw, dryWarned = AHEAD[now] ? AHEAD[now].says() : dryWarning(now)) : raw;
+  const told = dryToldOf(), kind = Object.keys(DRY).find(key => dryOpen(key) && state[DRY[key].stat] <= DRY_WARNS_AT && !told.includes(key));
+  if (!kind) return aheadText(id, raw);
+  Object.assign(state.flags, { dry_told: [...told, kind].join("-"), dry_now: kind });
   return beforeQuestion(raw, dryWarned = dryWarning(kind));
 }
 // SUN-FAIR-NUMBERS-01: two things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
@@ -73,11 +75,11 @@ const AHEAD = {
         : `Somebody has written on the board, under the planet: TO LAND, HULL ${LANDING_TAKES.integrity}, CREW ${LANDING_TAKES.cohesion}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
   } }
 };
-function aheadText(id, raw, resumed) {
+function aheadText(id, raw) {
   if (!bigRun()) return raw;
-  const told = flagList("told_ahead"), due = Object.keys(AHEAD).filter(key => AHEAD[key].due(id)), key = due.find(one => !told.includes(one)) || resumed && due[0];
+  const told = flagList("told_ahead"), key = Object.keys(AHEAD).find(one => AHEAD[one].due(id) && !told.includes(one));
   if (!key) return raw;
-  if (!told.includes(key)) state.flags.told_ahead = [...told, key].join("-");
+  Object.assign(state.flags, { told_ahead: [...told, key].join("-"), dry_now: key });
   return beforeQuestion(raw, dryWarned = AHEAD[key].says());
 }
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
