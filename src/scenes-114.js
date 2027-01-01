@@ -226,7 +226,7 @@ He has a very small piece of paper folded up in his notebook. It's a ticket. It 
   quiet: `At the terminal you used to go down the bus, and wake up the ones who'd dropped off. You look along the blankets. You let them sleep.`,
   ends: {
     told: () => `Everybody aboard knows that you drove the bus. They still call you Commander. You've asked them not to, and they say, "Yes, Commander," and they all mind the step.`,
-    kept: known => known && state.flags.before_told && isAlive("elias") ? `Two people aboard know who you are, and neither of them has ever mentioned it to the other. They lift their feet up a bit high, that's all, when they come in.`
+    kept: known => known && state.flags.before_told && state.flags.before_with !== "elias" && isAlive("elias") ? `Two people aboard know who you are, and neither of them has ever mentioned it to the other. They lift their feet up a bit high, that's all, when they come in.`
       : known ? `One person aboard knows who you are. They've never said a word about it. They lift their feet up a bit high, that's all, when they come in.`
       : state.flags.before_told && isAlive("elias") ? `Two people aboard knew who you were, and never said. Only Elias is left now who does. He still looks relieved when you turn round.`
       : `Somebody aboard knew who you were, and never said. There's nobody now who does. You've found that you miss it.`,

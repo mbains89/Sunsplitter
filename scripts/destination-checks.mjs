@@ -120,7 +120,7 @@ function exerciseDestination(fixtures, mode) {
         }
         const planet = state.flags.planet;
         // Controlled milestone contexts; actual relevant buttons, not a full playthrough.
-        display("transmission"); click("Don't go. Stay on course.");
+        display("transmission"); click(state.flags.planet === "committed" ? "Don't go. Stay on course." : "Don't go. Keep the fuel.");
         expect(state.flags.planet === planet && state.flags.signal === "ignore", "signal invented destination");
         display("act3_reckoning_cut"); click("In an hour.");
         expect(state.flags.planet === planet && isAlive("jiro"), "recovery changed destination");

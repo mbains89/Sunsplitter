@@ -254,7 +254,7 @@ ${men.includes("elias") ? `Elias: You'd have had to know that we'd touch it.` : 
 
 Mira: I wrote DO NOT TOUCH on it.
 
-${state.flags.tap_over === "told" ? `Mira: I wanted to see what you'd do if there was one over. You told me. I hadn't planned for that, so I gave it back. Then you all started hiding it, and I started a graph. Were you ever going to ask me what it was?` : `Mira: I wanted to see what you'd do if there was one over. I thought that you'd come and ask me. I gave it until the Friday. Then I started a graph. Were you ever going to tell me?`}`;
+${state.flags.tap_over === "told" ? `Mira: I wanted to see what you'd do if there was one over. You told me. I hadn't planned for that, so I gave it back.\n\nMira: Then you all started hiding it, and I started a graph. Were you ever going to ask me what it was?` : `Mira: I wanted to see what you'd do if there was one over. I thought that you'd come and ask me. I gave it until the Friday. Then I started a graph. Were you ever going to tell me?`}`;
     },
     get choices() {
       const lost = bandLost("tap"), men = bandHere("tap");
