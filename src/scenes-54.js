@@ -193,7 +193,7 @@ registerScenes({
       if (state.flags.breath_word === "given" && isAlive("tomas")) t += nearlyAlone() ? `You gave Tomas your word, and it has held. He hasn't mentioned it again.\n\n` : `${state.flags.breath_list ? "You tore that list down in front of everybody, and nobody has put up another one." : "You said it in front of everybody, and it has held."} When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
       else if (state.flags.breath_word === "given") t += `${state.flags.breath_list ? "You tore that list down, and nobody has put up another one." : "You said it out loud, and it has held."} ${noLateArrivals() ? "Nobody has gone looking for a name to blame." : "Nobody talks about who came aboard last."}\n\n`;
       else if (state.flags.breath_word === "refused") t += state.flags.breath_list && !nearlyAlone() ? (breathLate().length ? `That list is still up by the mask locker. Somebody has added one more name under the line, and it's in the same handwriting as the rest. It's their own.\n\n` : `That list is still up by the mask locker. Nobody ever drew the line. Somebody has taken the ruler away.\n\n`)
-        : `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
+        : nearlyAlone() ? `You wouldn't promise. Nobody has asked you again where you stand.\n\n` : `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
       // this path (the Custody quote-back is in custody_after, so a run renders at most one of them).
@@ -203,12 +203,13 @@ registerScenes({
         t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : state.flags.breath_answer === "hearing" ? BEFORE.bench.breath.kept : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
       t += postsAfterLine(); // SUN-POSTS-01
+      if (nearlyAlone()) return t + (state.flags.breath_answer === "trunks" ? `You stop halfway up a ladder, and wait, and go on.` : `You run up a ladder, just because you can.`);
       t += state.flags.breath_answer === "trunks" ? `Somewhere down the spine, somebody stops halfway up a ladder, and waits, and goes on.`
         : `Somewhere down the spine, somebody runs up a ladder, just because they can.`;
       return t;
     },
     choices: [
-      { text: "Return to the crew.", next: "prom_vent" }
+      { get text() { return visibleLivingCrewCount() ? "Return to the crew." : "Go back to work."; }, next: "prom_vent" }
     ]
   },
 

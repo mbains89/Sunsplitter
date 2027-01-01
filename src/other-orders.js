@@ -2,7 +2,8 @@
 // SUN-OTHER-ORDERS-01: a second and a third run ask the big questions again, and one of the answers isn't one that you've had.
 //
 // OTHER_ORDERS[scene][round] is an order that stands in the place of one of the scene's own (`instead` finds it). Round 2 is every second run, round 3
-// every third (runRound, tellings.js), so the words lean on that run's telling. A first run has none of them. Nothing else changes: as many
+// every third (runRound, tellings.js), so the words lean on that run's telling. The two in ORDER_BY_TELLING go by the telling itself, because a fifth run is
+// round 2 in the other one. A first run has none of them. Nothing else changes: as many
 // buttons, as many screens. Each of them is a new way to something that the story already knows (it writes the flag of the order that it replaces, or a value
 // of its own where the two don't come to the same), at a price of its own: `row` is [hull, cohesion, supplies], as in BIG_NUMBERS.
 // OTHER_LATER[scene] is what's said of it later on.
@@ -96,7 +97,7 @@ const OTHER_ORDERS = {
         { who: "tomas", text: `It takes five hours. Tomas calls the time, the way that he'd have called a hymn.` }, `Nobody can hold a spoon at supper.`] },
     3: { key: "askhim", instead: c => c.flag.burn_unverified, row: [-3, 8, -4], alive: "mira", next: "act3_reckoning_cut", flag: { margin_committed: true }, drop: ["burn_unverified", "course_option_lost"], text: `Ask him for his numbers first. He can see where he is.`,
       reply: () => [`Mira flashes the outside lamp at the blister: HEADING? It's nine minutes before a light comes on in there. Then he gives it to you, to three decimals, and he gives it to you again, in case.`,
-        { who: "mira", text: `Mira: That's better than mine would have been. I'm not even cross.` }, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] }
+        { who: "mira", text: `Mira: That's better than mine would have been. I'm not even cross.` }, `The burn lasts for ninety seconds. The needle for the landing fuel goes down, and it stays down.`] }
   },
   // SUN-BEHIND-VAULT-01: one more answer here too, for the same reason. What comes of it: behind_vault (scenes-09.js).
   vault_sacrifice: {
@@ -364,8 +365,12 @@ function isOtherList(value) {
 const otherInsteadOf = new WeakMap();
 function plainOrder(choice) { return otherInsteadOf.get(choice) || choice; }
 
+// The line on the roster and the writing on the window are only there in one telling ("a"): order 2 answers them, and order 3 answers the other.
+const ORDER_BY_TELLING = ["intro_elias", "lead_prompt"];
+function orderRound(id) { return ORDER_BY_TELLING.includes(id) ? opensOtherwise() ? "2" : "3" : state.flags.round; }
+
 function otherChoices(id, list) {
-  const order = laterRound() && (OTHER_ORDERS[id] || {})[state.flags.round];
+  const order = laterRound() && (OTHER_ORDERS[id] || {})[orderRound(id)];
   if (!order || !Array.isArray(list) || order.when && !order.when()) return list;
   const find = by => by ? list.findIndex(byOrder(by)) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
   if (order.instead && !was) return list;
@@ -385,6 +390,8 @@ function otherRow(id, choice) {
 }
 
 // ─── What's said of it later ───
+// Whether you come to the signal for the first time, and not back from Elias and his file in the same hour (src/scenes-04.js).
+function signalIsNew() { return !state.past_known_by?.elias; }
 // At the end of the scene's own first paragraph, or `over` the whole of it.
 // SUN-TALK-AGAIN-01: or in the place of that paragraph ("for").
 const OTHER_LATER = {
@@ -393,8 +400,8 @@ const OTHER_LATER = {
     ["count", () => `The list of what there is, and where, is still up in the galley. Next to the trumpet somebody has written NO.`]
   ],
   transmission: [
-    ["noon", () => `It's noon, and you're in the galley, and nobody has asked you anything for days. They just come.`, "over"],
-    ["days", () => `Nobody has wanted to be in charge for a week now. Mira asks if she can have ten minutes of it.`, "over", () => isAlive("mira")]
+    ["noon", () => `It's noon, and you're in the galley, and nobody has asked you anything for days. They just come.`, "over", signalIsNew],
+    ["days", () => `Nobody has wanted to be in charge for a week now. Mira asks if she can have ten minutes of it.`, "over", () => signalIsNew() && isAlive("mira")]
   ],
   long_middle: [
     ["names", () => `Most nights, at the end of his round, Elias stops and says two names, and you say them after him. Nobody has asked who they are.`, "", () => isAlive("elias")],

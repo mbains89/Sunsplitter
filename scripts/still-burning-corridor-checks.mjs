@@ -9,7 +9,7 @@ const MONTHS_TRUTH = "It was fourteen months away when you first heard of it, an
 const COMFORT = "You gave up on getting there, and spent the difference on heat and supper.";
 const TRANSMISSION = "One last message went out. For a few days everybody listened for an answer.";
 const NO_DESTINATION = "There's nowhere in particular that you're going. There's a rota.";
-const LOCKED = "The course remains locked";
+const LOCKED = "You set a course for the planet"; // SUN-COURSE-SAID-01
 
 function citesCorridor(text) {
   const value = String(text);

@@ -30,9 +30,9 @@ const MIRROR_WINDOWS = {
 function fartherPlacesLateLine() {
   const f = state.flags;
   if (f.hive === "aboard") return `There's a bee in the corridor. It's going the same way as you are. You walk along together as far as hydroponics, and you hold the hatch for it.`;
-  if (f.diner_end && f.diner !== "beans") return `Somebody has started calling everybody "hon". It's spreading. You said it yourself this morning, to a valve.`;
-  if (f.diner_end) return `Somebody has put a pot of coffee on in the galley. It's on the hour. On the hour somebody pours it away, and puts on another. You haven't asked them to stop.`;
-  if (f.probe === "company" || f.probe === "names") return `A page has come in from the old probe. It says that it's minus two hundred and seventy, and that everything is working. Somebody has already written "Received, thank you" underneath.`;
+  if (f.diner_end && f.diner !== "beans") return nearlyAlone() ? `You said "hon" this morning, to a valve.` : `Somebody has started calling everybody "hon". It's spreading. You said it yourself this morning, to a valve.`;
+  if (f.diner_end) return nearlyAlone() ? `There's a pot of coffee on in the galley. It's on the hour. On the hour you pour it away, and put on another.` : `Somebody has put a pot of coffee on in the galley. It's on the hour. On the hour somebody pours it away, and puts on another. You haven't asked them to stop.`;
+  if (f.probe === "company" || f.probe === "names") return `A page has come in from the old probe. It says that it's minus two hundred and seventy, and that everything is working. ${nearlyAlone() ? "You've" : "Somebody has"} already written "Received, thank you" underneath.`;
   if (f.mirror && f.mirror !== "passed") return `You catch yourself waving at a dark window on your way past. You wait four seconds before you go on.`;
   return "";
 }

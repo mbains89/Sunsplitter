@@ -20,10 +20,10 @@ const PICTURE_FACES = {
   bond_elias_close: [18, 31], bond_jiro: [20, 33], bond_jiro_close: [35, 50], bond_sela: [14, 28], bond_tomas: [20, 40], book_slate: [24, 35],
   breath_word_given: [20, 38], breath_word_refused: [25, 43], cascade_records: [20, 34], close_sela: [16, 34], competence_watch: [14, 60],
   corridor: [34, 44], corridor_pressure_1: [20, 38], corridor_pressure_2: [25, 43], crisis: [12, 55], crisis_pump: [14, 24], custody_severed: [21, 38],
-  custody_shared: [21, 36], cut_out: [44, 77], date_amara: [20, 28], date_lena: [25, 53], date_mira: [18, 31], date_sela: [17, 30], date_vess: [20, 34],
+  custody_shared: [21, 36], cut_out: [40, 74], date_amara: [20, 28], date_lena: [25, 53], date_mira: [18, 31], date_sela: [17, 30], date_vess: [20, 34],
   elias: [14, 34], elias_amara_seal: [21, 35], elias_asks_ship: [26, 40], elias_sews_jacket: [17, 28], elias_waiting_hatch: [15, 32],
   empty_berths: [28, 35], evening_sela: [18, 36], half_after: [17, 32], hydroponics_amara: [21, 35], jiro: [20, 46], jiro_star_window: [17, 30],
-  jiro_vault_count: [12, 32], lead_prompt: [26, 38], lead_together: [13, 33], lena: [19, 41], lena_elias_medbay_lamp: [34, 47],
+  jiro_vault_count: [12, 32], lead_prompt: [26, 38], lead_together: [13, 33], lena: [19, 41], lena_elias_medbay_lamp: [24, 53],
   lena_star_window: [13, 29], lingerie_amara: [12, 26], lingerie_lena: [17, 30], lingerie_mira: [16, 28], lingerie_sela: [18, 28],
   lingerie_vess: [15, 29], locked_in: [12, 24], medbay_dim: [18, 33], medical_bay: [16, 33], mend_sela: [14, 32], mira: [19, 42],
   mira_arms_folded: [28, 44], mira_bunk_lamp: [26, 36], mira_rear: [23, 35], mira_shower: [28, 41], mira_thermal_cut: [21, 38],
@@ -55,6 +55,6 @@ function pictureFaces(src) { return PICTURE_FACES[String(src || "").split("/").p
 
 // SUN-SCREENS-02: the same for three endings, which have nobody in them: what each is a picture of. Under a long page Landfall was black,
 // with the ship and the light in the ice behind the words (cinematicUp, src/engine-opening.js).
-Object.assign(PICTURE_FACES, { ending_landfall_ice: [36, 61], ending_ship: [40, 72], ending_way_back: [44, 76] });
+Object.assign(PICTURE_FACES, { ending_landfall_ice: [36, 58], ending_ship: [40, 72], ending_way_back: [45, 78] });
 // SUN-GPT-PICTURES-09
-Object.assign(PICTURE_FACES, { slate_found: [10, 24], tap_flood: [12, 27], tomas_bare_racks: [6, 30] });
+Object.assign(PICTURE_FACES, { slate_found: [10, 24], tap_flood: [12, 27], tomas_bare_racks: [6, 30], aftermath_lena: [3, 27] });

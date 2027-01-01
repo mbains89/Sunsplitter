@@ -309,6 +309,7 @@ function turnShow(source) {
     // The page stands at the bottom. One that is taller than the picture begins at its top, and the cue counts what is below.
     main.scrollTop = Math.min(main.scrollHeight, ...now.els.map(el => el.offsetTop - 8));
     turnHome = main.scrollTop;
+    turnFade(true);
     turnFaceUp([...now.els, now.kept].filter(Boolean));
     return turnBar();
   }
@@ -341,6 +342,18 @@ function turnBar() {
   const closer = !card && !asking && !!document.querySelector("#asks [data-closer]:not(.asked)");
   ask.className = `${ask.classList.contains("hidden") ? "hidden " : ""}${card || asking ? "turn-gold" : closer ? "turn-closer" : [...waits].every(btn => btn.classList.contains("asked")) ? "asked" : ""}`.trim();
   ask.textContent = card ? "Put it away" : asking ? "Back to choices" : closer ? "Look closer" : document.getElementById("asks")?.getAttribute("data-label") || "";
+}
+// SUN-MESSAGE-FADE-01 (Manraj 2027-01-01: "the messages could slowly fade as you scroll up and down"): on the picture the messages dissolve as they
+// come near its top and its foot, so that the faces show through. Nothing is faded where the page stands still to be read, nor at either end.
+const TURN_FADE = { top: 0.42, foot: 0.16 }; // how deep, in heights of the page
+let turnFadeFrom = 0;
+function turnFade(home) {
+  const main = document.getElementById("main");
+  if (home) turnFadeFrom = main.scrollTop;
+  const gone = turnIsOver() ? Math.abs(main.scrollTop - turnFadeFrom) * 1.5 : 0, depth = (part, left) => `${Math.round(Math.max(0, Math.min(main.clientHeight * part, gone, left)))}px`;
+  main.style.setProperty("--fade-top", depth(TURN_FADE.top, main.scrollTop * 1.5));
+  main.style.setProperty("--fade-foot", depth(TURN_FADE.foot, main.scrollHeight - main.clientHeight - main.scrollTop));
+  main.classList.toggle("turn-fades", gone >= 1);
 }
 // At the choice: everything on this screen up to here, and back down to the buttons.
 function turnReadBack() {
@@ -417,6 +430,7 @@ function turnShowWhole() {
   }
   if (!over) return;
   main.scrollTop = next ? next.offsetTop - 8 : 0;
+  turnFade(true);
   turnHome = 0;
 }
 
@@ -479,6 +493,7 @@ function turnOrders() {
   whenPageReady(() => {
     const main = document.getElementById("main"), app = document.getElementById("app");
     main?.addEventListener?.("scroll", () => {
+      turnFade();
       const up = !app.classList.contains("turn-card") && turnIsOver() && !!turnPages && main.scrollTop < turnHome - 24;
       if (up === app.classList.contains("turn-back")) return;
       app.classList.toggle("turn-back", up);

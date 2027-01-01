@@ -330,6 +330,7 @@ function pulseChangedStatus(before) {
 
 function resetRunState() {
   cancelCinematic();
+  turnPages = leftInOpening = null; // as in applySnapshot
   loadedGameVersion = VERSION;
   Object.keys(state).forEach(k => { delete state[k]; });
   Object.assign(state, freshState());
@@ -360,12 +361,12 @@ function lastCourseMarks(slot) {
 function lastLives(slot) {
   return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
 }
-// SUN-OWN-STORY-01 (L-107): the four who had a story of their own in that run, and then the four from the run before it.
+// SUN-OWN-STORY-01 (L-107): the four who had a story of their own in that run, and then everybody's from the runs before it, the latest first.
 function lastOwn(slot) {
   const last = lastRuns(slot).find(flags => isOwnDraw(flags.own));
   if (!last) return null;
   const told = Object.values(OWN_STORIES).flat().filter(key => last[ownFlag(key)]), was = isOwnList(last.own_was) ? last.own_was.split("-") : [];
-  return [...told, ...was.filter(key => !told.includes(key))].slice(0, OWN_DRAW * 2).join("-");
+  return [...told, ...was.filter(key => !told.includes(key))].join("-");
 }
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {
@@ -384,6 +385,10 @@ function lastRuns(slot) {
   });
   return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
 }
+
+// SUN-FEATURE-SEAMS-01: the run that was just left from the first page of its opening (retreatCinematic, src/engine-opening.js). Nobody has been told
+// anything of it, so a run begun from that title takes its turn. Null once another run is taken up.
+let leftInOpening = null;
 
 // SUN-SAME-SHIP-01 (L-065): what the last run drew, so that a player can fly the same ship again and choose
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
@@ -433,8 +438,9 @@ function beginFreshCampaign(opts) {
   const lastOwns = lastOwn(slot);
   const lastEvents = lastRunFlag(slot, "act1_drawn", drawn => eventOrders("act1").includes(drawn));
   // SUN-SECOND-TELLING-01: a last run from before there were two tellings was told the first.
-  const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = nextTelling(lastTelling);
-  const round = nextRound(lastRunFlag(slot, "round", v => RUN_ROUNDS.includes(v)), lastTelling); // SUN-THIRD-RUN-01
+  const unopened = leftInOpening;
+  const lastTelling = lastRunFlag(slot, "telling", v => v === "a" || v === "b"), telling = unopened ? unopened.telling : nextTelling(lastTelling);
+  const round = unopened ? unopened.round : nextRound(lastRunFlag(slot, "round", v => RUN_ROUNDS.includes(v)), lastTelling); // SUN-THIRD-RUN-01
   // SUN-SMALL-GAMES-01: a run without a locker passes on what the last one held.
   const lastAside = lastRunFlag(slot, "aside", key => ASIDES.includes(key));
   const lastLocker = ["locker_holds", "locker_was"].map(flag => lastRunFlag(slot, flag, held => LOCKER_HOLDS.includes(held))).find(Boolean);
@@ -444,7 +450,7 @@ function beginFreshCampaign(opts) {
   const lastMatter = lastRunFlag(slot, "matter", key => Object.prototype.hasOwnProperty.call(MATTERS, key)); // SUN-SMALL-MATTERS-01
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
-  const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
+  const nightRuns = lastRuns(slot).map(flags => unopened ? { ...flags, night: undefined } : flags); // SUN-FIRST-NIGHT-01: nobody has walked past what was in an unopened one
   const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const hadLoves = lastLoves(slot); // SUN-ROMANCE-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
@@ -1000,7 +1006,7 @@ function showScene(id, opts) {
   raw = tightText(id, settledText(id, raw)); // SUN-TIGHT-RUN-01, SUN-BIG-ORDERS-01
   raw = dryText(id, lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
-  raw = nightText(id, raw); // SUN-FIRST-NIGHT-01
+  raw = nightText(id, raw, !!opts.resume); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);
   // SUN-SHIP-REMEMBERS-01 (L-054): on a fresh run's wake, one more paragraph when the ship remembers
   // an earlier ending. It joins the paced reveal like any other paragraph. The backlog keeps the line
@@ -1140,7 +1146,7 @@ function setTextPace(mode) {
   try { localStorage.setItem(TEXT_PACE_KEY, next); } catch (e) { /* storage blocked: this session only */ }
   syncTextPaceControls();
   // Switching to instant mid-scene shows the rest now; focus stays on the toggle.
-  if (next === "instant") finishSceneReveal("setting");
+  if (next === "instant" && sceneReveal) { turnShowWhole(); finishSceneReveal("setting"); turnBar(); } // as "Show all": the pages hold back what hasn't been read
   return next;
 }
 
@@ -1873,7 +1879,11 @@ function refreshChoiceCostLabels() {
   const show = showCostsOnChoices();
   for (const btn of gameplayChoiceButtons()) {
     if (btn.disabled || typeof btn.__ssChoiceLabelHtml !== "string") continue;
-    btn.innerHTML = btn.__ssChoiceLabelHtml + (show ? (btn.__ssChoiceEffectsHtml || "") : "");
+    // Only the numbers come and go: free time and the phone have their own words on a button by now ("End free time", what it takes of the week).
+    const at = typeof btn.querySelector === "function" && (btn.querySelector(".choice-fate") || btn.querySelector(".choice-label"));
+    if (!at || typeof at.insertAdjacentHTML !== "function") { btn.innerHTML = btn.__ssChoiceLabelHtml + (show ? (btn.__ssChoiceEffectsHtml || "") : ""); continue; }
+    btn.querySelector(".choice-effects")?.remove();
+    if (show) at.insertAdjacentHTML("afterend", btn.__ssChoiceEffectsHtml || "");
   }
 }
 
@@ -1990,6 +2000,8 @@ function resolveSceneImageUngated(id, scene) {
   // Crisis / priority_repairs: Amara + Jiro + Mira faces. Fallback when any missing.
   if (id === "crisis" || id === "priority_repairs" || id === "aftermath") {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
+    // SUN-GPT-PICTURES-11: after the cut, the hour is Lena's, at the window. Without her, the hole again.
+    if (id === "aftermath" && ["cut", "lent"].includes(state.flags.crisis) && isAlive("lena")) return "images/aftermath_lena.jpg";
     if (["cut", "lent"].includes(state.flags.crisis) && map.cut_out) return map.cut_out; // lent: the same hole, cut from the other side (SUN-OTHER-SIDE-01)
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
     // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
@@ -2274,6 +2286,7 @@ const PLATE_FACES = {
   "images/sofa_out.jpg": ["elias", "tomas", "jiro"], "images/locked_in.jpg": ["elias"], "images/half_after.jpg": ["mira", "jiro"],
   // SUN-GPT-PICTURES-09
   "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
+  "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2336,7 +2349,8 @@ const PLATE_FACE_FALLBACK = {
   "images/slate_found.jpg": "images/galley.jpg",
   "images/book_slate.jpg": "images/observation_bridge_alt_2.jpg",
   "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
-  "images/tap_flood.jpg": "images/after_supper_cold.jpg"
+  "images/tap_flood.jpg": "images/after_supper_cold.jpg",
+  "images/aftermath_lena.jpg": "images/observation_reckon.jpg" // SUN-GPT-PICTURES-11
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
@@ -2435,17 +2449,19 @@ function paintCrewPanel(selectedKey) {
   const order = visibleCrewKeys();
   const fav = favoritism();
   const favored = fav ? fav.favored : null;
-  const chips = order.map(k => {
-    if (!crew[k]) return "";
+  const chip = k => {
     const dead = !isAlive(k);
     const name = crewFirstName(k), said = crewWordFor(k), word = said === opinionWords(k) ? "" : said; // SUN-YOU-AND-THEM-01
     const think = dead ? "" : opinionWords(k), line = crewRowLine(k); // SUN-TOP-BAR-01; what they think of you in words, and no number (SUN-OPINION-WORDS-01)
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
-      (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : faceCrop(k)}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
-  }).join("");
+      (selectedKey === k ? (crewPanelDefaultPaint ? " selected by-default" : " selected") : "");
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? `<b>${name}</b>` : crewCardHtml(k, name, word, think)}</button>`;
+  };
+  // SUN-CREW-GRID-01: a card for everybody living, as large as their number allows, and the names of the lost in a line under them.
+  const listed = order.filter(k => crew[k]), living = listed.filter(k => isAlive(k)), lost = listed.filter(k => !isAlive(k));
+  const chips = living.map(chip).join("");
 
   let detail = "";
   if (selectedKey && order.includes(selectedKey) && crew[selectedKey]) {
@@ -2474,10 +2490,8 @@ function paintCrewPanel(selectedKey) {
     detail = `<div class="crew-detail dim" role="status">Tap a name for what they think of you, romance, and condition.</div>`;
   }
 
-  const livingN = order.filter(k => crew[k] && isAlive(k)).length;
-  const listedN = order.filter(k => crew[k]).length;
-  const countLine = `<div class="crew-count" role="status">${livingN} aboard${listedN > livingN ? `, ${listedN - livingN} lost` : ""}</div>`;
-  el.innerHTML = `${countLine}<div class="crew-chips">${chips}</div>${detail}`;
+  const countLine = `<div class="crew-count" role="status">${living.length} aboard${lost.length ? `, ${lost.length} lost` : ""}</div>`;
+  el.innerHTML = `${countLine}<div class="crew-chips crew-by-${living.length % 3}">${chips}</div>${lost.length ? `<div class="crew-lost"><span>Lost</span>${lost.map(chip).join("")}</div>` : ""}${detail}`;
   const pickedKey = crewPanelDefaultPaint ? null : selectedKey;
   // Opening the board paints the first living member by default (#543); that paint must not jump-scroll.
   if (pickedKey && order.includes(pickedKey) && crew[pickedKey]) revealCrewDetail(el);

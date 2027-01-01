@@ -80,7 +80,9 @@ try {
   assert.ok(await page.evaluate(() => { const s = document.getElementById("crew-sheet"); return s.scrollWidth <= s.clientWidth; }), "D: the page is wider than the phone");
   await page.locator("#crew-sheet-close").tap();
   await page.locator("#btn-crew").tap();
-  assert.match(await page.locator('#crew-panel [data-crew="mira"]').innerText(), /Mira\s+romance open/);
+  const mira = page.locator('#crew-panel [data-crew="mira"]');
+  assert.equal(await mira.locator(".crew-heart.open").count(), 1, "D: a romance that can begin has a heart on the card");
+  assert.match(await mira.getAttribute("aria-label"), /Mira.*romance open/);
   await page.evaluate(() => { showScene("intro_lena", { resume: true }); });
   assert.equal(await made.count(), 0, "D: a screen that was resumed has no order before it");
   assert.deepEqual(errors, []);

@@ -219,6 +219,22 @@ async function ship(browser, home, width, height, text) {
     const engine = await page.evaluate(() => { const was = state.scene; document.querySelector(".ship-todo[data-place=engine]").click(); return [state.scene === was, document.querySelector(".ship-look .choice-btn")?.textContent]; });
     assert.deepEqual(engine, [true, "Mend the hullGo outside and mend the hull.Takes two evenings"], `${size}: what a room holds is shown first`);
   }
+  if (height > 600) {
+    // SUN-TOLD-WHOLE-01: what comes back of something you said is read in full in free time, with every room still in sight.
+    await page.evaluate(`document.documentElement.dataset.textSize = "standard"; ${set} Object.assign(state, { supplies: 60, integrity: 60 }); { let best = ["", "", 0];
+      for (const id of SMALL_IDS.filter(id => !SMALL_ANSWERS[id].value && SMALL_ANSWERS[id].at.includes("corridor"))) for (const said of Object.keys(SMALL_ANSWERS[id].lines)) {
+        state.flags["said_" + id] = said;
+        const long = smallLine(id)?.text.length || 0; if (long > best[2]) best = [id, said, long];
+        delete state.flags["said_" + id];
+      }
+      state.flags["said_" + best[0]] = best[1]; state.flags.said_now = state.flags.said_back = best[0]; } showScene("act3_spine_next", { resume: true }); ${last}`);
+    await page.waitForTimeout(250);
+    const told = await page.evaluate(() => [...document.querySelectorAll("#story > .scene-text > p")].filter(p => p.offsetHeight).map(p => [p.textContent, p.classList.contains("free-told"), p.scrollHeight <= p.clientHeight + 1])[0]);
+    assert.ok(told && told[1] && told[2], `${width}x${height}: what comes back is cut short in free time: ${JSON.stringify(told)}`);
+    now = await over();
+    assert.deepEqual(now.found, [], `${width}x${height}, free time with something that comes back`);
+    assert.ok(now.low >= 30, `${width}x${height}: a room is only ${now.low}px tall beside it`);
+  }
   await page.context().close();
 }
 
