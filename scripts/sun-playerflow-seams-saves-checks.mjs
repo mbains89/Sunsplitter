@@ -45,6 +45,14 @@ const unread = JSON.parse(live.evaluate(`JSON.stringify((() => {
 })())`));
 assert.deepEqual(unread, [true, true, false]);
 
+// What there was to notice, and was looked at before the page was dropped, is still on the screen that it was noticed on, and can be looked at again. It isn't on another screen.
+const looked = JSON.parse(live.evaluate(`JSON.stringify((() => {
+  closed(); resetRunState(); beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); state.flags.night = "key"; showScene("past_leak"); nightAsks("past_leak")[0].asked(); persistSave({ silent: true });
+  return readRawSave(1);
+})())`, 20_000));
+assert.ok(open(fresh, looked).words.includes("There's a gap in them"), "what was looked at is gone from its screen");
+assert.deepEqual(JSON.parse(fresh.evaluate(`const asks = nightAsks(state.scene).map(ask => ask.say); showScene("past_leak"); JSON.stringify([asks, nightAsks(state.scene).length])`)), [["Which key is missing?"], 0]);
+
 // A run that was left before its first order is no run yet: the next one is told what that one would have been.
 const turns = JSON.parse(live.evaluate(`JSON.stringify((() => {
   closed(); resetRunState(); const told = [], begin = () => { beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); told.push(state.flags.round + state.flags.telling); };
