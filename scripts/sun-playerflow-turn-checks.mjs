@@ -184,7 +184,7 @@ async function oneConversation(browser, home) {
   const bar = () => page.evaluate(() => [...document.querySelectorAll("#turn-bar button")].filter(b => b.offsetWidth && getComputedStyle(b).visibility === "visible").sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.textContent.replace("▾", "").trim()));
   if (await page.evaluate(() => turnPictureAlone())) { assert.deepEqual(await bar(), ["Show all", "Read on"], "on a new picture"); await page.evaluate(() => turnNext("pointer")); }
   assert.deepEqual(await bar(), ["Picture only", "Show all", "Read on"], "while there is more to read");
-  assert.equal(await page.locator("#story p.spoken > img").count(), 0, "no second face for somebody who is in the picture");
+  assert.equal(await page.locator("#story p.spoken > .face-crop").count(), 0, "no second face for somebody who is in the picture");
   for (let at = await page.evaluate(() => turnAt); await page.evaluate(() => !!sceneReveal); at++) {
     await page.locator("#main").tap({ position: { x: 190, y: 120 } });
     assert.equal(await page.evaluate(() => turnAt), at + 1, "a tap turns one page");

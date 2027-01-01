@@ -74,7 +74,9 @@ function spokenLine(paragraph, before = "") {
 
 // Somebody who is in the picture over their words is named, and that's enough: a second face beside the line can differ from the first.
 let speakersSeen = ""; // the words for that picture
-function speakerFace(who) { return who === "you" || who === "ship" || who === "rourke" || new RegExp(`\\b${crew[who].first}\\b`).test(speakersSeen) ? "" : `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />`; }
+// SUN-SCREENS-01: the small pictures are whole people, and dark. In a small place only the face is shown (.face-crop, css/crew-sheet.css).
+function faceCrop(who) { return `<span class="face-crop face-of-${who}"><img src="images/face/${who}.jpg" width="288" height="428" alt="" /></span>`; }
+function speakerFace(who) { return who === "you" || who === "ship" || who === "rourke" || new RegExp(`\\b${crew[who].first}\\b`).test(speakersSeen) ? "" : faceCrop(who); }
 function spokenHtml(line) {
   const name = line.who === "you" ? "You" : line.who === "ship" ? "The ship" : crew[line.who].first;
   return `${speakerFace(line.who)}<b class="speaker">${name}</b><span class="line">${line.parts.map(part => part.said ? escapeHtml(part.text) : `<i>${escapeHtml(part.text)}</i>`).join(" ")}</span>`;

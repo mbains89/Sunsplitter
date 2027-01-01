@@ -7,16 +7,16 @@
 const CHOICE_MADE_STATS = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
 function crewFeelings() { return Object.fromEntries(LIVING_CREW_KEYS.map(who => [who, { by: opinionScore(who), is: opinionOf(who) }])); }
 
-// Before the order: how things stood. `chosen` is "" when there was only one button, and nothing was chosen. Null without a page to print on.
+// Before the order: how things stood. `only`: there was one button, and nothing was chosen. Null without a page to print on.
 function choiceMadeFrom(choice) {
   if (typeof document.getElementById("story").prepend !== "function") return null;
-  return { chosen: gameplayChoiceButtons().length > 1 ? choice.text : "", statsBefore: statusPulseSnapshot(), feltBefore: crewFeelings() };
+  return { chosen: choice.text, only: gameplayChoiceButtons().length < 2, statsBefore: statusPulseSnapshot(), feltBefore: crewFeelings() };
 }
 // And after it, on the new screen.
 function noteChoiceMade(from) {
   const text = from && document.querySelector("#story .scene-text");
   if (!text) return;
-  const { chosen, statsBefore, feltBefore } = from, stats = statusPulseSnapshot(), felt = crewFeelings(), ordered = from.statsOrdered || stats;
+  const { only, statsBefore, feltBefore } = from, stats = statusPulseSnapshot(), felt = crewFeelings(), ordered = from.statsOrdered || stats;
   turnLost = stats.survivors < statsBefore.survivors ? statsBefore.survivors : 0;
   // When somebody has just died of it, no number stands beside the order.
   const movedNumbers = (was, is) => Object.keys(CHOICE_MADE_STATS).filter(key => !turnLost && is[key] !== was[key]).map(key => {
@@ -30,6 +30,8 @@ function noteChoiceMade(from) {
     const way = felt[who].by > feltBefore[who].by ? "warmer" : "colder", name = crew[who].first, words = felt[who].is !== feltBefore[who].is ? `${OPINION_WORDS[felt[who].is]} now` : way; // SUN-OPINIONS-01
     return `<button type="button" data-crew="${who}" aria-label="${name}: ${words}. Open ${name}'s page"><b>${name}</b> <span class="effect-${way === "warmer" ? "pro" : "con"}">${way === "warmer" ? "▲" : "▼"} ${words}</span></button>`;
   });
+  // The words of an only button are there when it moved something, or the numbers would have no reason.
+  const chosen = only && !numbers.length && !people.length ? "" : from.chosen;
   if (!chosen && !numbers.length && !then.length && !people.length) return;
   const box = document.createElement("div");
   box.id = "choice-made";

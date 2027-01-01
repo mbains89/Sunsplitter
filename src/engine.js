@@ -2578,6 +2578,7 @@ function toggleSceneArtSize() {
     main.addEventListener("scroll", () => {
       if (!wrap.classList.contains("visible")) return;
       if (window.__ssImagePinned) return;
+      if (typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px) and (min-height: 501px)").matches) return; // beside the words it takes no room from them
       if (main.scrollTop > MINIMIZE_AT) wrap.classList.add("minimized");
     }, { passive: true });
 
