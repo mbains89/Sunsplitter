@@ -84,11 +84,17 @@ function exerciseDestination(fixtures, mode) {
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
     else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()], "course label contradicts setup");
     const comfort = choices.find(c => c.flag && c.flag.final === "comfort");
-    if (!relationshipDebtors().some(k => k === "amara" || k === "tomas"))
+    // SUN-LAST-ORDERS-OPEN-01: with too little fuel for that, the last of it is burned.
+    const wary = relationshipDebtors().some(k => k === "amara" || k === "tomas");
+    if (state.supplies < (wary ? 18 : 15))
+      expect(comfort.text === (committed ? "Give up on the planet. " : "") + "Burn the last of the fuel, and be warm while it lasts." + (wary ? " Some won't thank you." : ""),
+        "the last of the fuel: wrong label");
+    else if (!wary)
       expect(comfort.text === (committed ? "Give up on the planet." : "Don't go anywhere.") +
         " Use the fuel to live well.", "comfort label invents an existing destination");
     else expect(comfort.text === "Use the fuel to live well anyway. Some won't thank you.",
       "existing debt wording changed");
+    expect(choices.filter(c => c.flag && c.flag.final && choiceIsOpen(c)).length > 1, "fewer than two last orders open");
     expect(gameplayChoiceButtons().some(b => !b.disabled), "no affordable final exit");
   };
   const continueTwice = (before, text, raw, legacy = false) => {
