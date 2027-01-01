@@ -25,6 +25,8 @@ const NOT_RENDERED = {
 };
 // Reached, but too seldom to wait for: met in some seeds and not in others. Each is walked directly by the check named here.
 const RARE = {
+  coat_left: "Elias's third story since SUN-SECOND-CHAPTERS-01, and he seldom dies once it has begun; sun-playerflow-his-own-story-checks plays it",
+  two_left: "somebody seldom dies between the two halves of a second chapter; sun-playerflow-second-chapters-checks plays it",
   request_left: "Vess dies only when a promise to Amara or Lena is broken over the air; sun-playerflow-crew-lives-checks plays it",
   phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it",
   bearing_left: "Jiro seldom dies once that story has begun: seeds 13 and 15 meet it, 12 and 14 don't in 4,000 runs; sun-playerflow-crew-lives-checks plays it",
@@ -57,7 +59,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       // Once the usual runs are done, the drawn ones start as a player's does, with nobody fetched yet: the stops on the map come after a rescue.
       const aboard = () => rnd() < 0.7 && !(r % 2 && wanted.length);
       state.recovered.tomas = aboard(); state.recovered.jiro = aboard(); state.recovered.vess = aboard();
-      if (r % 4 === 1) Object.assign(state.flags, { lives_was: "almost-eaten-half", own_was: drawnOrder(Object.values(OWN_STORIES).map(keys => keys[0])) }); // SUN-SLOW-BURN-01, SUN-OWN-STORY-01: half of those have been played before, and have the other stories
+      if (r % 4 === 1) Object.assign(state.flags, { lives_was: "almost-eaten-half", own_was: drawnOrder(Object.values(OWN_STORIES).flatMap(keys => keys.slice(0, r % 8 === 1 ? 1 : 2))) }); // SUN-SLOW-BURN-01, SUN-OWN-STORY-01: half of those have been played before, and have the other stories. SUN-SECOND-CHAPTERS-01: the second chapters, or what comes after those
       if (r % 8 === 3) state.flags.sides_was = "months"; // SUN-LATE-BOAT-PAYS-01: the second runs, below, are where Sela's card leads somewhere
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
