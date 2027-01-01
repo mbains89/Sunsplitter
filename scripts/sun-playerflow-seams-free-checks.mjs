@@ -6,6 +6,7 @@
 // - "An evening mends it" is said only while one of those who have cooled can be visited.
 // - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
 // - What became of your first order is said once over the signal, not again when you come back to it.
+// - Whoever has two stories of their own tells them in turn, however long ago the last one was.
 // - The heading over Tomas's death is about the alarm that he died in.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -51,6 +52,15 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
 
   // The signal, before and after Elias and his file.
   for (const key of ["noon", "days"]) for (const heard of [false, true]) { start({ round: "2", others: key }); state.past_known_by = heard ? { elias: true } : {}; const said = String(scenes.transmission.text); is("the order from the start, " + key + (heard ? ", back again" : ", first time"), laterRound() && /nobody has asked you anything for days|in charge for a week/.test(said) === !heard); }
+
+  // Sixty runs, one after another: everybody tells all of their own stories, and never the same quiet one twice running.
+  cancelCinematic(); localStorage.clear(); resetRunState(); const had = {}, again = new Set(), before = Math.random; Math.random = seededRandom(3);
+  for (let run = 0; run < 60; run++) {
+    beginFreshCampaign({ persist: false }); cancelCinematic();
+    for (const key of flagList("own")) { const who = ownWho(key); if (key !== OWN_ALARMS[who]) { if (OWN_STORIES[who].filter(other => other !== OWN_ALARMS[who]).length > 1 && had[who] === key) again.add(who); had[who] = key; } had["told " + key] = true; state.flags[ownFlag(key)] = "told"; }
+  }
+  Math.random = before;
+  is("never told in sixty runs: " + Object.values(OWN_STORIES).flat().filter(key => !had["told " + key]), Object.values(OWN_STORIES).flat().every(key => had["told " + key])); is("the same one twice running: " + [...again], !again.size);
 
   // Tomas dies for the garden, or for somebody behind the vault door.
   for (const [vault, head] of [["future", "Tomas opened the door"], ["living", "What it cost to save the garden"]]) { start({ vault_sacrifice: vault, tomas: vault }); if (tomasPaysForVault() !== (vault === "future")) errors.push("which alarm: " + vault); scenes.act3_lethal_tomas_end.onEnter(); is("the heading: " + vault, state.dead.includes("tomas") && SCENE_HEADS.act3_lethal_tomas_end.includes(head)); }
