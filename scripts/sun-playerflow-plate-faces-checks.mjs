@@ -58,6 +58,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/tap_flood.jpg": ["elias", "tomas", "jiro"],
     "images/tomas_bare_racks.jpg": ["tomas"],
     "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
+    "images/lena_clock.jpg": ["lena"], "images/amara_drill.jpg": ["amara"], // SUN-GPT-PICTURES-13
     "images/act3_reckoning_pattern.jpg": ["tomas", "lena", "mira", "sela"],
     "images/arc_future_3.jpg": ["mira", "jiro"],
     "images/power_crisis.jpg": ["mira"],
@@ -141,9 +142,11 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   resetRunState(); state.recovered.tomas = true;
   if (resolveSceneImage("act2_tether_manifest", scenes.act2_tether_manifest) !== "images/tomas_medbay_confession.jpg") fallbackErrors.push("act2_tether_manifest lost its Tomas plate");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true;
-  if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim.jpg") fallbackErrors.push("act3_lethal_lena_clock with Lena and Jiro aboard lost medbay_dim.jpg");
+  if (resolveSceneImage("act3_lethal_lena_power", scenes.act3_lethal_lena_power) !== "images/medbay_dim.jpg") fallbackErrors.push("act3_lethal_lena_power with Lena and Jiro aboard lost medbay_dim.jpg");
   state.dead.push("jiro");
-  if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act3_lethal_lena_clock without Jiro did not use the empty treatment bay");
+  if (resolveSceneImage("act3_lethal_lena_power", scenes.act3_lethal_lena_power) !== "images/medbay_dim_empty.jpg") fallbackErrors.push("act3_lethal_lena_power without Jiro did not use the empty treatment bay");
+  // SUN-GPT-PICTURES-13: her own alarm shows her alone, with Jiro aboard or not.
+  if (resolveSceneImage("act3_lethal_lena_clock", scenes.act3_lethal_lena_clock) !== "images/lena_clock.jpg") fallbackErrors.push("act3_lethal_lena_clock lost lena_clock.jpg");
   // SUN-GPT-PICTURES-04: Jiro brings the news, so the plate is Jiro and his tablet.
   resetRunState(); state.recovered.jiro = true;
   if (resolveSceneImage("transmission", scenes.transmission) !== "images/transmission.jpg") fallbackErrors.push("transmission with Jiro aboard lost its plate");
@@ -218,7 +221,7 @@ const LATE_SIX = {
   "images/rear_amara.jpg": ["wT0pe", "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737"],
   "images/rear_sela.jpg": ["SJDX2", "4ba2d86b4d035f24daeeb5e8499d64d05a54d52ce577734004256f2ae3ff52f0"],
   "images/priority_ration.jpg": ["remade with GPT, picked 2026-12-30 (was 8flOC)", "3baaaed04ccf393c600e8eebe5d54c133196aa4e9a48abb81b1ca2d26a195952"],
-  "images/berths_manifest.jpg": ["njQ5P", "ffce19f18e485345d23c684be17ef850470f85d4bac57fb4bf7bd619e632a2ba"]
+  "images/berths_manifest.jpg": ["njQ5P", "07e1f1a35a50839e20911849d0f28d90ce087b447372dbf9dfc1dd3cff573940"]
 };
 for (const [file, [card, sha]] of Object.entries(LATE_SIX)) {
   assert.equal(digest(file), sha, `${file} is not the approved picture ${card}`);

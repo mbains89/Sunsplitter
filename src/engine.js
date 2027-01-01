@@ -2289,6 +2289,7 @@ const PLATE_FACES = {
   // SUN-GPT-PICTURES-09
   "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
   "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
+  "images/lena_clock.jpg": ["lena"], "images/amara_drill.jpg": ["amara"], // SUN-GPT-PICTURES-13
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2353,7 +2354,8 @@ const PLATE_FACE_FALLBACK = {
   "images/book_slate.jpg": "images/observation_bridge_alt_2.jpg",
   "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
   "images/tap_flood.jpg": "images/after_supper_cold.jpg",
-  "images/aftermath_lena.jpg": "images/observation_reckon.jpg" // SUN-GPT-PICTURES-11
+  "images/aftermath_lena.jpg": "images/observation_reckon.jpg", // SUN-GPT-PICTURES-11
+  "images/lena_clock.jpg": "images/medbay_dim_empty.jpg", "images/amara_drill.jpg": "images/corridor_variant_3.jpg" // SUN-GPT-PICTURES-13
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
