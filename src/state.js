@@ -1922,7 +1922,8 @@ function eveningAgain(who) {
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
-  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
+  // SUN-DATE-FIRST-01: nor while she's expecting you by herself, after the two of you have been out.
+  return isAlive("amara") && isAlive("tomas") && !(courted("amara") && eveningFirst("amara")) && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
 }
 
 

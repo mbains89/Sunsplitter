@@ -6,7 +6,7 @@
 //   a lamp like the other four. Lena's hand in the blister (lena_dying) is only her hand, and romance_lena_1 is the evening when you go back for it.
 // BEFORE THE CRISIS: a night that is owed comes back after one other evening, or at once if the corridor has nothing else left (privateEvening).
 // PRECONDITIONS: a run that counts its evenings. A save in which the two of you have begun goes on as it was: dateFirst asks for no romance yet.
-// STATE WRITES: flags date_<name> as before, said_months "hand", lives_next (dateFirstBack). No new flag.
+// STATE WRITES: flags date_<name> as before, said_months "hand", lives_next and date_at, how many walks you had taken when the last date began (dateFirstBack).
 // DEATH: none. DEAD SPEECH/APPEARANCE: eveningFirst and vessEvening ask isAlive.
 
 // You've been out together, and nothing more has happened yet.
@@ -32,4 +32,10 @@ function dateFirstDoor(who, night, tonight) {
   return { ...door, alive: who, tag: "private", ...tonight };
 }
 // Where a date goes back to, when it was an evening's door and no moment of the crew's own.
-function dateFirstBack() { if (!state.flags.lives_next) state.flags.lives_next = state.flags.evening || rescueSettled("tomas") ? "act3_spine_next" : "debt_notice"; }
+function dateFirstBack() {
+  const f = state.flags;
+  f.date_at = spineWalks();
+  if (!f.lives_next) f.lives_next = f.evening || rescueSettled("tomas") ? "act3_spine_next" : "debt_notice";
+}
+// Whether you've been to see anybody else since the last date. The date itself is one of the walks that are counted.
+function dateWhileAgo() { return spineWalks() > (state.flags.date_at ?? -1) + 1; }

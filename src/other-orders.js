@@ -156,8 +156,12 @@ const OTHER_ORDERS = {
       reply: () => [{ who: "elias", text: `"What for?" says Elias. For whatever you do next, you tell him. He thinks it over, and then he counts four sheets into the back of the folder. He looks at you, and makes it six.` }] }
   },
   intimacy_window: {
-    2: { key: "ajar", at: "first", when: () => !state.flags.evening && !!doorCaller(), next: () => `bond_${doorCaller()}`, text: `Leave your own door open. See who comes.`,
-      reply: () => [`For an hour it's only boots, going by, and not slowing down. Then there's somebody who does.`, { who: doorCaller(), text: {
+    2: { key: "ajar", at: "first", when: () => !state.flags.evening && !!doorCaller(), next: () => dateFirst(doorCaller()) ? `date_${doorCaller()}` : `bond_${doorCaller()}`, text: `Leave your own door open. See who comes.`,
+      reply: () => [`For an hour it's only boots, going by, and not slowing down. Then there's somebody who does.`, { who: doorCaller(), text: dateFirst(doorCaller()) ? { // SUN-DATE-FIRST-01
+        mira: `Mira: You aren't doing anything. I've checked the board. Will you come with me for an hour?`,
+        amara: `Amara: You've your door open, love. You'll have half the ship in. Come away out of that. I've something for you.`,
+        sela: `Sela: I did not like to knock. It was open, so there was nothing to knock on. Will you give me an hour?`,
+        lena: `Lena: You'll catch something, sitting in a draft. Get up. I want you for an hour.` }[doorCaller()] : {
         mira: `Mira: There's one chair in here. I've got two in engineering. I counted them before I came.`,
         amara: `Amara: You've your door open, love. You'll have half the ship in. Come on up to mine, where it's warm.`,
         sela: `Sela: I did not like to knock. It was open, so there was nothing to knock on. Will you come and sit with me?`,

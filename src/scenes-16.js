@@ -169,7 +169,7 @@ function privateEvening(othersLeft) {
   const since = act3SpineHours() - f.evening_at, owed = nightsOwed(); // SUN-DATE-FIRST-01: a night that was promised is not missed for want of an hour
   // SUN-WARM-MIDDLE-01: two other doors between one evening and the next, and never two evenings running before the crisis.
   // Whoever is still waiting then has the second stop, where there is always time.
-  if (f.evening && spinePaced() && state.crisisPath == null && since < (owed ? othersLeft ? 1 : 0 : othersLeft ? 2 : 1)) return [];
+  if (f.evening && spinePaced() && state.crisisPath == null && (owed ? othersLeft && !dateWhileAgo() : since < (othersLeft ? 2 : 1))) return [];
   if (f.evening && othersLeft && since < 1 && !(spinePaced() && !f.spine_late)) return []; // the crisis has been the time between
   const flag = { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() }, only = eveningOnly();
   if (only) return [{ ...only, tag: "private", flag: { ...flag, ...only.flag } }];
