@@ -74,10 +74,11 @@ She holds one up to the lamp, and looks through it.
             `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
             { who: "sela", text: `Sela: That is an answer. I will not ask again.` }
           ] },
+          ...crisisVisit("sela"), // SUN-CRISIS-AFTER-01, src/scenes-101.js
           { text: "Step back. Let the lamp go amber.", next: afterHour("sela"), mark: { sela: "declined" }, reply: [{ who: "sela", text: `Sela: Then I have not asked it. Good night, Commander.` }] }
         ];
       }
-      const c = [ { text: "Stand with her until amber.", next: afterHour("sela"), reply: [{ who: "sela", text: `Sela: You did not speak, and you did not look at a clock. That is how it is done.` }] } ];
+      const c = [ { text: "Stand with her until amber.", next: afterHour("sela"), reply: [{ who: "sela", text: `Sela: You did not speak, and you did not look at a clock. That is how it is done.` }] }, ...crisisVisit("sela") ];
       // SUN-ROMANCE-ARC-05 (L-050): a partner may stay past amber; what follows is not the ritual.
       if (state.romance.sela) c.push({ text: "Stay past amber.", next: "sela_past_amber", tag: "private" });
       return c;

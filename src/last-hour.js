@@ -102,7 +102,8 @@ const LEFT_SHOWN = 2, LEFT_ENTRIES = 3; // on a screen that already opens with a
 // How one of them is now (ownNow) has one line at the supper. It goes to whoever has had nothing of you since the late crisis, if it can.
 function nowAtSupper() {
   if (ownNow(state.flags.supper_now)) return state.flags.supper_now;
-  const due = who => { const had = hoursHad(who); return had ? !!had.late * 1000 + had.all : 0; };
+  const paid = (crisisPaid() || {}).who; // SUN-CRISIS-AFTER-01: they have something else to say there
+  const due = who => { const had = hoursHad(who); return (had ? !!had.late * 1000 + had.all : 0) + (who === paid ? 1e6 : 0); };
   return CREW_ORDER.filter(who => who !== "mira" && ownNow(who)).sort((a, b) => due(a) - due(b))[0] || (fileFactionLine() || !ownNow("mira") ? "" : "mira");
 }
 // Those who've had nothing of you since the late crisis, the hour off included, and aren't the supper's one.
