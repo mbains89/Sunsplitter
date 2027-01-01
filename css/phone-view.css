@@ -212,6 +212,12 @@
   }
 }
 
+/* No room for six. The journal is still a row in the Menu. */
+@media (max-width: 279px) {
+  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 48px; }
+  #btn-journal { display: none; }
+}
+
 @media (max-width: 249px) {
   #btn-crew, .stat-open { min-width: 0; }
   .stat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
