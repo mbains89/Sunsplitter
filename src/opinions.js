@@ -91,8 +91,8 @@ function opinionSentence(who) {
 }
 // The two that weigh most on each side.
 function opinionWhyHtml(who) {
-  const all = opinionReasons(who), side = (title, list) => list.length ? `<p class="crew-why"><b>${title}</b> ${list.slice(0, 2).map(r => escapeHtml(r.words)).join(" ")}</p>` : "";
-  return side("Thinks well of you:", all.filter(r => r.by > 0)) + side("Holds against you:", all.filter(r => r.by < 0));
+  const all = opinionReasons(who), side = (title, list, way) => list.length ? `<p class="crew-why ${way}"><b>${title}</b> ${list.slice(0, 2).map(r => escapeHtml(r.words)).join(" ")}</p>` : "";
+  return side("Thinks well of you:", all.filter(r => r.by > 0), "is-good") + side("Holds against you:", all.filter(r => r.by < 0), "is-bad");
 }
 
 // What it was, when somebody won't, in their own mouth. In plain words, and never a reading of a number.

@@ -37,9 +37,9 @@ function stopsEndingLine(title) {
 registerScenes({
 
   // PRE: the course map | WRITES: lighter = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_2.jpg (people-free)
+  // IMAGE: images/lighter_outside.jpg (SUN-GPT-PICTURES-11; people-free)
   stop_lighter: {
-    image: "images/debris_field_2.jpg",
+    image: "images/lighter_outside.jpg",
     text: () => {
       let t = `It is a hospital lighter. There is a number painted on the side, as tall as a person. It says 22, and it has been crossed out. Under it is a 19, crossed out. Then 11. Then 4.
 

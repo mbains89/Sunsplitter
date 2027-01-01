@@ -44,8 +44,10 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: () => {
-      let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it."`
-        : `The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
+      let t = isAlive("mira") ? `Vess's old ship is called Dawnbreak. It's clamped to the side of yours, and it can't stay there.
+
+"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I wouldn't go to sleep in there."`
+        : `Vess's old ship is called Dawnbreak. It's clamped to the side of yours. The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
       t += `
 
 You've come aboard for the relay core. There's one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
@@ -70,7 +72,9 @@ On the wall there's a box marked COMPLAINTS. After the box there's a door that s
   dawn_box: {
     image: "images/vess.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
-    text: `"Two hundred and six," says Vess. "All answered. It's policy."
+    text: `You open the box. All the complaints are in Vess's writing, and so are all the answers.
+
+"Two hundred and six," says Vess. "All answered. It's policy."
 
 Number fourteen says the soup is the same. The answer is "Noted." Number sixty-one says there is nobody to play cards with. The answer is "See 14." Number ninety says the captain is unfair about leave. The answer is "The captain has been spoken to."
 
