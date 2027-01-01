@@ -189,6 +189,7 @@ function resolveEnding() {
 // element is the same text as before. Whoever had the last private hour is open already.
 function foldRemains(box, paragraphs, isOpen) {
   if (!box || typeof box.replaceChildren !== "function" || typeof box.append !== "function") return; // no document to fold: the plain text stays
+  const ofCrew = box.id === "what-remains-crew"; // SUN-PLAIN-SCREENS-01: whoever is alive has their face beside their line
   box.classList.add("remains-folds");
   box.replaceChildren(...paragraphs.flatMap((text, n) => {
     const said = text.match(/[^]*?[.!?]["”]?(?=\s|$)/g) || [text]; // sentence by sentence
@@ -202,6 +203,8 @@ function foldRemains(box, paragraphs, isOpen) {
       line.open = !!isOpen(first);
       line.addEventListener("toggle", remainsFoldLabel);
     } else line.textContent = text;
+    const who = ofCrew && visibleCrewKeys().find(key => isAlive(key) && first.startsWith(`${crewFirstName(key)} `));
+    if (who) { line.classList.add("has-face"); (line.firstElementChild || line).insertAdjacentHTML("afterbegin", faceCrop(who)); }
     return n ? ["\n\n", line] : [line];
   }));
 }
@@ -230,9 +233,10 @@ function remainsPart(id, text) {
 function remainsFaces() {
   const box = document.getElementById("what-remains-faces");
   if (!box) return;
-  box.innerHTML = `<h2 id="what-remains-faces-heading" class="ending-subheading">Who made it</h2><ul class="faces" aria-labelledby="what-remains-faces-heading">` +
-    visibleCrewKeys().map(who => { const alive = isAlive(who), name = crewFirstName(who);
-      return `<li class="face${alive ? "" : " face-dead"}">${alive ? faceCrop(who) : "<i></i>"}<b>${name}</b>${alive ? "" : "<span>dead</span>"}</li>`; }).join("") + "</ul>";
+  // SUN-PLAIN-SCREENS-01: the living are large, with their names on the picture, and the lost are a line of names under them.
+  const aboard = visibleCrewKeys(), living = aboard.filter(who => isAlive(who)), lost = aboard.filter(who => !isAlive(who));
+  box.innerHTML = (living.length ? `<h2 id="what-remains-faces-heading" class="ending-subheading">Who made it</h2><ul class="faces faces-by-${living.length % 3}" aria-labelledby="what-remains-faces-heading">${living.map(who => `<li class="face">${faceCrop(who)}<b>${crewFirstName(who)}</b></li>`).join("")}</ul>` : "") +
+    (lost.length ? `<h2 id="what-remains-lost-heading" class="ending-subheading">Who didn't</h2><ul class="faces-lost" aria-labelledby="what-remains-lost-heading">${lost.map(who => `<li class="face-dead"><b>${crewFirstName(who)}</b><span class="sr-only">, dead</span></li>`).join("")}</ul>` : "");
 }
 
 function showWhatRemains() {
@@ -241,6 +245,8 @@ function showWhatRemains() {
   remainsFaces();
   const facts = whatRemainsFacts();
   el.textContent = facts.length ? facts.join("\n\n") : "What remains of this run is thin — names, debts, and the corridor you just left.";
+  // SUN-PLAIN-SCREENS-01: each on a line of its own, with the same words.
+  if (facts.length && typeof el.replaceChildren === "function") el.replaceChildren(...facts.flatMap((fact, n) => { const line = document.createElement("p"); line.textContent = fact; return n ? ["\n\n", line] : [line]; }));
   // SUN-CREW-EPILOGUES-01: one paragraph per crew member under the reflection lines, in its own
   // element so the 3–6 reflection lines (L-008) and the checks that pin them are unchanged.
   const crewEl = document.getElementById("what-remains-crew");

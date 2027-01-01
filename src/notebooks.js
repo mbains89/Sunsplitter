@@ -254,6 +254,7 @@ function renderNotebooks() {
   buttons.forEach((button, i) => {
     button.classList.toggle("hidden", !out[i] || !!read);
     button.textContent = out[i] ? `Read ${crewFirstName(out[i])}'s` : "";
+    if (out[i] && isAlive(out[i]) && typeof button.insertAdjacentHTML === "function") button.insertAdjacentHTML("afterbegin", faceCrop(out[i])); // SUN-PLAIN-SCREENS-01
     button.onclick = () => readNotebook(out[i]);
   });
   document.getElementById("notebooks-heading").textContent = read ? `${crewFirstName(read)}'s notebook` : "Left on the table";

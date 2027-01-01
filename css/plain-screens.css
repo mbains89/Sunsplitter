@@ -1,0 +1,602 @@
+/* SUN-PLAIN-SCREENS-01 (Manraj 2027-01-01, of the Commander form: "an ugly screen") — the pages around the story, in the accepted
+   look (A, Quiet): cards with room in them, faces, and one gold button to a screen. Loaded after the sheets it goes over. */
+
+/* ---- Hull, Cohesion and Supplies: how it stands, large, and then what moved it ---- */
+#app.turning > :is(#crew-panel, #stat-panel) {
+  z-index: 6;
+}
+
+#stat-panel {
+  padding: 18px 16px 18px;
+  border-radius: 0 0 18px 18px;
+}
+
+.stat-top {
+  --level-color: #5cc48b;
+  margin: 0 0 12px;
+}
+
+.stat-top.low { --level-color: #e0705f; }
+.stat-top.mid { --level-color: #e2b04a; }
+
+#stat-panel .stat-top h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 20px;
+}
+
+.stat-top h2 b {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.stat-top > i {
+  display: block;
+  height: 8px;
+  margin: 8px 0 12px;
+  border-radius: 4px;
+  background: linear-gradient(var(--level-color) 0 0) left / var(--at) 100% no-repeat #2a323c;
+}
+
+.stat-top > strong {
+  color: var(--bright);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+#stat-panel h3 {
+  margin: 18px 0 8px;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+#stat-panel ul {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+#stat-panel details > ul {
+  margin-top: 8px;
+}
+
+#stat-panel li {
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 11px 14px 11px 12px;
+}
+
+#stat-panel li:first-child {
+  border-top: 0;
+}
+
+#stat-panel li > b {
+  padding: 5px 0;
+  border-radius: 8px;
+  background: #78d3a31f;
+  text-align: center;
+}
+
+#stat-panel li > b.effect-con {
+  background: #f28c821f;
+}
+
+#stat-panel summary,
+#report-goes summary {
+  list-style: none;
+  color: var(--gold);
+}
+
+:is(#stat-panel, #report-goes) summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---- Somebody's page: a card for each thing that it says ---- */
+#crew-sheet-history {
+  display: grid;
+  gap: 12px;
+}
+
+.crew-card {
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+#crew-sheet-history .crew-card > :is(h3, h4) {
+  margin: 0 0 8px;
+}
+
+#crew-sheet-history .crew-stand {
+  color: var(--bright);
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+#crew-sheet-history .crew-why {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--con);
+}
+
+#crew-sheet-history .crew-why.is-good {
+  border-color: var(--pro);
+}
+
+#crew-sheet-history .crew-why b {
+  display: block;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* What is left has an open ring, and what you've done a full dot, on a line from one to the next. */
+#crew-sheet-history .crew-card li {
+  position: relative;
+  padding: 0 0 14px 24px;
+  border: 0;
+}
+
+#crew-sheet-history .crew-card li:last-child {
+  padding-bottom: 2px;
+}
+
+#crew-sheet-history .crew-card li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.45em;
+  left: 0;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+#crew-sheet-history .crew-past li::before {
+  border-color: #5a636f;
+  background: #5a636f;
+}
+
+#crew-sheet-history .crew-past li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.9em;
+  bottom: -0.5em;
+  left: 5px;
+  width: 1px;
+  background: var(--border);
+}
+
+#crew-sheet-history .crew-past b {
+  font-weight: 600;
+}
+
+#crew-sheet-history details ol {
+  padding-top: 12px;
+}
+
+#crew-sheet-bio:not(:empty) {
+  padding: 0 16px;
+}
+
+/* ---- The four numbers ---- */
+.tutorial-panel {
+  padding: 18px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+#tutorial-heading {
+  margin-bottom: 6px;
+  color: var(--bright);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#tutorial-copy {
+  font-size: 15px;
+}
+
+#tutorial-topfields li {
+  display: grid;
+  grid-template-columns: minmax(74px, auto) minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-color: var(--border);
+  color: var(--dim);
+  font-size: 15px;
+}
+
+#tutorial-topfields .tutorial-field-label {
+  min-width: 74px;
+}
+
+.tutorial-actions {
+  background: none;
+}
+
+.tutorial-actions .btn-primary {
+  flex: 1;
+}
+
+.tutorial-actions .btn:not(.btn-primary) {
+  padding-inline: 18px;
+  background: none;
+  color: var(--dim);
+  font-weight: 400;
+}
+
+/* ---- Saved runs, and a new one ---- */
+.saved-runs-row {
+  padding: 14px;
+}
+
+.saved-runs-row:has(input:checked) {
+  background: linear-gradient(#f2b96114 0 0) var(--panel);
+}
+
+.saved-runs-row.is-empty {
+  min-height: 60px;
+  border: 1px dashed #3d4651;
+  background: none;
+}
+
+.saved-runs-row.is-empty:has(input:checked) {
+  border: 1px solid var(--gold);
+  background: #f2b96114;
+}
+
+.saved-runs-row.is-empty .saved-runs-row-name {
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.saved-runs-row.is-empty:has(input:checked) .saved-runs-row-name {
+  color: var(--bright);
+}
+
+#saved-runs-close {
+  background: none;
+  font-weight: 400;
+}
+
+/* What can't be undone is red, and never the gold that you tap without looking. */
+#saved-runs-delete-ok,
+#memory-forget-ok {
+  border-color: transparent;
+  background: var(--fate);
+  color: #fff;
+}
+
+/* ---- What Remains ---- */
+#what-remains-faces {
+  max-width: none;
+  margin-bottom: 20px;
+}
+
+#what-remains-faces .ending-subheading {
+  margin: 0 0 10px;
+  color: var(--dim);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+#what-remains-faces .faces {
+  --faces: 6;
+  gap: 8px;
+}
+
+#what-remains-faces .face {
+  position: relative;
+  grid-column: span 2;
+}
+
+#what-remains-faces .faces-by-1 > .face:nth-child(-n + 4),
+#what-remains-faces .faces-by-2 > .face:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+#what-remains-faces .face .face-crop {
+  --zoom: 2.5;
+  --tall: 0.92;
+  aspect-ratio: 1 / 0.92;
+}
+
+#what-remains-faces :is(.faces-by-1 > .face:nth-child(-n + 4), .faces-by-2 > .face:nth-child(-n + 2)) .face-crop {
+  --tall: 0.72;
+  aspect-ratio: 1 / 0.72;
+}
+
+#what-remains-faces .face b {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 26px 10px 8px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(transparent, rgba(8, 10, 14, 0.9));
+  font-size: 16px;
+  text-align: left;
+}
+
+#what-remains-faces .faces-lost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.faces-lost li {
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.faces-lost b {
+  font-weight: 400;
+}
+
+#what-remains-faces .faces + .ending-subheading {
+  margin-top: 20px;
+}
+
+#what-remains-text > p {
+  white-space: normal;
+}
+
+#what-remains-text:has(> p) {
+  white-space: normal;
+  color: var(--dim);
+}
+
+#what-remains-text > p:first-child {
+  color: var(--bright);
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#what-remains-text > p + p {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.remains-page .remains-folds {
+  display: grid;
+  gap: 8px;
+}
+
+.remains-folds > :is(p, details) {
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.remains-folds > p,
+.remains-folds summary {
+  padding: 12px 34px 12px 14px;
+}
+
+.remains-folds summary::before {
+  top: 20px;
+  right: 14px;
+}
+
+.remains-folds > p:not(.has-face) {
+  padding-right: 14px;
+  color: var(--dim);
+}
+
+.remains-folds details > div {
+  padding: 0 14px 14px;
+}
+
+.remains-folds :is(p.has-face, .has-face summary) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 34px 10px 10px;
+}
+
+.remains-folds .has-face .face-crop {
+  flex: none;
+  width: 52px;
+}
+
+#notebooks .btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--panel);
+  text-align: left;
+}
+
+#notebooks .btn .face-crop {
+  flex: none;
+  width: 48px;
+}
+
+#remains-page-keep .set-row {
+  min-height: 56px;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+#remains-page-keep .set-row::after {
+  margin-left: auto;
+}
+
+#remains-page-keep .set-row svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Its words change while the picture is made, so what stands before them is drawn here. */
+#btn-ending-card::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 17px;
+  margin: 0 2px;
+  border: 2px solid var(--dim);
+  border-radius: 3px;
+  background: radial-gradient(circle 2px at 5px 5px, var(--dim) 90%, transparent), linear-gradient(155deg, transparent 62%, var(--dim) 64%);
+}
+
+#remains-page-keep .set-note {
+  padding-left: 52px;
+}
+
+/* ---- The memory board ---- */
+.memory-ending.is-dim::before {
+  box-sizing: border-box;
+  border: 1px dashed #3d4651;
+  background: radial-gradient(circle 9px, transparent 7px, #4a5460 7.5px 8.5px, transparent 9px);
+}
+
+.memory-forks {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.memory-fork {
+  padding: 12px 14px;
+}
+
+.memory-fork:first-child {
+  border-top: 0;
+}
+
+.memory-fork-label {
+  margin-bottom: 4px;
+}
+
+.memory-branches {
+  gap: 4px 16px;
+}
+
+.memory-branch,
+.memory-branch.is-lit {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  box-shadow: none;
+}
+
+.memory-branch.is-lit {
+  padding-inline: 0;
+  background: none;
+  font-weight: 600;
+}
+
+.memory-keepsake {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+/* It asks from the foot of the screen, over the board, and no longer from under the end of it. */
+#memory-forget-confirm.visible {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 20px 16px calc(20px + var(--safe-bottom));
+  border-radius: 18px 18px 0 0;
+  background: var(--panel);
+  box-shadow: 0 0 0 100vmax rgba(8, 10, 14, 0.72);
+}
+
+/* ---- The gallery's private hours ---- */
+.hours-group > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hours-group > h2 .face-crop {
+  flex: none;
+  width: 44px;
+  border-radius: 50%;
+}
+
+/* ---- The report ---- */
+#report-send.hidden + #report-copy {
+  border-color: transparent;
+  background: var(--gold);
+  color: #14171c;
+}
+
+#report-goes {
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+#report-goes summary {
+  min-height: 48px;
+  line-height: 48px;
+  cursor: pointer;
+}
+
+#report-facts {
+  padding-bottom: 14px;
+}
+
+@media (min-width: 700px) {
+  #what-remains-faces .faces {
+    grid-template-columns: repeat(auto-fill, 124px);
+  }
+
+  #what-remains-faces .faces > .face:nth-child(n) {
+    grid-column: auto;
+  }
+
+  #what-remains-faces .faces > .face:nth-child(n) .face-crop {
+    --tall: 1.05;
+    aspect-ratio: 1 / 1.05;
+  }
+}
+
+/* A small phone: all four numbers at once, with nothing to scroll for. */
+@media (max-width: 599px) {
+  .tutorial-panel {
+    max-height: calc(100dvh - 68px - var(--safe-top));
+  }
+}
+
+@media (max-width: 359px) {
+  .tutorial-panel {
+    padding: 14px 12px 12px;
+  }
+
+  #tutorial-topfields li {
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+}

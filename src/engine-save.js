@@ -1868,6 +1868,7 @@ function paintRunCard(prefix, row) {
   old.forEach(el => el.remove());
   const meta = row.meta, words = label.querySelector(".saved-runs-row-text");
   words.classList.toggle("sr-only", !!meta);
+  label.classList.toggle("is-empty", row.kind === "empty"); // SUN-PLAIN-SCREENS-01
   if (!meta) return;
   const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
   words.insertAdjacentHTML("beforebegin", (face ? `<span class="run-face">${faceCrop(face)}</span>` : "") +
