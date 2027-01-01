@@ -3,6 +3,7 @@
 // - Jiro doesn't read out the position, and the days that are left, on the screen where he asks for somebody else to do it.
 // - Whoever has just come over to you there is standing near you.
 // - What ran a ship dry isn't an order that the crew carried the price of.
+// - With nobody else left alive, nobody runs up a ladder or stands in the corridor, and no order needs a second person.
 // - When the vault has been cut loose, no ending has it still aboard.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -33,6 +34,13 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     start({ final: "turn", turn_stop, hull_end: "jacket", stores_end: "gel" });
     const t = bareShipEndingLine() + OWN_ENDS.tomas.vault;
     is("the vault, " + turn_stop, /The vault has one jacket now|Tomas goes and talks to the vault/.test(t) === (turn_stop !== "vault"));
+  }
+  // The last one aboard.
+  for (const alone of [true, false]) for (const breath_word of ["refused", "given"]) for (const breath_answer of ["racks", "trunks"]) {
+    start({ breath_word, breath_answer, left_jiro: "locked", diner_end: "x", diner: "pie" }, { integrity: 40 }, alone ? LIVING_CREW_KEYS : ["jiro"]);
+    const t = [words("breath_after"), scenes.left_heading.choices[0].reply, fartherPlacesLateLine()].join(" ");
+    is("nobody else, " + [alone, breath_word, breath_answer], /somebody|people|everyone/i.test(t) === !alone);
+    is("the hull, " + alone, eveningOffers().some(c => c.next === "outside_lock") === !alone);
   }
   // An order that the crew carried for you took nothing from the hull, so it isn't what broke it.
   for (const ask of [true, false]) {
