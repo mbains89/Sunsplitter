@@ -28,7 +28,7 @@ registerScenes({
         ? (state.promises.lena === "kept"
           ? `"That makes four times out of margin," Jiro says over the panel channel. "Last time Lena covered the difference. Take the reading, Commander. Don't be nice to it."`
           : `"I've run out of margin twice before," Jiro says over the panel channel. "Take the reading, Commander. Don't round it kindly."`)
-        : `"Dawnbreak protocol for ${heat ? "a hot section" : "shared air"} was: youngest yields," says Vess, as if she were reading it out to you. "I'm only mentioning it. The needle's at point nine."`;
+        : (state.promises.lena === "kept" ? `"Same rule as last time. Youngest yields," says Vess, as if she were reading it out to you. "Nobody's changed it. The needle's at point nine."` : `"Dawnbreak protocol for ${heat ? "a hot section" : "shared air"} was: youngest yields," says Vess, as if she were reading it out to you. "I'm only mentioning it. The needle's at point nine."`);
       return `${heat
         ? `The heat is not finished. The last of it has gone down to the dead end of the service run, and the ship has already worked out what to do about it. It's going to open that end to space. It has put up a button, so that you can say yes.
 

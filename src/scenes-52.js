@@ -407,7 +407,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
     },
     choices: [
       { text: "Stay in the dark, and listen.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know.`] },
-      { text: "Go round, and sit down with them.", flag: { said_joke: "joined" }, next: "act3_spine_next", reply: [{ who: "vess", text: `Vess: From the top, Commander?\n\nShe tells it all over again, for you. She gets one of the gaps right, and it's you who makes the noise.` }] }
+      { text: "Go round, and sit down with them.", flag: { said_joke: "joined" }, next: "act3_spine_next", reply: [`They stand up. You sit down, and after a bit they do too.`, { who: "vess", text: `Vess: From the top, Commander?\n\nShe tells it all over again, for you. She gets one of the gaps right, and it's you who makes the noise.` }] }
     ]
   },
 

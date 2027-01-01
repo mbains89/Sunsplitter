@@ -1053,7 +1053,7 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Lena came back while her clock", "Sela chose a second series under a private vow",
   "Sela said refusal is half", "Sela called the Earth sunrise panels", "Amara put a living leaf",
   "Elias named the cost of your seat", "Tomas told you he was running out", "You held Rourke's hand",
-  "You kept one name from a locker list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
+  "You kept one name from a locker list", "You kept one name from Amara's list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
   "Tomas dealt cards", "Tomas said he refuses to call", "Jiro let you into the dull half", "Jiro said if command went silent",
   "You promised ", "If the vault and the living need the same mercy",
   "You took Lena's succession notes", "You counted Lena's cabinet", "Elias surrendered his off-log contingency",

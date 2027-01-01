@@ -21,7 +21,7 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Let her send them. All six years.", next: "vess_intimate", effects: { cohesion: 1 }, flag: { last_tx_spent: true }, affinity: { vess: 4 } },
+      { text: "Let her send them, all six years, and stay with her.", next: "vess_intimate", effects: { cohesion: 1 }, flag: { last_tx_spent: true }, affinity: { vess: 4 } },
       // SUN-VESS-LOGS-ONLY-01: the window without the private hour. The other two orders are as they were.
       { text: "Let her send them, and then say good night.", next: "act3_spine_next", effects: { cohesion: 1 }, flag: { last_tx_spent: true, vess_logs: "sent" }, affinity: { vess: 3 }, trust: { vess: 2 },
         remember: "Vess sent all six years of her logs through the last long-range window.",

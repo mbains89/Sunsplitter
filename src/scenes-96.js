@@ -115,7 +115,7 @@ Somebody used to say so, every nine hours, from a room on Earth. They did it for
 
 Then there is a picture.
 
-It only had the one camera, and it was told to use it once. When it was as far out as you are now, it turned round and took a photograph of where it had come from. It has offered the photograph to every night shift since. They all had it already.
+It only had the one camera, and it was told to use it once. When it was about halfway to here, it turned round and took a photograph of where it had come from. It has offered the photograph to every night shift since. They all had it already.
 
 You haven't. It's mostly black. A little to the left of the middle, there's a dot. It's blue. It's slightly smudged, as if someone had put a thumb on it.`;
       if (isAlive("lena")) t += `\n\n"That's everybody," says Lena.`;

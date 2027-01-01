@@ -166,7 +166,7 @@ function orderEndingLine() {
   const f = state.flags, how = f.last_order, alone = nearlyAlone(), apart = orderApart(), who = orderHand();
   if (!(LAST_ORDERS[f.final] || []).includes(how) || how === "given" && !who) return "";
   return {
-    self: `You turned the key yourself. It's still in the panel. There's nothing left for it to do.`,
+    self: `You turned the key yourself. It's still in the wall. There's nothing left for it to do.`,
     given: `${who && crewFirstName(who)} turned the key. You gave the order, and people get the two mixed up.`,
     all: alone ? `You turned the key together, one hand on top of the other.` : apart ? `You all turned the key, with one finger each. It's the last thing that this crew did at the same time.`
       : `You all turned the key, with one finger each. There's an argument about whose finger did it.`,

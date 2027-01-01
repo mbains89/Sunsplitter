@@ -121,7 +121,7 @@ mira_root_cause: {
     if (state.flags.pursuit_mira_cost === "disclosed") {
       t += `Mira: Everybody has heard our first night's audio off the status board. So they've all got a reason that they'd put down for this. I want yours.\n\n`;
     } else if (state.flags.pursuit_mira_cost === "partial") {
-      t += `Mira: The board has what we said about the vault that night, and not the rest. So they'll put down a reason from half a record. I want yours.\n\n`;
+      t += `Mira: The board has what we said about the vault, and not the rest. So they'll put down a reason from half a record. I want yours.\n\n`;
     } else {
       t += `Mira: Everybody can see on the board what it cost. They'll all put down a reason for it, from outside the bay. I want yours.\n\n`;
     }

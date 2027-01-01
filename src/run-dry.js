@@ -154,10 +154,10 @@ function drySays(lines, not) { const yes = dryTrusting(), who = yes.find(key => 
 const HELD_SAYS = {
   lena: `Lena: Show me your hands. All of you, in a line. Commander, you're first, because you'll tell me that you're fine.`,
   elias: `Elias: It held. I've logged everybody who was here. You're on the same line as the rest of us.`,
-  mira: `Mira: I gave it four hours. It did nine. I don't know why yet. Nobody touch it.`,
+  mira: `Mira: I gave it four hours. It did six. I don't know why yet. Nobody touch it.`,
   tomas: `Tomas: I've never stood that close to so many people for so long without somebody starting a song. Is there anything to eat?`,
   amara: `Amara: I can't open my hands, love. Somebody put a cup in them, will you?`,
-  jiro: `Jiro: Nine hours and eleven minutes. I was counting out loud, and somebody asked me to stop. I think that it was you.`,
+  jiro: `Jiro: Six hours and eleven minutes. I was counting out loud, and somebody asked me to stop. I think that it was you.`,
   sela: `Sela: I said every name aboard while I held it. I went round four times. Yours is one of them.`,
   vess: `Vess: Log, 0600. One ship. All of it still attached.`
 };
@@ -168,7 +168,7 @@ const GAVE_SAYS = {
   tomas: `Tomas: I've put a spoonful by at every supper since I came aboard. I never knew who it was for, and now I do.`,
   amara: `Amara: Two jars of honey, love. I want the jars back.`,
   jiro: `Jiro: There are eleven biscuits. I said twelve. I'd sooner you heard it from me.`,
-  sela: `Sela: It is a tin of sweets. I ought to have said so before today.`,
+  sela: `Sela: It is a bag of dried apple. I ought to have said so before today.`,
   vess: `Vess: One tin of pears, from Dawnbreak. Best before a date that I'm not going to read out.`
 };
 
