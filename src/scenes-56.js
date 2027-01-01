@@ -153,7 +153,7 @@ registerScenes({
       return [
         { text: "The basin. Put us down where it's warm.", next: "landfall_night", requires: { integrity: { min: 38 } }, effects: { integrity: -3 }, flag: { landfall_site: "basin" },
           reply: isAlive("mira") ? [{ who: "mira", text: `"Thin ice wants a slow ship, and slow's hard on the tanks," says Mira. "I'm venting two of them now. That's the price. It's paid."` }]
-            : [`Thin ice wants a slow ship, and slow's hard on the hull. Two of the tanks have been vented before the shift's out.`] },
+            : [`Thin ice wants a slow ship, and slow's hard on the hull. Two of the tanks are vented before the shift's out.`] },
         { text: "The shelf. Put us down on something that holds.", next: "landfall_night", flag: { landfall_site: "shelf" },
           reply: isAlive("amara") ? [{ who: "amara", text: `"The rock, so," says Amara. She doesn't argue. She goes below to count the grow lamps, and she counts them twice.` }] : [solid] }
       ];
