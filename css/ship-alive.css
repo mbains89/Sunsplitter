@@ -86,7 +86,7 @@ button.ship-room { cursor: pointer; }
 #app.turning.free-time #main.turn #game-screen { flex-flow: row wrap; align-items: flex-end; justify-content: space-between; align-content: flex-end; }
 #app.turning.free-time #main.turn .scene-text { order: 1; flex: 1 1 170px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--text); }
 #app.turning.free-time #main.turn .scene-text:not(:has(> p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))) { visibility: hidden; }
-#app.turning.free-time #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } /* a tap on it shows the rest */
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } /* a tap on it shows the rest */
 #app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
 #app.turning.free-time #main.turn .scene-text p { margin: 0; font-size: 0.86em; line-height: calc(1.3 * var(--reader-leading, 1)); }
 #app.turning.free-time #main.turn .scene-text p + p:not(.turn-past, .free-past) { margin-top: 4px; }
