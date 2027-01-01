@@ -83,7 +83,7 @@ if (playwright) {
         const faults = [], wait = ms => new Promise(done => setTimeout(done, ms)), box = el => el.getBoundingClientRect();
         cancelCinematic(); resetRunState(); kill("rourke", "x"); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true }); Object.assign(state.flags, { orders: "big", round: "1" }); commanderWaits = () => false; showScreen("game");
         for (let evenings = 0; evenings < 4; evenings++) {
-          state.flags.evenings = evenings; showScene("act3_spine_next", { resume: true }); for (let n = 0; n < 40 && turnPages && turnAt < turnPages.length - 1; n++) turnNext("pointer");
+          state.flags.evenings = evenings; showScene("act3_spine_next"); const kept = state.flags.living; showScene("act3_spine_next", { resume: true }); if (state.flags.living !== kept) faults.push("opening a save is another visit"); for (let n = 0; n < 40 && turnPages && turnAt < turnPages.length - 1; n++) turnNext("pointer");
           await wait(80);
           const line = document.querySelector(".living-crew"), more = line?.querySelector(".living-more"), at = innerHeight + ", visit " + (evenings + 1);
           if (!line) { faults.push(at + ": no line"); continue; }

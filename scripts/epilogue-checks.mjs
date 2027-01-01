@@ -80,7 +80,7 @@ export function epilogueChecks(runtime) {
     click("Don't explain yourself.");
     expect(state.scene === "act3_spine_next", "later onward Continue failed");
     const after = JSON.parse(before); after.scene = "act3_spine_next";
-    const unsaid = all => { delete all.flags.said_now; delete all.flags.said_back; return JSON.stringify(all); }; // SUN-SMALL-ANSWERS-01: the corridor may remember something
+    const unsaid = all => { delete all.flags.said_now; delete all.flags.said_back; delete all.flags.living; return JSON.stringify(all); }; // SUN-SMALL-ANSWERS-01: the corridor may remember something; SUN-LIVING-CREW-01: the crew's own stories go a step on
     expect(unsaid(JSON.parse(snapshot())) === unsaid(after), "free onward choice replayed encounter state");
   `);
 
