@@ -64,7 +64,7 @@ So that's where you are, on a heap of towels, with the water still running over 
 She lies along you until you've both stopped shaking. Then she wets one finger, and draws a circle on your chest.
 
 "That was where it was," says Sela.`,
-  vess: `All of the showers are on, all eleven of them, at both sides, and Vess is standing in the middle in the steam with her arms a little way out from her body.
+  vess: `All of the showers are on, all eleven of them, and Vess is standing in the middle in the steam with her arms a little way out from her body.
 
 "I had one," she says, when you're close enough to hear. "On Dawnbreak. It ran for forty seconds. I used to count." She has got her head back, and her hair's stuck to her all the way down like a coat of white paint. "This one doesn't stop. I keep waiting for it to stop. How long do you get?"
 

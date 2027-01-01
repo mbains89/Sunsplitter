@@ -32,7 +32,7 @@ registerScenes({
 
 Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`; // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered the ship through it
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
-      t += `\n\nJiro: Going down needs ten percent in the stores, over a third of a hull, two thirds of a vault, and six of us who'll do as you say. ${f.vault_sacrifice === "living" ? `And the restart package, which we burned.` : `It's all written down.`}`;
+      t += `\n\nJiro: Going down needs ten percent in the stores, over a third of a hull, two thirds of a vault, and six of us who'll do as you say.${f.crisis === "vent" ? `\n\nJiro: We haven't got the six, since the lower ring. We can go there. We can't land.` : f.vault_sacrifice === "living" ? ` And the restart package, which we burned.` : ` It's all written down.`}`;
       if (isAlive("lena")) {
         t += `\n\nLena: He did my math as well. Ninety to a hundred and twenty days, and he refused to give me the kind number.`;
       }
@@ -44,7 +44,7 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
     get choices() { return [
       { text: "\"Get some rest, all of you. You too, Jiro.\"", flag: { said_brief: "rest" }, next: "observation_nightshift" },
       { text: "\"What's down there?\"", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`Jiro: A surface I can chart, and whatever is under it, which I can't. It may be water. I have no figure for that. I can tell you to the hour when we'd find out.`] },
-      { text: "Go after Amara.", next: "amara_rows", alive: "amara" },
+      { text: "Go after Amara.", flag: { said_brief: "amara" }, next: "amara_rows", alive: "amara" },
       ...talkOffer("brief")
     ]; }
   },

@@ -6,6 +6,8 @@
 //      screen; the run imports; the corridor is no longer for it; and most answers are remembered before the end;
 //   C. nobody dead or left behind says one; an older save and a wrong import are left as they were;
 //   E. SUN-THIN-SHIP-01: stores nearly empty and a hull nearly gone are mentioned, by somebody living, and never while there's plenty;
+//   F. SUN-RETURNS-ROMANCE-01: the first night with somebody comes back from her, on her own evening;
+//   G. SUN-RETURNS-LATE-01: the answers from the briefing on, each on the screen that keeps it;
 //   D. the ending says how the form and the room were left, in every way that they can be.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -113,6 +115,31 @@ const kept = run(`
   return wrong;`);
 assert.deepEqual(kept, []);
 
+// F. SUN-RETURNS-ROMANCE-01: the first night comes back from her, on her own evening and on nobody else's; while the last order waits, not from
+// somebody who has a line there already, and not after they've asked you something.
+const nights = run(`
+  const at = (id, flags, prep) => {
+    cancelCinematic(); resetRunState(); kill("rourke", "x"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
+    for (const who of ["mira", "amara", "sela", "lena"]) state.romance[who] = true; Object.assign(state.flags, flags); if (prep) prep();
+    smallAnswered = [...SMALL_IDS]; showScene(id, { skipOnEnter: true }); return state.flags.said_now || "";
+  };
+  const html = () => document.getElementById("story").innerHTML, wrong = [], want = (what, got, is) => { if (got !== is) wrong.push(what + ": " + got); };
+  want("her date", at("date_mira", { said_console: "known" }), "console"); want("somebody else's", at("date_amara", { said_console: "known" }), "");
+  want("she has begun with something already", at("date_mira", { said_console: "known", loves: "date_mira.1.s" }), "");
+  want("a broken promise", at("close_mira", { said_console: "known" }, () => { state.promises.mira = "broken"; }), "");
+  want("went back to work", at("close_lena", { said_enough: "lena" }), "enough"); want("and it wasn't Lena", at("close_lena", { said_enough: "mira" }), "");
+  for (const [said_steam, words] of [["known", "You said it in the shower"], ["gone", "stood in the steam"]]) { at("close_mira", { said_console: "shower", said_steam }); if (!html().includes(words)) wrong.push("the shower, " + said_steam); }
+  for (const [said_rinse, words] of [["time", "picked the shower"], ["towel", "found me a towel"]]) { at("close_lena", { said_blister: "shower", said_rinse }); if (!html().includes(words)) wrong.push("the blister, " + said_rinse); }
+  for (const final of ["hold", "comfort", "endure", "transmission"]) {
+    at("order_out", { final }); const speaks = html().includes("says Amara");
+    want("the last order, " + final, at("order_out", { final, said_pot: "tea" }), final === "transmission" || speaks ? "" : "pot");
+  }
+  pursuitTonight = who => who === "sela"; state.scene = "pursuit_window";
+  want("who'd have had you back", scenes.pursuit_window.choices.at(-1).flag?.said_enough, "sela"); pursuitTonight = () => false;
+  want("nobody", scenes.pursuit_window.choices.at(-1).flag, undefined);
+  return wrong;`);
+assert.deepEqual(nights, []);
+
 // E.
 const thin = run(`
   const wrong = [];
@@ -127,6 +154,30 @@ const thin = run(`
   at(0, 60, [], ""); if (!document.getElementById("story").innerHTML.includes("wiped down") || !validImportedSnapshot(JSON.parse(JSON.stringify(snapshotState())))) wrong.push("the line or the save");
   return wrong;`);
 assert.deepEqual(thin, []);
+
+// G. SUN-RETURNS-LATE-01: the late answers, each on the screen that keeps it, and nobody dead in it. Both answers about every place that comes back have a line.
+const late = run(`
+  const wrong = [], ALL = ["lena", "elias", "mira", "amara", "sela", "tomas", "jiro", "vess"];
+  const at = (id, flags, dead) => {
+    cancelCinematic(); resetRunState(); kill("rourke", "x"); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true;
+    Object.assign(state.flags, flags); for (const who of dead || []) kill(who, "x");
+    smallAnswered = [...SMALL_IDS]; showScene(id, { skipOnEnter: true }); return state.flags.said_now || "";
+  };
+  const text = () => document.getElementById("story").innerHTML;
+  const spots = { calm: ["posts", "lull", ["sat", "mended", "evening"]], box: ["aftermath_seal", "departure_truth", ["plural", "records", "living_only"]], sock: ["aboard_birthday", "aboard_alarm", ["laugh", "keep", "chair", "sock", "hands"]],
+    hull: ["turn_over", "outside_weld", ["nine", "four", "lockers"]], leave: ["turn_cost", "leave_to", ["small", "all", "ask"]], charts: ["vess_signal", "said_charts", ["hour"]], brief: ["list_lines", "said_brief", ["amara"]], vess: ["posts", "said_vess", ["ship"]] };
+  for (const [id, [scene, key, values]] of Object.entries(spots)) for (const value of values) {
+    if (at(scene, { [key]: value }) !== id) wrong.push(id + "/" + value + " at " + scene);
+    for (const who of ALL) if (at(scene, { [key]: value }, [who]) === id && smallLine(id).text.includes(crewFirstName(who))) wrong.push(id + "/" + value + " with " + who + " dead");
+  }
+  for (const others of ["guess", "nearest"]) if (at("order_out", { leave_to: "all", final: "comfort", others }) !== "leave" || text().includes("DRAFT")) wrong.push("the other answer: " + others);
+  const ways = { hive: ["aboard", "told"], diner: ["closed", "open"], probe: ["stripped", "names"], mirror: ["cut", "lit"] }, lines = new Set();
+  for (const key of Object.keys(PLACES_BACK)) for (const way of ways[key] || [""]) for (const how of ["first", "second"]) {
+    if (at("order_out", { place_back: key, place_did: how, [key === "diner" ? "diner_end" : key]: way, final: "endure" }) !== "parcel") wrong.push(key + " " + way + " " + how); lines.add(placeLater());
+  }
+  if (lines.size !== 32) wrong.push("two places read the same: " + lines.size);
+  return wrong;`);
+assert.deepEqual(late, []);
 
 // D.
 const ends = run(`

@@ -96,7 +96,7 @@ for (const want of ["coat=rain", "coat=supper", "coat=first", "coat=no", "coat_e
 const text = name => out.rows.find(row => row.name.startsWith(name)).all;
 assert.match(text("coat_done rain without /"), /as far as your ears/); assert.match(text("coat_done no without /"), /cut out by then/); assert.match(text("coat_done rain without /"), /nine buttons/);
 assert.match(text("coat_done rain without lena/"), /The third one down was Lena's/); assert.match(text("coat_done needle"), /I can't sew it for you/); assert.doesNotMatch(text("coat_done needle"), /two ways out/);
-assert.match(text("coat_measure acoat"), /cut for somebody else/); assert.match(text("pot_up keptgarden"), /isn't anything else growing/); assert.doesNotMatch(text("pot_up keptracks"), /isn't anything else growing/);
+assert.match(text("coat_measure acoat"), /cut for somebody else/); assert.match(text("pot_up keptgarden"), /isn't much else growing/); assert.doesNotMatch(text("pot_up keptracks"), /isn't much else growing/);
 assert.match(text("jiro_gap a"), /puts his head round your hatch/);
 assert.deepEqual(out.hours, [0, 1, 2]); assert.equal(out.silent, "", "a run without them says nothing");
 assert.match(out.book[0], /Celestial Navigation/); assert.equal(out.book[1], 3);

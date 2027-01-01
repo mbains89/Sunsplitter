@@ -320,7 +320,7 @@ Every suit tank aboard is piped together along the spine. On the hour, every hou
         isAlive("tomas") && `\n\nTomas counts out loud, and people lie in their bunks and listen to him get to nine.`,
         isAlive("sela") && `\n\nSela counts out loud, and people lie in their bunks and listen to her get to nine.`);
       if (tugCompanion() === "amara") t += `\n\nAmara asked for the Tuesday. She does all twenty-four hours of it, and she won't be relieved.`;
-      if (state.flags.tug_tree && state.flags.tug_end !== "planted") t += `\n\nThe lemon tree has a line of its own, taped to the top of its boot.`;
+      if (lemonTree() && state.flags.tug_end !== "planted") t += `\n\nThe lemon tree has a line of its own, taped to the top of its boot.`;
       t += `\n\nOn the sixth day the loop comes back up, clean. There are eleven minutes left in the tanks.`;
       return t;
     },

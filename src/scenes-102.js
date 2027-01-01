@@ -61,7 +61,7 @@ function wakeupEndingLine() {
   return {
     kept: `At half past six every morning, the speakers on the habitation deck still say it, and whatever the box thought of adding. "${words[0]}"${since}`,
     plain: `At half past six every morning, the speakers on the habitation deck still say it. "${words[0]} ${words[2]}"${since}`,
-    knock: `The wake-up box on the habitation deck has a sock over it. Somebody goes along the row in the mornings and knocks.`,
+    knock: `The speaker on the habitation deck has a sock over it. Somebody goes along the row in the mornings and knocks.`,
     quiet: `The speakers on the habitation deck don't say anything at half past six. People have started waking up to listen to them not doing it.`,
     old: `At half past six every morning, a man on a worn-out tape wishes the pioneers good morning. He's just as pleased about it every time.`
   }[state.flags.wakeup] || "";

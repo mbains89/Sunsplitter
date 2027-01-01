@@ -394,7 +394,7 @@ let leftInOpening = null;
 // differently. Null when no run is left that drew anything. A new draw goes at the end of the list: a link to a ship
 // (src/ship-link.js) has them in this order.
 const SHIP_DRAWS = ["act1_drawn", "course_marks", "annex_trouble", "blister_trouble", "collar_trouble", "matter", "lives_draw",
-  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "orders", "early_side", "side_long", "side_small", "side_turn"];
+  "aside", "locker_code", "locker_holds", "shop_limit", "duct_rule", "chess_who", "wakeup_fix", "lost_bag", "rooms_draw", "rooms_frail", "calls_drawn", "own", "calm", "orders", "early_side", "side_long", "side_small", "side_turn"];
 function lastShip(slot) {
   const flags = lastRuns(slot).find(run => run.act1_drawn);
   if (!flags) return null;
@@ -923,6 +923,7 @@ function showScene(id, opts) {
   // SUN-EVENT-ORDER-01, SUN-COURSE-MAP-01: this run's order of events and its stops. SUN-CREW-LIVES-01: then a moment of
   // the crew's own, if one is due. Leaving that moment the scene is already chosen, and choosing twice would move on.
   if (!opts.resume && !opts.skipOnEnter && !opts.signed && !["lives_back", "later_back"].includes(state.scene)) id = postsHandoff(laterHandoff(livesHandoff(roomsHandoff(troubleHandoff(courseHandoff(eventHandoff(asideHandoff(shopHandoff(id))))))))); // SUN-RESCUE-TROUBLE-01: what goes wrong at a rescue; SUN-BRANCHES-LATER-01: last, what a branch still owes; SUN-POSTS-01: the slate, once the crisis has its answer
+  chapterGate(id, opts); // SUN-CHAPTERS-01
   state.scene = id;
   if (commanderToSign(id, opts)) return; // SUN-ONE-EVENING-01
   document.getElementById("scene-id").textContent = id;
@@ -1027,7 +1028,7 @@ function showScene(id, opts) {
   choicesEl.innerHTML = "";
 
   const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
-    : habitsPay(id, weighedChoices(id, askTheCrew(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))))); // SUN-BUTTON-ORDER-01; SUN-ASK-THE-CREW-01
+    : savingPrice(id, habitsPay(id, weighedChoices(id, askTheCrew(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))))); // SUN-BUTTON-ORDER-01; SUN-ASK-THE-CREW-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1905,6 +1906,8 @@ function isIntimateScene(id, scene) {
 // returns used to skip it (offshift_lena / breath_blacksleep -> medbay_dim with Lena or Jiro gone,
 // custody_possession -> corridor_pressure_1 with Tomas dead).
 function resolveSceneImage(id, scene) {
+  // SUN-BETTER-PICTURES-01: Lena is still working on Rourke in the words, though he counts as dead from the first line.
+  if (id === "rourke_try" && isAlive("lena") && isAlive("elias")) return "images/medical_bay.jpg";
   const chosen = resolveSceneImageUngated(id, scene);
   if (chosen && !plateFacesPresent(chosen)) return PLATE_FACE_FALLBACK[chosen] || "images/corridor_variant_3.jpg";
   return chosen;
@@ -1928,7 +1931,7 @@ function resolveSceneImageUngated(id, scene) {
   // still use the existing guards below. No story object or save format changes.
   const eventArt = {
     silence: "images/covered_body.jpg",
-    offshift_lena: "images/medbay_dim.jpg",
+    offshift_lena: "images/prom_make_lena.jpg", // SUN-BETTER-PICTURES-01: no patient at a private talk
     breath_blacksleep: "images/medbay_dim.jpg",
     // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff is retired (its text opens final_choice, which keeps
     // images/final_choice.jpg); the corridor_pressure_4 alias went with it.
@@ -2316,6 +2319,7 @@ const PLATE_FACE_FALLBACK = {
   // SUN-MEDBAY-EMPTY-01 (Manraj, 2026-12-22): the v0.27.2 treatment bay (medbay_dim.jpg at f667962),
   // empty beds and one faceless distant silhouette. medbay_dim.jpg itself is unchanged.
   "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg",
+  "images/prom_make_lena.jpg": "images/medbay_dim_empty.jpg", // SUN-BETTER-PICTURES-01: the same bay without her
   // SUN-HIDDEN-PLATES-01: the same empty plates these scenes showed before their own plates came back.
   "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg",
   "images/act2_tether_truth.jpg": "images/art_r2_observation_wreck.jpg",
@@ -2529,6 +2533,7 @@ function makeChoice(choice) {
   pendingChoiceReply = choiceReplyLines(choice.reply);
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   turnHeld = still || true;
+  chapterFrom = from; // SUN-CHAPTERS-01
   try { showScene(choice.next); } finally { turnHeld = false; }
   backlogRecordMoves("w", afterOrder, state.scene);
   if (made) made.statsOrdered = afterOrder;
@@ -2542,6 +2547,7 @@ function makeChoice(choice) {
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });
   showTutorialAfterOrder(from);
+  chapterShow(); // SUN-CHAPTERS-01
 }
 
 // iOS Safari: pagehide is the reliable background/close signal; visibilitychange for switch-away

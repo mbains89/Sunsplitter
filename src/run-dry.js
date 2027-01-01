@@ -85,7 +85,7 @@ function aheadText(id, raw) {
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
 function aheadRule(stat) {
   if (!bigRun()) return "";
-  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${LANDING_TAKES[stat]}% or more.` : "");
+  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${LANDING_TAKES[stat]}% or more.${stat === "integrity" && holdOrder().deck4 && state.flags.patch !== "aborted" ? ` Turning for the planet will take ${holdOrder().cost.integrity}% first, because Deck 4 was never mended properly.` : ""}` : "");
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {

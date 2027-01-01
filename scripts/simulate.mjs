@@ -270,7 +270,7 @@ function choiceInventory(runtime) {
     if (!scene) return [];
     const written = typeof scene.choices === "function" ? scene.choices() : (scene.choices || []);
     // SUN-BIG-ORDERS-01: the buttons as the player has them, with this run's numbers, and not as the scene has them.
-    const list = settledHere(state.scene) ? settledChoices(state.scene, written) : weighedChoices(state.scene, written);
+    const list = settledHere(state.scene) ? settledChoices(state.scene, written) : savingPrice(state.scene, weighedChoices(state.scene, written));
     return list.map((choice, index) => ({ choice, index })).filter(entry => {
       const choice = entry.choice;
       if (choice.alive && !isAlive(choice.alive)) return false;
@@ -520,7 +520,7 @@ function simulateRuntime(runtime, { policy = "pragmatic", seed = LOCKED_SEED, ma
   // Seed its own stream for reproducible simulation, separate from policy RNG.
   runtime.evaluate(`Math.random = (${mulberry32.toString()})(${(seed ^ 0x53554e) >>> 0});`);
   resetRuntime(runtime);
-  runtime.evaluate("drawEventOrder();"); // SUN-EVENT-ORDER-01: as a real New run does, from the same stream
+  runtime.evaluate(`state.flags.round = "1"; drawEventOrder(); delete state.flags.round;`); // SUN-EVENT-ORDER-01: as a real New run does, from the same stream
   const economyInitial = economySnapshot(runtime);
   const economyChoices = [];
   const path = [];

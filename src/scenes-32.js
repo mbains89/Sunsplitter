@@ -57,7 +57,9 @@ registerScenes({
         opts.push({ text: "Ask Mira for a quiet favor. She has parts that nobody else can get at.", next: "favor_mira", alive: "mira" });
       }
       // 0.23.3: close private hours into debt_notice so recovery spine (Tomas/Jiro + vault face) is reachable
-      opts.push({ text: "That's enough for one night. Go back to work.", next: "debt_notice" });
+      const waits = ["mira", "amara", "sela", "lena"].find(pursuitTonight);
+      const enough = { mira: { said_enough: "mira" }, amara: { said_enough: "amara" }, sela: { said_enough: "sela" }, lena: { said_enough: "lena" } }[waits]; // who'd have had you back, src/small-answers.js
+      opts.push({ text: "That's enough for one night. Go back to work.", next: "debt_notice", ...(enough ? { flag: enough } : {}) });
       return opts;
     }
   },

@@ -125,7 +125,7 @@ ${[isAlive("elias") && `Elias comes in for a tray. He looks at the floor, and th
     replies: [
       () => {
         const rest = livesOthers("amara");
-        return [{ who: "amara", text: `"That's where I am," says Amara. She doesn't move. You lie down and try to push her over, and she holds on to a rack. ${rest.length > 1 ? `People come in for their trays, and step over the two of you, and give their opinions. ` : rest.length ? `${crew[rest[0]].first} steps over the two of you to get at a tray, and takes Amara's side. ` : ``}"It's drafty, and you'd ${state.flags.cat ? `have the cat on you` : `have somebody's feet on you`}," she says. In the end you're let have the window until Sunday.` }];
+        return [{ who: "amara", text: `"That's where I am," says Amara. She doesn't move. You lie down and try to push her over, and she holds on to a rack. ${rest.length > 1 ? `People come in for their trays, and step over the two of you, and give their opinions. ` : rest.length ? `${crew[rest[0]].first} steps over the two of you to get at a tray, and takes Amara's side. ` : ``}"It's drafty, and you'd ${state.flags.cat ? `have the cat on you` : `have somebody's feet on you`}," she says. In the end she lets you have the window until Sunday.` }];
       },
       [{ who: "amara", text: `She's quiet for so long that you lift up your head to look. "I went up those stairs for eleven years with one hand on the wall," says Amara, to the ceiling. "Everybody who ever came to see me said that somebody ought to do something." She reaches out to where the stairs are, and puts down one bean. "There," she says. "That's your lamp."` }],
       [{ who: "amara", text: `Amara sits up. "No," she says. "There isn't." She winds the string in round her hand, one wall at a time. She picks up the beans as well, because they can be eaten. "I know that there isn't, love. I'd got as far as the bed," she says. "You could have told me on the stairs."` }]
@@ -242,7 +242,7 @@ She has a form on her knee. It's the one for the end of a watch. She has put the
     labels: ["\"This. You put this.\"", null],
     replies: [
       [{ who: "vess", text: `"'This,'" says Vess. She writes it down. She looks at it, and then at the bench, and the cups, and your boots. "It wouldn't mean a thing to anybody else," she says. She writes it on the next line as well. She writes it on all eleven.` }],
-      [{ who: "vess", text: `You tell her that your tea tastes of pipe. "Mine, too," says Vess, and she writes it down. Then she writes down that her knee clicks, and that somebody on Deck 3 hums. By ten o'clock she's on the back of the form. "There's such a lot of it," she says.` }]
+      [{ who: "vess", text: `You tell her that your tea tastes of pipe. "Mine, too," says Vess, and she writes it down. Then she writes down that her knee clicks, and that one of the cups has a chip in it. By ten o'clock she's on the back of the form. "There's such a lot of it," she says.` }]
     ]
   }] },
 
@@ -257,26 +257,29 @@ She has a form on her knee. It's the one for the end of a watch. She has put the
       [/Lena: That's everything I know about keeping them alive\.[^\n]*/, `Lena: That's how to keep the rest of them going. I haven't got a folder for what keeps me going. I've got an hour off.`],
       [/Lena: When it gets bad I'm going to ask you[^\n]*/, `Lena: I'll ask you for that dose, at the end. I'll be good at it. I'll have reasons. I want you to say no. Can you do that?`]
     ]),
-    replies: [
+    get replies() { return [ // the visit that a crisis adds stands before the last one (crisisVisit)
       [{ who: "lena", text: `"Good," says Lena. "I'll be calling you some names. I'd like it on record that I won't mean them." She thinks about it. "I might mean one."` }],
       [{ who: "lena", text: `Lena stops, with a roll of tape in her hand. "Well, that's honest," she says. "Anybody else would've told me no, and I wouldn't have believed a word of it." She puts the tape away. "So now I've got to be brave about it. Damn you."` }],
+      ...crisisVisit("lena").map(() => null),
       null
-    ]
+    ]; }
   }] },
   offshift_mira: { love: true, more: [{
     text: first => loveSwap(first, [
       [/Mira is on the deck at junction seventeen[^\n]*/, `All that you can see of Mira is her boots. The rest of her is inside the wall, at junction seventeen, with a lamp. "Pass me the small one," she says, and a hand comes out. You don't know which small one. You give her all of them.`],
       [/She has put a folded coat on the deck[^\n]*/, `She comes out backward, with solder in her hair. There's a second lamp, and it isn't for her.`],
+      [`She does it with the hand that can still feel heat.`, `She comes out backward, with solder in her hair. She has been soldering with the hand that can still feel heat.`],
       [/Mira: There's a weld behind this\.[^\n]*/, `Mira: There's a bad weld in there, and it's mine. I did it in the dark, on the bad day, and I ran out of filler halfway. I give it sixty percent, for the rest of the way. There's a box for that in the log, and I've left it empty. I've never left a box empty.`],
       [/She gives you the lamp, and moves over[^\n]*/, `She has you take the panel off and put it back, three times, until you can do it with your eyes shut.`],
       [/Mira: This panel comes off in one move\.[^\n]*/, `Mira: Now there are two people who can get at it. If it goes, you'll be halfway here before the alarm has finished.`],
       [/Mira: Your pulse has come down by eight[^\n]*/, `Mira: You're slower at it when I'm watching. So am I. I'm only mentioning it. I'm going to close it up now. Do I log it, and are you staying?`]
     ]),
-    replies: [
+    get replies() { return [ // the visit that a crisis adds stands before the last one (crisisVisit)
       [{ who: "mira", text: `She looks at the empty box for a while. "Two people know what goes in it," says Mira. "That's what a log's for." She leaves it empty.` }],
-      [{ who: "mira", text: `Mira fills in the box. She does the six very neatly. "That's better," she says. "I didn't expect it to be." By breakfast there's a sign on junction seventeen, and it isn't in her writing. It says, PLEASE WALK SOFTLY.` }],
+      () => [{ who: "mira", text: `Mira fills in the box. She does the six very neatly. "That's better," she says. "I didn't expect it to be."${nearlyAlone() ? "" : ` By breakfast there's a sign on junction seventeen, and it isn't in her writing. It says, PLEASE WALK SOFTLY.`}` }],
+      ...crisisVisit("mira").map(() => null),
       [{ who: "mira", text: `There are six screws. She does five of them, and then she can't find the last one. It's in her other hand. You can see it. You hold the lamp up for her, and you look for it as hard as she does.` }]
-    ]
+    ]; }
   }] },
   amara_page: { love: true, more: [{
     text: first => loveSwap(first, [
@@ -289,7 +292,7 @@ She has a form on her knee. It's the one for the end of a watch. She has put the
   }] },
   sela_past_amber: { love: true, more: [{
     text: first => loveSwap(first, [
-      [/It's the end of Sela's evening with the lamp\.[^\n]*\n\nSela: The ritual is finished\.[^\n]*/, `The lamp goes down to amber. That's when people say good night to her, and find their cups, and go. Sela gets up, and shuts the hatch, and comes back. She sits down a good deal closer than she was.\n\nSela: That was for the ship. This is not. I will talk in the usual way now.`],
+      [/It's the end of Sela's evening with the lamp\.[^\n]*\n\nSela: The ritual is finished\.[^\n]*/, `The lamp goes down to amber. Other nights, that's when people find their cups, and go. Sela gets up, and shuts the hatch, and comes back. She sits down a good deal closer than she was.\n\nSela: That was the ritual. This is not. I will talk in the usual way now.`],
       [/Sela: There was one night, and afterward[^\n]*/, `Sela: We had one night, and since then we have both been very polite about it. I would like you to know that I was not being polite at the time.`],
       [/Sela: Neither of us has asked the other for a vow\.[^\n]*/, `Sela: I have been very polite with you, some of the time. I was not being polite on the first night. I would like you to know that.`],
       [/She starts on another sentence[^\n]*\n\nSela: I have one that I do not say\.[^\n]*/, `She takes a breath, as if she were going to say something long. Then she lets it go again.\n\nSela: There was a sentence there. I do not say that one. Is there anything that you would like to ask me?`]

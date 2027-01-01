@@ -18,15 +18,16 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
+    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
 
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. We can't see his air gauge.`
       : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We let the last one go. I'm not bringing it up. We can't see this one's air gauge.`
           : `\n\nElias: He's on his own air. We can't see the gauge. I'd go now.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += f.trays_dead
-      ? `\n\nTomas: You've lost one garden already getting a man home, and I was the man. But if we can't stop, there'll be ${f.vault_sacrifice === "living" ? "a whole planet" : "good ground"} going past the window.`
-      : `\n\nTomas: I'd go too. But if we can't stop, there'll be ${f.vault_sacrifice === "living" ? "a whole planet" : "good ground"} going past the window, and him looking at it with us.`;
+    if (isAlive("tomas") && state.recovered.tomas) t += f.crisis === "vent" || f.vault_sacrifice === "living" ? `\n\nTomas: I'd go too. We can't land now, but I'd still like to be able to stop.`
+      : f.trays_dead
+      ? `\n\nTomas: You've lost one garden already getting a man home, and I was the man. But if we can't stop, there'll be good ground going past the window.`
+      : `\n\nTomas: I'd go too. But if we can't stop, there'll be good ground going past the window, and him looking at it with us.`;
     return `${t}\n\n${mira ? `Mira: Do I get forty minutes to check my figures?` : elias ? `Elias: So do we go, Commander?` : `Do you go and get him?`}`;
   },
 
@@ -95,7 +96,7 @@ Rolls of paper come out through the hole. It's ${blisterDays()} days of star cha
     let t = `Jiro has covered the table with charts, good to inside forty kilometers. ${f.planet === "deferred" ? `You can reach a planet. It's the one that you said could wait.` : f.planet !== "committed" ? `You can reach a planet. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
 
 Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day 181, counting from the breach, and it closes on day 184. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
-    t += `\n\nJiro: To land, we'd want ten percent in the stores, over a third of a hull, two thirds of a vault, and six people who'll do as you say. ${f.vault_sacrifice === "living" ? `And the restart package, and we burned that.` : `I'd start putting the ten aside.`}`;
+    t += `\n\nJiro: To land, we'd want ten percent in the stores, over a third of a hull, two thirds of a vault, and six people who'll do as you say.${f.crisis === "vent" ? `\n\nJiro: We don't have the six. We haven't since the lower ring. So we can go there, and we can't land.` : f.vault_sacrifice === "living" ? ` And the restart package, and we burned that.` : ` I'd start putting the ten aside.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: I had him work out how long I've got. Ninety to a hundred and twenty days. He wouldn't round it up.`;
     }
@@ -262,7 +263,7 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
       : f.water_vented ? `\n\nElias: We knew that Tomas had nine hours. Nobody knows what Jiro has. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We didn't go for the last one. That's done. I don't know how much air this one's got.`
           : `\n\nElias: I don't know how much air he's got. I'd go now, before it runs out.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} But that fuel's for ${f.vault_sacrifice === "living" ? "stopping. There may come a day when there's somewhere to do it, and we go past." : "landing. There may come a day when there's the ground, and we can't stop."}`;
+    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} ${f.crisis === "vent" || f.vault_sacrifice === "living" ? `We can't land now, but that fuel's what we stop with.` : `But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`}`;
     return `${t}\n\n${elias ? `Elias: Do we cross that line, Commander?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
   },
 
@@ -328,7 +329,7 @@ It's all paper in there, hung up on a wire, like washing: where he was, every fo
     let t = `Jiro has stood a lamp on the floor, in the dark. That's the ship, to inside forty kilometers. He walks away from it, ${f.planet === "deferred" ? `to the planet that you'd said could wait.` : f.planet !== "committed" ? `to a planet, ice over rock, that doesn't belong to any star.` : `to your planet. It has opening hours now.`}
 
 Jiro: The window opens on day one hundred and eighty-one, and it closes on day one hundred and eighty-four, counting from the breach. ${f.planet ? `Not fourteen months. ` : ``}${f.margin_spent_extra ? `We waited a day, so it's narrower now.` : `There's one go at it.`}`;
-    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault. ${f.vault_sacrifice === "living" ? `We don't have most of a vault.` : `I'd like somebody else to remember the ten, in case I don't.`}`;
+    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault.${f.crisis === "vent" ? `\n\nJiro: The six have to do it the second you say so. Since the lower ring, they don't. So we can't go down.` : f.vault_sacrifice === "living" ? ` We don't have most of a vault.` : ` I'd like somebody else to remember the ten, in case I don't.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: He's done one for me as well. It's ninety to a hundred and twenty days. I went over it for mistakes.`;
     }

@@ -151,9 +151,9 @@ He hasn't slept. He's holding the pen very tightly.`;
 
   // ═══ Sela ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.red_light | WRITES: red_light, alarm_at; embryos, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/vault_interior_alt.jpg
+  // PRE: LIVES_BEATS.red_light | WRITES: red_light, alarm_at; embryos, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/sela_reads_names.jpg
   red_light: {
-    image: "images/vault_interior_alt.jpg",
+    image: "images/sela_reads_names.jpg",
     onEnter: () => alarmStart("sela"),
     get text() {
       return `There's a piece of tape on the vault's alarm board. Under the tape there's a red lamp.

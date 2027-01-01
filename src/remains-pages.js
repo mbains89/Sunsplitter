@@ -24,7 +24,9 @@ function paintRemainsPage() {
   document.getElementById("remains-progress").textContent = `${n + 1} of ${pages.length}`;
 }
 
+let remainsTurnedAt = 0;
 function turnRemainsTo(page) {
+  remainsTurnedAt = Date.now();
   remainsAt = page.id;
   paintRemainsPage();
   document.getElementById("main").scrollTop = 0;
@@ -33,6 +35,7 @@ function turnRemainsTo(page) {
 }
 function remainsNext() {
   const pages = remainsPages(), n = pages.findIndex(page => page.id === remainsAt);
+  if (n === pages.length - 1 && Date.now() - remainsTurnedAt < 400) return; // the second tap of two on Next, which turned to this page
   if (n === pages.length - 1) playAgain();
   else turnRemainsTo(pages[n + 1]);
 }

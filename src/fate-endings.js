@@ -104,10 +104,11 @@ const KEPT_LINES = {
     woke: `Amara started a fire once, and everybody came out in their socks to help. She's darned every one of the socks.`, beer: `You put out Amara's fire with the beer that she'd been hiding. She's brewing again.` })[state.flags.wire] || ""
 };
 function keptLine(who) { return isAlive(who) && KEPT_LINES[who] ? KEPT_LINES[who]() : ""; }
-// One of them has a place in every ending with a crew left in it: first whoever came closest to dying, and not whoever has the closing words.
+// One of them has a place in every ending with a crew left in it: not whoever has the closing words.
 function keptEndingLine(near) {
   if (nearlyAlone()) return "";
-  const who = ["tomas", "mira", "elias", "lena"].filter(k => !(near && near.who === k) && keptLine(k));
+  // SUN-ENDINGS-FRIENDS-01: and the four whose own emergency nobody can die in. Before, theirs was told only if the ending hadn't named them at all.
+  const who = ["tomas", "mira", "elias", "lena", "amara", "jiro", "sela", "vess"].filter(k => !(near && near.who === k) && keptLine(k));
   return who.length ? keptLine(who[sharedPick(who.length)]) : "";
 }
 // Not the same one each time: by how the run went, and the same again when the page is opened a second time.

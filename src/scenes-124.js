@@ -97,12 +97,12 @@ She cuts it in two, and moves the bigger half over to your side, and dares you t
 
 Amara: A fella brought me to a hotel once. There was a harp in the corner. This is better. I could never talk to that harp.
 
-She hums something, not in tune, and pulls you up to dance. You go round and round the beans.
+She hums something, not in tune, and pulls you up to dance. You go round and round the ${bayBare() ? "empty racks" : "beans"}.
 
 Amara: Well, love? What are you thinking?`,
     kiss: [`Kiss her.`, `She tastes of strawberry, and so do you.`, `Amara: There, now.\n\nShe has left a handprint on the back of your shirt, in soil. She turns you round to have a look at it, and she won't tell you what's funny.`],
     wait: [`"When's the next one ripe?"`, `Amara: Thursday week. It's a small one. You'd have to come and talk to it. Every day, I'd say. They notice.\n\nShe goes on dancing, with her chin on your shoulder.`],
-    friend: [`"You're the best friend I've got on this ship."`, `It takes her once round the beans. Then she gives you a squeeze that you can feel in your ribs.\n\nAmara: Ah. I'd sooner be told than be left guessing, love. You still owe me for the bread, so.`]
+    friend: [`"You're the best friend I've got on this ship."`, `It takes her once round the bay. Then she gives you a squeeze that you can feel in your ribs.\n\nAmara: Ah. I'd sooner be told than be left guessing, love. You still owe me for the bread, so.`]
   },
   sela: {
     image: "images/corridor_variant_2.jpg",

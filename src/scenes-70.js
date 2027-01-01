@@ -56,11 +56,11 @@ function tugEndingLine(title) {
   else if (f.tug === "answered" && title === "The Way Back") lines.push(`On the way back you passed the tug again, with the two of them still in their seats. It was telling itself that its berths were confirmed, exactly as you had left it.`);
   else if (f.tug === "answered") lines.push(`A long way behind you, a dead tug is still telling itself that its berths are confirmed.`);
   if (f.tug_end === "planted") return lines.join(" "); // the line above has the tree in it
-  if (f.tug_tree && title === "Landfall") lines.push(`The lemon tree stands inside the open hatch, in its boot, with fourteen leaves. It has come further than it was ever meant to.`);
-  else if (f.tug_tree === "bay" && f.breath_answer === "garden") lines.push(`When the racks were spent for air, nobody could find the lemon tree. It turned up in the bay a week later, in its boot. Nobody has asked where it was.`);
-  else if (f.tug_tree === "bay") lines.push(`At the end of the first rack there is a lemon tree in a boot. It has fourteen leaves. It will not fruit for years, and somebody has already hung a basket under it.`);
-  else if (f.tug_tree === "table") lines.push(`The lemon tree is still on the common table, in its boot. It has fourteen leaves. People count them out loud when they sit down, the way other people say grace.`);
-  else if (f.tug_tree === "bunk") lines.push(`There is a lemon tree in a boot beside your ${f.turn_cost === "room" ? "mattress" : "bunk"}. It has fourteen leaves. You still get up for it in the night, and by now it can probably manage without you.`);
+  if (lemonTree() && title === "Landfall") lines.push(`The lemon tree stands inside the open hatch, in its boot, with fourteen leaves. It has come further than it was ever meant to.`);
+  else if (lemonTree() === "bay" && f.breath_answer === "garden") lines.push(`When the racks were spent for air, nobody could find the lemon tree. It turned up in the bay a week later, in its boot. Nobody has asked where it was.`);
+  else if (lemonTree() === "bay") lines.push(`At the end of the first rack there is a lemon tree in a boot. It has fourteen leaves. It will not fruit for years, and somebody has already hung a basket under it.`);
+  else if (lemonTree() === "table") lines.push(`The lemon tree is still on the common table, in its boot. It has fourteen leaves. People count them out loud when they sit down, the way other people say grace.`);
+  else if (lemonTree() === "bunk") lines.push(`There is a lemon tree in a boot beside your ${f.turn_cost === "room" ? "mattress" : "bunk"}. It has fourteen leaves. You still get up for it in the night, and by now it can probably manage without you.`);
   return lines.join(" ");
 }
 

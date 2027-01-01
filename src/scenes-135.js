@@ -81,6 +81,9 @@ ${elias ? `Elias sat down for a whole supper with a door behind him. Nobody said
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
 There's a strip of paper in the medicine cabinet. Lena crosses a box off it every morning. Yesterday she got to the last sixty.`;
+  if (f.trays_dead) t += `\n\n${isAlive("amara") ? `Amara's second lot is up. There are beans on three racks, and the bay smells like a bay again.` // SUN-RING-AND-GARDEN-01: bayBare() ends here
+    : isAlive("tomas") ? `Tomas has filled the racks again, out of the one tray that he wouldn't put down. There are beans on three of them.`
+    : `Somebody has gone on watering what Tomas carried in under his arm. There are beans on three racks by now, and nobody will own up to it.`}`;
   return `${t}\n\nAfterward, you think mostly of one person. Who was it?`;
 }
 
