@@ -109,6 +109,8 @@ function galleryRenderableStems() {
   try { if (typeof PLATE_FACE_FALLBACK === "object" && PLATE_FACE_FALLBACK) Object.values(PLATE_FACE_FALLBACK).forEach(addPath); } catch (e) { /* none */ }
   try { [SPINE_PLATES, SPINE_PLATES_HURT, SPINE_PLATES_LATE].forEach(list => list.forEach(addPath)); } catch (e) { /* none */ }
   try { Object.values(ORDER_OUT).forEach(order => addPath(order.image)); } catch (e) { /* none */ }
+  // These getters take their picture from a table, so the table is read, and not only their code.
+  try { [...Object.values(NIGHT_PLATES), BATHS_PLATES].forEach(table => Object.values(table).forEach(addPath)); } catch (e) { /* none */ }
   addCode(nightPlate); // The three night getters choose their shared pictures here.
   addCode(resolveSceneImage);
   addCode(resolveSceneImageUngated);

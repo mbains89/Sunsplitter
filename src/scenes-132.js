@@ -8,6 +8,7 @@
 //   Circle and The Way Back have a route of their own, and in The Quiet Ship and Fracture there's nobody to do this with.
 //   Not when the last order was to hold course either: the planet is a few days off then, and this takes a month.
 //   To take the chapter out: make aboardNext return "".
+// FIRST RUN: no aboard_alarm, no aboard_day, and aboard_told only with a partner, or for one who has died (aboardShort).
 // PRECONDITIONS: aboardNext(): a run with an event order (never an older save), three people or more. aboard_pass: everybody has
 //   been told about the planet as well, and the ship wasn't turned for home. It goes by once: after the order to keep them alive one
 //   day at a time it is order_out that shows it, and in the second run of three this one stands in its place (passInstead, src/scenes-125.js).
@@ -23,12 +24,16 @@
 // ═════════════════════════════════════════════════════════════════
 
 const ABOARD_ENDINGS = ["The Living Ship", "Still Burning", "The Long Dark"];
+// SUN-AFTER-LAST-ORDER-01 (Manraj, 2027-01-01): the alarm, the empty list, and the evening when the sock is told again are kept for later runs, because by
+// then the big question has been answered. The first run of three has the birthday, and the night with a partner, or the story of one who died.
+const aboardShort = () => state.flags.round === "1";
 // The scene that's still owed, or "".
 function aboardNext() {
   const f = state.flags;
   if (!eventOrderDrawn("act1") || f.final === "hold" || !ABOARD_ENDINGS.includes(endingAhead()) || visibleLivingCrewCount() < 3) return "";
-  if (!f.aboard_pass && !f.aboard_alarm && supperBriefed() && f.final !== "turn" && !(f.final === "endure" && f.last_order)) return "aboard_pass"; // not in a run that was past it already, nor one that has just watched it go by (order_out, SUN-WHOLE-RUN-01)
-  return !f.aboard_alarm ? "aboard_alarm" : !f.aboard_day ? "aboard_day" : !f.aboard_birthday ? "aboard_birthday" : !f.aboard_told ? "aboard_told" : childDue() ? "child_coming" : ""; // childDue: SUN-ONE-MORE-01, src/scenes-133.js
+  if (!f.aboard_pass && !f.aboard_alarm && !f.aboard_birthday && supperBriefed() && f.final !== "turn" && !(f.final === "endure" && f.last_order)) return "aboard_pass"; // not in a run that was past it already, nor one that has just watched it go by (order_out, SUN-WHOLE-RUN-01)
+  const order = aboardShort() ? ["aboard_birthday", ...(toldWho() || toldLost() ? ["aboard_told"] : [])] : ["aboard_alarm", "aboard_day", "aboard_birthday", "aboard_told"];
+  return order.find(id => !f[id]) || (childDue() ? "child_coming" : ""); // childDue: SUN-ONE-MORE-01, src/scenes-133.js
 }
 const aboardIsNot = id => { const next = aboardNext(); return next === id ? undefined : next || lastScene(); };
 

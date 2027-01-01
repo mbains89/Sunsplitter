@@ -117,7 +117,7 @@ function driftWinner() {
 
 function driftPartner() {
   const who = state.flags.drift_place;
-  return DRIFT_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || state.flags.vess_intimate) ? who : "";
+  return DRIFT_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight()) ? who : "";
 }
 
 // Every place lets go the same way.
@@ -178,7 +178,7 @@ It needs the Commander's initials.`,
       if ((isAlive("amara") || isAlive("tomas")) && state.flags.breath_answer !== "garden") opts.push({ text: "See what the water is doing in the garden.", next: "drift_garden", flag: { drift_place: "garden" } });
       if (isAlive("jiro") || isAlive("sela")) opts.push({ text: "Go up to the blister. The stars should be standing still.", next: "drift_blister", flag: { drift_place: "blister" } });
       if (isAlive("lena") && !landfallPartners().includes("lena")) opts.push({ text: "Look in on Lena. She has gone back to the medbay without a word.", next: "drift_medbay", alive: "lena", flag: { drift_place: "medbay" } });
-      landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || state.flags.vess_intimate)).forEach(who =>
+      landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || vessNight())).forEach(who =>
         opts.push({ text: who === "lena" ? "Go after Lena. She has gone back to the medbay. She has left the hatch open, and she is looking at you." : `Go in with ${crewFirstName(who)}. She's holding a hatch open, and looking at you.`, next: "drift_private", alive: who, tag: "private", flag: { drift_place: who }, trust: { [who]: 2 }, affinity: { [who]: 5 } }));
       opts.push({ text: "Again. Back the other way.", next: "act3_spine_next", flag: { drift_place: "race" }, effects: { cohesion: 2 },
         reply: [`Somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
@@ -244,7 +244,7 @@ A pen turns over between you.
     ]
   },
 
-  // PRE: drift_race with a living partner whose promise is not broken (Vess: vess_intimate)
+  // PRE: drift_race with a living partner whose promise is not broken (Vess: vessNight())
   // WRITES: one private memory | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
   drift_private: {
     image: "images/art_r2_empty_berths.jpg",

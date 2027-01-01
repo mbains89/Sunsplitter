@@ -20,9 +20,11 @@
 // ═════════════════════════════════════════════════════════════════
 
 // Partners who may be asked for on the last night (and on the ordinary one in src/scenes-57.js): a line you crossed together and a promise not broken.
+// Not Sela once you've painted over her circles: every ending says that she stopped looking round for you that day (call 4170).
+const selaPaintedOut = () => state.flags.sun_doctrine === "scrubbed";
 function landfallPartners() {
   const who = ["lena", "mira", "amara", "sela", "vess"].filter(key =>
-    state.romance[key] && isAlive(key) && state.promises[key] !== "broken");
+    state.romance[key] && isAlive(key) && state.promises[key] !== "broken" && !(key === "sela" && selaPaintedOut()));
   if (state.romance.amara_tomas && !state.romance.amara && isAlive("amara") && isAlive("tomas") &&
       state.promises.amara !== "broken" && state.promises.tomas !== "broken") who.push("amara_tomas");
   return who;
@@ -233,10 +235,10 @@ registerScenes({
     },
     get choices() {
       const opts = [];
-      if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "winter_first", alive: "sela", flag: { landfall_first: "lamp" } });
-      opts.push({ text: "One name, off the manifest. Noor.", next: "winter_first", flag: { landfall_first: "noor" } });
-      if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anybody's boots.", next: "winter_first", flag: { landfall_first: "dead" } });
-      opts.push({ text: "Nothing first. Open it, and let them walk.", next: "winter_first", flag: { landfall_first: "walk" } });
+      if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "winter_first", alive: "sela", flag: { landfall_first: "lamp" }, reply: [`Sela puts it down on the sill, and gives it a push with two fingers. It slides a long way. You can all see it, burning, and then you can all see what it's standing on.`] });
+      opts.push({ text: "One name, off the manifest. Noor.", next: "winter_first", flag: { landfall_first: "noor" }, reply: [`You say it into the dark. "Noor." Nobody here has met her, and she hasn't been started yet. You say it again, a bit louder, so that it gets there. Then you all go down.`] });
+      if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anybody's boots.", next: "winter_first", flag: { landfall_first: "dead" }, reply: [`You stand at the edge, and read the dead out to it: ${[...new Set(state.dead)].map(crewFirstName).join(", ")}. You leave a gap after ${new Set(state.dead).size > 1 ? "each one" : "it"}, about as long as it takes somebody to step past you. Then it's your turn.`] });
+      opts.push({ text: "Nothing first. Open it, and let them walk.", next: "winter_first", flag: { landfall_first: "walk" }, reply: [`So they walk. Nobody says anything that anybody will want to put on a wall. Somebody says, "Mind, it's slippy."`] });
       return opts;
     }
   }

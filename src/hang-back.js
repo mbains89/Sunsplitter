@@ -182,7 +182,8 @@ function hangBackSay(who) {
 }
 function hangBackLine(word) { const id = HANG_WORDS[word], line = id && HANG_BACK[id][state.flags[`said_${word}`]]; return line ? hangLine(id, line) : ""; }
 
-// The second thing that you do with them: [the first one, how it went, one more answer as in hangoutScene]. It's told the first way then: an
+// The second thing that you do with them: [the first one, how it went, one more answer as in hangoutScene]. Not when they, or you, are hurt too
+// badly for the first one (hangoutHurts). It's told the first way then: an
 // hour that you've had in an earlier run isn't offered second (friendRows, src/free-time-again.js).
 const HANG_MORE = {
   rounds_elias: ["wrestle", ["hands"], [`"Arm wrestle me for the last door."`, `He looks at the door, and then at you, and he rolls up one sleeve.\n\nElias: Put the other one behind your back.\n\nYou last a minute and a half, with the one hand.\n\nElias: That was honest. You can say good night to it.`, 7, 5, "You arm wrestled Elias again, for a door, and you only used one hand."]],
@@ -194,4 +195,4 @@ const HANG_MORE = {
   swear_sela: ["race", ["let"], [`"I let you win. Pick one for me."`, `She reads down the list with one finger. She takes her time over it.\n\nSela: You are a centrifugal pump.\n\nShe watches, to see how you take it.\n\nSela: I feel much better about the ladder.`, 8, 4, "Sela called you a centrifugal pump, for letting her win on the ladder."]],
   tins_vess: ["run", ["with", "bet"], [`"Race you for it. Ninety meters."`, `She's gone before you've finished saying it. When you get to the far end, she's sitting on the deck with the tin open. It's peaches.\n\nVess: 1930. Winner's peaches.\n\nShe has left you exactly half.`, 8, 3, "You raced Vess for a tin with no label. She won, and it was peaches, and she left you half."]]
 };
-function hangMore(id) { const [word, values, answer] = HANG_MORE[id] || []; return word && !hangoutAgain(id) && values.includes(state.flags[`said_${word}`]) ? [answer] : []; }
+function hangMore(id) { const [word, values, answer] = HANG_MORE[id] || []; return word && !hangoutAgain(id) && !hangoutHurts(HANG_WORDS[word]) && values.includes(state.flags[`said_${word}`]) ? [answer] : []; }

@@ -81,7 +81,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
   warmth_meal: () => {
     const f = state.flags;
     let t = ``;
-    if (!f.trays_dead) {
+    if (!bayBare()) {
       const dead = (state.dead || []).filter(who => who !== "rourke").map(who => (crew[who] && crew[who].name) || who);
       const cut = f.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
       t += `It's a salad. It's about two mouthfuls each, and Tomas has been guarding it since noon.${cut ? ` He'd picked it that morning, and it was in a bowl in the galley when the annex went.` : ``} \n\nHe takes a spoonful of his own over to ${cut ? `the one pot that he's got left` : `the trays`}, and digs it in. "That's rent," he says.${dead.length ? ` Then, quite quietly, to the soil: "${dead.join(". ")}."` : ``}\n\n`;
@@ -92,9 +92,9 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
     const say = {};
     if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
     if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word.\n\n${livesMealLine()}`;
-    if (isAlive("mira")) say.mira = `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the big bowl until somebody passes it to her.\n\n`;
-    if (isAlive("jiro")) say.jiro = f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
-    if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
+    if (isAlive("mira")) say.mira = `${bayBare() ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${bayBare() ? "Mira" : "She"} looks at the big bowl until somebody passes it to her.\n\n`;
+    if (isAlive("jiro")) say.jiro = bayBare() ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
+    if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !bayBare() ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) say.sela = `Sela asks if she may say something first. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
     if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this."\n\n`;
     return (t + mealVoices(say)).trim() + mealAsks();

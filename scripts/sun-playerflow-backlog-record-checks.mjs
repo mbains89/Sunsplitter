@@ -129,7 +129,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const btn = buttons[Math.floor(rnd() * buttons.length)];
         const label = B.label(btn);
         const scene = scenes[id];
-        const list = askTheCrew(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || []); // SUN-ASK-THE-CREW-01
+        const list = savingPrice(id, askTheCrew(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [])); // SUN-ASK-THE-CREW-01
         const taken = list.find(c => c && String(c.text) === label);
         const replyAll = choiceReplyLines(taken && taken.reply);
         const before = runBacklog.entries.length;

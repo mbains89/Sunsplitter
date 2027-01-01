@@ -48,12 +48,12 @@ registerScenes({
     get text() { return `She takes off her watch first. She puts it face down on the console, next to the mug. "So that I don't time it," says Mira.\n\nThen she stops being careful, all at once. She has you by the front of the jacket, and her mouth is on yours, hard and hungry and slightly off center, and she corrects it. There's grease on her hands. By the time she has got your shirt open there's a good deal of it on you.\n\nShe gets out of her suit the way she'd strip a panel. She sits on the edge of the console with nothing on and pulls you in between her knees, and tells you what she wants, in order. Your hands. Your mouth. "Lower," says Mira. "There. Harder than that. I won't break. I'd tell you." Then she wants the rest of you, and when she gets it, whatever she was going to say next doesn't get said.\n\nThe drive is running underneath her. You can both feel it, coming up through the metal. She finds the beat of it and moves to that, naked and slippery and nearly angry, with her heels locked in the small of your back, as if she'd been owed this for years. Behind her an amber light comes on. She knows without looking. She reaches back and puts the flat of her hand over it, and keeps it there.\n\n"It's a filter," she says, into your mouth. "It can wait. Don't you dare wait."\n\nWhen she comes she gets her teeth into your shoulder, so that the crew won't hear. All of her shakes, except for that one hand.\n\nYou end up on the deck with your backs against the console. She puts her ear to your chest. You think that she's counting, and then you find that she's asleep. It lasts for eleven minutes, and she wakes up furious.\n\n"That wasn't a mistake," says Mira. She has the print of your collarbone on her cheek. "I'd know. I find them for a living." She turns the watch over, and looks at it, and doesn't get up.${isAlive("elias") ? ` "Elias is going to smell drive grease on you from the end of the corridor. Don't tell him that you walked into something. He'll want to see the something."` : ""}`; },
     get choices() {
       const opts = [
-        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { mira: 8 }, lean: { living: 1 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
-        { text: "Hold on to her, and don't promise anything.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"Good," says Mira, into your shoulder. "A promise has a failure rate."` }] }
+        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", flag: { said_console: "known" }, effects: { cohesion: 3 }, affinity: { mira: 8 }, lean: { living: 1 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
+        { text: "Hold on to her, and don't promise anything.", next: "pursuit_window", flag: { said_console: "only" }, effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"Good," says Mira, into your shoulder. "A promise has a failure rate."` }] }
       ];
       // 0.22.1 optional one-shot shower linger
       if (isAlive("mira") && !state.flags.mira_shower_done) {
-        opts.push({ text: "Get her under the shower, while there's still some of the hour left.", next: "mira_shower" });
+        opts.push({ text: "Get her under the shower, while there's still some of the hour left.", next: "mira_shower", flag: { said_console: "shower" } });
       }
       return opts;
     },
@@ -73,7 +73,7 @@ registerScenes({
     onEnter: () => shipInterrupts("bond_amara"),
     get text() {
       if (!isAlive("amara")) return `The trays are unattended.`;
-      return `Amara has the bay to herself. She has got the key to the house in Lagos in her fingers, and she turns it over, once, and lets it drop back on its string.\n\n${state.flags.trays_dead ? `"There's nothing to see but dirt," she says. "I've the next lot in already. They want the lamps on and nobody shouting." She doesn't turn the lamps down.\n\n` : ``}"Half the ship comes in here to be listened to," says Amara. "I don't mind it. I've a listening sort of a face. But I'd like one person to come in here for something else."\n\nShe looks straight at you while she says it. She always does look straight at you, but as a rule there's a tray in the way.\n\n${spoonTogether() ? `"Mira knows I'm asking you. I told her myself, and she wanted to know what time, so that she could put it in the log. So it's behind nobody's back, love. ` : hasMark("amara", "privacy_left") && isAlive("tomas") ? `"You left me and Tomas the bay, and you shut the hatch quietly. He knows I'm asking. He said it was about time. ` : `"I'll not ask you who else there is. `}I'm asking do you want me. If it's no, there'll still be beans, and I'll not spit in yours. If it's yes, then say it so that you'd know it again in a week, when they've all started counting who gets your evenings."`;
+      return `Amara has the bay to herself. She has got the key to the house in Lagos in her fingers, and she turns it over, once, and lets it drop back on its string.\n\n${bayBare() ? `"There's nothing to see but dirt," she says. "I've the next lot in already. They want the lamps on and nobody shouting." She doesn't turn the lamps down.\n\n` : ``}"Half the ship comes in here to be listened to," says Amara. "I don't mind it. I've a listening sort of a face. But I'd like one person to come in here for something else."\n\nShe looks straight at you while she says it. She always does look straight at you, but as a rule there's a tray in the way.\n\n${spoonTogether() ? `"Mira knows I'm asking you. I told her myself, and she wanted to know what time, so that she could put it in the log. So it's behind nobody's back, love. ` : hasMark("amara", "privacy_left") && isAlive("tomas") ? `"You left me and Tomas the bay, and you shut the hatch quietly. He knows I'm asking. He said it was about time. ` : `"I'll not ask you who else there is. `}I'm asking do you want me. If it's no, there'll still be beans, and I'll not spit in yours. If it's yes, then say it so that you'd know it again in a week, when they've all started counting who gets your evenings."`;
     },
     get choices() {
       if (!isAlive("amara")) return [{ text: "Leave.", next: "intimacy_window" }];
@@ -106,12 +106,12 @@ When she finishes she laughs, once, right out. Then she goes quite still, with h
 "I'll put carrots in that," she says.`,
     get choices() {
       const opts = [
-        { text: "Stay until the bell goes.", next: "pursuit_window", effects: { cohesion: 3 }, affinity: { amara: 8 }, lean: { living: 2 }, reply: [{ who: "amara", text: `When the bell goes, Amara swears at it in two languages. She does your shirt up for you, and she gets the buttons wrong, and you're at the far end of the corridor before you notice.` }] },
-        { text: "Get dressed, kiss her once, and go before you're missed.", next: "pursuit_window", effects: { cohesion: 1 }, affinity: { amara: 5 }, reply: [{ who: "amara", text: `"Go left, and then left again," says Amara. "There's nobody on that way at this hour." She has given it some thought.` }] }
+        { text: "Stay until the bell goes.", next: "pursuit_window", flag: { said_soil: "bell" }, effects: { cohesion: 3 }, affinity: { amara: 8 }, lean: { living: 2 }, reply: [{ who: "amara", text: `When the bell goes, Amara swears at it in two languages. She does your shirt up for you, and she gets the buttons wrong, and you're at the far end of the corridor before you notice.` }] },
+        { text: "Get dressed, kiss her once, and go before you're missed.", next: "pursuit_window", flag: { said_soil: "once" }, effects: { cohesion: 1 }, affinity: { amara: 5 }, reply: [{ who: "amara", text: `"Go left, and then left again," says Amara. "There's nobody on that way at this hour." She has given it some thought.` }] }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("amara") && !state.flags.amara_rear_done) {
-        opts.push({ text: "Stay a bit longer, and look at her, before anybody hunts for a shirt.", next: "amara_rear" });
+        opts.push({ text: "Stay a bit longer, and look at her, before anybody hunts for a shirt.", next: "amara_rear", flag: { said_soil: "look" } });
       }
       return opts;
     },
@@ -157,12 +157,12 @@ There was yellow on her fingers after all. It's on your shoulders, and your hips
 "I only wanted to see how it looked," says Sela. "If they notice something, that is their measurement. This one was mine."`,
     get choices() {
       const opts = [
-        { text: "Promise her that nobody's going to spoil this.", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { sela: 10 }, lean: { living: 2 }, reply: [{ who: "sela", text: `"You cannot," says Sela. "You can remember it correctly. Very few people do."` }] },
-        { text: "Don't say anything. Hold out your wrist.", next: "pursuit_window", affinity: { sela: 8 }, reply: [{ who: "sela", text: `She looks at your wrist, and then at you. "Yes," says Sela.` }] }
+        { text: "Promise her that nobody's going to spoil this.", next: "pursuit_window", flag: { said_wrist: "spoil" }, effects: { cohesion: 2 }, affinity: { sela: 10 }, lean: { living: 2 }, reply: [{ who: "sela", text: `"You cannot," says Sela. "You can remember it correctly. Very few people do."` }] },
+        { text: "Don't say anything. Hold out your wrist.", next: "pursuit_window", flag: { said_wrist: "held" }, affinity: { sela: 8 }, reply: [{ who: "sela", text: `She looks at your wrist, and then at you. "Yes," says Sela.` }] }
       ];
       // 0.22.1 optional one-shot rear linger
       if (isAlive("sela") && !state.flags.sela_rear_done) {
-        opts.push({ text: "Stay where you are, a bit longer.", next: "sela_rear" });
+        opts.push({ text: "Stay where you are, a bit longer.", next: "sela_rear", flag: { said_wrist: "look" } });
       }
       return opts;
     },

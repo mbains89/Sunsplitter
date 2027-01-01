@@ -34,9 +34,9 @@ function dreamBreakfast() {
 registerScenes({
 
   // PRE: matter "dream", in front of transmission | WRITES: matter_one by choice | DEATH: none
-  // IMAGE: REUSE images/time_pass.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   dream_one: {
-    image: "images/time_pass.jpg",
+    image: "images/galley.jpg",
     text: () => {
       const seen = Object.keys(DREAM_HOUSE).filter(isAlive).slice(0, 4).map(who => DREAM_HOUSE[who]);
       return `Somebody is telling a dream at breakfast. Nobody is listening, because it's a dream.

@@ -22,8 +22,8 @@ She turns the water off herself. She stands there dripping, and listens to it go
         return [{ text: "Leave.", next }];
       }
       return [
-        { text: "\"I'll find you some more time.\"", next, effects: { cohesion: 2 }, affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
-        { text: "Don't say anything. Find her a towel.", next }
+        { text: "\"I'll find you some more time.\"", next, flag: { said_rinse: "time" }, effects: { cohesion: 2 }, affinity: { lena: 4 }, reply: [{ who: "lena", text: `"Find it, then," Lena says. "Until you do, the prognosis stands as charted. I don't amend a chart on intent."` }] },
+        { text: "Don't say anything. Find her a towel.", next, flag: { said_rinse: "towel" } }
       ];
     },
     onEnter: () => {
@@ -52,8 +52,8 @@ It cuts out by itself. She gets the water log down off its hook, with nothing on
         return [{ text: "Leave.", next: "pursuit_window" }];
       }
       return [
-        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
-        { text: "Stay in the steam until it's gone.", next: "pursuit_window" }
+        { text: "\"I want more of this. I don't mind who knows.\"", next: "pursuit_window", flag: { said_steam: "known" }, effects: { cohesion: 2 }, affinity: { mira: 5 }, reply: [{ who: "mira", text: `"They'll all know by breakfast," says Mira. "I worked that out before I kissed you. Then I kissed you."` }] },
+        { text: "Stay in the steam until it's gone.", next: "pursuit_window", flag: { said_steam: "gone" } }
       ];
     },
     onEnter: () => {
@@ -128,9 +128,9 @@ It's a long time before she says when.`;
       if (!isAlive("amara") || !state.romance.amara) {
         return `The bay is empty. The trays keep their own time.`;
       }
-      return `Amara goes off down between the beds with nothing on, to see how everything's getting along. ${state.flags.trays_dead ? "She puts a finger in the dirt, and she moves a label" : "She turns a leaf over, and she pinches the top out of something"}. There's soil on the backs of her knees${state.pursuit.amara ? ", and a red line across her hips in the shape of a tray rail" : ", and a perfect print of your hand on her behind"}, and she couldn't be more at home. She looks back at you over her shoulder.
+      return `Amara goes off down between the beds with nothing on, to see how everything's getting along. ${bayBare() ? "She puts a finger in the dirt, and she moves a label" : "She turns a leaf over, and she pinches the top out of something"}. There's soil on the backs of her knees${state.pursuit.amara ? ", and a red line across her hips in the shape of a tray rail" : ", and a perfect print of your hand on her behind"}, and she couldn't be more at home. She looks back at you over her shoulder.
 
-"Is it my ${state.flags.trays_dead ? "dirt" : "beans"} you're looking at, or my backside?" says Amara.
+"Is it my ${bayBare() ? "dirt" : "beans"} you're looking at, or my backside?" says Amara.
 
 You tell her.
 

@@ -93,7 +93,7 @@ registerScenes({
       const say = {
         lena: `Lena: It's longer than I've got, probably. That isn't a vote. I'd still like to be pointed at it.`,
         tomas: `Tomas: There might be soil, and there might not. I've planted on worse odds than that.`,
-        amara: `Amara: I've kept their trays going, my shift's. I'd like to hand somebody back their own lettuce, love, and say sorry about the wait.`,
+        amara: bayBare() ? `Amara: I've their trays there yet, my shift's, with their names on. There's nothing in them, love. I'd like to hand them back all the same, and say sorry about the wait.` : `Amara: I've kept their trays going, my shift's. I'd like to hand somebody back their own lettuce, love, and say sorry about the wait.`,
         vess: `Vess: I've never been.\n\nYou look at her.\n\nVess: What? I was born on a ship. My mother had a mug with it on.`
       }, here = Object.keys(say).filter(isAlive), at = runRound() * 2 % (here.length || 1);
       for (const who of [...here.slice(at), ...here.slice(0, at)].slice(0, 2)) t += `${say[who]}\n\n`;

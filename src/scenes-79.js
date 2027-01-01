@@ -427,9 +427,9 @@ There's ${seen.length > 1 ? `${seen.slice(0, -1).join("; ")}; and ${seen[seen.le
   },
 
   // PRE: turn_watch or its hour | WRITES: turn_first by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/time_pass.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   turn_who: {
-    image: "images/time_pass.jpg",
+    image: "images/galley.jpg",
     text: () => {
       const lines = Object.keys(TURN_FIRST).filter(isAlive).map(who => TURN_FIRST[who]);
       return `Somebody starts it, late one evening, when the dishes are done. What will you do first?

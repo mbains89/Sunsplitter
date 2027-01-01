@@ -136,9 +136,9 @@ function roomLists(n) {
 
 function roomsOn() { return roomsListed("rooms_draw").length > 0; }
 function roomsStop() { return Number(state.flags.rooms_stop) || 0; }
-function roomsFixed() { return roomsListed("rooms_fixed"); }
+function roomsFixed() { return roomsListed("rooms_fixed").filter(key => !hasGiven(key)); } // SUN-FEWER-EMERGENCIES-01: the baths may have gone for somebody
 function roomFixed(key) { return roomsFixed().includes(key); }
-function roomsShut() { return roomsListed("rooms_draw").filter(key => !roomFixed(key)); }
+function roomsShut() { return roomsListed("rooms_draw").filter(key => !roomFixed(key) && !hasGiven(key)); }
 function roomsOffered() { return roomsShut().filter(key => key !== state.flags.rooms_gone); }
 function roomsLast() { return roomsListed("rooms_last")[0] || roomsFixed()[0] || ""; }
 // Engine-endings: two rooms or more where people sit down together.
@@ -240,7 +240,7 @@ function roomsPlanChoices() {
   // What a repair settles: the count, and at the second one, whether the frost gets the room it was after.
   const settled = key => {
     const now = key ? [...fixed, key] : fixed, flag = { rooms_stop: String(stop + 1), rooms_last: key || "none" };
-    if (now.length) flag.rooms_fixed = roomsJoined(now);
+    if (now.length) flag.rooms_fixed = roomsJoined(hasGiven("baths") ? [...now, "baths"] : now);
     if (stop === 1) flag.rooms_gone = now.includes(frail) ? "none" : frail;
     return flag;
   };
@@ -282,7 +282,7 @@ registerScenes({
 // ─── The drawing ─────────────────────────────────────────────────
 // SUN-ALIVE-SHIP-01: drawn by src/ship-alive.js from the run's own flags each time it is shown, and kept nowhere.
 function roomState(key) {
-  return !roomsListed("rooms_draw").includes(key) ? "none" : roomFixed(key) ? "open" : state.flags.rooms_gone === key ? "gone" : "shut";
+  return !roomsListed("rooms_draw").includes(key) ? "none" : roomFixed(key) ? "open" : state.flags.rooms_gone === key || hasGiven(key) ? "gone" : "shut";
 }
 // Stands behind the text of the screen that asks. The shut rooms on it are its buttons.
 function roomsSceneHtml(id) {

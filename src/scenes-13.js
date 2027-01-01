@@ -83,7 +83,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       const told = toldOtherwise("act3_reckoning_heading"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `The blister hangs on a piece of the spine that has buckled. One good push would swing it back in against the wall, where you could cut him out. It takes the fuel that you've been keeping to stop with.${state.flags.planet === "committed" ? ` You promised these people a landing.` : isAlive("tomas") && state.recovered.tomas ? `` : ` Without that there's one way in to a planet, and it's narrow.`}`;
+      let t = `The blister hangs on a piece of the spine that has buckled. One good push would swing it back in against the wall, where you could cut him out. It takes the fuel that you've been keeping to stop with.${state.flags.planet === "committed" ? state.flags.crisis === "vent" ? ` You promised these people a landing, before the lower ring.` : ` You promised these people a landing.` : isAlive("tomas") && state.recovered.tomas ? `` : ` Without that there's one way in to a planet, and it's narrow.`}`;
       if (mira) t += `\n\nMira: Give me forty minutes with his last telemetry. Before that, I can't even tell you how wrong we are.`;
       if (elias) {
         t += state.flags.tether_rushed
@@ -94,7 +94,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
               ? `\n\nElias: You let the last one go. I'm not arguing it. This one's on his own air. Every hour is his.` // SUN-LEFT-BEHIND-01
               : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.` : ``}`;
       }
-      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: That fuel is the difference between landing on soil and starving in orbit over it.${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
+      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${state.flags.crisis === "vent" ? `We can't land now, but that fuel's the only way we have to stop.` : `That fuel is the difference between landing on soil and starving in orbit over it.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
       t += `\n\n${mira ? `Mira: Forty minutes, or now, or not at all?` : elias ? `Elias: Now, or not at all?` : `Is it now, or not at all?`}`;
       return t;
     },

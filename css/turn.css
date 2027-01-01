@@ -165,7 +165,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #main.turn .scene-text p.reveal-fade, #app.turn-over #choices.reveal-fade { animation: none; }
-  #app.turn-over .scene-text > *, #app.turn-over > #scene-image-wrap.turn-glides :is(#scene-image, #turn-still), #turn-bar button, #hold-pad, .stat-value[style]::after, .face, .crew-chip, .set-row[aria-pressed]::after { transition: none !important; }
+  #app.turn-over .scene-text > *, #app.turn-over > #scene-image-wrap.turn-glides :is(#scene-image, #turn-still), #turn-bar button, #hold-pad, #hold-art b, .stat-value[style]::after, .face, .crew-chip, .set-row[aria-pressed]::after { transition: none !important; }
   :is(#turn-bar button, #reveal-controls button, .face, .crew-chip):active { transform: none !important; }
   #hold-line.hold-new { animation: none !important; }
 }
