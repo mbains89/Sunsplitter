@@ -333,11 +333,7 @@ ${crowd ? `You've made a line, from the cold section to the aft lock, and they'v
     : `You bring them up from the cold section to the aft lock, one at a time, by yourself. It doesn't take long. They don't weigh anything.`}`,
 
   // scenes-78.js: the sheet, before the boxes that have been ticked
-  left_sign: () => `There's a pen by the outer lock, hanging on a piece of string. It's still swinging. Whoever it was has gone.
-
-They've taped up a sheet of paper. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Under that is everybody aboard, with a box for YES and a box for NO. There's a space at the bottom, about as wide as your name.
-
-You wait for somebody to mention it. You wait until after supper, and then you go back and read it properly.`,
+  left_sign: () => `There's a pen by the outer lock, on a piece of string. It's still swinging. They've taped up a sheet of paper. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Under that is everybody aboard, with a YES and a NO, and a space about as wide as your name.`,
 
   // scenes-118.js. What the ship says here is shipReply(), a line at a time, because somebody asked it.
   reply_ready: () => {
