@@ -45,6 +45,7 @@ const OPINION_REASONS = [
   [f => f.power === "cut", { sela: -10 }, "You turned off her lamp."],
   [f => f.past === "threatened", { elias: -14 }, "You threatened him over your file."],
   [f => f.vault_sacrifice === "living", { jiro: -8, elias: -8, lena: 4, tomas: 4 }, "You spent the vault to keep the crew warm."],
+  [f => f.vault_sacrifice === "behind", { jiro: 4, elias: 4, mira: 6, amara: 4 }, "You found room for everybody behind the vault."], // SUN-BEHIND-VAULT-01
   [f => f.vault_sacrifice === "future", { lena: -8, tomas: -8, amara: -8, jiro: 4, elias: 4 }, "You kept the vault running, and let the crew go cold."],
   [() => orderedIn("elias", "held the line"), { lena: -14, vess: -6 }, "You let Elias shut that door, and he didn't come out."],
   [() => orderedIn("mira", "finished the repair") || orderedIn("mira", "would not leave the board"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],

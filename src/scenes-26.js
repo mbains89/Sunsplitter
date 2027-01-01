@@ -76,6 +76,37 @@ registerScenes({
       { text: "\"Yes. The same orders.\"", flag: { said_room: "same" }, next: "sun_payoff", reply: [`Nobody likes it. Nobody looks away from you, either. Somebody nods, once, the way you'd nod at a price. Then they go back to work.`] }
     ]
   },
+  // SUN-CHANGE-PLACES-01
+  // PRE: the supper vote, every third run, Lena and Elias both alive (OTHER_ORDERS, src/other-orders.js): each side argues for the other | WRITES: flags.swap, flags.side, trust by choice
+  // DEATH: none | DEAD SPEECH/APPEARANCE: Lena and Elias are living, Mira asks only if she is | IMAGE: REUSE images/galley.jpg (nobody in it)
+  change_places: {
+    image: "images/galley.jpg",
+    get text() {
+      if (!isAlive("elias") || !isAlive("lena")) return `They've changed places, and nobody wants to start. In the end they only eat.`;
+      return `They sit down in each other's places, and nobody wants to start. Then Elias stands up. He has to speak for the living now, and he does it properly, because it's an order.
+
+Elias: I know how each of you takes your tea. I don't know that about anybody in the vault. If it were them or you, I'd shut the hatch. I'd do it for the tea.
+
+He sits down. He looks as if somebody has hit him.
+
+Lena: Right. The vault, then. They can't come and tell me where it hurts. That's all of it. I've been aboard for months, and I've never once gone down there to ask.
+
+Nobody has picked up a spoon.
+
+${isAlive("mira") ? `Mira: Those were both good. I can only build for one of them. Who won?` : `They're all looking at you. Who won?`}`;
+    },
+    get choices() {
+      if (!isAlive("elias") || !isAlive("lena")) return [{ text: "Eat with them.", next: "sun_payoff" }];
+      return [
+        { text: "Elias won. The living come first.", next: "sun_payoff", flag: { swap: "elias", side: "room" }, lean: { living: 3 }, trust: { lena: 4, elias: 2 },
+          reply: [{ who: "elias", text: `"I didn't mean it," says Elias.` }, { who: "lena", text: `"You did," says Lena. "You did it better than I do."` }, `Elias doesn't say anything else until the plates have been washed. He washes them.`] },
+        { text: "Lena won. The vault comes first.", next: "sun_payoff", flag: { swap: "lena", side: "vault" }, lean: { future: 3 }, trust: { elias: 4, jiro: 3 },
+          reply: [{ who: "lena", text: `"I was only showing him how it's done," says Lena. Then she gets her coat.` }, `She goes down to the vault by herself, and she's there for an hour.`, { who: "lena", text: `"I asked them," says Lena, when she comes back. "I thought that somebody should."` }] },
+        { text: "Nobody won. Sit down and eat.", next: "sun_payoff", flag: { swap: "none" }, lean: { living: 1, future: 1 }, trust: { mira: 3, tomas: 3, amara: 3 },
+          reply: [`Nobody changes back. The food's getting cold, so there isn't any point. By the end of it Elias has Lena's cup, and Lena has his chair, and they're having an argument about salt.`] }
+      ];
+    }
+  },
   reckon_suppress: {
     get text() {
       if (nearlyAlone()) { // SUN-STORY-BIBLE-01
@@ -128,3 +159,12 @@ registerScenes({
     ]; }
   },
 });
+
+// SUN-CHANGE-PLACES-01: one line in an ending, by who won.
+function swapEndingLine(vault) {
+  return {
+    elias: isAlive("elias") && `Elias still says that he didn't mean it. He knows how everybody aboard takes their tea.`,
+    lena: vault && isAlive("lena") && `Most evenings Lena goes down to the vault and asks them where it hurts. Then she writes down that nobody complained.`,
+    none: `There are still two kettles in the galley. Nobody could tell you anymore which side either of them is on.`
+  }[state.flags.swap] || "";
+}
