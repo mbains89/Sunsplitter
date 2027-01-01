@@ -98,14 +98,20 @@ function habitList(value) { return Object.keys(HABITS).filter(key => String(valu
 function habitValues() { const keys = Object.keys(HABITS); return keys.flatMap((a, i) => [a, ...keys.slice(i + 1).map(b => `${a}-${b}`)]); }
 function setHabits(value) { const list = habitList(value); if (list.length) state.flags.habits = list.join("-"); }
 
+// Where a screen is full already, the habit's button stands in the place of the order that it copies. It does the same, and gives more (SUN-LATER-UPDATE-01).
+const HABIT_ROOM_FOR = 7;
 function habitChoices(id, list) {
-  return [...list, ...habitList(state.flags.habits).flatMap(key => {
+  const full = list.filter(choiceHasItsPeople).length >= HABIT_ROOM_FOR, instead = new Map();
+  const added = habitList(state.flags.habits).flatMap(key => {
     const { as, who = [], when, text, reply, trust = {}, warms = who } = HABITS[key].at[id] || {}, own = as && list.map(plainOrder).find(c => as({ ...c, flag: c.flag || {} })); // plainOrder: src/other-orders.js
     if (!own || !choiceHasItsPeople(own) || !who.every(isAlive) || when && !when()) return [];
     const { reply: was, ...order } = own, more = { ...own.trust }, first = warms.find(isAlive);
     for (const name of new Set([...Object.keys(trust), ...(first ? [first] : [])])) more[name] = (more[name] || 0) + (trust[name] || 0) + (name === first ? HABIT_WARMTH : 0);
-    return [{ ...order, text, reply: reply(own), trust: more, tag: key }];
-  })];
+    const made = { ...order, text, reply: reply(own), trust: more, tag: key };
+    if (!full) return [made];
+    instead.set(own, made); return [];
+  });
+  return [...list.map(c => instead.get(c) || c), ...added];
 }
 // Once the run's own numbers are on the buttons (weighedChoices, src/big-orders.js): where the order moves the ship, the habit's button gives
 // more of one thing. How much more depends on the run, and it's always enough to be seen, though a gain counts for less on a ship that's doing well.
