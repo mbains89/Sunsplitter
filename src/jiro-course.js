@@ -4,16 +4,17 @@
 //
 // SCENE_IDS: course_one, course_two
 // SPINE: owed scenes of laterHandoff (src/scenes-77.js): one in the quiet after the rescues, one in front of the late crisis. later_back sends the run on.
-// PRECONDITIONS: Jiro and Mira alive and aboard, and the first order wasn't the planet.
+// PRECONDITIONS: flags.side_long is "helm" (SIDE_LONG, src/shorter-run.js), so it takes the place of another long side story; Jiro and Mira alive and aboard, and the first order wasn't the planet.
 // STATE WRITES: jiro_one ("stop" | "say" | "key"), jiro_two ("trust" | "count" | "chair"); declared integrity, supplies, cohesion; small trust.
 // DEATH EXPOSURE: none. DEAD SPEECH: Jiro, Mira and Amara are gated by isAlive.
 // CANON ADDED, only in a run that has it: he burned a little of the reserve every night to hold the window. His wish for the planet is known (bible, section 8).
 // IMAGE: REUSE, jiro_star_window.jpg. Story calls 4800 to 4804.
 
 const JIRO_PLACES = { one: ["act3_reckoning_pattern", "observation_nightshift", "act2_spine_next"], two: ["act3_crisis_declare", "faction_split"] };
-const jiroSteers = () => isAlive("jiro") && isAlive("mira") && state.flags.priority !== "planet";
+const JIRO_ANSWERS = { jiro_one: ["stop", "say", "key"], jiro_two: ["trust", "count", "chair"] };
+const jiroSteers = () => state.flags.side_long === "helm" && isAlive("jiro") && isAlive("mira") && state.flags.priority !== "planet";
 LATER_SCENES.course_one = { due: id => jiroSteers() && JIRO_PLACES.one.includes(id) && !state.flags.jiro_one };
-LATER_SCENES.course_two = { due: id => isAlive("jiro") && JIRO_PLACES.two.includes(id) && !!state.flags.jiro_one && !state.flags.jiro_two };
+LATER_SCENES.course_two = { due: id => state.flags.side_long === "helm" && isAlive("jiro") && JIRO_PLACES.two.includes(id) && !!state.flags.jiro_one && !state.flags.jiro_two };
 
 registerScenes({
   course_one: {

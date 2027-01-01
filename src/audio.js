@@ -46,7 +46,7 @@ const SOUND_SCENE_BEDS = {
     turn_cost last_warm roll_two roll_three tooth_one place_back breath_bled custody_shares status
     event_before before_breath
     rooms_plan rooms_on coat_measure coat_done coat_left tune_left words_right sofa sofa_new sofa_out tap_part rob rob_night rob_left reply_ready ship_asks ship_did hands_after both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
-  bridge:`lander lander_crowd lander_down share_mira rounded rounded_after two_for_it full_house hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
+  bridge:`course_one lander lander_crowd lander_down share_mira rounded rounded_after two_for_it full_house hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act2_tether_lie act3_reckoning_pattern act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
     observation_nightshift_leave vess_offer reckon_truth reckon_summary final_choice ending_check
@@ -72,7 +72,7 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring half_second half_left dose spoon
     room_lathe`,
-  berths:`hair rob_back jar jar_open aboard_birthday aboard_told ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest bond_sela
+  berths:`course_two hair rob_back jar jar_open aboard_birthday aboard_told ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest bond_sela
     romance_sela_1 pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
