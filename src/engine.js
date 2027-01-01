@@ -2435,17 +2435,19 @@ function paintCrewPanel(selectedKey) {
   const order = visibleCrewKeys();
   const fav = favoritism();
   const favored = fav ? fav.favored : null;
-  const chips = order.map(k => {
-    if (!crew[k]) return "";
+  const chip = k => {
     const dead = !isAlive(k);
     const name = crewFirstName(k), said = crewWordFor(k), word = said === opinionWords(k) ? "" : said; // SUN-YOU-AND-THEM-01
     const think = dead ? "" : opinionWords(k), line = crewRowLine(k); // SUN-TOP-BAR-01; what they think of you in words, and no number (SUN-OPINION-WORDS-01)
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
-      (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : faceCrop(k)}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
-  }).join("");
+      (selectedKey === k ? " selected" : "") + (crewPanelDefaultPaint ? " by-default" : "");
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? `<b>${name}</b>` : crewCardHtml(k, name, word, think)}</button>`;
+  };
+  // SUN-CREW-GRID-01: a card for everybody living, as large as their number allows, and the names of the lost in a line under them.
+  const listed = order.filter(k => crew[k]), living = listed.filter(k => isAlive(k)), lost = listed.filter(k => !isAlive(k));
+  const chips = living.map(chip).join("");
 
   let detail = "";
   if (selectedKey && order.includes(selectedKey) && crew[selectedKey]) {
@@ -2474,10 +2476,8 @@ function paintCrewPanel(selectedKey) {
     detail = `<div class="crew-detail dim" role="status">Tap a name for what they think of you, romance, and condition.</div>`;
   }
 
-  const livingN = order.filter(k => crew[k] && isAlive(k)).length;
-  const listedN = order.filter(k => crew[k]).length;
-  const countLine = `<div class="crew-count" role="status">${livingN} aboard${listedN > livingN ? `, ${listedN - livingN} lost` : ""}</div>`;
-  el.innerHTML = `${countLine}<div class="crew-chips">${chips}</div>${detail}`;
+  const countLine = `<div class="crew-count" role="status">${living.length} aboard${lost.length ? `, ${lost.length} lost` : ""}</div>`;
+  el.innerHTML = `${countLine}<div class="crew-chips crew-by-${living.length % 3}">${chips}</div>${lost.length ? `<div class="crew-lost"><span>Lost</span>${lost.map(chip).join("")}</div>` : ""}${detail}`;
   const pickedKey = crewPanelDefaultPaint ? null : selectedKey;
   // Opening the board paints the first living member by default (#543); that paint must not jump-scroll.
   if (pickedKey && order.includes(pickedKey) && crew[pickedKey]) revealCrewDetail(el);
