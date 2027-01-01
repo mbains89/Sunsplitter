@@ -4,8 +4,8 @@
 //
 // - PAIR_SCENES[id]: who (the two), title and text (the page and the button), doing (what each is at, before you go in: src/ship-people.js), scene,
 //   answers [button, reply, what you'll remember], and back: a line for each answer, in the same order, said once later in the run by one of the two.
-// - It's offered (pairDoors) from the second visit of a run on, on both pages, two at most at a time, and one a run for each person. It takes one
-//   of the corridor's hours, so a run is no longer than it was. The ones from earlier runs wait (visitAge, src/free-time-again.js).
+// - It's offered (pairDoors) from the second visit of a run on, on both pages, one at a time (another after each visit),
+//   and one a run for each person. It takes one of the corridor's hours, so a run is no longer than it was. The ones from earlier runs wait (visitAge, src/free-time-again.js).
 // - Both have to be living and aboard, on terms with you, and not hurt where it takes hands or knees.
 // STATE WRITES: said_<the first word of the id> by the choices; hangouts, visits and lives_next by the door; said_back when the line is said.
 // DEATH: none. DEAD SPEECH: only the two, and the screen leaves if one of them has died. Nobody else aboard is named.
@@ -345,18 +345,12 @@ function pairHurts(id) {
   const f = state.flags;
   return PAIR_HANDS.includes(id) && (pressHandsYou() || PAIR_SCENES[id].who.some(who => pressHands(who) || f.press === "sent" && f.press_who === who || f.press === "spared" && f.press_for === who || postsHurt().some(at => at.who === who)));
 }
-// The doors, for hangoutDoors (src/free-time.js). Whoever has had one this run doesn't get another.
+// The door, for hangoutDoors (src/free-time.js). Whoever has had one this run doesn't get another.
 function pairDoors() {
-  const done = hangoutsDone(), had = done.filter(id => PAIR_SCENES[id]), taken = new Set(had.flatMap(id => PAIR_SCENES[id].who)), doors = [];
-  if (!visitsDone().length) return doors;
-  const rows = state.flags.round === "2" ? [...PAIR_IDS].reverse() : PAIR_IDS;
-  for (const id of [...rows].sort(byVisitAge)) {
-    const { who, text } = PAIR_SCENES[id];
-    if (doors.length === 2 || who.some(one => taken.has(one)) || !pairOnTerms(id) || who.some(hisShut) || pairHurts(id)) continue;
-    who.forEach(one => taken.add(one));
-    doors.push({ text, next: id, aliveAll: who, tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene, ...visitFlag(id) } });
-  }
-  return doors;
+  const done = hangoutsDone(), had = new Set(done.flatMap(id => PAIR_SCENES[id]?.who || [])), at = (visitsDone().length - 1 + 3 * (Number(state.flags.round) || 1) - 3) % PAIR_IDS.length; // each run begins at another one
+  if (!visitsDone().length) return [];
+  const id = [...PAIR_IDS.slice(at), ...PAIR_IDS.slice(0, at)].sort(byVisitAge).find(id => pairOnTerms(id) && !pairHurts(id) && !PAIR_SCENES[id].who.some(one => had.has(one) || hisShut(one)));
+  return id ? [{ text: PAIR_SCENES[id].text, next: id, aliveAll: PAIR_SCENES[id].who, tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene, ...visitFlag(id) } }] : [];
 }
 registerScenes(Object.fromEntries(PAIR_IDS.map(id => {
   const { who, scene, answers, back } = PAIR_SCENES[id];

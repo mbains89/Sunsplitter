@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SUN-PAIR-HANGOUTS-01 (src/hangouts-pairs.js): two of the crew at once in free time. Drives the real scripts.
 //   A. eight of them, two for each of the eight; each is short, three answers that pay both, and a line for each answer by one of the two;
-//   B. offered from the second visit on, on both pages, two at most, one a run for each person; not with the dead, the wary or after a broken promise;
+//   B. offered from the second visit on, on both pages, one at a time and another after each visit, one a run for each person; not with the dead, the wary or after a broken promise;
 //   C. it leaves if one of the two has died; the line comes back once, and not without both; a save takes the flags.
 import assert from "node:assert/strict";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
@@ -21,8 +21,8 @@ const bad = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], say 
       if (speaker && speaker[1] === "Sela") say(!/\\w'(t|s|m|d|ll|re|ve)\\b/.test(p.replace(/'\\w+\\.?'/g, "")), "A: Sela shortens a word: " + p); }
     for (const line of Object.values(back)) say(names.some(name => line.startsWith(name + ": ")) && hangQuoted(line).includes(" says "), "A: " + line); }
   // B.
-  start({ visits: "" }); delete state.flags.visits; say(!ids().length, "B: a first visit"); start(); const two = ids(); say(two.length === 2 && new Set(two.flatMap(id => PAIR_SCENES[id].who)).size === 4, "B: " + two);
-  say(pairDoors().every(c => freeDoWho(c).length === 2 && freeDoName(c)), "B: on both pages"); for (const id of two) { start({ hangouts: id }); say(ids().every(next => !PAIR_SCENES[next].who.some(who => PAIR_SCENES[id].who.includes(who))), "B: twice after " + id); }
+  start({ visits: "" }); delete state.flags.visits; say(!ids().length, "B: a first visit"); const two = ["quiet_sela", "quiet_sela-quiet_mira"].flatMap(visits => { start({ visits }); return ids(); }); say(two.length === 2 && two[0] !== two[1], "B: " + two);
+  say(pairDoors().every(c => freeDoWho(c).length === 2 && freeDoName(c)), "B: on both pages"); for (const id of PAIR_IDS) { start({ hangouts: id }); say(ids().length === 1, "B: none after " + id); say(ids().every(next => !PAIR_SCENES[next].who.some(who => PAIR_SCENES[id].who.includes(who))), "B: twice after " + id); }
   for (const id of PAIR_IDS) for (const who of PAIR_SCENES[id].who) for (const [what, how] of [["dead", () => kill(who, "test")], ["wary", () => { state.trust[who] = 0; }], ["a promise", () => { state.promises[who] = "broken"; }]]) { start(); how(); say(!ids().some(next => PAIR_SCENES[next].who.includes(who)), "B: " + id + ", " + what); }
   start({ visits_was: two.join("-") }); say(ids().every(id => !two.includes(id)), "B: what you've had waits");
   // C.
