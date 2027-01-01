@@ -31,6 +31,7 @@ function alarmDue(who, id) {
   if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (!corridor && !(OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id))) return false;
+  if (corridor && callsMixed() && callTurn() && scenes.act3_spine_next.choices.length < 2) return false; // SUN-OTHER-FOUR-01: the corridor would be walked past, straight into the next call
   return alarmPays(key);
 }
 function alarmBack(who, id) {

@@ -272,7 +272,7 @@ function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
   const late = Object.keys(group.entries).length - left.length; // how many have been
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
-  if (callsMixed() && state.scene === "lives_back" && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
+  if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
   return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
@@ -907,7 +907,11 @@ const LATE_WEAR_LINES = {
     `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
 };
 
-function wearsAt(id) { return state.flags.course_marks !== undefined && Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id); }
+function wearsAt(id) {
+  const call = callWears(id); // SUN-OTHER-FOUR-01
+  return state.flags.course_marks !== undefined && (call === null ? Object.prototype.hasOwnProperty.call(LATE_WEAR_LINES, id) : call);
+}
+function lateWearLine(id) { return (LATE_WEAR_LINES[id] || CALL_WEAR_LINES[id])(); }
 
 // SUN-GEMINI-FULL-04: a start that loses hull and food at its own places is charged for neither here, so it isn't told of any.
 function lateWearTakes(id) { const slip = (runTerms() || { slip: {} }).slip; return id === "faction_split" || !slip.integrity || !slip.supplies; }
@@ -931,7 +935,7 @@ function voicesInTurn(say, most, due = []) {
 
 function lateWearText(id, raw) {
   if (!wearsAt(id) || !lateWearTakes(id)) return raw;
-  return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
+  return beforeQuestion(raw, lateWearLine(id), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
 }
 // SUN-LATE-ALARMS-TALK-01: a line that joins a screen's text at its end. A screen that ends on a question keeps the question last.
 // SUN-FEWER-TAPS-01: of the things that somebody could say about your past orders, the first that's true, and only that one.

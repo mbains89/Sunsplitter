@@ -25,7 +25,13 @@ function alarmPays(key) { // never to a ship that can't pay for a choice of answ
 function callOpen(who) {
   const key = OWN_ALARMS[who];
   if (!isAlive(who) || (["tomas", "jiro", "vess"].includes(who) && !isRecovered(who)) || callsOf("calls_had").includes(who)) return false;
-  return !key || !state.flags[key] && !ownShut(who) && !nearlyAlone() && (who !== "sela" || state.embryos >= 20) && alarmPays(key);
+  return !key || !state.flags[key] && !ownShut(who) && !nearlyAlone() && (who !== "sela" || state.embryos >= 20) && alarmPaysWorn(key);
+}
+// The same, once the ship has worn a little more (lateWear), which it does as the alarm goes off.
+function alarmPaysWorn(key) {
+  const { integrity, supplies } = state;
+  state.integrity -= Math.round(integrity * LATE_WEAR.integrity); state.supplies -= Math.round(supplies * LATE_WEAR.supplies);
+  try { return alarmPays(key); } finally { Object.assign(state, { integrity, supplies }); }
 }
 // Whose is next, and who is left after that. Somebody who can't have theirs gives the place to the next who can.
 function callTurn() {
@@ -37,6 +43,34 @@ function callTurn() {
   }
   return null;
 }
+
+// The ship wears at two of its late calls (LATE_WEAR, src/state.js). It was always Elias's and Mira's. Now it's the first two that come, whoever's they are.
+// Each line says both: the hull, and the food.
+const CALL_WEAR_LINES = {
+  act3_lethal_tomas_cost: () => inTelling(
+    `Another seam has opened by the dry store, and some of the food has gone out through it.`,
+    `Two more frames have cracked on the way here. One of them was holding up the shelves in the dry store.`,
+    `Something in the hull lets go behind you, and then you can hear tins rolling.`),
+  wire: () => inTelling(
+    `The heat has already warped a frame, and the nearest of the food has cooked.`,
+    `The frame over the shelves has bent, and you can smell supper burning.`,
+    `A frame has gone soft in the heat, and a whole crate of beans has burst.`),
+  rounded: () => inTelling(
+    `The small pieces have already been through the dry store. Some of the food's outside.`,
+    `There are new dents all along the corridor, and one of them goes right through to the food.`,
+    `One of the small ones has come in through the dry store, and gone out again with some of the rice.`),
+  red_light: () => inTelling(
+    `The wet has got into a frame behind the wall, and into the food on the other side of it.`,
+    `The wall is wet as far as the dry store. It has buckled, and some of the food's spoiled.`,
+    `Behind the wall a frame has rusted through, and the water has found the flour.`),
+  good_night: () => inTelling(
+    `You can hear a frame going, and then the shelves coming down in the dry store.`,
+    `A frame cracks, and then there's food all over the galley deck.`,
+    `Something gives way aft, and there are tins rolling past the door.`)
+};
+const CALL_AT = { act3_lethal_tomas_cost: "tomas", act3_lethal_elias_order: "elias", act3_lethal_mira_board: "mira", ...Object.fromEntries(Object.entries(OWN_ALARMS).map(([who, key]) => [key, who])) };
+// true or false for the screen of a late call, and null for any other, or in a run from before this.
+function callWears(id) { return CALL_AT[id] && callsMixed() ? [0, 1].includes(callsOf("calls_had").indexOf(CALL_AT[id])) : null; }
 
 // The last run's: whose late calls came, and whose own alarm.
 const alarmLists = [1, 2, 3, 4, 5, 6, 7].flatMap(n => listsOf(CALL_KEYS, n)).map(keys => keys.join("-"));
