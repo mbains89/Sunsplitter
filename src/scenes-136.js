@@ -325,7 +325,7 @@ You find Jiro at the chart table, with one shoe on. He has the same patch of sky
 
 "These don't change," says Jiro. "This one does."
 
-There were going to be eight in his section, he tells you, and they argued about that dot for three weeks. The other seven said that it had moved since the old tables were made, and so it had to be near. He said that the old tables were wrong. He put it in writing.
+${hasMark("jiro", "bonded") ? "It's the star that the eight of them argued about for three weeks. He'd told you about the argument, and he hadn't told you which side he was on." : "There were going to be eight in his section, he tells you, and they argued about that dot for three weeks."} The other seven said that it had moved since the old tables were made, and so it had to be near. He said that the old tables were wrong. He put it in writing.
 
 "You'd have to go a very long way out to be sure," he says. "I'm a very long way out."
 
@@ -338,7 +338,7 @@ It's Jiro. He has two different shoes on. You've never seen him run.
 
 "It has moved," he says.
 
-He sits you down at the chart table, and he can't get the sheets flat fast enough. There were going to be eight in his section, and they argued about one star for three weeks. The other seven said that it had moved since the old tables were made, and so it had to be near. Jiro said that the old tables were wrong. He put it in writing.
+He sits you down at the chart table, and he can't get the sheets flat fast enough. ${hasMark("jiro", "bonded") ? "It's the one that the eight of them argued about for three weeks. He'd told you about the argument, and he hadn't told you which side he was on." : "There were going to be eight in his section, and they argued about one star for three weeks."} The other seven said that it had moved since the old tables were made, and so it had to be near. Jiro said that the old tables were wrong. He put it in writing.
 
 "From here you can see it," he says. "The far ones haven't shifted. I've checked two hundred. That one has."
 
