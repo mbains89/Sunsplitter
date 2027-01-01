@@ -6,7 +6,8 @@
 //   whoever has had the least of this run. Partners always ask (src/state.js, LATE_HOURS).
 // - Whoever is still owed after it has one line on the way to supper (leftOwed), which says how you two stand, by what happened in this run.
 // Read from the Backlog, as the crew's page is (src/crew-history.js). A run whose Backlog doesn't go back to the crisis has everybody ask, as before.
-// STATE WRITES: none.
+// STATE WRITES: flags.hour_asks, who asked (names joined with "-"), as the hour begins, and flags.supper_now, whoever the supper tells of:
+//   the Backlog isn't in every copy of a save, and the screen has to read the same after Continue.
 
 const HOUR_CRISIS = ["act3_crisis_declare", "breath_hub", "custody_hub"];
 const hourWith = (who, id) => !!crewHourTitle(who, id) || id.split("_").includes(who);
@@ -23,11 +24,17 @@ const withYou = who => !!state.romance[who] || hasMark(who, "held_only") || (["a
 const HOUR_OPEN = { lena: () => eligLena(), elias: () => eligElias(), mira: () => eligMira(), tomas: () => eligTomas(), amara: () => eligAmara(), jiro: () => eligJiro(), sela: () => eligSela(), vess: () => eligVess() };
 const HOUR_ASKS = 3; // one fewer beside somebody you're with
 function hourAsks() {
-  const open = Object.keys(HOUR_OPEN).filter(who => HOUR_OPEN[who]()), had = Object.fromEntries(open.map(who => [who, hoursHad(who, "offshift_open")])); // as it was when they asked
+  const open = Object.keys(HOUR_OPEN).filter(who => HOUR_OPEN[who]()), kept = open.filter(who => String(state.flags.hour_asks || "").split("-").includes(who));
+  return kept.length ? kept : hourDraw(open);
+}
+function hourDraw(open) {
+  const had = Object.fromEntries(open.map(who => [who, hoursHad(who, "offshift_open")])); // as it was when they asked
   if (open.some(who => !had[who])) return open;
   const yours = open.filter(withYou), rest = open.filter(who => !withYou(who)).sort((a, b) => !!had[a].late - !!had[b].late || had[a].all - had[b].all).slice(0, yours.length ? HOUR_ASKS - 1 : HOUR_ASKS);
   return open.filter(who => yours.includes(who) || rest.includes(who));
 }
+function hourBegins() { delete state.flags.hour_asks; const asks = hourAsks(); if (asks.length) state.flags.hour_asks = asks.join("-"); return asks; }
+function isHourAsks(value) { const list = typeof value === "string" ? value.split("-") : []; return list.length > 0 && list.join() === Object.keys(HOUR_OPEN).filter(who => list.includes(who)).join(); }
 const hourAsked = who => hourAsks().includes(who);
 
 // ─── Whoever you didn't go to ───
@@ -92,6 +99,7 @@ function hourAskedSela() { return state.flags.junctionChoice !== "sela" && crewW
 const LEFT_SHOWN = 2, LEFT_ENTRIES = 3; // on a screen that already opens with an answer, one of them
 // How one of them is now (ownNow) has one line at the supper. It goes to whoever has had nothing of you since the late crisis, if it can.
 function nowAtSupper() {
+  if (ownNow(state.flags.supper_now)) return state.flags.supper_now;
   const due = who => { const had = hoursHad(who); return had ? !!had.late * 1000 + had.all : 0; };
   return CREW_ORDER.filter(who => who !== "mira" && ownNow(who)).sort((a, b) => due(a) - due(b))[0] || (fileFactionLine() || !ownNow("mira") ? "" : "mira");
 }
@@ -107,6 +115,7 @@ function leftOwed(until) {
 function tellLeftOwed(at) {
   const entries = runBacklog.entries || [], hour = entries.findIndex(entry => entry.s === "offshift_open"), said = pendingChoiceReply || [];
   if (at === "reply_ready" && hour < 0) return;
+  if (at !== "reply_ready" && nowAtSupper()) state.flags.supper_now = nowAtSupper();
   const early = at !== "reply_ready" && hour >= 0 && entries.findIndex(entry => entry.s === "reply_ready") > hour && leftOwed("reply_ready")[0];
   const room = at === "reply_ready" || early ? 1 : Math.max(1, LEFT_ENTRIES - said.length);
   pendingChoiceReply = [...said, ...leftOwed().filter(line => !early || line.who !== early.who).slice(0, room)];

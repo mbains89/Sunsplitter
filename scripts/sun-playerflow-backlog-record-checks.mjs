@@ -142,8 +142,10 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         };
         // SUN-BIG-ORDERS-01: a step that is walked through may leave a line or two as well.
         const reallyStep = takeStep; takeStep = step => { if (step.told) toldNext.push(...step.told); reallyStep(step); };
+        // SUN-WHOLE-STORIES-01: and somebody you didn't go to has a line, on the way to the supper.
+        const reallyLeft = tellLeftOwed; tellLeftOwed = at => { const had = (pendingChoiceReply || []).length; reallyLeft(at); toldNext.push(...(pendingChoiceReply || []).slice(had).map(line => line.text)); };
         B.click(btn);
-        foldScreen = reallyFold; takeStep = reallyStep;
+        foldScreen = reallyFold; takeStep = reallyStep; tellLeftOwed = reallyLeft;
         const closed = runBacklog.entries[before - 1];
         if (state.scene === id && runBacklog.entries.length === before && (!closed || closed.c === null)) {
           fail(step, id, "the click did not commit"); outcome = "threw"; break;

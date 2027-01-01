@@ -12,7 +12,7 @@ registerScenes({
   offshift_open: {
     image: "images/corridor_variant.jpg",
     onEnter: () => {
-      const eligible = hourAsks(); // SUN-WHOLE-STORIES-01, src/last-hour.js
+      const eligible = hourBegins(); // SUN-WHOLE-STORIES-01, src/last-hour.js
       if (eligible.length === 0) {
         state.flags.junctionChoice = "none";
         return "faction_split";
