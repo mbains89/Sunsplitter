@@ -26,6 +26,12 @@ const STONES_ASK = {
   vess: `Is there something that you say? I don't know what people say. On Dawnbreak I just read out the list, and then I'd read it out again.`,
   lena: `I've signed every one of those certificates. I'm not reading them out as well. It was your ship. You do it.`
 };
+// And when there's only the one stone.
+const STONE_ASK = {
+  elias: `I put it up. Nobody's ever said the name out here. I tried. I can't do it.`, sela: `Somebody should say the name. I have said it to myself, every night. It is not the same as hearing it in the open.`,
+  tomas: `I thought that we might say who it's for. I'd do it myself, only I don't think that I'd get to the end of it.`, mira: `It isn't labeled. I know whose it is. I think somebody ought to say it out loud, in case I'm the only one who knows.`,
+  amara: `You can't have a stone and no name, love. At home there'd be a priest and a fight. We've neither. We've you.`, jiro: `I've marked it on the map. I had to put something next to it, and I didn't like to write STONE.`, lena: `I signed the certificate. I'm not reading it out as well. It was your ship. You do it.`
+};
 // [if they'd still do as you ask, if they're wary of you], after you've said the names and how.
 const STONES_HEARD = {
   elias: ["That's how it was. Thank you. I didn't think that you'd say that part.", "You left nothing out. I was waiting for you to. I'll stop waiting for it now."],
@@ -33,7 +39,7 @@ const STONES_HEARD = {
   tomas: ["Thank you. They'd have liked the lamps. I think that they'd have said we were making a fuss.", "Thank you, Commander. I mean that. I've wanted to hear you say it since the day it happened."],
   mira: ["That's correct. All of it. I was checking, and I'm sorry that I was checking.", "I thought that you'd round it down. You didn't. That changes my figure for you. I'll tell you by how much when I know."],
   amara: ["There. That's done right. Come here to me, you're shaking.", "I came out here to hear you get it wrong. You didn't, damn you. I've nothing to shout at. Give me your arm, the ground's desperate."],
-  jiro: ["Thank you. I'll write the names on the map, then. I've left room.", "I've known the order of events for some time. I didn't know that you did. I find that I mind you rather less."],
+  jiro: ["Thank you. I'll write it on the map, then. I've left room.", "I've known the order of events for some time. I didn't know that you did. I find that I mind you rather less."],
   vess: ["Is that what people say? That was good. I'd like somebody to do it like that for me. Not soon.", "You said how. Nobody ever says how. I was all ready to be cross with you the whole way home, and now I don't know what to do with my face."],
   lena: ["Cause of death, and who signed for it. I couldn't have written it better. Now get up, your knees are freezing to the ground.", "So you do know. I've been wondering since it happened. All right. I'll be rude to you about other things from now on."]
 };
@@ -58,7 +64,7 @@ const COLD_FOUND = {
 const COLD_TOLD = {
   jiro: `I thought that there'd be shouting. There was one question. It was about what to do with the boots.`, mira: `Somebody asked me if I was sure. I said, to one day either way. They said thank you. People don't usually say thank you for that.`, elias: `Good. Everybody knows the same thing. I can work with that.`,
   lena: `They took it well. I've known patients who took a tooth worse.`, sela: `I was afraid that it would make everybody smaller. It made them come and sit closer together.`, vess: `I liked it that it was everybody. When it's only you who knows, it gets very loud.`,
-  tomas: `I've started on the bread. If we're going to be shut in for three weeks, then there's going to be bread.`, amara: `Well, that's supper ruined. Pass me that list. I'd sooner be frightened and busy.`
+  tomas: `I've started on the bread. If we're going to be shut in for three weeks, then there's going to be bread.`, amara: `Well, that's the night's sleep ruined. Pass me that list. I'd sooner be frightened and busy.`
 };
 
 registerScenes({
@@ -70,21 +76,21 @@ registerScenes({
     text: () => {
       const lost = stonesLost(), asker = stonesAsker(), one = lost.length === 1;
       return [
-        `Day one hundred and eighteen. There are two sleds now. The second one pulls to the right. Both of the houses have come out as far as halfway, all of you, with six lamps and a pot of something.`,
+        `Day one hundred and eighteen. There are two sleds now. The second one pulls to the right. Both of the houses have come out as far as halfway, all of you, with all of the lamps.`,
         `${one ? `There's a stone here. It's flat, and it's been stood on its end in the ice, where you can see it from the sled.` : `There's a row of stones here, ${LAMPS_NUMBER[lost.length] || "a few"} of them. They've been stood on end in the ice, where you can see them from the sled.`} ${one ? "It hasn't" : "They haven't"} got anything written on ${one ? "it" : "them"}. Everybody knows who ${one ? "it's" : "they're"} for.`,
-        asker ? `${crewFirstName(asker)}: ${STONES_ASK[asker]}` : ``,
+        asker ? `${crewFirstName(asker)}: ${one && STONE_ASK[asker] || STONES_ASK[asker]}` : ``,
         `They've made a sort of half circle. They've left you the open side. You gave the orders. What do you do?`
       ].filter(Boolean).join("\n\n");
     },
     get choices() {
-      const lost = stonesLost(), hearer = stonesHearer(), sore = hearer && isWary(hearer), two = yearHere().filter(who => who !== hearer).slice(0, 2);
+      const lost = stonesLost(), hearer = stonesHearer(), sore = hearer && isWary(hearer), two = yearHere().filter(who => who !== hearer && !(lost.length === 1 && ["lena", "vess"].includes(who))).slice(0, 2);
       const how = lost.map(who => lostLine(who) || `${crewFirstName(who)} ${who === "rourke" ? "was hurt before you'd given a single order, and didn't get any farther" : "didn't get here"}.`).slice(0, 3).join(" ");
       const go = (key, text, reply, more = {}) => ({ text, next: "lamps_cold", flag: { lamps_names: key }, ...more, reply });
       return [
         go("say", `Say ${lost.length === 1 ? "the name, and how it was." : "the names, and how each was."}`, [`You say ${lost.length === 1 ? "it" : "them one at a time, and after each of them you say how it was"}. ${how}${lost.length > 3 ? ` You go on until there aren't any more stones.` : ``}`, ...lampsSay(hearer, hearer ? STONES_HEARD[hearer][sore ? 1 : 0] : "")], hearer ? { affinity: { [hearer]: sore ? 6 : 2 } } : {}),
         go("ask", "Ask everybody for one thing they remember.", [`It takes an hour. Some of it's rude. Three people tell the same story about Rourke, and no two of them agree about how it ended.`, ...two.flatMap(who => lampsSay(who, STONES_TOLD[who]))]),
         go("quiet", "Put down a stone. Don't say anything.", [`You'd brought one. You hadn't told anybody. You stand it up next to the ${lost.length === 1 ? "other" : "others"}, and it falls over, and you stand it up again.`,
-          `"Whose is that?" somebody asks. You say that it's for the ones that you didn't know about. Nobody says anything after that, and everybody stays until the pot's cold.`])
+          `"Whose is that?" somebody asks. You say that it's for the ones that you didn't know about. Nobody says anything after that, and everybody stays until the lamps are low.`])
       ];
     }
   },
@@ -109,7 +115,7 @@ registerScenes({
       return [
         go("tell", "Wake everybody. Tell both houses, now.", [`You ring the bell, and somebody rings the other one. There are people at both ends of the radio in blankets, with their hair on end. You read out the numbers, and then you stop talking.`, ...lampsSay(voice, COLD_TOLD[voice])]),
         go("check", "Let them sleep. Measure it again first.", [`You sit up with the gauges for two nights, the pair of you. It doesn't come out any better. On the third morning you tell everybody.`, `There's one question, and it isn't about the snow. "How long have you known?" You say two days. People nod. They go and count the blankets, and they don't talk to you while they do it.`], who ? { affinity: { [who]: 2 } } : {}),
-        go("finder", `Ask ${name} to tell them. ${who ? `${yearHe(who) === "he" ? "He" : "She"} found it.` : ""}`.trim(), [`${name} says that it ought to be you. You say that you'd only get a number wrong. So at breakfast ${name} stands up, in front of both houses, and does it.`, `It's done without notes. When it's over, people ask ${name} what to do first, and nobody looks round at you. It's an odd feeling. It isn't a bad one.`], who ? { affinity: { [who]: 4 } } : {})
+        go("finder", `Ask ${name} to tell them. ${who ? `${yearHe(who) === "he" ? "He" : "She"} found it.` : ""}`.trim(), [`${name} says that it ought to be you. You say that you'd only get a number wrong. So at breakfast ${name} stands up at the table, with the radio on for the other house, and does it.`, `It's done without notes. When it's over, people ask ${name} what to do first, and nobody looks round at you. It's an odd feeling. It isn't a bad one.`], who ? { affinity: { [who]: 4 } } : {})
       ];
     }
   }

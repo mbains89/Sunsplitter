@@ -65,4 +65,24 @@ refusal says its reason out loud. You can nearly always do the thing yourself, m
 
 ## Size, all estimates
 
-About 140 scenes, 65,000 words, 60 pictures and 60 checks. Part 1 is about 20 to 25 scenes with its variants.
+About 140 scenes, 65,000 words, 60 pictures and 60 checks. Parts 1 and 2 came out shorter than that: eleven scenes and ten.
+
+
+## Part two as written (days 71 to 130, `src/scenes-166.js` to `170.js`)
+
+Two houses, one life each, and the question of who may say no to whom. Who lives where comes from day 70, and one person can change houses.
+
+| Day | Scene | What you decide | Where it comes back |
+|---|---|---|---|
+| 76 | `lamps_list` | Who gets the spare heater | The night of day 90 |
+| 83 | `lamps_visit` | What you do in a house that manages without you | Trust |
+| 90 | `lamps_night` | A night with whoever you're with, near or far, one or several; or a friend on the radio | |
+| 97 | `lamps_rule` | Who has the last word between the houses | The cells, and the ending |
+| 104 | `lamps_sled` | What you say to somebody who took the sled alone | They may stay there for good |
+| 111 | `lamps_pod` | Five beans, for all of you | The last page |
+| 118 | `lamps_stones` | What you say about the dead | The ending |
+| 124 | `lamps_cold` | Who hears first that three weeks of snow are coming | |
+| 127 | `lamps_share` | Twelve power cells, and each house needs eight | Part three begins from it |
+| 130 | `lamps_page` | The snow begins | |
+
+Asking for eight for your own house only works if the houses gave you the last word on day 97, and they only do that if they've let you go on deciding since day 41.

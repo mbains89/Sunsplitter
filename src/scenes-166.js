@@ -52,7 +52,7 @@ const LAMPS_MIND = {
 const LAMPS_GOT = {
   elias: `It's in. It's running. We hadn't thought that you'd say yes. I had told them not to count on it.`,
   jiro: `It's nineteen degrees in here. I've written it down, and then I wrote it down again, because I liked it.`,
-  amara: `I've my coat off, love! I've my coat off for the first time since we moved. I won't tell you what else.`,
+  amara: `I've my coat off, love! I've my coat off for the first time since the landing. I won't tell you what else.`,
   mira: `It fits. I'd cut the bracket before I asked you. I was hoping. I don't often do that, and I'd like you to know that it was unpleasant.`,
   tomas: `There's a loaf on its way back to you on the sled. It won't be warm when it gets there. It was very warm when it left.`,
   lena: `Pink. Every nail. I've been round twice to look. Tell whoever's cold over there to wear a hat.`,
@@ -116,7 +116,7 @@ registerScenes({
         go("them", "They can have it. You'll manage with one.", [`It goes over on the sled, under two blankets. On the fourth night your own one stops. Everybody gets into the one bunk with their boots on, and nobody says I told you so until morning.`, ...lampsSay(head, LAMPS_GOT[head])], head ? { affinity: { [head]: 3 } } : {}),
         go("us", "It stays here. You'll help them mend theirs.", [`You read them the manual over the radio. It's two hundred pages long, and it takes five evenings. You can hear teeth, for the first two.`, ...lampsSay(head, LAMPS_MENDED[head])], near ? { affinity: { [near]: 1 } } : {}),
         go("share", "Ask both houses, now, over the radio.", [`It takes an hour and forty minutes, and everybody talks at once, and somebody cries, and somebody else gets the giggles. Then it's settled. They'll have it one week, and you'll have it the next.`,
-          `So every seventh day the heater goes by on the sled, past halfway, with a label on it. The label says MIND MY FEET. Nobody will say who wrote that.`])
+          `So every seventh day the heater goes by on the sled, past halfway, with a label on it. The label says MIND MY FEET. It's in three people's handwriting.`])
       ];
     }
   },
@@ -125,9 +125,9 @@ registerScenes({
   lamps_visit: {
     image: "images/room_kitchen.jpg",
     text: () => {
-      const head = lampsHead(1), there = lampsTheirs(), last = lampsQuiet(), sore = last && isWary(last), other = there.find(who => who !== head && who !== last), comp = lampsFit(lampsMine())[0];
+      const head = lampsHead(1), there = lampsTheirs(), last = lampsQuiet(), sore = last && isWary(last), other = there.find(who => who !== head && who !== last), comp = lampsFit(lampsMine())[0], love = doorPeople().find(who => there.includes(who));
       return [
-        `Day eighty-three. You walk over to ${lampsThere()}${comp ? `, with ${crewFirstName(comp)} on the other end of the rope` : `, with the sled`}. It takes most of a day. You haven't been inside since ${lampsOnShip() ? "they moved" : "you left"}.`,
+        `Day eighty-three. You walk over to ${lampsThere()}${comp ? `, with ${crewFirstName(comp)} on the other end of the rope` : `, with the sled`}. It takes most of a day. You haven't been inside since ${lampsOnShip() ? "they moved" : "you left"}.${love ? ` ${crewFirstName(love)} has hold of your sleeve before your helmet's off, and keeps it all through supper.` : ``}`,
         lampsOnShip() ? `It's four sheets of the ship, bolted together over warm rock. ${there.length === 1 ? "One person lives" : `${["", "", "Two", "Three", "Four", "Five", "Six", "Seven"][there.length]} people live`} in it. It smells of bread and feet. Everybody's in their socks, because of the floor.`
           : `They've shut off most of her, and moved into the galley. The bunks are along the wall, and there's washing over the stove. The floor still slopes. They've sawn the legs of the table to match.`,
         head ? `${crewFirstName(head)}: ${LAMPS_PROUD[head]}` : ``,

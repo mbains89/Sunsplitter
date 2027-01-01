@@ -57,6 +57,12 @@ const NIGHT = {
     sleep: `Tomas: I'd like that. We could all just lie here, and somebody could tell me what sort of day they had. I don't mind who. I'd like to drop off in the middle of it.`
   }
 };
+// The joke, in a bed with more of them in it.
+const NIGHT_HEAP = {
+  lena: `Lena: That's my ear. That's somebody's knee in my kidney. I've got a medical objection to all of it. Don't stop.`, mira: `Mira: I was working out whose foot it was. I'd narrowed it down. I don't need to know now.`,
+  amara: `Amara: It was my foot, love. I'd say sorry, only look where it's got me.`, sela: `Sela: It was my foot. I had decided not to say so. I am saying it now, because I would like everybody to go on.`,
+  vess: `Vess: Status: it was my foot. I was going to report it. I got interrupted. Please go on interrupting.`, amara_tomas: `Tomas: I think that it may have been mine. I do apologize. Is everybody comfortable? Oh. I see that you are.`
+};
 // Who you're with tonight: whoever of them lives where you do, or else the closest of those who don't.
 function lampsNightWith() {
   const { mine, theirs } = lampsSides(), loves = doorPartners(), at = key => key === "amara_tomas" ? "amara" : key;
@@ -76,15 +82,15 @@ const NIGHT_FRIEND = {
   sela: [`I am awake too. I was talking to God, and then I thought that it might be nice to talk to somebody who would answer.`, `I am not as sure of things as I sound. I thought that you ought to know, because you have sometimes done what I said.`, `Then we will both be quiet. I like that. I will say good night when I hear that you are asleep.`],
   vess: [`Hello? I saw that your channel was open. I check them all. I don't mean to. Six years. It's a habit.`, `I leave my door open at night, and then I get up and I check that everybody's still there. I go round. I count. Don't tell them.`, `All right. Open channel, nobody talking. I used to dream about this, you know. Somebody on the other end. Just there.`]
 };
-const lampsFriend = () => yearHere().find(who => yearWill(who)) || yearHere()[0] || "";
+const lampsFriend = () => lampsTheirs().find(yearWill) || lampsTheirs()[0] || ""; // on the radio, so it's somebody in the other house
 
 // Who has the last word, when two houses want two things. What it's about: the calendar. Nobody's life hangs on it, and everybody's furious.
 const RULE_HEAD = {
-  elias: `We started again at one. Day one is the day that we moved in. It was voted on. Your date's wrong here.`,
+  elias: `We started again at one. Day one is the day after the split. It was voted on. Your date's wrong here.`,
   jiro: `It's day twenty-seven here. I didn't propose it. I did draw the calendar. It's a very good calendar.`,
   amara: `It's day twenty-seven over here, love. We got sick of counting from a crash. It's our floor, and we'll count from it.`,
   mira: `It's day twenty-seven here. I know that makes two dates for one day. I've said that it'll cause an error. They voted.`,
-  tomas: `We've begun counting again, from the day we moved. It seemed a nice thing to do. I do see that it makes birthdays difficult.`,
+  tomas: `We've begun counting again, from the day that we split up. It seemed a nice thing to do. I do see that it makes birthdays difficult.`,
   lena: `It's day twenty-seven here. I get to be younger. Don't spoil it.`,
   sela: `We have begun the days again. It was my idea. I wanted one thing in this world that did not start with the ship.`,
   vess: `Status: it's day twenty-seven! We've got our own. We voted, and there's a flag. I did the flag.`
@@ -135,10 +141,10 @@ registerScenes({
       if (who.length > 1) {
         const rest = doorPeople().filter(key => lampsTheirs().includes(key));
         return [`Day ninety. ${heater} There's one bed, and you're in it with ${whatRemainsJoinNames(doorPeople().filter(key => lampsMine().includes(key)))}, and it's the warmest place for nine kilometers.${rest.length ? ` ${whatRemainsJoinNames(rest)} said good night on the radio, and then said something else. You haven't repeated it.` : ``}`,
-          NIGHT[who[0]].near[1], NIGHT[who[1]].near[1], `Somebody has put out the lamp. What do you do?`].join("\n\n");
+          ...who.slice(0, 2).map(key => key === "mira" ? `Mira: I've put my watch in a drawer. I've allowed until six.` : key === "amara_tomas" ? `Amara: Would the lot of you ever come on. I've two sides, and there's a draft up both of them.` : NIGHT[key].near[1]), `Somebody has put out the lamp. What do you do?`].join("\n\n");
       }
       const her = NIGHT[who[0]];
-      return [far ? `Day ninety. It's your turn with the sled, and you haven't got anything to carry. You've told everybody that you want to see how the runners are doing. Nobody asked.` : `Day ninety. ${heater} The others have gone to bed early, all of them, and made a good deal of noise about it.`,
+      return [far ? `Day ninety. It's your turn with the sled, and you haven't got anything to carry. You've told everybody that you want to see how the runners are doing. Somebody came on the other end of the rope, because of the rule, and has gone off to look for a biscuit.` : `Day ninety. ${heater} The others have gone to bed early, all of them, and made a good deal of noise about it.`,
         ...(far ? her.far : her.near), `You've got until morning. What do you do?`].join("\n\n");
     },
     get choices() {
@@ -156,7 +162,7 @@ registerScenes({
         const [a, b] = who;
         return [
           go("slow", "Take your time. Nobody's going to call.", [`It's dark, and everybody's hands are cold, and then nobody's are. You learn who's where by the breathing. Somebody has your mouth, and somebody has the rest of you, and they seem to have discussed it.`, NIGHT[a].slow[1], NIGHT[b].slow[1]], people),
-          go("laugh", "Ask who's got their foot in your ear.", [`There are two confessions, and neither of them is true. Then somebody starts on the ticklish one, and the whole bed is in it. The blanket goes, and then the rest goes. Nobody's laughing after that. Somebody has hold of both your wrists.`, NIGHT[a].laugh[1]], people),
+          go("laugh", "Ask who's got their foot in your ear.", [`There are two confessions, and neither of them is true. Then somebody starts on the ticklish one, and the whole bed is in it. The blanket goes, and then the rest goes. Nobody's laughing after that. Somebody has hold of both your wrists.`, NIGHT_HEAP[a]], people),
           go("sleep", "Only sleep. In a heap.", [NIGHT[a].sleep, NIGHT[b].sleep, `Nobody can move. Nobody would like to. You're the last one awake, and you lie there and count them.`], people)
         ];
       }
@@ -175,17 +181,18 @@ registerScenes({
     text: () => {
       const head = lampsHead(2), near = lampsNear(1);
       return [
-        `Day ninety-seven. Or it's day twenty-seven. It depends on who you ask. Over at ${lampsThere()} they've started the calendar again, from the day that the two houses split.`,
+        `Day ninety-seven. Yesterday the bread went over to ${lampsThere()} on the sled, and the two who took it stood outside for two hours. Nobody had been expecting them. When the hatch opened, neither of them could feel their hands.`,
+        `It was the wrong day. They've started the calendar again over there, from when the two houses split.`,
         head ? `${crewFirstName(head)}: ${RULE_HEAD[head]}` : ``,
         near ? `${crewFirstName(near)}: ${RULE_NEAR[near]}` : ``,
-        `They've both been shouting into the radio for an hour. It isn't about the calendar. There'll be a worse question than this one, sooner or later, with two houses and two answers to it.`,
+        `The two houses have been at it over the radio for an hour. There'll be a worse question than this one, sooner or later, and there'll be two answers to it.`,
         `So who has the last word, when the houses don't agree?`
       ].filter(Boolean).join("\n\n");
     },
     get choices() {
       const head = lampsHead(2), near = lampsNear(1), ok = ruleGranted(), go = (key, text, reply, more = {}) => ({ text, next: "lamps_sled", flag: { lamps_rule: key }, ...more, reply });
       return [
-        go("lamp", "Everybody votes, by lamp, one light each.", [...lampsSay(head, RULE_LAMP[head]), `So you vote on it. Lamps go up on both sides of the ice, one at a time, and somebody at each end counts. It's day ninety-seven, by a single light. Nobody will say whose.`], head ? { affinity: { [head]: 1 } } : {}),
+        go("lamp", "Everybody votes, by lamp, one light each.", [...lampsSay(head, RULE_LAMP[head]), `So you vote on it. Lamps go up on both sides of the ice, one at a time, and somebody at each end counts. It's day ninety-seven. Over there somebody takes the new calendar down, and keeps it.`], head ? { affinity: { [head]: 1 } } : {}),
         go("each", "Nobody. Each house decides for itself.", [`So there are two calendars. Somebody draws up a card, with both of them on it, and hangs it on the sled. You only have to agree about things that go on the sled.`, ...lampsSay(near, { elias: `That works until it doesn't. Then it'll be at night.`, jiro: `I've made the card in two colors. Ours is the blue.`, amara: `So we're neighbors now. Grand. I've always wanted somebody to talk about over a fence.`, mira: `Fine. I'll want it in writing who owns the sled.`,
           tomas: `I suppose that it's only like having family in the next village. I'll still send the bread.`, lena: `Good. I never did like meetings.`, sela: `It is peaceful. I do not think that it is the same thing as agreeing.`, vess: `So they're a different place. I've never been from a place before. Hello from here!` }[near])]),
         go(ok ? "you" : "each", "You. Somebody has to be able to end it.", ok ? [`You can hear them talking it over, with a hand on the microphone. It takes a long time.`, ...lampsSay(head, RULE_YES[head]), `You say that it's day ninety-seven. Both of the houses change the slate. It's very quiet on the radio.`]

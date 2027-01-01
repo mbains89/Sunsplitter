@@ -31,7 +31,7 @@ function yearSplit(how = state.flags.year_split) {
     const extra = yearLoves().filter(who => !going.includes(who) && who !== "lena" && state.flags.year_doc !== who && yearWill(who));
     warm = [...going, ...extra];
     if (doorPeople().includes("tomas") && warm.includes("amara") && !warm.includes("tomas") && warm.length + 1 < all.length) warm.push("tomas"); // he goes where Amara goes
-    if (warm.length >= all.length && extra.length) warm = warm.slice(0, -1); // somebody has to stay with the vault
+    while (all.length - warm.length < 2 && warm.length > going.length) warm = warm.slice(0, -1); // two of them have to stay with the vault
   }
   const moved = state.flags.lamps_moved; // SUN-PLANET-YEAR-02: somebody took the sled, and stayed (src/scenes-168.js)
   if (all.includes(moved)) warm = warm.includes(moved) ? warm.filter(who => who !== moved) : [...warm, moved];
@@ -130,7 +130,7 @@ registerScenes({
             : `Nobody stays. You did ask, and they did listen. The vault stays whole for now, and they take the sled.` ] },
         { text: "Say that you're coming too. You want to live on warm ground.", next: "year_month", flag: { year_split: "along" }, reply: [
           `Nobody speaks. Then somebody gets up, and fetches another bag, and puts it down by the door with the rest.`,
-          come.length || left.length ? `${come.length ? `${yearNames(come)} ${yearIs(come)} going where you're going.${come.includes(childWho()) ? ` ${crewFirstName(childWho())} rides on the sled, because of the baby.` : ``}` : ""}${come.length && left.length ? " " : ""}${left.length ? `${yearNames(left)} ${yearIs(left)} staying on the ship. You've promised to walk over every week. It's nine kilometers, and you'll do it.` : ""}`
+          come.length || left.length ? `${come.length ? `${yearNames(come)} ${yearIs(come)} going where you're going.${come.includes(childWho()) ? ` ${crewFirstName(childWho())} rides on the sled, because of the baby.` : ``}` : ""}${come.length && left.length ? " " : ""}${left.length ? `${yearNames(left)} ${yearIs(left)} staying on the ship. You've promised to walk over as soon as you can. It's nine kilometers, and you'll do it.` : ""}`
             : `"Well, I'm not carrying your boots," somebody says. That seems to settle it.`,
           along.ship.length ? `${yearNames(along.ship)} ${along.ship.length === 1 ? "comes" : "come"} out as far as the end of the lamps to see you go. When you look back there's still a light there.` : `You leave one lamp on in the hatch.` ] }
       ];

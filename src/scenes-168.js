@@ -21,14 +21,14 @@ function sledWho() {
 }
 const SLED_NOTE = {
   vess: `GONE OUT. BACK. (PROBABLY.) STATUS: FINE.`, sela: `I have taken the sled. I did not ask, because you would have been kind about it, and I would have stayed.`, amara: `Don't be cross. Be a bit cross. A.`,
-  jiro: `Left at 05:40. Bearing 040. I have taken two bottles and my own pencil.`, tomas: `There is porridge. I have only gone to see how they are. Please don't worry. Please eat the porridge.`,
+  jiro: `Left at 05:40. Usual bearing. I have taken two bottles and my own pencil.`, tomas: `There is porridge. I have only gone to see how they are. Please don't worry. Please eat the porridge.`,
   mira: `Sled: 1. Me: 1. Air: 2 bottles. I've signed for it.`, elias: `Gone over. Air for two days. I know the rule. I wrote it.`, lena: `Don't wait up. Don't come after me. Doctor's orders.`
 };
 const SLED_WHY = {
   vess: `I wanted to see if I could go somewhere all by myself, and have somebody be there at the end of it. I never did the second part before. They were there! They were all out on the step!`,
   sela: `I have always gone where somebody sent me. I wanted to know if I could go without. I was frightened the whole way, and I sang, and nobody heard it, and I was very proud.`,
   amara: `I wanted to see the color of that ground, love, and I wanted to do one thing in my life that nobody had signed for. I'd have asked you, only you'd have said be careful.`,
-  jiro: `I've drawn that line on the map every night for two months. I wanted to be on it. I can't defend it. I was eleven minutes early, if that helps.`,
+  jiro: `I've drawn that line on the map every night for two months. I wanted to walk it once by myself. I can't defend it. I was eleven minutes early, if that helps.`,
   tomas: `They'd had the same soup for nine days. I could tell from how they said good night. I thought about it until about four in the morning, and then I thought, well, go, then.`,
   mira: `Their relay's been clicking. I could hear it over the radio. It was every night, and nobody else could hear it, and I couldn't stand it. It took me two minutes to fix.`,
   elias: `I told myself that I was checking their door. The door's fine. I wanted to see them. I didn't know how to put that on a list.`,
@@ -79,7 +79,7 @@ registerScenes({
         SLED_NOTE[who] || ``,
         near ? `${crewFirstName(near)}: ${{ elias: `Nobody goes out alone. That's the first rule. I'm putting my boots on, and I know there's nothing to do in them.`, mira: `There's only the one sled. Nobody can go after ${he === "he" ? "him" : "her"}. I should have built two.`, lena: `If ${he} falls over, ${he} lies there. I'm saying it so that we've all stopped thinking it.`,
           tomas: `I'll keep something hot. I don't know what else one does. I'd keep something hot for a week.`, amara: `I'll murder ${he === "he" ? "him" : "her"}. I'll hug ${he === "he" ? "him" : "her"}, and then I'll murder ${he === "he" ? "him" : "her"}.`, jiro: `There's air for two days, and it's a day's walk. The numbers are all right. I've done them three times, and I'm still standing here.`,
-          sela: `I heard the hatch. I thought that I had dreamed it. I ought to have got up.`, vess: `I left the channel open. It's just breathing. But it's good breathing. It's in step.` }[near]}` : `There's nobody else in the house to say it to. You say it anyway.`,
+          sela: `I heard the hatch. I thought that I had dreamed it. I ought to have got up.`, vess: `I've tried every channel. There's only the hum. I'd like to say that it's a good hum.` }[near]}` : `There's nobody else in the house to say it to. You say it anyway.`,
         `There's nothing you can do but wait. It's eleven hours. Then the radio comes on.`,
         head ? `${crewFirstName(head)}: ${{ elias: `${name} is here. Walking, talking. Ten fingers.`, jiro: `${name} has arrived. It's ten past five. I thought you'd want the time.`, amara: `We have ${name}, love. In one piece, and eating. You can breathe out.`, mira: `${name} is here. The sled's fine. So is ${name}. I should have said those the other way round.`,
           tomas: `${name} is with us, and sitting down, and has had some soup.`, lena: `Got ${name}. I've checked. Cold, stupid, and perfectly healthy.`, sela: `${name} is here. I wanted to tell you before I did anything else.`, vess: `${name} is here! Status: here! I saw the lamp first!` }[head]}` : ``,
@@ -91,9 +91,9 @@ registerScenes({
       const go = (key, text, reply, more = {}) => ({ text, next: "lamps_pod", flag: { lamps_sled: key }, ...more, reply });
       return [
         go("back", "Come home tomorrow, with somebody on the rope.", [...lampsSay(who, SLED_BACK[who]), `${name} is back the next night. There's a new rule on the hook by the morning, in ${yearHe(who) === "he" ? "his" : "her"} writing. ASK, it says. NOT FOR LEAVE. JUST SO WE KNOW.`]),
-        go("why", "Ask why. Just that.", [...lampsSay(who, SLED_WHY[who]), `You say that you'd have come, if you'd been asked. "I know," says ${name}. ${who === "sela" ? `"That is why I did not ask."` : `"That's why I didn't."`} It's the best laugh that the two houses have had together.`], who ? { affinity: { [who]: 3 } } : {}),
+        go("why", "Ask why. Just that.", [...lampsSay(who, SLED_WHY[who]), `You say that you'd have come, if you'd been asked. "I know," says ${name}. ${who === "sela" ? `"That is why I did not ask."` : `"That's why I didn't."`} You can hear somebody over there putting down a cup.`], who ? { affinity: { [who]: 3 } } : {}),
         ...(rest.length && !love ? [go("stay", `${name} can stay there. You'd manage.`, [...lampsSay(who, SLED_STAY[who]), `There's an empty bunk, and everybody walks round it for a week. Then somebody puts the onions on it.`], { flag: { lamps_sled: "stay", lamps_moved: who }, affinity: { [who]: 2 } })]
-          : [go("stay", `Stay as long as you want to. Then come home.`, [love ? `There's a long quiet. "Three days," says ${name}. "Then I'm coming home to you. I only wanted to have gone."` : `There's a long quiet. "Three days," says ${name}. "I only wanted to have gone."`, `It's three days. You meet the sled at halfway, and you walk the rest of it together.`], who ? { affinity: { [who]: 2 } } : {})])
+          : [go("stay", `Stay as long as you want to. Then come home.`, [love ? `There's a long quiet. "Three days," says ${name}. "Then I'm coming home to you. I only wanted to have gone."` : `There's a long quiet. "Three days," says ${name}. "I only wanted to have gone."`, `It's three days. You meet the sled at the last lamp, and you walk in together.`], who ? { affinity: { [who]: 2 } } : {})])
       ];
     }
   },
@@ -104,7 +104,7 @@ registerScenes({
     text: () => {
       const who = podWho(), heads = podHeads();
       return [
-        `Day one hundred and eleven. ${podHere() ? `You're called to come and look, in the middle of breakfast.` : `The radio comes on in the middle of breakfast. It's ${lampsThere()}, and they're all talking at once.`} In ${podHere() === lampsOnShip() ? `the tray by the stove` : `the crate by the warm rock`} the first pod has opened.`,
+        `Day one hundred and eleven. ${podHere() ? `You're called to come and look, in the middle of breakfast.` : `The radio comes on in the middle of breakfast. It's ${lampsThere()}, and they're all talking at once.`} In ${podHere() === lampsOnShip() ? `the box by the stove` : `the crate by the warm rock`} the first pod has opened.`,
         who ? `${crewFirstName(who)}: ${POD_SAYS[who]}` : ``,
         `There have been beans before, on the way here. Those grew on the ship's light and the ship's water, in the ship's own trays. This one came up in ground. Somebody broke black rock with a hammer, and mixed it with what was in the bucket, and waited.`,
         `There are five beans, and there are ${LAMPS_NUMBER[heads] || heads} of you. What do you say?`
