@@ -209,7 +209,15 @@ async function ship(browser, home, width, height, text) {
   if (text === "standard") {
     await page.evaluate(`${set} state.integrity = 8; state.flags.crisis = "cut"; showScene("dry_hull", { resume: true }); ${last} revealSettledAt = 0; activateGameplayChoice(gameplayChoiceButtons().find(btn => /Try to hold it/.test(btn.textContent)));`);
     await page.waitForFunction(() => state.scene !== "dry_hull" && turnPages);
-    assert.deepEqual(await page.evaluate(() => { const first = [freeTimeOn(), turnPages.length > 2, turnAt]; turnNext("pointer"); return [...first, turnAt]; }), [true, true, 0, 1], "a page of the answer is passed over on the way to free time");
+    assert.deepEqual(await page.evaluate(() => { const first = [freeTimeOn(), turnPages.length > 2, turnAt]; document.querySelector("#story > .scene-text > p:not(.turn-past, .turn-ahead)").click(); return [...first, turnAt]; }), [true, true, 0, 1], "a tap on the words turns one page of the answer on the way to free time, and passes none over");
+    // SUN-NEXT-UPDATE-01: what happens at ten is said in free time too, whole, and in place of its one line of story. What a thing to do in a room takes is said before it's done.
+    await page.evaluate(`${set} state.supplies = 17; showScene("act3_spine_next"); ${last}`);
+    await page.waitForTimeout(250);
+    const warned = await page.evaluate(() => ({ told: state.flags.dry_told, read: [...document.querySelectorAll("#story > .scene-text > p")].filter(p => p.offsetHeight).map(p => [p.textContent, p.scrollHeight <= p.clientHeight + 1]) }));
+    assert.ok(warned.told === "food" && warned.read.length === 1 && /If the stores get to ten/.test(warned.read[0][0]) && warned.read[0][1], `${size}: the warning isn't read in free time: ${JSON.stringify(warned)}`);
+    assert.deepEqual((await over()).found, [], `${size}, free time with a warning`);
+    const engine = await page.evaluate(() => { const was = state.scene; document.querySelector(".ship-todo[data-place=engine]").click(); return [state.scene === was, document.querySelector(".ship-look .choice-btn")?.textContent]; });
+    assert.deepEqual(engine, [true, "Mend the hullGo outside and mend the hull.Takes two evenings"], `${size}: what a room holds is shown first`);
   }
   await page.context().close();
 }
