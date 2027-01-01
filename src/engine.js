@@ -2442,7 +2442,7 @@ function paintCrewPanel(selectedKey) {
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
-      (selectedKey === k ? " selected" : "") + (crewPanelDefaultPaint ? " by-default" : "");
+      (selectedKey === k ? (crewPanelDefaultPaint ? " selected by-default" : " selected") : "");
     return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? `<b>${name}</b>` : crewCardHtml(k, name, word, think)}</button>`;
   };
   // SUN-CREW-GRID-01: a card for everybody living, as large as their number allows, and the names of the lost in a line under them.
