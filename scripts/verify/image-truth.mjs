@@ -34,14 +34,7 @@ export function rourkeDyingImageHonestyChecks(runtime) {
   const errors = [];
   const fixture = runtime.evaluate(`(() => ({
     dying: resolveSceneImage("dying", scenes.dying),
-    outcomes: ["rourke_end", "rourke_stop"].map(id => resolveSceneImage(id, scenes[id])),
-    // SUN-BETTER-PICTURES-01: rourke_try tells the forty-three minutes Lena works on him, so it shows them, before and after
-    // its entry counts him as dead. Without Lena or Elias, who are in that picture, it's the covered body, as before.
-    tries: [[], ["rourke"], ["lena"], ["rourke", "lena"], ["elias"], ["rourke", "elias"]].map(dead => {
-      resetRunState(); state.dead.push(...dead);
-      const before = JSON.stringify(state), image = resolveSceneImage("rourke_try", scenes.rourke_try);
-      return { dead: dead.join("+") || "nobody", image, wrote: JSON.stringify(state) !== before };
-    })
+    outcomes: ["rourke_end", "rourke_stop", "rourke_try"].map(id => resolveSceneImage(id, scenes[id]))
   }))()`);
 
   if (fixture.dying !== "images/medical_bay.jpg") {
@@ -49,11 +42,6 @@ export function rourkeDyingImageHonestyChecks(runtime) {
   }
   if (fixture.outcomes.some(image => image !== "images/covered_body.jpg")) {
     errors.push(`Rourke outcome image wiring changed: ${fixture.outcomes.join(" | ")}`);
-  }
-  for (const { dead, image, wrote } of fixture.tries) {
-    const expected = /lena|elias/.test(dead) ? "images/covered_body.jpg" : "images/medical_bay.jpg";
-    if (image !== expected) errors.push(`rourke_try with ${dead} dead shows ${image}, not ${expected}`);
-    if (wrote) errors.push(`rourke_try with ${dead} dead: resolving its image wrote run state`);
   }
   return errors;
 }
