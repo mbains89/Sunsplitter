@@ -855,7 +855,7 @@ const SPARE_PARAGRAPHS = {
   act2_tether_manifest: [130, ["It's all written down", "stock count by Friday", "off a manifest", "before the stock list does"]],
   vess_signal: [130, ["ear against our wall", "She has our number", "what we're short of"]],
   vess_boarding: [5, ["because the vault has the power", "as if it were somebody that she knew", "stops in it for a second with her eyes shut", "puts one hand out into it", "You're feeding something", "The warm air has got to her", "Is it all right?", "something hot", "gives her a cup", "She coughs, and tells you what time", "She has it back at once", "She puts it right"]],
-  priority_planet: [110, ["That's a prognosis"]],
+  priority_planet: [110, ["Fourteen months. That's longer"]],
   // SUN-FEWER-TAPS-01: the small scenes keep their words, and these paragraphs are left out. To put one back, take it off its list.
   // The number is how many paragraphs the screen may have before anything goes.
   sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "Nobody has asked whose blanket", "Anybody can count to twenty-three",

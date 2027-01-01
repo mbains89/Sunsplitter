@@ -112,7 +112,7 @@ function tomasOpinionChoices(others) {
   if (tomasLineOpen()) out.push({ text: "\"Everybody in a line. What we can carry in five minutes, we keep.\"", flag: { alarm_tomas: tomasSaysNo() ? "line" : "carried" }, next,
     effects: { supplies: -4, integrity: -3 }, requires: { supplies: { min: 4 }, integrity: { min: 13 } }, alive: "tomas", affinity: { tomas: 4 }, reply: [
       { who: "tomas", text: `You stand all down the corridor, and pass things. Tomas has to say what goes into the next pair of hands. Then you let the rest of it go.` },
-      { who: "tomas", text: `Tomas: Fourteen kinds. There were more. Fourteen's a garden.` }] });
+      { who: "tomas", text: `Tomas: Fourteen kinds. There were more. Still, that's a different supper every night for a fortnight.` }] });
   if (leftWithNothing("tomas", others, "act3_lethal_tomas_cost", "act3_lethal_tomas_end")) out.push({ text: "Let it go. We'll all eat less.", flag: { said_tomas: "annex", alarm_tomas: "less" }, next, alive: "tomas", least: true, effects: whatThereIs({ supplies: 8 }), reply: [
     `The bolts go by themselves in the end. Nobody has given an order.`,
     { who: "tomas", text: `Tomas: That's that, then, Commander. I'll do the sums for supper.` }] });

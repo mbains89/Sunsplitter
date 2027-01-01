@@ -52,7 +52,7 @@ const OUTSIDE = {
   jiro: {
     hull: `Jiro had nineteen days of this through a window. Every plate goes down square to the one before. Then he points his torch, without looking down, at a star like all the others. "That's the one I used," he says. "When I was down to one."`,
     dark: `"I reported to it," Jiro says. "The star. Every four hours I gave it our position. It was the only other party on the channel." You hear him check his clip. "On day twelve I told it we'd be fine. I had no data for that."`,
-    say: { text: "\"You weren't wrong.\"", reply: `"I was early," Jiro says. "That's a separate category of error." And then, after a second or two: "Thank you."` },
+    say: { text: "\"You weren't wrong.\"", reply: `"I was early," Jiro says. "By seven days." And then, after a second or two: "Thank you."` },
     hush: `In the dark, quietly, Jiro gives the star your position. He gives the heading and the spin. At the end he adds one item that was never in the old reports: "Two aboard this section."`
   },
   sela: {
@@ -66,7 +66,7 @@ const OUTSIDE = {
     hush: `You say nothing. Beside you, Sela lifts one thumb and covers a star with it, and uncovers it, and covers it again, like somebody making sure that a lamp works.`
   },
   vess: {
-    hull: `Vess hangs from the rail by her knees and lays bead as fast as you can hand her the plates. "Six years," Vess says. "Nobody ever handed me one before. It's twice as fast. That's just arithmetic. But still."`,
+    hull: `Vess hangs from the rail by her knees and lays bead as fast as you can hand her the plates. "Six years," Vess says. "Nobody ever handed me one before. It's twice as fast. Next one. Come on. Next one."`,
     dark: `"This is where I'd sing," Vess says. "On Dawnbreak, when the lamp cut out. To check that the radio worked." The answer after that is slow in coming, as slow as she gets. "I hadn't started. I only noticed just now that I hadn't."`,
     say: { text: "\"Sing anyway.\"", reply: `She does. It's a jingle for a cargo line, with half of the words missing. Her voice cracks on the high part, so she goes back and does the high part again.` },
     hush: `You listen to each other breathe. After a minute Vess says, very quietly, "Radio check." You tell her that you read her. Nobody says anything else until the lamp comes back.`

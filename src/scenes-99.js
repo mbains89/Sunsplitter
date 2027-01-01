@@ -84,7 +84,7 @@ Somebody has mashed your dinner. Nobody will say who. It's been mashed with grea
         if (isAlive("amara")) t += `\n\nAmara has brought you a leaf. "Tuck it in beside it," she says. "It doesn't do a thing. But you'll be thinking about the leaf."`;
         if (isAlive("elias")) t += `\n\n"I've seen it done with a door," says Elias, in passing. He says it every time he passes.`;
         if (isAlive("mira")) t += `\n\nMira is making something in the drive gallery. She puts a cloth over it when you come in.`;
-        if (isAlive("sela")) t += `\n\nSela has asked whether you would like somebody to sit up with you. "It is worst at four," she says. "Everything is. It is not only teeth."`;
+        if (isAlive("sela")) t += `\n\nSela has asked whether you would like somebody to sit up with you. "It is worst at four," she says. "I am awake at four. It would be no trouble."`;
         return `${t}
 
 You've got a ship to run, and there's a very small argument going on in the corridor about whether soup should be hot or cold.`;
