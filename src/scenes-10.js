@@ -127,7 +127,7 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
     text: () => {
       let t = `The water stays in the tanks, and you come in at eleven meters a second.`;
       if (isAlive("mira")) {
-        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. There ought to be a number for anything soft on the other side of them. I've looked, and nobody wrote one down. I'd like it noted that I'm furious."`;
+        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. I don't know what it'll do to the plants behind them. I've looked, and nobody ever wrote that down. I'd like it noted that I'm furious."`;
       }
       if (isAlive("amara")) {
         t += `\n\n"It's a greenhouse, Commander," says Amara. She hasn't called you "love," and she hasn't raised her voice. "You're going to catch a greenhouse by running into it. I want you to have heard somebody say so."`;

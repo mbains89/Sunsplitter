@@ -42,7 +42,7 @@ ${miraByHand(`Mira: Or somebody mends it, by hand, at the board in there, with t
     if (!isWary("mira") && state.romance.mira && state.pursuit.mira) {
       t += `\n\nMira takes off her command key, and puts it in your hand.
 
-Mira: I'm going in. You can stop me with the reserve, or with the collar. You can't stop me with the rest of it. That's private. Private isn't a veto.`;
+Mira: I'm going in. You can stop me with the reserve, or with the collar. You can't stop me because of the two of us. I told you that it isn't a veto.`;
     }
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`
       : hasMark("mira", "people_first") ? `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair. I've done that sum twice, and it comes out different.`
@@ -114,7 +114,7 @@ mira_root_cause: {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
     let t = `The drive bay's cooling down. You kept Mira out of it, and the ship paid for that. She watches the board until the line has been flat for five minutes. Then she turns round.\n\n`;
     if (state.pursuit.mira) {
-      t += `Mira: I handed you my key, and I told you that private isn't a veto. You kept me out all the same. The log says what you spent. It doesn't say why.\n\n`;
+      t += `Mira: I handed you my key, and I told you not to decide it because of the two of us. You kept me out all the same. The log says what you spent. It doesn't say why.\n\n`;
     } else {
       t += `Mira: I told you that I could stop it if you let me go in. You kept me out. The log says what you spent on that. It doesn't say why.\n\n`;
     }

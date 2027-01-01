@@ -23,8 +23,8 @@ He wriggles his toes, and he waits, as if there might be all evening.`,
     let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}
 
 Tomas: It was the seed or me, out there in the annex. I did it with a pencil, every morning. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
-    if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So there's two of us in that sum now. I'm not asking the Commander, then. I'm asking whoever it was that picked up the pen.`;
-    return t + `\n\nHe puts the lid on the tin, and he looks at that instead of at you.\n\nTomas: It'll be your turn with the pencil one day, and it'll have faces on. Which would you save, the people or the vault?`;
+    if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So you lied for me, and now there's two of us in it. I'm not asking the Commander, then. I'm only asking you.`;
+    return t + `\n\nHe puts the lid on the tin, and he looks at that instead of at you.\n\nTomas: One day you'll have to choose like that, and it'll be all of us. Which would you save, the people or the vault?`;
   },
 
   competence_watch: () => {
@@ -213,9 +213,9 @@ ${miraByHand(`Mira: Or somebody goes in, and brings the pumps together by hand. 
 
 She takes the command key off over her head. She puts it in your hand, and shuts your fingers on it.
 
-Mira: I'd go in. You've got two other ways to stop it. The rest is private, and that isn't a veto.`;
+Mira: I'd go in. You've got two other ways to stop it. Don't decide it because of the two of us.`;
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. It's still up on the board. I'd like to hear you read it out.`
-      : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one. I'm also the spare part.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one of them. I'm also the only one who can mend this.`
       : `
 
 Mira: It has to be me. Only I can tell which pump is lying. I meant to teach somebody.`; // SUN-FEWER-TAPS-01: one of the three
@@ -232,7 +232,7 @@ Mira: It has to be me. Only I can tell which pump is lying. I meant to teach som
     t += `\n\n`;
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There are more bowls out than there are people.\n\nTomas: That's Amara's, and that's Sela's. I never sat down with either of them.${table.length ? ` I did with ${names}. I put ${table.length > 1 ? "those" : "that one"} out last.` : ``}\n\n`;
-    else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. You'd be amazed what you can hold up with a bowl.\n\n`;
+    else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. I can't get out of the habit of setting a place.\n\n`;
     return t + `Tomas: I can't go on telling them that it's free, being kind. One of these nights I'm going to cry into somebody's supper. I'd sooner that you knew first.
 
 Tomas: Next time, don't tell me it's settled. Tell me who paid.
@@ -270,14 +270,14 @@ Mira: The two pumps have fallen out, and they're shoving at each other. The cuto
 
 Mira: The sealed reserve goes in, all of it, and the cold cracks the weld. Or we cut the collar, and the whole loop goes over the side. We don't get that piece of the drive back.
 
-${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. That one mends it. It takes longer than the suit's good for. I've done the subtraction.`)}`;
+${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. That one mends it. It takes longer than the suit's good for, so I wouldn't come back out.`)}`;
     if (!isWary("mira") && state.romance.mira && state.pursuit.mira) t += `
 
 Her command key is on a cord round her neck. She takes it off, and puts it round yours, and gets it to hang straight.
 
 Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't ask.`;
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I wrote it on the board, because I agreed with you. I still do. It's harder to read from here.`
-      : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when it's one of the people who's the part.`
+      : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when one of them's the only way to mend it.`
       : `
 
 Mira: You'd need to know what they sound like when they're about to stop. I'm the only one who's ever sat and listened.`; // SUN-FEWER-TAPS-01: one of the three
@@ -294,8 +294,8 @@ Mira: You'd need to know what they sound like when they're about to stop. I'm th
     t += `\n\n`;
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There's a crate by the door with cups on it. The tea in them has gone cold.\n\nTomas: One's for Amara, and one's for Sela. We were never at a table together, not on this ship.${table.length ? ` I was with ${names}. I pour ${table.length > 1 ? "theirs" : "that one"} last.` : ``}\n\n`;
-    else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it. The tea has gone cold.\n\nTomas: I still pour for ${names}. It's somewhere to put the tea.\n\n`;
-    return t + `Tomas: I'm who they come to. There isn't one of those for me. There's a bottom to this, and I've had my foot on it.
+    else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it. The tea has gone cold.\n\nTomas: I still pour for ${names}. It would feel rude to stop.\n\n`;
+    return t + `Tomas: I'm who they come to. There isn't one of those for me. I don't think that I can do it for much longer.
 
 Tomas: So don't come and tell me that there was nothing else for it. Say who it cost. I can still stand up under that, if it's true.
 

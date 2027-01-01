@@ -85,7 +85,7 @@ Amara: You've a favorite, love. It's Sela. I do the watering in here. I know wha
       // SUN-PAIR-WORDS-01: the words in L-020's register are kept.
       return `Elias gives the watch report in whole sentences. He never does that. There's nothing in any of them. When he has finished, he doesn't go.
 
-"You never asked what the job was for," he says to the bulkhead. "It was Mira."
+"You never asked who I do this for," he says to the bulkhead. "It was Mira."
 
 He squares up the report with the edge of the desk. After that it's "Commander," and nothing on either side of it.
 
@@ -126,7 +126,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
       t += {
         stopped: `Tomas: Rourke. It says: Treatment stopped, by order. I wasn't here to be asked about that. I keep a list as well, and he goes on it, by name.
 
-Lena: He had a chest full of the docking ring. He'd had the last of the stabilizers already. The order changed what time it was.`,
+Lena: He had a chest full of the docking ring. He'd had the last of the stabilizers already. The order changed when he died. It didn't change whether.`,
         stayed: `Tomas: It says that somebody sat with him. That's the first thing I've seen on this ship that I'd have done myself. I keep a list as well, and he goes on it, by name.
 
 Lena: He had a chest full of the docking ring. He was lost when I first looked at him. Somebody sat down, and I was glad of it, and it isn't medical.`,
@@ -138,7 +138,7 @@ Lena: I knew at minute one. I went on knowing it for forty-two more. Put the min
 Lena: He had a chest full of the docking ring. He'd have died of it whoever was in charge.`;
       t += `
 
-Tomas: I count everybody who was ever on the ship. If you leave out the dead, it isn't a count. It's a menu.
+Tomas: I count everybody who was ever on the ship. I don't take people off because they've died.
 
 Lena turns the board face down.
 

@@ -172,7 +172,7 @@ He has a pencil behind his ear. You can see him wanting to use it.`,
       { text: "\"She's done six years of nights. Send her to bed, Elias.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { rounds: "bed" }, affinity: { vess: 3 },
         reply: [{ who: "elias", text: `"You heard," says Elias, and Vess goes, faster than she means to. He finishes the round. Then he comes back and sits down on the deck outside her hatch with his sewing. "Thirteen," he says, when you go past. "I'm watching the wall."` }] },
       { text: "Wait until Vess has gone ahead. \"What are you training her for?\"", next: "lives_back", effects: { integrity: 1 }, flag: { rounds: "asked" }, trust: { elias: 5 },
-        reply: [{ who: "elias", text: `He gets to the end of the row before he answers. "For when you send me through a door, Commander," says Elias. "Somebody should know which one it was."` }] }
+        reply: [{ who: "elias", text: `He gets to the end of the row before he answers. "In case you send me through a door, and I don't come back," says Elias. "Somebody has to know the round."` }] }
     ]
   },
 
