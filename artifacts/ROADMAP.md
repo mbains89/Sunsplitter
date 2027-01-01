@@ -762,6 +762,7 @@ The same "Yes to each" approved the big events coming in a different order each 
 - What cannot move stays: the opening, the vault, the lower ring, the vault choice, Vess coming aboard, the last crisis, the Last Off-Shift and the final order.
 - A run that is short of hull, stores or Cohesion goes back to the written order, so that no event arrives when nothing on it can be paid for.
 - Scenes keep pointing at each other in the written order. `eventHandoff` in `src/state.js` sends the player to this run's next event, so a new scene needs to know nothing about it.
+- **Whose emergencies (L-120, 2027-01-01, SUN-OTHER-FOUR-01, `src/whose-alarms.js`).** In a new run the three late events are two of Tomas's, Elias's and Mira's and one of Amara's, Jiro's, Sela's and Vess's, in any order, and another of those four has an emergency earlier, as an own story. The next run has the other two of the four, and whoever was left out of the three. `calls_drawn` and `calls_left` hold the draw, `calls_had` who has had theirs, and `alarms_was` whose last run had. Somebody who can't have theirs gives the place to another. The ship wears at the first two late calls, whoever's they are. A new emergency of one person's needs its key in `CALL_KEYS`, its wear line, and a row in `SHIP_ALARMS`.
 
 ### The course map, 2026-12-24 (L-068)
 
@@ -978,7 +979,7 @@ Manraj, 2026-12-30 11:07 UTC: "What else can we do to make the characters person
 - **One thing without asking** (SUN-OWN-STORY-01, `src/scenes-145.js` and `146.js`). Each of the eight does something that nobody told them to, and it's about what they want (`src/crew-word.js`, `want`). You answer, and some weeks later you see what your answer did. Seventeen short scenes: at most 80 words before the buttons, and an order first on each button.
 - **Equal turns.** Somebody came to you by themselves four times in a run before this, and still does. The draw (`drawOwn`, `src/state.js`) gives a run four people and the next run the other four, so everybody has the same share over any two runs. Whoever has two stories gets the one they haven't had lately. Runs are the same length.
 - **To start one by tapping somebody**: `ownReady(who)` says whether somebody has something for you, and which scene it is. It is there for free time (SUN-THE-TURN).
-- **Whose alarm it is** (SUN-WHOSE-ALARM-01, L-109, `src/scenes-148.js`). An emergency that is one person's own mistake, and they say so while it's going on. Lena, Elias, Mira and Tomas had one each. Now Amara, Jiro, Sela and Vess do. A run has one of the four at most, in the place of a quieter story of the same person's, so runs are the same length. Some weeks later you see what it did to them. Nobody can die in one.
+- **Whose alarm it is** (SUN-WHOSE-ALARM-01, L-109, `src/scenes-148.js`). An emergency that is one person's own mistake, and they say so while it's going on. Lena, Elias, Mira and Tomas had one each. Now Amara, Jiro, Sela and Vess do. A run has one of the four at most (two since L-120), in the place of a quieter story of the same person's, so runs are the same length. Some weeks later you see what it did to them. Nobody can die in one.
 
 ### Sela's circles are a secret map, 2026-12-28 (L-098)
 
