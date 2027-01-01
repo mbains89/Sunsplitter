@@ -11,7 +11,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   for (let run = 0; run < 60; run++) {
     Math.random = seededRandom(300 + run * 17); beginFreshCampaign({}); // SUN-OTHER-FOUR-01: with the last run's in mind (alarms_was)
     const keys = state.flags.own.split("-"), alarms = keys.filter(key => ALARMS.includes(key));
-    if (alarms.length > 1) errors.push("two alarms in one run: " + keys); if (!alarms.length) without++;
+    if (alarms.length > 1) errors.push("two alarms in one run: " + keys); if (!alarms.length && !calmRun()) without++; // SUN-FEWER-EMERGENCIES-01: the first run has none on purpose
     for (const key of alarms) drawn[key] = (drawn[key] || 0) + 1;
     last = [{ ...state.flags, ...Object.fromEntries(keys.map(key => [ownFlag(key), "x"])) }];
   }
