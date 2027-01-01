@@ -88,9 +88,9 @@ function sharedEndingLine(near, title = "") {
 // Somebody who doesn't come to the door any more, and the order that did it.
 function coldOpening(who) { return `${crewFirstName(who)} used to look for you at the end of the watch.`; }
 function coldReason(who) {
-  const f = state.flags, last = f.prom_line_other;
+  const f = state.flags, last = LIVING_CREW_KEYS.find(key => orderedIn(key, "lost the shared medical line to Lena")); // not prom_line_other: Amara's test writes that over
   if (state.promises[who] === "broken") return {
-    lena: `That stopped when you ${last && !isAlive(last) ? `let ${crewFirstName(last)} die to keep her` : `let somebody die to keep her`}. She'd asked you for one thing, and it was that you wouldn't.`,
+    lena: `That stopped when you ${last ? `let ${crewFirstName(last)} die to keep her` : `let somebody die to keep her`}. She'd asked you for one thing, and it was that you wouldn't.`,
     mira: `That stopped when you gave everybody's vote to a rule book. You'd told her that whoever was alive would decide.`,
     amara: `That stopped when you opened a vent with somebody breathing behind it. You'd given her your word.`,
     sela: `That stopped when you let frightened people take the vault away from her. You'd told her that you wouldn't.`,
