@@ -196,8 +196,8 @@ export function accessibilityRuntimeChecks(runtime) {
     errors.push(`status announcement drifted: ${JSON.stringify(fixture)}`);
   }
   if (fixture.crewExpanded !== "true") errors.push("Crew disclosure did not announce expanded state");
-  if (fixture.endingAlt !== "Landfall ending illustration." || fixture.remainsAlt !== "Landfall ending illustration.") {
-    errors.push(`ending alternatives are not tied to the player-facing ending: ${JSON.stringify(fixture)}`);
+  if (fixture.endingAlt !== "The Sunsplitter coming down over a sea of cloud." || fixture.remainsAlt !== fixture.endingAlt) {
+    errors.push(`ending alternatives do not say what the ending's picture shows: ${JSON.stringify(fixture)}`);
   }
   return errors;
 }
