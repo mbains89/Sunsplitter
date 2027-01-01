@@ -354,20 +354,21 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
 
   act3_reckoning_cut: () => {
     const f = state.flags;
-    let t = `Before the torch is lit, somebody says, "Listen." There's a tapping on the other side of the metal. It's Jiro, and he's giving you the time.
+    const silent = f.blister_trouble === "quiet" && f.blister_end; // trouble_quiet: everybody has just listened for it, and it didn't come
+    let t = `${silent ? "" : `Before the torch is lit, somebody says, "Listen." There's a tapping on the other side of the metal. It's Jiro, and he's giving you the time.
 
-It takes six hours to cut through to him. ${isAlive("elias")
+`}It takes six hours to cut through to him. ${isAlive("elias")
       ? f.elias_power === "limited"
         ? `Elias wouldn't light the torch until he'd had it from you as an order. Now he has it, and he won't let anybody spell him.`
         : `Elias has the torch, and he won't let anybody spell him.`
-      : `You pass the torch along when your arms go.`} Then the last edge drops, and the tapping stops.
+      : `You pass the torch along when your arms go.`} Then the last edge drops${silent ? "" : ", and the tapping stops"}.
 
 It's all paper in there, hung up on a wire, like washing. He has worked out where he was every four hours, for ${blisterDays()} days. He won't come out until you've got every sheet.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has
     t += firstSaid( // SUN-FEWER-TAPS-01: one of these, and Tomas
       f.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nThen he's out, and he looks for two people who aren't there. He doesn't ask. He looks at you until you have to look at something else.`,
       f.burn_unverified && `\n\nJiro: Somebody flew here on my old numbers.\n\nHe holds out his hand for the burn log, and he reads it standing up. When he gives it back, he looks a little pale.`,
-      isAlive("sela") && `\n\nSela has chalked the days on the deck where he steps out. They're in fives, with four left over.`);
+      isAlive("sela") && `\n\nSela has chalked the days on the deck where he steps out. They're in fives, ${blisterDays() === "twenty" ? "and it comes out even" : "with four left over"}.`);
     if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is at the back. "Rourke died," he says. He'd meant there to be more to it than that. He goes before anybody can help him.`;
     else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas isn't there. He'd sent back that he was busy, and he hadn't said what with.`;
     return `${t}\n\nJiro: We aren't lost. I'd like to say that first. It's only that there's nothing near us. Shall I show you?`;

@@ -194,7 +194,7 @@ registerScenes({
   behind_vault: {
     image: "images/corridor_vault_ajar.jpg",
     get text() {
-      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long.`;
+      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long, except at the near end of the bunks, where one heater has been left on, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
       if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
       return `${t}\n\n${isAlive("mira") ? `Mira: I've measured. There's room for us, and for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
@@ -202,8 +202,8 @@ registerScenes({
     get choices() {
       const then = { next: "intimacy_window" }, evening = { evening_from: privateHours() };
       return [
-        { ...then, text: "The garden. It would die out there.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
-          reply: [`What's left of the garden goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
+        { ...then, text: "The garden. It would do better in here.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
+          reply: [`As much of the garden as will fit goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
         { ...then, text: "A curtain. People need to be alone.", flag: { behind: "curtain", ...evening }, trust: { lena: 2, sela: 4 },
           reply: [`It goes across the far end, with room behind it for two, if they like each other. By the next day there's a list for it.`, { who: "sela", text: `Sela: I have put my name down for the curtain. I only want to read. Nobody believes me.` }] },
         { ...then, text: "Nothing. Leave room to lie flat.", flag: { behind: "flat", ...evening }, trust: { lena: 5, mira: 2 },

@@ -182,15 +182,18 @@ function drawNight(runs, day) {
   state.flags.night = nightJoin(NIGHT_PARTS.map(pick)) || "none";
 }
 
-// What there is to notice in the scene on screen, or null.
-function nightClueAt(sceneId) {
-  const found = nightList(state.flags.night_found);
+// What there is to notice in the scene on screen, or null. Continue (`again`) has the one that was looked at on this screen too,
+// so that it can be read, and asked about, after the phone dropped the page.
+let nightAgain = false;
+function nightClueAt(sceneId, again) {
+  const found = again ? [] : nightList(state.flags.night_found);
   const id = nightList(state.flags.night).find(key => NIGHT_CLUES[key].at === sceneId && !found.includes(key));
   return !id || (NIGHT_CLUES[id].who && !isAlive(NIGHT_CLUES[id].who)) ? null : id;
 }
 // Called by showScene for every screen, resumed or not, so every telling of a scene has it.
-function nightText(sceneId, text) {
-  const id = nightClueAt(sceneId), see = id && NIGHT_CLUES[id].see;
+function nightText(sceneId, text, again) {
+  nightAgain = !!again;
+  const id = nightClueAt(sceneId, nightAgain), see = id && NIGHT_CLUES[id].see;
   if (!see) return text;
   state.flags.night_met = nightJoin([...nightList(state.flags.night_met), id]);
   // A scene that ends on what you're asked keeps that last.
@@ -199,7 +202,7 @@ function nightText(sceneId, text) {
 }
 // "Look closer", for the list of what can be asked on a screen (src/conversation.js): [] or one.
 function nightAsks(sceneId) {
-  const id = nightClueAt(sceneId), clue = NIGHT_CLUES[id];
+  const id = nightClueAt(sceneId, nightAgain), clue = NIGHT_CLUES[id];
   return clue ? [{ say: clue.look, does: !!clue.does, answer: nightAnswer(id), asked: () => nightLook(id) }] : [];
 }
 function nightAnswer(id) {

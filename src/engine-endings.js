@@ -335,7 +335,8 @@ const NUMBER_WORDS = "none one two three four five six seven eight nine ten elev
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // up to a hundred
 function landfallSaid(cost, need) {
-  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !(why === "willing" && isWary("jiro")), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
+  // Somebody else reads it out when Jiro is wary of you: on the same screen he asks for that (LAST_ORDER_NO, src/opinions.js).
+  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !isWary("jiro"), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
   if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
@@ -470,10 +471,10 @@ function buildLandfallRouteText(shape, planet) {
     : f.landfall_first === "dead" ? `${dead.length > 1 ? `The first words spoken on this world were the names of people who did not reach it. They were let through the hatch ahead of you, one at a time.` : `The first word spoken on this world was the name of somebody who did not reach it. ${dead[0]} went through the hatch ahead of you.`}\n\n`
     : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
   const many = numberWord(visibleLivingCrewCount() + 1);
-  text += endingTold([`There's enough left in the vault to begin with, and there are ${many} of you to begin it.`, `There are ${many} of you, and there's enough left in the vault to make a start.`,
+  text += state.embryos >= 100 ? `There's a full vault to begin with, and there are ${many} of you to begin it.` : endingTold([`There's enough left in the vault to begin with, and there are ${many} of you to begin it.`, `There are ${many} of you, and there's enough left in the vault to make a start.`,
     `You counted what's left in the vault, and then you counted heads. It's enough to begin with, and there are ${many} of you to do it.`]);
   if (shape === "future") text += ` When there was only power for the vault or the people, you gave it to the vault, and people were cold for a long time. Now they're carrying it down the ramp, a rack at a time, by hand. Nobody lets anybody hurry.`;
-  else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and they're both thin.`;
+  else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and ${state.embryos < 100 ? `they're both` : `only one of them is`} thin.`;
   const after = [ledEndingLine(), crisisAfterLine(true)].filter(Boolean).join(" "); // ledEndingLine: SUN-OWN-ENDINGS-01
   if (after) text += `\n\n${after}`;
   if (winterEndingText()) text += `\n\n${winterEndingText()}`; // SUN-FIRST-WINTER-01
@@ -940,7 +941,7 @@ function crisisAfterLine(ground, vault = true) {
     bled: `There's always somebody who wakes up on the hour, and feels about for a valve that isn't there.`,
     bath: `When people can't sleep, they still go and lie down on the tiles in the baths, with their faces to the painted sea. That's where the air was good first.`
   }[f.breath_answer] || {
-    possession: `To save the ship, you sent the heat through the ring where the crew slept. The paint has never stuck there since, and nobody goes barefoot.`,
+    possession: `To save the ship, you sent the heat through the ring ${f.vault_sacrifice === "behind" ? "with some of them asleep in it" : "where the crew slept"}. The paint has never stuck there since, and nobody goes barefoot.`,
     thawed: vault && `The outer racks are empty, where the heat went. Somebody dusts them.`,
     severed: isAlive("mira") ? `Mira still picks up hot pans with the wrong hand. Somebody has to tell her.` : `Mira's cut is still there in the spine, very straight. People put a hand on it as they go by.`,
     shared: !vault ? (sela ? `Sela still wears her key to the vault. There's nothing aboard that it opens.` : `You still have both keys to the vault. There's nothing aboard that they open.`) : sela ? `There are two keys to the vault. Sela wears hers. You've never had to ask her for it, and you've both thought about what you'd say.` : `There are two keys to the vault. You have both of them now. It isn't what either of you meant.`,
@@ -1101,10 +1102,10 @@ function endingClosing(title) {
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
     : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
-  const closing = (near.who !== "vess" || state.flags.vess_intimate || state.flags.circle_evening === "vess") && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+  const closing = (near.who !== "vess" || vessNight()) && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
-    : near.who === "vess" && near.partner && !state.flags.vess_intimate && state.flags.circle_evening !== "vess" ? CLOSING_VESS_WAITING
+    : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);

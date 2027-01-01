@@ -191,12 +191,13 @@ They're at the back of the commissioning log. She has marked the place with a fe
     t += pri === "future" ? `\n\nYou've always said that this was for the ones in the vault.${elias ? ` Elias has stopped counting, to see if you'll say it now.` : ``}`
       : pri === "living" ? `\n\nYou've always said that the living come first.${elias ? ` Elias goes on counting the others.` : ``}`
         : `\n\nYou've kept them both going until now. It was a good trick, and it's over.`;
+    if (behindOpen()) t += `\n\nMira: Or there's the gap at the back of the vault, where its heat comes out. It's a meter wide, and it's thirty-one degrees. We'd all fit.`; // SUN-BEHIND-VAULT-01
     const last = `${{
       cut: "I've turned down everything that turns down. ",
       burn: "There are no capacitors to burn this time. ",
-      risk: "I looked for a third way. "
+      risk: behindOpen() ? "" : "I looked for a third way. "
     }[f.power] || ""}${elias && pri !== "future" ? "Elias, I can see it. Stop reading it out. " : ""}`;
-    return `${t}\n\n${mira ? `Mira: ${last}The vault, or the ring?` : `Which one do you bring back?`}`;
+    return `${t}\n\n${mira ? `Mira: ${last}${behindOpen() ? `The vault, the ring, or the gap?` : `The vault, or the ring?`}` : `Which one do you bring back?`}`;
   },
 
   // SUN-SECOND-TELLING-02: the boots first, or the needle first.,
