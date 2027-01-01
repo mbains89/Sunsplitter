@@ -61,11 +61,9 @@ registerScenes({
     image: "images/hydroponics.jpg",
     onEnter: () => alarmStart("amara"),
     get text() {
-      return `You smell smoke, and there's no alarm.
+      return `You smell smoke, and there's no alarm. Behind the seedling shelves Amara is hitting a fire with a wet sack.
 
-There's a fire behind the seedling shelves. Amara is hitting it with a wet sack.
-
-"It's my wire," she says. "The seedlings were cold, so I ran them a heater. I took the wire off the fire alarm." She doesn't stop hitting it. "I meant to put it back${isWary("amara") ? "" : ", love"}. I meant to tell you."
+"It's my wire," she says. "I took it off the fire alarm, to heat the seedlings. I meant to put it back${isWary("amara") ? "" : ", love"}. I meant to tell you."
 
 The fire has found the air duct. The duct goes to the bunks, and people are asleep there.${ownOpinionLine("amara")}`;
     },

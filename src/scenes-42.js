@@ -33,7 +33,7 @@ Elias: So who did say you could?`;
 
 const STORES_KEPT = {
   lena: { has: `Lena has a tin of mints in the drawer with the death certificates.`, item: `Lena's mints`, gift: `One morning there's a mint on top of your duty sheet.` },
-  mira: { has: `Mira has nine ration bars taped up under her console, each with a date on it, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
+  mira: { has: `Mira has nine ration bars taped up under her console, for the days that she forgets supper.`, item: `Mira's nine ration bars`, gift: `One night there's half a ration bar on your console, cut very straight.` },
   amara: { has: `Amara has a jar of chilis in oil. It came through the tube inside her coat.`, item: `Amara's chilis`, gift: `One evening your paste tastes of chili, and nobody will say why.` },
   sela: { has: `Sela has a tin of boiled sweets. They were for the children on the congregation's list.`, item: `Sela's tin of sweets`, gift: `One night there's a boiled sweet on your pillow, wrapped twice.` }
 };
@@ -311,27 +311,27 @@ Or she can burn the drive capacitors, and everybody keeps their lights.\n\nMira:
     get text() {
       const f = state.flags, who = storesKeepers();
       // SUN-GRIPPING-ALARMS-01: it's Elias who has walked past it, hungry, every night.
-      let t = isAlive("elias") ? `Elias shuts the door behind him before he says it. He has never done that.\n\n"Two people are keeping food back," he says. "I go past both of them on my rounds, every night. I'm hungry then. I haven't touched it. I'd like to know if that was stupid."\n\n` : ``;
+      let t = isAlive("elias") ? `"Two people are keeping food back," says Elias. "I go past them every night, and I'm hungry then. I haven't touched it. I'd like to know if that was stupid."\n\n` : ``;
       t += who.length === 2 ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}` : `Two people have been holding back a little food.`;
-      t += ` ${f.priority === "ration" ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
-        : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.`
-          : `It wouldn't feed the ship for a morning.`}`;
-      if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them yourself, all at once."`;
       const last = {
-        together: `You said that this crew would hold together. You hadn't thought that it would come down to this.`,
-        hard: `There are six rules on the wall, and your name is under them.`,
-        watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One" : "Each"} of the two was on his list already. He hasn't said so. He has only waited a moment, in case you do.` : ``
+        together: `You said that this crew would hold together.`,
+        hard: `There are six rules on the wall, over your name.`,
+        watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One" : "Each"} of the two was on his list already. He hasn't said so.` : ``
       }[f.leadership];
-      return last ? `${t}\n\n${last}` : t;
+      t += ` ${last || (f.priority === "ration" ? `You wrote the notice yourself. No private stores, it says.`
+        : f.planet === "committed" ? `Fourteen months is a long time to share a thing.`
+          : `It wouldn't feed the ship for a morning.`)}`;
+      if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them all."`;
+      return t;
     },
     get choices() {
       const who = storesKeepers();
       const each = n => Object.fromEntries(who.map(k => [k, n]));
       const items = who.map(k => STORES_KEPT[k].item).join(", and ");
       return [
-        { text: "Take the food. Nobody keeps their own.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, trust: each(-6), reply: [`${isAlive("elias") ? "Elias does it" : "It's done"} at the evening meal, in front of everyone, and nobody raises their voice.`, ...(items ? [`${items}. They look very small on the big table. "Ship's stores," says ${isAlive("elias") ? "Elias" : "somebody"}. Nobody touches them for an hour.`] : [])] },
-        { text: "Let them keep it, and say nothing.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, trust: each(4), reply: [{ who: "elias", text: `"Notice what?" says Elias. On his next round he goes past both of the hatches, and he doesn't turn his head. You can hear his stomach from the end of the corridor.` }] },
-        { text: "Tell everybody, and let them vote on it.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`It takes forty minutes and gets louder than you'd expected: rations by need, rations by work, rations by nobody's business. The vote is for one common store. One hand stays down, and nobody looks to see whose.`, { who: "elias", text: `Elias gets his supper that night with everybody else's. Somebody has given him the big spoon. He looks at it for a while, and then he eats every bit of it, standing up.` }] },
+        { text: "Take the food. Nobody keeps their own.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, trust: each(-6), reply: [`${isAlive("elias") ? "Elias does it" : "It's done"} at the evening meal, in front of everyone.${items ? ` ${items}. They look very small on the big table. Nobody touches them for an hour.` : ``}`] },
+        { text: "Let them keep it, and say nothing.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, trust: each(4), reply: [{ who: "elias", text: `"Notice what?" says Elias. On his next round he doesn't turn his head. You can hear his stomach from the end of the corridor.` }] },
+        { text: "Tell everybody, and let them vote on it.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`It takes forty minutes, and it gets loud. The vote is for one common store. One hand stays down, and nobody looks to see whose. At supper somebody has given ${isAlive("elias") ? "Elias" : "the last of them"} the big spoon.`] },
         ...talkOffer("stores")
       ];
     }

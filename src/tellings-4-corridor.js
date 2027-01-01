@@ -34,12 +34,12 @@ Tomas: It was the seed or me, out there in the annex. I did it with a pencil, ev
   competence_watch: () => {
     let t = `For nine hours, nothing breaks. After the first two of them, people start to look worried.\n\n`;
     const say = {};
-    if (isAlive("mira")) say.mira = `Mira has the auxiliary grid balanced. She has pulled up a stool, and she's watching it the way you'd watch a dog that has gone too quiet.\n\n`;
-    if (isAlive("jiro")) say.jiro = `Jiro has taken a fix. The star catalog is nine years old, but nobody has told the stars. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
-    if (isAlive("amara")) say.amara = `There's a tray that was written off as dead, and this morning it has eleven seedlings in it. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
-    if (isAlive("lena")) say.lena = `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label, and put them in order, with a good deal of room in between.\n\n`;
-    if (isAlive("sela")) say.sela = `Sela is wiping the frost off every canister in the cold rack, so that the labels can be read. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
-    return t + voicesInTurn(say, 3) + `The kettle works. It has a whistle, it turns out, and it goes right round the ring, and people come out of doors to look.`;
+    if (isAlive("mira")) say.mira = `Mira has the auxiliary grid balanced. She's watching it the way you'd watch a dog that has gone too quiet.\n\n`;
+    if (isAlive("jiro")) say.jiro = `Jiro has taken a fix. "That's us," he says, and he shows you a dot. He has shown it to everybody.\n\n`;
+    if (isAlive("amara")) say.amara = `There are eleven seedlings in a tray that was written off as dead. "Who wrote that?" says Amara. She turns the card over, and it's her own writing. "Eejit," she says to it.\n\n`;
+    if (isAlive("lena")) say.lena = `Lena's cabinet was built to hold four hundred vials. She has nine. She has given every one of them a label.\n\n`;
+    if (isAlive("sela")) say.sela = `Sela has been through the cold rack. "This one was behind the others," she says. "Nobody would have looked for it until we needed it." She puts it at the front.\n\n`;
+    return t + voicesInTurn(say, 2) + `The kettle works. It has a whistle, and people come out of doors to look.`;
   },
 
   pair_fix_track: () => `You can hear them before you get there. It isn't shouting. It's two people reading numbers aloud, and neither of them will stop first.
@@ -315,17 +315,13 @@ Object.assign(THIRD_LATE, {
   // scenes-80.js
   refuse_ring: () => `There's something new on Elias's rounds sheet. ENGINEERING, it says. WENT ROUND. PLUS 40 SECONDS. It says it for every watch, for eight days.
 
-So you go and look. There's a strip of yellow tape across the engineering deck. Mira is behind it, with her arms folded.
+So you go and look. There's a strip of yellow tape across the deck. Mira is behind it, in front of the yellow circle under her console.
 
-"He can do his rounds without coming in here," says Mira. "I timed it."
+"I didn't complain," says Elias. "I wrote it down."
 
-"I didn't complain," says Elias. He has stopped with his toes just short of the tape, holding a tray of relays. "I wrote it down."
+"When you vented the ring, he was standing well clear of the panel, and he asked for it," says Mira. "I've looked for a fault to mend. There isn't one. I can't work with him."
 
-"You gave the order to vent the ring," Mira says to you. "I was at the board. He was standing well clear of the panel, and he asked for it." She still hasn't looked at him. "I've looked for a fault to mend. There isn't one. I can't work with him."
-
-There's a yellow circle on the underside of her console. She has put herself in front of it.
-
-Elias sets the tray down, and pushes it over the line with one foot.`,
+Elias pushes a tray of relays over it, with one foot.`,
 
   coat_done: () => {
     const others = CREW_ORDER.filter(who => who !== "elias" && isAlive(who)).length;
