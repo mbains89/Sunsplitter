@@ -69,8 +69,8 @@ function dryFate(choice) {
 const DRY_CAUSES = {
   hull: [["crisis", "cut", 14, "cut the lower ring open to get people out"], ["hydro", "full", 10, "took power from the ship to light the growing bay"], ["crisis", "self", 8, "went in through the lower ring yourself"],
     ["power", "burn", 8, "used up the drive's spare parts"], ["coolant", "medical", 8, "gave the coolant to the medbay, and not to the pump"], ["feedstock", "food", 8, "made food out of what could have sealed the hull"],
-    ["vault_sacrifice", "future", 7, "kept the vault warm, and let the rest of the ship freeze"], ["power", "risk", 6, "ran the power on a repair that wasn't safe"], ["signal", "chase", 4, "turned the ship round for a voice on the radio"]],
-  food: [["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
+    ["vault_sacrifice", "future", 7, "kept the vault warm, and let the rest of the ship freeze"], ["power", "risk", 6, "ran the power on a repair that wasn't safe"], ["priority", "sleep", 6, "let everybody sleep, and let the hull wait"], ["signal", "chase", 4, "turned the ship round for a voice on the radio"]],
+  food: [["crisis", "lent", 12, "spent the stores on getting two people out of the lower ring"], ["signal", "light", 10, "left a week of food out there for a voice on the radio"], ["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
     ["feedstock", "seal", 8, "sealed the hull with what could have been food"], ["crisis", "self", 8, "used up the stores getting people out of the lower ring"], ["priority", "repairs", 6, "put the repairs first"], ["vault_sacrifice", "future", 6, "kept the vault warm, and let the rest of the ship go short"]]
 };
 function dryCause(kind) {

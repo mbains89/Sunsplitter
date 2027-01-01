@@ -47,6 +47,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (mine.length && !mine.every(k => whatRemainsFacts().join(" ").includes(HABITS[k].fact))) r.errors.push("What Remains forgets " + two);
   }
   for (const v of habitValues()) { resetRunState(); setHabits(v.split("-").reverse().join("-")); if (state.flags.habits !== v) r.errors.push("order " + v); saveGame(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.flags.habits !== v) r.errors.push("Continue loses " + v); }
+  // A full screen doesn't get another button: the habit's own stands where the order does that it copies (SUN-LATER-UPDATE-01).
+  resetRunState(); setHabits("joker"); const at = HABITS.joker.at.status, own = list("status"), spare = { text: "x", next: "status" };
+  for (const n of [HABIT_ROOM_FOR - 1, HABIT_ROOM_FOR]) {
+    const before = [...own]; while (before.length < n) before.push(spare); const after = habitChoices("status", before), i = after.findIndex(c => c.tag === "joker"), full = n === HABIT_ROOM_FOR;
+    if (after.length !== (full ? n : n + 1) || i !== (full ? before.findIndex(c => at.as({ ...c, flag: c.flag || {} })) : n)) r.errors.push("with " + n + " buttons the habit's is number " + i + " of " + after.length);
+  }
   resetRunState(); setHabits("nonsense-hands-nosy-joker"); r.capped = state.flags.habits; resetRunState(); setHabits(""); r.none = state.flags.habits === undefined; setHabits("liar"); playAgain(); r.again = state.flags.habits;
   for (const k of Object.keys(r.met)) r.met[k] = r.met[k].size;
   return r;
