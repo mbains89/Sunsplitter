@@ -68,7 +68,7 @@ function opinionReasons(who) {
   const all = OPINION_REASONS.filter(([is, moves]) => moves[who] && is(state.flags)).map(([, moves, words]) => ({ by: moves[who], words }));
   if (state.promises[who] === "broken") all.push({ by: -30, words: "You broke your promise." });
   if (state.promises[who] === "kept") all.push({ by: 14, words: "You kept your promise." });
-  if (weekList("week_cold").includes(who) && !weekSeen().includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by once, and didn't come." }); // SUN-WEEKS-01
+  if (weekList("week_cold").includes(who) && !weekSeen().includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
   return all.sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
 }
 function opinionScore(who) {

@@ -65,8 +65,8 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   dense(); state.flags.junctionChoice = "vess"; row.selaNotAttended = crewEpilogues();
   dense(); state.flags.junctionChoice = "none"; row.selaNoHour = crewEpilogues();
   // SUN-RECAP-HONESTY-01: the custody receipt is Elias's own word, and only a living Elias said it.
-  dense(); state.crisisPath = "custody"; row.eliasReceipt = crewEpilogues();
-  dense(); state.crisisPath = "custody"; kill("elias", "held the line"); row.eliasDeadReceipt = crewEpilogues();
+  dense(); state.crisisPath = "custody"; state.flags.custody_answer = "possession"; row.eliasReceipt = crewEpilogues();
+  dense(); state.crisisPath = "custody"; state.flags.custody_answer = "possession"; kill("elias", "held the line"); row.eliasDeadReceipt = crewEpilogues();
   dense(); kill("jiro", "vented with the lower ring"); kill("amara", "vented with the lower ring"); row.denseDead = crewEpilogues();
   // Purity and rendering.
   dense(); const before = JSON.stringify(state); const a = crewEpilogues(), b = crewEpilogues();
