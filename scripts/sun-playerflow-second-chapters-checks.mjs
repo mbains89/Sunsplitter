@@ -7,7 +7,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const errors = [], WHO = Object.keys(OWN_STORIES), LATE = ["tomas", "jiro", "vess"], words = text => text.split(/\\s+/).filter(Boolean).length, r = { lengths: {}, screens: 0 };
   const start = (dead, flags) => { resetRunState(); Object.assign(state.flags, { own: "", priority: "repairs", vault_sacrifice: "living", signal: "study", lives_next: "act3_spine_next", ...flags });
-    for (const w of LATE) state.recovered[w] = true; state.dead = ["rourke", ...dead]; for (const w of state.dead) state.deathCause[w] = "test"; };
+    for (const w of LATE) state.recovered[w] = true; state.dead = ["rourke", ...dead]; for (const w of state.dead) state.deathCause[w] = "held the line"; };
   const plain = value => typeof value === "function" ? value() : value;
   const read = (id, dead, at) => {
     const scene = scenes[id], text = plain(scene.text); r.screens++;
@@ -55,6 +55,14 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     state.flags[first] = scenes[first].choices[0].flag[first]; if (twoOr(first) !== first) errors.push(who + "'s chapter is lost when " + other + " dies");
     // After the first story comes this one.
     start([], { own_was: OWN_STORIES[who][0] }); if (quietStory(who, [OWN_STORIES[who][0]]) !== first) errors.push(who + ": not the next in turn"); if (quietStory(who, []) === first) errors.push(who + ": comes before the first");
+  }
+  // Whoever died in between has left something, once.
+  for (const who of Object.keys(TWO_LEFT)) for (const c of [0, 1]) for (const alone of [false, true]) {
+    start(alone ? WHO.filter(w => w !== "sela") : [who], { own: "unfit-mugs-ladle-pot", ["two_" + who]: scenes["two_" + who].choices[0].flag["two_" + who], breath_answer: "racks" });
+    if (!LIVES_BEATS.two_left.due("spine_late")) errors.push(who + " died, and has left nothing");
+    state.scene = "spine_late"; state.flags.lives_next = "spine_late"; showScene("two_left"); if (state.scene !== "two_left") { errors.push("two_left doesn't open for " + who); continue; }
+    if (!scenes.two_left.text.startsWith(TWO_LEFT[who])) errors.push("two_left is about somebody else than " + who);
+    makeChoice(scenes.two_left.choices[c]); if (!validImportedSnapshot(snapshotState())) errors.push("two_left: a save isn't taken"); if (LIVES_BEATS.two_left.due("spine_late")) errors.push("two_left comes twice");
   }
   return { errors: [...new Set(errors)], r };
 })())`));

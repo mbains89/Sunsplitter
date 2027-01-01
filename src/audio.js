@@ -29,7 +29,7 @@ const SOUND_SCENE_BEDS = {
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor:`door_six aboard_alarm date_vess wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play wakeup_morning lost_crate lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum intro_elias
+  corridor:`two_left door_six aboard_alarm date_vess wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play wakeup_morning lost_crate lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum intro_elias
     past_leak crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end

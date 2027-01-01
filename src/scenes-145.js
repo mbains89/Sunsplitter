@@ -68,7 +68,7 @@ function twoBeats() {
   return Object.assign({}, ...Object.keys(OWN_STORIES).map(who => ({
     [`two_${who}`]: { cast: [who], due: id => ownDue(who, id, `two_${who}`) },
     [`two_${who}_end`]: { cast: [who], due: id => ownBack(who, id, `two_${who}`, `two_${who}_end`) }
-  })), { two_mira_on: { cast: ["mira"], due: () => false } });
+  })), { two_mira_on: { cast: ["mira"], due: () => false }, two_left: { cast: [], due: id => hisLate(id) && !state.flags.two_left && !!twoGone() } });
 }
 
 livesAhead({ // scenes-139.js

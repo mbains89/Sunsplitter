@@ -694,6 +694,7 @@ const SCENE_HEADS = {
   before_late: "Somebody knows about your old life || What do you do?",
   pair_shield_cold: "The watch board | Elias stays behind after his report || Do you go in?",
   sunlamp_late: "Sela and Mira, and the yellow light || What do you say?",
+  two_left: "Something that one of the crew wrote || Do you take it with you?",
   ...twoTable("heads") // SUN-SECOND-CHAPTERS-01, src/second-chapters.js
 };
 
