@@ -75,7 +75,7 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
     } else {
       t += `The drive schematic is still up on three cracked screens. The chair in front of them has been pushed in.\n\n`;
     }
-    if (isAlive("elias")) t += `Elias is leaning in the hatch. "It's nice and warm up in the ring," he says. "That comes out of the package's battery, an hour at a time."`;
+    if (isAlive("elias")) t += `Elias is leaning in the hatch. "It's nice and warm up in the ring," he says. "That comes out of the restart package's battery, an hour at a time."`;
     return t.trimEnd();
   },
 
@@ -100,7 +100,7 @@ ${shape === "future" ? `They all think that they know which it'll be. Whenever i
   arc_future_3: () => {
     let t = `It takes two keys to open the cascade records. You have one. The other one is on the ground.\n\n`;
     t += isAlive("mira")
-      ? `"The lock is very good," says Mira. "The wall that it is in belongs to Maintenance." She has it open in four minutes. She was looking for a drive table, and this isn't one.\n\n`
+      ? `"The lock is very good," says Mira. "The wall that it's in belongs to Maintenance." She has it open in four minutes. She was looking for a drive table, and this isn't one.\n\n`
       : `But the lock was put in by one department, and the wall was put in by Maintenance, and there's a panel. It ought to be drive tables in there, and it isn't.\n\n`;
     t += `It's a guest list. It has drafts. There's a timetable for the boarding, and a column that says who goes first, and a graph of the air running out. The graph has a date on it, and the date is weeks before the sirens. The people at the pads were told hours. A few of them were told two days, to stop them running. Somebody upstairs had already done the seating.\n\n`;
     if (isAlive("jiro")) t += `Jiro goes down the column with a pencil. "It isn't a list of who was near," he says. "It's a spread. One of each. You'd do the same with rocks."\n\n`;
@@ -314,7 +314,7 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
       isAlive("lena") && f.crisis === "vent" && `Lena: I can treat thin, and I can treat half blind. I couldn't treat the lower ring.`,
       was)}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-      t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
+      t += `\n\n"The beds are holding," says Amara, low, only to you. "So is your line in my book. I read it over when the air's thin."`;
     }
     return `${t}\n\n${mira ? `Mira: Do we go back for him?` : `Do you go back for him?`}`;
   },
@@ -525,7 +525,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
     let t = `Brother Tomas's annex went in the breach. It's four kilometers astern, lit up green. Plants don't turn on lamps.`;
     const was = `${{
       future: `You've ${lately}let the corridors go cold, for people who'll need somebody to show them how to grow things. There he is.`,
-      living: `You've ${lately}spent some of the vault, to keep everybody warm. You'd counted everybody, and you were out by one.`
+      living: `You've ${lately}spent some of the vault, to keep everybody warm. You'd counted everybody, and you hadn't counted him.`
     }[f.vault_sacrifice] || (jiro ? `You've had Jiro home for days. There were two of them out there, and only one of them had a way to knock.` : `From the window it's about as big as the light over a fire exit.`)}`;
     if (mira) t += `\n\nMira: After nine hours you can't dock with it. To match it, we throw out eleven hundred liters.`;
     else t += `\n\nThe board gives it nine hours. After that it starts to roll, and nothing can dock with it. To match it, you'd have to throw eleven hundred liters of the reserve water out of the back of the ship. That's as low as the number goes.`;
@@ -554,7 +554,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
       isAlive("sela") && `Sela: He has been keeping a garden for people who could not see it. I would like to tell him that we can see it now.`,
       was)}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-      t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
+      t += `\n\n"The beds are holding," says Amara, low, only to you. "So is your line in my book. I read it over when the air's thin."`;
     }
     return `${t}\n\n${mira ? `Mira: Nine hours. Do I open the valve?` : `Nine hours. Do you open the valve?`}`;
   },

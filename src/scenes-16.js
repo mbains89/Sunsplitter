@@ -232,7 +232,7 @@ function act3SpineDoors() {
     rows.push({ text: "Go to the Deck 4 door. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
   if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim") && !gaveOther("rope")) { // that one went on his own numbers, and there's nothing to argue about
-    rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
+    rows.push({ text: "Go to the records bay. Mira and Jiro can't agree how to log the burn that fetched him.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
     rows.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });

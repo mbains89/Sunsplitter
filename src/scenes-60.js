@@ -109,7 +109,7 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.book_slate(); // SUN-SECOND-TELLING-04
       if (state.flags.book_pin) return `Jiro is still in the hatchway. The page is pinned again. Neither of you is going to discuss it.\n\nThe slate is still in your hand, with your rank across the top and two lines open at the bottom.`;
       let t = `You reach behind the galley heater to find out why it rattles, and what comes out is a slate. Across the top it says THE COMMANDER. Under that is a list of orders, with odds. The crew have been betting on what you'll do next.\n\n`;
-      t += `Jiro: I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace.\n\n`;
+      t += `Jiro has stopped in the hatchway.\n\nJiro: I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace.\n\n`;
       const settled = bookSettledLines();
       if (settled.length) t += settled.join(" ") + `\n\n`;
       t += `Two lines are still open. Will you leave the yellow marks on the walls? And when it comes to your last order, will you ${bookCommitted() ? "hold" : "set course"} for the planet? ${bookHoldOdds().replace(/^./, c => c.toUpperCase())} in ten say that you will.\n\n`;

@@ -34,7 +34,7 @@ const FILE_SIDES = {
     no: `Mira. "I've watched you at full load for long enough to know where you fail," she says. "You fail here."`
   },
   tomas: {
-    yes: `Tomas gets up last. "Everybody at this table is sitting in somebody's chair," he says, "and I'd sooner say so and do the washing up than pretend I walked aboard clean."`,
+    yes: `Tomas is on his feet. "Everybody at this table is sitting in somebody's chair," he says, "and I'd sooner say so and do the washing up than pretend I walked aboard clean."`,
     no: `Tomas. "You'd better hear this from me, Commander," he says. He uses the rank. "Say their names at supper. Every supper, until it's a habit. Then come and ask me again."`
   },
   amara: {
@@ -168,7 +168,7 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-Elias: I want the keys. ${keysOnHook() ? "The ones for the stores are on a hook. I need the rest." : f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : gaveOther("hook") ? "They're on a nail, where everybody can see them. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}
+Elias: I want the keys. ${keysOnHook() ? "The ones for the stores are on a hook. I need the rest." : f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : gaveOther("hook") ? "They're on a nail, where everybody can see them. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said to ask you first. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;

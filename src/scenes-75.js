@@ -171,7 +171,7 @@ It's boots. They are children's boots, brown, with a lace and a strap. There are
         reply: [`The cooling bank slides into the empty place in the racks, and clicks. For the first time since you left, the vault stops asking for anything.`] },
       { text: "The seed and the tins.", next: "course_back", effects: { supplies: 11 }, flag: { barge: "seed" }, lean: { living: 1 }, affinity: { amara: 4 },
         get reply() { return isAlive("amara") ? [{ who: "amara", text: `"Peaches," says Amara, from inside the crate. There is a silence. "Nobody is to speak to me until I've counted them."` }]
-          : [`It takes two trips. At the bottom there are tins of peaches, and the labels are still bright. One tin is put by for a bad day, and there's a vote on what counts as one.`]; } },
+          : [`It takes an hour to unpack. At the bottom there are tins of peaches, and the labels are still bright. One tin is put by for a bad day, and there's a vote on what counts as one.`]; } },
       { text: "The hull plate.", next: "course_back", effects: { integrity: 10 }, flag: { barge: "plate" }, affinity: { mira: 4 },
         reply: [`It goes on over the worst of the patches, and it's the wrong shade by about a year of sunlight. You can always tell, afterward, which part of your ship was meant for the other one.`] },
       { text: "The boots.", next: "course_back", effects: { cohesion: 7 }, flag: { barge: "boots" }, lean: { future: 1, living: 1 }, affinity: { mira: 3, lena: 3 },

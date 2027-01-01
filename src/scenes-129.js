@@ -206,7 +206,7 @@ Ship: I ASKED IF I COULD SHUT THE DOOR. YOU WERE ASLEEP. I ASKED SIX TIMES. NOBO
 You look at the pipes. It takes you a moment to understand that it's proud of itself. You tell it yes, and it shuts the door.`
     }[state.flags.leave_to];
     return told + say({
-      elias: `Elias: ${asked ? `It waited to be told. That's three pipes. I'd pay that.` : `That's how you shut a door. I'm going back to bed.`}`,
+      elias: `Elias: ${asked ? `I was on my rounds. It waited to be told. That's three pipes. I'd pay that.` : `That's how you shut a door. I'm going back to bed.`}`,
       mira: `Mira: It's a crack in the outer skin. I'll do it after breakfast. ${all ? `I'd have shut it sooner.` : `It asked properly.`}`,
       tomas: `Tomas: Well, good lad. I'm only talking to the wall. Don't mind me.`,
       sela: `Sela: ${asked ? `It asked six times. I did not know that anybody else had such patience.` : `It counted us. I did not know that anybody else did that.`}`,

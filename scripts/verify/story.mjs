@@ -361,7 +361,7 @@ export function vessTransmissionReplayChecks(runtime) {
     resetRunState();
     state.recovered.vess = true;
     showScene("vess_transmission");
-    const choice = scenes.vess_transmission.choices.find(item => item.text === "Let her send them. All six years.");
+    const choice = scenes.vess_transmission.choices.find(item => item.text === "Let her send them, all six years, and stay with her.");
     const unspentEntry = {
       scene: state.scene,
       romance: !!state.romance.vess,

@@ -17,7 +17,7 @@ const CREW_HOURS = {
     almost_lena: "Whiskey, up to the first line", act3_lethal_lena_clock: "The alarm in medbay", clock_marrow: "Awake for it", locker_tag: "What was in Rourke's pocket",
     room_surgery: "The clean room", stop_lighter: "The hospital lighter", pregnancy_check: "Her work face", date_lena: "A haircut", close_lena: "The handover sheet",
     close_lena_late: "After the crisis", quarrel_lena: "The quarrel over her watch", mend_lena: "The roster, on the floor", share_lena: "Three chairs, with Elias",
-    press_lena: "Holding the flap", home_lena: "Her cough", prom_line: "One line for the pump", drift_medbay: "Medbay, without weight", poppies: "The tray behind the beans",
+    press_lena: "Her name on the slate", home_lena: "After that hour", prom_line: "One line for the pump", drift_medbay: "Medbay, without weight", poppies: "The tray behind the beans",
     dose: "The dose, and Mira's seven hours", dose_late: "The pen torch", pair_triage_chart: "Tomas on the chart"
   },
   elias: {
@@ -35,8 +35,8 @@ const CREW_HOURS = {
     quiet_mira: "Waking her at the console", act2_tether_hand_mira: "She went out on the line", prom_make_mira: "The printout, underlined twice", favor_mira: "The cage on Deck 2",
     records_changeorders: "Two pages nobody signed", vess_signal: "The signal that wasn't noise", act3_lethal_mira_board: "The shudder in the drive", almost_mira: "Two seat cushions",
     tune: "The music box", hair: "The fault that she'd found", room_lathe: "The machine shop", date_mira: "Three hundred and six stars", close_mira: "The graph in her locker",
-    close_mira_late: "After the crisis", quarrel_mira: "The quarrel over the valve", mend_mira: "The list, and the blanket", share_mira: "The third log, with Jiro", press_mira: "Holding the wheel",
-    home_mira: "Writing her log for her", spoon: "The warming cabinet", spoon_late: "The noise complaint", sunlamp: "The hour of yellow light", dose: "The seven hours she lost",
+    close_mira_late: "After the crisis", quarrel_mira: "The quarrel over the valve", mend_mira: "The list, and the blanket", share_mira: "The third log, with Jiro", press_mira: "Her name on the slate",
+    home_mira: "After that hour", spoon: "The warming cabinet", spoon_late: "The noise complaint", sunlamp: "Nine minutes of yellow light", dose: "The seven hours she lost",
     pair_burn_archive: "Her and Jiro, one screen", custody_severed: "She went out with the cutter", commit_planet: "The blank line on her clipboard"
   },
   tomas: {
@@ -51,7 +51,7 @@ const CREW_HOURS = {
     hydroponics: "The half-dead bay", quiet_amara: "Between the roots", water_joint: "Behind the bean rack", prom_make_amara: "Counting seedlings", empty_berths: "The empty berths",
     almost_amara: "A trowel each", pair_favor_confront: "Who you keep favoring", room_kitchen: "The big kitchen", tug_tree: "The lemon tree", jar: "Somebody under your bunk", jar_open: "The bang at four in the morning",
     date_amara: "The swing in the cargo well", close_amara: "Holding the key", close_amara_late: "After the crisis", quarrel_amara: "The quarrel over your supper", mend_amara: "One pot, very late",
-    press_amara: "Holding the wheel", home_amara: "Her hands", breath_garden: "She cut the garden down", poppies: "Eleven poppies", poppies_spent: "The row about the poppies", spoon: "The warming cabinet",
+    press_amara: "Her name on the slate", home_amara: "After that hour", breath_garden: "She cut the garden down", poppies: "Eleven poppies", poppies_spent: "The row about the poppies", spoon: "The warming cabinet",
     plate: "Making Elias sit down", dark_named: "The dark, and a name"
   },
   jiro: {
@@ -67,15 +67,15 @@ const CREW_HOURS = {
     list_string: "The ball of string", quiet_sela: "The lamp, and the tin", prom_make_sela: "What she would like to know", act2_tether_hand_sela: "She went out on the line", act3_vault_face: "At the vault door",
     frame_twice: "Her question about the doors", list_lines: "The card in the pocket", list_words: "What the card says", list_boat: "The boat that came to a lamp", list_chart: "The circles, on a chart",
     filters_stencil: "The name on the filter", room_cinema: "Forty seats", almost_sela: "Behind the steps", date_sela: "A shape that isn't a circle", close_sela: "The argument at nineteen hundred",
-    close_sela_late: "After the crisis", quarrel_sela: "The quarrel, and the wall", mend_sela: "Your side of the table", share_sela: "The form, with Vess", press_sela: "Holding the wheel", home_sela: "Two circles",
-    custody_shared: "The second key", sunlamp: "The hour of yellow light", eaten: "What Tomas told her", request: "The request, with Vess", circle_brush: "Number one"
+    close_sela_late: "After the crisis", quarrel_sela: "The quarrel, and the wall", mend_sela: "Your side of the table", share_sela: "The form, with Vess", press_sela: "Her name on the slate", home_sela: "Two circles",
+    custody_shared: "The second key", sunlamp: "Nine minutes of yellow light", eaten: "What Tomas told her", request: "The request, with Vess", circle_brush: "Number one"
   },
   vess: {
     good_night: "Good night to a buoy", good_night_after: "The radio, turned off", mugs: "The third mug", six_mugs: "After the mugs",
     dawn_door: "The door that wasn't a fault", dawn_room: "Her cabin", dawn_loose: "Letting Dawnbreak go", vess_boarding: "She came aboard", vess_offer: "What she asked you", vess_transmission: "The last long message",
     radio_desk: "The spare half of the headset", radio_first: "Year five", dawn_box: "The complaints box", dawn_slips: "The complaints box, again", dawn_hum: "Twenty-six steps", dawn_leave: "Annual leave",
     words: "Radio check", words_right: "The words she'd got wrong", blue: "Her board game", blue_log: "Another game", date_vess: "Something at your hatch", close_vess: "Your headset, on its hook",
-    close_vess_late: "After the crisis", quarrel_vess: "The quarrel over the headset", mend_vess: "The back off your headset", share_vess: "Asking her again", press_vess: "Holding the flap", home_vess: "Her cough",
+    close_vess_late: "After the crisis", quarrel_vess: "The quarrel over the headset", mend_vess: "The back off your headset", share_vess: "Asking her again", press_vess: "Her name on the slate", home_vess: "After that hour",
     noise: "Under the console", request: "The form that she made", rounds: "Two sets of footsteps", pair_fix_track: "Her track, and Jiro's fix"
   }
 };

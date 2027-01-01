@@ -173,7 +173,7 @@ Somebody turns it off. There's one pair of hands still shaking, and they're your
     choices: [
       { text: "\"Find it another sound. One that we wouldn't mind waking up to.\"", next: "aboard_day", flag: { aboard_alarm: "laugh" },
         reply: [`In the end they use the recording from the spine. If the ship ever catches fire now, what you'll hear is all of you, laughing at a sock.`] },
-      { text: "\"Leave it. We were all here in fifty-one seconds.\"", next: "aboard_day", flag: { aboard_alarm: "keep" },
+      { text: "\"Leave it. We were all here in under a minute.\"", next: "aboard_day", flag: { aboard_alarm: "keep" },
         reply: [`Somebody chalks 51 SECONDS on the wall of the spine. A few days later there's 48 SECONDS under it. It was only a drill. People had stretched first.`] },
       { text: "\"Switch it off at night. Somebody can sit up instead.\"", next: "aboard_day", flag: { aboard_alarm: "chair" },
         reply: [`So there's a chair by the panel, with a saucepan and a spoon. Nobody has had to hit it yet. They've all sat there holding the spoon, though.`] }

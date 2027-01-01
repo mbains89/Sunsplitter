@@ -114,7 +114,7 @@ The hatch opens, and it's wet inside. Where the trays were there's gray-green ma
       } else {
         t = `It takes eight minutes, and there's hardly any noise. The tether hums once as it takes the weight, and then the collar closes. Through the strip the trays are still standing in their racks, row after row of them, all green.
 
-The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree ? `this much soil` : `soil`} in a long time.`;
+The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree ? `this much soil` : `soil`} since the pad.`;
       }
       // Rider-comm payoffs (guarded)
       if (f.tether_hand_sela && isAlive("sela")) t += f.tether_rushed ? `\n\nSela: Sealed.\n\nShe doesn't say anything else until the hatch.` : `\n\nSela: The green light is holding.\n\nShe doesn't sound surprised.`;
@@ -125,7 +125,7 @@ The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree 
         ? `He has one tray held against his chest. He put his body round it when the ships met.`
         : `On his way out he puts a hand on the nearest rack, the way you'd touch the door of a house that you were leaving.`}`;
       // SUN-COURSE-MAP-01: the two of them meet at this hatch when Jiro was brought in first.
-      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.${state.dead.some(who => who !== "rourke") ? ` Then ${whatRemainsJoinNames(state.dead.filter(who => who !== "rourke"))}.` : ""}\n\nHe is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
+      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.${state.dead.some(who => who !== "rourke") ? ` Then ${whatRemainsJoinNames(state.dead.filter(who => who !== "rourke"))}.` : ""}\n\nJiro is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
       else t += `\n\nHe looks at you before he looks at anyone else.`;
       t += `\n\nTomas: Would you count the trays, before you thank me?`;
       return t;
