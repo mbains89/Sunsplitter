@@ -10,14 +10,16 @@ const rt = loadGame(ROOT);
 const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const wrong = [], S = ["integrity", "cohesion", "supplies"], first = text => text.replace(/^"/, "").split(/[.?!]/)[0].trim().split(/\\s+/).length;
   const begin = (round, gone = []) => { cancelCinematic(); localStorage.clear(); resetRunState(); beginFreshCampaign({ persist: false }); cancelCinematic(); const f = state.flags;
-    f.round = String(round); f.telling = round === 2 ? "a" : "b"; for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; Object.assign(state, { integrity: 90, cohesion: 90, supplies: 90 }); for (const who of gone) kill(who, "test"); };
+    f.round = String(round); f.telling = round === 2 ? "a" : "b"; for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; Object.assign(state, { integrity: 90, cohesion: 90, supplies: 90 }); kill("rourke", "test"); for (const who of gone) kill(who, "test"); };
+  // SUN-TALK-AGAIN-01: some of them are only there before the two missing men are found.
+  const lost = order => { if (order.missing) delete state.recovered.tomas, delete state.recovered.jiro; };
   const at = id => { const c = scenes[id].choices; return typeof c === "function" ? c() : c; }, words = id => { const t = scenes[id].text; return typeof t === "function" ? t() : t; }, others = list => list.filter(c => (c.flag || {}).others);
   const keys = [];
   for (const [id, rounds] of Object.entries(OTHER_ORDERS)) {
     begin(1); if (others(at(id)).length) wrong.push(id + ": a first run has one");
     for (const [round, order] of Object.entries(rounds)) {
       const name = id + " " + round + " " + order.key; keys.push(order.key);
-      begin(Number(round)); delete state.flags.orders; const own = at(id); if (others(own).length) wrong.push(name + ": in a run without the big orders");
+      begin(Number(round)); lost(order); delete state.flags.orders; const own = at(id); if (others(own).length) wrong.push(name + ": in a run without the big orders");
       state.flags.orders = "big"; const list = at(id), mine = others(list)[0]; if (!mine) { wrong.push(name + ": isn't there"); continue; }
       if (list.length !== own.length + (order.instead ? 0 : 1)) wrong.push(name + ": another number of buttons");
       for (const flag of order.drop || []) if (flag in mine.flag) wrong.push(name + ": writes " + flag + ", as the order that it replaces does");
@@ -29,9 +31,9 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       // No two orders on the screen come to the same, as the buttons show them.
       for (const level of [40, 70, 85]) { const seen = {}; for (const c of weighedChoices(id, list)) { const sum = S.map(k => statChange(k, (c.effects || {})[k] || 0, level)).join("/"); if (sum !== "0/0/0" && seen[sum]) wrong.push(name + ": the same as " + seen[sum] + " at " + level); seen[sum] = c.text; } }
       // Nobody who is gone is asked, or speaks, or is named in the answer.
-      for (const who of LIVING_CREW_KEYS) { begin(Number(round), [who]); const left = others(at(id) || [])[0]; if (!left) continue;
+      for (const who of LIVING_CREW_KEYS) { begin(Number(round), [who]); lost(order); const left = others(at(id) || [])[0]; if (!left) continue;
         for (const line of choiceReplyLines(left.reply)) if (line.who !== who && line.text.includes(crewFirstName(who))) wrong.push(name + ": names " + who + ", who is dead"); if (left.text.includes(crewFirstName(who))) wrong.push(name + ": asks " + who + ", who is dead"); }
-      begin(Number(round)); state.scene = id; const press = weighedChoices(id, at(id)).find(c => (c.flag || {}).others); if (!choiceIsOpen(press)) wrong.push(name + ": can't be paid for at 90"); makeChoice(press); cancelCinematic();
+      begin(Number(round)); lost(order); state.scene = id; const press = weighedChoices(id, at(id)).find(c => (c.flag || {}).others); if (!choiceIsOpen(press)) wrong.push(name + ": can't be paid for at 90"); makeChoice(press); cancelCinematic();
       if (!gaveOther(order.key)) wrong.push(name + ": not written down"); if (!validImportedSnapshot(snapshotState())) wrong.push(name + ": a save that isn't taken");
       if (others(at(id) || []).some(c => new Set(c.flag.others.split("-")).size !== c.flag.others.split("-").length)) wrong.push(name + ": written down twice");
     }
@@ -42,6 +44,11 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const [id, rows] of Object.entries(OTHER_LATER)) for (const [key, line] of rows) { begin(Object.values(OTHER_ORDERS).some(r => (r[2] || {}).key === key) ? 2 : 3); const was = words(id); state.flags.others = key; const now = words(id);
     if (was.includes(line()) || !now.includes(line())) wrong.push(key + ": isn't remembered in " + id); if (now.split("\\n\\n").pop() !== was.split("\\n\\n").pop()) wrong.push(key + ": stands over the buttons of " + id); }
   for (const signal of ["answer", "light"]) for (const round of [1, 2, 3]) { begin(round); state.recovered.vess = false; const was = words("vess_signal"); state.flags.signal = signal; if (words("vess_signal") === was) wrong.push("vess_signal " + round + " doesn't know of " + signal); }
+  // SUN-TALK-AGAIN-01: the evening keeps its way out, which is the last button, whoever would come. Tomas's own words take the place of yours. A Commander with a past of their own keeps its answers.
+  begin(2); { const was = scenes.intimacy_window.choices, own = (delete state.flags.orders, scenes.intimacy_window.choices), last = was[was.length - 1]; if (last.flag && last.flag.others || last.text !== own[own.length - 1].text) wrong.push("intimacy_window: the way out isn't the last"); if (!/^bond_/.test(others(was)[0].next)) wrong.push("intimacy_window: nobody comes");
+    for (const [round, id] of [[2, "crew_walk"], [3, "crew_walk"], [2, "intimacy_window"], [3, "intimacy_window"]]) { begin(round); if (id === "crew_walk") lost({ missing: true }); for (const c of others(at(id))) if (freeDoWho(c).length || Object.keys(shipTodo([{ __ssChoice: c }])).length) wrong.push(id + " " + round + ": the new order is on somebody's page, or in a room"); } }
+  for (const key of ["himself", "grace"]) { begin(key === "grace" ? 3 : 2); state.flags.others = key; if (/You tell them in the mess/.test(words("act2_tether_truth"))) wrong.push(key + ": you tell them all the same"); }
+  begin(2); state.flags.before = Object.keys(BEFORE)[0]; if (!before() || others(at("past_leak")).length) wrong.push("past_leak: a new answer over those of a past");
   // D.
   for (const [habit, { at: where }] of Object.entries(HABITS)) for (const id of Object.keys(where)) for (const round of Object.keys(OTHER_ORDERS[id] || {})) { begin(Number(round)); state.flags.habits = habit; const button = habitChoices(id, at(id)).find(c => c.tag); if (button && (button.flag || {}).others) wrong.push(id + ": the habit " + habit + " goes by another order"); }
   // The vote goes with who is there.

@@ -486,7 +486,7 @@ function validImportedSnapshot(data) {
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
-    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
+    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair", "sock", "hands"], aboard_day: ["table", "swap", "class", "nothing", "jobs"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
     night_door: ["open", "arrived", "crew", "lit", "told"], door_mark: ["name", "circles"], // SUN-LATE-BOAT-PAYS-01
     months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat", "home"], night_tomas: ["crate", "racks", "read", "asked", "home"],
     night_elias: ["handles", "turns", "bed", "mine", "shared", "left", "home"], night_mira: ["fork", "aloud", "supper", "side", "home"], // SUN-TIME-PASSES-01
@@ -523,7 +523,7 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
-    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
+    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], told_ahead: ["crew", "land", "crew-land", "land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
     ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],

@@ -54,6 +54,8 @@ const SMALL_ANSWERS = {
     kept: `Sela said the names for the ship this morning. After the last one she waited, for about as long as a breath, and then she turned the lamp down. "That was the place that I am keeping," she says to you afterward. "Nobody asked me what it was."` } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
     get asked() { return state.flags.order_by ? `"That one's been answered," says Elias, next to you. It takes you a moment. He means his question.` : `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`; }, // reply_ready, src/scenes-118.js
+    four: `"I've written them down," says Elias, next to you. It takes you a moment. He means the four. "You asked. So now there are two of us who know."`, // four and wheel: SUN-TALK-AGAIN-02
+    wheel: `Elias isn't checking anything. "It doesn't go any further," he says, next to you. "I've had a second opinion."`,
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
   bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "last", lines: { // rourke_end, rourke_stop, rourke_try, silence
     stay: `"Twelve minutes, you sat with Rourke," says Lena. "Sit down, for God's sake. You're giving me a pain in the neck."`,
@@ -67,11 +69,15 @@ const SMALL_ANSWERS = {
   months: { who: ["lena"], at: ["vault_sacrifice"], place: "last", when: () => !state.flags.vault_sacrifice, lines: { // aftermath, lena_dying
     matter: `"You promised me that the work would matter," says Lena. She has turned the intercom down. "This is it. Give me warm beds."`,
     outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena. She has turned the intercom down. "Don't ask me today."`,
+    green: `"You asked me what I'd like to see," says Lena. She has turned the intercom down. "It's outside, and it's green. So I'd like there to be an outside. That's all I'll say."`, // green and signs: SUN-TALK-AGAIN-02
+    signs: `Lena holds one hand out flat, where only you can see it. It's steady. "You said that you'd look," she says. "So look, and then do this."`,
     moved: `"I told you how long I've got, and you had somewhere to be," says Lena. She has turned the intercom down. "I didn't mind. But look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
     lights: `"Somebody blinked the lights," says Jiro. "Four, a pause, four more. I'd been sending that for nineteen days, and I hadn't worked out what to do if it came back."`,
     going: `"Nobody signalled," says Jiro. "I heard cutting. I had it in the log as debris, and then the debris asked me to stand back."` } },
   trays: { who: ["tomas"], at: ["tomas_break"], place: "last", lines: { // act2_tether_dock
+    rows: `"You let me show you every row, the day I came aboard," he says. "Nobody hurried me. That's why it's you I've come to with this."`, // rows and soil: SUN-TALK-AGAIN-02
+    soil: `"You had your hands in the soil before you'd said a word to me," he says. "That's why it's you I've come to with this."`,
     thank: `"You thanked me before you'd counted a single tray," he says. "That's why it's you I've come to with this."`,
     count: `"You stopped and counted, the day I came aboard," he says. "I've thought about that more than you'd suppose. That's why it's you I've come to with this."`,
     medbay: `"The day I came aboard, you sent me to lie down, and never mind the trays," he says. "I could do with somebody saying that to me again, and it's always me who's meant to say it."` } },
@@ -152,10 +158,14 @@ const SMALL_ANSWERS = {
     sela_held: { who: ["sela"], text: `Sela has hung two gloves on one hook. One is hers, from the tether. The other is yours, from the winch, with the same line burned across the palm. "They are a pair now," she says.` },
     sela_let: { who: ["sela"], text: `Sela has kept the gloves that she wore on the tether. They're both burned through. "We would have burned one each, if you had held on," she says. "I have only been thinking about it."` } } },
   charts: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_cut
+    fed: { who: ["amara", "jiro"], text: `"We're on day six," says Amara, going by with a bowl. Jiro is behind her, with a sheet of paper. "He gets one day to a bowl. It was your idea, love."` }, // fed and dayone: SUN-TALK-AGAIN-02
+    dayone: `"You've had days one to nineteen," says Jiro. "I've begun on what came after. You're in it." He looks at the top sheet. "It's much harder to plot."`,
     charts: `Jiro holds out the end of a chart for somebody to take, and then he sees that it's you. "Good," he says. "You keep your thumbs off the ink."`,
     tomas: { who: ["tomas"], text: `"I told you I'd be civil to Jiro by that first briefing," says Tomas. "Well, I was. Now I save things up to tell him at supper, and most days I'm at his door before then."` },
     hour: `"You gave me one hour, and in one hour you were there," says Jiro. "I've another chart, if you've got another hour. This one doesn't lead anywhere. I just like it."` } },
   brief: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_briefing
+    would: `"You asked me what I'd do," says Jiro. "I've thought about it a good deal since. It's still the same answer. I only wanted to be sure that I hadn't said it because you'd asked nicely."`, // would and ten: SUN-TALK-AGAIN-02
+    ten: `"Ten," says Jiro, when he passes you. It isn't a greeting. "Ten," you tell him. "Good," he says.`,
     rest: `"You ordered me to rest, the day I came back," says Jiro. "I've had forty-four hours of it since. I keep a running total, in case you ask."`,
     down: `Jiro has chalked two words on the wall by the chart table, one above the other. SURFACE. UNDER. There's a figure next to the first one. "You asked about the second," he says. "I've left room."` } },
   june: { who: ["jiro"], at: ["corridor"], lines: { // observation_nightshift; "looked" and "kept" since SUN-WEAKEST-TEN-02

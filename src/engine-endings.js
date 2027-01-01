@@ -273,14 +273,15 @@ function showWhatRemains() {
 
 // The Landfall gate, one source for resolveEnding, for the route that leads there and for what the crew say before the
 // last order. Null when the ship can be landed; else the first thing in the way. cost: what the order itself will take.
+const LANDING_TAKES = { integrity: 35, cohesion: 50 }; // said in good time too: troubleAhead, src/run-dry.js
 function landfallObstacle(cost) {
   const f = state.flags, after = stat => state[stat] - ((cost && cost[stat]) || 0);
   if (f.crisis === "vent") return "vent";
   if (state.survivors < 6) return "hands";
   if (f.vault_sacrifice === "living") return "spent";
   if (after("embryos") < 65) return "embryos";
-  if (after("integrity") < 35) return "hull";
-  if (after("cohesion") < 50) return "crew";
+  if (after("integrity") < LANDING_TAKES.integrity) return "hull";
+  if (after("cohesion") < LANDING_TAKES.cohesion) return "crew";
   if (willingCount() < 6) return "willing"; // SUN-OPINIONS-01: six who'll do it for you
   return f.leadership === "together" || f.reckon === "public" || f.reckon === "memory" || ideologyShape() === "future" ? null : "asked";
 }
@@ -396,7 +397,7 @@ function buildYellowCircleText(vaultSac) {
   if (crisis) text += `${crisis}\n\n`;
   if (vaultSac === "living") text += `${toldEnding("yellow_living")}\n\n`;
   else if (behindEndingLine()) text += `${behindEndingLine()}\n\n`;
-  if (hullWorn()) text += `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
+  if (hullWorn()) text += `${wornShipLine()}\n\n`; // src/run-dry.js
   if (state.flags.final === "hold") {
     text += `${toldEnding("yellow_hold")}\n\n`;
   } else if (state.flags.final === "comfort") {
@@ -579,7 +580,7 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   if (isAlive("tomas")) text += `Tomas has pinned up the back of his loading sheet by the galley door. The front was all embryos and seeds. "People were tier four." He says it to anybody who asks. Then he goes back to counting out plates.\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
-  if (hullWorn()) text += `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
+  if (hullWorn()) text += `${wornShipLine()}\n\n`; // src/run-dry.js
   text += buildShipAfterText();
   text += buildFinalOrderText(final);
   return text.trimEnd();
