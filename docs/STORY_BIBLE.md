@@ -313,6 +313,10 @@ tape, and listens for the Commander's two taps on the hatch. Mira's nine bent sp
 has painted one small circle that smiles, as a joke. Tomas keeps a bowl warm for whoever comes in late, and calls two of the plants Doris and Big Doris. Jiro's fourth longest pencil is out. Vess stays awake to hear somebody snore, because she hadn't for six years. Each of the dead leaves one
 more thing, and whoever is there has an answer about it. Through a shut door, with a torch: nobody has filled in the name cards in the operating room, the jar in the big kitchen is rising, Aldo's note says BACK AT ONE, and the last suit in the row has a name that begins with C.
 
+**The crew's own small stories** (SUN-LIVING-CREW-01, `src/living-crew.js`; free time, one pair to a run or two, drawn). Jiro won't deal Vess in because she counts cards, and Elias, who wants one night off, is teaching Jiro his thirty-one doors. Mira
+throws Tomas out for a mug on a warm panel, while the pump in the growing bay wants mending. Sela takes Lena's iodine for paint, and Amara's lessons in stitching stop. Lena sends Mira to bed, and Jiro's paper chart needs her. Vess has had six birthdays on her own, and wants a
+party with a cake. Elias counts Tomas twice at night, because Tomas was the one he couldn't find on the first. How each ends depends on what the Commander does, or doesn't.
+
 **The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
 because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared
 out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there. If he has died, the legs are in his locker, with a label.

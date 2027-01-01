@@ -635,6 +635,7 @@ function validImportedSnapshot(data) {
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "visits" || key === "visits_was") return isVisitList(value); // SUN-FREE-TIME-AGAIN-01
     if (key === "looked") return isLookedList(value); // SUN-SHIP-FINDS-01
+    if (key === "living") return isLivingList(value); // SUN-LIVING-CREW-01
     if (key === "hang_now") return isHangNow(value);
     if (key === "loves" || key === "loves_was") return isLoveList(value); // SUN-ROMANCE-AGAIN-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
