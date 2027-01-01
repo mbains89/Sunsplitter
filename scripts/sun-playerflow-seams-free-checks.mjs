@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Free time where two features meet. Drives the real scripts.
 // - Nobody is asked to race up a ladder with an arm in a sling, or to arm wrestle with bandaged hands, after the late crisis.
+// - Nor is somebody hurt like that asked to go outside and weld.
 // - Tomas doesn't say good night "out of habit" to somebody who had died before he came aboard.
 // - "An evening mends it" is said only while one of those who have cooled can be visited.
 // - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
@@ -24,6 +25,15 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   }
   for (const who of ["jiro", "mira", "vess", "lena"]) { start({ press: "sent", press_who: who, home_end: "held" }); state.crisisPath = "custody"; const now = all(); is("bandaged hands: " + who, ![...HANDS].some(id => HANGOUTS[id].who === who && now.has(id))); }
   start({ press: "self", press_who: "mira", home_end: "held" }); state.crisisPath = "custody"; is("your own hands", !ARMS.some(id => all().has(id)));
+
+  // Outside, on a line.
+  const asked = () => scenes.outside_lock.choices.map(c => c.alive), mend = () => eveningOffers().some(c => c.next === "outside_lock");
+  for (const [post, who] of [["wheel", "sela"], ["wheel", "lena"], ["door", "elias"], ["door", "tomas"]]) {
+    start(); state.crisisPath = "breath"; is("outside when they're well: " + who, asked().includes(who));
+    start({ posts_end: "hurt", ["post_" + post]: who }); state.crisisPath = "breath"; is("outside, hurt: " + who, !asked().includes(who) && asked().includes("mira"));
+    state.integrity = 40; is("the work order: " + who, mend()); for (const other of LIVING_CREW_KEYS) if (other !== who) kill(other, "test"); is("nobody to ask: " + who, !mend());
+  }
+  start({ press: "sent", press_who: "vess", home_end: "held" }); state.crisisPath = "custody"; is("outside with bandaged hands", !asked().includes("vess") && asked().includes("sela"));
 
   // The corridor, twice.
   state.crisisPath = null; start({ evenings: 1, week_at: 0, warmth_music: true }, "act3_spine_next"); delete state.flags.spine_late; state.crisisPath = null;

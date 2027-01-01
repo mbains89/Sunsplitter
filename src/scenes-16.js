@@ -264,7 +264,7 @@ function eveningOffers() {
     opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
-  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
+  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25) && outsideCrew().length) {
     opts.push({ text: "Go outside and mend the hull.", next: "outside_lock" });
   }
   // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
