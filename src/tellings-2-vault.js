@@ -304,7 +304,7 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
       }
     }
     // SUN-LESS-SLOG-01: one more voice. Jiro's is an order that you can give, so his comes first.
-    t += `\n\n${firstSaid(
+    const more = firstSaid(
       jiro && `Jiro: I can fly it on half. I'd like to.`,
       f.vault_sacrifice && !t.includes(was) && was,
       isAlive("amara") && `Amara: ${{
@@ -312,7 +312,8 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
         minimal: "You left me one row. He has the rest."
       }[f.hydro] || "That's poor Tomas, love. It's only water."}`,
       isAlive("lena") && f.crisis === "vent" && `Lena: I can treat thin, and I can treat half blind. I couldn't treat the lower ring.`,
-      was)}`;
+      !t.includes(was) && was);
+    if (more) t += `\n\n${more}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
       t += `\n\n"The beds are holding," says Amara, low, only to you. "I looked you up in the book, love, when the air got thin. I'd still lend to you."`;
     }
