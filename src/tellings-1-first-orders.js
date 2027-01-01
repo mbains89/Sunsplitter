@@ -203,7 +203,7 @@ Something in the dark part of the ship knocks, every so often. The first few tim
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
     if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that you would not let them have me.`;
     if (isAlive("tomas")) t += `\n\nTomas doesn't say anything. He's looking at you.`;
-    return `${t}\n\n${mira ? `Mira: ` : ``}${trapped.length ? `${trapped.length > 1 ? `Amara and Sela have` : `${crewFirstName(trapped[0])} has`} got less than four minutes of air. ` : ``}What do ${mira ? `I` : `you`} do?`;
+    return `${t}\n\n${mira ? `Mira: ` : ``}${trapped.length ? `${inWords(trapped)} ${trapped.length > 1 ? `have` : `has`} got less than four minutes of air. ` : ``}What do ${mira ? `I` : `you`} do?`;
   },
 
   // SUN-AFTER-THE-RING-01: the first quiet hour. What was done in the ring is told by the helpers that both tellings have.,
@@ -249,7 +249,7 @@ Lena: Any more days like this one, and it's fewer. You're allowed to say somethi
     }[f.leadership] || `He stands up when he sees you. He always does.`}
 
 Elias: I checked the names on the pad, Commander. Two people were taken off the list to get you aboard. They're still on the ground.${{
-      vent: `\n\nElias: You gave the order for the lower ring yourself. You didn't hide behind anybody. I noticed.`,
+      vent: f.ring === "fault" ? `\n\nElias: You gave the order for the lower ring yourself. Then we put down something else. I noticed that as well.` : `\n\nElias: You gave the order for the lower ring yourself. You didn't hide behind anybody. I noticed.`,
       cut: `\n\nElias: I nearly said it at the lower ring. You were spending hull on people I'd written off.`,
       self: `\n\nElias: You went into the lower ring on your stomach. That goes on the other side of the page. It doesn't come out even.`
     }[f.crisis] || ``}
@@ -543,7 +543,7 @@ Elias: ${{
     }[f.leadership] || `It won't take long.`}
 
 Elias: That seat of yours had somebody else's name on it. You decided something, and they stayed on the ground. I haven't shown this to anybody.${{
-      vent: `\n\nElias: Then there was the lower ring. You said that it was your order, so that everybody could hear. I've put that in here as well.`,
+      vent: f.ring === "fault" ? `\n\nElias: Then there was the lower ring. The log says pressure failure. In here I've put what happened.` : `\n\nElias: Then there was the lower ring. You said that it was your order, so that everybody could hear. I've put that in here as well.`,
       cut: `\n\nElias: Then there was the lower ring. You spent hull on two people. I'd have left them. I read all of this again that night.`,
       self: `\n\nElias: Then there was the lower ring. You went in on your own legs. I've written it on the back of this. It's a lot shorter than the front.`
     }[f.crisis] || ``}

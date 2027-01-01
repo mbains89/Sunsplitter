@@ -43,7 +43,7 @@ function herQuiet(id) { return ["act2_spine_next", "act3_reckoning_pattern", "ac
 Object.assign(LIVES_BEATS, {
   tune: { cast: ["mira"], due: id => (herQuiet(id) || hisCorridor(id)) && herDue("mira", id) },
   jar: { cast: ["amara"], due: id => (herQuiet(id) || hisCorridor(id)) && herDue("amara", id) },
-  words: { cast: ["vess"], due: id => hisCorridor(id) && herDue("vess", id) },
+  words: { cast: ["vess"], due: id => hisCorridor(id) && !nearlyAlone() && herDue("vess", id) },
   words_right: { cast: ["vess"], due: id => hisLate(id) && !!state.flags.words && !state.flags.words_end && !hisJust("vess") },
   hair: { cast: ["mira"], due: id => herLate(id) && !!state.flags.tune && !state.flags.tune_end && !hisJust("mira") },
   tune_left: { cast: [], due: id => hisLate(id) && !!state.flags.tune && !state.flags.tune_end && !isAlive("mira") },
@@ -61,7 +61,7 @@ function herEndingLine() {
     logged: `The fault log has one entry that isn't a fault. It's under OTHER, and it's about a hair.`
   }[f.tune_end]);
   if (isAlive("amara")) lines.push({
-    step: `There's a cup on the deck outside your hatch. It gets filled once a week, and it's always empty in the morning, and nobody has ever seen anybody.`,
+    step: `There's a cup on the deck outside your hatch. It gets filled once a week${nearlyAlone() ? `, for whoever couldn't come in` : `, and it's always empty in the morning, and nobody has ever seen anybody`}.`,
     crowd: `The second jar is under your bunk now. It talks at night. You've got used to the company.`,
     elias: isAlive("elias") ? `Elias inspects the space under your bunk once a week. He brings his own cup.` : `There's a jar under your bunk, and three cups. One of them was Elias's.`
   }[f.jar_end]);
@@ -248,7 +248,7 @@ Blip, says the jar.`;
 
 "Condensation," says Elias. He writes it down, and he goes away.` : `You're still looking at the cloth, which is on the ceiling, when Amara comes round the side of the hatch in her socks. She has brought a mop.
 
-"I heard it from the bean rows," she says. "I came as fast as I could without running. You'd never run. It's as good as a confession."`;
+"I heard it from the ${bayBare() ? "far end of the bay" : "bean rows"}," she says. "I came as fast as I could without running. You'd never run. It's as good as a confession."`;
       return `At four in the morning something goes bang under your bunk. After that there's a smell.
 
 ${caught}
@@ -268,6 +268,7 @@ She has poured three.
         { text: "Put it on the deck, outside the hatch.", next: "lives_back", effects: { cohesion: 1 }, flag: { jar_end: "step" }, affinity: { amara: 8 }, trust: { amara: 4 }, remember: "The jar under your bunk went off at four in the morning. You put a cup out, like Amara's gran.",
           reply: [`In the morning it's empty. It has been washed as well, and dried, and put back exactly where it was.`, { who: "amara", text: `Amara turns it over and looks at the bottom. "Well, that was no dog," she says.` }] }
       ];
+      if (nearlyAlone()) list.pop(); // somebody else has to have drunk it
       if (isAlive("elias")) list.splice(1, 0, { text: "\"I think that one's Elias's.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { jar_end: "elias" }, affinity: { amara: 6, elias: 3 }, trust: { amara: 4, elias: 2 }, remember: "The jar under your bunk went off at four in the morning. Elias called it condensation.",
         reply: [{ who: "elias", text: `He's at the bend in the corridor, where he can see your hatch. He looks at the cup, and then both ways. He drinks it standing up. "It takes paint off," says Elias, when he can. He holds out the cup.` }] });
       return list;

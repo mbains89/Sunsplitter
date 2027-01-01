@@ -146,11 +146,13 @@ You've got a feeling that you've only a minute. It's quite a nice feeling. It's 
       const there = Object.keys(DREAM_KITCHEN).filter(isAlive).slice(0, 4).map(who => DREAM_KITCHEN[who]);
       return [
         { text: "Knock.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "knocked" },
-          reply: [`"Come in, then," says everybody.`, `They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.`, dreamBreakfast()] },
+          reply: nearlyAlone() ? (lastOneName() ? [`"Come in, then," says ${lastOneName()}.`, `${lastOneName()} must have come up some other way. It's just the one of you on the bed, and ${lastOneName()} has plainly been waiting for ages. "You took your time."`, dreamBreakfast()]
+            : [`Nobody answers. You go in anyway. The lamp's on, and the bed has been turned down.`, dreamBreakfast()])
+            : [`"Come in, then," says everybody.`, `They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.`, dreamBreakfast()] },
         { text: "Open it.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "opened" },
           reply: [`It's a bedroom. It isn't big. The lamp's on. The bed has been made up, with the corners done properly, and there's a folded towel at one end, and a small wrapped soap.`, `You look round for whoever it belongs to. It takes you a while.`, dreamBreakfast()] },
-        { text: "Go down to the others.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "kitchen" },
-          reply: [there.length ? `The door can wait. You go down. ${there.join(" ")} There's a chair with nobody in it, and nobody says anything about it. They just go on arguing, a little louder, so that you can join in.` : `The door can wait. You go down. The arguing stops just before you get there. The kettle's on. All the chairs are out from the table, and all of them are still warm.`, dreamBreakfast()] }
+        { text: nearlyAlone() ? (lastOneName() ? `Go down to ${lastOneName()}.` : "Go back down.") : "Go down to the others.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "kitchen" },
+          reply: [there.length === 1 ? `The door can wait. You go down. ${there[0]} There's a chair with nobody in it, and neither of you says anything about it. The kettle's on.` : there.length ? `The door can wait. You go down. ${there.join(" ")} There's a chair with nobody in it, and nobody says anything about it. They just go on arguing, a little louder, so that you can join in.` : `The door can wait. You go down. The arguing stops just before you get there. The kettle's on. All the chairs are out from the table, and all of them are still warm.`, dreamBreakfast()] }
       ];
     }
   }

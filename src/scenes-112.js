@@ -132,7 +132,7 @@ Nobody crossed. You keep looking along the line, to make sure. They're all still
       { text: "Go down the line and thank them, one at a time.", trust: { elias: 4, mira: 4 },
         reply: `You never did that, either. You'd gone out of the side door. It takes ten minutes. They're all stiff from sitting, and they're embarrassed, and one or two of them say that they'd do it again.` }
     ],
-    after: `The pumps are back on. There's a round black mark on the deck in the spine, where the bucket was. People walk round it.`
+    get after() { return isAlive("elias") ? `The pumps are back on. There's a round black mark on the deck in the spine, where the bucket was. People walk round it.` : `The pumps are back on, and nobody has gone back to bed yet.`; }
   },
 
   custody: {

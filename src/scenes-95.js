@@ -78,10 +78,10 @@ They've been doing that since the day the power went.`;
     text: () => {
       let t = `By the second day the ball has come undone. They're all over the glass, and a few of them have found the way out, and are walking up and down on ${state.flags.tug_tree === "bay" || state.flags.tug_tree && state.flags.tug_end === "planted" ? "the lemon tree" : "a tomato"} as if they were thinking of buying it.
 
-One of them has stung the first person who came to look. ${isAlive("elias") ? `It was Elias. He has shown everybody.` : `It is the talk of the ship.`}`;
+One of them has stung the first person who came to look. ${isAlive("elias") ? `It was Elias. He has shown ${nearlyAlone() ? "you, twice" : "everybody"}.` : visibleLivingCrewCount() ? `It is the talk of the ship.` : `It was you.`}`;
       t += isAlive("tomas") ? `\n\n"They've moved house," says Tomas, "and nobody's said." He is holding out a spoon to you, to knock with.`
-        : `\n\nSomebody has brought the keeper's card along, and pinned it to the new frame. MOVING HOUSE, it says. KNOCK FIRST. There's a spoon hanging beside it on a string.`;
-      t += `\n\nThe others have come as well. They're standing about among the trays, looking at other things.`;
+        : `\n\n${visibleLivingCrewCount() ? "Somebody has" : "You've"} brought the keeper's card along, and pinned it to the new frame. MOVING HOUSE, it says. KNOCK FIRST. There's a spoon hanging beside it on a string.`;
+      if (!nearlyAlone()) t += `\n\nThe others have come as well. They're standing about among the trays, looking at other things.`;
       return t;
     },
     get choices() {
@@ -90,9 +90,9 @@ One of them has stung the first person who came to look. ${isAlive("elias") ? `I
         { text: "Knock, and tell them who has died.", next: "course_back", effects: { cohesion: 5 }, flag: { hive_told: "dead" }, trust: { sela: 4, tomas: 3 },
           reply: `You knock three times. ${names.length ? `"${inWords(names)}," you say. ` : ``}You hadn't planned on more than that. Then you find that you're telling them what each one was like. The humming goes on, quite steadily, the way people go on nodding.` },
         { text: "Knock, and tell them where we're going.", next: "course_back", effects: { cohesion: 4 }, flag: { hive_told: "going" }, trust: { jiro: 4, mira: 3 },
-          reply: `You tell them how far it is, and how cold, and that nobody has ever seen it. You hear yourself say that there'll be flowers. You're nearly sure that you aren't supposed to lie to them. "There'll be flowers," says somebody behind you, quite firmly, and that settles it.` },
+          get reply() { return `You tell them how far it is, and how cold, and that nobody has ever seen it. You hear yourself say that there'll be flowers. You're nearly sure that you aren't supposed to lie to them.${visibleLivingCrewCount() ? ` "There'll be flowers," says somebody behind you, quite firmly, and that settles it.` : ``}`; } },
         { text: "Knock. Don't say anything. Let them get used to us.", next: "course_back", effects: { cohesion: 2, integrity: 1 }, flag: { hive_told: "quiet" }, affinity: { amara: 4, sela: 3 },
-          reply: `You knock, and then you stand there. After a while so does everybody else. It's the first time in weeks that so many people have been in one room without somebody asking for something. A bee lands on your sleeve, and has a look at you, and goes home to report.` }
+          get reply() { return `You knock, and then you stand there. ${nearlyAlone() ? `${visibleLivingCrewCount() ? `After a while so does ${lastOneName()}. Neither of you` : `Nobody`} asks for anything.` : `After a while so does everybody else. It's the first time in weeks that so many people have been in one room without somebody asking for something.`} A bee lands on your sleeve, and has a look at you, and goes home to report.`; } }
       ];
     }
   },

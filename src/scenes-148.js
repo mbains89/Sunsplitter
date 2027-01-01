@@ -89,7 +89,7 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
 
 "Two minutes and ten seconds," she says. "You'd all be dead. Again tomorrow." It's the fifth night of it.${isAlive("elias") ? state.dead.some(who => who !== "rourke") ? ` Elias has brought a stopwatch of his own.` : ` Elias has never looked happier.` : ""}
 
-She waits until the hatches have shut.
+She waits until ${visibleLivingCrewCount() > 2 ? `the hatches have` : `the other hatch has`} shut.
 
 "${{ shut: `You never said a word to me about that fire`, space: `You never said a word to me about that fire`, woke: `Not one of them has said a word to me about that fire` }[state.flags.wire] || "Nobody has said a word to me about that fire"}, love," says Amara. "I keep waiting for it."`;
     },
@@ -248,7 +248,7 @@ ${{ burned: `You think of that voice, asking for her.`, arm: `You think of it go
       { text: "Have her say it to you.", next: "lives_back", flag: { good_night_end: "you" }, affinity: { vess: 9 }, trust: { vess: 3 }, remember: "Vess needed somebody to say good night to. She says it to you.",
         reply: [{ who: "vess", text: `"Good night, Commander," says Vess. You say it back. She waits. "Nothing grabbed us," she says, half a second late, and she goes pink. "I'll do it again tomorrow. To be sure."` }] },
       { text: "Give her the crew list.", next: "lives_back", effects: { cohesion: 2 }, flag: { good_night_end: "all" }, affinity: { vess: 5 }, trust: { vess: 6 }, remember: "Vess used to read out the dead at night. Now she says good night to everybody who's alive, by name.",
-        reply: [{ who: "vess", text: `She does it on the intercom, by name, one after another. After each of them she stops, and somebody answers, from a bunk or a ladder. "That's all of them," says Vess. "ALL of them."` }] },
+        reply: [{ who: "vess", text: visibleLivingCrewCount() > 2 ? `She does it on the intercom, by name, one after another. After each of them she stops, and somebody answers, from a bunk or a ladder. "That's all of them," says Vess. "ALL of them."` : `There's one name on it that isn't hers. She says it on the intercom, and she stops, and somebody answers from a bunk. "That's all of them," says Vess. "ALL of them."` }] },
       { text: "Turn the radio on. Stay with her.", next: "lives_back", flag: { good_night_end: "log" }, trust: { vess: 9 }, affinity: { vess: 4 }, remember: "Vess was afraid of the radio. You sat with her while she turned it on again.",
         reply: [{ who: "vess", text: `There's nothing on it but the stars, hissing. You both listen to that. "Log," says Vess, after a while. "Twenty-three ten. Nobody there. Two people here." She turns it off by herself.` }] }
     ]

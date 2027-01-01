@@ -291,18 +291,18 @@ function pressChoices(who) {
 
 // SUN-HOLD-IT-01: you're in there. The mask is good for forty minutes, and at forty minutes she's behind you.
 const PRESS_FORTY = {
-  lena: `"That's forty," says Lena. She isn't on the channel. She's behind you, with a mask on, and her sleeves rolled up. "You've stopped making sense. I've two good arms, and I'm not doing anything with them. Let go, you great fool, or don't."`,
-  mira: `"Forty minutes," says Mira. She isn't on the channel. She's behind you, with a light on her head. "You're eleven percent weaker than when you went in. I can see it on the needle. I'm not asking you to let go. I'm telling you what the needle says."`,
-  amara: `"Are you there, love?" says Amara. She isn't on the channel. She's behind you, in her socks. "That's your forty minutes. There's room for two, if nobody breathes in. And I'm not going back out there to be looked at, so you may as well let me have a hold of it."`,
-  sela: `"It has been forty minutes," says Sela. She isn't on the channel. She is behind you, with her mask on, and very straight for somebody who's lying down. "You do not have to say anything," she says. "You would only have to let go."`,
-  vess: `"Forty minutes," says Vess. "You've stopped answering in words." Half a beat. She isn't on the channel. She's behind you. "I didn't log it," she says. "Let go when you like. I've got it."`
+  lena: () => `"That's forty," says Lena. She isn't on the channel. She's behind you, with ${pressAir() ? `a mask on` : `wet rags round her hands`}, and her sleeves rolled up. "You've stopped making sense. I've two good arms, and I'm not doing anything with them. Let go, you great fool, or don't."`,
+  mira: () => `"Forty minutes," says Mira. She isn't on the channel. She's behind you, with a light on her head. "You're eleven percent weaker than when you went in. I can see it on the needle. I'm not asking you to let go. I'm telling you what the needle says."`,
+  amara: () => `"Are you there, love?" says Amara. She isn't on the channel. She's behind you, in her socks. "That's your forty minutes. There's room for two, if nobody breathes in. And I'm not going back out there to be looked at, so you may as well let me have a hold of it."`,
+  sela: () => `"It has been forty minutes," says Sela. She isn't on the channel. She is behind you, ${pressAir() ? `with her mask on, and very straight for somebody who's lying down` : `with a wet cloth round each hand, and very straight for somebody who's standing sideways`}. "You do not have to say anything," she says. "You would only have to let go."`,
+  vess: () => `"Forty minutes," says Vess. "You've stopped answering in words." Half a beat. She isn't on the channel. She's behind you. "I didn't log it," she says. "Let go when you like. I've got it."`
 };
 const PRESS_SHARED = {
-  lena: `She does the last twenty, and you lie there with your face against her boots. "In shifts," says Lena. "Like people. You'd be amazed how few of you ever think of it."`,
-  mira: `"Nineteen minutes and forty seconds," says Mira, when you're both outside. "And your forty. It doesn't add up to sixty, because there was a bit where we'd both got hold of it." She thinks about that bit. "I'd do it that way again," she says.`,
-  amara: `You come out backward, the pair of you, and there isn't a way of doing it that looks well. "Not one word," says Amara, to the whole corridor. Then she sits down on the deck, all at once, and laughs until she coughs.`,
-  sela: `She says nothing for twenty minutes, and neither do you. On the way out she stops at the slate. She puts the circle back, and she writes your name next to it.`,
-  vess: `"Relieved at forty-one," says Vess, for the log. "By me." She does the rest with her shoulder against yours. "It's much shorter with two," she says. "Nobody ever told me that."`
+  lena: () => `She does the last twenty, and you lie there with your face against her boots. "In shifts," says Lena. "Like people. You'd be amazed how few of you ever think of it."`,
+  mira: () => `"${state.flags.press_how === "gone" ? `Eight` : `Nineteen`} minutes and forty seconds," says Mira, when you're both outside. "And your forty.${state.flags.press_how === "gone" ? ` And the eleven that I'd done already.` : ``} It doesn't add up to sixty, because there was a bit where we'd both got hold of it." She thinks about that bit. "I'd do it that way again," she says.`,
+  amara: () => `You come out backward, the pair of you, and there isn't a way of doing it that looks well. "Not one word," says Amara, to the whole corridor. Then she sits down on the deck, all at once, and laughs until she coughs.`,
+  sela: () => `She says nothing for twenty minutes, and neither do you. On the way out she stops at the slate. ${state.flags.press_how === "gone" ? `She puts a circle on it` : `She puts the circle back`}, and she writes your name next to it.`,
+  vess: () => `"Relieved at forty-one," says Vess, for the log. "By me." She does the rest with her shoulder against yours. "It's much shorter with two," she says. "Nobody ever told me that."`
 };
 const pressInWho = () => state.flags.press_who || "lena";
 function pressInText() {
@@ -313,15 +313,15 @@ After a while you couldn't say which of you is holding up the other.`
 
 After a while it's turning you.`} Outside, two things go wrong that somebody ought to have given an order about, and nobody does.
 
-${PRESS_FORTY[pressInWho()]}`;
+${PRESS_FORTY[pressInWho()]()}`;
 }
 function pressInChoices() {
   const who = pressInWho();
   return [
-    { text: "Don't let go.", next: "lives_back", flag: { press_held: "all" }, reply: [{ who, text: PRESS_SELF[who] }] },
+    { text: "Don't let go.", next: "lives_back", flag: { press_held: "all" }, reply: [{ who, text: pressMinutes(PRESS_SELF[who]) }] },
     { text: "Let go. Let her have the rest.", next: "lives_back", flag: { press_held: "shared" }, trust: { [who]: 4 },
       reply: [pressAir() ? `The flap comes down. For about four seconds there isn't any air going anywhere. Then there's an arm next to yours, and it goes up again.`
-        : `The wheel stops. For about four seconds nothing's going round. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who] }] }
+        : `The wheel stops. For about four seconds nothing's going round. Then there's a pair of hands next to yours, and it moves again.`, { who, text: PRESS_SHARED[who]() }] }
   ];
 }
 
@@ -471,7 +471,7 @@ COMMANDER, 2150, ASLEEP.
 
 COMMANDER, 2200, SAYS NOT ASLEEP. ${pressAir() ? "COUGHING" : "DROPPED CUP"}.
 
-"You stopped answering at forty minutes," says Vess. "I went on calling. I've got a voice for that, for when there isn't anybody. I hadn't used it since I came aboard. I'd thought that it might have gone." She writes something, and rubs it out. "It was right there," she says. "It was completely fine. It just started up."`
+${state.flags.press_held === "shared" ? `"You'd stopped answering in words," says Vess. "By the time that I went in after you, I'd started using the voice. I've got one for when there isn't anybody.` : `"You stopped answering at forty minutes," says Vess. "I went on calling. I've got a voice for that, for when there isn't anybody.`} I hadn't used it since I came aboard. I'd thought that it might have gone." She writes something, and rubs it out. "It was right there," she says. "It was completely fine. It just started up."`
   }
 };
 // And if the one that you sent in her place is somebody that you love as well.
@@ -571,6 +571,34 @@ const HOME_ENDS = {
     }
   }
 };
+// The same three, when whoever went in her place has died since, and she has only the bunk to sit on.
+const HOME_UNSAID = {
+  lena: {
+    rule: ["\"Next time you'll hear it before they do, and then you can shout.\"", `"I would shout," says Lena. "I'd shout for about an hour. Then I'd tell you who to send." She doesn't say who it would have been.`],
+    held: ["\"I couldn't send you. That's all there is to it.\"", `"That's the worst reason I've ever heard," says Lena. Then she puts both of her hands on your face, and leaves them there.`],
+    apart: ["\"I'd do it again.\"", `"I know that you would," says Lena. That night she sleeps in medbay, on the second cot, in case anybody needs her. Nobody does.`]
+  },
+  mira: {
+    rule: ["\"Next time you'll hear it first, and you can check my working.\"", `"All of it?" says Mira. All of it, you tell her. "Before it's an order?" Before it's an order. She nods, once, as if something had been put back where it goes.`],
+    held: ["\"I can't make it come out any other way.\"", `"I know," says Mira. "I tried it with your name. I put you in there, and I put me outside, and I ran it. I only got as far as minute three."`],
+    apart: ["\"I don't put you in a sum, Mira.\"", `"Everybody's in the sum," says Mira. "That's what makes it fair." She gets up, and goes to look at a pump. There's nothing wrong with it.`]
+  },
+  amara: {
+    rule: ["\"Next time I'll ask you.\"", `"You'll ask," says Amara, "and I'll say no, and then there'll be a row, and then you'll do what's right, and I'll know that it was." She counts them off on her fingers. "It isn't a lot to want."`],
+    held: ["\"I wanted you alive. It wasn't any cleverer than that.\"", `"Isn't that a terrible thing to say to a person who's cross," says Amara. She puts her forehead against your neck, and neither of you says anything else.`],
+    apart: ["\"It was my order. It goes on my page.\"", `"You haven't got a page for this," says Amara. "I looked." She says good night to you, and it's perfectly civil.`]
+  },
+  sela: {
+    rule: ["\"Next time I'll tell you the reason first. You can say if it's good enough.\"", `"It may not be," says Sela. You tell her that you know. "Then you would have to let me go." You know that, too. She looks at you for a long time. "Yes," she says. "That is better."`],
+    held: ["\"I was frightened. That was the reason.\"", `Sela turns her whole self round to look at you. "You did not say so," she says. "I thought that it was a calculation." She moves along the bunk until her knee's against yours.`],
+    apart: ["\"I'm not going to say sorry for that.\"", `"I did not ask you to," says Sela. She goes to her own bunk. She says good night first. She always does.`]
+  },
+  vess: {
+    rule: ["\"Next time I'll tell you before I decide. You'll be in on it.\"", `"In the room," says Vess. "While it's still a question." While it's still a question. "I've never been in on one," she says. "On Dawnbreak it was only me, and I always knew what I was going to say."`],
+    held: ["\"I didn't want to have to read out your name.\"", `"No," says Vess. "No. That's fair. It's horrible." She moves up, so that there's room for you. "I'd have read out yours," she says. "I'd have done it properly. I've never told you how much I'd hate it."`],
+    apart: ["\"You're alive. I can live with the rest.\"", `"Can you?" says Vess. "I did. It's all right. You get a lot of reading done." She stays where she is, and after a while you go to bed.`]
+  }
+};
 // The kind answer isn't always in the same place.
 const HOME_ORDER = { lena: ["apart", "rule", "held"], mira: ["held", "apart", "rule"], amara: ["rule", "apart", "held"], sela: ["apart", "held", "rule"], vess: ["held", "rule", "apart"] };
 
@@ -580,8 +608,11 @@ function homeEnter(who) {
 }
 // Whoever went in her place, if they're still here to be talked about like this.
 function homeOther() { const key = state.flags.press_for; return key && isAlive(key) ? key : null; }
-// Forty of those minutes were yours, if she had the rest of them.
-function pressMinutes(text) { return state.flags.press_held === "shared" ? text.replace("sixty-seven", "forty") : text; }
+// Forty of those minutes were yours, if she had the rest of them. If she'd gone in before you, she had done the first eleven.
+function pressMinutes(text) {
+  if (state.flags.press_held === "shared") return text.replace("It was an hour.", "It was forty minutes.").replace("It was sixty-seven minutes,", "It was forty minutes and forty seconds,").replace("sixty-seven", "forty");
+  return state.flags.press_how === "gone" ? text.replace("sixty-seven", "fifty-six") : text;
+}
 function homeText(who) {
   const f = state.flags, gone = f.press_how === "gone", other = homeOther();
   if (!HOME[who][f.press] || f.press === "spared" && !other) return `Neither of you has said anything about that hour. ${crewFirstName(who)} sits down on the end of the bunk, and looks at the wall.\n\n${who === "sela" ? `"It was to have been me," says Sela. "I am not able to stop knowing it."` : `"It was meant to be me," says ${crewFirstName(who)}. "I can't seem to stop knowing it."`}`;
@@ -590,9 +621,9 @@ function homeText(who) {
   return t;
 }
 function homeChoices(who) {
-  const ends = HOME_ENDS[who][state.flags.press];
+  const ends = state.flags.press === "spared" && !homeOther() ? HOME_UNSAID[who] : HOME_ENDS[who][state.flags.press];
   if (!ends) return [{ text: "Go on.", next: "lives_back" }];
-  return HOME_ORDER[who].map(home_end => ({ text: ends[home_end][0], next: "lives_back", flag: { home_end },
+  return HOME_ORDER[who].map(home_end => ({ text: pressMinutes(ends[home_end][0]), next: "lives_back", flag: { home_end },
     ...{ rule: { trust: { [who]: 6 } }, held: { affinity: { [who]: 6 } }, apart: { affinity: { [who]: -4 } } }[home_end], reply: [{ who, text: pressMinutes(ends[home_end][1]) }] }));
 }
 
@@ -604,7 +635,7 @@ function homeLateLine(who) {
   if (f.press_who !== who || f.home_end !== "apart" || closeCold(who)) return "";
   return {
     lena: `Neither of you has talked about that hour again. About one time in five, at home, Lena calls you "Commander".`,
-    mira: `There's a line in Mira's log about that hour, and it's still open. She looks at it most nights. She doesn't say what she's looking for.`,
+    mira: f.press === "sent" ? `There's a line in Mira's log about that hour, and it's still open. She looks at it most nights. She doesn't say what she's looking for.` : `There's something about that hour that Mira hasn't said. Most nights she looks at you as if she were about to. Then she goes and checks a gauge.`,
     amara: `You and Amara have been very polite to each other lately. It doesn't suit either of you.`,
     sela: `You've asked Sela if she's angry. She looked for it, and she said that she could not find any. She has been a little further away since then, by about the width of a hand.`,
     vess: `Vess still reports to you at night. It's all correct. At the end of it she waits for you to say something, and you haven't worked out what.`
@@ -616,8 +647,8 @@ function homeLastOrderLine(near) {
   if (!who || !isAlive(who) || closeCold(who) || nearlyAlone() || who === "sela" && f.sun_doctrine === "scrubbed") return "";
   if (f.home_end === "rule") return {
     lena: `You go and tell Lena first. That's the rule. She's counting out tomorrow's pills, and she doesn't stop while you say it. "Right," she says, at the end. "Now go in there and say it again, as if you'd only just thought of it."`,
-    mira: `You go and tell Mira first, to her face. She doesn't look at anything else while you're doing it. "Yes," says Mira. "It's visible." She nods. "Go and tell the others. I've got what I needed."`,
-    amara: `You tell Amara first, over the washing-up. She hands you a cup, and you dry it, and you tell her the rest. "Well," says Amara. She holds out her little finger, all wet. "Go on in to them, so."`,
+    mira: f.press === "sent" ? `You go and tell Mira first, to her face. She doesn't look at anything else while you're doing it. "Yes," says Mira. "It's visible." She nods. "Go and tell the others. I've got what I needed."` : `You go and tell Mira first, before it's an order. She asks you two questions, and she writes down both of the answers. "Yes," says Mira. She nods. "Go and tell the others. I've got what I needed."`,
+    amara: `You tell Amara first, over the washing-up. She hands you a cup, and you dry it, and you tell her the rest. "Well," says Amara. ${f.press === "sent" ? `She holds out her little finger, all wet. ` : ``}"Go on in to them, so."`,
     sela: `You go to Sela first, and you give her the reason. It takes some time, because she has questions. "I have heard it," says Sela. "You may go and tell them. I will stand where you can see me."`,
     vess: `You go and tell Vess first, in person, with the set switched off. "Vess, this is the Commander," you say, "and this is hard." She leaves the full interval anyway. "Copied," says Vess. "Go ahead."`
   }[who];
@@ -630,12 +661,25 @@ function homeLastOrderLine(near) {
     vess: `Vess isn't in the room. She's on the channel. "Ready to log it, Commander," she says, and she doesn't leave any interval at all.`
   }[who];
 }
+// What she did about it, when it wasn't her who had that hour.
+const HOME_KEPT = {
+  lena: { spared: { held: ` She told you not to tell anybody that the reason had worked.`, apart: ` She slept in medbay that night, in case anybody needed her.` },
+    self: { held: ` She was late for two bandages that evening, and told them that there had been a complication.`, apart: ` She said that it was only an hour, and packed her bag.` } },
+  mira: { spared: { rule: ` After that she checked your working, before it was an order.`, held: ` She worked it out with your name in it, and only got as far as minute three.`, apart: ` She told you that everybody was in the sum.` },
+    self: { rule: ` After that you told her before you went in anywhere, and not over the channel.`, held: ` She mended the motor, and it went on turning at the bottom of the bed.`, apart: ` She mended the motor, and went back to work.` } },
+  amara: { spared: { rule: ` After that you asked her, and there was a row every time.`, held: ` She was cross until you told her why.` },
+    self: { rule: ` After that you told her first, and she promised to bring the towel.`, held: ` She sat with you until the lamps went down, with her hand on your ankle.` } },
+  sela: { sent: { held: ` She put your hand on the hatch into it, afterward, and remembered it that way.` }, spared: { rule: ` After that you gave her the reason first.` },
+    self: { rule: ` After that you asked her before you took anything of hers, and she said no.`, held: ` She guarded you from the inside, that night.` } },
+  vess: { spared: { rule: ` After that she was in the room while it was still a question.`, held: ` She said that she'd have hated to read out your name.`, apart: ` She said that you get a lot of reading done.` },
+    self: { rule: ` After that you answered her, every minute.`, held: ` She called you, that night, until it sounded like a different voice.`, apart: ` She logged it, and she stopped listening for anything else.` } }
+};
 // What Remains: one more sentence. In the past, so that it's true whether or not she lived.
 function homeRemainsLine(who) {
   const f = state.flags;
   if (f.press_who !== who || arcOf(who).close_end === "cold") return "";
   const what = { sent: ` You sent her in for an hour, once, and stood outside and listened to it.`, spared: ` You kept her out of the worst hour, once, and sent somebody else.`, self: f.press_held === "shared" ? ` You took the worst hour for yourself, once, and let her have the end of it.` : ` You took the worst hour for yourself, once, and it had been hers.` }[f.press];
-  return what + ({
+  return what + ((HOME_KEPT[who][f.press] || {})[f.home_end] || {
     lena: { rule: ` She heard every order first, after that, and shouted at most of them.`, held: ` She never did get it to add up.`, apart: ` She called it the right order, and turned to the wall.` },
     mira: { rule: ` After that she was told things in person, face visible. It was a cheap part.`, held: ` She kept a gap for it in her log, about as wide as a finger and thumb.`, apart: ` She left the line in her log open.` },
     amara: { rule: ` After that you told her things over the washing-up. It was binding.`, held: ` She didn't put it in her book.`, apart: ` She was perfectly civil about it.` },

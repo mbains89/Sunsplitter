@@ -45,10 +45,10 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   start({ vault_sacrifice: "future" }); state.ideology.living = 40; say(!/kept the future intact/.test(buildLandfallText("future", null, "hold")), "D: the future intact");
   // E.
   for (const [who, cause] of [["lena", "kept working until the clock ran out"], ["elias", "held the line"], ["tomas", "went back for the living and did not return"], ["jiro", "lost the shared medical line to Lena"]]) {
-    start(); say(!eligAmara(), "E: nothing to forgive"); kill(who, cause); say(eligAmara() && text("offshift_amara").includes(crewFirstName(who)), "E: " + who); say(!attributableDeath(who), "E: the other scenes count " + who);
+    start(); say(!/You'll have come about/.test(text("offshift_amara")), "E: nothing to forgive"); kill(who, cause); say(eligAmara() && text("offshift_amara").includes(crewFirstName(who)), "E: " + who); say(!attributableDeath(who), "E: the other scenes count " + who);
     const was = state.trust[who]; addTrust(who, -4); addAffinity(who, 9); say(state.trust[who] === was, "E: the dead think less of you");
   }
-  start(); kill("elias", "test"); say(!eligAmara(), "E: a death that nobody ordered");
+  start(); kill("elias", "test"); say(!/You'll have come about/.test(text("offshift_amara")), "E: a death that nobody ordered");
   // F.
   const cost = (id, words) => choices(id).find(c => c.text.includes(words)).effects || {};
   start(); say(cost("act3_reckoning_heading", "Go slowly").cohesion === -2, "F: free");

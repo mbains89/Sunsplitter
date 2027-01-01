@@ -56,6 +56,7 @@ She holds one up to the lamp, and looks through it.
         t += `At yellow there aren't any names to say. She waits all the same, for about as long as one would have taken.\n\n`;
       }
       t += `"I have performed this for the ship since I boarded," she says. "Tonight I perform it for one person. That has never happened before. You are the person. I wanted the sentence said in the light, so that neither of us can misfile it later."`;
+      if (state.romance.sela && closeCold("sela")) t += `\n\nSela: You let them ask whether I should pay for their fear. I have not stopped minding that. I wanted you to have this as well, and I do not find that the one cancels the other.`;
       if (romanceOpen("sela")) {
         t += `\n\nThe lamp holds at full yellow.\n\nSela: The next part is not liturgy. The next part is a question, and I am only asking it once, because I only have the one.\n\nShe waits. She does not fill the silence. She never has.`;
       }
