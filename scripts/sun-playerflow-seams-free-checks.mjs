@@ -5,6 +5,7 @@
 // - Tomas doesn't say good night "out of habit" to somebody who had died before he came aboard.
 // - "An evening mends it" is said only while one of those who have cooled can be visited.
 // - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
+// - The heading over Tomas's death is about the alarm that he died in.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./check-helpers.mjs";
@@ -46,6 +47,9 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
 
   // Somebody has cooled, and has nothing for you any more.
   for (const week_here of ["mira", "sela"]) { start({ evenings: 6, week_at: 6, week_new: "mira-tomas", week_cold: "mira-tomas", week_here }); const said = weekLineHtml(); is("an evening mends it: " + week_here, said.includes("has cooled") && said.includes("An evening mends it") === (week_here === "mira")); }
+
+  // Tomas dies for the garden, or for somebody behind the vault door.
+  for (const [vault, head] of [["future", "Tomas opened the door"], ["living", "What it cost to save the garden"]]) { start({ vault_sacrifice: vault, tomas: vault }); if (tomasPaysForVault() !== (vault === "future")) errors.push("which alarm: " + vault); scenes.act3_lethal_tomas_end.onEnter(); is("the heading: " + vault, state.dead.includes("tomas") && SCENE_HEADS.act3_lethal_tomas_end.includes(head)); }
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);
