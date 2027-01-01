@@ -488,6 +488,7 @@ function turnOrders() {
     if (!sceneReveal || !turnPages || !at || typeof at.closest !== "function" || !at.closest("#main") || at.closest("button, a, summary, [data-go]")) return;
     if (openModalDialogElement() || String(window.getSelection?.() || "")) return;
     if (document.getElementById("app").classList.contains("turn-back")) return turnReadBack(); // read back: down to where you were
+    if (orderJustTapped()) return; // the second tap of a double one: the answer it brought isn't read yet
     turnNext("pointer");
   });
   whenPageReady(() => {

@@ -1534,6 +1534,7 @@ function revealSourceFromEvent(event) {
 }
 
 function readOnFromControl(event) {
+  if (event && event.detail > 0 && orderJustTapped()) return false;
   return advanceSceneReveal(revealSourceFromEvent(event));
 }
 
@@ -1678,6 +1679,9 @@ function activateGameplayChoice(btn, event) {
   else if (typeof btn.onclick === "function") btn.onclick();
   return true;
 }
+
+// An order was tapped a moment ago, so this tap is the second of a double one and reads nothing on. As short as the wait for another order.
+function orderJustTapped() { return Date.now() - lastChoicePointerCommitAt < 400; }
 
 function handleGameplayKeydown(event) {
   if (!event || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return false;
