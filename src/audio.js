@@ -72,7 +72,7 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring half_second half_left dose spoon
     room_lathe`,
-  berths:`hair rob_back jar jar_open aboard_birthday aboard_told ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest bond_sela
+  berths:`nico_heard hair rob_back jar jar_open aboard_birthday aboard_told ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night cold_night empty_berths berths_manifest bond_sela
     romance_sela_1 pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
@@ -90,11 +90,11 @@ const SOUND_SCENE_BEDS = {
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
     probe_page probe_answer phrases phrases_late turn_again phrases_left`,
-  galley:`door_told tap tap_flood ten_minutes ten_zero good_news hands_up last_plates last_calendar plate priority_ration reckon_confess reckon_course act2_tether_truth aboard_day bond_elias bond_elias_mending stores_bare dry_food unfit confession faction_split change_places reckon_suppress lead_together event_mouse event_course course_test event_birthday
+  galley:`nico_table nico_last door_told tap tap_flood ten_minutes ten_zero good_news hands_up last_plates last_calendar plate priority_ration reckon_confess reckon_course act2_tether_truth aboard_day bond_elias bond_elias_mending stores_bare dry_food unfit confession faction_split change_places reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
     file_count dawn_slips tomas_break room_kitchen wrestle_elias drink_tomas cards_jiro noodles_jiro lies_amara swear_sela tins_vess`,
-  duct:`duct_fork duct_found duct_stuck breath_alone`,
+  duct:`nico_found nico_fans nico_gone duct_fork duct_found duct_stuck breath_alone`,
   counter:`shop_open shop_crate shop_bill diner_counter diner_close`,
   baths:`room_baths breath_bath custody_bath baths_evening baths_hour bath_lena bath_mira bath_amara bath_sela bath_vess baths_slow`,
   cinema:`cinema_evening`

@@ -10,7 +10,7 @@
 // Only how it's shown. The Backlog, the saves and every check have the text as it was written.
 // STATE WRITES: none.
 
-const SPEAKERS = { Lena: "lena", Elias: "elias", Mira: "mira", Tomas: "tomas", Amara: "amara", Jiro: "jiro", Sela: "sela", Vess: "vess", Rourke: "rourke", You: "you", Ship: "ship" };
+const SPEAKERS = { Lena: "lena", Elias: "elias", Mira: "mira", Tomas: "tomas", Amara: "amara", Jiro: "jiro", Sela: "sela", Vess: "vess", Rourke: "rourke", You: "you", Ship: "ship", Nico: "nico" };
 const SPEAKER_MARK = new RegExp(`^(${Object.keys(SPEAKERS).join("|")}): `);
 const SPEAKER_NAMES = Object.keys(SPEAKERS).slice(0, 9).join("|");
 const SPEAKER_HE = ["elias", "tomas", "jiro", "rourke"];
@@ -87,9 +87,9 @@ function spokenLine(paragraph, before = "", host = null) {
 let speakersSeen = ""; // the words for that picture
 // SUN-SCREENS-01: the small pictures are whole people, and dark. In a small place only the face is shown (.face-crop, css/crew-sheet.css).
 function faceCrop(who) { return `<span class="face-crop face-of-${who}"><img src="images/face/${who}.jpg" width="288" height="428" alt="" /></span>`; }
-function speakerFace(who) { return who === "you" || who === "ship" || who === "rourke" || new RegExp(`\\b${crew[who].first}\\b`).test(speakersSeen) ? "" : faceCrop(who); }
+function speakerFace(who) { return who === "you" || who === "ship" || who === "rourke" || who === "nico" || new RegExp(`\\b${crew[who].first}\\b`).test(speakersSeen) ? "" : faceCrop(who); }
 function spokenHtml(line) {
-  const name = line.who === "you" ? "You" : line.who === "ship" ? "The ship" : crew[line.who].first;
+  const name = line.who === "you" ? "You" : line.who === "ship" ? "The ship" : line.who === "nico" ? "Nico" : crew[line.who].first;
   return `${speakerFace(line.who)}<b class="speaker">${name}</b><span class="line">${line.parts.map(part => part.said ? escapeHtml(part.text) : `<i>${escapeHtml(part.text)}</i>`).join(" ")}</span>`;
 }
 

@@ -8,7 +8,7 @@ const RUNS = Number(process.env.RUNS || 60);
 const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const seen = {}, bad = {}, say = (id, why, text) => { bad[why + ": " + id + ": " + text] = 1; };
-  const NAMES = { Lena: "lena", Elias: "elias", Mira: "mira", Tomas: "tomas", Amara: "amara", Jiro: "jiro", Sela: "sela", Vess: "vess", Rourke: "", Ship: "" };
+  const NAMES = { Lena: "lena", Elias: "elias", Mira: "mira", Tomas: "tomas", Amara: "amara", Jiro: "jiro", Sela: "sela", Vess: "vess", Rourke: "", Ship: "", Nico: "" };
   const line = (id, paragraph) => {
     if (/&lt;|<(?!\\/?[a-z])/.test(paragraph)) say(id, "an angle bracket, which the player would see or lose words to", paragraph);
     const text = paragraph.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/\\s+/g, " ").trim(), mark = /^([A-Z][a-z]+): (.+)$/.exec(text);

@@ -10,7 +10,7 @@ const SIDE_MANY = ["aside", "life"]; // six stories behind each of these, so one
 const SIDE_LONG = {
   sofa: ["sofa", "sofa_new", "sofa_out"], tap: ["tap", "tap_part"], rob: ["rob", "rob_back", "rob_left"], lander: ["lander", "lander_down"],
   roll: ["roll_one", "roll_two", "roll_three"], dream: ["dream_one", "dream_two", "dream_three"], tooth: ["tooth_one", "tooth_two", "tooth_three"],
-  ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], secret: [], voice: [], interrupt: []
+  ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], nico: ["nico_found", "nico_heard", "nico_fans"], secret: [], voice: [], interrupt: []
 };
 const SIDE_SMALL = { vote: ["hands_after"], names: ["names_up"], both: ["both_right"], frame: ["frame_twice"], farewell: ["farewell"], count: ["vault_count", "water_joint"],
   did: ["ship_did"], chart: [], night: [] };
