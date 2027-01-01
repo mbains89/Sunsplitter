@@ -2123,12 +2123,13 @@ function lateHourToCome() {
 // scene through that partner's own stay choice, as before. The late hour is the partner's own
 // off-shift scene: Lena's and Vess's last scenes continue theirs, and the endings cite Sela's
 // ritual. Amara's late hour is her absolution hour; with no death to absolve it is the kettle and
-// her stay choice only, so the ledger stays opt-in. Mira's arc ends at the Act III board, before
-// the junction, and is not routed here.
+// her stay choice only, so the ledger stays opt-in. Mira's arc ends at the Act III board when her own
+// emergency is one of the run's; when it isn't, junction seventeen is her last hour (SUN-ROMANCE-ARCS-01).
 // Each `open` is the arc's existing stay gate; `done` is the arc's existing end-state flag. No
 // state is written: the exits read junctionChoice, the arc flags and who is alive and aboard.
 const LATE_HOURS = {
   lena:  { entry: () => "offshift_lena", open: () => (!!state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken", done: () => !!state.flags.lena_last_hour },
+  mira:  { entry: () => "offshift_mira", open: () => !!state.romance.mira && state.promises.mira !== "broken" && !state.flags.mira_root_cause, done: () => !!state.flags.mira_fault_known },
   amara: { entry: () => "offshift_amara", open: () => !!state.romance.amara, done: () => !!state.flags.amara_page },
   sela:  { entry: () => "offshift_sela", open: () => !!state.romance.sela, done: () => !!state.flags.sela_amber },
   vess:  { entry: () => "offshift_vess", open: () => !!state.romance.vess, done: () => !!state.flags.vess_item_two }
@@ -2147,7 +2148,7 @@ function lateHourPending(who) {
 function lateHourOpener(who) {
   const order = Object.keys(LATE_HOURS);
   const before = order.slice(0, order.indexOf(who)).filter(w => lateHour(w) && isAlive(w) && LATE_HOURS[w].open()).length;
-  return ["Past cycle-turn", "Later", "Toward morning", "Nearly morning"][before];
+  return ["Past cycle-turn", "Later", "Toward morning", "Nearly morning", "Just before the first watch"][before];
 }
 // The exit of every off-shift scene; `from` is the crew member whose hour is ending. The junction
 // pick's hour leads to the first late hour, each late hour to the next, the last to the spine.
@@ -2163,9 +2164,9 @@ function afterHour(from) {
 // her late hour; done() also covers one who stayed and died later, should a later death site appear.
 function lastPrivateHour() {
   // SUN-ENDINGS-EARNED-01: the last night before a landing, at the lamp, or on the way back comes after the junction.
-  const f = state.flags, late = [f.landfall_night, f.circle_evening, f.turn_watch].find(k => k === "amara_tomas" || LIVING_CREW_KEYS.includes(k));
+  const late = pickedLastNight(); // src/partner-endings.js
   if (late) return late;
-  const jc = f.junctionChoice;
+  const jc = state.flags.junctionChoice;
   if (!jc || jc === "none") return null;
   let last = jc;
   for (const who of Object.keys(LATE_HOURS)) {

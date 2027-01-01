@@ -195,6 +195,10 @@ three every night, for eleven seconds, when the sun side cools. Nobody but Mira 
 **Between the private hours** (every partner; one plays by herself, the others from the corridor, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
+If you break your word to Lena, Mira, Amara or Sela, there is one more moment after the late crisis, and it's cold: a typed sheet with WHOEVER IS ON WATCH on the last line, "it was
+the bearing", your side of the bed let to a nice family, no argument. It plays even if none of the above had begun. Mira's last hour is junction seventeen, when she hasn't already asked
+her question at the phase board. The ending remembers all of this (`src/partner-endings.js`): it goes to whoever the run was about, shows what became of the sheet, the graph, the
+house, the argument or the radio, and says which promise it was that ended it.
 
 **A real quarrel** (the same, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
