@@ -51,6 +51,19 @@ LIVES_BEATS.hour_chair = { cast: [], due: id => (id === "act3_spine_next" ? act3
 
 // Each of the eight. chair: what they see from it. vault and view: what they think of you, by what you ordered and how you stand with
 // them. first and trouble: [key, button, what happens, what it moves]. log, ask, sign: when you wake up. after: What Remains.
+// What Lena heard in the berths when you gave the vault order. She was on the intercom, and couldn't see you.
+const LENA_HEARD = {
+  future: ` "The vault, Mira. Save the vault."
+
+You know that one. You were in the berths when they gave it, with your thumb on the intercom. You'd been about to tell them how cold it was. Then the lamps went out, one at a time. You let go of the button, so that they wouldn't hear.
+
+They've gone on to another order now.`,
+  living: ` "The crew. Save the ring."
+
+You know that one. You were in the berths when they gave it, with your thumb on the intercom. You'd already worked out who would get the last blanket. Then the vent blew warm. You let go of the button, so that they wouldn't hear you cry.
+
+They've gone on to another order now.`
+};
 const HOURS = {
   lena: {
     chair: `You look at the chair before you sit in it, the way you'd look at a bed that somebody has just got out of. There are four cold cups. Whoever sits here isn't sleeping, and grinds their teeth.`,
@@ -70,7 +83,8 @@ const HOURS = {
       ["pulse", "Go and look at the patient first.", `You give it a minute, and then you go and stand at their hatch. Twelve breaths. You'd like fourteen. One of their hands is still closed, as if it had hold of a rail.`],
       ["sit", "Sit down, and put your feet up.", `It's a terrible chair. It gets you just under the ribs. After ten minutes you can feel tomorrow's back coming. You'd always thought that they stood up so much for effect.`]
     ],
-    trouble: `Twenty minutes in, there's a voice. It's the Commander, through two hatches, giving orders in their sleep. Somebody's losing air. You can hear them counting.
+    // SUN-SOMEBODY-ELSE-01: the vault order, from the other end of the intercom (Lena was in the berths).
+    trouble: () => `Twenty minutes in, there's a voice. It's the Commander, through two hatches, giving orders in their sleep.${LENA_HEARD[state.flags.vault_sacrifice] || ``} Somebody's losing air. You can hear them counting.
 
 Nobody answers, so they give the order again, louder.
 
@@ -451,7 +465,7 @@ registerScenes({
   hour_alone: {
     image: "images/observation_bridge_alt_3.jpg",
     onEnter: () => { if (!hourWho() || !isAlive(hourWho())) return "lives_back"; },
-    text: () => hourWho() ? HOURS[hourWho()].trouble : ABSENT_CAST_TEXT,
+    text: () => { const t = hourWho() ? HOURS[hourWho()].trouble : ABSENT_CAST_TEXT; return typeof t === "function" ? t() : t; },
     get choices() {
       const who = hourWho();
       return who ? HOURS[who].does.map(([key, text, reply, moves]) => ({ text, next: "hour_back", flag: { hour_did: key }, ...hourMoves(who, moves), reply: [reply] })) : [{ text: "Go on.", next: "lives_back" }];
