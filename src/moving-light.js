@@ -76,7 +76,7 @@ class MovingLight {
     const c = this.canvas, gl = this.gl, still = MovingLight.still.matches;
     if (!this.image || this.lost || !c.isConnected || !c.clientWidth) return;
     if (still && !this.stale) return;
-    const scale = Math.min(1.6, devicePixelRatio || 1), w = Math.round(c.clientWidth * scale), tall = Math.round(c.clientHeight * scale);
+    const scale = Math.min(1.6, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * scale), tall = Math.round(c.clientHeight * scale);
     if (c.width !== w || c.height !== tall) { c.width = w; c.height = tall; }
     for (const k in this.to) this.now[k] = still ? this.to[k] : this.now[k] + (this.to[k] - this.now[k]) * .09;
     const frame = w / tall, own = this.image.width / this.image.height;
