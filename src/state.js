@@ -1633,14 +1633,14 @@ function crewEpilogues() {
   const cause = (k) => state.deathCause[k];
   const gone = (k) => `${crew[k] ? crew[k].first : k} was dead when the run ended.`;
   // SUN-ROMANCE-ENDINGS-REACH-01: a partner who stayed after the junction hour had the last one.
-  const lastHour = (k, her) => lastPrivateHour() === k ? ` The last private hour of the run was ${her}.`
+  const lastHour = (k, her) => lastPrivateHour() === k ? ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
   const out = [];
 
   // Rourke: the opening dead. SUN-BLEAK-ENDING-HONESTY-01 (decision 21): his death and its cause are
   // the reflection line's; the paragraph opens on him, like the others, with his crew-sheet fact.
-  if (dead("rourke")) out.push(`Rourke was dead when the run ended. He worked on the docks, and he knew the ship better than most; the others had to learn it without him.${{ arrived: ` He let twelve people in at door six. The ship has it written down.`, crew: ` He opened door six for twelve people, and the crew know it now.`, lit: ` He opened door six for twelve people. You know it, and you've told nobody. The lamp's still lit.` }[state.flags.night_door] || ""}`);
+  if (dead("rourke")) out.push(`Rourke was dead when the run ended. ${toldEnding("remains_rourke")}${{ arrived: ` He let twelve people in at door six. The ship has it written down.`, crew: ` He opened door six for twelve people, and the crew know it now.`, lit: ` He opened door six for twelve people. You know it, and you've told nobody. The lamp's still lit.` }[state.flags.night_door] || ""}`);
 
   // Lena — a clinical fact and one detail.
   {
@@ -1652,7 +1652,7 @@ function crewEpilogues() {
       // SUN-BLEAK-ENDING-HONESTY-01: every living Lena gave her own prognosis at aftermath (not
       // reversible; months, not years). The trauma circuit or the cradle bus keeps her functional
       // and clears state.dying.lena, but reverses nothing, so the clock she charted still runs.
-      p = `Lena was alive when the run ended, and she knew to the month how long she had.`;
+      p = `Lena was alive when the run ended, ${toldEnding("remains_lena")}`;
     }
     // SUN-FLAG-PAYOFFS-01: the succession notes from offshift_lena (lena_notes).
     if (f.lena_notes) p += dead("lena") || endingAhead() === "The Quiet Ship" ? ` You had her succession notes, for whoever would do her job next, in her handwriting.` : ` You have her succession notes, for whoever does her job next, in her handwriting; the thinner folder is about herself, and it still says no last dose.`;
@@ -1675,7 +1675,7 @@ function crewEpilogues() {
   {
     let p;
     if (dead("elias")) p = `${gone("elias")} Nobody counts the doors on his round now.`;
-    else p = `Elias was alive when the run ended, and still counting the exits.`;
+    else p = `Elias was alive when the run ended, ${toldEnding("remains_elias")}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
     // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
     // she is not. That holds because Sela's one death (vent, scenes-02) comes before the vault face;
@@ -1707,7 +1707,7 @@ function crewEpilogues() {
       else if (cause("mira") === "would not leave the board") p += ` She was still at her board when the doors shut.`;
       else p += f.patch === "failed" ? ` Deck 4 did not hold in the last turn.` : ` What she rebuilt was still holding.`;
     } else {
-      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold in the last turn" : ", and what she rebuilt was still holding"}.`;
+      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold in the last turn" : ", and " + toldEnding("remains_mira")}.`;
     }
     if (f.custody_answer === "severed") p += ` She cut the melted junction by hand, out in the cold, and it hurt her for good.`;
     else if (f.changeorders === "logged") p += ` The papers that show the launch was moved up went into the log, with nothing written under REASON.`;
@@ -1716,7 +1716,7 @@ function crewEpilogues() {
     else if (hasMark("mira", "people_first")) p += ` You had told her early on that she was a person, and not only the repair, and at her board she reminded you.`;
     if (state.promises.mira === "kept") p += ` You said no to the founders' rules, and she took their names off every lock.`;
     else if (state.promises.mira === "broken") p += ` You let the founders' rules run the ship, and she watched the rations change that night.`;
-    if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question that she couldn't look up` : ``}.`;
+    if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question that she had no way to look up` : ``}.`;
     else if (hasMark("mira", "held_only")) p += ` You told her that you cared about her, and that you gave her orders, so not that night.`;
     else if (hasMark("mira", "declined")) p += ` She asked you for one honest hour, and you said no, quickly.`;
     p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira") + homeRemainsLine("mira") + bathRemainsLine("mira");
@@ -1735,10 +1735,10 @@ function crewEpilogues() {
     let p;
     const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
-    else if (bare) p = `Tomas was alive when the run ended. He still eats the paste with everybody else, so that it's a meal.`;
-    else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : "He still tastes the soil before he plants anything; nobody says a word."}`;
+    else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
+    else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` His trays were lost when the annex was caught in a hurry, and people blamed him for it.`;
-    else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says it was lost in the breach.`;
+    else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says that they were lost in the breach.`;
     else if (f.trays_dead) p += ` His trays were lost when the annex was caught in a hurry, and the log says so.`;
     else if (f.stores === "seize") p += ` You had taken everybody's private food before he came aboard.`;
     else if (f.stores === "vote") p += ` The others had voted for one common store before he came aboard.`;
@@ -1789,7 +1789,7 @@ function crewEpilogues() {
   } else {
     let p;
     if (dead("jiro")) p = `${gone("jiro")} His last position is in the log.`;
-    else p = `Jiro was alive when the run ended, and the ship was where he said it was.`;
+    else p = `Jiro was alive when the run ended, ${toldEnding("remains_jiro")}`;
     if (f.burn_unverified) p += ` You burned once on old numbers of his, and he never got to check them.`;
     if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He used to argue with a dead star catalog, and win.` : ` He still argues with a dead star catalog, and still wins.`;
     if (f.pair_burn === "width") p += ` The long burn is in the log his way: how far, to the meter.`;
@@ -1850,8 +1850,8 @@ function crewEpilogues() {
   } else {
     let p;
     if (dead("vess")) p = `${gone("vess")} Nobody is left to read out the list of her old crew.`;
-    else p = `Vess was alive when the run ended, and she still kept the list of everybody who was lost on Dawnbreak, in order.`;
-    if (f.busDowngraded) p += ` Getting her aboard used up fuel that the ship still misses.`;
+    else p = `Vess was alive when the run ended, ${toldEnding("remains_vess")}`;
+    if (f.busDowngraded) p += ` ${toldEnding("remains_fuel")}`;
     if (f.vess_intimate && f.last_tx_spent) p += ` The last message that the ship could send was hers.`;
     else if (f.vess_logs) p += ` The last message that the ship could send was her logs: all six years, and every name.`;
     else if (f.last_tx_spent) p += ` The last message that the ship could send went to an orphan beacon that she had heard.`;
