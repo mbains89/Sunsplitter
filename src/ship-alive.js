@@ -23,7 +23,7 @@ const SHIP_ROOMS = { // what it's called, and the picture that you look into
 };
 // Where an emergency begins: the room, or two. Who adds a scene that is one adds it here.
 const SHIP_ALARMS = {
-  power_crisis: ["engine"], crisis: ["engine"], ship_interrupt: ["garden"], act3_crisis_declare: ["vault", "engine"], wire: ["garden"], rounded: ["bridge"], red_light: ["vault"], good_night: ["bridge"], hull_spent: ["vault", "engine"], patch_fails: ["garden"],
+  power_crisis: ["engine"], crisis: ["engine"], ship_interrupt: ["garden"], act3_crisis_declare: ["vault", "engine"], wire: ["garden"], rounded: ["bridge"], red_light: ["vault"], good_night: ["bridge"], bad_bread: ["galley"], touchdown: ["bridge"], spots: ["engine"], last_drill: ["berths"], hull_spent: ["vault", "engine"], patch_fails: ["garden"],
   dry_food: ["galley"], dry_hull: ["engine"] // SUN-RUN-DRY-01
 };
 const SHIP_ALARM_MS = 2200;

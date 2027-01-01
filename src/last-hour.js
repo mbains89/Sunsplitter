@@ -75,7 +75,11 @@ const LEFT_LINES = {
     woke: `Amara has washed every blanket that went on her fire. They're folded, and they've each got somebody's name on.`,
     space: `There's a loop of rope by the seedling shelves now. "For the next time you open the wall on me," says Amara.`,
     flood: `Amara's seedlings are up again, in the laundry. "They smell better than you do," she says.`,
-    mattress: `Amara asks how you're sleeping. She has asked every day since the fire. It's a good mattress, and there are still some beans in it.` })[f.wire] ||
+    mattress: `Amara asks how you're sleeping. She has asked every day since the fire. It's a good mattress, and there are still some beans in it.` })[f.wire] || ({ // SUN-NEW-ALARMS-01
+    handed: `Amara still has the rope that she tied you all together with. "For the next time," she says. "You were third from the end, and you sang."`,
+    emptied: `Amara has put a new box of salt on the galley shelf. It says IN CASE. Nobody has asked her in case of what.`,
+    locked: `Amara looks into every cupboard that she passes now. "I only want to be sure that you're all out," she says.`,
+    coffee: `Amara has kept the coffee tin. There's nothing in it, and people still come and smell it.` })[f.bad_bread] ||
     (isWary("amara") ? `"Commander," says Amara, as you go past. She doesn't call you anything else now.` :
       ["cut", "self"].includes(f.crisis) ? `Amara is telling somebody how you got her out of the lower ring. You've got taller in it.` : `"There you are, love," says Amara. She had been about to go and look for you. She'd never say so.`),
   jiro: f => ({
@@ -84,7 +88,11 @@ const LEFT_LINES = {
     burned: `Jiro has worked out what that burn cost, in cups of tea. He tells you. He doesn't sound sorry.`,
     list: `Jiro has shown you the list of what he gets wrong. There's a new line at the end of it. It says SLEEP.`,
     crates: `There are four empty crates next to Jiro's desk. He has painted a number on each, for next time.`,
-    eyes: `Jiro has cleaned the window in the nose. He looks out of it before he does his numbers, and he stays too long.` })[f.rounded] ||
+    eyes: `Jiro has cleaned the window in the nose. He looks out of it before he does his numbers, and he stays too long.` })[f.rounded] || ({ // SUN-NEW-ALARMS-01
+    truth: `ARE YOU SURE? says the ship, when Jiro tells you the position. He's sure. It's nearly a joke between them by now.`,
+    off: `Jiro has put a cover over the switch that stops the ship. He made it himself. He didn't tell you why.`,
+    cargo: `HOW IS IT? asks the ship, as you go by with Jiro. "Still cold," says Jiro. It turns the heating up, by half a degree.`,
+    guests: `There's a light on in the aft lock, for the passengers. Jiro says good night to the ship, and you both walk on.` })[f.touchdown] ||
     (isWary("jiro") ? `Jiro gives you the position, and then how far out it might be. He used to tell you what he thought, as well.` : `Jiro has the position for you, on a card. There's a small tick in the corner. He tells you that it's a good one.`),
   sela: f => hourAskedSela() ? `Sela said the names at yellow, and you weren't there. "I left a gap," she tells you, "in the place where you would stand."` :
     ({
@@ -94,6 +102,11 @@ const LEFT_LINES = {
       hands: `Sela wants something held, and she asks for it in front of everybody. "It was not so bad," she reminds you.`,
       ice: `Sela brings you a glass of water, with ice in it. "It was round row six," she says. "I have drunk some. I am well."`,
       shared: `Row six and row seven each have a relay now. Sela has tied a thread between the two. "They were sad to be parted," she says.` })[f.red_light] ||
+    ({ // SUN-NEW-ALARMS-01
+      nursed: `Sela looks at your arms, to see that the spots have gone. "I have one left," she tells you. "I am keeping it."`,
+      dosed: `There's an empty box on Sela's shelf. It's the one that the medicine was in. She keeps her good pencil in it.`,
+      opened: `Sela is going round with soup. She has a list, and she crosses off a name. "That is everybody," she says.`,
+      glass: `There are two smudges on the glass of the aft lock, one on each side. Sela has asked that nobody cleans it.` })[f.spots] ||
     (isWary("sela") ? `Sela looks at you for a long time. "No," she says, though you hadn't asked her anything.` : `"I have a question for you," says Sela. "I was going to wait. Then I found that I did not want to."`),
   vess: f => ({
     talked: `The radio clicks, and Vess stops talking. It was only the kettle. "I knew that," she tells you.`,
@@ -101,7 +114,11 @@ const LEFT_LINES = {
     arm: `There's a drawing of the cargo arm on the hatch. Vess has written ON LOAN under it.`,
     word: `"Good night, Sugarplum," you say to Vess. She looks to see who heard. Nobody did.`,
     paid: `The rest of the receipt has come. Vess has put it up by the hatch, all nine pages. KETTLE, it says, near the end. ONE. THANK YOU.`,
-    tow: `At ten o'clock Vess says good night to each of you, by name. "Before anything else does," she says.` })[f.good_night] ||
+    tow: `At ten o'clock Vess says good night to each of you, by name. "Before anything else does," she says.` })[f.good_night] || ({ // SUN-NEW-ALARMS-01
+    answered: `"Deck two," says Vess, as you go past each other. "Somebody," you say. She does it every time now.`,
+    cut: `There's a label on the main board, in Vess's writing. WAKE HER UP FIRST, it says.`,
+    rung: `Vess has oiled the two doors that won't shut. They still don't shut. She comes and looks at them, most evenings.`,
+    mother: `Vess is slouching against the hatch. She sees you, and she stands up straight, and then she gives you a very odd look.` })[f.last_drill] ||
     (isWary("vess") ? `Vess has logged where you were for your hour off. That's all that she says about it.` : `Vess has logged where you were for your hour off, with the time. Under that she's put: FORGIVEN, NINETEEN-FORTY.`)
 };
 // Her names are said whether you come or not, so she says if you didn't. Only when she asked you.

@@ -73,6 +73,22 @@ const CALL_WEAR_LINES = {
     `The small pieces have already been through the dry store. Some of the food's outside.`,
     `There are new dents all along the corridor, and one of them goes right through to the food.`,
     `One of the small ones has come in through the dry store, and gone out again with some of the rice.`),
+  bad_bread: () => inTelling(
+    `While nobody could see straight, a seam has opened by the dry store. Some of the food has gone out through it.`,
+    `There's a hole in the wall of the dry store. You ask Amara twice, and it's real. There's food going out through it.`,
+    `Somebody has been pushing potatoes out through a crack in the hull. The crack was real, and so were the potatoes.`),
+  touchdown: () => inTelling(
+    `One small hatch was early. It has bent its frame, and some of the food has gone out past it.`,
+    `It has let go of two of its own frames, and the shelves in the dry store have come down with them.`,
+    `The feet have tried to come down, and cracked a frame. The dry store is over the feet, and there are tins everywhere.`),
+  spots: () => inTelling(
+    `It was her watch. A seam has opened since, and some of the food has gone out through it.`,
+    `Nobody has looked at the frames since she shut it. One has cracked, and let the cold in on the potatoes.`,
+    `She'd been on her way to mend a crack by the dry store. It has got longer, and some of the food's outside.`),
+  last_drill: () => inTelling(
+    `It has gone cold in there so fast that a frame has split, and so has every jar.`,
+    `The dry store is on six. The frost has cracked a frame, and spoiled whatever was in glass.`,
+    `You can hear a frame crack in the cold behind that door, and then the jars, one after another.`),
   red_light: () => inTelling(
     `The wet has got into a frame behind the wall, and into the food on the other side of it.`,
     `The wall is wet as far as the dry store. It has buckled, and some of the food's spoiled.`,
@@ -82,7 +98,7 @@ const CALL_WEAR_LINES = {
     `A frame cracks, and then there's food all over the galley deck.`,
     `Something gives way aft, and there are tins rolling past the door.`)
 };
-const CALL_AT = { act3_lethal_tomas_cost: "tomas", act3_lethal_elias_order: "elias", act3_lethal_mira_board: "mira", ...Object.fromEntries(Object.entries(OWN_ALARMS).map(([who, key]) => [key, who])) };
+const CALL_AT = { act3_lethal_tomas_cost: "tomas", act3_lethal_elias_order: "elias", act3_lethal_mira_board: "mira", ...Object.fromEntries(Object.entries(ALARM_PAIRS).flatMap(([who, pair]) => pair.map(key => [key, who]))) };
 // true or false for the screen of a late call, and null for any other, or in a run from before this.
 function callWears(id) { return CALL_AT[id] && callsMixed() ? [0, 1].includes(flagList("calls_had").indexOf(CALL_AT[id])) : null; }
 
@@ -92,7 +108,14 @@ function lastAlarms(slot) {
   const last = lastRuns(slot).find(flags => eventOrders("calls").includes(flags.calls_drawn));
   if (!last) return null;
   const had = String(last.calls_had || last.calls_drawn).split("-");
-  return CALL_KEYS.filter(who => had.includes(who) || last[OWN_ALARMS[who]]).join("-") || null;
+  return CALL_KEYS.filter(who => had.includes(who) || (ALARM_PAIRS[who] || []).some(key => last[key])).join("-") || null;
+}
+// SUN-NEW-ALARMS-01: which of their two each of the four has (alarm_two). Whoever had theirs last run has the other one now, and whoever didn't keeps what
+// they had. With no run before this one it's left to chance.
+const alarmTwos = ["none", ...[1, 2, 3, 4].flatMap(n => listsOf(Object.keys(ALARM_PAIRS), n)).map(keys => keys.join("-"))];
+function nextAlarmTwo(slot) {
+  const last = lastRuns(slot).find(flags => flags.orders === "big"), two = last && alarmTwos.includes(last.alarm_two) ? last.alarm_two.split("-") : [];
+  return last ? Object.entries(ALARM_PAIRS).filter(([who, pair]) => two.includes(who) !== pair.some(key => last[key])).map(([who]) => who).join("-") || "none" : null;
 }
 const ALWAYS_TOLD = ["sela", "lena", "elias"], ALWAYS_TOLD_WAIT = { sela: 3, lena: 6, elias: 6 }; // in stories told since
 function drawAlarms() {
@@ -104,5 +127,6 @@ function drawAlarms() {
   const wait = who => waited(who) - (ALWAYS_TOLD_WAIT[who] || 0);
   const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a))
     .reduce((two, who) => two.length < OWN_DRAW - 2 && !(OWN_LATE.includes(who) && [own, ...two].filter(one => OWN_LATE.includes(one)).length > 1) ? [...two, who] : two, []); // never all three who come aboard late: there isn't room for it
+  f.alarm_two ||= Object.keys(ALARM_PAIRS).filter(() => chance() < 0.5).join("-") || "none"; // the last thing drawn here, so that the draws before it don't change
   f.own = [OWN_ALARMS[own], ...quiet.map(who => quietStory(who, told))].join("-");
 }

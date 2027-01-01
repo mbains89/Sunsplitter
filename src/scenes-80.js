@@ -73,6 +73,7 @@ function livesHandoff(id) {
 const LIVES_SECOND = { tap_part: "all", sofa_out: "all", rob_back: "elias", rob_left: "elias", lander_down: "jiro", blue_log: "vess", coat_done: "elias", coat_left: "elias", pot_up: "tomas", pot_left: "tomas", star: "jiro",
   unfit_hers: "lena", off_duty: "elias", six_percent: "mira", her_voice: "amara", ladle_hers: "sela", penance: "tomas", full_house: "jiro", six_mugs: "vess", want_left: "all", // SUN-OWN-STORY-01
   wire_after: "amara", rounded_after: "jiro", red_light_after: "sela", good_night_after: "vess", // SUN-WHOSE-ALARM-01
+  bad_bread_after: "amara", touchdown_after: "jiro", spots_after: "sela", last_drill_after: "vess", // SUN-NEW-ALARMS-01
   frame_twice: "sela", words_right: "vess", hair: "mira", tune_left: "mira", jar_open: "amara" };
 function livesOwed(id) { return Object.keys(LIVES_SECOND).filter(key => livesCast(key) && LIVES_BEATS[key].due(id)); }
 // Never the same person twice running, while there's anybody else.

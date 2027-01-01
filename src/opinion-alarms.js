@@ -116,32 +116,53 @@ function tomasOpinionChoices(others) {
 
 // ─── Amara, Jiro, Sela, Vess: an emergency that is their own mistake (scenes-148.js) ───
 // Nobody can die in these. A refusal shuts one of the three answers, and alarmDue never sends the alarm to a ship that would be left without another.
-// The fourth answer writes the scene's own flag: wire "beer", rounded "list", red_light "hands", good_night "word".
+// The fourth answer writes the scene's own flag: wire "beer", rounded "list", red_light "hands", good_night "word"; and bad_bread "coffee", touchdown "guests", spots "glass", last_drill "mother".
 
 const OWN_OPINION = {
-  amara: { no: `"I'm not leaving them to burn on your word, Commander," says Amara. She hasn't moved away from the shelves.`,
+  wire: { no: `"I'm not leaving them to burn on your word, Commander," says Amara. She hasn't moved away from the shelves.`,
     yes: `"There's a barrel behind the tanks," says Amara. "Forty liters of beer, for the day we land. I've told nobody else, love."`,
     way: { text: "Pour her beer on the fire.", flag: { wire: "beer" }, effects: { supplies: -2, cohesion: 1 }, requires: { supplies: { min: 2 } }, trust: { amara: 5 }, affinity: { amara: 4 },
       remember: "Amara had taken the wire off the fire alarm. You put the fire out with the beer that she'd been hiding.",
       reply: [{ who: "amara", text: `It goes out with a long hiss, and the whole deck smells like a bar. People come to the door in their socks to ask. "That was for the landing," Amara tells them. "It would've been lovely."` }] } },
-  jiro: { no: `"It hasn't been checked," says Jiro. "I'm not giving it to you to steer by. Have somebody look at it first, or burn."`,
+  rounded: { no: `"It hasn't been checked," says Jiro. "I'm not giving it to you to steer by. Have somebody look at it first, or burn."`,
     yes: `"I keep a list of what I get wrong," says Jiro. "Eleven years of it. When I'm tired, I always round down. I haven't shown it to anybody."`,
     way: { text: "Correct the number by his list.", flag: { rounded: "list" }, effects: { supplies: -1, cohesion: 1 }, requires: { supplies: { min: 1 } }, trust: { jiro: 7 }, affinity: { jiro: 4 },
       remember: "Jiro rounded a number, and the ship flew into ice. He showed you the list of his mistakes, and you steered by that.",
       reply: [{ who: "jiro", text: `It's a small gray book. He finds the page without looking for it, and he adds a little to the number. You turn the ship. Nothing touches her. "Please don't read the rest," says Jiro.` }] } },
-  sela: { no: `"So send somebody else," says Sela. "I will not mend it with you holding the light."`,
+  red_light: { no: `"So send somebody else," says Sela. "I will not mend it with you holding the light."`,
     yes: `"With one more pair of hands it would be six minutes," says Sela. "They would all know what I did. I will bear it, if you are there."`,
     way: { text: "Call for more hands. Stay with her.", flag: { red_light: "hands" }, effects: { supplies: -1, cohesion: 1 }, requires: { supplies: { min: 1 } }, trust: { sela: 7 }, affinity: { sela: 5 },
       remember: "Sela hid a red lamp in the vault, and tried to mend it alone. She let you call for help, and she told everybody what to hold.",
       reply: [{ who: "sela", text: `Nobody says a word about the tape. Sela tells each of you what to hold, and it takes six minutes. The lamp goes green, and the row is still cold. "I asked for help," says Sela. "It was not so bad."` }] } },
-  vess: { no: `"I'm not saying another word to it," says Vess. "Not on your order. Write that down."`,
+  good_night: { no: `"I'm not saying another word to it," says Vess. "Not on your order. Write that down."`,
     yes: `"I think there's a word that makes it let go," says Vess. "It's a stupid word, and I may have it wrong. I'd only say it in front of you."`,
     way: { text: "Have her say the stupid word.", flag: { good_night: "word" }, effects: { integrity: -1, cohesion: 1 }, requires: { integrity: { min: 11 } }, trust: { vess: 5 }, affinity: { vess: 6 },
       remember: "Vess said good night to a salvage drone until it came for the ship. She knew the word that makes it let go, and only you heard her say it.",
-      reply: [{ who: "vess", text: `"Sugarplum," says Vess into the microphone, very fast. The claw opens at once. GOOD NIGHT, SUGARPLUM, says the radio. Vess has gone pink to the ears. "That isn't going in the log," she says.` }] } }
+      reply: [{ who: "vess", text: `"Sugarplum," says Vess into the microphone, very fast. The claw opens at once. GOOD NIGHT, SUGARPLUM, says the radio. Vess has gone pink to the ears. "That isn't going in the log," she says.` }] } },
+  // SUN-NEW-ALARMS-01, src/other-alarms.js
+  bad_bread: { no: `"Don't you hand the ship to me, Commander," says Amara. "You'd say afterward that you never did. Tell me what to do, and I'll do it."`,
+    yes: `"There's a tin of coffee under my bunk," says Amara. "Real. It was for Christmas. I've told nobody else."`,
+    way: { text: "Brew her coffee. Walk everybody up and down.", flag: { bad_bread: "coffee" }, effects: { supplies: -2, cohesion: 1 }, requires: { supplies: { min: 2 } }, trust: { amara: 5 }, affinity: { amara: 4 },
+      remember: "There was mold in Amara's bread, and everybody was seeing things but her. She used up the coffee that she'd been saving, to keep you all on your feet.",
+      reply: [{ who: "amara", text: `She makes it black. You all walk up and down the spine until the floor lies flat, holding on to each other's belts. It's the best thing that you've ever tasted. "Happy Christmas," says Amara.` }] } },
+  touchdown: { no: `"Somebody else can tell it," says Jiro. "It believed me the last time. I won't do that to it again, on your word."`,
+    yes: `"There's one thing that it wants more than to land," says Jiro. "I talk to it, most nights. I'd rather that nobody knew."`,
+    way: { text: "Have him say what it wants to hear.", flag: { touchdown: "guests" }, effects: { integrity: -1, cohesion: 1 }, requires: { integrity: { min: 11 } }, trust: { jiro: 7 }, affinity: { jiro: 5 },
+      remember: "Jiro put in the numbers for the landing, to see them, and the ship thought that it had arrived. He told it that the other passengers weren't here yet.",
+      reply: [{ who: "jiro", text: `"Three hundred people aren't here yet," says Jiro, into the microphone. "It would be rude to land without them." The doors stop. QUITE RIGHT, says the ship. WE WILL WAIT. Jiro puts the microphone down very gently.` }] } },
+  spots: { no: `"You would come in because you ought to," says Sela. "I do not want that in here. Send me the medicine, or open the door."`,
+    yes: `"There is one more thing," says Sela. "I am frightened. I would say it only to you."`,
+    way: { text: "Run her an air hose. Sit outside.", flag: { spots: "glass" }, effects: { integrity: -1, cohesion: 1 }, requires: { integrity: { min: 11 } }, trust: { sela: 6 }, affinity: { sela: 6 },
+      remember: "Sela had a fever that came aboard in a doll, and she shut herself in the aft lock. You sat against the glass for three nights, and she sat against the other side.",
+      reply: [{ who: "sela", text: `You sit down against the glass, and she sits down against the other side of it, back to back. It's three nights. You talk about soup, mostly. "I can feel that you are there," says Sela. "It is a very thin door."` }] } },
+  last_drill: { no: `You say her name. She moves the board out of your reach. "Unknown voice," says Vess. "Not answering that."`,
+    yes: `"Stand up straight," says Vess, in somebody else's voice. It's her mother's. She has told you about that, and nobody else.`,
+    way: { text: "Tell her what her mother would.", flag: { last_drill: "mother" }, effects: { supplies: -1, cohesion: 1 }, requires: { supplies: { min: 1 } }, trust: { vess: 6 }, affinity: { vess: 6 },
+      remember: "Vess was shutting the ship down in her sleep, as she did on Dawnbreak. You told her to stand up straight and go to bed, as her mother would have.",
+      reply: [{ who: "vess", text: `"That'll do, Vess," you say. "Stand up straight, and go to bed." She stands up straight. She opens the doors again, one after another, and she goes. In the morning she asks you why she slept so well.` }] } }
 };
-function ownOpinionLine(who) { const { no, yes } = OWN_OPINION[who]; return isWary(who) ? `\n\n${no}` : trustsYou(who) ? `\n\n${yes}` : ""; }
-function ownOpinionChoice(who) { return trustsYou(who) ? [{ ...OWN_OPINION[who].way, next: "lives_back", alive: who }] : []; }
+function ownOpinionLine(who) { const { no, yes } = OWN_OPINION[OWN_ALARMS[who]]; return isWary(who) ? `\n\n${no}` : trustsYou(who) ? `\n\n${yes}` : ""; }
+function ownOpinionChoice(who) { return trustsYou(who) ? [{ ...OWN_OPINION[OWN_ALARMS[who]].way, next: "lives_back", alive: who }] : []; }
 
 // "Why won't you?", among what can be asked there, in the place of a question that doesn't fit a refusal.
 function whyNotHere(who, say, otherwise) { return isWary(who) ? { who, say, answer: whyNot(who) } : otherwise; }
