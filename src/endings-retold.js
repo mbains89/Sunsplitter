@@ -10,6 +10,9 @@ const ENDING_TOLD = {
   living_open: [`You chose the people who were already breathing.`, `You chose the people who were already breathing.`, `You chose the people you could hear through the wall.`],
   living_warm: [`It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.`, `It's warm. Somebody has hung their washing up in the spine. Nobody has said a word about it.`,
     `It's warm. The frost has gone from the inside of the cabin doors. It left marks, and somebody has drawn round them.`],
+  // The last order was the planet, and the ship can't be landed (courseLine, src/engine-endings.js): what became of the course, and of you.
+  course_on: [`You set a course for the planet, but you won't land there.`, `You ordered the ship to the planet. She'll get there, and she won't land.`, `You pointed the ship at the planet. There won't be a landing.`],
+  course_past: [`You'll go past it, and go on living aboard.`, `You'll see it go by, and this will still be where you live.`, `It'll go by outside the window, and you'll still be living here.`],
   // The Way Back: nothing here may say what they see.
   back_wait: [`It'll be twenty minutes before you can see it. You think about how you got here.`, `There are twenty minutes to go. You spend them on how you got here.`, `"Twenty minutes," somebody says. You've got that long to think about how you got here.`],
   back_open: [`You turned the ship around.`, `You gave the order to go back, and the ship turned.`, `There was a day when the ship stopped going away. That was your order.`],

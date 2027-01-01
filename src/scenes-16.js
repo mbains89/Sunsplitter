@@ -230,10 +230,10 @@ function act3SpineDoors() {
   }
   // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
   // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
-  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
+  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal && !gaveOther("panel")) { // none of the food went into that patch
     rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
-  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn) {
+  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim")) { // that one went on his own numbers, and there's nothing to argue about
     rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
@@ -264,7 +264,7 @@ function eveningOffers() {
     opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
-  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
+  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25) && outsideCrew().length) {
     opts.push({ text: "Go outside and mend the hull.", next: "outside_lock" });
   }
   // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
@@ -301,7 +301,7 @@ function spineLateDue() {
 
 // SUN-WHOLE-RUN-02: with several partners, most of what goes on with them takes none of the corridor's hours, so the hours alone
 // can't tell one visit from the next. How far each of those stories has got is counted as well, and choosing a door leaves arc_last.
-function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length); }
+function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length + hisHours()); }
 function spineBackFromHer() { return String(state.flags.arc_last || "").endsWith(`-${act3SpineSpent()}`); }
 
 // SUN-ONE-STORY-01: the late corridor is walked up to six times, so it has a line for each.
@@ -400,7 +400,7 @@ registerScenes({
         else if (!offersLeft) t = weekColdFirst() + inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
         else if (weekTurnText()) t = weekTurnText(); // SUN-WEEKS-01
-        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
+        else if (spent === 1 && !again && !hangoutsDone().length && !hisHours()) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = inTelling(SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD)[(spineWalks() + SPINE_RETURNS.length - 2) % SPINE_RETURNS.length];

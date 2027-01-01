@@ -22,7 +22,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   resetRunState();
   say(/swing it back in against the wall/.test(text("act3_reckoning_heading")), "A: first telling");
   say(/swings? it back in|swings back in against the wall/.test(TOLD_AGAIN.act3_reckoning_heading()), "A: second telling");
-  say(/kept what was said at this door/.test(text("prom_make_elias")), "B: the promise");
+  say(/recorded what was said at this door/.test(text("prom_make_elias")), "B: the promise");
   say(/heard on the last day, from the tube/.test(text("prom_deck4")), "B: the record");
   const alone = () => { for (const who of Object.keys(crew)) if (who !== "lena" && !state.dead.includes(who)) state.dead.push(who); };
   for (const few of [false, true]) { resetRunState(); if (few) alone();

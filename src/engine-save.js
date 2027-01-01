@@ -321,6 +321,8 @@ function validSnapshotShape(data) {
 
 function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
+  turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-FEATURE-SEAMS-01, src/turn.js)
+  leftInOpening = null;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
   else loadedGameVersion = VERSION;
@@ -528,7 +530,7 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
-    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], told_ahead: ["crew", "land", "crew-land", "land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
+    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], dry_now: ["hull", "food", "crew", "land"], told_ahead: ["crew", "land", "crew-land", "land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
     ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],
@@ -587,7 +589,7 @@ function validImportedSnapshot(data) {
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
     close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
-    tomas_asker: ["", ...TOMAS_ASKERS], breath_list: ["torn", "left"], meal_watch: MEAL_WATCH, // SUN-WEAKEST-TEN-01
+    chart_who: CLOSE_PARTNERS, tomas_asker: ["", ...TOMAS_ASKERS], breath_list: ["torn", "left"], meal_watch: MEAL_WATCH, // SUN-WEAKEST-TEN-01
     names_who: Object.keys(NAMES_TOLD), // SUN-WEAKEST-TEN-02
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self", "lent"],

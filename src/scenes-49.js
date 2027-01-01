@@ -36,7 +36,7 @@ registerScenes({
       const c = [
         // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
         { text: "\"No. That's between the two of us.\"", next: afterHour("mira"), flag: { said_weld: "two" }, reply: [{ who: "mira", text: `"Two of us," says Mira. She writes it down on the inside of the panel, where nobody will see it until it's off. "That's better than one. I can prove that."` }] },
-        { text: "\"Log it. They ought to know.\"", next: afterHour("mira"), flag: { said_weld: "log" }, effects: { cohesion: -1 }, reply: [{ who: "mira", text: `"Sixty percent," says Mira, as she writes it. "I don't like how it looks." By morning there are people walking round junction seventeen on tiptoe.` }] },
+        { text: nearlyAlone() ? "\"Log it. It happened.\"" : "\"Log it. They ought to know.\"", next: afterHour("mira"), flag: { said_weld: "log" }, effects: { cohesion: -1 }, reply: [{ who: "mira", text: `"Sixty percent," says Mira, as she writes it. "I don't like how it looks."${nearlyAlone() ? "" : " By morning there are people walking round junction seventeen on tiptoe."}` }] },
         ...crisisVisit("mira") // SUN-CRISIS-AFTER-01, src/scenes-101.js
       ];
       if (state.romance.mira && !closeCold("mira")) {
