@@ -9,7 +9,7 @@
 const ENDING_CARD_WIDTH = 1080;
 const ENDING_CARD_HEIGHT = 1620;
 const ENDING_CARD_MARGIN = 72;
-const ENDING_CARD_CHIP = "Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it";
+const ENDING_CARD_CHIP = "To keep or send. It's made on this device, and nothing is sent unless you send it";
 const ENDING_CARD_READY = "Here it is. You can also press and hold the picture to save it.";
 const ENDING_CARD_FAILED = "This browser would not make the picture. A screenshot of the ending works too.";
 const ENDING_CARD_SAVED = "Saved to your downloads.";

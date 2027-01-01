@@ -322,10 +322,12 @@ function renderPrivateHoursList() {
   if (!box) return;
   box.innerHTML = "";
   const book = privateHoursRead();
-  const section = (heading, rows) => {
+  const section = (heading, rows, faces = []) => {
     if (!rows.length) return;
     const group = memoryBoardElement("section", "hours-group");
-    group.appendChild(memoryBoardElement("h2", "ending-subheading", heading));
+    const head = memoryBoardElement("h2", "ending-subheading", heading);
+    if (typeof head.insertAdjacentHTML === "function") head.insertAdjacentHTML("afterbegin", faces.map(who => faceCrop(who)).join("")); // SUN-PLAIN-SCREENS-01
+    group.appendChild(head);
     const list = memoryBoardElement("div", "set-group");
     group.appendChild(list);
     for (const [id, label, open] of rows) {
@@ -341,7 +343,7 @@ function renderPrivateHoursList() {
   for (const who of PRIVATE_HOURS_PEOPLE) {
     const rows = book.hours.filter(row => row.w === who).sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k));
     section(privateHoursName(who), rows.map(row => [`hours-entry-${row.k}-${who}`, PRIVATE_HOURS[row.k][1],
-      () => readPrivateHour(`${privateHoursName(who)} · ${PRIVATE_HOURS[row.k][1]}`, row.parts)]));
+      () => readPrivateHour(`${privateHoursName(who)} · ${PRIVATE_HOURS[row.k][1]}`, row.parts)]), who.split("_").filter(key => crew[key]));
   }
   section("Endings", PRIVATE_HOURS_ENDINGS.filter(title => book.endings[title]).map((title, index) =>
     [`hours-entry-ending-${index}`, title, () => readPrivateHour(title, [{ t: book.endings[title].t, i: book.endings[title].i, c: "", a: [] }])]));

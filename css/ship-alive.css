@@ -10,6 +10,8 @@ button.ship-room { cursor: pointer; }
 .ship-room b { top: 4px; }
 .ship-room small { bottom: 4px; font-weight: 400; color: #c7d6dc; }
 .ship-shut b { color: #b3c1c9; }
+.ship-plain:not(.ship-knocked) b { display: none; }
+.ship-plain.ship-knocked :is(b, small) { left: 4px; font-size: 12px; line-height: 1.1; }
 .ship-gone b { color: #dff2fa; }
 .ship-new b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--gold); vertical-align: 2px; }
 .ship-todo { box-shadow: inset 0 0 0 1.5px var(--gold); }
@@ -37,6 +39,11 @@ button.ship-room { cursor: pointer; }
 .ship-lost::after { box-shadow: inset 0 0 0 1px #7c878f99; }
 .ship-said { position: absolute; z-index: 3; max-width: 230px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--bright); font-size: 14px; line-height: 1.28; box-shadow: 0 3px 14px #000b; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
 .ship-said.ship-on { opacity: 1; }
+.ship-said::after { content: ""; position: absolute; left: calc(var(--at, 50%) - 7px); bottom: -7px; border: solid transparent; border-width: 8px 7px 0; border-top-color: #12161b; }
+.ship-said.ship-under::after { top: -7px; bottom: auto; border-width: 0 7px 8px; border-bottom-color: #12161b; }
+.ship-said.ship-beside::after { left: auto; right: -7px; top: calc(50% - 7px); bottom: auto; border-width: 7px 0 7px 8px; border-color: transparent transparent transparent #12161b; }
+.ship-speaks { z-index: 4; }
+.ship-speaks .face-crop { filter: brightness(1.35); }
 .ship-said b { color: var(--gold); font-weight: 600; }
 .ship-in > .ship-said { opacity: 0; }
 
@@ -44,6 +51,9 @@ button.ship-room { cursor: pointer; }
 .ship-look { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: #030509; opacity: 0; transition: opacity 0.35s; }
 .ship-look.ship-on { opacity: 1; }
 .ship-where { position: absolute; z-index: 1; left: 12px; top: 10px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); color: var(--dim); font-size: 14px; }
+.ship-round { position: absolute; z-index: 2; right: 12px; top: 2px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--gold); font: 600 14px/1.2 var(--font-ui); cursor: pointer; touch-action: manipulation; }
+.ship-round::before { content: ""; position: absolute; z-index: -1; inset: 6px -2px; border-radius: 8px; background: var(--bubble); box-shadow: inset 0 0 0 1px var(--gold); }
+.ship-look:has(> .ship-round) > .ship-where { max-width: calc(100% - 136px); } /* it goes on to a second line, and not under the button */
 .ship-words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-height: 78%; padding: 30px 12px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .ship-words p { flex: none; max-width: 95%; margin: 0; padding: 8px 14px 9px; border-radius: 14px; background: var(--bubble); color: #d3d8de; font-size: calc(1.06rem * var(--reader-size, 1)); line-height: 1.36; }
 .ship-words p > b { display: block; color: var(--gold); font-size: 0.9em; font-weight: 600; line-height: 1.3; }
@@ -97,6 +107,10 @@ button.ship-room { cursor: pointer; }
 /* Three lines in all, whatever the scene has to say. A tap shows the rest. */
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty) ~ p { display: none; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty):has(~ p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))::after { content: " …"; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text.ship-cut p:not(.ship-short) { display: none; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text.ship-cut p.ship-short { display: -webkit-box !important; -webkit-line-clamp: 4; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text.ship-cut p.ship-short::after { content: none; }
+.scene-text p.ship-short > b { color: var(--gold); font-weight: 600; }
 #app.turning.free-time #main.ship-read .scene-text { max-height: 60dvh; overflow-y: auto; }
 #app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; } /* over the three lines above: unseen, they pushed the way out under the edge */

@@ -40,7 +40,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ dead }); show("faction_split"); saveGame(); const raw = localStorage.getItem(SAVE_KEY), seen = text(); resetRunState(); localStorage.setItem(SAVE_KEY, raw); clear();
     if (!resumeGame() || state.scene !== "farewell") r.errors.push("Continue lost the scene");
     const c = value(scenes.farewell.choices)[n], was = [state.supplies, state.cohesion]; clear(); makeChoice(c);
-    r.paid.push([state.supplies - was[0] - (c.effects.supplies || 0), state.cohesion - was[1] - (c.effects.cohesion || 0), state.flags.farewell, state.scene, state.flags.lives_next || "", document.getElementById("choices").children.length]);
+    r.paid.push([state.supplies - was[0] - (c.effects.supplies || 0), state.cohesion - was[1] - (c.effects.cohesion || 0), state.flags.farewell, state.scene, !LIVES_BEATS[state.scene] && state.flags.lives_next || "" /* the next moment has a bookmark of its own */, document.getElementById("choices").children.length]);
     const kept = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, kept); if (!resumeGame() || !state.flags.farewell) r.errors.push("the flag is lost on Continue");
   }
   start({ dead: casts[1], stats: { supplies: 0, cohesion: 0 } }); show("faction_split"); r.poor = document.getElementById("choices").children.filter(b => !b.disabled).length;

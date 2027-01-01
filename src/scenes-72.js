@@ -44,8 +44,10 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: () => {
-      let t = isAlive("mira") ? `"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I wouldn't go to sleep in there."`
-        : `The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
+      let t = isAlive("mira") ? `Vess's old ship is called Dawnbreak. It's clamped to the side of yours, and it can't stay there.
+
+"The collar will hold it for two hours," Mira says. "Then it comes off, whatever is still in it. I wouldn't go to sleep in there."`
+        : `Vess's old ship is called Dawnbreak. It's clamped to the side of yours. The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
       t += `
 
 You've come aboard for the relay core. Vess goes first. She touches the frame on the way through, twice, and doesn't notice that she has done it.
@@ -74,7 +76,9 @@ On the wall there's a box marked COMPLAINTS. After the box there's a door that s
   dawn_box: {
     image: "images/vess.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
-    text: `"Two hundred and six," says Vess. "All answered. It's policy."
+    text: `You open the box. All the complaints are in Vess's writing, and so are all the answers.
+
+"Two hundred and six," says Vess. "All answered. It's policy."
 
 You take out a handful. They're on the backs of ration labels.
 

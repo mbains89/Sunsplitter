@@ -59,13 +59,13 @@ const INTRO_SLIDE_TEXT = [
 ];
 
 const INTRO_SLIDE_ART = ["images/art_r2_empty_berths.jpg", "images/ship_exterior_2.jpg", "images/onboarding_background.jpg"];
-const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, its hull plates torn open.", "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side."];
+const INTRO_SLIDE_ALT = ["Two rows of made-up bunks with no one in them, bags left on the floor.", "The Sunsplitter from outside, a wide, short hull with its front torn open.", "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side."];
 
 // SUN-OPENING-SHOTS-01 (L-091): the long opening, seen once on each device. One shot for everybody aboard on the last night, and what
 // happened to Rourke: he heard something at door six and went to look. What it was is the mystery of src/first-night.js, so no
 // shot shows it or hints at it. That Lena went in without a suit is hers to tell, months later (scenes-03).
 // SUN-OPENING-PICTURES-01: opening_names, opening_keys and opening_ring are Manraj's, approved on 2026-12-29. The hole in the last one
-// shows only stars. The ring of keys is still in his hand there, and key six is not on it: it is in the lock (src/first-night.js).
+// shows only stars. His keys aren't in the picture: key six is in the lock (src/first-night.js). SUN-GPT-PICTURES-11: new, no keys in his hand.
 // SUN-OPENING-PICTURES-02: so are opening_count, opening_hands, opening_listen, opening_seeds and opening_blister, the same day.
 // SUN-OPENING-PICTURES-03: and opening_hatch, approved on 2026-12-30: Lena, who came last, by the stairs (src/crew-word.js).
 // SUN-OPENING-FRAMING-01: `whole` shows the whole picture above the words on a phone, for a shot whose point is low in the picture.
@@ -91,7 +91,7 @@ const OPENING_CREW = [
     text: "Jiro Okada, the navigator, is out in the navigation blister, working out where you are. He doesn't look back at where you were." },
   { who: ["rourke"], art: "images/opening_keys.jpg", alt: "Rourke in a dark corridor, four electronic keys on a clip in his hand, looking at something off to one side.",
     text: "Marcus Rourke, docking crew, is whistling in the tube. He stops. There's something at door six. He gets out his keys, and he goes to look." },
-  { who: [], art: "images/opening_ring.jpg", alt: "Rourke, from behind, holds on to a rail as he's pulled toward a hole torn in the docking ring.",
+  { who: [], art: "images/opening_ring.jpg", alt: "Rourke, from behind, holds on to a pipe as he's pulled toward a hole torn in the docking ring.",
     text: "Then the docking ring tears open, with him in it, and the drive goes dark. Nobody else saw what it was. Lena goes in to get him." }
 ];
 const OPENING_SEEN_KEY = "sunsplitter_opening_seen_v1";

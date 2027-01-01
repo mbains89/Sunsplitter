@@ -37,9 +37,9 @@ function stopsEndingLine(title) {
 registerScenes({
 
   // PRE: the course map | WRITES: lighter = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_2.jpg (people-free)
+  // IMAGE: images/lighter_outside.jpg (SUN-GPT-PICTURES-11; people-free)
   stop_lighter: {
-    image: "images/debris_field_2.jpg",
+    image: "images/lighter_outside.jpg",
     text: () => {
       let t = `It is a hospital lighter, the kind that used to carry people down from the ring to have their hips done. It was white once. It isn't tumbling. Somebody took care to stop it tumbling.
 
@@ -61,9 +61,9 @@ The last number is a 1. That is crossed out too. Beneath it, in the same paint a
   },
 
   // PRE: stop_lighter | WRITES: none | DEATH: none
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: images/lighter_ward.jpg (SUN-GPT-PICTURES-11; people-free)
   lighter_ward: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/lighter_ward.jpg",
     text: () => {
       let t = `There are twenty-two beds, and every one has been made. The corners are square. On each pillow there is a folded paper gown and a pair of paper slippers, ready for the next person.
 
