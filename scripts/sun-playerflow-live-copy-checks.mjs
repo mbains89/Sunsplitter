@@ -3,7 +3,7 @@
 //   2. no code comment is left, and no string that looks like one is lost (the builder itself compares every word of every script);
 //   3. whole runs played from the copy and from the repository come out the same;
 //   4. in a browser it opens without an error, and every stylesheet comes to the same rules, in the page too;
-//   5. the content notice is there, styled, while the scripts are still on their way (SUN-FIRST-SCREEN-01).
+//   5. the content notice is there, styled, while the files of src/ and css/ are still on their way (SUN-FIRST-SCREEN-01).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -46,10 +46,10 @@ try {
         page.on("pageerror", error => errors.push(error.message));
         const inPage = () => page.evaluate(() => [...document.styleSheets].flatMap(s => [...s.cssRules].map(rule => rule.cssText.replace(/\s+/g, " ").replaceAll("../fonts/", "fonts/"))));
         let send; const sent = new Promise(done => { send = done; });
-        await page.route("**/src/game.js", async route => { await sent; await route.continue(); });
+        await page.route(/\/(src|css)\//, async route => { await sent; await route.continue(); });
         const loaded = page.goto(home); loaded.catch(() => {});
         await page.waitForFunction(() => { const note = document.getElementById("tone-screen"); return note && !document.getElementById("boot-line") && performance.getEntriesByType("paint").length; }, null, { timeout: 10_000 });
-        assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("tone-screen")).position), "fixed", "the notice has no style yet");
+        assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#tone-screen .btn")).cursor + getComputedStyle(document.getElementById("tone-screen")).display), "pointerflex", "the notice has no style yet");
         send(); await loaded;
         assert.equal(await page.evaluate(async () => (await Promise.all([...document.fonts].map(font => font.load()))).every(font => font.status === "loaded")), true, "a font didn't load");
         assert.ok((await page.evaluate(() => offlineFiles())).some(file => file.includes("/fonts/")), "the fonts aren't kept for playing offline");
