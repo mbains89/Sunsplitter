@@ -198,7 +198,9 @@ const NIGHT_PLATES = {
 };
 function nightPlate(where, value) {
   const with_ = landfallPartners(), all = with_.filter(who => who !== "amara_tomas");
-  if (nightAllHas(value) && all.length === 2 && all.includes("vess") && all.includes("amara")) return "images/vess_amara_covering.jpg"; // the two of them are together with you, and not without (Manraj, 2026-12-28)
+  if (nightAllHas(value) && all.length === 2 && all.includes("vess") && all.includes("amara")) {
+    return where === "turn" ? "images/vess_amara_way_back.jpg" : "images/vess_amara_covering.jpg";
+  }
   return (with_.includes(value) && NIGHT_PLATES[where][value]) || "images/art_r2_empty_berths.jpg";
 }
 function nightAllText(where) {
