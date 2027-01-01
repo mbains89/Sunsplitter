@@ -35,7 +35,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const who of WHO) {
     const id = "date_" + who, others = ALL.filter(w => w !== who);
     // 1. For the partner this run is about.
-    if (who !== "vess") { start([who]); if (go("course_open") !== id) errors.push(id + ": does not come before the map, " + state.scene); start([who], { [id]: scenes[id].choices[0].flag[id] }); if (go("course_open") === id) errors.push(id + ": comes twice"); }
+    if (who !== "vess") { start([who]); if (go("course_open") !== "date_ask" || list()[0].next !== id) errors.push(id + ": she doesn't ask before the map, " + state.scene); read("date_ask of " + who, others); take(list()[1]); if (/^date_|^lives_back$/.test(state.scene) || state.flags["date_" + who]) errors.push(id + ": not tonight leads to " + state.scene); if (go("course_open") === "date_ask") errors.push(id + ": she asks twice"); start([who]); go("course_open"); take(list()[0]); if (state.scene !== id) errors.push(id + ": yes leads to " + state.scene); start([who], { [id]: scenes[id].choices[0].flag[id] }); if (go("course_open") === id) errors.push(id + ": comes twice"); }
     for (const [why, flags, o] of [["after the crisis", {}, { after: true }], ["dead", {}, { dead: [who] }]]) { start([who], flags, o); if (go("course_open") === id) errors.push(id + ": comes " + why); }
     start([who]); state.promises[who] = "broken"; if (go("course_open") === id) errors.push(id + ": comes after a broken promise");
     for (const i of [0, 1, 2]) for (const dead of [[], others]) {

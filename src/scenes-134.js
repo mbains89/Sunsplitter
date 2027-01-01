@@ -70,22 +70,14 @@ She turns the wrench, and the joint lets go. It runs over her hands and down thr
     onEnter: () => { if (!livesCast("vault_count")) return "lives_back"; },
     text: `Jiro is at the vault door, with a tablet. It's the middle of the night. He isn't down for the vault, and the door's shut.
 
-"It has opened sixty-one times since the launch," says Jiro. "I've been through the log twice."
-
-You ask him if that's a lot.
-
-"I've nothing to compare it with." He scrolls. "It opens more on the days after somebody has died. People go in for about six minutes. They don't move anything. I checked the weights."
-
-He goes back to the top, to see if it's still true. "There isn't a column for it," he says.`,
+"It has opened sixty-one times since the launch," says Jiro. "It opens more on the days after somebody has died. People go in for about six minutes. They don't move anything. I checked the weights. There isn't a column for it."`,
     choices: [
       { text: "\"How many of them were you?\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vault_count: "asked" }, trust: { jiro: 3 },
         reply: [{ who: "jiro", text: `"None," says Jiro. "I've been here seven times. I haven't opened it." He looks at the wheel. "I'd make it sixty-two. I'd be changing the figure."` }] },
       { text: "Open it for him.", next: "lives_back", effects: { cohesion: 2 }, flag: { vault_count: "opened" }, trust: { jiro: 4 },
-        reply: [{ who: "jiro", text: `"Sixty-two," says Jiro, and he writes it down.` },
-          `You both stand there, in the cold, and look at all of it. After six minutes he says, "Yes," and you shut the door.`] },
+        reply: [{ who: "jiro", text: `"Sixty-two," says Jiro. You both stand there, in the cold, and look at all of it. After six minutes he says, "Yes," and you shut the door.` }] },
       { text: "\"Leave the column out, Jiro.\"", next: "lives_back", effects: { cohesion: -1 }, flag: { vault_count: "column" }, trust: { jiro: -2 },
-        reply: [{ who: "jiro", text: `"Then it'll only say that a door opened," says Jiro. He thinks about that.` },
-          `In the morning the log has a new column. It hasn't got a heading. There are nineteen ticks in it.`] }
+        reply: [{ who: "jiro", text: `"Then it'll only say that a door opened," says Jiro. In the morning the log has a new column, with no heading. There are nineteen ticks in it.` }] }
     ]
   }
 });
