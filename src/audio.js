@@ -380,7 +380,6 @@ const SOUND_TOUCHES = [
   ["and everything creaks, and everybody sleeps in their boots", "complain"],
   ["there's a knock at the outer hatch", "door"],
   ["on the outer hatch with a bang that gets everybody up", "bang"],
-  ["You scrape, and push the skins ahead of you", "scrape"],
   ["After that the walls tick", "cooling"],
   ["Something goes round inside, and clicks", "click"],
   ["Something ticks along the outside of the wall", "cooling"],
@@ -401,10 +400,9 @@ const SOUND_TOUCHES = [
   ["she knocks on the wall, once", "oneknock"],
   ["somebody bangs on the wall", "oneknock"],
   ["It's on, and it hisses", "click"],
-  ["A month of water goes out of the back", "burn"],
-  ["You pull the bolts, and it takes the arm", "bolts"],
+  ["a month of water goes out of the back", "burn"],
   ["twelve heaters click off, one after another", "switches"],
-  ["The heat goes off at about ten at night", "winddown"],
+  ["The heat goes off at ten at night", "winddown"],
   ["There's a small scrape, somewhere in front of you", "scrape"],
   ["There's a seam behind the bunks, and it ticks", "cooling"],
   ["The window goes dark first, and then the lamp", "lampout"],
@@ -414,7 +412,7 @@ const SOUND_TOUCHES = [
   ["knocking on the other side of the door, very evenly", "hull"],
   ["Somebody in there is knocking, quite politely", "hull"],
   ["The lights come on, one after another, a long way back", "lampon"],
-  ["The watches change when the bell goes", "bell"],
+  ["When the bell goes, nobody stays on to talk", "bell"],
   ["The door is cold, and it whistles", "howl"],
   ["letting the air out with a long, low whistle", "howl"],
   ["The lights go red first", "monitor"],
@@ -422,13 +420,11 @@ const SOUND_TOUCHES = [
   ["In the ring the pipes tick for a while as they cool", "cooling"],
   ["One of the frames has started to tick", "cooling"],
   ["with a groan that goes the whole length of the ship", "complain"],
-  ["It's drips, from everywhere", "drip"],
   ["The heater ticks", "cooling"],
   ["two lights come on, next to each other on the board", "monitor"],
   ["Somebody knocks on your hatch, and waits exactly", "oneknock"],
-  ["when the other alarm goes, up at the bow", "drill"],
-  ["That night the alarm goes off", "drill"],
-  ["Every speaker on the ship says it", "click"]
+  ["Then the other alarm goes, up at the bow", "drill"],
+  ["That night the alarm goes off", "drill"]
 ];
 
 const SOUND_BED_BY_SCENE = (() => {
