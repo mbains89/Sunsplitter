@@ -1,6 +1,7 @@
 // SUN-AUDIT-2027-01: what the audit of free time found, and two lines of the endings. Drives the real scripts through simulate.loadGame.
 // Checks that:
-//   1. on the ship, nobody with bandaged hands or an arm in a sling does a thing that needs two good ones, and nobody is without a line.
+//   1. on the ship, nobody with bandaged hands or an arm in a sling does a thing that needs two good ones, and nobody is without a line;
+//   2. a second visit has no button for what somebody is hurt too badly to do.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -27,6 +28,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   r.busy = [...new Set(r.busy)];
   start({ press: "spared", press_for: "sela" }); state.crisisPath = "custody"; r.door = shipWhere(key => key === "sela" ? [{ next: "mend_sela", alive: "sela" }] : []).sela.line;
 
+  // 2.
+  const more = (id, path, flags) => { start(flags); state.crisisPath = path; return hangMore(id).length; };
+  r.more = [more("rounds_elias", "custody", { said_wrestle: "hands" }), more("tins_vess", "breath", { said_run: "bet" })];
+  r.hurt = [more("rounds_elias", "custody", { said_wrestle: "hands", press: "spared", press_for: "elias" }), more("rounds_elias", "custody", { said_wrestle: "hands", press: "self" }), more("tins_vess", "breath", { said_run: "bet", press: "sent", press_who: "vess" })];
+
   return r;
 })())`, 60000));
 
@@ -34,4 +40,5 @@ assert.deepEqual(out.lost, []);
 assert.deepEqual(out.busy, [], "somebody hurt does what they can't");
 assert.ok(out.well > 50, "the same lines are there for somebody who isn't hurt");
 assert.equal(out.door, "She's at the table, on your side of it.", "a door's own words stay");
+assert.deepEqual([out.more, out.hurt], [[1, 1], [0, 0, 0]], "one more button in a second visit, unless they are hurt");
 console.log("PASS sun-playerflow-audit-free");
