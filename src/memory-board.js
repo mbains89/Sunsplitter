@@ -128,20 +128,43 @@ function renderMemoryNight(night, remembers) {
   const box = document.getElementById("memory-night");
   if (!box) return;
   const shown = remembers && night.found.length > 0;
-  const solved = nightSolved(night);
-  const part = name => document.getElementById(`memory-night-${name}`);
   box.classList.toggle("hidden", !shown);
+  paintNight("memory-night", night, shown);
+}
+// SUN-LATE-BOAT-PAYS-01: the same after a run, on a page of its own, with what the run walked past. There's no page once it is known
+// what happened, but for the time that the answer is found.
+const NIGHT_LEAD = "Something tore the docking ring open, and Marcus Rourke died of it. Nobody aboard knows what it was.";
+const NIGHT_ON = "You'll know that, the next time you wake up here.";
+function renderRemainsNight(night, remembers) {
+  const part = name => document.getElementById(`remains-night-${name}`);
+  if (!part("lead")) return;
+  const f = state.flags || {}, now = nightList(f.night_found), met = nightList(f.night_met).filter(id => !now.includes(id));
+  const shown = remembers && shipMemoryLastIsThisRun() && (night.found.length > 0 || met.length > 0) && !(nightSolved(night) && nightEnough(nightList(f.night_known)));
+  part("lead").textContent = shown ? NIGHT_LEAD : "";
+  // What this run found stands over the question, and what the runs before it found under the answers, so that the question is in sight on a phone.
+  paintNight("remains-night", night, shown && night.found.length > 0, now);
+  memoryBoardClear(part("before"));
+  const before = shown && !nightSolved(night) ? night.found.filter(id => !now.includes(id)) : [];
+  for (const id of before) part("before").appendChild(memoryBoardElement("li", "", NIGHT_CLUES[id].board));
+  part("earlier").classList.toggle("hidden", !before.length);
+  part("missed").textContent = shown && met.length && !nightSolved(night) ? `${NIGHT_CLUES[met[0]].missed} It'll be there again, the next time.` : "";
+  if (shown && nightSolved(night)) part("verdict").appendChild(memoryBoardElement("p", "", NIGHT_ON));
+}
+function paintNight(at, night, shown, only = night.found) {
+  const solved = nightSolved(night);
+  const part = name => document.getElementById(`${at}-${name}`);
+  part("question").textContent = "";
   for (const name of ["found", "answers", "verdict"]) memoryBoardClear(part(name));
   if (!shown) return;
-  for (const id of night.found) part("found").appendChild(memoryBoardElement("li", "", NIGHT_CLUES[id].board));
+  for (const id of only) part("found").appendChild(memoryBoardElement("li", "", NIGHT_CLUES[id].board));
   part("question").textContent = NIGHT_QUESTION;
   for (const [answer, words] of Object.entries(NIGHT_ANSWERS)) {
     if (solved && answer !== night.answer) continue;
     const button = memoryBoardElement("button", "btn", words);
     button.type = "button";
-    button.id = `memory-night-${answer}`;
+    button.id = `${at}-${answer}`;
     button.setAttribute("aria-pressed", String(answer === night.answer));
-    button.onclick = () => answerMemoryNight(answer);
+    button.onclick = () => answerMemoryNight(answer, at);
     part("answers").appendChild(button);
   }
   if (!solved) {
@@ -155,11 +178,13 @@ function renderMemoryNight(night, remembers) {
   for (const line of NIGHT_ACCOUNT) part("verdict").appendChild(memoryBoardElement("p", "", line));
 }
 
-function answerMemoryNight(answer) {
+function answerMemoryNight(answer, at = "memory-night") {
   shipMemoryAnswerNight(answer);
-  renderMemoryBoard(memoryBoardOrigin);
-  const button = document.getElementById(`memory-night-${answer}`);
+  renderMemoryBoard(at === "memory-night" ? memoryBoardOrigin : "what-remains");
+  const button = document.getElementById(`${at}-${answer}`);
   if (button && typeof button.focus === "function") button.focus({ preventScroll: true });
+  const says = document.getElementById(`${at}-verdict`);
+  if (!nightSolved(shipMemoryCurrent()?.night) && says && typeof says.scrollIntoView === "function") says.scrollIntoView({ block: "nearest" });
 }
 
 // Read the store, set the two entry buttons, and build the board for `origin` ("title" or
@@ -220,6 +245,7 @@ function renderMemoryBoard(origin) {
   }
 
   renderMemoryNight(memory.night, remembers); // SUN-FIRST-NIGHT-01
+  if (origin === "what-remains") renderRemainsNight(memory.night, remembers); // SUN-LATE-BOAT-PAYS-01
 
   let anyUntaken = false;
   const forksEl = document.getElementById("memory-forks");

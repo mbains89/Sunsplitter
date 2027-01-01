@@ -487,6 +487,7 @@ function validImportedSnapshot(data) {
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
     winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
+    night_door: ["open", "arrived", "crew", "lit", "told"], door_mark: ["name", "circles"], // SUN-LATE-BOAT-PAYS-01
     months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat", "home"], night_tomas: ["crate", "racks", "read", "asked", "home"],
     night_elias: ["handles", "turns", "bed", "mine", "shared", "left", "home"], night_mira: ["fork", "aloud", "supper", "side", "home"], // SUN-TIME-PASSES-01
     winter_cold: ["dig", "wait", "built"], winter_cradle: ["noor", "asked", "wait"], // SUN-FIRST-WINTER-01
@@ -618,7 +619,7 @@ function validImportedSnapshot(data) {
     if (key === "call_walk") return Number.isInteger(value) && value >= 0; // SUN-GEMINI-FULL-01
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
     if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
-    if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
+    if (["night", "night_met", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
     if (key === "hour_asks") return isHourAsks(value);

@@ -200,6 +200,22 @@
   overflow-wrap: anywhere;
 }
 
+#remains-page-night li {
+  color: var(--bright);
+}
+
+#remains-night-before li {
+  color: var(--dim);
+}
+
+#remains-page-night :is(.ending-text, h3) {
+  margin: 12px 0 8px;
+}
+
+#remains-night-verdict {
+  scroll-margin-bottom: 96px;
+}
+
 .memory-night h3 {
   margin: 18px 0 10px;
   font-size: 1.05rem;
@@ -207,27 +223,27 @@
   color: var(--bright);
 }
 
-#memory-night-answers {
+:is(#memory-night-answers, #remains-night-answers) {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-#memory-night-answers .btn {
+:is(#memory-night-answers, #remains-night-answers) .btn {
   width: 100%;
   text-align: left;
 }
 
-#memory-night-answers .btn[aria-pressed="true"] {
+:is(#memory-night-answers, #remains-night-answers) .btn[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px var(--gold);
 }
 
-#memory-night-verdict p {
+:is(#memory-night-verdict, #remains-night-verdict) p {
   margin-top: 14px;
   line-height: 1.55;
 }
 
-#memory-night-verdict img {
+:is(#memory-night-verdict, #remains-night-verdict) img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;

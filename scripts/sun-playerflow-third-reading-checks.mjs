@@ -3,7 +3,7 @@
 //   1. a hungry ship or a torn hull is mentioned before the promises are, one line of each;
 //   2. no two full baskets of bread when the stores are nearly gone;
 //   3. what Lena was told about a pregnancy comes back once, and "both outcomes" is in every ending but the loneliest;
-//   4. the power log and the torn ring don't say the same sentence twice in a run;
+//   4. the power log doesn't say the same sentence twice in a run, and the orange mark is found with Sela or without her;
 //   5. a long calm is broken for three people as well as for four, and for a ship with nothing left to lose;
 //   6. in the first telling, the key and the roster are still there after the first ten minutes.
 import assert from "node:assert/strict";
@@ -32,7 +32,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start({ dead: ["lena"], flags: { pregnancy_risk: true } }); o.noLena = !!smallLine("chart");
   // 4
   start({ flags: { secret: "elias" } }); o.log = [secretForkText("Where."), secretForkText("Where.", true)];
-  start({ flags: { night: "paint" } }); const first = nightText("spine_late", "x"), look = nightClueAt("spine_late").look; state.flags.spine_late = "open"; o.ring = [first !== "x", nightText("spine_late", "x"), look !== nightClueAt("spine_late").look, !!nightClueAt("spine_late").look];
+// SUN-LATE-BOAT-PAYS-01: the orange mark is beside Sela's circles now. Without her, you find it.
+  start({ flags: { night: "paint" } }); const hers = nightText("sun_payoff", "x"), asks = nightAsks("sun_payoff")[0]; start({ dead: ["sela"], flags: { night: "paint" } }); o.ring = [/Sela: There is one by the docking ring/.test(hers) && /Sela: /.test(asks.answer), nightText("sun_payoff", "x"), nightAsks("sun_payoff")[0].answer.includes("Sela"), !!nightClueAt("spine_late")];
   // 5
   const calm = (living, telling, stats = {}) => { const ALL = Object.keys(crew).filter(who => who !== "rourke"); start({ dead: ALL.slice(living), flags: { telling, spine_late: "done", spine_spent: "x" }, stats }); const was = act3SpineSpent; act3SpineSpent = () => LONG_CALM; const owed = ["still_green", "ten_minutes"].filter(key => LATER_SCENES[key].due("offshift_open")); act3SpineSpent = was; return owed; };
   o.calm = [calm(2, "a"), calm(3, "a"), calm(7, "a"), calm(7, "a", { supplies: 2 }), calm(7, "a", { embryos: 0 }), calm(3, "b"), calm(7, "b")];
@@ -51,7 +52,7 @@ for (const [supplies, loaf, plenty] of out.bread) assert.deepEqual([loaf, plenty
 assert.deepEqual(out.child, { true: [true, true, false, true], false: [true, false, false, false], unknown: [true, false, false, false], undefined: [false, false, false, false] });
 assert.equal(out.noLena, false);
 assert.ok(out.log[0] && out.log[1] && out.log[0] !== out.log[1]);
-assert.deepEqual(out.ring, [true, "x", true, true]);
+assert.equal(out.ring[0], true); assert.match(out.ring[1], /a mark by the docking ring that isn't one/); assert.deepEqual(out.ring.slice(2), [false, false]);
 assert.deepEqual(out.calm, [[], ["still_green"], ["still_green"], ["ten_minutes"], ["ten_minutes"], ["ten_minutes"], ["ten_minutes"]]);
 assert.deepEqual(out.objects, [[true, false, true], [true, false, true], [false, true, true], [false, true, true]]);
 assert.equal(out.older, false); assert.deepEqual(out.packs, [true, false, false]);
