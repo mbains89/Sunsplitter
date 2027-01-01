@@ -436,7 +436,7 @@ She thinks about the next part for so long that you wonder if there is one.
 She sits down on the end of the bunk. She's as straight as a ruler.
 
 "Where I was raised, they told me that I was too important to be told what I was for," she says. "They were kind about it. They kept me out of the rain. You were kind as well. You ${gone ? "called me out of there" : "rubbed me off a slate"}, and then you looked at me as though you had given me a present." She looks at you, and she isn't cross. It would be easier if she were. "I would rather that you had not reminded me of them," says Sela.`,
-    self: () => `Sela has made herself your guard. She sits on the floor outside your hatch with a book, and nobody gets in who only wants an order. She has turned four people away. ${pressAir() ? `When you cough, she knocks on the wall, once, to say that she has heard it.` : `When you want to read, she comes in and turns the pages.`}
+    self: () => `Sela has made herself your guard. She sits on the floor outside your hatch with a book, and nobody gets in who only wants an order. ${visibleLivingCrewCount() > 4 ? "She has turned four people away" : "Nobody has got past her yet"}. ${pressAir() ? `When you cough, she knocks on the wall, once, to say that she has heard it.` : `When you want to read, she comes in and turns the pages.`}
 
 "I had decided to go in," says Sela. She says it through the open hatch, looking straight in front of her. "I had decided it by myself, and I had not asked anybody whether it was a good idea. I had never done that before. Then you took it, and you went in there with it, and you were hurt."
 
