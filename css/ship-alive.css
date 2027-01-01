@@ -95,6 +95,7 @@ button.ship-room { cursor: pointer; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty):has(~ p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))::after { content: " …"; }
 #app.turning.free-time #main.ship-read .scene-text { max-height: 60dvh; overflow-y: auto; }
 #app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; } /* over the three lines above: unseen, they pushed the way out under the edge */
 #app.turning.free-time #main.turn .scene-text p { margin: 0; font-size: 0.86em; line-height: calc(1.3 * var(--reader-leading, 1)); }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p > .face-crop { display: none; }
 #app.turning.free-time #main.turn .scene-text p + p:not(.turn-past, .free-past) { margin-top: 4px; }
