@@ -116,7 +116,7 @@ registerScenes({
     image: "images/hidden_rations.jpg",
     text: () => [
       `Tins of peaches keep going missing. At night, if you stand in the stores and hold your breath, you can hear a spoon.`,
-      `You pull a panel off the back wall. There's a warm gap behind it, between two pipes. In it there's a blanket, eleven empty tins, and a thin man with curly hair and his mouth full.`,
+      `You pull a panel off the back wall. There's a warm gap behind it, between two pipes. In it there's a blanket, eleven empty tins, and a scrawny man with curly hair, and his mouth full.`,
       `Nico: Ah. Commander. I'm Nico. I came aboard with the washing. I've been meaning to mention it.`,
       `Nico: It's a good wall, this. One vent goes to the galley, and one goes to the bunks. You'd be amazed what people say to a ceiling.`,
       ...(nicoSecret() ? [`Nico: I know something about one of them that you'd want to know. It'd cost you a week of dinners.`] : []),
