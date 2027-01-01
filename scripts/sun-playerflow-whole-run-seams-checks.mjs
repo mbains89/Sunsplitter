@@ -65,7 +65,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start(); const bell = read("drift_bell"); state.flags.farewell = "lamps"; if (!read("drift_bell").includes("stopped once already") || bell.includes("already")) errors.push("the ship has never been stopped");
 
   // 7
-  for (const who of ["mira", "amara", "sela", "lena"]) { start({ loves: [who] }); state.favors.mira = true; const text = read("pursuit_window"); if (!text.includes(crewFirstName(who) + " may still come looking.")) errors.push("who may still come: " + who); }
+  for (const who of ["mira", "amara", "sela", "lena"]) { start({ loves: [who] }); state.favors.mira = true; const text = read("pursuit_window"); if (!text.includes(crewFirstName(who) + " would still have you back tonight.")) errors.push("who may still come: " + who); }
   start({ loves: ["lena"], flags: { close: "lena", close_did: "x" } }); state.crisisPath = "breath"; if (/[.!?]" "/.test(read("press_lena"))) errors.push("press_lena: two speeches run together");
   start({ flags: { evening: 1, hydro: "full" } }); const doors = eveningDoors().filter(c => /Amara/.test(c.text)).map(c => c.text); r.amara = doors.length;
   if (doors.some(d => /alone among/.test(d)) && doors.some(d => /that's Amara laughing/.test(d))) errors.push("Amara in two places");

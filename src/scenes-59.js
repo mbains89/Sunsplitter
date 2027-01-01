@@ -151,9 +151,9 @@ registerScenes({
     image: "images/corridor_variant_3.jpg",
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
-      let t = `The work order has been on the board since the week of the breach. Nine plates, outer skin, frame twenty to frame twenty-eight. It has never once been the most urgent thing on the list, so it has never been done, and every hard hour since then has gone through that piece of hull.\n\n`;
+      let t = `Nine plates on the outside of the ship have worn through. They've been on the work board since the week of the breach, and there was always something more urgent. Every hard hour since then has gone through that piece of the hull.\n\n`;
       if (state.integrity < 45) t += `With your palm on the inner wall, you can feel it tick.\n\n`;
-      t += `Two suits. One rail. A crate of plate, and a torch that works if you are polite to it. Nobody goes out alone.\n\nSomebody has to be on the other end of your line.`;
+      t += `Somebody has to go out there and weld new ones on. You'll do it yourself. There are two suits, and nobody goes out alone.\n\nWho do you want on the other end of your line?`;
       return t;
     },
     get choices() {
@@ -172,9 +172,9 @@ registerScenes({
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();
-      let t = `The ship turns, and out here the turning wants to be rid of you. Down is outward. You hang from the rail by your hands and your clip, with the hull over your head like a ceiling, and every star there is below your boots.`;
+      let t = `The ship turns, and out here the turning wants to be rid of you. You hang from the rail by your hands and your clip, with the hull over your head like a ceiling, and every star there is below your boots.`;
       if (who) t += `\n\n${OUTSIDE[who].hull}`;
-      t += `\n\nThere is good plate in the crate, enough for all nine. There is scrap, too, that would do for the worst of them. Past the last frame, the outer hatch of the dead section is hanging open.`;
+      t += `\n\nThere are nine bad plates. There's good plate in the crate for all of them, and some scrap that would do for the worst. Farther along, the hatch of the dead section is hanging open. Nobody has ever emptied the lockers in there.`;
       return t;
     },
     choices: [
@@ -194,7 +194,7 @@ registerScenes({
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();
-      let t = `Then the lamp cuts out. The pack does that. It wants four minutes to think, and there is nothing to be done but hang there.\n\nYour eyes let go of the ship. The hull stops being anything but a place without stars.`;
+      let t = `Then the lamp cuts out. The power pack does that. It wants four minutes to think, and the two of you can only hang there in the dark and wait.\n\nYour eyes let go of the ship. It's only a place without stars now.`;
       if (who) t += `\n\n${OUTSIDE[who].dark}`;
       return t;
     },

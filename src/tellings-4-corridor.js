@@ -11,18 +11,20 @@ You don't, and it turns out that it doesn't matter, because he tells you each on
 
 He looks up to see if it's your turn. It is.`,
 
-  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along so that there's room, and he doesn't say what for.
+  quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along, so that there's room for you.
 
-"I've been trying to work out what I'm for," he says. "I grow things, but the plants do most of it, and everybody else can fix something. But I seem to be the one who remembers that there was a man called Rourke, and that he took the crusts off his bread. So I'll tell you things like that. You'll have the figures already, from everybody else, and I'd like you to have both."
+Tomas: I've been trying to work out what I'm for. The plants do most of the growing. But I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
 
-It isn't a question. He wriggles his toes, and he waits, as if there might be all evening.`,
+Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.
+
+He wriggles his toes, and he waits, as if there might be all evening.`,
 
   prom_make_tomas: () => {
-    let t = `Tomas is taking out every other sprout, so that the ones in between have room. He doesn't throw them away. He says sorry to them, and puts them in a tin, for his supper.
+    let t = `Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin.
 
-"I did this one with a pencil," he says. "Out there, in the annex, every morning. So much for the vault. So much for me. You'll have noticed that I'm here." He nips off another one. "A third of the seed isn't. I didn't fall over and find it had happened. I decided it. I was hungry, and I decided it."`;
-    if (state.flags.manifest_lie) t += `\n\n"And you wrote down that the breach got it," he says. "So there's two of us in that sum now. I'm not asking the Commander, then. I'm asking whoever it was that picked up the pen."`;
-    return t + `\n\nHe puts the lid on the tin, and puts the tin where he can look at it instead of at you. "It'll come round again," says Tomas. "It'll have faces on. I'd like to know which way you'd go, while it's only sprouts."`;
+Tomas: It was the seed or me, out there in the annex. I did it with a pencil, every morning. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
+    if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So there's two of us in that sum now. I'm not asking the Commander, then. I'm asking whoever it was that picked up the pen.`;
+    return t + `\n\nHe puts the lid on the tin, and he looks at that instead of at you.\n\nTomas: It'll be your turn with the pencil one day, and it'll have faces on. Which would you save, the people or the vault?`;
   },
 
   competence_watch: () => {
@@ -120,9 +122,9 @@ The heading is still good. You can have it, if you want it, and the ring will pa
   },
 
   outside_lock: () => {
-    let t = `Somebody has drawn a small face on the work order. It's been up on the board for so long that somebody else has drawn it a hat. Frames twenty to twenty-eight, outer skin, nine plates. There has always been something worse to do, and that piece of the hull has had to take all of it.\n\n`;
+    let t = `Somebody has drawn a small face on a work order. It has been up on the board for so long that somebody else has given it a hat. It's for nine plates on the outside of the hull, and they're wearing through.\n\n`;
     if (state.integrity < 45) t += `You put your hand on the wall there. It's ticking, like a car that's just been switched off.\n\n`;
-    return t + `The plates are in a crate by the lock. There are two suits, because nobody goes out alone. Whoever is in the other one has the far end of your line.`;
+    return t + `The new plates are in a crate by the lock, next to two suits. You're putting one of them on, and it's a job for two people on one line. Whose name goes next to yours?`;
   },
 
   radio_desk: () => `The relay bay is the only room on the ship that's darker when somebody's in it. Vess turns the lamps off so that she can hear.
@@ -158,21 +160,21 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
   book_slate: () => {
     const f = state.flags;
     if (f.book_pin) return `The page is pinned up again. Jiro is still in the hatch, and he's looking at the frame of it with great interest. That's all that either of you is going to say.\n\nYou've still got the slate, with your rank on it, and two lines at the bottom that nobody has settled.`;
-    let t = `Something has been rattling behind the galley heater for a week. You put your arm in as far as the shoulder, and you pull out a slate.\n\nIt says THE COMMANDER, and it's underlined twice. There's a column of things that you might do, and a column of numbers, and a good deal of rubbing out.\n\n`;
-    t += `Jiro has stopped in the hatch with an empty cup. "That," he says, and he thinks about it. "It was already going when I came aboard. I only keep it. When I got it, the odds didn't add up to anything."\n\n`;
+    let t = `Something has been rattling behind the galley heater for a week. You put your arm in as far as the shoulder, and you pull out a slate.\n\nIt says THE COMMANDER, and it's underlined twice. There's a column of things that you might do, and a column of odds. Your crew have been betting on your orders.\n\n`;
+    t += `Jiro has stopped in the hatch with an empty cup.\n\nJiro: It was already going when I came aboard. I only keep it. When I got it, the odds didn't add up to anything.\n\n`;
     const settled = [
       { vote: `"Asks everybody about the private stores." Nobody had a thing on that.`, seize: `"Takes the private stores." They'd nearly all gone for that one. They'd nearly all had something to hide.`, ignore: `"Keeps quiet about the private stores." It paid out in fish, and nobody would say whose.` }[f.stores],
       { self: `"Goes in there in person." It was nine to one against. Whoever won it hasn't had to wash a sock since.`, cut: `"Cuts them out." It was even money, and it was settled in desserts.`, vent: `There's one with nothing beside it. It only says "the valve." Nobody has rubbed it out, and nobody has put a mark on it.` }[f.crisis]
     ].filter(Boolean);
     if (settled.length) t += settled.join("\n\n") + `\n\n`;
-    t += `Two of them are still to come. One says "Yellow circles: lets them be, or paints over them." The other says "Last order: ${bookCommitted() ? "keeps the" : "gives a"} course for the rogue planet." They have you at ${bookHoldOdds()} in ten.\n\n`;
+    t += `Two bets are still open. One is whether you'll let the yellow circles be, or paint over them. The other is your very last order, and whether it'll be to ${bookCommitted() ? "keep the" : "set a"} course for the planet. They have that one at ${bookHoldOdds()} in ten.\n\n`;
     const stakes = Object.entries({
       elias: `Elias is on yes, with a jacket. It's been mended.`, mira: `Mira is on yes, for a week of going first in the hot shower.`, vess: `Vess is on yes, with a spoon.`,
       tomas: `Tomas is on no, with his good socks.`, amara: `Amara is on no, with a tomato that hasn't grown yet.`, lena: `Lena is on no. She has put up a whole night's sleep.`,
       sela: `Sela has the same blanket on yes and on no, and a note, in small tidy letters: "Either way, may I be there?"`
     }).filter(([who]) => isAlive(who)).map(([, line]) => line);
-    if (stakes.length) t += stakes.join(" ") + `\n\n`;
-    return t + `"Nobody is on there for dying," says Jiro. "Somebody asked me to put it in. I told them that the book was shut, and I went for a walk."${bookPinnedThere() ? `\n\nThere's one page folded back on itself, with a pin through it.` : ``}`;
+    if (stakes.length) t += bookSome(stakes).join(" ") + `\n\n`;
+    return t + `Jiro: Nobody is on there for dying. Somebody asked me to put it in. I told them that the book was shut, and I went for a walk.${bookPinnedThere() ? `\n\nThere's one page folded back on itself, with a pin through it.` : ``}`;
   },
 
   act3_lethal_elias_order: () => {

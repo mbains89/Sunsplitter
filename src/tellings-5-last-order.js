@@ -35,13 +35,13 @@ Sela: I asked how many people there had been on her ship, and she told me. I had
     ask: `Sela: You are awake. Is that our fault, and do we have to stop?`
   }),
 
-  aftermath_seal: () => `You find Elias at a hatch that passed its inspection this morning. He signed for it. He has the wheel in both hands, and he's leaning.
+  aftermath_seal: () => `You find Elias at a hatch that passed its inspection this morning. He signed for it himself. He has the wheel in both hands all the same, and he's leaning on it.
 
-"Ninety seconds," he says, as if you'd asked him the time. "That's what they gave me, on the pad. I shut it with ten still on the clock."
+Elias: I had ninety seconds on the launch pad, and then I was to shut the door on whoever was left. There were ten still on the clock when I did it.
 
 He gets another quarter turn out of it. There was never a quarter turn in it.
 
-"It had a window," says Elias. "They'd come right up to the glass. Four of them, I knew. The rest I'd only have known to nod to." He lets go of the wheel, and looks at his hands, and takes hold of it again. "That's all there is. I don't have a second page."`,
+Elias: They'd come right up to the glass. Four of them, I knew. The rest I'd only have known to nod to. That's all there is. I don't have a second page.`,
 
   offshift_open: () => {
     let t = `Nothing is on fire. You check, and then you check the thing that tells you. The board gives you an hour, and it doesn't say what for.\n\n`;
@@ -361,7 +361,7 @@ ${shipWants()}`;
   },
 
   // scenes-125.js
-  order_hold: (alone, name) => `There's a key in the wall behind the pilot's seat. It's about as long as your finger, and it has never been turned. It lights the drive, and there's enough for one burn.
+  order_hold: (alone, name) => `There's a key in the wall behind the pilot's seat. It's about as long as your finger, and it has never been turned. It lights the drive, and then you're on your way down to the planet, and there isn't a second try.
 
 You've been round twice, looking for anything loose. ${!alone ? `Now everybody has found a wall, and sat down with their back to it. They look as if they're waiting for a bus.` : name ? `Now you and ${name} have found a wall, and sat down with your backs to it, as if you were waiting for a bus.` : `Now you've found a wall, and sat down with your back to it, as if you were waiting for a bus.`} For a quarter of an hour the wall's going to be the floor.`,
 
