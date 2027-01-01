@@ -3,9 +3,9 @@
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-HOLD-IT-01: you're at the winch while somebody rides the line. Letting go of it isn't a disaster. It's only noticed.
 const TETHER_LOOSE = {
-  elias: `The drum runs, and then it stops running. Elias has got it. He brings the last of it in by himself, hand over hand, and it takes him six minutes. "Next time, say," says Elias.`,
-  mira: `The drum runs, and then it stops running. "I've got it," says Mira. She brings the last of it in by herself, and she gives you the load on every meter. "I'm not complaining," she says. "I'm telling you what it weighs."`,
-  sela: `The drum runs, and then it stops running. "You have let go," says Sela, on the line. She isn't cross. She sounds interested. She brings the last of it in by herself, and she says nothing else until it's done.`
+  elias: `The drum runs, and then it stops running. Elias has got it. He goes on bringing it in by himself, hand over hand. "Next time, say," says Elias.`,
+  mira: `The drum runs, and then it stops running. "I've got it," says Mira. She goes on bringing it in by herself, and she gives you the load on every meter. "I'm not complaining," she says. "I'm telling you what it weighs."`,
+  sela: `The drum runs, and then it stops running. "You have let go," says Sela, on the line. She isn't cross. She sounds interested. She goes on bringing it in by herself, and she says nothing else for some time.`
 };
 function tetherOrders(who) {
   return [

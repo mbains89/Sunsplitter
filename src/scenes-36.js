@@ -32,7 +32,7 @@ He hasn't brought it with him. He doesn't need it.
   pregnancy_check: {
     get text() {
       if (!isAlive("lena")) {
-        return `There's nobody left in medical to ask you about it. If anything has come of what people do in private on this ship, you'll find out some other way, or you won't.`;
+        return `There's nobody left in medical to ask whether anybody could be pregnant. If somebody is, you'll find out some other way.`;
       }
       const opening = state.romance.lena
         ? "Lena: We crossed that line together. We need to talk about the medical reality.\n\nLena:"

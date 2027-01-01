@@ -85,7 +85,9 @@ Amara: You've a favorite, love. It's Sela. I do the watering in here. I know wha
       // SUN-PAIR-WORDS-01: the words in L-020's register are kept.
       return `Elias gives the watch report in whole sentences. He never does that. There's nothing in any of them. When he has finished, he doesn't go.
 
-"You never asked who I do this for," he says to the bulkhead. "It was Mira."
+"You never asked who I do this for," he says to the bulkhead. "It was Mira."${livesLove() && isAlive("lena") ? `
+
+"Lena knows that," he says. "She worked it out before I did."` : ""}
 
 He squares up the report with the edge of the desk. After that it's "Commander," and nothing on either side of it.
 
