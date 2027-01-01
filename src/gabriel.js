@@ -107,6 +107,7 @@ registerScenes({
   // PRE: Elias alive, gabriel_truth drawn | WRITES: gabriel_one | DEATH: none | IMAGE: REUSE images/spine_late_night.jpg
   gabriel_found: {
     image: "images/spine_late_night.jpg",
+    onEnter: () => { if (!state.flags.gabriel_truth) gabrielDraw(); }, // a ship that somebody sent you doesn't say
     text: () => [
       `It's four in the morning. Elias keeps back half his supper, and carries it off somewhere. Tonight you go after him.`,
       `He stops at a door that he has never put in his log, and slides the bowl through a slot at the bottom.`,
