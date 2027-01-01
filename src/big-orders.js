@@ -59,6 +59,17 @@ const BIG_NUMBERS = {
   // SUN-MEND-THE-HULL-01: two of a week's three evenings go on a shift outside, so mending the hull mends it. And the potatoes are food.
   outside_hull: { by: "outside_weld", nine: [8, 0, -4], four: [4, 0, 0], lockers: [2, 0, 6] },
   trouble_drums: { by: "annex_end", netted: [-3, 0, 6], passed: [0, 0, 0], one: [0, 4, -1] },
+  // SUN-KEPT-PROMISES-01: the button says what the ship gets or gives up, so the ship gets it or gives it up.
+  turn_over: { by: "turn_stop", frame: [-8, 0, 0], stores: [0, 0, -10], vault: [0, 0, 0] },
+  favor_mira: { by: c => (c.flag || {}).mira_favor ? "opened" : "shut", opened: [3, 0, 8], shut: [0, 0, 0] },
+  dawn_loose: { by: "dawn_end", stripped: [0, 0, 7] },
+  tug_trunks: { by: "tug_end", opened: [0, 0, 7], shelved: [0, 4, 0], given: [0, 2, 3] },
+  left_crate: { by: "left_crate", planted: [0, 0, 6], read: [0, 5, 0], vault: [2, 0, 0] },
+  list_boat: { by: "list_boat", stripped: [0, 0, 5] },
+  trouble_beacon: { by: "collar_end", pulled: [5, -2, 0], hers: [0, 4, -1] },
+  farewell: { by: "farewell", names: [0, 3, 0], lamps: [0, 5, -4], kept: [0, -4, 5] },
+  circle_table: { by: "circle_table", feast: [0, 6, -6] },
+  still_green: { by: "green_end", vault: [-4, 0, -4], plate: [0, 0, -4], store: [-4, 0, 0], pan: [0, -4, 0] },
   // The end. One of them has made a bad mistake.
   wire: { by: "wire", shut: [0, 4, -10], space: [-9, 4, 0], woke: [4, -8, 4], beer: [0, 8, -4] },
   rounded: { by: "rounded", his: [-4, 8, 0], checked: [-9, 0, 4], burned: [4, 0, -10], list: [0, 8, -2] },
