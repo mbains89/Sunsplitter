@@ -85,7 +85,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `The blister hangs off the hull on a piece of the spine that has buckled. One good push from the ship would swing it back in against the wall, where you could cut him out. There's only fuel for one, and it's the fuel that you've been keeping to stop with. Without that there's one way in to a planet, and it's narrow.
 
-${state.flags.planet === "committed" ? `You promised these people a landing. You'd be betting it on numbers that you haven't seen.` : `You'd be betting the arrival on numbers that you haven't seen.`}`;
+${state.flags.planet === "committed" ? state.flags.crisis === "vent" ? `You promised these people a landing, and lost it at the lower ring. Now you'd be betting the arrival on numbers that you haven't seen.` : `You promised these people a landing. You'd be betting it on numbers that you haven't seen.` : `You'd be betting the arrival on numbers that you haven't seen.`}`;
       if (mira) t += `\n\nMira: Give me forty minutes, and I'll turn his last telemetry into a heading, with a figure for how sure of it I am. If we burn before that, I can't even tell you how wrong we are. I hate that.`;
       if (elias) {
         t += state.flags.tether_rushed
@@ -96,7 +96,7 @@ ${state.flags.planet === "committed" ? `You promised these people a landing. You
               ? `\n\nElias: You let the last one go. I'm not arguing it. This one is on his own air loop, and we can't read the clock. Every hour is his.` // SUN-LEFT-BEHIND-01
               : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.\n\nHe says it to you. He won't say it to Mira.` : ``}`;
       }
-      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: Commander, I'd like this in the log. That fuel is the difference between landing on soil and starving in orbit over it.${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ` The stars will still be there. The food won't.`}`;
+      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: Commander, I'd like this in the log. ${state.flags.crisis === "vent" ? `We can't land, not since the lower ring. That fuel's still the only way we have to stop.` : `That fuel is the difference between landing on soil and starving in orbit over it.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ` The stars will still be there. The food won't.`}`;
       t += `\n\n${mira ? `Mira: Forty minutes, or now, or not at all?` : elias ? `Elias: Now, or not at all?` : `Is it now, or not at all?`}`;
       return t;
     },

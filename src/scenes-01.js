@@ -109,7 +109,7 @@ registerScenes({
   crisis: {
     get text() {
       const told = toldOtherwise("crisis"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
-      if (told) return told;
+      if (told) return saysNoLanding(told);
       // 0.22.0: Jiro/Tomas may still be missing; name only the living trapped
       const trapped = [];
       if (isAlive("amara")) trapped.push("Amara Vale");
@@ -136,15 +136,22 @@ registerScenes({
       if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
       if (isAlive("sela") && state.promises.sela === "made") t += `\n\nSela: Commander. I can hear that you are all afraid out there. You said that you would not let them have me.`;
       if (isAlive("tomas")) t += `\n\nTomas looks at you, and at nobody else.`;
-      if (torchInside()) return `${t}\n\nMira: Sela could cut from that side, if she had longer. I can give them our air, and then we're the ones who are short.\n\nMira: They've got less than four minutes. Vent it, go in, or give them our air?`;
-      return `${t}\n\n${mira ? `Mira: ` : ``}${mira ? `We've` : `You've`} got less than four minutes. Vent it, or go and get them?`;
+      if (torchInside()) return saysNoLanding(`${t}\n\nMira: Sela could cut from that side, if she had longer. I can give them our air, and then we're the ones who are short.\n\nMira: They've got less than four minutes. Vent it, go in, or give them our air?`);
+      return saysNoLanding(`${t}\n\n${mira ? `Mira: ` : ``}${mira ? `We've` : `You've`} got less than four minutes. Vent it, or go and get them?`);
     },
     get choices() { return [
       torchInside() ? { text: "Give them our air. Sela can cut her own way out.", next: "other_side", effects: { supplies: -8, cohesion: 8 }, flag: { crisis: "lent" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -4 } }
         : { text: "Cut the door open, and get them out.", next: "cut_out", effects: { integrity: -14, cohesion: 12 }, flag: { crisis: "cut" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -6 } },
-      { text: "Let the air out. They die, and the ship is safe.", next: "vent", effects: { integrity: 5, cohesion: -18 }, flag: { crisis: "vent" }, lean: { future: 5 }, affinity: { elias: 10, lena: -15, tomas: -12 } },
+      { text: "Let the air out. They die, and we can never land.", next: "vent", effects: { integrity: 5, cohesion: -18 }, flag: { crisis: "vent" }, lean: { future: 5 }, affinity: { elias: 10, lena: -15, tomas: -12 } },
       { text: "Go in yourself, and get them out.", next: "self_risk", effects: { integrity: -7, cohesion: 8, supplies: -4 }, flag: { crisis: "self" }, lean: { living: 3 }, affinity: { mira: 6, lena: 8 } },
       ...ringChannelChoice() // SUN-RING-VOICES-01, src/scenes-107.js
     ]; }
   },
 });
+// SUN-SAY-NO-LANDING-01: after this order nobody answers fast enough to land the ship (landfallObstacle, "vent"). It's said before the order, in front of the question.
+function saysNoLanding(text) {
+  const line = isAlive("mira") ? `Mira: If we vent it, we can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`
+    : `If you vent it, you can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`;
+  const at = text.lastIndexOf("\n\n");
+  return `${text.slice(0, at)}\n\n${line}${text.slice(at)}`;
+}

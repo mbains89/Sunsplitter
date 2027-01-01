@@ -82,8 +82,8 @@ function journalThreads() {
     const ordered = { hold: "You've ordered her down to the planet with no star.", comfort: "You're staying out here, and using the last of the fuel to live well.", transmission: "You're sending one last message, and then going quiet.",
       turn: "You've turned her round, for Earth.", endure: "No destination. You're keeping everybody alive, a day at a time." }[f.final];
     add("course", "", "Where the ship is going", ordered || (saw("act3_reckoning_briefing") || f.course_briefed
-      ? "There's one planet that you can reach. It has no star. The ship can try it once, between day 181 and day 184. Before then, you have to decide if you'll land."
-      : f.planet === "committed" ? "You've set a course for a planet that has no star. It's a long way off, and nobody knows yet if you can land."
+      ? "There's one planet that you can reach. It has no star. The ship can try it once, between day 181 and day 184. " + (f.crisis === "vent" ? "You can go there, but you can't land. Not since the lower ring." : "Before then, you have to decide if you'll land.")
+      : f.planet === "committed" ? "You've set a course for a planet that has no star. It's a long way off, " + (f.crisis === "vent" ? "and you can't land there. Not since the lower ring." : "and nobody knows yet if you can land.")
         : "Nobody has chosen a place to go yet. There's nothing written under Destination."), !!f.final, "priority_planet commit_planet act3_reckoning_briefing final_choice");
   }
   if (f.vault_priority || f.vault_sacrifice || saw("vault_reveal")) {

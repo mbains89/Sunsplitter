@@ -143,7 +143,8 @@ registerScenes({
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `The vault and the habitation ring lose power together.${mira ? ` Mira can only hold one of them.` : ``} Save the ring, and some of the embryos are gone for good. Save the vault, and the ring will be cold and dark for as long as you live in it.`;
-      t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+      if (state.flags.crisis === "vent") t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It was for starting a town with. We can't land anyway, not since the lower ring.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It was for starting a town with. You can't land anyway, not since the lower ring.`; // SUN-SAY-NO-LANDING-01
+      else t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
       if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
