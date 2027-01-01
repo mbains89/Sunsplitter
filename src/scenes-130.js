@@ -163,7 +163,7 @@ const HANDS_PAST = {
       ["rourke", f => f.rourke === "stayed" || f.rourke === "tried", `Elias: You stopped for one man, the first morning. The rest of us were waiting for an order. I'd have liked to know why.`]
     ],
     mira: [
-      ["burn", f => f.burn_unverified, `Mira: I did the sums for that burn after we'd done the burn. You saw me close the page, and you didn't ask. I'd like somebody to have to ask.`],
+      ["burn", f => f.burn_unverified, `Mira: I did the sums for that burn after we'd done the burn. You never asked how they came out. I'd like somebody to have to ask.`],
       ["ring", f => f.crisis === "vent", `Mira: I had half an idea about the lower ring. It took me eleven seconds to get to the other half, and by then it was over.`],
       ["power", f => f.power === "burn", `Mira: You told me to burn the capacitors, and I told you what they were for. I'd have liked there to be a supper in between.`],
       ["rourke", f => f.rourke === "stopped", `Mira: I got to the hatch when you'd just said to stop. I wouldn't look at you. I'm looking at you now, and my hand's up.`]
@@ -177,7 +177,7 @@ const HANDS_PAST = {
       ["ring", f => handsRing(f) === "amara", `Amara: I said to take the girl, and you took me. I'd fifty-one seconds to stand there and hold it against you, love, and this is where it goes.`],
       ["ring", f => handsRing(f) === "mask_kept", `Amara: You'd the one mask, and you kept it on, and you never looked at us. You were right, love. I'd still like to have been asked.`],
       ["seed", f => f.manifest_lie, `Amara: There's a sum of yours that doesn't meet, love, and I told you that I'd seen it. I said I'd sooner not be the only one. So there's my arm.`],
-      ["priority", f => f.priority === "ration", `Amara: The very first order you gave took the dinner off us. I said that I'd have liked a please. I'm saying it again, love, with my arm up.`],
+      ["priority", f => f.priority === "ration", `Amara: The very first order you gave took the dinner off us. I'd have liked a please. I'm saying it now, love, with my arm up.`],
       ["stores", f => f.stores === "seize", `Amara: You'd people's bits of food out on this table, and them looking at their plates. I've it in the book, love. I'd nowhere to put it until now.`]
     ],
     jiro: [

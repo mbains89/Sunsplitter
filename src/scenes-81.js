@@ -197,7 +197,7 @@ She looks at the water.
 "She told me. She must have told me forty times. 'You're drowning them, Lena. They like to be left alone.' I thought she was talking about something else."`;
       t += `
 
-Neither of you has said the words "lower ring". She said them once, the day after, in one short sentence, and then she went back to work.
+Neither of you says the words "lower ring". She said them once, the day after, in one short sentence, and then she went back to work.
 
 "I used to come down here for twenty minutes a night," she says. "I said I was checking on the plants. She let me say it." She puts the jug down on the bench, and picks it up again. "I don't actually know anything about plants."`;
       return t;
@@ -206,7 +206,7 @@ Neither of you has said the words "lower ring". She said them once, the day afte
       { text: "Take the jug off her. Do it yourself, a little less each day.", next: "lives_back", effects: { cohesion: 2 }, flag: { poppies_end: "helped" }, trust: { lena: 4 },
         reply: [`On the ninth day one of them is standing up.`, { who: "lena", text: `Lena comes down to see it. She stays for twenty minutes, and tells you about her day. She looks at the plant the whole time.` }] },
       { text: "\"Let them go, Lena.\"", next: "lives_back", effects: { integrity: 1 }, flag: { poppies_end: "dry" },
-        reply: [{ who: "lena", text: `She turns off the light over the tray. Then she looks at her watch, because she always does. She says the time out loud, and she finds a pen.` }] },
+        reply: [{ who: "lena", text: `She turns off the light over the bench. Then she looks at her watch, because she always does. She says the time out loud, and she finds a pen.` }] },
       { text: "\"Talk to them. It's what you came down for.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { poppies_end: "talked" }, affinity: { lena: 4 },
         reply: [{ who: "lena", text: `"That's insane," says Lena. You are halfway along the corridor when you hear her clear her throat. "Two dressings," she says, "and a tooth."` }] }
     ]

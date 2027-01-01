@@ -105,7 +105,7 @@ registerScenes({
         t += `Elias: You gave way last time. They'll ask again. They're asking now.\n\n`;
       }
       if (state.flags.cascade_truth === "open") {
-        t += `Someone has written a yellow circle on the status board. It is not Sela's hand.\n\n`;
+        t += `Someone has drawn a yellow circle on the status board. It is not Sela's hand.\n\n`;
       }
       t += `There isn't enough for all three. All you get to say is which one goes short first.`;
       return t;

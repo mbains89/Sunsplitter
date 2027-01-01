@@ -31,7 +31,7 @@ registerScenes({
       return [
         { text: "Stay for the hour.", next: "romance_mira_1", affinity: { mira: 10 }, trust: { mira: 6 } },
         { text: "Say that you care about her, and that you give her orders, so not tonight.", next: "intimacy_window", affinity: { mira: 8 }, trust: { mira: 8 }, mark: { mira: "held_only" }, effects: { cohesion: 2 }, reply: [{ who: "mira", text: `She nods, twice, as if you'd read her out a figure. "That's an answer," says Mira. "It's better than the one that I had ready for you." She pushes the mug across to your side. It's stone cold, and you drink some of it.` }] },
-        { text: "Say no, and say it quickly.", next: "intimacy_window", mark: { mira: "declined" }, reply: [{ who: "mira", text: `"Good," says Mira. "You said so in time." She turns back to the schematic. It's some time before she picks up the pen.` }] }
+        { text: "Say no, and say it quickly.", next: "intimacy_window", mark: { mira: "declined" }, reply: [{ who: "mira", text: `"Good," says Mira. "You said so in time." She turns back to the schematic. It's some time before she finds the pencil.` }] }
       ];
     },
     image: "images/quiet_mira.jpg"
@@ -80,7 +80,7 @@ registerScenes({
       return [
         { text: "Say yes, so that you'd both know it again in a week.", next: "romance_amara_1", affinity: { amara: 10 }, trust: { amara: 8 } },
         { text: "Say that you'd like her company tonight, and only that.", next: "intimacy_window", affinity: { amara: 8 }, trust: { amara: 6 }, mark: { amara: "held_only" }, effects: { cohesion: 2 }, reply: [{ who: "amara", text: `"Well, sit, then," says Amara. "There's beans want shelling." You do about a bowl of them between you, and she tells you who on this ship snores.` }] },
-        { text: "Tell her no, and don't dress it up.", next: "intimacy_window", affinity: { amara: 2 }, trust: { amara: 2 }, mark: { amara: "declined" }, reply: [{ who: "amara", text: `"Right so," says Amara. "That's clean. I can work with clean." She hangs the key back round her neck, and then she hands you a tray to carry, since you're going that way.` }] }
+        { text: "Tell her no, and don't dress it up.", next: "intimacy_window", affinity: { amara: 2 }, trust: { amara: 2 }, mark: { amara: "declined" }, reply: [{ who: "amara", text: `"Right so," says Amara. "That's clean. I can work with clean." She tucks the key back inside her shirt, and then she hands you a tray to carry, since you're going that way.` }] }
       ];
     }
   },

@@ -136,7 +136,7 @@ registerScenes({
       const amara = isAlive("amara"), tomas = isAlive("tomas");
       let t = `Somebody has carried a table into hydroponics. It doesn't fit, and one end of it is under a tray of beans. Everybody has yellow hands.\n\n`;
       if (state.flags.breath_answer === "garden") t += `The garden went into the air and died there. These beans are the first thing anyone has got to grow in here since.\n\n`;
-      if (amara && tomas) t += `"It's been my enemy since the day I came aboard," Tomas says. "But it keeps, and it has kept all of us, and I won't hear it called a punishment."\n\n"It's a grand food for a wall," says Amara. "I've beans here in flower, and you want to feed them to a ledger."\n\n`;
+      if (amara && tomas) t += `"The paste has been my enemy since the day I came aboard," Tomas says. "But it keeps, and it has kept all of us, and I won't hear it called a punishment."\n\n"It's a grand food for a wall," says Amara. "I've beans here in flower, and you want to feed them to a ledger."\n\n`;
       else if (tomas) t += `Tomas is defending the paste to anyone who will sit still. "It's my enemy, and it keeps," he says. "It keeps, and it keeps people. ${state.dead.includes("amara") ? `Amara would've told me I was wrong, and I'd have liked to hear it.` : `Somebody tell me I'm wrong. It's no good on my own.`}"\n\n`;
       else if (amara) t += `Amara is pricing beans aloud, to nobody. "That's a week off the green stores if we eat them now, and a week on if we don't, and I've been good all my life," she says. "I'm only saying it out loud."\n\n`;
       else t += `The beans are in flower. Everyone has been told what they cost and when they will be ready, and everyone has come to look at them anyway.\n\n`;

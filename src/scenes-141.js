@@ -329,7 +329,7 @@ function pressAfterLine() {
 const HOME = {
   lena: {
     sent: gone => `${pressAir() ? `Lena sleeps sitting up now, because of the cough. She says that it's a perfectly ordinary one. When she thinks that you're asleep, she listens to it with her own stethoscope.`
-      : `Lena's hands are in bandages up to the wrist. She did the left one herself, and she had to let you do the right. She gave you marks for it, and she won't say how many.`}
+      : `Lena's hands are in bandages up to the wrist. She did the right one herself, and she had to let you do the left. She gave you marks for it, and she won't say how many.`}
 
 Tonight she isn't asleep, and she knows that you aren't either.
 
@@ -487,7 +487,7 @@ const HOME_ENDS = {
     self: {
       rule: ["\"Next time I'll tell you before I take my jacket off.\"", `"You'll tell me," says Lena, "and I'll sit on the jacket." She has her head down over her bag, and she's taking a long time to shut it. "That's a medical arrangement. It's going in your file." It does go in your file. She has you sign it.`],
       held: ["Pull her down next to you. Don't say anything.", `For about a minute she's as stiff as a board. "I've got two more to see tonight," says Lena, into your shoulder. She sees them at half past nine. She tells them that there was a complication.`],
-      apart: ["\"Somebody had to. It was only an hour.\"", `"It was only an hour," says Lena. "That's what it says on most of them." She packs her bag. She does it in the right order, and she takes her time, and she doesn't leave you anywhere to put a word in.`]
+      apart: ["\"Somebody had to. It wasn't for long.\"", `"It wasn't for long," says Lena. "That's what it says on most of them." She packs her bag. She does it in the right order, and she takes her time, and she doesn't leave you anywhere to put a word in.`]
     }
   },
   mira: {
@@ -652,7 +652,7 @@ function homeLastOrderLine(near) {
 // What she did about it, when it wasn't her who had that hour.
 const HOME_KEPT = {
   lena: { spared: { held: ` She told you not to tell anybody that the reason had worked.`, apart: ` She slept in medbay that night, in case anybody needed her.` },
-    self: { held: ` She was late for two bandages that evening, and told them that there had been a complication.`, apart: ` She said that it was only an hour, and packed her bag.` } },
+    self: { held: ` She was late for two bandages that evening, and told them that there had been a complication.`, apart: ` She said that it wasn't for long, and packed her bag.` } },
   mira: { spared: { rule: ` After that she checked your working, before it was an order.`, held: ` She worked it out with your name in it, and only got as far as minute three.`, apart: ` She told you that everybody was in the sum.` },
     self: { rule: ` After that you told her before you went in anywhere, and not over the channel.`, held: ` She mended the motor, and it went on turning at the bottom of the bed.`, apart: ` She mended the motor, and went back to work.` } },
   amara: { spared: { rule: ` After that you asked her, and there was a row every time.`, held: ` She was cross until you told her why.` },

@@ -67,7 +67,7 @@ registerScenes({
       // 0.27.2 allusion carrier — one-shot, anti-gotcha only
       if (isAlive("amara") && state.promises.amara === "made" &&
           (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {
-        t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
+        t += `\n\n"The beds are holding," says Amara, low, only to you. "So is your line in my book. I read it over when the air's thin."`;
       }
       t += `\n\n${mira ? `Mira: Do we fetch him, Commander?` : `Do you go and get him?`}`;
       return t;
@@ -97,8 +97,8 @@ registerScenes({
     },
     text: () => {
       let t = state.flags.tether_jiro // SUN-COURSE-MAP-01
-        ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. The deck shudders each time. Half a year of drinking water goes out of the back as fog. The other half stays in the tanks, where he said it would.`
-        : `It takes eleven minutes. The whole ship shudders, all the way along, and a year of drinking water goes out of the back as fog.`;
+        ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. The deck shudders each time. A month of drinking water goes out of the back as fog. Another month stays in the tanks, where he said it would.`
+        : `It takes eleven minutes. The whole ship shudders, all the way along, and two months of drinking water goes out of the back as fog.`;
       if (isAlive("mira")) {
         t += `\n\n"Closing at two meters a second," Mira reports. "Match in forty minutes. Whoever rides the tether launches in twenty."`;
       } else {

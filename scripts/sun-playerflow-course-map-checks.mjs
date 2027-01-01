@@ -138,7 +138,7 @@ const out = run(`
   }
 
   // G. the letters
-  const papers = { lena: "ward", elias: "jacket", mira: "bearing", amara: "front", tomas: "Sunday", jiro: "library" };
+  const papers = { lena: "ward", elias: "jacket", mira: "bearing", amara: "your pots", tomas: "Sunday", jiro: "library" };
   for (const who of [null, ...Object.keys(papers), "sela"]) {
     fresh(null, who ? [who] : []); state.recovered.tomas = state.recovered.jiro = true;
     showScene("relay_read"); const read = document.getElementById("story").textContent + document.getElementById("story").innerHTML;

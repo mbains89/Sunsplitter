@@ -37,7 +37,7 @@ Lena: One day there'll be one dose, and two people who need it. Do I decide, or 
       stopped: `Elias: You stopped her working on Rourke. That was right. You won't sleep. Both of those.`,
       tried: `Elias: Forty-three minutes on Rourke, and now the cupboard's empty. Next time, somebody has to say no.`
     }[state.flags.rourke] || `Elias: Rourke's dead. He had the key to door six. Now nobody does.`;
-    return `Elias is trying every door handle in the corridor. In his other hand there's a ring of keys. It's every door on the ship, and the guns.
+    return `Elias is trying every door handle in the corridor. In his other hand there's a ring of keys. It's nearly every door on the ship, and the guns.
 
 ${rourke}
 
@@ -184,7 +184,7 @@ Something in the dark part of the ship knocks, now and then. It's only the hull.
       split: ` It had half a tank, and it needed a whole one.`
     }[f.coolant] || ``}${ringWhyText(`Nobody heard it go. The long duct was singing.`, `Half the lamps down there were off already, because of your order.`)}${f.priority === "ration" ? ` They've been on half rations, and they're weak already.` : ``}`.trim();
     if (why) t += `\n\n${why}`;
-    if (mira) t += `\n\nMira: I can let the air out of that section. They die, and the rest of us are safe. Or I can cut the door. ${f.priority === "repairs" ? `We did those seals first, so if the cut runs, it'll run slowly.` : `If the cut runs, it takes this section too.`}`;
+    if (torchInside()) t += `\n\nMira: I can let the air out of that section. They die, and the rest of us are safe. I can't cut the door. Sela has my torch in there.\n\nMira: Or I give them our air, and she cuts from her side. Then we're short.`; else if (mira) t += `\n\nMira: I can let the air out of that section. They die, and the rest of us are safe. Or I can cut the door. ${f.priority === "repairs" ? `We did those seals first, so if the cut runs, it'll run slowly.` : `If the cut runs, it takes this section too.`}`;
     if (isAlive("elias")) t += `\n\nElias: Vent it. ${f.elias_power === "high" ? `I can have it done before you've finished nodding.` : f.elias_power === "limited" ? `When you say, Commander.` : `Now.`}`;
     if (isAlive("lena") && isAlive("sela")) t += `\n\nSomebody is knocking on the other side of the door, very evenly.\n\nLena: That's Sela.${f.lena_authority === false ? ` Shall I fetch you a form?` : ``}`;
     if (isAlive("amara") && state.promises.amara === "made") t += `\n\nAmara: You told me you'd never open that valve on the living, love. Well, I'm living.`;
@@ -381,7 +381,7 @@ ${mira ? `Mira: I can make one of them all right, the vault or the bunks.` : `Th
     }[f.hydro] || `Amara's in the common area with both hands round a cup. It's been cold since breakfast.`} There are two on her boarding list who haven't answered since the breach. Every morning she calls them on the intercom, and leaves it open for a minute afterward.`);
     walk.push(`${{
       living: `Somebody has left a cup in the observation blister. It's warm enough to sit there now. The power was the vault's, and you moved it.`,
-      future: `Nobody goes to the observation blister any more. The glass has gone white. The vault has the power, because you gave it to them.`
+      future: `Nobody goes to the observation blister any more. The glass has gone white. The vault has the power, because that's where you sent it.`
     }[f.vault_priority] || `In the observation blister the walls are putting on a dawn. They've got the pink right, and there's nobody there to tell them.`} The sign on the star tracker says BACK SOON.`);
     if (isAlive("tomas") && isAlive("jiro") && !f.pair_grudge && !f.tomas_scapegoated) walk.push(`There are two people in one of the trunks, not speaking. It's Tomas and Jiro. They've started on the same seam from both ends. There's one wrench between them, and each of them would sooner use his fingers than ask.`);
     if (isAlive("elias")) walk.push(`Elias is at the last hatch, and he wants you. "Finish your round," he says. "I can wait for one more."`);

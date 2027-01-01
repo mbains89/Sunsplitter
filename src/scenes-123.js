@@ -171,7 +171,7 @@ There's one set of wet footprints going in, and there are none coming out.`;
     get image() { return isAlive("sela") ? "images/room_cinema.jpg" : "images/time_pass.jpg"; }, // the picture has her circle on the screen
     onEnter: () => { if (!cinemaDue()) return "act3_spine_next"; },
     text: () => {
-      let t = `Everybody has come to see the ship's one film. The last can of it is missing, and nobody has told them.
+      let t = `${state.flags.room_cinema === "fridays" ? `It's Friday, and everybody has come to see the ship's one film again. The last can of it is still missing, and tonight somebody says that it's time they had an ending.` : `Everybody has come to see the ship's one film. The last can of it is missing, and nobody has told them.`}
 
 It's about a woman who lives in a lighthouse. Her father kept the light, and he's dead, and she hasn't told anyone. She does his voice on the radio. There's a man on a fishing boat who talks to her every night, and thinks that he's talking to the father. He has begun to say things about the daughter.
 

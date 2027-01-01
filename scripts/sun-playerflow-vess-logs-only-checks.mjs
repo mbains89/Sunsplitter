@@ -13,7 +13,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   };
   const text = id => { state.scene = id; const t = scenes[id].text; return String(typeof t === "function" ? t() : t); };
   const take = words => { const c = scenes.vess_transmission.choices.find(c => c.text === words); if (c) makeChoice(c); return c; };
-  const HOUR = "Let her send them. All six years.", LOGS = "Let her send them, and then say good night.", KEEP = "Keep it for the ship. Her logs can wait.";
+  const HOUR = "Let her send them, all six years, and stay with her.", LOGS = "Let her send them, and then say good night.", KEEP = "Keep it for the ship. Her logs can wait.";
 
   start(); say(scenes.vess_transmission.choices.map(c => c.text).join("|") === [HOUR, LOGS, KEEP].join("|"), "the three orders, the private hour first");
   take(HOUR); say(state.scene === "vess_intimate" && state.flags.vess_intimate && !state.flags.vess_logs, "the private hour has moved");
