@@ -120,7 +120,7 @@ const SHIP_FINDS = {
     say: { elias: `You went out of your depth.\n\nThey're good for ninety kilos. I tested them.` } },
   k_star: { at: "lathe", see: `There's a small brass star on the bench. It has nine points, and one is longer than the others. Somebody has polished it with their thumb.`, ask: "Ask about the star",
     say: { mira: `That's a test piece. It doesn't do anything.\n\nI've made four of them. Don't tell the others that I've been making something that doesn't do anything.` } },
-  k_borrowed: { at: "suits", when: () => state.flags.room_suits === "names", see: `There's a card tucked into the strap of the helmet that says OKAFOR. BORROWED, it says. VERY COMFORTABLE. THANK YOU.`, ask: "Ask about the card",
+  k_borrowed: { at: "suits", when: () => state.flags.room_suits !== "ours", see: `There's a card tucked into the strap of the helmet that says OKAFOR. BORROWED, it says. VERY COMFORTABLE. THANK YOU.`, ask: "Ask about the card",
     say: { elias: `You say thank you.\n\nIt's his suit.` } },
   k_diary: { at: "surgery", see: `Somebody has filled in more of the surgeon's diary. Monday is still appendixes. Tuesday is LIE DOWN. So is Wednesday.`, ask: "Ask about the diary",
     say: { lena: `That isn't my writing. I don't take orders from a wall.\n\nI did lie down on the Wednesday.` } },
