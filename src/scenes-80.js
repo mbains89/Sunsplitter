@@ -398,7 +398,7 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
 
 "I can't work with him," says Mira. "I've tried to find the fault and fix it. There isn't a fault. I just can't."
 
-Mira goes back to her console, with the yellow circle on it. Elias pushes his tray across the tape with his foot.`,
+Mira goes back to her console, with the yellow circle on it, and stands there with her arms folded. Elias pushes his tray across the tape with his foot.`,
     choices: [
       { text: "\"It was my order. Be angry at me.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "ring", refusal_end: "mine" }, affinity: { elias: 4 }, trust: { mira: -8 },
         reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer." She peels up the tape. She sticks it down again along the edge of her own desk, on the side nearest the door you came in by.` }] },

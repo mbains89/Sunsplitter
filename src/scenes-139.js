@@ -331,7 +331,7 @@ Jiro: He passes the galley at four in the morning and seven seconds. So how do w
     onEnter: () => { if (!state.flags.rob || !isAlive("elias")) return "lives_back"; },
     get text() {
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro"), mates = bandNames(men.filter(who => who !== "elias"));
-      if (state.flags.rob === "glue") return `It's four in the morning, and you're going to rob Elias of a boot. There's glue on the ninth deck plate, and he steps on it every night. You're behind the big pipe with ${mates}. You can hear the boots coming.
+      if (state.flags.rob === "glue") return `It's four in the morning, and you're going to rob Elias of a boot. There's glue on the ninth deck plate, and he steps on it every night. You're behind the big pipe with ${mates}, ${men.length > 2 ? "all" : "both"} trying to breathe through your noses. You can hear the boots coming.
 
 "Now," says Jiro.
 
@@ -339,7 +339,7 @@ The boots have stopped. Elias is standing on the eighth plate. He looks at the p
 
 There's a note in it. GOOD PLAN, it says. I COULD SMELL IT FROM THE GALLEY. KANE.
 
-The boot isn't ever going to come up. He's in the galley at breakfast, in one boot. He's enjoying himself so much that it must hurt.`;
+You ${men.length > 2 ? "all" : "both"} get hold of the boot, and pull. It isn't ever going to come up. He's in the galley at breakfast, in one boot. He's enjoying himself so much that it must hurt.`;
       if (state.flags.rob === "feet") return `Tomas asks him. That's all there is to the plan. He stands in front of Elias with a bowl of warm water. He says that he used to do it on the wards once a year, for anybody who'd let him, and that he misses it.
 
 You're behind the door${jiro ? " with Jiro" : ""}. You're supposed to go in when the boot comes off.
