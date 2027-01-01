@@ -73,16 +73,17 @@ const JOURNAL_STORIES = [
 // ─── What there is to say ───
 
 function journalThreads() {
-  const f = state.flags, out = [], saw = crewWasAt, dead = who => state.dead.includes(who), here = state.scene, done = crewStoriesOver();
+  const again = state.flags.patch === "aborted" && state.flags.final === "hold"; // the planet was given up, and the last order is still to come
+  const f = again ? { ...state.flags, final: undefined } : state.flags, out = [], saw = crewWasAt, dead = who => state.dead.includes(who), here = state.scene, done = crewStoriesOver();
   const add = (id, who, title, words, over, scenes) => out.push({ id, who: who.split(" ").filter(k => k && crew[k]), title, words: words.replace(/\s+/g, " ").trim(), over: !!over, scenes: scenes.split(" ") });
   const inOne = (...ids) => ids.some(id => here.startsWith(id));
 
   // Where she's going.
   if (f.priority || f.final || saw("status")) {
-    const ordered = { hold: "You've ordered her down to the planet with no star.", comfort: "You're staying out here, and using the last of the fuel to live well.", transmission: "You're sending one last message, and then going quiet.",
+    const ordered = { hold: "You've ordered her to the planet with no star.", comfort: "You're staying out here, and using the last of the fuel to live well.", transmission: "You're sending one last message, and then going quiet.",
       turn: "You've turned her round, for Earth.", endure: "No destination. You're keeping everybody alive, a day at a time." }[f.final];
-    add("course", "", "Where the ship is going", ordered || (saw("act3_reckoning_briefing") || f.course_briefed
-      ? "There's one planet that you can reach. It has no star. The ship can try it once, between day 181 and day 184. Before then, you have to decide if you'll land."
+    add("course", "", "Where the ship is going", again ? "You gave up on the planet. You have to choose again." : ordered || (saw("act3_reckoning_briefing") || f.course_briefed
+      ? `There's one planet that you can reach. It has no star. The ship can try it once, between day 181 and day 184. ${f.vault_sacrifice === "living" ? "You can't land there any more, but you could still go." : "Before then, you have to decide if you'll go."}`
       : f.planet === "committed" ? "You've set a course for a planet that has no star. It's a long way off, and nobody knows yet if you can land."
         : "Nobody has chosen a place to go yet. There's nothing written under Destination."), !!f.final, "priority_planet commit_planet act3_reckoning_briefing final_choice");
   }
@@ -147,7 +148,7 @@ function journalThreads() {
   }
   if (Object.keys(f).some(key => /^list_|^circle_/.test(key)) || f.sun_doctrine || saw("list_string", "arc_living_2", "sun_payoff")) {
     const end = { scrubbed: "You had them painted over.", doctrine: "You had hundreds more painted, so that nobody can tell which are real.", silent: "You left them on the walls." }[f.sun_doctrine];
-    const what = f.list_told ? "They mark the power line to the vault. The people who sent her meant a man to come and cut it, and she didn't know." : f.list_read || saw("list_lines") ? "They mark the way from the main hatch to the vault, all along its power line." : "She paints them all over the ship, from a card that she was given. She thinks that it's a blessing.";
+    const what = f.list_told ? "They mark the power line to the vault. The people who sent her meant a man to come and cut it, and she didn't know." : f.list_read || saw("list_lines") ? "They mark the way from the main hatch to the vault, all along its power line." : dead("sela") ? "She painted them all over the ship, from a card that she was given. She thought that it was a blessing." : "She paints them all over the ship, from a card that she was given. She thinks that it's a blessing.";
     const boat = f.list_boat ? " You've met the boat that was sent for him." : f.list_chart ? " There's a small boat following the ship. It was meant for him." : "";
     add("circles", "sela", "Sela's yellow circles", what + (end ? ` ${end}` : boat), end, "list_ arc_living_2 sun_payoff names_up");
   }
@@ -155,7 +156,7 @@ function journalThreads() {
   // You and them.
   if (f.past || saw("past_leak")) {
     const kept = { yielded: "He told everybody, and you gave him the keys for a while.", outvoted: "He told everybody, and they gave him command for a while.", held: "He told everybody, and you kept command." }[f.file];
-    add("file", "elias", "What Elias knows about you", `He has a file on how you got your place on this ship. ${kept || (dead("elias") ? "He died without reading it out." : f.final ? "He never read it out." : "If the crew comes apart, he'll read it out to them.")}`, kept || dead("elias") || f.final, "past_leak history_elias file_");
+    add("file", "elias", "What Elias knows about you", `He has a file on how you got your place on this ship. ${kept || (dead("elias") ? "He died without reading it out." : f.berth_told ? "You told everybody yourself." : f.final ? "He never read it out." : "If the crew comes apart, he'll read it out to them.")}`, kept || dead("elias") || f.berth_told || f.final, "past_leak history_elias file_");
   }
   if (f.clock_known || state.dying.lena || saw("aftermath")) add("lena", "lena", dead("lena") ? "Lena" : "Lena is dying", dead("lena") ? "On the first night she went in for Rourke with no suit on. She died of it."
     : `On the first night she went in for Rourke with no suit on, and there was something in the air. ${f.clock_known ? "She was given ninety to a hundred and twenty days." : "She has months, and not years."}`, dead("lena"), "aftermath lena_dying act3_lethal_lena clock_ offshift_lena");

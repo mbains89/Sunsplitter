@@ -52,7 +52,7 @@ const SHIP_FINDS = {
     say: { jiro: `You looked. One of them has been put back crooked.\n\nWas it as bad as I remember?` } },
   v_normal: { at: "bridge", see: `There's a page pinned over the headsets. THINGS THAT ARE NORMAL, it says. Spoons. Queuing. Saying sorry to a door. There's a question mark after the door.`, ask: "Ask about the door",
     say: { vess: `I've seen four people do it. They walk into the door, and then they apologize to it.\n\nI've started. The door has been very good about it.` } },
-  v_snore: { at: "berths", see: `On the pipe over berth fourteen somebody has written, very small: 0300. SOMEBODY SNORING. NICE.`, ask: "Ask about the snoring",
+  v_snore: { at: "berths", plain: true, when: () => !nearlyAlone(), see: `On the pipe over berth fourteen somebody has written, very small: 0300. SOMEBODY SNORING. NICE.`, ask: "Ask about the snoring",
     say: { vess: `It isn't a complaint. I hadn't heard any for six years.\n\nI stay awake for it. Don't tell them, or they'll stop.` } },
   l_card: { at: "medbay", see: `There's a card on the wall over the cot. YOU ARE NOT DYING, it says. IF YOU ARE, I'LL TELL YOU.`, ask: "Ask about the card",
     say: { lena: `It saves me about an hour a day.\n\nNobody reads it the first time. They're too busy dying.` } },
@@ -72,7 +72,7 @@ const SHIP_FINDS = {
     say: { amara: `They're behind, love, and they know it.\n\nI'd say it to anybody who was behind.` } },
   s_blink: { at: "garden", when: () => shipGreen(), plain: true, see: `One of the beans has a ruler standing beside it, and a page of times and lengths. The last line says: I BLINKED.`, ask: "Ask about the blink",
     say: { sela: `I am told that they grow when nobody is looking. I would like to catch one.\n\nI need somebody to watch it while I blink.` } },
-  s_dots: { at: "berths", see: `There's a line of small yellow dots on the deck, from the bunks to the washroom. You'd only see them if you had your head down, in the dark.`, ask: "Ask about the dots",
+  s_dots: { at: "berths", plain: true, when: () => !nearlyAlone(), see: `There's a line of small yellow dots on the deck, from the bunks to the washroom. You'd only see them if you had your head down, in the dark.`, ask: "Ask about the dots",
     say: { sela: `People walked into the wall at night. Now they do not.\n\nI have not told them about the dots. They think that they have got better at walking.` } },
   t_bird: { at: "bridge", see: `There's a napkin on the edge of your board, folded into a bird. It wasn't there yesterday. Yesterday's was a boat.`, ask: "Ask about the bird",
     say: { tomas: `I can do a bird, a boat and a hat.\n\nYou'd had a bad night. I didn't like to think of you coming up here to nothing but numbers.` } },
@@ -80,7 +80,7 @@ const SHIP_FINDS = {
     say: { tomas: `There are a hundred and forty thousand of them in there, and nothing for them to look at.\n\nI know that they can't see it. I can, though.` } },
   j_sliver: { at: "medbay", and: ["lena"], see: `There's a splinter in a glass tube on the shelf, with a label. It gives the length to three places, and the date.`, ask: "Ask about the splinter",
     say: { jiro: `Lena said that it was tiny. Now there's a record.\n\nIt's eleven millimeters, if you count the part that broke off.` } },
-  j_snores: { at: "berths", see: `There's a plan of the bunks pinned up by the hatch. It has arrows on it for who keeps whom awake, and it advises moving one bunk by four meters.`, ask: "Ask about the plan",
+  j_snores: { at: "berths", plain: true, when: () => !nearlyAlone(), see: `There's a plan of the bunks pinned up by the hatch. It has arrows on it for who keeps whom awake, and it advises moving one bunk by four meters.`, ask: "Ask about the plan",
     say: { jiro: `It's only about the sound. I haven't put any names on it. They're numbered.\n\nYou're number two.` } },
   v_hum: { at: "engine", and: ["mira"], see: `Somebody has chalked a small face on the biggest of the pumps. Next to it there's a column of times. They're all 0400.`, ask: "Ask about the pump's face",
     say: { vess: `It hums at four. I hum back.\n\nMira says that it's a bearing. I haven't told it.` } },
@@ -106,9 +106,9 @@ const SHIP_FINDS = {
     say: { mira: `It's to see if the crack's still opening. It is.\n\nI've put up a new strip. I know what it'll say. I'd still rather that it told me first.` } },
   r_mask: { at: "medbay", when: shipBurnt("breath"), see: `The mask that you wore is hanging over the desk. There are initials on the inside of the strap. They're yours. You don't remember writing them.`, ask: "Ask about the mask",
     say: { lena: `I wrote them. When somebody goes down, there isn't time to ask whose it is.\n\nYou can have it off me when I'm sure. I'm not sure yet.` } },
-  r_table: { at: "galley", when: () => state.cohesion <= 35, see: `There's a line of tape down the middle of the galley table. Nobody has said which side is whose.`, ask: "Ask about the tape",
+  r_table: { at: "galley", when: () => state.cohesion <= 35 && !nearlyAlone(), see: `There's a line of tape down the middle of the galley table. Nobody has said which side is whose.`, ask: "Ask about the tape",
     say: { lena: `I put my elbow on it every morning. Nobody has said a word.\n\nI keep hoping that somebody will.`, tomas: `I've laid both sides the same. I change which one I start with.\n\nSomebody will want the salt, sooner or later.` } },
-  r_ladle: { at: "galley", when: () => state.cohesion >= 75, see: `There's a rota for the washing-up on the wall. Every name on it has been crossed out, and next to each one it says, "Did it already."`, ask: "Ask about the rota",
+  r_ladle: { at: "galley", when: () => state.cohesion >= 75 && !nearlyAlone(), see: `There's a rota for the washing-up on the wall. Every name on it has been crossed out, and next to each one it says, "Did it already."`, ask: "Ask about the rota",
     say: { amara: `They're getting up early to do each other's turn. I caught two of them at it at five o'clock, fighting over a plate.\n\nIt won't last, love. I'm enjoying it.`, lena: `It's an epidemic. I'm not going to treat it.` } },
 
   // ─── In a room that was shut ───
@@ -137,7 +137,7 @@ const SHIP_FINDS = {
   d_tomas: { at: "galley", lost: "tomas", see: `There's a wooden spoon on the shelf, rolled up in a cloth. The handle has worn to the shape of Tomas's hand. It doesn't fit yours.`, ask: "Ask about his spoon",
     say: { amara: `I tried to use it. It only goes one way round, and that's his.\n\nSo I stir with the other one, and I leave that where it can see.`, sela: `I was asked to wash the cloth. I said that I had forgotten.\n\nThat was a lie, and I would tell it again.`, lena: `I know that it's there. I'm not ready to have an opinion about a spoon.` } },
   d_amara: { at: "garden", lost: "amara", see: `There's a list on the wall behind Amara's hat. WHO WANTS A KIND WORD, it says. Everybody's on it. She hasn't put herself down.`, ask: "Ask about her list",
-    say: { tomas: `I've been going down it. One a day.\n\nWhen I get to the bottom I start again. I think that's how she did it.`, lena: `I know I'm on it. I'd have told her to mind her own business.\n\nShe'd have brought me soup.`, sela: `I have written her name at the bottom. Then I did not know what to do about it.\n\nSo I went and told the beans that she had been kind.` } },
+    say: { tomas: `I've been going down it. One a day.\n\nWhen I get to the bottom I start again. I think that's how she did it.`, lena: `I know I'm on it. I'd have told her to mind her own business.\n\nShe'd have brought me soup.`, sela: `I have written her name at the bottom. Then I did not know what to do about it.\n\nSo I went and told her hat that she had been kind.` } },
   d_jiro: { at: "bridge", lost: "jiro", see: `There's a second chair pushed in next to Jiro's, with a cushion on it that you haven't seen before. It has a ticket: FOR VISITORS.`, ask: "Ask about the cushion",
     say: { vess: `I sat in it, for the four o'clock fix.\n\nI didn't touch anything. He'd have known.`, mira: `He asked me once which was softer, the gray or the blue. I told him that I was busy.\n\nIt's the blue.`, tomas: `He had me try it out. He asked me to mark it out of ten.\n\nI gave it nine. He wanted to know what was wrong with it.` } },
   d_sela: { at: "berths", lost: "sela", see: `There's a tin of yellow under Sela's bunk, with the lid hammered down tight. She has written on the lid: IT WILL DRY IF YOU KEEP IT. USE IT.`, ask: "Ask about her tin",
@@ -198,7 +198,7 @@ const SHIP_ASIDES = {
 };
 // When one is right, by the first letter of its id. Everything that isn't "q" is about this run, and comes first.
 const SHIP_ASIDE_WHEN = {
-  q: () => true, g: shipGrieves, f: () => state.supplies <= 25, h: () => state.integrity <= 45, n: () => state.integrity >= 75, c: () => state.crisisPath != null,
+  q: two => shipGreen() || two.join() !== "tomas,amara", g: shipGrieves, f: () => state.supplies <= 25, h: () => state.integrity <= 45, n: () => state.integrity >= 75, c: () => state.crisisPath != null,
   y: two => CLOSE_PARTNERS.some(who => state.romance[who] === true && isAlive(who) && !two.includes(who)) && !two.some(who => state.romance[who] === true)
 };
 
@@ -280,7 +280,7 @@ function shipToSee(place, where) {
   return [...(aside && !seen.includes(aside) && shipAsideOpen(aside, where) && where[shipAsideWho(aside)[0]].place === place ? [aside] : []), ...finds.filter(id => !seen.includes(id) && SHIP_FINDS[id].at === place && shipFindOpen(id))];
 }
 // What somebody can still be asked about, the newest first, or "".
-function shipToAsk(who) { const seen = shipLooked(); return [...seen].reverse().find(id => SHIP_FINDS[id] && shipFindTeller(id) === who && !seen.includes(`${id}_said`)) || ""; }
+function shipToAsk(who) { const seen = shipLooked(); return [...seen].reverse().find(id => SHIP_FINDS[id] && shipFindOpen(id) && shipFindTeller(id) === who && !seen.includes(`${id}_said`)) || ""; }
 
 // Through a shut door. One look to a visit: knocking again shows the same.
 let shipPeeked = {};
