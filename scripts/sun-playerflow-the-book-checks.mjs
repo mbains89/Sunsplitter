@@ -73,7 +73,7 @@ const pinned = run(() => {
     const mine = page({ romance: [who], flags: { vess_intimate: true } });
     for (const [k, line] of Object.entries(LINES)) if (mine.t.includes(line) !== (k === who)) out.errors.push(`${who}: "${line}"`);
     if (mine.n !== 2) out.errors.push(`${who}: ${mine.n} choices`);
-    const gone = page({ romance: [who], dead: [who] });
+    const gone = page({ romance: [who], dead: [who], flags: { vess_intimate: true } });
     if (gone.t.includes(LINES[who]) || !gone.t.includes("One line has been ruled through") || gone.n !== 1) out.errors.push(`${who} dead: ${gone.t}`);
   }
   out.two = page({ romance: ["lena", "mira"], dead: ["lena", "mira"] }).t.includes("Two of the lines have been ruled through");
