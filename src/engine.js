@@ -464,6 +464,7 @@ function beginFreshCampaign(opts) {
     if (lastSideStories) state.flags.sides_was = lastSideStories;
     if (lastCalls) state.flags.alarms_was = lastCalls;
   }
+  state.flags.round = round; // SUN-OTHER-ORDERS-01: the draw asks which run this is
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
   if (again && !day) {
     const drawn = { ...state.flags };

@@ -100,7 +100,7 @@ function setHabits(value) { const list = habitList(value); if (list.length) stat
 
 function habitChoices(id, list) {
   return [...list, ...habitList(state.flags.habits).flatMap(key => {
-    const { as, who = [], when, text, reply, trust = {}, warms = who } = HABITS[key].at[id] || {}, own = as && list.find(c => as({ ...c, flag: c.flag || {} }));
+    const { as, who = [], when, text, reply, trust = {}, warms = who } = HABITS[key].at[id] || {}, own = as && list.map(plainOrder).find(c => as({ ...c, flag: c.flag || {} })); // plainOrder: src/other-orders.js
     if (!own || !choiceHasItsPeople(own) || !who.every(isAlive) || when && !when()) return [];
     const { reply: was, ...order } = own, more = { ...own.trust }, first = warms.find(isAlive);
     for (const name of new Set([...Object.keys(trust), ...(first ? [first] : [])])) more[name] = (more[name] || 0) + (trust[name] || 0) + (name === first ? HABIT_WARMTH : 0);

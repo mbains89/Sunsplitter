@@ -15,10 +15,12 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { const S = ${
 
 const out = run(`
   const r = { errors: [], words: {}, rows: 0 }, again = toldAgain, third = toldThird, plain = ({ next, trust, lean, affinity }) => JSON.stringify([next, trust, lean, affinity]);
-  const ready = () => { cancelCinematic(); localStorage.clear(); resetRunState(); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; Object.assign(state, { integrity: 60, cohesion: 90, supplies: 60 }); state.flags.orders = "big"; };
+  let round = "1";
+  const ready = () => { cancelCinematic(); localStorage.clear(); resetRunState(); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = true; Object.assign(state, { integrity: 60, cohesion: 90, supplies: 60 }); state.flags.orders = "big"; state.flags.round = round; };
   const own = id => { const c = scenes[id].choices; return orderedChoices(id, typeof c === "function" ? c() : c); };
   const drawn = id => habitsPay(id, weighedChoices(id, askTheCrew(id, own(id)))), mine = list => list.findIndex(c => c.tag === "carried");
   for (const telling of [0, 1, 2]) {
+    round = String(telling + 1); // a second and a third run have orders of their own (src/other-orders.js)
     toldAgain = () => telling === 1; toldThird = () => telling === 2;
     for (const [id, { as, who, near = [], row, text, reply }] of Object.entries(ASK_THE_CREW)) {
       const where = id + " (telling " + (telling + 1) + ")"; ready(); state.scene = id; r.rows++;
