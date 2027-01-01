@@ -1905,6 +1905,8 @@ function isIntimateScene(id, scene) {
 // returns used to skip it (offshift_lena / breath_blacksleep -> medbay_dim with Lena or Jiro gone,
 // custody_possession -> corridor_pressure_1 with Tomas dead).
 function resolveSceneImage(id, scene) {
+  // SUN-BETTER-PICTURES-01: Lena is still working on Rourke in the words, though he counts as dead from the first line.
+  if (id === "rourke_try" && isAlive("lena") && isAlive("elias")) return "images/medical_bay.jpg";
   const chosen = resolveSceneImageUngated(id, scene);
   if (chosen && !plateFacesPresent(chosen)) return PLATE_FACE_FALLBACK[chosen] || "images/corridor_variant_3.jpg";
   return chosen;
@@ -1928,7 +1930,7 @@ function resolveSceneImageUngated(id, scene) {
   // still use the existing guards below. No story object or save format changes.
   const eventArt = {
     silence: "images/covered_body.jpg",
-    offshift_lena: "images/medbay_dim.jpg",
+    offshift_lena: "images/prom_make_lena.jpg", // SUN-BETTER-PICTURES-01: no patient at a private talk
     breath_blacksleep: "images/medbay_dim.jpg",
     // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff is retired (its text opens final_choice, which keeps
     // images/final_choice.jpg); the corridor_pressure_4 alias went with it.

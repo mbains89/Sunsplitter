@@ -78,9 +78,9 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     ]; }
   },
 
-  // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: REUSE images/quiet_amara.jpg
+  // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: REUSE images/spine_late_night.jpg
   wire_after: {
-    image: "images/quiet_amara.jpg",
+    image: "images/spine_late_night.jpg",
     onEnter: () => { if (!livesCast("wire_after")) return "lives_back"; },
     get text() {
       return `The fire alarm goes off at four in the morning. There's no fire. There's Amara in the corridor, with a stopwatch.
@@ -151,9 +151,9 @@ He hasn't slept. He's holding the pen very tightly.`;
 
   // ═══ Sela ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.red_light | WRITES: red_light, alarm_at; embryos, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/vault_interior_alt.jpg
+  // PRE: LIVES_BEATS.red_light | WRITES: red_light, alarm_at; embryos, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/sela_reads_names.jpg
   red_light: {
-    image: "images/vault_interior_alt.jpg",
+    image: "images/sela_reads_names.jpg",
     onEnter: () => alarmStart("sela"),
     get text() {
       return `There's a piece of tape on the vault's alarm board. Under the tape there's a red lamp.
