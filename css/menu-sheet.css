@@ -36,7 +36,7 @@
 /* The Menu itself is as tall as what it holds. */
 #menu-sheet:has(#menu-body:not(.hidden)) .menu-panel {
   height: auto;
-  max-height: calc(100% - 24px);
+  max-height: calc(100% - max(24px, var(--safe-top) + 8px));
   max-width: 34rem;
   border-radius: 18px 18px 0 0;
   background: var(--panel);

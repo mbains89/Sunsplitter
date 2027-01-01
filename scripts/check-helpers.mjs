@@ -96,13 +96,14 @@ export function cssRules(block) {
   }
   return out;
 }
-export function cssDecl(body, prop) {
+export function cssDecl(body, prop) { // the last one wins, as in a browser
+  let value = "";
   for (const part of body.split(";")) {
     const cut = part.indexOf(":");
     if (cut < 0) continue;
-    if (part.slice(0, cut).trim() === prop) return part.slice(cut + 1).trim();
+    if (part.slice(0, cut).trim() === prop) value = part.slice(cut + 1).trim();
   }
-  return "";
+  return value;
 }
 export function outsideForcedColors(css, needle) {
   const at = css.indexOf(needle);

@@ -6,6 +6,7 @@
 //   D. the hold pad answers to one finger, and never lets go behind the menu, a panel or the title;
 //   E. the card about the numbers waits for the menu, and never comes up in another run;
 //   F. somebody's page gives the focus back to what opened it, and Escape opens no board; no order while an answer is unread;
+//   H. somebody's page stays clear of the camera in the phone's edge;
 //   G. a tap on a picture is forgotten when the next tap is elsewhere; the note after hours away is no map.
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -87,6 +88,13 @@ try {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
     return { ...out, shut: !document.getElementById("crew-sheet").classList.contains("visible"), board: crewPanelIsOpen(document.getElementById("crew-panel")) }; });
   assert.deepEqual(kept, { sheet: true, shut: true, board: true }, "F: Escape over an open board");
+
+  // H
+  await open("vault_reveal");
+  const clear = await page.evaluate(() => {
+    const out = {};
+    document.documentElement.style.setProperty("--safe-top", "59px"); openCrewSheet("lena"); out.button = document.querySelector("#crew-sheet-top button").getBoundingClientRect().top >= 59; closeCrewSheet(); document.documentElement.style.removeProperty("--safe-top"); return out; });
+  assert.deepEqual(clear, { button: true }, "H");
 
   // G
   await open("vault_reveal");
