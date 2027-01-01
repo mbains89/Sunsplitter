@@ -131,7 +131,7 @@ When she finishes she laughs, once, right out. Then she goes quite still, with h
     onEnter: () => shipInterrupts("bond_sela"),
     get text() {
       if (!isAlive("sela")) return `The bulkhead is unmarked tonight.`;
-      return `Sela is sitting on the floor of her cabin, mixing a fresh plate of yellow. She doesn't look surprised to see you.\n\n"You have come back again," says Sela. "I have been counting. I did not tell you, because then you would have begun to count as well."\n\nShe puts down the brush. She takes some time over the next part.\n\n"I am a grown woman, and I am not anybody's good deed," she says. "If you want to sit with me, sit. If you want me, then say so, in those words. If it is only that the yellow worries you, I would like you to go and be worried about it somewhere else."\n\nThe plate's on the deck between the two of you, like somebody's aunt.`;
+      return `Sela is sitting on the floor of her cabin, mixing a fresh plate of yellow. She doesn't look surprised to see you.\n\n"You have come," says Sela. "I have been counting the evenings. I did not tell you, because then you would have begun to count as well."\n\nShe puts down the brush. She takes some time over the next part.\n\n"I am a grown woman, and I am not anybody's good deed," she says. "If you want to sit with me, sit. If you want me, then say so, in those words. If it is only that the yellow worries you, I would like you to go and be worried about it somewhere else."\n\nThe plate's on the deck between the two of you, like somebody's aunt.`;
     },
     get choices() {
       if (!isAlive("sela")) return [{ text: "Leave.", next: "intimacy_window" }];

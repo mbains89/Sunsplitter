@@ -133,6 +133,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
     onEnter: (entry = {}) => {
       if (entry.resume) return;
       if (state.flags.evening && rescueSettled("tomas") && rescueSettled("jiro")) {
+        if (nearlyAlone()) return "act3_spine_next"; // there's no crew left to face
         // SUN-ROMANCES-01: once more, for a second partner. SUN-WARM-MIDDLE-01: and the first time only if somebody has something to say.
         if (state.flags.evening_seen ? !closeSecond() : eventOrderDrawn("act1") && !closeSaid().length) return "act3_spine_next";
         state.flags.evening_seen = true;

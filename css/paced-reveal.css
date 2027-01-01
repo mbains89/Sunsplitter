@@ -33,29 +33,20 @@
 
 #hold-pad {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  align-content: center;
   align-items: center;
-  gap: 4px 14px;
-  min-height: 104px;
   padding: 14px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--panel);
   color: var(--text);
   text-align: left;
-  cursor: pointer;
+  cursor: grab;
   touch-action: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
   transition: background 0.3s, box-shadow 0.3s;
-}
-
-#hold-pad.held {
-  background: var(--accent-dim);
-  box-shadow: inset 0 0 0 3px var(--accent);
 }
 
 #hold-how {
@@ -65,22 +56,33 @@
 
 #hold-pad.held #hold-how { color: var(--text); }
 
-/* SUN-HAND-MOVES-01: what the thumb is on. --run, --sway, --turned and --grip are set by src/hold-it.js. */
-#hold-label { align-self: end; }
-#hold-how { align-self: start; }
-#hold-art { position: relative; grid-row: 1 / span 2; width: 64px; height: 60px; overflow: hidden; }
+/* SUN-PULL-HANDLE-01: a handle (44px) on its way, or a wheel. --pos (0 to 1) and --turned are set by src/hold-it.js. */
+#hold-pad { grid-template: 1fr auto auto 1fr / 1fr 56px; gap: 4px 16px; min-height: 160px; }
+#hold-label { grid-area: 2 / 1; }
+#hold-how { grid-area: 3 / 1; }
+#hold-pad { --pull: var(--gold); border-color: var(--border); }
+#hold-pad.held { background: var(--panel); border-color: var(--pull); box-shadow: none; }
+#hold-art { position: relative; grid-area: 1 / 2 / 5 / 3; width: 56px; height: 124px; border-radius: 28px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); }
 #hold-art > * { position: absolute; display: block; }
-[data-art="rope"] #hold-art i {
-  inset: 0 23px;
-  background: repeating-linear-gradient(150deg, #b09a72 0 6px, #5d4f38 6px 12px) 0 var(--run) / 100% 13.856px;
-  border-radius: 4px;
-  transform: translateX(var(--sway));
-}
-[data-art="pipe"] #hold-art i { inset: 34px 0 8px; border-radius: 4px; background: linear-gradient(#8a95a3, #39424d); }
-[data-art="pipe"] #hold-art b { left: 26px; bottom: 26px; width: 12px; height: 34px; border-radius: 6px 6px 0 0; background: linear-gradient(transparent, #8fc4e8); transform: scaleY(calc(1.05 - var(--grip))); transform-origin: bottom; }
-[data-art="flap"] #hold-art { border: solid #48515d; border-width: 0 3px; }
-[data-art="flap"] #hold-art i { left: 0; right: 0; bottom: 4px; height: 9px; border-radius: 3px; background: #b3bcc6; transform: translateY(calc(var(--grip) * -42px)); transition: transform 0.1s linear; }
-[data-art="wheel"] #hold-art i { inset: 0 2px; border: 6px solid #b3bcc6; border-radius: 50%; transform: rotate(var(--turned)); background: linear-gradient(#b3bcc6, #b3bcc6) center / 100% 5px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 5px 100% no-repeat; }
+#hold-art b { left: 6px; top: calc(var(--pos) * (100% - 44px)); width: 44px; height: 44px; border-radius: 50%; background: var(--pull); transition: top 0.25s ease-out, left 0.25s ease-out, bottom 0.25s ease-out; }
+#hold-pad.held #hold-art b { transition: none; box-shadow: 0 0 0 5px #f2b96140; }
+/* Where it has been, and where it's going. */
+#hold-art i { left: 25px; top: 22px; bottom: 22px; width: 6px; border-radius: 3px; background: linear-gradient(var(--pull), var(--pull)) top / 100% calc(var(--pos) * 100%) no-repeat, var(--border); }
+#hold-art::after { content: ""; position: absolute; left: 21px; bottom: 15px; width: 14px; height: 14px; border: 2px solid var(--dim); border-radius: 50%; box-sizing: border-box; }
+[data-art="rope"]:not([data-move="side"]) #hold-art i { left: 23px; top: 0; bottom: 22px; width: 10px; background: repeating-linear-gradient(150deg, #b09a72 0 6px, #5d4f38 6px 12px) 0 calc(var(--pos) * 80px) / 100% 13.856px; }
+[data-move="up"] #hold-art b { top: auto; bottom: calc(var(--pos) * (100% - 44px)); }
+[data-move="up"] #hold-art i { background-position: bottom; }
+[data-move="up"] #hold-art::after { bottom: auto; top: 15px; }
+#hold-pad[data-move="side"] { grid-template: 1fr auto auto auto 1fr / 1fr; }
+[data-move="side"] #hold-art { grid-area: 4 / 1; width: 100%; height: 56px; margin-top: 8px; }
+[data-move="side"] #hold-art b { top: 6px; left: calc(var(--pos) * (100% - 44px)); }
+[data-move="side"] #hold-art i { left: 22px; right: 22px; top: 25px; bottom: auto; width: auto; height: 6px; background: var(--border); }
+[data-move="side"] #hold-art::after { display: none; }
+#hold-pad[data-move="turn"] { grid-template-columns: 1fr 120px; }
+[data-move="turn"] #hold-art { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--pull) calc(var(--pos) * 360deg), var(--border) 0); box-shadow: none; }
+[data-move="turn"] #hold-art i { inset: 6px; width: auto; border: 12px solid #b3bcc6; border-radius: 50%; transform: rotate(var(--turned)); background: linear-gradient(#b3bcc6, #b3bcc6) center / 100% 8px no-repeat, linear-gradient(#b3bcc6, #b3bcc6) center / 8px 100% no-repeat, var(--panel); }
+[data-move="turn"] #hold-art b { inset: 38px; width: auto; height: auto; }
+[data-move="turn"] #hold-art::after { display: none; }
 
 /* SUN-POSTS-01 (src/scenes-144.js): the slate. Four places, and the people who are left. */
 #posts-board { margin: 0 0 16px; }

@@ -344,10 +344,10 @@
         </div>
         <div id="commander-create" class="hidden" role="dialog" aria-modal="true" aria-labelledby="commander-create-title">
           <p id="commander-create-title"><strong>Your Commander</strong></p>
-          <p id="commander-create-help" class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
-          <p id="commander-create-chip" class="commander-create-chip" role="status">You can sign it as it is, or change any of it first.</p>
+          <p id="commander-create-help" class="commander-create-help">Who is in command of this run.</p>
+          <p id="commander-create-chip" class="commander-create-chip" role="status">It can go as it is. Change whatever you like.</p>
           <fieldset class="commander-field" id="commander-before-group">
-            <legend>Before the ship, you were <span class="commander-opt">(optional)</span></legend>
+            <legend>Before the ship, you were</legend>
             <label><input type="radio" name="commander-before" value="bench"><span><b>A judge</b> <span class="commander-before-about">You heard everybody who wanted a berth. They had four minutes each.</span></span></label>
             <label><input type="radio" name="commander-before" value="yard"><span><b>A strike leader</b> <span class="commander-before-about">You shut the yard that built this ship. Then they offered you the ship.</span></span></label>
             <label><input type="radio" name="commander-before" value="boat"><span><b>A captain</b> <span class="commander-before-about">You've had a ship before. You lost it. You got most of them home.</span></span></label>
@@ -355,38 +355,40 @@
             <label><input type="radio" name="commander-before" value="" checked><span><b>You'd rather not say</b> <span class="commander-before-about">The crew will have to guess.</span></span></label>
           </fieldset>
           <fieldset class="commander-field" id="commander-habit-group">
-            <legend>Two habits <span class="commander-opt">(optional, two at most)</span></legend>
-            <p class="commander-create-help">Each one adds an answer of its own to about five scenes, with the habit's name on it. It gets you more than the plain answer does.</p>
-            <label><input type="checkbox" name="commander-habit" value="sleeper"><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="hands"><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="names"><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="liar"><span><b>Terrible liar</b> <span class="commander-before-about">You go red. Everybody can tell.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="nosy"><span><b>Has to know</b> <span class="commander-before-about">You read things that aren't yours.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="joker"><span><b>Jokes at the wrong moment</b> <span class="commander-before-about">It just comes out.</span></span></label>
+            <legend>Habits <span class="commander-opt">Up to two</span></legend>
+            <p class="commander-create-help">Each one gives you an extra answer, and a better one, in about five scenes.</p>
+            <label><input type="checkbox" name="commander-habit" value="sleeper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="hands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.7L3 17.7 6.3 21l5.7-5.7a4.5 4.5 0 0 0 5.7-6l-2.7 2.7-3-3 2.7-2.7Z"/></svg><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V4.5h6V8M8 15.5h8M8 12h5"/></svg><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="liar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM8.5 10h.01M15.5 10h.01M8.5 16.5c1.2-1.5 2.3-1.5 3.5 0s2.3 1.5 3.5 0"/></svg><span><b>Terrible liar</b> <span class="commander-before-about">You go red. Everybody can tell.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="nosy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></svg><span><b>Has to know</b> <span class="commander-before-about">You read things that aren't yours.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="joker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5h-8L7 20.5V16H4ZM8.5 9h.01M15.5 9h.01M9 11.5c1.8 1.8 4.2 1.8 6 0"/></svg><span><b>Jokes at the wrong moment</b> <span class="commander-before-about">It just comes out.</span></span></label>
           </fieldset>
-          <label class="commander-field">Callsign <span class="commander-req">(required)</span>
-            <select id="commander-callsign" aria-label="Callsign">
+          <fieldset class="commander-field commander-picks" id="commander-callsign-group">
+            <legend>Callsign</legend>
+            <select id="commander-callsign" class="hidden" aria-label="Callsign">
               <option value="Ash">Ash</option>
               <option value="Beacon">Beacon</option>
               <option value="Harbor">Harbor</option>
               <option value="Keel">Keel</option>
               <option value="Vigil">Vigil</option>
             </select>
-          </label>
-          <fieldset class="commander-field" id="commander-seal-group">
-            <legend>Seal <span class="commander-opt">(optional)</span></legend>
-            <label><input type="radio" name="commander-seal" value="" checked> Skip</label>
-            <label><input type="radio" name="commander-seal" value="images/sun_drawing.jpg"> Sun drawing</label>
-            <label><input type="radio" name="commander-seal" value="images/ship_exterior_2.jpg"> Hull exterior</label>
-            <label><input type="radio" name="commander-seal" value="images/abandoned_sealed.jpg"> Sealed hatch</label>
           </fieldset>
-          <label class="commander-field">Oath <span class="commander-req">(required)</span>
-            <select id="commander-oath" aria-label="Oath">
+          <fieldset class="commander-field" id="commander-seal-group">
+            <legend>Seal <span class="commander-opt">The picture on your log</span></legend>
+            <label><input type="radio" name="commander-seal" value="" checked><i></i>None</label>
+            <label><input type="radio" name="commander-seal" value="images/sun_drawing.jpg"><i></i>Sun</label>
+            <label><input type="radio" name="commander-seal" value="images/ship_exterior_2.jpg"><i></i>Hull</label>
+            <label><input type="radio" name="commander-seal" value="images/abandoned_sealed.jpg"><i></i>Hatch</label>
+          </fieldset>
+          <fieldset class="commander-field commander-picks" id="commander-oath-group">
+            <legend>Oath</legend>
+            <select id="commander-oath" class="hidden" aria-label="Oath">
               <option value="Keep the living breathing.">Keep the living breathing.</option>
               <option value="Deliver what remains of the future.">Deliver what remains of the future.</option>
               <option value="Hold the ship until the work is done.">Hold the ship until the work is done.</option>
             </select>
-          </label>
+          </fieldset>
           <label class="commander-field">How it starts <span class="commander-opt">(optional)</span>
             <select id="commander-terms" aria-label="How it starts">
               <option value="" selected>The usual way</option>

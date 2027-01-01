@@ -66,7 +66,7 @@ function roomsWayChoice(call, next) {
 
 // What Remains, by way of livesWayRemains: how they came out of it. Text only.
 const ROOMS_WAY_REMAINS = {
-  lena: { surgery: ` She went on for as long as she did with some of your bones in hers.` },
+  lena: { surgery: ` You gave her some of your bone marrow, and it bought her some more time.` },
   tomas: { suits: ` He came back from the annex collar with forty-one minutes of air that he hadn't needed.` },
   elias: { archive: ` He came through Station B-four because somebody had once drawn a handle on a plan in pencil, in case.`, suits: ` He sat on the handle at Station B-four for fourteen minutes, and hummed.` },
   mira: { lathe: ` She finished another man's gear, nine teeth out of forty, and it kept her out of the bay.` }
@@ -124,7 +124,9 @@ It's your marrow. You were the only match aboard. She read the result three time
       else if (hand) t += `\n\nNobody has ever done this before, except for Lena, and she has only done it from the other end. She mentions it every few minutes, to ${two ? `be helpful` : `cheer them up`}.`;
       t += `\n\nIt takes two hours, and she talks all the way through. She only stops talking once. ${!hand ? `You look up at the mirror, and Lena is looking at you out of it.` : two ? `You both look up at the mirror, and Lena is looking at you out of it.` : `Everybody looks up at the mirror, and Lena is looking at them out of it.`} "I was swallowing," she says.
 
-In the morning her trace is back under the red line. It isn't by much. Lena says that it's by enough.`;
+In the morning her trace is back under the red line. It isn't by much.
+
+"It's by enough," says Lena. "I'm not cured. You've bought me some time. Don't spend it being tactful."`;
       return t;
     },
     get choices() { return [

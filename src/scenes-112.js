@@ -11,7 +11,7 @@ BEFORE.yard = {
   fact: "Before the ship you led out the yard that was building it, for eleven weeks. You called it off, on your own, when they offered you the command.",
   trust: { amara: 6, tomas: 5, elias: -5, mira: -5 },
   slides: [
-    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, its hull plates torn open.",
+    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, a wide, short hull with its front torn open.",
       text: "Four thousand people built her. For eleven weeks you kept every one of them on the wrong side of the gate, in the rain, until somebody agreed to talk about the air filters." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "On the last night they offered you a chair. It was the one on the bridge. You called it off at six in the morning, on your own. Nobody voted. By nine they were all back at work." },

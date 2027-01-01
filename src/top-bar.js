@@ -57,9 +57,19 @@ function toggleStatPanel(key) {
   button.focus();
 }
 
-// ─── The crew's rows ───
+// ─── The crew's cards ───
 
-// What stands under a name: what the two of you can do now, or how much is still to come.
+// SUN-CREW-GRID-01 (Manraj 2027-01-01: "a grid version of the crew that shrinks and grows"): the face, the name, and one line. A heart says that
+// a romance can begin (an outline) or has begun (full). The rest is on their page, a tap away, and in the card's label.
+const CREW_HEART = { "romance open": "open", perhaps: "open", together: "full" };
+function crewCardHtml(who, name, word, think) {
+  const heart = CREW_HEART[word], free = freeTimeOn() && who !== "rourke", now = free && freeTimeButtons(who).length > 0;
+  const line = free ? (now ? "Free now" : "Busy just now") : word && !heart ? word : think === OPINION_WORDS.unsure ? "unsure" : think, said = line.charAt(0).toUpperCase() + line.slice(1);
+  return `${faceCrop(who)}${heart ? `<svg class="crew-heart ${heart}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.4 2.8 12 2.8 8.7 2.8 5.9 5 4 7.3 4c2 0 3.7 1.1 4.7 3 1-1.9 2.7-3 4.7-3 2.3 0 4.5 1.9 4.5 4.7 0 3.300-2.200 6.700-9.200 11.800Z"/></svg>` : ""}` +
+    `<span class="crew-chip-words"><b>${name}</b>${line ? `<span class="crew-chip-think${now || word && !heart && !free ? " bright" : ""}">${escapeHtml(said)}</span>` : ""}</span>`;
+}
+
+// What the card's label says last: what the two of you can do now, or how much is still to come.
 function crewRowLine(who) {
   if (!isAlive(who)) return crewConditionNote(who) || "";
   if (who === "rourke") return ""; // he is there for the first minutes, and has no page of what is to come

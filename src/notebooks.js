@@ -55,7 +55,7 @@ const NOTEBOOKS = {
       [c => c.f.rourke === "tried", `First day. Commander up. Everything in the cupboard went on Rourke. It was a waste. If it's me, I'd like to be wasted on.`],
       [null, `First day. Commander up. Walked past Rourke and asked us for the count. I had the count.`]],
     [[c => c.f.elias_power === "high", `Issued with the locker keys. All of them. I've never been given all of them before. I looked behind me.`],
-      [c => c.f.elias_power === "limited", `I'm to wait for a roster. I've ruled the lines for one. I haven't put in any names.`]],
+      [c => c.f.elias_power === "limited", () => `${opensOtherwise() ? `Gave my roster to the Commander, and the pencil. I've ruled the lines for another one.` : `I'm to wait for a roster. I've ruled the lines for one.`} I haven't put in any names.`]], // a roster of his is already on the wall in some runs: rosterText, src/scenes-39.js
     [[c => c.f.crisis === "vent", `Lower ring vented, on the Commander's order. I'd said to do it. I stood at the bulkhead after, so that nobody else would have to walk past it.`],
       [c => c.f.crisis === "cut", `Lower ring. I said vent it. Commander cut the wall. They came out one behind the other, black as boots. I've crossed out what I said.`],
       [c => c.f.crisis === "lent", `Lower ring. I said vent it. Commander gave them the ship's air. 2 people out, by their own hand. I said vent it twice. I've written that down, too.`],
