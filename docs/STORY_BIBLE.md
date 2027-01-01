@@ -176,6 +176,9 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 | The wire in Mira's arm | Above the left wrist, from the breach. It comes out when you settle the coolant tank, warm or cold. She keeps all her fingers either way (`coolant_trade`) |
 | Why both were in the lower ring | It was Amara's shift. Sela had no reason to be there but Amara. Sela is the one who knocks (`crisis`) |
 | The vault order | Elias is at the vault, and Lena is in the berths with whoever is left, on the intercom. Mira has the two breakers, by the vault door (`vault_sacrifice`) |
+| The charge in Elias's hands (drawn) | Twelve old crowd-control charges, and one armed itself while he counted them. He had stood there for twenty minutes, and hadn't liked to shout (`event_knock_out`) |
+| The ship that turned too fast (drawn) | Mira told the spin motor to take out a wobble. It has one fuse, at floor height, and a switch that nobody could reach (`event_spin`) |
+| The locked water (drawn) | Something grew on one gasket. Lena locked up the drinking water without asking you, and went without as well (`event_water`) |
 | The night without heat (drawn) | The exchanger thaws by itself by six. Sela stops shivering, and Lena knows what that means (`event_cold`) |
 | The locked doors (drawn) | Amara is shut in the cold store, at nine below, without her coat (`event_course`) |
 | The food in the drawers (drawn) | Elias found it. He goes past it hungry at four every morning, and has never touched it (`private_stores`) |

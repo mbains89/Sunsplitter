@@ -41,6 +41,7 @@ function earlyEventsText() {
   else if (f.birthday === "answered") lines.push(`Every morning, when the speaker has said its name, whoever is nearest says "thank you." It has started to leave a gap for it.`);
   if (f.hum === "kept") lines.push(`People have begun to sing over their work. They're all in the same key, and they haven't noticed.`);
   else if (f.hum === "tuned") lines.push(`At night the long duct holds its one low note. You've found that you can't get to sleep without it.`);
+  lines.push(...earlyAlarmLines("soon")); // SUN-EARLY-ALARMS-01
   return lines.length ? `\n\n${lines.join(" ")}` : "";
 }
 
@@ -51,6 +52,7 @@ function earlyEventsEndingLine(title) {
     : `The mouse in berth nineteen is on the register, between two people who never came. It's the only one aboard who has put on weight.`;
   if (f.mouse === "free") return `Something still takes one bean a night, from the same end. It has never been seen again, and it's on every inventory.`;
   if (f.birthday === "cake" || f.birthday === "answered") return `The speaker still says a name every morning, and wishes it a happy birthday. You've all got quite fond of them. You know who likes to be sung to.`;
+  const [alarm] = earlyAlarmLines("ending"); if (alarm) return alarm; // SUN-EARLY-ALARMS-01
   if (by) return `Now and then the heat drops by a degree at night, and nobody reports it. You have an idea that it's ${crewFirstName(by)}.`;
   if (f.cold === "together" && visibleLivingCrewCount() > 1) return `Now and then the heat drops by a degree at night, and nobody reports it. People just turn up in the galley with their blankets.`;
   if (f.hum === "kept" || f.hum === "tuned") return `The long duct still has its one note. If it ever stopped you ${nearlyAlone() ? "would" : "would all"} be awake in a second.`;

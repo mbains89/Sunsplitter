@@ -49,14 +49,14 @@ const LEFT_LINES = {
     ordered: `Lena holds out her arm as you go past, so that you can see the tape. "Still cross," she says. "Still here."`,
     vault: `There's a ten on Lena's chart now, for what it cost the vault to keep her. She has written next to it: EARN IT.`,
     sterile: `Lena is boiling old needles. "You spent the good ones on me," she says. "I'm not complaining. I'm telling you."`,
-    herself: `The line in Lena's arm is still taped down crooked. "I did that," she tells you, again.` })[f.alarm_lena || ({ power: "vault" })[f.said_lena] || f.said_lena] ||
+    herself: `The line in Lena's arm is still taped down crooked. "I did that," she tells you, again.` })[f.alarm_lena || ({ power: "vault" })[f.said_lena] || f.said_lena] || earlyAlarmLate("bad_water", f) ||
     (isWary("lena") ? `Lena asks how you are, and writes it down. She used to tell you what she thought of it.` : `Lena takes your wrist as you go past, and counts. "You'll do," she says. She holds on to it for longer than the count.`),
-  elias: () => isWary("elias") ? `Elias stands up when you come past. He does it for a rank, and he sits down again.` : `Elias has checked the hatch to your cabin. He only tells you because you'd have noticed.`,
+  elias: f => earlyAlarmLate("live_charge", f) || (isWary("elias") ? `Elias stands up when you come past. He does it for a rank, and he sits down again.` : `Elias has checked the hatch to your cabin. He only tells you because you'd have noticed.`),
   mira: f => ({
     both: `Mira has been back to the board that the two of you held. "It's still terrible," she says. "It's still up."`,
     cold: `Mira has listened to the drive since it came back on. "It sounds the same," she tells you. "I checked four times. I wanted it to."` })[f.alarm_mira] || ({
     reserve: `The reserve that kept Mira out of that bay is at one percent again. She filled it a cup at a time. She has come up to tell you.`,
-    collar: `Mira has drawn the drive again, without the piece that you cut off to keep her out of it. It's a better drawing. She has signed it.` })[f.said_mira] ||
+    collar: `Mira has drawn the drive again, without the piece that you cut off to keep her out of it. It's a better drawing. She has signed it.` })[f.said_mira] || earlyAlarmLate("too_fast", f) ||
     (isWary("mira") ? `Mira has sent you tonight's numbers on paper. She used to come and say them.` : `Mira stops you in the corridor to show you a page of her log. Nothing on it is broken. She wanted somebody to see.`),
   tomas: f => {
     const went = f.alarm_tomas || ({ annex: "loose", hull: "hull" })[f.said_tomas];
