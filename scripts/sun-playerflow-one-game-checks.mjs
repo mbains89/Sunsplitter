@@ -28,6 +28,12 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // The baths and the mirror, with everybody aboard, with one, and with nobody.
   const rest = LIVING_CREW_KEYS.filter(who => who !== "lena");
   for (const [dead, want] of [[[], "everybody goes"], [rest, "the two of you go"], [LIVING_CREW_KEYS, "You bring a blanket. You lie down"]]) { start({}, dead); is("the baths, " + dead.length + " dead", text("breath_bath").includes(want)); }
+
+  // SUN-ONE-GAME-02: nothing is said twice on one screen.
+  const twice = words => { const all = String(words).split("\\n\\n").map(line => line.trim()).filter(Boolean); return all.length !== new Set(all).size; };
+  for (const telling of ["a", "b"]) for (const vault_sacrifice of ["future", "living", "split"]) for (const signal of ["", "chase", "ignore"]) for (const dead of [[], ["jiro"], ["jiro", "amara", "lena"], ["jiro", "amara", "sela", "lena", "elias"]]) {
+    start({ telling, vault_sacrifice, signal, crisis: dead.includes("amara") ? "vent" : "cut" }, dead); delete state.recovered.tomas; is("the garden astern, " + [telling, vault_sacrifice, signal, dead.length], !twice(scenes.act2_tether_sighting.text)); }
+  start(); is("Elias's suit, told at supper", !twice(SECRETS.elias.told.reply()));
   return errors;
 })())`, 60_000));
 assert.deepEqual(errors, [], errors.join("\n"));
