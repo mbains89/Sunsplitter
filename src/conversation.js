@@ -129,14 +129,15 @@ function drawConversation(still) {
     orders[0].before(label);
   }
   document.getElementById("asks")?.remove();
-  const asks = typeof scene?.asks === "function" ? scene.asks().filter(a => !a.who || isAlive(a.who)).slice(0, 3) : [];
+  // SUN-LATE-BOAT-PAYS-01: what there is to notice about the first night stands first, over the scene's own questions.
+  const closer = nightAsks(state.scene), asks = [...closer, ...(typeof scene?.asks === "function" ? scene.asks().filter(a => !a.who || isAlive(a.who)).slice(0, 3) : [])];
   const card = turnOn() && document.querySelector("#story .blessing");
   if (!asks.length && !card) return;
-  const box = document.createElement("div"), whose = [...new Set(asks.map(ask => ask.who))];
+  const box = document.createElement("div"), own = asks.slice(closer.length), whose = [...new Set(own.map(ask => ask.who))];
   box.id = "asks";
   // The words on the button in the bar that brings the list up (turnBar, src/turn.js).
-  box.setAttribute("data-label", asks.length === 1 && !card && asks[0].say.length <= 16 ? asks[0].say : !asks.length ? "Look at her card" : whose.length === 1 && crew[whose[0]] ? `Ask ${crew[whose[0]].first}` : "Ask them");
-  box.innerHTML = "<p>Ask as much as you like before you decide.</p>";
+  box.setAttribute("data-label", own.length === 1 && !card && own[0].say.length <= 16 ? own[0].say : card && !own.length ? "Look at her card" : !own.length ? "Look closer" : own.every(ask => /^Ship: /.test(ask.answer)) ? "Ask the ship" : whose.length === 1 && crew[whose[0]] ? `Ask ${crew[whose[0]].first}` : "Ask them");
+  box.innerHTML = own.length || card ? "<p>Ask as much as you like before you decide.</p>" : "";
   if (card) {
     // On a phone what she has written down waits behind a button, and opens as a page of its own.
     const look = document.createElement("button");
@@ -147,18 +148,20 @@ function drawConversation(still) {
   for (const ask of asks) {
     const btn = document.createElement("button");
     btn.type = "button"; btn.textContent = ask.say;
+    if (ask.asked) btn.setAttribute("data-closer", "");
     btn.onclick = event => {
       event.stopPropagation();
       if (!btn.__els) {
         // Asked once, it turns gray, and stays there to be read again.
         btn.classList.add("asked"); btn.insertAdjacentHTML("beforeend", '<span class="sr-only"> (asked)</span>');
         const text = document.querySelector("#story .scene-text"), last = text.lastElementChild;
-        btn.__els = [`You: ${ask.say}`, ...String(ask.answer).split("\n\n")].map(line => {
+        btn.__els = [...(ask.does ? [] : [`You: ${ask.say}`]), ...String(ask.answer).split("\n\n")].map(line => {
           const p = document.createElement("p"), said = spokenLine(line);
           if (said) { p.className = "spoken"; p.innerHTML = spokenHtml(said); p.setAttribute("data-who", said.who); } else p.textContent = line;
           if (turnOn()) last.before(p); else text.append(p);
           return p;
         });
+        if (ask.asked) ask.asked();
       }
       sayRevealed(btn.__els);
       turnAsked(btn.__els);

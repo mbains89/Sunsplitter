@@ -47,9 +47,9 @@ const told = run(`
   // Jiro can't answer from the top of the screen that he is carried in on.
   fresh(); delete state.crisisPath; out.jiro = [null, "made"].map(promise => { state.promises.lena = promise; return !!foldedExit("observation_nightshift_ask"); });
   out.result = !!foldedExit("vault_sacrifice");
-  // A thing to notice (SUN-FIRST-NIGHT-01) is a real choice, so the screen that carries it opens.
-  fresh(); state.crisisPath = "custody"; const bare = !!foldedExit("custody_after"), clues = nightChoices;
-  nightChoices = (id, choices) => [...choices, { text: "Look closer.", next: "names_up" }]; out.clue = [bare, foldedExit("custody_after")]; nightChoices = clues;
+  // A thing to notice (SUN-FIRST-NIGHT-01) is only there on a screen, so the screen that carries it opens.
+  fresh(); state.crisisPath = "custody"; const bare = !!foldedExit("custody_after"), clues = nightClueAt;
+  nightClueAt = () => "bunks"; out.clue = [bare, foldedExit("custody_after")]; nightClueAt = clues;
   return out;`);
 assert.deepEqual([told.jiro, told.result], [[true, false], true]);
 assert.deepEqual(told.clue, [true, null], "a clue keeps the screen");

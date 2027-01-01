@@ -144,9 +144,9 @@ It takes forty minutes. Nobody goes to get on with anything.`,
     ]
   },
 
-  // PRE: aboardNext() | WRITES: aboard_alarm by choice | DEATH: none | IMAGE: REUSE images/alarm_panel_green.jpg (people-free)
+  // PRE: aboardNext() | WRITES: aboard_alarm by choice | DEATH: none | IMAGE: REUSE images/ship_interrupt.jpg (people-free)
   aboard_alarm: {
-    image: "images/alarm_panel_green.jpg",
+    image: "images/ship_interrupt.jpg",
     onEnter: () => aboardIsNot("aboard_alarm"),
     text: () => {
       const voices = aboardVoices({
@@ -181,9 +181,9 @@ Somebody turns it off. In the quiet you can see that there's one pair of hands s
     ]
   },
 
-  // PRE: aboard_alarm | WRITES: aboard_day by choice | DEATH: none | IMAGE: REUSE images/four_notes_door.jpg (people-free)
+  // PRE: aboard_alarm | WRITES: aboard_day by choice | DEATH: none | IMAGE: images/empty_list.jpg (people-free)
   aboard_day: {
-    image: "images/four_notes_door.jpg",
+    image: "images/empty_list.jpg",
     onEnter: () => aboardIsNot("aboard_day"),
     text: () => `There's a list on the galley door of everything that has to be done before anybody can stop. It has been there since the first day. At its worst it went to four pages.
 

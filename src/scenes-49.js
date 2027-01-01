@@ -50,9 +50,9 @@ registerScenes({
   // WRITES: entry sets flags.junctionChoice; first-vow acceptance sets prom_tomas.
   // DEATH EXPOSURE: none. DEAD-SPEECH: promise-holder ask uses isAlive in text
   // and choices; Tomas attendance uses the existing Off-Shift eligibility guard.
-  // IMAGE: images/quiet_tomas.jpg EXISTS. No prose, vow or art changes.
+  // IMAGE: images/quiet_tomas.jpg, or images/tomas_bare_racks.jpg when the garden has died (SUN-GPT-PICTURES-09)
   offshift_tomas: {
-    image: "images/quiet_tomas.jpg",
+    get image() { return bayBare() ? "images/tomas_bare_racks.jpg" : "images/quiet_tomas.jpg"; },
     onEnter: () => {
       state.flags.junctionChoice = "tomas";
     },
@@ -108,7 +108,7 @@ registerScenes({
   },
 
   offshift_tomas_r: {
-    image: "images/quiet_tomas.jpg",
+    get image() { return bayBare() ? "images/tomas_bare_racks.jpg" : "images/quiet_tomas.jpg"; },
     onEnter: () => {
       // 0.28.1: never leave an untestable "made" from Off-Shift.
       // Accept = pure Off-Shift vow → "kept" immediately; refuse → "declined".

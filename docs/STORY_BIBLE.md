@@ -258,6 +258,9 @@ with a man who climbs to a window, and the sound went just after he got there.
 Mira has spent five weeks of breaks on a run for a ball bearing. It takes forty-one seconds, and it isn't for anything. It can be made to rain in the lock where the suits are hosed down; Amara has an umbrella of seed sacks, and hasn't been
 rained on since Lagos. Sela would like to whistle, as you do on the ladders. Vess couldn't get lost on Dawnbreak, and would like to, once. In such a run the scenes round a romance go another way too, and the day Lena tells you, and her promise:
 there was one course of what would have helped her, and it went to Rourke or never came aboard; there were four med-loops, and one works. The nights themselves are always the same.
+**Her own story, told the second way** (SUN-ROMANCE-AGAIN-02, `src/love-again-stories.js`; the same five things as in the first way, so the endings fit both): Lena examines the others on how to look after you, and nobody can pass SIT UP WITH THEM. Mira puts you
+and the old bearing on two chairs. Amara lays out the house in Lagos in string, the right size, and Tomas stands in the sink. Sela has been told that one of you throws a plate. Vess has given you the pressure eleven times instead of what she meant to
+say. Afterward: a knot tied with one hand, a box called MIRA SLEEPS with one line going into it, a card on the growing bay (TOP FLOOR, RING TWICE), a cup for the Commander, and a form with eleven lines to spare. On the way home the months are counted in soap.
 **Several at once** (L-084): everybody knows and has agreed. Lena keeps a second cup out for you, and Elias wants to hear it from you and not from the doors. Jiro says that
 a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie bunks together with orange cargo strap. Sela has Thursday.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
@@ -337,7 +340,9 @@ and everyone took it for the twelfth strike.
 
 - What Rourke was trying to say before he died is never told.
 - The twelve are never named.
-- Nobody aboard works it out in a run. Only the player does, on the memory board, across runs.
+- Nobody aboard works it out in a run. Only the player does, on the page after a run or the memory board, across runs. In the run after there is enough to show it, the
+  Commander wakes one night and knows, goes down to door six (`door_six`, src/scenes-149.js), and may tell the crew (`door_told`). Then his name, or twelve circles and one more, is put on the door.
+- The ship still has the twelve on hold, and has been playing them music. What it was told is that there are twelve, and that they asked if there was still room.
 - The two in the tug are not among the twelve. They left on their own, and arrived days later.
 
 ## 7. Who the Commander was (L-071)
@@ -367,7 +372,7 @@ Picked by the player, or not at all. A line that touches it must stay out of a r
 | The missing forty minutes of power | One of five, drawn each run: Lena, Elias, Mira, Amara or Sela | §3, "secret" |
 | Who gave the order to seal Tube 3: the ship. It asked station command if it could shut the door for a moment, nobody answered, and it took that for a yes (L-075) | Elias and the Commander, or the Commander alone if he is dead. Before that, nobody | `reply_ready`, scenes-118, after the late crisis |
 | That the ship now asks before it does anything (L-083) | Everybody, because it asks them too. Why it does is on the panels, for anyone who reads them | `ship_asks`, scenes-129 |
-| What tore the ring | Nobody aboard | §6 |
+| What tore the ring | Nobody aboard. In one run, the Commander, and the crew if they're told | `door_six`, late in the run after the player has found enough (§6) |
 
 **Where each of them would take the ship** (scenes-116). It's on a list by the galley door from the night after Jiro's briefing, and whoever asked for
 something else answers the last order. Jiro and Tomas: the planet. Amara: back, to look for the shift she left on the pad. Elias: back, to ask who

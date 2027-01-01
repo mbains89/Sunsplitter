@@ -73,7 +73,7 @@ The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the bes
   },
 
   act3_reckoning_cut: {
-    image: "images/cut_out.jpg",
+    image: "images/act3_reckoning_cut.jpg",
     onEnter: () => {
       if (!isRecovered("jiro")) {
         state.recovered.jiro = true;

@@ -45,7 +45,9 @@ function drawBigOrders() {
   f.early_side = flagList("lives_draw").includes("almost") ? "almost" : pick(early, was);
   f.side_long = pick(Object.keys(SIDE_LONG), was);
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
-  f.side_turn = pick(Object.keys(SIDE_TURN), was);
+  // SUN-LATE-BOAT-PAYS-01: where Sela's card leads is the second run's, when the card has been read once. It used to be left to chance.
+  const turns = Object.keys(SIDE_TURN).filter(key => key !== "boat" || was.length || f.day), turn = pick(turns, was);
+  f.side_turn = was.length && !was.includes("boat") && !f.day ? "boat" : turn;
   const firstAlarm = pick(EARLY_ALARMS, events), other = f.round === "2" && !f.day && pick(EARLY_ALARMS.filter(key => key !== firstAlarm), events); // SUN-OTHER-ORDERS-01: every second run has two alarms and no last drum
   f.act1_left = f.act1_drawn = drawnOrder([firstAlarm, other || "seal", ...(SIDE_EVENTS[f.early_side] ? [SIDE_EVENTS[f.early_side]] : [])]);
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.

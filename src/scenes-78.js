@@ -116,9 +116,9 @@ The pen has been chewed.`;
   },
 
   // PRE: Tomas left on the annex, where hold_bolts would have been | WRITES: left_crate by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_3.jpg (people-free)
+  // IMAGE: images/left_crate.jpg (people-free)
   left_crate: {
-    image: "images/debris_field_3.jpg",
+    image: "images/left_crate.jpg",
     text: () => {
       let t = `Something small has been catching up with you for weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
 

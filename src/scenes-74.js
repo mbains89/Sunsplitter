@@ -198,9 +198,9 @@ That was the easy part. She's pointing at home now, and she's still going the ot
   },
 
   // PRE: turn_who (src/scenes-79.js) | WRITES: turn_last by choice | DEATH: none
-  // IMAGE: REUSE images/observation_reckon_2.jpg (people-free)
+  // IMAGE: images/sun_on_bridge.jpg, which has a yellow circle in it, or REUSE images/observation_reckon_2.jpg when there is none (people-free)
   turn_light: {
-    image: "images/observation_reckon_2.jpg",
+    get image() { return isAlive("sela") || state.flags.sun_doctrine !== "scrubbed" ? "images/sun_on_bridge.jpg" : "images/observation_reckon_2.jpg"; },
     text: () => {
       let t = `There are shadows on the bridge now, with edges. The Sun comes in through the forward glass and lies across the deck, and people have started to arrange to be standing in it.\n\n`;
       if (isAlive("sela")) t += `Sela has painted a circle on the bulkhead where it falls. At the end of each watch she compares them. "Mine was too kind," she says. She doesn't change it.\n\n`;

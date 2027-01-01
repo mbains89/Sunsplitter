@@ -46,6 +46,7 @@ The twin came alongside in the dark. It has the same paint, the same number and 
 - **Between runs:** what was found is kept on the memory board under "The first night". The board asks what tore the ring open and gives four answers. A wrong answer meets something that you've already found. The right one has to be shown, with two clues of each kind. Then the whole account is printed, over an existing picture of the ship.
 - **Afterwards:** one line in the first scene of later runs, when you look at Rourke's hands.
 - **How long it takes:** someone who always looks can show the answer after three or four runs.
+- **Since SUN-LATE-BOAT-PAYS-01 (2027-01-01):** looking is free and takes no order's place, a page after the run asks the question, a player who looks can show the answer after the second run, and the run after that goes by door six. How it works now: `src/first-night.js`.
 - **It changes no outcome** (L-054), counts nothing and never says how much is left to find (L-065).
 
 ## Small calls, each reversible

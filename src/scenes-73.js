@@ -58,9 +58,9 @@ function leftEpilogue(who) {
 registerScenes({
 
   // PRE: act2_tether_sighting, "Hold course" | WRITES: none | DEATH: none yet; the way back is still open
-  // IMAGE: REUSE images/observation_bridge_alt_3.jpg (people-free)
+  // IMAGE: REUSE images/act2_tether_sighting.jpg (people-free)
   left_tomas: {
-    image: "images/observation_bridge_alt_3.jpg",
+    image: "images/act2_tether_sighting.jpg",
     onEnter: () => { if (isRecovered("tomas") || leftBehind("tomas")) return "act2_spine_next"; },
     text: () => {
       if (toldThird()) return THIRD_LATE.left_tomas(); // SUN-THIRD-RUN-05
@@ -85,9 +85,9 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
   },
 
   // PRE: left_tomas, held | WRITES: left_tomas by choice | DEATH: tomas, on entry
-  // IMAGE: REUSE images/debris_field_3.jpg (people-free)
+  // IMAGE: images/last_lamp.jpg, with the circle that Sela draws, or REUSE images/debris_field_3.jpg without her (people-free)
   left_tomas_dark: {
-    image: "images/debris_field_3.jpg",
+    get image() { return isAlive("sela") ? "images/last_lamp.jpg" : "images/debris_field_3.jpg"; },
     onEnter: () => {
       if (isRecovered("tomas")) return "act2_spine_next";
       kill("tomas", LEFT_CAUSE.tomas);
