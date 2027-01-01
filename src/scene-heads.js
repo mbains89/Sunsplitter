@@ -567,6 +567,8 @@ const SCENE_HEADS = {
   night_after: "That evening | One of you is gone || What do you do about it?",
   stores_bare: "Galley | There's no food left || Where does the next meal come from?",
   hull_spent: "Emergency | The hull is wearing through || How do you save the hull?",
+  dry_hull: "Emergency | The back of the ship is tearing off || How do you hold the ship together?",
+  dry_food: "Galley | There's no food left || How do you feed everybody?",
   still_green: "Bridge | The alarm panel has been lying || What do you check first?",
   good_news: "Galley | What the crew haven't been telling you || What do you do about it?",
   ten_minutes: "Galley | A countdown nobody understands || What do you do with the time?",

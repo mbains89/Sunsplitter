@@ -30,10 +30,16 @@ function bareShipEndingLine() {
     gel: `There's a mug in the galley that nobody uses, with a pink ring round the inside of it.`,
     lockers: `The locks have never gone back on the lockers.`,
     cabinet: `Amara's cabinet is empty now, and every twist of paper has been folded flat and kept.`,
+    asked: `There's a shelf in the galley now for what people used to hide. It's mostly mustard.`,
+    half: `Somebody has written NINE DAYS on the underside of the long table. You'd have to lie down to see it.`,
+    hungry: `Nobody on this ship leaves anything in a bowl.`,
     box: `The box is still outside your door.${nearlyAlone() ? `` : ` Things still turn up in it.`}`
   }[state.flags.stores_end], {
     jacket: `The vault has one jacket now. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`,
     cabin: `There's no lining on the walls of your cabin. One of the pipes hums.`,
+    held: `There are hand marks in the paint on frame nine. Nobody has painted over them.`,
+    severed: `The ship ends at frame nine now. It's a very straight cut, and you made it.`,
+    torn: `The ship ends at frame nine now. The edge isn't straight, and people don't like to go and look.`,
     seams: `There's a time written on the last seam, very small. You could find it without a light.`
   }[state.flags.hull_end]].filter(Boolean).join(" ");
 }

@@ -521,7 +521,7 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
-    stores_end: ["gel", "lockers", "box", "cabinet"], hull_end: ["jacket", "cabin", "seams"], // SUN-BARE-SHIP-01, src/scenes-104.js
+    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
     ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],

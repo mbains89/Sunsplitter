@@ -65,7 +65,9 @@ assert.equal(new Set(out.lines).size, 7);
 assert.doesNotMatch(out.said, /\w'(t|s|m|d|ll|re|ve)\b/, "Sela shortens a word");
 
 // A wasteful player: always the button that costs the most stores, or the most hull.
+// SUN-RUN-DRY-01: a run with big orders has the two crises of src/run-dry.js instead, so this one is of the kind before it.
 const played = run(`
+  drawBigOrders = () => {};
   const met = { stores_bare: 0, hull_spent: 0 }, wrong = [];
   for (const [stat, runs] of [["supplies", 12], ["integrity", 24]]) for (let seed = 1; seed <= runs; seed++) {
     const rnd = seededRandom(seed * 7927);
