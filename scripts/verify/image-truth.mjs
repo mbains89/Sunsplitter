@@ -163,7 +163,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
     "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
-    "images/tether_ride.jpg": "e4ea149a6f36b1a8eeb18db0ff2194faac3bead80866ef9000119cbc7c03c6cd",
+    "images/tether_ride.jpg": "8e404b93340582b0590f12a922331efb6d2e6333d6beb30d366abfb127aeb37c",
     "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };

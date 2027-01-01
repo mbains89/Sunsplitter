@@ -67,12 +67,14 @@
 <link rel="stylesheet" href="css/paced-reveal.css">
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/menu-sheet.css">
+<link rel="stylesheet" href="css/journal.css">
 <link rel="stylesheet" href="css/course-map.css">
 <link rel="stylesheet" href="css/ship-alive.css">
 <link rel="stylesheet" href="css/memory-board.css">
 <link rel="stylesheet" href="css/phone-view.css">
 <link rel="stylesheet" href="css/turn.css">
 <link rel="stylesheet" href="css/play-notes.css">
+<link rel="stylesheet" href="css/plain-screens.css">
 <link rel="stylesheet" href="css/reader-settings.css">
 </head>
 <body>
@@ -109,6 +111,8 @@
         <span class="sr-only">what moved it</span>
       </button>
     </div>
+    <!-- SUN-JOURNAL-01: what's going on. src/journal.js -->
+    <button id="btn-journal" type="button" onclick="openJournal()" aria-haspopup="dialog" aria-label="Journal" title="What's going on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg></button>
     <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" aria-label="Menu" title="Save, load, reader settings, return to title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
     <span id="reveal-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -160,9 +164,11 @@
       </div>
       <!-- SUN-COURSE-MAP-01 (L-068): the course map, a third view. Drawn when it opens. -->
       <div id="course-view" class="hidden"></div>
+      <div id="journal-view" class="hidden"></div>
       <!-- What the menu holds. SUN-CLEAN-LOOK-01: the run saves itself after every order, so there is nothing to press for that. -->
       <div id="menu-body" class="menu-body">
         <button id="menu-crew" type="button" class="menu-row" onclick="menuCrew()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.800 3 5.500"/></svg><span>Crew</span></button>
+        <button id="menu-journal-open" type="button" class="menu-row" onclick="openJournalView()" aria-describedby="menu-journal-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><span>Journal</span><small id="menu-journal-chip">What's going on</small></button>
         <button id="menu-backlog-open" type="button" class="menu-row" onclick="openBacklogView()" aria-describedby="menu-backlog-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Read back</span><small id="menu-backlog-chip">Everything so far</small></button>
         <button id="menu-course-open" type="button" class="menu-row" onclick="openCourseView()" aria-describedby="menu-course-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6"/></svg><span>Course map</span><small id="menu-course-chip">Where the ship has been</small></button>
         <button id="menu-settings-open" type="button" class="menu-row" onclick="openSettingsView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/></svg><span>Settings</span></button>
@@ -223,7 +229,7 @@
     <div class="menu-panel">
       <div class="menu-top">
         <h2 id="report-heading">Report</h2>
-        <button id="report-close" type="button" class="btn" onclick="closeReport()">Back</button>
+        <button id="report-close" type="button" class="icon-btn" onclick="closeReport()" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="menu-body">
         <label for="report-note">What went wrong, or what did you think?</label>
@@ -231,8 +237,11 @@
         <button id="report-send" type="button" class="btn btn-primary hidden" onclick="sendReport()">Send it</button>
         <button id="report-copy" type="button" class="btn" onclick="copyReport()">Copy it</button>
         <p id="report-status" class="report-chip" role="status"></p>
-        <h3 class="menu-group-heading" id="report-facts-heading">This goes with it</h3>
-        <pre id="report-facts" aria-labelledby="report-facts-heading"></pre>
+        <!-- SUN-PLAIN-SCREENS-01: folded up, and all of it is still there to read before it goes. -->
+        <details id="report-goes">
+          <summary id="report-facts-heading">What goes with it</summary>
+          <pre id="report-facts" aria-labelledby="report-facts-heading"></pre>
+        </details>
       </div>
     </div>
   </section>
@@ -248,10 +257,10 @@
       <h2 id="tutorial-heading">The four numbers</h2>
       <p id="tutorial-copy">Under each answer you can see what it does to them. When one runs low, some answers close. Tap a number to see what moved it.</p>
       <ul id="tutorial-topfields">
-        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it, and then a name, to ask how they are.</li>
-        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
-        <li id="tutorial-field-coh"><span class="tutorial-field-label">Cohesion</span> — how well the crew holds together, and whether they still follow you.</li>
-        <li id="tutorial-field-sup"><span class="tutorial-field-label">Supplies</span> — food and repairs both use them.</li>
+        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> <span>Who is alive. Tap it, and then a name, to ask how they are.</span></li>
+        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> <span>How much of the ship still holds.</span></li>
+        <li id="tutorial-field-coh"><span class="tutorial-field-label">Cohesion</span> <span>How well the crew holds together, and whether they still follow you.</span></li>
+        <li id="tutorial-field-sup"><span class="tutorial-field-label">Supplies</span> <span>Food and repairs both use them.</span></li>
       </ul>
       <div class="tutorial-actions" role="group" aria-label="Tutorial controls">
         <button id="tutorial-skip" class="btn" type="button" onclick="skipTutorial()">Skip</button>
@@ -560,18 +569,18 @@
       <section class="remains-page hidden" id="remains-page-keep">
         <h2 class="ending-title" tabindex="-1">Keep this run</h2>
         <div class="set-group">
-          <button id="btn-run-log" class="set-row hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
-          <button id="btn-return-ending" class="set-row" type="button" onclick="showScreen('ending')">Read the ending again</button>
-          <button id="btn-memory-board-remains" class="set-row hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
+          <button id="btn-run-log" class="set-row hidden" type="button" onclick="openRunLog()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Read this run from the start</span></button>
+          <button id="btn-return-ending" class="set-row" type="button" onclick="showScreen('ending')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg><span>Read the ending again</span></button>
+          <button id="btn-memory-board-remains" class="set-row hidden" type="button" onclick="openMemoryBoard('what-remains')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Memory board</span></button>
         </div>
         <img id="ending-card-preview" class="hidden" alt="" />
         <div class="set-group">
           <button id="btn-ending-card" class="set-row" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
-          <p id="ending-card-chip" class="set-note" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
-          <button id="btn-ship-link" class="set-row" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
+          <p id="ending-card-chip" class="set-note" role="status">To keep or send. It's made on this device, and nothing is sent unless you send it</p>
+          <button id="btn-ship-link" class="set-row" type="button" onclick="sendShip()" aria-describedby="ship-link-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7zM10 13l5-5"/></svg><span>Send this ship</span></button>
           <p id="ship-link-chip" class="set-note" role="status"></p>
-          <button id="btn-report-remains" class="set-row" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
-          <p id="remains-report-chip" class="set-note">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
+          <button id="btn-report-remains" class="set-row" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Say how it went</span></button>
+          <p id="remains-report-chip" class="set-note">A note to whoever sent you the game. How this run went is added for you</p>
         </div>
         <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
       </section>
@@ -865,6 +874,7 @@ function acknowledgeTone() {
 <script src="src/free-time.js"></script>
 <script src="src/moving-light.js"></script>
 <script src="src/ship-people.js"></script>
+<script src="src/ship-finds.js"></script>
 <script src="src/ship-alive.js"></script>
 <script src="src/free-time-again.js"></script>
 <script src="src/hangouts-men.js"></script>
@@ -922,6 +932,7 @@ function acknowledgeTone() {
 <script src="src/scene-asks.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/top-bar.js"></script>
+<script src="src/journal.js"></script>
 <script src="src/who-dies.js"></script>
 <script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>

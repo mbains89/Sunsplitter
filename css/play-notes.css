@@ -8,6 +8,8 @@
 #play-notes-count { position: absolute; right: 1px; top: 3px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: var(--gold); color: #17110a; font: 600 11px/16px var(--font-ui); text-align: center; }
 #play-notes-count:empty { display: none; }
 #play-notes-button.play-notes-saved svg { background: var(--ok); color: #08130d; }
+#play-notes-button.play-notes-lost svg { background: #b3322a; color: #fff; }
+#play-notes-button.play-notes-lost #play-notes-count { background: #fff; color: #8e1f18; }
 #play-notes-shield { position: fixed; inset: 0; z-index: 9001; }
 #play-notes-panel { position: fixed; inset: 0; z-index: 9002; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 20px); background: #0c0f13f7; color: var(--text); font: 400 16px/1.45 var(--font-ui); -webkit-user-select: text; user-select: text; }
 #play-notes-panel > * { max-width: 600px; margin-inline: auto; }
@@ -19,6 +21,8 @@
 #play-notes-panel :is(#play-notes-save, #play-notes-copy) { flex: 1; border-color: var(--gold); background: var(--gold); color: #17110a; font-weight: 600; }
 #play-notes-status { margin-top: 10px; color: var(--gold); }
 #play-notes-status:empty { display: none; }
+#play-notes-where { margin-top: 10px; color: var(--dim); font-size: 14px; }
+#play-notes-end { margin-top: 24px; flex-wrap: wrap; }
 #play-notes-about { margin-top: 12px; color: var(--dim); font-size: 14px; }
 #play-notes-more summary { padding: 10px 0; color: var(--dim); font-size: 14px; cursor: pointer; }
 #play-notes-facts { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dim); font: 400 13px/1.5 var(--font-ui); }

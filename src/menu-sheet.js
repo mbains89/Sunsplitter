@@ -1,6 +1,6 @@
 // Sunsplitter — menu-sheet.js
 // SUN-MENU-SHEET-01 (Wave 2 T2; Manraj 2026-11-25, D2(a) and O-8), SUN-CLEAN-LOOK-01 (Manraj, 2026-12-30). One dialog with
-// four views: the Menu, and what it opens, which are Settings, Read back (L-062) and the course map (L-068). The game is
+// five views: the Menu, and what it opens, which are Settings, the journal, Read back (L-062) and the course map (L-068). The game is
 // turn-based, so it pauses nothing. The title's Settings opens the Settings view of it by itself.
 //
 // Presentation only: no run state, no save field and no storage key of its own. The run saves itself after every order;
@@ -23,9 +23,10 @@ const MENU_VIEWS = {
   menu: ["menu-body", "Menu"],
   settings: ["settings-view", "Settings", "menu-settings-open"],
   backlog: ["backlog-view", "Read back", "menu-backlog-open"],
-  course: ["course-view", "Course map", "menu-course-open"]
+  course: ["course-view", "Course map", "menu-course-open"],
+  journal: ["journal-view", "Journal", "menu-journal-open"] // SUN-JOURNAL-01, src/journal.js; the book in the top bar opens it by itself
 };
-let menuFromTitle = false; // the title's Settings: there is no Menu to go back to
+let menuFromTitle = false; // the title's Settings, or the book in the top bar: there is no Menu to go back to
 
 const MENU_RETURN_TITLE_CHIP = "Saves first";
 // After Play Again and before the new run's first order, the slot still holds the finished run, and
@@ -82,9 +83,9 @@ function openTitleSettings() {
   return openMenuSheet("title");
 }
 
-// from: "title" for the title's Settings; otherwise the bar that carries Menu, which shows in a run only.
+// from: "title" for the title's Settings, "journal" for the book in the top bar; otherwise the bar that carries Menu, which shows in a run only.
 function openMenuSheet(from) {
-  const sheet = document.getElementById(MENU_SHEET_ID), title = from === "title";
+  const sheet = document.getElementById(MENU_SHEET_ID), title = from === "title", journal = from === "journal";
   if (!sheet || menuSheetOpen()) return false;
   const under = document.getElementById(title ? "title-screen" : "game-screen");
   if (!under || under.classList.contains("hidden")) return false;
@@ -94,14 +95,14 @@ function openMenuSheet(from) {
   // Painted while still hidden, so the status chips announce nothing on open.
   syncMenuReturnTitleChip();
   setMenuSheetStatus("");
-  menuFromTitle = title;
+  menuFromTitle = title || journal;
   document.getElementById("menu-saved-runs").disabled = savingIsOff();
   document.getElementById("stat-embryos").textContent = state.embryos + "%";
   // The notice is the title's: read again from a run, it would end the run.
   document.getElementById("btn-content-notice").classList.toggle("hidden", !title);
   document.getElementById("menu-close").setAttribute("aria-label", title ? "Close Settings" : "Back to the scene");
-  showMenuView(title ? "settings" : "menu");
-  menuSheetReturnFocus = document.getElementById(title ? "btn-title-settings" : "btn-menu");
+  showMenuView(title ? "settings" : journal ? "journal" : "menu");
+  menuSheetReturnFocus = document.getElementById(title ? "btn-title-settings" : journal ? "btn-journal" : "btn-menu");
   const app = document.getElementById("app");
   menuSheetBackground = Array.from((app && app.children) || [])
     .filter(el => el !== sheet).map(el => [el, !!el.inert]);
@@ -239,6 +240,7 @@ function showMenuView(view) {
   note.classList.toggle("hidden", !note.textContent);
   document.getElementById("course-view").innerHTML = view === "course" ? courseMapHtml() + shipStillHtml() : ""; // SUN-REBUILD-SHIP-01: the ship itself, under the course
   paintShipStill(document.getElementById("course-view"));
+  document.getElementById("journal-view").innerHTML = view === "journal" ? openJournalPage() : "";
 }
 
 // Read back opens on the newest screen left, so reading back goes up. The others open at their top.
@@ -253,6 +255,7 @@ function openMenuView(view) {
 function openSettingsView() { return openMenuView("settings"); }
 function openBacklogView() { return openMenuView("backlog"); }
 function openCourseView() { return openMenuView("course"); }
+function openJournalView() { return openMenuView("journal"); }
 
 function menuPanel() {
   const sheet = document.getElementById(MENU_SHEET_ID);
@@ -261,7 +264,7 @@ function menuPanel() {
 
 // Back to the Menu, from whichever view it opened.
 function closeBacklogView() {
-  const view = menuFromTitle ? "" : ["settings", "backlog", "course"].find(menuViewOpen);
+  const view = menuFromTitle ? "" : ["settings", "backlog", "course", "journal"].find(menuViewOpen);
   if (!view) return false;
   showMenuView("menu");
   const panel = menuPanel();
