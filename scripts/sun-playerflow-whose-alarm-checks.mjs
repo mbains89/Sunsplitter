@@ -9,7 +9,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   // One alarm in a run at most, and all four within a few runs.
   const drawn = {}; let without = 0, last = []; lastRuns = () => last;
   for (let run = 0; run < 60; run++) {
-    const was = run && lastOwn(1); Math.random = seededRandom(300 + run * 17); beginFreshCampaign({}); if (was) { state.flags.own_was = was; state.flags.own = drawOwn(); }
+    Math.random = seededRandom(300 + run * 17); beginFreshCampaign({}); // SUN-OTHER-FOUR-01: with the last run's in mind (alarms_was)
     const keys = state.flags.own.split("-"), alarms = keys.filter(key => ALARMS.includes(key));
     if (alarms.length > 1) errors.push("two alarms in one run: " + keys); if (!alarms.length) without++;
     for (const key of alarms) drawn[key] = (drawn[key] || 0) + 1;
@@ -76,6 +76,6 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 assert.ok(out.poor.barred > 0 && out.poor.came > out.poor.barred, JSON.stringify(out.poor));
 assert.equal(Object.keys(out.drawn).length, 4, "all four are drawn");
-assert.ok(out.without <= 15, `${out.without} runs of 60 were drawn without one`);
+assert.equal(out.without, 0, `${out.without} runs of 60 were drawn without one`);
 assert.ok(out.tally.came >= 20, `only ${out.tally.came} of ${out.tally.runs} runs had one`);
 console.log(`sun-playerflow-whose-alarm: drawn ${JSON.stringify(out.drawn)}, none in ${out.without} of 60; ${out.tally.came} of ${out.tally.runs} whole runs had one, ${out.tally.finished} were finished.`);
