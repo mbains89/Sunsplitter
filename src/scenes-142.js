@@ -63,7 +63,7 @@ Neither of them has looked at you for some time.`;
 
 Mira makes most of one. "I can hold a wrench with that," she says.
 
-"You can't feel it."
+Lena: You can't feel it.
 
 "I look at it," says Mira. "How long is an hour, if you don't stop to talk?"
 

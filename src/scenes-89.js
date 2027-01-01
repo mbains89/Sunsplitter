@@ -261,7 +261,7 @@ Lena gives you the handover sheet. She has typed it. Every line has a name on it
 
 "I asked you for one thing," says Lena. "I asked you not to kill anybody to keep me. I'm still here. I look at that bed, and I'm still here." She takes the two pills, one after the other. "I'll treat you. I'll treat you as well as I've ever treated anybody. I'd just rather not be looked at while I take these."`;
       const did = state.flags.close_did;
-      let t = dateLateLine("lena") + quarrelLateLine("lena") + homeLateLine("lena") + `${arcGuest() ? `On the worst of the nights` : `While ${closeCrisis()} was bad`}, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," she said, and went to see to number one.
+      let t = dateLateLine("lena") + quarrelLateLine("lena") + homeLateLine("lena") + `${arcGuest() ? `On the worst of the nights` : `While ${closeCrisis()} was bad`}, Lena put a number on everyone, for who she'd get to first. She told you yours. It was six. "I'd like you to know that I didn't cheat," said Lena, and went to see to number one.
 
 Now it's late, and nobody has a number. You've had your boots off for an hour. She has told you the whole of a very long story about a surgeon and a goat. `;
       t += {

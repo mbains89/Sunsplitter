@@ -270,11 +270,13 @@ Nothing happens to it. It's a tree. It would have taken a day or so.`;
 
 "Status," she says. "Soup, fourteen. Noted. The step on the aft ladder, three. Upheld. Somebody hums on deck two, one. Somebody has stopped humming on deck two, one." She turns over a slip. "One says 'I miss my sister.' I didn't know what to do with that, so I put 'See me.' Nobody's come. I've left the light on."
 
-She takes out an envelope. "These are the ones about you. There are nine. You can have them, or I can file them."
+She takes out an envelope.
+
+Vess: These are the ones about you. There are nine. You can have them, or I can file them.
 
 Then she puts down three more slips, one beside another, and doesn't let go of the last.
 
-"I can't answer these. It's policy that they all get an answer."
+Vess: I can't answer these. It's policy that they all get an answer.
 
 They all say the same thing. What happens to us if the Commander is wrong?
 

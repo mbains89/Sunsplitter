@@ -117,7 +117,7 @@ She doesn't close the channel. She kept one open for six years, in case anybody 
       if (isAlive("amara")) {
         t += `\n\nAmara takes her hand away from the wall.
 
-"You said: I will not vent anyone who is still breathing."
+Amara: You said: I will not vent anyone who is still breathing.
 
 She gets out her book, and puts all of it down, with the time, and who. "The next time you say 'living' to me, I'll show you that page," she says. For the rest of the day, whenever you come into a room, she finds that she's needed in another one.`;
       }

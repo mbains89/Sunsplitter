@@ -139,7 +139,7 @@ const CARD_TALK = {
   },
   tomas: {
     real: `"I'll tell you about this hand," Tomas says. "It came up slow and I didn't think much of it, and then the last card went in like rain, and now I could feed a family on it. Fold, and go to bed with your pride."`,
-    realAgain: `"Same as I said. It's a good bed and it's come up all at once, and I'd be ashamed to take your answer off you without telling you twice."`,
+    realAgain: `Amara: Same as I said. It's a good bed and it's come up all at once, and I'd be ashamed to take your answer off you without telling you twice.`,
     bluff: `Tomas studies his cards.\n\n"Strong," he says. "Very strong."`,
     bluffAgain: `"Yes," says Tomas. "Strong."`,
     won: `He turns over five cards with nothing to say to each other.\n\n"I never could keep it short and honest both," Tomas says.`,
