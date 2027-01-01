@@ -272,14 +272,14 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `There's a red line on the propellant gauge, and under it somebody has painted DO NOT. What's below it is for stopping with, at the other end. It would take nearly all of that to swing the blister back in against the wall, where you could cut Jiro out. ${f.planet === "committed" ? `You'd be coming in to the planet that you promised them at a run.` : `Wherever you go after that, you'd be coming in at a run.`}`;
-    if (mira) t += `\n\nMira: My last numbers from there are eleven days old. Give me forty minutes. Then there's a figure, and if it's wrong, you can be angry with me.`;
+    let t = `There's a red line on the propellant gauge, and under it somebody has painted DO NOT. It would take nearly all of what's below it to swing the blister back in, where you could cut Jiro out.${f.planet === "committed" ? ` You'd be coming in to the planet that you promised them at a run.` : isAlive("tomas") && state.recovered.tomas ? `` : ` Wherever you go after that, you'd be coming in at a run.`}`;
+    if (mira) t += `\n\nMira: My last numbers from there are eleven days old. Give me forty minutes.`;
     if (elias) t += f.tether_rushed ? `\n\nElias: We hit the last one too hard. I know. I'd still go now. It's his air.`
       : f.water_vented ? `\n\nElias: We knew that Tomas had nine hours. Nobody knows what Jiro has. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We didn't go for the last one. That's done. I don't know how much air this one's got.`
           : `\n\nElias: I don't know how much air he's got. I'd go now, before it runs out.`;
     if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`;
-    return `${t}\n\n${elias ? `Elias: Do we cross your line, Commander?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
+    return `${t}\n\n${elias ? `Elias: Do we cross that line, Commander?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
   },
 
   act3_reckoning_pattern: () => {
@@ -288,7 +288,7 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
     if (mira) {
       t = `${{
         chase: `${again}, ${f.tug === "shut" ? `nobody had been alive in it for days.` : f.tug ? `you went, and you were four days late.` : `you went to look, and it stopped.`} So Mira has waited until she was sure, and then she has come to fetch you.`,
-        ignore: `${again}, you told everybody to keep going. So Mira hasn't sent you a report. She has come to fetch you.`,
+        ignore: `${again}, you told everybody to keep going. So Mira has come to fetch you.`,
         study: `Mira has left the noise on ever since you let her listen to it, and it has taught her to hear things. She has come to fetch you.`
       }[f.signal] || `It's the middle of the watch, and Mira has come to fetch you. She walks quite fast.`} It's nineteen days of the attitude log on one screen: four dots, and a space, and four dots, like the stitches along a hem.
 
@@ -307,7 +307,7 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
     if (leftBehind("tomas")) t += `\n\nNobody mentions the annex. You can hear them not mentioning it.`;
     // SUN-FEWER-TAPS-01: one of the three says something
     t += firstSaid(
-      isAlive("tomas") && state.recovered.tomas && `\n\nTomas: ${f.priority === "ration" ? "You all went short, and said a few words for him, and all that time there he was" : "I thought that nobody had it worse than I did, and all that time there he was"}, working. I've a thing to say to that man. It'll keep until he's had a wash.`,
+      isAlive("tomas") && state.recovered.tomas && `\n\nTomas: ${f.priority === "ration" ? "You all went short, and said a few words for him, and all that time there he was" : "I thought that nobody had it worse than I did, and all that time there he was"}, working.`,
       isAlive("sela") && `\n\nSela: He could not see if anybody had noticed. He did it again anyway, and he was not late.`,
       isAlive("lena") && `\n\nLena: Get him in before he's too tired to do it. ${f.crisis === "self" ? "Four minutes, and you tried to tip me. " : ""}He'll have a head like a dropped plate.`);
     if (isAlive("lena") && state.promises.lena === "made" && (entry.lena || (renderingSavedScene && f.prom_lena_alluded))) {
@@ -321,13 +321,13 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
 
   act3_reckoning_cut: () => {
     const f = state.flags;
-    let t = `There's a tapping on the other side of the metal. It's Jiro, and he's giving you the time. It takes six hours to cut through to him. ${isAlive("elias")
+    let t = `There's a tapping on the other side of the metal. It's Jiro, giving you the time. It takes six hours to cut through to him. ${isAlive("elias")
       ? f.elias_power === "limited"
-        ? `Elias wouldn't light the torch until he'd had it from you as an order.`
-        : `Elias has the torch, and he won't let anybody spell him.`
+        ? `Elias wouldn't light the torch without an order.`
+        : `Elias won't let go of the torch.`
       : `You pass the torch along when your arms go.`}
 
-It's all paper in there, hung up on a wire, like washing: where he was, every four hours, for ${blisterDays()} days. He won't come out until you've got every sheet.`;
+It's all paper in there, hung up on a wire, like washing: where he was, every four hours, for ${blisterDays()} days.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has
     t += firstSaid( // SUN-FEWER-TAPS-01: one of these, and Tomas
       f.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nHe looks for two people who aren't there. Then he looks at you until you have to look at something else.`,
@@ -340,15 +340,15 @@ It's all paper in there, hung up on a wire, like washing: where he was, every fo
 
   act3_reckoning_briefing: () => {
     const f = state.flags;
-    let t = `Jiro has stood a lamp on the floor, in the dark. That's the ship, to inside forty kilometers. He walks away from it, counting, until all you've got is his voice. ${f.planet === "deferred" ? `He's walking to the planet that you'd said could wait.` : f.planet !== "committed" ? `He's walking to a planet, ice over rock, that doesn't belong to any star.` : `He's walking to your planet. It has opening hours now.`}
+    let t = `Jiro has stood a lamp on the floor, in the dark. That's the ship, to inside forty kilometers. He walks away from it, ${f.planet === "deferred" ? `to the planet that you'd said could wait.` : f.planet !== "committed" ? `to a planet, ice over rock, that doesn't belong to any star.` : `to your planet. It has opening hours now.`}
 
 Jiro: The window opens on day one hundred and eighty-one, and it closes on day one hundred and eighty-four, counting from the breach. ${f.planet ? `Not fourteen months. ` : ``}${f.margin_spent_extra ? `We waited a day, so it's narrower now.` : `There's one go at it.`}`;
     t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault. ${f.vault_sacrifice === "living" ? `We don't have most of a vault.` : `I'd like somebody else to remember the ten, in case I don't.`}`;
     if (isAlive("lena")) {
-      t += `\n\nLena: He's done one for me as well. It's ninety to a hundred and twenty days. I went over it for mistakes, and I was quite thorough.`;
+      t += `\n\nLena: He's done one for me as well. It's ninety to a hundred and twenty days. I went over it for mistakes.`;
     }
-    if (isAlive("amara")) t += `\n\nAmara writes on the back of her hand, pulls her sleeve down over it, and goes.`;
-    return `${t}\n\nJiro: What does anybody want to ask me?`;
+    if (isAlive("amara")) t += `\n\nAmara writes something on her hand, and goes.`;
+    return `${t}\n\nJiro: What do you want to ask me?`;
   },
 
   act3_lethal_lena_clock: () => {
@@ -377,18 +377,14 @@ It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd pi
     }[f.vault_sacrifice] || `There's frost on everything that it shines on.`}`;
     if (isAlive("sela")) return t + ` It's Sela, at the manifest terminal. She holds up one finger, without turning round.
 
-Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor. Thank you. I do not like to stop in the middle of a person.
+Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor.
 
-Sela: I read one out every day. There are one hundred forty thousand and six. Nearly everybody has left the box for a name empty. These two could not. They had a daughter for the length of one form.
+Sela: I read one out every day. There are one hundred forty thousand and six. Hardly anybody filled in a name. These two had a daughter for the length of one form.
 
-Sela: The next one has nothing in the box. Do you want to say it?`;
-    if (isAlive("elias")) return t + `
+Sela: The next has no name. Will you say it?`;
+    if (isAlive("elias")) return t + ` Elias is at attention in front of the manifest terminal.
 
-Elias: Twenty-seven. Present.
-
-He's at attention in front of the manifest terminal. He sees you, and he finishes the line.
-
-Elias: It's the roll. I call one a shift. There are one hundred forty thousand and six. I went ahead, once, to see if any of them had a name. E-6103. Noor. Her people were in Jakarta, and they're dead.
+Elias: Twenty-seven. Present. I call one a shift. There are one hundred forty thousand and six. I went ahead, once, to see if any of them had a name. E-6103. Noor. Jakarta. Her people are dead.
 
 Elias: I've counted everybody that I ever had charge of. Will you call one?`;
     return t + `

@@ -145,7 +145,7 @@ He hasn't slept. He's holding the pen very tightly.`;
       { text: "Take the first page. Burn the rest.", next: "lives_back", flag: { rounded_end: "one" }, trust: { jiro: 8 }, affinity: { jiro: 4 }, remember: "Jiro did the same sum six times. You took the first page, and you burned the others.",
         reply: [{ who: "jiro", text: `Jiro watches them go, one at a time. "That was the good one," he says, about the fourth. Then he laughs. You hadn't known that it was so loud.` }] },
       { text: "Do one with him, out loud.", next: "lives_back", flag: { rounded_end: "aloud" }, affinity: { jiro: 8 }, trust: { jiro: 5 }, remember: "Jiro was afraid of his own numbers. You did one with him, out loud.",
-        reply: [{ who: "jiro", text: `You read out the angles, and he does the sum. You get one of them wrong, and he has put it right before you've finished saying it. He stops. "Oh," says Jiro. "I can still do that."` }] },
+        reply: [{ who: "jiro", text: `You read out the angles. You get one of them wrong, and he has put it right before you've finished saying it. "Oh," says Jiro. "I can still do that."` }] },
       { text: "Send him to bed. You'll do it.", next: "lives_back", effects: { cohesion: 1 }, flag: { rounded_end: "night" }, affinity: { jiro: 7 }, trust: { jiro: 3 }, remember: "You did the four o'clock fix, so that Jiro could sleep. You were a long way out.",
         reply: [{ who: "jiro", text: `He sleeps for eleven hours. Then he reads your page. "According to this, we're inside a moon," says Jiro. He pins it up over the desk.` }] }
     ]

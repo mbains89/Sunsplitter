@@ -65,10 +65,10 @@ function handsAgain() {
 
 const HANDS_READ = {
   cold: () => `When the power went, the vault got our heat. We would like four hours of it a night. It can come off the hull.`,
-  warm: () => `When the power went, the vault paid for our heat. We would like to pay some of it back, one night in four.`,
+  warm: () => `When the power went, the vault paid for our heat. We would like the vault to have it back, one night in four.`,
   keys: () => state.flags.elias_power === "high" ? `The Commander gave the keys to Elias. We would like them on a hook in the galley, all of them, with a pencil on a string.`
     : `The Commander kept the keys. We would like them on a hook in the galley, all of them, with a pencil on a string.`,
-  aloud: () => `An order starts when the Commander gives it. We would like it to start at supper, when it has been read out loud, and anybody who wants to has asked why.`
+  aloud: () => `An order starts when the Commander gives it. We would like it to start at supper, when it's been read out, and anybody who wants to has asked why.`
 };
 // SUN-VOTES-FINALE-01: the one who read it out asks for the answer.
 const HANDS_ASK = {
@@ -373,7 +373,7 @@ Now they count. ${same ? `Nobody has changed their mind. There are fewer of you 
           { text: "Keep your hand down.", next: "lives_back", effects: { integrity: 3, cohesion: -1 }, flag: { vote_end: "down" }, lean: { future: 1 },
             reply: [`"That's that, then," somebody says. They'd lost by one, and they knew whose.`] },
           { text: "\"Toss for it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "toss" },
-            reply: [`It takes them ten minutes to find a washer. It lands on its edge, against the salt. Nobody breathes. "${{ cold: "Two hours a night, then,", warm: "One night in eight, then,", keys: "Half of them on the hook, then," }[motion] || "Only the big ones, then,"}" somebody says, very quietly, and that's what it is.`] }
+            reply: [`They use a washer. It lands on its edge, against the salt. Nobody breathes. "${{ cold: "Two hours a night, then,", warm: "One night in eight, then,", keys: "Half of them on the hook, then," }[motion] || "Only the big ones, then,"}" somebody says, very quietly, and that's what it is.`] }
         ]
       }[f.vote_how || "live"];
     }

@@ -78,7 +78,7 @@ It's still talking. It is saying one thing, very quietly, over and over.`;
     choices: [
       { text: "Find out what it's saying.", next: "probe_page" },
       { text: "Take the heat source out of it, and go.", next: "course_back", effects: { supplies: 3, integrity: 3 }, flag: { probe: "stripped" }, lean: { future: 1 }, trust: { mira: -3, jiro: -5 },
-        reply: [`It's still warm after a hundred and thirty years. The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
+        reply: [`The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
       { text: "Go by on the far side, slowly, and don't disturb it.", next: "course_back", effects: { cohesion: 1 }, flag: { probe: "passed" },
         reply: [`You go past with the running lights dipped. People stand at the glass. One of them salutes it.`] }
     ]

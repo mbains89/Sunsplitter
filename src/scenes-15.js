@@ -28,22 +28,22 @@ registerScenes({
       // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
       // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
       const f = state.flags, late = f.margin_spent_extra;
-      let t = `Jiro stands up to give his report. His voice is steadier than his hands.${f.planet === "deferred" ? ` Nobody asks where. It's the planet that you told to wait, and nobody has ordered the ship there.` : f.planet !== "committed" ? ` The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Nobody has ordered the ship there.` : ``}
+      let t = `Jiro stands up to give his report. He has you to inside forty kilometers.${f.planet === "deferred" ? ` Nobody asks where. It's the planet that you told to wait, and nobody has ordered the ship there.` : f.planet !== "committed" ? ` The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Nobody has ordered the ship there.` : ``}
 
-Jiro: I have us to inside forty kilometers. ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`; // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered the ship through it
+Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`; // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered the ship through it
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
       t += `\n\nJiro: Going down needs supplies at ten, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault.` : `I've written it down, so nobody has to find it out on the day.`}`;
       if (isAlive("lena")) {
-        t += `\n\nLena: He did my math while he was at it. Ninety to a hundred and twenty days, and he refused to give me the kind number.`;
+        t += `\n\nLena: He did my math as well. Ninety to a hundred and twenty days, and he refused to give me the kind number.`;
       }
       // SUN-ONE-STORY-01: she was silent from here to the vault. The number is on her hand if you follow.
-      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she's gone.`;
+      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil, and she's gone.`;
       t += `\n\nJiro: Are there questions?`;
       return t;
     },
     get choices() { return [
       { text: "\"Get some rest, all of you. You too, Jiro.\"", flag: { said_brief: "rest" }, next: "observation_nightshift" },
-      { text: "\"What's down there?\"", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`Jiro: A surface I can chart, and whatever is under it, which I can't. It may be water. I have no figure for that.`, `He begins to roll up the charts, and stops.`, `Jiro: I can tell you to the hour when we'd find out.`] },
+      { text: "\"What's down there?\"", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`Jiro: A surface I can chart, and whatever is under it, which I can't. It may be water. I have no figure for that. I can tell you to the hour when we'd find out.`] },
       { text: "Go after Amara.", next: "amara_rows", alive: "amara" },
       ...talkOffer("brief")
     ]; }
@@ -111,17 +111,17 @@ Jiro: I have us to inside forty kilometers. ${f.planet ? `Forget the fourteen mo
       let t = `It's the third watch.${leftBehind("tomas") ? " Two decks up there's a collar with nothing on the other end of it." : ""} ${{
         living: `Some of the gauges are lower, because of what you ordered. `,
         future: `The gauges are where you told them to stay. `
-      }[state.flags.vault_sacrifice] || ``}There's a light on in the vault, and there shouldn't be.`;
+      }[state.flags.vault_sacrifice] || ``}There's a light on in the vault.`;
       if (isAlive("sela")) {
-        t += `\n\nSela's sitting on a crate at the manifest terminal, reading aloud to nobody.
+        t += ` Sela's sitting at the manifest terminal, reading aloud to nobody.
 
 Sela: E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is Noor.
 
-Sela: I read one out each day. There are one hundred forty thousand and six, and I will not finish. But each one that I do get to has been said out loud, once, by somebody who is alive.
+Sela: I read one out each day. There are one hundred forty thousand and six, and I will not finish. But each one has been said out loud, once, by somebody who is alive.
 
 Sela: There is time for one more tonight. Will you read it?`;
       } else if (isAlive("elias")) {
-        t += `\n\nElias is at the manifest terminal. He heard you thirty meters ago.
+        t += ` Elias is at the manifest terminal. He heard you thirty meters ago.
 
 Elias: I've done twenty-seven. It's one a shift. There are one hundred forty thousand and six. I went on ahead once, to see if any of them had a name. E-6103. Noor. Jakarta. The parents are dead.
 

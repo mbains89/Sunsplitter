@@ -113,7 +113,7 @@ registerScenes({
       { text: "Every lamp on this side of the hull. All of them, at once.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 4 }, flag: { annex_end: "lights" },
         reply: [`Half of them blow. Then one lamp comes back on in the strip, and there's a face up against the glass, with a hand over its eyes. Then they all come on.`] },
       { text: "Keep going. Do it by feel.", next: "act2_tether_dock", flag: { annex_end: "dark" },
-        reply: [`It's done by hand, a meter at a time. At the end of it somebody knocks on a hatch, and knocks again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
+        reply: [`At the end of it somebody knocks on a hatch, and knocks again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
       { text: "Find Tomas's channel. Everybody talk until he hears.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 3 }, flag: { annex_end: "talk" }, lean: { living: 1 },
         reply: [`They say whatever there is. There's the soup, and the words of half a song, and somebody's sister. In the middle of the sister, the lights come on.`] }
     ]
@@ -188,7 +188,7 @@ registerScenes({
       { text: "Straight through. Never mind the frame.", next: "act3_reckoning_cut", effects: { integrity: -4, cohesion: 2 }, flag: { blister_end: "cut" },
         reply: [`Two hours in, something moves on the other side. It's only a chair. You've never been so pleased to hear a chair.`] },
       { text: "Do it for him. Four, a pause, four.", next: "act3_reckoning_cut", flag: { blister_end: "tapped" },
-        reply: [`Somebody makes a mess of it. It's four, and a pause, and then five. Nothing happens for twelve seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
+        reply: [`Somebody makes a mess of it. It's four, and a pause, and then five. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
       { text: "Air first. A hole as wide as a finger, and a hose.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 4 }, flag: { blister_end: "air" }, lean: { living: 1 },
         reply: [`The hose goes in as far as the tape on it, and stops. Then it's pulled, quite hard, and somebody has to hold on to this end.`] }
     ]

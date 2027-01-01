@@ -41,26 +41,26 @@ function monthsWho() {
 // The button, what the two of you did, and how it came out.
 const MONTHS_WITH = {
   lena: ["Lena. She was teaching you to stitch.",
-    `You do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark, and she's sitting down for all of it.`,
+    `You do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
     `Lena: Good. That's two of us who can.`],
   elias: ["Elias. He was teaching you to fall over.",
-    `You fall over every evening, off a box. In the last week he pushes you in the queue for supper. You come up again, and you've still got the bowl.`,
+    `You fall off a box every evening. Then he pushes you in the queue for supper. You come up again, and you've still got the bowl.`,
     `Elias: That's it. That's all I know.`],
   mira: ["Mira. You held the torch.",
-    `She's going through the ship from one end to the other, with the deck plates up. In about the seventh week she starts to say what she's doing.`,
-    `Mira: You never asked how long it would take. Everybody asks me that. I'd have had to tell you that I was making it last.`],
+    `She goes through the whole ship, with the deck plates up. In about the seventh week she starts to say what she's doing.`,
+    `Mira: You never asked how long it would take. I'd have had to tell you that I was making it last.`],
   tomas: ["Tomas. You read to him.",
-    `His eyes aren't right for print yet. He wants the manual for the air pumps, ten pages every night. By the third month there are people sitting on the floor.`,
-    `Tomas: You've left out a diagram. Go back. I want to know what it looks like when it's working.`],
+    `His eyes aren't right for print yet. He wants the manual for the air pumps. By the third month there are people sitting on the floor.`,
+    `Tomas: You've left out a diagram. Go back.`],
   amara: ["Amara. You did her washing-up.",
-    `On the last night she gets out her ledger, and draws a line under your name. You ask her what it was that you owed her.`,
+    `On the last night she draws a line under your name in her ledger. You ask her what it was that you owed her.`,
     `Amara: Not a thing. I couldn't think how else to get you in out of the corridor.`],
   sela: ["Sela. She wanted to learn to cheat at cards.",
     () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
     `Sela: It is extremely enjoyable. I do not think that I should do it again.`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
-    `He has got a road in his head, all the way to his mother's, and he does a bit of it every night, up and down the spine. On the ninetieth he stops outside the laundry.`,
-    `Jiro: It's this one. With the blue gate. I never counted how far it was. She used to leave the light on.`],
+    `He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the ninetieth he stops outside the laundry.`,
+    `Jiro: It's this one. With the blue gate. She used to leave the light on.`],
   vess: ["Vess. She was practicing small talk.",
     `Vess: Twenty minutes. Subject, weather. Go.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
     `Vess: That wasn't on a card.`]
@@ -308,7 +308,7 @@ registerScenes({
         ...monthsWho().map(who => ({ text: MONTHS_WITH[who][0], next: "lives_back", flag: { months: who }, effects: { cohesion: 1 }, trust: { [who]: 5 }, affinity: { [who]: 4 },
           reply: [read(MONTHS_WITH[who][1]), { who, text: MONTHS_WITH[who][2] }] })),
         { text: "Nobody. You took the night watch.", next: "lives_back", flag: { months: "watch" }, effects: { integrity: 2 },
-          reply: `After a few weeks somebody starts to leave a cup of something hot on the rail outside, at two in the morning. You never see who. You always find it too late, and drink it cold.` }
+          reply: `Somebody starts to leave a cup of something hot on the rail outside. You never see who. You always find it too late, and drink it cold.` }
       ];
     }
   },

@@ -281,7 +281,7 @@ She puts down three slips, in three different hands. They all say the same thing
       { text: "Write: \"Upheld.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "upheld" }, affinity: { vess: 4 }, trust: { vess: 4 },
         reply: [{ who: "vess", text: `"You can't uphold that," says Vess. "It's a question." She reads it again. "Oh," she says. Then she pins it to the outside of the box, where people will see it.` }] },
       { text: "Ask for your nine.", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "nine" }, affinity: { vess: 6 },
-        reply: [`You never sit down. You walk heavily past row D. You say "we" when you mean "you". You never, ever sit down.`,
+        reply: [`You never sit down. You say "we" when you mean "you". You never, ever sit down.`,
           { who: "vess", text: `The ninth one says thank you. "That's in the wrong box," says Vess. "We haven't got another box."` }] }
     ]
   },
@@ -337,7 +337,7 @@ Vess is sitting on the floor with her back against the wall, and the pencil behi
       { text: "\"Then I'll relieve you at 0600. Every morning. Properly.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "watch" }, affinity: { vess: 6 }, trust: { vess: 6 },
         reply: [{ who: "vess", text: `At 0600 you come down in your boots and say the words. She sleeps until ten. "Nobody's ever turned up before," Vess says, at breakfast. She says it to the porridge.` }] },
       { text: "Move them down to the vault. Something ought to hum to them.", next: "later_back", effects: { integrity: -1, cohesion: 3 }, flag: { dawn_late: "vault" }, lean: { future: 1 }, trust: { vess: 5 },
-        reply: [{ who: "vess", text: `When the last filter goes in, the whole vault takes up the note. Vess stands in the middle of it with her eyes shut. "That's what I heard first," she says. "Before anything. It's not a bad one to start with."` }] },
+        reply: [{ who: "vess", text: `When the last filter goes in, the whole vault takes up the note. "That's what I heard first," says Vess. "Before anything. It's not a bad one to start with."` }] },
       { text: "Take them out. All of them. We'll manage on what we had.", next: "later_back", effects: { supplies: -4 }, flag: { dawn_late: "out" }, trust: { vess: 7 },
         reply: [{ who: "vess", text: `The ship drops half a tone. Vess listens to it, until she is quite sure. "That's nobody I know," she says, and yawns so hard that she has to hold on to you.` }] }
     ]
@@ -355,9 +355,9 @@ On Dawnbreak she put one in every year, and turned down each of them herself, as
 Vess is outside in the corridor, at attention, pretending to read a notice about rinsing your cup.`,
     choices: [
       { text: "\"Granted.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "leave" }, trust: { vess: 7 },
-        reply: [{ who: "vess", text: `Twenty minutes later she's back. "What do people do?" says Vess. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her very carefully and shushing each other.` }] },
+        reply: [{ who: "vess", text: `Twenty minutes later she's back. "What do people do?" says Vess. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her.` }] },
       { text: "\"Granted. I've got one owing too.\" Take it with her.", next: "later_back", effects: { integrity: -1, cohesion: 1 }, flag: { dawn_late: "together" }, affinity: { vess: 8 },
-        reply: [{ who: "vess", text: `"1114, nothing," Vess reads out. "1130, the Commander asked if we should check on anything. Refused." She is lying on the observation deck with her head beside yours, upside down. "1132. Still nothing. It's getting quite good."` }] },
+        reply: [{ who: "vess", text: `"1114, nothing," Vess reads out, on her back on the observation deck. "1130, the Commander asked if we should check on anything. Refused. 1132. Still nothing. It's getting quite good."` }] },
       { text: "\"Refused. We're short of crew.\"", next: "later_back", effects: { integrity: 3 }, flag: { dawn_late: "refused" }, trust: { vess: -6 },
         reply: [{ who: "vess", text: `"That's consistent," says Vess. She files it with the others, in order, and she's early for her shift.` }] }
     ]

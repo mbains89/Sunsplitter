@@ -98,7 +98,7 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
     choices: [
       { text: "\"Open it. I'll be right behind you.\"", next: "dawn_room", trust: { vess: 3 } },
       { text: "\"It's a good label. Leave it shut.\"", next: "dawn_loose", flag: { dawn_door: "left" }, trust: { vess: 5 }, affinity: { vess: 3 },
-        reply: [{ who: "vess", text: `She peels the label off, all in one piece, and puts it in her pocket. "Fault cleared," she says. She puts her palm flat on the door for a second. It isn't to check anything.` }] }
+        reply: [{ who: "vess", text: `She peels the label off, and puts it in her pocket. "Fault cleared," she says. She puts her palm flat on the door for a second. It isn't to check anything.` }] }
     ]
   },
 
@@ -145,9 +145,9 @@ She does the names first, in order of loss, with a single fact for each. One of 
       { text: "Put your hand over hers.", next: "vess_offer", effects: { cohesion: 2 }, flag: { dawn_end: "hand" }, affinity: { vess: 6 }, trust: { vess: 3 },
         reply: [`There's a bump, and then a gap, and then the gap is wider.`, { who: "vess", text: `"Dawnbreak is clear of the collar," says Vess, and gives the time. "Crew of—" She stops there. After a while she says, "Clear."` }] },
       { text: "\"I relieve you, Captain.\" Say it properly.", next: "vess_offer", flag: { dawn_end: "relieved" }, affinity: { vess: 3 }, trust: { vess: 9 },
-        reply: [{ who: "vess", text: `"I stand relieved," says Vess, at once. Then it catches up with her, and she has to hold on to the plate. "Say again?" she says. You say it again. She gives you the lever.` }] },
+        reply: [{ who: "vess", text: `"I stand relieved," says Vess, at once. Then it catches up with her, and she has to hold on to the plate. "Say again?" she says. She gives you the lever.` }] },
       { text: "\"Not yet. What's on the salvage list?\" Strip it first.", next: "vess_offer", effects: { supplies: 7, integrity: 1 }, flag: { dawn_end: "stripped" }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `"Filters. Cells. Forty meters of good wire," says Vess, without taking a breath. When the lever goes down there's nothing left in there but paint. "That's a clean handover," she says. "She'd have wanted to be used."` }] }
+        reply: [{ who: "vess", text: `"Filters. Cells. Forty meters of good wire," says Vess. When the lever goes down there's nothing left in there but paint. "That's a clean handover," she says. "She'd have wanted to be used."` }] }
     ]
   }
 });

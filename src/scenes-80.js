@@ -392,7 +392,7 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
       { text: "\"It was the right call. Ask me next time.\"", next: "lives_back", effects: { supplies: -8, cohesion: 1 }, flag: { packs: "stood" }, trust: { elias: 8, lena: 4 },
         reply: [{ who: "elias", text: `"No," says Elias. "I don't think I would, Commander. I'm telling you now so that it isn't a surprise."` }] },
       { text: "\"You took eight packs that belong to everybody. Tell them so, at supper.\"", next: "lives_back", effects: { supplies: -8, cohesion: 3 }, flag: { packs: "table" }, trust: { elias: -2 },
-        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `For a while there is only the sound of spoons. Then somebody moves along the bench, and Elias sits down in the gap.`] },
+        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `Nobody speaks. Then somebody moves along the bench, and Elias sits down in the gap.`] },
       { text: "\"Hand me your keys. You're off stores.\"", next: "lives_back", effects: { supplies: -8, cohesion: -2 }, flag: { packs: "keys", elias_power: "limited" }, trust: { elias: -6 },
         reply: [{ who: "elias", text: `The keys are warm. "Worth it," says Elias.` }, { who: "lena", text: `Lena tells him to get out. He gets as far as the other side of the door.` }] }
     ]

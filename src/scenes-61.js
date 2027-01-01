@@ -136,7 +136,7 @@ She brings out a rack of spools, each about as big as a coin. "Dawnbreak's," say
       const opts = [];
       if (radioLiving() >= 3) opts.push({ text: "\"Like all of them. Go round and get everybody.\"", next: "radio_round", effects: { cohesion: 4 }, affinity: { vess: 3 }, flag: { radio: "voices", radio_voices: String(radioLiving()) } });
       opts.push({ text: "\"Like the engines at four in the morning. Get that.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { vess: 3 }, flag: { radio: "ship" },
-        reply: [{ who: "vess", text: `The two of you sit without moving for the whole length of the spool. The drive. Pumps. Air.${radioLiving() > 1 ? ` Somebody's bare feet, a long way off, going for water.` : ``} "That's a good one," Vess whispers, as if it could still hear her.` }] });
+        reply: [{ who: "vess", text: `The two of you sit without moving. The drive. Pumps. Air.${radioLiving() > 1 ? ` Somebody's bare feet, a long way off, going for water.` : ``} "That's a good one," Vess whispers, as if it could still hear her.` }] });
       if (landfallPartners().includes("vess") && state.flags.vess_intimate) opts.push({ text: "Shut the hatch, and tell her to start it.", next: "radio_private", tag: "private", flag: { radio: "private" }, trust: { vess: 3 }, affinity: { vess: 5 } });
       opts.push({ text: "\"Ask me again in a year.\"", next: "act3_spine_next", effects: { cohesion: 1 }, trust: { vess: 4 }, flag: { radio: "blank" },
         reply: [{ who: "vess", text: `"A year," says Vess. You can see her do the sum, and you can see it come out to a date, an ordinary one, with her in it. "Logged."` }] });

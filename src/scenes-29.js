@@ -147,8 +147,8 @@ registerScenes({
     },
     choices: [
       { text: "Write both. Let them disagree.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, get reply() { return [`CASCADE, SUDDEN, you write. Under it you write THERE WAS STILL A LINE. It goes over the edge of the box.`, ...(isAlive("elias") ? [{ who: "elias", text: `Elias takes the pen, and puts his initials next to the second one.` }] : [])]; } },
-      { text: "Write the official account.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`CASCADE, SUDDEN, you write. It fits.`, { who: "elias", text: `"That's what the record says, then," says Elias. He sounds like somebody who has been let off, and hadn't asked to be.` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
-      { text: "Leave it blank. There's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You leave it blank. At midnight the log asks again. It asks every midnight, and somebody presses LATER.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
+      { text: "Write the official account.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`CASCADE, SUDDEN, you write. It fits.`, { who: "elias", text: `"That's what the record says, then," says Elias. He sounds like somebody who has been let off, and hadn't asked to be.` }, { who: "amara", text: `"There's not a soul in it, though," says Amara.` }] },
+      { text: "Leave it blank. There's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`The log asks again every midnight, and somebody presses LATER.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
     ],
     image: "images/corridor.jpg"
   },
