@@ -58,7 +58,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
   if (seen.size < 15) say("draw", "only " + seen.size + " ships in 300");
   start(); for (const flag of ["rooms_draw", "rooms_frail"]) delete state.flags[flag]; show("arc_fork");
-  if (state.scene !== "arc_fork" || roomsPlanHtml() || roomsEndingLine("Still Burning") || roomsFinalLine() || whatRemainsRoomsFact() || roomsEvenings().length || roomsSupperChoices().length || drawnOrder.length > 3) say("an older save", "grows rooms");
+  if (state.scene !== "arc_fork" || roomsSceneHtml("rooms_plan") || shipStillHtml() || roomsEndingLine("Still Burning") || roomsFinalLine() || whatRemainsRoomsFact() || roomsEvenings().length || roomsSupperChoices().length || drawnOrder.length > 3) say("an older save", "grows rooms");
 
   // 2. Every way through the three repairs: a room or nothing each time, in both tellings, rich and poor.
   for (const telling of ["a", "b", "3"]) for (const numbers of [{}, { integrity: 1, supplies: 0, cohesion: 0 }]) for (let way = 0; way < 6 * 5 * 4; way++) {
@@ -68,11 +68,11 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (stop === 2) { if (state.scene !== "vault_sacrifice") { say(at, "after two repairs, " + state.scene); break; }
         for (const w of ["tomas"]) state.recovered[w] = true; state.flags.course_leg = "first"; show("act3_reckoning_pattern", "course_open"); }
       if (state.scene !== "rooms_plan") { say(at, "repair " + (stop + 1) + " is " + state.scene); break; }
-      screens++; if (!html().startsWith('<svg class="deck-plan"')) say(at, "no drawing"); names(at, text() + " " + roomsPlanHtml().replace(/<[^>]+>/g, " "));
+      screens++; if (!html().startsWith('<div id="ship-board"')) say(at, "no drawing"); names(at, text() + " " + shipStillHtml().replace(/<[^>]+>/g, " "));
       const all = list(), can = all.filter(open), rooms = all.filter(c => /^room_/.test(c.next));
       if (!can.length) { say(at, "nothing can be afforded"); break; }
-      const taps = [...roomsPlanHtml().matchAll(/data-go="(-?\\d+)".*?deck-name"[^>]*>([^<]*)</g)]; // SUN-MAP-LOOK-01: a shut room in the drawing leads to its own button
-      if (taps.length !== rooms.length || taps.some(([, go, label]) => !all[go] || !all[go].text.includes(ROOMS[ROOM_KEYS.find(key => ROOMS[key].label === label)].order))) say(at, "a room in the drawing leads to another room's button");
+      const taps = [...shipBoardHtml().matchAll(/class="ship-room ship-shut ship-door" data-place="(\\w+)"/g)].map(([, key]) => key); // SUN-ALIVE-SHIP-01: every shut room is its own door
+      if (taps.length !== rooms.length || rooms.some(c => !taps.includes(c.next.slice(5)) || !c.text.includes(ROOMS[c.next.slice(5)].order))) say(at, "a door in the drawing leads to another room's button");
       if (rooms.length !== roomsOffered().length || new Set(rooms.map(c => c.text)).size !== rooms.length) say(at, "the list and the drawing differ");
       if (stop === 1 && roomsOffered().includes("lathe") !== /It won't keep/.test(rooms.map(c => c.text).join())) say(at, "the frost isn't mentioned");
       const c = can[picks[stop] % can.length]; resumes(at + " repair " + (stop + 1)); const fixed = roomsFixed().length; pick(c);

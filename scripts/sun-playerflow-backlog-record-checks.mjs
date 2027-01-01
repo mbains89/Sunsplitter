@@ -40,7 +40,7 @@ function vmSetup(keys) {
     raw: n => localStorage.getItem(keys[n]),
     stored: n => { const raw = localStorage.getItem(keys[n]); return raw === null ? null : JSON.parse(raw); },
     // SUN-COURSE-MAP-01: the map is a picture, so the backlog does not keep it.
-    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="(?:course-map|deck-plan)"[^]*?<\/svg>/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, "").replace(/<div class="scene-head"[^]*?<\/div>/, ""), // SUN-SELA-CARD-01, SUN-PLAIN-STORY-01: a drawing, Sela's card and the heading aren't in the backlog
+    story: () => document.getElementById("story").innerHTML.replace(/^<svg class="course-map"[^]*?<\/svg>|^<div id="ship-board"[^]*?(?=<div class="scene-text")/, "").replace(/<div class="blessing[^]*?<\/ol><\/div>$/, "").replace(/<div class="scene-head"[^]*?<\/div>/, ""), // SUN-SELA-CARD-01, SUN-PLAIN-STORY-01: a drawing, Sela's card and the heading aren't in the backlog
     // An entry rendered with the engine's own helpers, as showScene writes #story.
     view: entry => `<div class="scene-text">${choiceReplyHtml(entry.r || [])}${rememberedTextHtml(entry.t, entry.m)}</div>`,
     // The reply paragraphs #story printed, back to text.

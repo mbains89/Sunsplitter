@@ -18,7 +18,7 @@
 //   effects, trust, affinity and lean. The flags of the rooms themselves are listed in src/state.js.
 // DEATH EXPOSURE: none. A room is one more way out of a deadly order or a crisis; it never takes one away.
 // DEAD SPEECH/APPEARANCE: every line is gated by isAlive. Tomas, Jiro and Vess are not aboard at the first two repairs.
-// IMAGE: none on rooms_plan, which shows the ship cut open (roomsPlanHtml, images/map_ship_plan.webp). Wanted: a plate for each room.
+// IMAGE: none on rooms_plan, which shows the ship cut open (shipBoardHtml, src/ship-alive.js).
 // ═════════════════════════════════════════════════════════════════
 
 // name: in the middle of a sentence. order and hint: the button. label and use: the drawing, what it is called there and what it is for. warm: which end
@@ -280,43 +280,13 @@ registerScenes({
 });
 
 // ─── The drawing ─────────────────────────────────────────────────
-// Drawn from the run's own flags each time it is shown, and kept nowhere. Bow at the top. SUN-MAP-LOOK-01: the hull and the rooms that
-// people live in are one picture (images/map_ship_plan.webp), and the seven others are laid over it: one that this run hasn't got is
-// hatched, a shut one is a locked door, one that has been opened shows its own picture, and one that the frost has had is white.
-const ROOMS_DECK = [
-  { top: 34.5, tall: 35.5, cells: [{ label: "Bridge" }] },
-  { top: 76, tall: 53.7, cells: [{ label: "Medbay" }, { key: "surgery" }] },
-  { top: 134.5, tall: 53, cells: [{ label: "Galley" }, { key: "kitchen" }] },
-  { top: 191.7, tall: 53.7, cells: [{ label: "Berths" }, { key: "cinema" }] },
-  { top: 249.7, tall: 53, cells: [{ label: "Growing bay" }, { key: "baths" }] },
-  { top: 307, tall: 53, cells: [{ key: "archive" }, { key: "suits" }] },
-  { top: 364.5, tall: 42.5, cells: [{ label: "The vault" }] },
-  { top: 412.5, tall: 51, cells: [{ key: "lathe" }, { label: "Engine room" }] }
-];
+// SUN-ALIVE-SHIP-01: drawn by src/ship-alive.js from the run's own flags each time it is shown, and kept nowhere.
 function roomState(key) {
   return !roomsListed("rooms_draw").includes(key) ? "none" : roomFixed(key) ? "open" : state.flags.rooms_gone === key ? "gone" : "shut";
 }
-function roomsPlanHtml() {
-  if (!roomsOn()) return "";
-  const asking = state.scene === "rooms_plan" && roomsStop() < ROOMS_STOPS;
-  // The picture has every room lit. A room that isn't open is covered: a shutter, the frost, or a frame with nothing in it.
-  const cells = ROOMS_DECK.map(row => row.cells.map((cell, c) => {
-    const { top, tall } = row, foot = top + tall, x = c ? 173.5 : 31.5, wide = row.cells.length === 1 ? 277.5 : c ? 135.5 : 134.5, box = `x="${x}" y="${top}" width="${wide}" height="${tall}"`;
-    const text = (kind, at, words) => `<text class="deck-${kind}" x="${x + 8}" y="${at}">${escapeHtml(words)}</text>`, shade = `<rect class="deck-dim" ${box} fill="url(#deck-shade)"/>`;
-    if (!cell.key) return shade + text("name", foot - 8, cell.label);
-    const room = ROOMS[cell.key], kind = roomState(cell.key), cover = { shut: "room_shut", gone: `frost_${cell.key}`, none: "room_none" }[kind];
-    return `<g class="deck-room deck-${kind}"${asking && kind === "shut" ? ` data-go="${roomsOffered().indexOf(cell.key)}"` : ""}>` +
-      (cover ? `<rect class="deck-cover" ${box}/><image href="images/map_${cover}.webp" ${box} preserveAspectRatio="none"/>` : "") + shade +
-      (kind === "none" ? "" : `<rect class="deck-edge" ${box} rx="4"/>`) +
-      text("name", foot - 21, room.label) + text("use", foot - 7, { none: "Never built", gone: "Lost to the frost" }[kind] || room.use) + `</g>`;
-  }).join("")).join("");
-  const said = kind => ROOM_KEYS.filter(room => roomState(room) === kind).map(room => ROOMS[room].name);
-  const heard = [["open", "lit"], ["shut", "shut"], ["gone", "lost to the frost"], ["none", "never built"]].map(([kind, word]) => said(kind).length ? `${word}: ${said(kind).join(", ")}` : "").filter(Boolean).join("; ");
-  return `<svg class="deck-plan" viewBox="0 0 340 512" role="img" aria-label="${escapeHtml(`Drawing of the ship. ${heard}.`)}"><defs><linearGradient id="deck-shade" x2="0" y2="1"><stop offset=".35" stop-color="#05070a" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".82"/></linearGradient></defs><image href="images/map_ship_plan.webp" width="340" height="512"/>${cells}</svg>`;
-}
-// Stands above the text of the screen that asks, where a picture would be.
+// Stands behind the text of the screen that asks. The shut rooms on it are its buttons.
 function roomsSceneHtml(id) {
-  return id === "rooms_plan" ? roomsPlanHtml() : "";
+  return id === "rooms_plan" && shipAsksForRoom() ? shipBoardHtml() : "";
 }
 
 // ─── The endings and What Remains. Text only. ───

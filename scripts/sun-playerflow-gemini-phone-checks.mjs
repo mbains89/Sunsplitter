@@ -7,6 +7,7 @@
 //   E. the card about the numbers waits for the menu, and never comes up in another run;
 //   F. somebody's page gives the focus back to what opened it, and Escape opens no board; no order while an answer is unread;
 //   H. somebody's page stays clear of the camera in the phone's edge;
+//   I. however much there is to say in free time, three lines of it stand under the ship; and with the whole text open, a tap on a door is seen to open it (SUN-ALIVE-SHIP-01);
 //   G. a tap on a picture is forgotten when the next tap is elsewhere; the note after hours away is no map.
 import assert from "node:assert/strict";
 import { loadPlaywright, serveGame } from "./check-helpers.mjs";
@@ -75,9 +76,21 @@ try {
     turnThen = () => shown++; showScreen("title"); return { under, then, kept: !!turnThen }; });
   assert.deepEqual(card, { under: 0, then: 1, kept: false }, "E");
 
+  // I
+  await open("crew_walk");
+  const under = await page.evaluate(() => { while (turnNext("pointer")); const text = turnText();
+    for (let i = 0; i < 4; i++) { const p = document.createElement("p"); p.textContent = "One more sentence that goes on for a good long while here. ".repeat(3).trim(); text.append(p); }
+    const tall = () => text.offsetHeight, out = [tall()]; text.click(); out.push(tall()); text.click(); out.push(tall()); return out; });
+  assert.ok(under[0] < 90 && under[1] > 200 && under[2] === under[0], "I: the words under the ship " + under);
+  await open("rooms_plan", "state.flags.orders = 'big'; state.flags.rooms_draw = 'surgery-baths-kitchen-cinema-suits'");
+  await page.evaluate(() => { document.getElementById("reveal-all").click(); document.getElementById("main").scrollTop = 0; document.querySelector(".ship-door").click(); });
+  await page.waitForTimeout(600);
+  const opened = await page.evaluate(() => { const at = document.querySelector(".ship-open").getBoundingClientRect(), main = document.getElementById("main").getBoundingClientRect(); return at.top >= main.top && at.bottom <= main.bottom; });
+  assert.ok(opened, "I: \"Open it\" is in sight");
+
   // F
   await open("crew_walk", "state.flags.priority = 'living'");
-  const sheet = await page.evaluate(() => { while (turnNext("pointer")); const face = document.querySelector("#free-time button"), out = { face: !!face }, who = Object.keys(crew).find(key => freeTimeButtons(key).length);
+  const sheet = await page.evaluate(() => { while (turnNext("pointer")); const face = document.querySelector("#free-time .ship-one"), out = { face: !!face }, who = Object.keys(crew).find(key => freeTimeButtons(key).length);
     face.focus(); paintCrewPanel(who); openCrewSheet(who); out.orders = document.querySelectorAll("#crew-sheet-now .choice-btn").length > 0;
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); out.back = document.activeElement === face; out.board = crewPanelIsOpen(document.getElementById("crew-panel"));
     document.getElementById("choices").classList.add("reveal-pending"); openCrewSheet(who); out.unread = document.querySelectorAll("#crew-sheet-now .choice-btn").length; closeCrewSheet(); return out; });

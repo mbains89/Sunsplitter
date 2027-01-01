@@ -104,7 +104,7 @@ async function afterTheAnswer(page) {
   await page.evaluate(() => { showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); state.scene = "lives_back"; makeChoice({ text: "Go.", next: "crew_walk", reply: "Nobody answers." }); });
   assert.ok(!await page.locator("#free-time").isVisible(), "the faces wait for the answer");
   await page.locator("#reveal-all").tap();
-  assert.ok(await page.locator("#free-time .face-now").count() > 0 && await page.locator("#free-time .face-now").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
+  assert.ok(await page.locator("#free-time .ship-has").count() > 0 && await page.locator("#free-time .ship-has").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
   // On a picture that stands alone it brings back the button for the picture.
   await page.evaluate(() => { turnSeen.clear(); showScene("intro_lena"); });
   assert.ok(await page.evaluate(() => turnPictureAlone()), "the picture alone again");
