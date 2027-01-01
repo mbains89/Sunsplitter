@@ -31,7 +31,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   if (!due({}, { left: ["vess"], dead: ["vess"] }) || state.flags.hour === "vess") errors.push("a Vess who was left");
   // Who has the chair.
   for (const who of HOUR_KEYS) { const rest = HOUR_KEYS.filter(w => w !== who);
-    start({}, { dead: rest }); const pool = hourPool(); if (pool.join() !== (who === "sela" ? "" : who)) errors.push(who + " alone: " + pool);
+    start({}, { dead: rest }); const pool = hourPool(); if (pool.join() !== (["sela", "vess"].includes(who) ? "" : who)) errors.push(who + " alone: " + pool);
     for (let i = 0; i < 12; i++) { start({ hour_was: who }, { dead: i % 2 ? [rest[0]] : [] }); const now = drawHour(); if (now === who || !isAlive(now)) errors.push("drew " + now + " after " + who); } }
   for (const day of ["2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"]) { start({ day }); const one = drawHour(); start({ day }); if (drawHour() !== one) errors.push("today's ship differs"); r.days.push(one); }
   // Whose place it takes.

@@ -22,7 +22,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const RES = ["integrity", "supplies", "cohesion", "embryos"], res = () => RES.map(k => state[k]).join();
   const start = (sac, telling, dead = [], away = []) => { cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test");
     for (const w of LATE) if (!away.includes(w)) state.recovered[w] = true; for (const w of dead) kill(w, "test");
-    Object.assign(state, { integrity: 60, supplies: 40, cohesion: 50, embryos: 80, survivors: 9 }); state.flags.telling = telling; state.flags.junctionChoice = "none"; if (sac) state.flags.vault_sacrifice = sac; };
+    Object.assign(state, { integrity: 60, supplies: 40, cohesion: 50, embryos: sac === "future" ? 100 : 80, survivors: 9 }); state.flags.telling = telling; state.flags.junctionChoice = "none"; if (sac) state.flags.vault_sacrifice = sac; };
   const names = (t, at) => { for (const w of CREW) if (!isAlive(w) && new RegExp("\\\\b" + crew[w].first + "\\\\b").test(t)) errors.push(at + ": " + w + " is named"); if (/undefined|null|\\[object|NaN|=>|\\u2014/.test(t)) errors.push(at + ": broken text"); };
   const ANSWERS = [["breath_onset", "breath"], ["custody_hub", "custody"]], said = {};
   for (const sac of ["living", "future", "split", null]) for (const telling of ["a", "b"]) for (const [dead, away] of [[[], []], [["lena"], []], [["mira"], []], [["elias"], []], [["jiro"], []], [["tomas"], []], [["lena", "mira"], []], [["lena", "jiro"], []], [[], LATE], [CREW, []]]) {

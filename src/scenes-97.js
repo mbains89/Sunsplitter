@@ -45,6 +45,9 @@ function drawMatter() {
 // Two of them can come home on the tug, after the first part (src/scenes-70.js).
 const rollCount = () => state.flags.tug === "berthed" ? "three hundred and thirty-nine" : "three hundred and forty-one";
 
+// More names than Rourke's.
+function rollMany() { return new Set(state.dead).size > 1; }
+
 // What the endings say about it. Text only.
 function matterEndingLine(title) {
   const f = state.flags, end = f.matter_end;
@@ -168,7 +171,7 @@ Today, at six, it clears its throat. It makes the noise that a speaker makes. It
 
 Then it reads out the roll.
 
-It reads slowly, and it gets everybody's name right. ${here.length ? `${here.join(". ")}. It waits after each one, until they've said "Here."` : `It says COMMANDER. It waits, until you say "Here."`}
+It reads slowly, and it gets everybody's name right. ${here.length === 1 ? `${here[0]}. It waits, until ${here[0]} says "Here."` : here.length ? `${here.join(". ")}. It waits after each one, until they've said "Here."` : `It says COMMANDER. It waits, until you say "Here."`}
 
 It hasn't been told to leave anybody out. ${gone.length ? `${gone.join(". ")}. It waits after ${gone.length > 1 ? "each of those" : "that one"}, too.` : `It gets to the end, and it goes on waiting.`}
 
@@ -176,11 +179,11 @@ It's a very polite machine. It'll wait all day.`;
       return t;
     },
     choices: [
-      { text: "\"Here,\" for each of them. Out loud.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "here" }, lean: { living: 1 },
+      { get text() { return rollMany() ? `"Here," for each of them. Out loud.` : `"Here." Say it for him, out loud.`; }, next: "later_back", effects: { cohesion: 5 }, flag: { matter_end: "here" }, lean: { living: 1 },
         get reply() { return visibleLivingCrewCount() ? `You say the first one by yourself. ${new Set(state.dead).size > 1 ? "For the next, " : "It asks you to say again. This time "}${nearlyAlone() ? lastOneName() : "somebody else"} says it at the same time as you. THANK YOU, says the ship. THAT'S EVERYONE.`
           : `You say your own first. Then you say it for each of the others, and the ship waits for you every time. THANK YOU, it says. THAT'S EVERYONE.`; } },
-      { text: "\"They've died. Take them off, please.\"", next: "later_back", effects: { cohesion: 2, integrity: 2 }, flag: { matter_end: "off" }, trust: { elias: 3, lena: 3 },
-        get reply() { return `It asks you to spell them. You had thought that it was a mistake, but it only wants to be certain which ones it's never to say again. You spell them. It gets every letter right the first time, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
+      { get text() { return rollMany() ? `"They've died. Take them off, please."` : `"He's dead. Take him off, please."`; }, next: "later_back", effects: { cohesion: 2, integrity: 2 }, flag: { matter_end: "off" }, trust: { elias: 3, lena: 3 },
+        get reply() { return `It asks you to spell ${rollMany() ? `them` : `it`}. You had thought that it was a mistake, but it only wants to be certain which ${rollMany() ? `ones it's` : `one it's`} never to say again. You spell ${rollMany() ? `them` : `it`}. It gets every letter right the first time, and it says that it's sorry for your loss${visibleLivingCrewCount() ? `, and that it means ${nearlyAlone() ? "both" : "all"} of you` : ``}.`; } },
       { text: "\"You've missed one. What about you?\"", next: "later_back", effects: { cohesion: 5, integrity: 1 }, flag: { matter_end: "ship" }, affinity: { mira: 4, sela: 3 },
         get reply() { return `It takes eleven seconds. ${!nearlyAlone() ? `All down the corridor people have put their heads out to listen.` : lastOneName() ? `${lastOneName()} has stopped in the corridor to listen.` : `You find that you're holding your breath.`} HERE, says the ship.`; } }
     ]

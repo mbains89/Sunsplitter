@@ -123,6 +123,7 @@ was vented with the lower ring is still in there, unless you went in for them. W
 - **The first orders, first telling (a player never meets it on a first run):** Lena's drug cabinet has two keys, and the second was for another doctor, who isn't aboard. Elias wrote the first roster: five names, nobody under fourteen hours, Rourke rubbed out. The vault and the berths ran off one fuse, and one good fuse is left; the other circuit goes on an old line at part power. It is eleven degrees in the berths in both tellings.
 - **Two later questions, first telling:** somebody has written WHO SAID YOU COULD on the window of the observation blister, in grease pencil. Nobody learns who. Over the radio, Vess asks what she'd cost before anybody answers her; the spare reaction mass is spent either way, and she has read the tables since.
 - **What only a second or a third run can order** (`src/other-orders.js`): the lockers in the berths hold nine days of food and a trumpet, packed by people who didn't come. The crew can sleep four nights between the cylinders. Each of them can have a day in command, and they all give it back. Nobody in the tug ever hears an answer, or sees a light: they have been dead for days. The circles can be labeled; number nine feeds six thousand.
+- **The lower ring, every second run:** Sela had borrowed Mira's cutting torch that morning, to open a tin of paint. If she cuts them out with it, it takes her thirty-eight minutes, on the ship's air, and she gives the torch back later, with a circle on the handle.
 - **The good news:** a crew at 80 cohesion or more rounds its reports up, so that you can sleep (`good_news`, drawn by how close they are). Found in Mira's report or on the back of the galley door, by telling.
 - **The drill:** a recorded voice in the galley ceiling that counts down from ten minutes, once, and thanks everybody (drawn, `ten_minutes`). It was made for the ship that was meant to leave. The wire says DRILL.
 - **The galley door** has the days until the window on it, in chalk, once Jiro has given everybody the date: 44, 16, and 5 at the last order. In some runs you have it wiped off, or moved inside the cupboard (drawn, `both`, src/scenes-119.js).
@@ -195,6 +196,10 @@ three every night, for eleven seconds, when the sun side cools. Nobody but Mira 
 **Between the private hours** (every partner; one plays by herself, the others from the corridor, `src/scenes-89.js`): Lena writes a handover sheet for who will look after you.
 Mira keeps a graph of her sleep, and changed the number two bearing on the same day that you stayed. Amara furnishes the house with you.
 Sela puts down an argument for nineteen hundred. Vess talks to you by radio from ten meters away. There was no weather on Dawnbreak, so she used to make some up for the log.
+If you break your word to Lena, Mira, Amara or Sela, there is one more moment after the late crisis, and it's cold: a typed sheet with WHOEVER IS ON WATCH on the last line, "it was
+the bearing", your side of the bed let to a nice family, no argument. It plays even if none of the above had begun. Mira's last hour is junction seventeen, when she hasn't already asked
+her question at the phase board. The ending remembers all of this (`src/partner-endings.js`): it goes to whoever the run was about, shows what became of the sheet, the graph, the
+house, the argument or the radio, and says which promise it was that ended it.
 
 **A real quarrel** (the same, `src/scenes-126.js`): before the late crisis, about something small at home that leans on something this run did, and
 made up afterward, or not. Lena: you let her sleep through her watch. Mira: you said that a valve was shut, with your eyes closed (it was; she checked
@@ -273,6 +278,10 @@ other four's, and each is their own mistake. *Amara* took the wire off the fire 
 Later she puts red tape on everything that's wrong aboard, the Commander included. *Vess* said good night on the radio every night to something that she took for a buoy. It was a salvage drone, and it took that for permission.
 Nobody can die in them. Somebody who trusts the Commander says one thing more: *Amara* has forty liters of beer behind the tanks, for the day of the landing; *Jiro* has kept a list of his own mistakes for eleven years, and he
 always rounds down when he's tired; *Sela* would let other people help; *Vess* thinks that she knows the word that makes the drone let go. It is "Sugarplum".
+
+**The last free hour, and after it** (SUN-WHOLE-STORIES-01, `src/last-hour.js`). It is asked for by whoever has had nothing of the Commander since the late crisis. Mira can ask in any run: the weld behind
+junction seventeen is there whether or not her hand was hurt. So can Amara. With no death between you, she wants to know what she owes you for fetching her out of the lower ring. Whoever is still owed after it has one
+line on the way to supper, from what happened in the run: Lena's chart has a ten on it, for what she cost the vault; Mira has drawn the drive again without the piece you cut off; Tomas has laid one place too many, for the vault.
 
 **The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
 because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared

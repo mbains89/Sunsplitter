@@ -246,7 +246,7 @@ You look where it ought to be today, and there's a lamp there.`
 // SUN-WHOLE-RUN-01: "Nobody hears about this." Sela said that she'd be no use at it, and somebody has the card now.
 function listLeakLine(reader) {
   if (state.flags.list_told !== "kept" || !reader || nearlyAlone()) return "";
-  const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(!sela ? ["elias", "mira", "jiro"] : toldThird() ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
+  const sela = isAlive("sela"), name = crewFirstName(reader), knew = listFinder(toldThird() && sela ? ["elias", "mira", "jiro"] : ["mira", "jiro", "elias"]);
   if (reader === knew) return `You'd said that nobody was to hear about it. So ${name} has waited until everybody else is asleep.\n\n`;
   return sela ? `You'd said that nobody was to hear about it. Then ${name} asked Sela what was on her card, and Sela told ${{ jiro: "him" }[reader] || "her"}. She'd said that she would.\n\n`
     : `You'd said that nobody was to hear about it. Then ${name} got the drawings down off the locker, and the card was rolled up inside.\n\n`;
@@ -367,7 +367,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
   // PRE: LIVES_BEATS.list_lines | WRITES: list_read by choice | DEATH: none | IMAGE: images/sela_card.jpg (people-free), or REUSE the corridor or the door; the card (listCardHtml)
   // None of the three is wrong, and only one of them is what the card says.
   list_lines: {
-    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : "images/sela_card.jpg"); },
+    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : toldAgain() ? "images/corridor_half_dark.jpg" : "images/sela_card.jpg"); },
     text: () => listLinesText(),
     asks: () => isAlive("sela") ? [
       { who: "sela", say: "What do you think they're for?", answer: "Sela: So that the ship would be blessed. I still think that they look very well." },
@@ -407,7 +407,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
           reply: [`You say it at supper, with the card propped up against the pot. They find it one after another, going down the side. Then somebody asks how long it'd take a person to get through the wall.`,
             sela ? { who: "sela", text: `Sela: About ten minutes. Twenty-three times. I have seen the cutter. I would sooner that you heard it from me.` } : `Somebody works it out, on the back of a ration slip. It's about ten minutes, twenty-three times.`] },
         { text: "\"Nobody hears about this.\"", next: "lives_back", flag: { list_told: "kept" }, effects: { cohesion: 1 },
-          reply: [sela && toldAgain() && !toldThird() ? `You put the panel back yourself. One of the screws won't go flush. You'll notice it every time that you walk past.` : `You roll up the drawings, and you put them on top of a locker, where nobody ever looks. You can see the end of them from the table.`,
+          reply: [sela && toldAgain() && !(toldThird() && isAlive("elias")) ? `You put the panel back yourself. One of the screws won't go flush. You'll notice it every time that you walk past.` : `You roll up the drawings, and you put them on top of a locker, where nobody ever looks. You can see the end of them from the table.`,
             sela ? { who: "sela", text: `Sela: I will not bring it up. But I am no use at it. If somebody asks me, I will tell them.` } : `All through supper you can hear yourself not mentioning it.`] }
       ];
       if (sela) opts.splice(1, 0, { text: "\"It's yours to tell, Sela. When you want to.\"", next: "lives_back", flag: { list_told: "hers" }, trust: { sela: 8 }, affinity: { sela: 4 },

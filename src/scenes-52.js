@@ -153,7 +153,7 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       return [
         { text: "\"Lena's is. It's a list for the living.\"", next: "act3_reckoning_pattern", flag: { pair_triage: "chart" }, affinity: { lena: 2, tomas: -1 },
           remember: "ruled Rourke a prognosis, not a name, with Tomas at the hatch",
-          reply: [`"Then I'll keep mine in my pocket," says Tomas. "Good night, Commander." ${own ? "He'd been calling you by your name." : "He goes off along the corridor with one hand on the wall."}`,
+          reply: [`"Then I'll keep mine in my pocket," says Tomas. "Good night, Commander." ${own ? "He had been going to sit down." : "He goes off along the corridor with one hand on the wall."}`,
             `Lena turns the board round again. She looks at the line for a bit, and runs her thumb along it, from one end to the other.`] },
         { text: "\"Tomas's is. Put Rourke on it, by name.\"", next: "act3_reckoning_pattern", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 },
           remember: "put Rourke in Tomas's count by name, in Lena's margin",

@@ -836,7 +836,7 @@ const SPARE_PARAGRAPHS = {
   priority_planet: [110, ["That's a prognosis"]],
   // SUN-FEWER-TAPS-01: the small scenes keep their words, and these paragraphs are left out. To put one back, take it off its list.
   // The number is how many paragraphs the screen may have before anything goes.
-  sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "That's everybody. Nobody has asked", "Anybody can count to twenty-three",
+  sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "Nobody has asked whose blanket", "Anybody can count to twenty-three",
     "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
     "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
   final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
@@ -1977,7 +1977,7 @@ function resolveSceneImageUngated(id, scene) {
   // Crisis / priority_repairs: Amara + Jiro + Mira faces. Fallback when any missing.
   if (id === "crisis" || id === "priority_repairs" || id === "aftermath") {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
-    if (state.flags.crisis === "cut" && map.cut_out) return map.cut_out;
+    if (["cut", "lent"].includes(state.flags.crisis) && map.cut_out) return map.cut_out; // lent: the same hole, cut from the other side (SUN-OTHER-SIDE-01)
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
     // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
     if (id === "crisis" && isAlive("mira")) return "images/mira_warped_hatch.jpg";

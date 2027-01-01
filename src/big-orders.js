@@ -25,8 +25,8 @@ const BIG_NUMBERS = {
   coolant_trade: { by: "coolant", loop: [12, -8, 0], medical: [-8, 10, 0], split: [4, 4, -8] },
   event_cold: { by: "cold", together: [-4, 10, 0], ice: [12, -6, -4], vault: [4, 4, 0] },
   seal_or_food: { by: "feedstock", seal: [14, -4, -8], food: [-8, 4, 14], thin: [4, -2, 4] },
-  crisis: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
-  ring_channel: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
+  crisis: { by: "crisis", cut: [-14, 12, 0], lent: [-2, 12, -12], self: [-8, 10, -8], vent: [8, -18, 8] },
+  ring_channel: { by: "crisis", cut: [-14, 12, 0], lent: [-2, 12, -12], self: [-8, 10, -8], vent: [8, -18, 8] },
   // The voyage. The voice on the radio, and the tug that it comes from.
   transmission: { by: "signal", chase: [-4, 8, -2], ignore: [10, -6, 0], study: [0, 8, -4] },
   tug_lamps: { by: "tug", shut: [0, -8, 12] },
@@ -138,11 +138,11 @@ const SETTLED = {
   rourke_try: { take: 0, told: () => [`It takes forty-three minutes, and Rourke dies anyway. Half of what was on the shelf has gone with him.`, `Lena: I told you. I'm putting him down as tried, though. I'm not putting him down as wasted.`] },
   priority_repairs: { take: 1, next: "crew_walk", told: () => [`You put Mira and Amara on the hull and the life support. Neither of them had ever mended a hull.`, `Elias: That'll hold a month. Then what?`, `Amara: Then we've had a month, love. Hold the torch.`] },
   priority_ration: { take: 1, next: "crew_walk", told: () => [`At supper you're served last. Everybody looks into your bowl. It's half full, like theirs, and after that they start to eat.`, `Lena: If anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient.`] },
-  priority_planet: { take: 0, next: "crew_walk", told: () => [`Mira: I have one. It's a planet, and it hasn't got a star. Fourteen months, if I ever get you any thrust. Jiro would have given you the hour.`, `Elias: I've had worse postings.`, `Mira: Name one.`, `You set the course. Elias thinks about it for the rest of the meeting.`] },
+  priority_planet: { take: 0, next: "crew_walk", told: () => [`Mira: I have one. It's a planet, and it hasn't got a star. Fourteen months, if I ever get you any thrust. Jiro's the navigator. He'd have given you the hour, if he'd got aboard.`, `Elias: I've had worse postings.`, `Mira: Name one.`, `You set the course. Elias thinks about it for the rest of the meeting.`] },
   lead_together: { take: 0, next: () => state.flags.early_side === "evening" ? "competence_watch" : "power_crisis", told: () => [`You say it at supper, and it has to carry. The table was built for forty, and people sit as far apart as they can get.`, `Elias: Together. Is that an order?`, `You tell him that it is. He picks up his plate and moves three places nearer.`] },
   lead_hard: { take: 0, told: () => [`You put up six rules by the galley. By the next shift people keep all six, and it's very quiet at meals.`, `Somebody has added a seventh in pencil. It says PLEASE.`] },
   lead_watch: { take: 0, told: () => [`Elias: Lena. She'd say it to your face. Amara. Sela, though you'd have to ask her. That's three.`, `There are four people it could be. He's looking at something on the wall.`, `By the end of the watch, everybody knows that you asked.`] },
-  cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take Sela. She's half the size of me. She'll go through it like a letter.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
+  cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take Sela. She's half the size of me. She'll go through it like a letter.`, `Sela says that she can wait. Nobody's listening. Amara has her by the back of the collar, and she pushes.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
 };
 function settledHere(id) { return bigRun() && !!SETTLED[id] && !(id === "cut_out" && laterRound()) && ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
 // The one way on, with everything that the settled answer wrote except the ship's numbers.

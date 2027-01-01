@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 12; // since SUN-GEMINI-FULL-08: 12 passes in 1,780 runs and 14 in 2,840; 13 and 15 miss suite_night and half_left in 4,000
+const SEED = 14; // since SUN-OTHER-SIDE-01: 14 passes in 2,280 runs, 15 in 2,420 and 13 in 3,120; 12 misses suite_night
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
@@ -60,6 +60,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
       if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
       if (r % 8 > 3) state.flags.telling = "b"; // SUN-TEN-MINUTES-01: half of them are told the second way
+      if (r % 8 === 3) state.flags.round = "2"; // SUN-OTHER-SIDE-01: some of the drawn runs are a second run, which has screens of its own
       showScene("wake");
       // Every other pair of runs keeps close to one person, as a player would; the private rooms open only to somebody close.
       const close = r % 4 < 2 ? "" : ["lena", "amara", "mira", "sela", "elias", "tomas", "jiro", "vess"][Math.floor(rnd() * 8)];

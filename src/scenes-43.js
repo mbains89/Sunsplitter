@@ -53,17 +53,17 @@ She goes back to the trays. The next row has fifty-eight.`
     onEnter: () => {
       if (!isAlive("amara") || state.promises.amara || !state.romance.amara) return "debt_notice";
     },
-    text: () => `She's tracing the old burn on your forearm like she's reading soil depth.
+    text: () => `You don't get as far as the hatch. She's tracing the old burn on your forearm like she's reading soil depth.
 
 "This is the part where you're meant to make a speech," she says. "Don't. I've heard the speeches. They compost badly."
 
-She props herself on an elbow, all attention, nothing soft about it. "But if you've something true that fits in one line, I'll bank it. One line. I'll hold you to the interest."`,
+She props herself on an elbow, all attention, nothing soft about it. "Every vent on this ship opens outward, love, and you're the one with the lever. Would you ever pull it, with one of us on the wrong side? One line, and make it true. I'll hold you to the interest."`,
     choices: [
       { text: `"I will not vent anyone who is still breathing."`,
         flag: { prom_amara: true },
         remember: "You promised Amara: no one breathing gets vented.",
         next: "prom_r_amara_ag" },
-      { text: `"Not tonight. Not as a pillow gift."`,
+      { text: `"I won't promise what a bad day can take back."`,
         next: "prom_r_amara_ag" }
     ]
   },
@@ -133,15 +133,15 @@ She keeps her back to you for rather longer than it takes to write. "You'll want
     onEnter: () => {
       if (!isAlive("lena") || state.promises.lena || !state.romance.lena) return "debt_notice";
     },
-    text: () => `Her head is on your chest, listening to the heartbeat like it owes her data.
+    text: () => `You don't get as far as the hatch. Her head is on your chest, listening to the heartbeat like it owes her data.
 
-"Baseline sixty-two. Elevated for you." A long exhale. "I'm going to say something true, so notice the setting. When I crash — when, not if — there'll be a moment where keeping me costs a line someone else is on. You'll be tempted. Being loved by a doctor means she's already read that chart."`,
+"Baseline sixty-two. Elevated for you." A long exhale. "I'm going to say something true, so notice the setting. There's one medical line on this ship that still works, and it does one person. When I crash — when, not if — somebody else will be on it. You'll be tempted to pull it out of them and give it to me. Promise me that you won't."`,
     choices: [
       { text: `"I will never kill one of them to keep you."`,
         flag: { prom_lena: true },
         remember: "You promised Lena you would never kill one of them to keep her.",
         next: "prom_r_lena_ag" },
-      { text: `"I won't rehearse that call before I have to make it."`,
+      { text: `"I can't promise that. I don't know what I'd do."`,
         next: "prom_r_lena_ag" }
     ]
   },
@@ -155,7 +155,7 @@ She keeps her back to you for rather longer than it takes to write. "You'll want
     get text() {
       if (!isAlive("lena")) return `The bunk cools at the standard rate.`;
       return state.promises.lena === "made"
-        ? `She stays exactly where she is, which from Lena is a signature. "Good. Charted." Her hand flattens over your sternum once. "Contraindications include loving me stupidly. Read the label twice."`
+        ? `She doesn't move. From Lena that's a signature. "Good. Charted." Her hand flattens over your sternum once. "Contraindications include loving me stupidly. Read the label twice."`
         : `"Honest. Bad medicine, but honest." She sits up and the doctor comes back on shift between one breath and the next. "The correct dose of me is: not at that price. I've charted worse."`;
     },
     choices: [ { text: "Go, before the coat is fully buttoned.", next: "debt_notice" } ]

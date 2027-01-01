@@ -17,6 +17,7 @@ const OPINION_REASONS = [
   [f => f.crisis === "vent", { lena: -20, tomas: -18, mira: -12, jiro: -8 }, "You let the air out of the lower ring, with people in it."],
   [f => f.crisis === "cut", { sela: 6, amara: 6 }, "You cut the lower ring open to get them out."],
   [f => f.crisis === "self", { sela: 6, amara: 6 }, "You went into the lower ring yourself to get them out."],
+  [f => f.crisis === "lent", { sela: 6, amara: 6 }, "You gave the lower ring everybody's air, so that they could get out."], // SUN-OTHER-SIDE-01
   [f => f.leadership === "together", { elias: -6 }, "You ask everybody before you give an order."],
   [f => f.leadership === "hard", { amara: -10, tomas: -10, elias: 8 }, "You run the ship on hard rules."],
   [f => f.leadership === "watch", { lena: -12, mira: -12, tomas: -12, amara: -16, sela: -12 }, "You asked for the names of people who talk about you."],
@@ -140,7 +141,7 @@ const OPINION_AFTER = {
 function opinionEndingLine(near = {}) {
   if (nearlyAlone()) return "";
   // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
-  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who));
+  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who) && !(state.romance[who] && state.promises[who] === "broken"));
   const names = list => inWords(list.map(crewFirstName));
   const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${names(sure)} stood by you.` : `Nobody has said that they stood by you.`;
   return [stood, ...no.slice(0, 2).map(who => OPINION_AFTER[who]), no.length > 2 ? `${names(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");

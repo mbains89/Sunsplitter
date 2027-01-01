@@ -83,8 +83,8 @@ function arcNext(who) {
   const f = state.flags, arc = arcOf(who), cold = closeCold(who);
   if (!cold && !f[`date_${who}`]) return homeWaits(who) ? null : "date"; // SUN-WHOLE-RUN-02: after the hour that hurt (src/scenes-141.js) she has that to talk about first, and perhaps no hands
   if (f.close === who || !f.close && arcPartners().length < 2) return null;
-  if (!arc.close_did) return cold ? null : "close";
-  if (cold) return arcCrisisOver() && !arc.close_end && who !== "vess" ? "late" : null;
+  if (cold) return arcCrisisOver() && !arc.close_end && who !== "vess" ? "late" : null; // SUN-ROMANCE-ARCS-01: also if nothing had begun
+  if (!arc.close_did) return "close";
   if (!arc.quarrel) return visibleLivingCrewCount() >= 3 ? "quarrel" : arcCrisisOver() && !arc.close_end ? "late" : null;
   if (!arcCrisisOver()) return null;
   return !arc.mend ? "mend" : !arc.close_end ? "late" : null;
@@ -177,7 +177,7 @@ function closingOthersLine(title, near) {
   if (!near || near.away || !near.partner) return "";
   const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
   if (!others.length) return "";
-  const names = whatRemainsJoinNames(others), one = others.length === 1;
+  const names = inWords(others.map(crewFirstName)), one = others.length === 1;
   if (title === "The Quiet Ship") return `\n\n${names} ${one ? "was" : "were"} on your other side. Nobody had to ask whose turn it was.`;
   if (title === "Landfall") return `\n\n${names} ${one ? "has" : "have"} come round to your other side, out of the wind. There's one blanket, and it's been round everybody twice.`;
   if (title === "The Way Back") return ` ${names} ${one ? "has" : "have"} your other side, and nobody has had to ask for room.`;

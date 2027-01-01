@@ -100,6 +100,7 @@ She comes with her head back against the stars and her mouth open, looking furio
 Elias: I know how you got your seat on this ship. It was somebody else's. You made a decision on the ground, and they aren't here. I have the records.${{
       vent: `\n\nElias: When the lower ring had to be vented, you gave the order yourself. You didn't look round for help. So I've kept them quiet.`,
       cut: `\n\nElias: I kept them quiet over the lower ring too. You spent the hull on two people. I counted it.`,
+      lent: `\n\nElias: At the lower ring you spent our air on two people. I'd have done that sum the other way. I've still got the headache.`, // SUN-OTHER-SIDE-01
       self: `\n\nElias: You went into the lower ring yourself. I know what it cost. That goes on the other side of the page. It doesn't fill it.`
     }[state.flags.crisis] || ``}
 
@@ -160,8 +161,8 @@ No one living claims the discovery as a conversation. The board simply reports t
       return [
         { text: "Go and look for whoever is calling.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward the place where the voice is loudest, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel. Don't talk to me."` }] },
         ...(heardElias ? [] : [{ text: "Not yet. First hear what Elias has on file about you.", next: "history_elias", alive: "elias" }]),
-        { text: "Don't go. Stay on course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You log the carrier and hold course. The string keeps repeating under the entry.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
-        { text: "Stay on course, and have Mira work out who it is.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }
+        { get text() { return state.flags.planet === "committed" ? "Don't go. Stay on course." : "Don't go. Keep the fuel."; }, next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You log the carrier, and you don't turn. The string keeps repeating under the entry.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
+        { get text() { return state.flags.planet === "committed" ? "Stay on course, and have Mira work out who it is." : "Don't go. Have Mira work out who it is."; }, next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }
       ];
     }
   },

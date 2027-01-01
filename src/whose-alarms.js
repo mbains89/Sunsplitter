@@ -95,11 +95,14 @@ function lastAlarms(slot) {
   const had = String(last.calls_had || last.calls_drawn).split("-");
   return CALL_KEYS.filter(who => had.includes(who) || last[OWN_ALARMS[who]]).join("-") || null;
 }
+const ALWAYS_TOLD = ["sela", "lena", "elias"], ALWAYS_TOLD_WAIT = { sela: 3, lena: 6, elias: 6 }; // in stories told since
 function drawAlarms() {
   const f = state.flags, was = callsOf("alarms_was"), turn = keys => drawnOrder([...keys]).split("-").sort((a, b) => was.includes(a) - was.includes(b));
   const two = turn(Object.keys(EVENT_GROUPS.calls.entries)).slice(0, 2), [call, own] = turn(Object.keys(OWN_ALARMS));
   f.calls_left = f.calls_drawn = drawnOrder([...two, call]);
   const told = String(f.own_was || "").split("-").filter(Boolean), waited = who => { const at = told.findIndex(key => ownWho(key) === who); return at < 0 ? told.length : at; };
-  const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || waited(b) - waited(a)).slice(0, OWN_DRAW - 2);
+  // SUN-WHOLE-STORIES-01: Lena's illness, Elias's file and Sela's circles are in every run already, so those three wait longer for a quiet one.
+  const wait = who => waited(who) - (ALWAYS_TOLD_WAIT[who] || 0);
+  const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a)).slice(0, OWN_DRAW - 2);
   f.own = [OWN_ALARMS[own], ...quiet.map(who => quietStory(who, told))].join("-");
 }
