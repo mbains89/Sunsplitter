@@ -74,12 +74,13 @@ The screen by the door would like three hundred and forty-one people to come and
     get text() {
       if (toldAgain()) return TOLD_AGAIN.competence_watch(); // SUN-SECOND-TELLING-04
       let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
-      if (isAlive("mira")) t += `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
-      if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
-      if (isAlive("amara")) t += `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
-      if (isAlive("lena")) t += `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
-      if (isAlive("sela")) t += `Sela has been along the whole of the cold rack in thick gloves. Two of the canisters had begun to warm up, and nobody had noticed. "They are cold again," she says. "It was not difficult. It was only slow."\n\n`;
-      t += `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
+      const say = {};
+      if (isAlive("mira")) say.mira = `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
+      if (isAlive("jiro")) say.jiro = `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
+      if (isAlive("amara")) say.amara = `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
+      if (isAlive("lena")) say.lena = `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
+      if (isAlive("sela")) say.sela = `Sela has been along the whole of the cold rack in thick gloves. Two of the canisters had begun to warm up, and nobody had noticed. "They are cold again," she says. "It was not difficult. It was only slow."\n\n`;
+      t += voicesInTurn(say, 3) + `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
       return t;
     },
     choices: [

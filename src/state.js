@@ -910,6 +910,14 @@ function lateWear(id) {
   updateStats(worn);
 }
 
+// SUN-EVERY-SCENE-03: a round of remarks where everybody has one. `most` of them are said, in the order of the list. Who goes round from
+// run to run; whoever is in `due` is always heard.
+function voicesInTurn(say, most, due = []) {
+  const here = Object.keys(say), first = here.filter(who => due.includes(who)), rest = here.filter(who => !first.includes(who));
+  const at = runRound() * most % (rest.length || 1), now = [...first, ...rest.slice(at), ...rest.slice(0, at)].slice(0, most);
+  return here.filter(who => now.includes(who)).map(who => say[who]).join("");
+}
+
 function lateWearText(id, raw) {
   if (!wearsAt(id) || !lateWearTakes(id)) return raw;
   return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you

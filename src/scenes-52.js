@@ -1,14 +1,8 @@
 // Sunsplitter — scenes-52.js
 // 0.28.1c size hygiene. Pure mechanical. crewpairs: pairs + warmth
 // Strict scene shape only: text | choices | onEnter | image
-// SUN-EVERY-SCENE-03: four of them speak at supper, in the order that they always did. Whoever has something of this run to say is one
-// of them, and the others go round from run to run.
-function mealVoices(say) {
-  const here = Object.keys(say), due = here.filter(who => who === "elias" && livesMealLine() || who === "amara" && /pepper/.test(say[who]));
-  const rest = here.filter(who => !due.includes(who)), at = runRound() * 4 % (rest.length || 1);
-  const now = [...due, ...rest.slice(at), ...rest.slice(0, at)].slice(0, 4);
-  return here.filter(who => now.includes(who)).map(who => say[who]).join("");
-}
+// SUN-EVERY-SCENE-03: four of them speak at supper. Whoever has something of this run to say is one of them (voicesInTurn, src/state.js).
+function mealVoices(say) { return voicesInTurn(say, 4, [livesMealLine() && "elias", /pepper/.test(say.amara) && "amara"]); }
 
 registerScenes({
 
