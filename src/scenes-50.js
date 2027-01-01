@@ -17,7 +17,7 @@ function amaraOwesChoices() {
     !ring ? { text: "\"Nothing. I came to sit.\"", next: afterHour("amara"), trust: { amara: 4 }, reply: [{ who: "amara", text: `She thinks about that. "Well, then. Sit," says Amara. ${wary ? `"Love," she says, a good while after.` : `She has to go and see to the kettle for a bit.`}` }] } :
     { text: "\"You don't owe me a thing.\"", next: afterHour("amara"), trust: { amara: 4 }, reply: [{ who: "amara", text: `She thinks about that. Then she licks her thumb, and rubs out something on the table that was never there. "Gone," says Amara. ${wary ? `"Love," she says, a good while after.` : `She has to go and see to the kettle for a bit.`}` }] },
     { text: "\"Tell me something about you.\"", next: afterHour("amara"), affinity: { amara: 5 }, reply: [{ who: "amara", text: `"About me?" says Amara. It takes her two goes. There were twenty-two stairs up to her house, in Lagos, with a light that never worked. She's still telling you when the tea's cold.` }] },
-    { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }
+    { text: "Say nothing. Drink your tea.", next: afterHour("amara"), flag: { said_pot: "tea" }, reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }
   ];
 }
 // SUN-WEAKEST-TEN-01: a partner, and nobody's death between you. Mira has asked for the key to the house in Lagos. Amara keeps it, whichever you say.
@@ -26,7 +26,7 @@ const AMARA_KEY_TEXT = `Amara: Sit down, love. I'll make the tea.
 
 There's a key on the table, on its cord. It's big and old, and she always has it round her neck. There's a mark where it was.
 
-Amara: It's for my door, in Lagos. There isn't a door. Mira wants it for the water pump, because there's no steel like it aboard, and she asked me very nicely. I can't say yes, and I can't think of one good reason to say no.
+Amara: It's for my door, in Lagos. There isn't a door. Mira wants the steel for the water pump, and she asked me very nicely. I can't say yes, and I can't think of one good reason to say no.
 
 Amara: So you say it. Does Mira get my key?`;
 function amaraKeyChoices() {
@@ -86,15 +86,15 @@ registerScenes({
       // No death to absolve: the cup, or her stay choice. The ledger is behind the stay, as always.
       if (!firstDeathOnYou()) {
         if (!state.romance.amara) return [...amaraOwesChoices(), ...crisisVisit("amara")]; // SUN-CRISIS-AFTER-01, src/scenes-101.js
-        const c = amaraKeyAsked() ? amaraKeyChoices() : [ { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] } ];
+        const c = amaraKeyAsked() ? amaraKeyChoices() : [ { text: "Say nothing. Drink your tea.", next: afterHour("amara"), flag: { said_pot: "tea" }, reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] } ];
         c.push(...crisisVisit("amara"));
         if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
         return c;
       }
       const c = [
-        { text: "\"Tell me that it wasn't my fault.\"", next: afterHour("amara"), reply: [{ who: "amara", text: `"I will not," says Amara. "I've the one rule about this kettle, and it's that nobody lies next to it." She fills up your cup, all the same.` }] },
-        { text: "\"What do I owe?\"", next: afterHour("amara"), reply: [{ who: "amara", text: `"Breakfast," says Amara. "With the rest of them, sitting down, every day. You can work up from there."` }] },
-        { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }
+        { text: "\"Tell me that it wasn't my fault.\"", next: afterHour("amara"), flag: { said_pot: "fault" }, reply: [{ who: "amara", text: `"I will not," says Amara. "I've the one rule about this kettle, and it's that nobody lies next to it." She fills up your cup, all the same.` }] },
+        { text: "\"What do I owe?\"", next: afterHour("amara"), flag: { said_pot: "owe" }, reply: [{ who: "amara", text: `"Breakfast," says Amara. "With the rest of them, sitting down, every day. You can work up from there."` }] },
+        { text: "Say nothing. Drink your tea.", next: afterHour("amara"), flag: { said_pot: "tea" }, reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }
       ];
       // SUN-ROMANCE-ARC-04 (L-050): a partner may stay past the light; her ledger is behind it.
       if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });

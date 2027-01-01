@@ -89,13 +89,13 @@ function sharedEndingLine(near, title = "") {
 function coldOpening(who) { return `${crewFirstName(who)} used to look for you at the end of the watch.`; }
 function coldReason(who) {
   const f = state.flags, last = LIVING_CREW_KEYS.find(key => orderedIn(key, "lost the shared medical line to Lena")); // not prom_line_other: Amara's test writes that over
-  if (state.promises[who] === "broken") return {
+  if (state.promises[who] === "broken" && !(who === "elias" && f.file_late)) return { // as in closestLiving: he and you put it right
     lena: `That stopped when you ${last ? `let ${crewFirstName(last)} die to keep her` : `let somebody die to keep her`}. She'd asked you for one thing, and it was that you wouldn't.`,
     mira: `That stopped when you gave everybody's vote to a rule book. You'd told her that whoever was alive would decide.`,
     amara: `That stopped when you opened a vent with somebody breathing behind it. You'd given her your word.`,
     sela: `That stopped when you let frightened people take the vault away from her. You'd told her that you wouldn't.`,
     elias: `That stopped over the recording from Deck Four. He'd asked to have it from you, first and whole, and he didn't get it.`,
-    tomas: f.crisisPath === "breath" || state.crisisPath === "breath" ? `That stopped when you sent people into the trunks. You'd promised him that the vault would pay first.` : `That stopped when you took the heat out of the berths to save the vault. You'd promised him that people would come first.`
+    tomas: f.crisisPath === "breath" || state.crisisPath === "breath" ? `That stopped when you sent people into the trunks. You'd promised him that the vault would pay first.` : `That stopped when you sent the vault's heat through the berths to save it. You'd promised him that people would come first.`
   }[who] || `That stopped, and you both know when.`;
   if (who === "sela" && f.sun_doctrine === "scrubbed") return `That stopped on the day that you painted over her circles.`;
   if (who === "tomas" && hasMark("tomas", "broke")) return `That stopped on the day that he told you he was going to pieces, and you told him about the future.`;

@@ -29,7 +29,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = 
   ${body} })())`, 100_000));
 
 const draws = run(`
-  const firsts = new Set(), people = {}; let last = null;
+  const firsts = new Set(), people = {}; let last = null; beginFreshCampaign({ persist: false }); // SUN-FEWER-EMERGENCIES-01: somebody's first run has fewer, and a check of its own (first-run)
   for (let i = 0; i < 300; i++) { Math.random = seededRandom(i * 97 + 5); beginFreshCampaign({ persist: false }); const f = state.flags, calls = f.calls_drawn.split("-"), own = f.own.split("-"), mine = own.find(key => OWN.some(who => OWN_ALARMS[who] === key));
     const two = calls.filter(who => DEADLY.includes(who)), four = [...calls.filter(who => OWN_ALARMS[who]), ownWho(mine)];
     if (calls.length !== 3 || two.length !== 2 || new Set(four).size !== 2) bad.push(i + " drew " + f.calls_drawn + " and " + f.own);

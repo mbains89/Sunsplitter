@@ -121,6 +121,7 @@ function crewRomance(who) {
     if (who === "tomas" && eveningWalkIn() && !crewEveningsOver()) return ["", "There may be a night with him and Amara, if you go to the growing bay late.", true];
     return ["", "There's no romance with him, only friendship."];
   }
+  if (romance.sela && who === "sela" && selaPaintedOut() && promises.sela !== "broken") return ["it's over", "You were together. That stopped on the day that you painted over her circles."]; // call 4170
   if (romance[who]) return ["together", promises[who] === "broken" ? "You're together, and you broke your promise to her." : "You're together."];
   if (promises[who] === "broken" && who === "amara" && romance.amara_tomas) return ["let down", "You've had a night with her and Tomas, and you broke your promise to her."];
   if (promises[who] === "broken") return ["let down", "You broke your promise to her. Nothing can begin between you now, in this run."];
@@ -130,6 +131,7 @@ function crewRomance(who) {
   if (hasMark(who, "declined")) return ["you said no", "She asked, and you said no. That's settled, for this run."];
   if (hasMark(who, "held_only")) return ["stayed close", "You stayed with her for an evening, and left it there. That's settled, for this run."];
   if (who === "amara" && romance.amara_tomas) return ["a night, with Tomas", "You've had a night with her and Tomas."];
+  if (who === "lena" && livesLove() && !isAlive("elias") && !romanceOpen(who)) return ["was with Elias", "She was with Elias, and he's dead. She isn't looking for anybody else."]; // call 4171
   if (!romanceOpen(who)) return ["with somebody", `${her} is with somebody else.`];
   if (who === "vess") return ["romance open", "Romance is open. She'll ask you herself.", true];
   if (!eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
@@ -201,8 +203,8 @@ function crewHistoryHtml(who) {
   const past = done.slice().reverse(), rest = past.slice(CREW_HOURS_SHOWN); // the newest first: that is what is looked for
   const marks = alive ? crewMarkWords(who) : "";
   const card = html => `<section class="crew-card">${html}</section>`; // SUN-PLAIN-SCREENS-01
-  return card(`<h3>You and ${escapeHtml(her)}</h3>` +
-    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` + (alive ? opinionWhyHtml(who) : "")) +
+  const stands = [alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ");
+  return (alive || stands ? card(`<h3>You and ${escapeHtml(her)}</h3><p class="crew-stand">${stands}</p>` + (alive ? opinionWhyHtml(who) : "")) : "") +
     (alive ? card(`<h4>What's left</h4>${ahead.length ? `<ul class="crew-ahead">${ahead.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : `<p class="crew-none">Nothing more that you can start, in this run.</p>`}`) : "") +
     card(`<h4>What you've done</h4>` +
     (done.length ? `<ol class="crew-past" reversed>${past.slice(0, CREW_HOURS_SHOWN).map(row).join("")}</ol>${rest.length ? `<details class="crew-past-more"><summary>Show ${rest.length} more</summary><ol class="crew-past">${rest.map(row).join("")}</ol></details>` : ""}` : `<p class="crew-none">No time alone together yet.</p>`) +

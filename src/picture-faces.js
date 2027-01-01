@@ -55,6 +55,6 @@ function pictureFaces(src) { return PICTURE_FACES[String(src || "").split("/").p
 
 // SUN-SCREENS-02: the same for three endings, which have nobody in them: what each is a picture of. Under a long page Landfall was black,
 // with the ship and the light in the ice behind the words (cinematicUp, src/engine-opening.js).
-Object.assign(PICTURE_FACES, { ending_landfall_ice: [28, 60], ending_ship: [46, 78], ending_way_back: [45, 77] });
+Object.assign(PICTURE_FACES, { ending_landfall_ice: [28, 60], ending_ship: [46, 78], ending_way_back: [45, 77], ending_fracture: [33, 60] });
 // SUN-GPT-PICTURES-09
 Object.assign(PICTURE_FACES, { slate_found: [10, 24], tap_flood: [12, 27], tomas_bare_racks: [6, 30], aftermath_lena: [3, 27] });

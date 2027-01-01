@@ -139,9 +139,9 @@ No one says anything for a bit.`;
   },
 
   // PRE: act1 draw | WRITES: cold by choice; declared integrity, supplies, cohesion, embryos | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_5.jpg (people-free)
+  // IMAGE: REUSE images/corridor_half_dark.jpg (people-free)
   event_cold: {
-    image: "images/corridor_pressure_5.jpg",
+    image: "images/corridor_half_dark.jpg",
     text: () => {
       // SUN-GRIPPING-ALARMS-01: the cold is somebody's. Sela has stopped shivering, and she thinks that it's good news.
       let t = `The heat goes off at ten at night. By eleven there's frost on the inside of the galley hatch${isAlive("sela") ? `, and you can't hear Sela's teeth any more.\n\nSela: I have stopped being cold.` : `.`}`;

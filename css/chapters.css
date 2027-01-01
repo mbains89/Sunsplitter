@@ -1,0 +1,31 @@
+/* SUN-CHAPTERS-01 — the page between two chapters (src/chapters.js). */
+#chapter-page { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); color: var(--text); line-height: 1.45; }
+#chapter-page.hidden { display: none; }
+#chapter-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#chapter-body > :not(.chapter-top) { box-sizing: border-box; width: 100%; max-width: 35rem; margin-left: auto; margin-right: auto; padding-left: 18px; padding-right: 18px; }
+.chapter-top { position: relative; height: 34vh; min-height: 170px; overflow: hidden; }
+.chapter-top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.chapter-top::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, var(--bg)); }
+.chapter-top > div { position: absolute; z-index: 1; right: 0; bottom: 4px; left: 0; box-sizing: border-box; max-width: 35rem; margin: 0 auto; padding: 0 18px; }
+.chapter-top p { margin: 0; color: var(--text); font-size: 0.92rem; }
+.chapter-top h2 { margin: 0; color: var(--bright); font-size: 1.75rem; font-weight: 600; line-height: 1.15; outline: none; }
+#chapter-body h3 { margin-top: 20px; margin-bottom: 4px; color: var(--dim); font-size: 0.95rem; font-weight: 600; }
+#chapter-body ul { margin-top: 0; margin-bottom: 0; list-style: none; }
+.chapter-orders li, .chapter-threads li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.chapter-orders li:last-child, .chapter-threads li:last-child { border-bottom: 0; }
+.chapter-orders li > span { display: block; color: var(--dim); font-size: 0.9rem; }
+.chapter-orders b, .chapter-threads b { color: var(--bright); font-weight: 600; }
+.chapter-orders p, .chapter-threads p { margin: 3px 0 0; font-size: 0.95rem; }
+.chapter-orders p span { margin-right: 14px; white-space: nowrap; }
+.chapter-orders .up { color: var(--ok); }
+.chapter-orders .down { color: var(--danger); }
+.chapter-ship { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chapter-ship b { display: block; color: var(--bright); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.chapter-ship span, .chapter-ship em { display: block; color: var(--dim); font-size: 0.85rem; font-style: normal; }
+.chapter-next { margin-top: 22px; margin-bottom: 20px; }
+.chapter-next p, .chapter-next span { margin: 0; color: var(--dim); font-size: 0.92rem; }
+.chapter-next b { display: block; color: var(--bright); font-size: 1.2rem; font-weight: 600; }
+.chapter-bar { padding: 10px 18px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--border); background: var(--panel); }
+.chapter-bar p { margin: 0 0 8px; color: var(--dim); font-size: 0.9rem; text-align: center; }
+.chapter-bar > div { display: flex; gap: 10px; max-width: 35rem; margin: 0 auto; }
+.chapter-bar .btn { flex: 1; min-width: 0; min-height: var(--touch); margin: 0; }
