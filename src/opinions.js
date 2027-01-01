@@ -24,6 +24,8 @@ const OPINION_REASONS = [
   [f => f.priority === "repairs", { mira: 6, amara: -4 }, "You put the ship first, on the first day."],
   [f => f.priority === "ration", { elias: 6, amara: -4 }, "You cut everybody's food on the first day."],
   [f => f.priority === "planet", { sela: 6, mira: -4 }, "You picked a planet before you'd mended the ship."],
+  [f => f.priority === "sleep", { lena: 6, elias: -4 }, "You told everybody to go to sleep, on the first day."], // SUN-OTHER-ORDERS-01
+  [f => f.priority === "count", { jiro: 4, mira: 4, sela: -4 }, "You had other people's lockers opened, on the first day."],
   [f => f.vault_priority === "living", { lena: 6, jiro: -4 }, "You said that the crew comes before the vault."],
   [f => f.vault_priority === "future", { elias: 6, lena: -4 }, "You said that the vault comes before the crew."],
   [f => f.stores === "seize", { elias: 6, amara: -4 }, "You had people's lockers searched for food."],
@@ -34,6 +36,8 @@ const OPINION_REASONS = [
   [f => f.feedstock === "food", { amara: 6, mira: -4 }, "You made food out of what could have sealed the hull."],
   [f => f.signal === "chase", { amara: 6, elias: -4 }, "You turned the ship round for a voice on the radio."],
   [f => f.signal === "ignore", { elias: 6, amara: -4 }, "You heard a voice on the radio, and you kept going."],
+  [f => f.signal === "answer", { amara: 6, mira: -4 }, "You talked to a voice on the radio that couldn't hear you."],
+  [f => f.signal === "light", { jiro: 6, elias: -4 }, "You left food and a lamp behind for a voice on the radio."],
   [f => f.elias_power === "high", { amara: -8, lena: -6, elias: 4 }, "You gave Elias the keys to the guns."],
   [f => f.power === "cut", { sela: -10 }, "You turned off her lamp."],
   [f => f.past === "threatened", { elias: -14 }, "You threatened him over your file."],

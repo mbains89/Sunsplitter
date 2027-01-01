@@ -34,7 +34,7 @@ const HANDS_LEAN = {
 };
 
 function handsMotion() {
-  const power = state.flags.vault_sacrifice === "future" ? "cold" : "warm", keys = isAlive("elias") && state.flags.elias_power ? "keys" : "";
+  const power = state.flags.vault_sacrifice === "future" ? "cold" : "warm", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
   return inTelling([keys, "aloud"], [power], ["aloud"]).find(Boolean);
 }
 const handsScore = (who, motion) => (state.trust[who] || 0) + (state.affinity[who] || 0) / 2 + HANDS_LEAN[motion][who];
