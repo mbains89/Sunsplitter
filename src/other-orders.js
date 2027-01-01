@@ -112,7 +112,7 @@ const OTHER_ORDERS = {
   },
   // SUN-CHANGE-PLACES-01: the same argument, from the other chair. What comes of it: change_places (scenes-26.js).
   faction_split: {
-    3: { key: "places", instead: c => c.flag.reckon === "public" && !c.flag.side, row: [-2, 12, -6], aliveAll: ["lena", "elias"], next: "change_places", text: `Change places. Argue for the other side.`,
+    3: { key: "places", instead: c => c.flag.reckon === "public" && !c.flag.side, row: [-2, 12, -6], aliveAll: ["lena", "elias"], when: () => supperSide("future").includes("elias"), next: "change_places", text: `Change places. Argue for the other side.`,
       reply: () => [`Nobody moves. Then somebody picks up a bowl, and then they all do. It takes some time, because there's a coat on the back of every chair.`] }
   },
   sun_payoff: {

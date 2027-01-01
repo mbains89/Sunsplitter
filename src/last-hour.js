@@ -102,7 +102,8 @@ const LEFT_SHOWN = 2, LEFT_ENTRIES = 3; // on a screen that already opens with a
 // How one of them is now (ownNow) has one line at the supper. It goes to whoever has had nothing of you since the late crisis, if it can.
 function nowAtSupper() {
   if (ownNow(state.flags.supper_now)) return state.flags.supper_now;
-  const due = who => { const had = hoursHad(who); return had ? !!had.late * 1000 + had.all : 0; };
+  const paid = (crisisPaid() || {}).who; // SUN-CRISIS-AFTER-01: they have something else to say there
+  const due = who => { const had = hoursHad(who); return (had ? !!had.late * 1000 + had.all : 0) + (who === paid ? 1e6 : 0); };
   return CREW_ORDER.filter(who => who !== "mira" && ownNow(who)).sort((a, b) => due(a) - due(b))[0] || (fileFactionLine() || !ownNow("mira") ? "" : "mira");
 }
 // Those who've had nothing of you since the late crisis, the hour off included, and aren't the supper's one.
@@ -110,7 +111,12 @@ function leftOwed(until) {
   if (nearlyAlone() || !state.flags.junctionChoice || crewWasAt("final_choice")) return [];
   return CREW_ORDER.filter(who => LEFT_LINES[who] && isAlive(who) && !withYou(who) && who !== nowAtSupper() && state.flags.junctionChoice !== who)
     .map(who => ({ who, had: hoursHad(who, until) })).filter(({ had }) => had && !had.late).sort((a, b) => a.had.all - b.had.all).slice(0, LEFT_SHOWN)
-    .map(({ who }) => ({ who, text: LEFT_LINES[who](state.flags) }));
+    .map(({ who }) => ({ who, text: LEFT_LINES[who](state.flags), ...leftHour(who) }));
+}
+// SUN-FREE-TIME-RETURNS-01: somebody who has nothing to say but how you two stand has the last hour that you spent with them instead (src/hang-back.js).
+function leftHour(who) {
+  const word = LEFT_LINES[who](state.flags) === LEFT_LINES[who]({}) && !(who === "sela" && hourAskedSela()) && hangBackNext(who);
+  return word ? { word, text: smallLine(word).text } : {};
 }
 // Under the answer to what came before: the first of them at the ship's answer (reply_ready), when that's straight after the hour, and the other at
 // the supper. Otherwise both at the supper, as far as there's room.
@@ -120,5 +126,7 @@ function tellLeftOwed(at) {
   if (at !== "reply_ready" && nowAtSupper()) state.flags.supper_now = nowAtSupper();
   const early = at !== "reply_ready" && hour >= 0 && entries.findIndex(entry => entry.s === "reply_ready") > hour && leftOwed("reply_ready")[0];
   const room = at === "reply_ready" || early ? 1 : Math.max(1, LEFT_ENTRIES - said.length);
-  pendingChoiceReply = [...said, ...leftOwed().filter(line => !early || line.who !== early.who).slice(0, room)];
+  const told = leftOwed().filter(line => !early || line.who !== early.who).slice(0, room);
+  told.forEach(({ word }) => { if (word) hangBackTold(word); });
+  pendingChoiceReply = [...said, ...told.map(({ who, text }) => ({ who, text }))];
 }
