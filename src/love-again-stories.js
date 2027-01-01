@@ -73,7 +73,7 @@ She stands in front of you both, with a pencil.
 She looks at the bearing. She looks at you. She gives you each about the same time.
 
 "It's one of you," she says. "I can't put the old one back. We'd shake to pieces. So you'd have to stay away. Four nights would do it." ${others.length
-        ? `She turns the pencil round. "You'd be at ${crew[others[0]].first}'s, I expect. That doesn't change the result. I only notice that I know how far it is. It's thirty-one meters."`
+        ? `She turns the pencil round. "${state.flags.bunks ? `You'd still have ${crew[others[0]].first}, in the big bed, I expect.` : `You'd be at ${crew[others[0]].first}'s, I expect.`} That doesn't change the result. I only notice that I know how far it is. It's thirty-one meters."`
         : `She turns the pencil round. "I don't want to do it," says Mira. "That isn't a result. I thought that you should have it anyway."`}`;
     },
     replies: [
@@ -172,7 +172,7 @@ She sits down, very straight, and looks at her page.
 
 She puts one finger on the next line, so as not to lose it.
 
-"When I was small there were several people whose work it was to know if I was cold. They were kind, and they were nearly always right. I do not want you to be another of them." ${others.length ? `She turns the page over. "The second item is ${crew[others[0]].first}," she says. "I like her. I found it out from a sock. I would rather have found it out from you." ` : ``}She moves the plate one inch toward you. "I believe that it is your turn," says Sela.`;
+"When I was small there were several people whose work it was to know if I was cold. They were kind, and they were nearly always right. I do not want you to be another of them." ${others.length && !state.flags.bunks ? `She turns the page over. "The second item is ${crew[others[0]].first}," she says. "I like her. I found it out from a sock. I would rather have found it out from you." ` : ``}She moves the plate one inch toward you. "I believe that it is your turn," says Sela.`;
     },
     replies: [
       [{ who: "sela", text: `You say that you were being kind. She says that so were they. It goes on until ten to eight. At one point she picks up the plate, and looks at it, and puts it down. "I understand the plate now," says Sela. She's out of breath. "Are we still," she says, and stops. You tell her yes.` }],
@@ -269,7 +269,7 @@ She has a form on her knee. It's the one for the end of a watch. She has put the
       [/Mira is on the deck at junction seventeen[^\n]*/, `All that you can see of Mira is her boots. The rest of her is inside the wall, at junction seventeen, with a lamp. "Pass me the small one," she says, and a hand comes out. You don't know which small one. You give her all of them.`],
       [/She has put a folded coat on the deck[^\n]*/, `She comes out backward, with solder in her hair. There's a second lamp, and it isn't for her.`],
       [`She does it with the hand that can still feel heat.`, `She comes out backward, with solder in her hair. She has been soldering with the hand that can still feel heat.`],
-      [/Mira: There's a weld behind this\.[^\n]*/, `Mira: There's a bad weld in there, and it's mine. I did it in the dark, on the bad day, and I ran out of filler halfway. I give it sixty percent, as far as landfall. There's a box for that in the log, and I've left it empty. I've never left a box empty.`],
+      [/Mira: There's a weld behind this\.[^\n]*/, `Mira: There's a bad weld in there, and it's mine. I did it in the dark, on the bad day, and I ran out of filler halfway. I give it sixty percent, for the rest of the way. There's a box for that in the log, and I've left it empty. I've never left a box empty.`],
       [/She gives you the lamp, and moves over[^\n]*/, `She has you take the panel off and put it back, three times, until you can do it with your eyes shut.`],
       [/Mira: This panel comes off in one move\.[^\n]*/, `Mira: Now there are two people who can get at it. If it goes, you'll be halfway here before the alarm has finished.`],
       [/Mira: Your pulse has come down by eight[^\n]*/, `Mira: You're slower at it when I'm watching. So am I. I'm only mentioning it. I'm going to close it up now. Do I log it, and are you staying?`]

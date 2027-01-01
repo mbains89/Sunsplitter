@@ -318,7 +318,7 @@ registerScenes({
         return t;
       }
       if (!cardsOver()) {
-        let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and Tomas has turned the overhead off. The last hand always takes longer to start.\n\n`;
+        let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and Tomas has turned the overhead off. He always takes longer to start the last hand.\n\n`;
         const outcomes = played.map(result => result.split("_")[1]), last = outcomes[outcomes.length - 1];
         const twice = outcomes.length > 1 && outcomes[0] === last;
         t += last === "won" ? (twice ? `"That's two," he says. "Now they'll be careful. It won't help them. Who's next?"` : `"Beginner's luck," he says. "I've seen it kill people. Who's next?"`)
