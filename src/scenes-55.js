@@ -19,7 +19,7 @@ registerScenes({
       t += `The pipe that takes the heat away is full. The vault is seven degrees over, and it's climbing one a shift. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
       if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `"You took it off the vault to keep the ring warm, Commander," says Elias. "I pulled the breaker for you. Now they're both warm."\n\n`;
       if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `"You put the berths in the dark to keep this cold, Commander," says Elias. "I put the lights out for you. It's warm anyway."\n\n`;
-      if (isAlive("amara")) t += `Amara: The easy way is through the ring, and the ring's where we sleep. If that's the order, Commander, you'll say it to our faces.\n\n`;
+      if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. I know that it's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. If that's the order, Commander, you'll say it to our faces.\n\n`;
       if (isAlive("mira")) t += `Mira: Cut the junction outside the hull, and the heat goes out. It's forty minutes' work, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer.\n\n`;
       t += `Or the outer racks could thaw, and soak it up. What's in them would never be any good again.\n\n`;
