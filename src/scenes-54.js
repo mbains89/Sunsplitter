@@ -186,9 +186,10 @@ registerScenes({
     },
     text: () => {
       let t = `The air is clean. You notice it when you wake up, and you haven't got a headache.\n\n`;
-      if (state.flags.breath_word === "given" && isAlive("tomas")) t += nearlyAlone() ? `You gave Tomas your word, and it has held. He hasn't mentioned it again.\n\n` : `You said it in front of everybody, and it has held. When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
-      else if (state.flags.breath_word === "given") t += `You said it out loud, and it has held. ${noLateArrivals() ? "Nobody has gone looking for a name to blame." : "Nobody talks about who came aboard last."}\n\n`;
-      else if (state.flags.breath_word === "refused") t += `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
+      if (state.flags.breath_word === "given" && isAlive("tomas")) t += nearlyAlone() ? `You gave Tomas your word, and it has held. He hasn't mentioned it again.\n\n` : `${state.flags.breath_list ? "You tore that list down in front of everybody, and nobody has put up another one." : "You said it in front of everybody, and it has held."} When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
+      else if (state.flags.breath_word === "given") t += `${state.flags.breath_list ? "You tore that list down, and nobody has put up another one." : "You said it out loud, and it has held."} ${noLateArrivals() ? "Nobody has gone looking for a name to blame." : "Nobody talks about who came aboard last."}\n\n`;
+      else if (state.flags.breath_word === "refused") t += state.flags.breath_list && !nearlyAlone() ? (breathLate().length ? `That list is still up by the mask locker. Somebody has added one more name under the line, and it's in the same handwriting as the rest. It's their own.\n\n` : `That list is still up by the mask locker. Nobody ever drew the line. Somebody has taken the ruler away.\n\n`)
+        : `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
       // this path (the Custody quote-back is in custody_after, so a run renders at most one of them).

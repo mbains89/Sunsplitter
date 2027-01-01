@@ -103,7 +103,7 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
     if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) say.sela = `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
     if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.`;
-    return (t + mealVoices(say)).trim();
+    return (t + mealVoices(say)).trim() + mealAsks();
   },
 
   warmth_music: () => {
@@ -112,6 +112,7 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
       ? `Vess is on the deck at the end of the row, with her back against the last bunk. "I used to read them their names," she says. "Now I put this on. It's the same watch."\n\n`
       : `Nobody will tell you who put it there. It's on a timer, and it comes on by itself.\n\n`;
     if (isAlive("sela")) t += `Sela is at the other end with her eyes shut. One finger is moving. "They are one bed short of a full row," she says. "I am in it."\n\n`;
+    if (musicAsked()) return t + `Elias has his hand on the switch. He hasn't pressed it.\n\nElias: I do this row at four every morning, and I go by ear. I can't, with that. Does it stay on, Commander?`; // SUN-WEAKEST-TEN-01
     return t + `People come through on their way to somewhere else. They walk a little slower, and they leave it on.`;
   },
 
@@ -120,6 +121,7 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
     t += isAlive("vess") ? `It's Vess. She leaves all the gaps in the wrong places, very carefully, and she gets to the end.` : `They leave all the gaps in the wrong places, and they get to the end.`;
     t += ` It isn't a good joke. The other one laughs, and it's a terrible noise, like something falling down a ladder, and it goes on for longer than the joke did.`;
     if (LIVING_CREW_KEYS.filter(isAlive).length <= 3) t += `\n\nThere used to be a whole table of them at this hour. You stand there, and you listen as hard as you can.`;
+    t += `\n\nThey get to their feet when you come into a room. They always have, and it finishes whatever they were doing. Do you go in?`; // SUN-WEAKEST-TEN-01
     return t;
   },
 
@@ -235,9 +237,10 @@ Mira: It has to be me. Only I can tell which pump is lying. I meant to teach som
     else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. I can't get out of the habit of setting a place.\n\n`;
     return t + `Tomas: I can't go on ${nearlyAlone() ? `saying` : `telling them`} that it's free, being kind. One of these nights I'm going to cry into ${nearlyAlone() ? `your` : `somebody's`} supper. I'd sooner that you knew first.
 
-Tomas: Next time, don't tell me it's settled. Tell me who paid.
+${tomasAsks(name => `Tomas: ${name} came to me last night, to ask if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end of the question.`,
+  `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-Tomas: So when you shut a door on somebody, who are you doing it for?`;
+Tomas: I don't know that, though. Nobody does but you. Was I telling the truth?`;
   }
 });
 
@@ -297,9 +300,10 @@ Mira: You'd need to know what they sound like when they're about to stop. I'm th
     else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it. The tea has gone cold.\n\nTomas: I still pour for ${names}. It would feel rude to stop.\n\n`;
     return t + `Tomas: ${nearlyAlone() ? `I was who they came to.` : `I'm who they come to.`} There isn't one of those for me. I don't think that I can do it for much longer.
 
-Tomas: So don't come and tell me that there was nothing else for it. Say who it cost. I can still stand up under that, if it's true.
+${tomasAsks(name => `Tomas: This time it was ${name}, wanting to know if the Commander would come. They all ask it, sooner or later, and I always say that you would.`,
+  `Tomas: They all wanted to know if the Commander would come for them, sooner or later, and I always said that you would. Now there's only me to ask.`)}
 
-Tomas: You could start now. When it's one or the other, who comes first with you?`;
+Tomas: I've never once asked you. So I'm asking. Is it true?`;
   }
 });
 

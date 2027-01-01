@@ -68,7 +68,7 @@ function factionStanding() {
   if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) {
     standing.push(`Lena knows some of what you did on the ground. She has it down under existing conditions.`);
   }
-  if (f.mira_favor && isAlive("mira")) standing.push(`Mira found you some extra stock, once. She has told you that it was once.`);
+  if (f.mira_favor && isAlive("mira")) standing.push(`Mira opened a cage for you, once. She has told you that it was once.`);
   if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : say(`Elias asks you before he does anything. He makes sure that everybody hears him ask.`, `"Permission to sit down, Commander," says Elias. He has been like that since you cut his powers. He says it quite pleasantly.`, `Elias puts up his hand before he speaks. He has done it since the day that you cut his powers, and he keeps it up until you've nodded.`));
   if (f.mid_arc === shape) { /* same lean as above */ }
   else if (f.mid_arc === "future") standing.push(say(`The work that you chose, back in the middle, was all for the cold end of the ship. The people from the warm end still bring it up.`,

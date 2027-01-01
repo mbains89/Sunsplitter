@@ -111,7 +111,7 @@ registerScenes({
         { text: "Give Sela your mask.", next: "aftermath", flag: { ring: "mask_sela" }, trust: { sela: 8 }, affinity: { sela: 4 },
           reply: [`She shakes her head, and you put it on her anyway. It's a long eleven meters. You do the first eight with your eyes shut. You don't remember the last three.`, { who: "elias", text: `Elias does. He had you by the belt.` }] },
         { text: "Give Amara your mask.", next: "aftermath", flag: { ring: "mask_amara" }, trust: { amara: 8 }, affinity: { amara: 4 },
-          reply: [`She stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so. "Pull," she says. "Pull. Pull."`] },
+          reply: [`Amara stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so.`, { who: "sela", text: `Sela: Pull. Pull. Pull.` }] },
         { text: "Keep it on. You need it to carry them out.", next: "aftermath", flag: { ring: "mask_kept" }, trust: { mira: 4, elias: 4 },
           reply: [`You get Amara over one shoulder, and you take Sela by the hand. You don't look at their faces. They're both looking at the mask. It takes ninety seconds, and all three of you come out of the hatch, and you're the only one who can stand up.`] }
       ];

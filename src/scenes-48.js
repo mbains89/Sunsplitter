@@ -78,24 +78,26 @@ registerScenes({
       t += `Lena has put the instruments away and made tea. It's real tea, and she won't say where she's been hiding it. She has poured it into two specimen cups. Nothing's ringing.\n\nThere are two folders on the exam table, in her handwriting.\n\n`;
       t += `Lena: This one's the crew. It says what keeps each of you running, in the order that somebody will need to know it. It's on paper, because paper doesn't mind a power cut.\n\nThe other folder is thinner.\n\n`;
       t += `Lena: This one's me. When the clock runs out, I don't want a last dose. I want a last hour, awake. Working, if I can stand up. If I can't, I'd like to watch somebody who knows what they're doing.\n\n`;
+      const wants = `Lena: When it gets bad I'm going to ask you for that dose, and I'll be very convincing. I want you to say no. Can you do that?`; // SUN-WEAKEST-TEN-01
       t += state.flags.lena_regen ? `Lena: The treatment bought me steady hands. It didn't buy me much time. I'd sign for it again.\n\n`
         : `Lena: I got this by going into that docking collar for Rourke. I'd go in again.\n\n`;
+      if (!state.romance.lena && !hasMark("lena", "held_only")) t += wants;
       if (state.romance.lena && closeCold("lena")) { // SUN-ROMANCE-ARCS-01: she asked you for one thing
-        t += `She waits until you've got both of them under your arm. She calls you Commander, in private, and she means that as well.\n\nLena: That's everything I know about keeping them alive. I asked you not to kill anybody to keep me, and you did. So I'm not asking you for the hour. I'd only have spent it looking at that bed.`;
+        t += `She waits until you've got both of them under your arm. She calls you Commander, in private, and she means that as well.\n\nLena: That's everything I know about keeping them alive. I asked you not to kill anybody to keep me, and you did. So I'm not asking you for the hour. I'd only have spent it looking at that bed.\n\n${wants}`;
       } else if (state.romance.lena) {
-        t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.`;
+        t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.\n\n${wants}`;
       } else if (hasMark("lena", "held_only")) {
         // SUN-ROMANCE-ARC-01 (L-050): the held-only partner is asked for the hour too. She initiates.
-        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.`;
+        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.\n\n${wants}`;
       }
       const close = lateHour("lena") ? "" : closingPartnerLine();
-      if (close) t += `\n\n` + close;
+      if (close) t = beforeQuestion(t, close);
       return t.trimEnd(); // SUN-EMPTY-PARAGRAPHS-01: no trailing "\n\n" when no folder line or close follows
     },
     get choices() {
       const c = [
-        { text: "Take both folders. Drink your tea.", next: afterHour("lena"), reply: [{ who: "lena", text: `"Don't read mine until you have to," says Lena. "The other one, you can start tonight."` }] },
-        { text: "\"What do you want us to say about you?\"", next: afterHour("lena"), reply: [{ who: "lena", text: `"Name, cause, time," Lena says. "The cause is the exposure. It did the work, so it can have the credit. Then one line: she was working. Nobody's to round that up to brave."` }] }
+        { text: "\"I'll say no.\"", next: afterHour("lena"), flag: { said_dose: "no" }, reply: [{ who: "lena", text: `Lena: Good. I'll hate you for it at the time, so I'm thanking you now. That's the only one you'll get.` }] },
+        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn.\n\nShe drinks some of her tea, and looks at you over the top of it.\n\nLena: Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] }
       ];
       // A broken medical line closes her offers (the existing romanceOpen rule); the hour follows it.
       if ((state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken") {

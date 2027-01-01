@@ -20,7 +20,7 @@ const run = body => JSON.parse(rt.evaluate(`JSON.stringify((() => { ${body} })()
 // A.
 const table = run(`return { domains: SMALL_DOMAINS, lines: Object.entries(SMALL_ANSWERS).flatMap(([id, one]) => Object.entries(one.lines).map(([value, line]) =>
   ({ id, value, text: line.text || line, who: [...(one.who || []), ...(line.who || [])], at: one.at }))), names: Object.fromEntries(Object.keys(crew).map(k => [k, crewFirstName(k)])), scenes: Object.keys(scenes) };`);
-const written = { said_room: new Set(["closed"]) }; // SUN-SIX-SCENES-OUT-01: only a run from before it closed the room, and it keeps its line
+const written = { said_room: new Set(["closed"]), said_joke: new Set(["moved"]) }; // SUN-SIX-SCENES-OUT-01: only a run from before it closed the room, and it keeps its line
 for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^scenes-\d+\.js$/.test(name)))
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),

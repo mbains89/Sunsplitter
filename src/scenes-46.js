@@ -195,7 +195,7 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
       if (isAlive("mira")) {
         t += `\n\nMira initials it, the way she'd initial anything.
 
-"You said: the living will decide what the future becomes." She shuts the panel. "Well, something has been decided," she says. "I'll still get you there, Commander. I don't think that I'd call it arriving. I'd call it being delivered."`;
+"You said: the people in her." She shuts the panel. "Well, something has been decided," she says. "I'll still get you there, Commander. I don't think that I'd call it arriving. I'd call it being delivered."`;
       }
       return t;
     },

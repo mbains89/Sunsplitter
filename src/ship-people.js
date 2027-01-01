@@ -161,7 +161,7 @@ const SHIP_LEFT = {
 };
 // What you did with somebody, and what it left behind: a thing you did together in free time (HANGOUTS), or a flag of the run. The last one that is true shows.
 const SHIP_TRACES = [
-  ["berths", () => state.flags.warmth_music, `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
+  ["berths", () => state.flags.warmth_music && state.flags.said_track !== "off", `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
   ["garden", () => state.flags.warmth_meal, `There's an empty bowl at the end of the trays. Nobody takes it away. It's owed.`],
   ["galley", "wrestle_elias", `There's a dent in the galley table, about the size of an elbow.`],
   ["berths", "rounds_elias", `Every door handle along here has been tried. They all point the same way.`],
