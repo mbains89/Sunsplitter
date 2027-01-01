@@ -134,7 +134,7 @@ Lena: They've got air for that now. We haven't. Out here it's thirty minutes, fo
 
 She has the needle ready.
 
-Lena: Who is it?`;
+Lena: Who sleeps?`;
     },
     get choices() {
       if (!ringBothInside() || !["lena", "elias", "mira"].every(isAlive)) return [{ text: "Go and count everybody.", next: "aftermath" }];
