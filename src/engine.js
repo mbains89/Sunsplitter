@@ -653,6 +653,8 @@ function setManagedImageSource(img, src) {
 }
 
 function endingArtAlternative() {
+  const words = PICTURE_WORDS.get(masterPicture(currentEndingArt).split("/").pop().replace(/\.jpg$/, ""));
+  if (words) return words;
   const endingTitle = document.getElementById("ending-title");
   const title = endingTitle && endingTitle.textContent ? endingTitle.textContent.trim() : "Ending";
   return `${title} ending illustration.`;
