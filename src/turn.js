@@ -17,7 +17,7 @@ const TURN_PICTURE_GOOD = 0.46, TURN_PICTURE_LEAST = 128; // under a picture: a 
 const TURN_BUBBLES = 0.52, TURN_BUBBLE = 0.42; // on a picture: the most that a page takes of it, and one piece of the text
 const TURN_SHORT = 9, TURN_ALL = 0.64; // words in a short line; and the most of a picture that the last two pieces take with the buttons
 const TURN_MAP = 0.75; // how small a map gets, so that it can stay over the words and the buttons
-const TURN_WORDS_UP = ["act2_tether_hand_elias", "water_joint"]; // over a pad to hold, the words would stand on the face in these pictures: they go to the top
+const TURN_FACE_GAP = 8; // px between a face and the words, or the top
 // Where the words say that somebody has died of the order. The number of the crew stays as it was until then, and a picture of the body isn't seen before.
 const TURN_DIED = {
   rourke_end: /only one who's holding on/, rourke_stop: /one small sound/, rourke_try: /Rourke dies/, silence: /Rourke dies/, intro_lena: /zipped up|body bag|in a bag/,
@@ -35,6 +35,7 @@ let turnHeld = false; // an order is being carried out: what it did has still to
 let turnLost = 0; // how many were aboard before the order that somebody died of, until the words have said so
 let turnLent = null; // the answer is being read on the old picture, and this screen has none of its own, or a map: { bare }
 let turnSide = null; // where the reader was when the phone was turned on its side: the piece, and if the buttons were up
+let turnFaceOf = ""; // the picture that turnFaceUp has placed
 let turnThen = null; // what waits until the answer has been read: the card about the top bar
 
 function turnOn() { return readTextPace() === "paced" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1023px) and (orientation: portrait)").matches; }
@@ -48,6 +49,28 @@ function turnIsOver() { return document.getElementById("app").classList.contains
 function turnRoom() { const over = turnIsOver(), box = getComputedStyle(document.getElementById("main")); return document.getElementById("main").clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom) + (over ? 0 : turnPicture()?.offsetHeight || 0); }
 function turnTall(els) { return els.reduce((sum, el) => sum + el.getBoundingClientRect().height + (parseFloat(getComputedStyle(el).marginBottom) || 0), 0); }
 
+// Where the faces in the picture that is shown are, from the top of it, in px: { top, bottom }, or null without any.
+function turnFacesAt(img = document.getElementById("turn-still") || document.getElementById("scene-image")) {
+  const at = PICTURE_FACES[String(img.__ssManagedSource || "").split("/").pop().replace(/\.\w+$/, "")], wrap = turnPicture();
+  if (!at || !wrap) return null;
+  const tall = Math.min(wrap.clientHeight, wrap.clientWidth * (img.naturalHeight / img.naturalWidth || 1168 / 784));
+  return { top: tall * at[0] / 100, bottom: tall * at[1] / 100 };
+}
+// How much of the picture has to stay free for the faces, once it has been moved up as far as it goes.
+function turnFaceRoom() { const at = turnFacesAt(document.getElementById("scene-image")); return at ? at.bottom - Math.max(0, at.top - TURN_FACE_GAP) + TURN_FACE_GAP : 0; }
+// How far the words come up over the faces, in px, wherever the picture stands.
+function turnFaceUnder(els) {
+  const at = turnFacesAt(), main = document.getElementById("main").getBoundingClientRect().top, tops = els.filter(el => el.offsetHeight).map(el => el.getBoundingClientRect().top - main);
+  return at && tops.length ? at.bottom + TURN_FACE_GAP - Math.min(...tops) : 0;
+}
+// The picture goes up by as much as the words need, and never so far that a face is cut off at the top.
+function turnFaceUp(els) {
+  const at = turnFacesAt(), up = at ? Math.round(Math.min(Math.max(0, turnFaceUnder(els)), Math.max(0, at.top - TURN_FACE_GAP))) : 0, wrap = turnPicture();
+  const shown = (document.getElementById("turn-still") || document.getElementById("scene-image")).__ssManagedSource;
+  wrap.classList.toggle("turn-glides", turnFaceOf === shown); // another picture is there at once
+  turnFaceOf = shown;
+  wrap.style.setProperty("--turn-up", `${-up}px`);
+}
 // The picture that the order was given under, to be kept while the answer is read.
 function turnStill() {
   const img = document.getElementById("scene-image");
@@ -212,7 +235,7 @@ function turnLayOver(first, story, room) {
   }
   // The last piece comes with the buttons. One before it stays on that page too, where the picture still has the upper part to itself.
   const apart = before && (count + size(last || before, before) > 2 || alone || said?.test(before.textContent));
-  if (els.length && last && (apart || turnTall([...els, last]) + turnButtons() > room * (before ? TURN_ALL : 0.8))) { turnPages.push({ els }); els = []; }
+  if (els.length && last && (apart || turnTall([...els, last]) + turnButtons() > (before ? Math.min(room * TURN_ALL, room - turnFaceRoom()) : room * 0.8))) { turnPages.push({ els }); els = []; }
   turnPages.push({ els: [...els, last].filter(Boolean), last: true });
   // What was said just before stays while there's room for it, so that one can be read against the other.
   turnPages.forEach((page, at) => {
@@ -271,20 +294,21 @@ function turnShow(source) {
   main.classList.remove("turn-tight", "turn-tightest");
   game.style.minHeight = "";
   if (over) {
-    if (now.last && turnTall([...now.els, document.getElementById("choices")]) > turnRoom() * 0.86) {
-      main.classList.add("turn-tight"); turnPairs();
-      main.classList.toggle("turn-tightest", turnTall([...now.els, document.getElementById("choices")]) + 30 > main.clientHeight);
+    const answers = ["hold-it", "posts-board", "choices"].map(id => document.getElementById(id)).filter(el => el?.offsetHeight), tall = () => turnTall([...now.els, ...answers]);
+    if (now.last) {
+      // Closer together when they'd fill the picture, or stand on somebody's face.
+      const free = main.clientHeight - turnFaceRoom() - 18;
+      if (tall() > Math.min(turnRoom() * 0.86, free)) { main.classList.add("turn-tight"); turnPairs(); }
+      main.classList.toggle("turn-tightest", main.classList.contains("turn-tight") && tall() > Math.min(main.clientHeight - 30, free));
     }
     turnPictureHeight(wrap, null);
-    if (now.last && TURN_WORDS_UP.includes(state.scene)) {
-      const all = [...now.els, ...["hold-it", "choices"].map(id => document.getElementById(id))];
-      first.style.marginBottom = `${Math.max(7, main.clientHeight - 26 - turnTall(all))}px`;
-    }
     // The page stands at the bottom. One that is taller than the picture begins at its top, and the cue counts what is below.
     main.scrollTop = Math.min(main.scrollHeight, ...now.els.map(el => el.offsetTop - 8));
     turnHome = main.scrollTop;
+    turnFaceUp([...now.els, now.kept].filter(Boolean));
     return turnBar();
   }
+  document.getElementById("app").classList.toggle("turn-words", !wrap && !now.maps); // nothing to look at: the words stand at the bottom, by the thumb and the buttons
   const room = turnRoom(), good = room * TURN_PICTURE_GOOD;
   if (now.maps) turnMapsAt(Number(now.maps)); // true: as wide as the page
   let rest = game.offsetHeight;
@@ -326,7 +350,7 @@ function turnAskPressed() {
 
 // Short buttons stand two in a row, when there are many: "Ask Lena.", "Ask Elias."
 function turnPairs() {
-  const short = gameplayChoiceButtons().map(btn => btn.textContent.trim().length <= 20 ? btn : null);
+  const all = gameplayChoiceButtons(), most = all.length > 4 ? 23 : 20, short = all.map(btn => btn.textContent.trim().length <= most ? btn : null);
   for (let i = 0; i < short.length - 1; i++) if (short[i] && short[i + 1]) { short[i].classList.add("turn-half"); short[++i].classList.add("turn-half"); }
 }
 // Free time: the faces, and one line of the story.
@@ -337,7 +361,13 @@ function turnFaces() {
   document.getElementById("app").classList.remove("turn-over", "turn-back");
   turnPictureHeight(turnPicture(), null);
   document.getElementById("game-screen").style.minHeight = "";
-  document.getElementById("main").scrollTop = 0;
+  // Everybody, and what there is to do, in sight at once: smaller faces, and everything closer together, when there is a lot of it.
+  const main = document.getElementById("main"), below = () => main.scrollHeight - main.clientHeight > 1;
+  main.classList.remove("turn-tight", "turn-tightest");
+  main.scrollTop = 0;
+  main.classList.toggle("turn-tight", below());
+  main.classList.toggle("turn-tightest", main.classList.contains("turn-tight") && document.getElementById("choices").getBoundingClientRect().bottom > main.getBoundingClientRect().bottom); // the line about the corridor, under the buttons, may run on
+  main.scrollTop = 0;
   turnBar();
 }
 // Something was asked: the question and the answer stand over the list, and nothing else does. Without one, it's what has to be answered.
@@ -436,7 +466,7 @@ function turnOrders() {
   whenPageReady(() => {
     const main = document.getElementById("main"), app = document.getElementById("app");
     main?.addEventListener?.("scroll", () => {
-      const up = turnIsOver() && !!turnPages && main.scrollTop < turnHome - 24;
+      const up = !app.classList.contains("turn-card") && turnIsOver() && !!turnPages && main.scrollTop < turnHome - 24;
       if (up === app.classList.contains("turn-back")) return;
       app.classList.toggle("turn-back", up);
       turnBar();

@@ -19,23 +19,8 @@ body,
   min-width: 0;
 }
 
-/* 1280×720 and other short desktops inside the 1024×640 grid. */
+/* 1280×720 and other short desktops. The picture's size is in css/style.css. */
 @media (min-width: 1024px) and (max-height: 800px) {
-  #scene-image-wrap,
-  #scene-image-wrap.minimized,
-  #scene-image-wrap.intimate,
-  #scene-image-wrap.intimate.minimized {
-    /* Last term: width the max-height allows at the locked 784×1168 ratio (shrink, never crop). */
-    width: min(calc(100% - 32px), 36dvh, 280px, calc(min(52dvh, 360px) * 784 / 1168));
-    max-height: min(52dvh, 360px);
-    margin: 8px 0;
-  }
-
-  #scene-image,
-  #scene-image-wrap.intimate #scene-image {
-    object-fit: contain;
-  }
-
   #main {
     overflow-y: auto;
     min-height: 0;
@@ -135,8 +120,9 @@ body,
   }
 
   #app {
-    /* Status and meta bars measure 55 + 57px here; 132px also covers the plate's margins. */
-    --landscape-plate-w: calc((100dvh - var(--safe-top) - var(--safe-bottom) - 132px) * 784 / 1168);
+    /* The bar at the top measures 55px here; 76px also covers the plate's margins. SUN-SCREENS-01: the line at the bottom is gone here
+       (css/turn.css), and the picture has its 57px. */
+    --landscape-plate-w: calc((100dvh - var(--safe-top) - var(--safe-bottom) - 76px) * 784 / 1168);
     display: grid;
     grid-template-columns: calc(var(--landscape-plate-w) + 16px) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -182,7 +168,7 @@ body,
     grid-row: 3;
   }
 
-  #scene-image-wrap.visible + #main {
+  #app:not(.free-time) > #scene-image-wrap.visible + #main {
     grid-column: 2;
   }
 }

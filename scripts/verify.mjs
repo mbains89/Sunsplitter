@@ -176,11 +176,11 @@ function desktopCompositionChecks() {
   const errors = [];
   const cssSource = readFileSync(resolve(ROOT, "css/style.css"), "utf8");
   const requiredRules = [
-    ["@media (min-width: 1024px) and (min-height: 640px)", "widescreen breakpoint"],
-    ["grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr)", "two-column app grid"],
+    ["@media (min-width: 1024px) and (min-height: 501px)", "widescreen breakpoint"],
+    ["grid-template-columns: calc(var(--plate-w) + 16px) minmax(0, 1fr)", "two-column app grid"],
     ["#scene-image-wrap.visible + #main", "image-present prose selector"],
     ["grid-column: 2", "prose placement beside scene art"],
-    ["width: min(calc(100% - 32px), 48dvh, 430px)", "portrait plate desktop sizing"],
+    ["width: var(--plate-w)", "portrait plate desktop sizing"],
     ["max-width: 68ch", "desktop prose line-length cap"],
     ["font-size: 1.02rem", "prose type scale (one size at every width, D5a 2026-11-25)"]
   ];

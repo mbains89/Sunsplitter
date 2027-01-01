@@ -1854,7 +1854,7 @@ function paintRunCard(prefix, row) {
   words.classList.toggle("sr-only", !!meta);
   if (!meta) return;
   const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
-  words.insertAdjacentHTML("beforebegin", (face ? `<img class="run-face" src="images/face/${face}.jpg" alt="">` : "") +
+  words.insertAdjacentHTML("beforebegin", (face ? `<span class="run-face">${faceCrop(face)}</span>` : "") +
     `<span class="run-card saved-runs-row-text" aria-hidden="true">${row.current ? `<span class="run-here">${RUN_RING}You're here</span>` : ""}` +
     `<span class="saved-runs-row-name">${escapeHtml(runWhere(meta) || row.name)}</span>` +
     `<span class="saved-runs-row-detail">${escapeHtml(runAboard(meta))}</span>` +

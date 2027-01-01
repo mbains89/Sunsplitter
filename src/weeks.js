@@ -87,7 +87,7 @@ function weekLeftWords() { return `${["No evenings", "One evening", "Two evening
 // Under the question, over the faces.
 function weekLineHtml() {
   const fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
-  const line = weekWaiting().length ? "Whoever is still waiting when this week is over will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
+  const line = weekWaiting().length ? "Whoever is still waiting by then will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
   return `<p class="week-left">${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
 }
 // Whoever waited last week, has something for you now, and hasn't been seen yet.

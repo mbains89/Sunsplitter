@@ -23,7 +23,6 @@ function renderCinematicFrame(resetScroll = false) {
   const last = !intro && c.index + 1 === c.frames.length;
   screen.classList.toggle("cinematic-last", last && inkWords(c.frames[c.index]) <= 20);
   screen.classList.toggle("cinematic-end", last);
-  if (last) document.getElementById("cinematic-progress").textContent = c.heading;
   document.getElementById("cinematic-next").textContent = last ? "What remains" : "Read on";
   const back = document.getElementById("cinematic-back");
   back.classList.toggle("hidden", !intro && c.index === 0);

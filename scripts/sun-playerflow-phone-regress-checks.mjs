@@ -138,29 +138,18 @@ export function sunPlayerflowPhoneRegressChecks() {
     }
   }
 
-  // (a) desktop rules (short-desktop art cap) must have min-width >=600 or fail; assert 1024px present
-  const artCapBlocks = mediaBlocks(viewport).filter(block => /max-height:\s*min\(52dvh,\s*360px\)/.test(block.body));
-  if (artCapBlocks.length === 0) errors.push("short-desktop art cap missing from pc-viewport.css");
-  const has1024 = artCapBlocks.some(block => /min-width:\s*1024px/.test(block.query));
-  if (!has1024) errors.push("1024px short-desktop query missing");
-  for (const block of artCapBlocks) {
+  // (a) the desktop picture's size (css/style.css) must never reach a phone
+  const plateBlocks = mediaBlocks(style).filter(block => /--plate-w:/.test(block.body));
+  if (!plateBlocks.length || /--plate-w/.test(outsideMedia(style))) errors.push("desktop picture size missing, or outside min-width>=600");
+  for (const block of plateBlocks) {
     const minW = minWidthPx(block.query);
-    if (minW === null || minW < DESKTOP_MIN) {
-      errors.push("desktop art cap block min-width " + (minW === null ? "none" : minW + "px") + " <600: " + block.query);
-    }
-    if (queryMatches(block.query, PHONE.width, PHONE.height)) {
-      errors.push("desktop art cap winning at 390: " + block.query);
-    }
+    if (minW === null || minW < DESKTOP_MIN || queryMatches(block.query, PHONE.width, PHONE.height)) errors.push("desktop picture size reaches a phone: " + block.query);
   }
 
-  const unscopedViewport = outsideMedia(viewport);
-  if (/max-height:\s*min\(52dvh,\s*360px\)/.test(unscopedViewport)) {
-    errors.push("short-desktop art cap leaked outside min-width>=600");
-  }
-  if (/grid-template-columns:\s*minmax\(320px,\s*0\.85fr\)/.test(outsideMedia(style))) {
+  if (/grid-template-columns:\s*calc\(var\(--plate-w\)/.test(outsideMedia(style))) {
     errors.push("desktop grid leaked outside min-width>=600");
   }
-  const gridBlock = mediaBlocks(style).find(block => block.body.includes("minmax(320px, 0.85fr)"));
+  const gridBlock = mediaBlocks(style).find(block => block.body.includes("calc(var(--plate-w) + 16px)"));
   if (!gridBlock || queryMatches(gridBlock.query, PHONE.width, PHONE.height)) {
     errors.push("desktop composition grid winning under 480px");
   } else notes.push("desktop rules not winning");

@@ -26,7 +26,7 @@ export function sunPlayerflowDesktopMatrixChecks() {
   if (!style.includes("@media (max-width: 360px)")) errors.push("360px needle missing");
   if (!style.includes("48dvh")) errors.push("48dvh needle missing");
   if (!style.includes("min-height: var(--touch); /* ≥48px */")) errors.push("choice min-height needle missing");
-  if (!viewport.includes("max-height: min(52dvh, 360px)")) errors.push("short-desktop art cap missing");
+  if (!style.includes("width: var(--plate-w)")) errors.push("desktop picture size missing");
   if (!viewport.includes(":fullscreen #app")) errors.push("fullscreen #app rule missing");
 
   const runtime = loadGame(ROOT);

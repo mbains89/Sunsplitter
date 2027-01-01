@@ -1,0 +1,51 @@
+// Sunsplitter — picture-faces.js
+// SUN-SCREENS-01: where the faces are in each picture, in hundredths of its height: [the top of the highest, the bottom of the lowest].
+// On a phone the words stand on the picture, and turnFaceUp (src/turn.js) moves the picture up by what is above the faces, so that whoever
+// is in it can be seen over the buttons. A picture without people has no row. A new one without a row yet stays where it is.
+// STATE WRITES: none.
+
+const PICTURE_FACES = {
+  act2_tether_dock: [18, 29], act2_tether_hand_elias: [22, 34], act2_tether_hand_mira: [13, 27], act2_tether_hand_sela: [17, 28],
+  act2_tether_lie: [31, 40], act2_tether_truth: [21, 42], act2_tether_vent: [18, 29], act3_lethal_elias_order: [20, 32],
+  act3_lethal_mira_board: [19, 32], act3_lethal_mira_reserve: [23, 31], act3_lethal_tomas_cost: [21, 27], act3_reckoning_briefing: [13, 26],
+  act3_reckoning_burn_stale: [16, 29], act3_reckoning_burn_verified: [22, 34], act3_reckoning_cut: [16, 26], act3_reckoning_delay: [21, 32],
+  act3_reckoning_heading: [33, 45], act3_reckoning_pattern: [17, 32], afterglow_amara: [19, 28], afterglow_lena: [26, 44], afterglow_mira: [22, 33],
+  afterglow_sela: [30, 44], afterglow_vess: [21, 36], aftermath_seal: [18, 30], aftermath_seal_holds: [20, 32], aftermath_seal_order: [21, 31],
+  amara: [18, 41], amara_berths_list: [18, 33], amara_leak: [25, 40], amara_rear: [16, 28], amara_single_amber: [40, 51], amara_tomas_2: [22, 44],
+  amara_tomas_afterglow: [22, 39], amara_tomas_explicit_2: [32, 50], amara_tomas_intimate: [21, 47], arc_future_3: [11, 28], arc_living_3: [23, 34],
+  berths_manifest: [36, 43], bodysuit_amara: [13, 29], bodysuit_elias: [13, 29], bodysuit_jiro: [13, 28], bodysuit_lena: [12, 26],
+  bodysuit_mira: [14, 29], bodysuit_rourke: [11, 24], bodysuit_sela: [14, 29], bodysuit_tomas: [13, 30], bodysuit_vess: [12, 25], bond_elias: [14, 28],
+  bond_elias_close: [18, 31], bond_jiro: [20, 33], bond_jiro_close: [35, 50], bond_sela: [14, 28], bond_tomas: [20, 40], book_slate: [24, 35],
+  breath_word_given: [20, 38], breath_word_refused: [25, 43], cascade_records: [20, 34], close_sela: [16, 34], competence_watch: [14, 60],
+  corridor: [34, 44], corridor_pressure_1: [20, 38], corridor_pressure_2: [25, 43], crisis: [12, 55], crisis_pump: [14, 24], custody_severed: [21, 38],
+  custody_shared: [21, 36], cut_out: [13, 21], date_amara: [20, 28], date_lena: [25, 53], date_mira: [18, 31], date_sela: [17, 30], date_vess: [20, 34],
+  elias: [14, 34], elias_amara_seal: [21, 35], elias_asks_ship: [26, 40], elias_sews_jacket: [17, 28], elias_waiting_hatch: [15, 32],
+  empty_berths: [28, 35], evening_sela: [18, 36], half_after: [17, 32], hydroponics_amara: [21, 35], jiro: [20, 46], jiro_star_window: [17, 30],
+  jiro_vault_count: [12, 32], lead_prompt: [26, 38], lead_together: [13, 33], lena: [19, 41], lena_elias_medbay_lamp: [34, 47],
+  lena_star_window: [13, 29], lingerie_amara: [12, 26], lingerie_lena: [17, 30], lingerie_mira: [16, 28], lingerie_sela: [18, 28],
+  lingerie_vess: [15, 29], locked_in: [12, 24], medbay_dim: [18, 33], medical_bay: [16, 33], mend_sela: [14, 32], mira: [19, 42],
+  mira_arms_folded: [28, 44], mira_bunk_lamp: [26, 36], mira_rear: [23, 35], mira_shower: [28, 41], mira_thermal_cut: [21, 38],
+  mira_warped_hatch: [29, 43], night_amara: [16, 27], observation: [21, 38], observation_bridge_alt: [35, 44], observation_nightshift: [29, 45],
+  observation_nightshift_ask: [19, 31], observation_nightshift_leave: [15, 27], offshift_amara: [24, 43], offshift_elias: [22, 33],
+  offshift_jiro: [25, 39], offshift_lena: [19, 36], offshift_mira: [18, 31], offshift_sela: [29, 46], offshift_sela_lamp: [28, 46],
+  offshift_tomas: [25, 44], offshift_tomas_r: [22, 35], offshift_vess: [20, 35], opening_blister: [30, 45], opening_count: [16, 30],
+  opening_hands: [16, 30], opening_hatch: [16, 26], opening_keys: [17, 28], opening_listen: [21, 33], opening_names: [10, 49], opening_seeds: [24, 41],
+  pair_grudge_settle: [22, 29], power_crisis: [17, 29], pregnancy_amara: [14, 30], pregnancy_lena: [15, 29], pregnancy_mira: [15, 30],
+  pregnancy_sela: [14, 32], pregnancy_vess: [19, 37], priority_ration: [24, 42], priority_repairs: [21, 34], private_stores: [35, 43],
+  prom_direct: [26, 33], prom_direct_break: [21, 33], prom_direct_keep: [30, 42], prom_line: [31, 56], prom_line_keep: [31, 56],
+  prom_make_elias: [22, 33], prom_make_lena: [20, 30], prom_make_tomas: [12, 22], prom_price: [34, 43], prom_price_break: [34, 43],
+  prom_price_keep: [34, 43], prom_r_tomas: [22, 35], prom_vent: [33, 46], prom_vent_break: [33, 46], prom_vent_keep: [33, 46], pursuit_amara: [24, 40],
+  pursuit_lena: [15, 30], pursuit_mira: [18, 34], pursuit_sela: [15, 30], quarrel_sela: [12, 27], quiet_amara: [24, 38], quiet_elias: [34, 47],
+  quiet_mira: [18, 31], quiet_sela: [14, 32], quiet_tomas: [22, 35], quiet_tomas_2: [33, 50], rear_amara: [16, 28], rear_lena: [17, 30],
+  rear_mira: [23, 35], rear_sela: [22, 34], rear_vess: [18, 32], reckoning_pattern_three: [35, 45], records_changeorders: [24, 34],
+  records_changeorders_after: [26, 36], repairs_three: [11, 45], romance_amara_1: [21, 36], romance_amara_tomas: [28, 44], romance_lena_1: [28, 36],
+  romance_mira_1: [26, 37], romance_sela_1: [24, 39], romance_vess_1: [16, 34], rourke: [17, 37], sela: [17, 40], sela_reads_names: [46, 52],
+  sela_rear: [22, 34], sela_ritual: [28, 37], sela_vess_circles: [14, 51], ship_interrupt_resolve: [22, 32], shower_amara: [24, 41],
+  shower_lena: [20, 35], shower_mira: [28, 41], shower_sela: [19, 35], shower_vess: [26, 39], sofa_out: [12, 24], status_roll: [20, 32],
+  sun_drawing_adult: [40, 47], sun_payoff: [18, 31], tether_dock_ruined: [16, 24], tomas: [18, 41], tomas_break: [20, 28],
+  tomas_medbay_confession: [29, 43], tomas_reads_motion: [16, 43], tomas_vault_bolts: [20, 32], transmission: [13, 28], vault_opens: [19, 33],
+  vault_reveal: [34, 43], vault_sacrifice: [25, 41], vent: [46, 60], vess: [23, 44], vess_amara_covering: [28, 41], vess_boarding: [21, 32],
+  vess_cost: [17, 33], vess_intimate: [21, 30], vess_offer: [31, 43], vess_signal: [9, 33], vess_signal_2: [19, 43], vess_signal_3: [14, 27],
+  vess_transmission: [18, 33], vess_window_night: [30, 43], warmth_laughter: [25, 35], warmth_music: [25, 35], work_elias: [31, 44],
+  work_jiro_nav: [22, 35]
+};
