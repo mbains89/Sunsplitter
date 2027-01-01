@@ -19,7 +19,7 @@ const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall
   "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle"]; // SUN-FIRST-WINTER-01
 const PLATES = {
   get lead_tonight() { return this.landfall_night_hour; }, // SUN-WHO-LEADS-01: the hour's own
-  landfall_window: "images/rogue_planet.jpg",
+  landfall_window: "images/dark_planet.jpg",
   landfall_ground: "images/bridge_in_cloud.jpg",
   landfall_night: "images/observation_bridge_alt_3.jpg",
   landfall_night_hour: ["images/art_r2_empty_berths.jpg", "images/afterglow_vess.jpg", "images/pursuit_sela.jpg", "images/night_amara.jpg", "images/amara_tomas_afterglow.jpg", "images/vess_amara_covering.jpg"], // SUN-NIGHT-PICTURES-01: the partner's own, matched in the several-partners check

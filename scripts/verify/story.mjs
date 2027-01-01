@@ -489,8 +489,8 @@ export function commanderIdentityChecks(runtime) {
     "images/lead_prompt.jpg"
   ];
   const approvedCommanderImageHashes = {
-    "images/self_risk.jpg": "427fb4c5a72239451d213dcf7d6e80bef15da646a4b5e6000ddb54ffeb9de8a7",
-    "images/final_choice.jpg": "e5ec58cac27e445f50cfeda636d5656a8c3cff8c162a4d5d61756de3fbc4521c",
+    "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
+    "images/final_choice.jpg": "7a53c8d5378bcb63e94f367ded43db175f94a31676546ab43c5ce84e84d29f14",
     "images/shower_lena.jpg": "cd0981c0d0e8b31f589658a77591aa73996547707567016d0f6a2a4f119cd097"
   };
 

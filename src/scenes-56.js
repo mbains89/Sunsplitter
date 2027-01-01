@@ -82,9 +82,9 @@ Afterward they lie on either side of you, and you all listen to the water going 
 registerScenes({
 
   // PRE: a hold order | WRITES: none on entry | DEATH: none
-  // IMAGE: REUSE images/rogue_planet.jpg (people-free)
+  // IMAGE: images/dark_planet.jpg (people-free)
   landfall_window: {
-    image: "images/rogue_planet.jpg",
+    image: "images/dark_planet.jpg",
     onEnter: () => { if (!landfallAhead()) return canYellowCircle() ? "circle_count" : lastScene(); },
     text: () => {
       let t = `Nothing happens on the way, and nobody has a word to say against it. Everybody who was breathing when you gave the order still is.\n\n`;

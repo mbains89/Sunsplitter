@@ -723,7 +723,7 @@ registerScenes({
     get choices() { return pressChoices("vess"); }
   },
   press_in: {
-    get image() { return pressImage(); },
+    get image() { return state.crisisPath === "custody" ? "images/press_wheel.jpg" : pressImage(); },
     onEnter: () => { if (state.flags.press !== "self" || !isAlive(state.flags.press_who)) return "lives_back"; },
     text: () => pressInText(),
     get choices() { return pressInChoices(); }

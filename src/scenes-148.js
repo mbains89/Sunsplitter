@@ -105,9 +105,9 @@ She waits until ${visibleLivingCrewCount() > 2 ? `the hatches have` : `the other
 
   // ═══ Jiro ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.rounded | WRITES: rounded, alarm_at; integrity, supplies by choice | DEATH: none | IMAGE: REUSE images/jiro.jpg
+  // PRE: LIVES_BEATS.rounded | WRITES: rounded, alarm_at; integrity, supplies by choice | DEATH: none | IMAGE: REUSE images/book_slate.jpg (Jiro at the chart table)
   rounded: {
-    image: "images/jiro.jpg",
+    image: "images/book_slate.jpg",
     onEnter: () => alarmStart("jiro"),
     get text() {
       return `Something hits the hull, like a thrown handful of gravel. Then it happens again.
@@ -132,9 +132,9 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart 
     }
   },
 
-  // PRE: LIVES_BEATS.rounded_after | WRITES: rounded_end by choice | DEATH: none | IMAGE: REUSE images/jiro.jpg
+  // PRE: LIVES_BEATS.rounded_after | WRITES: rounded_end by choice | DEATH: none | IMAGE: REUSE images/book_slate.jpg (Jiro at the chart table)
   rounded_after: {
-    image: "images/jiro.jpg",
+    image: "images/book_slate.jpg",
     onEnter: () => { if (!livesCast("rounded_after")) return "lives_back"; },
     get text() {
       return `Jiro is late with the four o'clock fix. He's never late.

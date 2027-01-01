@@ -735,7 +735,7 @@ const sceneImages = {
   reckon_public:   "images/reckon_public.jpg",
   reckon_truth:    "images/observation_reckon.jpg",
   reckon_summary:  "images/observation_reckon.jpg",
-  reckon_suppress: "images/observation_reckon.jpg",
+  reckon_suppress: "images/after_supper_cold.jpg",
   final_choice:    "images/final_choice.jpg",
 
   // SUN-HITL-WIRE-01 — Muse 87-slot adds (Slot15 arc_future_2 HOLD omit)

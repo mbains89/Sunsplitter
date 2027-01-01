@@ -79,9 +79,9 @@ function lastNightLine(title) {
 registerScenes({
 
   // PRE: The Living Ship is ahead | WRITES: last_night | DEATH: none
-  // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
+  // IMAGE: images/coats_passage.jpg (people-free)
   last_warm: {
-    image: "images/art_r2_vault_racks.jpg",
+    image: "images/coats_passage.jpg",
     onEnter: () => lastIsNot("last_warm"),
     text: () => {
       const f = state.flags, emb = numberWord(state.embryos), who = ["jiro", "elias", "mira"].find(isAlive);
