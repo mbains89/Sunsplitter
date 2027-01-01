@@ -590,7 +590,7 @@ const sceneImages = {
   status:          "images/status_roll.jpg",
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
-  priority_planet: "images/rogue_planet.jpg",
+  priority_planet: "images/dark_planet.jpg",
   commit_planet:   "images/rogue_planet.jpg",
   hydroponics:     "images/hydroponics.jpg",
   empty_berths:     "images/empty_berths.jpg",
@@ -715,7 +715,7 @@ const sceneImages = {
   boarding_stories: "images/corridor.jpg",
   patch_fails:      "images/vent.jpg",
   bond_mira:        "images/quiet_mira.jpg",
-  bond_amara:       "images/amara.jpg",
+  bond_amara:       "images/hydroponics_amara.jpg",
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/romance_lena_1.jpg",

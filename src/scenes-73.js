@@ -139,9 +139,9 @@ Nobody has told him. At the top of the sixth hour the ring twitches: four, a pau
   },
 
   // PRE: left_jiro, answered | WRITES: none beyond the death; declared cohesion and integrity | DEATH: jiro, on entry
-  // IMAGE: REUSE images/debris_field_3.jpg (people-free)
+  // IMAGE: REUSE images/observation_bridge_alt_3.jpg (people-free)
   left_jiro_quiet: {
-    image: "images/debris_field_3.jpg",
+    image: "images/observation_bridge_alt_3.jpg",
     onEnter: () => {
       if (isRecovered("jiro")) return "act3_lethal_lena_clock";
       kill("jiro", LEFT_CAUSE.jiro);

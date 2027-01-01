@@ -125,11 +125,11 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
   //   small affinity nudge; no resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to act3_reckoning_pattern when either is
   //   dead (onEnter + living-cast contract); Rourke is named as a chart entry, never speaks.
-  // IMAGE: REUSE images/corridor_pressure_2.jpg (Tomas in the frosted corridor; face-gated to Tomas;
-  //   no baked text). Lena is out of frame. No new art.
+  // IMAGE: REUSE images/medbay_dim_empty.jpg (people-free), SUN-BETTER-PICTURES-01: they talk
+  //   at her board in medbay, not in a corridor.
   // ═════════════════════════════════════════════════════════════════
   pair_triage_chart: {
-    image: "images/corridor_pressure_2.jpg",
+    image: "images/medbay_dim_empty.jpg",
     onEnter: () => {
       if (!isAlive("lena") || !isAlive("tomas")) return "act3_reckoning_pattern";
     },
@@ -345,7 +345,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
   // ═══════════════════════════════════════════════════════════════
 
   warmth_meal: {
-    image: "images/hydroponics.jpg",
+    get image() { return state.flags.trays_dead ? "images/tomas_bare_racks.jpg" : "images/hydroponics.jpg"; },
     onEnter: () => {
       if (!isAlive("tomas")) return "act3_spine_next";
       state.flags.warmth_meal = true;
