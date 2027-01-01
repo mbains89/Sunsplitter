@@ -126,7 +126,7 @@ Elias is leaning on the wall, eating his.
 ${why}`;
       return `The sofa has been stuck in the corridor for ${long}. Tonight ${jiro ? `Jiro is going to get it out. He has a plan with fourteen steps. "Step one," he reads. "Take off the legs."` : `Tomas is going to get it out. "We take off the legs," he says.`}
 
-${tomas ? `Tomas looks underneath. "It hasn't got any," he says.` : `You look underneath. It hasn't got any.`} ${jiro ? "Jiro" : "Tomas"} pushes the sofa with one finger, and it slides a whole meter. Everybody looks at Elias.
+${tomas ? `Tomas looks underneath, and it hasn't got any.` : `You look underneath. It hasn't got any.`} ${jiro ? "Jiro" : "Tomas"} pushes the sofa with one finger, and it slides a whole meter. Everybody looks at Elias.
 
 ${why}`;
     },

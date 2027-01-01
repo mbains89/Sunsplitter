@@ -67,10 +67,10 @@ Sela is standing with her nose almost against the painted sand. "They have not p
       return t;
     },
     get choices() { return [
-      { text: "When it's full, let them swim.", next: "rooms_on", effects: { cohesion: 6 }, flag: { room_baths: "swim" }, affinity: { amara: 3, lena: 2 }, lean: { living: 1 },
+      { text: "Fill it, and let them all swim.", next: "rooms_on", effects: { cohesion: 6 }, flag: { room_baths: "swim" }, affinity: { amara: 3, lena: 2 }, lean: { living: 1 },
         reply: [`Nobody has got anything to swim in. It takes them about four minutes to stop minding.`,
           { who: "elias", text: `Elias does forty lengths, in a dead straight line, without a splash. Then he gets out, and folds his arms, and stands looking at it. Then he gets back in.` }] },
-      { text: "That's the reserve. Put a cover on it, and a lock on the door.", next: "rooms_on", effects: { supplies: 8, cohesion: -1 }, flag: { room_baths: "reserve" }, trust: { elias: 4 }, lean: { future: 1 },
+      { text: "Keep it as spare water. Cover it, and lock the door.", next: "rooms_on", effects: { supplies: 8, cohesion: -1 }, flag: { room_baths: "reserve" }, trust: { elias: 4 }, lean: { future: 1 },
         reply: isAlive("elias")
           ? [{ who: "elias", text: `Elias hangs the lock himself. Then he puts the key on a hook next to it, where anybody could reach.` }]
           : [`The lock goes on, and the key goes on a hook beside it. Everybody knows where the key is. Nobody has touched it, and every morning it's hanging the other way round.`] }
@@ -94,9 +94,9 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
       return t;
     },
     get choices() { return [
-      { text: "One meal a day at the long table. Everybody, and that includes you.", next: "rooms_on", effects: { cohesion: 6, supplies: 2 }, flag: { room_kitchen: "table" }, lean: { living: 1 }, affinity: { amara: 3, lena: 2 },
+      { text: "Eat here, all together. One meal a day, and that includes you.", next: "rooms_on", effects: { cohesion: 6, supplies: 2 }, flag: { room_kitchen: "table" }, lean: { living: 1 }, affinity: { amara: 3, lena: 2 },
         reply: [`The first night, you sit down at one end, and they all sit down at the other. There are twenty meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you, and sits. Then there's another one. It takes about ten minutes, and nobody ever says a word about it.`] },
-      { text: "Bake for the stores, until the flour's gone.", next: "rooms_on", effects: { supplies: 10 }, flag: { room_kitchen: "stores" }, lean: { future: 1 }, trust: { elias: 2 },
+      { text: "Bake for the stores. Use up all the flour.", next: "rooms_on", effects: { supplies: 10 }, flag: { room_kitchen: "stores" }, lean: { future: 1 }, trust: { elias: 2 },
         reply: [`The ovens take a night to get hot, and the flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
           { who: "lena", text: `"They'll keep for nine years," says Lena. She has bitten one. She wraps up the other half, and puts it in her good pocket.` }] }
     ]; }
@@ -119,9 +119,9 @@ When she takes her hand away there's a small yellow circle in the corner of the 
       return t;
     },
     get choices() { return [
-      { text: "Every Friday. Anybody who's off watch.", next: "rooms_on", effects: { cohesion: 6 }, flag: { room_cinema: "fridays" }, lean: { living: 1 }, affinity: { sela: 4, amara: 2 },
+      { text: "Show it every Friday, to anybody who's off watch.", next: "rooms_on", effects: { cohesion: 6 }, flag: { room_cinema: "fridays" }, lean: { living: 1 }, affinity: { sela: 4, amara: 2 },
         reply: [`It turns out that nobody knows when Friday is. There's an argument about it all down the corridor. Somebody gets out a calendar, and there's a vote, and after that there is a Friday.`] },
-      { text: "Take up thirty of the seats. The hull can have the steel.", next: "rooms_on", effects: { integrity: 7 }, flag: { room_cinema: "seats" }, lean: { future: 1 }, trust: { mira: 3 },
+      { text: "Take out thirty seats. The hull can have the steel.", next: "rooms_on", effects: { integrity: 7 }, flag: { room_cinema: "seats" }, lean: { future: 1 }, trust: { mira: 3 },
         reply: [`The seats are out by supper, and they're frames by breakfast. There's a row of ten left, in the middle.`,
           { who: "mira", text: `"Those are the good ones," says Mira. She has sat in all forty, and made notes.` }] }
     ]; }
@@ -144,9 +144,9 @@ Nobody moves the note. People work around it.`;
       return t;
     },
     get choices() { return [
-      { text: "It's yours, Mira. Make whatever the ship has been doing without.", next: "rooms_on", alive: "mira", effects: { integrity: 9 }, flag: { room_lathe: "hers" }, trust: { mira: 6 }, lean: { future: 1 },
+      { text: "Give it to Mira. She can make what the ship is short of.", next: "rooms_on", alive: "mira", effects: { integrity: 9 }, flag: { room_lathe: "hers" }, trust: { mira: 6 }, lean: { future: 1 },
         reply: [{ who: "mira", text: `She's in there for two days. She comes out with brass in her hair, and a tray of things that nobody can put a name to. She goes round the ship with it, and stops at a pipe here and a hinge there. Wherever she has stopped, there's a noise that isn't there any more.` }] },
-      { text: "Everybody can bring one thing that's broken.", next: "rooms_on", effects: { cohesion: 5, integrity: 3 }, flag: { room_lathe: "mending" }, lean: { living: 1 }, affinity: { mira: 3 },
+      { text: "Let everybody bring one broken thing.", next: "rooms_on", effects: { cohesion: 5, integrity: 3 }, flag: { room_lathe: "mending" }, lean: { living: 1 }, affinity: { mira: 3 },
         reply: [`By the evening there's a queue. There's a kettle, and two pairs of glasses, and a boot, and a music box that turns out to play a tune nobody likes.${isAlive("elias") ? ` Elias has brought a comb with one tooth missing. "It pulls," he says.` : ``}`] }
     ]; }
   },

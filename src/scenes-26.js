@@ -75,8 +75,8 @@ registerScenes({
       if (isAlive("elias")) {
         t += `Elias enforces it. He only has to clear his throat.\n\n`;
         // SUN-CALLBACKS-01: Deck Four's record, kept or edited, cited by its holder. Text only.
-        if (state.promises.elias === "kept") t += `He adds one thing. "Deck Four's record stays whole. I had it from you first. Suppress the rest if you have to. Not that."\n\n`;
-        else if (state.promises.elias === "broken") t += `He adds one thing. "${state.flags.prom_deck4_edited ? "You cut a door out of Deck Four." : "Deck Four came out of a buffer, not from you."} This is an order. I enforce orders. I tell the room less than I used to."\n\n`;
+        if (state.promises.elias === "kept") t += `Elias: Deck Four's record stays whole. I had it from you first. Suppress the rest if you have to. Not that.\n\n`;
+        else if (state.promises.elias === "broken") t += `Elias: ${state.flags.prom_deck4_edited ? "You cut a door out of Deck Four." : "Deck Four came out of a buffer, not from you."} This is an order. I enforce orders. I tell the room less than I used to.\n\n`;
       }
       else t += `Nobody has to enforce it. They do that to each other.\n\n`;
       t += `So they go the long way round. People say "before," and "since," and don't say what.\n\n`;

@@ -112,28 +112,28 @@ mira_root_cause: {
   },
   get text() {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
-    let t = `The bay cools by the numbers. Mira stays at the phase board until the line has been flat for the five minutes she gives it. Then she turns from the console to you.\n\n`;
+    let t = `The drive bay's cooling down. You kept Mira out of it, and the ship paid for that. She watches the board until the line has been flat for five minutes. Then she turns round.\n\n`;
     if (state.pursuit.mira) {
-      t += `"I handed you my key and told you private wasn't a veto. You overrode local anyway. The log has what you spent. It doesn't have why."\n\n`;
+      t += `Mira: I handed you my key, and I told you that private isn't a veto. You kept me out all the same. The log says what you spent. It doesn't say why.\n\n`;
     } else {
-      t += `"I told you I could flatten phase before the envelope failed, and you spent the ship's margin to keep me out of that bay. The log has what you spent. It doesn't have why."\n\n`;
+      t += `Mira: I told you that I could stop it if you let me go in. You kept me out. The log says what you spent on that. It doesn't say why.\n\n`;
     }
     if (state.flags.pursuit_mira_cost === "disclosed") {
-      t += `"The status board already carries the first night's audio. Everyone aboard has a root cause they'd assign to this. Their variance isn't my problem. Yours is."\n\n`;
+      t += `Mira: Everybody has heard our first night's audio off the status board. So they've all got a reason that they'd put down for this. I want yours.\n\n`;
     } else if (state.flags.pursuit_mira_cost === "partial") {
-      t += `"The status board carries the vault talk and not the rest. The crew will assign a root cause from half a record. That's their variance. I want yours."\n\n`;
+      t += `Mira: The board has what we said about the vault that night, and not the rest. So they'll put down a reason from half a record. I want yours.\n\n`;
     } else {
-      t += `"The crew will read the margin on the board. They won't read the rest. They'll assign a root cause from outside the bay. I want yours."\n\n`;
+      t += `Mira: Everybody can see on the board what it cost. They'll all put down a reason for it, from outside the bay. I want yours.\n\n`;
     }
-    t += `"Root cause. Was it the drive, or was it me? I can't verify the answer from the trace. Say it anyway."`;
+    t += `Mira: Was it for the drive, or was it for me? I've got no way to check what you tell me. Say it anyway.`;
     return t;
   },
   get choices() {
     if (!isAlive("mira")) return [{ text: "Continue without engineering.", next: "faction_split" }];
     return [
-      { text: "The drive. We need our engineer.", next: "mira_root_cause_logged", flag: { mira_root_cause: "drive" }, trust: { mira: 4 } },
-      { text: "You.", next: "mira_root_cause_logged", flag: { mira_root_cause: "you" }, affinity: { mira: 8 } },
-      { text: "Both. I haven't worked out how much of each.", next: "mira_root_cause_logged", flag: { mira_root_cause: "both" }, affinity: { mira: 4 }, trust: { mira: 2 } }
+      { text: "\"For the drive. We need our engineer.\"", next: "mira_root_cause_logged", flag: { mira_root_cause: "drive" }, trust: { mira: 4 } },
+      { text: "\"For you.\"", next: "mira_root_cause_logged", flag: { mira_root_cause: "you" }, affinity: { mira: 8 } },
+      { text: "\"Both. I haven't worked out how much of each.\"", next: "mira_root_cause_logged", flag: { mira_root_cause: "both" }, affinity: { mira: 4 }, trust: { mira: 2 } }
     ];
   },
   image: "images/quiet_mira.jpg"
@@ -156,13 +156,13 @@ mira_root_cause_logged: {
     if (!isAlive("mira")) return `Engineering answers with automatic traces and no living engineer.`;
     let t;
     if (state.flags.mira_root_cause === "drive") {
-      t = `Mira turns back to the board before she answers.\n\n"Logged. Root cause, drive. Confidence sixty percent. The other forty isn't yours to measure."\n\nA pause the length of a trace settling.\n\n"Sixty is more than I had."`;
+      t = `Mira writes it in the log. ROOT CAUSE: THE DRIVE.\n\nMira: I'd say that I believe that about sixty percent. Don't help me with the other forty.\n\nShe reads it over, and she puts the cap back on the pen.\n\nMira: Sixty's more than I had.`;
     } else if (state.flags.mira_root_cause === "you") {
-      t = `"Then the ledger is wrong, and I know what to file."\n\nShe says it to the board, not to you, in the voice she keeps for the fault log.\n\n"Mira. Error. Public margin spent on a private root cause. Root cause: me. Corrective action: none available. Status: operating."\n\nShe does not turn around for a while. When she does, the reading is steady.`;
+      t = `She says it to the board, and not to you, in the voice that she keeps for the fault log.\n\nMira: Mira. Error. The whole ship paid, and the root cause was me. Corrective action: none available. Status: operating.\n\nShe doesn't turn round for a bit. When she does, her ears are red, and she's quite steady.`;
     } else {
-      t = `"Variance unresolved."\n\nShe writes it on the status board, beside the number you just paid.\n\n"That's a measurement. I can run a drive under a measurement. I couldn't run one under a rumor."`;
+      t = `She writes it on the board, next to what it cost. VARIANCE UNRESOLVED.\n\nMira: That only means that you don't know. I can work next to somebody who doesn't know. I couldn't work next to a rumor.`;
     }
-    t += `\n\nThe traces hold flat. She posts the numbers that are true and nothing that is not.`;
+    t += `\n\nBehind her the line on the board stays flat.`;
     return t;
   },
   choices: [

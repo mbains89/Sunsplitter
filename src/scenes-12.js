@@ -95,12 +95,12 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
     },
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.act2_tether_lie(); // SUN-SECOND-TELLING-05
-      let t = `You write it yourself: GERMPLASM SHORTFALL — BREACH LOSS, ATTRIB. STRUCTURAL. It doesn't take long to type.`;
+      let t = `You write it in the log yourself. SEED MISSING. BREACH LOSS. It isn't true, and it doesn't take long to type.`;
       if (isAlive("tomas")) {
         t += `\n\nTomas watches you file it. He says your name, quietly, for the first time since he came aboard. He doesn't say anything else about it.`;
       }
       if (isAlive("amara")) {
-        t += `\n\nAmara finds you two days later, alone, with a tablet she doesn't show you.\n\n"I count every living thing on this ship, and I count what feeds them. The vault manifest and the breach report don't shake hands." She gives you time to say something. "I'm not asking you anything, love. I'm telling you that I noticed, so that you know there's two of us carrying it. Don't leave it at two."`;
+        t += `\n\nAmara finds you two days later, alone, with a tablet under her arm.\n\nAmara: I count everything that's alive on this ship, and everything that feeds it. That breach of yours ate very tidily, love.\n\nShe gives you time to say something.\n\nAmara: I'm not asking. I'm telling you that I noticed, so there's two of us carrying it now. Don't leave it at two.`;
       }
       return t;
     },

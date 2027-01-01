@@ -34,7 +34,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   }
   // Each answer writes one flag, no resources, and reaches the logged scene then faction_split.
   row.answers = {};
-  for (const [label, answer] of [["The drive.", "drive"], ["You.", "you"], ["Both.", "both"]]) {
+  for (const [label, answer] of [['"For the drive.', "drive"], ['"For you.', "you"], ['"Both.', "both"]]) {
     fresh(); state.romance.mira = true; state.pursuit.mira = true; state.flags.pursuit_mira_cost = "disclosed";
     showScene("mira_root_cause");
     const before = resources();
@@ -86,9 +86,9 @@ for (const answer of ["drive", "you", "both"]) {
 }
 assert.ok(out.answers.drive.loggedText.includes("sixty percent"), "drive: sixty-percent line missing");
 assert.ok(out.answers.you.loggedText.includes("Mira. Error."), "you: fault log missing");
-assert.ok(out.answers.both.loggedText.includes("Variance unresolved"), "both: variance line missing");
+assert.ok(out.answers.both.loggedText.includes("VARIANCE UNRESOLVED"), "both: variance line missing");
 assert.ok(out.text.key.includes("handed you my key") && out.text.key.includes("first night's audio"), "text: pursuit/disclosed branch missing");
-assert.ok(out.text.margin.includes("ship's margin") && !out.text.margin.includes("handed you my key"), "text: no-pursuit branch wrong");
+assert.ok(out.text.margin.includes("stop it if you let me go in") && !out.text.margin.includes("handed you my key"), "text: no-pursuit branch wrong");
 assert.ok(out.text.partial.includes("half a record"), "text: partial branch missing");
 assert.ok(out.text.none.includes("from outside the bay"), "text: no-cost branch missing");
 assert.notEqual(out.dead.scene, "mira_root_cause", "dead Mira rendered the question");

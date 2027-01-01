@@ -9,8 +9,8 @@ const TETHER_LOOSE = {
 };
 function tetherOrders(who) {
   return [
-    { text: "Pull it in.", next: "act2_tether_dock" },
-    { text: `Take your hand off the winch. Let ${crewFirstName(who)} do it.`, next: "act2_tether_dock", trust: { [who]: -2 }, reply: [{ who, text: TETHER_LOOSE[who] }] }
+    { text: "Work the winch. Bring them both in.", next: "act2_tether_dock" },
+    { text: `Let go of the winch. ${crewFirstName(who)} can do it alone.`, next: "act2_tether_dock", trust: { [who]: -2 }, reply: [{ who, text: TETHER_LOOSE[who] }] }
   ];
 }
 
@@ -27,11 +27,11 @@ registerScenes({
     onEnter: () => { state.flags.tether_hand_elias = true; },
     text: () => {
       const rushed = !!state.flags.tether_rushed;
-      let t = `Elias suits up in the order that he always does it. He checks the shackle, and then he checks it again, and then he checks it again. He says that three is the number.`;
+      let t = `Elias is going out on the line, to catch Tomas's garden and ride it in. You've got the winch. He checks the shackle three times. He says that three is the number.`;
       if (isAlive("mira")) {
         t += `\n\nMira catches him at the lock. "If the first ring jams, you've got twelve seconds before the second one goes," she says. "I told everybody else that the collar is safe. It is, for them." She does up a strap on his shoulder that was done up already.`;
       }
-      t += `\n\nThen there are four kilometers of nothing under his boots, and you can't hear any difference in his voice. "There's light round the aft seam," he says. "${rushed ? "Coming in fast. It's going to bang." : "Coming in slow. It'll hold."} Ready."`;
+      t += `\n\nThen there are four kilometers of nothing under his boots, and you can't hear any difference in his voice. "There's light round the aft seam," he says. "I've got hold of it. ${rushed ? "It's coming in fast, and it's going to bang." : "It's coming in slow. It'll hold."} Ready, Commander."`;
       return t;
     },
     get choices() { return tetherOrders("elias"); }
@@ -42,11 +42,13 @@ registerScenes({
     onEnter: () => { state.flags.tether_hand_mira = true; },
     text: () => {
       const rushed = !!state.flags.tether_rushed;
-      return `"I'm the only person who knows where that collar breaks," says Mira, through the last of the gap in her helmet. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
+      return `Mira is going out on the line, to catch Tomas's garden and ride it in. You've got the winch.
 
-She reads you numbers all the way out: how far, how fast, how cold the seam is. She hardly stops to breathe. Somewhere past halfway it's down to one number at a time, and then there aren't any. All you can hear is her breathing.
+"I'm the only person who knows where that collar breaks," she says, through the last of the gap in her helmet. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
 
-${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to be fourteen. I was hoping that I'd got it wrong. Ready."` : `"Two meters a second," says Mira. "The collar could take forty times that. It's very beautiful, you know. Nobody told me. Ready."`}`;
+She reads you numbers all the way out. Somewhere past halfway it's down to one number at a time, and then there aren't any. All you can hear is her breathing.
+
+${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to be fourteen. I was hoping that I'd got it wrong. I've got hold of it. Ready."` : `"Two meters a second," says Mira. "The collar could take forty times that. It's very beautiful, you know. Nobody told me. I've got hold of it. Ready."`}`;
     },
     get choices() { return tetherOrders("mira"); }
   },
@@ -54,9 +56,9 @@ ${rushed ? `"I said fourteen millibars a second," says Mira, "and it's going to 
   act2_tether_hand_sela: {
     image: "images/act2_tether_hand_sela.jpg",
     onEnter: () => { state.flags.tether_hand_sela = true; },
-    text: () => `Nobody has to show Sela twice how the suit goes on. "I have caught things before," she says. "They were smaller. I believe that it is done in the same way."
+    text: () => `Sela is going out on the line, to catch Tomas's garden and ride it in. You've got the winch. Nobody has had to show her twice how the suit goes on. "I have caught things before," she says. "They were smaller. I believe that it is done in the same way."
 
-On the line she gives you the range, and nothing else. At two hundred meters she says something that isn't a number. "There is green light coming through the strip," says Sela. "It is the correct color. I wanted somebody else to know that, in case I am busy afterward."`,
+On the line she gives you the range, and nothing else. At two hundred meters she says something that isn't a number. "There is green light coming through the strip," says Sela. "It is the correct color. I wanted somebody else to know that, in case I am busy afterward. I have hold of it now. I am ready."`,
     get choices() { return tetherOrders("sela"); }
   },
 

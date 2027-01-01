@@ -503,7 +503,7 @@ registerScenes({
     },
     get choices() { return saidOtherwise([
       { text: "Bring her aboard. Spend the fuel.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Bring her aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour. "Rough," she reports. "Not failing. Rough is a condition I can live with. I'll check it at oh-four-hundred."` }] },
+      { text: "Bring her aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour.\n\nMira: Rough. Not failing. Rough is a condition I can live with. I'll check it again in the night.` }] },
       // SUN-LEFT-BEHIND-01 (L-066)
       { text: "Don't answer. Leave her out there.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ], [

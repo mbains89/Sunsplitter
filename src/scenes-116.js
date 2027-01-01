@@ -216,10 +216,10 @@ registerScenes({
       // Five at most, and one for every direction first.
       const first = here.filter((who, i) => here.findIndex(one => WHERE_TO[one].order === WHERE_TO[who].order) === i);
       const five = [...first, ...here.filter(who => !first.includes(who))].slice(0, 5);
-      let t = state.flags.rooms_supper === "film" ? `They all start at once, so you fetch the list from by the galley door, and you go down it one at a time.`
-        : `You read the list out from the top. Then you ask them to say it again in their own words, one at a time, with nobody putting in.`;
+      let t = state.flags.rooms_supper === "film" ? `You ask them where they think the ship should go. They all start at once, so you fetch the list from by the galley door, and you go down it one at a time.`
+        : `Everybody has written down where they think the ship should go. You read the list out. Then you ask them to say it in their own words, one at a time.`;
       t += `\n\n${five.map(who => WHERE_TO[who].says).join("\n\n")}`;
-      return `${t}\n\nNobody puts in. You had thought that somebody would. They've all turned round to look at the space at the bottom.`;
+      return `${t}\n\nThen they all look at the space at the bottom of the list. It's for you.`;
     },
     choices: [
       { text: "\"I'll read it again before I decide. All of it.\"", next: "sun_payoff", effects: { cohesion: 2 }, flag: { course_heard: "again" }, lean: { living: 1 },

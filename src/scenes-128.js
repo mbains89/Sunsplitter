@@ -448,7 +448,11 @@ You sit.
 
 "Twice," says Lena.
 
-"Twice. Then I came back." He's looking at his hands. "She's got months. I'm not going to stand at a hatch and tell her who comes through it. That's what I'd got ready to say." He stops. It's a long stop. "It isn't the main thing. When you've been in here, she sleeps. I count it. I've no quarrel with anything that makes that number go up."
+Elias: Twice. Then I came back. She's got months. I'm not going to stand at a hatch and tell her who comes through it. That's what I'd got ready to say.
+
+He stops. It's a long stop.
+
+Elias: It isn't the main thing. When you've been in here, she sleeps. I count it. I've no quarrel with anything that makes that number go up.
 
 "He has one condition," says Lena.
 

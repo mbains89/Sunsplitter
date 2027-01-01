@@ -21,7 +21,7 @@
 
 const RADIO_SPOOLS = {
   tick: {
-    label: "The one marked \"CONTACT\", with the word crossed out.",
+    label: "Play the one marked \"CONTACT\", with the word crossed out.",
     text: `A tick. Then two together. Then a gap, and a tick.
 
 "Year three," Vess says. "Four days I answered that. Protocol three, twice a watch. I had my boots on the whole time, in case somebody came."
@@ -31,7 +31,7 @@ const RADIO_SPOOLS = {
 "A pipe. Cooling." She listens to it a little longer, with her head on one side. "I kept answering. It was very regular company."`
   },
   hail: {
-    label: "The one with the neat label, gone gray from eleven months of thumbs.",
+    label: "Play the one with the neat label, worn gray by her thumb.",
     text: `Hiss. You are about to say that there is nothing there. Then there is something under the hiss, three notes going down, so thin that you stop breathing to hear them.
 
 "That's you," says Vess. "Oh-two-fifty, the first night. That's your hull ID."
@@ -41,7 +41,7 @@ You have lived inside that ship all this time and you have never once heard it f
 "That's us," Vess says. Then she hears what she has said, and becomes extremely busy with the level.`
   },
   cargo: {
-    label: "The one that she has turned to face the wall.",
+    label: "Play the one that she has turned to face the wall.",
     text: `"Year five," says Vess. "The recorder had been left running. I'm not excusing it."
 
 It is her own voice, reading a cargo manifest aloud to an empty ship. Then it is two voices, both hers, and they're haggling. The buyer wants forty crates of lamp oil. The seller has never been so insulted. It goes on for some time, and there is a door slammed in it, done with the tongue.

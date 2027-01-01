@@ -149,23 +149,23 @@ No one says anything for a bit.`;
     text: () => {
       // SUN-GRIPPING-ALARMS-01: the cold is somebody's. Sela has stopped shivering, and she thinks that it's good news.
       let t = `The heat goes off at about ten at night. By eleven there's frost on the inside of the galley hatch.`;
-      if (isAlive("mira")) t += `\n\n"One exchanger, blocked with ice," says Mira. She has her sleeves pulled down over her hands. "It'll thaw by itself by six. Before anybody asks, no, I can't hit it. We lose four degrees an hour until then."`;
+      if (isAlive("mira")) t += `\n\nMira: One exchanger, blocked with ice. It'll thaw by itself by six. Before anybody asks, no, I can't hit it. We lose four degrees an hour until then.`;
       else t += `\n\nOne of the exchangers has blocked itself with ice. It'll thaw by itself by six. Until then the ship loses four degrees an hour.`;
-      if (isAlive("sela")) t += `\n\nSela is at the end of the table, sitting very straight. An hour ago you could hear her teeth. "I am quite comfortable now," she says. "I have stopped being cold."`;
+      if (isAlive("sela")) t += `\n\nSela is at the end of the table, sitting very straight. An hour ago you could hear her teeth.\n\nSela: I am quite comfortable now. I have stopped being cold.`;
       if (isAlive("lena")) t += isAlive("sela")
-        ? `\n\n"That's not what that means," says Lena. She has her own coat off already, and she's doing it up on Sela, all the way to the chin. "Nobody sleeps alone tonight. That isn't an invitation. That's what it says in the book."`
-        : `\n\n"Nobody sleeps alone tonight," says Lena. "That isn't an invitation. That's what it says in the book."`;
-      if (isAlive("elias")) t += `\n\n"The galley's smallest," says Elias. "One door. I'd use the galley."`;
-      t += `\n\nThe vault has its own line, and that hasn't stopped. It's as cold in there as it ever was. You can hear it from here.`;
+        ? `\n\nLena: That's not what that means.\n\nShe has her own coat off already, and she's doing it up on Sela, all the way to the chin.\n\nLena: Nobody sleeps alone tonight. That isn't an invitation. That's what it says in the book.`
+        : `\n\nLena: Nobody sleeps alone tonight. That isn't an invitation. That's what it says in the book.`;
+      if (isAlive("elias")) t += `\n\nElias: The galley's the smallest. It's got one door. I'd put everybody in there.`;
+      t += `\n\nThe vault has a power line of its own, and that hasn't stopped. What do we do until six?`;
       return t;
     },
     get choices() { return [
-      { text: "Everybody in the galley. Every blanket we've got, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
-      { text: "Take the vault's power until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
+      { text: "Everybody sleeps in the galley. Every blanket, in one heap.", next: "cold_night", effects: { cohesion: 5 }, flag: { cold: "together" }, lean: { living: 1 } },
+      { text: "Heat the ship off the vault's power until morning.", next: "seal_or_food", effects: { embryos: -3, integrity: 3, cohesion: 2 }, flag: { cold: "vault" }, lean: { living: 1 },
         reply: [`It comes through the vents at about midnight, and it smells faintly of metal.`,
           { who: "sela", text: `By one o'clock Sela is shivering so hard that the bench rattles. ${isAlive("lena") ? `"There she is," says Lena. She sits down, all at once, on the deck.` : `It's the best thing that you've heard all night.`}` },
           `In the morning the number on the vault board has gone down. Nobody asks where the heat came from.`] },
-      { text: "Everyone chips ice. It'll be done by three.", next: "seal_or_food", effects: { integrity: 9, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
+      { text: "Everybody up. We chip the ice off by hand.", next: "seal_or_food", effects: { integrity: 9, supplies: -3, cohesion: -2 }, flag: { cold: "ice" }, lean: { future: 1 },
         reply: [{ who: "sela", text: `Sela holds the lamp. ${isAlive("lena") ? `Lena makes her sing the whole time, so that somebody will know if she stops.` : `You make her sing the whole time, so that you'll know if she stops.`} It's hymns. There are a great many verses.` },
           `It's done by twenty to three. You all stand round the vent with your hands out, and nobody has any feeling in them. There's soup. It's most of tomorrow's.`] }
     ]; }

@@ -78,7 +78,7 @@ const SMALL_ANSWERS = {
     collar: `"The drive will never go as hard as it did," says Mira. "That was the price of me. I've checked it three times." She thinks about it. "I wouldn't have paid it. I'm glad that nobody asked me."` } },
   lena: { who: ["lena"], at: ["corridor"], lines: { // act3_lethal_lena_clock
     sterile: `Lena clicks when she walks. It's the trauma circuit. "Every sterile pack aboard, and a pump," she says. "I'm the most expensive thing in the medbay. Don't tell the vials."`,
-    power: { who: ["sela"], text: `Sela still reads out a name every day in the vault, and lately Lena goes along, and stands at the back. "A tenth of them went on me," she says. "I thought I'd better come and be polite."` } } },
+    power: { who: ["sela"], text: `Sela still reads out a name every day in the vault, and lately Lena goes along, and stands at the back.\n\nLena: A tenth of them went on me. I thought I'd better come and be polite.` } } },
 
   // ── said in the corridor, or over the board, oldest first ──
   log: { at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // competence_watch
@@ -108,7 +108,7 @@ const SMALL_ANSWERS = {
     silent: `"I've still got that sum of yours, love," says Amara, going by with a crate. "It hasn't got any lighter. I only mention it."` } },
   rope: { at: ["course_open", "corridor"], value: () => ["mira", "elias", "sela"].find(who => state.flags[`tether_hand_${who}`]) || "", lines: { // act2_tether_vent, act2_tether_rush
     mira: { who: ["mira"], text: `"I've measured that tether since," says Mira. "It was good for four more kilos than I put on it. I didn't have that figure on the way over."` },
-    elias: { who: ["elias", "tomas"], text: `Tomas is handing out cups, and the first one always goes to Elias. "He came out on a rope for me," he says, to anybody who asks.` },
+    elias: { who: ["elias", "tomas"], text: `Tomas is handing out cups, and the first one always goes to Elias.\n\nTomas: He came out on a rope for me.` },
     sela: { who: ["sela"], text: `Sela has kept the glove that she wore on the tether. There's a line burned across the palm. "It is not a relic," she says. "I have kept the other one as well."` } } },
   charts: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_cut
     charts: `Jiro holds out the end of a chart for somebody to take, and then he sees that it's you. "Good," he says. "You keep your thumbs off the ink."`,
