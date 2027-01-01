@@ -84,11 +84,20 @@ function weekTurnText() {
 // Where another line takes its place: only if somebody has cooled, and in front of that line.
 function weekColdFirst() { return weekList("week_new").length && weekTurnText() ? weekTurnText() + " " : ""; }
 function weekLeftWords() { return `${["No evenings", "One evening", "Two evenings", "Three evenings"][weekLeft()]} left this week`; }
+// SUN-DAYS-TO-PLANET-01: how far off the planet is, once Jiro has told everybody the date (day 181). It goes down with every evening that you spend, and
+// it meets the numbers that are chalked on the galley door later: 44 at the hour off, 16 at the supper, 5 at the last order (DAYS_LEFT, src/scenes-116.js).
+const DAYS_TO_PLANET = { first: [79, 60], late: [58, 46] }; // on the first evening, and never fewer than
+function daysToPlanet() {
+  const f = state.flags, late = state.scene === "spine_late", [from, least] = DAYS_TO_PLANET[late ? "late" : "first"];
+  if (!weeksOn() || !supperBriefed() || String(f.both || "").startsWith("count") && f.both !== "count_on") return 0; // they've taken the number down (src/scenes-119.js)
+  return Math.max(least, from - Math.floor((f.evenings - (late ? f.week_late ?? f.evenings : 0)) * 7 / WEEK_EVENINGS));
+}
+function daysToPlanetWords() { const days = daysToPlanet(); return days ? `${days} days to the planet. ` : ""; }
 // Under the question, over the faces.
 function weekLineHtml() {
   const fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
   const line = weekWaiting().length ? "Whoever is still waiting by then will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
-  return `<p class="week-left">${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
+  return `<p class="week-left">${daysToPlanetWords()}${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
 }
 // Whoever waited last week, has something for you now, and hasn't been seen yet.
 function weekWaiting() { return weeksOn() ? weekList("week_wait").filter(who => weekList("week_here").includes(who) && !weekList("week_seen").includes(who)) : []; }

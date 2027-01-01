@@ -9,7 +9,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const source = readdirSync(ROOT + "/src").map(f => readFileSync(`${ROOT}/src/${f}`, "utf8")).join("\n");
-const asked = [...new Set([...source.matchAll(/toldEnding\("(\w+)"\)/g)].map(m => m[1]))];
+const asked = [...new Set([...source.matchAll(/toldEnding\("(\w+)"\)/g)].map(m => m[1])), "remains_hour_hers", "remains_hour_his"]; // the last two are asked for by whose hour it was
 const rt = loadGame(ROOT);
 const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const errors = [], r = { parts: 0, endings: {} }, asked = ${JSON.stringify(asked)}, CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
