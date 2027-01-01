@@ -44,7 +44,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         pick(a[n]); answers++; if (state.scene !== path + "_after") errors.push(at + ": answer went to " + state.scene); names(text(), "after");
         const line = CRISIS_WAY_AFTER[state.flags[path + "_answer"]][path]; if (!text().includes(line.slice(0, 40))) errors.push(at + ": the after-scene does not say what was done");
         if (isAlive("tomas") && state.promises.tomas !== "kept") errors.push(at + ": Tomas's promise is " + state.promises.tomas);
-        if (!/^At|^The/.test(whatRemainsCrisisFact() || "")) errors.push(at + ": What Remains has no line"); }
+        if (!/^When /.test(whatRemainsCrisisFact() || "")) errors.push(at + ": What Remains has no line"); }
     } }
   for (const answer of ["alone", "steam", "shares"]) { start("custody", { flags: { custody_answer: answer } }); state.romance.sela = true; state.promises.sela = "kept"; show("custody_after"); if (!text().includes("I will not make the offer")) errors.push(answer + ": Sela does not close her offer"); }
   return { errors: [...new Set(errors)].slice(0, 25), answers };
