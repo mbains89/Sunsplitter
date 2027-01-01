@@ -30,9 +30,9 @@ export function whatRemainsChecks(runtime) {
   if (facts.length !== 5) errors.push(`primary fixture returned ${facts.length} facts, expected 5`);
   const expected = [
     "Most of your orders were for the future.",
-    "Rourke died with company.",
-    "At the vault fault, the restart package was kept and habitation paid the cost; the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury.",
-    "The Earth-era directive binding was refused; authority stayed with the living.",
+    "Rourke died with you beside him.",
+    "When there was only power for the vault or the people, the vault got it, and the people were cold; when the ship overheated, Mira cut the melted junction by hand, and the cold of it hurt her for good.",
+    "The ship asked to go back to the founders' rules, and you said no; whoever is alive decides.",
     "You had a romance with Mira; she was alive when the run ended."
   ];
   expected.forEach((line, index) => {
@@ -49,22 +49,22 @@ export function whatRemainsChecks(runtime) {
   if (!fixture.surfaceVisible || !fixture.endingHidden) errors.push("What Remains did not render as a separate screen");
 
   const deathCases = [
-    ["rourke", "died with company", "Rourke died with company"],
-    ["rourke", "ordered to stop treatment", "Rourke died after treatment was ordered stopped"],
-    ["rourke", "attempted rescue, still died", "Rourke died during the attempted rescue"],
-    ["rourke", "died in silence while orders waited", "Rourke died in silence while orders waited"],
-    ["rourke", "died while command was taken", "Rourke died while command was taken"],
-    ["amara", "vented with the lower ring", "Amara died when the lower ring was vented"],
-    ["sela", "vented at twenty", "Sela died when the lower ring was vented; she was twenty"],
-    ["lena", "resources diverted to the vault", "Lena died after medical power was diverted to the vault"],
-    ["lena", "kept working until the clock ran out", "Lena died finishing the watch, with the packs and power kept elsewhere"],
+    ["rourke", "died with company", "Rourke died with you beside him"],
+    ["rourke", "ordered to stop treatment", "Rourke died after you had the treatment stopped"],
+    ["rourke", "attempted rescue, still died", "Rourke died while you were trying to save him"],
+    ["rourke", "died in silence while orders waited", "Rourke died while everybody waited for you to say something"],
+    ["rourke", "died while command was taken", "Rourke died while you gave your first orders"],
+    ["amara", "vented with the lower ring", "Amara died when the lower ring was opened to space"],
+    ["sela", "vented at twenty", "Sela died when the lower ring was opened to space; she was twenty"],
+    ["lena", "resources diverted to the vault", "Lena died after the power for her treatment went to the vault"],
+    ["lena", "kept working until the clock ran out", "Lena died finishing her watch, after you kept the packs and the power for something else"],
     ["tomas", "refused the order and paid for it", "Tomas died after refusing the order"],
     ["tomas", "went back for the living and did not return", "Tomas died saving the annex, when his air ran out"],
-    ["elias", "held the line", "Elias died sealed into Station B-four"],
+    ["elias", "held the line", "Elias died holding a door, after you had it sealed"],
     ["mira", "would not leave the board", "Mira died after refusing to leave the board"],
     ["mira", "finished the repair", "Mira finished the repair and died"],
-    ["jiro", "lost the shared medical line to Lena", "Jiro died when the shared medical line moved to Lena"],
-    ["jiro", "vented breathing in the service pocket", "Jiro died breathing when the service pocket was vented"]
+    ["jiro", "lost the shared medical line to Lena", "Jiro died when the one medical line went to Lena"],
+    ["jiro", "vented breathing in the service pocket", "Jiro died when you opened the end of the service run to space"]
   ];
   for (const [key, cause, line] of deathCases) {
     const actual = runtime.evaluate(`whatRemainsDeathClause(${JSON.stringify(key)}, ${JSON.stringify(cause)})`);
@@ -86,11 +86,11 @@ export function whatRemainsChecks(runtime) {
     return whatRemainsFacts();
   })()`);
   if (six.length !== 6) errors.push(`six-line fixture returned ${six.length} facts, expected 6`);
-  if (!six[1]?.includes("Rourke died with company") || !six[2]?.includes("Mira died breathing")) {
+  if (!six[1]?.includes("Rourke died with you beside him") || !six[2]?.includes("Mira died when you opened the end of the service run to space")) {
     errors.push("six-line fixture did not preserve all deaths across two ordered lines");
   }
   // SUN-PROMISE-DEATH-ONCE-01: the death line above carries the death, so the promise line drops it.
-  if (six[4] !== "At the service-pocket test, the vent did not stay shut.") {
+  if (six[4] !== "You promised Amara that the vent would stay shut, and it didn't.") {
     errors.push("death-causing promise did not win the promise slot, or restated the death");
   }
 
@@ -112,7 +112,7 @@ export function whatRemainsChecks(runtime) {
     const vowFacts = run("custody", "possession", false).concat(run("breath", "trunks", false));
     return { breathFacts, custodyFacts, vowFacts, afterBreath, afterCustody };
   })()`);
-  const tomasKept = "At the crisis, the living received the mercy promised to Tomas.";
+  const tomasKept = "You promised Tomas that the living would come first, and they did.";
   if (tomasCrisisGate.breathFacts.some(line => /custody test/i.test(line)) || !tomasCrisisGate.breathFacts.includes(tomasKept)) {
     errors.push("Tomas kept-promise reflection wrong on the Breath crisis path");
   }
@@ -231,7 +231,7 @@ export function finalOrderEndingChecks(runtime) {
   })()`);
 
   const needles = { // SUN-ENDING-SHAPE-01: said in the game's voice
-    hold: "course for the rogue planet is still up on the board",
+    hold: "You set a course for the planet, but you won't land there.",
     comfort: "a second blanket each",
     transmission: "one last message into the dark",
     endure: "get up tomorrow, and then to do it again",

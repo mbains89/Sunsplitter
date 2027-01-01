@@ -96,7 +96,7 @@ function daysLeftMoved(id, line) {
   const n = { faction_split: 16, final_choice: 5 }[id], lit = `If this ship is going to be there for the window, the drive has to be lit by tomorrow.`;
   if (state.flags.both === "count_in") return id === "faction_split" ? `The number on the inside of the cupboard is 16. They've all been to look.` : `The number on the inside of the cupboard is ${n}. ${lit}`;
   if (id === "faction_split") return `Nobody has written 16 on anything. You can see them all not saying it.`;
-  return isAlive("jiro") ? `Jiro tells you the number himself, quietly, because it isn't on the door. It's 5. ${lit}` : `It isn't on the door, but you know the number. It's 5. ${lit}`;
+  return isAlive("jiro") && !isWary("jiro") ? `Jiro tells you the number himself, quietly, because it isn't on the door. It's 5. ${lit}` : `It isn't on the door, but you know the number. It's 5. ${lit}`;
 }
 
 // What it left behind. Nothing here if one of the two has died since.

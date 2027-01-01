@@ -55,7 +55,7 @@ for (const engine of ["chromium", "webkit"]) {
         const first = later.every(label => label.getBoundingClientRect().height === 0);
         for (const label of later) label.classList.remove("hidden");
         return { first, top: document.getElementById("commander-create-title").getBoundingClientRect().top - main.top,
-          small: [...document.querySelectorAll("#commander-create select, #commander-seal-group label")].filter(el => el.getBoundingClientRect().height < 44).length,
+          small: [...document.querySelectorAll("#commander-create select:not(.hidden), #commander-create fieldset label")].filter(el => el.getClientRects().length && el.getBoundingClientRect().height < 44).length,
           own: [...document.querySelectorAll("#commander-create select")].filter(el => getComputedStyle(el).appearance !== "none").length };
       });
       assert.ok(form.top >= 0 && form.top < 160, `${at}: the Commander form did not open at its top (${form.top})`);

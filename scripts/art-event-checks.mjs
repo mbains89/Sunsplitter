@@ -119,6 +119,9 @@ export function artEventChecks(runtime) {
     // SUN-PLATE-FACES-06: cut_out.jpg shows Mira, Amara and Sela; this fixture's vent already killed two.
     const cutPlate = PLATE_FACES[sceneImages.cut_out] && !PLATE_FACES[sceneImages.cut_out].every(isAlive)
       ? "images/corridor_variant_3.jpg" : sceneImages.cut_out;
+    // SUN-GPT-PICTURES-11: while Lena lives, the hour after the cut shows her at the window; without her, the hole as before.
+    if (resolveSceneImage("aftermath", scenes.aftermath) !== "images/aftermath_lena.jpg") return false;
+    state.dead.push("lena");
     return resolveSceneImage("aftermath", scenes.aftermath) === cutPlate;
   })()`);
   check("current saved renders keep exact state and new image without entry replay", `(() => {

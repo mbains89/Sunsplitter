@@ -8,8 +8,8 @@
 }
 
 #crew-panel .crew-chips {
-  --faces: 1;
-  gap: 2px 28px;
+  --faces: 6;
+  gap: 8px;
 }
 
 .face,
@@ -95,60 +95,81 @@
   outline-offset: 1px;
 }
 
-.crew-chip-word {
-  color: var(--gold);
+/* SUN-CREW-GRID-01: three cards to a row. Four of them stand two by two, and five, seven or eight begin with a row or two of larger ones, so
+   that no row has a hole in it. */
+#crew-panel .crew-chips > .crew-chip {
+  --tall: 1.16;
+  position: relative;
+  grid-column: span 2;
 }
 
-.crew-chip.dead .crew-chip-word {
-  display: none;
+#crew-panel .crew-by-1 > .crew-chip:nth-child(-n + 4),
+#crew-panel .crew-by-2 > .crew-chip:nth-child(-n + 2) {
+  --tall: 0.8;
+  grid-column: span 3;
 }
 
-/* SUN-TOP-BAR-01: the list under the bar is a row for each: the face, how they stand to you, and what there is to do. */
-#crew-panel .crew-chip {
-  display: grid;
-  grid-template-columns: 44px auto minmax(0, 1fr) 76px;
-  align-content: center;
-  column-gap: 8px;
-  align-items: center;
-  min-height: 54px;
+#crew-panel .crew-chips .face-crop {
+  --zoom: 2.5;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.crew-chip-words {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 9px 8px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(transparent, rgba(8, 10, 14, 0.62) 40%, rgba(8, 10, 14, 0.94));
   text-align: left;
 }
 
-#crew-panel .crew-chip > :is(.face-crop, i) {
-  grid-row: 1 / span 2;
-  width: 44px;
-  aspect-ratio: 1;
-  border-radius: 8px;
-}
-
-#crew-panel .crew-chip > b {
-  align-self: end;
+#crew-panel .crew-chip-words > b {
   margin: 0;
+  font-size: 16px;
 }
 
-#crew-panel .crew-chip-word {
-  align-self: end;
-  overflow-wrap: anywhere;
-}
-
-#crew-panel .crew-chip-line {
-  grid-area: 2 / 2 / auto / 4;
-  align-self: start;
-}
-
-#crew-panel .crew-chip-think {
-  grid-area: 1 / 4 / 3 / auto;
-  color: var(--dim);
+.crew-chip-think {
+  color: var(--text);
   line-height: 1.25;
-  text-align: right;
 }
 
-#crew-panel .crew-chip.dead {
-  order: 1;
+.crew-chip-think.bright {
+  color: var(--gold);
 }
 
-#crew-panel .crew-chip :is(.face-crop, i) {
-  outline: 0;
+.crew-heart {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  fill: rgba(8, 10, 14, 0.5);
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.crew-heart.full {
+  fill: var(--gold);
+}
+
+.crew-lost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  color: var(--dim);
+}
+
+#crew-panel .crew-lost > .crew-chip {
+  justify-content: center;
+  min-width: var(--touch);
+}
+
+#crew-panel .crew-lost b {
+  margin: 0;
 }
 
 /* Everything under an open list, or the first card about the bar, is darker: a tap there closes it. The bar itself stays as it is. */
@@ -273,7 +294,12 @@
 
 @media (min-width: 600px) {
   #crew-panel .crew-chips {
-    --faces: 2;
+    grid-template-columns: repeat(auto-fill, 124px);
+  }
+
+  #crew-panel .crew-chips > .crew-chip:nth-child(n) {
+    --tall: 1.16;
+    grid-column: auto;
   }
 }
 
@@ -281,6 +307,13 @@
 @media (orientation: landscape) and (max-height: 500px) {
   #app:has(:is(#crew-panel.visible, #stat-panel:not(.hidden))) > :is(#scene-image-wrap, #main) {
     visibility: hidden;
+  }
+}
+
+/* Nobody has picked that card yet, and only a large window tells about it underneath. */
+@media (max-width: 1023px), (max-height: 639px) {
+  #crew-panel .crew-chip.by-default .face-crop {
+    outline: 0;
   }
 }
 

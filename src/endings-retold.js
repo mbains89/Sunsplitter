@@ -10,6 +10,9 @@ const ENDING_TOLD = {
   living_open: [`You chose the people who were already breathing.`, `You chose the people who were already breathing.`, `You chose the people you could hear through the wall.`],
   living_warm: [`It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.`, `It's warm. Somebody has hung their washing up in the spine. Nobody has said a word about it.`,
     `It's warm. The frost has gone from the inside of the cabin doors. It left marks, and somebody has drawn round them.`],
+  // The last order was the planet, and the ship can't be landed (courseLine, src/engine-endings.js): what became of the course, and of you.
+  course_on: [`You set a course for the planet, but you won't land there.`, `You ordered the ship to the planet. She'll get there, and she won't land.`, `You pointed the ship at the planet. There won't be a landing.`],
+  course_past: [`You'll go past it, and go on living aboard.`, `You'll see it go by, and this will still be where you live.`, `It'll go by outside the window, and you'll still be living here.`],
   // The Way Back: nothing here may say what they see.
   back_wait: [`It'll be twenty minutes before you can see it. You think about how you got here.`, `There are twenty minutes to go. You spend them on how you got here.`, `"Twenty minutes," somebody says. You've got that long to think about how you got here.`],
   back_open: [`You turned the ship around.`, `You gave the order to go back, and the ship turned.`, `There was a day when the ship stopped going away. That was your order.`],
@@ -73,6 +76,23 @@ const ENDING_TOLD = {
   quiet_open: [`In the end you're all in the observation blister, with the blankets. The stars don't do anything. Nobody expects them to.`, `Nobody decided to meet in the observation blister. Somebody came up with a blanket, and then somebody else did, and now it's all of you.`,
     `You've all brought your blankets up to the observation blister. Somebody has turned the lights down, so that you can see the stars.`],
   quiet_fan: [`When the last fan stops, nobody mentions it. You all go on listening for a while.`, `The last fan slows down. You can all hear it. Then you can't.`, `The last fan stops. Somebody says good night, and then everybody does, one at a time.`],
+  // What Remains: what its crew page says of somebody in every run (crewEpilogues, src/state.js)
+  remains_rourke: [`He worked on the docks, and he knew the ship better than most; the others had to learn it without him.`, `He worked on the docks; there are doors aboard that only he knew how to open, and the others had to work them out.`,
+    `He worked on the docks; the others kept finding out what he knew by needing it.`],
+  remains_lena: [`and she knew to the month how long she had.`, `and she had told you how many months she had, because you ought to know.`, `with less time than the rest of you, and she knew it.`],
+  remains_elias: [`and still counting the exits.`, `and he had just been round all the doors again.`, `and he still sat where he could see the door.`],
+  remains_mira: [`what she rebuilt was still holding`, `what she rebuilt was still up, and she had been to look`, `what she rebuilt hadn't moved, and she had the figures`],
+  remains_paste: [`He still eats the paste with everybody else, so that it's a meal.`, `He still won't let anybody eat the paste alone.`, `He still lays the table for it, when all there is to eat is paste.`],
+  remains_soil: [`He still tastes the soil before he plants anything; nobody says a word.`, `He still puts a little of the soil on his tongue before he plants anything.`, `He still won't plant anything in soil that he hasn't tasted.`],
+  remains_jiro: [`and the ship was where he said it was.`, `and he could tell you where the ship was without looking it up.`, `and he had worked out where the ship was twice that day, and got the same answer.`],
+  remains_vess: [`and she still kept the list of everybody who was lost on Dawnbreak, in order.`, `and she could say the name of everybody who was lost on Dawnbreak, in order, without the list.`, `and her list of everybody who was lost on Dawnbreak had nobody left off it.`],
+  remains_fuel: [`Getting her aboard used up fuel that the ship still misses.`, `It took fuel to get her aboard, and nobody has said that it wasn't worth it.`, `You burned fuel to fetch her that you'd meant for something else.`],
+  remains_lamp: [`She and Elias kept a lamp on. She never found the form for it.`, `There was a lamp that she and Elias kept lit, and neither of them ever wrote down why.`, `She and Elias shared a lamp, and it was always on.`],
+  remains_circles: [`She was given twenty-three circles to paint, and nobody told her what they were for.`, `She painted twenty-three circles because she was asked to, and she was never told why.`, `Somebody gave her twenty-three circles to paint, and never gave her the reason.`],
+  remains_blessing: [`She has written the blessing a new beginning, and now it says NOT THE LINE TO THE CHILDREN, down the side.`, `She has changed the first lines of the blessing, and down the side she has put NOT THE LINE TO THE CHILDREN.`,
+    `The blessing begins her way now, and it says NOT THE LINE TO THE CHILDREN down the side.`],
+  remains_hour_hers: [`The last private hour of the run was hers.`, `You spent the last free hour of the run with her.`, `When there was one free hour left, you gave it to her.`],
+  remains_hour_his: [`The last private hour of the run was his.`, `You spent the last free hour of the run with him.`, `When there was one free hour left, you gave it to him.`],
   // Every ending
   worst_job: [`There was one job that nobody could do without getting hurt.`, `There was a job that was going to hurt whoever did it.`, `Somebody had to get hurt, once, or the ship would have been lost.`],
   supper_name: [`Somebody still says`, `Every night, somebody says`, `Nobody eats until somebody has said`]

@@ -55,10 +55,10 @@ for (const w of out.walks) {
   assert.equal(w.again, false, `${w.id} ${w.answer}: offered twice`);
 }
 const e = out.echoes;
-assert.doesNotMatch(Object.values(e.none).join(" "), /day fourteen|estimated|o'clock fix|berth fourteen/i, "an unspent hour is mentioned");
+assert.doesNotMatch(Object.values(e.none).join(" "), /day fourteen|estimated|o'clock position|berth fourteen/i, "an unspent hour is mentioned");
 assert.match(e.marked.jiro, /says 'estimated\.'/); assert.match(e.marked.remains, /marked "estimated,"/);
-assert.match(e.kept.jiro, /Day fourteen/); assert.match(e.kept.remains, /never took, and it went no further/);
-assert.match(e.watch.jiro, /I slept until six/); assert.match(e.watch.remains, /ran the four o'clock fix/); assert.match(e.watch.jiroEnd, /That one is yours/);
+assert.match(e.kept.jiro, /Day fourteen/); assert.match(e.kept.remains, /position that he made up, and you told nobody/);
+assert.match(e.watch.jiro, /I slept until six/); assert.match(e.watch.remains, /worked out the four o'clock position for him/); assert.match(e.watch.jiroEnd, /That one is yours/);
 for (const a of ["granted", "carried", "captain"]) {
   assert.match(e[a].vess, /gone to berth fourteen/, a); assert.match(e[a].remains, /Berth fourteen has her name on it/, a); assert.match(e[a].vessEnd, /She is in berth fourteen/, a);
 }

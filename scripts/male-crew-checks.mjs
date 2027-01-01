@@ -43,9 +43,9 @@ export function maleCrewChecks(runtime) {
       if (index === 2) { if (state.scene !== expected || !hasMark(who, "bond_skipped")) return false; continue; }
       const beat = who === "elias" ? "bond_elias_mending" : "bond_jiro_distance";
       if (state.scene !== beat || !hasMark(who, "bonded")) return false;
-      const before = JSON.stringify({ ...state, scene: expected });
+      const kept = () => JSON.stringify({ ...state, scene: expected, flags: { ...state.flags, said_now: undefined, said_back: undefined } }), before = kept(); // SUN-SMALL-ANSWERS-01: the corridor may remember something
       makeChoice(scenes[beat].choices[0]);
-      if (state.scene !== expected || JSON.stringify(state) !== before) return false;
+      if (state.scene !== expected || kept() !== before) return false;
     }
     return true;
   })()`);

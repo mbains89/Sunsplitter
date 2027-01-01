@@ -36,6 +36,10 @@ const out = run(`
   // After the crisis there is a week with everybody in it, and a visit mends it.
   state.crisisPath = "breath"; go(LATE); r.late = { left: weekLeft(), at: F().week_late, here: names("week_here"), cold: names("week_cold") }; const jiro = scenes[LATE].choices.find(c => freeDoWho(c).includes("jiro"));
   r.jiro = !!jiro; if (jiro) applied(jiro); r.end = scenes[LATE].choices.at(-1).flag; Object.assign(state.flags, r.end); r.mended = [names("week_cold").includes("jiro"), opinionReasons("jiro").some(x => x.words.includes("two weeks"))]; valid("the end");
+  // SUN-DAYS-TO-PLANET-01: the days go down with the evenings, they're always more than the 44 at the hour off, and nobody is told before Jiro's report.
+  { const days = (scene, flags) => { start(); delete state.flags.both; Object.assign(state.flags, { position_certain: true, week_at: 0 }, flags); state.scene = scene; return [daysToPlanet(), /[0-9] days to the planet[.] /.test(weekLineHtml())]; };
+    r.days = [...[0, 1, 3, 5, 6, 12].map(evenings => days(HUB, { evenings })[0]), ...[0, 1, 3, 9].map(n => days(LATE, { evenings: 6 + n, week_late: 6 })[0])];
+    r.daysTold = [days(HUB, { evenings: 0 })[1], days(HUB, { evenings: 0, position_certain: false })[1], days(LATE, { evenings: 6, week_late: 6, both: "count_off" })[1], days(LATE, { evenings: 6, week_late: 6, both: "count_on" })[1]]; }
   // SUN-GEMINI-FULL-01: leaving free time without seeing anybody is a week gone by, before the crisis and after it. The weeks that only somebody
   // you're with has a door in are not, and a line about who cooled isn't said again after the crisis.
   start(); state.crisisPath = "breath"; Object.assign(state.flags, { week_wait: "jiro", evenings: 6, week_at: 6, week_seen: "" }); go(LATE); r.atOnce = [scenes[LATE].choices.at(-1).flag.week_cold || ""]; Object.assign(state.flags, { evenings: 9, week_at: 9 }); r.atOnce.push("week_cold" in scenes[LATE].choices.at(-1).flag);
@@ -58,7 +62,7 @@ assert.deepEqual(out.price, [1, 2]); assert.deepEqual(out.words, ["", "Takes two
 assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, ""]);
 assert.equal(out.gone, 0); assert.equal(out.two.left, 3); assert.deepEqual(out.two.cold, []);
 assert.ok(out.two.wait.includes("lena") && !out.two.wait.includes("elias") && !out.two.wait.includes("mira"), String(out.two.wait));
-assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*still waiting/); assert.match(out.two.text, /week/);
+assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*waited a week/); assert.match(out.two.text, /week/);
 assert.deepEqual(out.again, [true, 3, true]);
 assert.deepEqual(out.three.cold, ["tomas", "amara", "jiro", "sela"]); assert.deepEqual(out.three.wait, ["mira", "vess"], "Mira was seen the week before, and Vess had nothing this week");
 assert.deepEqual(out.three.by, [0, 0, 0, -8, -8, -8, -8, 0]); assert.ok(out.three.why.includes("You let two weeks go by, and never came."));
@@ -97,4 +101,6 @@ const played = run(`
   return { wrong: wrong.slice(0, 12), met };`);
 assert.deepEqual(played.wrong, []);
 assert.ok(played.met.cold > 20 && played.met.mended > 3 && played.met.late > 50, JSON.stringify(played.met));
+assert.deepEqual(out.days, [79, 77, 72, 68, 65, 60, 58, 56, 51, 46], "the days to the planet go down with the evenings");
+assert.deepEqual(out.daysTold, [true, false, false, true], "the days are there once Jiro has reported, and not once they've been wiped off");
 console.log(`PASS sun-playerflow-weeks: the price of an evening, the turn of a week, who waits, who cools and what mends it; in 50 whole runs ${JSON.stringify(played.met)}`);

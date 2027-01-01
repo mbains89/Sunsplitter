@@ -30,7 +30,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const said = text("final_choice"); say(/logs/.test(said) && !/beacon/.test(said) && !/one burst/.test(said), "the last order, telling " + round);
     say(!scenes.final_choice.choices.some(c => c.flag && c.flag.final === "transmission"), "a last message is still offered");
   }
-  after(LOGS); const page = JSON.stringify(crewEpilogues()); say(/carried her logs/.test(page) && !/orphan beacon/.test(page), "What Remains");
+  after(LOGS); const page = JSON.stringify(crewEpilogues()); say(/could send was her logs/.test(page) && !/orphan beacon/.test(page), "What Remains");
   after(LOGS); const kept = JSON.parse(JSON.stringify(snapshotState())); say(validImportedSnapshot(kept), "the save is refused"); kept.flags.vess_logs = "burned"; say(!validImportedSnapshot(kept), "a wrong value is loaded");
   return wrong;
 })())`));
