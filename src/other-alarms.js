@@ -15,7 +15,7 @@
 // CANON: new: mold on Amara's barley, and the night that everybody but Amara saw things; Jiro put in the numbers for the landing, to see them, and the
 //   ship believed him; a child put her doll in Sela's crate, and there was a fever in that house; on Dawnbreak Vess shut the decks down every night to
 //   save the air, and she has done it here in her sleep. None of it says what happened to Dawnbreak.
-// IMAGE: REUSE corridor_in_mist.jpg, observation_bridge.jpg, form_on_airlock.jpg, corridor_half_dark.jpg (nobody in them), quiet_amara.jpg,
+// IMAGE: REUSE corridor_in_mist.jpg, observation_bridge_alt_2.jpg, form_on_airlock.jpg, corridor_half_dark.jpg (nobody in them), quiet_amara.jpg,
 //   jiro_star_window.jpg, sela.jpg, vess.jpg. Wanted: see docs/STORY_BIBLE.md, or the pull request.
 // CHRONOLOGY: as the first ones: a night after the vault order; some weeks later, or a night after the late crisis.
 // ═════════════════════════════════════════════════════════════════
@@ -48,11 +48,11 @@ Somebody's at the aft lock, laughing. They think that it's the sea out there. Th
     },
     get choices() { return [
       { text: "Give Amara the command.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 }, ...willDo("amara") }, flag: { bad_bread: "handed" }, trust: { amara: 9 }, affinity: { amara: 3 }, remember: "There was mold in Amara's bread, and everybody was seeing things but her. You gave her the ship until morning.",
-        reply: [{ who: "amara", text: `You give your key to one of her, and luckily it's the right one. She ties you all together with a rope, and walks you to the galley. Something aft burns out, and nobody's fit to go. "Never again," says Amara, in the morning.` }] },
+        reply: [{ who: "amara", text: `You give your key to the nearer one. She ties you all together with a rope, and walks you to the galley. Something aft burns out, and nobody's fit to go. "Never again," says Amara, in the morning.` }] },
       { text: "Get it out of us. Salt water, now.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { bad_bread: "emptied" }, trust: { amara: 3 }, remember: "There was mold in Amara's bread, and everybody was seeing things but her. She got it out of you with salt water and a bucket.",
-        reply: [{ who: "amara", text: `She starts at the aft lock, with a bucket, and she has no pity at all. Up comes the bread, and supper, and most of lunch. In an hour the walls have stopped. "That's all the salt gone," says Amara. "And the loaves."` }] },
+        reply: [{ who: "amara", text: `She starts at the aft lock, with a bucket, and no pity at all. Up comes the bread, and most of lunch. In an hour the walls have stopped. "That's the salt gone," says Amara. "And the loaves."` }] },
       { text: "Lock everybody in where they are.", next: "lives_back", effects: { cohesion: -3 }, flag: { bad_bread: "locked" }, affinity: { amara: -2 }, trust: { amara: 2 }, remember: "There was mold in Amara's bread, and everybody was seeing things but her. You had her lock you all in until it was over.",
-        reply: [{ who: "amara", text: `She shuts every hatch on the ship, and then yours. You spend nine hours in a cupboard with somebody who isn't there. In the morning people come out, and they don't look at each other. "You all begged me," says Amara.` }] },
+        reply: [{ who: "amara", text: `She shuts every hatch on the ship, and then yours. You spend nine hours in a cupboard with somebody who isn't there. In the morning people come out, and don't look at each other. "You all begged," says Amara.` }] },
       ...ownOpinionChoice("amara")
     ]; }
   },
@@ -71,10 +71,10 @@ There's a new loaf on the bench, with one slice gone.
 "That was me. I ate it an hour ago, and I'm grand," she says. She isn't.`;
     },
     choices: [
-      { text: "Eat a slice where they can see.", next: "lives_back", effects: { cohesion: 1 }, flag: { bad_bread_end: "slice" }, affinity: { amara: 8 }, trust: { amara: 5 }, remember: "Nobody would touch Amara's bread. You ate a slice of it in front of everybody.",
+      { text: "Eat a slice. Let them see.", next: "lives_back", effects: { cohesion: 1 }, flag: { bad_bread_end: "slice" }, affinity: { amara: 8 }, trust: { amara: 5 }, remember: "Nobody would touch Amara's bread. You ate a slice of it in front of everybody.",
         reply: [{ who: "amara", text: `You eat it in the galley, standing up, with everybody watching your eyes. "Is the wall moving?" somebody asks. It isn't. Somebody else reaches for the knife. Amara says that she has to go and see to the beans.` }] },
       { text: "Check the barley with her.", next: "lives_back", flag: { bad_bread_end: "ears" }, trust: { amara: 9 }, affinity: { amara: 4 }, remember: "Amara couldn't trust her own eyes after the bread. You go through the barley with her now, one ear at a time.",
-        reply: [{ who: "amara", text: `You look at every ear, and then she looks at yours. It takes all evening. You find one with a black tooth in it. "Oh, well done," says Amara. She burns it in a spoon, and the two of you watch it go.` }] },
+        reply: [{ who: "amara", text: `You look at every ear, and then she looks at yours. It takes all evening. You find one with a black tooth in it. "Well done," says Amara. She burns it in a spoon, and you both watch.` }] },
       { text: "Burn the barley. Plant beans.", next: "lives_back", flag: { bad_bread_end: "beans" }, trust: { amara: 6 }, affinity: { amara: 5 }, remember: "After the bread, you and Amara burned that lot of barley, and you put in beans.",
         reply: [{ who: "amara", text: `It goes up with a smell like toast. Amara leans on the rake. "I feel lighter," she says. "Isn't that terrible?" By supper there are beans in, where the barley was. Nobody has ever seen anything after a bean.` }] }
     ]
@@ -82,9 +82,9 @@ There's a new loaf on the bench, with one slice gone.
 
   // ═══ Jiro ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.touchdown | WRITES: touchdown, alarm_at; integrity, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/observation_bridge.jpg
+  // PRE: LIVES_BEATS.touchdown | WRITES: touchdown, alarm_at; integrity, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/observation_bridge_alt_2.jpg
   touchdown: {
-    image: "images/observation_bridge.jpg",
+    image: "images/observation_bridge_alt_2.jpg",
     onEnter: () => alarmStart("jiro"),
     get text() {
       return `WE HAVE ARRIVED, says the ship, on every deck. THANK YOU FOR FLYING WITH US.
@@ -97,11 +97,11 @@ Somewhere aft, the first bolts let go. THE DOORS WILL OPEN IN SIX MINUTES, says 
     },
     get choices() { return [
       { text: "Have Jiro tell it the truth.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 }, ...willDo("jiro") }, flag: { touchdown: "truth" }, trust: { jiro: 8 }, affinity: { jiro: 4 }, remember: "Jiro put in the numbers for the landing, to see them, and the ship thought that it had arrived. You had him tell it where it really was.",
-        reply: [{ who: "jiro", text: `Jiro reads it the real position, one figure at a time. ARE YOU SURE? it asks, after each of them. One door is open by a hand's width before it gives in. OH, says the ship. THEN WE WILL KEEP GOING.` }] },
+        reply: [{ who: "jiro", text: `Jiro reads it the real position, one figure at a time. ARE YOU SURE? it asks, after each of them. One door is open by a hand before it gives in. OH, says the ship. THEN WE WILL KEEP GOING.` }] },
       { text: "Switch the whole ship off.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { touchdown: "off" }, trust: { jiro: -2 }, remember: "Jiro put in the numbers for the landing, to see them, and the ship thought that it had arrived. You switched it off until it forgot.",
-        reply: [{ who: "jiro", text: `The lights go, and then the fans. You sit in the dark for an hour with your backs against a door. When the ship comes on again, it asks for the date. The cold store has thawed. "It's forgotten," says Jiro. "I haven't."` }] },
+        reply: [{ who: "jiro", text: `The lights go, and then the fans. You sit in the dark for an hour, holding a door. When the ship comes on, it asks for the date. The cold store has thawed. "It's forgotten," says Jiro. "I haven't."` }] },
       { text: "Let it land. One door only.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { touchdown: "cargo" }, affinity: { jiro: 6 }, trust: { jiro: 2 }, remember: "Jiro put in the numbers for the landing, to see them, and the ship thought that it had arrived. You let it open one door, and then it asked you all back in.",
-        reply: [{ who: "jiro", text: `You let it have the cargo bay. The doors open on the dark, and it plays a tune. HOW IS IT? asks the ship. "Cold," says Jiro, into the microphone. THEN PLEASE COME BACK IN, it says, and it shuts them.` }] },
+        reply: [{ who: "jiro", text: `You let it have the cargo bay. The doors open on the dark, and it plays a tune. HOW IS IT? asks the ship. "Cold," says Jiro. THEN PLEASE COME BACK IN, it says, and it shuts them.` }] },
       ...ownOpinionChoice("jiro")
     ]; }
   },
@@ -122,10 +122,10 @@ He folds the paper, and then he unfolds it again.
     choices: [
       { text: "Pin it up by the galley.", next: "lives_back", effects: { cohesion: 1 }, flag: { touchdown_end: "pinned" }, affinity: { jiro: 7 }, trust: { jiro: 3 }, remember: "Jiro had kept the numbers for the landing, because he wants to get there. You pinned them up by the galley door.",
         reply: [{ who: "jiro", text: `You don't put up anything to say what it is. By supper somebody has asked him, and Jiro explains it for an hour. "They were interested," he tells you. He sounds as if there might have been a mistake.` }] },
-      { text: "\"Tell me what you see in it.\"", next: "lives_back", flag: { touchdown_end: "seen" }, affinity: { jiro: 9 }, trust: { jiro: 3 }, remember: "Jiro wants to get there. You asked him what he sees when he looks at the numbers for the landing.",
+      { text: "\"What do you see in it?\"", next: "lives_back", flag: { touchdown_end: "seen" }, affinity: { jiro: 9 }, trust: { jiro: 3 }, remember: "Jiro wants to get there. You asked him what he sees when he looks at the numbers for the landing.",
         reply: [{ who: "jiro", text: `"Weight, first," says Jiro. "Then noise. Then somebody complaining about their feet." He turns the paper over. "I'd be the one complaining," he says. "I've thought about it a good deal."` }] },
-      { text: "Lock it in your drawer till then.", next: "lives_back", flag: { touchdown_end: "receipt" }, trust: { jiro: 9 }, affinity: { jiro: 3 }, remember: "You're keeping the numbers for the landing in your drawer. Jiro has written out a receipt for them.",
-        reply: [{ who: "jiro", text: `He watches you turn the key. "When do I get it back?" he asks. On the day, you tell him. Jiro takes out his pen, and he writes out a receipt, and he has you sign it. ONE LANDING, it says.` }] }
+      { text: "Lock it in your drawer.", next: "lives_back", flag: { touchdown_end: "receipt" }, trust: { jiro: 9 }, affinity: { jiro: 3 }, remember: "You're keeping the numbers for the landing in your drawer. Jiro has written out a receipt for them.",
+        reply: [{ who: "jiro", text: `He watches you turn the key. "When do I get it back?" he asks. On the day, you tell him. Jiro writes out a receipt, and he has you sign it. ONE LANDING, it says.` }] }
     ]
   },
 
@@ -136,19 +136,21 @@ He folds the paper, and then he unfolds it again.
     image: "images/form_on_airlock.jpg",
     onEnter: () => alarmStart("sela"),
     get text() {
-      return `There's a note on the door of the aft lock. I HAVE SPOTS, it says. PLEASE DO NOT COME IN. SELA.
+      return `There's a note on the aft lock. I HAVE SPOTS, it says. DO NOT COME IN. SELA.
 
-She's on the other side of the glass in a blanket, and she's shaking.
+She's behind the glass in a blanket, shaking.
 
-"A child put her doll in my crate," says Sela. "I slept with it. There was a fever in that house, and I forgot. So I have shut the door. There is half an hour of air in here. I did not think of that until afterward."${ownOpinionLine("sela")}`;
+"A child put her doll in my crate," says Sela. "I slept with it, and there was a fever in that house. So I have shut the door."
+
+She looks at the gauge. "There is half an hour of air in here," she says. "I did not think of that until afterward."${ownOpinionLine("sela")}`;
     },
     get choices() { return [
       { text: "Go in, and nurse her yourself.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 }, ...willDo("sela") }, flag: { spots: "nursed" }, trust: { sela: 6 }, affinity: { sela: 8 }, remember: "Sela had a fever that came aboard in a doll, and she shut herself in the aft lock. You went in, and you nursed her.",
-        reply: [{ who: "sela", text: `You take her to a cabin, and you have the door taped up behind you. It's four days. Out there the ship gets on badly without you. On the third night she sleeps. "You also have spots," says Sela, in the morning. She sounds pleased.` }] },
+        reply: [{ who: "sela", text: `You take her to a cabin, and have the door taped up behind you. It's four days. The ship gets on badly without you. "You also have spots," says Sela, on the last morning. She sounds pleased.` }] },
       { text: "Give her the last strong medicine.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { spots: "dosed" }, trust: { sela: 5 }, affinity: { sela: 2 }, remember: "Sela had a fever that came aboard in a doll, and she shut herself in the aft lock. You gave her the last of the strong medicine.",
-        reply: [{ who: "sela", text: `You open the air to her, and you put the box through on a tray. By morning the fever's down, and the box is empty. "That was for everybody," says Sela. "I did not ask for it." Then she says, "I am glad to have had it."` }] },
+        reply: [{ who: "sela", text: `You open the air to her, and you put the box through on a tray. By morning the fever's down, and the box is empty. "That was for everybody," says Sela. "I am sorry. I am also glad."` }] },
       { text: "Open it. Most of us have had it.", next: "lives_back", effects: { integrity: -4 }, requires: { integrity: { min: 14 } }, flag: { spots: "opened" }, affinity: { sela: 5 }, trust: { sela: 2 }, remember: "Sela had a fever that came aboard in a doll, and she shut herself in the aft lock. You opened the door, and it went round the ship.",
-        reply: [{ who: "sela", text: `You're right about most of you. The rest are in bed for ten days, and nobody's fit for the hull, or wants any supper. "I have made a list," says Sela, "of everybody that I owe soup." It isn't a short list.` }] },
+        reply: [{ who: "sela", text: `You're right about most of you. For ten days nobody's fit for the hull, or wants any supper. "I have made a list," says Sela, "of everybody that I owe soup." It isn't a short list.` }] },
       ...ownOpinionChoice("sela")
     ]; }
   },
@@ -168,9 +170,9 @@ The fever will be in the cloth for years. The doll has one button eye, and it's 
     },
     choices: [
       { text: "Boil it. All day, if need be.", next: "lives_back", flag: { spots_end: "boiled" }, affinity: { sela: 9 }, trust: { sela: 3 }, remember: "The doll had a fever in it, and Sela couldn't put it outside. You boiled it all day, and she sewed its smile back on.",
-        reply: [{ who: "sela", text: `It goes round in the big pot from breakfast until supper. Its hair comes off, and so does its smile. Sela sews on a new one, and it isn't very straight. "Now it looks as though it knows something," she says.` }] },
-      { text: "Let it go, with a lamp on.", next: "lives_back", flag: { spots_end: "lamp" }, trust: { sela: 8 }, affinity: { sela: 4 }, remember: "The doll had a fever in it. Sela tied a lamp round its neck, and the two of you let it go.",
-        reply: [{ who: "sela", text: `She ties a small lamp round its neck, and you open the outer door together. You can see it for a long time. "It will not be dark for it until Thursday," says Sela. She has worked it out from the battery.` }] },
+        reply: [{ who: "sela", text: `It goes round in the big pot until supper. Its hair comes off, and so does its smile. Sela sews on a new one, not very straight. "Now it looks as though it knows something," she says.` }] },
+      { text: "Let it go. Give it a lamp.", next: "lives_back", flag: { spots_end: "lamp" }, trust: { sela: 8 }, affinity: { sela: 4 }, remember: "The doll had a fever in it. Sela tied a lamp round its neck, and the two of you let it go.",
+        reply: [{ who: "sela", text: `She ties a small lamp round its neck, and you open the outer door together. You can see it for a long time. "It will not be dark for it until Thursday," says Sela. She has asked about the battery.` }] },
       { text: "Seal it in glass. Keep it.", next: "lives_back", flag: { spots_end: "glass" }, affinity: { sela: 6 }, trust: { sela: 6 }, remember: "The doll had a fever in it. Sela keeps it in a sealed glass jar, where it can see the room.",
         reply: [{ who: "sela", text: `It sits on a shelf in a big jar, with the lid sealed down. Every morning Sela turns it round, so that it can see the room. "It did nothing wrong," she says. "It only carried something. As I did."` }] }
     ]
@@ -195,7 +197,7 @@ She did this on Dawnbreak every night for six years, to save the air. Here there
       { text: "Answer her, deck by deck.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 }, ...willDo("vess") }, flag: { last_drill: "answered" }, trust: { vess: 5 }, affinity: { vess: 8 }, remember: "Vess was shutting the ship down in her sleep, as she did on Dawnbreak. You told her that there was somebody on every deck.",
         reply: [{ who: "vess", text: `"Deck four," says Vess. "Nobody." "Somebody," you say. Her hand stops. Two decks have frozen by now, but you say it for each of them, and she opens them again. At the last one she's crying. She doesn't wake up.` }] },
       { text: "Cut the power to her board.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { last_drill: "cut" }, trust: { vess: 4 }, remember: "Vess was shutting the ship down in her sleep, as she did on Dawnbreak. You cut the power to the board, and the freezers went with it.",
-        reply: [{ who: "vess", text: `The board goes dead, and so do the freezers. Vess wakes up with her hands on nothing. "Log," she says, and she looks at the doors. "How many did I shut?" Two, you tell her. She's already running to open them.` }] },
+        reply: [{ who: "vess", text: `The board goes dead, and so do the freezers. Vess wakes up with her hands on nothing. "Log," she says, and she looks at the doors. "How many did I shut?" Two. She's already running to open them.` }] },
       { text: "Ring the bell. Get everybody out.", next: "lives_back", effects: { integrity: -4, cohesion: -1 }, requires: { integrity: { min: 14 } }, flag: { last_drill: "rung" }, trust: { vess: -2 }, affinity: { vess: 3 }, remember: "Vess was shutting the ship down in her sleep, as she did on Dawnbreak. You rang the bell, and she woke up with everybody looking at her.",
         reply: [{ who: "vess", text: `They come out at a run, and they bend two doors open with a bar. Those won't ever shut properly again. Vess wakes up in the middle of it, with everybody looking at her. "Was that me?" she says.` }] },
       ...ownOpinionChoice("vess")
@@ -216,11 +218,11 @@ She did this on Dawnbreak every night for six years, to save the air. Here there
     get choices() { return [
       { text: "Take the string off. Sleep outside.", next: "lives_back", flag: { last_drill_end: "doorway" }, affinity: { vess: 9 }, trust: { vess: 3 }, remember: "Vess was afraid of walking in her sleep. You slept across her door, and she fell over you.",
         reply: [{ who: "vess", text: `You put your mattress across her door. At ten past three somebody falls over you. "Deck two," says Vess, in the dark, wide awake. "One person, in the way." You can hear her laughing all the way back to bed.` }] },
-      { text: "Move her bunk in with the rest.", next: "lives_back", effects: { cohesion: 2 }, flag: { last_drill_end: "middle" }, affinity: { vess: 4 }, trust: { vess: 6 }, remember: "Vess was afraid of walking in her sleep. She sleeps where she can hear other people breathing now.",
-        reply: [{ who: "vess", text: visibleLivingCrewCount() > 2 ? `She gets the one in the middle of the row, with somebody breathing on each side. "It's VERY loud," says Vess in the morning. She has slept for nine hours. "I counted you in my sleep, and I got it right."`
+      { text: "Move her bunk next to others.", next: "lives_back", effects: { cohesion: 2 }, flag: { last_drill_end: "middle" }, affinity: { vess: 4 }, trust: { vess: 6 }, remember: "Vess was afraid of walking in her sleep. She sleeps where she can hear other people breathing now.",
+        reply: [{ who: "vess", text: visibleLivingCrewCount() > 2 ? `She gets the middle of the row, with somebody breathing on each side. "It's VERY loud," says Vess in the morning. She has slept for nine hours. "I counted you in my sleep, and I got it right."`
           : `There's only one other bunk with anybody in it, and hers goes next to that. "It's VERY loud," says Vess in the morning. She has slept for nine hours. "I counted in my sleep, and I got it right."` }] },
       { text: "Paint PEOPLE on every door.", next: "lives_back", flag: { last_drill_end: "signs" }, trust: { vess: 9 }, affinity: { vess: 4 }, remember: "Vess was afraid of walking in her sleep. You painted PEOPLE on every door, at the height of her eyes.",
-        reply: [{ who: "vess", text: `You do it together, in big white letters, at the height of her eyes. That night she gets up again. In the morning you find her asleep on the floor outside deck two, and every door on the ship is open.` }] }
+        reply: [{ who: "vess", text: `You do it together, in white letters, at the height of her eyes. That night she gets up again. In the morning you find her asleep outside deck two, and every door on the ship is open.` }] }
     ]; }
   }
 });

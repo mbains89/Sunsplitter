@@ -111,7 +111,7 @@ function lastAlarms(slot) {
   return CALL_KEYS.filter(who => had.includes(who) || (ALARM_PAIRS[who] || []).some(key => last[key])).join("-") || null;
 }
 // SUN-NEW-ALARMS-01: which of their two each of the four has (alarm_two). Whoever had theirs last run has the other one now, and whoever didn't keeps what
-// they had. With no run before this one it's left to chance.
+// they had. With no run before this one it goes by the order that they're drawn in.
 const alarmTwos = ["none", ...[1, 2, 3, 4].flatMap(n => listsOf(Object.keys(ALARM_PAIRS), n)).map(keys => keys.join("-"))];
 function nextAlarmTwo(slot) {
   const last = lastRuns(slot).find(flags => flags.orders === "big"), two = last && alarmTwos.includes(last.alarm_two) ? last.alarm_two.split("-") : [];
@@ -120,13 +120,13 @@ function nextAlarmTwo(slot) {
 const ALWAYS_TOLD = ["sela", "lena", "elias"], ALWAYS_TOLD_WAIT = { sela: 3, lena: 6, elias: 6 }; // in stories told since
 function drawAlarms() {
   const f = state.flags, was = flagList("alarms_was"), turn = keys => drawnOrder([...keys]).split("-").sort((a, b) => was.includes(a) - was.includes(b));
-  const two = turn(Object.keys(EVENT_GROUPS.calls.entries)).slice(0, 2), [call, own] = turn(Object.keys(OWN_ALARMS));
+  const two = turn(Object.keys(EVENT_GROUPS.calls.entries)).slice(0, 2), [call, own, next] = turn(Object.keys(OWN_ALARMS));
   f.calls_left = f.calls_drawn = drawnOrder([...two, call]);
   const told = flagList("own_was"), lately = told.slice(0, OWN_LATELY), waited = who => { const at = lately.findIndex(key => ownWho(key) === who); return at < 0 ? lately.length : at; };
   // SUN-WHOLE-STORIES-01: Lena's illness, Elias's file and Sela's circles are in every run already, so those three wait longer for a quiet one.
   const wait = who => waited(who) - (ALWAYS_TOLD_WAIT[who] || 0);
   const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a))
     .reduce((two, who) => two.length < OWN_DRAW - 2 && !(OWN_LATE.includes(who) && [own, ...two].filter(one => OWN_LATE.includes(one)).length > 1) ? [...two, who] : two, []); // never all three who come aboard late: there isn't room for it
-  f.alarm_two ||= Object.keys(ALARM_PAIRS).filter(() => chance() < 0.5).join("-") || "none"; // the last thing drawn here, so that the draws before it don't change
+  f.alarm_two ||= Object.keys(ALARM_PAIRS).filter(who => who === call || who === next).join("-"); // a first run has one of each kind, and so does the run after it
   f.own = [OWN_ALARMS[own], ...quiet.map(who => quietStory(who, told))].join("-");
 }
