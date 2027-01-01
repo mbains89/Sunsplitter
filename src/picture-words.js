@@ -5,7 +5,7 @@
 //     person seen only from behind is not named, and the Commander is "you";
 //   - no plot, no verdict, and nothing softened: a nude picture says so.
 // The twelve of SUN-NIGHT-PICTURES-01 are the exception: their lines come from the file names and the art
-// notes, so they say little. Whoever looks at the pictures can say more.
+// notes, so they say little. So are shower_amara and shower_vess. Whoever looks at the pictures can say more.
 // A new picture gets a line when it is wired in: scripts/sun-playerflow-light-load-checks.mjs asks for one.
 const PICTURE_WORDS = new Map([
   ["abandoned_sealed", "A sealed door marked Section 7-4, with sparks spitting along its foot."],
@@ -273,9 +273,11 @@ const PICTURE_WORDS = new Map([
   ["ship_interrupt", "A long corridor in red alarm light, with a big round door shut at its end. Nobody is in it."],
   ["ship_interrupt_resolve", "Mira, a hand on the wheel of a round door, looks back at you."],
   ["ship_water_vent", "Water bursts out of the side of the ship and freezes into fog."],
+  ["shower_amara", "Amara naked under the shower."],
   ["shower_lena", "Lena naked under the shower, steam around her."],
   ["shower_mira", "Mira naked under the shower, pushing back her wet hair."],
   ["shower_sela", "Sela naked under the shower, her hair wet down her back."],
+  ["shower_vess", "Vess naked in a shower room, in soft purple light."],
   ["silence", "You stand over a body under a white sheet."],
   ["slate_found", "A slate in your hand, headed THE COMMANDER, full of chalk marks. Jiro is in the hatch, rubbing his neck."],
   ["spine_late_night", "A long, quiet corridor of shut doors, a clock on the wall and small warm lamps going away into the dark."],
