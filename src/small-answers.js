@@ -72,7 +72,7 @@ const SMALL_ANSWERS = {
     hull: `The spine has a twist in it now, about as much as you'd put in a wet cloth. Tomas walks along it with one hand on the wall. "That bit's me," he says. "I like to see how it's getting on."` } },
   elias: { who: ["elias"], at: ["corridor"], lines: { // act3_lethal_elias_order
     sealant: `Elias has written a line in the stores book under his own name. It says what the last of the sealant was spent on. "Me," he says. "I've put it down as a loan."`,
-    brace: `There's a new noise from the hull at B-four, where the brace used to be. Elias stands and listens to it for a while. "Seven percent," he says. "That's me."` } },
+    brace: `There's a new noise from the hull at B-four, where the brace used to be. Elias stands and listens to it for a while. "That was my brace," he says. "So that's me."` } },
   mira: { who: ["mira"], at: ["corridor"], lines: { // act3_lethal_mira_board
     reserve: `"All of that reserve, to unstick one switch," says Mira. "I've worked out what I eat. I'll have paid it back in two years and a month."`,
     collar: `"The drive will never go as hard as it did," says Mira. "That was the price of me. I've checked it three times." She thinks about it. "I wouldn't have paid it. I'm glad that nobody asked me."` } },

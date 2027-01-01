@@ -87,7 +87,7 @@ You look at that for a while.${beforeCrew({
 
 He has a folder on his knee, and he squares up the edges.
 
-"Then they offered you a berth. You'd told six hundred and eight people that there weren't any." He waits. It's about as long as you used to wait. "You didn't ask me where it had come from. You could have. I was only next door."${beforeLeakEnd()}`,
+"Then they offered you a berth. You'd told six hundred and eight people that there weren't any." He waits. It's about as long as you used to wait. "Two people came off my list, so that there'd be one. You didn't ask me who. You could have. I was only next door."${beforeLeakEnd()}`,
     choices: [
       { text: "\"I should have asked.\"", effects: { cohesion: -4 }, flag: { past: "owned" },
         reply: [{ who: "elias", text: `"Yes," says Elias. He writes that down, and the time. "That's all most of them wanted to hear, you know. I could have told you that, too."` }] },

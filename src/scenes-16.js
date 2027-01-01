@@ -501,7 +501,7 @@ registerScenes({
       if (isAlive("elias")) {
         t += `\n\n"She's had our number for eleven months," says Elias. "I don't like it. So bring her in, and I can not like it from close up."`;
       }
-      t += `\n\nIt would have to be now. What you burn doesn't come back, ${state.flags.power === "cut" ? `the lights that you cut would stay cut` : `the lights would be dimmer on the outer ring`}, and the air would go round more slowly.\n\n${anyLeftBehind() ? `She's waiting. Nobody in the room says what happened the last time that somebody was.` : `She's waiting for an answer.`}`;
+      t += `\n\nIt would have to be now. What you burn doesn't come back, ${state.flags.power === "cut" ? `the lights that you cut would stay cut` : state.flags.vault_sacrifice === "future" ? `the berths that you've put in the dark would stay dark` : `the lights would be dimmer on the outer ring`}, and the air would go round more slowly.\n\n${anyLeftBehind() ? `She's waiting. Nobody in the room says what happened the last time that somebody was.` : `She's waiting for an answer.`}`;
       return t;
     },
     get choices() { return saidOtherwise([

@@ -231,8 +231,8 @@ Vess: Authentication request, protocol three. This is Vess, on Dawnbreak, or the
 She has been alone on a wreck for six years. She has been calling you for eleven months.`;
     if (mira) t += `\n\nMira: I can put us beside her once. If I miss, we've spent the fuel, and she's still out there.
 
-Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
-    else t += `\n\nYou can meet her once, and there isn't a second time. It takes fuel. And her relay would have to run on your power. ${f.power === "cut" ? `The lights that you cut would have to stay cut` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
+Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : f.vault_sacrifice === "future" ? `The berths would have to stay dark` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
+    else t += `\n\nYou can meet her once, and there isn't a second time. It takes fuel. And her relay would have to run on your power. ${f.power === "cut" ? `The lights that you cut would have to stay cut` : f.vault_sacrifice === "future" ? `The berths would have to stay dark` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
     if (isAlive("elias")) t += `\n\nElias: She's had her ear against our wall for eleven months. I'd let her in. Then I'd ask her what she knows.`;
     if (anyLeftBehind()) t += `\n\nNobody mentions the last person who waited for you.`;
     return `${t}\n\nVess: I can wait. I'm very good at it. Are you there?`;

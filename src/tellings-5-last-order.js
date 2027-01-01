@@ -162,7 +162,7 @@ Under that there's a bright line cut into the yellow, about as long as your fing
     parts.push(again ? (f.planet === "committed" ? `She's still pointed at the planet. You've tried the hard turn once, and Deck 4 won't carry another.`
       : window ? `She isn't pointed at anything. Jiro's window at the planet is still on the board. You've tried the hard turn for it once, and Deck 4 won't carry another.`
         : `She isn't pointed at anything. You've tried the hard turn for the planet once, and Deck 4 won't carry another.`)
-      : f.planet === "committed" ? `She's pointed at the planet, where you put her. You can leave her that way, or turn her, or let it go by.`
+      : f.planet === "committed" ? `She's pointed at the planet, where you put her. That's only where she's pointed. Nobody has written it down as the last order.`
         : `She isn't pointed at anything. You could set a course for the planet, the one with no star${window ? `. There's one way in, and it's on the board` : f.planet === "deferred" ? `, that you told to wait` : ``}. You could also say that a ship doesn't have to be going anywhere.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
     if (f.last_tx_spent) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them. Somebody out there might be reading them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship, that had been saying its own name to nobody, and had never once been late.`

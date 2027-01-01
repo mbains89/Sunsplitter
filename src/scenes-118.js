@@ -99,7 +99,7 @@ ${shipWants()}`;
             reply: [`Ship: THANK YOU, E. KANE. YOU HAVEN'T BEEN AT ANY OF YOUR DOORS. ARE YOU FEELING BETTER?`, `The square blinks. You stand there with your finger over the Y.`] },
         { text: "Type: NOBODY ELSE IS COMING. STOP WAITING FOR THEM.", next: "lives_back", effects: { integrity: 4, cohesion: -2 }, flag: { order_by: "told" }, lean: { future: 1 }, trust: here ? { elias: -2 } : {},
           reply: [`Ship: OH.\n\nIt has never taken that long over two letters.\n\nShip: ALL OF THEM?\n\nYou tell it yes.\n\nShip: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP.\n\nIn the morning, for the first time since the launch, the inventory doesn't ask for anybody.`,
-            { who: "elias", text: `Elias: Somebody had to tell it.\n\nHe doesn't sound sure.` }] }
+            { who: "elias", text: state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones.\n\nHe has his gloves on. He doesn't say it to anybody.` : `Elias: Somebody had to tell it.\n\nHe doesn't sound sure.` }] }
       ];
     }
   }

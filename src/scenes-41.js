@@ -117,13 +117,13 @@ Sela: The daylight panels think that it is a morning in spring, on Earth. Nobody
 
 
   quiet_mira: {
-    text: `You put a hand on her shoulder. Mira wakes up in the middle of a word, and you never find out which.
+    text: () => `You put a hand on her shoulder. Mira wakes up in the middle of a word, and you never find out which.
 
 DRIVE SYSTEMS, says the patch on her sleeve. It's the only clean thing about her.
 
 "How long?" she says. Then she sees the light that's still blinking, and works it out for herself. "Eleven minutes," she says. "That's too long."
 
-"I can chase the drive, or I can patch the things that keep people breathing. I've tried both. I fell asleep holding a cable. I'd like somebody to tell me which one I'm allowed to put down."
+"${state.flags.priority === "repairs" ? `You put me on the air and the hull, and I've done my shift on them. Then I go and chase the drive. I've tried doing both.` : `I can chase the drive, or I can patch the things that keep people breathing. I've tried both.`} I fell asleep holding a cable. I'd like somebody to tell me which one I'm allowed to put down."
 
 She has picked the cable up again while she waits. Her thumb is on the break in it.`,
     choices: [

@@ -244,7 +244,7 @@ const DAYS_LEFT = {
   },
   faction_split: () => nearlyAlone() ? `The number on the galley door is 16.` : inTelling(
     `The number on the galley door is 16. People have stopped saying "when we get there." They say "if," and then they talk about something else.`,
-    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.`,
+    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.${state.flags.planet === "committed" ? `` : ` It's pointing the other way.`}`,
     `It's 16 on the galley door. People used to stand in the kettle queue and say what they'd do when they got there. Nobody has for a week.`),
   final_choice: () => state.flags.form || state.flags.patch ? "" : inTelling(
     `The number on the galley door is 5. If this ship is going to be there for the window, the drive has to be lit by tomorrow.`,

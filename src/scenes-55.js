@@ -68,7 +68,7 @@ registerScenes({
     },
     text: () => {
       let t = `The dump valves open and the ring takes it. Paint lifts off the pipes. The deck is too hot for bare feet, and then for boots. ${nearlyAlone() ? `You carry out what you can hold` : `People carry out what they can hold`}: a blanket, a pan, somebody else's shoes.\n\n`; // SUN-REVIEW-GPT-STORY-01: with one of them left, or none
-      t += ["living", "split"].includes(state.flags.vault_sacrifice) ? `The vault stays sealed. It keeps what you'd left it.\n\n` : `The vault stays sealed and whole.\n\n`; // SUN-OPEN-PATHS-01
+      t += ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 ? `The vault stays sealed. It keeps what you'd left it.\n\n` : `The vault stays sealed and whole.\n\n`; // SUN-OPEN-PATHS-01
       if (nearlyAlone()) return `${t}${lastOne() === "lena" ? `Lena does your hands, and then you do hers. She tells you how, and she doesn't look at you while she does it.\n\n` : ""}You can spend stores and hull margin to make the ring fit to live in. Or you can seal it, and sleep in the corridor, and know why.`;
       if (isAlive("lena")) t += `Lena has them sitting along the spine with their palms up, and she goes down the row. She does not look at you when she gets to the end of it.\n\n`;
       t += `You can spend stores and hull margin to treat the burns and make the ring fit to live in. Or you can seal it, and they can sleep in the corridor and know why.`;
