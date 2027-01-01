@@ -362,6 +362,9 @@ function applySnapshot(data) {
   // SUN-DIET-REPLY-FOLD-01: a retired answer screen resumes at its exit (loadGame enters it fresh).
   const retiredExit = retiredSceneExit(sceneId);
   if (retiredExit) state.scene = retiredExit;
+  // A side story may still point to a removed screen. Resume after the order already paid for.
+  const laterExit = typeof state.flags.later_next === "string" && retiredSceneExit(state.flags.later_next);
+  if (laterExit) state.flags.later_next = laterExit;
   return true;
 }
 
@@ -516,7 +519,7 @@ function validImportedSnapshot(data) {
     // SUN-LEFT-BEHIND-01 (L-066)
     vess_logs: ["sent"], left_tomas: ["watched", "logged", "shut", "turned"], tomas_missed: LIVING_CREW_KEYS.filter(who => who !== "tomas").reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")), left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
-    later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
+    later_next: Object.keys(scenes).concat(Object.keys(RETIRED_SCENE_EXITS)), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
     stores_end: ["gel", "lockers", "box", "cabinet"], hull_end: ["jacket", "cabin", "seams"], // SUN-BARE-SHIP-01, src/scenes-104.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js

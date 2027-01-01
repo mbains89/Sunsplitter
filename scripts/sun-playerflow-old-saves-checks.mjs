@@ -74,6 +74,31 @@ if (label) {
   process.exit(0);
 }
 
+// A side story could interrupt the order to read the names of the dead. The return
+// address in a live backup can still name the removed screen after that order.
+{
+  const { rt, ev } = game();
+  const template = kept.find(({ save }) => save.scene === "dream_three").save;
+  for (const [scene, matter_two] of [["dream_three", "down"], ["roll_three", "made"], ["tooth_three", "fuss"]]) {
+    const save = { ...template, scene, flags: { ...template.flags, matter_two, later_next: "reckon_memory" } };
+    rt.context.__raw = JSON.stringify(save);
+    for (const method of ["Continue", "Import"]) {
+      if (method === "Import") assert.equal(ev("importSaveText(__raw, 1)"), true, scene);
+      else ev("localStorage.setItem(SAVE_SLOT_KEYS[1].live, __raw)");
+      assert.ok(ev("writeCurrentSlotPointer(1); resumeGame()"), method + " " + scene);
+      assert.equal(ev("state.scene"), scene);
+      assert.equal(ev("state.flags.later_next"), "sun_payoff");
+      assert.equal(ev("scenes.later_back.onEnter()"), "sun_payoff", "do not repeat the order");
+      assert.equal(ev("state.flags.later_next"), undefined);
+    }
+  }
+  const before = ev("localStorage.getItem(SAVE_SLOT_KEYS[1].live)");
+  rt.context.__raw = JSON.stringify({ ...template, flags: { ...template.flags, later_next: "not_a_real_screen" } });
+  assert.equal(ev("importSaveText(__raw, 1)"), false);
+  assert.equal(ev("localStorage.getItem(SAVE_SLOT_KEYS[1].live)"), before);
+  console.log("PASS saved return after the order: three interruptions, Continue and Import, unknown return rejected");
+}
+
 const SAME = ["survivors", "integrity", "cohesion", "supplies", "embryos", "dead", "recovered", "romance", "promises", "commanderCallsign"];
 let retired = 0;
 kept.forEach(({ from, save }, index) => {
