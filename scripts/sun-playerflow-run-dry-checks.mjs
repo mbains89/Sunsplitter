@@ -72,6 +72,14 @@ const out = run(`
   // Both at once: one after the other, never back to back.
   start({ stats: { integrity: 5, supplies: 5 } }); go("act3_spine_next"); const one = state.scene; open()[0].onclick(); cancelCinematic(); const between = state.scene; go("aftermath_seal");
   if (!one.startsWith("dry_") || between.startsWith("dry_") || !state.scene.startsWith("dry_") || state.scene === one) errors.push("both at once: " + [one, between, state.scene]);
+  // What it says that you did: each is an answer that the game has, at the price that it has, the dearest first.
+  for (const [kind, { stat }] of Object.entries(DRY)) {
+    const at = ["integrity", "cohesion", "supplies"].indexOf(stat), rows = DRY_CAUSES[kind], other = Object.values(OTHER_ORDERS).flatMap(Object.values);
+    rows.forEach(([flag, answer, took], i) => {
+      const big = Object.values(BIG_NUMBERS).find(b => b.by === flag && b[answer]), new1 = other.find(o => (o.flag || {})[flag] === answer), row = new1 ? new1.row : big && big[answer];
+      if (!row || row[at] !== -took || i && took > rows[i - 1][2]) errors.push(kind + ": " + flag + " " + answer + " took " + (row && row[at]));
+    });
+  }
   const said = JSON.stringify([HELD_SAYS.sela, GAVE_SAYS.sela]) + scenes.dry_hull.choices[1].reply[1].text + scenes.dry_food.choices[1].reply[1].text;
   return { errors: [...new Set(errors)], lines: [...new Set(lines)].length, said };`);
 assert.deepEqual(out.errors, []);
