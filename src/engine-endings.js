@@ -510,7 +510,7 @@ function courseLine(final, title) {
   const n = state.survivors, why = {
     vent: `Landing takes six people who come when you call them, and you haven't had that since the lower ring.`,
     hands: n === 1 ? `Landing takes six people, and there's only you.` : `Landing takes six people, and there are ${numberWord(Math.max(n, 0))} of you.`,
-    spent: `You used up the vault to keep people warm, and there's nothing left to start a town with.`,
+    spent: `What you'd need to start a town with was burned, to keep people warm.`,
     embryos: `There isn't enough left in the vault to start a town with.`,
     hull: `The hull would break up on the way down.`,
     crew: `Landing takes a crew who do what the next person tells them, and you haven't got one.`,
