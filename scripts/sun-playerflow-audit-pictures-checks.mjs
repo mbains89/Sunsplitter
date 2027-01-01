@@ -1,6 +1,7 @@
 // Audit of 2027-01-01, pictures and menus:
 //   1. a picture that a scene takes from a table reaches the Gallery, has a sentence, and is covered with the others.
 //   2. an ending's picture is read out as what it shows, on the ending and on What Remains.
+//   3. the ship memory has room for every picture that the Gallery can show.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./check-helpers.mjs";
@@ -27,3 +28,11 @@ const endings = read(`
 assert.ok(endings.length >= 8, "the ending pictures were not read");
 for (const { src, words, ending, remains } of endings) assert.ok(words && ending === words && remains === words, `${src} is read out as "${ending}" and "${remains}"`);
 console.log(`2: ${endings.length} ending pictures are read out as what they show, on both screens`);
+
+const memory = read(`
+  const stems = [...galleryRenderableStems()].filter(shipMemoryPlateStemAllowed), last = stems[stems.length - 1];
+  localStorage.setItem(SHIP_MEMORY_KEY, JSON.stringify({ v: 1, runs: 40, plates: stems.slice(0, -1) }));
+  showScreen("game"); setManagedImageSource(document.getElementById("scene-image"), galleryPlateSource(last));
+  return { can: stems.length, kept: shipMemoryRead().plates.length, last: shipMemoryRead().plates.includes(last) };`);
+assert.ok(memory.can > 256 && memory.kept === memory.can && memory.last, `the ship remembers ${memory.kept} pictures, and the Gallery can show ${memory.can}`);
+console.log(`3: the ship remembers all ${memory.can} pictures that the Gallery can show`);
