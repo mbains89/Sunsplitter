@@ -43,9 +43,15 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
       const b = buttons[Math.floor(roll() * buttons.length)]; b.onclick ? b.onclick() : b.click(); cancelCinematic();
     }
   }
-  return { seen: Object.fromEntries(Object.entries(seen).map(([id, lines]) => [id, Object.keys(lines).length])), bad: Object.keys(bad) };
+  // SUN-EVERY-SCENE-02: words with nobody's "says" behind them, where it's still plain whose they are. Where it isn't, nobody is named.
+  resetRunState(); const who = (text, before, id) => spokenLine(text, before || "", sceneHost(id || ""))?.who || null;
+  const named = [who('"Three. Hatch, panel, vent." Elias squares the cards. "Four, if somebody holds it."'), who('"Closed." She draws one line. "Closed is not forgiven."', "Amara has the book open."), who('"Bring the bowl back," Tomas calls after you.'.replace("Tomas", "Lena")),
+    who('"Only the torn ones."', "", "bond_elias_mending"), who('She folds her arms. "One lamp."', "", "amara_rows"), who('"One street in Lagos."', "", "act3_spine_next"), who('"Twice. Then I came back." He looks at his hands.', "", "share_lena"),
+    who('"Two aboard," says the radio.', "", "vess_offer"), who('"No." Lena looks at Mira. "Yes."')];
+  return { named, seen: Object.fromEntries(Object.entries(seen).map(([id, lines]) => [id, Object.keys(lines).length])), bad: Object.keys(bad) };
 })())`, 60_000));
 assert.deepEqual(out.bad, []);
+assert.deepEqual(out.named, ["elias", "amara", "lena", "elias", "amara", null, null, null, null]);
 const scenes = Object.keys(out.seen), lines = Object.values(out.seen).reduce((sum, n) => sum + n, 0);
 assert.ok(scenes.length >= 6, `only ${scenes} speak by name`);
 console.log(`PASS sun-playerflow-conversation: ${lines} spoken lines on ${scenes.length} screens, each with a name, nobody dead and nobody out of breath`);

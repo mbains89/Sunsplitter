@@ -17,14 +17,19 @@ const SPEAKER_HE = ["elias", "tomas", "jiro", "rourke"];
 
 // Who speaks in a paragraph, and the words with their marks: { who, parts: [{ said: true | false, text }] }, or null.
 // `before` is the text of the screen up to here: it tells who "she" is.
-function spokenLine(paragraph, before = "") {
+// `host` is whoever the whole screen is with (sceneHost). Their words need no "she says" while nobody else is in the paragraph.
+function spokenLine(paragraph, before = "", host = null) {
   const text = String(paragraph).replace(/\s+/g, " ").trim(), mark = SPEAKER_MARK.exec(text);
   if (mark) return { who: SPEAKERS[mark[1]], parts: [{ said: true, text: text.slice(mark[0].length) }] };
   if (!text.includes('"') || (text.match(/"/g).length % 2)) return null;
   const outside = text.replace(/"[^"]*"/g, "\u0001");
-  const named = [...new Set([...outside.matchAll(new RegExp(`(?:says|asks) (${SPEAKER_NAMES})\\b|\\b(${SPEAKER_NAMES}) (?:says|asks)\\b`, "g"))].map(m => SPEAKERS[m[1] || m[2]]))];
+  const named = [...new Set([...outside.matchAll(new RegExp(`(?:says|asks) (${SPEAKER_NAMES})\\b|\\b(${SPEAKER_NAMES}) (?:says|asks)\\b|\\u0001 (${SPEAKER_NAMES}) (?:calls|tells|reports|agrees)\\b`, "g"))].map(m => SPEAKERS[m[1] || m[2] || m[3]]))];
   const others = /\b(?:says|asks) (?:the|a|somebody|someone|nobody|another)\b|\b(?:somebody|someone|voice|one|ship|other|it) (?:says|asks)\b/.test(outside);
   const you = /\byou (?:say|ask)\b/i.test(outside), pronoun = [...new Set([...outside.matchAll(/\b(he|she) (?:says|asks)\b/gi)].map(m => m[1].toLowerCase()))];
+  // "Closed." She draws a line under the last entry. What somebody does right behind their own words says whose words they are.
+  const doing = !others && !you && !named.length && !pronoun.length && /^\u0001 (He|She|[A-Z][a-z]+) (?:[a-z]+ly )?[a-z]+s\b/.exec(outside);
+  if (doing && /^(?:He|She)$/.test(doing[1])) pronoun.push(doing[1].toLowerCase());
+  else if (doing && SPEAKERS[doing[1]] && crew[SPEAKERS[doing[1]]]) named.push(SPEAKERS[doing[1]]);
   let who = null;
   if (others || named.length > 1 || pronoun.length > 1) return null;
   if (named.length) { if (you || pronoun.length && (pronoun[0] === "he") !== SPEAKER_HE.includes(named[0])) return null; who = named[0]; }
@@ -34,6 +39,7 @@ function spokenLine(paragraph, before = "") {
     // "Lena's laying out slings" is Lena. "Lena's list" isn't.
     const named = words => [...words.replace(/"[^"]*"/g, " ").matchAll(new RegExp(`\\b(${SPEAKER_NAMES})\\b(?!'(?!s (?:[a-z]+ing|on|in|at|got|been|out|up|down|back|there|here|the|a|asleep|awake|still|not|never|already|gone|done|first|last)\\b))`, "g"))].map(m => m[1]).filter(fits);
     let names = named(outside);
+    if (!names.length && host && fits(crew[host].first)) names = [crew[host].first];
     // Two men, or two women, in one paragraph: "he" could be either.
     if (new Set(names).size > 1) return null;
     const above = String(before).split("\n\n");
@@ -44,7 +50,9 @@ function spokenLine(paragraph, before = "") {
   else {
     // Nobody is said to speak: "Amara has her forehead against the glass. "It's only water."" It's hers if she starts it and nobody else is in it.
     const names = [...new Set([...outside.matchAll(new RegExp(`\\b(${SPEAKER_NAMES})\\b`, "g"))].map(m => m[1]))];
-    if (names.length !== 1 || !outside.startsWith(`${names[0]} `) || /\b(?:somebody|everybody|nobody|they|written|reads|signs?|note|writes|adds|line)\b/i.test(outside)) return null;
+    const theirs = host && !names.length && !new RegExp(`\\b${SPEAKER_HE.includes(host) ? "[Ss]he" : "[Hh]e"}\\b`).test(outside) && new RegExp(`^(?:${SPEAKER_HE.includes(host) ? "He" : "She"} [^\u0001]*)?\u0001`).test(outside) && !/\b(?:somebody|everybody|nobody|they|written|reads|signs?|note|writes|adds|line|radio|door|voice|you (?:tell|answer|read))\b/i.test(outside);
+    if (theirs) names.push(crew[host].first);
+    else if (names.length !== 1 || !outside.startsWith(`${names[0]} `) || /\b(?:somebody|everybody|nobody|they|written|reads|signs?|note|writes|adds|line)\b/i.test(outside)) return null;
     who = SPEAKERS[names[0]];
   }
   if (who !== "you" && !isAlive(who)) return null;
@@ -82,13 +90,20 @@ function spokenHtml(line) {
   return `${speakerFace(line.who)}<b class="speaker">${name}</b><span class="line">${line.parts.map(part => part.said ? escapeHtml(part.text) : `<i>${escapeHtml(part.text)}</i>`).join(" ")}</span>`;
 }
 
+// The one person that a screen is with, by its name: offshift_lena, home_sela. Null if it's with nobody or with several.
+function sceneHost(id) {
+  const names = String(id).split("_").filter(part => crew[part]);
+  return names.length === 1 ? names[0] : null;
+}
+
 // Called when a screen's text is on the page. `still` is the picture that the last order was given under: the answer to it stands on that one.
 function drawConversation(still) {
-  let before = "";
+  const host = sceneHost(state.scene);
+  let before = host ? crew[host].first : "";
   const now = turnPicture() ? document.getElementById("scene-image").alt : "";
   for (const p of sceneRevealBlocks()) {
     const text = p.innerText === undefined ? p.textContent : p.innerHTML.replace(/<br>/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-    const line = p.children.length && !/<br>/.test(p.innerHTML) ? null : spokenLine(text, before);
+    const line = p.children.length && !/<br>/.test(p.innerHTML) ? null : spokenLine(text, before, p.classList.contains("choice-reply") ? null : host);
     before += `\n\n${text}`;
     if (!line) continue;
     speakersSeen = p.classList.contains("choice-reply") && still ? still.alt : now;

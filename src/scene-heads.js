@@ -293,6 +293,7 @@ const SCENE_HEADS = {
   act3_reckoning_briefing: "Navigation | Jiro has found a planet",
   observation_nightshift: "Observation window | The night shift with Jiro",
   observation_nightshift_ask: "Observation window | Who planned the launch?",
+  observation_nightshift_leave: "Observation window | You leave Jiro to his charts",
   long_middle: "Around the ship | Three quiet months",
   left_heading: "Bridge | The ship is moving by itself || What do you do about it?",
 
@@ -655,7 +656,7 @@ const SCENE_HEADS = {
   circle_evening_hour: "A private hour",
   circle_log: "Bridge | What goes in the log?",
   turn_count: "On the radio | You tell them you're going back to Earth || What do you tell them?",
-  turn_over: "Bridge | Turning the ship round || How do you turn her?",
+  turn_over: "Bridge | Turning the ship round || How do you stop the ship?",
   turn_watch: "The way back | Months go by || Where do you spend the night?",
   turn_watch_hour: "The way back | A private hour",
   turn_cost: "The way back | What the stop has cost you || What do you do now?",

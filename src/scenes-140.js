@@ -78,17 +78,15 @@ You sit down on the other side of the lid. She thinks about whether to tell you 
     image: "images/vess_transmission.jpg",
     onEnter: () => { if (!livesCast("blue_log") || !state.flags.blue) return "lives_back"; bandMore(); },
     get text() {
-      return `${state.flags.blue_late ? `You've had a game every night since.` : `It has got to be a habit. An hour after the late watch, you're on the deck of the relay bay with the crate lid between you.`} She has beaten you every time but three, and she has written them all down.
+      return `${state.flags.blue_late ? `You and Vess have played her game every night since.` : `You and Vess play her game every night now, on the deck of the relay bay, with the crate lid between you.`} She has beaten you every time but three. Before you, for six years, there was only Blue. Blue was Vess as well, playing the other side.
 
 Tonight the washers aren't out. She has a log open on the lid.
 
-"I kept the moves," says Vess. "All of them, both sides. I've been going through it to see how Blue cheats."
+"I kept all the moves," says Vess. "I've been going through it to see how Blue cheats."
 
-She turns it round, so that you can read it. She has put a pencil mark next to one day in the first year, and one in the second. There are six.
+There are six pencil marks in it, one in each year.
 
-"Blue had me beaten, there. It's one move. It's right in front of you," says Vess. "Blue didn't make it. Then there, a year later, the same thing. And there." She's going a bit too fast. "I thought it was a fault. Then I looked at the dates. They're my birthdays."
-
-You look at the six pencil marks.
+"Blue had me beaten, there. It's one move," says Vess. "Blue didn't make it. Then a year later, the same thing. And there." She's going a bit too fast. "I thought it was a fault. Then I looked at the dates. They're my birthdays."
 
 "Blue let me win," says Vess. Her voice cracks on it, and she waits until it's level. "That was me. There wasn't anybody else there. I must have done that, and I don't remember doing it."`;
     },

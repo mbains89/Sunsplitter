@@ -66,10 +66,10 @@ Amara Vale is going along the rows with a torch. She has the key to a house in L
 
 She holds the torch out to you.
 
-"If it's the one row, you're to pick it. I planted these. I'll turn off the rest for you, love, but I won't choose."`;
+Amara: If it's the one row, you're to pick it. I planted these. I'll turn off the rest for you, love, but I won't choose.`;
     },
     choices: [
-      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching. "You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning."` }] },
+      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching.\n\nAmara: You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning.` }] },
       { text: "Light one row, and lose the rest. You pick which.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `You put the light on the nearest row. It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
       { text: "Neither. Build a smaller garden out of the dead racks.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, love. You may as well be useful."` }] }
     ]

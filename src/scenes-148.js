@@ -112,7 +112,7 @@ Jiro is standing at the chart with his pen down. He never puts his pen down.
 
 "I rounded a number," he says. "On Tuesday. I was tired. We aren't where I told you that we were. There's ice here, and the big pieces are four minutes away."
 
-${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart round to you. "This is the new number. It hasn't been checked."`}${ownOpinionLine("jiro")}`;
+${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart round to you.\n\nJiro: This is the new number. It hasn't been checked.`}${ownOpinionLine("jiro")}`;
     },
     get choices() {
       const checks = isAlive("mira") ? "mira" : null;
@@ -170,7 +170,7 @@ Sela is on the floor behind row six, with both hands inside the wall. "It has be
         { text: "\"Tell me what to hold.\"", next: "lives_back", effects: { embryos: -4 }, requires: willDo("sela"), flag: { red_light: "held" }, trust: { sela: 9 }, affinity: { sela: 5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You held the light for her.",
           reply: [{ who: "sela", text: `She tells you, and you hold it. It takes her twelve minutes, and it's two too many for the end of the row. The lamp goes green. "I did that," says Sela.` }] },
         { text: mends ? "\"Step back, Sela.\" Call Mira." : "\"Step back, Sela.\" Do it yourself.", next: "lives_back", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, flag: { red_light: "sent" }, trust: { sela: -5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You sent her away from it.",
-          reply: [{ who: "sela", text: `${mends ? `Mira does it in six minutes, with the last good relay in the box.` : `It takes you nine minutes, and the last good relay in the box.`} The lamp goes green. Sela has watched from the door. "Yes," she says. "That is what I thought that you would do."` }] },
+          reply: [{ who: "sela", text: `${mends ? `Mira does it in six minutes, with the last good relay in the box.` : `It takes you nine minutes, and the last good relay in the box.`} The lamp goes green. Sela has watched from the door.\n\nSela: Yes. That is what I thought that you would do.` }] },
         { text: "Carry the row out by hand.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, flag: { red_light: "moved" }, affinity: { sela: 4 }, trust: { sela: 3 }, remember: "Sela hid a red lamp in the vault. You and she carried the whole row to a colder one, in your arms.",
           reply: [{ who: "sela", text: `There isn't room, so you cut a hole in the wall of row seven. You carry them through it, tray after tray, and so does she. "None," says Sela, at the end. She counts again. "We have lost none."` }] },
         ...ownOpinionChoice("sela")

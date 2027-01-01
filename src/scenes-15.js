@@ -72,7 +72,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     },
     choices: [
       { text: "Ask him who he thinks it was.", flag: { said_june: "ask" }, next: "observation_nightshift_ask", alive: "jiro" },
-      { text: "Let it lie.", flag: { said_june: "lie" }, next: "observation_nightshift_leave", alive: "jiro" }
+      { text: "Let it go. Say good night.", flag: { said_june: "lie" }, next: "observation_nightshift_leave", alive: "jiro" }
     ]
   },
 
@@ -153,7 +153,7 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
     get choices() {
       const opts = [];
       if (isAlive("sela") || isAlive("elias")) {
-        opts.push({ text: "Read the next one.", next: "act3_vault_face_read" });
+        opts.push({ text: "Read the next name yourself.", next: "act3_vault_face_read" });
       }
       opts.push({ text: "Stay until the entry's done, then go quietly.", next: "hold_bolts", reply: [isAlive("sela") || isAlive("elias") ? `You wait until the line's finished, and the mark has been made beside it. Then you go out the way you'd leave a room with somebody asleep in it.`
         : `The line goes up off the top of the screen, and the next one comes, and the name on it is blank. You wait until that one has gone by as well.`] });
@@ -183,16 +183,16 @@ You say it out loud, to see what it sounds like. Nobody has ever said a name in 
   hold_bolts: {
     image: "images/tomas_vault_bolts.jpg",
     onEnter: () => { if (!isAlive("tomas")) return "act3_spine_next"; },
-    get text() { return `Tomas is torquing the vault's deck bolts. ${{
-      future: `He does the ones by the hatch twice, now that you have let the corridors go dark for what is in here.`,
+    get text() { return `Tomas is on his knees in the vault, tightening the bolts that hold it to the deck. ${{
+      future: `He does the ones by the hatch twice, now that you've let the corridors go dark for what's in here.`,
       living: `He does the ones under the dead cylinders as carefully as the rest.`
-    }[state.flags.vault_sacrifice] || `They do not need it. He does it anyway, on a schedule only he keeps.`}\n\n"I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes."\n\nHe tips his slate: the load-out deviation, his signature at the bottom of it.\n\n"Somebody had to sign for it, and it was me."`; },
+    }[state.flags.vault_sacrifice] || `They don't need it. He does it anyway, on a schedule that only he keeps.`}\n\nTomas: I bolted this down myself. There was the weight for this or for a second printer, and a printer would have kept us in shoes.\n\nHe shows you the loading sheet, and his own name at the bottom of it.\n\nTomas: So we've got the vault, and there are some of us in two pairs of socks. Somebody had to sign for it, and it was me.`; },
     // SUN-DIET-REPLY-FOLD-01 (L-057): his answer is the reply; hold_bolts_again/_silent retired.
     choices: [
-      { text: "You'd sign it again?", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."` }] },
-      { text: "Say nothing.", flag: { said_bolts: "nothing" }, next: "act3_spine_next", alive: "tomas",
-        reply: [{ who: "tomas", text: `"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."` }] }
+      { text: "\"Would you sign it again?\"", flag: { said_bolts: "sign" }, next: "act3_spine_next", alive: "tomas",
+        reply: [{ who: "tomas", text: `"Ask me on a day when the trays are full," says Tomas. "You'll get a cleaner answer, and it'll be worth less."` }] },
+      { text: "Say nothing. Let him get on.", flag: { said_bolts: "nothing" }, next: "act3_spine_next", alive: "tomas",
+        reply: [{ who: "tomas", text: `"You can try them yourself, if you like," says Tomas. "The bolts hold. That was never the question."` }] }
     ]
   },
 
