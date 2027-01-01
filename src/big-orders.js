@@ -56,6 +56,9 @@ const BIG_NUMBERS = {
   course_open: { by: c => String(c.next).startsWith("stop_") ? "went" : "stayed", went: [0, 0, 0], stayed: [12, 0, -4] },
   vess_signal: { by: c => c.next === "left_vess" ? "left" : c.effects ? "fuel" : "dark", fuel: [0, 10, -6], dark: [-7, 12, 0], left: [6, -10, 10] },
   left_vess: { by: c => c.next === "vess_boarding" ? "turned" : "held", turned: [-4, 14, -8], held: [0, 0, 0] },
+  // SUN-MEND-THE-HULL-01: two of a week's three evenings go on a shift outside, so mending the hull mends it. And the potatoes are food.
+  outside_hull: { by: "outside_weld", nine: [8, 0, -4], four: [4, 0, 0], lockers: [2, 0, 6] },
+  trouble_drums: { by: "annex_end", netted: [-3, 0, 6], passed: [0, 0, 0], one: [0, 4, -1] },
   // The end. One of them has made a bad mistake.
   wire: { by: "wire", shut: [0, 4, -10], space: [-9, 4, 0], woke: [4, -8, 4], beer: [0, 8, -4] },
   rounded: { by: "rounded", his: [-4, 8, 0], checked: [-9, 0, 4], burned: [4, 0, -10], list: [0, 8, -2] },
