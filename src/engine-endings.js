@@ -912,7 +912,7 @@ function crisisAfterLine(ground, vault = true) {
     bled: `There's always somebody who wakes up on the hour, and feels about for a valve that isn't there.`,
     bath: `When people can't sleep, they still go and lie down on the tiles in the baths, with their faces to the painted sea. That's where the air was good first.`
   }[f.breath_answer] || {
-    possession: `You sent the heat through the ring where they slept. The paint has never stuck there since, and nobody goes barefoot.`,
+    possession: `You sent the heat through the ring ${f.vault_sacrifice === "behind" ? `with some of them asleep in it` : `where they slept`}. The paint has never stuck there since, and nobody goes barefoot.`,
     thawed: vault && `The outer racks are empty, where the heat went. Somebody dusts them.`,
     severed: isAlive("mira") ? `Mira still picks up hot pans with the wrong hand. Somebody has to tell her.` : `Mira's cut is still there in the spine, very straight. People put a hand on it as they go by.`,
     shared: !vault ? (sela ? `Sela still wears her key to the vault. There's nothing aboard that it opens.` : `You still have both keys to the vault. There's nothing aboard that they open.`) : sela ? `There are two keys to the vault. Sela wears hers. You've never had to ask her for it, and you've both thought about what you'd say.` : `There are two keys to the vault. You have both of them now. It isn't what either of you meant.`,

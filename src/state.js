@@ -1451,7 +1451,8 @@ function whatRemainsCrisisFact() {
     window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
   };
   const custodyClauses = {
-    possession: ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 // SUN-OPEN-PATHS-01
+    possession: state.flags.vault_sacrifice === "behind" ? "the thermal-spine overload ended with the heat dumped through that same ring, with people asleep at the near end of it" // SUN-BEHIND-VAULT-01
+      : ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 // SUN-OPEN-PATHS-01
       ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
       : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",

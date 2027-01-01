@@ -45,6 +45,14 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   quarrel(); state.flags.others = "panel"; if (/half a patch/.test(crewEpilogues())) told("epilogue", "half a patch, after the whole of a panel");
   const doors = other => { let n = 0; for (let i = 0; i < 20; i++) { quarrel(); state.flags.others = other; state.scene = "act3_spine_next"; if (at("act3_spine_next").some(c => c.next === "pair_seal_ledger")) n++; } return n; };
   if (!doors("")) told("pair_seal_ledger", "the plain case has lost its door"); if (doors("panel")) told("pair_seal_ledger", "a quarrel over half of the paste, which all went for food");
+
+  // The roster that he gives you in telling a is a finished one: his notebook doesn't wait for the first.
+  for (const [telling, waits] of [["b", true], ["a", false]]) { fresh("1", telling).elias_power = "limited"; if (/wait for a roster/.test(notebookText("elias", "Landfall")) !== waits) told("notebook", "Elias and his roster, telling " + telling); }
+
+  // The ring froze and everybody moved in behind the vault; then the vault's heat went through that ring.
+  const heat = vault => { fresh("2", "a"); state.crisisPath = "custody"; Object.assign(state.flags, { vault_sacrifice: vault, custody_answer: "possession" }); return whatRemainsCrisisFact() + " " + crisisAfterLine(false); };
+  if (!/where they slept/.test(heat("future"))) told("the heat", "the plain case has lost its line");
+  if (/inhabited|where they slept/.test(heat("behind"))) told("the heat", "a frozen ring, and everybody lives in it");
   return wrong;
 })())`, 60_000));
 assert.deepEqual(wrong, []);
