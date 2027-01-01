@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Free time where two features meet. Drives the real scripts.
 // - Nobody is asked to race up a ladder with an arm in a sling, or to arm wrestle with bandaged hands, after the late crisis.
+// - Tomas doesn't say good night "out of habit" to somebody who had died before he came aboard.
 // - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -27,6 +28,10 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   state.crisisPath = null; start({ evenings: 1, week_at: 0, warmth_music: true }, "act3_spine_next"); delete state.flags.spine_late; state.crisisPath = null;
   const line = () => scenes.act3_spine_next.text().split("\\n\\n")[0], first = line(); is("the line about the light", first.includes("vault"));
   for (const flags of [{ hangouts: "drink_tomas" }, { want_jiro: "asked" }]) { const was = { ...state.flags }; Object.assign(state.flags, flags); is("another line after " + Object.keys(flags), line() !== first); const second = line(); state.flags.want_elias = "asked"; is("and another", line() !== second); state.flags = was; }
+
+  // Tomas and whoever died before he came.
+  const says = (dead, missed) => { start({ tomas_missed: missed }); state.crisisPath = "breath"; for (const who of dead) kill(who, "test"); hangSay("tomas"); return hangNow("tomas"); };
+  is("somebody he knew", says(["sela"], "").includes("good night to Sela")); is("somebody he never met", !says(["amara", "sela"], "amara_sela").includes("good night"));
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);

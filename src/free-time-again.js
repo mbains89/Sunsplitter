@@ -119,7 +119,7 @@ const HANG_NOW = {
     ["planet", flagIs("priority", "planet"), `Mira: You picked a planet before I'd mended the ship. I've mended some of it. You can look, if you don't touch.`]
   ],
   tomas: [
-    ["lost", lastLost, `Tomas: I said good night to NAME last night, out of habit. I don't think that I'll stop.`],
+    ["lost", () => diedAtTomasTable().includes(lastLost()), /* not for somebody he never met */ `Tomas: I said good night to NAME last night, out of habit. I don't think that I'll stop.`],
     ["wary", () => isWary("tomas"), `Tomas: Commander. I'll be honest with you, I nearly asked you to come another day. Then I thought, no.`],
     ["blame", () => !!state.flags.tomas_scapegoated, `Tomas: Some of them still say that the garden was my doing. You let them. I'd like an hour off from it.`],
     ["ring", flagIs("crisis", "vent"), `Tomas: I say a few words for the lower ring every morning. I don't say them at you. I wanted you to know that.`],
