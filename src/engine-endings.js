@@ -1102,7 +1102,7 @@ function endingClosing(title) {
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
     : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
-  const closing = (near.who !== "vess" || vessNight()) && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+  const closing = sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
     : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
