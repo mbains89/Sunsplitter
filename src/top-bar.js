@@ -74,6 +74,7 @@ function crewRowLine(who) {
   // A tap beside an open menu only closes it: it doesn't read on, and it doesn't give an order.
   document.addEventListener("click", event => {
     const at = event.target, board = document.getElementById("crew-panel"), crewOpen = crewPanelIsOpen(board);
+    if (isTutorialOpen() && at?.closest?.("#status")) dismissTutorial(); // it says to tap there, and it would lie over what opens
     if (!topBarOpen && !crewOpen || typeof at?.closest !== "function" || at.closest("#stat-panel, #crew-panel, #crew-sheet, .stat")) return;
     closeStatPanel();
     if (crewOpen) toggleCrewPanel();

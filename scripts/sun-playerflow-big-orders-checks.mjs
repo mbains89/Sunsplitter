@@ -80,7 +80,7 @@ const rest = run(`
     if (weighedChoices(id, list) !== list) wrong.push(id + ": an older run has other numbers");
     state.flags.orders = "big"; const now = weighedChoices(id, list); delete state.flags.orders;
     if (now.length !== list.length || now.some((c, i) => c.text !== list[i].text || JSON.stringify(c.trust) !== JSON.stringify(list[i].trust) || JSON.stringify(c.affinity) !== JSON.stringify(list[i].affinity))) wrong.push(id + ": an answer has changed");
-    if (now === list || BIG_NUMBERS[id] || STOP_SCENE.test(id) || OWN_NUMBERS.has(id)) continue;
+    if (BIG_NUMBERS[id] || STOP_SCENE.test(id) || OWN_NUMBERS.has(id)) continue;
     talk++; if (now.some(c => S.some(k => (c.effects || {})[k]))) wrong.push(id + ": talk moves a number");
   }
   const early = "dying intro_elias vault_reveal status lead_prompt hydroponics power_crisis private_stores coolant_trade event_cold seal_or_food crisis".split(" "), up = {};
@@ -101,5 +101,6 @@ const rest = run(`
   beginFreshCampaign({ persist: false, before: BEFORE_KEYS[0] }); const events = state.flags.act1_left.split("-"); if (!events.includes("before") || !events.some(e => EARLY_ALARMS.includes(e))) wrong.push("a past costs the alarm: " + events);
   return { wrong, talk, up };`);
 assert.deepEqual(rest.wrong, []);
+assert.equal(Object.keys(rest.up).length, 3, "a number that no order raises"); assert.ok(rest.talk > 100, `only ${rest.talk} scenes of talk`);
 for (const [key, { early, late }] of Object.entries(rest.up)) assert.ok(early >= 5 && late >= 10, `${key} can go up in ${early} early orders and ${late} later ones`);
 console.log(`PASS sun-playerflow-big-orders: ${line.join("; ")}; ${rest.talk} scenes of talk; orders that raise each number, early and late: ${Object.entries(rest.up).map(([k, v]) => `${k} ${v.early}+${v.late}`).join(", ")}`);

@@ -6,8 +6,8 @@
 // - Without one (or when the site itself answers with an error, or takes longer than SLOW ms) the page comes out of the
 //   last complete copy, and so does everything that page asks for. Two versions are never mixed on purpose: a copy is used
 //   only once every file in it has arrived (DONE), and an older copy goes only after that.
-// - src/offline.js sends the list of the files that a page was built from, once the page has loaded. They come out of the
-//   browser's own cache, so keeping the copy costs no second download.
+// - src/offline.js sends the list of the files that a page was built from, once the page has loaded. The site is asked whether
+//   each of them is still the newest, so that a copy is all of one version; what hasn't changed isn't downloaded twice.
 // - Pictures are kept as they are shown, and spoken lines (src/voices.js) as they are heard. There is no list of the others.
 // - It asks this site only, reads no save and knows nothing about a run.
 
@@ -16,6 +16,7 @@ const PICTURES = "sunsplitter-pictures-v1";
 const DONE = "copy-is-complete";
 const SLOW = 8000;
 const fromCopy = new Set(); // pages that were opened from the copy
+const newer = new Set(); // pages that came from the site and aren't the one in the copy: nothing out of it fits them
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
@@ -37,10 +38,10 @@ let keeping = null;
 async function keepCopy(urls) {
   const wanted = [...new Set(urls)].filter(url => new URL(url).origin === self.location.origin);
   if (!wanted.length) return false;
-  // The files are the ones that this page has just been given. The page itself is asked for again: opened under another address
-  // (index.html, or with a ? on the end), the browser can still hold an older one here. It has to want the same files.
+  // SUN-GEMINI-FULL-07: every one is asked for again, and not only the page. The names don't change with a new version, so the browser's
+  // own older game.js would have gone in beside a newer page. The page has to want the same files.
   const home = new URL("./", self.location).href;
-  const answers = await Promise.all(wanted.map(async url => [url, await fetch(url, { cache: url === home ? "no-cache" : "force-cache" })]));
+  const answers = await Promise.all(wanted.map(async url => [url, await fetch(url, { cache: "no-cache" })]));
   if (answers.some(([, answer]) => !answer.ok)) return false;
   const page = answers.find(([url]) => url === home);
   const asks = page ? [...(await page[1].clone().text()).matchAll(/ (?:src|href)="((?:src|css)\/[^"]+)"/g)].map(match => new URL(match[1], home).href) : [];
@@ -96,7 +97,10 @@ async function openPage(event) {
   let answer, failed;
   try { answer = await Promise.race([fetch(event.request), slow]); } catch (e) { failed = e; }
   clearTimeout(timer);
-  if (answer && (answer.status < 500 || !copy)) return answer;
+  if (answer && (answer.status < 500 || !copy)) {
+    if (copy && stamp(answer) !== stamp(copy)) newer.add(event.resultingClientId);
+    return answer;
+  }
   if (!copy) throw failed;
   fromCopy.add(event.resultingClientId);
   return copy;
@@ -124,9 +128,9 @@ async function openPicture(event) {
 async function openFile(event) {
   if (fromCopy.has(event.clientId)) return await fromCore(event.request) || soon(event.request);
   try { return await fetch(event.request); } catch (e) {
-    const copy = await fromCore(event.request);
+    const copy = !newer.has(event.clientId) && await fromCore(event.request);
     if (copy) return copy;
-    throw e;
+    throw e; // the page says that part of it is missing, and offers to load again (index.html)
   }
 }
 

@@ -142,6 +142,7 @@ const SOUND_PAST_BEDS = {
 // Short sounds the text names. Each waits until its own words are on the screen and there has been
 // time to read as far as them, so it can never come first. Words that a scene does not print this run
 // make no sound. The words may be in a reply.
+const SOUND_TUNES = new Set(["birthday", "musicbox", "reelend"]); // these have a melody of their own
 const SOUND_TOUCHES = [
   // the shut rooms (src/scenes-120.js to 123)
   ["The lamp over the table comes on by itself", "lampon"],
@@ -1635,7 +1636,7 @@ const shipSound = (() => {
 
     // ---------- The mixer ----------
     let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0, voice = null;
-    let shot = null, shotEnds = 0;
+    let shot = null, shotEnds = 0, tune = false; // tune: what sounds now has a melody of its own, and the music makes room for it
     const leaving = [];
 
     function leave(p, constant) {
@@ -1650,8 +1651,10 @@ const shipSound = (() => {
       }
     }
 
-    // Everything below a cheap little speaker's range gone, and most of what is above it.
+    // Everything below a cheap little speaker's range gone, and most of what is above it. There's one of it, for every tune that wants it.
+    let speaker = null;
     function smallSpeaker() {
+      if (speaker) return speaker;
       const low = ctx.createBiquadFilter(), high = ctx.createBiquadFilter(), loud = ctx.createGain();
       low.type = "highpass"; low.frequency.value = 480; low.Q.value = 1.5;
       high.type = "lowpass"; high.frequency.value = 2400;
@@ -1659,14 +1662,14 @@ const shipSound = (() => {
       low.connect(high);
       high.connect(loud);
       loud.connect(master);
-      return low;
+      return speaker = low;
     }
 
     function duck() {
       const now = ctx.currentTime;
       const quiet = (loss ? 0.35 : musicName ? 0.6 : 1) * (voice ? 0.5 : 1);
       bedBus.gain.setTargetAtTime(quiet, now, voice ? 0.25 : 1.2);
-      if (music) music.fadeTo(loss ? 0 : voice ? music.level * 0.35 : music.level, now, loss ? 0.8 : voice ? 0.25 : FADE);
+      if (music) music.fadeTo(loss ? 0 : voice || tune ? music.level * 0.35 : music.level, now, loss ? 0.8 : voice || tune ? 0.25 : FADE);
     }
 
     const mixer = {
@@ -1732,12 +1735,14 @@ const shipSound = (() => {
         play(shot, ctx.currentTime + 0.05, count === undefined ? 10 : count);
         shot.fadeTo(level, ctx.currentTime, 0.005);
         shotEnds = ctx.currentTime + seconds;
+        if (tune = SOUND_TUNES.has(name)) duck();
         return true;
       },
       dropTouch() {
         if (!shot) return;
         leave(shot, 0.5);
         shot = null;
+        if (tune) { tune = false; duck(); }
       },
       // One line at a time. The room and the music drop under it, and come back when it ends or is cut short.
       speak(buffer) {
@@ -1952,7 +1957,7 @@ const shipSoundPlayer = (() => {
       else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); rest(0.12); }
     },
     visibilityChanged() {
-      if (hidden()) rest(0.08);
+      if (hidden()) rest(0.02); // a phone stops this page's clock almost at once
       else wake(false);
     },
     // For the browser checks.

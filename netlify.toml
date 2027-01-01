@@ -5,6 +5,23 @@
   publish = "."
   ignore = "exit 0"
 
+# SUN-GEMINI-FULL-07: a picture fetched ahead is there at once when its scene opens. An hour at most, because a picture that's swapped keeps its name.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+
 # SUN-OFFLINE-01: the browser must always ask for the newest sw.js, or a player could be held on an old copy of the game.
 [[headers]]
   for = "/sw.js"

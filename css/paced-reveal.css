@@ -246,6 +246,7 @@
    it shows, or is still showing while the next one loads, is on the audited list. The blur is
    !important because no other rule may win over the cover, and it has no transition, so a
    picture is never half covered. The wrap clips the blur's soft edge. ---- */
+#scene-image.nudity-covered { animation: none !important; } /* a blurred picture that drifts is drawn anew all the time */
 #scene-image.nudity-covered,
 #crew-sheet-image.nudity-covered,
 #cinematic-image.nudity-covered,

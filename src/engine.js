@@ -581,7 +581,7 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     const img = event.target;
     if (!img || img.tagName !== "IMG" || typeof img.getAttribute !== "function") return;
     const src = img.getAttribute("src") || "";
-    if (!LIGHT_PICTURE_RE.test(src)) return;
+    if (!LIGHT_PICTURE_RE.test(src) || navigator.onLine === false) return; // with no connection the master won't come either
     event.stopImmediatePropagation();
     img.src = masterPicture(src);
   }, true);
