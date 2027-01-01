@@ -51,6 +51,9 @@ button.ship-room { cursor: pointer; }
 .ship-look { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: #030509; opacity: 0; transition: opacity 0.35s; }
 .ship-look.ship-on { opacity: 1; }
 .ship-where { position: absolute; z-index: 1; left: 12px; top: 10px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); color: var(--dim); font-size: 14px; }
+.ship-round { position: absolute; z-index: 2; right: 12px; top: 2px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--gold); font: 600 14px/1.2 var(--font-ui); cursor: pointer; touch-action: manipulation; }
+.ship-round::before { content: ""; position: absolute; z-index: -1; inset: 6px -2px; border-radius: 8px; background: var(--bubble); box-shadow: inset 0 0 0 1px var(--gold); }
+.ship-look:has(> .ship-round) > .ship-where { max-width: calc(100% - 136px); } /* it goes on to a second line, and not under the button */
 .ship-words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-height: 78%; padding: 30px 12px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .ship-words p { flex: none; max-width: 95%; margin: 0; padding: 8px 14px 9px; border-radius: 14px; background: var(--bubble); color: #d3d8de; font-size: calc(1.06rem * var(--reader-size, 1)); line-height: 1.36; }
 .ship-words p > b { display: block; color: var(--gold); font-size: 0.9em; font-weight: 600; line-height: 1.3; }
