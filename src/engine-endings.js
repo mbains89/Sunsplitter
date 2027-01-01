@@ -288,18 +288,19 @@ function landfallGate() {
 
 // SUN-NEW-PLAYER-01: whoever would fly it says, before the last order, whether setting the course can end on the ground.
 // It gives the reason and never the ending. need: the stores that the order asks for.
+const landfallAim = () => state.flags.planet === "committed" ? "I can keep us on it" : "I can point us at it";
 const LANDFALL_SAID = {
   jiro: {
     open: () => `Jiro: We could land there. One pass. I've checked it twice, and then I had Tomas check it, because he wants it more than I do.`,
     openAlone: () => `Jiro: We could land there. One pass. I've checked that twice. I'd like to.`,
-    vent: () => `Jiro: I can point us at it. Landing takes six people who answer when you call them. I've counted. I don't get to six.`,
-    hands: n => `Jiro: I can point us at it. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
-    spent: () => `Jiro: I can point us at it. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
-    embryos: n => `Jiro: I can point us at it. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
-    hull: () => `Jiro: I can point us at it. The hull won't stand the braking. We'd get there, and we'd break up.`,
-    crew: () => `Jiro: I can point us at it. Landing takes a crew who do what the next person tells them. I've been to supper lately. We haven't got one.`,
-    willing: n => `Jiro: I can point us at it. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
-    asked: () => `Jiro: I can point us at it. But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one.`,
+    vent: () => `Jiro: ${landfallAim()}. Landing takes six people who answer when you call them. I've counted. I don't get to six.`,
+    hands: n => `Jiro: ${landfallAim()}. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
+    spent: () => `Jiro: ${landfallAim()}. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
+    embryos: n => `Jiro: ${landfallAim()}. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
+    hull: () => `Jiro: ${landfallAim()}. The hull won't stand the braking. We'd get there, and we'd break up.`,
+    crew: () => `Jiro: ${landfallAim()}. Landing takes a crew who do what the next person tells them. I've been to supper lately. We haven't got one.`,
+    willing: n => `Jiro: ${landfallAim()}. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
+    asked: () => `Jiro: ${landfallAim()}. But it wants every one of us strapped in and willing, and nobody's been asked. I looked for a figure for that. There isn't one.`,
     short: (need, have) => `Jiro: It needs ${need} in the stores before we go down. We have ${have}.`
   },
   mira: {
