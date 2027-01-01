@@ -32,7 +32,7 @@ function earlyEventsText() {
   else if (f.mouse === "trapped") lines.push(`Nothing has been at the beans. Nobody has said how quiet the stores are at night.`);
   else if (f.mouse === "free") lines.push(`Something has been at the beans again. It's only ever one, and it's always from the same end.`);
   if (f.course_done === "all") lines.push(`There are six certificates taped up by the airlock. All six are for lifting.`);
-  else if (f.course_done === "you") lines.push(`According to the ship, you've passed the same course six times. It has put you down as a mentor.`);
+  else if (f.course_done === "you") lines.push(`All six certificates came out of the printer by your desk, one after another. Nobody has asked you what was in the course.`);
   else if (f.course_done === "broken") lines.push(`The doors open when you walk up to them now. They also open when you don't.`);
   if (f.cold === "together") lines.push(`The heat has been back for days. There are still more blankets in the galley than there are in the berths.`);
   if (f.birthday === "cake") lines.push(`There was a birthday again this morning. Somebody had already put the kettle on.`);
@@ -50,9 +50,9 @@ function earlyEventsEndingLine(title) {
   if (f.mouse === "free") return `Something still takes one bean a night, from the same end. It has never been seen again, and it's on every inventory.`;
   if (f.birthday === "cake" || f.birthday === "answered") return `The speaker still says a name every morning, and wishes it a happy birthday. You've all got quite fond of them. You know who likes to be sung to.`;
   if (by) return `Now and then the heat drops by a degree at night, and nobody reports it. You have an idea that it's ${crewFirstName(by)}.`;
-  if (f.cold === "together") return `Now and then the heat drops by a degree at night, and nobody reports it. People just turn up in the galley with their blankets.`;
-  if (f.hum === "kept" || f.hum === "tuned") return `The long duct still has its one note. If it ever stopped you would all be awake in a second.`;
-  if (f.course_done === "all") return `Everyone aboard is certified to lift a box. It's the only thing that all of you are certified to do.`;
+  if (f.cold === "together" && visibleLivingCrewCount() > 1) return `Now and then the heat drops by a degree at night, and nobody reports it. People just turn up in the galley with their blankets.`;
+  if (f.hum === "kept" || f.hum === "tuned") return `The long duct still has its one note. If it ever stopped you ${nearlyAlone() ? "would" : "would all"} be awake in a second.`;
+  if (f.course_done === "all" && !nearlyAlone()) return `Everyone aboard is certified to lift a box. It's the only thing that all of you are certified to do.`;
   return "";
 }
 

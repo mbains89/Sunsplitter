@@ -90,7 +90,7 @@ function bandEndingLine(title) {
     on: few ? `There's a piece of brass aboard that isn't from anything. It's in your pocket. It's nobody's turn.` : `There's a piece of brass aboard that isn't from anything. It's somebody's turn.`,
     kept: `You carry a piece of brass that isn't from anything. It's as big as a walnut, and it has worn a hole in your pocket.`
   }[f.tap_end]);
-  if (f.rob === "glue" && f.rob_end) lines.push(f.rob_end === "pair" ? `There's a pair of boots on the ninth deck plate, pointing at the bow. People step over them.` : `There's a boot on the ninth deck plate. ${few ? `You step over it.` : `Nobody has tripped on it yet. Everybody has been told whose it is.`}`);
+  if (f.rob === "glue" && f.rob_end) lines.push(f.rob_end === "pair" ? `There's a pair of boots on the ninth deck plate, pointing at the bow. ${few ? `You step over them.` : `People step over them.`}` : `There's a boot on the ninth deck plate. ${few ? `You step over it.` : `Nobody has tripped on it yet. Everybody has been told whose it is.`}`);
   else if (f.rob_end) lines.push({ guard: `You sleep like somebody who thinks that there's a guard on. ${isAlive("elias") ? `There is.` : `You still do.`}`, bed: `Your bed has been out in the corridor twice more. You've stopped waking up for it.`, boot: isAlive("elias") ? `You own one left boot. It's never where you left it.` : `You own one left boot. It stays where you leave it now.`,
     pair: `There's a pair of boots on your shelf that don't fit you.`, stolen: `There's a right boot under your bunk, and you stole it, fair and square.` }[f.rob_end]);
   if (f.lander_end) lines.push(title === "Landfall" && isAlive("jiro") ? `When the dust had come down, Jiro went and found the list from the wall in navigation. He put one more line on it. He wrote NO HOLE, and then he had to go and sit by himself for a while.`
@@ -199,7 +199,7 @@ ${elias ? `Elias: That's one over. What do we tell Mira?` : `Tomas: Oh dear. The
         { text: "Put it in your pocket. Nobody saw it.", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "pocket" }, ...give(5, 3), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
           reply: [`In the morning Mira turns the tap on, and off, and on. Everybody looks at the ceiling.`, { who: "mira", text: `Mira: Somebody has done this properly. Was there anything over?` }, `${fast}: ${elias ? `No. Nothing. No.` : `Over? No. Why would there be?`}`] },
         { text: "\"We tell her. All of us, at breakfast.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "told" }, ...give(3, 5), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
-          reply: [`You stand in a row in front of her, and you tell her everything, and you put the brass part on the table.`, { who: "mira", text: `Mira: It doesn't drip. And this isn't from the tap. Where did you get it?` }, `${fast}: ${elias ? `We were hoping you'd know.` : `We'd hoped that you might know.`}`] },
+          reply: [`You stand in a row in front of her, and you tell her everything, and you put the brass part on the table.`, { who: "mira", text: `Mira: It doesn't drip. And this isn't from the tap. She pushes it back to you. Where did you get it?` }, `${fast}: ${elias ? `We were hoping you'd know.` : `We'd hoped that you might know.`}`] },
         { text: "\"Hide it. Whoever she catches with it did it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { tap_over: "game" }, ...give(6, 2), remember: "You all mended the galley tap at one in the morning. There was a part left over.",
           reply: [`${fast}: Done.`, `In the morning Mira asks who did this. Nobody knows. You all sit down to breakfast, with very clean faces, and there's something hard at the bottom of your bowl.`] }
       ];
@@ -248,13 +248,13 @@ And that's what does it. You have to hold on to the cupboard. When you can talk 
 
 Tonight it's in your soup. You find that out with your teeth. ${men.length > 1 ? `${bandNames(men)} are eating as if they'd never seen food before` : `${bandNames(men)} is eating as if he'd never seen food before`}.
 
-Mira: How long are you going to keep that up? The brass piece. It isn't from the tap. It isn't from anything. I made it, and I left it under the galley floor the night before.
+Mira: How long are you going to keep that up? The brass piece. ${state.flags.tap_over === "told" ? `It isn't from anything.` : `It isn't from the tap. It isn't from anything.`} I made it, and I left it under the galley floor the night before.
 
 ${men.includes("elias") ? `Elias: You'd have had to know that we'd touch it.` : `${crew[men[0] || "tomas"].first}: But you'd have had to know that we'd touch it.`}
 
 Mira: I wrote DO NOT TOUCH on it.
 
-Mira: I wanted to see what you'd do if there was one over. I thought that you'd come and ask me. I gave it until the Friday. Then I started a graph. Were you ever going to tell me?`;
+${state.flags.tap_over === "told" ? `Mira: I wanted to see what you'd do if there was one over. You told me. I hadn't planned for that, so I gave it back.\n\nMira: Then you all started hiding it, and I started a graph. Were you ever going to ask me what it was?` : `Mira: I wanted to see what you'd do if there was one over. I thought that you'd come and ask me. I gave it until the Friday. Then I started a graph. Were you ever going to tell me?`}`;
     },
     get choices() {
       const lost = bandLost("tap"), men = bandHere("tap");

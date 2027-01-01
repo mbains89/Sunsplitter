@@ -21,7 +21,7 @@ const bathsWaiting = who => roomsOn() && roomFixed("baths") && bunksPartners().i
 const bathsVisits = () => CLOSE_PARTNERS.filter(who => state.flags[`bath_${who}`]).length;
 // Whether somebody has it on her page now (hangoutDoors, src/free-time.js). Without that, the light in the baths is there for everybody.
 const bathsOnAPage = () => spinePaced() && !spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL) && CLOSE_PARTNERS.some(bathsWaiting);
-for (const who of CLOSE_PARTNERS) HANGOUTS[`bath_${who}`] = { who, title: "Meet in the baths", text: "Meet her in the baths. You'll have them to yourselves.", open: () => bathsWaiting(who) };
+for (const who of CLOSE_PARTNERS) HANGOUTS[`bath_${who}`] = { who, title: "Meet in the baths", text: `Meet ${crew[who].first} in the baths. You'll have them to yourselves.`, open: () => bathsWaiting(who) };
 
 // How the two of you stand: a quarrel that hasn't been made up, somebody else who's with you too, or neither.
 function bathsMood(who, { plain, sore, shared }) {

@@ -53,7 +53,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
     tug_berths: { at: "last", line: () => `There's a slip of paper taped up under the lamp. You know it by the color. It's from the gym. There are two numbers on it, four hundred and six and four hundred and seven. They'd asked if they could come in together. You had said yes to that.` },
     act2_tether_sighting: { at: "end", line: () => `He hasn't asked you for anything. He doesn't know that there's anybody to ask. You find that you've started to count, all the same, and you're already at three minutes.` },
     vess_boarding: { at: "end", line: () => `"Who decides if I can stay?" she asks. They all look at you. It takes you about a second. You'd had no idea that it could be so quick.` },
-    faction_split: { at: "last", line: () => `Each table has kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
+    faction_split: { at: "last", line: () => `${closeSupper() || visibleLivingCrewCount() <= 4 ? `They've` : `Each table has`} kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
     file_spent: { at: "last", line: () => `You had heard both names before, on a Tuesday. You'd rung the bell in the middle of the second one.` },
     final_choice: { at: "last", line: () => `Nobody is going to ring a bell. You had always thought that it would be easier that way.` }
   },
@@ -87,7 +87,7 @@ You look at that for a while.${beforeCrew({
 
 He has a folder on his knee, and he squares up the edges.
 
-"Then they offered you a berth. You'd told six hundred and eight people that there weren't any." He waits. It's about as long as you used to wait. "You didn't ask me where it had come from. You could have. I was only next door."${beforeLeakEnd()}`,
+"Then they offered you a berth. You'd told six hundred and eight people that there weren't any." He waits. It's about as long as you used to wait. "Two people came off my list, so that there'd be one. You didn't ask me who. You could have. I was only next door."${beforeLeakEnd()}`,
     choices: [
       { text: "\"I should have asked.\"", effects: { cohesion: -4 }, flag: { past: "owned" },
         reply: [{ who: "elias", text: `"Yes," says Elias. He writes that down, and the time. "That's all most of them wanted to hear, you know. I could have told you that, too."` }] },

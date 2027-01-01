@@ -28,8 +28,8 @@ const DOOR_PAIRS = {
     says: `There's a form stuck to it. ONE DOOR, it says. OCCUPANTS: TWO. Vess has filled it in, and Sela has signed it. Next to REASON one of them has started to write something, and has stopped, and has drawn a small sun.`,
     reply: [{ who: "sela", text: `"It is approved," says Sela. She has to say it twice, because Vess has gone to fetch the bolts.` }, `In the morning the form's on the outside of the door. Somebody has finished the line. REASON: IT IS NICE.`] },
   amara_mira: { of: ["amara", "mira"], when: () => spoonTogether(),
-    says: `Mira has been holding it up in the end of the bean rows, to check the gap. "It's for the draft," she says. "It is in its eye for the draft," says Amara, and she kisses her on the ear.`,
-    reply: [{ who: "amara", text: `"Ah, well, if you insist," says Amara. She has one end of it off the floor before you've finished talking.` }, `In the morning there's a jar of beans outside your cabin, with a label on it. The label says FOR THE DRAFT.`] }
+    get says() { return `Mira has been holding it up in the end of the ${bayBare() ? `bare bay` : `bean rows`}, to check the gap. "It's for the draft," she says. "It is in its eye for the draft," says Amara, and she kisses her on the ear.`; },
+    get reply() { return [{ who: "amara", text: `"Ah, well, if you insist," says Amara. She has one end of it off the floor before you've finished talking.` }, `In the morning there's a ${bayBare() ? `tin` : `jar`} of beans outside your cabin, with a label on it. The label says FOR THE DRAFT.`]; } }
 };
 function doorPartners() { return landfallPartners(); }
 function doorPeople() { return doorPartners().flatMap(who => who === "amara_tomas" ? ["amara", "tomas"] : [who]); }
@@ -62,6 +62,8 @@ const DOOR_OURS = {
 
 const DOOR_OURS_THREE = `It takes all three of you to hang it. When it's shut you stand there on the inside, and nobody says anything, and nobody comes. After about a minute somebody starts to laugh.`;
 
+// How many of the crew aren't behind that door.
+function doorOutside() { return visibleLivingCrewCount() - doorPeople().length - (doorThird() ? 1 : 0); }
 function doorNames() { return whatRemainsJoinNames(doorPeople()); }
 // The other half of a couple who have both asked the Commander in (share_lena, share_mira, share_sela), when she's the only partner.
 function doorThird() { const who = doorPartners(); return who.length === 1 && ARC_SHARES[who[0]] && shareAgreed(who[0]) ? ARC_SHARES[who[0]].with : ""; }
@@ -144,7 +146,7 @@ registerScenes({
       const blanket = mine.length ? [doorPeople().length > 1
         ? `That night they hang a blanket across the end of your bunk, on a bit of wire. It doesn't keep anything out. You all know when it's shut, though.`
         : `That night ${doorNames()} hangs a blanket across the end of your bunk, on a bit of wire. It doesn't keep anything out. You both know when it's shut, though.`] : [];
-      if (mine.length > 1) out.push(go("ours", "It's ours. Take out the shelves.", [`Everything that was on the shelves goes out into the passage, and all of you go in. You can't open the door all the way, because of the bed. By the evening somebody has put a notice on the outside. PLEASE KNOCK, it says. Somebody else has put under it, AND THEN PLEASE WAIT.`]));
+      if (mine.length > 1) out.push(go("ours", "It's ours. Take out the shelves.", [`Everything that was on the shelves goes out into the passage, and all of you go in. You can't open the door all the way, because of the bed. ${doorOutside() > 1 ? `By the evening somebody has put a notice on the outside. PLEASE KNOCK, it says. Somebody else has put under it, AND THEN PLEASE WAIT.` : doorOutside() ? `By the evening there's a notice on the outside. PLEASE KNOCK, it says.` : `There's nobody left outside to put up a notice.`}`]));
       else if (mine.length) out.push(go("ours", "It's ours. Give me the other end.", [doorThird() ? DOOR_OURS_THREE : { who: mine[0] === "amara_tomas" ? "amara" : mine[0], text: DOOR_OURS[mine[0]] }]));
       else if (lost) out.push(go("hers", `Hang it on ${crew[lost].first}'s cabin, and shut it.`, [`You do it by yourself. Nobody offers to help, and it's the kindest thing that they've done for you. You put her pillow straight before you go out.`, `When it's shut you stand there for a while with your hand flat on the plate. It isn't cold any more when you take your hand away.`]));
       if (pair) out.push(go("theirs", `Give it to ${whatRemainsJoinNames(DOOR_PAIRS[pair].of)}.`, [...DOOR_PAIRS[pair].reply, ...blanket]));
@@ -186,8 +188,8 @@ function doorSnowLine() {
 // The Landfall ending. One or two sentences.
 function doorEndingLine() {
   const how = state.flags.winter_door, pair = DOOR_PAIRS[doorPair()], lost = doorLost(), mine = doorPeople();
-  if (how === "ours" && doorPartners().length > 1) return ` There's one door here that the ship can't open. It's on the old linen store, with the ${["", "", "", "three", "four", "five", "six", "seven"][mine.length + 1]} of you behind it, and people have learned to knock.`;
-  if (how === "ours" && mine.length) return ` There's one door here that the ship can't open. It's on the room that you share with ${whatRemainsJoinNames([...mine, doorThird()].filter(Boolean))}, and people have learned to knock.`;
+  if (how === "ours" && doorPartners().length > 1) return ` There's one door here that the ship can't open. It's on the old linen store, with the ${["", "", "", "three", "four", "five", "six", "seven"][mine.length + 1]} of you behind it, and ${doorOutside() > 0 ? `people have learned to knock` : `nobody has to knock`}.`;
+  if (how === "ours" && mine.length) return ` There's one door here that the ship can't open. It's on the room that you share with ${whatRemainsJoinNames([...mine, doorThird()].filter(Boolean))}, and ${doorOutside() > 0 ? `people have learned to knock` : `nobody has to knock`}.`;
   if (how === "hers" && lost) return ` There's one door here that the ship can't open. It's on ${crew[lost].first}'s cabin. Somebody keeps the plate polished, and it isn't always you.`;
   if (how === "theirs" && pair) return ` There's one door here that the ship can't open. It belongs to ${whatRemainsJoinNames(pair.of)}, and there's always somebody who forgets to knock.`;
   if (how === "turns") return ` There's one door here that the ship can't open, and there's a list beside it. Everybody gets their hour.`;

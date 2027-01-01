@@ -63,7 +63,7 @@ const CREW_MOODS = {
     [c => c.love, `Keeps taking your pulse. There's nothing wrong with your pulse.`],
     [c => c.close, `Rude to you in front of people. It's a compliment.`],
     [c => c.wary, `Polite. She isn't polite to people she likes.`],
-    [c => c.late, `Shouting at everybody to drink some water.`],
+    [c => c.late && !c.few, `Shouting at everybody to drink some water.`],
     [null, `Telling somebody to sit down.`]
   ],
   elias: [
@@ -91,8 +91,9 @@ const CREW_MOODS = {
     [null, `Looking for somebody who looks unhappy.`]
   ],
   amara: [
+    [c => c.broken && c.few, `Calls you "Commander." It used to be "love."`],
     [c => c.broken, `Calls you "Commander." She calls everybody else "love."`],
-    [c => c.love, `Flicks soil at you when nobody's looking. Everybody's looking.`],
+    [c => c.love && !c.few, `Flicks soil at you when nobody's looking. Everybody's looking.`],
     [c => c.close, `Makes fun of you to your face. That's where she does it to her friends.`],
     [c => c.wary, `Says that she's grand.`],
     [c => c.hungry, `Says that she ate earlier.`],
@@ -120,6 +121,7 @@ const CREW_MOODS = {
     [c => c.close, `Starts in the middle. She forgets that you can't hear through walls.`],
     [c => c.wary, `Gives you the time before she says anything.`],
     [c => c.late, `Giving orders, and then going pink.`],
+    [c => c.few, `Has moved her chair so that she can see the corridor.`],
     [null, `Wants to know what everybody's laughing at.`]
   ]
 };
@@ -130,7 +132,7 @@ const CREW_WORDS = {
       [c => c.gone("elias") && c.lamp, `"There's a pair of boots under the second cot," said Lena. "I keep going to move them. I've got as far as bending down."`],
       [c => c.love && c.told, `"Dying," said Lena. "Also, I slept for six hours, and somebody had put a second blanket on me. So it's a mixed picture. Come here."`],
       [c => c.love && c.treated, `"I've got some months back," said Lena. "I've been spending them on you. It's very bad practice. Move over."`],
-      [c => c.over, `"Everybody's pulse has come down," said Lena. "I went round twice, to be sure. Then I sat on a step and ate something, and it was nearly gone before I tasted it."`],
+      [c => c.over && !c.few, `"Everybody's pulse has come down," said Lena. "I went round twice, to be sure. Then I sat on a step and ate something, and it was nearly gone before I tasted it."`],
       [c => c.treated && c.late, `She took her own pulse before she answered you. "Seventy," said Lena. "It was ninety-four, before. I've got more months than I had, and I'm using this one up standing in corridors."`],
       [c => c.treated, `"I've started a long book," said Lena. "I wasn't going to. I'd been reading the short ones. It's months, and it isn't years, so don't clap. But it's a long book."`],
       [c => c.told, `"You've seen the chart," said Lena. "It hasn't got any better since you read it. My hands are steady. That's the only part that I need."`],
@@ -140,8 +142,8 @@ const CREW_WORDS = {
     worry: [
       [c => c.hungry && !c.few, `"Their belts," said Lena. "Everybody has made a new hole. People heal badly when they're hungry, and they decide things badly. I can't stitch either of those."`],
       [c => c.sour, `"That nobody is coming in with small things," said Lena. "No headaches. No splinters. When people stop bringing me splinters, it means that they've stopped wanting to be looked at."`],
-      [c => c.over, `"That they'll all relax at once," said Lena. "That's when I get the broken ankles."`],
-      [c => c.late, `"That I'll be needed in two places," said Lena. "It's always two places. I've started leaving a bag at each end of the ship."`],
+      [c => c.over && !c.few, `"That they'll all relax at once," said Lena. "That's when I get the broken ankles."`],
+      [c => c.late && !c.few, `"That I'll be needed in two places," said Lena. "It's always two places. I've started leaving a bag at each end of the ship."`],
       [c => c.few, `"How quiet the waiting room is," said Lena. "I used to pray for that."`],
       [c => c.ring && !c.vented && !c.treated, `"Whatever we breathed in, down there," said Lena. "It'll be weeks before it shows. I'm not telling the others that. I'm telling you."`],
       [null, `"We've got one surgical kit," said Lena. "I know what I'd use it for. Then I lie down, and I think of a second thing."`]
@@ -154,12 +156,12 @@ const CREW_WORDS = {
       [null, `"The ones who tell me they're fine," said Lena. "All of them. If people are going to lie to me, they could put some work into it."`]
     ],
     want: [
-      [c => c.told, `"Time," said Lena. "You'd think I'd have something cleverer." Then she told you that you were standing badly, and pushed your shoulders back herself.`],
-      [c => c.treated, `"A boring patient," said Lena. "Somebody who comes in every week for a year, to complain about a knee. I might be here for some of that now."`],
       [c => c.love, `"You, in a chair, eating something, with me watching," said Lena. "It isn't romantic. I've been thinking about it all day."`],
       [c => ["signed", "sat"].includes(c.f.had_lena), `"Another one of those days off," said Lena. "I went to bed, and nobody died. I've been furious about it all week."`],
       [c => c.f.had_lena === "kept", `"My day off," said Lena. "I asked for it, and I'm still here. I'm not cross. I've got it written down."`],
-      [c => c.late, `"Eight hours when nobody needs me," said Lena. "That's a lie. I'd last about two."`],
+      [c => c.late && !c.over && !c.few, `"Eight hours when nobody needs me," said Lena. "That's a lie. I'd last about two."`],
+      [c => c.told, `"Time," said Lena. "You'd think I'd have something cleverer." Then she told you that you were standing badly, and pushed your shoulders back herself.`],
+      [c => c.treated, `"A boring patient," said Lena. "Somebody who comes in every week for a year, to complain about a knee. I might be here for some of that now."`],
       [null, `"For one person on this ship to sit down when I tell them to," said Lena. "You can start."`]
     ],
     me: [
@@ -256,7 +258,7 @@ const CREW_WORDS = {
     ],
     want: [
       [c => ["listen", "signed"].includes(c.f.had_mira), `"I've had it," said Mira. "The heater. It's still mended. I'd like a second one, to be sure that it wasn't luck."`],
-      [c => ["note", "again", "right"].includes(c.f.had_mira), `"For people to be told when I'm wrong, and when I'm right," said Mira. "Both. With the date."`],
+      [c => ["note", "again", "right", "shout"].includes(c.f.had_mira), `"For people to be told when I'm wrong, and when I'm right," said Mira. "Both. With the date."`],
       [c => c.torn, `"Plate steel," said Mira. "I know that other people say something nice. I want forty square meters of it, eight millimeters thick."`],
       [c => c.wary, `"I'd like you to say, 'Mira was right,' with other people in the room," said Mira. "Once. I'd make a note of the time, and I'd never bring it up again."`],
       [c => c.love, `"To be sure," said Mira. "I'm at ninety-one percent. I've never been at ninety-one about a person. Don't say anything. You'll move it."`],
@@ -288,10 +290,10 @@ const CREW_WORDS = {
     worry: [
       [c => c.hungry && !c.few, `"How politely they pass the bread," said Brother Tomas. "When there's enough, people grab. I've been listening to everyone be so careful with each other, and I'd give a lot for somebody to be rude."`],
       [c => c.sour, `"Nobody has quarreled in front of me for days," said Brother Tomas. "They stop when I come in. A quarrel that waits until I've gone is a different sort of quarrel."`],
-      [c => c.vented, `"I've never heard anybody say the names of the people who were in the lower ring," said Brother Tomas. "They say 'the ring.' I say the names. I do it at supper, and people look at their plates."`],
+      [c => c.vented && !c.few, `"I've never heard anybody say the names of the people who were in the lower ring," said Brother Tomas. "They say 'the ring.' I say the names. I do it at supper, and people look at their plates."`],
       [c => c.over, `"What we'll all do with ourselves," said Brother Tomas. "People are very good at a fire. It's in the week after it that they want somebody to look in on them."`],
       [c => c.f.vault_sacrifice === "future", `"That we've got a hundred and forty thousand people down there who'll need somebody to tell them what bread is," said Brother Tomas, "and I don't think we've been counting that as work."`],
-      [c => c.f.manifest === "read", `"I ate the seed," said Brother Tomas. "You know that. What worries me is that I've begun to be able to go a whole afternoon without thinking about it."`],
+      [c => c.f.manifest_exposed || c.f.manifest_lie, `"I ate the seed," said Brother Tomas. "You know that. What worries me is that I've begun to be able to go a whole afternoon without thinking about it."`],
       [null, `"That I've got into the habit of deciding things by myself," said Brother Tomas. "There was only me, and I got used to winning every argument. I'd be glad if somebody would tell me when I do it."`]
     ],
     nerves: [
@@ -303,9 +305,9 @@ const CREW_WORDS = {
     want: [
       [c => c.broken, `"I'd like you to come to supper, Commander," said Brother Tomas, very politely. "You needn't say anything about it."`],
       [c => c.love, `"You," said Brother Tomas. "I've got you, and I go on wanting you. It's very inconvenient."`],
-      [c => c.f.had_tomas === "sela", `"To be forgiven," said Tomas. "I asked, and she said 'not yet.' I was very glad of the 'yet.'"`],
+      [c => c.f.had_tomas === "sela" && c.alive("sela"), `"To be forgiven," said Tomas. "I asked, and she said 'not yet.' I was very glad of the 'yet.'"`],
       [c => ["too", "no", "vault"].includes(c.f.had_tomas), `"I asked for it already," said Tomas. "You were there. I didn't get what I'd wanted, and I've slept ever since. How are you sleeping?"`],
-      [c => c.f.manifest === "read", `"To give somebody a handful of seed, and for that to put it right," said Brother Tomas. He looked at his hands. "I expect that you meant something more like socks."`],
+      [c => c.f.manifest_exposed || c.f.manifest_lie, `"To give somebody a handful of seed, and for that to put it right," said Brother Tomas. He looked at his hands. "I expect that you meant something more like socks."`],
       [c => c.over, `"A row of beans, and somebody to complain to about the slugs," said Brother Tomas. "We haven't got any slugs. I find that I miss them."`],
       [null, `"To be shouted at, I think," said Brother Tomas. "Everybody has been so careful with me since I was found. I was hoping that by now somebody would have told me I was in the way."`]
     ],
@@ -487,7 +489,7 @@ const CREW_WORDS = {
       [c => c.love, `"I'd like you to look for me first, when you come into a room," said Vess, very fast. "Cancel that. No. Don't cancel it. Message ends."`],
       [c => !!c.f.had_vess, `"For somebody else to do Thursdays," said Vess. "It's always me on Thursdays. It isn't FAIR." She looked delighted.`],
       [c => c.over, `"For nothing to happen, and for me not to notice," said Vess. "I nearly did it yesterday. Then I noticed."`],
-      [c => c.late, `"For somebody to shout my name," said Vess. "When it goes wrong, you all shout for each other, and you all know which way to run. I'd like to be one of the ones you shout for."`],
+      [c => c.late && !c.few, `"For somebody to shout my name," said Vess. "When it goes wrong, you all shout for each other, and you all know which way to run. I'd like to be one of the ones you shout for."`],
       [null, `"To be ordinary," said Vess. "I came in, and somebody said, 'Oh, it's only Vess.' I went out and came in again, to see if they'd say it twice."`]
     ],
     me: [

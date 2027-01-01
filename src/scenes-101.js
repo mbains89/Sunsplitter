@@ -166,7 +166,7 @@ It has to be two. One turns, and one counts. If you do both you start to hurry.`
     },
     choices: [
       { text: "Do the last hour anyway, the way they would have.", next: "breath_after", trust: { mira: 4, amara: 4 },
-        reply: `It isn't needed. The fans are already running. Two of you go down the line all the same, a quarter turn, a count of nine, and close. Behind you the others have come out of their bunks to watch. Nobody has put the lights on.` },
+        get reply() { return `It isn't needed. The fans are already running. Two of you go down the line all the same, a quarter turn, a count of nine, and close. Behind you ${crisisOthers().length > 2 ? `the others have come out of their bunks` : `the third has come out`} to watch. Nobody has put the lights on.`; } },
       { text: "Write them into the log for it.", next: "breath_after", trust: { elias: 5, sela: 3 },
         reply: [`"Method: two hydroponics specialists, ring crew," you write. "Deck two, berths thirty-one and thirty-two." The log wants to know if they're on duty.`, `You think about it. You put yes.`] }
     ]

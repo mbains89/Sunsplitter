@@ -115,7 +115,7 @@ const OWN_NOW = {
   elias: { round: `Elias is sitting with his back to the door. Everybody has seen it. Nobody says a word.`, both: `Elias is sitting with his back to the door. Everybody has seen it. Nobody says a word.`,
     watch: `Elias eats on his feet, where he can see both doors. He looks better for it.` },
   mira: { note: `When anybody gets something wrong, Mira tells them that she was wrong about the heater. She thinks that it helps. It does.`, again: `Mira has got up twice to turn something off. Nobody argues with her now. They wait until she sits down, and then they go on.`,
-    right: `Mira has told four people that you said she was right. She gives them the date.`, listen: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.`,
+    right: `Mira has told four people that you said she was right. She gives them the date.`, shout: `Mira raised her voice at lunch, once, to see how it went. Three people dropped their spoons. She wrote that down.`, listen: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.`,
     signed: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.` },
   amara: { cross: `Amara has counted the way out from every chair. She tells people, whether they ask or not.`, seeds: `Amara has put a seedling in the middle of the table. Nobody's allowed to breathe on it.`, drill: `Amara looks at her stopwatch, and at the hatch. Everybody at the table stops chewing.`,
     told: `Amara is telling them about her brother, in nobody's voice but her own. It's quieter than you'd expect. They lean in.`, flat: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`,
@@ -142,7 +142,7 @@ function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[ownHad(who)]
 const OWN_ENDS = {
   lena: { signed: `Lena takes one day off in seven. She does the forms for it herself, and she brings them to you to sign.`, sat: `Lena goes to bed when she's told. You have to say it twice, and mean it.`, kept: `Lena never did get her day off. She has it in writing that you owe her one.` },
   elias: { round: `You do one round a week, so that Elias doesn't have to. He tells you which doors you got wrong.`, both: `You and Elias walk the last round together. When he gets to the last door, he takes its word for it.`, watch: `Elias still walks the spine every night. Somebody leaves a cup for him at each end.` },
-  mira: { note: `You've kept Mira's note about the heater. It says that she was wrong, and it's initialed.`, again: `Mira turns off one thing a month without asking anybody. She's right about nine in ten.`, right: `Mira frightens people on purpose now, when it matters. She says that a number on its own isn't enough.`,
+  mira: { note: `You've kept Mira's note about the heater. It says that she was wrong, and it's initialed.`, again: `Mira turns off one thing a month without asking anybody. She's right about nine in ten.`, shout: `Mira frightens people on purpose now, when it matters. She says that a number on its own isn't enough.`, right: `Mira was right once in front of everybody, about the heater. She'll still give you the date.`,
     listen: `The heater has never broken down again. Mira still goes to see it.`, signed: `There are two letters scratched in the back of the heater, where nobody looks. It has never broken down again.` },
   amara: { cross: `The wire is back on the fire alarm. Amara tests it every Sunday, and then she tells you off about something, to be fair.`, seeds: `Something is growing from the seeds that you gave Amara. She won't say what it is until she's sure.`, drill: `Amara still rings the bell at four in the morning. Everybody's out in fifty seconds.`,
     told: `People ask Amara how she is, and they wait for the second answer.`, flat: `Somebody sings to Amara once a year, at six in the morning, flat.`, badly: `You do an Amara over the intercom, on bad days. It hasn't got any better.`, grand: `Amara still says that she's grand. She does it now in a voice that means the opposite.`, sorry: `It's written in Amara's book that you said sorry. It has a page to itself.` },
@@ -160,7 +160,7 @@ function ownEndingLine() { return CREW_ORDER.filter(isAlive).map(who => (OWN_END
 const OWN_MOODS = {
   lena: { signed: `Had a lie-in this week. She's told everybody, as a warning.`, sat: `Had a lie-in this week. She's told everybody, as a warning.`, kept: `Tired. She'd like it noted that she asked.` },
   elias: { round: `Slept until six. Nobody has dared to mention it.`, both: `Slept until six. Nobody has dared to mention it.`, watch: `On his feet, and glad to be asked.` },
-  mira: { note: `Being kind to people who get things wrong. It's alarming.`, again: `Looking at one of your switches.`, right: `Pleased. She has the date written down.`, listen: `Not listening for anything.`, signed: `Not listening for anything.` },
+  mira: { note: `Being kind to people who get things wrong. It's alarming.`, again: `Looking at one of your switches.`, right: `Pleased. She has the date written down.`, shout: `Working out how loud to be.`, listen: `Not listening for anything.`, signed: `Not listening for anything.` },
   amara: { cross: `Slept. She'd been wanting somebody to shout at her.`, seeds: `Has something in her shirt pocket. She says it's sprouting.`, drill: `Timing people.`,
     told: `Talking about herself, now and then. She stops when she notices.`, flat: `Humming. It's flat.`, badly: `Still laughing about it.`, grand: `Being asked how she is. She hates it. She's stopped hiding.`, sorry: `You're "love" again.` },
   sela: { first: `Has a screwdriver. Is looking for somebody to show her what else it does.`, fed: `Watching what you eat.`, job: `At work. She'd like you to know that.`,
@@ -341,7 +341,7 @@ She has written a note to everybody aboard. I WAS WRONG ABOUT THE HEATER. M. SOL
       if (state.flags.want_mira === "on") return [
         { text: "Tell everybody that she was right. You'll say so at supper.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_mira: "right" }, affinity: { mira: 4 }, trust: { mira: 9 }, remember: "Mira was right about the heater, and you said so in front of everybody.",
         reply: [{ who: "mira", text: `She listens to all of it with her head down. "It was ten past four," says Mira, when you've finished. "You left that out." She's red to the ears.` }] },
-        { text: "Tell her to shout, next time. Numbers don't sound frightened.", next: "lives_back", flag: { had_mira: "again" }, affinity: { mira: 7 }, trust: { mira: 5 }, remember: "Mira was right about the heater. You told her to shout next time.",
+        { text: "Tell her to shout, next time. Numbers don't sound frightened.", next: "lives_back", flag: { had_mira: "shout" }, affinity: { mira: 7 }, trust: { mira: 5 }, remember: "Mira was right about the heater. You told her to shout next time.",
         reply: [{ who: "mira", text: `"How loud?" says Mira. You tell her to try it. It brings two people running with fire extinguishers. "I see," she says. "That's much quicker."` }] }
       ];
       if (state.flags.want_mira === "apart") return [
@@ -400,13 +400,18 @@ It's quiet and slow, and there aren't any jokes in it.
 "That's her," says Amara. "She's not much of a laugh, is she?"`;
       if (state.flags.want_amara === "never") return `The ship has gone flat, and you know why. Nobody's doing the voices. Amara has called you "Commander" ever since you told her never to use yours.
 
-People have begun to come and see you about it.${isAlive("elias") ? ` "I'd got used to being the beans' favorite," says Elias.` : ""}
+${nearlyAlone() ? `Neither of you has said a word about it.` : `People have begun to come and see you about it.`}${!nearlyAlone() && isAlive("elias") ? ` "I'd got used to being the beans' favorite," says Elias.` : ""}
 
 You're outside the growing bay. She has her back to you, and she's working. The microphone's on its hook, by your hand.`;
       const asks = whoElse("sela", "elias", "jiro", "tomas", "mira", "lena", "vess");
+      if (!asks) return `"You won't leave me alone," says Amara. She has shut your hatch, and she's leaning on it.
+
+It's been like this since her birthday. Now there's only you left to ask, and you've asked her what she was like when she was six.
+
+"I say 'I'm grand,' and you're meant to go away," says Amara. "Now you stand there and wait for the next bit." She has gone a bit pink. "I haven't got a next bit, love."`;
       return `"They won't leave me alone," says Amara. She has shut your hatch, and she's leaning on it.
 
-It's been like this since you had them sing. ${asks ? `${crew[asks].first} wants to know` : `Somebody wants to know`} what she was like when she was six.
+It's been like this since you had them sing. ${crew[asks].first} wants to know what she was like when she was six.
 
 "I say 'I'm grand,' and they're meant to go away," says Amara. "Now they stand there and wait for the next bit." She has gone a bit pink. "I haven't got a next bit, love."`;
     },
@@ -426,7 +431,9 @@ It's been like this since you had them sing. ${asks ? `${crew[asks].first} wants
       return [
         { text: "Ask her again. This time, wait for the next bit.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "told" }, affinity: { amara: 9 }, trust: { amara: 4 }, remember: "You asked Amara about herself, and you waited for the answer.",
         reply: [{ who: "amara", text: `"Small," says Amara. You wait. She looks at the hatch. "I'd a brother who was smaller," she says, and she sits down. She talks until two.` }] },
-        { text: "Offer to call them off.", next: "lives_back", flag: { had_amara: "grand" }, affinity: { amara: 5 }, trust: { amara: 5 }, remember: "The whole ship started asking Amara how she was. She isn't used to it.",
+        nearlyAlone() ? { text: "Offer to stop asking.", next: "lives_back", flag: { had_amara: "grand" }, affinity: { amara: 5 }, trust: { amara: 5 }, remember: "You kept asking Amara how she was. She isn't used to it.",
+        reply: [{ who: "amara", text: `"You will not!" says Amara. She's shocked. "You mean it, you creature." She goes off to think of something else for you to ask.` }] }
+        : { text: "Offer to call them off.", next: "lives_back", flag: { had_amara: "grand" }, affinity: { amara: 5 }, trust: { amara: 5 }, remember: "The whole ship started asking Amara how she was. She isn't used to it.",
         reply: [{ who: "amara", text: `"You will not!" says Amara. She's shocked. "They mean it, the creatures." She goes off to be asked something else.` }] }
       ];
     }
@@ -461,6 +468,13 @@ It's the big ladle from the galley. It sticks up over her shoulder.
     onEnter: () => { if (!livesCast("ladle_hers")) return "lives_back"; },
     get text() {
       if (state.flags.want_sela === "kept") {
+        if (nearlyAlone()) return `Sela can't stand it any longer. You haven't said a word about the ladle, and she sleeps with it.
+
+"You look at the ceiling when I come in," says Sela.
+
+She's furious.
+
+"It was mine because I stole it," says Sela. "Now it is mine because you are letting me have it. It is a present!"`;
         const liar = whoElse("amara", "tomas", "lena", "vess");
         return `Sela can't stand it any longer. Nobody has said a word about the ladle, and she sleeps with it.
 
@@ -472,11 +486,11 @@ She's furious.
       }
       if (state.flags.want_sela === "soup") {
         const hurt = whoElse("jiro", "mira", "tomas", "vess", "lena", "elias", "amara");
-        return `Sela has given you half a bowl of soup. Everybody else has a full one.
+        return `Sela has given you half a bowl of soup. ${hurt ? `Everybody else has` : `She has given herself`} a full one.
 
-It's her ladle, so she serves. She looks at each person, and then she decides how much. Nobody ever told her that she could.
+It's her ladle, so she serves. She looks at ${hurt ? `each person` : `you`}, and then she decides how much. Nobody ever told her that she could.
 
-"You were short with ${hurt ? crew[hurt].first : "the ship"} this morning," says Sela. "I heard it from the corridor." She has gone a little pale, and she's holding on to the ladle. She isn't sorry.`;
+"You were short with ${hurt ? crew[hurt].first : "me"} this morning," says Sela. "${hurt ? `I heard it from the corridor.` : `I have thought about it since.`}" She has gone a little pale, and she's holding on to the ladle. She isn't sorry.`;
       }
       return `Sela is in front of your desk again. This time her hands are empty.
 
@@ -490,7 +504,7 @@ She tries it a little to the left. She takes a very deep breath.
       if (state.flags.want_sela === "kept") return [
         { text: "Dare her to rob you. Nobody would be giving her that.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_sela: "mine" }, affinity: { sela: 9 }, trust: { sela: 4 }, remember: "You told Sela to steal something of yours. She did.",
         reply: [{ who: "sela", text: `"Do not watch," says Sela. It takes you two days to find out what's gone. It's the pen that you sign the orders with. She lends it to you.` }] },
-        { text: "Tell her that this is friendship. It's supposed to feel like that.", next: "lives_back", effects: { cohesion: 2 }, flag: { had_sela: "given" }, affinity: { sela: 5 }, trust: { sela: 7 }, remember: "The whole ship lied for Sela about a ladle.",
+        { text: "Tell her that this is friendship. It's supposed to feel like that.", next: "lives_back", effects: { cohesion: 2 }, flag: { had_sela: "given" }, affinity: { sela: 5 }, trust: { sela: 7 }, get remember() { return nearlyAlone() ? "You lied for Sela about a ladle." : "The whole ship lied for Sela about a ladle."; },
         reply: [{ who: "sela", text: `"I do not like it," says Sela. She looks down at the ladle. "How long does it take, before you like it?" You tell her that you'll let her know.` }] }
       ];
       if (state.flags.want_sela === "soup") return [
