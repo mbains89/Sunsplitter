@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Where the emergencies, the votes, the last order and the endings meet something else. Drives the real scripts.
 // - Jiro doesn't read out the position, and the days that are left, on the screen where he asks for somebody else to do it.
+// - When the vault has been cut loose, no ending has it still aboard.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -17,6 +18,13 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     start({ telling, both: "count_off", position_certain: true, course_briefed: true }); state.crisisPath = "breath"; state.trust.jiro = trust;
     const t = words("final_choice"), no = t.includes("if somebody else read it to you"), reads = /Jiro: (I can|We could)/.test(t) || t.includes("Jiro tells you the number himself");
     is("the last order, telling " + telling + ", " + (trust < 0 ? "wary" : "not wary") + ": " + no + reads, trust < 0 ? isWary("jiro") && no && !reads : !no && reads);
+  }
+
+  // The vault went on without them, so nothing that the ending says has it still aboard.
+  for (const turn_stop of ["vault", "stores"]) {
+    start({ final: "turn", turn_stop, hull_end: "jacket", stores_end: "gel" });
+    const t = bareShipEndingLine() + OWN_ENDS.tomas.vault;
+    is("the vault, " + turn_stop, /The vault has one jacket now|Tomas goes and talks to the vault/.test(t) === (turn_stop !== "vault"));
   }
   return errors;
 })())`, 120_000));
