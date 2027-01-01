@@ -90,7 +90,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 
   // 8: the card.
   r.card = BLESSING.map(row => row[1][0]).join(""); r.lines = BLESSING.map(row => row[1]); r.paces = BLESSING.map(row => row[0]); r.cards = Object.keys(scenes).filter(id => listCardHtml(id)); r.html = listCardHtml("list_words"); r.ticks = r.cards.map(id => listCardHtml(id).split("blessing-done").length - 1);
-  start({ flags: { list_told: "all", list_read: "order", circle_log: "count" } }); r.hers = yellowCircleRouteLines(); r.twice = listRemainsLine().includes("NOT THE LINE"); state.flags.circle_log = "blank"; r.once = listRemainsLine().includes("NOT THE LINE");
+  start({ flags: { list_told: "all", list_read: "order", circle_log: "count" } }); r.hers = yellowCircleRouteLines(); r.twice = listRemainsLine().includes("NOT THE LINE"); state.flags.circle_log = "names"; r.once = listRemainsLine().includes("NOT THE LINE");
 
   // 7: whole runs.
   let done = 0, told = 0;
