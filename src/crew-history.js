@@ -126,8 +126,8 @@ function crewRomance(who) {
   if (promises[who] === "broken") return ["let down", "You broke your promise to her. Nothing can begin between you now, in this run."];
   if (shareToCome(who)) return ["perhaps", `${her} is with ${crew[ARC_SHARES[who].with].first}. They may both ask you in.`, true];
   if (who === "vess" && hasMark("vess", "declined")) return shareToCome("sela") || !f.share_sela && !state.romance.sela && isAlive("sela") && !crewHoursOver()
-    ? ["said no", "She asked you, and you said no. There's one way back, and it goes through Sela.", true] : ["said no", "She asked you, and you said no. That's settled, for this run."];
-  if (hasMark(who, "declined")) return ["said no", "She asked, and you said no. That's settled, for this run."];
+    ? ["you said no", "She asked you, and you said no. There's one way back, and it goes through Sela.", true] : ["you said no", "She asked you, and you said no. That's settled, for this run."];
+  if (hasMark(who, "declined")) return ["you said no", "She asked, and you said no. That's settled, for this run."];
   if (hasMark(who, "held_only")) return ["stayed close", "You stayed with her for an evening, and left it there. That's settled, for this run."];
   if (who === "amara" && romance.amara_tomas) return ["a night, with Tomas", "You've had a night with her and Tomas."];
   if (!romanceOpen(who)) return ["with somebody", `${her} is with somebody else.`];

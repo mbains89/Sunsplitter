@@ -296,7 +296,7 @@ export function romanceOpenGateChecks(runtime) {
 export function lastTransmissionChecks(runtime) {
   const errors = [];
   const fixture = runtime.evaluate(`(() => {
-    const transmissionText = "Send one last message, and go quiet.";
+    const transmissionText = "Send one last message, and go quiet. You stay aboard, and drift.";
     const finalTransmission = () => scenes.final_choice.choices.find(choice => choice.text === transmissionText);
     const hasOffshiftAnswer = () => scenes.offshift_vess.choices.some(choice => choice.text.startsWith("Answer it."));
 

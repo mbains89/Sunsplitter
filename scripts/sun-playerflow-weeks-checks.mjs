@@ -58,7 +58,7 @@ assert.deepEqual(out.price, [1, 2]); assert.deepEqual(out.words, ["", "Takes two
 assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, ""]);
 assert.equal(out.gone, 0); assert.equal(out.two.left, 3); assert.deepEqual(out.two.cold, []);
 assert.ok(out.two.wait.includes("lena") && !out.two.wait.includes("elias") && !out.two.wait.includes("mira"), String(out.two.wait));
-assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*still waiting/); assert.match(out.two.text, /week/);
+assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*waited a week/); assert.match(out.two.text, /week/);
 assert.deepEqual(out.again, [true, 3, true]);
 assert.deepEqual(out.three.cold, ["tomas", "amara", "jiro", "sela"]); assert.deepEqual(out.three.wait, ["mira", "vess"], "Mira was seen the week before, and Vess had nothing this week");
 assert.deepEqual(out.three.by, [0, 0, 0, -8, -8, -8, -8, 0]); assert.ok(out.three.why.includes("You let two weeks go by, and never came."));

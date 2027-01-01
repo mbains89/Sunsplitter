@@ -334,7 +334,7 @@ function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TEN
 function landfallSaid(cost, need) {
   const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !(why === "willing" && isWary("jiro")), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
-  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}It would be a heading, and not a landing.`;
+  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
   return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }

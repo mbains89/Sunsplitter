@@ -15,10 +15,10 @@ const HOLD_MIN_MS = 1200, HOLD_REGRIP_MS = 900, HOLD_GRACE_MS = 2600, HOLD_TICK_
 const holdLineMs = line => 900 + line.split(" ").length * 170;
 // What the move is called on the pad, and how far the thumb goes for a full grip (pixels; for a turn, radians).
 const HOLD_MOVES = {
-  down: { says: "\u2193 Keep pulling down", far: 110 },
-  up: { says: "\u2191 Keep pushing up", far: 90 },
-  side: { says: "\u2194\uFE0E Slide side to side", far: 150 },
-  turn: { says: "\u21BB Keep turning it", far: 4 }
+  down: { says: "\u2193 Pull down with your thumb", far: 110 },
+  up: { says: "\u2191 Push up with your thumb", far: 90 },
+  side: { says: "\u2194\uFE0E Slide your thumb", far: 150 },
+  turn: { says: "\u21BB Turn it with your thumb", far: 4 }
 };
 const HOLD_SLIPS = 0.055, HOLD_ENOUGH = 0.2; // of a full grip: lost at each tick, and the least that keeps a line going
 
