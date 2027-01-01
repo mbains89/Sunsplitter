@@ -61,6 +61,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
       if (r % 8 > 3) state.flags.telling = "b"; // SUN-TEN-MINUTES-01: half of them are told the second way
       if (r % 8 === 3) state.flags.round = "2"; // SUN-OTHER-SIDE-01: some of the drawn runs are a second run, which has screens of its own
+      if (r % 16 === 7) state.flags.round = "3"; // SUN-CHANGE-PLACES-01: and some are a third
       showScene("wake");
       // Every other pair of runs keeps close to one person, as a player would; the private rooms open only to somebody close.
       const close = r % 4 < 2 ? "" : ["lena", "amara", "mira", "sela", "elias", "tomas", "jiro", "vess"][Math.floor(rnd() * 8)];
