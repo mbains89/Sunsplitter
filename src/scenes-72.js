@@ -21,12 +21,12 @@
 
 // The endings. Text only; one line for the door, one for the box.
 function dawnEndingLine() {
-  const f = state.flags, lines = [], vess = isAlive("vess");
+  const f = state.flags, lines = [], vess = isAlive("vess"), more = ["standing", "dead", "first"].includes(f.dawn_late); // then the line after it says who was added
   const door = {
     measured: vess ? `Vess is four inches taller than the last time anybody checked. She has told everyone, one at a time, as a status report.`
       : `Somewhere behind you there is a door with a pencil line on it, and a date. You drew it. Vess was standing up very straight.`,
-    carried: vess ? `There is a door leaning on the wall by berth fourteen that doesn't open on anything. It has pencil marks on it. There is one more than there used to be.`
-      : `There is a door in the stores that doesn't open on anything. It has pencil marks on it. Nobody has added one.`,
+    carried: vess ? `There is a door leaning on the wall by berth fourteen that doesn't open on anything. It has pencil marks on it.${more ? "" : " There is one more than there used to be."}`
+      : `There is a door in the stores that doesn't open on anything. It has pencil marks on it.${more ? "" : " Nobody has added one."}`,
     waited: vess ? `Vess has a gray jumper that is short in the arms. Mending has been offered. She likes it short in the arms.`
       : `There is a gray jumper, short in the arms, folded on a bunk that nobody else has asked for.`
   }[f.dawn_door];

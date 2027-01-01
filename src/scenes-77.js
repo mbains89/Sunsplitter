@@ -24,7 +24,7 @@ const TUG_LATER = { berthed: "tug_row", stripped: "tug_radio", answered: "tug_tr
 // What is owed for Dawnbreak: the box if it came along, then the door, then the parts, then her leave.
 function dawnLater() {
   const f = state.flags;
-  return f.dawn_box === "kept" ? "dawn_slips" : f.dawn_door === "carried" ? "dawn_marks" : f.dawn_end === "stripped" ? "dawn_hum" : "dawn_leave";
+  return f.dawn_box === "kept" && visibleLivingCrewCount() >= 4 ? "dawn_slips" : f.dawn_door === "carried" ? "dawn_marks" : f.dawn_end === "stripped" ? "dawn_hum" : "dawn_leave";
 }
 const quietAfterCrisis = id => ["aftermath_seal", "offshift_open"].includes(id)
   || id === "faction_split" && state.crisisPath != null && !!state.flags.junctionChoice && !fileDue();
@@ -81,7 +81,7 @@ function tugLaterLine(title) {
     : `The lemon tree is out of its boot. It has the bed at the end of hydroponics, with two names on it, and it has put out a fifteenth leaf.`;
   return {
     kept: `Berths thirty-one and thirty-two still have a curtain across them. People lower their voices in row C, and then say good night.`,
-    sent: `Two people from hydroponics are a little way ahead of you, side by side, facing the way you were going.`,
+    sent: title === "The Way Back" ? `Two people from hydroponics are still going the old way, side by side, a long way behind you.` : `Two people from hydroponics are a little way ahead of you, side by side, facing the way you were going.`,
     confirmed: `The lights over berths thirty-one and thirty-two are on. Nobody has worked out how to switch them off, and nobody is trying.`,
     pulled: `There is a sender in the stores with its battery out. The battery is in something else now.`,
     owned: `Everybody aboard knows what you found on the tug, and what you took. You told them yourself, over every speaker on the ship.`,
@@ -103,7 +103,7 @@ function dawnLaterLine() {
     dead: `The dead are on that door with everyone else, each at their own height.`,
     first: `Near the bottom of that door, about level with your knee, there is a line with no name on it yet.`,
     watch: vess ? `You relieve Vess at 0600 every morning. It takes nine words. Neither of you has missed one.` : `At 0600 every morning you still say the nine words that you used to say to Vess.`,
-    vault: `The vault hums. It is the sound that Vess grew up with, and there are a good many people in there who will grow up with it too.`,
+    vault: state.flags.turn_stop === "vault" ? `The vault went on without you, and it hums. It is the sound that Vess grew up with.` : `The vault hums. It is the sound that Vess grew up with, and there are a good many people in there who will grow up with it too.`,
     out: vess ? `Vess sleeps through the night now, in a ship that sounds like nothing she knows.` : `Dawnbreak's filters are still in their crate, wrapped in a blanket.`,
     leave: vess ? `Vess has five days of leave owing. She is saving them up. She tells people what for, and it is different each time.` : `There is a leave form on your console with five days still owing.`,
     together: `There is a page in Dawnbreak's log for the day that you and Vess did nothing. It is very detailed.`,
@@ -171,7 +171,7 @@ Amara: They were growers. They'd have a right laugh at this, laid out like fish.
 It says it again. Then it stops, and leaves a gap for an answer.
 
 You took the sender off the tug because it had a good battery.`;
-      t += isAlive("mira") ? ` Mira fitted it to the address system as the spare. "The main unit failed at 0309," she says. She is in the corridor in her socks. "The spare came on. That's what a spare is for." She looks at the speaker. "I didn't think to ask what it was going to say."`
+      t += isAlive("mira") ? ` Mira fitted it to the address system as the spare. "The main unit failed at 0309," she says. She is in the corridor in her socks. "The spare came on. That's what a spare is for." She looks at the speaker. ${state.flags.tug_with === "mira" ? `"I forgot to wipe it."` : `"I didn't think to ask what it was going to say."`}`
         : ` Somebody fitted it to the address system as the spare. Tonight the main unit failed, and the spare came on, as a spare should. Nobody had thought to ask what it was going to say.`;
       t += `
 

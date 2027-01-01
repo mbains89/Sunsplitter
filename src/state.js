@@ -1242,6 +1242,8 @@ function visibleLivingCrewCount() {
 // A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
 function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
 
+// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes.
+function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1868,7 +1870,7 @@ function eveningAgain(who) {
   if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
   if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
   if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
-  return !(who === "amara" && (state.flags.trays_dead || state.flags.breath_answer === "garden"));
+  return !(who === "amara" && bayBare());
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.

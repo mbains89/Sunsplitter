@@ -51,7 +51,7 @@ function cardsOver() {
 }
 
 function cardNightOpen() {
-  return isAlive("tomas") && LIVING_CREW_KEYS.filter(isAlive).length >= 3;
+  return isAlive("tomas") && LIVING_CREW_KEYS.filter(who => isAlive(who) && !(who === "amara" && state.promises.amara === "broken")).length >= 3;
 }
 
 // Who is across the table, or "" when the saved hand is no longer playable.
@@ -116,7 +116,7 @@ const CARD_TALK = {
     question: `"You, me, one suit, Commander," Elias says. "Who goes out the hatch?"`,
     answers: [
       { text: "\"You do. You'd come back for me.\"", trust: 2, reply: `"Correct," Elias says. He goes on looking at his hand for a while. There are no cards in it.` },
-      { text: "\"I do. It's my ship.\"", affinity: 3, reply: `"Wrong," Elias says. The next hand has been dealt before he adds to it. "Noted, though."` }
+      { text: "\"I do. It's my ship.\"", affinity: 3, reply: `"Wrong," Elias says. The cards are back in the deck before he adds to it. "Noted, though."` }
     ]
   },
   mira: {
@@ -151,7 +151,7 @@ const CARD_TALK = {
     ],
     question: `"Here's mine," Tomas says. "When you walk the corridor at night, what are you checking on? The ship, or us?"`,
     answers: [
-      { text: "\"You. The ship's an excuse.\"", trust: 2, reply: `"I thought so. You slow down at the doors." Tomas deals. "People sleep better for it. I was asked to tell you, and I was asked not to say by whom."` },
+      { text: "\"You. The ship's an excuse.\"", trust: 2, reply: `"I thought so. You slow down at the doors." Tomas squares the deck. "People sleep better for it. I was asked to tell you, and I was asked not to say by whom."` },
       { text: "\"The ship. If it stops, so do you.\"", affinity: 3, reply: `"That's an answer with people in it," Tomas says. "You took the long way round to them, but you got there."` }
     ]
   },
@@ -218,7 +218,7 @@ const CARD_TALK = {
     lost: `She has them face up before you finish calling.\n\n"Confirmed," Vess says. Then she remembers to grin. "I played four thousand hands against myself out there. One of us got very good."`,
     fold: `Vess has the cards back in the deck before you can lean. "Contact lost," she says. "No second window on that one."`,
     ask: [
-      { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Tomas stops dealing and looks at the cutlery tin.` },
+      { text: "Ask what she took first, when she came aboard.", reply: `"A spoon," Vess says instantly. "I'd had one spoon for six years. I wanted to know what it was like to choose." A beat. "It's stressful. I've got nine now." Tomas turns and looks at the cutlery tin.` },
       { text: "Ask if she still keeps her own ship's time.", reply: `This one she answers slowly. "Left wrist. Yours is on the right," Vess says. "They're eleven minutes apart. Some nights I stand in the gap for a while."` }
     ],
     question: `"Query," Vess says. "When somebody on this ship says 'see you tomorrow,' is that a forecast or an order?"`,
