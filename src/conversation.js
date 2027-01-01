@@ -105,7 +105,7 @@ function drawConversation(still) {
   let before = "", met = false; // the answer to the last order is from the screen before: whoever this one is with isn't "she" in it
   const now = turnPicture() ? document.getElementById("scene-image").alt : "";
   for (const p of sceneRevealBlocks()) {
-    if (!met && !p.classList.contains("choice-reply")) { met = true; if (host) before += `\n\n${crew[host].first}`; }
+    if (!met && !p.classList.contains("choice-reply")) { met = true; before = host ? `\n\n${crew[host].first}` : ""; } // nobody in that answer is "she" on this screen
     const text = p.innerText === undefined ? p.textContent : p.innerHTML.replace(/<br>/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
     const line = p.children.length && !/<br>/.test(p.innerHTML) ? null : spokenLine(text, before, p.classList.contains("choice-reply") ? null : host);
     before += `\n\n${text}`;

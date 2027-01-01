@@ -115,7 +115,8 @@ const OWN_NOW = {
   elias: { round: `Elias is sitting with his back to the door. Everybody has seen it. Nobody says a word.`, both: `Elias is sitting with his back to the door. Everybody has seen it. Nobody says a word.`,
     watch: `Elias eats on his feet, where he can see both doors. He looks better for it.` },
   mira: { note: `When anybody gets something wrong, Mira tells them that she was wrong about the heater. She thinks that it helps. It does.`, again: `Mira has got up twice to turn something off. Nobody argues with her now. They wait until she sits down, and then they go on.`,
-    right: `Mira has told four people that you said she was right. She gives them the date.`, shout: `Mira raised her voice at lunch, once, to see how it went. Three people dropped their spoons. She wrote that down.`, listen: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.`,
+    get right() { return nearlyAlone() ? `Mira has written down that you said she was right, with the date.` : `Mira has told ${visibleLivingCrewCount() > 4 ? "four people" : "everybody"} that you said she was right. She gives them the date.`; },
+    get shout() { return `Mira raised her voice at lunch, once, to see how it went. ${visibleLivingCrewCount() > 3 ? "Three people dropped their spoons" : nearlyAlone() ? "You dropped your spoon" : "Somebody dropped a spoon"}. She wrote that down.`; }, listen: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.`,
     signed: `Mira is late. She has been to look at the heater. There's nothing wrong with it, she tells everybody, and she very nearly smiles.` },
   amara: { cross: `Amara has counted the way out from every chair. She tells people, whether they ask or not.`, seeds: `Amara has put a seedling in the middle of the table. Nobody's allowed to breathe on it.`, drill: `Amara looks at her stopwatch, and at the hatch. Everybody at the table stops chewing.`,
     told: `Amara is telling them about her brother, in nobody's voice but her own. It's quieter than you'd expect. They lean in.`, flat: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`,
@@ -205,7 +206,7 @@ registerScenes({
     get text() {
       const open = {
         slept: `Lena is at your hatch, long after lights out. "I had your job for a day," she says. "Nobody told me where it hurt. They kept asking me where we were going. I hid in the linen store and counted sheets."`,
-        torn: `Lena is asleep on the floor of medbay, sitting up. She hasn't told anybody to sit down since you tore up her page, and people have started to miss it. She opens one eye. "I can't sign my own," she says. "I tried."`,
+        torn: `Lena is asleep on the floor of medbay, sitting up. She hasn't told anybody to sit down since you tore up her page, and ${nearlyAlone() ? "you've" : "people have"} started to miss it. She opens one eye. "I can't sign my own," she says. "I tried."`,
         first: `Lena slept for nine hours, the time that you sent her to bed. Somebody cut a hand, and they put a plaster on it and let her sleep. She has kept the plaster. "It was on crooked, and it was fine," she says. "I've been awake since I was twenty-six, in case somebody cut their hand."`
       }[state.flags.want_lena];
       return `${open}
@@ -302,7 +303,7 @@ He hasn't let go of the ring yet. He looks as if he hasn't slept since.`;
     onEnter: () => ownStart("mira"),
     get text() {
       const doubt = whoElse("elias", "lena", "jiro", "tomas", "vess");
-      return `Mira has turned off the hot water for the whole ship, without asking anybody. There are people at your hatch with soap in their hair.
+      return `Mira has turned off the hot water for the whole ship, without asking anybody. ${visibleLivingCrewCount() < 3 ? "You find out with soap in your hair." : "There are people at your hatch with soap in their hair."}
 
 "The heater's going to split," says Mira. "Along the back seam, in nine days. I'm ninety-four percent sure."
 
@@ -314,7 +315,7 @@ ${doubt ? `"It sounds all right to me," says ${crew[doubt].first}.
       { text: "Back Mira. Everybody washes in cold water.", next: "lives_back", effects: { cohesion: -2 }, flag: { want_mira: "off" }, affinity: { mira: 4 }, trust: { mira: 7 }, remember: "Mira turned off the hot water without asking, and you backed her.",
         reply: [{ who: "mira", text: `"Good," says Mira. She'd got eleven pages ready, and she doesn't know what to do with them. She gives them to you anyway.` }] },
       { text: "Overrule Mira. Turn it back on.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_mira: "on" }, trust: { mira: -5 }, remember: "Mira turned off the hot water without asking, and you had it turned back on.",
-        reply: [{ who: "mira", text: `She does it herself, in front of you. "It's on," says Mira. "I've written down the time, and who said so." Down the corridor somebody cheers. She doesn't look round.` }] },
+        get reply() { return [{ who: "mira", text: `She does it herself, in front of you. "It's on," says Mira. "I've written down the time, and who said so." ${nearlyAlone() ? "She doesn't look at you." : "Down the corridor somebody cheers. She doesn't look round."}` }]; } },
       { text: "Have Mira open it up. You want to see this crack.", next: "lives_back", effects: { supplies: -1 }, flag: { want_mira: "apart" }, affinity: { mira: 5 }, trust: { mira: 3 }, remember: "Mira turned off the hot water without asking. You told her to take the heater apart.",
         reply: [{ who: "mira", text: `"That's eleven hours," says Mira. She already has the spanner in her hand.` }] }
     ]
@@ -343,16 +344,16 @@ You ask her if that's bad.
 
 "There's nothing the matter with it," she says. "${state.flags.months ? "Nine days of cold water, and then all the rest of it, because I wanted to be sure" : "Nine days of cold water"}. I was ninety-four percent sure. This is the six."
 
-She has written a note to everybody aboard. I WAS WRONG ABOUT THE HEATER. M. SOLIS. She holds out yours.
+${nearlyAlone() ? "She has written you a note" : "She has written a note to everybody aboard"}. I WAS WRONG ABOUT THE HEATER. M. SOLIS. ${nearlyAlone() ? "She holds it out" : "She holds out yours"}.
 
 "You backed me," says Mira. "I'd like you to be angry now, please. I've left time for it."`;
     },
     get choices() {
       if (state.flags.want_mira === "on") return [
-        { text: "Tell everybody that she was right. You'll say so at supper.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_mira: "right" }, affinity: { mira: 4 }, trust: { mira: 9 }, remember: "Mira was right about the heater, and you said so in front of everybody.",
+        { text: nearlyAlone() ? "Tell her that she was right." : "Tell everybody that she was right. You'll say so at supper.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_mira: "right" }, affinity: { mira: 4 }, trust: { mira: 9 }, remember: nearlyAlone() ? "Mira was right about the heater, and you said so." : "Mira was right about the heater, and you said so in front of everybody.",
         reply: [{ who: "mira", text: `She listens to all of it with her head down. "It was ten past four," says Mira, when you've finished. "You left that out." She's red to the ears.` }] },
         { text: "Tell her to shout, next time. Numbers don't sound frightened.", next: "lives_back", flag: { had_mira: "shout" }, affinity: { mira: 7 }, trust: { mira: 5 }, remember: "Mira was right about the heater. You told her to shout next time.",
-        reply: [{ who: "mira", text: `"How loud?" says Mira. You tell her to try it. It brings two people running with fire extinguishers. "I see," she says. "That's much quicker."` }] }
+        reply: [{ who: "mira", text: `"How loud?" says Mira. You tell her to try it. ${visibleLivingCrewCount() > 2 ? "It brings two people running with fire extinguishers" : nearlyAlone() ? "It goes all the way down the spine, and it comes back" : "It brings somebody running with a fire extinguisher"}. "I see," she says. "That's much quicker."` }] }
       ];
       if (state.flags.want_mira === "apart") return [
         { text: "Sit down and listen to it. She could use the company.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_mira: "listen" }, affinity: { mira: 9 }, trust: { mira: 4 }, remember: "You sat in the dark with Mira, and listened to something that stayed mended.",

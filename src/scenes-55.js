@@ -202,7 +202,7 @@ registerScenes({
     },
     text: () => {
       let t = `The heat goes out of the walls a little at a time. The pipes tick all night.\n\n`;
-      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. ${visibleLivingCrewCount() ? "The people have burned hands." : "You have burned hands."}\n\n`;
+      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. ${!nearlyAlone() ? "The people have burned hands." : lastOneName() ? "You've both burned your hands." : "You have burned hands."}\n\n`;
       else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She goes about with both hands inside her jacket.\n\n`;
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela has the second key. You can't open the vault by yourself any more, and neither can she.\n\n`;
@@ -226,7 +226,7 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Return to the crew.", next: "prom_vent" }
+      { get text() { return visibleLivingCrewCount() ? "Return to the crew." : "Go back to work."; }, next: "prom_vent" }
     ]
   }
 });

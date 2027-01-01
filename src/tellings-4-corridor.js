@@ -114,10 +114,10 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
     let t = `There's music in the empty berths. It's coming out of a speaker no bigger than a fist, tied to a post with wire and turned down low. Somebody on Earth put these songs in this order, for a party, or a long drive. Now it has two hundred and fourteen beds to play to.\n\n`;
     t += isAlive("vess")
       ? `Vess is on the deck at the end of the row, with her back against the last bunk. "I used to read them their names," she says. "Now I put this on. It's the same watch."\n\n`
-      : `Nobody will tell you who put it there. It's on a timer, and it comes on by itself.\n\n`;
+      : `${nearlyAlone() ? "You never found out who put it there" : "Nobody will tell you who put it there"}. It's on a timer, and it comes on by itself.\n\n`;
     if (isAlive("sela")) t += `Sela is at the other end with her eyes shut. One finger is moving. "They are one bed short of a full row," she says. "I am in it."\n\n`;
     if (musicAsked()) return t + `Elias has his hand on the switch. He hasn't pressed it.\n\nElias: I do this row at four every morning, and I go by ear. I can't, with that. Does it stay on, Commander?`; // SUN-WEAKEST-TEN-01
-    return t + `People come through on their way to somewhere else. They walk a little slower, and they leave it on.`;
+    return t + (nearlyAlone() ? `You came through on your way to somewhere else. You walk a little slower, and you leave it on.` : `People come through on their way to somewhere else. They walk a little slower, and they leave it on.`);
   },
 
   warmth_laughter: () => {
