@@ -146,23 +146,19 @@ At the bottom it says: "I am the responsible adult. I will meet the above at the
   stop_knock: {
     image: "images/abandoned_sealed.jpg",
     text: () => {
-      let t = `It's one compartment off some bigger ship. There is no telling which. It's a black box the size of a bus, with one door in it. SECTION 7-4, it says on the hatch, and SEALED.
-
-The door has been welded shut. It was done from the outside, all the way round, by somebody in a hurry who then came back and did it again properly. Across it, in grease pencil, someone has written: NO. WE ASKED IT TWICE.
-
-You've got a glove on the hull, to steady yourself, so you feel it before anyone hears it.
+      let t = `It's one compartment off some bigger ship, a black box the size of a bus. The door has been welded shut from the outside, by somebody in a hurry who then came back and did it again properly. Across it, in grease pencil, someone has written: NO. WE ASKED IT TWICE.
 
 There's a knock. There's another, and another. There's a gap, and then there's one more.`;
-      if (isAlive("mira")) t += `\n\n"Metal does that," says Mira, very quickly. "One side is in the sun. It expands." She looks for the sun. That side has its back to it.`;
-      if (isAlive("elias")) t += `\n\nElias has moved, without seeming to, so that he's between the door and everybody else. "How long's it been out here?" he says. Nobody can tell him less than a year.`;
-      if (isAlive("lena")) t += `\n\n"If there's a person in there, I have to ask you to open it," says Lena. She hasn't come any nearer. "I'm asking. I just want you to notice that I'm not enjoying it."`;
-      t += `\n\nThree, and then one.`;
+      // SUN-LESS-SLOG-01: one of the two
+      t += firstSaid(isAlive("lena") && `\n\n"If there's a person in there, I have to ask you to open it," says Lena. She hasn't come any nearer. "I'm asking. I just want you to notice that I'm not enjoying it."`,
+        isAlive("elias") && `\n\nElias has moved so that he's between the door and everybody else. "How long's it been out here?" he says. Nobody can tell him less than a year.`);
+      if (isAlive("mira")) t += `\n\n"Metal does that," says Mira, very quickly. "One side is in the sun. It expands." That side has its back to the sun.`;
       return t;
     },
     choices: [
       { text: "Knock back.", next: "knock_answer" },
       { text: "Leave it alone. Take what's bolted to the outside, and go.", next: "course_back", effects: { supplies: 4 }, flag: { knock: "left" },
-        reply: [`There are two tanks and a coil of good line on the outside. While you're undoing the last bolt it stops. That's worse. Nobody speaks until the ship's own door is shut.`] }
+        reply: [`While you're undoing the last bolt it stops. That's worse. Nobody speaks until the ship's own door is shut.`] }
     ]
   },
 

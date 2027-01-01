@@ -28,24 +28,17 @@ registerScenes({
       // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
       // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
       const f = state.flags, late = f.margin_spent_extra;
-      let t = `Jiro stands up to give his report, with the charts spread out. His voice is steadier than his hands.
+      let t = `Jiro stands up to give his report. His voice is steadier than his hands.${f.planet === "deferred" ? ` Nobody asks where. It's the planet that you told to wait, and nobody has ordered the ship there.` : f.planet !== "committed" ? ` The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Nobody has ordered the ship there.` : ``}
 
-Jiro: Position, confirmed to inside forty kilometers. ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`;
-      // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered
-      // the ship through it, so final_choice's "no destination" and its rogue-planet option read true.
-      t += f.planet === "deferred" ? `\n\nNobody asks where. It's the rogue planet from the first sweep, the one you told to wait. Going there is still an order, and nobody has given that one.`
-        : f.planet !== "committed" ? `\n\nNobody asks where. The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Going there would be an order, and nobody has given that one.`
-          : `\n\nYou picked that planet when it was a smudge on a sweep. Now there's a window three days wide, and three days can be missed.`;
+Jiro: I have us to inside forty kilometers. ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`; // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered the ship through it
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
-      t += `\n\nJiro: Going down needs supplies at ten, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault. That's at the bottom of the sheet.` : `It's at the bottom of the sheet, so nobody has to find it out on the day.`}`;
+      t += `\n\nJiro: Going down needs supplies at ten, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault.` : `I've written it down, so nobody has to find it out on the day.`}`;
       if (isAlive("lena")) {
-        t += `\n\nLena: He did my math while he was at it. Ninety to a hundred and twenty days, and he refused to give me the kind number.
-
-Day one hundred eighty-one is on the board behind him. Nobody does the subtraction out loud.`;
+        t += `\n\nLena: He did my math while he was at it. Ninety to a hundred and twenty days, and he refused to give me the kind number.`;
       }
       // SUN-ONE-STORY-01: she was silent from here to the vault. The number is on her hand if you follow.
-      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she's gone before the charts are rolled up.`;
-      t += `\n\nJiro: That's the whole sheet. Are there questions?`;
+      if (isAlive("amara")) t += `\n\nAmara has borrowed the grease pencil. She writes something on the back of her hand, and she's gone.`;
+      t += `\n\nJiro: Are there questions?`;
       return t;
     },
     get choices() { return [
@@ -79,7 +72,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `It takes him six minutes. He lays the sheet next to the third page, and then he doesn't get out any of the others.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. This was in the drawer.\n\nHe puts both pages back in the book, next to each other.\n\nJiro: I'd have wanted to be told. I don't know what I'd have done.`,
+    text: `It takes him six minutes. He lays the sheet next to the third page, and then he doesn't get out any of the others.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. I'd have wanted to be told. I don't know what I'd have done.`,
     choices: [ { text: "Sit up with him for a bit.", next: "act3_lethal_lena_clock" } ]
   },
 
@@ -115,38 +108,28 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     text: () => {
       const told = toldOtherwise("act3_vault_face"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
-      let t = `It's the third watch, and you're going the long way back.${leftBehind("tomas") ? " Two decks up there's a collar with nothing on the other end of it." : ""} ${{
-        living: `Some of the gauges are lower than they were, because of what you ordered. `,
+      let t = `It's the third watch.${leftBehind("tomas") ? " Two decks up there's a collar with nothing on the other end of it." : ""} ${{
+        living: `Some of the gauges are lower, because of what you ordered. `,
         future: `The gauges are where you told them to stay. `
       }[state.flags.vault_sacrifice] || ``}There's a light on in the vault, and there shouldn't be.`;
       if (isAlive("sela")) {
-        t += `\n\nSela's sitting on a crate at the manifest terminal, reading aloud. There's nobody in there to read to. She sees you, and she doesn't stop until she has got to the end of the line.
+        t += `\n\nSela's sitting on a crate at the manifest terminal, reading aloud to nobody.
 
 Sela: E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is Noor.
 
-Sela: Most of them do not have a name. Some of the parents could not bear to choose. These two could not bear not to.
-
 Sela: I read one out each day. There are one hundred forty thousand and six, and I will not finish. But each one that I do get to has been said out loud, once, by somebody who is alive.
-
-She has her finger next to the line. She moves it down.
 
 Sela: There is time for one more tonight. Will you read it?`;
       } else if (isAlive("elias")) {
-        t += `\n\nElias is at the manifest terminal. He doesn't jump. He heard you thirty meters ago.
+        t += `\n\nElias is at the manifest terminal. He heard you thirty meters ago.
 
-Elias: I started at one. I've done twenty-seven. It's one a shift. There are one hundred forty thousand and six.
+Elias: I've done twenty-seven. It's one a shift. There are one hundred forty thousand and six. I went on ahead once, to see if any of them had a name. E-6103. Noor. Jakarta. The parents are dead.
 
-He turns the tablet round so that you can see.
-
-Elias: That one has a name. E-6103. I went on ahead once, to see if any of them had. Noor. Jakarta. The parents are dead.
-
-Elias: I count doors. I always have. These haven't got any doors yet. I thought that somebody had better count them. Do you want one?`;
+Elias: I count doors. These haven't got any doors yet. I thought that somebody had better count them. Do you want one?`;
       } else {
-        t += `\n\nThere's nobody there. The terminal has been left on, so you sit down and read it. You never have before. There's one line for each of them, and there are one hundred forty thousand and six lines.
+        t += `\n\nThere's nobody there. The terminal has been left on, so you sit down and read it. There's one line for each of them, and there are one hundred forty thousand and six lines.
 
-On nearly all of them, the box for a name is empty. At E-6103 it isn't. Female. Both donors deceased. Jakarta arcology. Noor. Two people had a form to fill in, about somebody who didn't exist yet, and they got as far as that box and couldn't leave it.
-
-You say it out loud, to see what it sounds like. Nobody has ever said a name in here before.`;
+On nearly all of them, the box for a name is empty. At E-6103 it isn't. Female. Both donors deceased. Jakarta arcology. Noor. You say it out loud. Nobody has ever said a name in here before.`;
       }
       return t;
     },

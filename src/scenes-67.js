@@ -80,13 +80,9 @@ registerScenes({
   // PRE: the course map | WRITES: suite = "stripped", by choice | DEATH: none | IMAGE: none
   stop_suite: {
     text: () => {
-      let t = `It really is pink.
-
-It's about the size of a house, and it's in the shape of a heart, with a docking collar at the pointed end. Somebody has painted JUST MARRIED along one side of it, and a phone number.
-
-It is a honeymoon suite. You were meant to be flown out to it, two of you at a time, and left there for a week with the door shut. It has a solar panel in the shape of a bow. All the lights are on.`;
-      if (isAlive("lena")) t += `\n\nLena has her head on one side. "That isn't a heart," she says. "From this angle, that's a kidney."`;
-      if (isAlive("elias")) t += `\n\n"Clear," says Elias, who has been round it twice with a lamp. He seems to want to say something else about it. He doesn't.`;
+      let t = `It really is pink. It's the size of a house, with a docking collar at the pointed end. It is a honeymoon suite. Somebody has painted JUST MARRIED along one side of it, and a phone number. All the lights are on.`;
+      t += firstSaid(isAlive("lena") && `\n\n"That isn't a heart," says Lena. "From this angle, that's a kidney."`,
+        isAlive("elias") && `\n\n"Clear," says Elias, who has been round it twice with a lamp. He seems to want to say something else about it. He doesn't.`);
       if (isAlive("mira")) t += `\n\n"It has a power cell in it that's better than any of ours," Mira says. "I could take that off from out here in twenty minutes. I'm only mentioning it."`;
       else t += `\n\nIt has a better power cell than anything you've got. It would come off from the outside.`;
       return t;
@@ -152,16 +148,13 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
   stop_sail: {
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
-      let t = `It's a sail. It is as thin as the skin on milk and half a mile across, and it's so clean that you can see your own lamps coming in it. Under it, on four threads, there's a boat about as big as a wardrobe. It has a number on it: 7.
+      let t = `It's a sail, as thin as the skin on milk and half a mile across. Under it, on four threads, there's a boat about as big as a wardrobe. It has a number on it: 7. It is going the other way, and you'll be close enough to talk for about five minutes.
 
-It is going the other way. It is going home.
-
-You won't be able to stop beside it. There'll be about five minutes when the two of you are close enough to talk.
-
-"Hello?" says your radio. It's a woman's voice, not young, and a little hoarse, like someone who hasn't used it lately. "Is that a ship? Oh, good. I say, you're enormous. You're the first people I've seen in four years. You couldn't tell me if I've won?"`;
-      if (isAlive("jiro")) t += `\n\n"There was a race," says Jiro. "Single-handed, sail only, out around the marker and back. Nine boats." He has closed his eyes to remember it. "It was in the newspaper for one day."`;
+"Hello?" says a woman on your radio. She's a little hoarse. "Is that a ship? Oh, good. I say, you're enormous. You're the first people I've seen in four years. You couldn't tell me if I've won?"`;
+      if (isAlive("jiro")) t += `\n\n"There was a race," says Jiro. "Single-handed, sail only, out around the marker and back. Nine boats. It was in the newspaper for one day."`;
       else if (isAlive("mira")) t += `\n\n"There was a race," says Mira. "One person to a boat, and no engines. There were nine of them. I remember thinking that the seams would go."`;
-      else t += `\n\nThere was a race. You remember something about it. One person to a boat, and no engines. It was in the news for a day.`;
+      else t += `\n\nThere was a race. One person to a boat, and no engines. It was in the news for a day.`;
+
       return t;
     },
     choices: [

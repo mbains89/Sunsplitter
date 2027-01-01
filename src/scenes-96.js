@@ -67,20 +67,18 @@ registerScenes({
   stop_probe: {
     image: "images/observation_reckon_3.jpg",
     text: () => {
-      let t = `It is about as big as a kitchen table, and it was made by hand. You can see the marks.
+      let t = `It is about as big as a kitchen table, with a gold plate bolted to one side. It was on the wall in every school. It's the first one. People made it by hand and sent it up a hundred and thirty years ago, to see what was out here.
 
-There's a dish on it, and three thin legs that were never for standing on. It has a gold plate bolted to one side. You all know what it is. It was on the wall in every school. It's the first one. People made it and sent it up a hundred and thirty years ago, to see what was out here, and it never came back, because it was never meant to.
-
-It's still talking. That's what you've been picking up. It is saying one thing, very quietly, over and over.`;
+It's still talking. It is saying one thing, very quietly, over and over.`;
       if (isAlive("jiro")) t += `\n\n"We're overtaking it," says Jiro. He has gone pink. "I had a poster."`;
       else t += `\n\nYou're overtaking it. Nobody seems to think that it's very polite.`;
-      if (isAlive("mira")) t += `\n\nMira has come up close to it with her hands behind her back, so as not to touch. "They used real screws," she says.`;
+      if (isAlive("mira")) t += `\n\nMira has her hands behind her back, so as not to touch. "They used real screws," she says.`;
       return t;
     },
     choices: [
       { text: "Find out what it's saying.", next: "probe_page" },
       { text: "Take the heat source out of it, and go.", next: "course_back", effects: { supplies: 3, integrity: 3 }, flag: { probe: "stripped" }, lean: { future: 1 }, trust: { mira: -3, jiro: -5 },
-        reply: [`It's a small gray cylinder, still warm after a hundred and thirty years. It'll run a lamp for another hundred. The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
+        reply: [`It's still warm after a hundred and thirty years. The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
       { text: "Go by on the far side, slowly, and don't disturb it.", next: "course_back", effects: { cohesion: 1 }, flag: { probe: "passed" },
         reply: [`You go past with the running lights dipped. People stand at the glass. One of them salutes it.`] }
     ]
@@ -140,22 +138,18 @@ You haven't. It's mostly black. A little to the left of the middle, there's a do
   stop_mirror: {
     image: "images/ship_exterior_2.jpg",
     text: () => {
-      let t = `There's another ship, coming straight at you.
-
-It's a wreck. It's long and gray, and it has a hole in it below the middle that you could put a house in. There are plates on it that don't match. One whole ring is dark. It's leaning a little to one side, like somebody carrying a heavy bag. Its lights are on.`;
-      if (isAlive("elias")) t += `\n\n"Contact," Elias says. "It's armed. It's got its guns on us." Then he stops. He puts up one hand. You all watch the other ship.`;
+      let t = `There's another ship, coming straight at you. It's a wreck. It has a hole in it below the middle that you could put a house in, and one whole ring is dark. Its lights are on.`;
+      if (isAlive("elias")) t += `\n\n"Contact," Elias says. "It's armed. It's got its guns on us." Then he stops. He puts up one hand.`;
       else t += `\n\n${visibleLivingCrewCount() ? `Somebody blinks the running lights at it, and you ${nearlyAlone() ? "both" : "all"} wait.` : `You blink the running lights at it, and wait.`}`;
       t += `\n\nIt takes four seconds. Then the other ship does the same thing back.
 
-It's a mirror. They hung it out here to warm the gardens on the ring. It's a sheet of foil as big as a field, and as thin as a soap bubble, and it's still perfectly smooth. That's you in it. It's you as you were four seconds ago.
-
-Nobody aboard has ever seen the ship from outside, with themselves in it.`;
+It's a mirror, a sheet of foil as big as a field, hung out here to warm the gardens on the ring. That's you in it, as you were four seconds ago.`;
       return t;
     },
     choices: [
       { text: "Go in closer. Let everybody come to a window.", next: "mirror_lights" },
       { text: "Cut off as much of the foil as we can carry.", next: "course_back", effects: { supplies: 7 }, flag: { mirror: "cut" }, lean: { living: 1 }, trust: { tomas: 2 },
-        reply: [`It weighs nothing. An armful of it fills a room. When the first cut goes in, the other ship folds up without a sound, from one end to the other, and then there are only stars there. The beans get twice the light.`] }
+        reply: [`When the first cut goes in, the other ship folds up without a sound, and then there are only stars there. The beans get twice the light.`] }
     ]
   },
 

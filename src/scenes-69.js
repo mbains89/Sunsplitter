@@ -98,28 +98,24 @@ registerScenes({
     text: () => {
       const rider = tetherRider();
       const turned = state.flags.left_tomas === "turned"; // SUN-REVIEW-GPT-STORY-01: the racks went out while you watched, and one lamp stayed on
-      let t = turned ? `Two hundred meters out, the last lamp goes off. It's the one by the hatch.
-
-It doesn't flicker. It goes the way a lamp does when somebody has finished their page.` : `Two hundred meters out, the green light goes off.
-
-It doesn't flicker. It goes from one end of the strip to the other, a row at a time, the way you'd do it if you were on your way to bed.`;
+      let t = turned ? `Two hundred meters out, the last lamp goes off. It goes the way a lamp does when somebody has finished their page.` : `Two hundred meters out, the green light goes off, a row at a time, the way you'd do it if you were on your way to bed.`;
       t += `\n\n${{
-        elias: `"Lights out," says Elias, on the line. He might be reporting a corridor. There's a pause. "I've got nothing to aim at."`,
-        mira: `"I was steering by that," says Mira, on the line. You hear her tap something. "It isn't a power fault. A power fault wouldn't be so tidy."`,
+        elias: `"Lights out," says Elias, on the line. "I've got nothing to aim at."`,
+        mira: `"I was steering by that," says Mira, on the line. "It isn't a power fault. A power fault wouldn't be so tidy."`,
         sela: `"It has gone," says Sela, on the line. "I told you what color it was. I am glad now that I did."`
       }[rider] || `You're on the line yourself, with your arms out in front of you, and there's nothing there anymore.`}`;
-      if (isAlive("amara")) t += `\n\n${rider ? `Everybody looks at Amara. She has her hand over her mouth. It takes you a moment to see that she's laughing.` : `There's a noise on the radio. It takes you a moment to work out that it's Amara, and that she's laughing.`} ${turned ? `"He's away to bed himself," she says. "He put the plants down hours ago. He has no notion that there's anybody at the door."` : `"It's their night," she says. "They won't do a thing for you unless they get their dark. He has no notion that there's anybody at the door. He's after putting them to bed."`}`;
-      else if (turned) t += `\n\nIt's a while before anybody thinks of it. He put the plants to bed hours ago. Now he has gone himself.`;
+      if (isAlive("amara")) t += `\n\n${rider ? `Amara has her hand over her mouth. She's laughing.` : `There's a noise on the radio. It's Amara, and she's laughing.`} ${turned ? `"He's away to bed himself," she says. "He put the plants down hours ago. He has no notion that there's anybody at the door."` : `"It's their night," she says. "He's after putting the plants to bed. He has no notion that there's anybody at the door."`}`;
+      else if (turned) t += `\n\nHe put the plants to bed hours ago. Now he has gone himself.`;
       else t += `\n\nIt's a while before anybody thinks of it. Plants need a night. Whoever is in there has just given them one.`;
       return t;
     },
     choices: [
       { text: "Every lamp on this side of the hull. All of them, at once.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 4 }, flag: { annex_end: "lights" },
-        reply: [`Half of them blow. The other half light up four kilometers of nothing, with one small person hanging in the middle of it. Then one lamp comes back on in the strip, and there's a face up against the glass, with a hand over its eyes. Then they all come on.`] },
+        reply: [`Half of them blow. Then one lamp comes back on in the strip, and there's a face up against the glass, with a hand over its eyes. Then they all come on.`] },
       { text: "Keep going. Do it by feel.", next: "act2_tether_dock", flag: { annex_end: "dark" },
-        reply: [`It's done by hand, a meter at a time, in the pitch dark. At the end of it somebody knocks on a hatch. Nothing happens for so long that they knock again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
+        reply: [`It's done by hand, a meter at a time. At the end of it somebody knocks on a hatch, and knocks again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
       { text: "Find Tomas's channel. Everybody talk until he hears.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 3 }, flag: { annex_end: "talk" }, lean: { living: 1 },
-        reply: [`Nobody can think of what to say, so they say whatever there is. There's the soup, and somebody's sister, and the words of half a song. It goes on for nine minutes. In the middle of the sister, the lights come on.`] }
+        reply: [`They say whatever there is. There's the soup, and the words of half a song, and somebody's sister. In the middle of the sister, the lights come on.`] }
     ]
   },
 
@@ -129,26 +125,23 @@ It doesn't flicker. It goes from one end of the strip to the other, a row at a t
     image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
-      let t = `Something is coming the other way.
-
-There's a lot of it. It has come out of a split in the annex's side, and it's spreading as it comes, small and dark and turning over.`;
+      let t = `Something is coming the other way. It has come out of a split in the annex's side, and it's spreading as it comes, small and dark and turning over.`;
       t += `\n\n${{
-        elias: `"Contacts," says Elias, on the line. "Forty. No. Four hundred." You hear him catch one. There's quite a long silence. "It's a potato," he says.`,
-        mira: `"Debris," says Mira, on the line. "About two hundred grams each. Irregular. They are..." She stops. Mira never stops in the middle of anything. "They're potatoes," she says.`,
-        sela: `"I have one," says Sela, on the line. "It is a potato. It is quite a good one." She thinks about it. "There are more."`
-      }[rider] || `You're out there by yourself, with your arm up in front of your face. One of them bumps against your chest and stops there. You look down at it. It's a potato.`}`;
-      t += `\n\nThey're frozen as hard as stones. They go by in no hurry, on both sides of the line, like people leaving a church.`;
-      if (isAlive("mira")) t += `\n\nMira has the plans up${rider === "mira" ? ` in her helmet` : ``}. "That's the cold hold," she says. "It lost its air in the breach. There's a window into it from the cabin, and there isn't a door." Nobody says anything. "So he could see them," says Mira.`;
-      else t += `\n\nThe plans say that's the cold hold. It lost its air in the breach. There's a window into it from the cabin, and there isn't a door. He could see them, then. The whole time.`;
+        elias: `"Contacts," says Elias, on the line. "Forty. No. Four hundred." There's quite a long silence. "It's a potato," he says.`,
+        mira: `"Debris," says Mira, on the line. "About two hundred grams each. Irregular. They are..." She stops. "They're potatoes," she says.`,
+        sela: `"I have one," says Sela, on the line. "It is a potato. It is quite a good one. There are more."`
+      }[rider] || `One of them bumps against your chest and stops there. You look down at it. It's a potato.`}`;
+      if (isAlive("mira")) t += `\n\n"That's the cold hold," says Mira. "It lost its air in the breach. There's a window into it from the cabin, and there isn't a door. So he could see them."`;
+      else t += `\n\nThe plans say that's the cold hold. There's a window into it from the cabin, and there isn't a door. He could see them, then. The whole time.`;
       return t;
     },
     choices: [
       { text: "Get a net out. We're having those.", next: "act2_tether_dock", effects: { supplies: 6, integrity: -3 }, flag: { annex_end: "netted" },
-        reply: [`You get most of them. The rest get you. For ten minutes the hull sounds like somebody emptying a drawer down the stairs, and there are two new dents in the lock, both the same shape.`] },
+        reply: [`You get most of them. The rest get you. There are two new dents in the lock, both the same shape.`] },
       { text: "Let them go by. Go and get Tomas.", next: "act2_tether_dock", flag: { annex_end: "passed" },
-        reply: [`It takes them a while to pass. The last one is very small. It's a good way behind the others, and it's going as fast as it can.`] },
+        reply: [`The last one is very small. It's a good way behind the others, and it's going as fast as it can.`] },
       { text: "Bring one. Only one.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 4 }, flag: { annex_end: "one" }, lean: { living: 1 },
-        reply: [`It costs you a minute of drift, and the water to put that right. It comes back inside somebody's glove, to keep it warm. Nobody says who it's for.`] }
+        reply: [`It comes back inside somebody's glove, to keep it warm. Nobody says who it's for.`] }
     ]
   },
 
@@ -158,25 +151,24 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
     image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
-      let t = `There's a click on the radio, and somebody clears his throat. He hasn't done it for a long time, and it takes him two goes.
-
-"Is that a person?" says the radio. "Don't answer. I'd only start talking." He breathes for a bit. "There's a release between the cabin and the garden, and I've got my hand on it. You'd have half the weight, and all the green, and nobody eating it."`;
+      let t = `There's a click on the radio. "Is that a person?" it says. "Don't answer. I'd only start talking. There's a release between the cabin and the garden, and I've got my hand on it. You'd have half the weight, and all the green, and nobody eating it."`;
       t += `\n\n${{
-        elias: `Elias has stopped on the line. "Commander," he says, "he's serious."`,
-        mira: `"His figures are right," says Mira, on the line. She sounds furious about it. "I'd like that not to be the only thing anybody says."`,
+        elias: `"Commander," says Elias, on the line. "He's serious."`,
+        mira: `"His figures are right," says Mira, on the line. She sounds furious about it.`,
         sela: `"He is asking us to be sensible," says Sela, on the line. "I do not think that we should be."`
       }[rider] || `You're on the line, with one glove round it, and he's talking in your ear. He doesn't know how close you are.`}`;
-      if (isAlive("lena")) t += `\n\n${rider ? `Lena puts her hand over the microphone.` : `Lena has cut across him, on the other channel.`} "Hungry people get very reasonable," she says. "It's a symptom. Don't argue with it."`;
-      if (isAlive("jiro")) t += `\n\n${rider ? `Jiro has turned away from the plot.` : `Then it's Jiro, on the same channel.`} He was the one behind a wall not long ago. "Say something to him," he says. "It doesn't matter what it is."`;
+      // SUN-LESS-SLOG-01: one of the two
+      t += firstSaid(isAlive("jiro") && `\n\n${rider ? `Jiro has turned away from the plot.` : `Then it's Jiro, on the same channel.`} He was the one behind a wall not long ago. "Say something to him," he says. "It doesn't matter what it is."`,
+        isAlive("lena") && `\n\n${rider ? `Lena puts her hand over the microphone.` : `Lena has cut across him, on the other channel.`} "Hungry people get very reasonable," she says. "It's a symptom. Don't argue with it."`);
       return t;
     },
     choices: [
       { text: "\"Take your hand off that, Brother. That's an order.\"", next: "act2_tether_dock", flag: { annex_end: "order" },
-        reply: [`"I'm not in your crew," says the radio.`, `Nobody answers him.`, `"Am I?" it says.`] },
+        reply: [`"I'm not in your crew," says the radio. Nobody answers him.`, `"Am I?" it says.`] },
       { text: "\"Can the racks cook?\"", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 4 }, flag: { annex_end: "cook" }, lean: { living: 1 },
-        reply: [`There's a noise on the radio. It goes on for some time, and you're about to send for somebody when you work out what it is. He's laughing. He's out of practice.`] },
+        reply: [`There's a noise on the radio. You're about to send for somebody when you work out what it is. He's laughing. He's out of practice.`] },
       { text: "Don't answer Tomas. Get to the hatch before he can think, and knock.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 3 }, flag: { annex_end: "knock" },
-        reply: [`The line comes in much too fast, and something on your side of it bends. There are three knocks on the radio. "Oh," says the radio, quite quietly. Then there's a clatter, of a handle being let go of.`] }
+        reply: [`The line comes in much too fast, and something on your side of it bends. There are three knocks. "Oh," says the radio, quite quietly. Then a handle clatters, let go of.`] }
     ]
   },
 
@@ -185,25 +177,20 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
   trouble_quiet: {
     image: "images/corridor_pressure_4.jpg",
     text: () => {
-      let t = `You're at the wall with the torch when the hour comes round. Everybody has stopped. Nobody told them to. You've all got used to it by now, the way you do with a clock.
-
-You listen for four, and a pause, and four more.
-
-It doesn't come.`;
-      if (isAlive("mira")) t += `\n\nMira looks at her watch. Then she takes it off, and holds it to her ear.`;
-      if (isAlive("lena")) t += `\n\n"He's asleep," says Lena. "Or he's not." She's already laying things out on a cloth. She puts them down in a different order from before.`;
-      if (isAlive("sela")) t += `\n\nSela has shut her eyes. "He is not late," she says. "He is never late. Something is in his way."`;
-      if (isAlive("tomas") && !state.flags.tomas_scapegoated) t += `\n\nTomas said that he wouldn't come down. He's at the end of the corridor, with one hand on the rail, listening like everyone else.`;
+      let t = `You're at the wall with the torch when the hour comes round. You listen for four, and a pause, and four more. It doesn't come.${isAlive("mira") ? ` Mira takes her watch off, and holds it to her ear.` : ``}`;
+      if (isAlive("lena")) t += `\n\n"He's asleep," says Lena. "Or he's not." She's already laying things out on a cloth.`;
+      if (isAlive("sela")) t += `\n\n"He is not late," says Sela. "He is never late. Something is in his way."`;
+      if (!["lena", "sela"].every(isAlive) && isAlive("tomas") && !state.flags.tomas_scapegoated) t += `\n\nTomas said that he wouldn't come down. He's at the end of the corridor, listening like everyone else.`;
       if (!["mira", "lena", "sela"].some(isAlive)) t += `\n\nYou count to a hundred, for something to do. You get there.`;
       return t;
     },
     choices: [
       { text: "Straight through. Never mind the frame.", next: "act3_reckoning_cut", effects: { integrity: -4, cohesion: 2 }, flag: { blister_end: "cut" },
-        reply: [`It's the ugliest cut that anyone aboard has ever seen. Two hours in, something moves on the other side. It's only a chair. You've never been so pleased to hear a chair.`] },
+        reply: [`Two hours in, something moves on the other side. It's only a chair. You've never been so pleased to hear a chair.`] },
       { text: "Do it for him. Four, a pause, four.", next: "act3_reckoning_cut", flag: { blister_end: "tapped" },
-        reply: [`Somebody works the ring from this end, by hand, and makes a mess of it. It's four, and a pause, and then five. Nothing happens for twelve seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
+        reply: [`Somebody makes a mess of it. It's four, and a pause, and then five. Nothing happens for twelve seconds. Then the ring moves again, very slightly, and puts it right. He couldn't leave it.`] },
       { text: "Air first. A hole as wide as a finger, and a hose.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 4 }, flag: { blister_end: "air" }, lean: { living: 1 },
-        reply: [`The hose goes in as far as the tape on it, and stops. Then it's pulled. It's pulled quite hard, and somebody has to hold on to this end.`] }
+        reply: [`The hose goes in as far as the tape on it, and stops. Then it's pulled, quite hard, and somebody has to hold on to this end.`] }
     ]
   },
 
@@ -212,22 +199,20 @@ It doesn't come.`;
   trouble_live: {
     image: "images/corridor_pressure_4.jpg",
     text: () => {
-      let t = `There's one place where the wall can be cut. When the panel comes off there's a cable behind it, as thick as your leg, and it's humming.
-
-It's the main. Everything's on it. It's the heat, and the lights, and the pumps, and the vault. When the spine sheared, somebody ran it round the break in a hurry, straight across the only way in to Jiro.`;
-      if (isAlive("mira")) t += `\n\n"That was me," says Mira. She has gone very still. "It was the first night. There was smoke. I ran it past him, and I tied it off, and I wrote him down as lost." She holds out her hand for the wrench. "Would everybody please stop looking at me."`;
-      else if (isAlive("elias")) t += `\n\n"First night," says Elias. "I held the lamp for that." He gets down on one knee, and looks at the knots. "We were a meter away from him."`;
+      let t = `There's one place where the wall can be cut, and there's a cable behind it, as thick as your leg, and it's humming. It's the main: the heat, the lights, the pumps and the vault.`;
+      if (isAlive("mira")) t += `\n\n"That was me," says Mira. "It was the first night. There was smoke. I ran it past him, and I tied it off, and I wrote him down as lost. Would everybody please stop looking at me."`;
+      else if (isAlive("elias")) t += `\n\n"First night," says Elias. "I held the lamp for that. We were a meter away from him."`;
       else t += `\n\nIt was done on the first night, in the smoke. Whoever tied those knots was standing a meter away from him.`;
       if (isAlive("lena")) t += `\n\n"I can work in the dark," says Lena. "I'd just like it minuted that I've asked not to."`;
       return t;
     },
     choices: [
       { text: "Turn the ship off. We'll work by hand lamps.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 5 }, flag: { blister_end: "dark" }, lean: { living: 1 },
-        reply: [`It goes quiet in a way that you'd forgotten about. The torch is the only light on the ship, and in a while people start to turn up and sit along the wall by it, with blankets. Someone has brought the cards.`] },
+        reply: [`The torch is the only light on the ship, and in a while people start to turn up and sit along the wall by it, with blankets. Someone has brought the cards.`] },
       { text: "Go round it. Take the whole wall off, screw by screw.", next: "act3_reckoning_cut", flag: { blister_end: "round" },
         reply: [`It's an hour before anyone can so much as light the torch. There were thirty-two screws. There are thirty-one in the tin.`] },
       { text: "Move the load on to the vault's line. It can share for one night.", next: "act3_reckoning_cut", effects: { embryos: -3, integrity: 2 }, flag: { blister_end: "vault" }, lean: { living: 2 },
-        reply: [`The vault goes up by one degree, and then by half of another. Somebody sits with the gauge the whole time, and reads it out, so that nobody can say they weren't told.`] }
+        reply: [`The vault goes up by one degree, and then by half of another. Somebody reads the gauge out the whole time, so that nobody can say they weren't told.`] }
     ]
   },
 
@@ -236,24 +221,20 @@ It's the main. Everything's on it. It's the heat, and the lights, and the pumps,
   trouble_page: {
     image: "images/art_r2_observation_wreck.jpg",
     text: () => {
-      let t = `The blister has one window on this side. It's a small one, and it's frosted over. As you're lighting the torch, somebody rubs a hole in the frost.
-
-It isn't a face that comes up to it. It's a sheet of paper.
-
-NOT YET, it says. 40 MINUTES.`;
-      if (isAlive("sela")) t += `\n\n"There is a star that he wants," says Sela. "It is about to cross his wire. He has been waiting for it, and now here we are with a torch." She sounds as though she's on his side.`;
+      let t = `The blister has one small window on this side, frosted over. As you're lighting the torch, somebody rubs a hole in the frost, and a sheet of paper comes up to it. NOT YET, it says. 40 MINUTES.`;
+      if (isAlive("sela")) t += `\n\n"There is a star that he wants," says Sela. "It is about to cross his wire."`;
       if (isAlive("lena")) t += `\n\nLena has got her eye up to the glass. "His lips are blue," she says. "His hands are blue. He's sharpening a pencil."`;
-      if (isAlive("elias")) t += `\n\n"He's been told he's rescued," says Elias. "He's asked us to wait." It's hard to tell, with Elias, but you think that it may be admiration.`;
-      if (!["sela", "lena", "elias"].some(isAlive)) t += `\n\nYou rub the frost off your own side. He has his back to you. He's bent over a table with a pencil behind his ear, and he's holding up one finger. Wait.`;
+      if (isAlive("elias") && !["sela", "lena"].some(isAlive)) t += `\n\n"He's been told he's rescued," says Elias. "He's asked us to wait." You think that it may be admiration.`;
+      if (!["sela", "lena", "elias"].some(isAlive)) t += `\n\nHe's bent over a table with a pencil behind his ear, and he's holding up one finger. Wait.`;
       return t;
     },
     choices: [
       { text: "Wait for him.", next: "act3_reckoning_cut", flag: { blister_end: "waited" }, lean: { future: 1 },
-        reply: [`You put the torch down. It's a long forty minutes, and it's thirty-eight. Then another page comes up to the glass. THANK YOU. Somebody lights the torch.`] },
+        reply: [`It's a long forty minutes, and it's thirty-eight. Then another page comes up to the glass. THANK YOU.`] },
       { text: "Cut. He can be angry with us in here.", next: "act3_reckoning_cut", effects: { integrity: 2, cohesion: -1 }, flag: { blister_end: "cut" },
-        reply: [`The page goes away. Another one comes up. It's a single word, in very neat capitals, and nobody would have thought that he knew it.`] },
+        reply: [`Another page comes up. It's a single word, in very neat capitals, and nobody would have thought that he knew it.`] },
       { text: "Find some paper. Write back.", next: "act3_reckoning_cut", effects: { supplies: -2, cohesion: 4 }, flag: { blister_end: "wrote" }, lean: { living: 1 },
-        reply: [`TAKE AS LONG AS YOU LIKE, you write. WE'RE NOT GOING ANYWHERE. You hold it up to the glass. He reads it for quite a while. Then a finger comes up on the other side, and rubs at the frost, and draws in a comma.`] }
+        reply: [`TAKE AS LONG AS YOU LIKE, you write. WE'RE NOT GOING ANYWHERE. He reads it for quite a while. Then a finger comes up on the other side, and draws in a comma.`] }
     ]
   }
 });

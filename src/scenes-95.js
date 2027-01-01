@@ -26,14 +26,10 @@ registerScenes({
   stop_hive: {
     image: "images/abandoned_sealed.jpg",
     text: () => {
-      let t = `It's a shed. It has a pitched roof. There's nothing up here for a roof to keep off, and somebody gave it one all the same.
-
-On the door it says POLLINATION. There's a timetable next to it, in a frame, like the one for a bread van. Mondays, ring hydroponics. Tuesdays, the hospital garden. Wednesdays, the school. Under the timetable there is a notice: PLEASE DO NOT SLAM.
-
-It has been without power since the first day. The reading from inside is thirty-four degrees.`;
-      if (isAlive("mira")) t += `\n\n"There's no heater," says Mira. She checks again. "Something in there is thirty-four degrees on purpose."`;
-      if (isAlive("amara")) t += `\n\nAmara hasn't said anything. She has put her glove flat on the door. You put yours beside it, and you can feel it too. It's humming.`;
-      else t += `\n\nYou put your glove flat on the door. You can feel it in your wrist. It's humming.`;
+      let t = `It's a shed, with a pitched roof. On the door it says POLLINATION, and under that, PLEASE DO NOT SLAM. It has been without power since the first day. The reading from inside is thirty-four degrees.`;
+      if (isAlive("mira")) t += `\n\n"There's no heater," says Mira. "Something in there is thirty-four degrees on purpose."`;
+      if (isAlive("amara")) t += `\n\nAmara has put her glove flat on the door. You put yours beside it. It's humming.`;
+      else t += `\n\nYou put your glove flat on the door. It's humming.`;
       return t;
     },
     choices: [
@@ -48,26 +44,22 @@ It has been without power since the first day. The reading from inside is thirty
   hive_wall: {
     image: "images/hydroponics.jpg",
     text: () => {
-      let t = `There are twelve hives along the wall, and each of them has a glass side, so that schools could see in.
+      let t = `There are twelve hives along the wall, with glass sides. Eleven are empty, and clean. The wax has been carried next door, a mouthful at a time.
 
-Eleven are empty. They aren't dead. They're clean. Every cell has been emptied, and wiped, and the wax has been carried off. It took you a moment to see where to. It has gone next door, a mouthful at a time.
-
-In the twelfth there is a ball about the size of your head. It's bees. All of them that are left are in there, holding on to each other. The ones on the outside are shivering, hard, to keep the middle warm, and every so often one of them lets go of the edge and pushes in, and another one comes out and takes its place.
-
-They've been doing that since the day the power went.`;
-      if (isAlive("amara")) t += `\n\n"I signed the form," Amara says. "Extinct. I'd a pen in my hand and I signed it." She's whispering. "They hadn't seen the form."`;
-      if (isAlive("elias")) t += `\n\nElias watches the changeover for some time. "They've got a watch rota," he says.`;
-      if (isAlive("tomas")) t += `\n\n"You have to tell them," says Tomas. He has taken his cap off. "When there's a death in the house. You go out and knock on the hive and you say who it was. If nobody tells them, they leave. My grandmother did it in her slippers."`;
-      else t += `\n\nThere's an old card pinned to the frame of the twelfth, in a keeper's handwriting. TELL THEM, it says. BIRTHS, DEATHS AND MOVING HOUSE. KNOCK FIRST.`;
+In the twelfth there is a ball about the size of your head. It's bees. The ones on the outside are shivering, hard, to keep the middle warm, and every so often one of them pushes in, and another one comes out and takes its place.`;
+      t += firstSaid(isAlive("amara") && `\n\n"I signed the form," Amara says. "Extinct. I'd a pen in my hand and I signed it. They hadn't seen the form."`,
+        isAlive("elias") && `\n\nElias watches the changeover for some time. "They've got a watch rota," he says.`);
+      if (isAlive("tomas")) t += `\n\n"You have to tell them," says Tomas. "When there's a death in the house. You knock on the hive and you say who it was. If nobody tells them, they leave. My grandmother did it in her slippers."`;
+      else t += `\n\nThere's an old card pinned to the frame of the twelfth. TELL THEM, it says. BIRTHS, DEATHS AND MOVING HOUSE. KNOCK FIRST.`;
       return t;
     },
     choices: [
       { text: "Cut the frame loose. They're coming home with us.", next: "hive_telling", effects: { integrity: -3, supplies: 3 }, flag: { hive: "aboard" }, lean: { living: 2 }, affinity: { amara: 6 }, trust: { tomas: 5 },
-        get reply() { return [`It takes ${visibleLivingCrewCount() >= 4 ? "four people" : visibleLivingCrewCount() ? "all of you" : "you most of a day"} and all the blankets, and you carry it as you'd carry a full bowl. It goes in hydroponics, at the far end, where the light is best. Nobody slams anything.`]; } },
+        get reply() { return [`It takes ${visibleLivingCrewCount() >= 4 ? "four people" : visibleLivingCrewCount() ? "all of you" : "you most of a day"} and all the blankets. It goes in hydroponics, at the far end, where the light is best. Nobody slams anything.`]; } },
       { text: "Take one comb. Leave them the rest.", next: "course_back", effects: { supplies: 9 }, flag: { hive: "honey" }, trust: { mira: 3, elias: 2 },
-        reply: [`It weighs as much as a small child. You do it with your bare hands, because gloves are clumsy, and nobody gets stung. They're much too busy to be angry. That night there's honey on everything. People have forgotten that it tastes of a place.`] },
+        reply: [`You do it with your bare hands, and nobody gets stung. They're much too busy to be angry. That night there's honey on everything. People have forgotten that it tastes of a place.`] },
       { text: "Knock on the glass, and tell them. Then leave them be.", next: "course_back", effects: { cohesion: 5 }, flag: { hive: "told" }, trust: { sela: 4, tomas: 4 },
-        reply: `You knock first. You say who has died. You say that there isn't anybody in the house anymore, and that they are not to wait. The ball goes on turning itself inside out, very slowly. You could swear that the note changes. You put your hand on the glass until it's warm.` }
+        reply: `You say who has died. You say that there isn't anybody in the house anymore, and that they are not to wait. You could swear that the note changes.` }
     ]
   },
 
@@ -102,16 +94,11 @@ One of them has stung the first person who came to look. ${isAlive("elias") ? `I
   stop_diner: {
     image: "images/stop_diner.jpg",
     text: () => {
-      let t = `It really is a cup of coffee.
+      let t = `It really is a cup of coffee. It's standing on the sill of a long yellow window, and it's steaming. It was for the tug pilots, this place. They had eleven minutes between loads.
 
-It's standing on the sill of a long yellow window, and it's steaming. Around the window there is a steel box about as long as a bus, all rust and patches, with one lamp over the hatch. There are rings along the side of it, to tie up to.
-
-It was for the tug pilots. They had eleven minutes between loads, and this was where they spent them.
-
-There's a card by the hatch. OPEN ALL NIGHT, it says. PLEASE RING THE BELL IF YOU ARE OUT OF AIR.`;
+There's a card by the hatch. OPEN ALL NIGHT, it says. PLEASE RING THE BELL IF YOU ARE OUT OF AIR.${isAlive("elias") ? ` "Nobody's rung," says Elias.` : ``}`;
       if (isAlive("lena")) t += `\n\n"I had half of my patients from here," says Lena. "I used to tell them to stop coming. I never meant it."`;
-      if (isAlive("elias")) t += `\n\nElias has read the card twice. "Nobody's rung," he says.`;
-      t += `\n\nSomebody must have only just poured that cup. Behind the glass, something is moving about.`;
+      t += `\n\nBehind the glass, something is moving about.`;
       return t;
     },
     choices: [

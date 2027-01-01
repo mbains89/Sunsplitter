@@ -41,22 +41,18 @@ registerScenes({
   stop_lighter: {
     image: "images/debris_field_2.jpg",
     text: () => {
-      let t = `It is a hospital lighter, the kind that used to carry people down from the ring to have their hips done. It was white once. It isn't tumbling. Somebody took care to stop it tumbling.
+      let t = `It is a hospital lighter. There is a number painted on the side, as tall as a person. It says 22, and it has been crossed out. Under it is a 19, crossed out. Then 11. Then 4.
 
-There is a number painted on the side, as tall as a person. It says 22, and it has been crossed out. Under it is a 19, crossed out. Then 11. Then 4.
-
-They are the beds. Every time the number changed, somebody put on a suit and went out with a pot of red paint, so that whoever came would know how many stretchers to bring.
-
-The last number is a 1. That is crossed out too. Beneath it, in the same paint and the same neat hand, it says: WARD CLOSED. PLEASE KNOCK.`;
-      if (isAlive("lena")) t += `\n\nLena reads down the numbers with her lips moving slightly. "That's one person doing that," she says. "Same hand all the way down. I'd like to go in, please."`;
-      else t += `\n\nIt is the same hand all the way down. That is one person doing that.`;
+They are the beds. Somebody went out with a pot of red paint every time, so that whoever came would know how many stretchers to bring. The last is a 1, crossed out too. Beneath it, it says: WARD CLOSED. PLEASE KNOCK.`;
+      if (isAlive("lena")) t += `\n\n"That's one person doing that," says Lena. "Same hand all the way down. I'd like to go in, please."`;
+      else t += `\n\nIt is the same hand all the way down.`;
       return t;
     },
     choices: [
       { text: "Knock.", next: "lighter_ward",
-        reply: [`You knock on the hatch with a wrench, three times. You feel a bit foolish. You wait for what seems a decent interval, and then you let yourselves in.`] },
+        reply: [`You knock on the hatch with a wrench, three times. You wait for what seems a decent interval, and then you let yourselves in.`] },
       { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 3 }, flag: { lighter: "passed" },
-        reply: [`The racks are on the outside, and they come away easily. The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
+        reply: [`The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
     ]
   },
 

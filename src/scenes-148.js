@@ -110,23 +110,21 @@ She waits until ${visibleLivingCrewCount() > 2 ? `the hatches have` : `the other
     image: "images/book_slate.jpg",
     onEnter: () => alarmStart("jiro"),
     get text() {
-      return `Something hits the hull, like a thrown handful of gravel. Then it happens again.
+      return `Something hits the hull, like a thrown handful of gravel. Jiro has put his pen down. He never puts his pen down.
 
-Jiro is standing at the chart with his pen down. He never puts his pen down.
+"I rounded a number," he says. "On Tuesday. I was tired. There's ice here, and the big pieces are four minutes away."
 
-"I rounded a number," he says. "On Tuesday. I was tired. We aren't where I told you that we were. There's ice here, and the big pieces are four minutes away."
-
-${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart round to you.\n\nJiro: This is the new number. It hasn't been checked.`}${ownOpinionLine("jiro")}`;
+${isWary("jiro") ? `He has his hand over the new number.` : `Jiro: This is the new number. It hasn't been checked.`}${ownOpinionLine("jiro")}`;
     },
     get choices() {
       const checks = isAlive("mira") ? "mira" : null;
       return [
         { text: "Turn the ship on Jiro's number.", next: "lives_back", effects: { integrity: -2 }, requires: { integrity: { min: 12 }, ...willDo("jiro") }, flag: { rounded: "his" }, trust: { jiro: 9 }, affinity: { jiro: 4 }, remember: "Jiro rounded a number, and the ship flew into ice. You turned her on his next number, and nobody had checked it.",
-          reply: [{ who: "jiro", text: `She comes round. Something as big as a house goes past the window, quite slowly, on the side where you'd been. "Ninety meters," says Jiro. He writes it down. He has to try twice.` }] },
+          reply: [{ who: "jiro", text: `Something as big as a house goes past the window, on the side where you'd been. "Ninety meters," says Jiro. He has to try twice to write it down.` }] },
         { text: checks ? "Have Mira check it first." : "Check it yourself first.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { rounded: "checked" }, trust: { jiro: -3 }, remember: "Jiro rounded a number, and the ship flew into ice. You had the next one checked, while it hit you.",
-          reply: [{ who: "jiro", text: `It takes three minutes, with the hull ringing the whole time. The number was right. ${checks ? `"It was right," Mira tells him.` : `"It was right," you tell him.`} "Yes," says Jiro. He's looking at the dents on the plan. "It was right three minutes ago."` }] },
+          reply: [{ who: "jiro", text: `It takes three minutes, with the hull ringing the whole time. ${checks ? `"It was right," Mira tells him.` : `"It was right," you tell him.`} "Yes," says Jiro. "It was right three minutes ago."` }] },
         { text: "Burn hard, and get well clear.", next: "lives_back", effects: { supplies: -4 }, flag: { rounded: "burned" }, affinity: { jiro: 2 }, remember: "Jiro rounded a number, and the ship flew into ice. You burned the reserve water to get out of it.",
-          reply: [{ who: "jiro", text: `You don't use anybody's number. You point her at the emptiest part of the sky, and you lean on it. A month of water goes out of the back. "That also works," says Jiro. He sits down on the deck.` }] },
+          reply: [{ who: "jiro", text: `You point her at the emptiest part of the sky, and a month of water goes out of the back. "That also works," says Jiro. He sits down on the deck.` }] },
         ...ownOpinionChoice("jiro")
       ];
     }
@@ -137,21 +135,19 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart 
     image: "images/book_slate.jpg",
     onEnter: () => { if (!livesCast("rounded_after")) return "lives_back"; },
     get text() {
-      return `Jiro is late with the four o'clock fix. He's never late.
+      return `Jiro is late with the four o'clock fix. He has done it six times. There are six pages on the desk, and all six have the same answer.
 
-He has done it six times. There are six pages on the desk, side by side, and all six have the same answer.
-
-"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"You steered by my list, and the list was right. It doesn't say what I do on a day when I'm not tired."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
+"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"Your list was right. It doesn't say what I do on a day when I'm not tired."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
 
 He hasn't slept. He's holding the pen very tightly.`;
     },
     choices: [
       { text: "Take the first page. Burn the rest.", next: "lives_back", flag: { rounded_end: "one" }, trust: { jiro: 8 }, affinity: { jiro: 4 }, remember: "Jiro did the same sum six times. You took the first page, and you burned the others.",
-        reply: [{ who: "jiro", text: `They burn very well. Jiro watches them go, one at a time. "That was the good one," he says, about the fourth. Then he laughs. You hadn't known that it was so loud.` }] },
+        reply: [{ who: "jiro", text: `Jiro watches them go, one at a time. "That was the good one," he says, about the fourth. Then he laughs. You hadn't known that it was so loud.` }] },
       { text: "Do one with him, out loud.", next: "lives_back", flag: { rounded_end: "aloud" }, affinity: { jiro: 8 }, trust: { jiro: 5 }, remember: "Jiro was afraid of his own numbers. You did one with him, out loud.",
         reply: [{ who: "jiro", text: `You read out the angles, and he does the sum. You get one of them wrong, and he has put it right before you've finished saying it. He stops. "Oh," says Jiro. "I can still do that."` }] },
       { text: "Send him to bed. You'll do it.", next: "lives_back", effects: { cohesion: 1 }, flag: { rounded_end: "night" }, affinity: { jiro: 7 }, trust: { jiro: 3 }, remember: "You did the four o'clock fix, so that Jiro could sleep. You were a long way out.",
-        reply: [{ who: "jiro", text: `He sleeps for eleven hours. When he comes back he reads your page, and he's quiet for a while. "According to this, we're inside a moon," says Jiro. He pins it up over the desk. He looks much better.` }] }
+        reply: [{ who: "jiro", text: `He sleeps for eleven hours. Then he reads your page. "According to this, we're inside a moon," says Jiro. He pins it up over the desk.` }] }
     ]
   },
 

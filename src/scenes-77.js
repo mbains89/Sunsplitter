@@ -266,31 +266,23 @@ Nothing happens to it. It's a tree. It would have taken a day or so.`;
     image: "images/vess.jpg",
     onEnter: () => { if (!isAlive("vess")) return "later_back"; },
     text: () => {
-      let t = `The complaints box from Dawnbreak is on the wall by the galley. Vess empties it twice a day. Today she has brought it to you, and she's standing up very straight.
+      let t = `The complaints box from Dawnbreak is on the wall by the galley, and Vess empties it twice a day. Today she has brought it to you.
 
-"Status," she says. "Soup, fourteen. Noted. The step on the aft ladder, three. Upheld. Somebody hums on deck two, one. Somebody has stopped humming on deck two, one." She turns over a slip. "One says 'I miss my sister.' I didn't know what to do with that, so I put 'See me.' Nobody's come. I've left the light on."
+"Soup, fourteen. Noted," says Vess. "One says 'I miss my sister.' I didn't know what to do with that, so I put 'See me.' Nobody's come. I've left the light on."
 
-She takes out an envelope.
+Vess: Nine are about you. You can have them, or I can file them. And there are these. It's policy that they all get an answer, and I can't.
 
-Vess: These are the ones about you. There are nine. You can have them, or I can file them.
-
-Then she puts down three more slips, one beside another, and doesn't let go of the last.
-
-Vess: I can't answer these. It's policy that they all get an answer.
-
-They all say the same thing. What happens to us if the Commander is wrong?
-
-They're in three different hands.`;
+She puts down three slips, in three different hands. They all say the same thing. What happens to us if the Commander is wrong?`;
       return t;
     },
     choices: [
       { text: "Write: \"Come and tell me. Any hour.\" Sign it.", next: "later_back", effects: { cohesion: 4 }, flag: { dawn_late: "signed" }, trust: { vess: 4 },
-        reply: [`The first knock comes at 0340. It's about the soup. You sit up for an hour and a half over the soup.`, `At the hatch, on the way out, they say: "The other thing's fine, too." You didn't know until then that there was another thing.`] },
+        reply: [`The first knock comes at 0340. You sit up for an hour and a half over the soup. At the hatch, on the way out, they say: "The other thing's fine, too."`] },
       { text: "Write: \"Upheld.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "upheld" }, affinity: { vess: 4 }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `"You can't uphold that," says Vess. "It's a question." She reads it again. You can see it arrive. "Oh," she says. Then she pins it to the outside of the box, where people will see it, and stands in front of it for a bit.` }] },
+        reply: [{ who: "vess", text: `"You can't uphold that," says Vess. "It's a question." She reads it again. "Oh," she says. Then she pins it to the outside of the box, where people will see it.` }] },
       { text: "Ask for your nine.", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "nine" }, affinity: { vess: 6 },
-        reply: [`You never sit down. You walk heavily past row D. You say "we" when you mean "you". You never sit down. You check the galley clock as if it were lying. You never, ever sit down.`,
-          { who: "vess", text: `The ninth one says thank you. "That's in the wrong box," says Vess. "We haven't got another box." She waits, a bit longer than she needs to. "It's not one of mine. I'd have signed it."` }] }
+        reply: [`You never sit down. You walk heavily past row D. You say "we" when you mean "you". You never, ever sit down.`,
+          { who: "vess", text: `The ninth one says thank you. "That's in the wrong box," says Vess. "We haven't got another box."` }] }
     ]
   },
 
@@ -335,23 +327,19 @@ Vess is sitting on the floor with her back against the wall, and the pencil behi
     image: "images/corridor_variant_3.jpg",
     onEnter: () => { if (!isAlive("vess")) return "later_back"; },
     text: () => {
-      let t = `You find Vess on deck two at four in the morning. She is walking up and down.
+      let t = `You find Vess on deck two at four in the morning. She goes twenty-six steps, and turns, and comes twenty-six steps back. It's the length of Dawnbreak's corridor.
 
-She goes twenty-six steps, and turns, and comes twenty-six steps back. It's the length of Dawnbreak's corridor. She walks heel and toe, along a line that isn't there.
-
-"All quiet, Commander," she says. Then she hears herself, and stops.
-
-"It's the filters," says Vess. "They're ours. Hers. You put them in the walls, and the cells, and the wire. I said to. They're good filters." She puts her hand on the bulkhead. "She hums, this ship, she always has, but she used to hum in the wrong place. Now it's right. I wake up and I can hear that I'm the only one aboard, so I get up and stand the watch." She looks at her feet. "I know I'm not. I know it by the time I've got my boots on."`;
+"It's the filters," says Vess. "They're hers. You put them in the walls. This ship used to hum in the wrong place. Now it's right. I wake up and I can hear that I'm the only one aboard, so I get up and stand the watch. I know I'm not. I know it by the time I've got my boots on."`;
       if (isAlive("lena")) t += `\n\nLena has a note about it. It says "Ten nights. Has not mentioned it. Would like to be asked."`;
       return t;
     },
     choices: [
       { text: "\"Then I'll relieve you at 0600. Every morning. Properly.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "watch" }, affinity: { vess: 6 }, trust: { vess: 6 },
-        reply: [`At 0600 you come down in your boots and say the words. She says hers. It's nine words altogether.`, { who: "vess", text: `She goes back to bed, and sleeps until ten. "Nobody's ever turned up before," Vess says, at breakfast. She says it to the porridge.` }] },
+        reply: [{ who: "vess", text: `At 0600 you come down in your boots and say the words. She sleeps until ten. "Nobody's ever turned up before," Vess says, at breakfast. She says it to the porridge.` }] },
       { text: "Move them down to the vault. Something ought to hum to them.", next: "later_back", effects: { integrity: -1, cohesion: 3 }, flag: { dawn_late: "vault" }, lean: { future: 1 }, trust: { vess: 5 },
-        reply: [{ who: "vess", text: `It takes the two of you a day. When the last filter goes in, the frost on the nearest rack shivers, and the whole vault takes up the note. Vess stands in the middle of it with her eyes shut. "That's what I heard first," she says. "Before anything. It's not a bad one to start with."` }] },
+        reply: [{ who: "vess", text: `When the last filter goes in, the whole vault takes up the note. Vess stands in the middle of it with her eyes shut. "That's what I heard first," she says. "Before anything. It's not a bad one to start with."` }] },
       { text: "Take them out. All of them. We'll manage on what we had.", next: "later_back", effects: { supplies: -4 }, flag: { dawn_late: "out" }, trust: { vess: 7 },
-        reply: [{ who: "vess", text: `She holds the torch while you do it, and she tells you which are the good ones. The ship drops half a tone. Vess listens to it, with her head on one side, until she is quite sure. "That's nobody I know," she says, and yawns so hard that she has to hold on to you.` }] }
+        reply: [{ who: "vess", text: `The ship drops half a tone. Vess listens to it, until she is quite sure. "That's nobody I know," she says, and yawns so hard that she has to hold on to you.` }] }
     ]
   },
 
@@ -360,24 +348,18 @@ She goes twenty-six steps, and turns, and comes twenty-six steps back. It's the 
   dawn_leave: {
     image: "images/vess.jpg",
     onEnter: () => { if (!isAlive("vess")) return "later_back"; },
-    text: () => `There is a form on your console at 0900. It is one of the old ones, on paper.
+    text: () => `There is a paper form on your console. LEAVE, ANNUAL. Applicant: Vess. Length of service: six years. Leave taken: none. Reason for request: Would like to see if it's any good.
 
-LEAVE, ANNUAL. Applicant: Vess. Length of service: six years. Leave owing: six days. Leave taken: none.
+On Dawnbreak she put one in every year, and turned down each of them herself, as captain. They were short of crew. This one has a space left at the bottom for somebody else's signature.
 
-Reason for request: Would like to see if it's any good.
-
-You've seen the others. They were at the bottom of the duty roster on Dawnbreak, one for every year, and she had turned down each of them herself, as captain. There were good reasons given. They were short of crew.
-
-This one has a space left at the bottom for somebody else's signature.
-
-Vess is outside in the corridor. You can see her elbow. She's standing at attention, and she's pretending to read a notice about rinsing your cup.`,
+Vess is outside in the corridor, at attention, pretending to read a notice about rinsing your cup.`,
     choices: [
       { text: "\"Granted.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "leave" }, trust: { vess: 7 },
-        reply: [{ who: "vess", text: `She salutes, and goes. Twenty minutes later she's back. "What do people do?" says Vess. You tell her that some of them lie in. She thinks about that as though it were a course correction. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her very carefully and shushing each other.` }] },
+        reply: [{ who: "vess", text: `Twenty minutes later she's back. "What do people do?" says Vess. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her very carefully and shushing each other.` }] },
       { text: "\"Granted. I've got one owing too.\" Take it with her.", next: "later_back", effects: { integrity: -1, cohesion: 1 }, flag: { dawn_late: "together" }, affinity: { vess: 8 },
-        reply: [`You do nothing from 0900 until 2100. It's harder than it looks. She keeps a log of it.`, { who: "vess", text: `"1114, nothing," Vess reads out. "1115, nothing. 1130, the Commander asked if we should check on anything. Refused. 1131, nothing." She is lying on her back on the observation deck with her head beside yours, upside down. "1132," she says, more slowly. "Still nothing. It's getting quite good."` }] },
+        reply: [{ who: "vess", text: `"1114, nothing," Vess reads out. "1130, the Commander asked if we should check on anything. Refused." She is lying on the observation deck with her head beside yours, upside down. "1132. Still nothing. It's getting quite good."` }] },
       { text: "\"Refused. We're short of crew.\"", next: "later_back", effects: { integrity: 3 }, flag: { dawn_late: "refused" }, trust: { vess: -6 },
-        reply: [{ who: "vess", text: `Vess takes the form back and reads it. She nods. "That's consistent," she says. She files it with the others, in order, and she's early for her shift.` }] }
+        reply: [{ who: "vess", text: `"That's consistent," says Vess. She files it with the others, in order, and she's early for her shift.` }] }
     ]
   }
 });
