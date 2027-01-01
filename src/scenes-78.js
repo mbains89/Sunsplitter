@@ -170,7 +170,7 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
     get choices() {
       if (state.flags.left_jiro === "locked") return [
         { text: "Unlock the ring. Play them back, on the hour, from the first one.", next: "later_back", effects: { integrity: 5 }, flag: { left_heading: "played" }, trust: { mira: 5, tomas: 5, sela: 3 },
-          reply: `Four, a pause, four. It goes on for four days. Nobody was told when it would start, and nobody asks what it is. On the last one, everyone who can be is standing in the corridor. It is inside a tenth of a degree.` },
+          reply: `Four, a pause, four. It goes on for four days. Nobody was told when it would start, and nobody asks what it is. On the last one, ${!nearlyAlone() ? `everyone who can be is` : lastOneName() ? `you're both` : `you're`} standing in the corridor. It is inside a tenth of a degree.` },
         { text: "Do our own sums. It'll cost fuel.", next: "later_back", effects: { supplies: -3, integrity: 3 }, flag: { left_heading: "own" }, trust: { elias: 3 },
           reply: `It takes a day and a half, and ${visibleLivingCrewCount() > 2 ? `three people checking each other` : `you do every line of it twice`}. When it's done, you compare it with the last number on the list. You were out by a sixth of a degree. You put the difference right, and don't write down where you got it.` },
         { text: "Leave it. Two degrees won't kill us this week.", next: "later_back", flag: { left_heading: "off" }, trust: { mira: -4 },
