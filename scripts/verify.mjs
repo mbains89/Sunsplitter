@@ -659,6 +659,8 @@ async function main() {
   add("0.36 short desktop viewport", pcViewportChecks(ROOT));
   add("SUN-FREE-TIME-RETURNS-01 what you did in an hour with one of the crew comes back",
     await import("./sun-playerflow-free-time-returns-checks.mjs").then(() => [], error => [error.stack || error.message]));
+  add("SUN-PAIR-HANGOUTS-01 two of the crew at once in free time",
+    await import("./sun-playerflow-pair-hangouts-checks.mjs").then(() => [], error => [error.stack || error.message]));
   add("SUN-CRISIS-AFTER-01 the late crisis is remembered before the last order",
     await import("./sun-playerflow-crisis-after-checks.mjs").then(() => [], error => [error.stack || error.message]));
   add("0.34 real-phone layout + gesture contract", mobileUsabilityContractChecks());

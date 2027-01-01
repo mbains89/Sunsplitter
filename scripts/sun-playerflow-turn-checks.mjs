@@ -18,14 +18,14 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     said('"No," says Mira. "Yes," says Lena.'), said("Lena's list says 'do not touch'."), said("You go on.")];
   // Every way on that free time offers in whole runs.
   const bad = {}, seen = new Set(), homes = {};
-  for (let run = 0; run < 40; run++) {
+  for (let run = 0; run < 90; run++) { // 40 met all of them while there were fewer (SUN-PAIR-HANGOUTS-01)
     let a = 7300 + run >>> 0; const roll = Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     cancelCinematic(); localStorage.clear(); resetRunState(); beginFreshCampaign({ persist: false }); cancelCinematic();
     state.flags.round = String(run % 3 + 1); showScene("wake");
     const opened = [], came = []; let from = null, own = null;
     for (let n = 0; n < 330 && state.scene !== "ending_check"; n++) {
       const scene = scenes[state.scene], all = (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [], list = all.filter(choiceIsOpen);
-      if (from && !["baths_hour", "baths_slow", "lead_tonight"].includes(state.scene)) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
+      if (from && !["baths_hour", "baths_slow", "lead_tonight", from + HANG_THEN].includes(state.scene)) { if (HANGOUTS[state.scene]) opened.push(state.scene); else if (state.scene !== "lives_back" && !LIVES_BEATS[state.scene] && !homes[from]) homes[from] = state.scene; if (!HANGOUTS[state.scene] && state.scene !== "lives_back") from = null; }
       // Somebody's own story, begun from their page: it's over in a few screens, and back where it was begun or at somebody else's moment.
       if (own && (state.scene === own.home || LIVES_BEATS[state.scene] || ++own.screens > 8)) { if (own.screens > 8) bad["does not come back: " + own.id] = 1; else r.own[own.id] = 1; own = null; }
       if (freeTimeOn()) for (const c of list.filter(c => c !== all[all.length - 1])) {
@@ -35,7 +35,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
       }
       if (!list.length) break;
       if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && bayBare()) /* there's nothing left to sing to */ && !Object.keys(HANGOUTS).some(hangoutHurts)) /* somebody who is hurt has the next thing on the list */ r.starts[state.flags.round][c.next] = 1;
-      if (HANGOUTS[state.scene]) r.met[state.scene] = 1;
+      if (HANGOUTS[state.scene] || PAIR_SCENES[state.scene]) r.met[state.scene] = 1;
       const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next] || c.flag?.lives_next && !HANGOUTS[c.next]);
       const c = hang && hang.length && roll() < 0.6 ? hang[Math.floor(roll() * hang.length)] : list[Math.floor(roll() * list.length)];
       if (freeTimeOn() && c.flag?.lives_next && !HANGOUTS[c.next]) { if (came.includes(c.next)) bad["came twice: " + c.next] = 1; came.push(c.next); own = { id: c.next, home: state.scene, screens: 0 }; }
@@ -44,7 +44,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     }
     if (new Set(opened).size !== opened.length) bad["a hang-out came twice"] = 1;
   }
-  r.never = Object.keys(HANGOUTS).filter(id => !r.met[id]);
+  r.never = [...Object.keys(HANGOUTS), ...PAIR_IDS].filter(id => !r.met[id]);
   r.same = Object.keys(r.starts[1]).filter(id => r.starts[2][id] && HANGOUTS[id].friend); // the baths are one evening each
   // What you did together is remembered as you did it.
   r.flat = Object.keys(HANGOUTS).filter(id => { const all = scenes[id].choices.filter(c => c.next === "lives_back").map(c => c.remember); /* a private hour leaves its own */ return all.includes(undefined) || new Set(all).size !== all.length; });
@@ -52,7 +52,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 })())`, 60_000));
 assert.deepEqual(out.lines, [["sela", "You are standing on it."], ["mira", "It drips."], ["mira", "It drips."], null, null, null, null], "who says what");
 assert.deepEqual(out.bad, []);
-assert.deepEqual(out.never.filter(id => !/^bath_/.test(id)), [] /* the baths have a check of their own, and forty runs can miss them */, "every hang-out is met in whole runs");
+assert.deepEqual(out.never.filter(id => !/^bath_/.test(id)), [] /* the baths have a check of their own, and these runs can miss them */, "every hang-out is met in whole runs");
 assert.ok(Object.keys(out.starts[2]).length && !out.same.length, `a second run begins with other hang-outs: ${out.same}`);
 assert.deepEqual(out.flat, [], "each answer in a hang-out has a memory of its own");
 assert.ok(Object.keys(out.homes).length >= 5 && Object.values(out.homes).every(scene => ["act3_spine_next", "spine_late"].includes(scene)), `hang-outs lead back to free time: ${JSON.stringify(out.homes)}`);

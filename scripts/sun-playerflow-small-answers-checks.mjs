@@ -25,6 +25,7 @@ for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^(scenes-\d
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
 // The hours with a friend write theirs by where the answer stands: hangBackFlag, src/hang-back.js, and its own check (free-time-returns).
 Object.assign(written, Object.fromEntries(Object.entries(run(`return HANG_BACK;`)).map(([id, lines]) => [`said_${id.split("_")[0]}`, new Set(Object.keys(lines))])));
+Object.assign(written, Object.fromEntries(Object.entries(run(`return Object.fromEntries(PAIR_IDS.map(id => [id, Object.keys(PAIR_SCENES[id].back)]));`)).map(([id, keys]) => [`said_${id.split("_")[0]}`, new Set(keys)]))); // src/hangouts-pairs.js
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
   Object.fromEntries(Object.keys(written).sort().map(id => [id, [...written[id]].sort()])), "the choices and the table disagree");
 const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"], yellow: ["rourke"], sixth: ["rourke"], wrestle: ["rourke"] }; // the dead, spoken of as dead
@@ -38,12 +39,12 @@ for (const { id, value, text, who, at } of table.lines) {
 }
 
 // B.
-const playFrom = first => run(`
+const playFrom = (first, round) => run(`
   const wrong = [], count = { answered: 0, said: 0, runs: 0 }, seen = {};
   for (let seed = ${first}; seed < ${first} + 80; seed++) {
     const rnd = seededRandom(seed * 7927);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd;
-    beginFreshCampaign({ persist: false }); if (seed % 2) state.flags.telling = "a"; cancelCinematic(); // both tellings: some answers belong to one of them
+    beginFreshCampaign({ persist: false }); if (seed % 2) state.flags.telling = "a"; if (${round || 0} && seed % 4 > 1) state.flags.round = "${round}"; cancelCinematic(); // both tellings: some answers belong to one of them
     const said = [], since = {}; let answered = new Set(), here = [];
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
       if (typeof commanderSigning !== "undefined" && commanderSigning) confirmCommanderCreate();
@@ -78,8 +79,9 @@ assert.ok(played.count.said / played.count.runs >= 16 && played.count.said / pla
     return [on({ vote: "warm", vote_how: "live" }), on({ vote: "warm", vote_how: "fight" }), on({ vote: "warm", vote_how: "half" }), on({ vote: "warm", vote_how: "live", side_small: "vote" }), on({ vote: "cold" })];`);
   assert.deepEqual(voted, ["warm", "fight", "", "", ""], "a vote, answered");
 }
-// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more.
-if (met.size < played.all - 6) { const more = playFrom(81); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
+// Some questions come up in one run of a hundred, so eighty runs can miss a few by chance, and the third thing to do with a friend (SUN-NEW-HANGOUTS-01) is for
+// whoever has had the other two: then it plays eighty more, and eighty more again, half of them as a second run.
+for (const first of [81, 161]) if (met.size < played.all - 6) { const more = playFrom(first, 2); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
 assert.ok(met.size >= played.all - 6, `only ${met.size} of ${played.all} questions came up`);
 
 // C.

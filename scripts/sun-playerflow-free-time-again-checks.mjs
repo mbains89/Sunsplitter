@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// SUN-FREE-TIME-AGAIN-01 (src/free-time-again.js, src/hangouts-women.js, src/hangouts-again.js): free time over several runs. Drives the real scripts.
-// - Each of the eight has two things to do with you as a friend, each told two ways, and each of them is short, in their own voice, and can be left.
+// SUN-FREE-TIME-AGAIN-01 (src/free-time-again.js, src/hangouts-women.js, src/hangouts-two.js, src/hangouts-again.js): free time over several runs. Drives the real scripts.
+// - Each of the eight has three things to do with you as a friend, each told two ways, and each of them is short, in their own voice, and can be left.
+//   The third is in two screens (src/hangouts-two.js, SUN-NEW-HANGOUTS-01), and stands behind the other two.
 // - What somebody says first is true of this run, is said once, and never names anybody who isn't dead.
 // - What you had in the runs before is offered last, comes the other way the next time, and is known to a save.
 import assert from "node:assert/strict";
@@ -17,14 +18,16 @@ const out = run(`
   const friends = Object.keys(HANGOUTS).filter(id => HANGOUTS[id].friend), words = s => s.trim().split(/\\s+/).length, paras = s => s.split("\\n\\n");
   const doors = id => { state.scene = id; return scenes[id].choices; }, hang = (who, id = HUB) => doors(id).filter(c => HANGOUTS[c.next]?.friend && HANGOUTS[c.next].who === who).map(c => c.next);
 
-  // 1. Two each, two ways.
-  for (const who of ALL) if (friends.filter(id => HANGOUTS[id].who === who).length !== 2) say(who, "not two");
+  // 1. Three each, two ways, and the third in two screens.
+  for (const who of ALL) if (friends.filter(id => HANGOUTS[id].who === who).length !== 3) say(who, "not three");
   const spoken = (at, who, text) => { for (const p of paras(text)) { const m = p.match(/^([A-Z][a-z]+): ([^]*)/); if (!m) continue; if (m[1] !== crew[who].first) say(at, m[1] + " speaks"); if (words(m[2]) > 40) say(at, "a long line"); if (who === "sela" && /\\b\\w+['’](t|s|m|re|ve|ll|d)\\b/.test(m[2].replace(/NAME's/g, ''))) say(at, "Sela shortens a word: " + m[2]); } };
-  for (const id of friends) for (const visits of [id, id + "2"]) {
-    start({ visits, lives_next: HUB }); const who = HANGOUTS[id].who, text = scenes[id].text(), list = scenes[id].choices, at = visits;
+  r.two = friends.filter(id => scenes[id + HANG_THEN]);
+  for (const id of [...friends, ...r.two.map(id => id + HANG_THEN)]) for (const way of ["", "2"]) {
+    const base = id.replace(HANG_THEN, ""), on = r.two.includes(id) ? id + HANG_THEN : "lives_back", at = id + way; start({ visits: base + way, lives_next: HUB }); const who = HANGOUTS[base].who, text = scenes[id].text(), list = scenes[id].choices;
     if (paras(text).length > 5 || words(text) > 95) say(at, paras(text).length + " paragraphs, " + words(text) + " words");
     spoken(at, who, text); if (list.length !== 3) say(at, "not three answers");
-    for (const c of list) { const first = c.text.match(/^"[^"]+"|^[^.]+\\./)[0]; if (words(first) > 6) say(at, "a long button: " + first); if (c.next !== "lives_back") say(at, "goes to " + c.next); spoken(at, who, c.reply[0].text); if (!(c.affinity[who] >= 4 && c.trust[who] >= 2 && c.remember)) say(at, "gives nothing"); }
+    for (const c of list) { const first = c.text.match(/^"[^"]+"|^[^.]+\\./)[0]; if (words(first) > 6) say(at, "a long button: " + first); if (c.next !== on) say(at, "goes to " + c.next); spoken(at, who, c.reply[0].text); if (on === "lives_back" ? !(c.affinity[who] >= 4 && c.trust[who] >= 2 && c.remember) : !(c.affinity[who] >= 2 && c.trust[who] >= 1 && !c.flag)) say(at, "gives nothing"); }
+    if (r.two.includes(base)) { const first = scenes[base].text(); start({ visits: base }); if (way && first === scenes[base].text()) say(at, "told the same way"); start({ visits: base + way, lives_next: HUB }); }
     kill(who, "test"); if (scenes[id].onEnter() !== "lives_back") say(at, "plays without " + who);
   }
 
@@ -42,11 +45,13 @@ const out = run(`
   // 3. Whom you had what with.
   start(); r.fresh = [hang("lena"), hang("elias"), doors(HUB).some(c => c.next === "bond_elias")];
   start({ visits_was: "darts_lena-wrestle_elias-bond_elias" }); r.had = [hang("lena"), hang("elias"), doors(HUB).some(c => c.next === "bond_elias")];
-  start({ visits_was: "darts_lena-wrestle_elias-bond_elias", visits: "rounds_elias" }); r.back = [hang("elias"), doors(HUB).some(c => c.next === "bond_elias")];
-  start({ visits_was: "darts_lena-trolley_lena2" }); const again = doors(HUB).find(c => c.next === "trolley_lena"); r.ways = [again.flag.visits]; start({ visits_was: "trolley_lena-darts_lena2" }); r.ways.push(doors(HUB).find(c => HANGOUTS[c.next]?.who === "lena").flag.visits); start({ visits_was: "darts_lena-trolley_lena" }); r.ways.push(doors(HUB).find(c => HANGOUTS[c.next]?.who === "lena").flag.visits);
+  start({ visits_was: "darts_lena-wrestle_elias-bond_elias", visits: "rounds_elias-boots_elias" }); r.back = [hang("elias"), doors(HUB).some(c => c.next === "bond_elias")];
+  start({ visits_was: "darts_lena-plaster_lena-trolley_lena2" }); const again = doors(HUB).find(c => c.next === "trolley_lena"); r.ways = [again.flag.visits]; start({ visits_was: "plaster_lena-trolley_lena-darts_lena2" }); r.ways.push(doors(HUB).find(c => HANGOUTS[c.next]?.who === "lena").flag.visits); start({ visits_was: "darts_lena-plaster_lena-trolley_lena" }); r.ways.push(doors(HUB).find(c => HANGOUTS[c.next]?.who === "lena").flag.visits);
   // The first walk: as it was, and Lena; and in a later run, something else from whoever you have called on.
   const walk = flags => { start({ vault_sacrifice: undefined, ...flags }); for (const who of ["tomas", "jiro", "vess"]) state.recovered[who] = false; delete state.flags.vault_sacrifice; return doors("crew_walk").filter(c => !c.alive || isAlive(c.alive)).map(c => c.next); };
   r.walk = [walk({}), walk({ visits_was: "quiet_mira-bond_elias" })]; const c = scenes.crew_walk.choices.find(c => c.next === "kettle_mira"); r.door = [c.flag.lives_next, c.flag.visits, c.flag.hangouts || ""];
+  // The two-screen ones come behind the two that were there before, and first in a second run.
+  start({ visits: "darts_lena-trolley_lena" }); r.third = [hang("lena")]; start({ round: "2" }); r.third.push(hang("lena"));
   // A new run hears of the last two.
   start({ visits: "darts_lena-kettle_mira", visits_was: "quiet_sela-darts_lena2" }); state.scene = HUB; beginFreshCampaign({ persist: false }); cancelCinematic(); r.next = [state.flags.visits_was, state.flags.visits || "", state.flags.hang_now || ""];
   r.lines = lines; r.n = friends.length;
@@ -56,10 +61,11 @@ assert.deepEqual(out.errors, []);
 assert.deepEqual(out.fresh, [["darts_lena"], ["wrestle_elias"], true], "nobody has had anything yet");
 assert.deepEqual(out.had, [["trolley_lena"], ["rounds_elias"], false], "what you haven't had comes first, and an hour that you had lately waits for it");
 assert.deepEqual(out.back, [[], true], "and comes back afterward; the other one that you've had waits for the next run");
+assert.deepEqual([out.two.length, out.third], [8, [["plaster_lena"], ["plaster_lena"]]], "the one in two screens takes the place of a visit that you've had");
 assert.deepEqual(out.ways, ["trolley_lena", "darts_lena", "trolley_lena2"], "the other way from the last time");
 assert.deepEqual(out.walk[0], ["quiet_sela", "quiet_mira", "quiet_amara", "bond_elias", "darts_lena", "empty_berths", "lead_prompt"]);
 assert.deepEqual(out.walk[1], ["quiet_sela", "kettle_mira", "quiet_amara", "wrestle_elias", "darts_lena", "empty_berths", "lead_prompt"]);
 assert.deepEqual(out.door, ["lead_prompt", "kettle_mira", ""], "the first walk takes none of the corridor's hours");
 assert.deepEqual(out.next, ["kettle_mira-darts_lena-quiet_sela", "", ""]);
 assert.match(out.said, /^tomas\.(\w+)-jiro\.(?!\1)\w+$/, "two people in a row don't bring up the same thing");
-console.log(`PASS sun-playerflow-free-time-again: ${out.n} things to do with a friend, two for each of the eight, told two ways; ${out.lines} first lines about this run; what you've had waits for what you haven't`);
+console.log(`PASS sun-playerflow-free-time-again: ${out.n} things to do with a friend, three for each of the eight, told two ways; ${out.lines} first lines about this run; what you've had waits for what you haven't`);

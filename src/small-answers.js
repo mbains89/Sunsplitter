@@ -374,7 +374,7 @@ const SMALL_ANSWERS = {
     work: `"You did your shift, when I had the ship, and then you did the next one on the list," says Elias. "I've still got the sheet. It's the only week when nobody was late."`,
     table: `"You sat with them until the plates were done, when I had the ship," says Elias. "All six days. I watched from the hatch. I've been trying it. I'm told that I hold my fork like a weapon."`,
     watch: `There are two scuffs on the deck by the rail, side by side. "That one's yours," says Elias. "You came up at 0300 and stood the watch with me. I've told them not to polish it."` } },
-  ...HANG_ROWS // src/hang-back.js
+  ...HANG_ROWS, ...PAIR_ROWS // src/hang-back.js, src/hangouts-pairs.js
 };
 // Somebody who is at odds with you doesn't chat about it. And whose hour it was, with what you did in it.
 function hangTold(who) { return !!who && !isWary(who) && state.promises[who] !== "broken"; }

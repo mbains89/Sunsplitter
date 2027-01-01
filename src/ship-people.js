@@ -126,6 +126,10 @@ const SHIP_DOOR_LINE = {
   quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.`,
   trolley_lena: `She's in the corridor, with two trolleys and no patients.`, drop_mira: `She's lying at the top of the ladder shaft, and looking down it.`, race_sela: `She's looking up the long ladder, and counting.`,
   run_vess: `She's in the corridor in her socks. She's measuring it in steps.`, tins_vess: `She's holding a tin up to the light. You can't see through a tin.`, kettle_mira: `She has the kettle on the bench, and a screwdriver in her teeth.`,
+  // src/hangouts-two.js
+  plaster_lena: `She's stirring a bucket, and looking round for somebody to use it on.`, boots_elias: `He has two pairs of boots on the table. One pair's yours.`, juggle_mira: `Something's going up and down over her head. She isn't looking at it.`,
+  hide_tomas: `He's in the corridor, with his hands over his eyes. He's counting.`, leaves_amara: `She has a teapot, and she's looking for somebody to drink it.`, blind_jiro: `He's in the corridor, with a tea towel over his eyes. He's walking into a wall, politely.`,
+  shirt_sela: `She's sitting in front of an open trunk. She hasn't touched anything.`, tea_vess: `She's putting a cloth on a tray. She's measuring how far it hangs down.`,
   // Over a button that says where she is, or what she's holding, and where the same scene has a second button, over either.
   date_amara: `She isn't working. She has somewhere to show you.`, date_vess: `She's up to something, and she's very bad at hiding it.`, date_sela: `She has put out two chairs, and she's waiting.`,
   quarrel_vess: `She's sitting on the floor, by your hatch.`, quarrel_mira: `She's in her boots, and she has her arms folded.`, quarrel_amara: `She has a pin in her mouth, and your jacket over her arm.`,
@@ -168,6 +172,15 @@ const SHIP_LEFT = {
 };
 // What you did with somebody, and what it left behind: a thing you did together in free time (HANGOUTS), or a flag of the run. The last one that is true shows.
 const SHIP_TRACES = [
+  // SUN-PAIR-HANGOUTS-01
+  ["medbay", "pulse_lena_tomas", `Two numbers in pencil on the sheet by the medbay bed. One of them is crossed out, hard.`],
+  ["galley", "chair_elias_amara", `There's a tape measure on the galley table, locked at two inches.`],
+  ["berths", "bell_mira_vess", `There's a red button on the end of Vess's bunk, and a card: RING. THEN WAIT.`],
+  ["berths", "lids_jiro_sela", `There's a chalk cross at the far end of the corridor, with yellow scrapes all the way up to it.`],
+  ["medbay", "ill_lena_vess", `There's a chart on the end of the medbay bed. Under COMPLAINT, Lena has written: none, she's enjoying it.`],
+  ["galley", "password_elias_sela", `A broom is standing by the galley door, where a guard can reach it.`],
+  ["galley", "bread_mira_tomas", `There's half a loaf on the galley table, under a cloth, with a thermometer still stuck in it.`],
+  ["garden", "dance_amara_jiro", `Chalk footprints on the deck, numbered one to thirty-two. From nine on, they're smeared.`],
   ["berths", () => state.flags.warmth_music && state.flags.said_track !== "off", `There's a little speaker on a post in here. Somebody has turned it down, and nobody has turned it off.`],
   ["garden", () => state.flags.warmth_meal, `There's an empty bowl at the end of the trays. Nobody takes it away. It's owed.`],
   ["galley", "wrestle_elias", `There's a dent in the galley table, about the size of an elbow.`],
@@ -186,6 +199,14 @@ const SHIP_TRACES = [
   ["galley", "swear_sela", `There's a word written on the bottom of the galley table, in very good handwriting.`],
   ["berths", "run_vess", `There's a line of tape across the corridor, and a time next to it.`],
   ["galley", "tins_vess", `There's a card on the galley shelf. PLEASE LABEL YOUR TINS, it says. Somebody has written under it: PLEASE DON'T.`],
+  ["medbay", "plaster_lena", `There's a plaster leaf stuck on the medbay wall, over the light switch. There are more of them every week.`],
+  ["galley", "boots_elias", `There's a pair of boots by the galley hatch. You can see your face in them.`],
+  ["engine", "juggle_mira", `There's a mark on the ceiling in here, at two meters thirty. It's the shape of a nut.`],
+  ["berths", "hide_tomas", `There's a mop standing outside a locker. Somebody needed the room.`],
+  ["galley", "leaves_amara", `There's a cup on the shelf that hasn't been washed. A card in it says DO NOT. IT'S TELLING ME SOMETHING.`],
+  ["berths", "blind_jiro", `There's a bit of string tied to the corridor rail, and a number of steps, in very small writing.`],
+  ["berths", "shirt_sela", `There's an open trunk at the end of the row. The clothes in it have been folded again, loudest on top.`],
+  ["galley", "tea_vess", `There's a list on the galley wall of how you take your tea. It's been dated, and signed.`],
   ["baths", () => hangoutsDone().some(id => id.startsWith("bath_")), `There are two towels over the rail. They've been hung up very straight.`],
   ["engine", () => ["torn", "severed"].includes(state.flags.hull_end), `There's a hatch at the back that nobody opens now. The hold behind it has gone.`], // SUN-RUN-DRY-01
   ["engine", () => state.crisisPath != null, `The wall's still warm. Somebody has written the time on it in chalk, and stopped.`]
@@ -203,16 +224,18 @@ function shipDoorPlace(c) {
   const bed = soundBedOf(c.next), place = SHIP_DOOR_AT[c.next] || SHIP_BED_AT[bed] || bed;
   return shipPlaceOpen(place) ? place : place === "suits" ? "engine" : "berths";
 }
+const shipDoorLine = (id, who) => PAIR_SCENES[id]?.doing[PAIR_SCENES[id].who.indexOf(who)] || SHIP_DOOR_LINE[id];
 // Everybody aboard: { who: { place, pic, line, with } }.
 function shipWhere(doors = who => freeTimeButtons(who).map(btn => btn.__ssChoice)) {
   const turn = shipTurn(), people = LIVING_CREW_KEYS.filter(isAlive), out = {}, busy = {};
   const put = (who, [place, pic, line], other) => { out[who] = { place, pic: pic || who, line, ...(other ? { with: other } : {}) }; busy[place] = (busy[place] || 0) + 1; };
   const theirs = Object.fromEntries(people.map(who => [who, doors(who)]));
+  const shared = Object.fromEntries(people.map(who => [who, theirs[who].find(c => freeDoWho(c).length > 1)]));
   for (const who of people) {
-    const all = theirs[who], both = all.find(c => freeDoWho(c).length > 1), c = both || all[0];
+    const all = theirs[who], own = shared[who], apart = PAIR_SCENES[own?.next]?.who.some(one => shared[one]?.next !== own.next), c = !apart && own || all.find(one => one !== own) || own; // the other one is busy with somebody else
     if (!c) continue;
     const place = shipDoorPlace(c), here = SHIP_SPOTS[who].filter(([room, , , more]) => room === place && !more?.idle && (!more?.if || more.if()));
-    put(who, here.length ? SHIP_DOOR_LINE[c.next] ? [place, here[0][1], SHIP_DOOR_LINE[c.next]] : here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
+    put(who, here.length ? shipDoorLine(c.next, who) ? [place, here[0][1], shipDoorLine(c.next, who)] : here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
   }
   const free = people.filter(who => !out[who]), pairs = SHIP_TOGETHER.filter(([a, b, place]) => free.includes(a) && free.includes(b) && !busy[place] && !shipNarrow(place) && (place !== "garden" || shipGreen()));
   if (pairs.length && turn % 3 !== 2) { const [a, b, ...spot] = pairs[turn % pairs.length]; put(a, spot, b); put(b, spot, a); }

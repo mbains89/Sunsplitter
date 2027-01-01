@@ -89,7 +89,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   if (shipTraces("galley").length !== 2 || shipTraces("berths").length !== 1 || shipFresh() !== "galley") say("traces", "an evening left nothing");
   for (const who of ALL) { start({ dead: [who] }); if (!shipTraces(SHIP_LEFT[who][0]).includes(SHIP_LEFT[who][1]) || shipHeard().flat().some(([one]) => one === who)) say(who, "left nothing, or still talks"); }
   start({ away: LATE }); for (const who of LATE) { state.dead.push(who); if (shipTraces(SHIP_LEFT[who][0]).includes(SHIP_LEFT[who][1])) say(who, "left something aboard, and never came aboard"); }
-  for (const [, when] of SHIP_TRACES) if (typeof when === "string" && !HANGOUTS[when]) say("traces", "nothing is called " + when);
+  for (const [, when] of SHIP_TRACES) if (typeof when === "string" && !HANGOUTS[when] && !PAIR_SCENES[when]) say("traces", "nothing is called " + when);
 
   for (const id of Object.keys(SHIP_ALARMS)) { if (!scenes[id] && !["dry_food", "dry_hull"].includes(id)) say("alarms", "no scene " + id); for (const place of SHIP_ALARMS[id]) if (!SHIP_SPOTS.lena || !SHIP_ROOMS[place] || ROOMS[place]) say("alarms", id + " is in " + place); }
   for (const id of Object.keys(SHIP_DOOR_AT)) if (!scenes[id]) say("doors", "no scene " + id);

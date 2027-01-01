@@ -134,7 +134,7 @@ const chunks = {}, outside = [];
 for (const file of readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js")).sort()) {
   let cur = null;
   for (const [i, line] of readFileSync(resolve(ROOT, "src", file), "utf8").split("\n").entries()) {
-    const head = line.match(/^ {0,2}["']?([a-z0-9_]+)["']?\s*:\s*\{/);
+    const head = line.match(/^ {0,2}["']?([a-z0-9_]+)["']?\s*:\s*(?:\{|hangoutThen\()/); // a visit's second screen is written with hangoutThen (src/hangouts-two.js)
     if (head && sceneIds.includes(head[1])) cur = head[1];
     else if (/^\}\);?\s*$/.test(line)) cur = null;
     const code = line.replace(/\/\/.*$/, "");
