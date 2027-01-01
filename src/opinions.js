@@ -78,7 +78,7 @@ function opinionOf(who) { const score = opinionScore(who); return OPINION_LEVELS
 function opinionAtLeast(who, level) { const names = OPINION_LEVELS.map(([name]) => name); return names.indexOf(opinionOf(who)) >= names.indexOf(level); }
 const isWary = who => !opinionAtLeast(who, "unsure"), trustsYou = who => opinionAtLeast(who, "trusts");
 // `requires: { opinion: { elias: "trusts" } }` on a choice: it's there, and shut, with this under it (meetsRequirements, src/engine.js).
-function opinionRefusal(who) { return `${crewFirstName(who)} won't do this for you.`; }
+function opinionRefusal(who) { return `${crewFirstName(who)} is wary of you, and won't do this.`; }
 
 // ─── Their page, and the line after an order ───
 

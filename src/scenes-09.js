@@ -143,6 +143,7 @@ registerScenes({
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `The vault and the habitation ring lose power together.${mira ? ` Mira can only hold one of them.` : ``} Save the ring, and some of the embryos are gone for good. Save the vault, and the ring will be cold and dark for as long as you live in it.`;
+      t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
       if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
@@ -179,7 +180,7 @@ registerScenes({
       }
       const routes = [
         { text: "Save the vault. The crew go cold and dark.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },
-        { text: "Save the crew's ring. Some of the embryos are lost.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
+        { text: "Save the crew's ring. Some embryos are lost, and you never land.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
       ];
       if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Neither of them can take all of it. Let them both be hurt.", next: "vault_sacrifice", effects: { embryos: -12, integrity: -5, cohesion: -4 }, flag: { vault_sacrifice: "split" }, lean: { future: 3, living: 3 }, affinity: { mira: 6 } });

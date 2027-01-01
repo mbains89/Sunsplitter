@@ -136,9 +136,9 @@ const NIGHT_ANSWERS = { wreck: "A piece of wreckage hit it.", ship: "The ship di
 const NIGHT_TRUTH = "boat";
 const NIGHT_NEEDS = 2;
 const NIGHT_CASE = {
-  outside: [`Nothing says that it came from outside.`, `You've one thing that says it came from outside, and one thing can be a mistake.`],
-  people: [`Nothing says that there was anybody there.`, `You've one thing that says there was somebody there, and one thing can be a mistake.`],
-  door: [`Nothing says that anybody here knew.`, `You've one thing that says somebody here went to the door, and one thing can be a mistake.`]
+  outside: [`You haven't found anything yet that says it came from outside.`, `You've found one sign that it came from outside. It takes two to be sure, and another run has others to find.`],
+  people: [`You haven't found anything yet that says there was anybody there.`, `You've found one sign that there was somebody there. It takes two to be sure, and another run has others to find.`],
+  door: [`You haven't found anything yet that says anybody here knew.`, `You've found one sign that somebody here went to the door. It takes two to be sure, and another run has others to find.`]
 };
 const NIGHT_PERHAPS = `It could have been. Nothing that you've found says it wasn't.`;
 const NIGHT_IMAGE = "images/ship_exterior_2.jpg";
