@@ -51,8 +51,8 @@ function dryText(id, raw, resumed) {
   dryWarned = "";
   if (!resumed) delete state.flags.dry_now;
   if (!DRY_TOLD_IN.includes(id)) return raw;
-  const now = state.flags.dry_now; // after Continue: the one that stood on this screen, or none
-  if (resumed) return now ? beforeQuestion(raw, dryWarned = AHEAD[now] ? AHEAD[now].says() : dryWarning(now)) : raw;
+  const now = state.flags.dry_now; // after Continue: the one that stood on this screen, if it's still true, or none
+  if (resumed) return now && (!AHEAD[now] || AHEAD[now].due(id)) ? beforeQuestion(raw, dryWarned = AHEAD[now] ? AHEAD[now].says() : dryWarning(now)) : raw;
   const told = dryToldOf(), kind = Object.keys(DRY).find(key => dryOpen(key) && state[DRY[key].stat] <= DRY_WARNS_AT && !told.includes(key));
   if (!kind) return aheadText(id, raw);
   Object.assign(state.flags, { dry_told: [...told, kind].join("-"), dry_now: kind });
@@ -62,17 +62,20 @@ function dryText(id, raw, resumed) {
 // that warns of the hull or the food. "crew": under CREW_SPLITS they end as two crews. "land": the vault was kept, and the ship or the crew isn't fit to land.
 const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
 const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6;
+// What the ship has to have on the day: what the landing asks for, and what the order itself will take (holdOrder, src/scenes-28.js).
+const landingNeeds = stat => LANDING_TAKES[stat] + holdOrder().cost[stat];
 const AHEAD = {
   crew: { due: () => state.cohesion <= CREW_SPLITS_TOLD && visibleLivingCrewCount() > 3, says: () =>
     isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or we finish this as two crews.`
       : isAlive("amara") ? `Amara: The table goes quiet when I sit down, love, because I still talk to you. Do something for them soon, or there'll be two crews on this ship.`
         : `Somebody has written on the board: DO SOMETHING FOR US SOON, OR WE'LL DO IT WITHOUT YOU.` },
-  land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < LANDING_TAKES.integrity || state.cohesion < LANDING_TAKES.cohesion), says: () => {
-    const hull = state.integrity < LANDING_TAKES.integrity && [`the hull at ${numberWord(LANDING_TAKES.integrity)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < LANDING_TAKES.cohesion && [`the crew at ${numberWord(LANDING_TAKES.cohesion)}`, `they're at ${numberWord(state.cohesion)}`];
+  land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < landingNeeds("integrity") || state.cohesion < landingNeeds("cohesion")), says: () => {
+    const hullAt = landingNeeds("integrity"), crewAt = landingNeeds("cohesion");
+    const hull = state.integrity < hullAt && [`the hull at ${numberWord(hullAt)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < crewAt && [`the crew at ${numberWord(crewAt)}`, `they're at ${numberWord(state.cohesion)}`];
     const needs = [hull, them].filter(Boolean), take = needs.map(n => n[0]).join(" and "), have = needs.length > 1 ? `we've got ${numberWord(state.integrity)} and ${numberWord(state.cohesion)}` : needs[0][1];
     return isAlive("mira") ? `Mira: We kept the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
       : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
-        : `Somebody has written on the board, under the planet: TO LAND, HULL ${LANDING_TAKES.integrity}, CREW ${LANDING_TAKES.cohesion}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
+        : `Somebody has written on the board, under the planet: TO LAND, HULL ${hullAt}, CREW ${crewAt}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
   } }
 };
 function aheadText(id, raw) {
@@ -85,7 +88,7 @@ function aheadText(id, raw) {
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
 function aheadRule(stat) {
   if (!bigRun()) return "";
-  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${LANDING_TAKES[stat]}% or more.` : "");
+  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${landingNeeds(stat)}% or more.` : "");
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {
