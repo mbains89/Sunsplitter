@@ -46,7 +46,7 @@ She holds one up to the lamp, and looks through it.
       remember("You attended the ritual performed for one person.");
     },
     get text() {
-      let t = lateHour("sela") ? `${lateHourOpener("sela")}, there's still a light on at Sela's. She has not let it reach yellow. Now that you've come, she does` : `The lamp is already on when you get there. It's at amber, and it's on its way up to yellow`;
+      let t = lateHour("sela") ? `${lateHourOpener("sela")}, there's still a light on at Sela's. She has not let it reach yellow. Now that you've come, she does` : `Sela's lamp is already on when you get there. It's at amber, and it's on its way up to yellow`;
       t += `, and the light gets to her hands first. She does this for the whole ship, once a day, and people stand about for it with their cups. Tonight she has put out one cushion.\n\n`;
       // Names of the dead
       const deadList = (state.dead || []).map(k => (crew[k] && crew[k].name) || k);
@@ -68,12 +68,12 @@ She holds one up to the lamp, and looks through it.
         return [
           // SUN-PRIVATE-HOURS-01: her one question and her answer close the scene in the reply,
           // before afterHour() opens any late hour.
-          { text: "Stay past the yellow.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
+          { text: "Stay past the yellow. Hear her question.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
             { who: "sela", text: `Sela: This is the question. When I perform the ritual for the ship again, may I keep one place in it that is only yours?` },
             `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
             { who: "sela", text: `Sela: That is an answer. I will not ask again.` }
           ] },
-          { text: "Let the lamp go amber and step back.", next: afterHour("sela"), mark: { sela: "declined" } }
+          { text: "Step back. Let the lamp go amber.", next: afterHour("sela"), mark: { sela: "declined" } }
         ];
       }
       const c = [ { text: "Stand with her until amber.", next: afterHour("sela") } ];
