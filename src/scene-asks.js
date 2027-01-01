@@ -70,7 +70,8 @@ const SCENE_ASKS = {
     ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. I think that he must be very lonely. I would like to go and get him." }] : [])
   ],
   act3_reckoning_heading: () => [
-    { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
+    state.flags.crisis === "vent" ? { who: "mira", say: "What if we can't stop?", answer: "Mira: We couldn't land there anyway, not since the lower ring. We'd go past it, and we don't come round again." }
+      : { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
     { who: "lena", say: "How long has he got?", answer: "Lena: I don't know. Nobody does. He'd tell you that he's fine, and I wouldn't believe him." }
   ],
   act3_reckoning_cut: () => [
