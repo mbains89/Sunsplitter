@@ -23,6 +23,7 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   for (const telling of ["a", "b", "c"]) for (const bath_vess of ["slow", "showers", "talk"]) {
     start({ telling, last_tx_spent: true, vess_logs: "sent", bath_vess }, ["vess"]); state.trust.vess = 95; const waits = bath_vess === "talk";
     is("pending " + telling + bath_vess, value(scenes.vess_item_two.text).includes("pending") === waits);
+    is("form " + telling + bath_vess, closeFormLines().join(" ").includes("You had sex with Vess") === !waits);
     is("closing " + telling + bath_vess, endingClosing("Still Burning").includes("She hasn't asked when that is") === waits);
   }
 

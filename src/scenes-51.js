@@ -2,7 +2,7 @@
 // 0.29 Cascade Allusive: Sela stencil insertion + existing Sela/Vess scenes
 // Strict scene shape only: text | choices | onEnter | image
 // Have you and Vess had a night, wherever it was? She may have sent her logs and said good night, and then met you in the baths.
-function vessNight() { const f = state.flags; return !!f.vess_intimate || ["slow", "showers"].includes(f.bath_vess) || pickedLastNight() === "vess"; }
+function vessNight() { const f = state.flags; return !!f.vess_intimate || ["slow", "showers"].includes(f.bath_vess) || [f.baths_night, f.suite_with, pickedLastNight()].includes("vess"); }
 registerScenes({
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
