@@ -199,13 +199,13 @@ You know a certain amount about hiding food. You only know about it from the oth
     does: [
       ["warm", "Warm it up, and have it waiting for them.", `You do it over the lamp that might be the doors. It takes the rest of the hour, and it catches a bit on one side. You turn that side to the wall.`, { effects: { cohesion: 2 }, affinity: 2 }],
       ["ate", "It's a sin to waste it. One mouthful.", `You were on your own for a long time, and you don't always hear yourself stop. When you look down, you can see the pattern on the plate. You wash it. Then you wash it again.`, { affinity: 3 }],
-      ["back", "Put it back. You'll find a way to bring it up.", `You put it back with the fork the same way round. You try over what you'll say. "I knew a man who didn't eat." It's a good story. The trouble with it is that it's about you.`, { trust: 3 }]
+      ["back", "Put it back. You'll find a way to bring it up.", `You try over what you'll say. "I knew a man who didn't eat." It's a good story. The trouble with it is that it's about you.`, { trust: 3 }]
     ],
     log: { warm: `Nothing happened. There's a plate on the pipe. Mind, it's hot. Tomas.`, ate: `I ate your supper. I'm very sorry. It was very good. Tomas.`, back: `All quiet. I think that the yellow lamp is the doors. Tomas.` },
     ask: {
       warm: `"It was in the drawer," says Tomas. "I'm not saying anything about it. I've only warmed it up." He sits with you while you eat it. He looks at the wall, so that it isn't like being watched.`,
       ate: `"All of it," says Tomas. He can't look at you. "I'd got as far as the gravy before I knew." Then he brings his hand out from behind his back. It's tomorrow's bread, and it's his. "Fair's fair," he says. "I'd like to see you eat that."`,
-      back: `"Quite quiet," says Tomas. He doesn't get up. "I knew a man who kept his supper in a drawer," he says. "He was a very thin man." You've never heard anybody be so careful, or so loud about it. You get the plate out.`
+      back: `"Quite quiet," says Tomas. He doesn't get up. "I knew a man who kept his supper in a drawer," he says. "He was a very thin man." You get the plate out.`
     },
     sign: `You sign it. "Is that all there is to it?" says Tomas. He gives the chair a good deal of room as he goes past.`,
     after: {
@@ -229,7 +229,7 @@ You know a certain amount about hiding food. You only know about it from the oth
     },
     first: [
       ["feet", "Put your feet up on the board.", `Something beeps. You take them down again. "I never touched you," you tell it.`],
-      ["seat", "Go down the side of the seat, and see what's there.", `There are two crumbs, a button, and a pencil with teeth marks in it. It's the button off their jacket. You've been wondering for weeks where that went. It goes in your pocket, with the thread.`],
+      ["seat", "Go down the side of the seat, and see what's there.", `There are two crumbs, and a pencil with teeth marks in it, and the button off their jacket. It goes in your pocket, with the thread.`],
       ["window", "Have a proper look out of the window.", `There's nothing there, and there's a great deal of it. You give it a minute, to be polite. It's no wonder that they come down to look at the beans.`]
     ],
     trouble: `You've brought the book, to do your sums while it's quiet.
@@ -439,7 +439,7 @@ registerScenes({
       const who = hourWho();
       if (!who) return ABSENT_CAST_TEXT;
       const { chair, vault } = HOURS[who];
-      return `${hourOpens(who)}\n\n${chair}\n\n${vault[state.flags.vault_sacrifice] ? `${vault[state.flags.vault_sacrifice]}\n\n` : ``}${hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
+      return `${hourOpens(who)}\n\n${chair}\n\n${hourView(who) === HOURS[who].view.mid && vault[state.flags.vault_sacrifice] || hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
     },
     get choices() {
       const who = hourWho();
