@@ -73,6 +73,9 @@ const KEEPSAKES = [
   // SUN-NICO-TRIAL-01, src/nico.js
   ["spoonful", f => !!f.nico_end && f.nico_end !== "lost", "An empty peach tin, scraped very clean."],
   ["peaches", f => f.nico_end === "lost", "A tin of peaches. Nobody has opened it."],
+  // SUN-GABRIEL-TRIAL-01, src/gabriel.js
+  ["lockup", f => !!f.gabriel_end && f.gabriel_end !== "dead", "The key to the lockup. Nobody has used it for months."],
+  ["bowl", f => f.gabriel_end === "dead", "A clean bowl, with one edge scraped by a slot in a door."],
   // SUN-CRISIS-BRANCHES-01, src/scenes-101.js
   ["scraper", f => f.breath_answer === "alone", "A scraper made out of a tray rail. It's worn down on one side."],
   ["rules", f => f.breath_answer === "oneroom", "A strip of tape. It says ONE LAMP. NO RUNNING."],

@@ -10,7 +10,7 @@
 //   the last go on to a second screen, and then later_back sends the run to where it was going.
 // PRECONDITIONS: flags.side_long is "nico". Never in an older save.
 // STATE WRITES: nico_one ("bought" | "breakfast" | "ducts"), nico_seat ("full" | "half" | "elias"), nico_who (who was asking round the bunks), nico_two ("named" |
-//   "kept" | "told"), nico_three ("in" | "line" | "cut"), nico_end ("chair" | "works" | "wall" | "lost"); declared supplies, integrity and cohesion; small trust.
+//   "kept" | "told"), nico_three ("in" | "line" | "cut"), nico_end ("chair" | "works" | "wall" | "lost"); small trust. The ship's numbers move at the fan only (GUEST_NUMBERS), like any other order.
 // DEATH EXPOSURE: none of the crew. Nico himself can die of one order, in nico_fans, and only if he has never worked in the ducts; the button says so. He isn't in
 //   the crew list, so kill() doesn't know him: nico_end "lost" is his death, and every later line reads it.
 // DEAD SPEECH/APPEARANCE: every line is gated by isAlive, and Nico says nothing once nico_end is "lost".
@@ -24,8 +24,13 @@ const NICO_ANSWERS = {
   nico_one: ["bought", "breakfast", "ducts"], nico_seat: ["full", "half", "elias"], nico_who: LIVING_CREW_KEYS,
   nico_two: ["named", "kept", "told"], nico_three: ["in", "line", "cut"], nico_end: ["chair", "works", "wall", "lost"]
 };
+// What the one big order of each guest does to hull, cohesion and supplies (BIG_NUMBERS, src/big-orders.js). Everything else with them is talk.
+const GUEST_NUMBERS = {
+  nico_fans: { by: c => (c.flag || {}).nico_end || (c.flag || {}).nico_three, in: [6, -3, 0], lost: [6, -12, 0], line: [-3, 6, -4], cut: [-10, 4, 0] }
+};
 const nicoHere = () => state.flags.side_long === "nico";
-LATER_SCENES.nico_found = { due: id => nicoHere() && NICO_PLACES.found.includes(id) && !state.flags.nico_one };
+// He is found in the same way when Gabriel is aboard too; the rest of that run is in src/two-men.js.
+LATER_SCENES.nico_found = { due: id => (nicoHere() || state.flags.side_long === "two_men") && NICO_PLACES.found.includes(id) && !state.flags.nico_one };
 LATER_SCENES.nico_heard = { due: id => nicoHere() && NICO_PLACES.heard.includes(id) && !!state.flags.nico_seat && !state.flags.nico_two && !!nicoAsker() };
 LATER_SCENES.nico_fans = { due: id => nicoHere() && NICO_PLACES.fans.includes(id) && !!state.flags.nico_two && !state.flags.nico_three };
 
@@ -80,10 +85,18 @@ const NICO_WORDS = {
 };
 const nicoMet = () => !!state.flags.nico_seat;
 function nicoWord(who) { return nicoMet() && NICO_WORDS[who] ? NICO_WORDS[who][state.flags.nico_end === "lost" ? 1 : 0] : ""; }
-// At the last supper he has a hand up too, or there's a gap by the door.
-function nicoText(id, raw) {
-  if (id !== "faction_split" || !nicoMet()) return raw;
-  return beforeQuestion(raw, state.flags.nico_end === "lost" ? `Nobody has sat down by the door. That was where Nico used to stand, and wait to be asked.` : `Nico has a hand up too. Nobody has told him whether he gets a vote.`, true);
+// One line of his in four of the big decisions, while he's aboard (guestText, src/two-men.js).
+const NICO_LINES = {
+  vault_sacrifice: () => `Nico: My old wall's in the ring. I'm only saying. I don't get a vote.`,
+  act3_reckoning_heading: () => `Nico: I did longer than that in a wall. But I'd peaches, and I could hear people.`,
+  act3_crisis_declare: () => `Nico: I could go up through the ducts, and look at the vault for you. Nobody ever asks what it's like in there. It's horrible.`,
+  faction_split: () => `Nico has a hand up too. Nobody has told him whether he gets a vote.`,
+  landfall_threshold: () => isAlive("elias") ? `Nico: Elias carried me in. I don't suppose that he'd carry me out.` : ""
+};
+const nicoLost = () => state.flags.nico_end === "lost";
+function nicoLine(id) {
+  if (!nicoMet() || !NICO_LINES[id]) return "";
+  return !nicoLost() ? NICO_LINES[id]() : id === "faction_split" ? `Nobody has sat down by the door. That was where Nico used to stand, and wait to be asked.` : "";
 }
 
 // What the endings say about him. Text only.
@@ -112,10 +125,10 @@ registerScenes({
     get choices() {
       const who = nicoSecret(), next = "nico_table";
       return [
-        ...(who ? [{ text: "Buy what he knows. It costs a week of dinners.", next, effects: { supplies: -4, cohesion: -2 }, trust: { [who]: 4 }, flag: { nico_one: "bought" }, reply: NICO_SECRETS[who] }] : []),
-        { text: "Take him to breakfast. They should all meet him.", next, effects: { cohesion: 3, ...spareable("supplies", 2) }, flag: { nico_one: "breakfast" },
+        ...(who ? [{ text: "Buy what he knows. He gets your dinners for a week.", next, trust: { [who]: 4 }, flag: { nico_one: "bought" }, reply: NICO_SECRETS[who] }] : []),
+        { text: "Take him to breakfast. They should all meet him.", next, flag: { nico_one: "breakfast" },
           reply: [`Nico: Now? I've got peach on my shirt.`] },
-        { text: "Put him to work first. He fits in the ducts.", next, effects: { integrity: 4, ...spareable("cohesion", 3) }, flag: { nico_one: "ducts" },
+        { text: "Put him to work first. He fits in the ducts.", next, flag: { nico_one: "ducts" },
           reply: [`Nico: In there? With the fans on?`, `He's in there for two days. He clears three filters that nobody else could reach, and he sings. So everybody has heard him before you've told them that he exists.`] }
       ];
     }
@@ -135,11 +148,11 @@ registerScenes({
     get choices() {
       const next = "later_back";
       return [
-        { text: "Give him a full plate. He's hungry.", next, effects: { supplies: -4, cohesion: 3 }, flag: { nico_seat: "full" },
+        { text: "Give him a full plate. He's hungry.", next, flag: { nico_seat: "full" },
           reply: [isAlive("lena") ? { who: "lena", text: `Lena: Slowly. You've lived on syrup since the launch. And then I want to see those teeth.` } : `He eats it standing up, very fast, with one hand round the plate.`] },
-        { text: "Half a plate. He works for the rest.", next, effects: { integrity: 3, ...spareable("cohesion", 2) }, flag: { nico_seat: "half" },
+        { text: "Half a plate. He works for the rest.", next, flag: { nico_seat: "half" },
           reply: [isAlive("mira") ? { who: "mira", text: `Mira: Stand still. Forty-one centimeters across the shoulders. He fits in the main duct. I want him at six.` } : `You measure him across the shoulders. He fits in the main duct. He starts at six.`, `Nico: Six in the morning? There's one of those?`] },
-        ...(isAlive("elias") ? [{ text: "Let Elias decide. He carried him in.", next, effects: { ...spareable("supplies", 3) }, trust: { elias: 5 }, flag: { nico_seat: "elias" },
+        ...(isAlive("elias") ? [{ text: "Let Elias decide. He carried him in.", next, trust: { elias: 5 }, flag: { nico_seat: "elias" },
           reply: [{ who: "elias", text: `Elias: He eats what I eat. He sleeps where I can see him.` }, `Nico gets the bunk next to his. Elias doesn't close his eyes for two nights, and he's slow on his rounds all week.`] }] : [])
       ];
     }
@@ -161,11 +174,11 @@ registerScenes({
     get choices() {
       const who = state.flags.nico_who, name = crewFirstName(who), next = "later_back";
       return !who ? [{ text: "\"No. Go to bed.\"", next, flag: { nico_two: "kept" } }] : [
-        { text: "\"Yes. Who is it?\"", next, effects: { supplies: 3, ...spareable("cohesion", 4) }, trust: { [who]: -6 }, flag: { nico_two: "named" },
+        { text: "\"Yes. Who is it?\"", next, trust: { [who]: -6 }, flag: { nico_two: "named" },
           reply: [`Nico: It's ${name}. I wish you hadn't asked me.`, `You move the key to the stores into your own pocket. Nothing goes missing after that. ${name} sees you do it, and knows who talked.`] },
-        { text: "\"No. Keep it to yourself.\"", next, effects: { ...spareable("integrity", 3) }, flag: { nico_two: "kept" },
-          reply: [`Nico: You're better at this than they think.`, `You lie awake, and go through them one by one. In the morning you're so tired that you sign for the wrong valve, and it costs you some hull.`] },
-        { text: "Ask them yourself, at supper.", next, effects: { cohesion: 4, ...spareable("supplies", 3) }, trust: { [who]: 4 }, flag: { nico_two: "told" },
+        { text: "\"No. Keep it to yourself.\"", next, flag: { nico_two: "kept" },
+          reply: [`Nico: You're better at this than they think.`, `You lie awake, and go through them one by one. In the morning you can't look at any of them, and every one of them asks you what's wrong.`] },
+        { text: "Ask them yourself, at supper.", next, trust: { [who]: 4 }, flag: { nico_two: "told" },
           reply: [`You say it over the beans. Should somebody else be giving the orders? You can hear the pump.`, { who, text: NICO_OWNS_UP[who] }, `Then everybody works out who told you, and they look at Nico. That night he moves back into the wall. The peaches start to go again.`] }
       ];
     }
@@ -185,13 +198,13 @@ registerScenes({
     get choices() {
       return [
         nicoKnowsDucts()
-          ? { text: "Send him in. He knows the way.", next: "nico_last", effects: { integrity: 4, ...spareable("cohesion", 2) }, flag: { nico_three: "in" },
+          ? { text: "Send him in. He knows the way.", next: "nico_last", flag: { nico_three: "in" },
             reply: [`It takes him three minutes and fifty seconds. The drum comes out first, and then Nico, holding his hand under his arm. The fan has had the end of one finger.`, `Nico: If anybody asks, it was a shark.`] }
-          : { text: "Send him in. He may not come back.", next: "nico_gone", effects: { integrity: 4, ...spareable("cohesion", 6) }, flag: { nico_three: "in", nico_end: "lost" },
+          : { text: "Send him in. He may not come back.", next: "nico_gone", flag: { nico_three: "in", nico_end: "lost" },
             reply: [`You hear him go round the bend, talking. Then you hear the drum come loose.`, `Nico: Got it! I've got it. How long have I`, `The fan starts.`] },
-        { text: "Go in behind him. Hold his foot.", next: "nico_last", effects: { cohesion: 3, ...spareable("supplies", 3), ...spareable("integrity", 3) }, flag: { nico_three: "line" },
+        { text: "Go in behind him. Hold his foot.", next: "nico_last", flag: { nico_three: "line" },
           reply: [`You only get as far as the bend. He goes on from there, and you lie in the dark with his ankle in your hand, counting. At four minutes you pull.`, `He comes out without the drum. The fan chews it up, and it's never the same again. You're both in medbay for three days, breathing dust.`] },
-        { text: "Nobody goes. Cut the duct open.", next: "nico_last", effects: { ...spareable("integrity", 7) }, flag: { nico_three: "cut" },
+        { text: "Nobody goes. Cut the duct open.", next: "nico_last", flag: { nico_three: "cut" },
           reply: [`It takes nine hours, and everybody has a headache by the end. There's a hole in the main duct that you could drive a cart through.`, `Nico: I'd have gone, you know.`] }
       ];
     }
@@ -212,9 +225,9 @@ registerScenes({
     get choices() {
       const next = "later_back";
       return [
-        { text: "\"You're crew. Sit down.\"", next, effects: { cohesion: 5, ...spareable("supplies", 5) }, flag: { nico_end: "chair" }, remember: "Found Nico in the wall, and gave him a chair.",
+        { text: "\"You're crew. Sit down.\"", next, flag: { nico_end: "chair" }, remember: "Found Nico in the wall, and gave him a chair.",
           reply: [`Ship: WELCOME ABOARD. YOU ARE LATE.`, `He takes the chair by the door, and he sits on the very edge of it. It's another full share, every day from now on.`, ...(isAlive("elias") ? [{ who: "elias", text: `Elias: He's still not getting a key.` }] : [])] },
-        { text: "\"You're a passenger. You work.\"", next, effects: { integrity: 4, ...spareable("cohesion", 2) }, flag: { nico_end: "works" }, remember: "Found Nico in the wall, and gave him a job.",
+        { text: "\"You're a passenger. You work.\"", next, flag: { nico_end: "works" }, remember: "Found Nico in the wall, and gave him a job.",
           reply: [`He gets a bunk, a broom, and a list. He reads the list twice.`, `Nico: I've never had a job. When does it stop?`] },
         { text: "\"Nobody. We never saw you.\"", next, flag: { nico_end: "wall" }, remember: "Found Nico in the wall, and let him keep it.",
           reply: [`Ship: I SEE. THEN I SHALL GO ON NOT LIKING TO SAY.`, `He grins at you. In the morning his bunk is empty, and so is a tin of peaches.`] }
@@ -237,9 +250,9 @@ registerScenes({
     get choices() {
       const next = "later_back";
       return [
-        { text: "Give everything back to them.", next, effects: { cohesion: 3 }, remember: "Sent Nico into the duct, and gave back what he'd taken.",
+        { text: "Give everything back to them.", next, remember: "Sent Nico into the duct, and gave back what he'd taken.",
           reply: [`Nobody had missed any of it. They all say that they had. You put the peaches in the duct, just past the bend.`] },
-        { text: "Leave it there. Put the panel back.", next, effects: { integrity: 2 }, remember: "Sent Nico into the duct, and shut up his wall.",
+        { text: "Leave it there. Put the panel back.", next, remember: "Sent Nico into the duct, and shut up his wall.",
           reply: [`You put in all four screws. You leave the peaches in the duct, just past the bend.`] }
       ];
     }

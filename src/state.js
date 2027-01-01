@@ -397,7 +397,10 @@ function eventHandoff(id) {
 //   older save; matter_was (last run's); matter_one, matter_two and matter_end (MATTERS lists the answers). Read by that
 //   group and the endings.
 // SUN-NICO-TRIAL-01, src/nico.js: nico_one, nico_seat, nico_who, nico_two, nico_three and nico_end (NICO_ANSWERS lists the answers), only in a
-//   run whose side_long is "nico". Read by that group and the endings.
+//   run whose side_long is "nico" or "two_men". Read by that group, src/two-men.js and the endings.
+// SUN-GABRIEL-TRIAL-01, src/gabriel.js: gabriel_truth (drawn with the run), gabriel_one, gabriel_seat, gabriel_two, gabriel_who, gabriel_three, gabriel_letter and
+//   gabriel_end (GABRIEL_ANSWERS lists the answers), only in a run whose side_long is "gabriel" or "two_men". Read by that group, src/two-men.js and the endings.
+// SUN-TWO-MEN-TRIAL-01, src/two-men.js: two_one, two_two and two_end (TWO_ANSWERS), only in a run whose side_long is "two_men".
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // SUN-OTHER-SIDE-01: crisis is "cut" | "vent" | "self", or "lent" in every second run (the ship's air given to the ring; torchInside, src/scenes-02.js).
 // SUN-BEHIND-VAULT-01: vault_sacrifice is "living" | "future" | "split", or "behind" in every second run; behind ("garden" | "curtain" | "flat") is what came in

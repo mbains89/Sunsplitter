@@ -34,12 +34,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       if (!resumeGame() || state.scene !== scene || JSON.stringify(Object.keys(NICO_ANSWERS).map(k => state.flags[k] || "")) !== flagsNow) errors.push(at + ": Continue lost something after " + c.text); }
   }
   LATER_SCENES.lull.due = lull;
-  for (const end of NICO_ANSWERS.nico_end) { start({}, { nico_end: end }); const line = nicoEndingLine(); if (!line || !endingLeftAboard("Still Burning").includes(line)) errors.push("no ending line: " + end); lines.add(line); }
+  for (const end of NICO_ANSWERS.nico_end) { start({}, { nico_end: end }); const line = guestsEndingLine(); if (!line || !endingLeftAboard("Still Burning").includes(line)) errors.push("no ending line: " + end); lines.add(line); }
   // Outside his own scenes: on every sheet, at the last supper and on the shelf, in a run that has him, and in no other.
   for (const end of ["", "chair", "lost"]) { start({}, { priority: "ration", nico_one: "ducts", nico_seat: "full", nico_two: "kept", nico_three: "in", ...(end && { nico_end: end }) });
     for (const w of CREW) { const said = crewWord(w, "nico"); if (!said || broken(said) || said !== NICO_WORDS[w][end === "lost" ? 1 : 0]) errors.push("nothing to say about him: " + w + " " + end); if (w === "sela" && /[a-z]'(t|s|re|ve|ll|d|m)\\b/.test(said.replace(/somebody's/, ""))) errors.push("Sela shortens a word"); }
-    if (!/Nico/.test(nicoText("faction_split", "One.\\n\\nTwo?")) || !/Two\\?$/.test(nicoText("faction_split", "One.\\n\\nTwo?"))) errors.push("the supper forgets him"); if (KEEPSAKES.filter(k => k[1](state.flags) && /each tin/.test(k[2])).length > 1) errors.push("two tins"); }
-  start({}, { side_long: "sofa", priority: "ration" }); if (crewWord("lena", "nico") || nicoText("faction_split", "x") !== "x") errors.push("he's known in a run without him");
+    if (!/Nico/.test(guestText("faction_split", "One.\\n\\nTwo?")) || !/Two\\?$/.test(guestText("faction_split", "One.\\n\\nTwo?"))) errors.push("the supper forgets him"); if (KEEPSAKES.filter(k => k[1](state.flags) && /each tin/.test(k[2])).length > 1) errors.push("two tins"); }
+  start({}, { side_long: "sofa", priority: "ration" }); if (crewWord("lena", "nico") || guestText("faction_split", "x") !== "x") errors.push("he's known in a run without him");
   const runs = { runs: 0, found: 0, heard: 0, fans: 0, ends: {} };
   for (let run = 0; run < 48; run++) { Math.random = seededRandom(4000 + run * 7919); localStorage.clear(); resetRunState(); beginFreshCampaign({ persist: false }); cancelCinematic();
     const his = run % 6 !== 5; if (his) { state.flags.side_long = "nico"; delete state.flags.matter; } else if (state.flags.side_long === "nico") continue; showScene("wake"); let lost = false;

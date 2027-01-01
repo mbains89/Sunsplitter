@@ -468,7 +468,7 @@ function validImportedSnapshot(data) {
     place_back: Object.keys(PLACES_BACK), place_did: ["first", "second"], // SUN-PLACES-BACK-01
     // SUN-SMALL-MATTERS-01 (L-067)
     matter: Object.keys(MATTERS), matter_was: Object.keys(MATTERS), ...Object.fromEntries(["one", "two", "end"].map(part => [`matter_${part}`, Object.values(MATTERS).flatMap(m => m[part])])),
-    ...NICO_ANSWERS, // SUN-NICO-TRIAL-01
+    ...NICO_ANSWERS, ...GABRIEL_ANSWERS, ...TWO_ANSWERS, // SUN-NICO-TRIAL-01, SUN-GABRIEL-TRIAL-01, SUN-TWO-MEN-TRIAL-01
     // SUN-RESCUE-TROUBLE-01 (L-067)
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),

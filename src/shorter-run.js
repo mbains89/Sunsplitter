@@ -10,7 +10,8 @@ const SIDE_MANY = ["aside", "life"]; // six stories behind each of these, so one
 const SIDE_LONG = {
   sofa: ["sofa", "sofa_new", "sofa_out"], tap: ["tap", "tap_part"], rob: ["rob", "rob_back", "rob_left"], lander: ["lander", "lander_down"],
   roll: ["roll_one", "roll_two", "roll_three"], dream: ["dream_one", "dream_two", "dream_three"], tooth: ["tooth_one", "tooth_two", "tooth_three"],
-  ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], nico: ["nico_found", "nico_heard", "nico_fans"], secret: [], voice: [], interrupt: []
+  ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], nico: ["nico_heard", "nico_fans"], // nico_found is in two of them, and has a guard of its own
+  gabriel: ["gabriel_found", "gabriel_clue", "gabriel_torch"], two_men: ["two_door", "two_fire"], secret: [], voice: [], interrupt: []
 };
 const SIDE_SMALL = { vote: ["hands_after"], names: ["names_up"], both: ["both_right"], frame: ["frame_twice"], farewell: ["farewell"], count: ["vault_count", "water_joint"],
   did: ["ship_did"], chart: [], night: [] };
@@ -43,7 +44,7 @@ function drawBigOrders() {
   // The notes on your door are an evening with somebody already, so a run that has them has no other side story in its first days.
   const lastEarly = was.find(key => key in SIDE_EARLY), early = Object.keys(SIDE_EARLY).filter(key => key !== "almost" && (!lastEarly || SIDE_MANY.includes(key) !== SIDE_MANY.includes(lastEarly)));
   f.early_side = flagList("lives_draw").includes("almost") ? "almost" : pick(early, was);
-  f.side_long = pick(Object.keys(SIDE_LONG), was);
+  f.side_long = pick(Object.keys(SIDE_LONG).filter(key => key !== "two_men" || was.includes("nico") || was.includes("gabriel")), was); // both men only after a run with one of them
   f.side_small = pick(Object.keys(SIDE_SMALL), was);
   // SUN-LATE-BOAT-PAYS-01: where Sela's card leads is the second run's, when the card has been read once. It used to be left to chance.
   const turns = Object.keys(SIDE_TURN).filter(key => key !== "boat" || was.length || f.day), turn = pick(turns, was);
@@ -55,6 +56,7 @@ function drawBigOrders() {
   f.own = own.filter(key => key !== gives).join("-");
   if (f.round === "1" && !f.day && !was.length) f.calm = "on"; // SUN-FEWER-EMERGENCIES-01, src/first-run.js
   drawAlarms(); // SUN-OTHER-FOUR-01, src/whose-alarms.js
+  if (["gabriel", "two_men"].includes(f.side_long)) gabrielDraw(); // whether he knew
   if (MATTERS[f.side_long]) f.matter = f.side_long; else delete f.matter;
   // Something goes wrong at one of the three rescues, not at all of them.
   const trouble = drawnOrder(Object.keys(RESCUE_TROUBLES)).split("-")[0];
