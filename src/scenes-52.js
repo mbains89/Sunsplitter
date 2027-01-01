@@ -13,7 +13,7 @@ function mealAsks() {
   return "\n\n" + (toldAgain() ? `Tomas: ${name} goes up on watch in five minutes, and that's another supper eaten standing up. There's one place left on this bench, and there are two of you. Who has it?`
     : `Tomas: It's ${name}'s watch again in five minutes, and ${he ? "he" : "she"} hasn't once sat down to ${he ? "his" : "her"} supper in here. I've kept a place for you as well. Who goes?`);
 }
-function mealVoices(say) { return voicesInTurn(say, 4, [livesMealLine() && "elias", /pepper/.test(say.amara) && "amara"]); }
+function mealVoices(say) { return voicesInTurn(say, 3, [livesMealLine() && "elias", /pepper/.test(say.amara) && "amara"]); }
 
 registerScenes({
 
@@ -29,17 +29,15 @@ registerScenes({
 
 Tomas puts out his hand without turning round, and Jiro puts a wrench in it. ${bayBare() ? `"The galley pump wants bleeding in forty minutes," says Jiro. The pump is nothing to do with him. He has just started to keep track of what Tomas looks after.` : `"The third rack wants water in forty minutes," says Jiro. The racks are nothing to do with him. He has just started to keep track of them.`}
 
-Nobody's going to say sorry. You can tell that from the hatch.
-
 "I used to lie there and work out where you'd got to," says Tomas. He says it to a crate. "Every night. I've stopped now. I sleep better."
 
 Jiro thinks about that. "I'd have told you," he says. "I didn't know either."
 
-Then there's only one crate left, and it takes two. They pick it up. They aren't the same height. They come out sideways, arguing about which of them has the heavy end.`;
+Then there's only one crate left, and it takes two. They come out sideways, arguing about which of them has the heavy end.`;
     },
     choices: [
       { text: "Leave them to it.", flag: { said_corner: "left" }, next: "act3_spine_next", reply: [`You leave them to it. From the far end of the corridor you can still hear the argument about the weight. Neither of them is winning, and neither of them wants to.`] },
-      { text: "Carry the third corner.", flag: { said_corner: "carried" }, next: "act3_spine_next", reply: [`You take the third corner without asking.`, { who: "jiro", text: `"Load per person down a third," Jiro reports, flat. "The argument about the weight continues at the same volume."` }, { who: "tomas", text: `Tomas takes some of the weight off your corner when he thinks you are not looking.` }] }
+      { text: "Carry the third corner.", flag: { said_corner: "carried" }, next: "act3_spine_next", reply: [{ who: "jiro", text: `"Load per person down a third," Jiro reports, flat. "The argument about the weight continues at the same volume."` }] }
     ]
   },
 
@@ -105,7 +103,7 @@ He squares up the report with the edge of the desk. After that it's "Commander,"
 His hatch is open when you go by that night. There's a jacket on the table, torn at the shoulder, with his sewing kit next to it. The kit's shut.`;
     },
     choices: [ // SUN-WEAKEST-TEN-02: he still says it once (L-020). Going in gets you no more words out of him.
-      { text: "Go in. Hold the edge for him.", flag: { said_open: "in" }, next: "faction_split", reply: [{ who: "elias", text: `You hold the torn shoulder flat. Elias opens the kit. He threads the needle, and he gets as far as that. After a while he folds the jacket over it, and shuts the lid. "Commander," he says. He doesn't ask you to go, so you don't.` }] },
+      { text: "Go in. Hold the edge for him.", flag: { said_open: "in" }, next: "faction_split", reply: [{ who: "elias", text: `Elias threads the needle, and he gets as far as that. After a while he shuts the lid. "Commander," he says. He doesn't ask you to go, so you don't.` }] },
       { text: "Go on past.", flag: { said_open: "past" }, next: "faction_split" }
     ]
   },
@@ -127,11 +125,11 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
   //   small affinity nudge; no resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to act3_reckoning_pattern when either is
   //   dead (onEnter + living-cast contract); Rourke is named as a chart entry, never speaks.
-  // IMAGE: REUSE images/corridor_pressure_2.jpg (Tomas in the frosted corridor; face-gated to Tomas;
-  //   no baked text). Lena is out of frame. No new art.
+  // IMAGE: REUSE images/medbay_dim_empty.jpg (people-free), SUN-BETTER-PICTURES-01: they talk
+  //   at her board in medbay, not in a corridor.
   // ═════════════════════════════════════════════════════════════════
   pair_triage_chart: {
-    image: "images/corridor_pressure_2.jpg",
+    image: "images/medbay_dim_empty.jpg",
     onEnter: () => {
       if (!isAlive("lena") || !isAlive("tomas")) return "act3_reckoning_pattern";
     },
@@ -154,10 +152,6 @@ Lena: I knew at minute one. I went on knowing it for forty-two more. Put the min
 Lena: He had a chest full of the docking ring. He'd have died of it whoever was in charge.`;
       t += `
 
-Tomas: I count everybody who was ever on the ship. I don't take people off because they've died.
-
-Lena turns the board face down.
-
 Lena: Mine's for people that I can do something about. So whose list is the right one, Commander?`;
       return t;
     },
@@ -171,8 +165,8 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
             `Lena turns the board round again. She looks at the line for a bit, and runs her thumb along it, from one end to the other.`] },
         { text: "\"Tomas's is. Put Rourke on it, by name.\"", next: "act3_reckoning_pattern", flag: { pair_triage: "count" }, affinity: { tomas: 2, lena: -1 },
           remember: "put Rourke in Tomas's count by name, in Lena's margin",
-          reply: [`Lena turns the board back, and writes it in the margin: Marcus Rourke. She has to write it quite small. "It won't do him any good," she says.`,
-            `"It isn't for him," says Tomas. He copies it onto his own list, with a stub of pencil, and holds it up close to his eyes to check. "${state.dead.length > 1 ? "It's longer than I'd like" : "That's one"}," he says. "Thank you${own ? `." He says your name after it.` : `, Commander." He hasn't thanked you before.`}`] },
+          reply: [`Lena writes it in the margin: Marcus Rourke. "It won't do him any good," she says.`,
+            `"It isn't for him," says Tomas. He copies it onto his own list. "${state.dead.length > 1 ? "It's longer than I'd like" : "That's one"}," he says. "Thank you${own ? `." He says your name after it.` : `, Commander." He hasn't thanked you before.`}`] },
         { text: "\"Keep one each.\"", next: "act3_reckoning_pattern", flag: { pair_triage: "open" },
           remember: "left Lena's chart and Tomas's count to disagree about Rourke",
           reply: [`You tell them that they can have one each. Tomas thinks it over. He puts his in his pocket, and goes. Lena turns the board back the right way.`,
@@ -202,7 +196,7 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       const mem = state.flags.ship_memory;
       const spend = mem === "jury_rig" ? "the halves" : "the ten days";
       // SUN-PAIR-WORDS-01: the same quarrel, in words that somebody would say.
-      let t = `Elias is checking the Deck 4 door, the way he does every watch. Tomas has come down from the galley with the slate that he keeps the food on.\n\n`;
+      let t = `Elias is checking the Deck 4 door, and Tomas has come down with the slate that he keeps the food on.\n\n`;
       if (mem === "open_wound") {
         t += `Tomas: We ate the ten days of paste that was meant for that seal. I'd have done the same. It still has to go down as eaten.\n\n`;
         t += `Elias: There's a hole behind this, where a seal ought to be. I slept next to it. I know what it sounds like.\n\n`;
@@ -210,16 +204,15 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
         t += `Tomas: Half the paste, and half a patch. So people are hungry, and they aren't safe either.\n\n`;
         t += `Elias: It's a thin patch. It'll go. You'll hear about it from me, and I'll tell you which section.\n\n`;
       } else {
-        t += `Tomas: Ten days of paste went into that patch. That's thirty meals for every one of us. I'm not saying that it was wrong. I'm asking who I write it down to.\n\n`;
+        t += `Tomas: Ten days of paste went into that patch. I'm not saying that it was wrong. I'm asking who I write it down to.\n\n`;
         t += `Elias: The seal holds. I've checked it twice today.\n\n`;
       }
       if (state.flags.ship_interrupt === "deferred") {
         t += `Elias: It made a noise, the last time it moved. Somebody was late answering. That's written down too.\n\n`;
       }
-      t += `Tomas: Somebody pays for ${spend} in the end. There's a column here for every person aboard. I'd like to put it under their names.\n\n`;
+      t += `Tomas: Somebody pays for ${spend} in the end. I'd like to put it under people's names.\n\n`;
       t += `Elias: Put it under the bulkhead. A bulkhead won't mind. People mind.\n\n`;
-      t += `Tomas: That's why.\n\n`;
-      t += `They both look at you. Tomas has the chalk out. Who does it go under?`;
+      t += `Tomas: That's why. Who does it go under, Commander?`;
       return t;
     },
     get choices() {
@@ -227,13 +220,12 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       return [
         { text: "Put it under the bulkhead. Leave people out of it.", next: "act3_spine_next", flag: { pair_seal: "bulkhead" }, affinity: { elias: 2, tomas: -1 },
           remember: "ruled the Deck 4 feedstock a bulkhead line, not a name",
-          reply: [`"Bulkhead," says Elias. He takes his hand off the door, and he goes on with his round.`,
-            `Tomas writes it at the bottom, under the last name. It's the shortest thing on the slate. "I've put it down, Commander," he says. "When it eats something, I'll put that down as well."`] },
+          reply: [`Tomas writes BULKHEAD at the bottom, under the last name. "I've put it down, Commander," he says. "When it eats something, I'll put that down as well."`] },
         { text: `Put ${spend} under people's names.`, next: "act3_spine_next", flag: { pair_seal: "names" }, affinity: { tomas: 2, elias: -1 },
           remember: "put the Deck 4 feedstock on Tomas's slate under names",
-          reply: [`Tomas writes it down name by name, with the days next to each one. It takes him some time. Elias stands and watches him do it.`,
+          reply: [`Tomas writes it down name by name, with the days next to each one.`,
             `"That slate doesn't hold any air in," says Elias. "This does. Look at it when you go by." He goes on with his round.`,
-            `Tomas gets to the end of the column. Then he puts his own hand flat on the door, to see what it is that Elias does. "It's cold," he says.`] },
+            `Tomas puts his own hand flat on the door, to see what it is that Elias does. "It's cold," he says.`] },
         { text: "Write it down both ways. You won't choose.", next: "act3_spine_next", flag: { pair_seal: "both" },
           remember: "left Elias's dog and Tomas's slate both open on Deck 4",
           reply: [`So it's written down in two places, in two different ways. Tomas goes off with the slate under his arm. Elias gives the dog a quarter turn that it doesn't need.`,
@@ -261,20 +253,18 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
     get text() {
       if (!isAlive("mira") || !isAlive("jiro")) return `The records bay is dark. The boards keep working.`;
       // SUN-PAIR-WORDS-01: the same quarrel, in words that somebody would say.
-      let t = `Mira and Jiro are in the records bay, with their elbows touching, because there's only the one screen. The burn that fetched him still has to go in the log. They can't agree how to write it.\n\n`;
+      let t = `Mira and Jiro are in the records bay, with their elbows touching. The burn that fetched him still has to go in the log, and they can't agree how to write it.\n\n`;
       if (state.flags.burn_unverified) {
-        t += `Mira: I did finish checking the burn. I finished after we'd flown it. The numbers were eleven days old, and that's why we can't be sure where we are.\n\n`;
+        t += `Mira: I did finish checking the burn. I finished after we'd flown it. The numbers were eleven days old, and whoever opens this next ought to know that.\n\n`;
         t += `Jiro: I don't need to know why. I need to know how far out we could be. In meters, if you've got it.\n\n`;
-        t += `Mira: Then whoever opens this next will see how far, and there'll be no reason next to it, and it's got my name at the top.\n\n`;
       } else if (state.flags.margin_spent_extra) {
-        t += `Mira: The numbers were checked, and they were right. We lost fuel because the ship spent a day arguing before it would burn.\n\n`;
-        t += `Jiro: I flew that by hand. Eight corrections, six hours apart. I can tell you to the meter what it cost. It's one number, and I'd like to write it down.\n\n`;
-        t += `Mira: If you write it down without the reason, whoever reads it next is going to blame my numbers.\n\n`;
+        t += `Mira: We lost fuel because the ship spent a day arguing before it would burn. Leave that out, and whoever reads it next is going to blame my numbers.\n\n`;
+        t += `Jiro: I flew that by hand. Eight corrections, six hours apart. I can tell you to the meter what it cost. It's one number.\n\n`;
       } else {
         t += `Mira: Ninety-four percent. I told you that before the burn. It hasn't changed.\n\n`;
         t += `Jiro: What's the other six, in kilometers? I can't steer by a percent.\n\n`;
-        t += `Mira: I can work it out. But the ninety-four's the answer. The rest is only arithmetic.\n\n`;
-        t += `Jiro: It took thirty-eight minutes of my air to get that answer. I was counting them. I'd like it in something that I can measure.\n\n`;
+        t += `Mira: I can work it out. But the ninety-four's the answer.\n\n`;
+        t += `Jiro: It took thirty-eight minutes of my air to get that answer. I'd like it in something that I can measure.\n\n`;
       }
       t += `Mira: It goes in the log tonight. How do we write it, Commander?`;
       return t;
@@ -285,8 +275,8 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
         { text: rootCause ? "Mira's way. The number, and the reason for it." : "Mira's way. Ninety-four percent, and that's all.", next: "act3_spine_next", flag: { pair_burn: "finding" }, affinity: { mira: 2, jiro: -1 },
           remember: rootCause ? "logged the burn as Mira's fault report, root cause and figure" : "logged the burn as Mira's finding, ninety-four and nothing under it",
           reply: [rootCause ? `Mira types it in. There's the figure, and there's the reason under it, in her own words, with the time.` : `Mira types it in. There's the figure, with the time, and there's nothing under it.`,
-            rootCause ? `Jiro reads it once. "The reason's yours," he says. "I'm only going to use the top line." He copies the top line onto the back of his hand.`
-              : `Jiro reads it once. "I'll do the kilometers myself, then," he says. He does them on the back of his hand. It takes him about a minute, and Mira checks it upside down.`] },
+            rootCause ? `Jiro reads it once. "The reason's yours," he says. "I'm only going to use the top line." He copies it onto the back of his hand.`
+              : `"I'll do the kilometers myself, then," says Jiro. He does them on the back of his hand, and Mira checks it upside down.`] },
         { text: rootCause ? "Jiro's way. How far, to the meter, and no reason." : "Jiro's way. How far, to the meter.", next: "act3_spine_next", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 },
           remember: "logged the burn as Jiro's width, nothing under it",
           reply: [!state.flags.burn_unverified && state.flags.margin_spent_extra ? `Jiro types it in himself, to the meter. He checks it once against his slate, and then he checks it against Mira's face.` : `Mira reads it out, and Jiro types it in, to the meter. He looks at it for a while. It's a good deal smaller than he'd been afraid of.`,
@@ -295,8 +285,8 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
             `"We're in the same place that we were before," says Jiro. "I only know it better."`] },
         { text: "Both ways. Let the log disagree with itself.", next: "act3_spine_next", flag: { pair_burn: "both" },
           remember: "let the burn stand in two logs that disagree",
-          reply: [`So there are two entries, at the same minute. Hers has ${rootCause ? "a figure and a reason" : "a percentage"}. His has a distance.`,
-            `"The log disagrees with itself now," says Mira. "That's accurate." She moves up, so that he can get at the keys.`,
+          reply: [`There are two entries. Hers has ${rootCause ? "a figure and a reason" : "a percentage"}. His has a distance.`,
+            `"The log disagrees with itself now," says Mira. "That's accurate."`,
             `Jiro types with two fingers. "Ask us again on day one hundred and eighty-one," he says.`] }
       ];
     }
@@ -323,17 +313,13 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       if (!isAlive("jiro") || !isAlive("vess")) return `The tracker board is dark. The boards keep working.`;
       if (toldAgain()) return TOLD_AGAIN.pair_fix_track(); // SUN-SECOND-TELLING-05
       // SUN-PAIR-WORDS-02
-      const t = `Jiro and Vess don't agree about where the ship is. He has drawn one line on the tracker board. She has put her night log down next to it, and nobody had asked her to.
+      const t = `Jiro and Vess don't agree about where the ship is. He has drawn one line on the tracker board. She has put her night log down next to it.
 
 Vess: I heard your hull ID every night for eleven months. I wrote down which way it came from, and how loud it was. You went right across my sky. That's a track.
 
 Jiro: It says where you were when you heard us. This says where we are. It's good to forty kilometers.
 
-Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still had somebody to keep it.
-
-She turns round to you.
-
-Vess: I'm the one that never missed a night. Which one are we flying, Commander?`;
+Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still had somebody to keep it. Which one are we flying, Commander?`;
       return t;
     },
     choices: [
@@ -359,7 +345,7 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
   // ═══════════════════════════════════════════════════════════════
 
   warmth_meal: {
-    image: "images/hydroponics.jpg",
+    get image() { return state.flags.trays_dead ? "images/tomas_bare_racks.jpg" : "images/hydroponics.jpg"; },
     onEnter: () => {
       if (!isAlive("tomas")) return "act3_spine_next";
       state.flags.warmth_meal = true;
@@ -367,7 +353,7 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_meal(); // SUN-SECOND-TELLING-03
       let t = "";
-      if (!state.flags.trays_dead) {
+      if (!bayBare()) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);
         const cut = state.flags.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
         t += `It's the first meal that you've grown yourselves, and it steams.${cut ? ` Tomas had picked it that morning, and it was in the pot when the annex went.` : ``} Tomas serves everybody. Then he puts one bowl down on the soil, at the end of ${cut ? `the beans` : `the bed`}. "One for the soil," says Tomas. "It's owed."${deadNames.length ? ` Then he says who it's from: ${deadNames.join(", ")}.` : ``}\n\n`;
@@ -379,21 +365,21 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
         t += `\n\n`;
       }
       const say = {};
-      if (isAlive("lena")) say.lena = `Lena takes her dose on the dot, in between two mouthfuls.\n\nLena: Eat slower. You all eat as if somebody was chasing you.\n\n`;
-      if (isAlive("elias")) say.elias = `Elias eats standing up, where he can see the hatch. He has seconds. For Elias, that's a speech.\n\n${livesMealLine()}`;
-      if (isAlive("mira")) say.mira = state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." You ask her if that means she likes it. "It means that it has a flavor," says Mira. She has thirds.\n\n`;
-      if (isAlive("jiro")) say.jiro = `"${state.flags.trays_dead ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
-      if (isAlive("amara")) say.amara = `Amara's watching who passes what to whom. She fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
-      if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She counts them. She gets it right.\n\n`;
+      if (isAlive("lena")) say.lena = `Lena: Eat slower. You all eat as if somebody was chasing you.\n\n`;
+      if (isAlive("elias")) say.elias = `Elias eats standing up, where he can see the hatch. He has seconds.\n\n${livesMealLine()}`;
+      if (isAlive("mira")) say.mira = bayBare() ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." She has thirds.\n\n`;
+      if (isAlive("jiro")) say.jiro = `"${bayBare() ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
+      if (isAlive("amara")) say.amara = `Amara fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !bayBare() ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
+      if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She gets it right.\n\n`;
       if (isAlive("vess")) say.vess = `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
       return (t + mealVoices(say)).trim() + mealAsks();
     },
     get choices() {
       const who = mealWatch(), name = who && crewFirstName(who);
-      const second = { who: "tomas", text: `Tomas fills your bowl again before you can ask. "I count the seconds as well," he says, "because it's the only way that I ever find out what people think of it."` };
+      const second = { who: "tomas", text: `Tomas fills your bowl again. "I count the seconds as well," he says, "because it's the only way that I ever find out what people think of it."` };
       const back = { who: "tomas", text: `"Bring the bowl back," Tomas calls after you, "and bring yourself, some night, because I've got you down for a place."` };
       return who ? [
-        { text: `Stay and eat. ${name} goes.`, flag: { said_meal: "sat", meal_watch: who }, next: "act3_spine_next", reply: [`${name} goes, and takes the bowl along. You stay for the second pot, and for the scraping of it.`, second] },
+        { text: `Stay and eat. ${name} goes.`, flag: { said_meal: "sat", meal_watch: who }, next: "act3_spine_next", reply: [`${name} goes, and takes the bowl along.`, second] },
         { text: `Take the watch. ${name} can sit down.`, flag: { said_meal: "watch", meal_watch: who }, next: "act3_spine_next", reply: [`You take your bowl and go. Behind you there's some shoving, and then a bench creaks. That's ${name}.`, back] }
       ] : [
         { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, second] },
@@ -412,7 +398,7 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       const living = LIVING_CREW_KEYS.filter(isAlive);
       let t = `You stop just short of the corner, because there's somebody round it telling a joke.\n\n`;
       t += isAlive("vess") ? `It's Vess. She tells it half a beat late, all the way through, like somebody reading music off the page. ` : `Whoever it is keeps stopping, to see how it's going down. `;
-      t += `It's one of Rourke's. You can tell by how long it takes to get anywhere. It gets to the end, and there's a second when you think that nothing's going to happen. Then somebody laughs. It's short, and it's ugly, like something that hasn't been let out for a while.`;
+      t += `It's one of Rourke's. You can tell by how long it takes to get anywhere. Then somebody laughs. It's short, and it's ugly, like something that hasn't been let out for a while.`;
       if (living.length <= 3) {
         t += `\n\nThere used to be a whole mess hall for that. Now it takes two of them, one to tell it and one to laugh. They've managed.`;
       }
@@ -420,8 +406,8 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       return t;
     },
     choices: [
-      { text: "Stay in the dark, and listen.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know they had anybody listening.`] },
-      { text: "Go round, and sit down with them.", flag: { said_joke: "joined" }, next: "act3_spine_next", reply: [`They stop. Somebody gets up. You sit down on the deck, and you ask for that one again.`, { who: "vess", text: `Vess: From the top, Commander?\n\nShe tells it all over again, for you. She gets one of the gaps right, and it's you who makes the noise.` }] }
+      { text: "Stay in the dark, and listen.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know.`] },
+      { text: "Go round, and sit down with them.", flag: { said_joke: "joined" }, next: "act3_spine_next", reply: [`They stand up. You sit down, and after a bit they do too.`, { who: "vess", text: `Vess: From the top, Commander?\n\nShe tells it all over again, for you. She gets one of the gaps right, and it's you who makes the noise.` }] }
     ]
   },
 
@@ -432,11 +418,11 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_music(); // SUN-SECOND-TELLING-04
-      let t = `Somebody has fixed a little speaker low down on a post in the berth rows, and it's playing a dead person's music at half volume. There are two hundred fourteen berths along here. Hardly any of them was ever slept in.\n\n`;
+      let t = `Somebody has fixed a little speaker low down on a post in the berth rows, and it's playing a dead person's music at half volume. There are two hundred fourteen berths along here, and hardly any was ever slept in.\n\n`;
       if (isAlive("vess")) {
         t += `Vess is sitting on the deck at the end of the row. "Somebody ought to play them something," she says. "I used to read the manifest out, in the dark. This is better. Same job. Fewer names."\n\n`;
       } else {
-        t += `${nearlyAlone() ? "You never found out whose it was" : "Nobody will say whose it is"}. It's on a timer, off the maintenance bus. Whoever put it up wanted it to go on after they'd gone to bed.\n\n`;
+        t += `${nearlyAlone() ? "You never found out whose it was" : "Nobody will say whose it is"}. It's on a timer, so that it goes on after they've gone to bed.\n\n`;
       }
       if (isAlive("sela")) {
         t += `Sela is at the far end of the row with her eyes shut. She's keeping time with one finger.\n\n`;
@@ -447,8 +433,8 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
     },
     get choices() {
       if (musicAsked()) return [
-        { text: "Leave it on. Somebody ought to play them something.", flag: { said_track: "on" }, next: "act3_spine_next", reply: [{ who: "elias", text: `Elias: Understood. Then somebody sits here and listens for the rest.\n\nHe looks round for a chair.` }, { who: "vess", text: `Vess: Logged. Not as a complaint.` }] },
-        { text: "Off at night. Elias has to hear the hull.", flag: { said_track: "off" }, next: "act3_spine_next", reply: [{ who: "elias", text: `Elias: At ten, then.\n\nHe takes his hand off the switch. It's twenty to. He stays where he is.` }, { who: "vess", text: `Vess: I'll do the names, after ten. I still know them.` }] }
+        { text: "Leave it on. Somebody ought to play them something.", flag: { said_track: "on" }, next: "act3_spine_next", reply: [{ who: "elias", text: `Elias: Understood. Then somebody sits here and listens for the rest.\n\nHe looks round for a chair.` }] },
+        { text: "Off at night. Elias has to hear the hull.", flag: { said_track: "off" }, next: "act3_spine_next", reply: [{ who: "elias", text: `Elias: At ten, then.` }, { who: "vess", text: `Vess: I'll do the names, after ten. I still know them.` }] }
       ];
       return [
         { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until it's finished. It finishes on a long note that's too much for the little speaker. Then the next one starts, and nobody gets up to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, half a beat late. "Logged. Not as a complaint."` }] },

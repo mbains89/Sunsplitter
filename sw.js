@@ -85,9 +85,8 @@ self.addEventListener("message", event => {
 
 // For a page that was opened from the copy: something the copy hasn't got is asked for once, and not waited on for ever.
 function soon(request) {
-  const stop = new AbortController();
-  setTimeout(() => stop.abort(), SLOW);
-  return fetch(request, { signal: stop.signal });
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), SLOW);
+  return fetch(request, { signal: stop.signal }).finally(() => clearTimeout(timer)); // one that has begun to arrive isn't cut off
 }
 
 async function openPage(event) {
@@ -107,22 +106,26 @@ async function openPage(event) {
 }
 
 async function openPicture(event) {
-  const kept = await caches.open(PICTURES);
+  const kept = await caches.open(PICTURES), old = await kept.match(event.request);
   if (!fromCopy.has(event.clientId)) {
-    try {
-      // SUN-GEMINI-FULL-02: the browser stops this worker now and then, and the list of pages goes with it. For a picture that's kept, SLOW ms is the longest wait.
-      const answer = await (await kept.match(event.request) ? soon(event.request) : fetch(event.request));
-      if (answer.status === 200) {
-        const copy = answer.clone();
-        event.waitUntil((async () => {
-          const mark = stamp(copy);
-          if (!mark || mark !== stamp(await kept.match(event.request))) await kept.put(event.request, copy);
-        })().catch(() => {})); // no room: the picture is shown and not kept
-      }
+    // SUN-GEMINI-FULL-02: the browser stops this worker now and then, and the list of pages goes with it. For a picture that's kept, SLOW ms is the longest wait:
+    // then the kept one is shown, and the new one goes on arriving for the next time.
+    let timer;
+    const slow = new Promise(resolve => { if (old) timer = setTimeout(resolve, SLOW); });
+    const coming = fetch(event.request).then(async answer => {
+      if (answer.status !== 200) return answer;
+      const copy = answer.clone(), all = old && answer.clone().blob(), mark = stamp(copy);
+      if (!mark || mark !== stamp(old)) event.waitUntil(kept.put(event.request, copy).catch(() => {})); // no room: the picture is shown and not kept
+      await all;
       return answer;
-    } catch (e) { /* no connection: below */ }
+    });
+    event.waitUntil(coming.catch(() => {}));
+    try {
+      const answer = await Promise.race([coming, slow]);
+      if (answer) return answer;
+    } catch (e) { /* no connection: below */ } finally { clearTimeout(timer); }
   }
-  return await kept.match(event.request) || soon(event.request);
+  return old || soon(event.request);
 }
 
 async function openFile(event) {

@@ -17,6 +17,15 @@
     manifest: new Set(["read", "declined"]),
     changeorders: new Set(["logged", "buried"])
   };
+  const STAT_KEYS = ["survivors", "integrity", "cohesion", "supplies", "embryos"]; // what updateStats (src/state.js) moves; any other name does nothing, or locks the button for good
+  const NO_BUTTONS = ["ending_check", "act3_crisis_router"]; // the ending has its own screen, and the router always goes on
+  // The names inside a choice: meters in effects, crew in the rest.
+  function unknownNames(c) {
+    const names = value => value && typeof value === "object" ? (Array.isArray(value) ? value : Object.keys(value)) : value ? [value] : [];
+    const isStat = name => STAT_KEYS.includes(name), isCrew = name => Object.hasOwn(crew, name);
+    return Object.entries({ effects: isStat, affinity: isCrew, trust: isCrew, alive: isCrew, aliveAll: isCrew, aliveAny: isCrew })
+      .flatMap(([key, known]) => names(c[key]).filter(name => !known(name)).map(name => `${key} "${name}"`));
+  }
   function shouldRun() {
     try {
       if (typeof location !== "undefined" && /[?&]validate=1\b/.test(location.search)) return true;
@@ -24,7 +33,7 @@
     } catch (_) {}
     return false;
   }
-  function collectChoiceLists(sc, id, warnings) {
+  function collectChoiceLists(sc, id, errors, warnings) {
     let choiceList = [];
     try {
       const raw = sc.choices;
@@ -32,7 +41,8 @@
       else if (Array.isArray(raw)) choiceList = raw;
       else if (raw != null) warnings.push(`${id}: choices is not array/function`);
     } catch (e) {
-      warnings.push(`${id}: choices getter threw (${e.message})`);
+      errors.push(`${id}: choices threw (${e.message})`);
+      return [];
     }
     if (!Array.isArray(choiceList)) {
       warnings.push(`${id}: choices did not resolve to array`);
@@ -85,13 +95,15 @@
         try { asks = typeof sc.asks === "function" ? sc.asks() : null; } catch (e) { errors.push(`${id}: asks threw: ${e.message}`); }
         if (!Array.isArray(asks) || asks.length > 2 || asks.some(a => !a || !a.say || !a.answer || Object.keys(a).some(k => !["who", "say", "answer"].includes(k)))) errors.push(`${id}: asks must be a function that returns up to two of { who, say, answer }`);
       }
-      const choiceList = collectChoiceLists(sc, id, warnings);
+      const choiceList = collectChoiceLists(sc, id, errors, warnings);
       nextGraph[id] = new Set();
+      if (!choiceList.length && !NO_BUTTONS.includes(id)) errors.push(`${id}: no choices`);
       choiceList.forEach((c, i) => {
         if (!c || typeof c !== "object") { errors.push(`${id}: choice[${i}] not an object`); return; }
         for (const ck of Object.keys(c)) {
           if (!ALLOWED_CHOICE_KEYS.has(ck)) errors.push(`${id}: choice[${i}] illegal key "${ck}" (allowed: ${[...ALLOWED_CHOICE_KEYS].join(", ")})`);
         }
+        for (const name of unknownNames(c)) errors.push(`${id}: choice[${i}] unknown name in ${name}`);
         if (!c.text) warnings.push(`${id}: choice[${i}] missing text`);
         // SUN-REPLY-ENGINE-01: reply is a string, { who, text }, or an array of those; who is a crew key.
         if (c.reply !== undefined) {

@@ -67,7 +67,7 @@ export function newRunChecks(runtime) {
           if (!(big ? [2, 3].includes(drawn.length) : drawn.length === group.draw) || new Set(drawn).size !== drawn.length || !(big && flags.round === "2" || group.always.every(key => drawn.includes(key))) || flags.act1_drawn !== flags[group.left]
             || !drawn.every(key => keys.includes(key) && (group.always.includes(key) || !was.includes(key)))) continue;
           delete flags.act1_drawn; delete flags.act1_was; delete flags[group.left];
-        } else if (flags.calls_drawn === flags[group.left] && (big ? drawn.length === 3 && new Set(drawn).size === 3 && drawn.filter(key => keys.includes(key)).length === 2 && drawn.every(key => CALL_KEYS.includes(key)) : drawn.sort().join() === keys.sort().join())) { // SUN-REVIEW-SAVES-01: kept for the same ship. SUN-OTHER-FOUR-01: two of the three, and one of the other four
+        } else if (flags.calls_drawn === flags[group.left] && (big ? drawn.length === (flags.calm ? 2 : 3) && new Set(drawn).size === drawn.length && drawn.filter(key => keys.includes(key)).length === drawn.length - 1 && drawn.every(key => CALL_KEYS.includes(key)) : drawn.sort().join() === keys.sort().join())) { // SUN-REVIEW-SAVES-01: kept for the same ship. SUN-OTHER-FOUR-01: two of the three, and one of the other four
           delete flags.calls_drawn; delete flags[group.left]; if (alarmLists.includes(flags.alarms_was)) delete flags.alarms_was;
         }
       }
@@ -93,6 +93,7 @@ export function newRunChecks(runtime) {
       if (game && flags.aside !== flags.aside_was) for (const flag of ["aside", "aside_was", "locker_code", "locker_holds", "locker_was", "shop_limit", "duct_rule", "chess_who", "chess_was", "wakeup_fix", "lost_bag"]) delete flags[flag]; // SUN-SMALL-GAMES-01
       const early = LIVES_STORIES.early.of.filter(key => String(flags.lives_draw).split("-").includes(key)); // SUN-CREW-LIVES-02
       if (livesDraws().includes(flags.lives_draw) && !early.some(key => String(flags.lives_was || "").split("-").includes(key))) { delete flags.lives_draw; delete flags.lives_was; }
+      if (flags.calm === "on" && big) delete flags.calm; // SUN-FEWER-EMERGENCIES-01
       if (isOwnDraw(flags.own) && !flags.own_was) delete flags.own; // SUN-OWN-STORY-01: nobody has had a turn yet
       if (Object.keys(MATTERS).includes(flags.matter) && flags.matter !== flags.matter_was) { delete flags.matter; delete flags.matter_was; } // SUN-SMALL-MATTERS-01
       if (roomLists(ROOMS_DRAWN).includes(flags.rooms_draw) && flags.rooms_draw !== flags.rooms_was && flags.rooms_draw.split("-").includes(flags.rooms_frail)) { // SUN-REBUILD-SHIP-01

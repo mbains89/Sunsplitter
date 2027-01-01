@@ -87,7 +87,7 @@ registerScenes({
 
 ${state.flags.ship_memory === "open_wound" ? "The seam there never got its seal, and it" : "The patch there was cut thin, and it"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
 
-You can still finish the turn. You'd get to the planet, and the hull would be torn open on that side. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
+You can still finish the turn. You'd get to the planet, and the hull would be torn open on that side.`,
     choices: [
       { text: "Finish the turn. The hull will tear.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
       { text: "Stop the turn. Give up on the planet.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
@@ -138,10 +138,10 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       if (formRead) {
         t += `The form is on the desk, with one line of it blank. ${!nearlyAlone() ? `Everybody has found something to do that's near enough to hear you.` : lastOneName() ? `${lastOneName()} has found something to do that's near enough to hear you.` : `There's nobody near enough to hear you.`}\n\n`;
       } else if (state.flags.patch !== "aborted") {
-        t += `${nearlyAlone() ? `The bridge is quiet.` : `Everybody who's left is on the bridge.`} There is one order left to give, and it settles where the ship goes.\n\n`;
+        t += `${nearlyAlone() ? `The bridge is quiet.` : `Everybody who's left is on the bridge.`} There's one order left to give: where the ship goes.\n\n`;
         // SUN-SHORT-HUBS-01: only what bears on this order. The rest of what you've left on the ship is on the form (lastOrderLooksBack).
         const mem = state.flags.ship_memory;
-        if (mem === "jury_rig") t += isGameVersionBefore(loadedGameVersion, "0.25") ? `Deck 4 is held by a thin patch. A hard turn would ask it for more than it has.\n\n` : `Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.\n\n`;
+        if (mem === "jury_rig") t += isGameVersionBefore(loadedGameVersion, "0.25") || !metDeckFour() ? `Deck 4 is held by a thin patch. A hard turn would ask it for more than it has.\n\n` : `Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.\n\n`;
         else if (mem === "open_wound") t += `Deck 4 was never sealed. A long burn will find the soft place.\n\n`;
       } else {
         // The hinge above already frames the final orders on first arrival; the abort return keeps
@@ -162,7 +162,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       } else if (state.flags.planet === "committed") {
         t += `The course is still locked on the rogue planet. That's only where she's pointed. It isn't the last order.\n\n`;
       } else {
-        t += `You still have no destination. There's one planet that you could reach: no star, ice over rock.${postedWindow ? ` There is one pass at it, on the board.` : state.flags.planet === "deferred" ? ` You told it to wait.` : ``} You can set course for it, or decide that you don't need a destination.\n\n`;
+        t += `You still have no destination. There's one planet that you could reach: no star, ice over rock${postedWindow ? `, and one pass at it` : ``}.${!postedWindow && state.flags.planet === "deferred" ? ` You told it to wait.` : ``}\n\n`;
       }
       // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
       if (state.flags.patch !== "aborted" && !formRead) {
@@ -171,10 +171,10 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       }
       // SUN-ROMANCE-ARC-03 (L-050): the spent window is named at the decision it closes. Text only.
       if (state.flags.last_tx_spent && !formRead) {
-        t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed. She has the window. You have the record.\n\n`
-          : state.flags.vess_intimate ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed. She had the window. The record is yours now.\n\n`
-          : state.flags.vess_logs ? `There is no final transmission left to send. Vess's logs went out through the last window: six years of them, and every name.\n\n`
-          : `There is no final transmission left to send. The last window went to a dead ship's beacon, which had been saying its own name to nobody, on schedule.\n\n`;
+        t += state.flags.vess_intimate && isAlive("vess") ? `There is no final transmission left to send. Vess had the last window: one burst, and then it closed.\n\n`
+          : state.flags.vess_intimate ? `There is no final transmission left to send. Vess had the last window. The record is yours now.\n\n`
+          : state.flags.vess_logs ? `There is no final transmission left to send. Vess's logs went out through the last window.\n\n`
+          : `There is no final transmission left to send. The last window went to a dead ship's beacon.\n\n`;
       }
       // SUN-ENDINGS-01: the person the run ended closest to speaks once, before the last order. Text only.
       // SUN-OVERRULED-01, SUN-SHIP-WRITES-01, SUN-SHORT-HUBS-01: one voice, and then the question.
@@ -220,9 +220,9 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
         if (order.by === "rough") effects.integrity = -4;
         if (state.supplies) effects.supplies = -state.supplies;
         opts.push({ text: `${committed ? "Keep going" : "Set a course"}. ${nearlyAlone() ? "You'll" : "They'll"} go hungry to get there.`, next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
-          reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `Tomas: We'll have this on the ground. I'd like to know what it tastes like on the ground.` }]
-            : nearlyAlone() ? [`You say it in the mess, at supper. ${lastOneName() ? `${lastOneName()} says nothing, and takes the plates away` : `Then you take the plate away`}. ${lastOneName() ? "They're" : "It's"} still full.`]
-            : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
+          reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask them in the galley, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `Tomas: We'll have this on the ground. I'd like to know what it tastes like on the ground.` }]
+            : nearlyAlone() ? [`You say it in the galley, at supper. ${lastOneName() ? `${lastOneName()} says nothing, and takes the plates away` : `Then you take the plate away`}. ${lastOneName() ? "They're" : "It's"} still full.`]
+            : [`You ask them in the galley, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
       // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to the last scene of another ending
       // unless The Yellow Circle is ahead.

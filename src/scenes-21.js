@@ -32,33 +32,29 @@ act3_lethal_tomas_cost: {
       if (!stranded) return `The service throat is empty. The seal closes without an order.`;
       const name = crew[stranded].first;
 
-      return `You're behind the vault, with Tomas. ${name} is on the wrong side of the door there, and the air has started to go. In a minute the ship will shut that door by itself. That's to keep the vault safe. It isn't to keep ${name} safe.
+      return `You're behind the vault, with Tomas. ${name} is on the wrong side of the door, and the air is going. In a minute the ship will shut that door by itself, to keep the vault safe.
 
-Tomas has one hand on a suit. He's reading the name on the tag.
-
-You could hold the door open from the stores, with spare oxygen and most of the patch compound. Or there's enough nitrogen in one of the outer racks, if you use up what's in the rack.${stake ? `
+The stores could hold it open. So could the nitrogen from one of the outer racks, if you lose what's in the rack.${stake ? `
 
 Tomas: You promised me once that the living would come first. I'm asking you for it now.` : ``}
 
-Tomas: If you shut it, I'm going through, and I'll open it from over there. I'd like you to know that now, so that nobody can say it was a surprise.
-
-Tomas: The clock over the door says ten. Who pays?`;
+Tomas: If you shut it, I'm going through, and I'll open it from over there. I'd like you to know that now. Who pays?`;
     }
 
     if (tomasSaysNo()) return tomasSaysNoText(); // SUN-TWO-REFUSALS-01, src/late-alarms.js
     // SUN-CALLBACKS-01: the stores decision, cited by the man who keeps the ledger of mouths. Text only.
     const stores = state.flags.stores === "seize"
-      ? `\n\nTomas: You took the private stores off two people, before I came aboard. So there's two who've paid once already. I'm only saying it so that it's been said.`
+      ? `\n\nTomas: You took the private stores off two people, before I came aboard. They've paid once already.`
       : state.flags.stores === "vote"
         ? `\n\nTomas: You let everybody vote about the stores, once. Whoever pays for this one didn't get a vote.`
         : "";
-    return `You're at the aft lock, with Tomas. The annex is coming off the ship, with a noise like somebody pulling up a carpet. Everything green is in there, and a good part of what there is to eat.
+    return `You're at the aft lock, with Tomas. The annex is coming off, with everything green in it, and a good part of the food.
 
-Tomas: You can cut it loose, and then we all go hungrier. Or you can twist the ship round to meet it. She'll never be quite straight afterward.
+Tomas: You can cut it loose, and we all go hungrier. Or you can twist the ship round to meet it, and the spine cracks.
 
-${tomasPushesLine()}${stores}${stake ? `
+${tomasPushesLine()}${firstSaid(stake && `
 
-Tomas: It's the annex again. There's the seeds on one side, and there's me on the other. You promised me once that the living would come first.` : ``}${roomsWayLine("tomas")}${tomasCarryLine()}
+Tomas: It's the annex again. There's the seeds on one side, and me on the other. You promised me once that the living would come first.`, stores)}${roomsWayLine("tomas")}${tomasCarryLine()}
 
 Tomas: So who pays for it? ${isWary("tomas") ? `The food, or the ship?` : `The food, the ship, or me?`}`; // SUN-OPINIONS-02
   },

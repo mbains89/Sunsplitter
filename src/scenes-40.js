@@ -58,20 +58,16 @@ Nobody cheers. But somebody sets the table, all of it, with a fork at every plac
     // SUN-EARLY-ALARMS-01: the plants ask you to choose which ones, in front of the person who planted them.
     get text() {
       if (!isAlive("amara")) return `The hydroponics bay is half dead. The lamps went when the power did.`;
-      return `The hydroponics bay is half dead. The lamps went when the power did.
+      return `Amara Vale is going along the dark rows with a torch. She has the key to a house in Lagos on a cord round her neck.
 
-Amara Vale is going along the rows with a torch. She has the key to a house in Lagos on a cord round her neck, and it swings when she leans over to look.
+Amara: I can light the whole bay again, but it comes off life support. Or I can light the one row, and it's paste for longer.
 
-"I can light the whole bay again, but it comes off life support," she says. "Or I can light the one row, and it's paste for longer. This place was built to feed hundreds. My whole shift's still down on the pad, and I've already caught two of you in here just standing."
-
-She holds the torch out to you.
-
-Amara: If it's the one row, you're to pick it. I planted these. I'll turn off the rest for you, love, but I won't choose.`;
+Amara: If it's the one row, you're to pick it. I'll turn off the rest for you, love, but I won't choose.`;
     },
     choices: [
-      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `The array comes up blue-white and humming. Amara stands in it a moment with her eyes closed, then catches you watching.\n\nAmara: You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning.` }] },
-      { text: "Light one row, and lose the rest. You pick which.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `You put the light on the nearest row. It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says. "A month into paste you'll come and look at it. Everyone will."` }] },
-      { text: "Neither. Build a smaller garden out of the dead racks.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck and Amara has grease to the elbow. "Smaller and smarter," she says. "Like the rest of us. Pass me that coupling, love. You may as well be useful."` }] }
+      { text: "Light the whole bay. It takes power from life support.", next: "crew_walk", effects: { supplies: 9, integrity: -7, cohesion: 5 }, flag: { hydro: "full" }, lean: { living: 2 }, affinity: { amara: 8 }, trust: { amara: 6 }, reply: [{ who: "amara", text: `Amara stands in the light for a moment with her eyes closed.\n\nAmara: You saw nothing. And it wasn't free. The lights in the ring will tell you the price by morning.` }] },
+      { text: "Light one row, and lose the rest. You pick which.", next: "crew_walk", effects: { supplies: -4, integrity: 4, cohesion: -3 }, flag: { hydro: "minimal" }, lean: { future: 1 }, affinity: { amara: -4 }, trust: { amara: -3 }, reply: [{ who: "amara", text: `It's beans. Amara goes round and turns off all the others, and she stops for a moment at each one. "I'll keep that row alive out of spite," she says.` }] },
+      { text: "Neither. Build a smaller garden out of the dead racks.", next: "crew_walk", effects: { supplies: 3, integrity: -2, cohesion: 2 }, flag: { hydro: "rebuild" }, affinity: { amara: 4 }, reply: [{ who: "amara", text: `By next shift the dead racks are in pieces on the deck. "Smaller and smarter," says Amara. "Like the rest of us. Pass me that coupling, love. You may as well be useful."` }] }
     ]
   },
   crew_walk: {

@@ -24,19 +24,13 @@ const RADIO_SPOOLS = {
     label: "Play the one marked \"CONTACT\", with the word crossed out.",
     text: `A tick. Then two together. Then a gap, and a tick.
 
-"Year three," Vess says. "Four days I answered that. Protocol three, twice a watch. I had my boots on the whole time, in case somebody came."
-
-You: What was it?
-
-"A pipe. Cooling." She listens to it a little longer, with her head on one side. "I kept answering. It was very regular company."`
+"Year three," Vess says. "Four days I answered that. I had my boots on the whole time, in case somebody came. It was a pipe. Cooling. I kept answering. It was very regular company."`
   },
   hail: {
     label: "Play the one with the neat label, worn gray by her thumb.",
-    text: `Hiss. You are about to say that there is nothing there. Then there is something under the hiss, three notes going down, so thin that you stop breathing to hear them.
+    text: `There is something under the hiss, three notes going down, very thin. "That's you," says Vess. "Oh-two-fifty, the first night. That's your hull ID."
 
-"That's you," says Vess. "Oh-two-fifty, the first night. That's your hull ID."
-
-You have lived inside that ship all this time and you have never once heard it from the outside. It sounds very small. It sounds like somebody whistling to keep their nerve up.
+You have never once heard your ship from the outside. It sounds like somebody whistling to keep their nerve up.
 
 "That's us," Vess says. Then she hears what she has said, and becomes extremely busy with the level.`
   },
@@ -44,7 +38,7 @@ You have lived inside that ship all this time and you have never once heard it f
     label: "Play the one that she has turned to face the wall.",
     text: `"Year five," says Vess. "The recorder had been left running. I'm not excusing it."
 
-It is her own voice, reading a cargo manifest aloud to an empty ship. Then it is two voices, both hers, and they're haggling. The buyer wants forty crates of lamp oil. The seller has never been so insulted. It goes on for some time, and there is a door slammed in it, done with the tongue.
+It is her own voice, reading a cargo manifest aloud to an empty ship. Then it is two voices, both hers, and they're haggling. The seller has never been so insulted. There is a door slammed in it, done with the tongue.
 
 "Who won?" you ask her.
 
@@ -54,13 +48,13 @@ It is her own voice, reading a cargo manifest aloud to an empty ship. Then it is
 
 // What each of them says when Vess holds up the microphone and asks for a level.
 const RADIO_VOICES = {
-  lena: `"Drink some water," Lena tells it. "That's for whoever's listening. I don't need to know who."`,
-  elias: `Elias gives his name and the time. Then he tells the microphone that the hatch behind Vess is open.`,
-  mira: `"This is a test," says Mira. "It's working. I can see that it's working. Why am I still talking?"`,
-  tomas: `Tomas starts a joke, laughs in the middle of it, and has to be told that he never got to the end.`,
+  lena: `"Drink some water," Lena tells it.`,
+  elias: `Elias says that the hatch behind Vess is open.`,
+  mira: `"It's working," says Mira. "Why am I still talking?"`,
+  tomas: `Tomas never gets to the end of his joke.`,
   amara: `"Is it on, love?" says Amara. "Has anybody fed it?"`,
-  jiro: `Jiro reads out the ship's position, and then the error on it.\n\nJiro: Which will be wrong by the time you hear this. Everything on there will be. That's what it's for.`,
-  sela: `Sela looks at the microphone for so long that Vess checks the needle. "That was mine," Sela says. "I would like it kept."`
+  jiro: `Jiro gives the position, and the error on it.`,
+  sela: `"That was mine," Sela says. "I would like it kept."`
 };
 
 const RADIO_COUNT = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
@@ -98,11 +92,9 @@ registerScenes({
   radio_desk: {
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
-    text: () => toldAgain() ? TOLD_AGAIN.radio_desk() : `Night watch, in the relay bay. Vess has the long-range board in front of her, and there is nothing on it. There has been nothing on it for days. She listens to it anyway, with one side of the headset, and she holds the other side out to you without looking round.
+    text: () => toldAgain() ? TOLD_AGAIN.radio_desk() : `Night watch, in the relay bay. Vess listens with one side of the headset, and she holds the other side out to you without looking round. "Nothing," she says. "It's a good clear nothing. You can sit."
 
-"Nothing," she says. "It's a good clear nothing. You can sit."
-
-You sit. After a while she reaches under the console and brings out a rack of spools, each about as big as a coin. "These are the ears," says Vess. "Dawnbreak's. Six years. It's mostly this." She nods at the board. "I've got favorites, though. There's time for two before the watch turns."`,
+She brings out a rack of spools, each about as big as a coin. "Dawnbreak's," says Vess. "Six years. It's mostly this. I've got favorites, though. There's time for two before the watch turns."`,
     get choices() {
       return [
         ...radioSpoolChoices("radio_one", "radio_first"),
@@ -116,7 +108,7 @@ You sit. After a while she reaches under the console and brings out a rack of sp
   radio_first: {
     image: "images/vess_signal_2.jpg",
     onEnter: () => { if (!isAlive("vess") || !RADIO_SPOOLS[state.flags.radio_one]) return "act3_spine_next"; },
-    text: () => `${(RADIO_SPOOLS[state.flags.radio_one] || RADIO_SPOOLS.tick).text}\n\nShe takes the spool out and fits it back in its slot, the right way up. "One more," says Vess.`,
+    text: () => `${(RADIO_SPOOLS[state.flags.radio_one] || RADIO_SPOOLS.tick).text}\n\n"One more," says Vess.`,
     get choices() { return radioSpoolChoices("radio_two", "radio_second"); }
   },
 
@@ -137,17 +129,17 @@ You sit. After a while she reaches under the console and brings out a rack of sp
   radio_record: {
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => { if (!isAlive("vess") || !state.flags.radio_two) return "act3_spine_next"; },
-    text: () => toldAgain() ? TOLD_AGAIN.radio_record() : `The last slot in the rack has a blank in it.
+    text: () => toldAgain() ? TOLD_AGAIN.radio_record() : `The last slot in the rack has a blank in it. "The rule was one a year," Vess says. "So if anybody ever found us, they'd know what we'd sounded like."
 
-"The rule was one a year," Vess says. "So if anybody ever found us, they'd know what we'd sounded like." She turns the little spool over on her palm. "I've been here a while now and I haven't cut one. I didn't know what to put. The captain picks. I was the captain. It's harder with people." She winds the end of the headset wire round one finger. "What do we sound like?"${[state.flags.radio_one, state.flags.radio_two].includes("hail") ? "" : `\n\nShe hears the "we" go by, and lets it.`}`,
+"I haven't cut one here," she says. "The captain picks. I was the captain. It's harder with people. What do we sound like?"${[state.flags.radio_one, state.flags.radio_two].includes("hail") ? "" : `\n\nShe hears the "we" go by, and lets it.`}`,
     get choices() {
       const opts = [];
       if (radioLiving() >= 3) opts.push({ text: "\"Like all of them. Go round and get everybody.\"", next: "radio_round", effects: { cohesion: 4 }, affinity: { vess: 3 }, flag: { radio: "voices", radio_voices: String(radioLiving()) } });
       opts.push({ text: "\"Like the engines at four in the morning. Get that.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { vess: 3 }, flag: { radio: "ship" },
-        reply: [{ who: "vess", text: `She tapes the microphone to the bulkhead, and the two of you sit without moving for the whole length of the spool. The drive. Pumps. Air.${radioLiving() > 1 ? ` Somebody's bare feet, a long way off, going for water.` : ``}\n\nVess: That's a good one.\n\nShe whispers it, as if it could still hear her.` }] });
-      if (landfallPartners().includes("vess") && state.flags.vess_intimate) opts.push({ text: "Shut the hatch, and tell her to start it.", next: "radio_private", tag: "private", flag: { radio: "private" }, trust: { vess: 3 }, affinity: { vess: 5 } });
+        reply: [{ who: "vess", text: `The two of you sit without moving. The drive. Pumps. Air.${radioLiving() > 1 ? ` Somebody's bare feet, a long way off, going for water.` : ``} "That's a good one," Vess whispers, as if it could still hear her.` }] });
+      if (landfallPartners().includes("vess") && vessNight()) opts.push({ text: "Shut the hatch, and tell her to start it.", next: "radio_private", tag: "private", flag: { radio: "private" }, trust: { vess: 3 }, affinity: { vess: 5 } });
       opts.push({ text: "\"Ask me again in a year.\"", next: "act3_spine_next", effects: { cohesion: 1 }, trust: { vess: 4 }, flag: { radio: "blank" },
-        reply: [{ who: "vess", text: `"A year," says Vess. She does the sum. You can see her doing it, and you can see it come out to a date, an ordinary one, with her in it. She puts the blank back in its slot. "Logged."` }] });
+        reply: [{ who: "vess", text: `"A year," says Vess. You can see her do the sum, and you can see it come out to a date, an ordinary one, with her in it. "Logged."` }] });
       return opts;
     }
   },
@@ -165,12 +157,12 @@ You sit. After a while she reaches under the console and brings out a rack of sp
     ]
   },
 
-  // PRE: radio_record with Vess a living partner, vess_intimate and her promise not broken
+  // PRE: radio_record with Vess a living partner, vessNight() and her promise not broken
   // WRITES: one private memory | DEATH: none | IMAGE: images/lingerie_vess.jpg
   radio_private: {
     image: "images/lingerie_vess.jpg", // SUN-NIGHT-PICTURES-01
     onEnter: () => {
-      if (!isAlive("vess") || !state.flags.vess_intimate || !landfallPartners().includes("vess")) return "act3_spine_next";
+      if (!isAlive("vess") || !vessNight() || !landfallPartners().includes("vess")) return "act3_spine_next";
       remember("One spool with Vess, on the night watch. It has no label.");
     },
     text: `Vess shuts the hatch. She thinks about it, for as long as it takes to be sure that she's thought about it, and then she sets the level. She does that properly too. "Say something," she tells you.

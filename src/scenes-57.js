@@ -75,19 +75,19 @@ registerScenes({
     onEnter: () => { if (!canYellowCircle()) return lastScene(); },
     text: () => {
       const f = state.flags;
-      let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping. It's where the ship is pointed. It isn't what anybody talks about.\n\n`
+      let t = f.final === "hold" ? `The course is on the board. For a few cycles people stop in front of it on their way past. Then they stop stopping.\n\n`
         : f.final === "comfort" ? `The heat comes up through the deck plates, a little more than the ship can afford. For a few cycles people walk about with their gloves off, looking at their own hands.\n\n`
         : `There was no speech. The cycle after the last order, the lamps come up on time and somebody complains about the paste.\n\n`;
       t += f.sun_doctrine === "doctrine" ? `What does change is the walls. You'd said four hundred, and it turns out that four hundred is a lot.\n\n`
-        : `What does change is the walls. You'd said to leave them, so nobody has asked you. One night somebody paints a circle next to number nine, the same size. In the morning there are six.\n\n`;
+        : `What does change is the walls. You'd said to leave them, so nobody has asked you. One night somebody paints a circle next to number nine. In the morning there are six.\n\n`;
       t += isAlive("elias") ? `"Hundred and twelve," says Elias. "${spineCircles() ? `That's without the spine. ` : ``}One's on a hatch seal. One's on a valve." He waits. "And I can tell you which are hers. I stood at the far end, and I got twenty-three out of twenty-three."\n\n`
         : isAlive("mira") ? `"There are a hundred and twelve${spineCircles() ? `, without the spine` : ``}," says Mira. "I counted, because one of them's on a valve. Then I stood at the far end and tried to pick out hers. I got twenty-three out of twenty-three. It took me a minute and ten seconds."\n\n`
         : `There are a hundred and twelve now${spineCircles() ? `, without the ones along the spine` : ``}, and one of them is on a valve. You stand at the far end of the corridor and try to pick out hers. You get twenty-three out of twenty-three. It takes you about a minute.\n\n`;
-      t += `Sela has come to look. She puts her head a little on one side.\n\n"That is because mine are round," she says. She looks at everybody else's, one after another. There's one like a loaf. There's one like an ear. "I see," says Sela. "Then I will have to be worse. I do not know how one does that."\n\n`;
+      t += `Sela has come to look. She puts her head a little on one side.\n\n"That is because mine are round," she says. She looks at everybody else's. There's one like a loaf. There's one like an ear. "Then I will have to be worse. I do not know how one does that."\n\n`;
       if (isAlive("mira") && isAlive("elias")) t += `"I'd also like people to be able to read the valve," says Mira.\n\n`;
-      if (isAlive("jiro")) t += `"They can't be in any sort of order, either," says Jiro. "If there's a pattern, somebody will find it. I would. I'd try not to, and then I would."\n\n`;
-      if (isAlive("vess")) t += `"Dawnbreak had regulation walls," says Vess. "Bow to stern. Six years." She touches the edge of the wet paint, and looks at her finger. "I'd have liked one ear."\n\n`;
-      t += `They're all looking at you. It's the smallest thing that anybody has asked you to rule on since the breach.`;
+      if (isAlive("jiro")) t += `"They can't be in any sort of order, either," says Jiro. "If there's a pattern, somebody will find it. I would."\n\n`;
+      if (isAlive("vess")) t += `"Dawnbreak had regulation walls," says Vess. "Six years. I'd have liked one ear."\n\n`;
+      t += `They're all looking at you.`;
       return t;
     },
     choices: [
@@ -96,8 +96,8 @@ registerScenes({
       { text: "\"Then everybody else will have to get better.\"", next: "circle_brush", requires: { supplies: { min: 1 } }, effects: { supplies: -1 }, flag: { circle_rule: "better" },
         reply: [`It goes up on the duty board. TEN ON SCRAP BEFORE YOU TOUCH A WALL. By the end of the shift there's yellow on the kettle, and on the ladder, and on the back of nearly everybody's neck.`] },
       { text: "Go round Sela's tonight, when nobody's about, and smudge them.", next: "circle_brush", flag: { circle_rule: "thumb" },
-        reply: [`You do it with your thumb, out of her own tin of yellow. It feels like drawing on somebody's book. At number fourteen, at two in the morning, there's a person on her knees with a lamp.`,
-          { who: "sela", text: `"I came to do that one," says Sela. "I have been here for an hour. I cannot make myself." She looks at your thumb. Then she shuts her eyes and says, "Please."` }] }
+        reply: [`You do it with your thumb, out of her own tin of yellow. At number fourteen, at two in the morning, Sela's on her knees with a lamp.`,
+          { who: "sela", text: `"I have been here for an hour," says Sela. "I cannot make myself." She shuts her eyes. "Please."` }] }
     ]
   },
 
@@ -106,10 +106,10 @@ registerScenes({
   circle_brush: {
     image: "images/sun_drawing_adult.jpg",
     text: () => {
-      let t = `${{ thumb: `That leaves number one. You'd both gone past it in the night, and neither of you had liked to say so. Sela is going to spoil it herself.`, better: `Everybody has got better, and it isn't enough. You could still pick out hers with one eye shut. So Sela is going to spoil number one.` }[state.flags.circle_rule] || `Sela is going to spoil number one.`} It's the first on the card, by the main hatch, and it's the best circle on the ship. Everybody has found a reason to be in the corridor.\n\nShe has been on her knees in front of it for some time.\n\n"I keep going round it," says Sela. "My hand knows where it is supposed to come out."\n\n`;
+      let t = `${{ thumb: `That leaves number one. You'd both gone past it in the night, and neither of you had liked to say so. Sela is going to spoil it herself.`, better: `Everybody has got better, and it isn't enough. You could still pick out hers with one eye shut. So Sela is going to spoil number one.` }[state.flags.circle_rule] || `Sela is going to spoil number one.`} It's the first on the card, by the main hatch, and it's the best circle on the ship. Everybody has found a reason to be in the corridor.\n\n"I keep going round it," says Sela. "My hand knows where it is supposed to come out."\n\n`;
       if (isAlive("tomas")) t += `"Think of a loaf," says Tomas, who did the loaf.\n\n`;
-      if (isAlive("lena")) t += `Lena is watching the hand, and not the paint. "She's never done a thing badly on purpose," she says to you, quite quietly. "I'd write that up, if I had anywhere to send it."\n\n`;
-      t += `So Sela shuts her eyes, and she knocks her own elbow with her other hand.\n\nIt has a lump in it now, like a knee under a blanket. She opens her eyes.\n\n"That is the worst thing that I have ever done," says Sela.\n\nNobody breathes. Then she starts to laugh. She isn't very good at it, and once she has begun she can't stop, and she has to give the brush to somebody. She gives it to you.\n\n`;
+      if (isAlive("lena")) t += `"She's never done a thing badly on purpose," Lena says to you, quite quietly. "I'd write that up, if I had anywhere to send it."\n\n`;
+      t += `So Sela shuts her eyes, and she knocks her own elbow with her other hand.\n\nIt has a lump in it now, like a knee under a blanket. She opens her eyes.\n\n"That is the worst thing that I have ever done," says Sela.\n\nNobody breathes. Then she starts to laugh. Once she has begun she can't stop, and she gives the brush to you.\n\n`;
       t += state.flags.names_up === "helped" ? `"You made half of one, once," she says, when she can. "I made the other half. I had your wrist. I would like to see where it goes by itself."` // SUN-REVIEW-GPT-STORY-01
         : `"You have ordered a great many things on this ship, Commander," she says, when she can. "I do not think that you have made one."`;
       if (state.dead.length) t += `\n\nThe lamp beside her is climbing toward yellow. She has not said the names yet. She is waiting to see what you do.`;
@@ -134,16 +134,16 @@ registerScenes({
     image: "images/hydroponics.jpg",
     text: () => {
       const amara = isAlive("amara"), tomas = isAlive("tomas");
-      let t = `Somebody has carried a table into hydroponics. Nobody will say who. It doesn't fit, and one end of it is under a tray of beans. Everybody has yellow hands. There's yellow on the cups already.\n\n`;
+      let t = `Somebody has carried a table into hydroponics. It doesn't fit, and one end of it is under a tray of beans. Everybody has yellow hands.\n\n`;
       if (state.flags.breath_answer === "garden") t += `The garden went into the air and died there. These beans are the first thing anyone has got to grow in here since.\n\n`;
-      if (amara && tomas) t += `The argument is already going when you get there, and it is about paste.\n\n"It's been my enemy since the day I came aboard," Tomas says. "But it keeps, and it has kept all of us, and I won't hear it called a punishment."\n\n"It's a grand food for a wall," says Amara. "I've beans here in flower, and you want to feed them to a ledger."\n\nThey are both enjoying themselves enormously.\n\n`;
+      if (amara && tomas) t += `"The paste has been my enemy since the day I came aboard," Tomas says. "But it keeps, and it has kept all of us, and I won't hear it called a punishment."\n\n"It's a grand food for a wall," says Amara. "I've beans here in flower, and you want to feed them to a ledger."\n\n`;
       else if (tomas) t += `Tomas is defending the paste to anyone who will sit still. "It's my enemy, and it keeps," he says. "It keeps, and it keeps people. ${state.dead.includes("amara") ? `Amara would've told me I was wrong, and I'd have liked to hear it.` : `Somebody tell me I'm wrong. It's no good on my own.`}"\n\n`;
       else if (amara) t += `Amara is pricing beans aloud, to nobody. "That's a week off the green stores if we eat them now, and a week on if we don't, and I've been good all my life," she says. "I'm only saying it out loud."\n\n`;
       else t += `The beans are in flower. Everyone has been told what they cost and when they will be ready, and everyone has come to look at them anyway.\n\n`;
-      t += `Then somebody asks for the bread, and it goes quiet.\n\nIt's the knife. It still has a line of yellow on it, up by the handle, where it won't wash off. It goes round the table from one person to the next, handle first, very politely, as if it were hot. It gets to Sela.\n\nShe has a look at it. "It is only a knife," says Sela. She wipes it on her sleeve. "Who would like some bread?"\n\nIt turns out that everybody would.\n\n`;
+      t += `Then somebody asks for the bread, and it goes quiet.\n\nIt's the knife. It still has a line of yellow on it, up by the handle, where it won't wash off. It goes round the table, handle first, as if it were hot. It gets to Sela.\n\n"It is only a knife," says Sela. She wipes it on her sleeve. "Who would like some bread?"\n\n`;
       const voice = isAlive("mira") ? "mira" : isAlive("jiro") ? "jiro" : isAlive("elias") ? "elias" : "";
-      t += voice === "mira" ? `"The vault is on the same bus as this table," says Mira. She isn't angry. "I'd like that known by everyone who's eating at it. I'm also eating at it."`
-        : voice === "jiro" ? `"There's a count down there that only goes one way," says Jiro. He has a slice in his hand like everybody else. "I'm not asking for anything. I just don't want us to stop saying it."`
+      t += voice === "mira" ? `"The vault is on the same bus as this table," says Mira. "I'd like that known by everyone who's eating at it. I'm also eating at it."`
+        : voice === "jiro" ? `"There's a count down there that only goes one way," says Jiro. "I'm not asking for anything. I just don't want us to stop saying it."`
         : voice === "elias" ? `"The vault," says Elias. "Somebody should say it. I'm saying it." He goes on eating.`
         : `The vault is on the same power as this table. You can feel it through the floor, if you put your foot flat.`;
       t += `\n\nThey've made room for you at the end with the beans.`;
@@ -155,7 +155,7 @@ registerScenes({
       { text: "Say the vault count out loud, at the table, in the middle of supper.", next: "circle_evening", flag: { circle_table: "said" },
         reply: [`You say it. ${state.embryos} percent. It sits there among the bowls. After a while somebody passes the salt around it.`] },
       { text: "Cut a slice for Sela, and pass it down.", next: "circle_evening", effects: { cohesion: 1 }, flag: { circle_table: "knife" },
-        reply: [`It goes down the whole length of the table. By the time it gets to her it has jam on it, and a bean, and nobody will admit to either.`, { who: "sela", text: `Sela eats all of it. "I was once told that I would be back for supper," she says. She looks along the table. "What time is it?" Somebody tells her. "Then I am not late," says Sela.` }] }
+        reply: [`By the time it gets to her it has jam on it, and a bean.`, { who: "sela", text: `"I was once told that I would be back for supper," says Sela. "What time is it?" Somebody tells her. "Then I am not late."` }] }
     ]; }
   },
 
@@ -164,10 +164,10 @@ registerScenes({
   circle_evening: {
     image: "images/corridor_variant_2.jpg",
     text: () => {
-      let t = `End of cycle. The corridor lamps go down by halves.\n\nYou wait for the call. There has always been a call: a seal, a voice, somebody running. You stand in the corridor with your hand near the comm and listen to it not come.\n\n`;
-      if (isAlive("elias")) t += `Elias passes, checking doors. He checks fewer than he used to. "Quiet," he says, and for once he does not make it sound like a warning.\n\n`;
+      let t = `End of cycle. The corridor lamps go down by halves.\n\nYou wait for the call. There has always been a call: a seal, a voice, somebody running. It doesn't come.\n\n`;
+      if (isAlive("elias")) t += `Elias passes, checking doors. "Quiet," he says, and for once he does not make it sound like a warning.\n\n`;
       if (isAlive("vess") && isAlive("jiro")) t += `Behind a hatch, Vess and Jiro are arguing about whether a day still counts as a day if you missed it. Neither of them wants to win.\n\n`;
-      t += `At the far end is Sela. She has the card, and the ball of string. She walks forty paces, and stops, and looks at the wall. She goes back, and she does it again.\n\n"Commander," says Sela. "I cannot find number nine."\n\nYou've never seen anybody look so pleased. She goes off to light the lamp, and she nearly runs.\n\n`;
+      t += `At the far end is Sela. She has the card, and the ball of string. She walks forty paces, and looks at the wall, and goes back.\n\n"Commander," says Sela. "I cannot find number nine."\n\nYou've never seen anybody look so pleased.\n\n`;
       t += landfallPartners().length ? `Tomorrow there is nothing in particular. Tonight there is a door that will open if you knock.` : `Tomorrow there is nothing in particular. You are not sure what a person does with that.`;
       return t;
     },
@@ -211,11 +211,11 @@ registerScenes({
   circle_log: {
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
-      let t = `The log wants an entry. It has wanted one every cycle since the breach, and you have never once had to think about what to put.\n\n`;
-      t += state.flags.final === "hold" ? `The destination is on the screen beside it, a little nearer than it was. It does not need anything from you today.\n\n`
+      let t = `The log wants an entry. Until now you have never once had to think about what to put.\n\n`;
+      t += state.flags.final === "hold" ? `The destination is on the screen beside it, a little nearer than it was.\n\n`
         : `The screen beside it shows a great deal of nothing in every direction. It does not need anything from you today.\n\n`;
       t += `Behind you someone is whistling, badly. Somebody else asks them to stop. Somebody else asks them not to.\n\n`;
-      t += `There's a card on the console. It has twenty-three lines on it, with a number at each end, and a small yellow thumbprint. It's the only list that there is. Sela has written on the back, in pencil. "I do not need this to know what to do tomorrow. I thought that you should be the one to say."\n\n`;
+      t += `There's a card on the console. It has twenty-three lines on it, with a number at each end, and a small yellow thumbprint. It's the only list that there is. Sela has written on the back. "I do not need this to know what to do tomorrow. I thought that you should be the one to say."\n\n`;
       t += shipNote("circle_log"); // SUN-SHIP-WRITES-01
       t += `The cursor waits.`;
       return t;

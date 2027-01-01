@@ -10,6 +10,11 @@ export function selfChecks(root) {
   check(paymentFailures({ before: { supplies: 5 }, after: { supplies: 0 }, changes: { supplies: -5 } }).length, 0);
   check(speechFailures('Lena says, "Keep moving."', [{ key: "lena", name: "Lena" }]).length, 1);
   check(speechFailures('You remember when Lena says the words.\nLena. Somebody still says the name at supper.', [{ key: "lena", name: "Lena" }]).length, 0);
+  const lena = { key: "lena", name: "Lena" };
+  check(speechFailures('"If it holds," says Lena.\n"Where?" asks Lena, and looks up.', [lena]).length, 2);
+  check(speechFailures('You remember it. You remember how she said it: "Hold on," says Lena.\n"Hold on," says Lena\'s brother.', [lena]).length, 0);
+  check(speechFailures('"Left one first," says Lena.', [{ ...lena, dying: true }]).length, 0);
+  check(speechFailures('"Go ahead," says Lena, on the radio.\n"Go ahead," says Lena, at the hatch.', [{ ...lena, elsewhere: true }]).length, 1);
   check(endingFailures({ flags: { final: "comfort" }, ideology: {} }, { title: "Landfall", text: "The course remains locked." }, ["Your orders were split between the future and the living."]).length, 3);
   check(saveFailures({ supplies: 4 }, { supplies: 3 }, true).length, 1);
   check(saveFailures({}, {}, false).length, 1);

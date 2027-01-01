@@ -21,7 +21,7 @@ const reportSource = await readFile(join(ROOT, "src/report.js"), "utf8");
 assert.doesNotMatch(reportSource, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage/, "the report must not send or store anything");
 
 const chromium = (await loadPlaywright())?.chromium;
-if (!chromium) { console.log("PASS sun-playerflow-tester-ready (static half; no browser here)"); process.exit(0); }
+if (!chromium) { console.log("PASS sun-playerflow-tester-ready (static half); browser half NOT_AVAILABLE, no browser here"); process.exit(0); }
 
 const { server, home } = await serveGame();
 const origin = home.slice(0, -1);

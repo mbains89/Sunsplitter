@@ -130,6 +130,11 @@ function paintFreeTime() {
   board.insertAdjacentHTML("beforeend", shipFreeHtml(todo));
   story.prepend(board);
   Object.values(todo).forEach(({ real }) => real.classList.add("in-a-room"));
+  // The number that is read out is the key that presses it: what is on somebody's page isn't counted (handleGameplayKeydown, src/engine.js).
+  gameplayChoiceButtons().filter(btn => !btn.classList.contains("on-a-page")).forEach((btn, at) => {
+    const keys = [at < 9 ? String(at + 1) : "", ...(btn.getAttribute("aria-keyshortcuts") || "").split(" ").filter(key => key && !/^\d$/.test(key))].filter(Boolean).join(" ");
+    if (keys) btn.setAttribute("aria-keyshortcuts", keys); else btn.removeAttribute("aria-keyshortcuts");
+  });
   paintShipFree(board, todo);
   if (visits && list.querySelector(".free-aboard:not(:last-child)")) {
     const note = document.createElement("p");

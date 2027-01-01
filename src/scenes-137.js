@@ -333,7 +333,7 @@ You hold the end. She walks off, counting, and paints a yellow circle on the wal
 
 Sela: That is three. There are twenty-three on my card. It is a blessing, for the ship.
 
-Sela: I was to do them all in an afternoon, and be back for supper. Then the ship left. So I do one a day.
+Sela: I was to do them all in an afternoon, and be back for supper. Then the ship left. So I do one a day, or two.
 
 Sela: When somebody gives you a job, do you like it?`
       : `${inTelling(`Sela is outside your hatch with a ball of string.
@@ -347,7 +347,7 @@ ${toldThird() ? THIRD_LATE.list_string() : `So you stand by the main hatch and h
 
 Sela: That is three. There are twenty-three on the card. They gave me that when they gave me the crate, so that the ship would be blessed.
 
-Sela: It is the only thing that I have been given to do, so I am making it one a day.
+Sela: It is the only thing that I have been given to do, so I am making it one or two a day.
 
 Sela: Do you like to be given a job? I do not mean what it was. I mean being given it.`}`,
     asks: () => [
@@ -438,7 +438,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
     get choices() {
       const sela = isAlive("sela"), opts = [];
       if (sela) opts.push({ text: "Say nothing. It's hers to answer.", next: "lives_back", flag: { list_boat: "hers" }, trust: { sela: 8 }, effects: { cohesion: 2 },
-        reply: [{ who: "sela", text: `"No," says Sela.\n\nOH DEAR, says the boat. IS THERE A DIFFICULTY?\n\n"There are one hundred and forty thousand and six," says Sela. "I have read some of their names to them. I was sent to help you put them out, and nobody told me. It will not be done." She's holding on to the edge of the hatch with both hands.` },
+        reply: [{ who: "sela", text: `"No," says Sela.\n\nOH DEAR, says the boat. IS THERE A DIFFICULTY?\n\n"There were one hundred and forty thousand and six when we left," says Sela. "I have read some of their names to them. I was sent to help you put them out, and nobody told me. It will not be done." She's holding on to the edge of the hatch with both hands.` },
           { who: "sela", text: `There's a pause. THERE'S A BOX FOR THE REASON, says the boat.\n\n"They were not asked," says Sela. "And nor was I."\n\nIt writes that down. You can hear it doing it. Then it wishes you both a pleasant evening, and she takes the flask.` }, ...listLoveReply()] });
       else opts.push({ text: "Tell it no. It isn't going to be done.", next: "lives_back", flag: { list_boat: "no" }, effects: { cohesion: 2 },
         reply: [`OH DEAR, says the boat. IS THERE A DIFFICULTY?\n\nYou tell it that there were two of them sent, and one of them's dead, and she never knew what she was doing. You tell it that she did it very well.\n\nTHERE'S A BOX FOR THAT, says the boat. It's quite a while before it goes.`] });
@@ -475,11 +475,11 @@ She puts both hands behind her back.
 "So I am asking," says Sela. "What is it for?"`,
     choices: [
       { text: "\"I don't know. I've always done it.\"", next: "lives_back", flag: { frame: "mine" }, trust: { sela: 4 }, affinity: { sela: 3 },
-        reply: [{ who: "sela", text: `"Then nobody gave it to you," says Sela. "It is only yours." She thinks that's wonderful. "I will get one of my own." She tries a few, there and then. In the end she jumps, and touches the top of the frame with one finger. "That is for nothing at all," says Sela, and she does it again.` }] },
+        reply: [{ who: "sela", text: `"Then nobody gave it to you," says Sela. "I will get one of my own." She jumps, and touches the top of the frame with one finger. "That is for nothing at all," she says, and she does it again.` }] },
       { text: "\"So that the ship knows it's me.\"", next: "lives_back", flag: { frame: "ship" }, affinity: { sela: 6 }, effects: { cohesion: 1 },
-        reply: [{ who: "sela", text: `"Then I have been telling it a lie for a week," says Sela. She puts her hand on the wall. "I am sorry," she says to it. "That was me." She thinks for a moment, and then she taps three times. "Now it will know," she says. From then on you can always tell which of you is coming.` }] },
+        reply: [{ who: "sela", text: `"Then I have been telling it a lie for a week," says Sela. "I am sorry," she says to the wall. "That was me." Then she taps three times, and from then on you can tell which of you is coming.` }] },
       { text: "\"Somebody I knew used to do it.\"", next: "lives_back", flag: { frame: "someone" }, trust: { sela: 6 },
-        reply: [{ who: "sela", text: `She doesn't ask who. She looks at the frame, where the paint has gone. "Then there have been three of us," says Sela. She taps it twice, and waits, as if somebody might want to go first. "I would like to keep it, if they would not mind," she says. "This time I know what it is for."` }] }
+        reply: [{ who: "sela", text: `She doesn't ask who. "Then there have been three of us," says Sela. She taps the frame twice. "I would like to keep it, if they would not mind," she says. "This time I know what it is for."` }] }
     ]
   }
 });

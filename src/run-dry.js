@@ -51,28 +51,37 @@ function dryText(id, raw, resumed) {
   dryWarned = "";
   if (!resumed) delete state.flags.dry_now;
   if (!DRY_TOLD_IN.includes(id)) return raw;
-  const now = state.flags.dry_now; // after Continue: the one that stood on this screen, or none
-  if (resumed) return now ? beforeQuestion(raw, dryWarned = AHEAD[now] ? AHEAD[now].says() : dryWarning(now)) : raw;
+  const now = state.flags.dry_now; // after Continue: the one that stood on this screen, if it's still true, or none
+  if (resumed) return now && (!AHEAD[now] || AHEAD[now].due(id)) ? beforeQuestion(raw, dryWarned = AHEAD[now] ? AHEAD[now].says() : dryWarning(now)) : raw;
   const told = dryToldOf(), kind = Object.keys(DRY).find(key => dryOpen(key) && state[DRY[key].stat] <= DRY_WARNS_AT && !told.includes(key));
   if (!kind) return aheadText(id, raw);
   Object.assign(state.flags, { dry_told: [...told, kind].join("-"), dry_now: kind });
   return beforeQuestion(raw, dryWarned = dryWarning(kind));
 }
-// SUN-FAIR-NUMBERS-01: two things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
+// SUN-FAIR-NUMBERS-01: things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
 // that warns of the hull or the food. "crew": under CREW_SPLITS they end as two crews. "land": the vault was kept, and the ship or the crew isn't fit to land.
 const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
-const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6;
+const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6 && state.embryos >= LANDING_VAULT;
+// What the ship has to have on the day: what the landing asks for, and what the order itself will take (holdOrder, src/scenes-28.js).
+const landingNeeds = stat => LANDING_TAKES[stat] + holdOrder().cost[stat];
 const AHEAD = {
   crew: { due: () => state.cohesion <= CREW_SPLITS_TOLD && visibleLivingCrewCount() > 3, says: () =>
     isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or we finish this as two crews.`
       : isAlive("amara") ? `Amara: The table goes quiet when I sit down, love, because I still talk to you. Do something for them soon, or there'll be two crews on this ship.`
         : `Somebody has written on the board: DO SOMETHING FOR US SOON, OR WE'LL DO IT WITHOUT YOU.` },
-  land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < LANDING_TAKES.integrity || state.cohesion < LANDING_TAKES.cohesion), says: () => {
-    const hull = state.integrity < LANDING_TAKES.integrity && [`the hull at ${numberWord(LANDING_TAKES.integrity)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < LANDING_TAKES.cohesion && [`the crew at ${numberWord(LANDING_TAKES.cohesion)}`, `they're at ${numberWord(state.cohesion)}`];
+  land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < landingNeeds("integrity") || state.cohesion < landingNeeds("cohesion")), says: () => {
+    const hullAt = landingNeeds("integrity"), crewAt = landingNeeds("cohesion");
+    const hull = state.integrity < hullAt && [`the hull at ${numberWord(hullAt)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < crewAt && [`the crew at ${numberWord(crewAt)}`, `they're at ${numberWord(state.cohesion)}`];
     const needs = [hull, them].filter(Boolean), take = needs.map(n => n[0]).join(" and "), have = needs.length > 1 ? `we've got ${numberWord(state.integrity)} and ${numberWord(state.cohesion)}` : needs[0][1];
     return isAlive("mira") ? `Mira: We kept the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
       : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
-        : `Somebody has written on the board, under the planet: TO LAND, HULL ${LANDING_TAKES.integrity}, CREW ${LANDING_TAKES.cohesion}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
+        : `Somebody has written on the board, under the planet: TO LAND, HULL ${hullAt}, CREW ${crewAt}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
+  } },
+  // The embryos never come back, so it's said while one more order like the last would be too many (call 4172). Not in a run that can't land anyway.
+  vault: { due: id => id !== "vault_sacrifice" && state.embryos <= LANDING_VAULT + 12 && state.flags.crisis !== "vent" && state.flags.vault_sacrifice !== "living" && state.survivors >= 6, says: () => {
+    const has = numberWord(state.embryos), asks = numberWord(LANDING_VAULT), late = state.embryos < LANDING_VAULT, who = isAlive("mira") ? "Mira" : isAlive("jiro") && isRecovered("jiro") ? "Jiro" : "";
+    return !who ? `Somebody has written on the vault door: TO LAND, ${LANDING_VAULT}. WE HAVE ${state.embryos}. ${late ? "WE CAN NEVER LAND NOW." : "UNDER THAT, WE NEVER LAND."}`
+      : late ? `${who}: The vault's at ${has}. Starting a town takes ${asks}. We can never land now.` : `${who}: The vault's at ${has}. Starting a town takes ${asks}. If we lose many more of them, we can never land.`;
   } }
 };
 function aheadText(id, raw) {
@@ -85,7 +94,7 @@ function aheadText(id, raw) {
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
 function aheadRule(stat) {
   if (!bigRun()) return "";
-  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${LANDING_TAKES[stat]}% or more.` : "");
+  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${landingNeeds(stat)}% or more.${stat === "integrity" && holdOrder().deck4 && state.flags.patch !== "aborted" ? ` Turning for the planet will take ${holdOrder().cost.integrity}% first, because Deck 4 was never mended properly, and the landing needs the other ${LANDING_TAKES.integrity}%.` : ""}` : "");
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {
@@ -96,7 +105,7 @@ function dryRule(stat) {
 function dryFate(choice) {
   const lost = { torn: "We lose the hold", hungry: "People go hungry" }[(choice.flag || {}).hull_end || (choice.flag || {}).stores_end];
   if (lost) return lost; // the crew's own way, when too few of them trust you
-  if (state.flags.sun_doctrine || state.scene === "final_choice" || state.scene === "sun_payoff") return "";
+  if (state.flags.sun_doctrine || state.scene === "final_choice" || state.scene === "sun_payoff" || state.flags.later_next === "sun_payoff") return ""; // later_back goes straight there, and asks for nothing more
   const kind = Object.keys(DRY).find(key => { const has = state[DRY[key].stat], by = (choice.effects || {})[DRY[key].stat] || 0; return dryOpen(key) && by < 0 && has > DRY_AT && has + by <= DRY_AT; });
   return kind ? DRY[kind].fate : "";
 }
@@ -127,7 +136,7 @@ function wornShipLine() {
   if (at >= WORN_THIN) return `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.`;
   const life = at >= WORN_OUT ? again ? `Every month or so you shut another door for good. People hang the number off it on a wall in the galley.` : `Every month or so you shut another door for good, and whoever lived behind it moves in with somebody else.`
     : again ? `At night it creaks from one end to the other. People have learned to sleep through that, and to wake up when it stops.` : `You all sleep along one corridor now, and somebody always stays up to listen to the walls.`;
-  const cause = DRY_CAUSES.hull.find(([flag, answer]) => !["crisis", "vault_sacrifice"].includes(flag) && state.flags[flag] === answer);
+  const cause = DRY_CAUSES.hull.find(([flag, answer]) => !["crisis", "vault_sacrifice"].includes(flag) && state.flags[flag] === answer && !dryCarried(flag, answer));
   return `${hullSaid()} ${life}${cause ? ` Part of that was you: you ${cause[3]}.` : ``}`;
 }
 
@@ -145,10 +154,10 @@ function drySays(lines, not) { const yes = dryTrusting(), who = yes.find(key => 
 const HELD_SAYS = {
   lena: `Lena: Show me your hands. All of you, in a line. Commander, you're first, because you'll tell me that you're fine.`,
   elias: `Elias: It held. I've logged everybody who was here. You're on the same line as the rest of us.`,
-  mira: `Mira: I gave it four hours. It did nine. I don't know why yet. Nobody touch it.`,
+  mira: `Mira: I gave it four hours. It did six. I don't know why yet. Nobody touch it.`,
   tomas: `Tomas: I've never stood that close to so many people for so long without somebody starting a song. Is there anything to eat?`,
   amara: `Amara: I can't open my hands, love. Somebody put a cup in them, will you?`,
-  jiro: `Jiro: Nine hours and eleven minutes. I was counting out loud, and somebody asked me to stop. I think that it was you.`,
+  jiro: `Jiro: Six hours and eleven minutes. I was counting out loud, and somebody asked me to stop. I think that it was you.`,
   sela: `Sela: I said every name aboard while I held it. I went round four times. Yours is one of them.`,
   vess: `Vess: Log, 0600. One ship. All of it still attached.`
 };
@@ -159,7 +168,7 @@ const GAVE_SAYS = {
   tomas: `Tomas: I've put a spoonful by at every supper since I came aboard. I never knew who it was for, and now I do.`,
   amara: `Amara: Two jars of honey, love. I want the jars back.`,
   jiro: `Jiro: There are eleven biscuits. I said twelve. I'd sooner you heard it from me.`,
-  sela: `Sela: It is a tin of sweets. I ought to have said so before today.`,
+  sela: `Sela: It is a bag of dried apple. I ought to have said so before today.`,
   vess: `Vess: One tin of pears, from Dawnbreak. Best before a date that I'm not going to read out.`
 };
 
@@ -229,14 +238,14 @@ They look into the bowls, and then they look at you.`,
         dryEnough() ? { text: "Ask them what they've hidden.", next: "later_back", effects: { supplies: 14, cohesion: 2 }, flag: { stores_end: "asked" },
           reply: [`It goes on the table, one thing at a time. There's half a cheese, and forty-one packets of mustard. By the end of it people are laughing.`, ...drySays(GAVE_SAYS, state.flags.hull_end === "held" && dryTrusting()[0])] }
           : { text: "Ask them what they've hidden. Few of them will say.", next: "later_back", effects: { supplies: 2, ...whatThereIs({ cohesion: 10, integrity: 6 }) }, flag: { stores_end: "hungry" },
-            reply: [`You get a heel of bread and eleven sugar cubes. It goes round the table once. After that nobody has the strength to mend anything.`,
-              { who: fell, text: `On the sixth day ${her} falls off a ladder. ${her} had been giving that bowl away every night, and telling everybody that it was empty already.` },
+            reply: [`You get a heel of bread and eleven sugar cubes. After that nobody has the strength to mend anything.`,
+              { who: fell, text: `On the sixth day ${her} falls off a ladder. ${her} had been giving that bowl away every night.` },
               ...(isAlive("lena") && fell !== "lena" ? [{ who: "lena", text: `Lena: Nobody's going to die of it. But they'll remember it.` }] : [])] },
         { text: "Open the vault's feed tanks. It's the children's food.", next: "later_back", effects: { embryos: -8, supplies: 12 }, flag: { stores_end: "gel" }, lean: { living: 2 },
-          reply: [`It's pink, and it tastes of vitamins, and it was going to be somebody's first week. Everybody gets a mugful.`,
+          reply: [`It's pink, and it tastes of vitamins. Everybody gets a mugful.`,
             { who: "sela", text: `Sela: I have written down how many first weeks that was. I would like somebody other than me to know the number.` }] },
         { text: "Half bowls, and everybody rests. Nothing gets mended.", next: "later_back", effects: { supplies: 10, integrity: -8, cohesion: -2 }, flag: { stores_end: "half" }, lean: { living: 1 },
-          reply: [`For nine days the whole ship lies down. You can hear it creak, and nobody gets up to see what it was.`,
+          reply: [`For nine days the whole ship lies down. You can hear it creak.`,
             { who: "tomas", text: `Tomas: I read to them in the evenings. I got through two whole books, and nobody can remember the second one.` }] },
         ...(bareCabinet() ? [{ text: "Open Amara's cabinet. This is the very good reason.", next: "later_back", effects: { supplies: 11, cohesion: 3 }, flag: { stores_end: "cabinet" }, trust: { amara: 5 },
           reply: [isAlive("amara") ? { who: "amara", text: `Amara: It's six days, and there's a share for everybody, and they're all the same size. I did think that it'd be a grander reason, love.` }

@@ -12,7 +12,7 @@ import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-const EMBRYO = "The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.";
+const EMBRYO = "The lower number that you accepted for the vault is still on the board, and whatever it loses now comes off that.";
 const LENA_ALIVE = " You have her succession notes, for whoever does her job next, in her handwriting; the thinner folder is about herself, and it still says no last dose.";
 const LENA_DEAD = " You had her succession notes, for whoever would do her job next, in her handwriting.";
 const SELA = " You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.";
@@ -84,7 +84,7 @@ for (const c of out.embryo) {
   assert.ok(!c.after.includes(EMBRYO), `${label}: the post-choice text repeats the line`);
   if (c.miraDead) assert.ok(!c.before.includes("Mira"), `${label}: the dead are named`);
 }
-assert.ok(!out.embryoUnset.includes("The vault was short already"), "embryo: line renders without embryo_ceiling");
+assert.ok(!out.embryoUnset.includes("The lower number that you accepted for the vault"), "embryo: line renders without embryo_ceiling");
 
 // lena_notes
 const L = out.lena;
@@ -144,7 +144,24 @@ for (const file of readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js
 }
 assert.deepEqual(sceneIds.filter(id => !chunks[id]), [], "guard: a registered scene was not found in src/ (the scanner needs updating)");
 assert.deepEqual(outside, [], `guard: kill() called outside a scene body; review it for Sela: ${outside.join(", ")}`);
-assert.ok(!/state\.dead\.push\(/.test(Object.values(chunks).join("\n")), "guard: a scene writes state.dead directly instead of kill()");
+// Deaths go through kill() and meters through updateStats(), anywhere in src/. The places that write one by hand are listed here, each with
+// how many lines do: the two helpers and the promise a run starts with (state.js), a save being read (engine-save.js), a price tried out and
+// put back at once (whose-alarms.js), and Vess, who is counted in once she is aboard (scenes-17.js) or just before she dies outside (scenes-73.js).
+const METER_BY_HAND = /\bstate\.(?:survivors|integrity|cohesion|supplies|embryos)\s*(?:(?:[-+*/%]|\*\*|\?\?|\|\||&&)?=(?![=>])|\+\+|--)|(?:\+\+|--)state\.(?:survivors|integrity|cohesion|supplies|embryos)\b/;
+const DEATH_BY_HAND = /\bstate\.dead\s*(?:=(?![=>])|\.\s*(?:push|unshift|splice|pop|shift)\(|\.length\s*=(?!=)|\[[^\]]*\]\s*=(?!=))/;
+for (const bad of ["state.cohesion -= 15;", "state.supplies = 0;", "state.survivors--;"]) assert.ok(METER_BY_HAND.test(bad), `guard: the scan misses ${bad}`);
+for (const bad of ['state.dead = [...state.dead, "tomas"];', 'state.dead.push("tomas");']) assert.ok(DEATH_BY_HAND.test(bad), `guard: the scan misses ${bad}`);
+for (const fine of ["if (state.cohesion === 5)", "state.cohesion >= 5", "state.dead.includes(who)"]) assert.ok(!METER_BY_HAND.test(fine) && !DEATH_BY_HAND.test(fine), `guard: the scan refuses ${fine}`);
+const byHand = { meters: {}, deaths: {} };
+for (const file of readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js")).sort()) {
+  for (const line of readFileSync(resolve(ROOT, "src", file), "utf8").split("\n")) {
+    const code = line.replace(/\/\/.*$/, "");
+    if (METER_BY_HAND.test(code)) byHand.meters[file] = (byHand.meters[file] || 0) + 1;
+    if (DEATH_BY_HAND.test(code)) byHand.deaths[file] = (byHand.deaths[file] || 0) + 1;
+  }
+}
+assert.deepEqual(byHand.meters, { "engine-save.js": 5, "scenes-17.js": 1, "scenes-73.js": 1, "state.js": 2, "whose-alarms.js": 1 }, "guard: a meter is written by hand instead of through updateStats()");
+assert.deepEqual(byHand.deaths, { "engine-save.js": 1, "state.js": 1 }, "guard: somebody is put among the dead by hand instead of through kill()");
 const selaSites = [];
 for (const [id, src] of Object.entries(chunks)) {
   for (const m of src.matchAll(/\bkill\(\s*([^,)]+)/g)) {
@@ -174,7 +191,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     let ended = false, selaAtRead = null, embryoShown = false;
     for (let step = 0; step < 700; step++) {
       const id = state.scene;
-      if (document.getElementById("story").innerHTML.includes("The vault was short already")) embryoShown = true;
+      if (document.getElementById("story").innerHTML.includes("The lower number that you accepted for the vault")) embryoShown = true;
       if (id === "act3_vault_face_read" && selaAtRead === null) selaAtRead = isAlive("sela");
       if (id === "ending_check" || !scenes[id]) { ended = true; break; }
       const sc = scenes[id];

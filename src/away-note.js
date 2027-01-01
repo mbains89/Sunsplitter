@@ -19,7 +19,9 @@ function awayNote(away) {
   const word = wordNow(who), answered = !!(word.f.breath_answer || word.f.custody_answer);
   const now = { ...word, answered, crisis: word.late && !answered, here: AWAY_NOTE_BED.test(state.scene) && CLOSE_PARTNERS.includes(who) && !!state.romance[who],
     loss: state.dead.some(name => name !== "rourke") && (WORD_DEATHS.test(state.scene) || wordJust(WORD_DEATHS, 4)) };
-  return { who, text: AWAY_NOTES[who].find(([when]) => !when || when(now))[1].replace("{away}", away) };
+  // With one person left, nothing is said about the others.
+  const rows = AWAY_NOTES[who].filter(([when]) => !when || when(now)), fits = nearlyAlone() && rows.find(([, words]) => !/\b(everybody|others|they|them)\b/i.test(words));
+  return { who, text: (fits || rows[0])[1].replace("{away}", away) };
 }
 
 const AWAY_NOTES = {

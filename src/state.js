@@ -13,6 +13,7 @@ const VERSION = "0.36";
 //   crisisPath  (top-level: "breath" | "custody" | null)
 // Prefer state.recovered.vess over a separate vessAboard alias.
 // 0.24.1 crisis-request cost flags: pursuit_*_cost, lena_regen, mira_memory_public, amara_vent_delayed
+// SUN-CHAPTERS-01: chapter (2 to 6, none in chapter 1), chapter_from (screens in the Backlog when it began); src/chapters.js.
 // 0.25: state.dying is a map { [name]: causeString }; legacy scalar "lena" normalized on load.
 // L-050 (2026-11-05, Wave 1 romance arcs): lena_last_hour (boolean; written once by the
 //   lena_last_hour scene; read by the ending footer). One flag per arc end state, no meters.
@@ -269,11 +270,12 @@ function eventOrderDrawn(name) {
 const CALL_AFTER = 3, CALL_AGAIN = 2;
 function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
-  const late = Object.keys(group.entries).length - left.length; // how many have been
+  const late = (flagList("calls_drawn").length || Object.keys(group.entries).length) - left.length; // how many have been
+  const last = flagList("calls_had").at(-1), quiet = calmRun() ? last && !isAlive(last) ? 2 : 1 : 0; // SUN-FEWER-EMERGENCIES-01: a first run has longer, and longest after a death
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
   if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -297,6 +299,8 @@ function eventHandoff(id) {
     }
     const breath = name === "calls" && alarmOwed(); // SUN-OTHER-FOUR-01: straight from one alarm to the next
     if (breath) return breath;
+    // SUN-FEWER-EMERGENCIES-01: with no corridor left to stand between them, a first run doesn't have the second one.
+    if (name === "calls" && now && calmRun()) state.flags[group.left] = "none";
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
@@ -424,7 +428,7 @@ function eventHandoff(id) {
 // SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
 //   the crew got by when there was nothing left. Read by What Remains and faction_split. SUN-RUN-DRY-01, src/run-dry.js, for a run with big orders: stores_end
 //   ("asked" | "half" | "hungry") and hull_end ("held" | "severed" | "torn") too, and dry_told, which of the two warnings has been given ("hull", "food", or both, joined with "-").
-//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the two that are about how the run ends ("crew": they'll split up; "land": it can't land like this). dry_now: which of the four is on the screen that is up.
+//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the three that are about how the run ends ("crew": they'll split up; "land": it can't land like this; "vault": too few embryos to land, or nearly). dry_now: which of the five is on the screen that is up.
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
 // SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
@@ -490,7 +494,7 @@ function eventHandoff(id) {
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
 //   close_did, quarrel, mend and close_end, joined by "/", while the flags above are the first one's), arc_last (whose door was opened last, or "all" for the hatches where there is more than one of them), arc_home (whose the flags above
-//   are, while a scene of somebody else's is on the screen), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
+//   are, while a scene of somebody else's is on the screen), date_asked (who left the note that the first evening out begins with), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
 //   share_sela ("yes" | "no": Elias, Jiro or Vess has said yes too). landfall_night, circle_evening and turn_watch can be "all". Read by
 //   arcOf, the corridor, romanceOpen, the endings and What Remains.
 // SUN-AN-HOUR-AS-01, src/scenes-127.js, an hour as one of the crew: hour (who), hour_was (last run's, which the draw skips), hour_for
@@ -590,7 +594,7 @@ const sceneImages = {
   status:          "images/status_roll.jpg",
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
-  priority_planet: "images/rogue_planet.jpg",
+  priority_planet: "images/dark_planet.jpg",
   commit_planet:   "images/rogue_planet.jpg",
   hydroponics:     "images/hydroponics.jpg",
   empty_berths:     "images/empty_berths.jpg",
@@ -715,7 +719,7 @@ const sceneImages = {
   boarding_stories: "images/corridor.jpg",
   patch_fails:      "images/vent.jpg",
   bond_mira:        "images/quiet_mira.jpg",
-  bond_amara:       "images/amara.jpg",
+  bond_amara:       "images/hydroponics_amara.jpg",
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/romance_lena_1.jpg",
@@ -910,7 +914,7 @@ function runTermsDeath(key) {
 const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 55 };
 const LATE_WEAR_LINES = {
   act3_vault_face: () => inTelling(
-    `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
+    `On the way back up you pass two patched frames and the dry store.`,
     `The frames creak with the cold down here, and there was less on the supper list this week.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(
@@ -918,17 +922,17 @@ const LATE_WEAR_LINES = {
     `There's food all along the corridor, shaken out of the dry store.`,
     `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
-    `The cold has got in behind the dry store as well, and some of the food's gone.`,
-    `There's frost inside the dry store as well, and some of the food's ruined.`,
-    `The next frame along has started to tick. The one after that is where you keep the food.`),
+    `The cold has reached the dry store. Some food's gone.`,
+    `There's frost in the dry store. Some food's ruined.`,
+    `The next frame has cracked. Food's going out through it.`),
   act3_crisis_declare: () => inTelling(
-    `A frame at the bow has already warped, and nobody's going to finish that supper.`,
-    `The heat has got into the dry store. You can smell which crates.`,
-    `A frame at the bow has gone soft already, and the dry store smells wrong.`),
+    `A frame at the bow has warped. Supper's ruined.`,
+    `The dry store's hot. You can smell which crates.`,
+    `A frame's gone soft. The dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
-    `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
-    `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
-    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+    `The pot's smaller, and the hull creaks through supper.`,
+    `The pot's half-empty, and you can hear the hull.`,
+    `There's less soup, more draft, and people are snapping.`)
 };
 
 function wearsAt(id) {
@@ -1049,7 +1053,7 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Lena came back while her clock", "Sela chose a second series under a private vow",
   "Sela said refusal is half", "Sela called the Earth sunrise panels", "Amara put a living leaf",
   "Elias named the cost of your seat", "Tomas told you he was running out", "You held Rourke's hand",
-  "You kept one name from a locker list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
+  "You kept one name from a locker list", "You kept one name from Amara's list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
   "Tomas dealt cards", "Tomas said he refuses to call", "Jiro let you into the dull half", "Jiro said if command went silent",
   "You promised ", "If the vault and the living need the same mercy",
   "You took Lena's succession notes", "You counted Lena's cabinet", "Elias surrendered his off-log contingency",
@@ -1281,8 +1285,8 @@ function visibleLivingCrewCount() {
 // A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
 function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
 
-// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes.
-function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
+// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes. What was sown after the catch is up once the ninety-one quiet days are over (SUN-RING-AND-GARDEN-01).
+function bayBare() { return !!state.flags.trays_dead && !state.flags.months || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1744,9 +1748,9 @@ function crewEpilogues() {
     out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
-    const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
+    const bare = bayBare() || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
-    else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
+    else if (bare) p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He ate the paste with everybody else, so that it was a meal." : toldEnding("remains_paste")}`;
     else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` His trays were lost when the annex was caught in a hurry, and people blamed him for it.`;
     else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says that they were lost in the breach.`;

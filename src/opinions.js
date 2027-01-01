@@ -42,7 +42,7 @@ const OPINION_REASONS = [
   [f => f.signal === "answer", { amara: 6, mira: -4 }, "You talked to a voice on the radio that couldn't hear you."],
   [f => f.signal === "light", { jiro: 6, elias: -4 }, "You left food and a lamp behind for a voice on the radio."],
   [f => f.elias_power === "high", { amara: -8, lena: -6, elias: 4 }, "You gave Elias the keys to the guns."],
-  [f => f.power === "cut", { sela: -10 }, "You turned off her lamp."],
+  [f => f.power === "cut", { sela: -10 }, "You had the daylight panels turned off."],
   [f => f.past === "threatened", { elias: -14 }, "You threatened him over your file."],
   [f => f.vault_sacrifice === "living", { jiro: -8, elias: -8, lena: 4, tomas: 4 }, "You spent the vault to keep the crew warm."],
   [f => f.vault_sacrifice === "behind", { jiro: 4, elias: 4, mira: 6, amara: 4 }, "You found room for everybody behind the vault."], // SUN-BEHIND-VAULT-01
@@ -123,8 +123,8 @@ function whoIsWithYou() {
   const are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1), near = closestLiving(), came = near && !near.away && !homeLastOrderLine(near); // somebody has just come over to you (beforeLastOrderLine)
-  return [sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody ${came ? "else is" : "is"} standing very near you.`,
-    LAST_ORDER_NO[no[0]], rest.length ? `${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
+  return [(sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody ${came ? "else is" : "is"} standing very near you.`) + (rest.length ? ` ${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no.` : ``),
+    LAST_ORDER_NO[no[0]]].join("\n\n");
 }
 function whyNotAsk() {
   const [who] = nearlyAlone() ? [] : refusers();

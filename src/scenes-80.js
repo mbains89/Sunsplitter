@@ -66,7 +66,7 @@ function livesHandoff(id) {
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
   if (LIVES_SECOND[beat]) state.flags.lives_last = beat;
   if (last ? owed.includes(beat) : !again && owed.filter(key => key !== beat).length > livesPlacesLeft(id)) state.flags.lives_more = true;
-  return beat;
+  return beat.startsWith("date_") ? "date_ask" : beat; // SUN-DATE-ASK-01, src/scenes-128.js
 }
 // SUN-LAST-STRETCH-01: after the late crisis, the second halves of the crew's own stories come a place apart, and all of them are told before
 // the supper. From there on nobody has a story: you tell them, the ship asks, Sela asks, and you give the last order. When more are owed than
@@ -104,7 +104,7 @@ function livesOwnCircle() {
   if (!lost.length) return "";
   const names = whatRemainsJoinNames(lost), one = lost.length === 1;
   if (toldThird()) return `\n\nBefore you ever heard the reading, you'd passed ${one ? `a circle` : `some circles`} on the other wall.\n\nSela: ${names}. I did ${one ? `that one` : `those`} at the time. I did not wait for a list.`;
-  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall. You'd gone past without thinking.\n\nSela: ${one ? `That is` : `Those are`} ${names}. ${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end.`
+  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall.\n\nSela: ${one ? `That is` : `Those are`} ${names}. ${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end.`
     : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry.\n\nSela: That is ${names}. Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did.`;
 }
 
@@ -126,7 +126,7 @@ function livesEarlySigns() {
     if (isAlive("sela") && isAlive("mira")) t += `\n\nMira has found a yellow circle on the underside of her console. She has logged it as a fault. Under ACTION she has written NONE.`;
     return t;
   }
-  if (isAlive("lena") && isAlive("elias")) t += `\n\nSomebody has mended the pocket of Lena's coat, with very small stitches. She has asked for her thanks to be passed on to the laundry. The laundry says it wasn't them.`;
+  if (isAlive("lena") && isAlive("elias")) t += `\n\nSomebody has mended the pocket of Lena's coat, with very small stitches. She has thanked the laundry. The laundry says it wasn't them.`;
   if (isAlive("sela") && isAlive("mira")) t += `\n\nSela has painted a yellow circle on the underside of Mira's console, where only Mira will ever see it. Mira has logged it as unauthorized and left it there.`;
   return t;
 }
@@ -134,9 +134,7 @@ function livesEarlySigns() {
 // act3_lethal_lena_clock: he asks this time.
 function livesClockLine() {
   if (!isAlive("elias") || !["left", "watch"].includes(state.flags.lamp) || state.supplies < 8) return "";
-  return `\n\nElias is in the doorway with a crate of sterile packs under one arm. The seals are on.
-
-Elias: I haven't opened it. I'm asking.`;
+  return `\n\nElias is in the doorway with a crate of sterile packs. "I haven't opened it," he says. "I'm asking."`;
 }
 
 // act3_lethal_lena_end: his answer to her death, when it is his to give.
@@ -150,14 +148,12 @@ function livesLenaEndReply() {
 // act3_lethal_elias_order: who else is on the channel.
 function livesOrderLine() {
   const f = state.flags;
-  let t = "";
-  if (livesLove()) t += isAlive("lena")
-    ? `\n\nThe medbay channel has been open since the alarm. Nobody is saying anything on it. You can hear her breathing.`
-    : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`;
-  if (f.refusal === "ring" && isAlive("mira")) t += f.refusal_end === "order"
-    ? `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`
-    : `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. She stands on his side of the deck to say it.`;
-  return t;
+  // SUN-LESS-SLOG-01: one of them. Mira first when she could take the handle with him.
+  return firstSaid(
+    f.refusal === "ring" && isAlive("mira") && f.refusal_end !== "order" && `\n\nMira comes down the corridor and stops beside him. "Six minutes ten," she says. She stands on his side of the deck to say it.`,
+    livesLove() && (isAlive("lena") ? `\n\nThe medbay channel has been open since the alarm. Nobody is saying anything on it. You can hear her breathing.`
+      : `\n\nHe takes a pen out of his top pocket. It's Lena's. He gives it to you to hold, and he doesn't say until when.`),
+    f.refusal === "ring" && isAlive("mira") && `\n\nMira reads the gauge to him over the channel. She calls him Station B-four.`);
 }
 // He goes in without being ordered when there is nobody left for him to go home to.
 function livesEliasVolunteers() { return livesLove() && !isAlive("lena"); }
@@ -308,43 +304,33 @@ registerScenes({
       if (told) return told;
       const f = state.flags;
       if (livesTaken()) {
-        return `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it. He has a doctor's coat across his knees, and he is putting small, tight stitches in the lining. He doesn't get up.
+        return `It is after two in the morning when you pass medbay on your way back. Elias is sitting on the floor outside it, with a doctor's coat across his knees. He is putting small, tight stitches in the lining.
 
 Elias: Hers. She tears the same pocket every week. She keeps an oxygen key in it. She thinks the laundry does it.
 
 ${state.romance.lena ? `Elias: I'm on the doors at night, Commander. I know who goes through them, and I know when they come out. I'm not reporting it. I'm saying I won't be reporting it.`
         : `Elias: You sat with her. All that time. I was on the doors. She laughed. I'd never heard it. ${isAlive("mira") ? `I had to ask Mira what the noise was.` : `It took me a minute to place the noise.`}`}
 
-He bites off the thread.
-
 You: Does she know?
 
-Elias: No. I had a sentence ready. I've had it ready since the lower ring. It's not a good one. I was still working on it.
+Elias: No. I've had a sentence ready since the lower ring. It's not a good one. I was still working on it.
 
 He holds the coat out to you. The pocket is perfect.`;
       }
-      let t = `On your way back you pass medbay. It is very late, and there is a lamp on.
+      let t = `It is very late, and there is a lamp on in medbay. Elias is asleep on the second cot. His boots are on the floor, side by side. You have never seen him with his boots off.
 
-Elias Kane is asleep on the second cot, on his back with his mouth open. His boots are on the floor, side by side. You have never seen him with his boots off.
-
-Lena is in the chair next to him, in her coat and not much else. She doesn't cover up, and she doesn't get up.
-
-Lena: Keep your voice down. That's four hours. He hasn't done four hours since launch. I'd like to see what happens at five.\n\n`;
+Lena is in the chair next to him, in her coat and not much else. She doesn't cover up.\n\n`;
       t += {
-        self: `Lena: It started when you were in that bed with your lungs. He came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
-        vent: `Lena: It started after the lower ring. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one.`,
-        lent: `Lena: It started after you gave the ring our air. He came in at three in the morning to tell me how much there was left. The next night he came in and told me the same.`,
-        cut: `Lena: It started after you cut that wall. He came in at three in the morning to give me the hull figure. The next night he came in and gave me the same figure.`
-      }[f.crisis] || `Lena: It started with him giving me the hull figure at three in the morning. The next night he gave me the same figure.`;
+        self: `Lena: Keep your voice down. When you were in that bed, he came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
+        vent: `Lena: Keep your voice down. It started after the lower ring. Mira wouldn't sit at a table with either of us. So we sat at the same one.`,
+        lent: `Lena: Keep your voice down. After you gave the ring our air, he came in at three in the morning to tell me how much was left. The next night he told me the same.`,
+        cut: `Lena: Keep your voice down. After you cut that wall, he came in at three in the morning to give me the hull figure. The next night he gave me the same figure.`
+      }[f.crisis] || `Lena: Keep your voice down. It started with him giving me the hull figure at three in the morning. The next night he gave me the same figure.`;
       if (isAlive("mira")) t += `\n\nLena: He still goes past engineering on his way here. Every night. He thinks I don't know why. I don't mind it. It's on the way.`;
       if (hasMark("lena", "declined")) t += `\n\nLena: You were asked first. I want that noted, and then I want it never mentioned.`;
       t += `
 
-She looks at the boots.
-
 Lena: I have months, and he knows the number. He asked me for it in writing. Then he took his boots off.
-
-It occurs to you that for the last four hours nobody on this ship has been counting exits.
 
 Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
       return t;
@@ -352,19 +338,19 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
     get choices() {
       if (livesTaken()) return [
         { text: "\"Give it to her yourself. And say the sentence.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { lamp: "asked" }, affinity: { lena: 2 }, trust: { elias: 10 },
-          reply: [`He is in there for about a minute. He comes out without the coat.`, { who: "elias", text: `"She said thank you," says Elias. "She said she's known about the pocket since the second week. She said no." He thinks about it. "She was very decent. I'd sooner have been shot." He is on the doors at ten, the same as always.` }] },
+          reply: [{ who: "elias", text: `"She said thank you," says Elias. "She said she's known about the pocket since the second week. She said no. She was very decent. I'd sooner have been shot." He is on the doors at ten, the same as always.` }] },
         { text: "Take the coat. \"I'll see that she gets it.\"", next: "lives_back", flag: { lamp: "carried" }, affinity: { lena: 4 }, trust: { elias: -4 },
-          reply: [{ who: "lena", text: `Lena puts it on. Her hand goes into the pocket and stops. "You didn't do this," she says. You tell her who did. She stands there for a while with her hand in the pocket. "Somebody ought to have told me," she says.` }] },
+          reply: [{ who: "lena", text: `Lena puts it on. Her hand goes into the pocket and stops. "You didn't do this," she says. You tell her who did. "Somebody ought to have told me," she says.` }] },
         { text: "\"That's not your job. Leave her mending alone.\"", next: "lives_back", effects: { integrity: 1, cohesion: -2 }, flag: { lamp: "told" }, trust: { elias: -8 },
           reply: [{ who: "elias", text: `"Understood, Commander," says Elias. He takes out every stitch. It takes him longer than putting them in. Then he hangs the coat on her hatch, with the pocket hanging open.` }] }
       ];
       return [
         { text: "Turn the lamp down a little, and take the door watch yourself.", next: "lives_back", effects: { cohesion: 3 }, flag: { lamp: "left" }, trust: { elias: 4, lena: 4 },
-          reply: [`You count exits until six. It is harder than he makes it look.`, { who: "elias", text: `Elias finds you with his collar done up wrong. "How many?" he says. "Eleven," you say. "Twelve," says Elias. It is the nearest he will come to mentioning it.` }] },
+          reply: [{ who: "elias", text: `You count exits until six. Elias finds you with his collar done up wrong. "How many?" he says. "Eleven," you say. "Twelve," says Elias. It is the nearest he will come to mentioning it.` }] },
         { text: "\"Put it on the roster. Same nights off, both of you.\"", next: "lives_back", effects: { cohesion: 4, integrity: -2 }, flag: { lamp: "watch" }, affinity: { elias: 6, lena: 6 },
-          reply: [{ who: "lena", text: `"You want to schedule it," says Lena. She thinks about it, and while she's thinking she puts his boots together, side by side, where he'll find them. "Good," she says.` }] },
+          reply: [{ who: "lena", text: `"You want to schedule it," says Lena. While she's thinking, she puts his boots together, side by side, where he'll find them. "Good," she says.` }] },
         { text: "\"Wake him up. I need the doors watched more than you need the company.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { lamp: "apart" }, lean: { future: 1 }, trust: { elias: -2, lena: -6 },
-          reply: [`Lena puts her hand flat on his chest, and he is awake and standing. He looks at you. He looks at his boots.`, { who: "elias", text: `"Commander," says Elias.` }, `He has the doors every night from then on, and she has the days. The lamp in medbay is out by ten.`] }
+          reply: [`Lena puts her hand flat on his chest, and he is awake and standing. He has the doors every night from then on, and she has the days. The lamp in medbay is out by ten.`] }
       ];
     }
   },
@@ -379,32 +365,23 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
       delete state.dying.lena;
     },
     text: () => {
-      let t = `The alarm is in medbay. By the time you get there it has stopped.
+      let t = `There are eight empty wrappers on the deck in medbay. They're from the sterile packs, the ones that need your order. Lena is on the cot with a line in each arm. On the screen her trace has come back under the red line.
 
-There are eight empty wrappers on the deck. They're from the sterile packs, the sealed ones, the ones that need your order. Lena is on the cot with a line in each arm. She is gray, and awake, and so angry that you can see it on her readings.
+"I was going to put it to you tonight," she says. "There's a procedure." She turns her head. "That was my death, Elias, and I had it in order."
 
-"My blood went over the red line at noon," she says. "I was going to put it to you tonight. There's a procedure." She turns her head. "That was mine, Elias. That was my death, and I had it in order."
-
-Elias is standing at the foot of the cot. He still has the lid of the crate.
-
-"You put me on the doors, Commander," he says. "Stores is a door."
-
-Nobody says anything.
-
-"Eight packs," he says. "I signed for them. I'd sooner you had me up for it than ask you and hear no."`;
-      if (state.flags.vault_sacrifice === "future") t += `\n\nHe puts the lid down.\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
+"Eight packs," says Elias. "You put me on the doors, Commander. Stores is a door. I'd sooner you had me up for it than ask you and hear no."`;
+      if (state.flags.vault_sacrifice === "future") t += `\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
       // SUN-THIRD-READING-01: the second key, in a run that opened with it (src/scenes-39.js).
-      if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. You feel for it. It's for a different cupboard. It was meant to stop the same thing.`;
-      t += `\n\nOn the screen her trace has come back under the red line. It is staying there.`;
+      if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. It's for a different cupboard. It was meant to stop the same thing.`;
       return t;
     },
     choices: [
       { text: "\"It was the right call. Ask me next time.\"", next: "lives_back", effects: { supplies: -8, cohesion: 1 }, flag: { packs: "stood" }, trust: { elias: 8, lena: 4 },
-        reply: [{ who: "elias", text: `"No," says Elias. He has thought about it. "I don't think I would, Commander. I'm telling you now so that it isn't a surprise."` }] },
+        reply: [{ who: "elias", text: `"No," says Elias. "I don't think I would, Commander. I'm telling you now so that it isn't a surprise."` }] },
       { text: "\"You took eight packs that belong to everybody. Tell them so, at supper.\"", next: "lives_back", effects: { supplies: -8, cohesion: 3 }, flag: { packs: "table" }, trust: { elias: -2 },
-        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `For a while there is only the sound of spoons. Then somebody moves along the bench, and there is a gap, and Elias sits down in it. He only does it the once.`] },
+        reply: [{ who: "elias", text: `He stands up at supper and says it. "Eight sterile packs. I took them. They're in the doctor."` }, `Nobody speaks. Then somebody moves along the bench, and Elias sits down in the gap.`] },
       { text: "\"Hand me your keys. You're off stores.\"", next: "lives_back", effects: { supplies: -8, cohesion: -2 }, flag: { packs: "keys", elias_power: "limited" }, trust: { elias: -6 },
-        reply: [{ who: "elias", text: `The keys are warm. "Worth it," says Elias.` }, { who: "lena", text: `Lena tells him to get out of her medbay. He gets as far as the other side of the door.` }] }
+        reply: [{ who: "elias", text: `The keys are warm. "Worth it," says Elias.` }, { who: "lena", text: `Lena tells him to get out. He gets as far as the other side of the door.` }] }
     ]
   },
 
@@ -413,26 +390,22 @@ Nobody says anything.
   refuse_ring: {
     image: "images/mira_arms_folded.jpg", // SUN-UNUSED-ART-SCENES-01
     onEnter: () => { if (!livesCast("refuse_ring")) return "lives_back"; },
-    text: () => toldThird() ? THIRD_LATE.refuse_ring() : `There is a strip of yellow tape across the engineering deck. Mira is on one side of it. Elias is on the other, with a tray of relays.
+    text: () => toldThird() ? THIRD_LATE.refuse_ring() : `There is a strip of yellow tape across the engineering deck. Elias is on one side of it, and Mira is on the other.
 
-"He isn't to cross that," says Mira. "I've measured it. He can do his rounds without it. It adds forty seconds."
+"He isn't to cross that," says Mira. "You gave the order to vent the ring. He stood well clear of the panel, and he asked for it."
 
 "She's had it down eight days," says Elias.
 
-"I was at the board when the ring vented," says Mira. "You gave the order. He stood well clear of the panel, and he asked for it."
+"I can't work with him," says Mira. "I've tried to find the fault and fix it. There isn't a fault. I just can't."
 
-There is a yellow circle on the underside of her console. She's standing in front of it, with her arms folded.
-
-"I can't work with him," she says. "I've tried to find the fault and fix it. There isn't a fault. I just can't."
-
-Elias puts the tray down on the deck. He pushes it across the tape with his foot, and keeps the foot on his own side.`,
+Mira goes back to her console, with the yellow circle on it, and stands there with her arms folded. Elias pushes his tray across the tape with his foot.`,
     choices: [
       { text: "\"It was my order. Be angry at me.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "ring", refusal_end: "mine" }, affinity: { elias: 4 }, trust: { mira: -8 },
-        reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer."` }, `She peels up the tape. She doesn't throw it away. She sticks it down again along the edge of her own desk, on the side nearest the door you came in by.`] },
+        reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer." She peels up the tape. She sticks it down again along the edge of her own desk, on the side nearest the door you came in by.` }] },
       { text: "\"There are four of us to run this ship. You'll work with him. That's an order.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { refusal: "ring", refusal_end: "order" }, trust: { mira: -3 },
-        reply: [`Mira takes up the tape and works with him. She passes him tools handle first. She never tells him what any of them are for.`, { who: "elias", text: `"It's fine," says Elias, when you ask. He has started eating before he goes down there.` }] },
+        reply: [`Mira takes up the tape and works with him. She passes him tools handle first. She never tells him what any of them are for.`] },
       { text: "\"Keep the tape. I'll carry things across it.\"", next: "lives_back", effects: { cohesion: 1, integrity: -2 }, flag: { refusal: "ring", refusal_end: "apart" }, trust: { mira: 6 },
-        reply: [`You do it twice a day. On the fourth day Elias gives you a reel of thread and a needle to take over. There is a tear in her sleeve.`, { who: "mira", text: `"Return to sender," says Mira. You carry the thread back. It is some time before either of you notices that she has kept the needle.` }] }
+        reply: [{ who: "mira", text: `On the fourth day Elias gives you a reel of thread and a needle to take over, for the tear in her sleeve. "Return to sender," says Mira. You carry the thread back. She has kept the needle.` }] }
     ]
   },
 
@@ -442,28 +415,22 @@ Elias puts the tray down on the deck. He pushes it across the tape with his foot
   refuse_line: {
     image: "images/tomas.jpg",
     onEnter: () => { if (!livesCast("refuse_line")) return "lives_back"; },
-    text: () => `Tomas is sitting on the floor of the growing bay with his head back, putting drops in his eyes. He misses. He tries again, and waters his ear.
+    text: () => `Tomas is on the floor of the growing bay, putting drops in his eyes. He misses, and waters his ear.
 
-Lena is in the hatchway with her arms folded.
+"It takes me four seconds," says Lena, from the hatchway. "He has two corneas like frosted glass, and he won't let me."
 
-"It takes me four seconds," she tells you. "I've told him that. He has two corneas like frosted glass, and he's watering his ear."
+"There was one line, Commander, and there were two of them on it," says Tomas. "Jiro and I had a good long argument saved up. And I look at her, and all I can see is that she's here."
 
-"I'll manage," says Tomas.
+"I told the Commander not to," says Lena. "It's written down."
 
-"You won't."
-
-"Then I'll not manage." He wipes his neck. "There was one line, Commander, and there were two of them on it. I know she never asked. But Jiro and I had a good long argument saved up, the kind you keep for a slow year. And I look at her, and all I can see is that she's here."
-
-"I didn't ask for it," says Lena. "I told the Commander not to. It's written down."
-
-"I know it is," says Tomas. "I had it read to me. It doesn't help."`,
+"I had it read to me," says Tomas. "It doesn't help."`,
     choices: [
       { text: "\"She didn't move the line. I did.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "line", refusal_end: "mine" }, affinity: { lena: 4 }, trust: { tomas: -8 },
-        reply: [{ who: "tomas", text: `"I know who moved it," says Tomas. "I was coming to you. I was working up to it." He holds the bottle out, to nobody in particular.` }, { who: "lena", text: `Lena takes it. It takes four seconds.` }] },
+        reply: [{ who: "tomas", text: `"I know who moved it," says Tomas. "I was coming to you." He holds the bottle out, to nobody in particular.` }, { who: "lena", text: `Lena takes it. It takes four seconds.` }] },
       { text: "\"You need your eyes, and she's the doctor. Go to clinic.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { refusal: "line", refusal_end: "order" }, trust: { tomas: -4 },
-        reply: [`Tomas goes to clinic. He is on time. He thanks her, and he calls her Doctor.`, { who: "lena", text: `"I've had patients spit at me," says Lena afterward. "It was friendlier."` }] },
+        reply: [{ who: "lena", text: `Tomas goes to clinic. He thanks her, and he calls her Doctor. "I've had patients spit at me," says Lena afterward. "It was friendlier."` }] },
       { text: "\"Give me the bottle. I'll do it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { refusal: "line", refusal_end: "apart" }, trust: { tomas: 5 },
-        reply: [`You do it twice a day. The first time takes you half an hour. The next morning there is a drawing of an eye on the hatch, with an arrow. It isn't signed.`, { who: "tomas", text: `On the eighth day Tomas asks you to hold the drawing up close, where he can see it. He looks for a long time. "She draws well," he says.` }] }
+        reply: [{ who: "tomas", text: `The next morning there is a drawing of an eye on the hatch, with an arrow. It isn't signed. On the eighth day Tomas asks you to hold it up close, where he can see it. "She draws well," he says.` }] }
     ]
   },
 
@@ -504,16 +471,16 @@ Lena finishes the bandage and cuts the tape. She turns over a card. It says NEXT
       const told = toldOtherwise("names_up"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-03
       if (told) return told;
       return namesText({
-        start: `The all-ship speaker wakes you. It's Vess, reading out everybody who was on her ship. She reads a name, and then she says one thing about them. After each one there's a gap, and in the gap there's a small wet scraping sound.
+        start: `The all-ship speaker wakes you. It's Vess, reading out everybody who was on her ship, with one thing about each of them. In the gaps there's a small wet scraping sound.
 
 Vess: Couldn't whistle. Took sugar. Owed me a pencil.`,
         dawn: `You have heard this once before, with your hand on a cold lever. Nobody else has.`,
-        found: `You find them in the spine. Vess is walking backward with the handset on a long wire. Sela's on her knees in front of her with a brush. There's a yellow circle on the wall for each name. They go back round the bend, and you can't see where they start.
+        found: `You find them in the spine. Vess has the handset on a long wire, and Sela has a brush. There's a yellow circle on the wall for each name, all the way back round the bend.
 
-Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually. I don't know why I said that.`,
+Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually.`,
         both: `Sela: We have also compared notes about you.\n\nVess: It was very informative.`,
-        straight: `There's one left. Vess presses the key.\n\nVess: My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
-        silent: `There's one left. Vess presses the key.\n\nVess: My mother.\n\nThen she doesn't say anything. The whole ship can hear her not saying it. Sela waits with the brush up. She looks as if she could wait all night.`,
+        straight: `Vess: There's one left. My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
+        silent: `Vess: There's one left. My mother.\n\nThe whole ship can hear her not saying it. Sela waits with the brush up.`,
         ask: `Sela: We did not ask you first. May we finish?`
       });
     },
@@ -524,11 +491,11 @@ Vess: I used to do this by myself. It takes half as long with two. No. It takes 
     ].filter(ask => isAlive(ask.who)),
     choices: [
       { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },
-        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. It doesn't come out round.\n\nSela: It is recognizable.` }] },
+        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go.\n\nSela: It is recognizable.` }] },
       { text: "\"When you've done hers, do ours.\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "ours" }, lean: { living: 1 }, trust: { sela: 4, vess: 4 },
-        reply: [`They start with Rourke. Vess reads the name and waits, and nobody has a fact ready. It is a while before somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `Vess: Noted.\n\nShe presses the key and reads his name again, with that after it.` }] },
+        reply: [`They start with Rourke, and nobody has a fact ready. Then somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `Vess: Noted.` }] },
       { text: "\"Turn it off. People are asleep. And scrub the wall.\"", next: "lives_back", effects: { integrity: 2, cohesion: -3 }, flag: { names_up: "scrubbed" }, trust: { sela: -6, vess: -6 },
-        reply: [`They scrub from opposite ends. When they meet in the middle they look at each other and start to laugh, and they can't stop. Neither of them will tell you why. The yellow doesn't all come off.`] }
+        reply: [`They scrub from opposite ends. When they meet in the middle they start to laugh, and neither of them will tell you why. The yellow doesn't all come off.`] }
     ]
   }
 });

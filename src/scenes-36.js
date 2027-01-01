@@ -5,7 +5,7 @@
 // Which of several partners: whoever is closest, as in childWho (src/scenes-133.js). "" when none of them is left. Once she has sat on that
 // table it stays her (flag chart_who), whoever is closest later on, and nobody else's if she has gone.
 function chartWho() {
-  const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? f.vess_intimate : state.romance[who] || who === "amara" && state.romance.amara_tomas));
+  const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? vessNight() : state.romance[who] || who === "amara" && state.romance.amara_tomas));
   return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const chartFlag = value => ({ pregnancy_risk: value, ...(chartWho() ? { chart_who: chartWho() } : {}) });
@@ -114,26 +114,24 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       const told = toldOtherwise("tomas_break"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
       // SUN-LAST-STRETCH-01: the words of this telling, in the way he talks.
-      let t = `Tomas is standing in the galley hatch, with his hand on the lever. He hasn't made up his mind to come in, and he hasn't made up his mind to go.\n\nHe has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.\n\n`;
-      t += {
-        future: `Tomas: You'd chosen the vault before I was here to argue about it. So I've been round the ring, where there aren't any lights now. ${visibleLivingCrewCount() < 3 ? `It didn't take long. There are a great many beds.` : `I can tell you who sleeps there, and which of them say that they don't mind.`}`,
-        living: `Tomas: You chose the living, and I was glad of it. Then I went down and read the gauges, and I was still glad. I'd have liked to find out that I was a man who'd be sorrier than that.`,
-        behind: `Tomas: You found a way through that nobody had to lose by. So I told them that you always will. I said it lying down, with my back to a warm wall. It's easy to be sure of somebody in there.`
-      }[state.flags.vault_sacrifice] || `Tomas: I tell people what I've always told them. Last night I could hear myself doing it. There's something that I'm running out of, and I don't think it's faith.`;
-      t += `\n\n`;
-      // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
-      // SUN-DEATH-REACTIONS-01: and the dead he ate beside after the tether, in order of death.
-      const table = diedAtTomasTable();
-      const tableNames = whatRemainsJoinNames(table);
-      if (state.flags.crisis === "vent") t += `Tomas: I put a plate out for Amara at supper, and one for Sela. I never got to eat with either of them here.${table.length ? ` I did eat with ${tableNames}.` : ``} My hands do it by themselves.\n\n`;
-      else if (table.length) t += `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves. If I made them stop, I'd have to think about why.\n\n`;
-      t += `Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me than came in and found it.
+      const table = diedAtTomasTable(), tableNames = whatRemainsJoinNames(table);
+      return `Tomas is in the galley hatch. He has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.
 
-${tomasAsks(name => `Tomas: ${name} can't sleep, and wanted to know why I was so sure that you'd come for us, if it was us or the vault. I said that I knew you. I said it as if I'd asked.`,
+Tomas: ${{
+        future: `You'd chosen the vault before I was here to argue about it. I've been round the ring, where there aren't any lights now.`,
+        living: `You chose the living, and I was glad of it. Then I read the gauges, and I was still glad. I'd hoped to be sorrier than that.`,
+        behind: `You found a way through that nobody had to lose by. So I told them that you always will.`
+      }[state.flags.vault_sacrifice] || `Last night I could hear myself telling people what I always tell them. There's something that I'm running out of, and I don't think it's faith.`}
+
+${firstSaid( // SUN-CALLBACKS-01, SUN-DEATH-REACTIONS-01: the ring's dead, and the dead he ate beside after the tether, through a present habit
+        state.flags.crisis === "vent" && `Tomas: I put a plate out for Amara at supper, and one for Sela${table.length ? `, and for ${tableNames}` : ``}. My hands do it by themselves.\n\n`,
+        table.length && `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves.\n\n`,
+        leftSignTomasLine())}Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me.
+
+${tomasAsks(name => `Tomas: ${name} wanted to know if you'd come for us, if it was us or the vault. I said that you would. I said it as if I'd asked.`,
   `Tomas: There's only me now to lie awake over it. If it was me or the vault, would you come? I've been telling myself that you would.`)}
 
-${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
-      return t;
+Tomas: So I'm asking now. Is it true, what I said?`;
     },
     get choices() {
       if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -169,7 +167,7 @@ ${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
           requires: { trust: { tomas: 45 } },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas: That isn't a yes.\n\nHe waits, and you don't say anything else.\n\nTomas: I can do a little longer. I've done it on less. I only wish that you hadn't let me see you think about it.` }]
+          reply: [{ who: "tomas", text: `Tomas: That isn't a yes. I can do a little longer. I've done it on less. I only wish that you hadn't let me see you think about it.` }]
         }
       ];
     },

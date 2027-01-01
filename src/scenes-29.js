@@ -3,10 +3,10 @@
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-ONE-EVENING-01: what each says when it is the second time. Also pursuit_window's (scenes-32).
 const PURSUIT_LABELS = {
-  mira: "Stay with Mira in the drive bay. She has found you again.",
+  mira: "Go to Mira in the drive bay. She's expecting you.",
   amara: "Go down to Amara in the bay. She'll lock the hatch again.",
   sela: "Go to Sela at the bulkhead. She's waiting, and the pigment is still wet.",
-  lena: "Stop for Lena outside medical. It isn't about a report."
+  lena: "Go in to Lena in medical. It isn't about a report."
 };
 
 // The corridor at night, when there is one hour to give away. Whose doors, and that the rest will have to wait.
@@ -77,7 +77,7 @@ registerScenes({
       let t = waiting
         ? `You're nearly at the door when the hull alarm goes.\n\n`
         : `The hull alarm goes. Nobody says the word that everybody is thinking.\n\n`;
-      t += `All the lights in the corridor turn red. It's Deck 4, the section that you argued about the feedstock for. `;
+      t += `All the lights in the corridor turn red. It's Deck 4. You all argued about the feedstock for it. `;
       if (state.flags.ship_memory === "jury_rig") t += `The jury-rig has started to make a noise like somebody tearing a sheet, very slowly.\n\n`;
       else if (state.flags.ship_memory === "open_wound") t += `It's the seal that you didn't pay for.\n\n`;
       else if (state.flags.ship_memory === "proper_seal") t += `It was mended properly, too. But the ship flexes, and when it does, somebody has to go and stand there with a wrench.\n\n`;
@@ -131,25 +131,25 @@ registerScenes({
   boarding_stories: {
     get text() {
       // SUN-WEAKEST-TEN-02: the log has one line for it, and two of the people who were there.
-      let t = `There's a box in the ship's log that nobody has filled in. REASON FOR LEAVING WITHOUT PASSENGERS, it says. There's room for one line.\n\nThe official account is still on the pads. It says that the cascade was sudden, and gave you two days at the most. It says that nine people got through the hatch, by good planning.\n\n`;
+      let t = `There's a box in the ship's log that nobody has filled in. REASON FOR LEAVING WITHOUT PASSENGERS, it says. There's room for one line. The official account says that the cascade was sudden, and gave you two days at the most.\n\n`;
       if (state.flags.cascade_truth) {
-        t += `The maintenance records have the forecasts in them, and they're dated before any warning went out. Whoever wrote the passenger lists had longer than the people on the pads were told.\n\n`;
+        t += `The maintenance records have the forecasts in them, and they're dated before any warning went out.\n\n`;
       } else if (!isAlive("elias") && state.past_known) {
-        t += `Elias told you that they were choosing people before anything went wrong with the sky. Some names came off the list so that others could go on it.\n\n`;
+        t += `Elias told you that they were choosing people before anything went wrong with the sky.\n\n`;
       }
       const both = isAlive("amara") && isAlive("elias");
-      if (isAlive("amara")) t += `Amara: I was out on the second ring, with the manifest in my hands. There was still a line, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
+      if (isAlive("amara")) t += `Amara: I was out on the second ring. There was still a line, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
       if (isAlive("elias")) t += both
-        ? `Elias: That was me.\n\nHe's reading the box, and not looking at her.\n\nElias: I had an order. Put my name in it.\n\nAmara: I don't want your name in it, Elias. I want theirs.\n\n`
-        : `Elias: There was still a line when I shut that tube. I had an order, and I'd do it again. But there was a line. I'd like it put in.\n\n`;
+        ? `Elias: That was me. I had an order. Put my name in it.\n\nAmara: I don't want your name in it, Elias. I want theirs.\n\n`
+        : `Elias: There was still a line when I shut that tube. I had an order, and I'd do it again. But I'd like it put in.\n\n`;
       if (!both && isAlive("tomas")) t += `Tomas: I've sat with families. There'd be three stories of the one night, and nobody lying.\n\n`;
       t += `What goes in the box?`;
       return t;
     },
     choices: [
-      { text: "Write both. Let them disagree.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, get reply() { return [`CASCADE, SUDDEN, you write. Under it you write THERE WAS STILL A LINE. It goes over the edge of the box.`, ...(isAlive("elias") ? [{ who: "elias", text: `Elias reads it, and takes the pen, and puts his initials next to the second one.` }] : [])]; } },
-      { text: "Write the official account.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`CASCADE, SUDDEN, you write. It fits.`, { who: "elias", text: `"That's what the record says, then," says Elias. He sounds like somebody who has been let off, and hadn't asked to be.` }, { who: "amara", text: `"There's not a soul in it, though," says Amara, and she goes back to work.` }] },
-      { text: "Leave it blank. There's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`You leave it blank. At midnight the log asks again. It asks every midnight, and somebody presses LATER.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
+      { text: "Write both. Let them disagree.", next: "arc_fork", effects: { cohesion: 2 }, flag: { departure_truth: "plural" }, lean: { living: 1 }, get reply() { return [`CASCADE, SUDDEN, you write. Under it you write THERE WAS STILL A LINE. It goes over the edge of the box.`, ...(isAlive("elias") ? [{ who: "elias", text: `Elias takes the pen, and puts his initials next to the second one.` }] : [])]; } },
+      { text: "Write the official account.", next: "arc_fork", effects: { cohesion: -2, integrity: 1 }, flag: { departure_truth: "records" }, lean: { future: 2 }, reply: [`CASCADE, SUDDEN, you write. It fits.`, { who: "elias", text: `"That's what the record says, then," says Elias. He sounds like somebody who has been let off, and hadn't asked to be.` }, { who: "amara", text: `"There's not a soul in it, though," says Amara.` }] },
+      { text: "Leave it blank. There's work to do.", next: "arc_fork", effects: { cohesion: 1 }, flag: { departure_truth: "living_only" }, lean: { living: 2 }, reply: [`The log asks again every midnight, and somebody presses LATER.`, { who: "lena", text: `"That's one way out of it," says Lena. She doesn't say that it's the wrong one.` }] }
     ],
     image: "images/corridor.jpg"
   },
