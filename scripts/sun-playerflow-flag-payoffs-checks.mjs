@@ -144,7 +144,24 @@ for (const file of readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js
 }
 assert.deepEqual(sceneIds.filter(id => !chunks[id]), [], "guard: a registered scene was not found in src/ (the scanner needs updating)");
 assert.deepEqual(outside, [], `guard: kill() called outside a scene body; review it for Sela: ${outside.join(", ")}`);
-assert.ok(!/state\.dead\.push\(/.test(Object.values(chunks).join("\n")), "guard: a scene writes state.dead directly instead of kill()");
+// Deaths go through kill() and meters through updateStats(), anywhere in src/. The places that write one by hand are listed here, each with
+// how many lines do: the two helpers and the promise a run starts with (state.js), a save being read (engine-save.js), a price tried out and
+// put back at once (whose-alarms.js), and Vess, who is counted in once she is aboard (scenes-17.js) or just before she dies outside (scenes-73.js).
+const METER_BY_HAND = /\bstate\.(?:survivors|integrity|cohesion|supplies|embryos)\s*(?:(?:[-+*/%]|\*\*|\?\?|\|\||&&)?=(?![=>])|\+\+|--)|(?:\+\+|--)state\.(?:survivors|integrity|cohesion|supplies|embryos)\b/;
+const DEATH_BY_HAND = /\bstate\.dead\s*(?:=(?![=>])|\.\s*(?:push|unshift|splice|pop|shift)\(|\.length\s*=(?!=)|\[[^\]]*\]\s*=(?!=))/;
+for (const bad of ["state.cohesion -= 15;", "state.supplies = 0;", "state.survivors--;"]) assert.ok(METER_BY_HAND.test(bad), `guard: the scan misses ${bad}`);
+for (const bad of ['state.dead = [...state.dead, "tomas"];', 'state.dead.push("tomas");']) assert.ok(DEATH_BY_HAND.test(bad), `guard: the scan misses ${bad}`);
+for (const fine of ["if (state.cohesion === 5)", "state.cohesion >= 5", "state.dead.includes(who)"]) assert.ok(!METER_BY_HAND.test(fine) && !DEATH_BY_HAND.test(fine), `guard: the scan refuses ${fine}`);
+const byHand = { meters: {}, deaths: {} };
+for (const file of readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js")).sort()) {
+  for (const line of readFileSync(resolve(ROOT, "src", file), "utf8").split("\n")) {
+    const code = line.replace(/\/\/.*$/, "");
+    if (METER_BY_HAND.test(code)) byHand.meters[file] = (byHand.meters[file] || 0) + 1;
+    if (DEATH_BY_HAND.test(code)) byHand.deaths[file] = (byHand.deaths[file] || 0) + 1;
+  }
+}
+assert.deepEqual(byHand.meters, { "engine-save.js": 5, "scenes-17.js": 1, "scenes-73.js": 1, "state.js": 2, "whose-alarms.js": 1 }, "guard: a meter is written by hand instead of through updateStats()");
+assert.deepEqual(byHand.deaths, { "engine-save.js": 1, "state.js": 1 }, "guard: somebody is put among the dead by hand instead of through kill()");
 const selaSites = [];
 for (const [id, src] of Object.entries(chunks)) {
   for (const m of src.matchAll(/\bkill\(\s*([^,)]+)/g)) {
