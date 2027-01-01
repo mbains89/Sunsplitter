@@ -82,7 +82,9 @@ registerScenes({
       t += `Lena: This one's me. When the clock runs out, I don't want a last dose. I want a last hour, awake. Working, if I can stand up. If I can't, I'd like to watch somebody who knows what they're doing.\n\n`;
       t += state.flags.lena_regen ? `Lena: The treatment bought me steady hands. It didn't buy me much time. I'd sign for it again.\n\n`
         : `Lena: I got this by going into that docking collar for Rourke. I'd go in again.\n\n`;
-      if (state.romance.lena) {
+      if (state.romance.lena && closeCold("lena")) { // SUN-ROMANCE-ARCS-01: she asked you for one thing
+        t += `She waits until you've got both of them under your arm. She calls you Commander, in private, and she means that as well.\n\nLena: That's everything I know about keeping them alive. I asked you not to kill anybody to keep me, and you did. So I'm not asking you for the hour. I'd only have spent it looking at that bed.`;
+      } else if (state.romance.lena) {
         t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.`;
       } else if (hasMark("lena", "held_only")) {
         // SUN-ROMANCE-ARC-01 (L-050): the held-only partner is asked for the hour too. She initiates.

@@ -45,7 +45,19 @@ for (const who of CLOSE_PARTNERS) {
   LIVES_BEATS[`close_${who}`] = { cast: [who], due: id => [...(who === "vess" ? [] : ["act3_vault_face", "vess_signal"]), ...CALL_SCENES].includes(id) &&
     !state.flags.close && !!state.romance[who] && closeWho() === who };
   LIVES_BEATS[`close_${who}_late`] = { cast: [who], due: id => LATE_WATCH.includes(id) && state.flags.close === who && !!state.flags.close_did &&
-    !state.flags.close_end && !!(state.flags.breath_answer || state.flags.custody_answer) };
+    !state.flags.close_end && !!(state.flags.breath_answer || state.flags.custody_answer) || LATE_WATCH.includes(id) && closeColdDue(who) };
+}
+// SUN-ROMANCE-ARCS-01: a promise broken to her before the two of you had begun on anything. Nothing else of hers ever plays after that, so
+// the cold moment comes by itself once the crisis is over, and it says what was broken. Only if nobody else's story is running.
+function closeColdDue(who) {
+  const f = state.flags;
+  return who !== "vess" && !!state.romance[who] && isAlive(who) && closeCold(who) && !arcOf(who).close_did && !arcOf(who).close_end &&
+    !!(f.breath_answer || f.custody_answer) && (f.close ? f.close === who : !closeWho());
+}
+function closeLateEnter(who) {
+  const out = quarrelEnter(who);
+  if (!out && !state.flags.close) state.flags.close = who;
+  return out;
 }
 
 // act3_crisis_declare: where a partner stands while you decide. It takes the place of the last line there.
@@ -68,13 +80,13 @@ function closeStandLine(who) {
 // What Remains: one sentence about the two of you, after the plain fact.
 function closeRemainsLine(who) {
   const f = arcOf(who);
-  if (!f.close_did) return "";
   if (f.close_end === "cold") return {
     lena: ` She filled in the last line of your handover sheet, and it wasn't her name.`,
     mira: ` She told you that it had been the bearing. It was the only thing she ever told you that she hadn't measured.`,
     amara: ` She let your side of a house that isn't there any more.`,
     sela: ` There was one argument that she did not wish to have with you.`
   }[who] || "";
+  if (!f.close_did) return "";
   return {
     signed: ` She wrote you a handover sheet, for afterward, and left one line of it blank.`,
     hers: ` Her name was on the line for who would sit up with you, until a Thursday that she kept moving.`,
@@ -253,11 +265,11 @@ It's how to look after you, in block capitals. MAKE THEM EAT${eat ? ` has ${crew
   // PRE: close is lena and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/offshift_lena.jpg
   close_lena_late: {
     get image() { return closeCold("lena") ? "images/lena.jpg" : "images/offshift_lena.jpg"; },
-    onEnter: () => quarrelEnter("lena"),
+    onEnter: () => closeLateEnter("lena"),
     text: () => {
       if (closeCold("lena")) return `There's one chair out at eighteen minutes past.
 
-Lena gives you the handover sheet. She has typed it. Every line has a name on it now, and SIT UP WITH THEM has WHOEVER IS ON WATCH.
+${state.flags.close_did ? `Lena gives you the handover sheet. She has typed it. Every line has a name on it now` : `That's when Lena takes her pills. She gives you a typed sheet. HANDOVER, it says, and under PATIENT she has put you. It's for when she's gone. Every line has a name on it`}, and SIT UP WITH THEM has WHOEVER IS ON WATCH.
 
 "I asked you for one thing," says Lena. "I asked you not to kill anybody to keep me. I'm still here. I look at that bed, and I'm still here." She takes the two pills, one after the other. "I'll treat you. I'll treat you as well as I've ever treated anybody. I'd just rather not be looked at while I take these."`;
       const did = state.flags.close_did;
@@ -324,11 +336,13 @@ She has clearly been thinking about this for some time.
   // PRE: close is mira and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/quiet_mira.jpg
   close_mira_late: {
     image: "images/quiet_mira.jpg",
-    onEnter: () => quarrelEnter("mira"),
+    onEnter: () => closeLateEnter("mira"),
     text: () => {
-      if (closeCold("mira")) return `The graph has gone from the inside of the locker door. There are four small squares of clean paint where the tape was.
+      if (closeCold("mira")) return `${state.flags.close_did ? `The graph has gone from the inside of the locker door. There are four small squares of clean paint where the tape was.
 
-"I found the cause," says Mira. She's looking for something in a drawer. "It was the bearing."
+"I found the cause," says Mira. She's looking for something in a drawer. "It was the bearing."` : `There are four small squares of clean paint on the inside of Mira's locker door, where some tape was.
+
+"I had a graph there, of how long I sleep," says Mira. She's looking for something in a drawer. "It went up on the night that you stayed. I'd changed a bearing the same day, so I didn't know which of you it was. I've found out. It was the bearing."`}
 
 She doesn't say what the test was. You've never known her not to say what the test was.
 
@@ -398,11 +412,11 @@ She takes you through it. There's a blue kitchen. There's a tap that you have to
   // PRE: close is amara and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/amara.jpg
   close_amara_late: {
     image: "images/amara.jpg",
-    onEnter: () => quarrelEnter("amara"),
+    onEnter: () => closeLateEnter("amara"),
     text: () => {
       if (closeCold("amara")) return `Amara is on her own in the growing bay, and she's got her back to you. She knows that it's you. She knows everybody's step.
 
-"I let your side of the bed," she says.
+${state.flags.close_did ? `"I let your side of the bed," she says.` : `"I'd the whole house worked out for the two of us," she says. "The one in Lagos, that the key's for. I was going to show you round it. I've let your side of the bed."`}
 
 She pinches out a leaf.
 
@@ -473,11 +487,13 @@ She turns the page over. "There is a second item," says Sela. "It is ${crew[othe
   // PRE: close is sela and the crisis has been answered | WRITES: close_end | DEATH: none | IMAGE: REUSE images/quiet_sela.jpg
   close_sela_late: {
     image: "images/quiet_sela.jpg",
-    onEnter: () => quarrelEnter("sela"),
+    onEnter: () => closeLateEnter("sela"),
     text: () => {
-      if (closeCold("sela")) return `It's nineteen hundred, and Sela is where she sits. There isn't any paper.
+      if (closeCold("sela")) return `It's nineteen hundred, and Sela is where she sits. ${state.flags.close_did ? `There isn't any paper.
 
-"I had thought about putting something down," she says. "The room was frightened, and it wanted somebody to be the price of that. I looked at you. I was not asking you to answer for me. I was asking you to say that it was not a question."
+"I had thought about putting something down," she says. "The` : `She has put out a chair for you, across from her.
+
+"I have never had an argument with a person that I wanted to keep," she says. "I had thought that you might be the first. The`} room was frightened, and it wanted somebody to be the price of that. I looked at you. I was not asking you to answer for me. I was asking you to say that it was not a question."
 
 She squares up some pages that aren't there.
 

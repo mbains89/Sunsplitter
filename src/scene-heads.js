@@ -538,10 +538,10 @@ const SCENE_HEADS = {
   press_vess: "Emergency | Vess wants to do the dangerous job || Do you let Vess do it?",
   press_in: "Emergency | You do the dangerous job yourself || Do you let go?",
   home_lena: "Your cabin | You and Lena, after that hour || What do you tell Lena?",
-  home_mira: "Your cabin | You and Mira, after that hour || What do you tell Mira?",
-  home_amara: "Your cabin | You and Amara, after that hour || What do you tell Amara?",
+  home_mira: "You and Mira, after that hour || What do you tell Mira?",
+  home_amara: "Growing bay | You and Amara, after that hour || What do you tell Amara?",
   home_sela: "Your cabin | You and Sela, after that hour || What do you tell Sela?",
-  home_vess: "Your cabin | You and Vess, after that hour || What do you tell Vess?",
+  home_vess: "You and Vess, after that hour || What do you tell Vess?",
 
   // Elias and the file
   file_spent: "Common room | Elias tells them how you got your place || What do you tell the crew?",

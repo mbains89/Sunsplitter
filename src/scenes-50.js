@@ -25,7 +25,7 @@ registerScenes({
     get text() {
       const first = firstDeathOnYou();
       const whoName = first ? first.name : "the dead";
-      let t = lateHour("amara") ? `${lateHourOpener("amara")}, there's still a light on in the growing bay. Amara has left it on for you.\n\n` : ``;
+      let t = lateHour("amara") ? `${lateHourOpener("amara")}, there's still a light on in the growing bay. ${closeCold("amara") ? "Amara didn't leave it on for you. She doesn't put it out when she sees you, either." : "Amara has left it on for you."}\n\n` : ``;
       t += `The growing bay's dark at night, except for the one lamp. Water drips off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"}. Amara has the kettle on, and two cups out. Either she was expecting you, or she always puts out two.\n\n`;
       // SUN-ONE-STORY-01: what the spare lamp was given to, or what is left of it once the bay is spent.
       const rows = state.flags.amara_rows, spent = state.flags.breath_answer === "garden";

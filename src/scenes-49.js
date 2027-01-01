@@ -6,23 +6,25 @@ registerScenes({
   offshift_mira: {
     image: "images/quiet_mira.jpg",
     onEnter: () => {
-      state.flags.junctionChoice = "mira";
+      if (!lateHour("mira")) state.flags.junctionChoice = "mira";
       state.flags.mira_fault_known = true;
       remember("Mira told you about the weld behind junction seventeen.");
     },
     get text() {
       // SUN-EVERY-SCENE-04: a conversation, with the same facts.
-      let t = `Mira is on the deck at junction seventeen, with the panel off and a lamp clipped to her collar. She's soldering. It's the first smoke on this ship for weeks that doesn't mean anything.\n\nShe does it with the hand that can still feel heat. The other one's for holding things. She doesn't mention it, so you don't.\n\n`;
+      let t = (lateHour("mira") ? `${lateHourOpener("mira")}, somebody taps on the pipe beside your bunk, nine times, very evenly. You follow it down.\n\n` : ``) + `Mira is on the deck at junction seventeen, with the panel off and a lamp clipped to her collar. She's soldering. It's the first smoke on this ship for weeks that doesn't mean anything.\n\nShe does it with the hand that can still feel heat. The other one's for holding things. She doesn't mention it, so you don't.\n\n`;
       t += `Mira: There's a weld behind this. I did it in the dark, on the bad day, with less than half the filler. It's sixty percent that it holds as far as landfall. I don't put sixty in the log.\n\n`;
       t += `She gives you the lamp, and moves over, so that you can see what she's looking at.\n\nMira: This panel comes off in one move. Nobody else knows that. Now it's two of us. If it goes, you'll know what's behind the alarm before the alarm does.`;
-      if (state.romance.mira) {
+      if (closeCold("mira") && state.romance.mira) {
+        t += `\n\nMira: I'd have told whoever came. It isn't about the other thing. You gave our vote away, and I still can't close that one. Do I log this?`;
+      } else if (state.romance.mira) {
         // SUN-ROMANCE-ARC-02 (L-050): the answer she filed at the board is still open. Text only.
         if (state.flags.mira_root_cause === "you") t += `\n\nMira: The fault that I filed at the phase board is still open. I put you down as the cause. I've stopped looking for a repair.`;
         else if (state.flags.mira_root_cause === "both") t += `\n\nMira: What I posted at the phase board is still up, the one with two causes. Nobody has worked out how much of each. I didn't expect them to.`;
         else if (state.flags.mira_root_cause === "drive") t += `\n\nMira: The last sixty I logged had a cause. You gave me it. This one hasn't got one.`;
         t += `\n\nMira: Your pulse has come down by eight since you got here. Mine hasn't. I'm only mentioning it. I heat this once, so say before I do. Do I log it, and are you staying?`;
       } else t += ` Do I have to log it?`;
-      const close = closingPartnerLine();
+      const close = lateHour("mira") ? "" : closingPartnerLine();
       if (close) t = beforeQuestion(t, close);
       return t;
     },
@@ -32,7 +34,7 @@ registerScenes({
         { text: "\"No. That's between the two of us.\"", next: afterHour("mira"), reply: [{ who: "mira", text: `"Two of us," says Mira. She writes it down on the inside of the panel, where nobody will see it until it's off. "That's better than one. I can prove that."` }] },
         { text: "\"Log it. They ought to know.\"", next: afterHour("mira"), effects: { cohesion: -1 }, reply: [{ who: "mira", text: `"Sixty percent," says Mira, as she writes it. "I don't like how it looks." By morning there are people walking round junction seventeen on tiptoe.` }] }
       ];
-      if (state.romance.mira) {
+      if (state.romance.mira && !closeCold("mira")) {
         c.push({ text: "Stay while she closes it up.", next: afterHour("mira"), reply: [{ who: "mira", text: `You hold the lamp for her. It takes eleven minutes, and it only needed four. "I was being thorough," says Mira.` }] });
       }
       return c;

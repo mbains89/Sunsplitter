@@ -25,7 +25,7 @@ const HELPERS = `
   const choicesOf = id => { const sc = scenes[id]; const raw = sc && sc.choices; return ((typeof raw === "function" ? raw.call(sc) : raw) || []).filter(enabled); };
   const exitOf = () => choicesOf("offshift_open").find(c => c.text === EXIT) || null;
   const doorsOf = () => choicesOf("offshift_open").filter(c => c.text !== EXIT);
-  const LATE = { lena: "offshift_lena", amara: "offshift_amara", sela: "offshift_sela", vess: "offshift_vess" };
+  const LATE = { lena: "offshift_lena", mira: "offshift_mira", amara: "offshift_amara", sela: "offshift_sela", vess: "offshift_vess" };
   const OWNER = { offshift_lena: "lena", offshift_elias: "elias", offshift_mira: "mira", offshift_tomas: "tomas", offshift_amara: "amara",
     offshift_jiro: "jiro", filters_stencil: "sela", offshift_sela: "sela", offshift_vess: "vess" };
   const HOUR = /^(offshift_|filters_stencil$|lena_last_hour|amara_page|sela_past_amber|vess_item_two)/;
@@ -71,10 +71,10 @@ const fixtures = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     state.crisisPath = "breath"; state.scene = "offshift_open";
   };
   const partner = who => { state.romance[who] = true; if (who === "lena") mark("lena", "dying_held"); };
-  const DONE = { lena: "lena_last_hour", amara: "amara_page", sela: "sela_amber", vess: "vess_item_two" };
+  const DONE = { lena: "lena_last_hour", mira: "mira_fault_known", amara: "amara_page", sela: "sela_amber", vess: "vess_item_two" };
   const cases = {
     "no partner": () => {},
-    "Mira partner (her last scene is at the board)": () => partner("mira"),
+    "Mira partner (she has had her last scene, at the board)": () => { partner("mira"); state.flags.mira_root_cause = "both"; },
     "Lena held only": () => mark("lena", "held_only"),
     "Lena partner, medical line broken": () => { partner("lena"); state.promises.lena = "broken"; },
     "Vess partner, not recovered": () => { partner("vess"); state.recovered.vess = false; },
@@ -102,11 +102,11 @@ const fixtures = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
 })())`, 600_000));
 
 const EXPECT_SHOWN = {
-  "no partner": true, "Mira partner (her last scene is at the board)": true, "Lena held only": false,
+  "no partner": true, "Mira partner (she has had her last scene, at the board)": true, "Lena held only": false,
   "Lena partner, medical line broken": true, "Vess partner, not recovered": true,
   "Lena pending, Vess done": false, "Lena and Vess both done": true
 };
-for (const who of ["lena", "amara", "sela", "vess"]) {
+for (const who of ["lena", "mira", "amara", "sela", "vess"]) {
   EXPECT_SHOWN[who + " partner, hour to come"] = false;
   EXPECT_SHOWN[who + " partner, last scene done"] = true;
   EXPECT_SHOWN[who + " partner, dead"] = true;
