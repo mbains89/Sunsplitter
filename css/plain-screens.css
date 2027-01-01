@@ -600,3 +600,30 @@
     font-size: 14px;
   }
 }
+
+/* A phone held upright: the ending's picture beside the heading, so that everybody is in sight under them. */
+@media (orientation: portrait) and (max-width: 699px) {
+  #remains-page-faces {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: 16px;
+  }
+
+  #remains-page-faces.hidden {
+    display: none;
+  }
+
+  #remains-page-faces > #what-remains-image-wrap {
+    width: 84px;
+    margin: 0 0 16px;
+  }
+
+  #remains-page-faces > .ending-title {
+    margin-bottom: 16px;
+  }
+
+  #remains-page-faces > #what-remains-faces {
+    grid-column: 1 / -1;
+  }
+}
