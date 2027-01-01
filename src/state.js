@@ -413,6 +413,8 @@ function eventHandoff(id) {
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
+// SUN-FREE-TIME-RETURNS-01: the same for the hours with a friend (said_<the first word of the scene>, src/hang-back.js; some open a button the next time), and said_outside
+//   ("talk" | "hush") and said_seat ("air" | "read"), which the table reads together with outside_with and tug_with.
 // SUN-WEAKEST-TEN-01: tomas_asker (who had asked Tomas if you'd come for them; written by tomas_break, read by `hatch` in src/small-answers.js),
 //   breath_list ("torn" | "left"; the list by the mask locker, beside breath_word; read by breath_after), meal_watch (who was due on watch at
 //   warmth_meal) and said_winch ("held" | "let"), which the table reads together with said_meal and tether_hand_<who>. They change no outcome.
@@ -458,7 +460,7 @@ function eventHandoff(id) {
 // SUN-ROMANCE-AGAIN-01, src/love-again.js: loves (which way this run's scenes round a romance went, "bond_mira.2", joined with "-"; ".s" after one: she
 //   said something about this run first) and loves_was (the runs before, latest first). date_<name> has three more values, for the second evening out.
 // SUN-OTHER-ORDERS-01, src/other-orders.js: others (the orders that only a second or a third run offers, those given, joined with "-"); and two more
-//   values each for priority ("sleep" | "count") and signal ("answer" | "light").
+//   values each for priority ("sleep" | "count") and signal ("answer" | "light"). SUN-TALK-AGAIN-01: and the screens where you talk, which write no flag of their own.
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
 //   poppies ("kept" | "shared" | "pulled") and poppies_end; sunlamp ("secret" | "told" | "stopped") and sunlamp_end;
@@ -715,11 +717,11 @@ const sceneImages = {
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/romance_lena_1.jpg",
-  romance_amara_1:  "images/amara_single_amber.jpg",
+  romance_amara_1:  "images/amara_growing_bay.jpg",
   romance_sela_1:   "images/shower_sela.jpg",
   romance_amara_tomas_sex: "images/romance_amara_tomas.jpg",
   romance_mira_1:      "images/quiet_mira.jpg",
-  romance_amara_tomas: "images/romance_amara_tomas.jpg",
+  romance_amara_tomas: "images/amara_tomas_invitation.jpg",
   romance_lena_1:      "images/lena_star_window.jpg",
 
   // 0.22.1 explicit art utilization (one-shot aftermath variants)
@@ -1686,7 +1688,7 @@ function crewEpilogues() {
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
-    if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : ` The file that he keeps on you stayed shut.`; // past_leak
+    if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;

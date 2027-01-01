@@ -30,7 +30,7 @@ ${ventShadow("lena")}She shuts the cabinet, and leans on it, and looks at you. S
   // Stay/sex remains the only writer of romance.amara_tomas. Interrupt does not write romance.
   // DEATH: no death writes | DEAD SPEECH/APPEARANCE: empty-bay fallback requires both alive; Tomas's
   //   spoken invitation renders only when isAlive("tomas") (alive and recovered at act2_tether_dock)
-  // IMAGE: REUSE images/romance_amara_tomas.jpg; no new art request
+  // IMAGE: images/amara_tomas_invitation.jpg until the answer. Keep the kiss for romance_amara_tomas_sex.
   romance_amara_tomas: {
     get text() {
       if (!isAlive("amara") || !isAlive("tomas")) return `The bay is empty. Whatever might have been shared here is gone.`;

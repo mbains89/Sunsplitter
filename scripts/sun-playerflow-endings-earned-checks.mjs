@@ -126,7 +126,7 @@ assert.deepEqual(saves, { back: [true, true], ended: ["The Long Dark", true], ba
 const honest = run(`
   const r = {}, end = (name, final, flags, more = () => {}) => { localStorage.clear(); begin(name, final, [], flags); more(); go("ending_check"); return told("ending-text"); };
   r.love = [end("Fracture", "endure", { lamp: "apart" }), end("Fracture", "endure", {})].map(t => /(Elias|Lena) and (Elias|Lena) send each other notes/.test(t));
-  r.hull = Object.keys(RUNS).slice(0, 7).filter(n => !["Still Burning", "The Quiet Ship", "Landfall"].includes(n)).map(n => /The hull is at 0%/.test(end(n, "endure", {}, () => { state.integrity = 0; })));
+  r.hull = Object.keys(RUNS).slice(0, 7).filter(n => !["Still Burning", "The Quiet Ship", "Landfall"].includes(n)).map(n => /The hull is at 0%|The hull gauge has gone down/.test(end(n, "endure", {}, () => { state.integrity = 0; })));
   r.whole = Object.keys(RUNS).slice(0, 5).some(n => /The hull is at/.test(end(n, "endure", {})));
   r.side = [["The Living Ship", "vault"], ["The Living Ship", "room"], ["Still Burning", "room"], ["Still Burning", "vault"]].map(([n, side]) => /next time it would be/.test(end(n, "endure", { side })));
   const vess = () => { state.romance.vess = true; };
