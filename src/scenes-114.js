@@ -18,7 +18,7 @@ BEFORE.coat = {
   slides: [
     { art: "images/art_r2_empty_berths.jpg", alt: "Two rows of made-up bunks with no one in them, bags left on the floor.",
       text: "You drove the pad bus for nineteen years. You took people out to the ships, and you told them to mind the step, and then you went back for the next lot." },
-    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, its hull plates torn open.",
+    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, a wide, short hull with its front torn open.",
       text: "On the last run the Commander got off to make a call, and didn't get back on. The jacket was still on the seat. It was a cold night, so you'd put it on. At the gate somebody said, \"Commander?\" You looked behind you. Then you said yes." },
     { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table. Somebody has hung the jacket up for you, where you'll see it when you open your eyes." }
@@ -61,7 +61,7 @@ You stay with him. It takes twelve minutes.
     tug_berths: { at: "last", line: () => `You know them. You'd know them anywhere. They were at the last stop, with one case between them, and they weren't on your list. You'd told them that there would be another bus.` },
     act2_tether_sighting: { at: "end", line: () => `There's always one. You've pulled out, and you look in the mirror, and there's somebody running. You always used to stop.` },
     vess_boarding: { at: "end", line: () => `"Mind the step," you tell her. It's out before you can help it. She looks down, very carefully, and minds it.` },
-    faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way. You wonder if that was all it was.` },
+    faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way.` },
     file_spent: { at: "last",
       fix: raw => raw.replace("Then he reads yours.", "Then he reads the one that's inside the collar of your jacket.")
         .replace(`"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`, state.flags.before_told

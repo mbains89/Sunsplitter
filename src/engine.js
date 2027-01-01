@@ -844,12 +844,12 @@ const SPARE_PARAGRAPHS = {
     "They listen to you. God knows why", "She isn't thanking you.", "People come to you without being ordered", "People wait for orders. They do not", "People watch you more carefully than before", "They come and find you, one after another",
     "Nobody comes up to you. They wait to be told", "somebody has just stopped looking at you", "People keep turning up at your door", "They stop what they're doing when you come in", "they do it a little too well", "No one picks it up for a long time", "a woman she knew who kept goats on a roof"]],
   vault_sacrifice: [110, ["on the top bunk, love", "in with us, love", "to bed in my own bunk, love", "You can hear her teeth", "I am quite warm enough", "It takes her three goes to say it", "There isn't a clean one", "talk about at supper", "who the passengers are", "We were the escort"]],
-  lamp_on: [150, ["She looks along the blanket", "She looks at the boots", "they've been polished", "has been counting exits", "stops outside engineering first", "still goes past engineering", "the long way round, past engineering"]],
+  lamp_on: [150, ["stops outside engineering first", "still goes past engineering", "the long way round, past engineering"]],
   vault_voice: [110, ["Amara brought it", "People come down here", "It's getting visitors", "pair of pliers"]],
   act2_tether_sighting: [6, ["for people who haven't been born", "who'll need somebody to show them how to grow", "so that everybody aboard could be warm", "to keep everyone aboard warm", "to keep everybody warm", "One of them's suits", "Suit prep takes an hour", "I want one of them for the suits", "seeds through the death of a world", "for people who could not see it", "I can treat thin", "half blind from the lamps", "half blind, and about half", "the whole time.", "ever since.", "a way to knock", "anything to walk on", "over a fire exit", "nobody had looked behind you"]],
   act2_tether_dock: [7, ["He gets hold of your sleeve.", "It's soil.", "you can smell soil", "for a moment nobody goes in", "whether there's going to be a list", "He is the one who looks away"]],
   act2_tether_manifest: [130, ["It's all written down", "stock count by Friday", "off a manifest", "before the stock list does"]],
-  vess_signal: [130, ["ear against our wall", "She has our number", "what we're short of", "taking the noise off that channel"]],
+  vess_signal: [130, ["ear against our wall", "She has our number", "what we're short of"]],
   vess_boarding: [5, ["because the vault has the power", "as if it were somebody that she knew", "stops in it for a second with her eyes shut", "puts one hand out into it", "You're feeding something", "The warm air has got to her", "Is it all right?", "something hot", "gives her a cup", "She coughs, and tells you what time", "She has it back at once", "She puts it right"]],
   priority_planet: [110, ["That's a prognosis"]],
   // SUN-FEWER-TAPS-01: the small scenes keep their words, and these paragraphs are left out. To put one back, take it off its list.
@@ -857,31 +857,22 @@ const SPARE_PARAGRAPHS = {
   sun_payoff: [6, ["who say that they were just passing", "The corridor has filled up behind you", "It's easier than looking at each other", "Nobody else has come", "Nobody has asked whose blanket", "Anybody can count to twenty-three",
     "you'd get twenty-three gray patches", "you'd have twenty-three gray patches", "I'd have sat there too",
     "a knife would not do it", "I have thought about it myself", "They have kept all the screws"]],
-  final_choice: [6, ["He stays until the bowl is empty", "She straightens your collar", "Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
-  act3_vault_face: [6, ["Then she waits, about as long", "he goes dark red", "He turns the tablet round", "She has her finger next to the line", "She moves the lamp, and shifts along"]],
-  act3_crisis_declare: [6, ["This is what making do looks", "Nobody is surprised about the", "had nothing in hand from that day to this", "now she's sitting on it", "with a pump in her arms"]],
-  hands_up: [8, ["So we thought hands", "we thought that we knew how", "One's nothing. One's a treat", "I did six winters like this", "I have painted a sun over my bunk", "in two coats, love", "I had every key on Dawnbreak", "I've nothing against a lock", "I am asked what it is for", "I always asked why", "I would like to be able to ask why", "I've carried out forty of them"]],
-  left_sign: [8, ["The pen has been chewed", "Nobody has said anything to you about it", "You wait for somebody to mention it", "in case it helps", "She has underlined the question", "Tomas has ticked YES, in ink"]],
+  final_choice: [6, ["Deck 4 never got its seal", "the thin patch on Deck 4 from here", "Deck 4 was never sealed", "Deck 4's thin patch has already", "Deck 4 never did get mended", "Deck 4 is still on its thin patch"]],
+  left_sign: [8, ["in case it helps", "She has underlined the question", "Tomas has ticked YES, in ink"]],
   dream_one: [8, ["put their spoon down", "I can never find the basket", "The ninth is loose"]],
-  aboard_birthday: [7, ["There are presents.", "For a week now, people have been going quiet", "They've been up to something for a week"]],
-  rob: [9, ["You wait for the rest of it", "You ask him if he'd say that again"]],
   lander_crowd: [9, ["so he writes STILL UP", "I'm not putting it down there", "that gives it away"]],
   blue: [7, ["She turns the lid round again.", "whether to tell you the rest"]],
-  packs_gone: [8, ["Nobody says anything."]],
+
   tug_radio: [6, ["The ship believes it."]],
   // The two mornings after the late crisis, which stand under the answer to it: what became of it, whoever was hurt, and one thing more.
   breath_after: [4, ["just because they can", "waits, and goes on.", "It was too quiet, and there was too much room", "People have started keeping a seat for", "They've stopped asking you where you stand", "Nobody talks about who came aboard last", "they stop if Tomas comes in"]],
-  custody_after: [4, ["People have started keeping a seat for", "The pipes tick all night", "Nobody puts a hand on it", "at about the height of a hand"]],
+  custody_after: [4, ["People have started keeping a seat for", "Nobody puts a hand on it", "at about the height of a hand"]],
   turn_light: [7, ["The panels have all turned themselves down", "she is furious about the blanket"]],
   offshift_vess: [7, ["while she checks that the joke's allowed", "It lives in berth fourteen"]],
   ten_minutes: [10, ["Everybody waits for the rest of it"]],
   ifme: [9, ["people have been standing in front of that bit of wall"]],
-  minutes: [10, ["You ask her what it's a club for"]],
-  act3_reckoning_briefing: [6, ["His voice is steadier than his hands"]],
   turn_who: [9, ["Nobody made them, and everybody knows them"]],
-  rounds: [10, ["You can see him wanting to use it", "She checks what I've checked"]],
   chess_table: [7, ["You go over what you've got"]],
-  half_second: [8, ["Tonight he looks in, and counts two"]],
   reckon_confess: [7, ["It takes about ten seconds"]],
   // SUN-LATE-ALARMS-TALK-01: what goes first is what doesn't bear on the order.
   act3_lethal_mira_board: [145, ["half a second out"]],
@@ -2000,6 +1991,8 @@ function resolveSceneImageUngated(id, scene) {
   // Crisis / priority_repairs: Amara + Jiro + Mira faces. Fallback when any missing.
   if (id === "crisis" || id === "priority_repairs" || id === "aftermath") {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
+    // SUN-GPT-PICTURES-11: after the cut, the hour is Lena's, at the window. Without her, the hole again.
+    if (id === "aftermath" && ["cut", "lent"].includes(state.flags.crisis) && isAlive("lena")) return "images/aftermath_lena.jpg";
     if (["cut", "lent"].includes(state.flags.crisis) && map.cut_out) return map.cut_out; // lent: the same hole, cut from the other side (SUN-OTHER-SIDE-01)
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
     // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
@@ -2284,6 +2277,7 @@ const PLATE_FACES = {
   "images/sofa_out.jpg": ["elias", "tomas", "jiro"], "images/locked_in.jpg": ["elias"], "images/half_after.jpg": ["mira", "jiro"],
   // SUN-GPT-PICTURES-09
   "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
+  "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2346,7 +2340,8 @@ const PLATE_FACE_FALLBACK = {
   "images/slate_found.jpg": "images/galley.jpg",
   "images/book_slate.jpg": "images/observation_bridge_alt_2.jpg",
   "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
-  "images/tap_flood.jpg": "images/after_supper_cold.jpg"
+  "images/tap_flood.jpg": "images/after_supper_cold.jpg",
+  "images/aftermath_lena.jpg": "images/observation_reckon.jpg" // SUN-GPT-PICTURES-11
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
@@ -2445,17 +2440,19 @@ function paintCrewPanel(selectedKey) {
   const order = visibleCrewKeys();
   const fav = favoritism();
   const favored = fav ? fav.favored : null;
-  const chips = order.map(k => {
-    if (!crew[k]) return "";
+  const chip = k => {
     const dead = !isAlive(k);
     const name = crewFirstName(k), said = crewWordFor(k), word = said === opinionWords(k) ? "" : said; // SUN-YOU-AND-THEM-01
     const think = dead ? "" : opinionWords(k), line = crewRowLine(k); // SUN-TOP-BAR-01; what they think of you in words, and no number (SUN-OPINION-WORDS-01)
     const cls = "crew-chip" +
       (dead ? " dead" : "") +
       (!dead && favored === k ? " favored" : "") +
-      (selectedKey === k ? " selected" : "");
-    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? "<i></i>" : faceCrop(k)}<b>${name}</b>${word ? `<span class="crew-chip-word">${word}</span>` : ""}${think ? `<span class="crew-chip-think">${think}</span>` : ""}${line ? `<span class="crew-chip-line">${escapeHtml(line)}</span>` : ""}</button>`;
-  }).join("");
+      (selectedKey === k ? (crewPanelDefaultPaint ? " selected by-default" : " selected") : "");
+    return `<button type="button" class="${cls}" data-crew="${k}" aria-label="${name} — ${dead ? "Dead" : "Alive"}${word && !dead ? `, ${word}` : ""}${think ? `, ${think}` : ""}${line ? `. ${escapeHtml(line)}` : ""}" aria-pressed="${selectedKey === k ? "true" : "false"}">${dead ? `<b>${name}</b>` : crewCardHtml(k, name, word, think)}</button>`;
+  };
+  // SUN-CREW-GRID-01: a card for everybody living, as large as their number allows, and the names of the lost in a line under them.
+  const listed = order.filter(k => crew[k]), living = listed.filter(k => isAlive(k)), lost = listed.filter(k => !isAlive(k));
+  const chips = living.map(chip).join("");
 
   let detail = "";
   if (selectedKey && order.includes(selectedKey) && crew[selectedKey]) {
@@ -2484,10 +2481,8 @@ function paintCrewPanel(selectedKey) {
     detail = `<div class="crew-detail dim" role="status">Tap a name for what they think of you, romance, and condition.</div>`;
   }
 
-  const livingN = order.filter(k => crew[k] && isAlive(k)).length;
-  const listedN = order.filter(k => crew[k]).length;
-  const countLine = `<div class="crew-count" role="status">${livingN} aboard${listedN > livingN ? `, ${listedN - livingN} lost` : ""}</div>`;
-  el.innerHTML = `${countLine}<div class="crew-chips">${chips}</div>${detail}`;
+  const countLine = `<div class="crew-count" role="status">${living.length} aboard${lost.length ? `, ${lost.length} lost` : ""}</div>`;
+  el.innerHTML = `${countLine}<div class="crew-chips crew-by-${living.length % 3}">${chips}</div>${lost.length ? `<div class="crew-lost"><span>Lost</span>${lost.map(chip).join("")}</div>` : ""}${detail}`;
   const pickedKey = crewPanelDefaultPaint ? null : selectedKey;
   // Opening the board paints the first living member by default (#543); that paint must not jump-scroll.
   if (pickedKey && order.includes(pickedKey) && crew[pickedKey]) revealCrewDetail(el);

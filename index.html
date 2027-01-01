@@ -67,12 +67,14 @@
 <link rel="stylesheet" href="css/paced-reveal.css">
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/menu-sheet.css">
+<link rel="stylesheet" href="css/journal.css">
 <link rel="stylesheet" href="css/course-map.css">
 <link rel="stylesheet" href="css/ship-alive.css">
 <link rel="stylesheet" href="css/memory-board.css">
 <link rel="stylesheet" href="css/phone-view.css">
 <link rel="stylesheet" href="css/turn.css">
 <link rel="stylesheet" href="css/play-notes.css">
+<link rel="stylesheet" href="css/plain-screens.css">
 <link rel="stylesheet" href="css/reader-settings.css">
 </head>
 <body>
@@ -109,6 +111,8 @@
         <span class="sr-only">what moved it</span>
       </button>
     </div>
+    <!-- SUN-JOURNAL-01: what's going on. src/journal.js -->
+    <button id="btn-journal" type="button" onclick="openJournal()" aria-haspopup="dialog" aria-label="Journal" title="What's going on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg></button>
     <button id="btn-menu" type="button" onclick="openMenuSheet()" aria-haspopup="dialog" aria-label="Menu" title="Save, load, reader settings, return to title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <span id="stat-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
     <span id="reveal-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -160,9 +164,11 @@
       </div>
       <!-- SUN-COURSE-MAP-01 (L-068): the course map, a third view. Drawn when it opens. -->
       <div id="course-view" class="hidden"></div>
+      <div id="journal-view" class="hidden"></div>
       <!-- What the menu holds. SUN-CLEAN-LOOK-01: the run saves itself after every order, so there is nothing to press for that. -->
       <div id="menu-body" class="menu-body">
         <button id="menu-crew" type="button" class="menu-row" onclick="menuCrew()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.800 3 5.500"/></svg><span>Crew</span></button>
+        <button id="menu-journal-open" type="button" class="menu-row" onclick="openJournalView()" aria-describedby="menu-journal-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><span>Journal</span><small id="menu-journal-chip">What's going on</small></button>
         <button id="menu-backlog-open" type="button" class="menu-row" onclick="openBacklogView()" aria-describedby="menu-backlog-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Read back</span><small id="menu-backlog-chip">Everything so far</small></button>
         <button id="menu-course-open" type="button" class="menu-row" onclick="openCourseView()" aria-describedby="menu-course-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6"/></svg><span>Course map</span><small id="menu-course-chip">Where the ship has been</small></button>
         <button id="menu-settings-open" type="button" class="menu-row" onclick="openSettingsView()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/></svg><span>Settings</span></button>
@@ -223,7 +229,7 @@
     <div class="menu-panel">
       <div class="menu-top">
         <h2 id="report-heading">Report</h2>
-        <button id="report-close" type="button" class="btn" onclick="closeReport()">Back</button>
+        <button id="report-close" type="button" class="icon-btn" onclick="closeReport()" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="menu-body">
         <label for="report-note">What went wrong, or what did you think?</label>
@@ -231,8 +237,11 @@
         <button id="report-send" type="button" class="btn btn-primary hidden" onclick="sendReport()">Send it</button>
         <button id="report-copy" type="button" class="btn" onclick="copyReport()">Copy it</button>
         <p id="report-status" class="report-chip" role="status"></p>
-        <h3 class="menu-group-heading" id="report-facts-heading">This goes with it</h3>
-        <pre id="report-facts" aria-labelledby="report-facts-heading"></pre>
+        <!-- SUN-PLAIN-SCREENS-01: folded up, and all of it is still there to read before it goes. -->
+        <details id="report-goes">
+          <summary id="report-facts-heading">What goes with it</summary>
+          <pre id="report-facts" aria-labelledby="report-facts-heading"></pre>
+        </details>
       </div>
     </div>
   </section>
@@ -248,10 +257,10 @@
       <h2 id="tutorial-heading">The four numbers</h2>
       <p id="tutorial-copy">Under each answer you can see what it does to them. When one runs low, some answers close. Tap a number to see what moved it.</p>
       <ul id="tutorial-topfields">
-        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> — who is alive. Tap it, and then a name, to ask how they are.</li>
-        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> — how much of the ship still holds.</li>
-        <li id="tutorial-field-coh"><span class="tutorial-field-label">Cohesion</span> — how well the crew holds together, and whether they still follow you.</li>
-        <li id="tutorial-field-sup"><span class="tutorial-field-label">Supplies</span> — food and repairs both use them.</li>
+        <li id="tutorial-field-crew"><span class="tutorial-field-label">Crew</span> <span>Who is alive. Tap it, and then a name, to ask how they are.</span></li>
+        <li id="tutorial-field-hull"><span class="tutorial-field-label">Hull</span> <span>How much of the ship still holds.</span></li>
+        <li id="tutorial-field-coh"><span class="tutorial-field-label">Cohesion</span> <span>How well the crew holds together, and whether they still follow you.</span></li>
+        <li id="tutorial-field-sup"><span class="tutorial-field-label">Supplies</span> <span>Food and repairs both use them.</span></li>
       </ul>
       <div class="tutorial-actions" role="group" aria-label="Tutorial controls">
         <button id="tutorial-skip" class="btn" type="button" onclick="skipTutorial()">Skip</button>
@@ -340,10 +349,10 @@
         </div>
         <div id="commander-create" class="hidden" role="dialog" aria-modal="true" aria-labelledby="commander-create-title">
           <p id="commander-create-title"><strong>Your Commander</strong></p>
-          <p id="commander-create-help" class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
-          <p id="commander-create-chip" class="commander-create-chip" role="status">You can sign it as it is, or change any of it first.</p>
+          <p id="commander-create-help" class="commander-create-help">Who is in command of this run.</p>
+          <p id="commander-create-chip" class="commander-create-chip" role="status">It can go as it is. Change whatever you like.</p>
           <fieldset class="commander-field" id="commander-before-group">
-            <legend>Before the ship, you were <span class="commander-opt">(optional)</span></legend>
+            <legend>Before the ship, you were</legend>
             <label><input type="radio" name="commander-before" value="bench"><span><b>A judge</b> <span class="commander-before-about">You heard everybody who wanted a berth. They had four minutes each.</span></span></label>
             <label><input type="radio" name="commander-before" value="yard"><span><b>A strike leader</b> <span class="commander-before-about">You shut the yard that built this ship. Then they offered you the ship.</span></span></label>
             <label><input type="radio" name="commander-before" value="boat"><span><b>A captain</b> <span class="commander-before-about">You've had a ship before. You lost it. You got most of them home.</span></span></label>
@@ -351,38 +360,40 @@
             <label><input type="radio" name="commander-before" value="" checked><span><b>You'd rather not say</b> <span class="commander-before-about">The crew will have to guess.</span></span></label>
           </fieldset>
           <fieldset class="commander-field" id="commander-habit-group">
-            <legend>Two habits <span class="commander-opt">(optional, two at most)</span></legend>
-            <p class="commander-create-help">Each one adds an answer of its own to about five scenes, with the habit's name on it. It gets you more than the plain answer does.</p>
-            <label><input type="checkbox" name="commander-habit" value="sleeper"><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="hands"><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="names"><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="liar"><span><b>Terrible liar</b> <span class="commander-before-about">You go red. Everybody can tell.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="nosy"><span><b>Has to know</b> <span class="commander-before-about">You read things that aren't yours.</span></span></label>
-            <label><input type="checkbox" name="commander-habit" value="joker"><span><b>Jokes at the wrong moment</b> <span class="commander-before-about">It just comes out.</span></span></label>
+            <legend>Habits <span class="commander-opt">Up to two</span></legend>
+            <p class="commander-create-help">Each one gives you an extra answer, and a better one, in about five scenes.</p>
+            <label><input type="checkbox" name="commander-habit" value="sleeper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="hands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.7L3 17.7 6.3 21l5.7-5.7a4.5 4.5 0 0 0 5.7-6l-2.7 2.7-3-3 2.7-2.7Z"/></svg><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V4.5h6V8M8 15.5h8M8 12h5"/></svg><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="liar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM8.5 10h.01M15.5 10h.01M8.5 16.5c1.2-1.5 2.3-1.5 3.5 0s2.3 1.5 3.5 0"/></svg><span><b>Terrible liar</b> <span class="commander-before-about">You go red. Everybody can tell.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="nosy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></svg><span><b>Has to know</b> <span class="commander-before-about">You read things that aren't yours.</span></span></label>
+            <label><input type="checkbox" name="commander-habit" value="joker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5h-8L7 20.5V16H4ZM8.5 9h.01M15.5 9h.01M9 11.5c1.8 1.8 4.2 1.8 6 0"/></svg><span><b>Jokes at the wrong moment</b> <span class="commander-before-about">It just comes out.</span></span></label>
           </fieldset>
-          <label class="commander-field">Callsign <span class="commander-req">(required)</span>
-            <select id="commander-callsign" aria-label="Callsign">
+          <fieldset class="commander-field commander-picks" id="commander-callsign-group">
+            <legend>Callsign</legend>
+            <select id="commander-callsign" class="hidden" aria-label="Callsign">
               <option value="Ash">Ash</option>
               <option value="Beacon">Beacon</option>
               <option value="Harbor">Harbor</option>
               <option value="Keel">Keel</option>
               <option value="Vigil">Vigil</option>
             </select>
-          </label>
-          <fieldset class="commander-field" id="commander-seal-group">
-            <legend>Seal <span class="commander-opt">(optional)</span></legend>
-            <label><input type="radio" name="commander-seal" value="" checked> Skip</label>
-            <label><input type="radio" name="commander-seal" value="images/sun_drawing.jpg"> Sun drawing</label>
-            <label><input type="radio" name="commander-seal" value="images/ship_exterior_2.jpg"> Hull exterior</label>
-            <label><input type="radio" name="commander-seal" value="images/abandoned_sealed.jpg"> Sealed hatch</label>
           </fieldset>
-          <label class="commander-field">Oath <span class="commander-req">(required)</span>
-            <select id="commander-oath" aria-label="Oath">
+          <fieldset class="commander-field" id="commander-seal-group">
+            <legend>Seal <span class="commander-opt">The picture on your log</span></legend>
+            <label><input type="radio" name="commander-seal" value="" checked><i></i>None</label>
+            <label><input type="radio" name="commander-seal" value="images/sun_drawing.jpg"><i></i>Sun</label>
+            <label><input type="radio" name="commander-seal" value="images/ship_exterior_2.jpg"><i></i>Hull</label>
+            <label><input type="radio" name="commander-seal" value="images/abandoned_sealed.jpg"><i></i>Hatch</label>
+          </fieldset>
+          <fieldset class="commander-field commander-picks" id="commander-oath-group">
+            <legend>Oath</legend>
+            <select id="commander-oath" class="hidden" aria-label="Oath">
               <option value="Keep the living breathing.">Keep the living breathing.</option>
               <option value="Deliver what remains of the future.">Deliver what remains of the future.</option>
               <option value="Hold the ship until the work is done.">Hold the ship until the work is done.</option>
             </select>
-          </label>
+          </fieldset>
           <label class="commander-field">How it starts <span class="commander-opt">(optional)</span>
             <select id="commander-terms" aria-label="How it starts">
               <option value="" selected>The usual way</option>
@@ -558,18 +569,18 @@
       <section class="remains-page hidden" id="remains-page-keep">
         <h2 class="ending-title" tabindex="-1">Keep this run</h2>
         <div class="set-group">
-          <button id="btn-run-log" class="set-row hidden" type="button" onclick="openRunLog()">Read this run from the start</button>
-          <button id="btn-return-ending" class="set-row" type="button" onclick="showScreen('ending')">Read the ending again</button>
-          <button id="btn-memory-board-remains" class="set-row hidden" type="button" onclick="openMemoryBoard('what-remains')">Memory board</button>
+          <button id="btn-run-log" class="set-row hidden" type="button" onclick="openRunLog()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Read this run from the start</span></button>
+          <button id="btn-return-ending" class="set-row" type="button" onclick="showScreen('ending')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg><span>Read the ending again</span></button>
+          <button id="btn-memory-board-remains" class="set-row hidden" type="button" onclick="openMemoryBoard('what-remains')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Memory board</span></button>
         </div>
         <img id="ending-card-preview" class="hidden" alt="" />
         <div class="set-group">
           <button id="btn-ending-card" class="set-row" type="button" onclick="endingCardButton()" aria-describedby="ending-card-chip">Make a picture</button>
-          <p id="ending-card-chip" class="set-note" role="status">Make a picture of this ending to keep or send. It's made on this device, and nothing is sent unless you send it</p>
-          <button id="btn-ship-link" class="set-row" type="button" onclick="sendShip()" aria-describedby="ship-link-chip">Send this ship</button>
+          <p id="ending-card-chip" class="set-note" role="status">To keep or send. It's made on this device, and nothing is sent unless you send it</p>
+          <button id="btn-ship-link" class="set-row" type="button" onclick="sendShip()" aria-describedby="ship-link-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7zM10 13l5-5"/></svg><span>Send this ship</span></button>
           <p id="ship-link-chip" class="set-note" role="status"></p>
-          <button id="btn-report-remains" class="set-row" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip">Say how it went</button>
-          <p id="remains-report-chip" class="set-note">Tell whoever sent you the game what you thought, or what went wrong. How this run went is added for you</p>
+          <button id="btn-report-remains" class="set-row" type="button" onclick="openReport()" aria-haspopup="dialog" aria-describedby="remains-report-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Say how it went</span></button>
+          <p id="remains-report-chip" class="set-note">A note to whoever sent you the game. How this run went is added for you</p>
         </div>
         <button id="btn-same-ship" class="btn hidden" type="button" onclick="playAgain(true)">Fly this ship again, and choose differently</button>
       </section>
@@ -863,6 +874,7 @@ function acknowledgeTone() {
 <script src="src/free-time.js"></script>
 <script src="src/moving-light.js"></script>
 <script src="src/ship-people.js"></script>
+<script src="src/ship-finds.js"></script>
 <script src="src/ship-alive.js"></script>
 <script src="src/free-time-again.js"></script>
 <script src="src/hangouts-men.js"></script>
@@ -909,6 +921,9 @@ function acknowledgeTone() {
 <script src="src/shorter-run.js"></script>
 <script src="src/other-orders.js"></script>
 <script src="src/love-again-stories.js"></script>
+<script src="src/love-again-quarrels.js"></script>
+<script src="src/love-again-almost.js"></script>
+<script src="src/love-evenings.js"></script>
 <script src="src/love-again.js"></script>
 <script src="src/scene-heads.js"></script>
 <script src="src/tellings.js"></script>
@@ -920,6 +935,7 @@ function acknowledgeTone() {
 <script src="src/scene-asks.js"></script>
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/top-bar.js"></script>
+<script src="src/journal.js"></script>
 <script src="src/who-dies.js"></script>
 <script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>

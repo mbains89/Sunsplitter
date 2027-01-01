@@ -12,7 +12,7 @@ const got = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   const bare = flags => { start(flags); return bayBare(); }, read = id => { const text = scenes[id].text; return typeof text === "function" ? text() : text; };
   const months = (flags, dead) => { start(flags, dead); return /beans on three/.test(read("long_middle")) };
   const ring = [[], ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]].map(dead => { start({}, dead); state.supplies = 0;
-    return [/seal it until it has cooled/.test(read("custody_possession")), scenes.custody_possession.choices.slice(1).every(c => c.reply.length && !/weld/.test(c.reply) && /be days before|until the deck has cooled/.test(c.reply))]; });
+    return [/seal it until it cools/.test(read("custody_possession")), scenes.custody_possession.choices.slice(1).every(c => c.reply.length && !/weld/.test(c.reply) && /be days before|until the deck has cooled/.test(c.reply))]; });
   return { bare: [{}, { trays_dead: true }, { trays_dead: true, months: "watch" }, { breath_answer: "garden", months: "watch" }, { trays_dead: true, months: "watch", breath_answer: "garden" }].map(bare),
     months: [months({ trays_dead: true }), months({ trays_dead: true }, ["amara"]), months({ trays_dead: true }, ["amara", "tomas"]), months({})], ring };
 })())`));

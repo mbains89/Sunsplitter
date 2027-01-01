@@ -29,48 +29,46 @@ registerScenes({
       const told = toldOtherwise("act2_tether_sighting"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
       const mira = isAlive("mira"), jiro = isAlive("jiro");
-      let t = `On the third pass of the scope there's something there. It's the agri-annex, in one piece, four kilometers back, with no engine of its own.
-
-The strip of window along its side is still green, so somebody is keeping the grow lamps fed. The roster for it has a single name, Brother Tomas, grower.
-
-${{
+      let t = `The scope has found the agri-annex, four kilometers back, still lit up. Its roster has a single name, Brother Tomas.`;
+      const was = `${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
         future: `You have ${rescueSettled("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
         behind: `You've ${rescueSettled("jiro") ? "" : "just "}found room for everybody in a gap a meter wide. All that time there was one more, back there, with a whole garden to himself.`, // SUN-BEHIND-VAULT-01
         living: `You have ${rescueSettled("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm. All that time there was one more, back there, keeping his own lamps lit.`
       }[state.flags.vault_sacrifice] || `On the ground, four kilometers is an hour's walk. ${jiro ? `You went for somebody else first, and the green light has been dropping back ever since.` : `The green light has been dropping back all this time, and nobody had looked behind you.`}`}`;
-      if (mira) t += `\n\nMira: We're losing it at eleven meters a second, and that number's going up. In nine hours it starts to tumble, and I can't catch a thing that's tumbling.
-
-Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won't get cheaper while we talk.`;
+      if (mira) t += `\n\nMira: In nine hours I can't catch it. Now I can, for eleven hundred liters of water. It won't get cheaper while we talk.`;
       else t += `\n\nThe board has worked it out: nine hours until the annex starts to tumble. To match it you would have to throw out eleven hundred liters of reserve water. It won't get cheaper while you think.`;
       if (isAlive("elias")) {
-        t += `\n\nElias: ${{
+        // SUN-LESS-SLOG-01: the vault order just given is said here, or in the last slot. It was a paragraph of its own.
+        const signal = {
           chase: { berthed: "You turned this ship for two people who were already dead. This one isn't.", stripped: "You turned this ship for two people who were already dead. This one isn't.",
             answered: "You turned this ship for two people who were already dead. This one isn't.", shut: "You turned this ship for a tug and left the hatch shut. This one has a man behind it." }[state.flags.tug]
             || "You turned this ship for a voice that never gave a name. This one is on the roster.",
           ignore: "You held course past the first signal, and I agreed with you. This one is on the roster."
-        }[state.flags.signal] || "Suit prep takes an hour. Decide in eight."}`;
+        }[state.flags.signal];
+        t += signal || !state.flags.vault_sacrifice ? `\n\nElias: ${signal || "Suit prep takes an hour. Decide in eight."}` : `\n\n${was}`;
         // 0.27.2 allusion carrier — one-shot, anti-gotcha only
         if (state.promises.elias === "made" &&
             (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && state.flags.prom_elias_alluded))) {
           t += `\n\n"Deck Four pushed back another fragment last night," says Elias, to you and nobody else. "It isn't a name yet. When it is, I'm first."`;
         }
       }
-      if (isAlive("lena")) t += `\n\nLena: He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}`;
-      if (isAlive("amara")) {
-        t += `\n\nAmara: ${{
-          full: "Whatever I've kept green in here, he has the rest of it out there with him, on one bad rope.",
-          minimal: "You left me a single row, and there's a whole garden out there with a man in it, on one bad rope."
-        }[state.flags.hydro] || "That's Tomas and every growing thing we own, on one bad rope."} Eleven hundred liters is cheap for that, love.`;
-        // 0.27.2 allusion carrier — one-shot, anti-gotcha only
-        if (state.promises.amara === "made" &&
-            (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {
-          t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
-        }
+      // SUN-LESS-SLOG-01: one more voice. Jiro's is an order that you can give, so his comes first.
+      t += `\n\n${firstSaid(
+        jiro && `Jiro: Let me fly it. I'll do it on half.`,
+        state.flags.vault_sacrifice && !t.includes(was) && was,
+        isAlive("amara") && `Amara: ${{
+          full: "He has the rest of it out there, love.",
+          minimal: "You left me a single row. That's a whole garden."
+        }[state.flags.hydro] || "Eleven hundred liters is cheap for that, love."}`,
+        isAlive("lena") && `Lena: He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}`,
+        isAlive("sela") && `Sela: The annex was built to carry seeds through the death of a world. It may have carried a man instead. I would like to know which.`,
+        was)}`;
+      // 0.27.2 allusion carrier — one-shot, anti-gotcha only
+      if (isAlive("amara") && state.promises.amara === "made" &&
+          (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {
+        t += `\n\nThen she says it lower, to you. "The beds are holding," says Amara. "So is your line in my book. I read it over when the air's thin."`;
       }
-      // SUN-COURSE-MAP-01: the annex has kept up through the burn for Jiro only because somebody was flying it.
-      if (jiro) t += `\n\nJiro: Somebody has been venting his own water to keep up with us. He's just run out. Let me fly the match. I can do it on half of what you were quoted.`;
-      if (isAlive("sela")) t += `\n\nSela: The annex was built to carry seeds through the death of a world. It may have carried a man instead. I would like to know which.`;
       t += `\n\n${mira ? `Mira: Do we fetch him, Commander?` : `Do you go and get him?`}`;
       return t;
     },
@@ -128,17 +126,12 @@ Mira: I can match it if I throw out reserve water. Eleven hundred liters. It won
     text: () => {
       let t = `The water stays in the tanks, and you come in at eleven meters a second.`;
       if (isAlive("mira")) {
-        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. I don't know what it'll do to the plants behind them. I've looked, and nobody ever wrote that down. I'd like it noted that I'm furious."`;
+        t += `\n\n"At that speed it's fourteen millibars a second, across the collar," says Mira. "The seals will hold. I don't know what it'll do to the plants behind them. I'd like it noted that I'm furious."`;
       }
       if (isAlive("amara")) {
-        t += `\n\n"It's a greenhouse, Commander," says Amara. She hasn't called you "love," and she hasn't raised her voice. "You're going to catch a greenhouse by running into it. I want you to have heard somebody say so."`;
+        t += `\n\n"It's a greenhouse, Commander," says Amara. She hasn't called you "love." "You're going to catch a greenhouse by running into it."`;
       }
-      if (isAlive("elias")) {
-        t += `\n\n"Quick is quick," says Elias. "The line goes in ten minutes."`;
-      } else {
-        t += `\n\nThe order stands. The line goes in ten minutes.`;
-      }
-      t += `\n\nWho goes out on the end of it?`;
+t += `\n\nThe line goes in ten minutes. Who goes out on the end of it?`;
       return t;
     },
     get choices() { return tetherRiders(); }

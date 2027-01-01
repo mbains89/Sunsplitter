@@ -56,7 +56,7 @@ Elias hasn't been watching the table. He has been watching your hands.
     tug_berths: { at: "last", line: () => `Before you go, you try their hatch. You shut it, and you open it. It works. It would always have opened. There just hadn't been anything outside it.` },
     act2_tether_sighting: { at: "end", line: () => `Nobody on the Patience had a green light. You'd have seen it. You went on looking for quite a long time.` },
     vess_boarding: { at: "end", line: () => `Before she'll come any farther she puts one hand on the edge of your hatch, and swings it, to see if it sticks. Then she looks up. You've got your hand on hers.` },
-    faction_split: { at: "last", line: () => `You count them. You can't help it. It comes out the same both times, and you still look at the door.` },
+    faction_split: { at: "last", line: () => `You count them. It comes out the same both times, and you still look at the door.` },
     file_spent: { at: "last", line: () => `They'd only wanted to know if they would be safe with you. You suppose that they were the first people to ask.` },
     final_choice: { at: "last", line: () => `You've brought a crew home once before. There were twenty-five of them, and people shook your hand for it. This time you'd like to do it without shutting anything.` }
   },

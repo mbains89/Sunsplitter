@@ -37,43 +37,39 @@ function stopsEndingLine(title) {
 registerScenes({
 
   // PRE: the course map | WRITES: lighter = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_2.jpg (people-free)
+  // IMAGE: images/lighter_outside.jpg (SUN-GPT-PICTURES-11; people-free)
   stop_lighter: {
-    image: "images/debris_field_2.jpg",
+    image: "images/lighter_outside.jpg",
     text: () => {
-      let t = `It is a hospital lighter, the kind that used to carry people down from the ring to have their hips done. It was white once. It isn't tumbling. Somebody took care to stop it tumbling.
+      let t = `It is a hospital lighter. There is a number painted on the side, as tall as a person. It says 22, and it has been crossed out. Under it is a 19, crossed out. Then 11. Then 4.
 
-There is a number painted on the side, as tall as a person. It says 22, and it has been crossed out. Under it is a 19, crossed out. Then 11. Then 4.
-
-They are the beds. Every time the number changed, somebody put on a suit and went out with a pot of red paint, so that whoever came would know how many stretchers to bring.
-
-The last number is a 1. That is crossed out too. Beneath it, in the same paint and the same neat hand, it says: WARD CLOSED. PLEASE KNOCK.`;
-      if (isAlive("lena")) t += `\n\nLena reads down the numbers with her lips moving slightly. "That's one person doing that," she says. "Same hand all the way down. I'd like to go in, please."`;
-      else t += `\n\nIt is the same hand all the way down. That is one person doing that.`;
+They are the beds. Somebody went out with a pot of red paint every time, so that whoever came would know how many stretchers to bring. The last is a 1, crossed out too. Beneath it, it says: WARD CLOSED. PLEASE KNOCK.`;
+      if (isAlive("lena")) t += `\n\n"That's one person doing that," says Lena. "Same hand all the way down. I'd like to go in, please."`;
+      else t += `\n\nIt is the same hand all the way down.`;
       return t;
     },
     choices: [
       { text: "Knock.", next: "lighter_ward",
-        reply: [`You knock on the hatch with a wrench, three times. You feel a bit foolish. You wait for what seems a decent interval, and then you let yourselves in.`] },
+        reply: [`You knock on the hatch with a wrench, three times. You wait for what seems a decent interval, and then you let yourselves in.`] },
       { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 3 }, flag: { lighter: "passed" },
-        reply: [`The racks are on the outside, and they come away easily. The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
+        reply: [`The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
     ]
   },
 
   // PRE: stop_lighter | WRITES: none | DEATH: none
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: images/lighter_ward.jpg (SUN-GPT-PICTURES-11; people-free)
   lighter_ward: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/lighter_ward.jpg",
     text: () => {
-      let t = `There are twenty-two beds, and every one has been made. The corners are square. On each pillow there is a folded paper gown and a pair of paper slippers, ready for the next person.
+      let t = `There are twenty-two beds, and every one has been made, with a pair of paper slippers ready on the pillow for the next person.
 
-At the far end there is a curtain with a zip in it, and a notice: QUIET PLEASE. The ones who died are behind it, in rows, and each of them has a blanket. Somebody has turned the heating off on that side only.`;
-      if (isAlive("elias")) t += `\n\n"Twenty-one patients," says Elias, when he comes back round the curtain. "Then one in a tunic, in the chair, at the end. Shoes off." He does the subtraction, and looks at the beds. "We're one short."`;
+At the far end there is a curtain with a zip in it. The ones who died are behind it, in rows, and each of them has a blanket.`;
+      if (isAlive("elias")) t += `\n\n"Twenty-one patients," says Elias, when he comes back round the curtain. "Then one in a tunic, in the chair, at the end. Shoes off. We're one short."`;
       else t += `\n\nThere are twenty-one of them, and then one more in a tunic, in the chair at the end, with their shoes off. That makes one bed you can't account for.`;
-      t += `\n\nBy the door there is an empty frame where the lifeboat went. It was a small one, for the pilot. The straps have been let down as far as they'll go. Somebody has scratched the settings on the wall, to be sure of them: one push, straight sunward, toward home.
+      t += `\n\nBy the door there is an empty frame where the lifeboat went. The straps have been let down as far as they'll go. Somebody has scratched the settings on the wall: one push, straight sunward, toward home.
 
-The drug locker is beside it. It's locked. The key is on a hook next to it, with a book on a string.`;
-      if (isAlive("sela")) t += `\n\nSela has not come any further than the first bed. She is putting one of the slippers straight. "They were expecting more people," she says. "All that time, and they were still expecting more."`;
+The drug locker is beside it, with a book on a string.`;
+      if (isAlive("sela")) t += `\n\nSela is putting one of the slippers straight. "All that time," she says, "and they were still expecting more."`;
       return t;
     },
     choices: [
@@ -86,21 +82,15 @@ The drug locker is beside it. It's locked. The key is on a hook next to it, with
   lighter_book: {
     image: "images/lighter_book.jpg",
     text: () => {
-      let t = `It's the signing-out book for the locker. There are four columns: what, how much, for whom, and signed.
+      let t = `It's the signing-out book for the locker. For two days it's all one hand. Then there's a note. "I have told them how much there is. They want to do it themselves." After that, nobody signs for their own.
 
-For the first two days it's all one hand. On the third day there is a line across the page, and a note. "I have told them how much there is. They want to do it themselves."
+"Morphine, one. For bed 11, who won't ask. Signed, bed 4." "Morphine, none. Bed 4 says give it to the lad. Signed, bed 11." "Two tablets, for the nurse's back. Signed, all of us." There are nine pages of it.
 
-After that, nobody signs for their own.
-
-"Morphine, one. For bed 11, who won't ask. Signed, bed 4." "Morphine, none. Bed 4 says give it to the lad. Signed, bed 11." "Two tablets, for the nurse's back. Signed, all of us." It goes on like that for nine pages. There are a lot of nones.
-
-The last line is in pencil. The letters are very large, and one of them is the wrong way round. It says: "1 blankit. biscits, all. for ME." It has been signed, in full, by somebody who had only recently learned to do it.
-
-Underneath, the nurse has written: "Quite right."
+The last line is in pencil. The letters are very large. "1 blankit. biscits, all. for ME." Underneath, the nurse has written: "Quite right."
 
 The locker is more than half full.`;
-      if (isAlive("lena")) t += `\n\nLena shuts the book, and opens it again to the same page. "Eleven people on that list were in pain I could have fixed with what's in there," she says. "They knew what was in there. They were leaving it for each other." She wipes her face with her wrist, the way she does when she has gloves on. She doesn't have gloves on.`;
-      if (isAlive("tomas")) t += `\n\n"All the biscuits," says Tomas. He has to go and stand by the frame for a minute. "Good lad."`;
+      if (isAlive("lena")) t += `\n\n"Eleven people on that list were in pain I could have fixed with what's in there," says Lena. "They knew. They were leaving it for each other."`;
+      if (isAlive("tomas")) t += `\n\n"All the biscuits," says Tomas. "Good lad."`;
       return t;
     },
     get choices() {
@@ -111,7 +101,7 @@ The locker is more than half full.`;
       { text: "Take half. Leave the rest, and switch the hatch lamp on.", next: "course_back", effects: { supplies: 4, cohesion: 5 }, flag: { lighter: "shared" }, affinity: { sela: 3, amara: 3 },
         reply: [`You leave the book on its string and the key on its hook. The lamp by the hatch still works. You can see it for longer than you'd have thought.`] },
       { text: "Take all of it. We have people who are alive.", next: "course_back", effects: { supplies: 11, cohesion: -4 }, flag: { lighter: "emptied" }, affinity: { elias: 4 }, lean: { future: 1 },
-        reply: [`It fills three crates. It's good stock, and all of it is in date. On the way out somebody hangs the key back on its hook, in front of the empty locker.`] }
+        reply: [`It fills three crates, and all of it is in date. On the way out somebody hangs the key back on its hook, in front of the empty locker.`] }
       ];
     }
   },
