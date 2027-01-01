@@ -332,6 +332,7 @@ Lena: Keep your voice down. That's four hours. He hasn't done four hours since l
       t += {
         self: `Lena: It started when you were in that bed with your lungs. He came in every hour to look at your oxygen. I said it would be the same number sitting down.`,
         vent: `Lena: It started after the lower ring. Mira wouldn't sit at a table with either of us, and you were eating in your quarters. So we sat at the same one.`,
+        lent: `Lena: It started after you gave the ring our air. He came in at three in the morning to tell me how much there was left. The next night he came in and told me the same.`,
         cut: `Lena: It started after you cut that wall. He came in at three in the morning to give me the hull figure. The next night he came in and gave me the same figure.`
       }[f.crisis] || `Lena: It started with him giving me the hull figure at three in the morning. The next night he gave me the same figure.`;
       if (isAlive("mira")) t += `\n\nLena: He still goes past engineering on his way here. Every night. He thinks I don't know why. I don't mind it. It's on the way.`;

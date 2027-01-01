@@ -24,6 +24,7 @@ const SCENE_ASKS = {
     { who: "amara", say: "How hungry are they?", answer: "Amara: Hungry enough that they've stopped talking about it, love. I don't like that. I'd sooner have them moaning." }
   ],
   crisis: () => [
+    torchInside() ? { who: "mira", say: "How short would we be?", answer: "Mira: About ten minutes. I don't like that figure. I've done it three times, and it keeps being ten minutes." } : // SUN-OTHER-SIDE-01
     { who: "mira", say: "Can you cut it without losing us all?", answer: "Mira: I think so. I've cut plenty of doors, but never a bent one. I can't give you a number. I'd be making it up." },
     { who: "elias", say: "Could you really shut it on them?", answer: "Elias: Yes. I know what they're called. I'd still do it. Somebody has to say it out loud." }
   ],

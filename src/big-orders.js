@@ -25,8 +25,8 @@ const BIG_NUMBERS = {
   coolant_trade: { by: "coolant", loop: [12, -8, 0], medical: [-8, 10, 0], split: [4, 4, -8] },
   event_cold: { by: "cold", together: [-4, 10, 0], ice: [12, -6, -4], vault: [4, 4, 0] },
   seal_or_food: { by: "feedstock", seal: [14, -4, -8], food: [-8, 4, 14], thin: [4, -2, 4] },
-  crisis: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
-  ring_channel: { by: "crisis", cut: [-14, 12, 0], self: [-8, 10, -8], vent: [8, -18, 8] },
+  crisis: { by: "crisis", cut: [-14, 12, 0], lent: [-2, 12, -12], self: [-8, 10, -8], vent: [8, -18, 8] },
+  ring_channel: { by: "crisis", cut: [-14, 12, 0], lent: [-2, 12, -12], self: [-8, 10, -8], vent: [8, -18, 8] },
   // The voyage. The voice on the radio, and the tug that it comes from.
   transmission: { by: "signal", chase: [-4, 8, -2], ignore: [10, -6, 0], study: [0, 8, -4] },
   tug_lamps: { by: "tug", shut: [0, -8, 12] },

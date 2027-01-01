@@ -394,6 +394,7 @@ function eventHandoff(id) {
 //   older save; matter_was (last run's); matter_one, matter_two and matter_end (MATTERS lists the answers). Read by that
 //   group and the endings.
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
+// SUN-OTHER-SIDE-01: crisis is "cut" | "vent" | "self", or "lent" in every second run (the ship's air given to the ring; torchInside, src/scenes-02.js).
 // SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
 //   readers), stores_who (the two who kept food back, joined with "-"), elias_list ("watched" | "four"; the names Elias
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.

@@ -151,6 +151,7 @@ registerScenes({
       if (isAlive("lena")) t += `\n\nLena: There's ice on the inside of the door, in the berths. ${{
         vent: "You've given me one section with nobody left in it to treat. I'm not losing the next one to a thermostat.",
         cut: ringBothInside() ? "The two that you got out aren't strong enough for this. I'm counting breaths again." : "I'm counting breaths again.",
+        lent: "You gave those two your own air, and I've had you all coughing since. I'm counting breaths again.",
         self: ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths again." : "I'm counting breaths again."
       }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`;
       if (isAlive("tomas")) t += `\n\nTomas: Pick the one you could talk about at supper, Commander, and then come to supper.`;
