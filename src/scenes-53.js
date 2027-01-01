@@ -28,7 +28,7 @@ registerScenes({
       const sac = state.flags.vault_sacrifice; // which of them you took the power from, at the fault
       let t = `Two alarms go off inside the same hour. One is the air. ${sac === "future" ? `It has gone short since you gave its power to the vault, and now something` : `Something`} is growing in the pipes, and it's eating the filters.
 
-The other is the vault. ${sac === "living" ? `It has gone short since you gave its power to the corridors, and it` : `It`} can't get rid of its heat.${sac === "behind" ? ` The ring has been frozen since the fault, and you've all been living on that heat. Lately there has been more of it.` : sac === "living" || sac === "future" ? `` : ` They were both hurt in the fault, and neither was ever put right.`}\n\n`;
+The other is the vault. ${sac === "living" ? `It has gone short since you gave its power to the corridors, and it` : `It`} can't get rid of its heat.${sac === "behind" ? ` The ring has been frozen since the fault, and you've all been living behind the vault, on that heat. Lately there has been more of it.` : sac === "living" || sac === "future" ? `` : ` They were both hurt in the fault, and neither was ever put right.`}\n\n`;
       t += isAlive("mira") ? `Mira: I've one spare pump. Whichever one gets this is fixed. I'll sign that. The other one we do by hand, and I won't sign anything.\n\n`
         : `There's one spare pump left. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
       if (isAlive("lena")) t += `Lena: People can't hold their breath while you think.\n\n`;

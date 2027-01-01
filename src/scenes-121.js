@@ -120,7 +120,7 @@ When she takes her hand off the screen there's a small yellow circle in the corn
       { text: "Show it every Friday, to anybody who's off watch.", next: "rooms_on", effects: { cohesion: 6 }, flag: { room_cinema: "fridays" }, lean: { living: 1 }, affinity: { sela: 4, amara: 2 },
         reply: [`It turns out that nobody knows when Friday is. Somebody gets out a calendar, and there's a vote, and after that there is a Friday.`] },
       { text: "Take out thirty seats. The hull can have the steel.", next: "rooms_on", effects: { integrity: 7 }, flag: { room_cinema: "seats" }, lean: { future: 1 }, trust: { mira: 3 },
-        reply: [{ who: "mira", text: `There's a row of ten left, in the middle. "Those are the good ones," says Mira. She has sat in all forty, and made notes.` }] }
+        reply: [`There's a row of ten left, in the middle.`, { who: "mira", text: `"Those are the good ones," says Mira. She has sat in all forty, and made notes.` }] }
     ]; }
   },
 
