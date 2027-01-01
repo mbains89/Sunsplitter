@@ -1652,7 +1652,7 @@ function crewEpilogues() {
     if (state.promises.lena === "kept") p += ` When the one line that holds a crashing patient was tested, it stayed with the other patient.`;
     else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When the one line that holds a crashing patient was tested, it moved to her.` : ` When the one line that holds a crashing patient was tested, it moved to her, and the other patient died.`;
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
-    else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
+    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You stayed present one night without the rest, and you kissed her on another.` : ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
     p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena") + homeRemainsLine("lena") + bathRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;

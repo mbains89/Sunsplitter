@@ -244,7 +244,7 @@ Mira: It has to be me. Only I can tell which pump is lying. I meant to teach som
 ${tomasAsks(name => `Tomas: ${name} came to me last night, to ask if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end of the question.`,
   `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-Tomas: I don't know that, though. Nobody does but you. Was I telling the truth?`;
+${leftSignTomasLine()}Tomas: I don't know that, though. Nobody does but you. Was I telling the truth?`;
   }
 });
 
@@ -307,7 +307,7 @@ Mira: You'd need to know what they sound like when they're about to stop. I'm th
 ${tomasAsks(name => `Tomas: This time it was ${name}, wanting to know if the Commander would come. They all ask it, sooner or later, and I always say that you would.`,
   `Tomas: They all wanted to know if the Commander would come for them, sooner or later, and I always said that you would. Now there's only me to ask.`)}
 
-Tomas: I've never once asked you. So I'm asking. Is it true?`;
+${leftSignTomasLine()}Tomas: I've never once asked you${state.flags.left_sign ? ", not out loud" : ""}. So I'm asking. Is it true?`;
   }
 });
 

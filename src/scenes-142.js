@@ -50,7 +50,7 @@ Amara takes something out of her sleeve and holds it out to him. It's half a rat
 
 Neither of them has looked at you for some time.`;
     }, orders: () => [
-      sameOrder("private_stores", 1, "Leave it there.", { effects: { cohesion: 4, supplies: -3 }, trust: { elias: 2, amara: 2 }, reply: [{ who: "elias", text: `${state.flags.elias_power === "high" ? "The keys are back on his belt in the morning. There's one fewer of them. It was the small one." : "The padlock is on the tool locker in the morning, where there's never been one."}` }] }),
+      sameOrder("private_stores", 1, "Leave it there.", { effects: { cohesion: 4, supplies: -3 }, trust: { elias: 2, amara: 2 }, reply: [{ who: "elias", text: `${state.flags.elias_power === "high" ? "The keys are back on his belt in the morning. There's one fewer of them. It was the one for the food locker." : "The padlock is on the tool locker in the morning, where there's never been one."}` }] }),
       sameOrder("private_stores", 0, "\"Pick that up, Elias. It all comes in, tonight.\"")
     ] }
   ] },

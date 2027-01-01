@@ -56,6 +56,12 @@ function leftSignOrderLine() {
   return { yes: `\n\nThe sheet is still taped up on the outer lock, two decks above you. There's a tick on his line, and you put it there.`,
     down: `\n\nTwo decks above you there's a clean square of paint on the outer lock. He doesn't mention it.` }[state.flags.left_sign] || "";
 }
+// SUN-LATER-UPDATE-02. tomas_break: he ticked YES on that paper himself, so he knows what you did with it. Text only.
+function leftSignTomasLine() {
+  return { yes: `Tomas: I know that you signed the paper on the lock. That's for when there's only fuel on the other side of it. This is about the vault.\n\n`,
+    down: `Tomas: You took the paper down off the lock, and I thought that it was honest of you. People don't stop asking because a paper's gone.\n\n`,
+    mine: `Tomas: You left the paper on the lock for us to tick, and one of those ticks is mine. I'd like to know what I've ticked.\n\n` }[state.flags.left_sign] || "";
+}
 function fileLaterLine() {
   return {
     his: `There are two keys to this ship. The one made out of a spoon has been used once, at four in the morning.`, both: `There are two keys to this ship. They have only ever been turned together.`, tie: `There are two keys to this ship, and one of them has been used to say no.`,
@@ -243,7 +249,7 @@ He isn't angry. He's stating the position. It takes both keys to open the lock.`
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: () => `The small key turns out to open the decorations.
 
-You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. You have had his keys in your pocket since you took them off him. You try it without expecting anything.
+You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
 
 It's full of paper hats.
 

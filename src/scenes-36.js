@@ -128,7 +128,7 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
 ${tomasAsks(name => `Tomas: ${name} can't sleep, and wanted to know why I was so sure that you'd come for us, if it was us or the vault. I said that I knew you. I said it as if I'd asked.`,
   `Tomas: There's only me now to lie awake over it. If it was me or the vault, would you come? I've been telling myself that you would.`)}
 
-Tomas: So I'm asking now. Is it true, what I said?`;
+${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
       return t;
     },
     get choices() {

@@ -33,7 +33,9 @@ function factionStanding() {
       `There was a fight in the corridor once, and you let them have it. They'll still make room for you on the bench.`,
       `People remember the time that you gave way in the corridor. One or two of them have been nice to you ever since. You'd rather that they stopped.`) + (isAlive("elias") ? say(` Elias remembers it.`, ` Elias won't.`, ` Elias isn't one of them.`) : ``));
   }
-  if (f.elias_power === "high") {
+  if (keysOnHook()) { // SUN-LATER-UPDATE-02
+    standing.push(isAlive("elias") ? `The keys are on their hook by the door, where you all voted to have them. Elias has sat down where he can see it.` : `The keys are on their hook by the door, where you all voted to have them. Nobody sits in the place that Elias used to watch it from.`);
+  } else if (f.elias_power === "high") {
     standing.push(isAlive("elias")
       ? say(`Elias still has the keys that you gave him. He puts them on the table when he sits down.`, `You can hear Elias coming, because of the keys. You gave him those. By the time he's through the hatch, people have finished what they were saying.`,
         `Elias wears the keys that you gave him on a ring at his belt. He's the only one in the room who doesn't seem to hear them.`)

@@ -73,6 +73,7 @@ function friendRows() {
 // The last one aboard to die.
 function lastLost() { return [...state.dead].reverse().find(who => shipLost().includes(who)); }
 const flagIs = (key, ...values) => () => values.includes(state.flags[key]);
+const keysWithElias = () => state.flags.elias_power === "high" && isAlive("elias") && !keysOnHook(); // SUN-LATER-UPDATE-02
 const coldOnes = flagIs("vault_sacrifice", "future"), warmOnes = flagIs("vault_sacrifice", "living"), ringOpened = flagIs("crisis", "cut", "self", "lent");
 // who: [key, when, what]. The first that is true and hasn't been said, and one that nobody else has brought up if there is one. NAME is whoever died last.
 const HANG_NOW = {
@@ -82,7 +83,7 @@ const HANG_NOW = {
     ["ring", flagIs("crisis", "vent"), `Lena: I can still hear that ring when it's quiet. So let's not have it quiet.`],
     ["cold", coldOnes, `Lena still has two jumpers on, from when you kept the vault warm and not the berths. She looks at you, and she does up another button.`],
     ["warm", warmOnes, `Lena: Everybody's got pink fingers again. That was your doing, with the heat. I've written it down as treatment.`],
-    ["keys", () => state.flags.elias_power === "high" && isAlive("elias"), `Lena: You gave Elias the keys to the guns. So I've counted the dressings. That isn't a joke.`],
+    ["keys", keysWithElias, `Lena: You gave Elias the keys to the guns. So I've counted the dressings. That isn't a joke.`],
     ["fridge", flagIs("coolant", "medical"), `Lena: My fridge is cold, because you picked it over the pump. I don't say thank you. This is me not saying it.`],
     ["shelf", flagIs("coolant", "loop"), `Lena: I lost half a shelf when you gave my coolant to the pump. I've mostly stopped being angry. Mostly.`],
     ["ask", flagIs("leadership", "together"), `Lena: You asked me what I thought before you gave an order. I've told everybody. Nobody believes me.`],
@@ -95,7 +96,8 @@ const HANG_NOW = {
     ["ring", flagIs("crisis", "vent"), `Elias: You gave the order for that ring. I've given one like it. Nobody tells you what to do with your hands afterward.`],
     ["cold", coldOnes, `Elias: It was cold in the berths, and you kept the vault on. I'd have done the same. It isn't much comfort.`],
     ["warm", warmOnes, `Elias: You kept us warm with the vault's heat. I'd have gone cold. I'm told that I'd have been the only one.`],
-    ["keys", flagIs("elias_power", "high"), `Elias: I've still got the keys that you gave me. I check that locker twice a night. I don't like having them.`],
+    ["hook", () => keysOnHook(), `Elias: My keys are on a hook in the galley, because you all voted. I count them when I go past. They're always all there. I still count them.`],
+    ["keys", keysWithElias, `Elias: I've still got the keys that you gave me. I check that locker twice a night. I don't like having them.`],
     ["file", flagIs("past", "threatened"), `Elias: We had words about your file. Nobody has seen it. That's all I'll say about it.`],
     ["voice", flagIs("signal", "chase"), `Elias: You turned us round for a voice on the radio. I know what it cost in fuel. I haven't told anybody the number.`],
     ["rules", flagIs("leadership", "hard"), `Elias: They're on time, since you brought the rules in. They stop talking when I come in, though.`],
@@ -132,7 +134,7 @@ const HANG_NOW = {
     ["ring", ringOpened, `Amara: You got us out of that ring. I've a page in the ledger for it. It's the only page with one thing on it.`],
     ["cold", coldOnes, `Amara: I slept in my coat so that the vault could be warm, love. I've never even met them.`],
     ["warm", warmOnes, `Amara: You kept us warm, love, and it cost somebody else. I do know that. I'm still saying thank you.`],
-    ["keys", () => state.flags.elias_power === "high" && isAlive("elias"), `Amara: Himself has the keys to the guns now, because of you. So I've moved his chair again.`],
+    ["keys", keysWithElias, `Amara: Himself has the keys to the guns now, because of you. So I've moved his chair again.`],
     ["watch", flagIs("leadership", "watch"), `Amara: I hear you want to know who's been talking about you. It's me, love. It's always me.`],
     ["voice", flagIs("signal", "chase"), `Amara: You turned a whole ship round for a voice, love. I say that to people, when they're giving out about you.`],
     ["seal", flagIs("feedstock", "seal"), `Amara: You put my feedstock into a wall, love. I say hello to it when I go past.`],
