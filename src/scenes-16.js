@@ -242,7 +242,7 @@ function act3SpineDoors() {
   else if (![state.flags.pair_grudge, state.flags.pair_seal, state.flags.pair_burn, state.flags.pair_fix].some(Boolean)) opts.push(...spineTurn(rows).slice(0, 1));
   const life = [];
   if (isAlive("tomas") && !state.flags.warmth_meal) {
-    life.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
+    life.push({ text: bayBare() ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
   if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !bandHours() && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
     life.push({ text: "Stop before they see you. There's laughter around the spine bend.", next: "warmth_laughter" });

@@ -84,7 +84,6 @@ const CREW_HOURS = {
 function crewHourTitle(who, id) {
   if (id === "sofa_new" && sofaFirst() !== who) return ""; // Tomas or Jiro, whoever came aboard first
   if (id === `date_${who}` && loveDate(id)) return loveDate(id).kept; // SUN-ROMANCE-AGAIN-01
-  if (loveWhose(id) === who && loveOwn(id)?.kept) return loveOwn(id).kept; // SUN-QUARREL-AGAIN-01
   const own = CREW_HOURS[who]?.[id] || ([].concat(HANGOUTS[id]?.who || []).includes(who) && HANGOUTS[id].title); // a hang-out has its title in src/free-time.js's table
   if (own) return own;
   const hour = PRIVATE_HOURS[id];
@@ -202,8 +201,8 @@ function crewHistoryHtml(who) {
   const past = done.slice().reverse(), rest = past.slice(CREW_HOURS_SHOWN); // the newest first: that is what is looked for
   const marks = alive ? crewMarkWords(who) : "";
   const card = html => `<section class="crew-card">${html}</section>`; // SUN-PLAIN-SCREENS-01
-  return card(`<h3>You and ${escapeHtml(her)}</h3>` +
-    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` + (alive ? opinionWhyHtml(who) : "")) +
+  const stands = [alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ");
+  return (alive || stands ? card(`<h3>You and ${escapeHtml(her)}</h3><p class="crew-stand">${stands}</p>` + (alive ? opinionWhyHtml(who) : "")) : "") +
     (alive ? card(`<h4>What's left</h4>${ahead.length ? `<ul class="crew-ahead">${ahead.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : `<p class="crew-none">Nothing more that you can start, in this run.</p>`}`) : "") +
     card(`<h4>What you've done</h4>` +
     (done.length ? `<ol class="crew-past" reversed>${past.slice(0, CREW_HOURS_SHOWN).map(row).join("")}</ol>${rest.length ? `<details class="crew-past-more"><summary>Show ${rest.length} more</summary><ol class="crew-past">${rest.map(row).join("")}</ol></details>` : ""}` : `<p class="crew-none">No time alone together yet.</p>`) +

@@ -111,7 +111,7 @@ const SLATE_PRICES = {}, SLATE_FREE = {};
 function slatePrice(effects, had) { return !effects || Object.keys(effects).some(key => had[key] + effects[key] < 0) ? SLATE_FREE : SLATE_PRICES[JSON.stringify(effects)] ||= effects; }
 
 // SUN-FAIR-NUMBERS-01: there are only two or three answers at the vault, so a crew with nothing left to give doesn't shut one of them: it takes what there is.
-const spares = (id, choice) => id === "vault_sacrifice" && (choice.flag || {}).vault_sacrifice === "future";
+const spares = (id, choice) => id === "vault_sacrifice" && (choice.flag || {}).vault_sacrifice === "future" || (choice.flag || {}).green_end === "pan";
 
 // A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
 // and moves no ship number. Embryos stay as the scene has them.

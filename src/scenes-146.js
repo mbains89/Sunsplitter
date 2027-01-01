@@ -28,7 +28,7 @@ registerScenes({
 
   // PRE: LIVES_BEATS.confession | WRITES: want_tomas by choice | DEATH: none | IMAGE: REUSE images/prom_make_tomas.jpg
   confession: {
-    image: "images/prom_make_tomas.jpg",
+    get image() { return ["mira", "amara", "sela", "elias"].every(isAlive) ? "images/tomas_reads_motion.jpg" : "images/prom_make_tomas.jpg"; },
     onEnter: () => ownStart("tomas"),
     get text() {
       return `Tomas has stood up at supper to say that he's a thief.

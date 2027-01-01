@@ -267,7 +267,7 @@ He holds it out.
     get text() {
       return `Something has come up in the tin.
 
-${{ kept: `It wasn't there last night. `, asked: `Tomas hasn't asked. He's been past your hatch six times in two days, not asking. `, no: `You've been giving it a spoonful of water when you stepped over it. You don't remember deciding to. ` }[state.flags.pot] || ""}It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.${state.flags.breath_answer === "garden" ? ` There isn't anything else growing on the ship now.` : ""}
+${{ kept: `It wasn't there last night. `, asked: `Tomas hasn't asked. He's been past your hatch six times in two days, not asking. `, no: `You've been giving it a spoonful of water when you stepped over it. You don't remember deciding to. ` }[state.flags.pot] || ""}It's about as long as your thumbnail, and it's green, and it has two leaves with teeth on them.${state.flags.breath_answer === "garden" ? ` There isn't much else growing on the ship now.` : ""}
 
 You take it to Tomas. He puts his face down next to it, and he stays there. Then he starts to laugh, and he has to hold on to the table.
 

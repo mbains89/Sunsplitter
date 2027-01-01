@@ -97,12 +97,12 @@ She cuts it in two, and moves the bigger half over to your side, and dares you t
 
 Amara: A fella brought me to a hotel once. There was a harp in the corner. This is better. I could never talk to that harp.
 
-She hums something, not in tune, and pulls you up to dance. You go round and round the beans.
+She hums something, not in tune, and pulls you up to dance. You go round and round the ${bayBare() ? "empty racks" : "beans"}.
 
 Amara: Well, love? What are you thinking?`,
     kiss: [`Kiss her.`, `She tastes of strawberry, and so do you.`, `Amara: There, now.\n\nShe has left a handprint on the back of your shirt, in soil. She turns you round to have a look at it, and she won't tell you what's funny.`],
     wait: [`"When's the next one ripe?"`, `Amara: Thursday week. It's a small one. You'd have to come and talk to it. Every day, I'd say. They notice.\n\nShe goes on dancing, with her chin on your shoulder.`],
-    friend: [`"You're the best friend I've got on this ship."`, `It takes her once round the beans. Then she gives you a squeeze that you can feel in your ribs.\n\nAmara: Ah. I'd sooner be told than be left guessing, love. You still owe me for the bread, so.`]
+    friend: [`"You're the best friend I've got on this ship."`, `It takes her once round the bay. Then she gives you a squeeze that you can feel in your ribs.\n\nAmara: Ah. I'd sooner be told than be left guessing, love. You still owe me for the bread, so.`]
   },
   sela: {
     image: "images/corridor_variant_2.jpg",
@@ -129,16 +129,6 @@ Sela: Is this it? Is it going well?`;
     friend: [`"It's a good walk with a friend."`, `She looks at the word HELLO for a little while.\n\nSela: I see. Then I have been on a walk with a friend. That is something that I had not done before, either.\n\nShe breaks your biscuit, and gives you the larger piece.`]
   }
 };
-
-// Her answers, for whichever way the evening goes (ALMOST_DATES here, ALMOST_DATES_AGAIN in src/love-again-almost.js).
-function almostLateChoices(who, date) {
-  const [kiss, first, then] = date.kiss, been = !!state.romance[who];
-  return [
-    { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
-    { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
-    ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
-  ];
-}
 
 registerScenes({
 
@@ -267,7 +257,12 @@ The lights go white.`, [
     get choices() {
       const who = almostWith();
       if (!who) return [{ text: "Go on.", next: "lives_back" }];
-      return almostLateChoices(who, ALMOST_DATES[who]);
+      const date = ALMOST_DATES[who], [kiss, first, then] = date.kiss, been = !!state.romance[who];
+      return [
+        { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
+        { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
+        ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
+      ];
     }
   },
 
