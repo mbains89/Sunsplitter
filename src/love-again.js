@@ -596,8 +596,10 @@ for (const id of Object.keys(LOVE_WAYS)) {
     const way = other();
     if (!way || !way.choices && plain.length < Math.max((way.replies || []).length, (way.labels || []).length)) return plain;
     if (way.choices) return way.choices();
-    const at = (list, k) => list && call(list[k - (plain.length - list.length)]);
-    return plain.map((c, k) => ({ ...c, ...(at(way.labels, k) ? { text: at(way.labels, k) } : {}), ...(at(way.replies, k) ? { reply: at(way.replies, k) } : {}) }));
+    // An order that only this run has (src/other-orders.js) keeps its own words, and isn't counted where it's one more.
+    const ours = c => !!(c.flag || {}).others, more = plain.filter(c => ours(c) && plainOrder(c) === c), usual = plain.filter(c => !more.includes(c));
+    const at = (list, c) => { const k = usual.indexOf(c); return list && k >= 0 && !ours(c) ? call(list[k - (usual.length - list.length)]) : undefined; };
+    return plain.map(c => ({ ...c, ...(at(way.labels, c) ? { text: at(way.labels, c) } : {}), ...(at(way.replies, c) ? { reply: at(way.replies, c) } : {}) }));
   }));
   if (image && LOVE_WAYS[id].more.some(way => way.image)) {
     const field = instead(image, plain => other()?.image || plain);

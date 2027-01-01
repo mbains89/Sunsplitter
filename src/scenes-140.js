@@ -25,7 +25,7 @@ livesAhead({ // scenes-139.js
 // ─── The endings and What Remains. Text only. ───
 function blueEndingLine() {
   if (!isAlive("vess") || !state.flags.blue_end) return "";
-  return { manners: `There's a score up in the relay bay, in chalk. It has three columns: Vess, Blue and you. You're a long way behind both of them.`, move: `The crate lid is always out in the relay bay, set up for three. Nobody touches the blue ones. Now and then one of them has moved.`,
+  return { manners: `Vess keeps a score in chalk: her, you, and the player that she made up when she was alone. You're a long way behind both of them.`, move: `Vess's board is always out in the relay bay. Nobody touches the pieces of the player that she made up. Now and then one of them has moved.`,
     birthday: `Vess has had a birthday. She lost four games that day, and she made you write down every one.` }[state.flags.blue_end];
 }
 function blueRemains(who) {

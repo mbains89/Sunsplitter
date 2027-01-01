@@ -49,6 +49,8 @@ const FREE_DO = {
   warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull"], book_slate: ["Find out what's rattling"],
   baths_evening: ["The baths"], cinema_evening: ["The cinema"], drift_bell: ["A work order"], the_bunks: ["The hammering"], empty_berths: ["The empty berths"]
 };
+// An order that only a later run has (src/other-orders.js) goes by its own words, and stays in the list: nobody's page has it.
+function newOrder(c) { return !!(c.flag && c.flag.others); }
 const FREE_AROUND = ["book_slate", "lead_prompt"];
 
 // SUN-HANG-OUT-01: things to do with somebody that can be picked at any time. A file of scenes adds its own: the scene's id, whose page it's
@@ -76,7 +78,7 @@ function freeDoName(c) { return loveDate(c.next)?.page || HANGOUTS[c.next]?.titl
 
 function freeTimeOn() { return !!FREE_TIME[state.scene]; }
 function freeDoWho(c) {
-  if (FREE_AROUND.includes(c.next)) return [];
+  if (FREE_AROUND.includes(c.next) || newOrder(c)) return [];
   const [, ...whose] = FREE_DO[c.next] || [];
   return whose.length ? whose : c.aliveAll || (c.alive ? [c.alive] : []);
 }
@@ -100,10 +102,10 @@ function paintFreeTime() {
   for (const btn of gameplayChoiceButtons()) {
     const c = btn.__ssChoice;
     if (freeDoWho(c).length) { btn.classList.add("on-a-page"); btn.removeAttribute("aria-keyshortcuts"); }
-    else if (FREE_DO[c.next] || btn === exit) {
+    else if (FREE_DO[c.next] || btn === exit || newOrder(c)) {
       const label = btn.querySelector(".choice-label"), more = document.createElement("span");
       more.className = "free-more"; more.append(...label.childNodes);
-      label.innerHTML = `<b>${escapeHtml(FREE_DO[c.next]?.[0] || btn === exit && "End free time" || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
+      label.innerHTML = `<b>${escapeHtml(newOrder(c) ? turnOrder(c.text)[0].replace(/\.$/, "") : FREE_DO[c.next]?.[0] || btn === exit && "End free time" || turnOrder(c.text)[0].replace(/\.$/, ""))}</b> `; label.append(more);
       btn.classList.add("free-aboard");
     }
     if (!freeDoWho(c).length && btn !== exit) btn.insertAdjacentHTML?.("beforeend", weekTakesHtml(c));
