@@ -22,7 +22,7 @@
 // THEIR OPINION OF YOU (SUN-OPINIONS-03, src/opinion-alarms.js): somebody wary of you won't do one of the three; somebody who trusts you has a fourth.
 // CANON: new: Amara's wire off the fire alarm; Jiro rounded once; Sela's tape over a red lamp; Vess said good night to a salvage drone. Vess read
 //   Dawnbreak's dead aloud every night (docs/STORY_BIBLE.md).
-// IMAGE: REUSE hydroponics.jpg (nobody in it), quiet_amara.jpg, jiro.jpg, vault_interior_alt.jpg (nobody in it), sela.jpg, vess_transmission.jpg,
+// IMAGE: REUSE hydroponics.jpg (nobody in it), amara_drill.jpg, jiro.jpg, vault_interior_alt.jpg (nobody in it), sela.jpg, vess_transmission.jpg,
 //   vess_signal_2.jpg. Wanted: a claw as long as the ship's spine, closed round the stern.
 // CHRONOLOGY: a night after the vault order; some weeks later, or a night after the late crisis.
 // ═════════════════════════════════════════════════════════════════
@@ -78,9 +78,9 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     ]; }
   },
 
-  // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: REUSE images/quiet_amara.jpg
+  // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: images/amara_drill.jpg (SUN-GPT-PICTURES-13)
   wire_after: {
-    image: "images/quiet_amara.jpg",
+    image: "images/amara_drill.jpg",
     onEnter: () => { if (!livesCast("wire_after")) return "lives_back"; },
     get text() {
       return `The fire alarm goes off at four in the morning. There's no fire. There's Amara in the corridor, with a stopwatch.

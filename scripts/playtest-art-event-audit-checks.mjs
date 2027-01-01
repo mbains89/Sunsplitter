@@ -14,7 +14,7 @@ const FACE_REVEAL = [
 ];
 const LOCKED_HASHES = {
   // Stage zip intentionally refreshed these HITL bytes — pin tip hashes, do not revert JPEGs.
-  "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
+  "images/quiet_mira.jpg": "21ffb93c83f07f8d9c79d84546a068ec6f57ee44d90be4d41a71cbc9eb4adac8",
   "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   "images/observation_bridge_alt_2.jpg": "b8bf94152ecc5275d751c2695930a48374d0c96679dd447f876620574531e456",

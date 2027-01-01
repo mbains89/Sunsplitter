@@ -32,7 +32,7 @@ Sela: I asked how many people there had been on her ship. I had not understood t
     ask: `Sela: You are awake. Is that our fault, and do we have to stop?`
   }),
 
-  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. ${postsHurt().some(hurt => hurt.who === "elias") ? `He has the wheel in his good hand.` : `He has the wheel in both hands.`} He gets another quarter turn out of it.
+  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. ${postsHurt().some(hurt => hurt.who === "elias") ? `He has his shoulder to it, and his good hand on the panel.` : `He has his shoulder to it, and one hand on the panel.`} It says SHUT. He presses it again.
 
 Elias: I had ninety seconds on the launch pad, and then I was to shut the door on whoever was left. There were ten still on the clock when I did it.
 
