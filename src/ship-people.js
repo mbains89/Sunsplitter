@@ -230,8 +230,9 @@ function shipWhere(doors = who => freeTimeButtons(who).map(btn => btn.__ssChoice
   const turn = shipTurn(), people = LIVING_CREW_KEYS.filter(isAlive), out = {}, busy = {};
   const put = (who, [place, pic, line], other) => { out[who] = { place, pic: pic || who, line, ...(other ? { with: other } : {}) }; busy[place] = (busy[place] || 0) + 1; };
   const theirs = Object.fromEntries(people.map(who => [who, doors(who)]));
+  const shared = Object.fromEntries(people.map(who => [who, theirs[who].find(c => freeDoWho(c).length > 1)]));
   for (const who of people) {
-    const all = theirs[who], both = all.find(c => freeDoWho(c).length > 1), c = both || all[0];
+    const all = theirs[who], own = shared[who], apart = PAIR_SCENES[own?.next]?.who.some(one => shared[one]?.next !== own.next), c = !apart && own || all.find(one => one !== own) || own; // the other one is busy with somebody else
     if (!c) continue;
     const place = shipDoorPlace(c), here = SHIP_SPOTS[who].filter(([room, , , more]) => room === place && !more?.idle && (!more?.if || more.if()));
     put(who, here.length ? shipDoorLine(c.next, who) ? [place, here[0][1], shipDoorLine(c.next, who)] : here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
