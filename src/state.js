@@ -394,6 +394,8 @@ function eventHandoff(id) {
 //   group and the endings.
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // SUN-OTHER-SIDE-01: crisis is "cut" | "vent" | "self", or "lent" in every second run (the ship's air given to the ring; torchInside, src/scenes-02.js).
+// SUN-BEHIND-VAULT-01: vault_sacrifice is "living" | "future" | "split", or "behind" in every second run; behind ("garden" | "curtain" | "flat") is what came in
+//   there with you (behind_vault, src/scenes-09.js). Read by the supper, the notebooks and the endings.
 // SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
 //   readers), stores_who (the two who kept food back, joined with "-"), elias_list ("watched" | "four"; the names Elias
 //   gave) and rules ("please"; what somebody wrote under yours). src/scenes-42.js. Read by time_pass and aftermath.
@@ -1416,6 +1418,7 @@ function whatRemainsDeathFacts() {
 
 function whatRemainsCrisisFact() {
   const vaultClauses = {
+    behind: "At the vault fault, the ring was left to freeze and everybody moved in behind the vault", // SUN-BEHIND-VAULT-01
     future: "At the vault fault, the restart package was kept and habitation paid the cost",
     living: "At the vault fault, habitation was protected and the embryo count fell",
     split: "At the vault fault, both habitation and the restart package were degraded"

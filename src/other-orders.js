@@ -87,6 +87,12 @@ const OTHER_ORDERS = {
       reply: () => [`Mira flashes the outside lamp at the blister: HEADING? It's nine minutes before a light comes on in there. Then he gives it to you, to three decimals, and he gives it to you again, in case.`,
         { who: "mira", text: `Mira: That's better than mine would have been. I'm not even cross.` }, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] }
   },
+  // SUN-BEHIND-VAULT-01: one more answer here too, for the same reason. What comes of it: behind_vault (scenes-09.js).
+  vault_sacrifice: {
+    2: { key: "behind", row: [-14, 6, -10], alive: "mira", when: () => behindOpen(), next: "behind_vault", flag: { vault_sacrifice: "behind" }, trust: { mira: 8, elias: 8, jiro: 8, tomas: 4, amara: 4 }, lean: { future: 4, living: 4 },
+      text: `Everybody moves in behind the vault. The ring can freeze.`,
+      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice in the showers.`, { who: "mira", text: `Mira: I've walked past that gap every day for a month, and complained about the heat.` }] }
+  },
   // One more answer here, because there are only two: somebody else decides.
   act3_crisis_declare: {
     2: { key: "hands", row: [-4, 8, 0], when: () => visibleLivingCrewCount() >= 3, next: () => pumpHands().next, text: `Put it to a vote. Hands up.`, reply: pumpHandsReply },

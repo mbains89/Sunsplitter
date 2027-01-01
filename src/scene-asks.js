@@ -42,7 +42,8 @@ const SCENE_ASKS = {
   ],
   vault_sacrifice: () => state.flags.vault_sacrifice ? [] : [
     { who: "mira", say: "How many embryos would we lose?", answer: "Mira: About a quarter of them. They don't come back." },
-    { who: "lena", say: "What happens to you all if the ring goes cold?", answer: "Lena: We live in our coats, in the dark, for as long as we live in here. I can keep people breathing. I can't make them like it." }
+    { who: "lena", say: "What happens to you all if the ring goes cold?", answer: "Lena: We live in our coats, in the dark, for as long as we live in here. I can keep people breathing. I can't make them like it." },
+    ...(behindOpen() ? [{ who: "elias", say: "Could we live in that gap?", answer: "Elias: We'd sleep in it. One way in, and one way out. The ring would freeze behind us, and whatever's stored there would go with it." }] : []) // SUN-BEHIND-VAULT-01
   ],
   lamp_on: () => livesTaken() ? [] : [
     { who: "lena", say: "Are you happy?", answer: "Lena: Don't be disgusting. Yes." }

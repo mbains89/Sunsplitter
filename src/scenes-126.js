@@ -68,6 +68,7 @@ function quarrelFact(who) {
   }
   if (who === "sela") return {
     future: `"You let the ring go dark," says Sela. "I paint suns on walls. You might have guessed what I would say about the dark."`,
+    behind: `"You moved all of us in behind the vault," says Sela. "I like it there. But somebody came and carried out my bed, and that is how I found out."`, // SUN-BEHIND-VAULT-01
     living: `"You kept the lights on," says Sela. "I would have said the same. But you do not know that. I am telling you now, and it is too late for it to have been any use."`
   }[f.vault_sacrifice] || `"You halved it," says Sela, "and both of the halves went bad. I do not know what I would have said. I would have liked to find out."`;
   return {
@@ -250,6 +251,7 @@ You tell her that you're glad.
 "I am not sure that I am," she says. "I was right. I am still right. I do not know where a person puts that, when they are not angry anymore." She lines up two crumbs. "I have only read as far as the argument. I do not know what comes after it. The page had been used for something."`,
     made: ["\"What would you have said? At the vault?\"", () => ({
       future: `Sela tells you. It takes her some time. She'd have said to keep the lights, and to say every number out loud as it went, so that nobody could be a percentage. You wouldn't have done it, and you tell her so. "No," says Sela. "But you would have had to say no to me." She moves the crumbs over to your side. "That is where I will put it," she says.`,
+      behind: `Sela tells you. It takes her some time. She'd have said to ask the ones in the vault, out loud, because all of you were going to lie against their wall. "They would not have answered," says Sela. "But we would have asked." That night, before the lamp goes out, you ask them.`, // SUN-BEHIND-VAULT-01
       living: `Sela tells you. It takes her some time. She'd have said to keep the lights, and then to go down to the vault, and stay there while they went, so that somebody was with them. You never thought of that. "No," says Sela. "I went by myself." You ask her to take you. She gets your jacket.`
     }[state.flags.vault_sacrifice] || `Sela thinks about it for so long that you get up and make her something hot. "I would have said that I did not know," she says, "and that I would stay and not know it with you." She drinks some. "I think that would have been useful," says Sela.`)],
     hers: ["\"I think you get to ask me for something.\"", `She takes this very seriously. "The next time that there is a switch," says Sela, "you will look at me, and you will say, 'Sela?' That is all. I may say that I have nothing to say." You practice it. You look at her. "Sela?" you say. "I have nothing to say," says Sela. She's delighted.`],

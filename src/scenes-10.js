@@ -36,6 +36,7 @@ The strip of window along its side is still green, so somebody is keeping the gr
 ${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
         future: `You have ${rescueSettled("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
+        behind: `You've ${rescueSettled("jiro") ? "" : "just "}found room for everybody in a gap a meter wide. All that time there was one more, back there, with a whole garden to himself.`, // SUN-BEHIND-VAULT-01
         living: `You have ${rescueSettled("jiro") ? "" : "just "}spent the vault to keep everyone aboard warm. All that time there was one more, back there, keeping his own lamps lit.`
       }[state.flags.vault_sacrifice] || `On the ground, four kilometers is an hour's walk. ${jiro ? `You went for somebody else first, and the green light has been dropping back ever since.` : `The green light has been dropping back all this time, and nobody had looked behind you.`}`}`;
       if (mira) t += `\n\nMira: We're losing it at eleven meters a second, and that number's going up. In nine hours it starts to tumble, and I can't catch a thing that's tumbling.

@@ -872,6 +872,7 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
         : `The yellow circles are still up, where anybody could count them. There's usually somebody sitting by number nine. Sela's pigment is on the deck there, and nobody has opened it.`
     }[f.sun_doctrine],
     vault && state.flags.vault_sacrifice !== "living" && sideSaidLine(), // once it has been cut loose there has been a next time
+    vault && behindEndingLine(), // SUN-BEHIND-VAULT-01
     crisisAfterLine(false, vault)
   ].filter(Boolean);
   return lines.length ? `${lines.join(" ")}\n\n` : "";

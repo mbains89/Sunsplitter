@@ -160,14 +160,16 @@ registerScenes({
         rebuild: "I've what fits of the little garden up on the top bunk, love, and it's still green."
       }[state.flags.hydro] || "I've six trays up on the top bunk, love, and they're still green."}`;
       if (isAlive("sela")) t += `\n\nSela doesn't say anything. You can hear her teeth.`;
+      // SUN-BEHIND-VAULT-01: every second run has a third way.
+      if (behindOpen()) t += `\n\nMira: There's a third way, and it isn't nice. What keeps them cold has to put the heat somewhere, and it puts it out at the back. There's a gap there. It's a meter wide, and it's thirty-one degrees.`;
       t += pri === "future" ? `\n\nYou've already said that the vault comes first. ${elias ? `Elias has turned round, to see if you meant it.` : ""}`
         : pri === "living" ? `\n\nYou've already said that the living come first. The vault panel's still counting the others.`
           : `\n\nYou've tried to keep both of them going. You can't do that anymore.`;
       t += mira ? `\n\nMira: ${{
         cut: "I've already dimmed what we could spare. ",
         burn: "There are no capacitors to spend this time. ",
-        risk: "There's no third option this time. I looked. "
-      }[state.flags.power] || ""}I need an order. I don't need anybody's feelings about it. Vault or ring?` : `\n\nVault or ring?`;
+        risk: behindOpen() ? "" : "There's no third option this time. I looked. "
+      }[state.flags.power] || ""}I need an order. I don't need anybody's feelings about it. ${behindOpen() ? "Vault, ring, or all of us in the gap?" : "Vault or ring?"}` : `\n\nVault or ring?`;
       return t;
     },
     get choices() {
@@ -184,5 +186,39 @@ registerScenes({
       }
       return routes;
     }
+  },
+  // SUN-BEHIND-VAULT-01
+  // PRE: the vault order, every second run (behindOpen): the ring is left to freeze, and everybody sleeps in the warm gap behind the vault | WRITES: flags.behind, trust by choice
+  // DEATH: none | DEAD SPEECH/APPEARANCE: each line asks isAlive | IMAGE: REUSE images/corridor_vault_ajar.jpg (nobody in it)
+  behind_vault: {
+    image: "images/corridor_vault_ajar.jpg",
+    get text() {
+      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long.`;
+      if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
+      if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
+      return `${t}\n\n${isAlive("mira") ? `Mira: I've measured. There's room for us, and for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
+    },
+    get choices() {
+      const then = { next: "intimacy_window" }, evening = { evening_from: privateHours() };
+      return [
+        { ...then, text: "The garden. It would die out there.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
+          reply: [`What's left of the garden goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
+        { ...then, text: "A curtain. People need to be alone.", flag: { behind: "curtain", ...evening }, trust: { lena: 2, sela: 4 },
+          reply: [`It goes across the far end, with room behind it for two, if they like each other. By the next day there's a list for it.`, { who: "sela", text: `Sela: I have put my name down for the curtain. I only want to read. Nobody believes me.` }] },
+        { ...then, text: "Nothing. Leave room to lie flat.", flag: { behind: "flat", ...evening }, trust: { lena: 5, mira: 2 },
+          reply: [`Everybody lies down, and nobody has a knee in their back.`, { who: "lena", text: `Lena: Thank you. That's the first order about a spine that anybody has given me.` }] }
+      ];
+    }
   }
 });
+
+// SUN-BEHIND-VAULT-01: the third way at the vault. The order itself is in OTHER_ORDERS (src/other-orders.js).
+function behindOpen() { return bigRun() && state.flags.round === "2" && !state.flags.vault_sacrifice && isAlive("mira"); }
+// One line in an ending, by what came in there with you.
+function behindEndingLine() {
+  return state.flags.vault_sacrifice === "behind" && {
+    garden: `There are beans growing up the warm side of the vault. They've got round to the front by now, and nobody has had the heart to cut them back.`,
+    curtain: `The curtain's still up, behind the vault. So is the list. People still write READING next to their names.`,
+    flat: `Everybody has a bunk again, somewhere. Most nights you'd still find them behind the vault, lying in a row, with room to turn over.`
+  }[state.flags.behind] || "";
+}
