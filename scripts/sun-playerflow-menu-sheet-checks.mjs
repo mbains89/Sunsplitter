@@ -26,7 +26,7 @@ const HTML = readFileSync(resolve(ROOT, "index.html"), "utf8");
 const plain = value => JSON.parse(JSON.stringify(value));
 
 // The Menu's controls. "Back to Menu" shows only in what it opens.
-const SHEET_STOPS = ["menu-close", "menu-crew", "menu-backlog-open", "menu-course-open", "menu-settings-open", "menu-saved-runs", "menu-report", "menu-return-title", "menu-body-close"];
+const SHEET_STOPS = ["menu-close", "menu-crew", "menu-journal-open", "menu-backlog-open", "menu-course-open", "menu-settings-open", "menu-saved-runs", "menu-report", "menu-return-title", "menu-body-close"];
 const SETTINGS_STOPS = ["btn-text-pace", "btn-text-size", "btn-line-spacing", "btn-reading-font", "btn-dim-read", "btn-show-costs", "btn-sound", "btn-voices", "btn-cover-nudity", "btn-report", "btn-content-notice"];
 
 // ---------- A. markup ----------

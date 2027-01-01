@@ -230,7 +230,7 @@ registerScenes({
   aftermath_seal_order: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"It said STATION COMMAND," says Elias. "Station command had been dead for an hour. It's in the debris log. So whose order did I follow?"\n\nHe sets the wheel.\n\nElias: Standing question.`,
+    text: `"The order to shut the hatch said STATION COMMAND," says Elias. "Station command had been dead for an hour. It's in the debris log. So whose order did I follow?"\n\nHe sets the wheel.\n\nElias: Standing question.`,
     choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 
