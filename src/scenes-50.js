@@ -57,7 +57,7 @@ registerScenes({
       const first = firstDeathOnYou();
       const whoName = first ? first.name : "the dead";
       let t = lateHour("amara") ? `${lateHourOpener("amara")}, there's still a light on in the growing bay. ${closeCold("amara") ? "Amara didn't leave it on for you. She doesn't put it out when she sees you, either." : "Amara has left it on for you."}\n\n` : ``;
-      t += `The growing bay's dark at night, except for the one lamp. Water drips off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"}. Amara has the kettle on, and two cups out. Either she was expecting you, or she always puts out two.\n\n`;
+      t += `The growing bay's dark at night, except for the one lamp. Water drips off the ${bayBare() ? "empty racks" : "leaves"}. Amara has the kettle on, and two cups out. Either she was expecting you, or she always puts out two.\n\n`;
       // SUN-ONE-STORY-01: what the spare lamp was given to, or what is left of it once the bay is spent.
       const rows = state.flags.amara_rows, spent = state.flags.breath_answer === "garden";
       if (rows === "table") t += spent ? `One dried pepper hangs on a thread above the kettle. It is what is left of the plant.\n\n` : `Three small red peppers sit in a saucer between the cups, like something in a shrine. "Look with your eyes," says Amara.\n\n`;
@@ -204,7 +204,7 @@ registerScenes({
       if (state.flags.jiro_gap === "marked") t += `"One entry behind those numbers says 'estimated.' I'd expected to mind that more."\n\n`;
       else if (state.flags.jiro_gap === "kept") t += `"Day fourteen is under all of this. You and I know where. It holds."\n\n`;
       else if (state.flags.jiro_gap === "watch") t += `"I slept until six. The figures are better for it, and I can prove that."\n\n`;
-      t += `There's a book under the page, Celestial Navigation, with a library's stamp on the edge. "I was going to hand it in on the way to the pad," says Jiro, "and ${state.flags.before === "coat" ? "your bus" : "the bus"} went the other way."\n\n`;
+      t += `There's a book under the page, Celestial Navigation, with a library's stamp on the edge. "I was going to hand it in on the way to the pad," says Jiro, "and ${state.flags.before === "coat" && (state.flags.before_end === "told" || state.flags.before_with === "jiro") ? "your bus" : "the bus"} went the other way."\n\n`;
       t += `Somebody has done the exercises, in pencil, as far as chapter six. "They got the last one wrong," he says. "I've had it open at that page forty-one times." He looks at the pencil, and he doesn't pick it up.`;
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

@@ -425,7 +425,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
       return [
         { text: "Blink a lamp at it. See if it comes.", next: "list_boat" },
         { text: "Leave it alone. Nobody aboard is waiting for a lift.", next: "lives_back", flag: { list_boat: "passed" }, effects: { cohesion: 1 },
-          reply: [`It keeps up with you for two more weeks, with its lamp on. Then it's a little farther back every night, as if it didn't like to go.`,
+          reply: [`It keeps up with you for another night, with its lamp on. Then it's a little farther back every time you look, as if it didn't like to go.`,
             ...(isAlive("sela") ? [{ who: "sela", text: `Sela: It was a kind thing to send. I would have liked to know who it was for.` }] : [])] }
       ];
     }

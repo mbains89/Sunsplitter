@@ -245,7 +245,7 @@ They look into the bowls, and then they look at you.`,
           reply: [`It's pink, and it tastes of vitamins. Everybody gets a mugful.`,
             { who: "sela", text: `Sela: I have written down how many first weeks that was. I would like somebody other than me to know the number.` }] },
         { text: "Half bowls, and everybody rests. Nothing gets mended.", next: "later_back", effects: { supplies: 10, integrity: -8, cohesion: -2 }, flag: { stores_end: "half" }, lean: { living: 1 },
-          reply: [`For nine days the whole ship lies down. You can hear it creak.`,
+          reply: [`For days the whole ship lies down. You can hear it creak.`,
             { who: "tomas", text: `Tomas: I read to them in the evenings. I got through two whole books, and nobody can remember the second one.` }] },
         ...(bareCabinet() ? [{ text: "Open Amara's cabinet. This is the very good reason.", next: "later_back", effects: { supplies: 11, cohesion: 3 }, flag: { stores_end: "cabinet" }, trust: { amara: 5 },
           reply: [isAlive("amara") ? { who: "amara", text: `Amara: It's six days, and there's a share for everybody, and they're all the same size. I did think that it'd be a grander reason, love.` }

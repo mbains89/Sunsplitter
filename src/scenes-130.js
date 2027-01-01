@@ -34,7 +34,7 @@ const HANDS_LEAN = {
 };
 
 function handsMotion() {
-  const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
+  const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") && !gaveOther("knock") ? "keys" : "";
   return inTelling([keys, "aloud"], [power, "aloud"], ["aloud"]).find(Boolean);
 }
 // SUN-LATER-UPDATE-02: they voted for the keys on a hook in the galley, and that's where the keys are. Read wherever somebody speaks of Elias's keys.
@@ -210,7 +210,7 @@ const HANDS_PAST = {
       ["ring", f => f.crisis === "vent", `Elias: It had to be the whole ring. You said it, so nobody else had to. I don't vote on that.`]
     ],
     mira: [
-      ["rourke", f => f.rourke === "stayed", `Mira: You held on to Rourke until the end. I was in the hatch.`],
+      ["rourke", f => f.rourke === "stayed", `Mira: You held on to Rourke until the end. I saw.`],
       ["ring", f => f.crisis === "self", `Mira: I talked you through that service hatch. You did every step, in order. Hardly anybody does.`],
       ["ring", f => f.crisis === "cut", `Mira: You said to cut, and I'd already lit the torch. I don't often get to be early with somebody.`],
       ["ring", f => f.crisis === "lent", `Mira: My torch was on the wrong side of a wall, and that was my fault. You didn't ask me whose fault it was. You asked what we could do.`],

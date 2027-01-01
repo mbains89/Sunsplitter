@@ -32,7 +32,7 @@ Sela: I asked how many people there had been on her ship. I had not understood t
     ask: `Sela: You are awake. Is that our fault, and do we have to stop?`
   }),
 
-  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. He has the wheel in both hands. He gets another quarter turn out of it.
+  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. ${postsHurt().some(hurt => hurt.who === "elias") ? `He has the wheel in his good hand.` : `He has the wheel in both hands.`} He gets another quarter turn out of it.
 
 Elias: I had ninety seconds on the launch pad, and then I was to shut the door on whoever was left. There were ten still on the clock when I did it.
 
@@ -41,7 +41,7 @@ Elias: They'd come right up to the glass. Four of them, I knew. That's all there
   offshift_open: () => {
     let t = `Nothing is on fire. You check, and then you check the thing that tells you. The board gives you an hour, and it doesn't say what for.\n\n`;
     t += hourLines({
-      lena: `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.`,
+      lena: state.promises.lena === "broken" ? `The medbay channel opens.\n\nLena: There are two folders that you ought to have. It won't take the hour.` : `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.`,
       elias: `Somebody knocks on your hatch, and waits exactly as long as a person should, and knocks once more. Only Elias would time it.`,
       mira: `Mira has sent you an appointment. It's for junction seventeen, on deck two. It's for nine minutes. Under PURPOSE she has put a dash.`,
       tomas: bayBare() ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.`
@@ -129,7 +129,7 @@ Elias: They'd come right up to the glass. Four of them, I knew. That's all there
       wall: `The vault's power runs behind number nine, by the laundry. There's pencil on the wall next to it. HOW LONG WOULD IT TAKE TO CUT, it says.${others > 1 ? ` In another hand it says, TEN MINUTES.` : ``}${others > 2 ? ` In a third it says, I MEASURED IT. IT'S EIGHT.` : ``}
 
 Under that there's a bright line cut into the yellow, about as long as your finger. Somebody has washed the bread knife, and not very well.`,
-      sela: `None of that is my writing. I would have said. But it is a cold ship. I have thought about it myself.`,
+      sela: `None of that is my writing. I would have said. But ${state.flags.vault_sacrifice === "living" ? "it has been a cold ship" : "it is a cold ship"}. I have thought about it myself.`,
       kept: `You stood up at the petition, and I was very glad of it. I had my back to a wall that time. Now it is the wall.`,
       broken: `There was a page about me, and you left it up. This is only a wall. I do not know if that makes it easier for you.`,
       count: `They were made to be found, and there are only twenty-three. If there were four hundred, I could not find them myself.`,
@@ -271,7 +271,7 @@ Sela: I wanted to know who she reads to at night. She said that it was everybody
     wall: `It turns out that the warmest bit of wall on the ship is number nine, by the laundry, because the power to the vault goes past behind it. There's a blanket on the deck in front of it, and some cups.
 
 You move the blanket. The panel has had its screws taken out, and it's only leaning there. The screws are in a saucer. The bread knife is next to the saucer, and the tip of it is bent.`,
-    sela: `They have kept all the screws. I do not think that you keep the screws if you are never going to put them back. That is what I have been telling myself.`,
+    sela: `${state.flags.vault_sacrifice === "living" ? "They have kept all the screws. The ring has its heat now, so perhaps they will put them back." : "They have kept all the screws. I do not think that you keep the screws if you are never going to put them back."} That is what I have been telling myself.`,
     kept: `You would not let them have me. I do not think that they want me now. They only want to be warm, and it is behind there.`,
     broken: `When it was me that they were cold about, you did not say anything. I am not cross. I would like you to say something this time.`,
     count: `It was made very easy for them. There are twenty-three, and they are all so neat. I have been thinking that there ought to be four hundred.`,
@@ -421,7 +421,7 @@ function lastOrderLooksBack() {
   const f = state.flags, breached = !isGameVersionBefore(loadedGameVersion, "0.25") && metDeckFour(), parts = [];
   if (toldThird()) {
     const hull = [{
-      jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and been put back. It won't like being turned.`
+      jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and ${["out", "pulled", "shut"].includes(f.alarm_elias) ? "there's a door shut on that now" : "been put back"}. It won't like being turned.`
         : `Deck 4 is still on its thin patch, and it's been singing to itself since the weekend. It won't like being turned.`,
       open_wound: breached ? `Deck 4 never did get mended. It has opened once, and ${["out", "pulled", "shut"].includes(f.alarm_elias) ? "the corridor at B-four" : "B-four"} has been shut on it since, and shut isn't mended. A long burn would go looking for that.`
         : `Deck 4 never did get mended. There's a valve, and there's luck. A long burn would go looking for that.`,

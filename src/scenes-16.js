@@ -229,9 +229,9 @@ function act3SpineDoors() {
   // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
   // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
   if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal && !gaveOther("panel")) { // none of the food went into that patch
-    rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
+    rows.push({ text: "Go to the Deck 4 door. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
-  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim")) { // that one went on his own numbers, and there's nothing to argue about
+  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim") && !gaveOther("rope")) { // that one went on his own numbers, and there's nothing to argue about
     rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
@@ -391,7 +391,7 @@ registerScenes({
         if (!again && afterCall && visibleLivingCrewCount() > 2 && eventsLeft(EVENT_GROUPS.calls).length < 2) t = inTelling(`They come out of their hatches faster than they did last time, and it takes them longer to go back in. Somebody has brought crackers.`,
           `They were out here before you were, this time, and they'd got their boots on. Somebody had slept in them.`,
           `There's a row of mugs along the deck. Nobody's pretending anymore that they're going back to bed, and somebody has seen to the kettle.`); // SUN-SPACED-ALARMS-01
-        else if (!again && afterCall && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
+        else if (!again && afterCall && visibleLivingCrewCount() > 2) t = inTelling(`People have got up again. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
           `The alarm's off, and nobody trusts it. They've sat down along the spine with their backs to the wall, in their blankets, and they keep looking along the row.`); // SUN-LATE-ALARMS-01
         else if (!offersLeft && act3SpineDoors().length) t = weekColdFirst() + inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
@@ -409,7 +409,7 @@ registerScenes({
           `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
         if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` Two men who'd been written off are back aboard, and somebody has had to change the list.`,
           ` Two men whom everybody had given up on are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
-          ` Two men have come off the list of the missing, and they've both been round to ask who's got their blankets.`);
+          ` Two men have come off the list of the missing, and nobody has ever owned up to having their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;

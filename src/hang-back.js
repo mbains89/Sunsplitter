@@ -135,7 +135,7 @@ const HANG_BACK = {
   tins_vess: {
     peach: `Vess: You knew that it was peaches, through the tin. I've been testing you since. I put a button under a cup, and you walked right past it. The case is still open.`,
     dog: `Vess: You told me what a dog's like. I've kept a space next to my bunk, the right size. There's nothing in it. I step over it.`,
-    keep: `Vess: You said to keep the tin shut. I have. I shake it on Sundays. Last week it was cake. This week I think that it's a clock.`,
+    keep: `Vess: You said to keep the tin shut. I have. I shake it in the mornings. Yesterday it was cake. Today I think that it's a clock.`,
     heavy: `Vess: You picked the heavy tin, and I had a whole tomato. I've dreamed about it since, twice. It's just red. I'd have it again.`,
     light: `Vess: You picked the light tin, and there was nothing in it. I keep things in it now. I've got a button, and two screws, and the lid.`,
     noisy: `Vess: You opened the noisy tin. I've washed four times since. I found rice pudding behind my ear yesterday. 1800. Still finding it.`

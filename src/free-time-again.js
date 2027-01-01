@@ -169,7 +169,7 @@ const HANG_NOW = {
     ["planet", flagIs("priority", "planet"), `Sela: You picked a place for us on the first day, when there was hardly a ship. I think about that.`]
   ],
   vess: [
-    ["lost", lastLost, `Vess: I read NAME's name out last night. We did that on Dawnbreak. You can come, the next time. I've found a chair.`],
+    ["lost", () => !gaveOther("ourdead") && lastLost(), `Vess: I read NAME's name out last night. We did that on Dawnbreak. You can come, the next time. I've found a chair.`],
     ["wary", () => isWary("vess"), `Vess: Logged: I'm still cross with you. Also logged: I said that you could come.`],
     ["hush", flagIs("reckon", "suppress"), `Vess: Nobody's allowed to say what it cost us. I've written it in the second log. You didn't say anything about logs.`],
     ["truth", flagIs("reckon", "public", "truth"), `Vess: You told everybody the truth at supper. I timed it. Nobody ate for four minutes.`],

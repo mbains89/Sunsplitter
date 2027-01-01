@@ -10,7 +10,7 @@
 const LOST_ROURKE = {
   "died with company": `Rourke died with you sitting beside him.`,
   "died in silence while orders waited": `Rourke died while everybody was waiting for you to say something.`,
-  "died while command was taken": `Rourke died while you were giving your first orders.`,
+  "died while command was taken": `Rourke died while you had your back to him.`,
   "ordered to stop treatment": `You had Rourke's treatment stopped.`,
   "attempted rescue, still died": `You spent half of the medbay on Rourke, and he died anyway.`
 };
@@ -89,7 +89,7 @@ const KEPT_LINES = {
   mira: () => ({ both: `You and Mira mended the drive together, with a minute and a half to spare. She calls it a terrible repair. She won't let anybody touch it.`, cold: `You shut down the whole drive so that Mira didn't have to go in. She says that it sounds different now.`,
     jiro: ``, collar: `You threw away a piece of the drive so that Mira didn't have to go in. She still misses the piece.`, reserve: `You flooded the drive bay so that Mira didn't have to go in. She's still finding water in it.` })[state.flags.alarm_mira || state.flags.way_mira || state.flags.said_mira] || "",
   lena: () => ({ ordered: `You ordered Lena to sit down and be treated. She's alive, and she still hasn't forgiven the tone.`, sterile: `You spent the last of the sterile packs on Lena. She has written it up as waste, and signed it.`,
-    vault: `Lena is alive on power that came out of the vault. She'd said no. She knows what you did, and she has never thanked you for it.`, power: `Lena is alive on power that came out of the vault. She has never asked you how many it cost.`,
+    vault: `Lena is alive on power that came out of the vault. She'd said no. She knows what you did, and she has never thanked you for it.`, power: `Lena is alive on power that came out of the vault. She knows how many it cost. She has never asked you if it was worth it.`,
     half: `Lena works half days, and you do the rest. Everybody is very polite about your bandages.`, taught: lenaPupil() ? `Lena is alive because ${crewFirstName(lenaPupil())} can do a thumb now. She still checks every one of them.` : ``, herself: `` })[state.flags.alarm_lena || state.flags.said_lena] || "",
   tomas: () => ({ loose: `You cut the annex loose, with everything green in it, and kept Tomas. Supper is smaller, and he's there to serve it.`, annex: `You cut the annex loose, with everything green in it, and kept Tomas. Supper is smaller, and he's there to serve it.`,
     hull: `You cracked the ship's spine to keep Tomas aboard. She never flew quite straight again.`, carried: `You all stood in a line once and passed the garden out to Tomas. He saved fourteen kinds, and he can say them like a prayer.`, line: `You all stood in a line once and passed the garden out to Tomas. He saved fourteen kinds, and he can say them like a prayer.` })[state.flags.alarm_tomas || state.flags.said_tomas]

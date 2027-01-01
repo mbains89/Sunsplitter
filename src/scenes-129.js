@@ -53,7 +53,7 @@ You type yes. The light comes on. You go to wash your face.
 
 Ship: REQUEST 2. MAY I RUN THE TAP?
 
-It has been thinking about Tube 3 all night. So now it asks about everything, and it waits for the answer.
+It has been thinking about Tube 3 ever since. So now it asks about everything, and it waits for the answer.
 
 ${lastVoices({
     lena: `Lena: It asked if it could open the medicine cabinet. I was bleeding at the time.`,
@@ -72,7 +72,7 @@ ${lastVoices({
 Ship: REQUEST 61. MAY I OPEN THIS?
 
 ${lastVoices({
-    tomas: nearlyAlone() ? `Tomas: I've told it yes. It thanked me, and then it said that it'd wait for you.` : `Tomas: We've all told it yes. It thanked every one of us, and then it said that it'd wait for you.`,
+    tomas: nearlyAlone() ? `Tomas: I've told it yes. It thanked me, and then it said that it'd wait for you.` : `Tomas: I told it that I was hungry. It said that it was sorry to hear that.`,
     sela: nearlyAlone() ? `Sela: I have said yes. It said that it was very kind of me. It is waiting for you.` : `Sela: We have all said yes. It said that it was very kind of us. It is waiting for you.`,
     amara: `Amara: ${nearlyAlone() ? `I've told it yes myself.` : `We've every one of us told it yes.`} It wants it from you, love. I've porridge on in there.`,
     mira: `Mira: I could have it open in four minutes, with a bar. It asked me not to. It said please.`,

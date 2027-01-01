@@ -155,7 +155,7 @@ registerScenes({
           vent: "I'm not losing another section to a thermostat.",
           cut: ringBothInside() ? "The two that you got out aren't strong enough for this." : "I'm counting breaths again.",
           lent: "You've all been coughing since you gave those two your air. I'm counting breaths.",
-          self: ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
+          self: ringBothInside() && state.flags.ring === "mask_kept" ? "You went in there yourself to fetch two people. I'm counting their breaths again." : ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
         }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`,
         isAlive("tomas") && `Tomas: Pick the one you could talk about at supper, Commander, and then come to supper.`,
         isAlive("jiro") && `Jiro: The trajectory was always for the package. We were the escort.`,
