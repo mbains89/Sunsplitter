@@ -224,7 +224,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // Whole runs, choosing at random.
   const seen = {}; let runs = 0, begun = 0;
   // 150, and more only while one of these has not been met: dose_left comes about once in seventy runs (SUN-REBUILD-SHIP-01).
-  for (let run = 0; run < 150 || (run < 450 && ${JSON.stringify(MET)}.some(beat => !seen[beat])); run++) { begun++;
+  for (let run = 0; run < 150 || (run < 900 && ${JSON.stringify(MET)}.some(beat => !seen[beat])); run++) { begun++;
     Math.random = seededRandom(42 + run * 7919);
     localStorage.clear(); resetRunState(); state.flags.lives_was = run % 2 ? "almost-eaten-half" : "almost-noise-bearing"; /* a player who has had the notes (SUN-SLOW-BURN-01) */ drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
@@ -240,7 +240,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (state.flags.lives_next) errors.push("run " + run + " ended with a bookmark"); mine.forEach(b => { seen[b] = (seen[b] || 0) + 1; });
   }
   return Object.assign(r, { errors: [...new Set(errors)].slice(0, 12), seen, runs, begun });
-})())`, 240_000)); // up to 450 whole runs, and GitHub is half as fast as a desk
+})())`, 400_000)); // up to 900 whole runs, and GitHub is half as fast as a desk
 
 assert.deepEqual(out.errors, []);
 for (const [name, due] of Object.entries(out.due)) assert.ok(due, `${name} is due and did not play`);
