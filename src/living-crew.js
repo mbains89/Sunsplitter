@@ -41,7 +41,7 @@ function livingPair() {
 // What has happened so far, oldest first. Nothing once the last step has been seen for a visit.
 function livingSteps() {
   const pair = livingPair(), turn = shipTurn();
-  return !pair || turn > LIVING_PAIRS[pair].length ? [] : LIVING_PAIRS[pair].slice(0, turn + 1);
+  return !pair || turn >= LIVING_PAIRS[pair].length ? [] : LIVING_PAIRS[pair].slice(0, turn + 1);
 }
 function livingCrewHtml() {
   const steps = livingSteps(), now = steps[steps.length - 1];
