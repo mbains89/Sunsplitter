@@ -5,7 +5,7 @@
 // Which of several partners: whoever is closest, as in childWho (src/scenes-133.js). "" when none of them is left. Once she has sat on that
 // table it stays her (flag chart_who), whoever is closest later on, and nobody else's if she has gone.
 function chartWho() {
-  const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? f.vess_intimate : state.romance[who] || who === "amara" && state.romance.amara_tomas));
+  const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? vessNight() : state.romance[who] || who === "amara" && state.romance.amara_tomas));
   return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const chartFlag = value => ({ pregnancy_risk: value, ...(chartWho() ? { chart_who: chartWho() } : {}) });

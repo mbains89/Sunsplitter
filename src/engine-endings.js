@@ -552,8 +552,8 @@ const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has 
 // SUN-THIRD-READING-01: the two endings above always had it. The others forgot what you had stocked for.
 // SUN-REVIEW-STORY-01: and somebody it could be has to have lived.
 function childComing() {
-  return state.flags.pregnancy_risk === true && (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) ||
-    (!!state.flags.vess_intimate && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
+  return state.flags.pregnancy_risk === true && (!state.flags.chart_who || isAlive(state.flags.chart_who)) && (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) ||
+    (vessNight() && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
 }
 function childEndingLine(title) {
   return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? childLine() : "";
@@ -1108,7 +1108,7 @@ function endingClosing(title) {
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
     : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
-  const closing = (near.who !== "vess" || vessNight()) && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+  const closing = sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
     : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
