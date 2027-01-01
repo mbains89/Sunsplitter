@@ -36,7 +36,6 @@ function yearWhy(who) {
   return who !== "sela" ? words : words.replace(/didn't/g, "did not").replace(/wouldn't/g, "would not").replace(/couldn't/g, "could not").replace(/you'd/g, "you had").replace(/You'd/g, "You had").replace(/isn't/g, "is not");
 }
 function yearDoc() { return isAlive("lena") ? "lena" : state.flags.year_doc || ""; }
-function yearPlace() { return winterPlace() || "here"; }
 
 // Who says no first: somebody who means it, if anybody does. Otherwise it's whoever has the least practice.
 function yearNo() {
