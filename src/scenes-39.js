@@ -97,7 +97,7 @@ registerScenes({
   // meets you differently for it. Text only; the facts and the choices are the same on every route.
   intro_lena: {
     asks: () => [
-      { who: "lena", say: "How long can you keep us going?", answer: "Lena: Until somebody gets ill. So nobody's to get ill." },
+      { who: "lena", say: "How long can you keep us going?", answer: "Lena: As long as nobody gets badly hurt. After two bad infections I've nothing left to give anybody." },
       { who: "lena", say: "Did Rourke have a chance?", answer: "Lena: No. He was in the docking ring when it tore. I counted for him anyway. Somebody should." }
     ],
     get text() {
@@ -133,7 +133,7 @@ There is a chart on the counter with everyone's name on it. She has you down as 
   intro_elias: {
     asks: () => [
       { who: "elias", say: "What would you do first?", answer: "Elias: Lock up the guns. Count the food. Then stand where people can see me." },
-      { who: "elias", say: "Do they trust you?", answer: "Elias: No. They trust that I'll be there. It's not the same." }
+      { who: "elias", say: "Do they trust you?", answer: "Elias: No. They do what I say, because I'm the one who turns up. Trust would be better." }
     ],
     get text() {
       if (toldAgain()) return toldOtherwise("intro_elias"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04

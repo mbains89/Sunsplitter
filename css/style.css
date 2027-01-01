@@ -224,6 +224,8 @@ body::before {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   padding-bottom: 20px;
+  scrollbar-color: var(--border) transparent; /* on a computer: the browser's own bar is white, and stands beside the story */
+  scrollbar-width: thin;
 }
 
 #title-screen, #ending-screen, #tone-screen {
