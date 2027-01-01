@@ -65,7 +65,7 @@ function livesHandoff(id) {
   state.flags.lives_next = LIVES_BEATS[beat].back || id;
   if (LIVES_SECOND[beat]) state.flags.lives_last = beat;
   if (last ? owed.includes(beat) : !again && owed.filter(key => key !== beat).length > livesPlacesLeft(id)) state.flags.lives_more = true;
-  return beat;
+  return beat.startsWith("date_") ? "date_ask" : beat; // SUN-DATE-ASK-01, src/scenes-128.js
 }
 // SUN-LAST-STRETCH-01: after the late crisis, the second halves of the crew's own stories come a place apart, and all of them are told before
 // the supper. From there on nobody has a story: you tell them, the ship asks, Sela asks, and you give the last order. When more are owed than
