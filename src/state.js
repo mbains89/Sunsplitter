@@ -330,6 +330,7 @@ function eventHandoff(id) {
 //   been spent when the player came back to it). Read by act3_spine_next. SUN-GEMINI-FULL-01: call_walk, every visit counted (spineWalks) at that moment, so that the alarm is spoken of once.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-OTHER-FOUR-01, src/whose-alarms.js: in a run with big orders the late calls are any three of seven people (calls_drawn, calls_left, call_now).
+//   SUN-WHOLE-STORIES-01, src/last-hour.js: hour_asks, who asked for the last free hour, joined with "-"; supper_now, whose line the supper has.
 //   calls_had: whose really came, in order. alarms_was: whose came last run, late calls and own alarms together.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
@@ -2075,9 +2076,9 @@ function diedAtTomasTable() {
 
 function eligLena()  { return isAlive("lena"); }
 function eligElias() { return isAlive("elias") && !isAlive("mira"); } // LOCK 4: alive-Mira branch cut
-function eligMira()  { return isAlive("mira") && state.crisisPath === "custody" && state.flags.custody_answer === "severed"; }
+function eligMira()  { return isAlive("mira"); } // SUN-WHOLE-STORIES-01: this and Amara's were hardly ever open. Who asks is hourAsks, src/last-hour.js
 function eligTomas() { return isAlive("tomas") && (leansLiving() || state.crisisPath === "breath"); }
-function eligAmara() { return isAlive("amara") && !!firstDeathOnYou(); }
+function eligAmara() { return isAlive("amara"); }
 function eligJiro()  { return isAlive("jiro"); }
 function eligSela()  { return isAlive("sela"); }
 function eligVess()  { return isAlive("vess"); }

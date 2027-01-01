@@ -332,7 +332,7 @@ requireLivingCast("pair_fix_track", ["jiro", "vess"], "act3_spine_next");
 // zero-invitation selector needs an exit without replaying junctionChoice.
 requireLivingCast("offshift_open", [], "faction_split", {
   preserveEntry: true,
-  render: () => [eligLena, eligElias, eligMira, eligTomas, eligAmara, eligJiro, eligSela, eligVess].some(eligible => eligible())
+  render: () => hourAsks().length > 0
 });
 requireLivingCast("filters_stencil", ["sela"], "faction_split");
 requireLivingCast("pair_grudge_settle", ["tomas", "jiro"], "act3_spine_next");

@@ -618,6 +618,8 @@ function validImportedSnapshot(data) {
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
+    if (key === "hour_asks") return isHourAsks(value);
+    if (key === "supper_now") return Object.keys(HOUR_OPEN).includes(value); // SUN-WHOLE-STORIES-01, src/last-hour.js
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01

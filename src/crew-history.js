@@ -174,7 +174,7 @@ function crewAhead(who, page = false) { // page: without what stands over it on 
   }
   if (f[OWN_ALARMS[who]] && !f[`${OWN_ALARMS[who]}_end`] && !crewStoriesOver()) out.push(`${they} hasn't got over that alarm. ${they}'ll come back to it.`); // SUN-WHOSE-ALARM-01
   if (state.promises[who] === "made" && !crewStoriesOver()) out.push(`You gave ${them} your word, and it hasn't been tested yet.`);
-  if (!f.junctionChoice && !f.final && (["lena", "jiro", "sela", "vess"].includes(who) || LATE_HOURS[who]?.open())) out.push(`An hour off shift, near the end. ${they}'ll be one of those who ask for it.`);
+  if (!f.junctionChoice && !f.final && HOUR_OPEN[who]?.() && (!crewWasAt("offshift_open") || hourAsked(who))) out.push(withYou(who) ? `An hour off shift, near the end. ${they}'ll be one of those who ask for it.` : `An hour off shift, near the end. ${they}'ll ask for it, if you haven't had much time for ${them}.`); // src/last-hour.js
   return out;
 }
 

@@ -44,16 +44,17 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
 Elias: They'd come right up to the glass. Four of them, I knew. The rest I'd only have known to nod to. That's all there is. I don't have a second page.`,
 
   offshift_open: () => {
+    const asks = hourAsks();
     let t = `Nothing is on fire. You check, and then you check the thing that tells you. The board gives you an hour, and it doesn't say what for.\n\n`;
-    if (eligLena()) t += `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.\n\n`;
-    if (eligElias()) t += `Somebody knocks on your hatch, and waits exactly as long as a person should, and knocks once more. Only Elias would time it.\n\n`;
-    if (eligMira()) t += `Mira has sent you an appointment. It's for junction seventeen, on deck two. It's for nine minutes. Under PURPOSE she has put a dash.\n\n`;
-    if (eligTomas()) t += bayBare() ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.\n\n`
+    if (asks.includes("lena")) t += `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.\n\n`;
+    if (asks.includes("elias")) t += `Somebody knocks on your hatch, and waits exactly as long as a person should, and knocks once more. Only Elias would time it.\n\n`;
+    if (asks.includes("mira")) t += `Mira has sent you an appointment. It's for junction seventeen, on deck two. It's for nine minutes. Under PURPOSE she has put a dash.\n\n`;
+    if (asks.includes("tomas")) t += bayBare() ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.\n\n`
       : `Tomas: Something came up on the grow deck. No, no. Out of the soil. Come and eat it before I give it a name.\n\n`;
-    if (eligAmara()) t += `Amara has left the lamp on in hydroponics. She knows that you can see it from the ladder.\n\n`;
-    if (eligJiro()) t += `Jiro: I have some figures, in navigation. They won't take the hour. I've put out a chair.\n\n`;
-    if (eligSela()) t += `There's a note under your hatch, folded twice, and signed in full.\n\nSela: At yellow I say the names of everybody who has died. I would like you to be there. I have not asked anybody before. How long does one wait for the answer?\n\n`;
-    if (eligVess()) t += `Vess: One item in the relay bay, held for Commander. It can wait. I'd sooner that it didn't.\n\nThat's the third time she has sent it.\n\n`;
+    if (asks.includes("amara")) t += `Amara has left the lamp on in hydroponics. She knows that you can see it from the ladder.\n\n`;
+    if (asks.includes("jiro")) t += `Jiro: I have some figures, in navigation. They won't take the hour. I've put out a chair.\n\n`;
+    if (asks.includes("sela")) t += `There's a note under your hatch, folded twice, and signed in full.\n\nSela: At yellow I say the names of everybody who has died. I would like you to be there. I have not asked anybody before. How long does one wait for the answer?\n\n`;
+    if (asks.includes("vess")) t += `Vess: One item in the relay bay, held for Commander. It can wait. I'd sooner that it didn't.\n\nThat's the third time she has sent it.\n\n`;
     return t + (lateHourToCome() ? `Whoever it isn't is going to wait up. Where do you go first?` : `You can only be in one place. Where do you go?`);
   },
 
@@ -210,16 +211,17 @@ Vess: I always did them sitting down. I never knew that they'd go round a corner
   }),
 
   offshift_open: () => {
+    const asks = hourAsks();
     let t = `The alarm panel has nothing to say to you until the next watch. You sit down on your bunk with your boots on, and you try to think what people do. The ship has some ideas.\n\n`;
-    if (eligLena()) t += `The medbay channel comes on, and stays on.\n\nLena: You've got an hour. I've looked at the board. Come and waste it here. I'm not going to weigh you.\n\n`;
-    if (eligElias()) t += `There are two knocks. You open the hatch, and there's nobody there. Elias is all the way along at the end of the corridor, with his back to you, checking a lock that he checked this morning.\n\n`;
-    if (eligMira()) t += `A piece of paper comes in under the hatch. It's a drawing of deck two, to scale. There's an arrow, and JUNCTION SEVENTEEN, and NINE MINUTES, and Mira's initials. There's a very small person on it, walking. It seems to be you.\n\n`;
-    if (eligTomas()) t += bayBare() ? `Tomas: I've done the paste in the shape of a fish, up here on the grow deck. It has an eye. Come and tell me that it doesn't help.\n\n`
+    if (asks.includes("lena")) t += `The medbay channel comes on, and stays on.\n\nLena: You've got an hour. I've looked at the board. Come and waste it here. I'm not going to weigh you.\n\n`;
+    if (asks.includes("elias")) t += `There are two knocks. You open the hatch, and there's nobody there. Elias is all the way along at the end of the corridor, with his back to you, checking a lock that he checked this morning.\n\n`;
+    if (asks.includes("mira")) t += `A piece of paper comes in under the hatch. It's a drawing of deck two, to scale. There's an arrow, and JUNCTION SEVENTEEN, and NINE MINUTES, and Mira's initials. There's a very small person on it, walking. It seems to be you.\n\n`;
+    if (asks.includes("tomas")) t += bayBare() ? `Tomas: I've done the paste in the shape of a fish, up here on the grow deck. It has an eye. Come and tell me that it doesn't help.\n\n`
       : `Tomas: There's a leaf on the grow deck as big as my hand. I've got two bowls out. I'm not a man who puts out two bowls by accident.\n\n`;
-    if (eligAmara()) t += `If you lean out, you can see a line of light under the hatch of hydroponics. Amara turns that lamp off every night, and gives it a pat. She hasn't turned it off.\n\n`;
-    if (eligJiro()) t += `Jiro: I'm in observation. There's a number that I'd like somebody else to have heard. It isn't a bad one. I've found you a chair.\n\n`;
-    if (eligSela()) t += `Somebody has written to you on the backs of two seed labels, and numbered them.\n\nSela: I do a thing at yellow. You have seen me do it from the corridor. I would like you to see it from the inside. I have not asked before.\n\n`;
-    if (eligVess()) t += `RELAY BAY TO COMMANDER, says the screen over your bunk. ONE ITEM HELD. NO ACTION NEEDED. A minute later it says, SOME ACTION. It's Vess.\n\n`;
+    if (asks.includes("amara")) t += `If you lean out, you can see a line of light under the hatch of hydroponics. Amara turns that lamp off every night, and gives it a pat. She hasn't turned it off.\n\n`;
+    if (asks.includes("jiro")) t += `Jiro: I'm in observation. There's a number that I'd like somebody else to have heard. It isn't a bad one. I've found you a chair.\n\n`;
+    if (asks.includes("sela")) t += `Somebody has written to you on the backs of two seed labels, and numbered them.\n\nSela: I do a thing at yellow. You have seen me do it from the corridor. I would like you to see it from the inside. I have not asked before.\n\n`;
+    if (asks.includes("vess")) t += `RELAY BAY TO COMMANDER, says the screen over your bunk. ONE ITEM HELD. NO ACTION NEEDED. A minute later it says, SOME ACTION. It's Vess.\n\n`;
     return t + (lateHourToCome() ? `There'll be a lamp on somewhere else for a good while afterward.\n\nIt's only the one hour. Who gets it first?` : `It's only an hour, and it'll only stretch to one of them. Which?`);
   },
 

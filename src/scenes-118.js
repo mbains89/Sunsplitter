@@ -56,6 +56,7 @@ registerScenes({
   // PRE: before spine_late or faction_split, after the late crisis | WRITES: order_by by choice | DEATH: none
   // IMAGE: images/fault_panel_reply.jpg (people-free), or REUSE images/aftermath_seal_holds.jpg (Elias by the shut hatch) when it is told again and he lives
   reply_ready: {
+    onEnter: () => tellLeftOwed("reply_ready"), // SUN-WHOLE-STORIES-01, src/last-hour.js
     get image() { return toldAgain() && isAlive("elias") ? "images/aftermath_seal_holds.jpg" : "images/fault_panel_reply.jpg"; },
     get text() {
       if (toldThird()) return THIRD_LATE.reply_ready(); // SUN-THIRD-RUN-05
