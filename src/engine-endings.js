@@ -1108,7 +1108,7 @@ function endingClosing(title) {
     : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
-    : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);
+    : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || friendClosing(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);
   return title === "Fracture" && opinionCrew().filter(trustsYou).length * 2 < visibleLivingCrewCount() ? `Not everyone has pulled away. ${closing}${others}` : closing + others;
 }
 
