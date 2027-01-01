@@ -1,6 +1,8 @@
 // Sunsplitter — scenes-55.js
 // 0.28.1c size hygiene. Pure mechanical. exclusive: custody
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-WEAKEST-TEN-02: who wants something of you over the thawed racks, when Sela isn't there to mop up.
+function thawAsks() { return isAlive("sela") ? "" : isAlive("tomas") ? "tomas" : isAlive("amara") && !bayBare() ? "amara" : isAlive("lena") ? "lena" : ""; }
 registerScenes({
 
   // PRE: custody question route; supports only the two governed custody repairs
@@ -113,13 +115,23 @@ registerScenes({
       let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand. ${visibleLivingCrewCount() > 1 ? "Up in the berths they don't notice anything." : "Nobody has to be told."}\n\n`;
       if (isAlive("sela")) t += `Sela mops up the water herself. She won't let it go down the drain. When the bucket's full she stands there and holds it, because she hasn't decided where it ought to go.\n\n`;
       t += `The number on the board goes down while you watch. It doesn't come back up.`;
-      return t;
+      return t + ({ // SUN-WEAKEST-TEN-02
+        tomas: `\n\nTomas: I've brought a towel. I'd like to do the floor by hand, and I'd like to say something while I do it. I've never had to say it for anybody who hadn't been born. Would you stay?`,
+        amara: `\n\nAmara: That's forty liters of clean water, love, and I've beds that would drink it by the morning. I can't make up my mind if it's decent. Is it?`,
+        lena: `\n\nLena: Somebody signs for a number like that. I've signed for every other one on this ship by myself. I'd sooner not do this one by myself.`
+      }[thawAsks()] || "");
     },
     get choices() {
+      const asks = {
+        tomas: { text: "Stay, and hold the bucket.", flag: { said_work: "stayed" }, next: "custody_after", reply: [{ who: "tomas", text: `It takes Tomas an hour. He doesn't say who it is that he's talking to. When the deck's dry he wrings the towel out, and he looks at what's in the bucket. "Thank you," he says. "I wasn't sure that I'd get to the end."` }] },
+        amara: { text: "\"It's decent. Use it.\"", flag: { said_work: "beds" }, next: "custody_after", reply: [{ who: "amara", text: `"Right," says Amara. She goes and gets every bucket that she has. She carries them one at a time, in both arms, and she doesn't spill any.` }] },
+        lena: { text: "Sign it with her.", flag: { said_work: "signed" }, next: "custody_after", reply: [{ who: "lena", text: `Lena writes the number down, and the time, and her name. She gives you the pen. "Under mine," she says. "Not next to it. I was here first." She waits until it's dry before she shuts the book.` }] }
+      }[thawAsks()];
+      if (asks) return [asks, { text: "Let it drain. There's work to do.", flag: { said_work: "drained" }, next: "custody_after" }];
       const own = isAlive("sela") && isAlive("amara") && !bayBare()
         ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," says Sela, in the end. Amara holds the door of the bay for her, and moves two trays to make room.`] }
         : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you'd thought. Nobody comes to ask what you're doing there.`] };
-      return [own, { text: "Let it drain. There's work to do.", flag: { said_work: "bucket" }, next: "custody_after" }];
+      return [own, { text: "Let it drain. There's work to do.", flag: isAlive("sela") ? { said_work: "bucket" } : { said_work: "drained" }, next: "custody_after" }];
     }
   },
 

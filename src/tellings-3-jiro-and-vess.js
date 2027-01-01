@@ -528,7 +528,9 @@ Jiro: I've taken the night shift back. I like the ship better when it's only the
 
 Jiro: I wanted to know how long it took somebody to work out our launch. I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June.
 
-He turns a sheet of paper round, and puts his finger under the line for the name. There isn't one.
+He turns a sheet of paper round. There's a line for the name, and there isn't a name on it.
 
-Jiro: I haven't shown anybody else. What would you do with it?`
+Jiro: Look at the margins. That's my section. Seven people taught me to rule a margin like that, and one of them did this sum, and came to lunch.
+
+Jiro: I've kept something that each of them wrote. I could find out tonight. Should I?`
 });

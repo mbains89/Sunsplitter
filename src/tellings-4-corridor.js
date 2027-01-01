@@ -13,11 +13,15 @@ He looks up to see if it's your turn. It is.`,
 
   quiet_tomas: () => `Tomas is on the bench outside the grow bay with his boots off, letting his socks dry. He moves along, so that there's room for you.
 
-Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
+${tomasConfider() ? `Tomas: I've been told something, at four in the morning, by one of us. They'd waited until everybody else was asleep. I gave my word about it.
+
+Tomas: You get the figures from everybody, and you won't get this from anybody. I've broken my word on this ship before. I'd do it for you, if you asked me to.
+
+He wriggles his toes. He'd plainly sooner that you didn't. Do you ask him who it was?` : `Tomas: I've been trying to work out what I'm for. ${bayBare() ? "Nothing's growing. But" : "The plants do most of the growing. But"} I'm the one who remembers that there was a man called Rourke, and that he took the crusts off his bread.
 
 Tomas: So I'll tell you things like that. You'll have the figures already, from everybody else. I'd like you to have both.
 
-He wriggles his toes, and he waits, as if there might be all evening.`,
+He wriggles his toes, and he waits, as if there might be all evening.`}`,
 
   prom_make_tomas: () => {
     let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}

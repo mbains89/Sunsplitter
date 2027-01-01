@@ -581,6 +581,7 @@ function validImportedSnapshot(data) {
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
     close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
     tomas_asker: ["", ...TOMAS_ASKERS], breath_list: ["torn", "left"], meal_watch: MEAL_WATCH, // SUN-WEAKEST-TEN-01
+    names_who: Object.keys(NAMES_TOLD), // SUN-WEAKEST-TEN-02
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self", "lent"],
     custody_answer: ["severed", "possession", "thawed", "shared", "alone", "steam", "shares", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].custody.answer)],

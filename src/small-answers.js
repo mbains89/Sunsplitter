@@ -85,9 +85,14 @@ const SMALL_ANSWERS = {
     mira_living: { who: ["mira"], text: `"Tomas says that you'd open the hatch for me," says Mira. "I asked him for a figure, and he said 'always.' That isn't a figure." She has written it down, all the same.` },
     mira_future: { who: ["mira"], text: `"Tomas has corrected himself," says Mira. "It's the vault, and then us. I don't mind. I like to know the order." She has dropped the same screw twice.` },
     mira_hold: { who: ["mira"], text: `"Tomas gives me the same answer every time, about you and the hatch," says Mira. "In the same words. That's what a recording does."` } } },
-  names: { who: ["tomas"], at: ["act3_crisis_declare"], place: "last", lines: { // quiet_tomas
-    heard: `"Rourke used to whistle in the docking tube," says Tomas, next to you, quite quietly. "It drove everyone mad. You said that I could bring you things like that when the numbers got loud."`,
-    silence: `Tomas has come to stand next to you. He doesn't say anything. He told you once that you were good at that.` } },
+  names: { at: ["act3_crisis_declare", "offshift_open", "sun_payoff"], place: "last", lines: { // quiet_tomas; "kept" and "told" since SUN-WEAKEST-TEN-02
+    kept: { who: ["tomas"], text: `Tomas has come to stand next to you. "They're sleeping again," he says, very quietly. "Whoever it was. I thought that you'd like to know."` },
+    get told() { return NAMES_TOLD[state.flags.names_who] || NAMES_TOLD.elias; },
+    heard: { who: ["tomas"], text: `"Rourke used to whistle in the docking tube," says Tomas, next to you, quite quietly. "It drove everyone mad. You said that I could bring you things like that when the numbers got loud."` },
+    silence: { who: ["tomas"], text: `Tomas has come to stand next to you. He doesn't say anything. He told you once that you were good at that.` } } },
+  tomato: { who: ["amara"], at: ["offshift_open", "sun_payoff", "final_choice"], place: "last", when: () => state.flags.said_tomato !== "keep" || !bayBare(), lines: { // quiet_amara, SUN-WEAKEST-TEN-02
+    keep: `There's a tomato. It's about as big as a marble. Amara has cut it up with a scalpel, so that everybody gets a piece, and nobody says a word until it's gone.`,
+    pull: `"I dreamed about that tomato," says Amara. "It was only middling, love. I thought that you'd like to know you were right."` } },
 
   // ── what it cost to keep somebody, said in the corridor before anything else ──
   tomas: { who: ["tomas"], at: ["corridor"], lines: { // act3_lethal_tomas_cost
@@ -146,7 +151,9 @@ const SMALL_ANSWERS = {
   brief: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_briefing
     rest: `"You ordered me to rest, the day I came back," says Jiro. "I've had forty-four hours of it since. I keep a running total, in case you ask."`,
     down: `Jiro has chalked two words on the wall by the chart table, one above the other. SURFACE. UNDER. There's a figure next to the first one. "You asked about the second," he says. "I've left room."` } },
-  june: { who: ["jiro"], at: ["corridor"], lines: { // observation_nightshift
+  june: { who: ["jiro"], at: ["corridor"], lines: { // observation_nightshift; "looked" and "kept" since SUN-WEAKEST-TEN-02
+    looked: `"I was angry with the one on my left for nine days," says Jiro. "I've stopped. It's a very good burn. I'd have liked to say so at the time."`,
+    kept: `Jiro has a book with a rubber band round it on the end of his shelf. "It's seven people," he says. "It stays seven, as long as nobody opens it."`,
     ask: `"You asked me whose file it was, and I said not tonight," says Jiro. "I've looked since. There's no name in the header, and there's none under it. It took me four nights to be able to tell you that."`,
     lie: `"I told you about the June file, and you let it lie," says Jiro. "So have I. I haven't thrown it away, either."` } },
   bolts: { who: ["tomas"], at: ["corridor"], lines: { // hold_bolts
@@ -195,9 +202,23 @@ const SMALL_ANSWERS = {
   lamp: { who: ["vess"], at: ["corridor"], lines: { // vess_bunk_night
     lamp: `Somebody has offered to mend the lamp over berth fourteen. "Negative," says Vess. "It isn't a fault. It's an address."`,
     number: `"You gave me a number that wasn't yours to give," says Vess. "I've been using it. It works, as long as I don't check."` } },
+  cup: { who: ["elias"], at: ["corridor", "offshift_open", "sun_payoff"], lines: { // bond_elias, SUN-WEAKEST-TEN-02
+    drank: `Elias is sitting down. It's the middle of his watch, and he has a cup in front of him. "Twenty minutes," he says. "It's on the rota. I put it on the rota."`,
+    duty: `There's still a cup on the end of the table in the common area, with a saucer over it. "It keeps," says Elias, when he sees you looking at it. "I've checked."` } },
+  check: { who: ["jiro"], at: ["corridor", "offshift_open", "sun_payoff"], lines: { // bond_jiro, SUN-WEAKEST-TEN-02
+    checked: `There's a second pencil in navigation now, sharpened, next to the second stool. "That's for whoever checks," says Jiro. He has left four pages out.`,
+    argued: `Jiro stops you in the corridor with a page in his hand. "I've been over that star again," he says. "It's where I said it was." He waits. "You could say that it isn't. If you liked."`,
+    trusted: `Jiro has given you the same fix twice today. There was a mistake in the second one, and it wasn't a small one. He waited a bit, to see if you'd say so.` } },
+  open: { who: ["elias"], at: ["sun_payoff", "final_choice", "corridor"], place: "last", lines: { // pair_shield_cold, SUN-WEAKEST-TEN-02
+    in: `Elias's hatch is open again tonight. There are two chairs at the table now. The kit's shut, and he's in one of them, and he has left the other one pulled out.`,
+    past: `Elias's hatch is shut when you go by. It has been shut every night since the one when it wasn't.` } },
+  // The old rules (prom_direct_break, SUN-WEAKEST-TEN-02), read from the promise that they broke.
+  half: { at: ["corridor", "offshift_open", "sun_payoff"], value: () => state.promises.mira === "broken" ? notOnTheList()[0] || "" : "", lines: {
+    sela: { who: ["sela"], text: `The rules give Sela half a supper. By the time that her plate has gone round the table to her, there's a whole one on it. Nobody has said anything. The book hasn't noticed.` },
+    vess: { who: ["vess"], text: `The rules give Vess half a supper. Tonight there was a spoonful from everybody else's next to it. "Supply, irregular," she says. "Source unknown." She has gone quite pink.` } } },
   work: { at: ["spine_late", "offshift_open"], lines: { // breath_racks, breath_trunks, breath_garden, breath_blacksleep, custody_thaw, custody_severed
-    carried: { who: ["sela"], text: `You find that you still know the number on the last cylinder. You say it over, once, under your breath. "I learned that one too," says Sela.` },
-    counted: { who: ["sela"], text: `Sela gives you a card with a number on it. It's off the last cylinder. "You had gone by then," she says. "I thought that you would want to have it."` },
+    get carried() { return isAlive("sela") ? { who: ["sela"], text: `You find that you still know the number on the last cylinder. You say it over, once, under your breath. "I learned that one too," says Sela.` } : `You still know the name on the last cylinder. You say it over, once, under your breath, where the racks used to be. It was a good name for somebody.`; }, // SUN-WEAKEST-TEN-02
+    get counted() { return isAlive("sela") ? { who: ["sela"], text: `Sela gives you a card with a number on it. It's off the last cylinder. "You had gone by then," she says. "I thought that you would want to have it."` } : `There's a name on the wall outside the vault, in pencil, quite low down. Somebody has written it very small. It's off the last cylinder. You'd gone by then.`; },
     pulled: { who: ["lena"], text: `The exposure log from the trunks is pinned up outside the medbay. "I've had every one of them back twice," says Lena. "I could, because it was written down."` },
     sealed: { who: ["lena"], text: `Somebody in the corridor is coughing. "Were you in the trunks?" says Lena. "How long?" There's no log of who went in, so she has been asking everyone. It has taken her all day.` },
     crates: { who: ["amara"], text: `A cup has turned up on your shelf, full of dirt. There's nothing to see in it yet. "Water it, love," says Amara. "You carried it."` },
@@ -206,6 +227,10 @@ const SMALL_ANSWERS = {
     terms: { who: ["lena"], text: `"I did drift, the night I put them all under," says Lena. "Four minutes. There was nobody there to hit me. It's in the notes."` },
     water: { who: ["sela"], text: `The two trays that got the meltwater have come up before any of the others. Sela has stopped to look at them. "They were thirsty," she says.` },
     bucket: { who: ["sela"], text: `There's a bucket by the vault hatch, full to the top, with a lid on. Sela hasn't decided where it should go. Everybody walks round it.` },
+    stayed: { who: ["tomas"], text: `There's a towel hung up by the vault hatch, washed, and folded over twice. "I thought I'd leave it," says Tomas. "I hope that nobody needs it."` },
+    beds: { who: ["amara"], text: `One bed in the growing bay has come up before any of the others. Amara hasn't told anybody what it was watered with. "I'll tell them when they've eaten it, love," she says.` },
+    signed: { who: ["lena"], text: `Lena has the book open on her knee. She has gone back to the page with the two names on it. "It doesn't look any better," she says. "It looks like less of a mistake, though. With two."` },
+    drained: `There's a white line on the deck outside the vault, where the water ran away and dried. People step over it. Nobody has said that they should.`,
     hand: { who: ["mira"], text: `Mira puts two fingers on the back of your hand as she goes past, and waits, and takes them away. "I'm checking it against a known source," she says.` },
     medical: { who: ["mira"], text: `"Medical says that the hand won't come back," says Mira. "It's in the log, with the time. I've started picking up hot cups with the other one."` } } },
 
@@ -230,7 +255,14 @@ const SMALL_ANSWERS = {
 };
 const SMALL_FIRST = [["shelves", "supper"], ["plates", "doors"]];
 // One more question is answered in the ending: `room`, in buildShipAfterText.
-const SMALL_ENDINGS = { room: ["held", "ended", "stands", "named", "open", "closed", "enough", "asked"] };
+const SMALL_ENDINGS = { room: ["wrong", "same", "held", "ended", "stands", "named", "open", "closed", "enough", "asked"] };
+// Who finds out that Tomas told you, and comes to say so (`names`).
+const NAMES_TOLD = {
+  elias: { who: ["elias"], text: `"I know that you were told," says Elias. He looks at the nearest door. "I'd have told you myself. In a year or so."` },
+  lena: { who: ["lena"], text: `"So now you know that doctors ask," says Lena. She's rude to you all evening, and it seems to do her good.` },
+  mira: { who: ["mira"], text: `"You've been told about the pump," says Mira. "I've looked it up. It doesn't count." She thinks about that. "I'm going on with it."` },
+  amara: { who: ["amara"], text: `"So you were told," says Amara. "I'd never have said it to you, love. That's what I had him for." She isn't cross. She has gone back to being grand.` }
+};
 // Answers that one of the lines above reads together with a flag kept elsewhere.
 const SMALL_KEPT = { winch: ["held", "let"] };
 const SMALL_IDS = Object.keys(SMALL_ANSWERS);
@@ -300,6 +332,8 @@ function smallRoomLine() {
     room: `The benches in the common area still face the table where you said that it would be them. Nobody has turned them back.`,
     vault: `Nobody moves up for you at supper anymore. There's plenty of room. You told them who you'd choose, and they took you at your word.`
   }[state.flags.side] || {
+    wrong: `You told the whole ship which of your orders had been wrong. Since then, when somebody has broken something, they come and stand in the same place to say so.`,
+    same: `You told them that you'd give the same orders again. People still say it to each other at the end of a bad watch. Some of them mean it as a complaint.`,
     ended: `The benches in the common area went back into rows within the hour, after you read out the costs. One of them is still the wrong way round. People walk around it.`,
     named: `Nobody speaks of the crisis, except for the one cost that you named yourself, at supper. People bring that one up quite often. It's the only one they've got.`,
     closed: `What people put up for the dead is still where the whole ship passes. Nothing has been added to it since you closed it, and nothing has been taken down.`,

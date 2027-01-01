@@ -26,7 +26,7 @@ const HABITS = {
       reply: habitThen(habitSaid("lena", `"From your bunk?" says Lena. She puts the pen down. "What else can you hear from your bunk?" You tell her that you hear most things. "Then you can take the door watch," says Lena, "and forget about the last hour."`)) },
     tap: { as: c => c.flag.tap === "wrench", who: ["elias"], text: `"That's fifteen. It was sixteen on Sunday."`,
       reply: () => [`They all turn round and look at you. "Two weeks," says Elias. You nod. "You could have said," he says. You'd thought that it was only you.`] },
-    observation_nightshift: { as: c => c.flag.said_june === "lie", who: ["jiro"], text: `Let it lie. "I hear you come up here. Ten past, every night."`, trust: { jiro: 3 },
+    observation_nightshift: { as: c => c.flag.said_june === "kept", who: ["jiro"], text: `Leave it shut. "I hear you come up here. Ten past, every night."`, trust: { jiro: 3 },
       reply: () => [habitSaid("jiro", `"Twelve past," says Jiro. He looks very pleased. "I'd thought that nobody knew where I was." He moves the lamp along, so that some of it's yours. Neither of you says any more about June.`)] }
   } },
   hands: { name: "Good with your hands", fact: "You mended several things that weren't broken.", at: {
