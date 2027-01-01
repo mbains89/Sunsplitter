@@ -66,7 +66,13 @@ try {
             await picture("romance_lena_1", "lena_star_window", false);
           }
           await choose(answer);
-          if (answer === "romance_lena_sex") await picture(answer, "romance_lena_1", cover);
+          if (answer === "romance_lena_sex") { // SUN-CLOTHED-INSTEAD-01: with the setting on it's the clothed picture, and the setting swaps the two on screen.
+            await picture(answer, cover ? "lena_star_bench" : "romance_lena_1", false);
+            await page.evaluate(on => setCoverNudity(on), !cover);
+            await picture(answer, cover ? "romance_lena_1" : "lena_star_bench", false);
+            await page.evaluate(on => setCoverNudity(on), cover);
+            await picture(answer, cover ? "lena_star_bench" : "romance_lena_1", false);
+          }
           else {
             assert.equal(await page.evaluate(() => state.scene), medical ? "intimacy_window" : "past_leak");
             assert.doesNotMatch(await page.locator("#scene-image").getAttribute("src") || "", /romance_lena_1/);

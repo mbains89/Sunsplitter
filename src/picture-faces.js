@@ -24,7 +24,7 @@ const PICTURE_FACES = {
   elias: [14, 34], elias_amara_seal: [21, 35], elias_asks_ship: [26, 40], elias_sews_jacket: [17, 28], elias_waiting_hatch: [15, 32],
   empty_berths: [28, 35], evening_sela: [18, 36], half_after: [17, 32], hydroponics_amara: [21, 35], jiro: [20, 46], jiro_star_window: [17, 30],
   jiro_vault_count: [12, 32], lead_prompt: [26, 38], lead_together: [13, 33], lena: [19, 41], lena_elias_medbay_lamp: [24, 53],
-  lena_star_window: [13, 29], lingerie_amara: [12, 26], lingerie_lena: [17, 30], lingerie_mira: [16, 28], lingerie_sela: [18, 28],
+  lena_star_bench: [13, 30], lena_star_window: [13, 29], lingerie_amara: [12, 26], lingerie_lena: [17, 30], lingerie_mira: [16, 28], lingerie_sela: [18, 28],
   lingerie_vess: [15, 29], locked_in: [12, 24], medbay_dim: [18, 33], medical_bay: [16, 33], mend_sela: [14, 32], mira: [19, 42],
   mira_arms_folded: [28, 44], mira_bunk_lamp: [26, 36], mira_rear: [23, 35], mira_shower: [28, 41], mira_thermal_cut: [21, 38],
   mira_warped_hatch: [29, 43], night_amara: [16, 27], observation: [21, 38], observation_bridge_alt: [35, 44], observation_nightshift: [29, 45],

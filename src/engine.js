@@ -159,8 +159,8 @@ whenPageReady(syncShowCostsControls);
 // SUN-NUDITY-FILTER-01 (L-040) — reader setting "Cover nudity in pictures". Default OFF.
 // Presentation only, like the cost and text-pace settings: never serialized into run state,
 // saves or exports, and it changes no text and no choice. While it is on, a picture on
-// NUDITY_PICTURES is shown blurred (css/paced-reveal.css, .nudity-covered). No picture is
-// swapped, so the plate a scene resolves to and the face gate are untouched.
+// NUDITY_PICTURES is shown blurred (css/paced-reveal.css, .nudity-covered), or a
+// scene shows the clothed picture that CLOTHED_INSTEAD names for it, after the face gate.
 //
 // The list is Muse's audit of 2026-11-23, which looked at every file in images/. A file is on
 // it when it shows a bare breast, genitals or bare buttocks, or a person plainly nude with those
@@ -200,6 +200,19 @@ function coverNudityInPictures() {
   } catch (e) {
     return false;
   }
+}
+
+// SUN-CLOTHED-INSTEAD-01: with the setting on, a scene shows this clothed picture of the same moment and not a blur.
+// With it off, nothing changes. A picture on the list that has no row here is still blurred.
+const CLOTHED_INSTEAD = { "images/romance_lena_1.jpg": "images/lena_star_bench.jpg" };
+
+// The setting was switched with the scene's picture on screen: put up the other one of the pair.
+function swapClothedPicture() {
+  const img = document.getElementById("scene-image"), now = img && img.__ssManagedSource;
+  const other = coverNudityInPictures() ? CLOTHED_INSTEAD[now] : Object.keys(CLOTHED_INSTEAD).find(bare => CLOTHED_INSTEAD[bare] === now);
+  if (!other) return;
+  setManagedImageSource(img, other);
+  img.alt = imageAlternative(other);
 }
 
 function pictureShowsNudity(src) {
@@ -262,6 +275,7 @@ function setCoverNudity(on) {
     localStorage.setItem(COVER_NUDITY_KEY, coverNuditySessionValue ? "1" : "0");
   } catch (e) { /* private mode — the setting still holds for this session */ }
   syncCoverNudityControls();
+  swapClothedPicture();
   refreshPictureCovers();
   return coverNuditySessionValue;
 }
@@ -279,7 +293,7 @@ function syncCoverNudityControls() {
   const chip = document.getElementById("cover-nudity-chip");
   if (chip) {
     chip.textContent = on
-      ? "On · pictures with nudity are blurred · the text is unchanged"
+      ? "On · pictures with nudity are blurred or show a clothed one · the text is unchanged"
       : "Off · pictures show as drawn";
   }
 }
@@ -1918,7 +1932,7 @@ function isIntimateScene(id, scene) {
 function resolveSceneImage(id, scene) {
   const chosen = resolveSceneImageUngated(id, scene);
   if (chosen && !plateFacesPresent(chosen)) return PLATE_FACE_FALLBACK[chosen] || "images/corridor_variant_3.jpg";
-  return chosen;
+  return (coverNudityInPictures() && CLOTHED_INSTEAD[chosen]) || chosen;
 }
 
 // SUN-FEWER-TAPS-01, SUN-SIX-SCENES-OUT-01: screens whose second one is folded away show its picture on every other run, so that it is still seen.
@@ -2252,6 +2266,7 @@ const PLATE_FACES = {
   "images/amara_tomas_intimate.jpg": ["amara", "tomas"],
   "images/amara_tomas_explicit_2.jpg": ["amara", "tomas"],
   // SUN-UNUSED-ART-SCENES-01: ten good pictures that had never been shown, checked against the portraits. Approved by Manraj 2026-12-28.
+  "images/lena_star_bench.jpg": ["lena"],
   "images/lena_star_window.jpg": ["lena"],
   "images/repairs_three.jpg": ["mira", "amara", "elias"],
   "images/mira_arms_folded.jpg": ["mira"],

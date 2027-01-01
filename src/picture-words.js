@@ -155,6 +155,7 @@ const PICTURE_WORDS = new Map([
   ["lead_together", "Elias and Amara stand by a window of stars with their arms crossed, both looking at you."],
   ["left_crate", "An open crate lined with foil, full of small twists of paper, a bootlace over its edge. Two show their seeds."],
   ["lena_elias_medbay_lamp", "Medbay at night. Elias is asleep on a cot, and Lena does her charts beside him by one lamp."],
+  ["lena_star_bench", "Lena sits by a window of stars with her boots off, your hand in both of hers."],
   ["lena_star_window", "Lena sits at a window full of stars, looking out, her hand on yours."],
   ["lighter_book", "An open book full of short handwritten lines, on a string, beside a medicine locker that's half full."],
   ["lingerie_amara", "Amara stands naked, a lit tube lamp held in front of her."],
