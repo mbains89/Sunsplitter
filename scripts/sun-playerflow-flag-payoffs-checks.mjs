@@ -12,7 +12,7 @@ import { resolve } from "node:path";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
-const EMBRYO = "The vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.";
+const EMBRYO = "The lower number that you accepted for the vault is still on the board, and whatever it loses now comes off that.";
 const LENA_ALIVE = " Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.";
 const LENA_DEAD = " Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.";
 const SELA = " One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.";
@@ -84,7 +84,7 @@ for (const c of out.embryo) {
   assert.ok(!c.after.includes(EMBRYO), `${label}: the post-choice text repeats the line`);
   if (c.miraDead) assert.ok(!c.before.includes("Mira"), `${label}: the dead are named`);
 }
-assert.ok(!out.embryoUnset.includes("The vault was short already"), "embryo: line renders without embryo_ceiling");
+assert.ok(!out.embryoUnset.includes("The lower number that you accepted for the vault"), "embryo: line renders without embryo_ceiling");
 
 // lena_notes
 const L = out.lena;
@@ -174,7 +174,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     let ended = false, selaAtRead = null, embryoShown = false;
     for (let step = 0; step < 700; step++) {
       const id = state.scene;
-      if (document.getElementById("story").innerHTML.includes("The vault was short already")) embryoShown = true;
+      if (document.getElementById("story").innerHTML.includes("The lower number that you accepted for the vault")) embryoShown = true;
       if (id === "act3_vault_face_read" && selaAtRead === null) selaAtRead = isAlive("sela");
       if (id === "ending_check" || !scenes[id]) { ended = true; break; }
       const sc = scenes[id];

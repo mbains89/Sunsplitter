@@ -54,7 +54,8 @@ const SCENE_ASKS = {
   ],
   act2_tether_sighting: () => [
     { who: "elias", say: "Who's Brother Tomas?", answer: "Elias: The grower. He was a hospital chaplain before that. He's on my list, so he's ours." },
-    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." }
+    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." },
+    { who: "jiro", say: "How has he kept up with us?", answer: "Jiro: He's been venting his own water. He's just run out." } // SUN-COURSE-MAP-01: somebody was flying it
   ],
   act2_tether_manifest: () => [
     { who: "tomas", say: "Why are you telling me?", answer: "Tomas: Because you'd have found the gaps, and then you'd have wondered what else there was. There isn't anything else." },
