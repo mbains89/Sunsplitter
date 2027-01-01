@@ -19,7 +19,7 @@ const herDoorOpen = who => () => !ownShut(who) && !closeCold(who);
 Object.assign(HANGOUTS, {
   darts_lena: { who: "lena", friend: true, title: "Throw darts", text: "Throw darts with Lena. She's using old needles.", open: herDoorOpen("lena") },
   kettle_mira: { who: "mira", friend: true, title: "Take a kettle apart", text: "Take a kettle apart with Mira. It isn't broken.", open: herDoorOpen("mira") },
-  song_amara: { who: "amara", friend: true, title: "Sing to the beans", text: "Sing to the beans with Amara. She says that it works.", open: () => herDoorOpen("amara")() && !bayBare() },
+  song_amara: { who: "amara", friend: true, title: "Sing to the beans", text: "Sing to the beans with Amara. She says that it works.", open: () => herDoorOpen("amara")() && !bayBare() && state.flags.hydro !== "minimal" } /* she has one row then, and this has three */,
   race_sela: { who: "sela", friend: true, title: "Race up the ladder", text: "Race Sela up the long ladder. She has been practicing.", open: herDoorOpen("sela") },
   run_vess: { who: "vess", friend: true, title: "Time her run", text: "See how fast Vess can run. She has never had the room.", open: herDoorOpen("vess") },
   trolley_lena: { who: "lena", friend: true, title: "Race her trolleys", text: "Race Lena on the medbay trolleys. She says that it's a test.", open: herDoorOpen("lena") },
@@ -39,7 +39,7 @@ She throws one. It goes in just under his left eye.
 Lena: The nose is ten. Teeth are five. Your go.`, [
     ["Aim for the nose.", `You get him in the ear.\n\nLena: He'll live.\n\nThen she gets the nose three times running, and she doesn't even look pleased. That's how you can tell.`, 6, 3, "You threw old needles at a poster with Lena. She never missed."],
     ["Throw the whole handful.", `Eleven go into the door, and one goes into the light.\n\nLena: That's how my interns did it.\n\nShe's quiet for a second. Then she goes and gets you another handful.`, 7, 3, "You threw a whole handful of needles at once, the way that Lena's interns did."],
-    ["\"Who is he?\"", `Lena: Nobody. He came with the ship. He's slept for eight hours every night since launch.\n\nShe throws another one.\n\nLena: I hate him.`, 5, 5, "Lena told you about the man on the poster, who sleeps for eight hours every night."]
+    ["\"Who is he?\"", `Lena: Nobody. He came with the ship. He sleeps for eight hours, every night.\n\nShe throws another one.\n\nLena: I hate him.`, 5, 5, "Lena told you about the man on the poster, who sleeps for eight hours every night."]
   ]),
   trolley_lena: hangoutScene("trolley_lena", "lena", "images/lena.jpg", `Lena has wheeled both of the trolleys out of medbay, and lined them up in the corridor.
 

@@ -94,7 +94,7 @@ registerScenes({
         lena: `Lena: It's longer than I've got, probably. That isn't a vote. I'd still like to be pointed at it.`,
         tomas: `Tomas: There might be soil, and there might not. I've planted on worse odds than that.`,
         amara: `Amara: I've kept their trays going, my shift's. I'd like to hand somebody back their own lettuce, love, and say sorry about the wait.`,
-        vess: `Vess: I've never been. What? I was born on a ship. My mother had a mug with it on.`
+        vess: `Vess: I've never been.\n\nYou look at her.\n\nVess: What? I was born on a ship. My mother had a mug with it on.`
       }, here = Object.keys(say).filter(isAlive), at = runRound() * 2 % (here.length || 1);
       for (const who of [...here.slice(at), ...here.slice(0, at)].slice(0, 2)) t += `${say[who]}\n\n`;
       if (isAlive("elias")) t += `Elias: They haven't all come up, Commander. They're not angry. They'd packed for the other place, that's all.\n\n`;

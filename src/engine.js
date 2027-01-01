@@ -950,7 +950,7 @@ function showScene(id, opts) {
     }
   }
   // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
-  if (opts.resume) runOpenedAt = Date.now();
+  if (opts.resume || document.getElementById("game-screen").classList.contains("hidden")) runOpenedAt = Date.now();
   const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
   if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
@@ -1498,6 +1498,7 @@ function finishSceneReveal(source, firstNew) {
   sceneReveal = null;
   setSceneRevealChrome(false);
   revealSettledAt = Date.now();
+  if (!turnPages) showTutorialAtNumbers(); // src/engine-opening.js
   const choicesEl = document.getElementById("choices");
   if (choicesEl && !revealPrefersReducedMotion()) choicesEl.classList.add("reveal-fade");
   if (source === "control-key") {

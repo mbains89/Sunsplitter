@@ -102,6 +102,7 @@ function drawAlarms() {
   const told = flagList("own_was"), waited = who => { const at = told.findIndex(key => ownWho(key) === who); return at < 0 ? told.length : at; };
   // SUN-WHOLE-STORIES-01: Lena's illness, Elias's file and Sela's circles are in every run already, so those three wait longer for a quiet one.
   const wait = who => waited(who) - (ALWAYS_TOLD_WAIT[who] || 0);
-  const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a)).slice(0, OWN_DRAW - 2);
+  const quiet = drawnOrder(Object.keys(OWN_STORIES).filter(who => who !== call && who !== own)).split("-").sort((a, b) => two.includes(a) - two.includes(b) || wait(b) - wait(a))
+    .reduce((two, who) => two.length < OWN_DRAW - 2 && !(OWN_LATE.includes(who) && [own, ...two].filter(one => OWN_LATE.includes(one)).length > 1) ? [...two, who] : two, []); // never all three who come aboard late: there isn't room for it
   f.own = [OWN_ALARMS[own], ...quiet.map(who => quietStory(who, told))].join("-");
 }

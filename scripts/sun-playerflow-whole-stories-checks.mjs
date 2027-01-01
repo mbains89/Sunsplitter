@@ -55,7 +55,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], W = 
   for (const who of W) if (!["tomas", "amara"].includes(who)) kill(who, "test"); // so few that he would be among those shown
   say(nowAtSupper() === "tomas" && leftOwed().map(l => l.who).join() === "amara", "D: two are left, and the supper has one of them: " + leftOwed().map(l => l.who));
   // E.
-  const quiet = {}; for (let i = 0; i < 200; i++) { Math.random = seededRandom(i * 131 + 3); beginFreshCampaign({ persist: false }); cancelCinematic(); for (const key of state.flags.own.split("-")) if (!Object.values(OWN_ALARMS).includes(key)) quiet[ownWho(key)] = (quiet[ownWho(key)] || 0) + 1; }
+  const quiet = {}; for (let i = 0; i < 900; i++) { Math.random = seededRandom(i * 131 + 3); beginFreshCampaign({ persist: false }); cancelCinematic(); for (const key of state.flags.own.split("-")) if (!Object.values(OWN_ALARMS).includes(key)) quiet[ownWho(key)] = (quiet[ownWho(key)] || 0) + 1; }
   for (const who of ["lena", "elias", "sela"]) for (const other of ["mira", "tomas", "amara", "jiro", "vess"]) say((quiet[who] || 0) < (quiet[other] || 0), "E: " + who + " before " + other + " " + JSON.stringify(quiet));
   // F.
   let alive = 0, none = 0, asked = 0;

@@ -127,7 +127,7 @@ registerScenes({
         amara: { text: "\"It's decent. Use it.\"", flag: { said_work: "beds" }, next: "custody_after", reply: [{ who: "amara", text: `"Right," says Amara. She goes and gets every bucket that she has. She carries them one at a time, in both arms, and she doesn't spill any.` }] },
         lena: { text: "Sign it with her.", flag: { said_work: "signed" }, next: "custody_after", reply: [{ who: "lena", text: `Lena writes the number down, and the time, and her name. She gives you the pen. "Under mine," she says. "Not next to it. I was here first." She waits until it's dry before she shuts the book.` }] }
       }[thawAsks()];
-      if (asks) return [asks, { text: "Let it drain. There's work to do.", flag: { said_work: "drained" }, next: "custody_after" }];
+      if (asks) return [asks, { text: thawAsks() === "lena" ? "Leave her to sign it. There's work to do." : "Let it drain. There's work to do.", flag: { said_work: "drained" }, next: "custody_after" }];
       const own = isAlive("sela") && isAlive("amara") && !bayBare()
         ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," says Sela, in the end. Amara holds the door of the bay for her, and moves two trays to make room.`] }
         : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you'd thought. Nobody comes to ask what you're doing there.`] };

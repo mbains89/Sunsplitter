@@ -98,7 +98,7 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
       const who = tugCompanion();
       let t = `The cabin is about the size of a lift, and there's frost on everything.
 
-There are two people in the two seats, belted in, facing forward. They've been dead for a long time. They have green shoulder patches: ring hydroponics. There's one thermal blanket round them both.
+There are two people in the two seats, belted in, facing forward. They've been dead for days. They have green shoulder patches: ring hydroponics. There's one thermal blanket round them both.
 
 There was one suit aboard, and neither of them is wearing it. Its heater is strapped to a work boot on the deck between the seats. Its helmet is upside down on top of the boot, with the last air line taped in.
 
@@ -124,7 +124,7 @@ They did the sums on the wall, in pencil. One suit, two people: twenty hours eac
       const who = tugCompanion();
       let t = `The sender is taped up beside the left-hand seat. It says two things, turn about.
 
-The first is a crew number, off your own ship's list. There are three hundred and forty-one people on that list, and the ship asks for all of them, politely, every morning.
+The first is a crew number, off your own ship's list. Three hundred and forty-one people on that list never came aboard, and the ship asks for all of them, politely, every morning.
 
 The second is a berth. Deck two. Row C. Thirty-one and thirty-two. They were docking the way they'd been taught to. You give the ship your berth number, and the ship opens the door.`;
       if (isAlive("elias")) {

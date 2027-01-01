@@ -94,6 +94,7 @@ function paintFreeTime() {
   const on = freeTimeOn();
   document.getElementById("app").classList.toggle("free-time", on);
   document.getElementById("app").classList.remove("ship-in"); // whoever was being looked in on, that was another screen
+  document.getElementById("main").classList.remove("ship-read"); // and so were the words that lay open
   if (!on) return;
   const exit = gameplayChoiceButtons().filter(btn => !freeDoWho(btn.__ssChoice).length).pop(); // the way out is a scene's last button
   for (const btn of gameplayChoiceButtons()) {

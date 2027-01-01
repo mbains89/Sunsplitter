@@ -227,7 +227,7 @@ function showTutorialAfterOrder(from) {
 function showTutorialAtNumbers() {
   const game = document.getElementById("game-screen");
   if (!tutorialAfterFirstOrder || state.scene === "wake" || !game || game.classList.contains("hidden") || openModalDialogElement()) return;
-  if (turnPages && !turnPages[turnAt]?.last || !gameplayChoiceButtons().some(btn => btn.innerHTML.includes("choice-effects"))) return;
+  if ((turnPages ? !turnPages[turnAt]?.last : sceneReveal) || !gameplayChoiceButtons().some(btn => btn.innerHTML.includes("choice-effects"))) return;
   tutorialAfterFirstOrder = false;
   showTutorialOverlay();
 }

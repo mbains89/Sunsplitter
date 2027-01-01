@@ -18,8 +18,8 @@ const CHART_ASKS = {
 const CHART_SAYS = {
   lena: { want: `She takes the pill out of her pocket and puts it back in the cabinet. It takes her three goes to lock it.`, not: `Lena takes it with her back to you.\n\nLena: Good. It's what I'd have told you to say.\n\nShe runs the tap for a lot longer than one cup of water needs.`, quiet: `Lena waits. Then she puts her coat on.` },
   mira: { want: `Mira: Noted.\n\nShe has hold of your sleeve. She seems to think that it's the edge of the table.`, not: `Mira swallows it dry, and writes down the time.\n\nMira: I'd have said the same. I think. I don't often say that I think.`, quiet: `Mira waits. Then she puts her boots on.\n\nMira: That's an answer.` },
-  amara: { want: `Amara laughs, and then she has to borrow Lena's towel.`, not: `Amara takes it with a mouthful of cold tea.\n\nAmara: That's that, then. I'm grand.`, quiet: `Amara waits. Then she puts her boots on.\n\nAmara: Well, that's an answer, Commander.` },
-  sela: { want: `Sela: Then somebody has been asked.\n\nShe puts her boots on again very carefully, as if they were somebody else's.`, not: `Sela: I thought that you would say that.\n\nShe takes it. She holds on to the empty paper cup, and Lena doesn't ask for it back.`, quiet: `Sela waits. Then she puts her boots on.\n\nSela: That is an answer.` },
+  amara: { get want() { return `Amara laughs, and then she has to borrow ${isAlive("lena") ? `Lena's` : `a`} towel.`; }, not: `Amara takes it with a mouthful of cold tea.\n\nAmara: That's that, then. I'm grand.`, quiet: `Amara waits. Then she puts her boots on.\n\nAmara: Well, that's an answer, Commander.` },
+  sela: { want: `Sela: Then somebody has been asked.\n\nShe puts her boots on again very carefully, as if they were somebody else's.`, not: `Sela: I thought that you would say that.\n\nShe takes it. She holds on to the empty paper cup, as if somebody might want it back.`, quiet: `Sela waits. Then she puts her boots on.\n\nSela: That is an answer.` },
   vess: { want: `Vess looks round at the door, as if there might be somebody there already.\n\nVess: Copied.`, not: `Vess takes it.\n\nVess: Received. I'd got as far as a name. It's all right. It was only my mother's.`, quiet: `Vess waits, for a good deal longer than half a beat. Then she puts her boots on.\n\nVess: Received.` }
 };
 function chartSays(key) { const who = chartWho(); return who ? [{ who, text: CHART_SAYS[who][key] }] : []; }
@@ -140,7 +140,7 @@ ${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
         {
           text: "\"It's true. I'd always come for you.\"",
           next: "act3_lethal_tomas_cost",
-          effects: { cohesion: 5, embryos: -2 },
+          effects: { cohesion: 5 },
           flag: { tomas: "living" },
           lean: { living: 4 },
           mark: { tomas: "held" },
@@ -155,7 +155,7 @@ ${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
           lean: { future: 4 },
           mark: { tomas: "broke" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas: Then I know where I am, Commander.\n\nThe calm comes back into his face all at once. You'd liked it better without. He goes off to take back what he'd said, one bunk at a time.` }]
+          reply: [{ who: "tomas", text: `Tomas: Then I know where I am, Commander.\n\nThe calm comes back into his face all at once. You'd liked it better without.${nearlyAlone() ? `` : ` He goes off to take back what he'd said, one bunk at a time.`}` }]
         },
         {
           text: "\"Go on saying it. A little longer.\"",

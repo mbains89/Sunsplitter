@@ -146,7 +146,7 @@ You've got a feeling that you've only a minute. It's quite a nice feeling. It's 
       const there = Object.keys(DREAM_KITCHEN).filter(isAlive).slice(0, 4).map(who => DREAM_KITCHEN[who]);
       return [
         { text: "Knock.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "knocked" },
-          reply: nearlyAlone() ? (lastOneName() ? [`"Come in, then," says ${lastOneName()}.`, `${lastOneName()} must have come up some other way. It's just the one of you on the bed, and ${lastOneName()} has plainly been waiting for ages. "You took your time."`, dreamBreakfast()]
+          reply: nearlyAlone() ? (lastOneName() ? [`"Come in, then," says ${lastOneName()}.`, `${lastOneName()} must have come up some other way. There's nobody else on the bed, and ${lastOneName()} has plainly been waiting for ages. "You took your time."`, dreamBreakfast()]
             : [`Nobody answers. You go in anyway. The lamp's on, and the bed has been turned down.`, dreamBreakfast()])
             : [`"Come in, then," says everybody.`, `They're all in there. They must have come up some other way. They're sitting along the bed in a row with their shoes on, and they've plainly been waiting for ages. "You took your time," somebody says.`, dreamBreakfast()] },
         { text: "Open it.", next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: "opened" },

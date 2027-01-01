@@ -138,7 +138,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
     get text() {
       if (!isAlive("lena") || !isAlive("tomas")) return `The medbay hatch is shut. The boards keep working.`;
       // SUN-PAIR-WORDS-02
-      let t = `Lena has finished with Tomas's eyes, and he's reading her board on his way out. There's a line across the bottom of it. Under the line there's one name, and it's Rourke's.\n\n`;
+      let t = `Lena has finished with Tomas's eyes, and he's reading her board on his way out. There's a line across the bottom of it. Under the line ${state.dead.length > 1 ? `the first name is` : `there's one name, and it's`} Rourke's.\n\n`;
       t += {
         stopped: `Tomas: Rourke. It says: Treatment stopped, by order. I wasn't here to be asked about that. I keep a list as well, and he goes on it, by name.
 
@@ -287,7 +287,7 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
           reply: [rootCause ? `Mira types it in. There's the figure, and there's the reason under it, in her own words, with the time.` : `Mira types it in. There's the figure, with the time, and there's nothing under it.`,
             rootCause ? `Jiro reads it once. "The reason's yours," he says. "I'm only going to use the top line." He copies the top line onto the back of his hand.`
               : `Jiro reads it once. "I'll do the kilometers myself, then," he says. He does them on the back of his hand. It takes him about a minute, and Mira checks it upside down.`] },
-        { text: "Jiro's way. How far, to the meter, and no reason.", next: "act3_spine_next", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 },
+        { text: rootCause ? "Jiro's way. How far, to the meter, and no reason." : "Jiro's way. How far, to the meter.", next: "act3_spine_next", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 },
           remember: "logged the burn as Jiro's width, nothing under it",
           reply: [!state.flags.burn_unverified && state.flags.margin_spent_extra ? `Jiro types it in himself, to the meter. He checks it once against his slate, and then he checks it against Mira's face.` : `Mira reads it out, and Jiro types it in, to the meter. He looks at it for a while. It's a good deal smaller than he'd been afraid of.`,
             rootCause ? `"I've put in my own log that I was told to leave the reason out," says Mira. "It has a time on it." She isn't angry. She'd want somebody to tell her.`

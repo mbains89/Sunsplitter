@@ -104,13 +104,13 @@ registerScenes({
            `There are still some ways to do this. None of them is a nice one.`];
       return [
         {
-          text: list ? "Tear it down. Nobody goes short for being rescued." : '"Nobody\'s to blame for still being here."',
+          text: list ? breathLate().length ? "Tear it down. Nobody goes short for being rescued." : "Tear it down. Nobody goes under a line." : '"Nobody\'s to blame for still being here."',
           next,
           flag: list ? { breath_word: "given", breath_list: "torn" } : { breath_word: "given" },
           reply: given
         },
         {
-          text: list ? "Leave it up. You can't promise that." : '"I can\'t promise that."',
+          text: list ? "Leave it up. You can't promise anybody air." : '"I can\'t promise that."',
           next,
           flag: list ? { breath_word: "refused", breath_list: "left" } : { breath_word: "refused" },
           reply: [list ? `You walk past it. Everybody has seen you read it.` : nearlyAlone() ? `You haven't promised.${visibleLivingCrewCount() ? " It was heard." : ""}` : accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,

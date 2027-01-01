@@ -146,7 +146,7 @@ Sela: There is a bolt at the top. Whoever hits it with a spoon first has won. I 
 There's a second spoon on the bottom rung. It's for you.
 
 Sela: I am going to beat you. I am telling you now, to be polite.`, [
-    ["Race her to the bolt.", `Clang. She's there first, by the length of an arm. She hits it twice more.\n\nSela: That was for the people on the other decks. They may not have heard.`, 7, 3, "Sela beat you up the long ladder, and she rang a bolt with a spoon so that everybody knew."],
+    ["Race her to the bolt.", () => `Clang. She's there first, by the length of an arm. She hits it twice more.\n\n${nearlyAlone() ? "Sela: That was for the other decks. They have been very quiet." : "Sela: That was for the people on the other decks. They may not have heard."}`, 7, 3, "Sela beat you up the long ladder, and she rang a bolt with a spoon, three times."],
     ["Throw your spoon at it.", `It goes up, and it slows down, and it nearly stops. Then it hits the bolt. You're on the ninth rung.\n\nSela: That is not...\n\nShe thinks about it.\n\nSela: I did not say that you could not.`, 8, 3, "You threw a spoon at the bolt from the ninth rung, and Sela had to let it count."],
     ["\"You're very sure of yourself.\"", `Sela: Yes. It is new. I like it.\n\nShe beats you by three rungs. She waits for you at the top, and she gives you her hand for the last bit.`, 5, 6, "Sela was sure that she'd beat you. It's new, and she likes it."]
   ]],

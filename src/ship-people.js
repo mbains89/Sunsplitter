@@ -221,7 +221,7 @@ function shipHeard() {
   const turn = shipTurn(), here = list => list.every(([who]) => isAlive(who)), from = (list, at) => list.length ? [...list.slice(at % list.length), ...list.slice(0, at % list.length)] : [];
   const worn = SHIP_WORN.filter(([who, , when]) => isAlive(who) && when()).map(line => [line]), missed = shipLost().length ? LIVING_CREW_KEYS.filter(isAlive).map(who => [[who, SHIP_MISSED[who]]]) : [];
   const ones = from(SHIP_HEARD, turn * 5).filter(([who]) => isAlive(who)).map(line => [line]), talks = from(SHIP_TALK, turn * 3).filter(here);
-  if (missed.length) return [...from(missed, turn).slice(0, 2), ...worn.slice(0, 2), ...from(missed, turn + 2).slice(0, 2)];
+  if (missed.length) return [...from(missed, turn).slice(0, 2), ...worn.slice(turn % 2, turn % 2 + 1), ones[0], talks[0], ones[1]].filter(Boolean);
   return [ones[0], talks[0], ...worn.slice(turn % 2, turn % 2 + 1), ones[1], talks[1], ones[2]].filter(Boolean);
 }
 // Who was aboard, and has died.

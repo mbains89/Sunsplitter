@@ -120,8 +120,8 @@ const CREW_MOODS = {
     [c => c.love, `Knew that you were coming. She's pretending that she didn't.`],
     [c => c.close, `Starts in the middle. She forgets that you can't hear through walls.`],
     [c => c.wary, `Gives you the time before she says anything.`],
-    [c => c.late, `Giving orders, and then going pink.`],
     [c => c.few, `Has moved her chair so that she can see the corridor.`],
+    [c => c.late, `Giving orders, and then going pink.`],
     [null, `Wants to know what everybody's laughing at.`]
   ]
 };
@@ -378,8 +378,8 @@ const CREW_WORDS = {
   jiro: {
     how: [
       [c => c.love, `"There were nineteen days when I didn't hear another person," said Jiro. "I can hear you from two doors away. I've stopped looking up. I just know."`],
-      [c => c.over, `"Better," said Jiro. "I only got up twice last night to check where we were. It's usually four times."`],
-      [c => c.late, `"All right," said Jiro. "I've been back for longer now than I was out there. I worked it out this morning. I thought that somebody ought to be told."`],
+      [c => c.over && !c.few, `"Better," said Jiro. "I only got up twice last night to check where we were. It's usually four times."`],
+      [c => c.late && !c.few, `"All right," said Jiro. "I've been back for longer now than I was out there. I worked it out this morning. I thought that somebody ought to be told."`],
       [c => c.few, `"Lonely," said Jiro. "It's nearly as quiet as the blister was. I leave my door open. It helps by about a third."`],
       [null, `"Warm," said Jiro. "I've got a room with a hatch that opens. I've opened it four times since breakfast. There wasn't anything out there. I only like it to open."`]
     ],
@@ -476,7 +476,7 @@ const CREW_WORDS = {
       [c => c.hungry, `"I know nine ways to make a ration feel like two," said Vess. "I'm hoping that nobody asks me. I'd have to say how I know."`],
       [c => c.sour, `"You've all got each other, and you're eating in your rooms," said Vess. It came out louder than she'd meant. "Sorry. That's a relay-room voice. I'm used to it having to go a long way."`],
       [c => c.over, `"It's gone calm, and I keep checking whether it's the other sort of quiet," said Vess. "It isn't. I've got both of them written down, and I've compared them."`],
-      [c => c.late, `"Losing you all," said Vess. "I've started to know people's footsteps. I knew everybody's on Dawnbreak, too."`],
+      [c => c.late && !c.few, `"Losing you all," said Vess. "I've started to know people's footsteps. I knew everybody's on Dawnbreak, too."`],
       [null, `"That I'll do it wrong," said Vess. "Living with people. I held a door for somebody yesterday, and I didn't know when to stop."`]
     ],
     nerves: [
