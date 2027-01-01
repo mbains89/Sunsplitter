@@ -84,7 +84,7 @@ Nobody has written a letter to Earth since the day you left. There's no way of t
   lighter: {
     when: () => ["signed", "shared", "emptied"].includes(state.flags.lighter),
     sight: `the white hospital ship`, order: "Go by the hospital lighter.",
-    image: "images/debris_field_2.jpg",
+    image: "images/lighter_outside.jpg",
     text: () => `WARD CLOSED, it says on the side, with all the crossed-out numbers above it. PLEASE KNOCK.
 
 You knock. You let yourselves in. The beds are still made.

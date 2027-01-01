@@ -91,8 +91,8 @@ function opinionSentence(who) {
 }
 // The two that weigh most on each side.
 function opinionWhyHtml(who) {
-  const all = opinionReasons(who), side = (title, list) => list.length ? `<p class="crew-why"><b>${title}</b> ${list.slice(0, 2).map(r => escapeHtml(r.words)).join(" ")}</p>` : "";
-  return side("Thinks well of you:", all.filter(r => r.by > 0)) + side("Holds against you:", all.filter(r => r.by < 0));
+  const all = opinionReasons(who), side = (title, list, way) => list.length ? `<p class="crew-why ${way}"><b>${title}</b> ${list.slice(0, 2).map(r => escapeHtml(r.words)).join(" ")}</p>` : "";
+  return side("Thinks well of you:", all.filter(r => r.by > 0), "is-good") + side("Holds against you:", all.filter(r => r.by < 0), "is-bad");
 }
 
 // What it was, when somebody won't, in their own mouth. In plain words, and never a reading of a number.
@@ -123,8 +123,8 @@ function whoIsWithYou() {
   const are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1), near = closestLiving(), came = near && !near.away && !homeLastOrderLine(near); // somebody has just come over to you (beforeLastOrderLine)
-  return [sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody ${came ? "else is" : "is"} standing very near you.`,
-    LAST_ORDER_NO[no[0]], rest.length ? `${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
+  return [(sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody ${came ? "else is" : "is"} standing very near you.`) + (rest.length ? ` ${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no.` : ``),
+    LAST_ORDER_NO[no[0]]].join("\n\n");
 }
 function whyNotAsk() {
   const [who] = nearlyAlone() ? [] : refusers();

@@ -33,7 +33,7 @@ registerScenes({
   // ─── Lena ───
   plaster_lena: hangoutStart("plaster_lena", "lena", "images/lena.jpg", `Lena has her sleeves rolled up, and a bucket of wet plaster.
 
-Lena: It expires on Friday. I've nobody with a broken arm, so I want a volunteer. It sets in four minutes.
+Lena: It expires on Friday. I've nobody who needs it, so I want a volunteer. It sets in four minutes.
 
 She's looking at you as if you were a wall.
 

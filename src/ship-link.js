@@ -7,7 +7,7 @@
 
 const SHIP_LINK = "#ship=";
 const SHIP_LINK_LONGEST = 2000;
-const SHIP_LINK_CHIP = "Send this ship to somebody. They get the same emergencies, the same places and the same secrets, and they choose for themselves. The link has nothing about you in it";
+const SHIP_LINK_CHIP = "Somebody else gets the same emergencies, places and secrets, and chooses for themselves. The link has nothing about you in it";
 const SHIP_LINK_COPIED = "The link is copied. Paste it into a message.";
 const SHIP_LINK_BY_HAND = "This browser wouldn't copy it. Here's the link, to copy by hand.";
 

@@ -12,13 +12,9 @@ act3_lethal_lena_power: {
     if (!isAlive("lena")) return `The vault transfer remains in the power log. Medical is empty.`;
     if (state.flags.alarm_lena === "vault") return lenaVaultText(); // SUN-TWO-REFUSALS-01
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_power(); // SUN-AFTER-THE-RING-01
-    return `The pumps at the far end of the vault go off, one at a time. You can hear each of them stop. The number goes down by ten, and only after that do the lamps in medbay come all the way up.
+    return `The pumps at the far end of the vault go off, one at a time. The number goes down by ten, and only after that do the lamps in medbay come all the way up. Lena's trace drops back under the red line.
 
-On one screen Lena's trace drops back under the red line. On the other one, the number for the vault stays where it is.
-
-She looks at the vault's first. Then she takes her own pulse.
-
-"That's two patients," says Lena. "Leave them both up on the wall, where I can see them."`;
+She looks at the vault's number first. Then she takes her own pulse. "That's two patients," says Lena. "Leave them both up on the wall, where I can see them."`;
   },
   choices: [
     { text: "Leave them both up.", next: "act3_vault_face" }
@@ -70,12 +66,12 @@ act3_lethal_lena_end: {
     if (state.flags.alarm_lena === "hers") return lenaHersText(keptVault); // SUN-TWO-REFUSALS-01
     if (toldAgain()) return TOLD_AGAIN.act3_lethal_lena_end(keptVault); // SUN-AFTER-THE-RING-01
     return keptVault
-      ? `The power stays with the vault, so medical stays on the small lamps.
+      ? `The power stays with the vault. At the end of the watch everybody's treatment is written up, in square capitals, all except one.
 
-It's quiet in there at the end of the watch. Everybody's treatment is written up, in square capitals, all except one. The last reading on Lena's own line is from 03:17. The sterile packs are on the tray, and nobody has opened them. On the wall the number for the vault hasn't moved.
+The last reading on Lena's own line is from 03:17. The sterile packs are on the tray, and nobody has opened them. On the wall the number for the vault hasn't moved.
 
 Her coat is on the hook. ${visibleLivingCrewCount() > 1 ? "There are two people sitting outside, waiting to be seen." : "The bench outside is empty."}`
-      : `She worked the whole watch. You can follow it down the board: everybody's treatment is written up, in square capitals, with the times, all except one.
+      : `She worked the whole watch. You can follow it down the board: everybody's treatment is written up, in square capitals, all except one.
 
 The last reading on Lena's own line is from 03:17. The last thing in her handwriting is about somebody else. It says 110 OVER, and then it doesn't say over what.
 

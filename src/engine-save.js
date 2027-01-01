@@ -59,7 +59,8 @@
 //   sunsplitter_read_before_v1
 //
 // Notes written while playing (SUN-PLAY-NOTES-01, play-notes.js), and whether this browser shows their button. One of each per
-// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them.
+// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them. A second copy of the
+// notes is in IndexedDB (database "sunsplitter-play-notes").
 //   sunsplitter_play_notes_v1
 //   sunsplitter_play_notes_on_v1
 //
@@ -582,9 +583,9 @@ function validImportedSnapshot(data) {
     lander: ["go", "watch", "secret"], lander_by: ["elias-jiro", "tomas-jiro", "elias-tomas-jiro"], lander_how: ["shout", "out", "bet"], lander_end: ["like", "list", "sat"], // SUN-IN-ON-IT-01
     blue: ["blue", "new", "like"], blue_end: ["manners", "move", "birthday"], // SUN-IN-ON-IT-01
     // SUN-FIRST-DATES-01
-    date_lena: ["looked", "swapped", "dreadful", "read", "told", "tested"], date_mira: ["left_in", "capella", "home", "again", "catch", "nothing"],
-    date_amara: ["two_up", "higher", "caught", "dance", "wet", "door"], date_sela: ["faceless", "turned", "minute", "note", "kiss", "tune"],
-    date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
+    date_lena: ["looked", "swapped", "dreadful", "read", "told", "tested", "drove", "both", "blame"], date_mira: ["left_in", "capella", "home", "again", "catch", "nothing", "all", "back", "space"],
+    date_amara: ["two_up", "higher", "caught", "dance", "wet", "door", "mine", "home", "bite"], date_sela: ["faceless", "turned", "minute", "note", "kiss", "tune", "terrible", "even", "still"],
+    date_asked: ["lena", "mira", "amara", "sela"], date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led", "bins", "tired", "hello"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
     supper_now: LIVING_CREW_KEYS, hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
@@ -633,6 +634,7 @@ function validImportedSnapshot(data) {
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "visits" || key === "visits_was") return isVisitList(value); // SUN-FREE-TIME-AGAIN-01
+    if (key === "looked") return isLookedList(value); // SUN-SHIP-FINDS-01
     if (key === "hang_now") return isHangNow(value);
     if (key === "loves" || key === "loves_was") return isLoveList(value); // SUN-ROMANCE-AGAIN-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
@@ -1870,6 +1872,7 @@ function paintRunCard(prefix, row) {
   old.forEach(el => el.remove());
   const meta = row.meta, words = label.querySelector(".saved-runs-row-text");
   words.classList.toggle("sr-only", !!meta);
+  label.classList.toggle("is-empty", row.kind === "empty"); // SUN-PLAIN-SCREENS-01
   if (!meta) return;
   const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
   words.insertAdjacentHTML("beforebegin", (face ? `<span class="run-face">${faceCrop(face)}</span>` : "") +

@@ -61,7 +61,7 @@ const HANGOUTS = {};
 function hangoutsDone() { return flagList("hangouts"); }
 // After the late crisis somebody may have an arm in a sling (postsHurt, src/scenes-144.js), bandaged hands, or a cough (the hour that hurt, src/scenes-141.js).
 // What they couldn't do like that isn't offered. Your own hands count as well.
-const HANG_ARMS = ["wrestle_elias", "ball_tomas", "race_sela", "trolley_lena"], HANG_HANDS = ["cards_jiro", "noodles_jiro", "kettle_mira", "drop_mira", "darts_lena", "tins_vess"];
+const HANG_ARMS = ["wrestle_elias", "ball_tomas", "race_sela", "trolley_lena", "juggle_mira", "hide_tomas", "boots_elias"], HANG_HANDS = ["cards_jiro", "noodles_jiro", "kettle_mira", "drop_mira", "darts_lena", "tins_vess"];
 function hangoutHurts(id) {
   const who = HANGOUTS[id].who, f = state.flags, arms = HANG_ARMS.includes(id), worn = f.press === "sent" && f.press_who === who || f.press === "spared" && f.press_for === who;
   return arms && (worn || pressHandsYou() || postsHurt().some(at => at.who === who)) || HANG_HANDS.includes(id) && pressHands(who) || id === "run_vess" && worn && pressAir();
