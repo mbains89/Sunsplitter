@@ -42,7 +42,7 @@ registerScenes({
   romance_lena_sex: {
     get text() {
       // The late way in is bond_lena, in medical. The night itself is always up in the blister.
-      return `${state.past_known ? `"Not in here," says Lena. "I work in here." She has you by the sleeve, and she doesn't let go of it until you're both in the observation blister with the hatch shut.\n\n` : ""}What happens next is not gentle and not slow. She kisses you like somebody who's been told to give it up. She has your shirt open in about four seconds. She's had the practice, she says, though the others were mostly unconscious.
+      return `${state.past_known && !lenaFromBlister() ? `"Not in here," says Lena. "I work in here." She has you by the sleeve, and she doesn't let go of it until you're both in the observation blister with the hatch shut.\n\n` : ""}What happens next is not gentle and not slow. She kisses you like somebody who's been told to give it up. She has your shirt open in about four seconds. She's had the practice, she says, though the others were mostly unconscious.
 
 You put your hand on her ribs, lightly, on the side where it hurts her, and she takes hold of your wrist. "No," says Lena. "Everybody on this ship touches me as if I'd come in a box. Don't you start."
 
