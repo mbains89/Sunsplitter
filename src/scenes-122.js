@@ -124,7 +124,9 @@ It's your marrow. You were the only match aboard. She read the result three time
       else if (hand) t += `\n\nNobody has ever done this before, except for Lena, and she has only done it from the other end. She mentions it every few minutes, to ${two ? `be helpful` : `cheer them up`}.`;
       t += `\n\nIt takes two hours, and she talks all the way through. She only stops talking once. ${!hand ? `You look up at the mirror, and Lena is looking at you out of it.` : two ? `You both look up at the mirror, and Lena is looking at you out of it.` : `Everybody looks up at the mirror, and Lena is looking at them out of it.`} "I was swallowing," she says.
 
-In the morning her trace is back under the red line. It isn't by much. Lena says that it's by enough.`;
+In the morning her trace is back under the red line. It isn't by much.
+
+"It's by enough," says Lena. "I'm not cured. You've bought me some time. Don't spend it being tactful."`;
       return t;
     },
     get choices() { return [
