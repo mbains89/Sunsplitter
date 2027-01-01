@@ -2033,6 +2033,7 @@ const shipSoundPlayer = (() => {
       if (mixer) mixer.dropTouch();
       shipVoices.leave(mixer);
       room = "";
+      if (screen !== "game") lossWaiting = listening = false; // it led straight to an ending: #story still holds the scene before
       heldBack = !!fresh && screen === "game" && !!mixer && !!mixer.bed && answering();
       follow();
     },
