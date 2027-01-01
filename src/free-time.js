@@ -112,7 +112,7 @@ function paintFreeTime() {
     `<div class="faces" style="--faces:${people.length === 5 ? 5 : 4}">${people.map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
       const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly && (now.length || weekFace(who) !== "waiting") ? weekFace(who) : "";
-      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? `<img src="images/face/${who}.jpg" width="288" height="428" alt="" />` : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
+      return `<button type="button" class="face${now.length ? " face-now" : ""}${alive ? "" : " face-dead"}" data-crew="${who}" aria-label="${name}: ${escapeHtml(now.join(", ") || word)}${week ? `, ${week}` : ""}">${week ? `<u class="face-week week-${week}">${week}</u>` : ""}${alive ? faceCrop(who) : `<i></i>`}<b>${name}</b><span>${escapeHtml(word)}${more}</span></button>`;
     }).join("")}</div>`;
   story.prepend(board);
   if (visits && list.querySelector(".free-aboard:not(:last-child)")) {

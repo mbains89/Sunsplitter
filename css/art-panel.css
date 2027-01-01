@@ -1,7 +1,7 @@
 /* SUN-PLAYTEST-ART-DOUBLECLICK-01 — minimize vs maximize-only.
    Loaded after css/style.css so desktop .minimized is compact again. */
 
-@media (min-width: 1024px) and (min-height: 640px) {
+@media (min-width: 1024px) and (min-height: 501px) {
   #scene-image-wrap.minimized,
   #scene-image-wrap.intimate.minimized {
     width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));

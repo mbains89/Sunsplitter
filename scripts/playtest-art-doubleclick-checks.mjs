@@ -10,10 +10,10 @@ export function playtestArtDoubleclickChecks(runtime) {
   const artCss = readFileSync(resolve(ROOT, "css/art-panel.css"), "utf8");
   const engine = readEngineSource(ROOT);
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
-  if (!css.includes("width: min(calc(100% - 32px), 48dvh, 430px)")) {
+  if (!css.includes("width: var(--plate-w)")) {
     errors.push("desktop expanded art sizing contract dropped");
   }
-  const desktop = artCss.split("@media (min-width: 1024px) and (min-height: 640px)")[1] || "";
+  const desktop = artCss.split("@media (min-width: 1024px) and (min-height: 501px)")[1] || "";
   const minBlock = desktop.split("#scene-image-wrap.minimized")[1] || "";
   if (!minBlock.includes("max-height: min(26vh, 200px)") || minBlock.slice(0, 280).includes("max-height: none")) {
     errors.push("desktop minimized art still maximize-only");
