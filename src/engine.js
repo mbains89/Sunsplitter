@@ -1707,8 +1707,8 @@ function handleGameplayKeydown(event) {
   }
 
   if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
-    const enabled = buttons.filter(btn => !btn.disabled);
-    if (enabled.length === 1) return activateGameplayChoice(enabled[0], event);
+    const enabled = gameplayChoiceButtons().filter(btn => !btn.disabled); // what waits on somebody's page is something to do as well
+    if (enabled.length === 1 && buttons.includes(enabled[0])) return activateGameplayChoice(enabled[0], event);
   }
   return false;
 }
