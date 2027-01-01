@@ -60,7 +60,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // A dense living run and the same run with the partner dead.
   const dense = () => { fresh(); state.flags.rourke = "stopped"; state.flags.ship_memory = "proper_seal"; state.flags.vault_sacrifice = "future"; state.flags.changeorders = "logged"; mark("mira","drive_first"); mark("elias","approved_vent"); state.romance.lena = true; mark("lena","dying_held"); state.flags.trays_dead = true; state.flags.tomas = "living"; mark("tomas","held"); state.flags.stores = "seize"; state.flags.hydro = "full"; mark("amara","plants_matter"); state.flags.burn_unverified = true; mark("jiro","bonded"); mark("sela","spoken"); state.flags.sela_vault_vow = "accepted"; state.flags.pursuit_sela_cost = "vow"; state.flags.custody_answer = "shared"; state.flags.busDowngraded = true; state.flags.last_tx_spent = true; state.flags.vess_intimate = true; state.romance.vess = true; state.flags.junctionChoice = "sela"; state.flags.pair_fix = "both"; state.flags.pair_burn = "finding"; state.flags.pair_triage = "count"; state.flags.pair_seal = "names"; state.flags.pair_grudge = true; state.flags.pair_favor = true; state.flags.lena_notes = true; state.flags.vault_face_read = true; };
   dense(); row.dense = crewEpilogues();
-  // SUN-RECAP-HONESTY-01: "spoke once, at yellow" needs Sela's lamp hour attended (the dense run picks
+  // SUN-RECAP-HONESTY-01: "You sat with her once at yellow" needs Sela's lamp hour attended (the dense run picks
   // her junction hour; Vess's late hour still comes last). Another pick, or her ritual skipped, drops it.
   dense(); state.flags.junctionChoice = "vess"; row.selaNotAttended = crewEpilogues();
   dense(); state.flags.junctionChoice = "none"; row.selaNoHour = crewEpilogues();
@@ -108,14 +108,14 @@ for (const k of ["lena", "elias", "mira", "tomas", "amara", "sela"]) {
   assert.ok(!promiseNear(out.untested, FIRST[k]), `untested promise read aloud for ${k} (L-024)`);
 }
 assert.ok(!promiseNear(out.declined, "Lena") && !promiseNear(out.declined, "Sela"), "declined promise read aloud (L-024)");
-assert.ok(out.tested[1].includes("was tested, it stayed with the other patient") && out.tested[2].includes("edited Deck Four record") && out.tested[3].includes("directives was refused") && out.tested[4].includes("At the crisis the living got the mercy; he counted the cost.") && out.tested[5].includes("pocket was vented with the reader still breathing") && out.tested[7].includes("petition named her, you gave the room"), "tested promises not cited");
+assert.ok(out.tested[1].includes("you left it with the other patient, as she had asked") && out.tested[2].includes("with the worst of it taken out") && out.tested[3].includes("You said no to the founders' rules") && out.tested[4].includes("You had promised him that the living would come first, and they did; he counted what it cost.") && out.tested[5].includes("you opened the vent with somebody still in there") && out.tested[7].includes("her job taken away from her, you let them have it"), "tested promises not cited");
 // With no recorded death behind it, a broken promise keeps its full sentence (no line changes outside a promise death).
-assert.ok(out.lenaBrokenNoDeath.paragraphs[ORDER.indexOf("lena")].includes("it moved to her, and the other patient died.") && out.lenaBrokenNoDeath.facts.includes("At the shared-line test, the medical line moved to Lena and the other patient died."), "broken promise without a recorded death changed");
+assert.ok(out.lenaBrokenNoDeath.paragraphs[ORDER.indexOf("lena")].includes("you gave it to her, and the other patient died.") && out.lenaBrokenNoDeath.facts.includes("When there was one medical line for two patients, you broke your promise to Lena and gave it to her, and the other patient died."), "broken promise without a recorded death changed");
 // SUN-PROMISE-DEATH-ONCE-01 (decision 21): a broken promise that kills prints the death once, in the
 // reflection death line with its cause. The promise line and the holder's sentence still say the
 // promise broke (L-024) and no longer say the other one died. L-008: 3–6 reflection lines.
-const FATAL_LINE = { amara: "At the service-pocket test, the vent did not stay shut.", lena: "At the shared-line test, the medical line did not stay with the other patient." };
-const FATAL_SENTENCE = { amara: " The pocket vent did not stay shut, and she logged it herself, every field, exact.", lena: " When the one line that holds a crashing patient was tested, it moved to her." };
+const FATAL_LINE = { amara: "You promised Amara that the vent would stay shut, and it didn't.", lena: "You promised Lena that the medical line would stay with the other patient, and it didn't." };
+const FATAL_SENTENCE = { amara: " You had promised her that the vent would stay shut, and it didn't, and she wrote it in the log herself.", lena: " When there was one medical line for two patients, you gave it to her." };
 const restated = /other patient died|still breathing/;
 assert.equal(out.promiseDeaths.length, 6, "promise-death cases missing");
 for (const c of out.promiseDeaths) {
@@ -137,13 +137,13 @@ for (const c of out.promiseDeaths) {
   }
 }
 expectOrder(out.dense, "dense");
-assert.ok(out.eliasReceipt[ORDER.indexOf("elias")].includes("said that the vault was full anyway.") && !out.eliasDeadReceipt[ORDER.indexOf("elias")].includes("occupied sections"), "Elias custody receipt: wrong word, or a dead Elias still counts");
+assert.ok(out.eliasReceipt[ORDER.indexOf("elias")].includes("said that the vault was full anyway.") && !out.eliasDeadReceipt[ORDER.indexOf("elias")].includes("who was sleeping there"), "Elias custody receipt: wrong word, or a dead Elias still counts");
 for (const label of ["selaNotAttended", "selaNoHour"]) assert.ok(!out[label][ORDER.indexOf("sela")].includes("at yellow"), `${label}: yellow line printed without her lamp hour`);
 const dense = out.dense.join("\n");
-for (const needle of ["treatment stopped, by order", "you were the one who stayed", "Rourke went into his count by name", "until you had the seal mended properly", "He approved the vent", "justification field blank", "the ship first", "fault report, root cause under it", "eats the paste in company", "the living come first, and he held", "living things matter", "who you keep close", "error bars", "still argues with a dead star catalog", "took it as gospel", "spoke once, at yellow", "neither of you secures the other a place", "second physical key", "relay core online", "one directed burst", "power stayed hers", "last private hour of the run was hers", "counted who in the habitation ring paid for it", "succession notes are in your keeping", "said in your voice beside her"]) {
+for (const needle of ["treatment stopped, by order", "you were the one who stayed", "You had Rourke put on his list, by name", "until you had the seal mended properly", "He agreed with you about opening the lower ring", "nothing written under REASON", "that the ship came first", "the number, and the reason for it", "eats the paste with everybody else", "that the living come first, and it was enough for him", "living things matter", "who your favorites are", "he never got to check them", "still argues with a dead star catalog", "through both of their logs together", "You sat with her once at yellow", "so that it's in the log, that neither of you", "the second key to the vault", "fuel that the ship still misses", "could send was hers", "was hers to say", "last private hour of the run was hers", "counted who had been cold because of it", "You have her succession notes", "You read her one line out of the vault's list"]) {
   assert.ok(dense.includes(needle), `dense: missing "${needle}"`);
 }
-for (const [needle, owner] of [["Rourke went into his count", "tomas"], ["fault report", "mira"], ["took it as gospel", "vess"], ["who you keep close", "amara"], ["succession notes", "lena"], ["vault manifest", "sela"]]) {
+for (const [needle, owner] of [["You had Rourke put on his list", "tomas"], ["in the log her way", "mira"], ["through both of their logs together", "vess"], ["who your favorites are", "amara"], ["succession notes", "lena"], ["the vault's list", "sela"]]) {
   assert.equal(out.dense.filter(p => p.includes(needle)).length, 1, `dense: "${needle}" should appear in exactly one paragraph`);
   assert.ok(out.dense[ORDER.indexOf(owner)].includes(needle), `dense: "${needle}" should sit in ${owner}'s paragraph`);
 }

@@ -1170,7 +1170,7 @@ const CREW_MARK_WORDS = {
   lena: [
     [["watched_vent", "She watched you vent the lower ring."]],
     [["dying_held", "She said the sex did not change the math, and that she was glad it happened."],
-      ["held_only", "You stayed present without the rest."],
+      ["held_only", "You held her hand one night, and only that."],
       ["declined", "She offered; you stepped back."]],
     [["pursuit_declined", "She asked a second time; you would not spend the last dose."]]
   ],
@@ -1183,8 +1183,8 @@ const CREW_MARK_WORDS = {
     [["watched_stop", "She looked away when you ordered Rourke's treatment stopped."]],
     [["people_first", "At the schematic you told her people come first."],
       ["drive_first", "At the schematic you told her the ship comes first."]],
-    [["held_only", "You told her you cared, and that the chain of command came first that night."],
-      ["declined", "She asked for one honest hour, and you said no, quickly."]],
+    [["held_only", "You told her that you cared about her, and that you gave her orders, so not that night."],
+      ["declined", "She asked you for one honest hour, and you said no, quickly."]],
     [["pursuit_declined", "She asked a second time; you would not make the record public."]]
   ],
   tomas: [
@@ -1196,10 +1196,10 @@ const CREW_MARK_WORDS = {
       ["warned", "He told you he was close to breaking."]]
   ],
   amara: [
-    [["plants_matter", "She heard you say living things matter."],
-      ["math_first", "She heard you put the math first."]],
-    [["held_only", "You wanted her company without sex that night, and said so."],
-      ["declined", "She asked if you wanted her; you said no and kept the line clean."]],
+    [["plants_matter", "She heard you say that living things matter."],
+      ["math_first", "She heard you say that the numbers came first."]],
+    [["held_only", "You told her that you wanted her company that night, and not sex."],
+      ["declined", "She asked if you wanted her; you said no."]],
     [["privacy_left", "You left her and Tomas the hour they had claimed."],
       ["interrupted", "You walked in on her and Tomas and asked them to stop."]],
     [["pursuit_declined", "She asked a second time; you would not claim the vent delay."]]
@@ -1210,13 +1210,13 @@ const CREW_MARK_WORDS = {
   ],
   sela: [
     [["spoken", "She spoke to you at her yellow circle."]],
-    [["held_only", "You sat with the ritual and made no further claim."],
+    [["held_only", "You sat with her while she said the names, and only that."],
       ["declined", "She asked, in complete sentences; you did not take it further."]],
     [["pursuit_declined", "She asked a second time; you refused the vault vow."]]
   ],
   vess: [
-    [["accepted", "She offered the attempt and you accepted; power stayed hers."],
-      ["declined", "She offered the attempt once; you declined, and she did not ask again."]]
+    [["accepted", "She asked you to try it with her, and you said yes; how far it went was hers to say."],
+      ["declined", "She asked you once to try it with her; you said no, and she didn't ask again."]]
   ]
 };
 function crewMarkWords(key) {
@@ -1365,40 +1365,40 @@ function whatRemainsDeathClause(key, cause) {
   const name = crew[key] ? crew[key].first : key;
   switch (cause) {
     case "died with company":
-      return `${name} died with company`;
+      return `${name} died with you beside him`;
     case "ordered to stop treatment":
-      return `${name} died after treatment was ordered stopped`;
+      return `${name} died after you had the treatment stopped`;
     case "attempted rescue, still died":
-      return `${name} died during the attempted rescue`;
+      return `${name} died while you were trying to save him`;
     case "died in silence while orders waited":
-      return `${name} died in silence while orders waited`;
+      return `${name} died while everybody waited for you to say something`;
     case "died while command was taken":
-      return `${name} died while command was taken`;
+      return `${name} died while you gave your first orders`;
     case "vented with the lower ring":
-      return `${name} died when the lower ring was vented`;
+      return `${name} died when the lower ring was opened to space`;
     case "vented at twenty":
-      return `${name} died when the lower ring was vented; she was twenty`;
+      return `${name} died when the lower ring was opened to space; she was twenty`;
     case "resources diverted to the vault":
-      return `${name} died after medical power was diverted to the vault`;
+      return `${name} died after the power for her treatment went to the vault`;
     // SUN-BLEAK-ENDING-HONESTY-01: this cause is written only after the Commander kept the packs and
     // power committed elsewhere at act3_lethal_lena_clock, so the clause names that order.
     case "kept working until the clock ran out":
-      return `${name} died finishing the watch, with the packs and power kept elsewhere`;
+      return `${name} died finishing her watch, after you kept the packs and the power for something else`;
     case "refused the order and paid for it":
       return `${name} died after refusing the order`;
     case "went back for the living and did not return":
       return `${name} died saving the annex, when his air ran out`;
     // SUN-BLEAK-ENDING-HONESTY-01: written only when the Commander sealed B-four with Elias inside.
     case "held the line":
-      return `${name} died sealed into Station B-four`;
+      return `${name} died holding a door, after you had it sealed`;
     case "would not leave the board":
       return `${name} died after refusing to leave the board`;
     case "finished the repair":
       return `${name} finished the repair and died`;
     case "lost the shared medical line to Lena":
-      return `${name} died when the shared medical line moved to Lena`;
+      return `${name} died when the one medical line went to Lena`;
     case "vented breathing in the service pocket":
-      return `${name} died breathing when the service pocket was vented`;
+      return `${name} died when you opened the end of the service run to space`;
     // SUN-LEFT-BEHIND-01: a rescue refused.
     case "left on the annex":
     case "left in the blister":
@@ -1434,41 +1434,41 @@ function whatRemainsDeathFacts() {
 
 function whatRemainsCrisisFact() {
   const vaultClauses = {
-    behind: "At the vault fault, the ring was left to freeze and everybody moved in behind the vault", // SUN-BEHIND-VAULT-01
-    future: "At the vault fault, the restart package was kept and habitation paid the cost",
-    living: "At the vault fault, habitation was protected and the embryo count fell",
-    split: "At the vault fault, both habitation and the restart package were degraded"
+    behind: "When there was only power for the vault or the people, everybody moved in behind the vault, and the ring froze", // SUN-BEHIND-VAULT-01
+    future: "When there was only power for the vault or the people, the vault got it, and the people were cold",
+    living: "When there was only power for the vault or the people, the people got it, and some of the vault was lost",
+    split: "When there was only power for the vault or the people, you shared it out, and there was too little for either"
   };
   const breathClauses = {
-    racks: "the biofilm ended with sterile filters and outer embryo racks stripped into the air loop",
-    trunks: "the biofilm ended with crew clearing the contaminated scrubber trunks by hand",
-    garden: "the biofilm ended with the hydroponics garden converted into a disposable scrubber",
-    blacksleep: "the biofilm ended with the vulnerable in controlled black sleep while Lena managed the loop awake",
-    bath: "the biofilm ended with all the ship's air bubbled through the baths", // SUN-REBUILD-SHIP-01
-    alone: "the biofilm ended with you alone in the scrubber trunks for three days", // SUN-CRISIS-BRANCHES-01
-    oneroom: "the biofilm ended with the loop opened to space and everybody aboard in the galley",
-    bled: "the biofilm ended with six days on suit tanks, bled by hand on the hour",
-    hearing: "the biofilm ended with everybody aboard taking ten minutes at a time in the scrubber trunks", // SUN-COMMANDER-PAST-01
-    sitdown: "the biofilm ended with everybody sitting down for three days, until it starved",
-    doors: "the biofilm ended with the ship emptied and cleaned one room at a time",
-    window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
+    racks: "when the air went bad, it was cleaned with filters and outer racks from the vault",
+    trunks: "when the air went bad, the crew went into the ducts and scraped them clean by hand",
+    garden: "when the air went bad, the whole garden was used up to clean it",
+    blacksleep: "when the air went bad, the weakest were put to sleep until it was clean, and Lena stayed awake to run it",
+    bath: "when the air went bad, all of it was bubbled through the baths", // SUN-REBUILD-SHIP-01
+    alone: "when the air went bad, you went into the ducts alone for three days", // SUN-CRISIS-BRANCHES-01
+    oneroom: "when the air went bad, the ducts were opened to space, with everybody aboard in the galley",
+    bled: "when the air went bad, everybody lived on suit tanks for six days",
+    hearing: "when the air went bad, everybody aboard took ten minutes at a time in the ducts", // SUN-COMMANDER-PAST-01
+    sitdown: "when the air went bad, everybody sat still for three days, and starved what was growing in it",
+    doors: "when the air went bad, the ship was emptied and cleaned, one room at a time",
+    window: "when the air went bad, a vent was opened at each end of the ship, and a dry wind went through"
   };
   const custodyClauses = {
-    possession: state.flags.vault_sacrifice === "behind" ? "the thermal-spine overload ended with the heat dumped through that same ring, with people asleep at the near end of it" // SUN-BEHIND-VAULT-01
+    possession: state.flags.vault_sacrifice === "behind" ? "when the ship overheated, the heat was sent through that same ring, with people asleep at the near end of it" // SUN-BEHIND-VAULT-01
       : ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 // SUN-OPEN-PATHS-01
-      ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
-      : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
-    thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
-    severed: "the thermal-spine overload ended with Mira severing the fused junction and carrying the cold-radiation injury",
-    shared: "the thermal-spine overload ended with Sela holding the second physical key",
-    bath: "the thermal-spine overload ended with the vault's heat run off into the baths", // SUN-REBUILD-SHIP-01
-    alone: "the thermal-spine overload ended with you outside, cutting the fused junction by hand", // SUN-CRISIS-BRANCHES-01
-    steam: "the thermal-spine overload ended with two-thirds of the water boiled off into space",
-    shares: "the thermal-spine overload ended with the heat shared out by hand, a little to every room",
-    ruling: "the thermal-spine overload ended with a hearing, and a ruling that the vault and the ring would each take a part", // SUN-COMMANDER-PAST-01
-    tearun: "the thermal-spine overload ended with the heat let out through a crawlway that was never on the plans",
-    rolled: "the thermal-spine overload ended with the ship rolled for four days, so that the dark took the heat",
-    asked: "the thermal-spine overload ended with the heat run through eleven tons of ice that everybody knew about but you"
+      ? "when the ship overheated, the heat was sent through the ring where the crew slept, and the vault kept what it had left"
+      : "when the ship overheated, the heat was sent through the ring where the crew slept, and the vault stayed whole",
+    thawed: "when the ship overheated, the vault's outer racks were thawed to take the heat",
+    severed: "when the ship overheated, Mira cut the melted junction by hand, and the cold of it hurt her for good",
+    shared: "when the ship overheated, Sela was given the second key to the vault",
+    bath: "when the ship overheated, the vault's heat was run off into the baths", // SUN-REBUILD-SHIP-01
+    alone: "when the ship overheated, you went outside and cut the melted junction by hand", // SUN-CRISIS-BRANCHES-01
+    steam: "when the ship overheated, two-thirds of the water was boiled off into space",
+    shares: "when the ship overheated, the heat was shared out by hand, a little to every room",
+    ruling: "when the ship overheated, there was a hearing, and the vault and the ring each took a part of the heat", // SUN-COMMANDER-PAST-01
+    tearun: "when the ship overheated, the heat was let out through a crawlway that was never on the plans",
+    rolled: "when the ship overheated, the ship was rolled for four days, so that the dark took the heat",
+    asked: "when the ship overheated, the heat went into eleven tons of ice that everybody knew about but you"
   };
   const clauses = [];
   const vault = vaultClauses[state.flags.vault_sacrifice];
@@ -1516,37 +1516,37 @@ function whatRemainsPromiseLine(owner) {
   // carries the death and its cause, so the promise line says only that the promise broke.
   const lines = {
     amara: {
-      kept: "At the service-pocket test, the vent stayed shut until the reader came out breathing.",
-      broken: "At the service-pocket test, the pocket was vented while the reader was still breathing.",
-      fatal: "At the service-pocket test, the vent did not stay shut."
+      kept: "You promised Amara that nobody breathing would be vented, and you kept the vent shut until everybody was out.",
+      broken: "You promised Amara that nobody breathing would be vented, and you opened the vent with somebody still in there.",
+      fatal: "You promised Amara that the vent would stay shut, and it didn't."
     },
     tomas: {
-      kept: "At the crisis, the living received the mercy promised to Tomas.",
+      kept: "You promised Tomas that the living would come first, and they did.",
       broken: state.crisisPath === "breath"
-        ? "At the crisis, the outer embryo racks were spared while crew went into the trunks."
-        : "At the custody test, the inhabited ring paid to keep the vault as possession."
+        ? "You promised Tomas that the living would come first, and then you spared the vault's racks and sent the crew into the ducts."
+        : "You promised Tomas that the living would come first, and then you sent the heat through the ring where they slept."
     },
     lena: {
-      kept: "At the shared-line test, the medical line stayed with the other patient.",
-      broken: "At the shared-line test, the medical line moved to Lena and the other patient died.",
-      fatal: "At the shared-line test, the medical line did not stay with the other patient."
+      kept: "When there was one medical line for two patients, you kept your promise to Lena, and the other one got it.",
+      broken: "When there was one medical line for two patients, you broke your promise to Lena and gave it to her, and the other patient died.",
+      fatal: "You promised Lena that the medical line would stay with the other patient, and it didn't."
     },
     sela: {
-      kept: "At the petition test, Sela was not made the price of the crew's fear.",
-      broken: "At the petition test, the room was allowed to put its fear on Sela."
+      kept: "When frightened people wanted Sela's job taken away from her, you stood between them.",
+      broken: "When frightened people wanted Sela's job taken away from her, you let them have it."
     },
     mira: {
-      kept: "The Earth-era directive binding was refused; authority stayed with the living.",
-      broken: "The ark was rebound to Earth-era directives written by the dead."
+      kept: "The ship asked to go back to the founders' rules, and you said no; whoever is alive decides.",
+      broken: "You let the ship go back to the founders' rules; everybody who wrote them is dead."
     }
   };
   if (owner === "elias") {
-    if (result === "kept") return "The complete Deck Four record went to Elias first.";
+    if (result === "kept") return "You took the Deck Four recording to Elias first, all of it, as you had promised.";
     if (state.flags.prom_deck4_edited) {
-      return "Elias received an edited Deck Four record after it entered the general log.";
+      return "You let everybody read the Deck Four recording with the worst of it taken out, and Elias found out with the rest.";
     }
     if (state.flags.prom_deck4_buried) {
-      return "The Deck Four record was buried; Elias later heard it from the ship.";
+      return "You told nobody about the Deck Four recording; Elias heard it later, from the ship.";
     }
     return null;
   }
@@ -1637,38 +1637,38 @@ function crewEpilogues() {
   const cause = (k) => state.deathCause[k];
   const gone = (k) => `${crew[k] ? crew[k].first : k} was dead when the run ended.`;
   // SUN-ROMANCE-ENDINGS-REACH-01: a partner who stayed after the junction hour had the last one.
-  const lastHour = (k, her) => lastPrivateHour() === k ? ` The last private hour of the run was ${her}.`
+  const lastHour = (k, her) => lastPrivateHour() === k ? ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
   const out = [];
 
   // Rourke: the opening dead. SUN-BLEAK-ENDING-HONESTY-01 (decision 21): his death and its cause are
   // the reflection line's; the paragraph opens on him, like the others, with his crew-sheet fact.
-  if (dead("rourke")) out.push(`Rourke was dead when the run ended. He had been docking crew, and knew the ship better than most; the rest of the crew learned it without him.${{ arrived: ` He let twelve people in at door six. The ship has it written down.`, crew: ` He opened door six for twelve people, and the crew know it now.`, lit: ` He opened door six for twelve people. You know it, and you've told nobody. The lamp's still lit.` }[state.flags.night_door] || ""}`);
+  if (dead("rourke")) out.push(`Rourke was dead when the run ended. ${toldEnding("remains_rourke")}${{ arrived: ` He let twelve people in at door six. The ship has it written down.`, crew: ` He opened door six for twelve people, and the crew know it now.`, lit: ` He opened door six for twelve people. You know it, and you've told nobody. The lamp's still lit.` }[state.flags.night_door] || ""}`);
 
   // Lena — a clinical fact and one detail.
   {
     let p;
     if (dead("lena")) {
       p = gone("lena");
-      if (cause("lena") === "kept working until the clock ran out") p += ` Every treatment entry was complete except the one under her own name; the last line in the active chart was an unfinished set of observations on someone else.`;
+      if (cause("lena") === "kept working until the clock ran out") p += ` She had finished everybody's chart but her own; the last thing she wrote was about somebody else.`;
     } else {
       // SUN-BLEAK-ENDING-HONESTY-01: every living Lena gave her own prognosis at aftermath (not
       // reversible; months, not years). The trauma circuit or the cradle bus keeps her functional
       // and clears state.dying.lena, but reverses nothing, so the clock she charted still runs.
-      p = `Lena was alive when the run ended, on a clock she had charted herself.`;
+      p = `Lena was alive when the run ended, ${toldEnding("remains_lena")}`;
     }
     // SUN-FLAG-PAYOFFS-01: the succession notes from offshift_lena (lena_notes).
-    if (f.lena_notes) p += dead("lena") || endingAhead() === "The Quiet Ship" ? ` Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.` : ` Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.`;
-    if (f.rourke === "stopped") p += ` Rourke's chart still reads treatment stopped, by order; the prognosis under it was hers, and she never amended either line.`;
-    else if (f.rourke === "tried") p += ` She worked on Rourke for forty-three minutes past her own call.`;
-    if (state.promises.lena === "kept") p += ` When the one line that holds a crashing patient was tested, it stayed with the other patient.`;
-    else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When the one line that holds a crashing patient was tested, it moved to her.` : ` When the one line that holds a crashing patient was tested, it moved to her, and the other patient died.`;
+    if (f.lena_notes) p += dead("lena") || endingAhead() === "The Quiet Ship" ? ` You had her succession notes, for whoever would do her job next, in her handwriting.` : ` You have her succession notes, for whoever does her job next, in her handwriting; the thinner folder is about herself, and it still says no last dose.`;
+    if (f.rourke === "stopped") p += ` Rourke's chart still says "treatment stopped, by order"; she never changed it, or what she had written under it.`;
+    else if (f.rourke === "tried") p += ` She worked on Rourke for forty-three minutes after she knew that it was no good.`;
+    if (state.promises.lena === "kept") p += ` When there was one medical line for two patients, you left it with the other patient, as she had asked.`;
+    else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When there was one medical line for two patients, you gave it to her.` : ` When there was one medical line for two patients, you gave it to her, and the other patient died.`;
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
-    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You stayed present one night without the rest, and you kissed her on another.` : ` You stayed present without the rest.`;
-    else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
+    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You held her hand one night, and only that, and you kissed her on another.` : ` You held her hand one night, and only that.`;
+    else if (hasMark("lena", "declined")) p += ` She asked you to stay once, and you didn't.`;
     p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena") + homeRemainsLine("lena") + bathRemainsLine("lena"); // SUN-ROMANCES-01
-    if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
+    if (f.pair_triage === "chart") p += ` You said that Rourke didn't belong on her list, because it was for the living.`;
     p += livesRemainsLine("lena"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("lena"); p += hourRemainsLine("lena");
     p += lastHour("lena", "hers");
@@ -1678,24 +1678,24 @@ function crewEpilogues() {
   // Elias — by what he covers.
   {
     let p;
-    if (dead("elias")) p = `${gone("elias")} The corridors he covered have no one counting them.`;
-    else p = `Elias was still counting exits when the run ended.`;
+    if (dead("elias")) p = `${gone("elias")} Nobody counts the doors on his round now.`;
+    else p = `Elias was alive when the run ended, ${toldEnding("remains_elias")}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
     // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
     // she is not. That holds because Sela's one death (vent, scenes-02) comes before the vault face;
     // sun-playerflow-flag-payoffs-checks fails if a Sela death site becomes reachable after it.
     if (f.vault_face_read && dead("sela")) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
-    if (hasMark("elias", "approved_vent")) p += ` He approved the vent.`;
+    if (hasMark("elias", "approved_vent")) p += ` He agreed with you about opening the lower ring.`;
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
-    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside ${gaveOther("panel") ? "a panel out of your cabin" : "half a patch"}.`;
+    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, ${gaveOther("panel") ? "beside a panel out of your cabin" : "because the patch was only half done"}.`;
     if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
-    if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
-    else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
-    else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
+    if (state.promises.elias === "kept") p += ` You took him the Deck Four recording before anybody else, as you had promised.`;
+    else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He read the Deck Four recording when everybody did, with the worst of it taken out.`;
+    else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` You never told him about the Deck Four recording; he heard it from the ship.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
-    else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was full anyway.`;
+    else if (f.pair_seal === "bulkhead") p += ` On the galley slate, what the Deck 4 repair cost is down under one word: bulkhead.`;
+    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When you sent the heat through the ring to save the vault, he counted who was sleeping there, and said that the vault was full anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias"); p += hourRemainsLine("elias");
     p += lastHour("elias", "his");
@@ -1708,24 +1708,24 @@ function crewEpilogues() {
     if (dead("mira")) {
       p = gone("mira");
       if (cause("mira") === "finished the repair") p += ` The repair outlasted her.`;
-      else if (cause("mira") === "would not leave the board") p += ` The board was still hers when the bay sealed.`;
+      else if (cause("mira") === "would not leave the board") p += ` She was still at her board when the doors shut.`;
       else p += f.patch === "failed" ? ` Deck 4 did not hold in the last turn.` : ` What she rebuilt was still holding.`;
     } else {
-      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold in the last turn" : ", and what she rebuilt was still holding"}.`;
+      p = `Mira was alive when the run ended${f.patch === "failed" ? "; Deck 4 did not hold in the last turn" : ", and " + toldEnding("remains_mira")}.`;
     }
-    if (f.custody_answer === "severed") p += ` She cut the fused junction in the unpressurized skin and carried the cold after.`;
-    else if (f.changeorders === "logged") p += ` The change orders went in the log with the justification field blank.`;
-    else if (f.changeorders === "buried") p += ` The change orders stayed buried.`;
-    if (hasMark("mira", "drive_first")) p += ` At the board she held you to the answer you gave her at the schematic: the ship first.`;
-    else if (hasMark("mira", "people_first")) p += ` At the board she read your answer back: a person, and also the repair.`;
-    if (state.promises.mira === "kept") p += ` The binding to the dead's directives was refused, and the interlocks were cleared of their signatures.`;
-    else if (state.promises.mira === "broken") p += ` The ark was rebound to directives written by the dead; the ration boards recalculated under signatures eight years old.`;
-    if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question she could not verify from the trace` : ``}.`;
-    else if (hasMark("mira", "held_only")) p += ` You told her you cared, and that the chain of command came first that night.`;
-    else if (hasMark("mira", "declined")) p += ` She asked for one honest hour, and you said no, quickly.`;
+    if (f.custody_answer === "severed") p += ` She cut the melted junction by hand, out in the cold, and it hurt her for good.`;
+    else if (f.changeorders === "logged") p += ` The papers that show the launch was moved up went into the log, with nothing written under REASON.`;
+    else if (f.changeorders === "buried") p += ` You kept the papers that show the launch was moved up out of the log.`;
+    if (hasMark("mira", "drive_first")) p += ` You had told her early on that the ship came first, and at her board she held you to it.`;
+    else if (hasMark("mira", "people_first")) p += ` You had told her early on that she was a person, and not only the repair, and at her board she reminded you.`;
+    if (state.promises.mira === "kept") p += ` You said no to the founders' rules, and she took their names off every lock.`;
+    else if (state.promises.mira === "broken") p += ` You let the founders' rules run the ship, and she watched the rations change that night.`;
+    if (state.romance.mira) p += ` You had sex with her${f.mira_root_cause ? `, and she asked you the one question that she had no way to look up` : ``}.`;
+    else if (hasMark("mira", "held_only")) p += ` You told her that you cared about her, and that you gave her orders, so not that night.`;
+    else if (hasMark("mira", "declined")) p += ` She asked you for one honest hour, and you said no, quickly.`;
     p += dateRemainsLine("mira") + closeRemainsLine("mira") + quarrelRemainsLine("mira") + homeRemainsLine("mira") + bathRemainsLine("mira");
-    if (f.pair_burn === "finding") p += rootCause ? ` The reckoning burn is logged as her fault report, root cause under it.` : ` The reckoning burn is logged as her finding: ninety-four, nothing under it.`;
-    else if (f.pair_burn === "both") p += ` The reckoning burn stands in two logs that disagree.`;
+    if (f.pair_burn === "finding") p += rootCause ? ` The long burn is in the log her way: the number, and the reason for it.` : ` The long burn is in the log her way: ninety-four percent, and that's all.`;
+    else if (f.pair_burn === "both") p += ` The long burn is in the log both ways, hers and Jiro's, and they don't agree.`;
     p += livesRemainsLine("mira"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("mira"); p += hourRemainsLine("mira");
     p += lastHour("mira", "hers");
@@ -1738,25 +1738,25 @@ function crewEpilogues() {
   } else {
     let p;
     const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
-    if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
-    else if (bare) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
-    else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He had tasted the soil bare-handed before planting; nobody commented." : "He still tastes the soil bare-handed before planting; nobody comments."}`;
-    if (f.trays_dead && f.tomas_scapegoated) p += ` The trays died in the rushed catch, and the room held him responsible.`;
-    else if (f.trays_dead && f.manifest_lie) p += ` The trays died in the rushed catch; the manifest logged what he ate as breach loss.`;
-    else if (f.trays_dead) p += ` The trays died in the rushed catch; the manifest told the truth about it.`;
-    else if (f.stores === "seize") p += ` The private stores were seized before he came aboard.`;
-    else if (f.stores === "vote") p += ` The stores were put to a vote he was not aboard for.`;
-    if (f.tomas === "living") p += ` When he asked, you told him the living come first, and he held.`;
-    else if (f.tomas === "future") p += ` When he asked, you told him the future is what justifies this; his calm came back all at once, and he did not argue.`;
-    else if (f.tomas === "hold") p += ` When he asked, you asked him to hold on a little longer, and he held.`;
+    if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
+    else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
+    else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
+    if (f.trays_dead && f.tomas_scapegoated) p += ` His trays were lost when the annex was caught in a hurry, and people blamed him for it.`;
+    else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says that they were lost in the breach.`;
+    else if (f.trays_dead) p += ` His trays were lost when the annex was caught in a hurry, and the log says so.`;
+    else if (f.stores === "seize") p += ` You had taken everybody's private food before he came aboard.`;
+    else if (f.stores === "vote") p += ` The others had voted for one common store before he came aboard.`;
+    if (f.tomas === "living") p += ` When he asked, you told him that the living come first, and it was enough for him.`;
+    else if (f.tomas === "future") p += ` When he asked, you told him that the future was worth it; he went very calm, and he didn't argue.`;
+    else if (f.tomas === "hold") p += ` When he asked, you told him to hold on a little longer, and he did.`;
     const tomasTest = tomasCrisisResult();
-    if (tomasTest === "kept") p += ` At the crisis the living got the mercy; he counted the cost.`;
-    else if (tomasTest === "broken" && state.crisisPath === "custody") p += ` At the custody test the inhabited ring paid to keep the vault, and he counted who paid.`;
-    else if (tomasTest === "broken") p += ` At the crisis the outer embryo racks were spared while crew went into the trunks, and he counted who was sent.`;
-    else if (f.vault_sacrifice === "future") p += ` The vault had already been kept when the annex docked; he counted who in the habitation ring paid for it.`;
-    if (f.pair_triage === "count") p += ` Rourke went into his count by name.`;
-    else if (f.pair_seal === "names") p += ` The Deck 4 feedstock went on his slate under names.`;
-    else if (f.pair_grudge) p += ` He and Jiro settled the aft-trunk account without an apology.`;
+    if (tomasTest === "kept") p += ` You had promised him that the living would come first, and they did; he counted what it cost.`;
+    else if (tomasTest === "broken" && state.crisisPath === "custody") p += ` You had promised him that the living would come first, and then you sent the heat through the ring; he counted who was in there.`;
+    else if (tomasTest === "broken") p += ` You had promised him that the living would come first, and then you spared the vault and sent the crew into the ducts; he counted who went.`;
+    else if (f.vault_sacrifice === "future") p += ` The power had gone to the vault before he came aboard; he counted who had been cold because of it.`;
+    if (f.pair_triage === "count") p += ` You had Rourke put on his list, by name.`;
+    else if (f.pair_seal === "names") p += ` What the Deck 4 repair cost is on his slate, under people's names.`;
+    else if (f.pair_grudge) p += ` He and Jiro stopped fighting about the aft duct, and nobody said sorry.`;
     p += livesRemainsLine("tomas"); p += hourRemainsLine("tomas"); // SUN-CREW-LIVES-01
     p += lastHour("tomas", "his");
     out.push(p);
@@ -1765,22 +1765,22 @@ function crewEpilogues() {
   // Amara — what she tended and who she owed.
   {
     let p;
-    const green = f.breath_answer === "garden" ? "had gone into the air loop as a filter that would die with the biofilm"
-      : f.hydro === "full" ? "was still full" : f.hydro === "minimal" ? "was running minimal" : f.hydro === "rebuild" ? "was being rebuilt" : null;
-    if (dead("amara")) p = `${gone("amara")}${green ? ` The green she tended ${green}${f.breath_answer === "garden" ? "" : " without her"}.` : ``}`;
-    else p = `Amara was alive when the run ended${green ? `; the green she tended ${green}` : ``}.`;
-    if (hasMark("amara", "math_first")) p += ` She heard you put the math first.`;
-    else if (hasMark("amara", "plants_matter")) p += ` She heard you say living things matter.`;
-    if (f.amara_vent_delayed) p += ` One cycle of a contaminated vent was delayed on her account.`;
-    if (state.promises.amara === "kept") p += ` The pocket vent stayed shut until the reader came out breathing.`;
-    else if (state.promises.amara === "broken") p += whatRemainsPromiseCausedDeath("amara") ? ` The pocket vent did not stay shut, and she logged it herself, every field, exact.` : ` The pocket was vented with the reader still breathing.`;
+    const green = f.breath_answer === "garden" ? "had been used up to clean the air"
+      : f.hydro === "full" ? "was still full" : f.hydro === "minimal" ? "was down to a few racks" : f.hydro === "rebuild" ? "was being rebuilt" : null;
+    if (dead("amara")) p = `${gone("amara")}${green ? ` Her garden ${green}${f.breath_answer === "garden" ? "" : " without her"}.` : ``}`;
+    else p = `Amara was alive when the run ended${green ? `, and her garden ${green}` : ``}.`;
+    if (hasMark("amara", "math_first")) p += ` She heard you say that the numbers came first.`;
+    else if (hasMark("amara", "plants_matter")) p += ` She heard you say that living things matter.`;
+    if (f.amara_vent_delayed) p += ` You kept a vent shut for her once, and put your name on it.`;
+    if (state.promises.amara === "kept") p += ` You had promised her that nobody breathing would be vented, and you kept the vent shut until everybody was out.`;
+    else if (state.promises.amara === "broken") p += whatRemainsPromiseCausedDeath("amara") ? ` You had promised her that the vent would stay shut, and it didn't, and she wrote it in the log herself.` : ` You had promised her that nobody breathing would be vented, and you opened the vent with somebody still in there.`;
     if (state.romance.amara) p += ` She asked if you wanted her; you said yes and meant it${f.amara_page ? `, and she opened her ledger to your page` : ``}.`;
     else if (state.romance.amara_tomas) p += ` You walked in on her and Tomas, and stayed.`;
-    else if (hasMark("amara", "held_only")) p += ` You wanted her company without sex that night, and said so.`;
-    else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no and kept the line clean.`;
+    else if (hasMark("amara", "held_only")) p += ` You told her that you wanted her company that night, and not sex.`;
+    else if (hasMark("amara", "declined")) p += ` She asked if you wanted her; you said no.`;
     p += dateRemainsLine("amara") + closeRemainsLine("amara") + quarrelRemainsLine("amara") + homeRemainsLine("amara") + bathRemainsLine("amara");
     if (f.amara_rows) p += { arrival: ` Her last spare lamp went to the barley, so that something would get there growing.`, table: ` Her last spare lamp went to a pepper plant, so that people would want to get there.`, both: ` You hung her last spare lamp between the barley and the pepper.` }[f.amara_rows] || ``;
-    if (f.pair_favor) p += ` She said aloud who you keep close.`;
+    if (f.pair_favor) p += ` She told you out loud who your favorites are.`;
     p += livesRemainsLine("amara"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("amara"); p += hourRemainsLine("amara");
     p += lastHour("amara", "hers");
@@ -1792,15 +1792,15 @@ function crewEpilogues() {
     out.push(leftBehind("jiro") ? leftEpilogue("jiro") : `Jiro was never cut out of the blister.`);
   } else {
     let p;
-    if (dead("jiro")) p = `${gone("jiro")} His final position is logged.`;
-    else p = `Jiro saw the run end with the ship where he said it was, inside his bar.`;
-    if (f.burn_unverified) p += ` There is a burn in the ship's history he never got to verify; it lives in the error bars.`;
+    if (dead("jiro")) p = `${gone("jiro")} His last position is in the log.`;
+    else p = `Jiro was alive when the run ended, ${toldEnding("remains_jiro")}`;
+    if (f.burn_unverified) p += ` You burned once on old numbers of his, and he never got to check them.`;
     if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He used to argue with a dead star catalog, and win.` : ` He still argues with a dead star catalog, and still wins.`;
-    if (f.pair_burn === "width") p += ` The reckoning burn is logged as his width, nothing under it.`;
-    if (f.pair_fix === "fix") p += ` The tracker board carries his fix alone.`;
-    if (f.jiro_gap === "marked") p += ` One fix in his log is marked "estimated," in his own hand.`;
-    else if (f.jiro_gap === "kept") p += ` He told you about the one fix he never took, and it went no further.`;
-    else if (f.jiro_gap === "watch") p += ` You ran the four o'clock fix, badly, so that he could sleep.`;
+    if (f.pair_burn === "width") p += ` The long burn is in the log his way: how far, to the meter.`;
+    if (f.pair_fix === "fix") p += ` You fly by his numbers, and not by Vess's.`;
+    if (f.jiro_gap === "marked") p += ` One position in his log is marked "estimated," in his own writing.`;
+    else if (f.jiro_gap === "kept") p += ` He told you about the one position that he made up, and you told nobody.`;
+    else if (f.jiro_gap === "watch") p += ` You worked out the four o'clock position for him, badly, so that he could sleep.`;
     p += livesRemainsLine("jiro"); p += hourRemainsLine("jiro"); // SUN-CREW-LIVES-02
     p += lastHour("jiro", "his");
     out.push(p);
@@ -1815,32 +1815,32 @@ function crewEpilogues() {
       (lateHour("sela") && LATE_HOURS.sela.open() && (LATE_HOURS.sela.done() || isAlive("sela")));
     const atYellow = hasMark("sela", "spoken") && selaHour;
     if (dead("sela")) {
-      p = `${gone("sela")}${atYellow ? ` She had spoken once, at yellow, before that.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` Before that, she spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
+      p = `${gone("sela")}${atYellow ? ` You sat with her once at yellow, when she said the names.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She told you once what her yellow circles were, and you listened.` : ``}`;
       // SUN-BLEAK-ENDING-HONESTY-01: one fact for a Sela the vent took before she spoke (the vent is her
       // only death site): the circle the vent screen leaves above the sealed bulkhead, or what
       // sun_payoff's order did to the circles.
       if (p === gone("sela") && cause("sela") === "vented at twenty") p += f.sun_doctrine === "scrubbed"
-        ? ` Her yellow circles were ordered painted over.`
-        : ` Her last yellow circle is still fixed above the sealed bulkhead.`;
+        ? ` You had her yellow circles painted over.`
+        : ` Her last yellow circle is still on the wall, above the door that was sealed.`;
     }
     // SUN-BLEAK-ENDING-HONESTY-01: the amber lamp exists only in her hour, so it is cited only after it.
     // Without her hour, the circles the run showed at sun_payoff, as its doctrine answer left them.
-    else p = `Sela was alive when the run ended${selaHour ? `; the lamp still goes amber on schedule`
+    else p = `Sela was alive when the run ended${selaHour ? `, and she still lights the lamp every night`
       : f.sun_doctrine === "doctrine" ? `; nobody aboard could tell you anymore which of the yellow circles are hers`
-      : f.sun_doctrine === "scrubbed" ? `; her yellow circles were ordered painted over`
+      : f.sun_doctrine === "scrubbed" ? `, and you had her yellow circles painted over`
       : gaveOther("labels") ? `; her yellow circles are still up, and each of them says what it feeds`
-      : f.sun_doctrine === "silent" ? `; her yellow circles are still up, where you said that they could stay` : ``}.${atYellow ? ` She spoke once, at yellow, and was heard.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
+      : f.sun_doctrine === "silent" ? `; her yellow circles are still up, where you said that they could stay` : ``}.${atYellow ? ` You sat with her once at yellow, when she said the names.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She told you once what her yellow circles were, and you listened.` : ``}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
-    if (f.vault_face_read && !dead("sela")) p += ` One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.`;
-    if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` The vault vow was spoken to her and not to the ship.` : ` The vault vow was spoken where the ship could log it: neither of you secures the other a place.`;
-    else if (f.sela_vault_vow === "refused") p += ` The vault vow was refused.`;
-    if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She held the second physical key to the vault for as long as there was a vault.` : dead("sela") ? ` She held the second physical key to the vault.` : ` She holds the second physical key to the vault; no unilateral triage after that${state.romance.sela ? `, and where she was raised, that key is not a political instrument` : ``}.`;
-    if (state.promises.sela === "kept") p += ` When the petition named her, she was not given to it.`;
-    else if (state.promises.sela === "broken") p += ` When the petition named her, you gave the room what it asked for.`;
+    if (f.vault_face_read && !dead("sela")) p += ` You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.`;
+    if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` You promised her, and nobody else, that neither of you would ever put the other in the vault.` : ` You promised her out loud, so that it's in the log, that neither of you would ever put the other in the vault.`;
+    else if (f.sela_vault_vow === "refused") p += ` She asked you to promise that neither of you would ever put the other in the vault, and you said that you couldn't.`;
+    if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She had the second key to the vault for as long as there was a vault.` : dead("sela") ? ` She had the second key to the vault.` : ` She has the second key to the vault; nobody can open it alone now${state.romance.sela ? `, not even you` : ``}.`;
+    if (state.promises.sela === "kept") p += ` When frightened people wanted her job taken away from her, you stood between them.`;
+    else if (state.promises.sela === "broken") p += ` When frightened people wanted her job taken away from her, you let them have it.`;
     if (f.said_place && !dead("sela")) p += ` When she says the names for the ship, there is one place in it that is only yours.`; // SUN-LAST-DAY-01
-    if (state.romance.sela) p += ` She chose you without an audience.`;
-    else if (hasMark("sela", "held_only")) p += ` You sat with the ritual and made no further claim.`;
-    else if (hasMark("sela", "declined")) p += ` She asked once, in complete sentences; you did not take it further.`;
+    if (state.romance.sela) p += ` She chose you, and she didn't ask anybody what they thought.`;
+    else if (hasMark("sela", "held_only")) p += ` You sat with her while she said the names, and only that.`;
+    else if (hasMark("sela", "declined")) p += ` She asked you once, in complete sentences; you said no.`;
     p += dateRemainsLine("sela") + closeRemainsLine("sela") + quarrelRemainsLine("sela") + homeRemainsLine("sela") + bathRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
     p += secretRemainsLine("sela"); p += hourRemainsLine("sela");
@@ -1853,19 +1853,19 @@ function crewEpilogues() {
     out.push(leftBehind("vess") ? leftEpilogue("vess") : `Vess was never brought aboard.`);
   } else {
     let p;
-    if (dead("vess")) p = `${gone("vess")} The Dawnbreak registry has no one left to keep it in order.`;
-    else p = `Vess kept the Dawnbreak registry exact, in order of loss, to the end of the run.`;
-    if (f.busDowngraded) p += ` The environmental bus ran degraded to keep her relay core online.`;
-    if (f.vess_intimate && f.last_tx_spent) p += ` The last outward window was hers: one directed burst, and then the external lane closed.`;
-    else if (f.vess_logs) p += ` The last outward window carried her logs: all six years, and every name.`;
-    else if (f.last_tx_spent) p += ` The last outward window went to the orphan beacon she had held for review.`;
-    else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` The last outward window stayed the ship's.`;
-    if (state.romance.vess || hasMark("vess", "accepted")) p += ` She offered the attempt and you accepted; power stayed hers.`;
-    else if (hasMark("vess", "declined")) p += ` She offered the attempt once; you declined, and she did not ask again.`;
+    if (dead("vess")) p = `${gone("vess")} Nobody is left to read out the list of her old crew.`;
+    else p = `Vess was alive when the run ended, ${toldEnding("remains_vess")}`;
+    if (f.busDowngraded) p += ` ${toldEnding("remains_fuel")}`;
+    if (f.vess_intimate && f.last_tx_spent) p += ` The last message that the ship could send was hers.`;
+    else if (f.vess_logs) p += ` The last message that the ship could send was her logs: all six years, and every name.`;
+    else if (f.last_tx_spent) p += ` The last message that the ship could send went to an orphan beacon that she had heard.`;
+    else if (!dead("vess") && (state.romance.vess || f.junctionChoice === "vess")) p += ` You kept the last message for the ship.`;
+    if (state.romance.vess || hasMark("vess", "accepted")) p += ` She asked you to try it with her, and you said yes; how far it went was hers to say.`;
+    else if (hasMark("vess", "declined")) p += ` She asked you once to try it with her; you said no, and she didn't ask again.`;
     p += dateRemainsLine("vess") + closeRemainsLine("vess") + quarrelRemainsLine("vess") + homeRemainsLine("vess") + bathRemainsLine("vess"); p += hourRemainsLine("vess");
-    if (f.pair_fix === "track") p += ` Her eleven-month track is on the board under Jiro's fix.`;
-    else if (f.pair_fix === "both") p += ` She and Jiro reconciled the board, and the ship took it as gospel.`;
-    if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, by permission.`;
+    if (f.pair_fix === "track") p += ` Her own eleven months of positions are on the board, under Jiro's.`;
+    else if (f.pair_fix === "both") p += ` She and Jiro went through both of their logs together, and now there's one.`;
+    if (f.vess_bunk) p += dead("vess") ? ` Her blanket is still on berth fourteen.` : ` Berth fourteen has her name on it, because she asked you if it could.`;
     p += livesRemainsLine("vess"); // SUN-CREW-LIVES-01
     p += lastHour("vess", "hers");
     out.push(p);

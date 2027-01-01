@@ -46,6 +46,28 @@ const SMALL_ANSWERS = {
   key: { at: ["sun_payoff", "final_choice"], lines: { // offshift_amara, SUN-WEAKEST-TEN-01
     keep: { who: ["mira", "amara"], text: `Mira has mended the water pump with half a soup spoon. "It's ugly," she says. She looks at the key round Amara's neck, and then somewhere else. "It works."` },
     give: { who: ["mira", "amara"], text: `"There was nothing wrong with the steel," says Mira. You hadn't asked. "I used a soup spoon. Don't tell Amara. I'm very bad at it, and I don't think that I could do it a second time."` } } },
+  // ── SUN-FIRST-ORDERS-RETURN-01: what every run answers in its first half, and was hardly ever told of again ──
+  file: { who: ["elias"], at: ["act3_lethal_elias_order"], place: "last", value: () => state.flags.past || "", when: () => !before() && !state.flags.file, lines: { // past_leak
+    owned: `Elias: You told me the truth, when I asked you about your seat. So here's mine. I'm frightened of that door.`,
+    denied: `Elias: About your file. You told me that it was in the past. I'm the only one who knows where it is. If this goes wrong, you've got your wish.`,
+    deal: `Elias: You asked me what I wanted for keeping quiet about you. I said that I'd tell you if I thought of something. I haven't yet. I'd like the time.` } },
+  tone: { at: ["act2_spine_next", "course_men", "course_open", "corridor"], value: () => state.flags.vault_voice || "", lines: { // vault_voice
+    off: { who: ["mira"], text: `"You turned off the voice in the vault," says Mira, "and I still stop at the panel at night, to hear it. I wait for eleven seconds. Then I feel stupid, and I go to bed."` },
+    on: { who: ["elias"], text: `There are two crates outside the vault hatch, and a cushion. You left the voice on, and people go down there to listen. "I step over them on my round," says Elias. "I've stopped asking them to move."` },
+    restricted: { who: ["mira"], text: `"You locked the vault's voice, so there's only you and me that it can talk to," says Mira. "I went last night. It's your turn. I've made a rota. It's got two names on it."` } } },
+  circles: { at: ["corridor"], value: () => state.flags.list_told || "", when: () => !(state.flags.list_told === "kept" && state.flags.list_chart), lines: { // list_words
+    all: { who: ["elias"], text: `Elias has put the yellow circles on his round. "Twenty-three," he says. "You told everybody what they're for. So now I look at every one, to see that nobody has been at it with a knife."` },
+    hers: { who: ["sela"], text: `"You let me be the one to tell them about the circles," says Sela. "So when somebody is angry about it, they come to me. It has happened twice. I would not have it the other way."` },
+    kept: { who: ["sela"], text: `"You said that nobody is to hear about the circles," says Sela. "I go the long way round to supper now, so that nobody can ask me. It is eleven minutes longer. My soup is cold."` } } },
+  card: { who: ["sela"], at: ["offshift_open", "corridor"], value: () => state.flags.list_read || "", lines: { // list_lines
+    lullaby: `Sela is humming, and she stops when she sees you. "You said that my card was a lullaby," she says. "I know what it says now. I have kept the tune. The tune did not do anything."`,
+    way: `"You said that my card was directions," says Sela. "I walked them again last night, from the main hatch to the vault. I wanted to go there once because I had decided to."`,
+    order: `"You said that my card was an order, before any of us had seen it," says Sela. "I was cross with you all that day. I read everything twice now, and the second time I look down the side."` } },
+  voted: { at: ["corridor", "reply_ready", "sun_payoff"], value: () => votedOn(), lines: { // hands_up, in a run that has no hands_after
+    cold: `It's warm in the berths at night, since you let their vote stand. The ice on the inside of the hull is as thick as your thumb. There's a list for chipping it off, and everybody has signed it.`,
+    warm: `One night in four the heat goes to the vault, as they voted. Last night was the cold one. Everybody sat up in the galley in each other's coats, and somebody burned some toast for the smell.`,
+    aloud: `You read today's orders out before the soup, as they voted for. Somebody asks why it's boots off in the pump room. You don't know. You say that you'll find out.`,
+    fight: `Somebody asks who wants more soup, and the hands go up. Then people look at you, and the hands come down again. The last time that they put them up, you said no.` } },
   dose: { who: ["lena"], at: ["sun_payoff", "reply_ready", "final_choice"], lines: { // offshift_lena, SUN-WEAKEST-TEN-01
     no: `Lena puts a small key in your hand, and shuts your fingers on it. "The last dose is in a locked drawer now," she says. "So it's you that I'll have to be convincing to."`,
     yes: `"You told me that you'd give it to me," says Lena. "So I've been sleeping. I hadn't known that I wasn't." She's cross about it.` } },
@@ -69,7 +91,7 @@ const SMALL_ANSWERS = {
       : { who: ["jiro"], text: `"We had the one pump, and you put it on the vault," says Jiro. "The vault hasn't moved by a tenth of a degree since. I check it when I can't sleep."` }; },
     get air() { return isAlive("mira") ? { who: ["mira"], text: `"The pump's still on the air, where you put it," says Mira. "So the vault's only got me. I go down there every four hours and feel the pipe."` }
       : { who: ["lena"], text: `"You put the pump on us, and not on the vault," says Lena. "I've had nobody in with a headache since. I thought that you'd like a number. It's none."` }; } } },
-  order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
+  order: { who: ["elias"], at: ["sun_payoff", "final_choice"], place: "last", lines: { // aftermath_seal
     get asked() { return state.flags.order_by ? `"That one's been answered," says Elias, next to you. It takes you a moment. He means his question.` : `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`; }, // reply_ready, src/scenes-118.js
     four: `"I've written them down," says Elias, next to you. It takes you a moment. He means the four. "You asked. So now there are two of us who know."`, // four and wheel: SUN-TALK-AGAIN-02
     wheel: `Elias isn't checking anything. "It doesn't go any further," he says, next to you. "I've had a second opinion."`,
@@ -155,6 +177,13 @@ const SMALL_ANSWERS = {
   cinema: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_cinema || "", lines: { // room_cinema
     fridays: `People have begun to say "before Friday" and "after Friday." Some of them have started saving things up for it.`,
     seats: `Some of the new steel in the aft frames is red on one side. If you lie down and look up, you can still read a bit of it. ROW F, it says.` } },
+  clinic: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_surgery || "", lines: { // room_surgery
+    taught: { who: ["lena", "mira"], text: `Mira shows you four stitches in the thumb of a glove. They're exactly the same length. "You had us all taught to do it," she says. "I did the glove first. Lena says that I can do a person next."` },
+    hers: { who: ["lena"], text: `"Wash your hands," says Lena. You were only going past. "You gave me that room, and you said that nobody comes in who hasn't washed. So I've started with the corridor."` },
+    kept: `The key to the operating room is still in your pocket, where you put it. You find it whenever you're looking for something else.` } },
+  suits: { at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_suits || "", lines: { // room_suits
+    names: { who: ["amara"], text: `"Mr. Okafor has done the late watch," says Amara, going by in a suit that isn't hers. You left the names on them, so people answer to them now. "He's worn out, love. He'd like a biscuit."` },
+    ours: { who: ["sela"], text: `Sela has the old names out of the drawer, the ones that you had taken off the suits. She has laid them in rows. "I am only learning them," she says. "You may have the drawer back on Thursday."` } } },
   lathe: { who: ["mira"], at: ["course_men", "course_open", "corridor"], value: () => state.flags.room_lathe || "", lines: { // room_lathe
     hers: `There's a new handle on the galley hatch, and a new hook next to it, and a lid that fits. None of it was on the work order. "I had a list," says Mira.`,
     mending: `A pair of reading glasses is going round the ship with a new hinge on them. "I only mended them," says Mira. "I've put up a notice. I think that whoever it is can't read it."` } },
@@ -350,6 +379,8 @@ const SMALL_ANSWERS = {
 // Somebody who is at odds with you doesn't chat about it. And whose hour it was, with what you did in it.
 function hangTold(who) { return !!who && !isWary(who) && state.promises[who] !== "broken"; }
 function hangPair(who, did) { return who && did ? `${who}_${did}` : ""; }
+// A vote that you answered once and for all (hands_up), in a run where nobody comes back to it four days later (hands_after, src/shorter-run.js).
+function votedOn() { const f = state.flags; return f.vote_how && !f.vote_end && sideWaits("vote") ? { live: f.vote, fight: "fight" }[f.vote_how] || "" : ""; }
 const SMALL_FIRST = [["shelves", "supper"], ["plates", "doors"]];
 // One more question is answered in the ending: `room`, in buildShipAfterText.
 const SMALL_ENDINGS = { room: ["wrong", "same", "held", "ended", "stands", "named", "open", "closed", "enough", "asked"] };
@@ -394,7 +425,7 @@ function smallAnswersText(sceneId, raw, resumed) {
   if (!resumed) {
     const said = smallList(flags.said_back);
     const room = raw !== ABSENT_CAST_TEXT && (screenHasRoom(raw) || !eventOrderDrawn("act1")) && // SUN-FEWER-TAPS-01
-      !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 2) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
+      !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 1) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
     const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
     // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first,
     // and the other one too once there's nothing left at all.
