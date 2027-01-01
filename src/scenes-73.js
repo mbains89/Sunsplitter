@@ -218,7 +218,7 @@ She asks again. She leaves the full interval first, to the second, as you would 
         ? `You tell Vess. You give her the numbers, since she would only ask for them. It takes two minutes, and she doesn't interrupt.
 
 The answer comes back at once. Received, she says. Then there is a gap, a good deal longer than the distance needs. She thanks you for answering. She says that it's useful to know the beacon worked.`
-        : `Vess asks eleven times. After that she logs it, out loud, in the same voice. No contact. She gives the time. She says that she'll try again tomorrow.`;
+        : `Nobody answers Vess, and she asks eleven times. After that she logs it, out loud, in the same voice. No contact. She gives the time. She says that she'll try again tomorrow.`;
       t += `
 
 That night at 0250 the relay picks her up again, fainter. She isn't calling anybody. She is reading out names, in order, with one fact for each. It takes four minutes. ${told ? `At the end she gives your hull ID, and says that it answered.` : `At the end she adds your hull ID, and puts it with the rest.`}
