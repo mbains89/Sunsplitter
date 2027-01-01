@@ -27,9 +27,9 @@ const out = run(`
     const who = id === "${CLOCK}" ? "lena" : "tomas", mine = o => { start(o); state.scene = id; return scenes[id].text.includes(NEW[id]); };
     if (!mine()) errors.push(id + ": not there");
     for (const o of [{ flags: { telling: "a" } }, { flags: { telling: undefined } }, { flags: { round: "3" } }, { flags: { act1_left: undefined } }]) if (mine(o)) errors.push(id + ": there in " + JSON.stringify(o));
-    for (const trust of [40, 10]) for (const vault of ["split", "future"]) {
+    for (const trust of [95, 40]) for (const vault of ["split", "future"]) {
       const o = { trust, flags: { vault_sacrifice: vault } };
-      start(o); state.scene = id; const n = scenes[id].choices.length; if (n !== (trust > 30 ? 4 : 3)) errors.push(id + ": " + n + " answers at trust " + trust);
+      start(o); state.scene = id; const n = scenes[id].choices.length; if (n !== (trust > 90 ? 4 : 3)) errors.push(id + ": " + n + " answers at trust " + trust);
       for (let i = 0; i < n; i++) {
         start(o); if (go(id) !== id) { errors.push(id + " went to " + state.scene); continue; }
         persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); if (!resumeGame() || state.scene !== id) errors.push(id + ": Continue"); cancelCinematic();
@@ -49,7 +49,7 @@ const out = run(`
   for (const lena_authority of [true, false, undefined]) for (const lena_regen of [true, undefined]) for (const love of [true, false]) say({ flags: { lena_authority, lena_regen }, love });
   for (const stores of ["seize", "vote", undefined]) for (const tomas of ["made", undefined]) say({ flags: { stores }, promises: tomas ? { tomas } : {} });
   say({ dead: ["elias", "mira", "jiro", "vess", "sela", "amara", "tomas"] }); say({ stats: { supplies: 2 } }); say({ promises: { lena: "kept" } }); say({ flags: { lamp: "left" } });
-  const pupils = {}; for (const dead of [[], ["sela"], ["sela", "amara"], ["sela", "amara", "tomas"], ["sela", "amara", "tomas", "jiro"], ["sela", "amara", "tomas", "jiro", "vess"], ["sela", "amara", "tomas", "jiro", "vess", "mira"]]) { start({ dead, flags: { alarm_lena: "taught" } }); pupils[lenaPupil() || "nobody"] = lenaTreatedText().slice(0, 40) + lenaSaysNoChoices().length; }
+  const pupils = {}; for (const dead of [[], ["sela"], ["sela", "amara"], ["sela", "amara", "tomas"], ["sela", "amara", "tomas", "jiro"], ["sela", "amara", "tomas", "jiro", "vess"], ["sela", "amara", "tomas", "jiro", "vess", "mira"]]) { start({ trust: 95, dead, flags: { alarm_lena: "taught" } }); pupils[lenaPupil() || "nobody"] = lenaTreatedText().slice(0, 40) + lenaSaysNoChoices().length; }
   return { errors, told, seen, heard: Object.keys(heard).length, pupils };`);
 assert.deepEqual(out.errors, []);
 const LENA = "kept working until the clock ran out", VAULT = "resources diverted to the vault";

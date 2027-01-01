@@ -88,7 +88,8 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
     writer.context.__continueChoiceText = choice.text;
     writer.evaluate(`(() => {
       const scene = scenes[state.scene];
-      const choices = typeof scene.choices === "function" ? scene.choices() : scene.choices;
+      const written = typeof scene.choices === "function" ? scene.choices() : scene.choices;
+      const choices = settledHere(state.scene) ? settledChoices(state.scene, written) : weighedChoices(state.scene, written); // SUN-BIG-ORDERS-01: as in simulate.mjs
       const choice = choices.find(c => c.text === __continueChoiceText);
       if (!choice) throw new Error("Route choice missing at " + state.scene);
       makeChoice(choice);
@@ -96,7 +97,8 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
       if (typeof currentCinematic !== "undefined" && currentCinematic && currentCinematic.kind === "ending") finishCinematic();
     })()`);
   }
-  assert.ok(deathBeats > 0, "Feature route must reach a death aftermath");
+  // SUN-BIG-ORDERS-01: with the numbers that players see, a steady route can bring everybody through. The two random ones are chosen for a death.
+  assert.ok(deathBeats > 0 || policy !== "random", "Feature route must reach a death aftermath");
   const title = writer.browser.document.getElementById("ending-title").textContent;
   endings.add(title);
   check(`GUARD ${policy}/${seed} completed-run reload and new-run gate`, () => {

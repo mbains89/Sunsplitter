@@ -77,9 +77,9 @@ const pinned = run(() => {
     if (gone.t.includes(LINES[who]) || !gone.t.includes("One line has been ruled through") || gone.n !== 1) out.errors.push(`${who} dead: ${gone.t}`);
   }
   out.two = page({ romance: ["lena", "mira"], dead: ["lena", "mira"] }).t.includes("Two of the lines have been ruled through");
-  out.pending = page({ romance: ["vess"] }).t.includes("bet on herself");
-  const none = page({}); out.none = none.t.includes("An open market") && none.n === 1;
-  B.take("Fold it."); out.back = state.scene; out.again = B.choices().some(c => c.next === "book_pinned"); out.short = B.text().includes("page is pinned again");
+  B.start({ romance: ["vess"] }); B.show("book_slate"); out.pending = B.choices().some(c => c.next === "book_pinned"); // no hour yet, nothing to bet on
+  B.start({}); B.show("book_slate"); out.none = !B.text().includes("pinned") && !B.choices().some(c => c.next === "book_pinned"); // SUN-SIX-SCENES-OUT-01: nobody to bet on
+  page({ romance: ["lena"] }); B.take("Fold it."); out.back = state.scene; out.again = B.choices().some(c => c.next === "book_pinned"); out.short = B.text().includes("page is pinned again");
   return out;
 });
 assert.deepEqual(pinned, { errors: [], two: true, pending: false, none: true, back: "book_slate", again: false, short: true });
@@ -88,7 +88,7 @@ assert.deepEqual(pinned, { errors: [], two: true, pending: false, none: true, ba
 const exits = run(() => {
   const B = globalThis.__tb, out = [];
   for (const [planet, path] of [["committed", ["You never saw it"]], ["committed", ["Close it."]], ["committed", ["the house", "says I hold"]], ["deferred", ["the house", "says I set the course"]], ["deferred", ["the house", "says I don't"]], ["deferred", ["the house", "Think better"]]]) {
-    B.start({ flags: { planet } }); B.show("act3_spine_next"); B.take("rattling behind");
+    B.start({ flags: { planet } }); B.show("act3_spine_next"); B.take("what's rattling");
     let free = true, kept = true;
     for (const step of path) { free = free && B.enabled() === B.choices().length; const t = B.text(); kept = kept && B.reload() && B.text().trim() === t.trim(); B.take(step); }
     const flag = state.flags.book, kept2 = B.reload() && state.flags.book === flag;

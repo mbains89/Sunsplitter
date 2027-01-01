@@ -19,13 +19,14 @@ function petitionMarks() {
 registerScenes({
 
   // SUN-PROMISE-BREATH-01 (decision 27, Hex design A step 5): the petition test runs on both crisis
-  // paths. Custody reaches it from custody_onset and returns to custody_hub; Breath reaches it from
+  // paths. Custody reaches it from act3_crisis_declare and returns to custody_hub; Breath reaches it from
   // breath_onset (Sela's promise made, Sela alive) and returns to breath_hub. Only the opening of the
   // petition, Sela's keep speech and the exit differ by path.
   // PRE: promises.sela made && isAlive(sela) | WRITES: none on entry | DEATH: none | IMG: reuse
   prom_price: {
     image: "images/vault_reveal.jpg",
     onEnter: () => {
+      if (state.crisisPath == null) state.crisisPath = "custody"; // SUN-SIX-SCENES-OUT-01: breath_onset has set its own by now
       if (state.promises.sela !== "made" || !isAlive("sela")) return state.crisisPath === "breath" ? "breath_hub" : "custody_hub";
     },
     get text() {
@@ -34,7 +35,7 @@ registerScenes({
         : `There is nothing at the bottom, where the names ought to be. On a ship this size, that's as good as a signature.`;
       let t = state.crisisPath === "breath" ? `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 
-It says that the air is going, and that the racks in the vault have enough cold in them to buy some of it back. It says that one person has the keeping of those racks, and that she would let everybody else choke before she opened one. It asks for her key. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
+It says that there's enough cold in the vault to save some of the air, and that the one who keeps the vault would let everybody choke first. It asks for her key. ${noLateArrivals() ? `It doesn't say Sela. It says "the keeper".` : `Last week it was the late arrivals, breathing too much. This week it's "the keeper". It doesn't say Sela.`}
 
 ${signed}` : `Somebody has pinned a page to the mess board, between the ration sheet and the shower list.
 
@@ -61,7 +62,7 @@ ${signed}`;
         next: "prom_price_keep",
         effects: { cohesion: -2 },
         remember: "You stood between Sela and the crew's fear." },
-      { text: "Let the room have its answer.",
+      { text: "Leave the page up. They can have her key.",
         next: "prom_price_break",
         effects: { cohesion: 1 },
         remember: "You let the crew put its fear on Sela." }
@@ -100,7 +101,7 @@ Sela steps up beside you. Not behind.
 
 It isn't a whole sentence. You've never heard her leave one unfinished. She hears it too, and she stops, and begins again properly.
 
-"You said: no one will use you as the price of their fear. I kept that one, and now I will not. I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
+"You said: I won't let them have you. I kept that one, and now I will not. I will be very exact with you from now on, Commander. It is what I have left, and you may have all of it."`;
     },
     get choices() { return [ priceTestExit() ]; }
   }

@@ -16,6 +16,7 @@
 //   corridor hour of the first half); integrity, supplies, cohesion, embryos; trust and affinity for the one person; one memory each.
 // DEATH EXPOSURE: none. Nobody can die in these (as in "Everyone to their posts", Manraj, 2026-12-30).
 // DEAD SPEECH/APPEARANCE: each has one speaker, who is its cast. Anybody else is named from isAlive or whoElse.
+// THEIR OPINION OF YOU (SUN-OPINIONS-03, src/opinion-alarms.js): somebody wary of you won't do one of the three; somebody who trusts you has a fourth.
 // CANON: new: Amara's wire off the fire alarm; Jiro rounded once; Sela's tape over a red lamp; Vess said good night to a salvage drone. Vess read
 //   Dawnbreak's dead aloud every night (docs/STORY_BIBLE.md).
 // IMAGE: REUSE hydroponics.jpg (nobody in it), quiet_amara.jpg, jiro.jpg, vault_interior_alt.jpg (nobody in it), sela.jpg, vess_transmission.jpg,
@@ -28,7 +29,7 @@ function alarmDue(who, id) {
   if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (!corridor && !(OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id))) return false;
-  return scenes[key].choices.filter(choiceIsOpen).length > 1; // never to a ship that can't pay for a choice of answers
+  return scenes[key].choices.filter(c => choiceIsOpen({ ...c, requires: { ...c.requires, opinion: {} } })).length > 1; // never to a ship that can't pay for a choice of answers. What they won't do for you is still an answer (SUN-OPINIONS-03)
 }
 function alarmBack(who, id) {
   const key = OWN_ALARMS[who];
@@ -60,18 +61,19 @@ registerScenes({
 
 There's a fire behind the seedling shelves. Amara is hitting it with a wet sack.
 
-"It's my wire," she says. "The seedlings were cold, so I ran them a heater. I took the wire off the fire alarm." She doesn't stop hitting it. "I meant to put it back, love. I meant to tell you."
+"It's my wire," she says. "The seedlings were cold, so I ran them a heater. I took the wire off the fire alarm." She doesn't stop hitting it. "I meant to put it back${isWary("amara") ? "" : ", love"}. I meant to tell you."
 
-The fire has found the air duct. The duct goes to the bunks, and people are asleep there.`;
+The fire has found the air duct. The duct goes to the bunks, and people are asleep there.${ownOpinionLine("amara")}`;
     },
-    choices: [
-      { text: "Shut the bay. Let the seedlings burn.", next: "lives_back", effects: { supplies: -6 }, requires: { supplies: { min: 6 } }, flag: { wire: "shut" }, trust: { amara: 3 }, affinity: { amara: -4 }, remember: "Amara had taken the wire off the fire alarm. You shut the bay on the fire, and on her seedlings.",
+    get choices() { return [
+      { text: "Shut the bay. Let the seedlings burn.", next: "lives_back", effects: { supplies: -6 }, requires: { supplies: { min: 6 }, ...willDo("amara") }, flag: { wire: "shut" }, trust: { amara: 3 }, affinity: { amara: -4 }, remember: "Amara had taken the wire off the fire alarm. You shut the bay on the fire, and on her seedlings.",
         reply: [{ who: "amara", text: `You have to pull her out by the belt. The door comes down, and the two of you watch through the glass. It takes four minutes. "They'd only just come up," says Amara.` }] },
       { text: "Open the duct to space.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { wire: "space" }, trust: { amara: 5 }, remember: "Amara had taken the wire off the fire alarm. You blew the fire out into space, and some of the ship went with it.",
         reply: [{ who: "amara", text: `The fire goes down the duct and out into the dark, and so does the duct. It's over in two seconds. Amara is still holding the sack. "It's as well I'd hold of the shelf," she says.` }] },
       { text: "Wake everybody. Wet blankets, now.", next: "lives_back", effects: { cohesion: -3 }, flag: { wire: "woke" }, affinity: { amara: 4 }, remember: "Amara had taken the wire off the fire alarm. Everybody helped to put the fire out, and then she told them.",
-        reply: [{ who: "amara", text: `They come in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same. It's very quiet after that.` }] }
-    ]
+        reply: [{ who: "amara", text: `They all come out of the bunks in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same. It's very quiet after that.` }] },
+      ...ownOpinionChoice("amara")
+    ]; }
   },
 
   // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: REUSE images/quiet_amara.jpg
@@ -110,17 +112,18 @@ Jiro is standing at the chart with his pen down. He never puts his pen down.
 
 "I rounded a number," he says. "On Tuesday. I was tired. We aren't where I told you that we were. There's ice here, and the big pieces are four minutes away."
 
-He turns the chart round to you. "This is the new number. It hasn't been checked."`;
+${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart round to you. "This is the new number. It hasn't been checked."`}${ownOpinionLine("jiro")}`;
     },
     get choices() {
       const checks = isAlive("mira") ? "mira" : null;
       return [
-        { text: "Turn the ship on Jiro's number.", next: "lives_back", effects: { integrity: -2 }, requires: { integrity: { min: 12 } }, flag: { rounded: "his" }, trust: { jiro: 9 }, affinity: { jiro: 4 }, remember: "Jiro rounded a number, and the ship flew into ice. You turned her on his next number, and nobody had checked it.",
+        { text: "Turn the ship on Jiro's number.", next: "lives_back", effects: { integrity: -2 }, requires: { integrity: { min: 12 }, ...willDo("jiro") }, flag: { rounded: "his" }, trust: { jiro: 9 }, affinity: { jiro: 4 }, remember: "Jiro rounded a number, and the ship flew into ice. You turned her on his next number, and nobody had checked it.",
           reply: [{ who: "jiro", text: `She comes round. Something as big as a house goes past the window, quite slowly, on the side where you'd been. "Ninety meters," says Jiro. He writes it down. He has to try twice.` }] },
         { text: checks ? "Have Mira check it first." : "Check it yourself first.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { rounded: "checked" }, trust: { jiro: -3 }, remember: "Jiro rounded a number, and the ship flew into ice. You had the next one checked, while it hit you.",
           reply: [{ who: "jiro", text: `It takes three minutes, with the hull ringing the whole time. The number was right. ${checks ? `"It was right," Mira tells him.` : `"It was right," you tell him.`} "Yes," says Jiro. He's looking at the dents on the plan. "It was right three minutes ago."` }] },
         { text: "Burn hard, and get well clear.", next: "lives_back", effects: { supplies: -4 }, flag: { rounded: "burned" }, affinity: { jiro: 2 }, remember: "Jiro rounded a number, and the ship flew into ice. You burned the reserve water to get out of it.",
-          reply: [{ who: "jiro", text: `You don't use anybody's number. You point her at the emptiest part of the sky, and you lean on it. A month of water goes out of the back. "That also works," says Jiro. He sits down on the deck.` }] }
+          reply: [{ who: "jiro", text: `You don't use anybody's number. You point her at the emptiest part of the sky, and you lean on it. A month of water goes out of the back. "That also works," says Jiro. He sits down on the deck.` }] },
+        ...ownOpinionChoice("jiro")
       ];
     }
   },
@@ -134,7 +137,7 @@ He turns the chart round to you. "This is the new number. It hasn't been checked
 
 He has done it six times. There are six pages on the desk, side by side, and all six have the same answer.
 
-"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
+"I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"You steered by my list, and the list was right. It doesn't say what I do on a day when I'm not tired."` }[state.flags.rounded] || `"You didn't use my number, in the ice. I'd like to be sure that I would have."`}
 
 He hasn't slept. He's holding the pen very tightly.`;
     },
@@ -159,17 +162,18 @@ He hasn't slept. He's holding the pen very tightly.`;
 
 Sela is on the floor behind row six, with both hands inside the wall. "It has been red for two days," she says. "I put the tape there. I wished to mend it before you saw."
 
-"I have made it worse," says Sela. "This row will be warm in ten minutes. I did not tell you, because you would have sent somebody else."`;
+"I have made it worse," says Sela. "This row will be warm in ten minutes. I did not tell you, because you would have sent somebody else."${ownOpinionLine("sela")}`;
     },
     get choices() {
       const mends = isAlive("mira") ? "mira" : null;
       return [
-        { text: "\"Tell me what to hold.\"", next: "lives_back", effects: { embryos: -4 }, flag: { red_light: "held" }, trust: { sela: 9 }, affinity: { sela: 5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You held the light for her.",
-          reply: [{ who: "sela", text: `She tells you, and you hold it. It takes her twelve minutes, and it's two too many for the end of the row. The lamp goes green. "I did that," says Sela. She means both things.` }] },
+        { text: "\"Tell me what to hold.\"", next: "lives_back", effects: { embryos: -4 }, requires: willDo("sela"), flag: { red_light: "held" }, trust: { sela: 9 }, affinity: { sela: 5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You held the light for her.",
+          reply: [{ who: "sela", text: `She tells you, and you hold it. It takes her twelve minutes, and it's two too many for the end of the row. The lamp goes green. "I did that," says Sela.` }] },
         { text: mends ? "\"Step back, Sela.\" Call Mira." : "\"Step back, Sela.\" Do it yourself.", next: "lives_back", effects: { supplies: -3 }, requires: { supplies: { min: 3 } }, flag: { red_light: "sent" }, trust: { sela: -5 }, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You sent her away from it.",
           reply: [{ who: "sela", text: `${mends ? `Mira does it in six minutes, with the last good relay in the box.` : `It takes you nine minutes, and the last good relay in the box.`} The lamp goes green. Sela has watched from the door. "Yes," she says. "That is what I thought that you would do."` }] },
         { text: "Carry the row out by hand.", next: "lives_back", effects: { integrity: -3 }, requires: { integrity: { min: 13 } }, flag: { red_light: "moved" }, affinity: { sela: 4 }, trust: { sela: 3 }, remember: "Sela hid a red lamp in the vault. You and she carried the whole row to a colder one, in your arms.",
-          reply: [{ who: "sela", text: `There isn't room, so you cut a hole in the wall of row seven. You carry them through it, tray after tray, and so does she. "None," says Sela, at the end. She counts again. "We have lost none."` }] }
+          reply: [{ who: "sela", text: `There isn't room, so you cut a hole in the wall of row seven. You carry them through it, tray after tray, and so does she. "None," says Sela, at the end. She counts again. "We have lost none."` }] },
+        ...ownOpinionChoice("sela")
       ];
     }
   },
@@ -181,7 +185,7 @@ Sela is on the floor behind row six, with both hands inside the wall. "It has be
     get text() {
       return `There's red tape all over the ship. It's on a valve, and on a hinge, and on the third stair.
 
-"${{ held: `You held the light for me, and you were not angry`, sent: `You sent me away, because I had hidden it`, moved: `We lost none, but we might have` }[state.flags.red_light] || "I hid a lamp from you"}," says Sela. "So now I tell you everything that is wrong. There are thirty-one things."
+"${{ held: `You held the light for me, and you were not angry`, sent: `You sent me away, because I had hidden it`, moved: `We lost none, but we might have`, hands: `I let everybody see it, and nobody was angry` }[state.flags.red_light] || "I hid a lamp from you"}," says Sela. "So now I tell you everything that is wrong. There are thirty-one things."
 
 She puts a piece of tape on your sleeve.
 
@@ -210,16 +214,17 @@ She puts a piece of tape on your sleeve.
 
 It's a salvage drone, and it's longer than you are. It has a claw round the stern, and it's starting to squeeze.
 
-PERMISSION RECEIVED, says the radio. THANK YOU, VESS.`;
+PERMISSION RECEIVED, says the radio. THANK YOU, VESS.${ownOpinionLine("vess")}`;
     },
-    choices: [
-      { text: "Have Vess talk to it.", next: "lives_back", effects: { integrity: -3 }, flag: { good_night: "talked" }, trust: { vess: 9 }, affinity: { vess: 4 }, remember: "Vess said good night to a salvage drone until it came for the ship. You had her tell it no.",
+    get choices() { return [
+      { text: "Have Vess talk to it.", next: "lives_back", effects: { integrity: -3 }, requires: willDo("vess"), flag: { good_night: "talked" }, trust: { vess: 9 }, affinity: { vess: 4 }, remember: "Vess said good night to a salvage drone until it came for the ship. You had her tell it no.",
         reply: [{ who: "vess", text: `"No," says Vess, into the microphone. "Thank you. We're using it." Nothing happens for a long time, and something bends. Then the claw opens. GOOD NIGHT, VESS, says the radio. She doesn't answer.` }] },
       { text: "Burn the engine in its face.", next: "lives_back", effects: { supplies: -4 }, requires: { supplies: { min: 4 } }, flag: { good_night: "burned" }, trust: { vess: 2 }, remember: "Vess said good night to a salvage drone until it came for the ship. You burned your way out of its claw.",
         reply: [{ who: "vess", text: `It lets go. It turns over and over behind you, with one claw glowing. VESS? says the radio. VESS? She reaches out, and she turns the volume down to nothing. Her hand stays on it.` }] },
       { text: "Let it have the cargo arm.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { good_night: "arm" }, affinity: { vess: 5 }, trust: { vess: 4 }, remember: "Vess said good night to a salvage drone until it came for the ship. You gave it the cargo arm, and it went away.",
-        reply: [{ who: "vess", text: `You pull the bolts, and it takes the arm, and goes off with it. It sounds delighted. "It only wanted something to bring home," says Vess. She watches it for as long as there's a light to see.` }] }
-    ]
+        reply: [{ who: "vess", text: `You pull the bolts, and it takes the arm, and goes off with it. It sounds delighted. "It only wanted something to bring home," says Vess. She watches it for as long as there's a light to see.` }] },
+      ...ownOpinionChoice("vess")
+    ]; }
   },
 
   // PRE: LIVES_BEATS.good_night_after | WRITES: good_night_end by choice | DEATH: none | IMAGE: REUSE images/vess_signal_2.jpg

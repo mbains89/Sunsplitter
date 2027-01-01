@@ -58,7 +58,7 @@ function openCrewSheet(key) {
   const factsEl = document.getElementById("crew-sheet-facts");
   const bioEl = document.getElementById("crew-sheet-bio");
   if (nameEl) nameEl.textContent = c.name;
-  if (roleEl) roleEl.textContent = role;
+  if (roleEl) roleEl.textContent = [role, dead ? "" : opinionWords(key)].filter(Boolean).join(" \u00b7 "); // how they stand to you, before anything else
   const factLines = dead || cause ? ["Condition: " + condition] : [], mood = crewMood(key); // src/crew-word.js
   if (mood) factLines.push("Today: " + mood);
   if (factsEl) factsEl.textContent = factLines.join("\n");

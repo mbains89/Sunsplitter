@@ -17,6 +17,16 @@ function reckonOneMore() {
   return [who ? { who, text: RECKON_WANTS[who] } : `You ask one more, and you write it down as carefully as an order.`];
 }
 
+// SUN-SIX-SCENES-OUT-01: the names of the dead, once, in the answer to the order that lets them be remembered. It was a screen (reckon_memory).
+// Only when somebody besides Rourke has died; the list itself is everybody, in order of death.
+function reckonNames() {
+  const named = (state.dead || []).slice(), reader = isAlive("tomas") ? "Tomas" : "Somebody";
+  if (!named.some(who => who !== "rourke")) return [];
+  const kept = state.flags.crisis === "vent" ? `They keep Sela's last circle on the bulkhead, and Amara's key on a shelf where she could reach it. ` : ``;
+  return [`${kept}At supper ${reader === "Tomas" ? reader : "somebody"} reads out the names, once: ${whatRemainsJoinNames(named)}. ${reader === "Tomas" ? `He takes his time over it.` : `Then the crew list goes back in its drawer.`}${state.flags.crisis === "vent" && state.flags.ring === "fault"
+    ? `\n\nIn the morning somebody has crossed out PRESSURE FAILURE in the log, and written what it was. It isn't anybody's handwriting. They have each done a letter.` : ``}`];
+}
+
 registerScenes({
 
   reckon_public: {
@@ -51,7 +61,7 @@ registerScenes({
     },
     choices: [
       { text: "Let them go on a bit longer.", flag: { said_room: "held" }, next: "sun_payoff", effects: { cohesion: 2 }, reply: [`You hold the room. Someone passes water down the row, cup by cup, and nobody leaves until you do.`] },
-      { text: "End it. Send them back to work.", flag: { said_room: "ended" }, next: "sun_payoff", reply: [`You end it there. The room empties fast, the way rooms do when people have heard the costs said plainly and have work to get back to.`] }
+      { text: "End it. Send them back to work.", flag: { said_room: "ended" }, next: "sun_payoff", reply: [`You end it there. The room is empty before you've folded the page.`] }
     ]
   },
   reckon_suppress: {
@@ -81,44 +91,6 @@ registerScenes({
     choices: [
       { text: "Let the silence stand.", flag: { said_room: "stands" }, next: "sun_payoff", effects: { cohesion: -2 }, reply: [`The silence stands. Over the next few shifts it sets into something that no longer needs enforcing. Nobody mistakes that for agreement.`] },
       { text: "Break it once. Say one thing that it cost.", flag: { said_room: "named" }, next: "sun_payoff", effects: { cohesion: 1 }, reply: [`You break it once, at the evening meal: one cost, named out loud, by you. Then you let the silence close again. It closes a little looser than before.`] }
-    ]
-  },
-  reckon_memory: {
-    get text() {
-      if (nearlyAlone()) { // SUN-STORY-BIBLE-01
-        const name = lastOneName(), list = whatRemainsJoinNames((state.dead || []).slice());
-        return name ? `You and ${name} decide how they're remembered. You take turns to read a name, ${list}, and after each one somebody says something. Some of the things are very small. ${name} writes them all down.\n\nThen the page goes up on the wall, where the whole ship passes it. The whole ship is the two of you.`
-          : `You read the names, ${list}, and after each one you say something. Some of the things are very small. You write them all down.\n\nThen you put the page up on the wall, where the whole ship passes it. That's you.`;
-      }
-      if (state.flags.crisis === "vent") {
-        let t = `You leave it to the people who are left.\n\nThey keep Sela's last circle on the bulkhead. They keep Amara's key on a shelf in the common area, where she could reach it.`;
-        // SUN-DEATH-REACTIONS-01: every crew death, in order of death. Tomas knows the ones before his
-        // recovery from the casualty board (pair_triage_chart: Rourke "goes in the count. A name, not an
-        // entry."); the rest died after he came aboard.
-        const named = (state.dead || []).slice();
-        const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-        const nameWord = `${words[named.length] || named.length} name${named.length === 1 ? "" : "s"}`;
-        const list = whatRemainsJoinNames(named);
-        t += isAlive("tomas")
-          ? ` Tomas reads out the ${nameWord}, once: ${list}. He takes his time over it.`
-          : ` Somebody reads out the ${nameWord}, once: ${list}. Then the crew list goes back in its drawer.`;
-        if (state.flags.ring === "fault") t += `\n\nIn the morning somebody has crossed out PRESSURE FAILURE in the log, and written what it was. You know everybody's handwriting by now. It isn't anybody's. They have each done a letter.`;
-        t += `\n\nAfter that people say their names at meals, sometimes, in the ordinary way, about ordinary things.`;
-        return t;
-      }
-      // Only when someone besides Rourke has died; the list itself is the whole count, Rourke first.
-      const named = (state.dead || []).slice();
-      let dead = "";
-      if (named.some(k => k !== "rourke")) {
-        dead = isAlive("tomas")
-          ? ` Tomas reads out the names of the dead, once: ${whatRemainsJoinNames(named)}. He takes his time over it.`
-          : ` Somebody reads out the names of the dead, once: ${whatRemainsJoinNames(named)}. Then the crew list goes back in its drawer.`;
-      }
-      return `You leave it to them to say how ${dead ? "it's all" : "the near thing is"} going to be remembered.\n\nThey don't hold a ceremony. Nobody wants one. They'd only like it not to be a thing that people stop talking about when you come in.${dead}\n\n${isAlive("sela") ? `The yellow circle over the vault hatch` : `Sela's last yellow circle`} stays where it is. Nobody has asked for it to be taken down.`;
-    },
-    choices: [
-      { text: "Let the memory stand.", get flag() { return nearlyAlone() ? {} : { said_room: "open" }; }, next: "sun_payoff", effects: { cohesion: 2 }, get reply() { return [nearlyAlone() ? `You let it stand, all of it. Over the next few shifts you find that you're going the long way round, to pass it.` : `You let it stand, all of it. Nobody takes anything down, and over the next shifts people start choosing the corridors that pass it.`]; } },
-      { text: "Stop there. There's still a decision to make.", get flag() { return nearlyAlone() ? {} : { said_room: "closed" }; }, next: "sun_payoff", reply: [`You close it with one sentence and the next duty roster. Nothing is taken down, and nobody adds to it while you are watching.`] }
     ]
   },
   reckon_truth: {

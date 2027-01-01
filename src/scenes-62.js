@@ -121,7 +121,7 @@ function driftPartner() {
 }
 
 // Every place lets go the same way.
-const DRIFT_DOWN = `The bell goes. The ship begins to turn again, so gently that at first it is only an opinion. Then your heels find the deck, and stay there, and everything that nobody tied down comes back to earth together, all along the ship, for about a minute.`;
+const DRIFT_DOWN = `The bell goes. The ship begins to turn again, so gently that at first you aren't sure. Then your heels find the deck, and stay there, and everything that nobody tied down comes back to earth together, all along the ship, for about a minute.`;
 
 registerScenes({
 
@@ -177,9 +177,9 @@ It needs the Commander's initials.`,
       const opts = [];
       if ((isAlive("amara") || isAlive("tomas")) && state.flags.breath_answer !== "garden") opts.push({ text: "See what the water is doing in the garden.", next: "drift_garden", flag: { drift_place: "garden" } });
       if (isAlive("jiro") || isAlive("sela")) opts.push({ text: "Go up to the blister. The stars should be standing still.", next: "drift_blister", flag: { drift_place: "blister" } });
-      if (isAlive("lena") && !landfallPartners().includes("lena")) opts.push({ text: "Lena has gone back to the medbay without a word. Look in on her.", next: "drift_medbay", alive: "lena", flag: { drift_place: "medbay" } });
+      if (isAlive("lena") && !landfallPartners().includes("lena")) opts.push({ text: "Look in on Lena. She has gone back to the medbay without a word.", next: "drift_medbay", alive: "lena", flag: { drift_place: "medbay" } });
       landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || state.flags.vess_intimate)).forEach(who =>
-        opts.push({ text: who === "lena" ? "Lena has gone back to the medbay. She has left the hatch open, and she is looking at you." : `${crewFirstName(who)} is holding a hatch open, and looking at you.`, next: "drift_private", alive: who, tag: "private", flag: { drift_place: who }, trust: { [who]: 2 }, affinity: { [who]: 5 } }));
+        opts.push({ text: who === "lena" ? "Go after Lena. She has gone back to the medbay. She has left the hatch open, and she is looking at you." : `Go in with ${crewFirstName(who)}. She's holding a hatch open, and looking at you.`, next: "drift_private", alive: who, tag: "private", flag: { drift_place: who }, trust: { [who]: 2 }, affinity: { [who]: 5 } }));
       opts.push({ text: "Again. Back the other way.", next: "act3_spine_next", flag: { drift_place: "race" }, effects: { cohesion: 2 },
         reply: [`You go back the other way. Then somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
       return opts;

@@ -603,7 +603,7 @@ async function browserChecks(errors, summary, requireBrowser) {
       const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
       for (let step = 0; step < 200 && played < CHOICES; step++) {
         // SUN-ONE-EVENING-01: a first run signs the Commander form after its opening.
-        if (await page.evaluate(() => !!commanderSigning)) { await page.click("#commander-create-ok"); continue; }
+        if (await page.evaluate(() => { if (commanderWaits()) commanderSigns(); return !!commanderSigning; })) { await page.click("#commander-create-ok"); continue; } // on a phone her answer is read before the form
         const view = await page.evaluate(VIEW);
         if (view.screen !== "game-screen") { fail(`left the game on ${view.scene} (${view.screen}) after ${played} choices`); break; }
         if (view.tutorial) { await page.click("#tutorial-dismiss"); continue; }

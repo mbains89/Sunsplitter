@@ -79,7 +79,7 @@ function install() {
       showWhatRemains();
       const rendered = document.getElementById("what-remains-text").textContent.split(/\n\n+/);
       if (document.getElementById("what-remains-screen").classList.contains("hidden")) current.failures.push(locate({ rule: "what_remains_screen_hidden" }));
-      current.failures.push(...checks.endingFailures(stateCopy, ending, rendered, clone(crew)).map(locate));
+      current.failures.push(...checks.endingFailures(stateCopy, ending, rendered, clone(crew), willingCount()).map(locate));
     }
     return ending;
   }
@@ -127,7 +127,7 @@ function install() {
         if (document.getElementById("ending-screen").classList.contains("hidden")) failures.push({ rule: "resumed_ending_screen_hidden" });
         const ending = { title: document.getElementById("ending-title").textContent, text: document.getElementById("ending-text").textContent };
         showWhatRemains();
-        failures.push(...checks.endingFailures(clone(state), ending, document.getElementById("what-remains-text").textContent.split(/\n\n+/), clone(crew)));
+        failures.push(...checks.endingFailures(clone(state), ending, document.getElementById("what-remains-text").textContent.split(/\n\n+/), clone(crew), willingCount()));
       } else if (restored && document.getElementById("game-screen").classList.contains("hidden")) failures.push({ rule: "resumed_game_screen_hidden" });
     } catch (error) { failures.push({ rule: "save_resume_exception", message: error.stack || error.message }); }
     cancelCinematic();

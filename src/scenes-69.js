@@ -13,7 +13,7 @@
 //   Tomas speaks over a radio and Jiro through a window, both alive and not yet aboard.
 // CANON ADDED, true only in runs that draw it: Tomas gives the garden its night; a hold of potatoes he could see and not
 //   reach; a release handle between him and the racks; one missed correction; the blister's one window.
-// IMAGE: REUSE of people-free plates, and tether_ride.jpg (a suited figure on the line, no face). No new art wanted.
+// IMAGE: REUSE of people-free plates, and tether_line.jpg (a suited figure on the line, no face). No new art wanted.
 // CHRONOLOGY: inside the two rescues, wherever this run has put them.
 // ═════════════════════════════════════════════════════════════════
 
@@ -92,9 +92,9 @@ function troubleEndingLine() { return troubleLines().join(" "); }
 registerScenes({
 
   // PRE: troubleHandoff, annex_trouble = "lamps" | WRITES: annex_end by choice; declared integrity and cohesion | DEATH: none
-  // IMAGE: REUSE images/tether_ride.jpg (one suited figure, no face)
+  // IMAGE: REUSE images/tether_line.jpg (one suited figure, no face)
   trouble_lamps: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
       const turned = state.flags.left_tomas === "turned"; // SUN-REVIEW-GPT-STORY-01: the racks went out while you watched, and one lamp stayed on
@@ -126,7 +126,7 @@ It doesn't flicker. It goes from one end of the strip to the other, a row at a t
   // PRE: troubleHandoff, annex_trouble = "drums" | WRITES: annex_end by choice; declared supplies, integrity, cohesion | DEATH: none
   // IMAGE: as above
   trouble_drums: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
       let t = `Something is coming the other way.
@@ -155,12 +155,12 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
   // PRE: troubleHandoff, annex_trouble = "refuse"; Tomas alive in the annex, on the radio | WRITES: annex_end by choice;
   //   declared supplies, integrity, cohesion | DEATH: none, whatever the answer | IMAGE: as above
   trouble_refuse: {
-    image: "images/tether_ride.jpg",
+    image: "images/tether_line.jpg",
     text: () => {
       const rider = tetherRider();
       let t = `There's a click on the radio, and somebody clears his throat. He hasn't done it for a long time, and it takes him two goes.
 
-"Is that a person?" says the radio. "Don't answer. I'd only start talking." He breathes for a bit. "There's a release between the cabin and the garden. I've got my hand on it. You'd be pulling half the weight, if you left me off. You'd have all the green, and nobody eating it."`;
+"Is that a person?" says the radio. "Don't answer. I'd only start talking." He breathes for a bit. "There's a release between the cabin and the garden, and I've got my hand on it. You'd have half the weight, and all the green, and nobody eating it."`;
       t += `\n\n${{
         elias: `Elias has stopped on the line. "Commander," he says, "he's serious."`,
         mira: `"His figures are right," says Mira, on the line. She sounds furious about it. "I'd like that not to be the only thing anybody says."`,
@@ -174,7 +174,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
       { text: "\"Take your hand off that, Brother. That's an order.\"", next: "act2_tether_dock", flag: { annex_end: "order" },
         reply: [`"I'm not in your crew," says the radio.`, `Nobody answers him.`, `"Am I?" it says.`] },
       { text: "\"Can the racks cook?\"", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 4 }, flag: { annex_end: "cook" }, lean: { living: 1 },
-        reply: [`There's a noise on the radio. It goes on for some time, and you're about to send for somebody when you work out what it is. He's out of practice.`] },
+        reply: [`There's a noise on the radio. It goes on for some time, and you're about to send for somebody when you work out what it is. He's laughing. He's out of practice.`] },
       { text: "Don't answer him. Get to the hatch before he can think, and knock.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 3 }, flag: { annex_end: "knock" },
         reply: [`The line comes in much too fast, and something on your side of it bends. There are three knocks on the radio. "Oh," says the radio, quite quietly. Then there's a clatter, of a handle being let go of.`] }
     ]
@@ -187,7 +187,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
     text: () => {
       let t = `You're at the wall with the torch when the hour comes round. Everybody has stopped. Nobody told them to. You've all got used to it by now, the way you do with a clock.
 
-Four, and a pause, and four more.
+You listen for four, and a pause, and four more.
 
 It doesn't come.`;
       if (isAlive("mira")) t += `\n\nMira looks at her watch. Then she takes it off, and holds it to her ear.`;

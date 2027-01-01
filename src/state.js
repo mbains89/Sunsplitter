@@ -398,9 +398,12 @@ function eventHandoff(id) {
 //   the crew got by when there was nothing left. Read by What Remains and faction_split.
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
-// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "kept" | "out" | "stayed"), how it ended when he had gone into Station
-//   B-four without asking; alarm_mira ("both"), when you went in with her. Read by scenes-23.js and What Remains.
-// SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "line" | "ordered"),
+// SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
+//   B-four without asking. Read by scenes-23.js and What Remains.
+// SUN-OPINIONS-02, src/opinion-alarms.js: what their opinion of you added: alarm_elias ("kept" | "out" | "shut"), alarm_lena ("half" | "herself"),
+//   alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less"). Read by scenes-19.js, tellings-5 and What Remains.
+// SUN-OPINIONS-03, the same for Amara, Jiro, Sela and Vess: wire "beer", rounded "list", red_light "hands", good_night "word" (src/scenes-148.js).
+// SUN-TWO-REFUSALS-01, src/late-alarms.js: alarm_lena ("ordered" | "vault" | "taught" | "hers") and alarm_tomas ("loose" | "hull" | "ordered"),
 //   how it ended when they had said no. Read by scenes-19.js to 22.js and What Remains.
 // SUN-TEN-MINUTES-01, src/scenes-106.js: ten ("dark" | "table" | "source" | "leave"), what you did when a voice said that there were ten
 //   minutes left; ten_end ("cut" | "kept"), what became of the voice. Read by What Remains.
@@ -548,7 +551,7 @@ const sceneImages = {
   intro_elias:     "images/elias.jpg",
 
   // Early / status
-  vault_reveal:    "images/vault_reveal.jpg",
+  vault_reveal:    "images/vault_opens.jpg",
   status:          "images/status_roll.jpg",
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
@@ -643,7 +646,7 @@ const sceneImages = {
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
   act2_tether_sighting: "images/act2_tether_sighting.jpg",
   act2_tether_vent:     'images/act2_tether_vent.jpg',
-  act2_tether_rush:     "images/tether_ride.jpg",
+  act2_tether_rush:     "images/tether_rush.jpg",
   act2_tether_hand_elias: 'images/act2_tether_hand_elias.jpg',
   act2_tether_hand_mira:  "images/act2_tether_hand_mira.jpg",
   act2_tether_hand_sela:  "images/act2_tether_hand_sela.jpg",
@@ -680,13 +683,13 @@ const sceneImages = {
   bond_amara:       "images/amara.jpg",
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
-  romance_lena_sex: "images/afterglow_lena.jpg",
+  romance_lena_sex: "images/romance_lena_1.jpg",
   romance_amara_1:  "images/amara_single_amber.jpg",
   romance_sela_1:   "images/shower_sela.jpg",
   romance_amara_tomas_sex: "images/romance_amara_tomas.jpg",
   romance_mira_1:      "images/quiet_mira.jpg",
   romance_amara_tomas: "images/romance_amara_tomas.jpg",
-  romance_lena_1:      'images/romance_lena_1.jpg',
+  romance_lena_1:      "images/lena_star_window.jpg",
 
   // 0.22.1 explicit art utilization (one-shot aftermath variants)
   lena_shower:     "images/shower_lena.jpg",
@@ -702,7 +705,6 @@ const sceneImages = {
 
   // Reckoning / late
   reckon_public:   "images/reckon_public.jpg",
-  reckon_memory:   "images/aftermath.jpg",
   reckon_truth:    "images/observation_reckon.jpg",
   reckon_summary:  "images/observation_reckon.jpg",
   reckon_suppress: "images/observation_reckon.jpg",
@@ -735,7 +737,6 @@ const sceneImages = {
   prom_price_keep: "images/prom_price_keep.jpg",
   prom_price_break: "images/prom_price_break.jpg",
   breath_racks: "images/breath_racks.jpg",
-  custody_onset: "images/custody_onset.jpg",
   custody_thaw: "images/custody_thaw.jpg",
   custody_severed: 'images/custody_severed.jpg',
   custody_shared: "images/custody_shared.jpg"
@@ -875,19 +876,19 @@ const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 
 const LATE_WEAR_LINES = {
   act3_vault_face: () => inTelling(
     `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
-    `The cold down here gets into the frames, and they've started to say so. There's less on the supper list this week, too.`,
+    `The frames creak with the cold down here, and there was less on the supper list this week.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(
     `The shaking has already warped two doors, and half a shelf of the food is on the deck.`,
-    `There's food all along the corridor, shaken out of the dry store, and a long new crack above it.`,
+    `There's food all along the corridor, shaken out of the dry store.`,
     `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
     `The cold has got in behind the dry store as well, and some of the food's gone.`,
-    `There's frost inside the dry store as well, and the crates down that side are ruined.`,
+    `There's frost inside the dry store as well, and some of the food's ruined.`,
     `The next frame along has started to tick. The one after that is where you keep the food.`),
   act3_crisis_declare: () => inTelling(
     `A frame at the bow has already warped, and nobody's going to finish that supper.`,
-    `The heat has got into the frames, and into the dry store behind them. You can smell which crates.`,
+    `The heat has got into the dry store. You can smell which crates.`,
     `A frame at the bow has gone soft already, and the dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
     `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
@@ -1543,9 +1544,9 @@ function whatRemainsRelationalFact() {
 
 function whatRemainsFacts() {
   const ideologyLines = {
-    future: "Across the recorded orders, Future carried more weight.",
-    living: "Across the recorded orders, Living carried more weight.",
-    split: "The recorded orders remained split between Future and Living."
+    future: "Most of your orders were for the future.",
+    living: "Most of your orders were for the living.",
+    split: "Your orders were split between the future and the living."
   };
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01

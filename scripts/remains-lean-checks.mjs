@@ -2,12 +2,12 @@
 // order weights. ideologyShape / endings / vault crisis costs stay exact.
 
 function exerciseRemainsLean() {
-  const FUTURE_LINE = "Across the recorded orders, Future carried more weight.";
-  const LIVING_LINE = "Across the recorded orders, Living carried more weight.";
-  const SPLIT_LINE = "The recorded orders remained split between Future and Living.";
+  const FUTURE_LINE = "Most of your orders were for the future.";
+  const LIVING_LINE = "Most of your orders were for the living.";
+  const SPLIT_LINE = "Your orders were split between the future and the living.";
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
   const ART_R2 = {
-    romance_lena_1: "images/romance_lena_1.jpg",
+    romance_lena_1: "images/lena_star_window.jpg",
     romance_amara_1: "images/amara_single_amber.jpg",
     romance_mira_1: "images/quiet_mira.jpg",
     act2_tether_hand_elias: "images/act2_tether_hand_elias.jpg",

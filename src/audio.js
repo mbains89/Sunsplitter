@@ -29,11 +29,11 @@ const SOUND_SCENE_BEDS = {
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left rounds_elias ball_tomas wakeup_box wakeup_more wakeup_last wakeup_play wakeup_morning lost_crate lost_second lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
+  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left rounds_elias ball_tomas wakeup_box wakeup_play wakeup_morning lost_crate lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
-    act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds reckon_public reckon_memory
+    act3_lethal_mira_end aftermath_seal aftermath_seal_order aftermath_seal_holds reckon_public
     sun_payoff boarding_stories pursuit_window debt_notice favor_mira coolant_trade seal_or_food history_elias
     offshift_open offshift_elias bond_elias_mending prom_make_elias prom_r_elias prom_deck4
     prom_deck4_keep prom_deck4_break pair_shield_cold pair_triage_chart pair_seal_ledger
@@ -61,13 +61,13 @@ const SOUND_SCENE_BEDS = {
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
     eaten_row hive_telling spoon_left spoon_late bond_tomas`,
   vault: `red_light vault_reveal vault_voice winter_cradle vault_sacrifice arc_future_2 act3_vault_face act3_vault_face_read hold_bolts
-    prom_price prom_price_keep prom_price_break breath_racks custody_onset custody_hub custody_possession
+    prom_price prom_price_keep prom_price_break breath_racks custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
   engine: `good_night six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
-    act3_lethal_mira_board act3_lethal_mira_reserve mira_root_cause mira_root_cause_logged patch_fails
+    act3_lethal_mira_board mira_root_cause mira_root_cause_logged patch_fails
     ship_interrupt ship_interrupt_resolve prom_make_mira prom_r_mira prom_vent prom_vent_keep prom_vent_break
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     share_mira refuse_ring half_second half_left dose spoon
@@ -100,7 +100,7 @@ const SOUND_SCENE_BEDS = {
   cinema: `cinema_evening`
 };
 // A far-off alarm over the bed, only where the scene is an emergency in progress.
-const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_onset
+const SOUND_ALARM_SCENES = new Set(`crisis ship_interrupt act3_crisis_declare breath_onset custody_hub
   act3_lethal_mira_board act3_lethal_elias_order packs_gone cut_out self_risk rounded red_light good_night`.trim().split(/\s+/));
 // The close cue: private hours that have begun.
 const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira_1 romance_amara_1
@@ -122,12 +122,12 @@ const SOUND_FAR_SCENES = new Set(`outside_hull drift_blister stop_relay stop_sai
   turn_over turn_light mirror_lights probe_answer turn_pass`.trim().split(/\s+/));
 // The strain cue: an order is wanted and every answer costs somebody. It is on the asking, never on
 // what came of it, so it says nothing about who will live.
-const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_onset custody_hub posts file_spent
+const SOUND_STRAIN_SCENES = new Set(`crisis breath_onset breath_hub custody_hub posts file_spent
   file_count act3_crisis_declare ship_interrupt act3_lethal_lena_clock act3_lethal_mira_board
   act3_lethal_tomas_cost act3_lethal_elias_order trouble_live cut_out self_risk wire rounded red_light good_night`.trim().split(/\s+/));
 // The play cue: a puzzle, a joke or a small mystery, with nobody in any danger from it.
 const SOUND_PLAY_SCENES = new Set(`event_mouse event_course course_test locker_ask locker_try shop_open shop_crate shop_bill
-  duct_noise duct_fork chess_board chess_night chess_table wakeup_box wakeup_more wakeup_last wakeup_play book_slate book_pinned cat cat_late sill
+  duct_noise duct_fork chess_board chess_night chess_table wakeup_box wakeup_play book_slate book_pinned cat cat_late sill
   minutes`.trim().split(/\s+/));
 
 // The past cue: only in a run where the Commander was given one (src/scenes-110.js), and played by what that past left behind.
@@ -174,7 +174,7 @@ const SOUND_TOUCHES = [
   ["You shut the hatch, and you open it", "hatch"],
   ["and he shuts it and opens it. He does it twice", "hatch"],
   ["You shut it, and you open it. It works", "hatch"],
-  ["the alarm goes off, on every deck", "drill"],
+  ["you sound the alarm, on every deck", "drill"],
   ["He knocks, just once, to see what you'll do", "oneknock"],
   ["and it has forty seconds on it", "seconds"],
   ["She tells you so, in every rib she has", "complain"],
@@ -190,7 +190,7 @@ const SOUND_TOUCHES = [
   ["It lasts for ninety seconds", "burn"],
   ["The ship comes back to its heading", "burn"],
   ["of its own that work. The pressure evens out", "complain"],
-  ["a noise like a tin animal losing an argument", "complain"],
+  ["gives a long, high scrape", "complain"],
   ["four small pushes, a pause, and four more", "fourfour"],
   ["the ring twitches: four, a pause, four more", "fourfour"],
   ["the ring twitches four times, and pauses", "four"],

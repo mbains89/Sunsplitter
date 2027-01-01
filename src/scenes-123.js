@@ -100,8 +100,8 @@ function roomsEvenings() {
   const f = state.flags, opts = [];
   if (!roomsOn()) return opts;
   // SUN-BATHS-ROMANCE-01, src/hangouts-baths.js: while a partner has it on her page, that stands in for the light.
-  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !bathsOnAPage() && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "There's a light on in the baths, and it wasn't on when you went by before.", next: "baths_evening" });
-  if (cinemaDue()) opts.push({ text: "Somebody has chalked TONIGHT on the door of the cinema.", next: "cinema_evening" });
+  if (roomFixed("baths") && !f.baths_night && visibleLivingCrewCount() > 0 && !bathsOnAPage() && !(bathsVisits() && spineQuiet(state.crisisPath == null ? SPINE_HOURS : SPINE_HOURS_ALL))) opts.push({ text: "Go in to the baths. There's a light on, and it wasn't on when you went by before.", next: "baths_evening" });
+  if (cinemaDue()) opts.push({ text: "Go to the cinema. Somebody has chalked TONIGHT on the door.", next: "cinema_evening" });
   return opts;
 }
 function cinemaDue() { return roomsOn() && roomFixed("cinema") && !state.flags.cinema_end && LIVING_CREW_KEYS.filter(isAlive).length >= 2; }
@@ -110,9 +110,9 @@ function cinemaDue() { return roomsOn() && roomFixed("cinema") && !state.flags.c
 function roomsSupperChoices() {
   const opts = [];
   if (!roomsOn()) return opts;
-  if (roomFixed("kitchen")) opts.push({ text: "Everybody to the long table, with a place for each of the dead.", next: "reckon_memory", effects: { supplies: -3, cohesion: 5 }, requires: { supplies: { min: 3 } }, flag: { reckon: "memory", rooms_supper: "table" }, lean: { living: 1 },
+  if (roomFixed("kitchen")) opts.push({ text: "Everybody to the long table, with a place for each of the dead.", next: "sun_payoff", effects: { supplies: -3, cohesion: 7 }, requires: { supplies: { min: 3 } }, flag: { reckon: "memory", said_room: "open", rooms_supper: "table" }, lean: { living: 1 },
     reply: [`It takes some time to carry it all down there. There's hot bread, and there are more places than there are people. Nobody says who the extra ones are for. They sit down round them, with a gap here and a gap there, and somebody puts bread on those plates as well.`,
-      `You never do find out who sat on which side. It's a long table.`] });
+      `You never do find out who sat on which side. It's a long table.`, ...reckonNames()] });
   if (cinemaDue()) opts.push(supperFilmOrder({ text: "Show them the film. Then tell them the rest.", next: "reckon_truth", effects: { cohesion: 5 }, flag: { reckon: "truth", rooms_supper: "film", cinema_end: "stopped" }, lean: { living: 1 },
     reply: [`They've all got their feet up when the last can runs out. She's in the boat, in the dark, with one oar. Then the screen goes white, and there's only the noise of the end of the film going round.`,
       `You stand up in the light. "That's all we've got," you say. "Nobody knows how it ends." Then you tell them the rest of it. It takes them a moment to see that you've stopped talking about the film.`] })); // SUN-LAST-SUPPER-01

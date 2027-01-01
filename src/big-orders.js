@@ -9,8 +9,10 @@
 function bigRun() { return state.flags.orders === "big"; }
 
 // Each row is [hull, cohesion, supplies]. `by` is the flag that says which answer it is, or a function of the choice that gives the key.
-// `any` is for an answer that has no row of its own.
-const endsIn = id => choice => choice.next === id ? "dead" : "way"; // the late alarms: somebody dies of it, or there's another way
+// `any` is for an answer that has no row of its own. No two answers on one screen may have the same row (Manraj 2026-12-31): the check goes through them all.
+// The late alarms: somebody dies of it, or one of the usual ways out, or the way that this run has opened, each with a price of its own.
+// `own`: the ways that their opinion of you adds (opinion-alarms.js), each with a price of its own.
+const alarmKey = (who, usual, own = []) => c => { const f = c.flag || {}; return c.next === `act3_lethal_${who}_end` ? "dead" : own.includes(f["alarm_" + who]) ? f["alarm_" + who] : f["said_" + who] || f["way_" + who] || (f["alarm_" + who] ? "yours" : usual); };
 const BIG_NUMBERS = {
   dying: { by: "rourke", tried: [0, 8, -10], stayed: [0, 10, -4], stopped: [0, -10, 8] },
   intro_elias: { by: "elias_power", high: [8, -10, 0], limited: [-4, 8, 0] },
@@ -31,7 +33,7 @@ const BIG_NUMBERS = {
   tug_berths: { by: "tug", berthed: [0, 12, -4], stripped: [0, -10, 18], answered: [4, 6, 4] },
   vault_sacrifice: { by: "vault_sacrifice", future: [-7, -12, -6], living: [6, 10, 8] },
   // The shut room: what it costs to open, and then what it's for.
-  rooms_plan: { by: "rooms_last", none: [14, -4, 0], surgery: [0, 0, -4], kitchen: [-4, 0, 0], baths: [-4, 0, 0], cinema: [0, 0, -4], lathe: [0, 0, -6], suits: [0, 0, -4], archive: [-4, 0, 0] },
+  rooms_plan: { by: "rooms_last", none: [14, -4, 0], surgery: [0, 0, -5], kitchen: [-3, 0, -2], baths: [-5, 0, 0], cinema: [0, 0, -3], lathe: [0, 0, -6], suits: [-2, 0, -3], archive: [-3, 0, 0] },
   room_kitchen: { by: "room_kitchen", table: [0, 10, 4], stores: [0, -4, 16] },
   room_baths: { by: "room_baths", swim: [0, 14, 0], reserve: [0, -4, 14] },
   room_cinema: { by: "room_cinema", fridays: [0, 14, 0], seats: [14, -6, 0] },
@@ -42,26 +44,30 @@ const BIG_NUMBERS = {
   // Going back for the men.
   act2_tether_sighting: { by: c => c.next === "left_tomas" ? "left" : c.next === "act2_tether_rush" ? "fast" : c.flag ? "jiro" : "gently", gently: [0, 10, -8], fast: [-7, 10, 4], jiro: [-4, 10, -4], left: [4, -12, 10] },
   left_tomas: { by: c => c.next === "left_tomas_dark" ? "held" : "turned", held: [0, 0, 0], turned: [-10, 14, -6] },
-  act3_reckoning_heading: { by: c => ({ act3_reckoning_burn_verified: "checked", act3_reckoning_delay: "heard", left_jiro: "left" })[c.next] || (c.effects && c.effects.cohesion < 0 ? "slowly" : "now"),
-    now: [-6, 10, 0], checked: [0, 8, -8], slowly: [0, -4, -2], heard: [0, 10, -8], left: [4, -10, 10] },
+  act3_reckoning_heading: { by: c => ({ act3_reckoning_burn_verified: "checked", act3_reckoning_delay: "heard", left_jiro: "left" })[c.next] || (c.effects && c.effects.supplies ? "now" : "slowly"),
+    now: [-6, 10, 0], checked: [0, 8, -8], slowly: [0, -4, -2], heard: [-2, 10, -6], left: [4, -10, 10] },
   left_jiro: { by: "left_jiro", open: [4, 0, 0], locked: [0, 0, 0], any: [-7, 12, -8] },
-  act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : (c.flag || {}).alarm_lena === "taught" ? "taught" : "packs",
-    packs: [0, 4, -10], taught: [-4, 8, -6], vault: [-6, 6, 0], room: [0, 8, -6], dead: [0, -14, 10] },
+  act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : c.next === "clock_blood" ? "blood" : ({ taught: "taught", half: "half", herself: "herself" })[(c.flag || {}).alarm_lena] || "packs",
+    packs: [0, 4, -10], taught: [-4, 8, -6], half: [0, -6, -4], herself: [0, -4, -4], vault: [-6, 6, 0], room: [0, 8, -6], blood: [-6, 8, 0], dead: [0, -14, 10] },
   packs_gone: { by: "packs", stood: [0, 4, -8], table: [0, 8, -8], keys: [0, -8, -8] },
-  // One trip. What you find there keeps its own prices, only bigger (stopNumbers).
+  // One trip. What you find there keeps its own prices, only bigger (stopNumbers), except where two of them would come out the same.
+  hive_telling: { by: "hive_told", dead: [0, 8, 0], going: [0, 4, 4], quiet: [2, 4, 0] },
+  relay_read: { by: "relay", opened: [-2, 8, 0], held: [0, 4, 0] },
   course_open: { by: c => String(c.next).startsWith("stop_") ? "went" : "stayed", went: [0, 0, 0], stayed: [12, 0, -4] },
   vess_signal: { by: c => c.next === "left_vess" ? "left" : c.effects ? "fuel" : "dark", fuel: [0, 10, -6], dark: [-7, 12, 0], left: [6, -10, 10] },
   left_vess: { by: c => c.next === "vess_boarding" ? "turned" : "held", turned: [-4, 14, -8], held: [0, 0, 0] },
   // The end. One of them has made a bad mistake.
-  wire: { by: "wire", shut: [0, 4, -10], space: [-9, 4, 0], woke: [4, -8, 4] },
-  rounded: { by: "rounded", his: [-4, 8, 0], checked: [-9, 0, 4], burned: [4, 0, -10] },
-  red_light: { by: "red_light", held: [0, 8, 0], sent: [6, -8, -4], moved: [-9, 4, 0] },
-  good_night: { by: "good_night", talked: [-6, 8, 0], burned: [4, -4, -10], arm: [-9, 4, 6] },
+  wire: { by: "wire", shut: [0, 4, -10], space: [-9, 4, 0], woke: [4, -8, 4], beer: [0, 8, -4] },
+  rounded: { by: "rounded", his: [-4, 8, 0], checked: [-9, 0, 4], burned: [4, 0, -10], list: [0, 8, -2] },
+  red_light: { by: "red_light", held: [0, 8, 0], sent: [6, -8, -4], moved: [-9, 4, 0], hands: [0, 10, -2] },
+  good_night: { by: "good_night", talked: [-6, 8, 0], burned: [4, -4, -10], arm: [-9, 4, 6], word: [-2, 10, 0] },
   hands_up: { by: "vote_how", fight: [12, -12, 8], live: [0, 14, -6], half: [0, 6, 0] },
-  act3_lethal_elias_order: { by: c => (c.flag || {}).said_elias || endsIn("act3_lethal_elias_end")(c), sealant: [0, 8, -10], brace: [-9, 8, 4], way: [-4, 8, -4], dead: [4, -14, 8] },
-  act3_lethal_mira_board: { by: c => (c.flag || {}).said_mira || endsIn("act3_lethal_mira_end")(c), reserve: [0, 8, -10], collar: [-9, 8, 6], way: [-4, 8, -4], dead: [8, -14, 6] },
-  act3_lethal_tomas_cost: { by: c => c.next === "act3_lethal_tomas_end" ? "dead" : (c.flag || {}).said_tomas || (c.effects && c.effects.embryos ? "rack" : c.effects && c.effects.supplies && !c.effects.integrity ? "annex" : "way"),
-    annex: [0, 4, -11], hull: [-7, 4, 12], rack: [4, 6, 0], way: [-4, 10, -6], dead: [4, -14, 8] },
+  act3_lethal_elias_order: { by: c => !c.flag && c.effects && c.effects.integrity === -2 ? "wire" : alarmKey("elias", "mira", ["kept", "shut"])(c),
+    sealant: [0, 8, -10], brace: [-9, 8, 4], yours: [-8, 8, 0], kept: [0, -8, 0], shut: [-6, 0, -4], mira: [-5, 8, -3], wire: [-4, 8, -4], vess: [-3, 8, -5], amara: [-2, 8, -6], archive: [-6, 8, -2], suits: [0, 8, -8], dead: [4, -14, 8] },
+  act3_lethal_mira_board: { by: alarmKey("mira", "tanks", ["cold"]),
+    reserve: [0, 8, -10], collar: [-9, 8, 6], yours: [-3, 8, -5], cold: [-6, 0, -4], tanks: [-4, 8, -4], jiro: [-8, 8, 0], amara: [-5, 8, -3], sela: [-6, 8, -2], lathe: [-2, 8, -6], dead: [8, -14, 6] },
+  act3_lethal_tomas_cost: { by: c => alarmKey("tomas", c.effects && c.effects.embryos ? "rack" : "annex", ["less"])(c),
+    annex: [0, 4, -11], hull: [-7, 4, 12], rack: [4, 6, 0], yours: [-4, 10, -6], less: [0, -4, -11], jiro: [-6, 10, -4], sela: [-7, 10, -3], suits: [-2, 10, -8], dead: [4, -14, 8] },
   // One pump: the air, or the vault. What you do about the other one.
   breath_hub: { by: "next", breath_racks: [10, -8, 0], breath_trunks: [12, -10, 0], breath_garden: [0, 8, -11], breath_blacksleep: [0, -10, 12], breath_oneroom: [-9, 10, 4], breath_bath: [-4, 10, -8], breath_alone: [-6, 10, 0], breath_bled: [0, 8, -10] },
   custody_hub: { by: "next", custody_possession: [12, -14, 4], custody_thaw: [0, 4, 8], custody_severed: [-7, -4, 14], custody_shared: [-4, 10, 0], custody_steam: [10, 4, -11], custody_shares: [-4, 10, -4], custody_bath: [-6, 8, -4], custody_alone: [-7, 10, 0] },
@@ -94,7 +100,10 @@ function weighedChoices(id, list) {
   if (!bigRun() || OWN_NUMBERS.has(id)) return list;
   const numbers = choice => {
     const row = orderRow(id, choice), kept = choice.effects && choice.effects.embryos ? { embryos: choice.effects.embryos } : {};
-    if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => { if (row[i]) kept[key] = row[i]; });
+    if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => {
+      const by = choice.least ? Math.max(row[i], -state[key]) : row[i]; // least: what's left, and no more (opinion-alarms.js)
+      if (by) kept[key] = by;
+    });
     return Object.keys(kept).length ? kept : undefined;
   };
   const had = { ...state };
@@ -127,7 +136,7 @@ const SETTLED = {
   lead_together: { take: 0, next: () => state.flags.early_side === "evening" ? "competence_watch" : "power_crisis", told: () => [`You say it at supper, and it has to carry. The table was built for forty, and people sit as far apart as they can get.`, `Elias: Together. Is that an order?`, `You tell him that it is. He picks up his plate and moves three places nearer.`] },
   lead_hard: { take: 0, told: () => [`You put up six rules by the galley. By the next shift people keep all six, and it's very quiet at meals.`, `Somebody has added a seventh in pencil. It says PLEASE.`] },
   lead_watch: { take: 0, told: () => [`Elias: Lena. She'd say it to your face. Amara. Sela, though you'd have to ask her. That's three.`, `There are four people it could be. He's looking at something on the wall.`, `By the end of the watch, everybody knows that you asked.`] },
-  cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take her. She's half the size of me. She'll go through it like a letter.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
+  cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take Sela. She's half the size of me. She'll go through it like a letter.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
 };
 function settledHere(id) { return bigRun() && !!SETTLED[id] && ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
 // The one way on, with everything that the settled answer wrote except the ship's numbers.

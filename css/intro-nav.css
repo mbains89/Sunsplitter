@@ -121,6 +121,12 @@
   white-space: nowrap;
 }
 
+/* The ending's own name, on its last page. */
+.cinematic-end #cinematic-progress {
+  color: var(--bright);
+  font-weight: 600;
+}
+
 @media (max-width: 319px) {
   .cinematic-actions {
     flex-wrap: wrap;

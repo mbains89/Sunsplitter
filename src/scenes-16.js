@@ -76,7 +76,9 @@ It's a woman's voice, quite flat, and it gives the time after every line. Nobody
 const SPINE_HOURS = 7, SPINE_HOURS_ALL = 8;
 function firstRun() { return !!state.flags.first; }
 function spinePaced() { return eventOrderDrawn("act1") && eveningCounted(); }
-function spineQuiet(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= spineHours(most); } // arcHours: SUN-FIRST-DATES-01
+function spineQuiet(most) { return weeksOn() ? weeksOver(most === SPINE_HOURS_ALL) : spineHoursGone(most); }
+function spineHoursGone(most) { return (firstRun() || spinePaced()) && act3SpineSpent() + arcHours() >= spineHours(most); } // arcHours: SUN-FIRST-DATES-01
+// SUN-WEEKS-01: a run in weeks counts its evenings instead (src/weeks.js).
 // SUN-BIG-ORDERS-01: two hours fewer in a shorter run, which has fewer things between them.
 function spineHours(most) { return bigRun() ? most - 2 : most; }
 
@@ -179,7 +181,7 @@ function eveningOnly() {
   const doors = eveningDoors();
   if (doors.length !== 1) return null;
   const [door] = doors, who = door.alive;
-  return { ...door, text: who ? `It's a quiet night, and ${crew[who].first} has left a lamp on. Go and knock.` : `It's a quiet night, and there's a lamp on in the hydroponics bay. Go and see.` };
+  return { ...door, text: who ? `Knock on ${crew[who].first}'s door. It's a quiet night, and she has left a lamp on.` : `Go to the hydroponics bay. It's a quiet night, and there's a lamp on.` };
 }
 
 // Everything this corridor still has to offer, before SUN-CORRIDOR-PACE-01 chooses what to show.
@@ -208,7 +210,7 @@ function act3SpineDoors() {
   // SUN-AMARA-WALKIN-GATE-01: asking them to stop closes it too.
   // SUN-ONE-EVENING-01: in a run that counts its evenings, it is one of the evening's doors instead.
   if (!eveningCounted() && eveningWalkIn()) {
-    opts.push({ text: "The light's on in the growing bay, and that's Amara laughing. Go in.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
+    opts.push({ text: "Go in to the growing bay. The light's on, and that's Amara laughing.", next: "romance_amara_tomas", aliveAll: ["amara", "tomas"], tag: "private" });
   }
   if (isAlive("jiro") && !hasMark("jiro", "bonded") && !hasMark("jiro", "bond_skipped")) {
     opts.push({ text: "Sit up with Jiro at the star tracker, and check each other's figures.", next: "bond_jiro", effects: { cohesion: 1 }, alive: "jiro", tag: "bond" });
@@ -216,7 +218,7 @@ function act3SpineDoors() {
   // 0.28: pair settle + warmth optional one-shots (gated)
   // SUN-V036-CREW-CONFLICT-01: existing pair offers named as living-vs-living conflict. No new flags.
   if (isAlive("elias") && !isAlive("mira") && miraDiedByCommanderCall() && !state.flags.pair_shield) {
-    opts.push({ text: "Elias is still at the board, after Mira. He hasn't finished arguing.", next: "pair_shield_cold" });
+    opts.push({ text: "Hear Elias out. He's still at the board, after Mira, and he hasn't finished arguing.", next: "pair_shield_cold" });
   }
   if (isAlive("amara") && isAlive("sela") && stillFavoring("sela") && !state.flags.pair_favor) {
     opts.push({ text: "Hear Amara out. She wants a quiet word about who you keep favoring.", next: "pair_favor_confront" });
@@ -244,7 +246,7 @@ function act3SpineDoors() {
     life.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
   if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !bandHours() && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
-    life.push({ text: "There's laughter around the spine bend. Stop before they see you.", next: "warmth_laughter" });
+    life.push({ text: "Stop before they see you. There's laughter around the spine bend.", next: "warmth_laughter" });
   }
   if (!state.flags.warmth_music) {
     life.push({ text: "Follow the music coming from the empty berths.", next: "warmth_music" });
@@ -258,7 +260,7 @@ function act3SpineDoors() {
 function eveningOffers() {
   const f = state.flags, opts = [];
   if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
-    opts.push({ text: "There's a card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
+    opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
   if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
@@ -266,17 +268,17 @@ function eveningOffers() {
   }
   // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
   if (isAlive("jiro") && !f.book && act3SpineSpent() >= 2) {
-    opts.push({ text: "Something is rattling behind the galley heater. Find out what.", next: "book_slate", alive: "jiro" });
+    opts.push({ text: "Find out what's rattling. It's behind the galley heater.", next: "book_slate", alive: "jiro" });
   }
   if (isAlive("vess") && !f.radio && act3SpineSpent() >= 3) {
-    opts.push({ text: "Vess has the night watch, and a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
+    opts.push({ text: "Share Vess's night watch. She has a spare half of the headset.", next: "radio_desk", alive: "vess", tag: "bond" });
   }
   // SUN-CREW-ARCS-01: one hour each. His follows the stool he pulled out for you; hers waits until she has been aboard a while.
   if (isAlive("jiro") && !f.jiro_gap && hasMark("jiro", "bonded") && act3SpineSpent() >= 3) {
-    opts.push({ text: "It's past three in the morning by the board, and Jiro's lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
+    opts.push({ text: "Look in on Jiro. It's past three in the morning by the board, and his lamp is on.", next: "jiro_gap", alive: "jiro", tag: "bond" });
   }
   if (isAlive("vess") && !f.vess_bunk && act3SpineSpent() >= 2) {
-    opts.push({ text: "Somebody is standing in the berth row, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
+    opts.push({ text: "Go over to the berth row. Somebody is standing there, very straight, holding a blanket.", next: "vess_bunk", alive: "vess", tag: "bond" });
   }
   return [...roomsEvenings(), ...spineTurn(opts)]; // SUN-REBUILD-SHIP-01: the rooms that you opened come first
 }
@@ -286,7 +288,7 @@ function lateSpineOffers() {
   const opts = spineQuiet(SPINE_HOURS_ALL) ? roomsEvenings() : eveningOffers(); // an evening in a room that was opened is always there
   opts.push(...privateEvening(opts.length > 0));
   if (!state.flags.drift && !sideWaits("drift") && LIVING_CREW_KEYS.filter(isAlive).length >= 3) {
-    opts.unshift({ text: "Somebody has left a work order on your door, with four pages pinned to it.", next: "drift_bell" });
+    opts.unshift({ text: "Read the work order on your door. Somebody has left it there, with four pages pinned to it.", next: "drift_bell" });
   }
   const arcs = arcDoors(opts.length > 0); // SUN-FIRST-DATES-01
   return [...arcs, ...opts].map(c => Object.assign({}, c, { flag: Object.assign({}, c.flag, { spine_late: "open" }) }));
@@ -338,16 +340,18 @@ registerScenes({
     onEnter: () => {
       delete state.flags.evening_with;
       if (state.crisisPath == null || state.flags.spine_late === "done") return "faction_split";
+      weekTurns(); // SUN-WEEKS-01
     },
     text: () => {
       if (!state.flags.spine_late) return `${inTelling(`It is late by the board, and no alarm is going. You walk the whole length of the spine to make sure.\n\nNothing new has gone wrong. There are a few hours here that nobody has claimed.`,
-        `You go the whole length of the spine with one hand out, ready for something. It's late, and nothing rings.\n\nIt's all as you left it. There are some hours here, and nobody has put their name on them.`,
-        `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
+        `You go the whole length of the spine with one hand out, ready for something. Nothing rings.\n\nThere are some hours here, and nobody has put their name on them.`,
+        `You stop, because there isn't a noise. You go and look. The spine's dim from one end to the other, and it's late, and there isn't an alarm on any of it.\n\nNothing has broken. You've been given a few hours, and nobody has said what for.`)}${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine() ? `\n\n${morePlacesLateLine() || fartherPlacesLateLine() || troubleLateLine()}` : ""}${weekTurnText() ? `\n\n${weekTurnText()}` : ""}`; // SUN-MORE-PLACES-01 and 02, SUN-RESCUE-TROUBLE-01
       if (!lateSpineOffers().length) return inTelling(`The quiet has held for as long as it is going to.`, `It has been quiet for longer than you'd dared to think. You can feel it coming to an end.`, `That was all the quiet that there was. Somebody down the spine has put a light on.`);
+      if (weekTurnText()) return weekTurnText(); // SUN-WEEKS-01
       return inTelling(LATE_RETURNS, LATE_RETURNS_AGAIN, LATE_RETURNS_THIRD)[spineWalks() % LATE_RETURNS.length];
     },
     get choices() {
-      return [...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }];
+      return weekChoices([...lateSpineOffers(), ...hangoutDoors().map(c => ({ ...c, flag: { ...c.flag, spine_late: "open" } })), { text: "Go and see who else is awake.", next: "faction_split", flag: { spine_late: "done" } }]);
     }
   },
 
@@ -365,6 +369,7 @@ registerScenes({
       if (state.flags.lull) return "act3_crisis_router"; // SUN-SECOND-READING-01: the evening before the crisis; the calls are over
       // 0.24: Vess arrival window opens once after vault face. SUN-LEFT-BEHIND-01: she can be refused there.
       if ((!state.recovered || !state.recovered.vess) && !state.dead.includes("vess")) return "vess_signal";
+      weekTurns(); // SUN-WEEKS-01
     },
     text: () => {
       // SUN-DIET-HUB-01: a return is read from existing state, never written here. Each key below is
@@ -391,7 +396,8 @@ registerScenes({
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
         else if (!offersLeft) t = inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
-        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. Somebody has added a line to the work order, and it isn't to say that anything is done.`,
+        else if (weekTurnText()) t = weekTurnText(); // SUN-WEEKS-01
+        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = inTelling(SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD)[(spineWalks() + SPINE_RETURNS.length - 2) % SPINE_RETURNS.length];
@@ -401,8 +407,8 @@ registerScenes({
         t = inTelling(`At the far end of the spine, the vault light stays on.`, `Nobody has turned the vault light off. You can see it from here, right down at the end of the spine, about as big as a coin.`,
           `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
         if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` Two men who'd been written off are back aboard, and somebody has had to change the list.`,
-          ` Two men who had been crossed out are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
-          ` Two men have come off the list of the dead, and they've both been round to ask who's got their blankets.`);
+          ` Two men whom everybody had given up on are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
+          ` Two men have come off the list of the missing, and they've both been round to ask who's got their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;
@@ -439,7 +445,7 @@ registerScenes({
       }
       // SUN-HUB-RESUME-01: leaving the visit that shows the allusion spends it, by whichever exit.
       if (act3SpineTomasAllusionDue()) opts.forEach(c => { c.flag = Object.assign({}, c.flag, { prom_tomas_alluded: true }); });
-      return opts;
+      return weekChoices(opts);
     }
   },
 

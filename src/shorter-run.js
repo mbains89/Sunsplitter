@@ -39,6 +39,7 @@ function drawBigOrders() {
   // One that hasn't been for longest: never had, by chance, and then whichever is furthest down the list.
   const pick = (keys, had) => { const fresh = keys.filter(key => !had.includes(key)); return fresh.length ? fresh[Math.floor(chance() * fresh.length)] : [...keys].sort((a, b) => had.indexOf(b) - had.indexOf(a))[0]; };
   f.orders = "big";
+  f.evenings = 0; // SUN-WEEKS-01, src/weeks.js
   // The notes on your door are an evening with somebody already, so a run that has them has no other side story in its first days.
   const lastEarly = was.find(key => key in SIDE_EARLY), early = Object.keys(SIDE_EARLY).filter(key => key !== "almost" && (!lastEarly || SIDE_MANY.includes(key) !== SIDE_MANY.includes(lastEarly)));
   f.early_side = String(f.lives_draw || "").split("-").includes("almost") ? "almost" : pick(early, was);
@@ -88,11 +89,11 @@ const STEPS = {
   course_men: () => { const annex = String(state.flags.course_marks).length % 2 === 0; return { next: annex ? "act2_tether_sighting" : "act3_reckoning_pattern", flag: { course: annex ? "annex" : "blister" } }; },
   // The way back past everybody's doors, unless there is somebody to tell why you never came.
   debt_notice: list => list.some(choice => choice.trust) || nightClueAt("debt_notice") ? null : { next: list[0].next },
-  act2_tether_vent: () => walked({ ...sentOut(), told: [`The whole ship shudders, all the way along, and the water goes out of the back as fog.`] }),
+  act2_tether_vent: () => walked({ ...sentOut(), told: [state.flags.tether_jiro ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. Half of the water goes out of the back as fog. The other half stays in the tanks, where he said it would.` : `The whole ship shudders, all the way along, and the water goes out of the back as fog.`] }),
   act2_tether_rush: () => walked({ ...sentOut(), told: [`The water stays in the tanks, and you come in at eleven meters a second.`, ...(isAlive("amara") ? [`Amara: It's a greenhouse, Commander. You're going to catch a greenhouse by running into it.`] : [])] }),
-  act2_tether_lie: () => walked({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: The vault manifest and the breach report don't shake hands. I'm not asking you anything, love. I'm telling you that I noticed.`] : [])] }),
+  act2_tether_lie: () => walked({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: The vault manifest and the breach report don't shake hands, love. I'm the only one who's noticed. I'd sooner that I wasn't.`] : [])] }),
   act3_reckoning_burn_stale: () => walked({ next: "act3_reckoning_cut", told: [`The burn goes at the top of the hour, on numbers that are eleven days old. The needle for the last of the fuel goes down, and it stays down.`] }),
-  act3_reckoning_burn_verified: () => walked({ next: "act3_reckoning_cut", told: [`Mira asked for forty minutes, and she takes thirty-eight.`, `Mira: Ninety-four percent. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] })
+  act3_reckoning_burn_verified: () => walked({ next: "act3_reckoning_cut", told: [`Mira asked for forty minutes, and she takes thirty-eight.`, `Mira: I'm ninety-four percent sure of the heading. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] })
 };
 // The way on from a step that this run walks through, or null.
 function stepOn(id) {

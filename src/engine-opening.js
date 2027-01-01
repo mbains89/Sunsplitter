@@ -22,6 +22,7 @@ function renderCinematicFrame(resetScroll = false) {
   // An ending goes out on its last line, alone on its picture.
   const last = !intro && c.index + 1 === c.frames.length;
   screen.classList.toggle("cinematic-last", last && inkWords(c.frames[c.index]) <= 20);
+  screen.classList.toggle("cinematic-end", last);
   if (last) document.getElementById("cinematic-progress").textContent = c.heading;
   document.getElementById("cinematic-next").textContent = last ? "What remains" : "Read on";
   const back = document.getElementById("cinematic-back");
@@ -101,10 +102,19 @@ function retreatCinematic() {
 
 // SUN-CLEAN-LOOK-01: an ending is read as the scenes are, on its own picture, a paragraph or two to a tap. Its last one stands alone.
 // "Show all" puts the whole of it on one page, which What Remains leads back to.
-const ENDING_FRAME_WORDS = 45;
+// SUN-GEMINI-UI-01: fewer and fuller pages, and none over about ten lines: a longer paragraph goes on over the page, between sentences.
+const ENDING_FRAME_WORDS = 80;
 function inkWords(text) { return String(text).split(/\s+/).filter(Boolean).length; }
 function endingFrames(text) {
-  const paragraphs = text.split(/\n\n+/).filter(p => p.trim()), last = paragraphs.pop(), frames = [];
+  const written = text.split(/\n\n+/).filter(p => p.trim()), last = written.pop(), frames = [];
+  const paragraphs = written.flatMap(p => {
+    const parts = Math.ceil(inkWords(p) / ENDING_FRAME_WORDS), pieces = [""];
+    if (parts > 1) for (const said of p.match(/.+?(?:[.!?]+["')\]]*(?=\s|$)|$)\s*/gs)) {
+      if (pieces.length < parts && pieces[pieces.length - 1] && inkWords(pieces.join("") + said) > inkWords(p) * pieces.length / parts) pieces.push("");
+      pieces[pieces.length - 1] += said;
+    }
+    return parts > 1 ? pieces.map(piece => piece.trim()) : [p];
+  });
   for (const p of paragraphs) {
     const before = frames[frames.length - 1];
     if (before && inkWords(before) + inkWords(p) <= ENDING_FRAME_WORDS) frames[frames.length - 1] = before + "\n\n" + p;
@@ -202,7 +212,9 @@ function showTutorialAfterOrder(from) {
   const game = document.getElementById("game-screen");
   if (!tutorialAfterFirstOrder || from !== "wake" || state.scene === "wake" || !game || game.classList.contains("hidden")) return;
   tutorialAfterFirstOrder = false;
-  showTutorialOverlay();
+  // SUN-GEMINI-UI-01: the answer to that order is read first.
+  if (turnPages?.[turnAt]?.answer) turnThen = showTutorialOverlay;
+  else showTutorialOverlay();
 }
 onScreenChange({ after(id) {
   if (id === "game" || !isTutorialOpen()) return;

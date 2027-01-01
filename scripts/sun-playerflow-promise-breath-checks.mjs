@@ -40,7 +40,7 @@ const fixtures = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   fresh("breath"); state.promises.sela = "made"; kill("sela", "fixture"); showScene("breath_onset"); out.selaDead = list("breath_onset").map(c => c.next);
   fresh("breath"); showScene("prom_price"); out.priceUnmadeBreath = state.scene;
   // Custody keeps its own petition and exits.
-  fresh("custody"); state.promises.sela = "made"; showScene("custody_onset"); makeChoice(list("custody_onset")[0]);
+  fresh("custody"); state.promises.sela = "made"; showScene("prom_price");
   out.custody = { test: state.scene, text: story() };
   makeChoice(list("prom_price")[0]); out.custody.keepExits = list("prom_price_keep").map(c => c.text + ">" + c.next);
   fresh("custody"); showScene("prom_price"); out.priceUnmadeCustody = state.scene;
@@ -95,7 +95,7 @@ for (const [word, pair] of fixtures.sela.entries()) {
     assert.equal(r.after, "breath_hub", `${label}: the outcome did not reach breath_hub`);
   }
 }
-assert.ok(fixtures.sela[0][1].resultText.includes("You said: no one will use you as the price of their fear."), "Sela's Breath break lost its quote-back");
+assert.ok(fixtures.sela[0][1].resultText.includes("You said: I won't let them have you."), "Sela's Breath break lost its quote-back");
 assert.ok(fixtures.partnerKeepBreath.includes("It will last longer than you want it to.") && !fixtures.partnerKeepBreath.includes("heat question"),
   "a partner Sela offered custody on Breath");
 assert.deepEqual(fixtures.selaUnmade, ["breath_hub", "breath_hub"], "an unmade Sela promise still routes through the petition");
@@ -136,7 +136,7 @@ const PICKERS = ["random", "cheapest"];
 const SENTENCES = {
   amara: "I will not vent anyone who is still breathing", tomas: "If the vault and the living need the same mercy, the living get it",
   elias: "f Deck Four comes back, you hear it from me first", lena: "I will never kill one of them to keep you",
-  sela: "o one will use you as the price of their fear", mira: "The living will decide what the future becomes"
+  sela: "I won't let them have you", mira: "The living will decide what the future becomes"
 };
 function playChunk(runtime, picker, chunk, runs) {
   const chunkSeed = SEED * 1000 + PICKERS.indexOf(picker) * 100 + chunk;

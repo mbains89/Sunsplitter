@@ -174,7 +174,7 @@ const CARD_TALK = {
     ]
   },
   jiro: {
-    real: `"I win this nineteen times in twenty," Jiro says. "Plus or minus one. You're about to ask whether this is the twentieth. Insufficient data."`,
+    real: `"I win this nineteen times in twenty," Jiro says. "Plus or minus one. If this is the twentieth, we play again."`,
     realAgain: `"Nineteen in twenty," Jiro says. "Nothing has moved."`,
     bluff: `Jiro lines up the edges of his cards.\n\n"I would guess about half," he says. "Roughly. It might go well for you."`,
     bluffAgain: `"Half or so," says Jiro. "Who can say?"`,
@@ -341,7 +341,7 @@ registerScenes({
         return opts;
       }
       const opts = landfallPartners().filter(cardsPrivateWith).map(who => ({
-        text: `${crewFirstName(who)} has kept the deck. One more hand, just the two of you, for clothes.`, next: "cards_private", alive: who, tag: "private", flag: { cards_private: who }
+        text: `Play one more hand with ${crewFirstName(who)}. She has kept the deck. Just the two of you, for clothes.`, next: "cards_private", alive: who, tag: "private", flag: { cards_private: who }
       }));
       opts.push({ text: "Stay until the lamps go down. Then say goodnight.", next: "act3_spine_next", effects: { cohesion: 3 },
         reply: [`You stay until somebody turns the heater off to make a point. Somebody washes the bowls. Somebody else dries, and does it wrong, and is told so all the way down the corridor.`] });

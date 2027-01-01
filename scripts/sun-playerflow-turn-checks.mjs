@@ -59,6 +59,123 @@ assert.ok(Object.keys(out.homes).length >= 5 && Object.values(out.homes).every(s
 
 assert.ok(Object.keys(out.own).length >= 12, `people's own stories, begun from their page: ${Object.keys(out.own).join(" ")}`);
 
+// SUN-GEMINI-UI-01: a screen that somebody dies on says where its words tell it, in every telling. (before_wake tells of what has been.)
+const untold = loadGame(ROOT).evaluate(`(() => {
+  const bad = [];
+  for (const id of Object.keys(scenes)) if (/\\bkill\\(/.test(String(scenes[id].onEnter || "")) && id !== "before_wake" && !Object.hasOwn(TURN_DIED, id)) bad.push(id + ": no row in TURN_DIED");
+  for (const [id, words] of Object.entries(TURN_DIED)) for (const telling of ["a", "b"]) for (const round of ["1", "3"]) {
+    beginFreshCampaign({ persist: false }); Object.assign(state.flags, { telling, round, prom_line_other: "jiro" }); Object.assign(state.promises, { amara: "broken", lena: "broken" });
+    const text = scenes[id].text; if (!words.test(typeof text === "function" ? text() : text)) bad.push(id + ": not said in telling " + telling + round);
+  }
+  return bad;
+})()`);
+assert.equal(untold.join("\n"), "", "where somebody's death is told");
+// SUN-GEMINI-UI-01: what an order did is read on the picture that it was given under, and nothing cuts in on it.
+const at = page => page.evaluate(() => ({ still: !!document.getElementById("turn-still"), crew: +document.getElementById("stat-survivors").textContent, over: turnIsOver(), map: turnMaps().some(el => el.getBoundingClientRect().height), alone: turnPictureAlone(), last: !sceneReveal, words: (turnPages?.[turnAt].els || []).map(el => el.textContent).join(" ") }));
+async function afterTheAnswer(page) {
+  const readOn = () => page.evaluate(() => { turnNext("pointer"); });
+  // To a screen with a map, or with no picture: the old one stays for the answer, and the map stands over every page after it, the buttons too.
+  await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); scenes.turn_bare = { text: "The lamps are off.\n\nWhat now?", image: "", choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] }; const real = resolveSceneImage; resolveSceneImage = (id, scene) => id === "turn_bare" ? "" : real(id, scene); makeChoice({ text: "Go.", next: "turn_bare", reply: "Nobody answers." }); });
+  let now = await at(page);
+  assert.ok(now.still && now.over && /Nobody answers/.test(now.words), `the answer keeps its picture: ${JSON.stringify(now)}`);
+  await readOn(); now = await at(page);
+  assert.ok(!now.still && !now.over && !await page.evaluate(() => turnPicture()) && /lamps are off/.test(now.words), `and then the screen is its own: ${JSON.stringify(now)}`);
+  await page.evaluate(() => { showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); });
+  await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+  await page.evaluate(() => { state.scene = "lives_back"; makeChoice({ text: "Go.", next: "course_men", reply: "Nobody answers." }); });
+  now = await at(page);
+  assert.ok(now.still && now.over && !now.map, `the answer comes before the map: ${JSON.stringify(now)}`);
+  do { await readOn(); now = await at(page); assert.ok(!now.still && now.map, `the map stays up: ${JSON.stringify(now)}`); } while (!now.last);
+  assert.ok(await page.evaluate(() => { const main = document.getElementById("main"); return main.scrollHeight - main.clientHeight < 4; }), "the map, the question and every button are in sight");
+  // Somebody dies of it: how many are aboard, and the picture of the body, wait for the words.
+  await page.evaluate(() => { state.dead = []; state.survivors = 9; state.dying.lena = "x"; showScene("act3_lethal_lena_clock"); while (sceneReveal) turnNext("pointer"); });
+  await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+  const aboard = (await at(page)).crew;
+  await page.evaluate(() => makeChoice(scenes.act3_lethal_lena_clock.choices.find(c => c.next === "act3_lethal_lena_end")));
+  now = await at(page);
+  assert.ok(now.still && now.crew === aboard && !now.alone, `nothing shows it yet: ${JSON.stringify(now)}`);
+  let said = false;
+  while (now.still) { assert.equal(now.crew, aboard, "the number waits"); said ||= await page.evaluate(words => TURN_DIED.act3_lethal_lena_end.test(words), now.words); await readOn(); now = await at(page); }
+  assert.ok(said, "the words come first");
+  assert.equal(now.crew, aboard - 1, "and then it falls");
+  assert.ok(now.alone, "the picture alone"); await readOn();
+  assert.ok(await page.evaluate(() => TURN_DIED.act3_lethal_lena_end.test(turnPages[turnAt].els.map(el => el.textContent).join(" "))), "with the words");
+  // "Show all" on an answer that comes before free time: the rest of it, and the faces under it.
+  await page.evaluate(() => { showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); state.scene = "lives_back"; makeChoice({ text: "Go.", next: "crew_walk", reply: "Nobody answers." }); });
+  assert.ok(!await page.locator("#free-time").isVisible(), "the faces wait for the answer");
+  await page.locator("#reveal-all").tap();
+  assert.ok(await page.locator("#free-time .face-now").count() > 0 && await page.locator("#free-time .face-now").first().isVisible() && await page.locator("#story .choice-reply").isVisible(), "the answer and the faces");
+  // On a picture that stands alone it brings back the button for the picture.
+  await page.evaluate(() => { turnSeen.clear(); showScene("intro_lena"); });
+  assert.ok(await page.evaluate(() => turnPictureAlone()), "the picture alone again");
+  await page.locator("#reveal-all").tap();
+  assert.ok(await page.locator("#turn-picture").isVisible(), "the bar after Show all");
+}
+// SUN-GEMINI-UI-02: Rourke's death, by taps from the first screen of a run, and then in every telling: the words, and only after them the number and the body.
+async function firstDeath(browser, home, order) {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+  await page.goto(home, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { acknowledgeTone(); showTutorialAfterOrder = () => {}; setTextPace("paced"); drawBigOrders = () => {}; beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); });
+  const read = async () => { while (await page.evaluate(() => !!sceneReveal)) { await page.waitForTimeout(450); await page.locator("#reveal-next").tap(); } await page.waitForTimeout(450); };
+  const told = async (aboard, next, where) => {
+    for (let said = false, body = false; ;) {
+      const now = await at(page), shown = await page.evaluate(() => !document.getElementById("turn-still") && document.getElementById("scene-image").__ssManagedSource === TURN_BODY), dies = await page.evaluate(words => TURN_DIED[state.scene].test(words), now.words);
+      assert.ok(said || now.crew === aboard && !shown, `${where}: the number and the body wait: ${JSON.stringify(now)}`);
+      if (shown && !body) { body = true; assert.ok(now.alone && now.crew === aboard - 1, `${where}: the body alone first: ${JSON.stringify(now)}`); }
+      said ||= dies;
+      if (now.last) { assert.ok(body && now.crew === aboard - 1, `${where}: at the end`); return; }
+      await next();
+    }
+  };
+  await read(); await page.locator("#choices > button", { hasText: "dying man" }).tap(); await read();
+  const aboard = (await at(page)).crew;
+  await page.locator("#choices > button:visible").nth(order).tap();
+  const id = await page.evaluate(() => state.scene), first = await at(page);
+  assert.ok(first.still && !first.alone && first.crew === aboard, `${id}: the first page is words on the old picture: ${JSON.stringify(first)}`);
+  await told(aboard, async () => { await page.waitForTimeout(900); await page.locator("#reveal-next").tap(); }, id);
+  for (const [telling, round] of [["a", "1"], ["a", "3"], ["b", "1"], ["b", "3"]]) for (const quiet of order ? [false] : [false, true]) {
+    await page.evaluate(([telling, round, from]) => { beginFreshCampaign({ persist: false }); Object.assign(state.flags, { telling, round }); turnSeen.clear(); showScene(from, { resume: true }); while (sceneReveal) turnNext("pointer"); }, [telling, round, quiet ? "wake" : "dying"]);
+    await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+    const crew = (await at(page)).crew;
+    await page.evaluate(([from, id]) => makeChoice(scenes[from].choices.find(c => c.next === id)), quiet ? ["wake", "silence"] : ["dying", id]);
+    await told(crew, () => page.evaluate(() => { turnNext("pointer"); }), `${quiet ? "silence" : id} ${telling}${round}`);
+  }
+  await page.close();
+}
+// The card about the top bar, and the form for the log on a first run.
+async function firstOrders(browser, home) {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+  await page.goto(home, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { acknowledgeTone(); setTextPace("paced"); drawBigOrders = () => {}; });
+  await page.evaluate(() => { beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); state.flags.first = "unsigned"; tutorialAfterFirstOrder = true; while (sceneReveal) turnNext("pointer"); });
+  await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+  await page.evaluate(() => makeChoice({ text: "Take command.", next: "intro_lena", reply: "Nobody answers." }));
+  assert.equal(await page.evaluate(() => isTutorialOpen()), false, "the card waits for the answer");
+  await page.evaluate(() => turnNext("pointer"));
+  assert.ok(await page.evaluate(() => isTutorialOpen()), "and comes after it");
+  await page.locator("#tutorial-dismiss").tap();
+  await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
+  await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+  const lena = await page.evaluate(() => document.getElementById("scene-image").src);
+  for (const all of [false, true]) {
+    await page.evaluate(() => makeChoice(scenes.intro_lena.choices[0]));
+    const form = page.locator("#commander-create-ok");
+    assert.ok(!await form.isVisible() && /Lena/.test((await at(page)).words) && await page.evaluate(src => document.getElementById("scene-image").src === src && !!document.querySelector("#choice-made .chose"), lena), "her answer is read on her own picture, before the form");
+    if (all) { await page.evaluate(() => { showAllFromControl({ detail: 1 }); }); await page.waitForTimeout(700); await page.locator("#choices > button").tap(); }
+    else for (let n = 0; n < 6 && !await form.isVisible(); n++) await page.evaluate(() => turnNext("pointer"));
+    assert.ok(await form.isVisible(), "then the form");
+    await form.tap();
+    assert.equal(await page.evaluate(() => [state.scene, state.flags.first, document.querySelectorAll("#story .choice-reply, #choice-made").length].join()), "intro_elias,signed,0", "and then Elias, without her answer");
+    assert.ok(await page.evaluate(() => { const e = runBacklog.entries[runBacklog.entries.length - 1]; return e.s === "intro_elias" && e.r.length > 0; }), "the Backlog has it");
+    await page.evaluate(() => { showScene("intro_lena", { resume: true }); state.flags.first = "unsigned"; });
+    await page.waitForFunction(() => document.getElementById("scene-image").currentSrc.includes("lena"));
+  }
+  await page.evaluate(() => { drawBigOrders = () => {}; beginFreshCampaign({ persist: false }); showScene("intro_lena"); });
+  await page.waitForFunction(() => document.getElementById("scene-image").currentSrc);
+  await afterTheAnswer(page);
+  await page.close();
+}
+
 // One conversation, by hand: everything that a thumb can do on it.
 async function oneConversation(browser, home) {
   const page = await (await browser.newContext({ viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
@@ -95,24 +212,38 @@ async function oneConversation(browser, home) {
   assert.match(await page.locator("#choice-made").innerText(), /You\s+You decide/);
   // A picture that this run hasn't shown stands alone once, after the answer, and a tap on it starts the words. The second time they're there at once.
   const alone = () => page.evaluate(() => [turnPictureAlone(), turnPages ? turnPages.filter(p => p.picture).length : 0, [...document.querySelectorAll("#story .scene-text > *")].filter(el => el.getBoundingClientRect().height && getComputedStyle(el).opacity !== "0").length].join());
-  for (const over of [true, false]) {
-    await page.evaluate(over => {
-      if (!over) turnOver = () => false; // as a long private hour is shown: the words under the picture
-      turnSeen.clear(); scenes.turn_new = { text: "The lamps are on.\n\nWhat now?", image: "images/hydroponics.jpg", choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] };
-      showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Go and look.", next: "turn_new", reply: "Nobody answers." });
-    }, over);
-    assert.match(await alone(), /^false,1,[1-9]/, "first the answer");
-    await page.evaluate(() => turnNext("pointer"));
-    assert.equal(await alone(), "true,1,0", "then the picture, and nothing on it");
-    assert.ok(await page.evaluate(() => document.getElementById("scene-image-wrap").getBoundingClientRect().bottom > document.getElementById("turn-bar").getBoundingClientRect().top - 24), "it has the whole room");
-    await page.locator(over ? "#main" : "#scene-image-wrap").tap({ position: { x: 100, y: 120 } });
-    await page.waitForTimeout(500);
-    assert.match(await alone(), /^false,1,[1-9]/, "a tap on it starts the words");
-    assert.ok(!await page.locator("#plate-viewer-image").isVisible(), "and opens nothing");
-    await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Look again.", next: "turn_new" }); });
-    assert.match(await alone(), /^false,0,[1-9]/, "not a second time");
-  }
-  await page.evaluate(() => { turnOver = () => !!turnPicture() && turnOn() && !turnMaps().length; });
+  await page.evaluate(() => {
+    turnSeen.clear(); scenes.turn_new = { text: "The lamps are on.\n\nWhat now?", image: "images/hydroponics.jpg", choices: [{ text: "Go on.", next: "intro_lena" }, { text: "Wait.", next: "intro_lena" }] };
+    showScene("intro_lena"); while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Go and look.", next: "turn_new", reply: "Nobody answers." });
+  });
+  assert.match(await alone(), /^false,1,[1-9]/, "first the answer");
+  await page.evaluate(() => turnNext("pointer"));
+  assert.equal(await alone(), "true,1,0", "then the picture, and nothing on it");
+  assert.ok(await page.evaluate(() => document.getElementById("scene-image-wrap").getBoundingClientRect().bottom > document.getElementById("turn-bar").getBoundingClientRect().top - 24), "it has the whole room");
+  await page.locator("#main").tap({ position: { x: 100, y: 120 } });
+  await page.waitForTimeout(500);
+  assert.match(await alone(), /^false,1,[1-9]/, "a tap on it starts the words");
+  assert.ok(!await page.locator("#plate-viewer-image").isVisible(), "and opens nothing");
+  await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); makeChoice({ text: "Look again.", next: "turn_new" }); });
+  assert.match(await alone(), /^false,0,[1-9]/, "not a second time");
+  // Every private hour that has a picture is read on it as well, whole, a page at a time, however long it is.
+  const hours = await page.evaluate(() => [...new Set([...Object.keys(PRIVATE_HOURS), ...Object.keys(scenes).filter(id => isIntimateScene(id))])].filter(id => scenes[id]).flatMap(id => {
+    beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game");
+    try { showScene(id, { skipOnEnter: true }); } catch (e) { return []; } // one that needs a run behind it
+    if (!turnPicture() || !turnPages) return [];
+    const wrong = turnIsOver() || turnMaps().length ? [] : ["under the picture"], unread = new Set(document.querySelectorAll("#story .scene-text > p")), main = document.getElementById("main");
+    for (;;) {
+      for (const el of [...turnPages[turnAt].els, turnPages[turnAt].kept]) unread.delete(el);
+      if (!turnPages[turnAt].last && turnTall(turnPages[turnAt].els) > main.clientHeight * 0.66) wrong.push("a page over two thirds of the picture");
+      if (!sceneReveal) break;
+      turnNext("pointer");
+    }
+    if (unread.size) wrong.push(`${unread.size} paragraphs never shown`);
+    return [[id, wrong.join()]];
+  }));
+  assert.ok(hours.length >= 13, `only ${hours.length} private hours were read`);
+  assert.deepEqual(hours.filter(([, wrong]) => wrong), []);
+  await page.evaluate(() => { beginFreshCampaign({ persist: false }); document.getElementById("title-screen").classList.add("hidden"); showScreen("game"); showScene("intro_lena"); });
   // Somebody dies of it: no gain stands beside the order, and the number goes down once the answer has been read.
   await page.evaluate(() => { while (sceneReveal) turnNext("pointer"); });
   const died = await page.evaluate(() => {
@@ -179,9 +310,11 @@ if (browser) {
             if (over && (wrap.height < stage.height - 2 || Math.abs(wrap.top - stage.top) > 1)) out.bad.push(`${id}: the picture is ${wrap.height}px of ${stage.height}`);
             if (!over && !freeTimeOn() && turnPicture() && wrap.height < 126) out.bad.push(`${id}: the picture is ${wrap.height}px`);
             if (!map && shown.length && (top < stage.top - 2 || !last && low > stage.bottom + (over ? 2 : 60))) out.bad.push(`${id}: page ${taps + 1} stands from ${Math.round(top - stage.top)} to ${Math.round(low - stage.top)} of ${stage.height}`);
-            if (over && !last && shown.filter(el => el.tagName === "P").length > 2) out.bad.push(`${id}: ${shown.length} on page ${taps + 1}`);
+            // Two pieces to a page. A short one, and one that the same person goes on with, count half.
+            const said = shown.filter(el => el.tagName === "P"), size = said.reduce((sum, el) => sum + (el.classList.contains("turn-same") || el.textContent.trim().split(/\s+/).length <= TURN_SHORT + 1 ? 0.5 : 1), 0);
+            if (over && !last && size > 2) out.bad.push(`${id}: ${shown.length} on page ${taps + 1}`);
             if (over && !last && top < stage.top + stage.height * 0.22) out.bad.push(`${id}: page ${taps + 1} covers the picture from ${Math.round(top - stage.top)}`);
-            if (over && [...document.querySelectorAll("#story .turn-past")].some(el => Number(getComputedStyle(el).opacity) > 0.01 && revealPrefersReducedMotion())) out.bad.push(`${id}: what has been read still shows`);
+            if (over && [...document.querySelectorAll("#story .turn-past")].some(el => el.getClientRects().length && Number(getComputedStyle(el).opacity) > 0.01 && revealPrefersReducedMotion())) out.bad.push(`${id}: what has been read still shows`);
             if (last && !freeTimeOn() && main.scrollHeight - main.clientHeight - main.scrollTop > 30) out.long = (out.long || 0) + 1;
             out.pages++;
           };
@@ -190,7 +323,7 @@ if (browser) {
           // Read before on this browser: those pages are passed over.
           if (!freeTimeOn()) for (const p of blocks) if (!up.has(p) && !hasReadBefore(p.textContent)) out.bad.push(`${id}: never shown: ${p.textContent.slice(0, 50)}`);
           // No word lost: what the pages say is what the Backlog has.
-          const entry = runBacklog.entries[runBacklog.entries.length - 1], bare = part => part.replace(/(^|\n)[A-Z][a-z]+: /g, "$1");
+          const entry = runBacklog.entries[runBacklog.entries.length - 1], bare = part => part.replace(/(^|\n)(?!Survivors|Dead)[A-Z][a-z]+: /g, "$1");
           // The name stands over the line, so "says Mira" goes. Nothing else does.
           const kept = words(bare(entry.t.replace(/<[^>]+>/g, " "))), shown = words(blocks.filter(p => !p.classList.contains("choice-reply")).map(text).join("\n"));
           let i = 0; const lost = kept.filter(word => word === shown[i] ? (i++, false) : !/^(says?|asks?|she|he|you|lena|elias|mira|tomas|amara|jiro|sela|vess|rourke)$/.test(word));
@@ -205,7 +338,7 @@ if (browser) {
       return { ...row, bad: [...row.bad, ...errors] };
     }));
     assert.deepEqual(rows.flatMap(row => row.bad), []);
-    await oneConversation(browser, home);
+    await Promise.all([oneConversation(browser, home), firstOrders(browser, home), ...[0, 1, 2].map(order => firstDeath(browser, home, order))]);
     pages = rows.reduce((sum, row) => sum + row.pages, 0); screens = rows.reduce((sum, row) => sum + row.screens, 0);
     const long = rows.reduce((sum, row) => sum + (row.long || 0), 0);
     assert.ok(screens > 200, `only ${screens} screens`);

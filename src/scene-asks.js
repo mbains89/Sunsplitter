@@ -77,9 +77,9 @@ const SCENE_ASKS = {
       : { who: "lena", say: "Does it hurt?", answer: "Lena: On ladders. So I've gone off ladders." },
     { who: "sela", say: "Are you all right, Sela?", answer: "Sela: I would rather know. I understand if others would not. They may be angry with the ice. They should not be angry with Jiro." }
   ],
-  act3_lethal_lena_clock: () => lenaSaysNo() ? [] : [
+  act3_lethal_lena_clock: () => lenaSaysNo() ? [whyNotHere("lena", "Why won't you do it for me?")].filter(Boolean) : [
     { who: "lena", say: "How long have you known?", answer: "Lena: Since the first night. I'd hoped to be wrong. I'm not, usually." },
-    { who: "lena", say: "Which would you pick?", answer: "Lena: I'm the patient. You don't ask the patient. She's biased." }
+    whyNotHere("lena", "What have I done?", { who: "lena", say: "Which would you pick?", answer: "Lena: I'm the patient. You don't ask the patient. She's biased." })
   ],
   act3_vault_face: () => [
     { who: isAlive("sela") ? "sela" : "elias", say: "How long will it take?", answer: isAlive("sela") ? "Sela: More than three hundred years. I have not made plans for after." : "Elias: Longer than I've got. I'll leave the list somewhere tidy." }
@@ -95,18 +95,23 @@ const SCENE_ASKS = {
   tomas_break: () => [
     { who: "tomas", say: "How long has it been like this?", answer: "Tomas: A good while. In the annex there was only me to let down, and I let myself off." }
   ],
-  act3_lethal_tomas_cost: () => tomasPaysForVault() || tomasSaysNo() ? [] : [
+  act3_lethal_tomas_cost: () => tomasPaysForVault() ? [] : tomasSaysNo() ? [whyNotHere("tomas", "Why won't you go?")].filter(Boolean) : [
     { who: "tomas", say: "What's in the annex?", answer: "Tomas: The roots, and the algae, and the trays that I carried home. There are things in there that there aren't any more of, anywhere." },
-    { who: "tomas", say: "Why does it have to be you?", answer: "Tomas: Because otherwise I'd be in here, listening to how it went for somebody else. I've done that job." }
+    whyNotHere("tomas", "Why won't you go?", { who: "tomas", say: "Why does it have to be you?", answer: "Tomas: Because otherwise I'd be in here, listening to how it went for somebody else. I've done that job." })
   ],
   act3_lethal_elias_order: () => eliasInside() ? [] : [
     { who: "elias", say: "What's on the other side of it?", answer: "Elias: Outside. On this side it's the berths, and whoever's off shift." },
-    isWary("elias") ? { who: "elias", say: "Why won't you go in?", answer: whyNot("elias") } : { who: "elias", say: "Couldn't somebody else go in?", answer: "Elias: Yes. Then I'd be the one out here, not opening the door. No." }
+    whyNotHere("elias", "Why won't you go in?", { who: "elias", say: "Couldn't somebody else go in?", answer: "Elias: Yes. Then I'd be the one out here, not opening the door. No." })
   ],
   act3_lethal_mira_board: () => [
     { who: "mira", say: "What's the reserve for?", answer: "Mira: This. It's the last cold that we've got. If it happens again, there won't be anything to put in." },
-    { who: "mira", say: "How sure are you about the suit?", answer: "Mira: Very. I'd like to be wrong. I went through it looking for where I was wrong." }
+    whyNotHere("mira", "Why won't you go in?", { who: "mira", say: "How sure are you about the suit?", answer: "Mira: Very. I'd like to be wrong. I went through it looking for where I was wrong." })
   ],
+  // SUN-OPINIONS-03: only from somebody who's wary of you.
+  wire: () => [whyNotHere("amara", "Why won't you come out?")].filter(Boolean),
+  rounded: () => [whyNotHere("jiro", "Why won't you give it to me?")].filter(Boolean),
+  red_light: () => [whyNotHere("sela", "Why won't you, with me?")].filter(Boolean),
+  good_night: () => [whyNotHere("vess", "Why won't you talk to it?")].filter(Boolean),
   act3_crisis_declare: () => [
     { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
     { who: "elias", say: "What would you do?", answer: "Elias: Pick one. Then not talk about the other one until it's over." }

@@ -25,7 +25,7 @@ function vessBunkSleeper() {
 }
 
 // SUN-HIS-OWN-STORY-01: he may have sent for you himself (LIVES_BEATS, src/scenes-136.js), and then the run goes on from where it was.
-function jiroGapBack() { return state.flags.lives_next ? "lives_back" : "act3_spine_next"; }
+function jiroGapBack() { return state.flags.lives_next ? "lives_back" : state.flags.spine_late === "open" ? "spine_late" : "act3_spine_next"; } // straight to the late stop, or the second half (star) comes at once
 
 registerScenes({
 

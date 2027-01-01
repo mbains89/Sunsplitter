@@ -88,7 +88,7 @@ export function newRunChecks(runtime) {
         : flags.aside === "shop" ? SHOP_LIMITS.includes(flags.shop_limit) && !flags.locker_code && !flags.locker_holds
         : flags.aside === "chess" ? Object.keys(CHESS_PLAYERS).includes(flags.chess_who) && flags.chess_who !== flags.chess_was && !flags.duct_rule && !flags.locker_code && !flags.shop_limit // SUN-CHESS-01
         : flags.aside === "wakeup" ? WAKEUP_FIXES.includes(flags.wakeup_fix) && !flags.duct_rule && !flags.locker_code && !flags.shop_limit && !flags.chess_who // SUN-WAKE-UP-CALL-01
-        : flags.aside === "lost" ? lostDrawn().length === 3 && !flags.wakeup_fix && !flags.duct_rule && !flags.locker_code && !flags.shop_limit && !flags.chess_who // SUN-LOST-PROPERTY-01
+        : flags.aside === "lost" ? lostDrawn().length === 2 && !flags.wakeup_fix && !flags.duct_rule && !flags.locker_code && !flags.shop_limit && !flags.chess_who // SUN-LOST-PROPERTY-01
         : flags.aside === "duct" && DUCT_RULES.includes(flags.duct_rule) && !flags.locker_code && !flags.shop_limit;
       if (game && flags.aside !== flags.aside_was) for (const flag of ["aside", "aside_was", "locker_code", "locker_holds", "locker_was", "shop_limit", "duct_rule", "chess_who", "chess_was", "wakeup_fix", "lost_bag"]) delete flags[flag]; // SUN-SMALL-GAMES-01
       const early = LIVES_STORIES.early.of.filter(key => String(flags.lives_draw).split("-").includes(key)); // SUN-CREW-LIVES-02
@@ -98,7 +98,7 @@ export function newRunChecks(runtime) {
       if (roomLists(ROOMS_DRAWN).includes(flags.rooms_draw) && flags.rooms_draw !== flags.rooms_was && flags.rooms_draw.split("-").includes(flags.rooms_frail)) { // SUN-REBUILD-SHIP-01
         delete flags.rooms_draw; delete flags.rooms_frail; delete flags.rooms_was;
       }
-      if (big) { if (!flags.matter) delete flags.matter_was; for (const flag of ["orders", "early_side", "side_long", "side_small", "side_turn", "sides_was"]) delete flags[flag]; }
+      if (big) { if (!flags.matter) delete flags.matter_was; for (const flag of ["orders", "evenings", "early_side", "side_long", "side_small", "side_turn", "sides_was"]) delete flags[flag]; }
       return { ...value, flags };
     };
     const freshDigestOf = value => stableDigest(withoutOrder(withoutCommander(value)));

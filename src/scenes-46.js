@@ -17,7 +17,7 @@ registerScenes({
     get text() {
       const v = state.flags.prom_line_other;
       if (!v || !crew[v] || !isAlive(v) || !isAlive("lena")) return `The med-loop passes its load test. The watch continues.`;
-      const intro = v === "mira"
+      const name = crew[v].first, intro = v === "mira"
         ? `The same fault has got Mira. She has been carrying the cold around in her since she cut the junction, and she sits down on the deck, as if somebody had asked her to.
 
 "I went past the margin," she says. "I measured it. I didn't like to say. That's Lena's line. You're not to put me on it."`
@@ -30,7 +30,7 @@ ${state.promises.amara === "kept"
         : `It went through the relay bench as well. Vess has walked here by herself. She isn't walking straight, and she says that she is.
 
 "On Dawnbreak, when there wasn't enough to go round, the rule was that the youngest goes without," says Vess. "I was the youngest for six years, and it never came up." She looks at the floor, where Lena is. "I thought that I'd mention it."`;
-      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line. It won't run two.
+      return `There's a bang inside the wall of medbay, in the middle of a test, and the pump stops. When it starts again it'll run one line, and ${v === "mira" ? "Mira needs it" : `${name} is on it`}.
 
 Lena is on the floor before the alarm has finished. ${state.crisisPath == null ? "It's what she got from the docking collar, and it has come early." : "It's what she got from the docking collar. It was always going to pick a day."}
 
@@ -42,12 +42,12 @@ Lena gets one eye open. "Two patients," she says. "One line." She has to stop, a
       const v = state.flags.prom_line_other;
       const name = v && crew[v] ? crew[v].first : "them";
       return [
-        { text: "Hold the line where it is.",
+        { text: `Keep ${name} on the line. Lena waits.`,
           next: "prom_line_keep",
           effects: { supplies: -2 },
           flag: { prom_line_held: true },
           remember: `You kept the promise to Lena. The line stayed with ${name}.` },
-        { text: "Move the line to Lena.",
+        { text: `Give the line to Lena. ${name} dies.`,
           next: "prom_line_break",
           remember: `You broke the promise to Lena. ${name} died on the shared line.` }
       ];
@@ -67,7 +67,7 @@ Lena gets one eye open. "Two patients," she says. "One line." She has to stop, a
       if (isAlive("lena")) {
         t += `\n\nShe's up in two days. She walks more slowly than she did. She comes and finds you, before you can go and find her.
 
-"Nobody died," says Lena. "It cost some of me. I'm not complaining. I'm charting." She looks at you for a while. "You did what you said. Keep away from me for a bit. I'm horrible when I'm grateful."`;
+"Nobody died," says Lena. "It cost some of me. I'm not complaining. I'm charting." She looks at you for a while. "You did what you said. Go away." Before you can, she does up your cuff.`;
       }
       return t;
     },
@@ -145,7 +145,7 @@ Medbay stays open after that. She doesn't.`;
       if (state.promises.mira !== "made" || !isAlive("mira")) return state.crisisPath == null ? "act3_lethal_mira_board" : "faction_split";
     },
     text: () => {
-      let t = `It comes up on every screen aboard, all at once. THE FOUNDERS INVITE YOU TO RESTORE FULL DIRECTIVE AUTHORITY, it says. It means all of it: the locks, and the rations, and who gets treated first. You'd go by the book, and the book would decide. It has been signed at the bottom by everybody who wrote it. They're all dead.
+      let t = `It comes up on every screen aboard, all at once. THE FOUNDERS INVITE YOU TO RESTORE FULL DIRECTIVE AUTHORITY, it says. It means all of it: the locks, and the rations, and who gets treated first. The book would decide. It has been signed at the bottom by everybody who wrote it, and they're all dead.
 
 Mira has already done the sums, twice.
 
@@ -204,5 +204,5 @@ When it's finished she puts her ear to the wall. "It's quieter in there," says M
 
   // ═══════════════ C. SELA TEST (Custody insertion) ═══════════════
 
-  // PRE: promises.sela made && isAlive(sela); reached only via custody_onset | WRITES: none | DEATH: none | IMG: reuse
+  // PRE: promises.sela made && isAlive(sela); reached only via act3_crisis_declare | WRITES: none | DEATH: none | IMG: reuse
 });

@@ -27,6 +27,7 @@ const RETIRED = {
   ship_memory_payoff: "final_choice",
   pair_triage_after: "act3_reckoning_pattern", pair_seal_after: "act3_spine_next", pair_burn_after: "act3_spine_next", pair_fix_after: "act3_spine_next", // SUN-OPEN-PATHS-01; the folds are pinned in crew-friction
   vess_cost: "vess_signal" // SUN-DIET-VESS-MERGE-01: merged, not folded; the exit is the merged screen itself
+  , custody_onset: "prom_price", reckon_memory: "sun_payoff", act3_lethal_mira_reserve: "faction_split|mira_root_cause", wakeup_more: "wakeup_box", wakeup_last: "wakeup_box", lost_second: "lost_third" // SUN-SIX-SCENES-OUT-01
 };
 const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: true });";
 // [label, setup, from scene, choice text prefix, expected next scene, reply lines (exact), expected
@@ -57,7 +58,7 @@ const FOLDS = [
   ["Tomas stores, stranded Sela", ABOARD + "state.supplies = 40; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future';", "act3_lethal_tomas_cost", "Hold it open from the stores", "act3_lethal_elias_order",
     [`The oxygen goes in so hard that the wall rings. Sela comes through before it gives.`, `Tomas: That came out of the stores. Write the name next to it. Then people will know what they got for it.`], {}],
   ["Tomas structure, stranded Jiro", ABOARD + "state.embryos = 60; state.flags.vault_sacrifice = 'future'; state.flags.tomas = 'future'; kill('sela', 'fold fixture');", "act3_lethal_tomas_cost", "Use the nitrogen from the outer rack", "act3_lethal_elias_order",
-    [`The rack goes white, and then it's empty. It holds for as long as it takes Jiro to crawl back through.`, `Tomas: The vault paid for that one.`, `He has got hold of Jiro's suit tag, and he doesn't seem to want to give it back.`], {}],
+    [`The rack goes white, and then it's empty. The door holds for as long as it takes Jiro to crawl back through.`, `Tomas: The vault paid for that one.`, `He has got hold of Jiro's suit tag, and he doesn't seem to want to give it back.`], {}],
   ["Elias brace", ABOARD + "state.integrity = 60;", "act3_lethal_elias_order", "Blow the brace off", "act3_lethal_mira_board",
     [`The charges go off in order, and the brace turns away into the dark. B-four bangs shut by itself. Elias rubs out a corner of his map.`, `Elias: We don't go down that side anymore.`], {}],
   ["Mira collar, partner", ABOARD + "state.integrity = 60; state.crisisPath = 'breath'; state.romance.mira = true;", "act3_lethal_mira_board", "Throw part of the drive away", "mira_root_cause",
@@ -110,7 +111,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const graph = window.validateSunsplitter().graph;
   const targets = new Set(Object.values(graph).flat());
   const retired = Object.keys(${JSON.stringify(RETIRED)}).map(id => ({ id,
-    registered: !!scenes[id], targeted: targets.has(id), mapped: Object.prototype.hasOwnProperty.call(sceneImages, id),
+    registered: !!scenes[id], targeted: targets.has(id), mapped: Object.prototype.hasOwnProperty.call(sceneImages, id) && !Object.values(SHARED_PLATES).includes(id),
     cast: !!livingCastContracts[id] || !!livingCastImageOnly[id],
     exit: (() => { state.romance = {}; const a = retiredSceneExit(id); state.romance = { mira: true }; const b = retiredSceneExit(id); state.romance = {}; return a === b ? a : [a, b].sort().join("|"); })()
   }));

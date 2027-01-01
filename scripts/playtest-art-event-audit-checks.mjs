@@ -7,7 +7,7 @@ import { readEngineSource } from "./simulate.mjs";
 // SUN-PLAYTEST-ART-EVENT-AUDIT-01: the pictures that a playtest had moved stay where Manraj put them, and seven of them stay as
 // they are. The table and the briefs that went with it are in git's history.
 
-// romance_lena_1.jpg is the landed HITL living map (MEASURE_LIVE_VS_HITL_88 + OWNER).
+// romance_lena_1.jpg remains in use after the player accepts Lena's invitation.
 const FACE_REVEAL = [
   "images/romance_mira_1.jpg",
   "images/romance_amara_1.jpg"
@@ -19,7 +19,7 @@ const LOCKED_HASHES = {
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   "images/observation_bridge_alt_2.jpg": "b8bf94152ecc5275d751c2695930a48374d0c96679dd447f876620574531e456",
   "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961",
-  "images/vess_boarding.jpg": "cdf5b87d92ba8a5cdf3c606f53eb6114b498f7ee40f1dc97db094dcbecd58b06",
+  "images/vess_boarding.jpg": "cc4d81ae9b480231135848c942dbe8b4b1c270ccfafdb15860f17a8944b01053",
   "images/corridor_variant.jpg": "efcd69a92155e2ab1f1e90e2db1c0814a473b8bcb6ee178b36ad0748a5b580e8"
 };
 
@@ -52,9 +52,8 @@ function sourceErrors() {
   if (!/romance_amara_1:[\s\S]*?image: "images\/amara_single_amber\.jpg"/.test(bondSource)) {
     errors.push("romance_amara_1 must show amara_single_amber.jpg, Manraj's pick");
   }
-  // Tip state.js uses single quotes for this HITL remap (MEASURE_LIVE_VS_HITL_88 + OWNER).
-  if (!/romance_lena_1:\s+['"]images\/romance_lena_1\.jpg['"]/.test(stateSource)) {
-    errors.push("romance_lena_1 map drifted off HITL staged plate");
+  if (!/romance_lena_1:\s+['"]images\/lena_star_window\.jpg['"]/.test(stateSource)) {
+    errors.push("romance_lena_1 lost Lena's window picture");
   }
   if (!stateSource.includes('vess_boarding:        "images/vess_boarding.jpg"')) {
     errors.push("vess_boarding unwired; discarded-plate campaign is forbidden on this ticket");
@@ -90,8 +89,8 @@ function runtimeErrors(runtime) {
     const expectedBond = "images/quiet_mira.jpg";
     const deadFallback = "images/corridor_variant_2.jpg";
     const prior = {
-      // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plate.
-      romance_lena_1: "images/romance_lena_1.jpg",
+      romance_lena_1: "images/lena_star_window.jpg",
+      romance_lena_sex: "images/romance_lena_1.jpg",
       romance_amara_1: "images/amara_single_amber.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",

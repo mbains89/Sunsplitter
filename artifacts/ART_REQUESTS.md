@@ -1,5 +1,12 @@
 # Sunsplitter — Art Requests
 
+## Lena's first night (2026-12-31)
+
+Manraj approved two assignments using existing pictures in the observation blister.
+For living Lena, `romance_lena_1` continues `lena_dying` with `images/lena_star_window.jpg` (the Commander's hand).
+Only the accepted `romance_lena_sex` uses `images/romance_lena_1.jpg` (the Commander's back), from either invitation.
+`images/afterglow_lena.jpg` stays with both promise scenes and Lena's suite scene. No image files change.
+
 ## Standing rules from the finished briefs (2026-09-04)
 
 The Grok briefs, the event table and the playtest plan are [in git's history](https://github.com/mbains89/sunsplitter/tree/779c000eeda7c6fff19c0af218b0ce8a622b32d8/artifacts). What still holds from them:

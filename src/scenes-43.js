@@ -97,7 +97,7 @@ She settles back against you. Neither of you performs sleep.`
 
 She turns off the light over the bed. She hasn't called you Commander since the blister.
 
-"One day somebody's going to be on that, and I'm going to fall over," says Lena. "You'll be standing about where you are now. I've seen what your face does when one of the numbers is somebody you like. You'd pull it out of them, and you'd give it to me."`,
+"One day somebody's going to be on that, and I'm going to fall over," says Lena. "I've seen what your face does when one of the numbers is somebody you like. You'd pull it out of them, and you'd give it to me. Promise me that you won't."`,
     choices: [
       { text: `"I will never kill one of them to keep you."`,
         flag: { prom_lena: true },

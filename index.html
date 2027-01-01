@@ -341,7 +341,7 @@
         <div id="commander-create" class="hidden" role="dialog" aria-modal="true" aria-labelledby="commander-create-title">
           <p id="commander-create-title"><strong>Your Commander</strong></p>
           <p id="commander-create-help" class="commander-create-help">Pick a callsign, optional seal, and oath. Role stays Commander.</p>
-          <p id="commander-create-chip" class="commander-create-chip" role="status">Callsign and oath required · Seal optional</p>
+          <p id="commander-create-chip" class="commander-create-chip" role="status">You can sign it as it is, or change any of it first.</p>
           <fieldset class="commander-field" id="commander-before-group">
             <legend>Before the ship, you were <span class="commander-opt">(optional)</span></legend>
             <label><input type="radio" name="commander-before" value="bench"><span><b>A judge</b> <span class="commander-before-about">You heard everybody who wanted a berth. They had four minutes each.</span></span></label>
@@ -352,7 +352,7 @@
           </fieldset>
           <fieldset class="commander-field" id="commander-habit-group">
             <legend>Two habits <span class="commander-opt">(optional, two at most)</span></legend>
-            <p class="commander-create-help">Each one adds an answer of its own to about five scenes, with the habit's name on it. It costs the same as the others there. Sometimes it gets you into trouble.</p>
+            <p class="commander-create-help">Each one adds an answer of its own to about five scenes, with the habit's name on it. It gets you more than the plain answer does.</p>
             <label><input type="checkbox" name="commander-habit" value="sleeper"><span><b>Light sleeper</b> <span class="commander-before-about">You hear everything. You'd sooner not.</span></span></label>
             <label><input type="checkbox" name="commander-habit" value="hands"><span><b>Good with your hands</b> <span class="commander-before-about">You can't leave a loose screw alone.</span></span></label>
             <label><input type="checkbox" name="commander-habit" value="names"><span><b>Never forgets a name</b> <span class="commander-before-about">It's a gift. It's also a list.</span></span></label>
@@ -488,7 +488,7 @@
       </div>
       <div id="hold-it" class="hidden" aria-hidden="true">
         <p id="hold-line"></p>
-        <div id="hold-pad"><span id="hold-label"></span><span id="hold-how"></span></div>
+        <div id="hold-pad"><span id="hold-art"><i></i><b></b></span><span id="hold-label"></span><span id="hold-how"></span></div>
       </div>
       <div id="posts-board" class="hidden" role="group" aria-label="The slate"></div>
       <div id="choices" role="group" aria-label="Choices"></div>
@@ -525,11 +525,9 @@
         <div class="ending-text" id="what-remains-crew"></div>
         <button id="btn-remains-folds" class="btn btn-quiet hidden" type="button" onclick="toggleRemainsFolds()">Open all of it</button>
       </section>
-      <section class="remains-page hidden" id="remains-page-ship">
+      <section class="remains-page hidden" id="remains-page-table">
         <h2 class="ending-title hidden" id="what-remains-ship-heading" tabindex="-1">Also aboard</h2>
         <div class="ending-text hidden" id="what-remains-ship"></div>
-      </section>
-      <section class="remains-page hidden" id="remains-page-table">
         <h2 class="sr-only" tabindex="-1">On the table, and in the log</h2>
         <section id="notebooks" class="hidden" aria-labelledby="notebooks-heading">
           <h3 class="ending-title" id="notebooks-heading" tabindex="-1">Left on the table</h3>
@@ -844,7 +842,9 @@ function acknowledgeTone() {
 <script src="src/crew-word.js"></script>
 <script src="src/crew-history.js"></script>
 <script src="src/opinions.js"></script>
+<script src="src/opinion-alarms.js"></script>
 <script src="src/choice-made.js"></script>
+<script src="src/weeks.js"></script>
 <script src="src/free-time.js"></script>
 <script src="src/hangouts-men.js"></script>
 <script src="src/hangouts-baths.js"></script>

@@ -113,7 +113,7 @@ function revisitTone() {
 let showCostsSessionValue = null;
 
 // SUN-REVIEW-GPT-SCREENS-01: one answer is right here, and it's the one that pays. A price tag would give it away.
-const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_second", "lost_third", "posts"];
+const GUESSING_SCENES = ["locker_try", "chess_table", "lost_crate", "lost_third", "posts"];
 
 function showCostsOnChoices() {
   if (showCostsSessionValue !== null) return showCostsSessionValue;
@@ -1000,7 +1000,7 @@ function showScene(id, opts) {
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
   const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
-  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
+  document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(opts.answered ? [] : replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
   if (!opts.resume) {
@@ -1013,7 +1013,7 @@ function showScene(id, opts) {
   choicesEl.innerHTML = "";
 
   const choiceList = settledHere(id) ? settledChoices(id, typeof scene.choices === "function" ? scene.choices() : scene.choices)
-    : weighedChoices(id, nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || []))))); // SUN-BUTTON-ORDER-01
+    : habitsPay(id, weighedChoices(id, nightChoices(id, habitChoices(id, orderedChoices(id, typeof scene.choices === "function" ? scene.choices() : (scene.choices || [])))))); // SUN-BUTTON-ORDER-01
   const showCosts = showCostsOnChoices();
   choiceList.forEach(c => {
     // Death-gated options stay hidden (person is gone). Resource gates show disabled + reason.
@@ -1511,7 +1511,9 @@ function readOnFromControl(event) {
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
   turnShowWhole();
-  return finishSceneReveal(revealSourceFromEvent(event));
+  const done = finishSceneReveal(revealSourceFromEvent(event));
+  turnBar(); // nothing waits any more, so the picture and the questions can be had
+  return done;
 }
 
 // Restart the slow plate drift only when the plate itself changes; a scene that
@@ -1709,6 +1711,8 @@ function canAffordEffects(effects) {
   return true;
 }
 
+// SUN-GEMINI-UI-01: a part of the embryos, and never so many of them. There are 140,006.
+function needsWords(need, key, label, have) { const part = key === "embryos" ? "%" : ""; return `Needs ${need}${part} ${label}; ${have}${part} available`; }
 function formatUnpaidEffectsReason(effects) {
   if (!effects || typeof effects !== "object") return "";
   const labels = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
@@ -1717,7 +1721,7 @@ function formatUnpaidEffectsReason(effects) {
     if (typeof delta !== "number" || delta >= 0) continue;
     const have = typeof state[key] === "number" ? state[key] : 0;
     const need = -delta;
-    if (have < need) return `Needs ${need} ${labels[key]}; ${have} available`;
+    if (have < need) return needsWords(need, key, labels[key], have);
   }
   return "";
 }
@@ -1731,7 +1735,7 @@ function formatRequiresReason(req) {
     const need = typeof rule === "number" ? rule : (rule && rule.min);
     const have = key === "survivors" ? visibleLivingCrewCount() : state[key];
     if (need !== undefined && typeof have === "number" && have < need) {
-      return `Needs ${need} ${labels[key]}; ${have} available`;
+      return needsWords(need, key, labels[key], have);
     }
   }
   const trust = req.trust;
@@ -1835,7 +1839,7 @@ function formatEffectsHtml(effects, vault) {
     let note = "";
     if (applied !== v) note = v < 0 ? " (all that's left)" : " (all it can take)";
     if (k === "embryos") note += ` (now ${cur}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
-    parts.push(`<span class="${cls}">${sign}${applied} ${labels[k]}${note}</span>`);
+    parts.push(`<span class="${cls}">${sign}${applied}${k === "embryos" ? "%" : ""} ${labels[k]}${note}</span>`);
   }
   if (vault) parts.push(`<span>${state.embryos}% of the embryos are alive</span>`);
   return parts.length ? ` <span class="choice-effects">${parts.join(" ")}</span>` : "";
@@ -1883,8 +1887,8 @@ function resolveSceneImage(id, scene) {
   return chosen;
 }
 
-// SUN-FEWER-TAPS-01: three screens whose second one is folded away show its picture on every other run, so that it is still seen.
-const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest" };
+// SUN-FEWER-TAPS-01, SUN-SIX-SCENES-OUT-01: screens whose second one is folded away show its picture on every other run, so that it is still seen.
+const SHARED_PLATES = { observation_nightshift: "observation_nightshift_leave", aftermath_seal: "aftermath_seal_order", empty_berths: "berths_manifest", act3_lethal_mira_board: "act3_lethal_mira_reserve" };
 
 function resolveSceneImageUngated(id, scene) {
   // SUN-UNUSED-ART-SCENES-01: Amara at the far end with the list. Three runs in six; the two pictures that were here before have the other three.
@@ -1914,10 +1918,9 @@ function resolveSceneImageUngated(id, scene) {
   if (id === "vent" || (["aftermath", "crisis", "priority_repairs"].includes(id) && state.flags.crisis === "vent")) {
     return "images/aftermath.jpg";
   }
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): living romance_lena_1 uses staged event_id plate;
-  // dead/empty blister keeps the prior person-free observation stand-in.
+  // Stay at the window through Lena's invitation. A stale visit must never show her after death.
   if (id === "romance_lena_1") {
-    return isAlive("lena") ? "images/romance_lena_1.jpg" : "images/observation_bridge_alt_2.jpg";
+    return isAlive("lena") ? map[id] : "images/observation_bridge_alt_2.jpg";
   }
   if (["prom_deck4_keep", "prom_deck4_break"].includes(id)) {
     return isAlive("elias") ? "images/elias.jpg" : "images/corridor_pressure_3.jpg";
@@ -2127,7 +2130,7 @@ const PLATE_FACES = {
   // the official portraits. observation.jpg and vess_boarding.jpg change the render; the rest are
   // defensive (their scenes are already guarded upstream).
   "images/observation.jpg": ["elias", "tomas"],
-  "images/vess_boarding.jpg": ["vess", "lena"],
+  "images/vess_boarding.jpg": ["vess"], // SUN-GPT-PICTURES-08: Vess comes aboard alone
   "images/act3_reckoning_pattern.jpg": ["tomas", "lena", "mira", "sela"],
   "images/arc_future_3.jpg": ["mira", "jiro"],
   "images/power_crisis.jpg": ["mira"],
@@ -2240,6 +2243,9 @@ const PLATE_FACES = {
   "images/opening_blister.jpg": ["jiro"],
   "images/opening_hatch.jpg": ["lena"], // SUN-OPENING-PICTURES-03
   "images/mend_sela.jpg": ["sela"], "images/evening_sela.jpg": ["sela"], // SUN-GPT-PICTURES-01
+  // SUN-GPT-PICTURES-08: each made for its scene, where a borrowed picture showed somebody else or nobody.
+  "images/crisis_pump.jpg": ["mira"], "images/vault_opens.jpg": ["mira", "elias"],
+  "images/sofa_out.jpg": ["elias", "tomas", "jiro"], "images/locked_in.jpg": ["elias"], "images/half_after.jpg": ["mira", "jiro"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2291,7 +2297,13 @@ const PLATE_FACE_FALLBACK = {
   "images/act2_tether_vent.jpg": "images/ship_water_vent.jpg",
   "images/act3_reckoning_heading.jpg": "images/correction_burn.jpg",
   "images/status_roll.jpg": "images/roll_outside_medical.jpg",
-  "images/competence_watch.jpg": "images/observation_bridge_alt_2.jpg"
+  "images/competence_watch.jpg": "images/observation_bridge_alt_2.jpg",
+  // SUN-GPT-PICTURES-08: an empty place that fits, or the empty picture the scene showed before.
+  "images/crisis_pump.jpg": "images/corridor_pressure_3.jpg",
+  "images/vault_opens.jpg": "images/art_r2_vault_racks.jpg",
+  "images/sofa_out.jpg": "images/corridor_bunks_music.jpg",
+  "images/locked_in.jpg": "images/spine_late_night.jpg",
+  "images/half_after.jpg": "images/art_r2_observation_wreck.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
@@ -2483,7 +2495,8 @@ function makeChoice(choice) {
   backlogRecordMoves("w", afterOrder, state.scene);
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
-  noteChoiceMade(made); // SUN-WHAT-CHANGED-01
+  if (commanderSigning && !commanderWaits()) commanderSigning.made = made; // the form is up: it's told on the screen after it
+  else noteChoiceMade(made); // SUN-WHAT-CHANGED-01
   turnBegins(still); // SUN-THE-TURN-01, src/turn.js
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;

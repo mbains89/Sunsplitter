@@ -111,7 +111,7 @@ export function arcForkCostChecks(runtime) {
   if (fixture.defaultButtons.length !== 2 || fixture.defaultButtons.some(button => button.disabled)) {
     errors.push("arc_fork default state no longer renders both paid routes as enabled");
   }
-  for (const label of ["-3 Hull", "-3 Cohesion", "-5 Embryos"]) {
+  for (const label of ["-3 Hull", "-3 Cohesion", "-5% Embryos"]) {
     if (!fixture.defaultButtons.some(button => button.html.includes(label))) {
       errors.push(`arc_fork does not render immediate cost label ${label} with Show costs ON`);
     }
@@ -318,7 +318,7 @@ export function vaultRevealTradeoffChecks(runtime) {
   if (fixture.defaultButtons.length !== 3 || fixture.defaultButtons.some(button => button.disabled)) {
     errors.push("vault_reveal default state no longer renders all three mandates as enabled");
   }
-  for (const label of ["+4 Cohesion", "-5 Embryos", "-3 Cohesion", "+1 Cohesion", "-3 Supplies"]) {
+  for (const label of ["+4 Cohesion", "-5% Embryos", "-3 Cohesion", "+1 Cohesion", "-3 Supplies"]) {
     if (!fixture.defaultButtons.some(button => button.html.includes(label))) {
       errors.push(`vault_reveal does not render immediate tradeoff label ${label} with Show costs ON`);
     }
@@ -460,7 +460,7 @@ export function pairShieldReachabilityChecks(runtime) {
   }
   if (fixture.offeredAgain) errors.push("pair_shield_cold remained eligible after its one-shot flag was spent");
   if (fixture.lineMira.victim !== "mira" || fixture.lineMira.next !== "pair_shield_cold" || fixture.lineMira.scene !== "pair_shield_cold" ||
-      !fixture.lineMira.spent || !fixture.lineMira.offshift.includes("You heard what she was.") || fixture.lineMira.offshift.includes("You never asked what she was.")) {
+      !fixture.lineMira.spent || !fixture.lineMira.offshift.includes("I've told you about Mira.") || fixture.lineMira.offshift.includes("You never asked what the job was for.")) {
     errors.push(`Mira's shared-line death is not counted as by Commander call for Elias's shield: ${JSON.stringify(fixture.lineMira)}`);
   }
   if (fixture.lineJiro.victim !== "jiro" || fixture.lineJiro.next !== "prom_direct" || fixture.lineJiro.spent) {
@@ -541,17 +541,17 @@ export function resourceFeedbackChecks(runtime) {
     resetRunState();
     state.trust.mira = 40;
     state.cohesion = 0;
-    const vaultUnpaid = reasonForChoice("vault_voice", "Lock the corridor.");
+    const vaultUnpaid = reasonForChoice("vault_voice", "Lock the voice.");
 
     resetRunState();
     state.trust.mira = 40;
     state.cohesion = 1;
-    const vaultExact = reasonForChoice("vault_voice", "Lock the corridor.");
+    const vaultExact = reasonForChoice("vault_voice", "Lock the voice.");
 
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const vaultTrust = reasonForChoice("vault_voice", "Lock the corridor.");
+    const vaultTrust = reasonForChoice("vault_voice", "Lock the voice.");
 
     resetRunState();
     state.embryos = 55;
@@ -604,12 +604,12 @@ export function resourceFeedbackChecks(runtime) {
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const trustOff = reasonForChoice("vault_voice", "Lock the corridor.");
+    const trustOff = reasonForChoice("vault_voice", "Lock the voice.");
     setShowCostsOnChoices(true);
     resetRunState();
     state.trust.mira = 39;
     state.cohesion = 10;
-    const trustOn = reasonForChoice("vault_voice", "Lock the corridor.");
+    const trustOn = reasonForChoice("vault_voice", "Lock the voice.");
     localStorage.removeItem(SHOW_COSTS_KEY);
     showCostsSessionValue = null;
 
@@ -673,13 +673,13 @@ export function resourceFeedbackChecks(runtime) {
   // Setting ON (fresh render and in-place toggle): every enabled costed button shows the honest label.
   for (const [label, buttons] of [["fresh render", fixture.costsOn], ["in-place toggle", fixture.costsToggledOn]]) {
     const disable = byText(buttons, "Turn the voice off.");
-    const restrict = byText(buttons, "Lock the corridor.");
+    const restrict = byText(buttons, "Lock the voice.");
     const untouched = byText(buttons, "Do nothing about it.");
     if (!disable || disable.disabled || !disable.html.includes('<span class="choice-effects"><span class="effect-con">-3 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span></span>')) {
       errors.push(`setting ON (${label}): Turn the voice off lost its honest cost label: ${JSON.stringify(disable)}`);
     }
     if (!restrict || restrict.disabled || !restrict.html.includes('<span class="effect-con">-1 Cohesion</span> <span class="effect-pro">Hull can\'t go higher now</span>')) {
-      errors.push(`setting ON (${label}): Lock the corridor lost its honest cost label: ${JSON.stringify(restrict)}`);
+      errors.push(`setting ON (${label}): Lock the voice lost its honest cost label: ${JSON.stringify(restrict)}`);
     }
     if (!untouched || effectsMarkup.test(untouched.html)) {
       errors.push(`setting ON (${label}): a choice with no effects grew a cost label: ${JSON.stringify(untouched)}`);

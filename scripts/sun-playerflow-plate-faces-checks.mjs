@@ -37,7 +37,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     if (PLATE_FACES[fallback]) fallbackErrors.push(fallback + " is not people-free");
   }
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("sela");
-  if (resolveSceneImage("vault_reveal", scenes.vault_reveal) !== "images/art_r2_vault_racks.jpg") fallbackErrors.push("vault_reveal without Sela did not use the vault fallback");
+  if (resolveSceneImage("vault_reveal", scenes.vault_reveal) !== "images/vault_opens.jpg") fallbackErrors.push("vault_reveal without Sela lost its plate, which shows Mira and Elias");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("elias");
   if (resolveSceneImage("status", scenes.status) !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("status without Elias did not use the observation fallback");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("amara");
@@ -45,7 +45,12 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // SUN-PLATE-FACES-07 (Muse E.1-E.4/E.6): pinned face rosters and fallbacks, and the renders they change.
   const PINNED_FACES = {
     "images/observation.jpg": ["elias", "tomas"],
-    "images/vess_boarding.jpg": ["vess", "lena"],
+    "images/vess_boarding.jpg": ["vess"], // SUN-GPT-PICTURES-08: she comes aboard alone
+    "images/crisis_pump.jpg": ["mira"],
+    "images/vault_opens.jpg": ["mira", "elias"],
+    "images/sofa_out.jpg": ["elias", "tomas", "jiro"],
+    "images/locked_in.jpg": ["elias"],
+    "images/half_after.jpg": ["mira", "jiro"],
     "images/act3_reckoning_pattern.jpg": ["tomas", "lena", "mira", "sela"],
     "images/arc_future_3.jpg": ["mira", "jiro"],
     "images/power_crisis.jpg": ["mira"],
@@ -138,7 +143,18 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   state.dead.push("jiro");
   if (resolveSceneImage("transmission", scenes.transmission) === "images/transmission.jpg") fallbackErrors.push("transmission still shows a dead Jiro");
   resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; state.dead.push("lena");
-  if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/art_r2_empty_berths.jpg") fallbackErrors.push("vess_boarding without Lena did not use the berths fallback");
+  if (resolveSceneImage("vess_boarding", scenes.vess_boarding) !== "images/vess_boarding.jpg") fallbackErrors.push("vess_boarding without Lena lost its plate, which shows Vess alone");
+  // SUN-GPT-PICTURES-08: each scene shows its own picture with everybody in it aboard, and the empty one when any of them is gone.
+  for (const [id, own, faces, fallback, flags] of [
+    ["act3_crisis_declare", "crisis_pump", ["mira"], "corridor_pressure_3"], ["vault_reveal", "vault_opens", ["mira", "elias"], "art_r2_vault_racks"],
+    ["sofa_out", "sofa_out", ["elias", "tomas", "jiro"], "corridor_bunks_music"], ["locked_in", "locked_in", ["elias"], "spine_late_night"],
+    ["half_after", "half_after", ["mira", "jiro"], "art_r2_observation_wreck", { half: "told" }]
+  ]) for (const gone of [null, ...faces]) {
+    resetRunState(); state.recovered.tomas = state.recovered.jiro = state.recovered.vess = true; Object.assign(state.flags, flags);
+    if (gone) state.dead.push(gone);
+    const got = resolveSceneImage(id, scenes[id]), want = "images/" + (gone ? fallback : own) + ".jpg";
+    if (got !== want) fallbackErrors.push(id + (gone ? " without " + gone : "") + " shows " + got + ", not " + want);
+  }
   resetRunState(); state.recovered.jiro = state.recovered.vess = true;
   if (resolveSceneImage("status", scenes.status) !== "images/art_r2_observation_wreck.jpg") fallbackErrors.push("status with Tomas unrecovered did not use the observation wreck");
   // SUN-ART-REVIEW-01: pictures that show the people a scene is about, at the roster it really has, and an empty one when somebody is gone.

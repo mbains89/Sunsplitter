@@ -49,7 +49,7 @@ registerScenes({
       const far = state.flags.tap ? `somebody's trying to shut a hatch that sticks` : `a tap's dripping`; // SUN-WHOLE-RUN-02: the tap in the galley has been mended (src/scenes-139.js)
       if (toldAgain()) return `Nobody has shouted for you since four o'clock.
 
-You keep thinking that you've heard it. You've gone out into the spine twice, with one boot on, and there wasn't anybody there.${lost ? ` There was only a jacket on a hook, and you know whose.` : ``}
+You've gone out into the spine twice to make sure, with one boot on.${lost ? ` There was only a jacket on a hook, and you know whose.` : ` There wasn't anybody there.`}
 
 Somebody has the kettle on. A long way down, ${far}, and somebody else is swearing at it, but not as though it mattered.`;
       return `An hour goes by, and nothing breaks.

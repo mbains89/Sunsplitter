@@ -51,10 +51,10 @@ const memory = evalGame(`(() => {
   state.flags.crisis = "vent";
   kill("amara", "vented with the lower ring");
   kill("sela", "vented at twenty");
-  return String(scenes.reckon_memory.text);
+  kill("mira", "test"); return reckonNames().join(" "); // SUN-SIX-SCENES-OUT-01
 })()`);
-assert.match(memory, /two names/, "BH-04 vent memorial must not invent a third name when Jiro was never aboard");
-assert.doesNotMatch(memory, /three names/);
+assert.match(memory, /Amara, Sela, and Mira\./, "BH-04 the names read out are the dead, in order");
+assert.doesNotMatch(memory, /Jiro/, "BH-04 vent memorial must not invent a name when Jiro was never aboard");
 
 const walk = evalGame(`(() => { resetRunState(); return String(scenes.crew_walk.text); })()`);
 assert.doesNotMatch(walk, /child's shoe/, "BH-05 crew walk must not put a child on the ship");

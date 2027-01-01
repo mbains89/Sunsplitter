@@ -28,17 +28,17 @@ function signalSpoonsChoices(heardElias) {
     ...(heardElias ? [] : [{ text: "Before you put it down, hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),
     { text: "Put yours by the kettle. Hold course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 },
       reply: [`The voice gets as far as the position again, and Mira turns the speaker down. ${amara ? `Amara takes her spoon back and wipes it on her sleeve, and she doesn't say anything.` : `Nobody touches the spoons until morning.`}`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
-    { text: "Keep it. Ask Mira what else is in the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
+    { text: "Keep your spoon. Ask Mira what else is in the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
       reply: [{ who: "mira", text: `Mira gives it three hours of spare power. "I can read forty percent of who it is," she says. "That isn't enough to put a name to it, and I won't guess." You find the spoon in your pocket when you go to bed.` }] }
   ];
 }
 
 registerScenes({
 
-  // PRE: Lena living; reached only after the explicit romance_lena_1 consent choice
+  // PRE: Lena living, accepted at romance_lena_1 or bond_lena.
   // WRITES: first entry sets romance.lena, affinity/trust, mark.lena=dying_held, and one memory
   // DEATH: none | DEAD SPEECH/APPEARANCE: dead Lena redirects before text/image/choices
-  // IMAGE: REUSE images/afterglow_lena.jpg; earned aftermath, Commander absent; L-025 audited
+  // IMAGE: images/romance_lena_1.jpg shows the bench by the stars, with the Commander seen from behind.
   romance_lena_sex: {
     get text() {
       // The late way in is bond_lena, in medical. The night itself is always up in the blister.
@@ -78,7 +78,7 @@ She comes with her head back against the stars and her mouth open, looking furio
         remember("You and Lena had sex in the observation blister. The crew will notice who you keep close.");
       }
     },
-    image: "images/afterglow_lena.jpg"
+    image: "images/romance_lena_1.jpg"
   },
 
 

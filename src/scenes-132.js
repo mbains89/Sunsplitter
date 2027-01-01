@@ -150,7 +150,7 @@ It takes forty minutes. Nobody goes to get on with anything.`,
     tomas: `"It's my sock," says Tomas. "I'd like to say so now, before anybody works it out."`,
     elias: `"Fifty-one seconds," says Elias. "It's the best that we've done." He looks at the sock. "I'm logging it."`,
     lena: `"Everybody in this passage has a pulse of a hundred and forty," says Lena. "I've checked mine. For a sock."`,
-    vess: `"We had the same one on Dawnbreak," says Vess. "I left it on for most of a year. It was somebody."`,
+    vess: `"We had the same one on Dawnbreak," says Vess. "I left it on for most of a year. It was company. Now it's interrupting."`,
     mira: `"It's set to ninety-four decibels," says Mira. "That's so that you'd hear it if you were dying. I could set it for other things."`,
     amara: `"When my mother wanted us in, she'd bang on a pot," says Amara. "It was every bit as loud. You never once thought that you were going to die."`,
     jiro: `"Three notes," says Jiro. "Then there's a gap. I've been lying awake in that gap since the yard."`,
@@ -162,7 +162,7 @@ Everybody does it right. You're all in the spine in under a minute, with your bo
 
 It's a sock. It was hung up over the heater to dry.
 
-Nobody says anything. The alarm's still going. Then somebody starts to laugh, and has to sit down on the deck, and after that none of you can help it.
+The alarm's still going. Then somebody starts to laugh, and has to sit down on the deck, and after that none of you can help it.
 
 ${voices}
 
@@ -189,7 +189,7 @@ The week after the sock, you come down in the morning, and there's nothing on it
 People keep coming to look. One of them turns it over, in case it goes on on the back.
 
 ${aboardVoices({
-    mira: `"I've checked it for errors," says Mira. "There aren't any. We've finished. I don't have a procedure for that."`,
+    mira: `"There aren't any errors," says Mira. She writes FINISHED, FOR NOW at the bottom. Then she rubs out the last two words.`,
     tomas: `"At home you'd have carried the table outside, a day like this," says Tomas. "It took the whole morning. Then you'd eat, and it would rain."`,
     lena: `"Nobody's ill," says Lena. "I've been round twice. I made somebody cough."`,
     amara: `"There'd be a market," says Amara. "You'd bring something that you'd no use for, and you'd go home with something that somebody else had no use for. I lived for it."`,
@@ -199,7 +199,7 @@ ${aboardVoices({
     jiro: `"I can tie eight knots," says Jiro. Everybody looks at him. "It hasn't come up," he says.`
   }, 2)}
 
-They've all found somewhere to lean, and they're looking at you. It isn't the way that they usually look at you. They'd just like to know what you want to do.`,
+They've all found somewhere to lean, and they're looking at you. They'd just like to know what you want to do.`,
     choices: [
       { text: "\"Carry the table out into the spine. We'll have dinner there.\"", next: "aboard_birthday", flag: { aboard_day: "table" },
         reply: [`It doesn't go through the hatch. It takes everybody, and most of the morning, and one of its legs. You eat in the long passage, at three legs and a crate, with the dark going away in both directions. The next week people turn up early, to help with the table.`] },
@@ -235,7 +235,7 @@ HAPPY BIRTHDAY, it says, on a sheet, over your bunk. There's a ration block on a
 
 You tell them that it isn't your birthday.
 
-"We know," says ${who ? crewFirstName(who) : "somebody"}. "We looked you up. The yard left it blank. So we had a vote."
+"We know," says ${who ? crewFirstName(who) : "somebody"}. "We looked you up. The yard left it blank. So we had a vote. We know. We could've asked."
 
 There are presents.
 

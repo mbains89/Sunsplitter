@@ -124,7 +124,7 @@ He talks to the string while he works. They had a customer who got thinner every
 
 He does your wrist. "Two men came in once who didn't want a suit," he says. "I was under the table, with the buttons. The shop had one door, and a bell on it." He ties another knot. "I've counted doors ever since."
 
-Then he stands up straight. "You don't ask a customer what he wants. You ask where he's going in it. So."`;
+Then he stands up straight. "You don't ask a customer what he wants. You ask where he's going in it. So where are you going in it, Commander?"`;
       return `"Stand still," says Elias.
 
 He's been waiting by your hatch. He has a piece of string with knots in it, and he's holding it across the back of your shoulders before you've said anything.

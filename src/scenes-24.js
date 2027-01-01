@@ -1,6 +1,12 @@
 // Sunsplitter — scenes-24.js
 // 0.28.1c size hygiene. Pure mechanical. late: mira board + reserve + end (collar result is a reply, SUN-DIET-REPLY-FOLD-01)
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-SIX-SCENES-OUT-01: what the reserve did, as the answer to the order. It was a screen (act3_lethal_mira_reserve), whose picture act3_lethal_mira_board now has every other run (SHARED_PLATES).
+function miraReserveReply() {
+  return [`The reserve goes into the hot bay all at once, with a noise like a train. The window turns white.`,
+    { who: "mira", text: `Mira watches two lines on a screen come down and meet, and she makes you wait a full minute, to be sure.\n\nMira: That's the reserve gone, all of it. Next time somebody goes in.` }];
+}
+
 registerScenes({
 
 act3_lethal_mira_board: {
@@ -31,17 +37,17 @@ Mira: The contactor has welded itself shut. ${{
 
 Mira: If we let the reserve into the bay, all of it, that knocks it open. If we cut the transfer collar off, a piece of the drive goes with it, for good.
 
-Mira: Or somebody mends it, by hand, at the board in there, with the door sealed. It takes longer to bring them together than a suit will last.`;
+${miraByHand(`Mira: Or somebody mends it, by hand, at the board in there, with the door sealed. It takes longer to bring them together than a suit will last.`)}`;
 
-    if (state.romance.mira && state.pursuit.mira) {
+    if (!isWary("mira") && state.romance.mira && state.pursuit.mira) {
       t += `\n\nMira takes off her command key, and puts it in your hand.
 
 Mira: I'm going in. You can stop me with the reserve, or with the collar. You can't stop me with the rest of it. That's private. Private isn't a veto.`;
     }
-    else t += hasMark("mira", "drive_first") ? `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`
+    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`
       : hasMark("mira", "people_first") ? `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair. I've done that sum twice, and it comes out different.`
       : `\n\nMira: I can do it before the wall goes. Nobody else can. I can't send myself, though. You'd have to say it.`; // SUN-FEWER-TAPS-01: one of the three
-    return t + livesBoardLine() + roomsWayLine("mira") + `\n\nMira: That's eleven minutes now. What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: That's eleven minutes now. What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("mira")) {
@@ -51,19 +57,20 @@ Mira: I'm going in. You can stop me with the reserve, or with the collar. You ca
     if (miraLeftOneOut()) return miraLeftOneOutChoices(); // SUN-TWO-ALARMS-01
 
     const volunteer = state.romance.mira && state.pursuit.mira;
-    return [
+    const list = [
       {
         text: "Flood the bay with the reserve. Mira stays out.", flag: { said_mira: "reserve" },
-        next: "act3_lethal_mira_reserve",
+        next: miraAfter(),
         effects: { supplies: -9 },
         requires: { supplies: { min: 9 } },
-        alive: "mira"
+        alive: "mira",
+        reply: miraReserveReply()
       },
       // SUN-DIET-REPLY-FOLD-01 (L-057): the collar result is the reply, with its exit (a partner is
       // asked for the root cause, SUN-ROMANCE-ARC-02); act3_lethal_mira_collar retired.
       {
         text: "Throw part of the drive away. Mira stays out.", flag: { said_mira: "collar" },
-        next: state.romance.mira ? "mira_root_cause" : "faction_split",
+        next: miraAfter(),
         effects: { integrity: -8 },
         requires: { integrity: { min: 18 } },
         alive: "mira",
@@ -72,63 +79,27 @@ Mira: I'm going in. You can stop me with the reserve, or with the collar. You ca
           { who: "mira", text: `Mira: That's the most she'll do, from now on. I'd sooner write that up than the other thing.` }
         ]
       },
-      ...livesPhaseChoice(state.romance.mira ? "mira_root_cause" : "faction_split"),
-      ...roomsWayChoice("mira", state.romance.mira ? "mira_root_cause" : "faction_split"), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
-      ...(tugTanksAboard() ? [tugTanksOrder(state.romance.mira ? "mira_root_cause" : "faction_split")] : []), // SUN-BRANCHES-LATER-01
+      ...livesPhaseChoice(miraAfter()),
+      ...roomsWayChoice("mira", miraAfter()), // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
+      ...(tugTanksAboard() ? [tugTanksOrder(miraAfter())] : []), // SUN-BRANCHES-LATER-01
       {
         text: volunteer
           ? "Let Mira go in. She won't come out."
           : "Send Mira in. She won't come out.",
         next: "act3_lethal_mira_end",
+        requires: willDo("mira"),
         alive: "mira"
       }
     ];
-  },
-  image: "images/quiet_mira.jpg"
-},
-
-// ═══ SCENE DECLARATION ═══════════════════════════════════════════
-// SCENE_ID: act3_lethal_mira_reserve
-// VERSION:  0.25.0        TICKET: Lethal opportunities
-// PACKAGE:  Mira — The Cross-Feed
-// SPINE:    off-spine, reached via act3_lethal_mira_board choice 1
-//
-// PRECONDITIONS (live predicates, evaluated at render — never baked
-// at author time; must remain true if later versions add death vectors):
-//   requires: isAlive('mira')
-//
-// STATE WRITES (exhaustive — every mutation this scene can cause):
-//   writes NOTHING.
-//
-// DEATH EXPOSURE: none
-// DEAD-SPEECH CHECK: Mira dialogue/action guarded by isAlive('mira'); dead
-//   entry redirects before image/text/choices
-// IMAGE: images/quiet_mira.jpg [REUSE live Mira portrait; EXISTS; NO BAKED TEXT]
-// ═════════════════════════════════════════════════════════════════
-act3_lethal_mira_reserve: {
-  onEnter: () => {
-    if (!isAlive("mira")) return "faction_split";
-  },
-  get text() {
-    if (!isAlive("mira")) return `The reserve reads empty. Engineering has no living witness.`;
-    // SUN-PAIR-WORDS-01
-    return `The reserve goes into the hot bay all at once, with a noise like a train. The window turns white.
-
-Mira doesn't need the window. She's watching two lines on a screen. They come down, and they come together, and they stay there. She makes you wait for a full minute, to be sure.
-
-"That was all of it," she says. "There isn't any more. If that happens again, somebody has to go in." She hears how it sounded. "I'm not complaining. I'm in favor of not having been in there. I only want you to know what it cost."`;
-  },
-  get choices() {
-    // SUN-ROMANCE-ARC-02 (L-050): a partner is asked for the root cause before the watch resumes.
-    return [{ text: "Write EMPTY on the reserve.", next: state.romance.mira ? "mira_root_cause" : "faction_split" }];
+    return [...list.slice(0, 2), ...miraOpinionChoices(list), ...list.slice(2)]; // SUN-OPINIONS-02
   },
   image: "images/quiet_mira.jpg"
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════
 // SCENE_ID: mira_root_cause           TICKET: SUN-ROMANCE-ARC-02 (L-050, Wave 1)
-// PRE: Mira living and romance.mira; reached only from act3_lethal_mira_reserve or the
-//   act3_lethal_mira_board collar choice, i.e. after the Commander overrode local to keep her.
+// PRE: Mira living and romance.mira; reached only from the reserve and the collar in
+//   act3_lethal_mira_board, i.e. after the Commander overrode local to keep her.
 // WRITES: none on entry. The three answers write flags.mira_root_cause ("drive" | "you" |
 //   "both") plus affinity/trust; no resource change.
 // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to faction_split when Mira is dead or
@@ -242,9 +213,7 @@ act3_lethal_mira_end: {
   },
   get text() {
     // SUN-LATE-ALARMS-01
-    let t = `On the board the two lines come together, until there's only one line.
-
-The shudder goes out of the deck. You hadn't noticed how long you'd been clenching your teeth. It's a clean repair. It will still be a clean repair in ten years.
+    let t = `On the board the two lines come together, until there's only one line. The shudder goes out of the deck. It's a clean repair. It will still be a clean repair in ten years.
 
 The door to the bay is too hot to open, and it goes on being too hot for longer than there's air in a suit. When it does open, the screen at the station says COMPLETE. Her tools are back in their roll, in order of size.
 

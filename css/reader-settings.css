@@ -41,7 +41,7 @@ html[data-line-spacing="open"] { --reader-leading: 1.28; }
 
 /* Cost tags scale with the choice they price: costs decide choices (Muse and lead, 2026-11-26). */
 .choice-effects {
-  font-size: calc(0.78rem * var(--reader-size));
+  font-size: calc(0.86rem * var(--reader-size));
 }
 
 .ending-text {

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // SUN-BIG-ORDERS-01 (src/big-orders.js, src/shorter-run.js): a few big orders move the ship's numbers, everything else is talk, the side stories
 // take turns, and a run is shorter. A: what a run draws, and that nothing comes back too soon. B: whole runs, by chance and by somebody who wants
-// one of the three numbers. C: talk moves no number. D: every number goes up in many orders, early and late. E: an older save plays as it did.
+// one of the three numbers. C: talk moves no number, and no two orders
+// on one screen come to the same (Manraj 2026-12-31). D: every number goes up in many orders, early and late. E: an older save plays as it did.
 import assert from "node:assert/strict";
 import { ROOT } from "./check-helpers.mjs";
 import { loadGame } from "./simulate.mjs";
@@ -32,16 +33,20 @@ assert.deepEqual(drawn.wrong, []);
 });
 assert.equal(new Set(drawn.had.early_side).size, 8, `the early side stories: ${[...new Set(drawn.had.early_side)]}`);
 
-// B.
-const played = mode => run(`
+// B. Whoever wants cohesion takes every evening there is, so theirs is the longest run and the nearest to the limit: it is measured over
+// 100 runs (SUN-WEEKS-01), because the middle of 28 moves by four screens with the luck of the draw.
+const played = (mode, runs) => run(`
   const S = ["integrity", "cohesion", "supplies"], M = "${mode}", r = { wrong: [], screens: [], ends: [], moved: [] };
-  for (let seed = 1; seed <= 14; seed++) {
+  for (let seed = 1; seed <= ${runs}; seed++) {
     const rnd = seededRandom(seed * 4409); cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = "";
     Math.random = rnd; beginFreshCampaign({ persist: false }); cancelCinematic(); let n = 0;
     for (; n < 400 && !document.getElementById("ending-title").textContent; n++) {
       if (commanderSigning) confirmCommanderCreate();
       const id = state.scene, list = Array.from(document.getElementById("choices").children).filter(b => !b.disabled && b.onclick);
       if (!list.length) { r.wrong.push(seed + ": stuck at " + id); break; }
+      // An ability's own button (src/habits.js) is looked at in sun-playerflow-two-habits.
+      const sums = list.map(b => b.__ssChoice || {}).filter(c => !c.tag).map(c => [...S, "embryos"].map(k => (c.effects || {})[k] || 0).join()).filter(sum => sum !== "0,0,0,0");
+      if (new Set(sums).size !== sums.length) r.wrong.push(seed + ": two orders with the same numbers at " + id + " " + sums.join(" "));
       let pick = Math.floor(rnd() * list.length);
       if (M !== "chance" && id !== "final_choice") {
         const worth = list.map(b => { const e = (b.__ssChoice || {}).effects || {}, at = S.map(k => e[k] || 0);
@@ -57,7 +62,7 @@ const played = mode => run(`
   return r;`);
 const middle = list => [...list].sort((a, b) => a - b)[list.length >> 1], line = [];
 for (const [mode, at, least] of [["chance"], ["integrity", 0, 70], ["cohesion", 1, 80], ["supplies", 2, 70], ["all"]]) {
-  const r = played(mode), ends = [0, 1, 2].map(i => middle(r.ends.map(e => e[i])));
+  const r = played(mode, mode === "cohesion" ? 100 : 28), ends = [0, 1, 2].map(i => middle(r.ends.map(e => e[i])));
   assert.deepEqual(r.wrong, [], mode);
   assert.ok(middle(r.screens) <= 125, `${mode}: a run is ${middle(r.screens)} screens`);
   if (least) assert.ok(ends[at] >= least, `whoever wants ${mode} ends at ${ends[at]}`);
@@ -80,6 +85,10 @@ const rest = run(`
   }
   const early = "dying intro_elias vault_reveal status lead_prompt hydroponics power_crisis private_stores coolant_trade event_cold seal_or_food crisis".split(" "), up = {};
   for (const [id, { by, ...rows }] of Object.entries(BIG_NUMBERS)) S.forEach((k, i) => { const half = early.includes(id) ? "early" : "late"; if (Object.values(rows).some(row => row[i] >= 4)) (up[k] = up[k] || { early: 0, late: 0 })[half]++; });
+  // As the buttons show them, too: a gain counts for less on a number that's nearly full.
+  for (const [id, { by, ...rows }] of Object.entries(BIG_NUMBERS)) for (const at of [40, 70, 85]) {
+    const seen = {}; for (const [name, row] of Object.entries(rows)) { const sum = row.map((v, i) => statChange(S[i], v, at)).join("/"); if (row.some(Boolean) && seen[sum]) wrong.push(id + ": " + seen[sum] + " and " + name + " both come to " + sum + " at " + at); seen[sum] = name; }
+  }
   for (const id of Object.keys(BIG_NUMBERS)) if (!scenes[id]) wrong.push(id + " isn't a scene");
   for (const id of Object.keys(SETTLED)) { if (!scenes[id]) wrong.push(id + " isn't a scene"); state.flags.orders = "big"; if (!settledText(id, "").trim() || /undefined/.test(settledText(id, ""))) wrong.push(id + ": no words"); delete state.flags.orders; }
   // The slate is read when the button is pressed, not when it's drawn.

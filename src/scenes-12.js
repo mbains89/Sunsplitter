@@ -26,7 +26,7 @@ Tomas: ${isAlive("lena") && state.flags.vault_sacrifice === "future"
           ? `Your doctor says you let some of your vault go so that people could breathe. So perhaps you'll follow what I did with mine.`
           : `I need you to hear this before you read it off a manifest.`}
 
-Tomas: I ate the vault. Not all of it, but a third, near enough. I sprouted it in the trays and ate it one kind at a time, because I was hungry, and I found I wasn't ready to die.
+Tomas: I ate the seeds. Not all of them, but a third, near enough. I sprouted them in the trays and ate them one kind at a time, because I was hungry, and I found I wasn't ready to die.
 
 Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line rice, which was going to be planted in the first soil that anybody broke. I don't want them written down as a number.`;
       // SUN-WEAK-SCENES-01: how the lower ring was written up is the first thing he has read about you
@@ -57,7 +57,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       if (state.flags.trays_dead) {
         t += `\n\nNobody says anything. They've all seen what came out over the sill of that hatch. A third of it he ate, and the rest of it is mud, and you can watch people adding the two together.`;
         if (isAlive("elias") && !state.flags.tether_hand_elias) {
-          t += `\n\n"So that's the whole vault," says Elias. "And he was in there with it." He doesn't mean anything by it. They're the two things that he knows.`;
+          t += `\n\n"So that's all the seeds accounted for," says Elias. "And he was in there with them."`;
         }
         if (isAlive("mira") && !state.flags.tether_hand_mira) {
           t += `\n\n"He didn't kill the trays," says Mira. "That was fourteen millibars a second, at the collar. I gave you the number before we did it. What he ate goes on a different line." She says it to the whole room. Nobody is looking at her.`;

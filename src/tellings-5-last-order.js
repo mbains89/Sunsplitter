@@ -10,10 +10,10 @@ Object.assign(TOLD_AGAIN, {
     else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the air has been making do since then. This is what making do looks like.\n\n`;
     else t += `Each of them got half of what it needed, at the fault, and has been making do since then.\n\n`;
     t += isAlive("mira") ? `Mira: I have a pump. One. It fits both. I wish that it didn't. The one that gets it is mended. The other one gets us, with our sleeves rolled up.\n\n`
-      : `There's a spare pump in engineering, in its box. There's one, and it fits both. One of them will get mended, and the other one will get all of you, with your sleeves rolled up.\n\n`;
+      : `There's one spare pump in engineering, and it fits both. The other job gets all of you, with your sleeves rolled up.\n\n`;
     if (isAlive("lena") && isAlive("jiro")) t += `Lena: I'd like it noted that I'm breathing.\n\nJiro: I'd like it noted that they aren't yet. They were going to.\n\n`;
     else if (isAlive("lena")) t += `Lena: I'd like it noted that I'm breathing.\n\n`;
-    else if (isAlive("jiro")) t += `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us. I've checked it twice. It doesn't help.\n\n`;
+    else if (isAlive("jiro")) t += `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us. I've checked it twice. I keep getting as far as our names.\n\n`;
     if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one.\n\n`;
     else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
     t += isAlive("mira") ? `Mira: One pump. Do I put it on the air, or on the vault?` : `There's one pump. Does it go on the air, or on the vault?`;
@@ -50,11 +50,11 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     if (eligMira()) t += `Mira has sent you an appointment. It's for junction seventeen, on deck two. It's for nine minutes. Under PURPOSE she has put a dash.\n\n`;
     if (eligTomas()) t += state.flags.trays_dead ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.\n\n`
       : `Tomas: Something came up on the grow deck. No, no. Out of the soil. Come and eat it before I give it a name.\n\n`;
-    if (eligAmara()) t += `There's a lamp on in hydroponics, and it's long past when Amara turns it off, and you can see it from the ladder. She knows that you can see it from the ladder.\n\n`;
-    if (eligJiro()) t += `Jiro: I have some figures, in observation. I've put out a chair. I'd draw no conclusion from the chair.\n\n`;
-    if (eligSela()) t += `There's a note under your hatch, folded twice, and signed in full.\n\nSela: At yellow I will do what I do at yellow. I would like you to be there. I have not asked anybody this before, and I do not know how long one waits for the answer.\n\n`;
-    if (eligVess()) t += `Vess: One item in the relay bay, held for Commander. Not urgent. Repeat, not urgent.\n\nThat's the third time she has sent it.\n\n`;
-    return t + (lateHourToCome() ? `Whoever it isn't is going to wait up.\n\nYou can only be in one place at a time. Where do you go first?` : `You can only be in one place. Where do you go?`);
+    if (eligAmara()) t += `Amara has left the lamp on in hydroponics. She knows that you can see it from the ladder.\n\n`;
+    if (eligJiro()) t += `Jiro: I have some figures, in navigation. They won't take the hour. I've put out a chair.\n\n`;
+    if (eligSela()) t += `There's a note under your hatch, folded twice, and signed in full.\n\nSela: At yellow I say the names of everybody who has died. I would like you to be there. I have not asked anybody before. How long does one wait for the answer?\n\n`;
+    if (eligVess()) t += `Vess: One item in the relay bay, held for Commander. It can wait. I'd sooner that it didn't.\n\nThat's the third time she has sent it.\n\n`;
+    return t + (lateHourToCome() ? `Whoever it isn't is going to wait up. Where do you go first?` : `You can only be in one place. Where do you go?`);
   },
 
   offshift_vess: () => {
@@ -79,15 +79,15 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     order: { future: ["elias", "jiro"], living: ["amara", "lena", "sela", "tomas"] },
     says: {
       elias: `The people in the vault can't come in here and ask us for anything. So I'm asking.`,
-      jiro: `I've done the sum out loud, so that everybody can check it. How many there are in the vault, and what's been paid for them. Nobody has found a mistake.`,
+      jiro: `I've done the sum out loud. How many there are in the vault, and what's been paid for them. Nobody has found a mistake. I was hoping that somebody would.`,
       amara: `Never mind the vault for a minute. Who's slept? Hands up. That's what I thought, love. That's what it costs.`,
-      lena: `You look terrible, all of you. I've got a list of who isn't sleeping, and it's the whole rota.`,
+      lena: `Nobody's sleeping. I've got a list, and it's the whole rota. Drink some water, all of you. Yes, me too.`,
       sela: `We have been cold for them, and we have been hungry for them. I would like somebody to tell me when it is our turn.`,
       tomas: `I go round the bunks in the evening, and I ask people how they are. They all say that they're fine, and nobody gets up to see me out.`
     },
     room: {
       future: `You can see everybody's breath. The heat has gone to the vault, and you're the one who sent it.`,
-      living: `You could take your coat off in here. The vault paid for that. The figure is chalked on the wall${isAlive("jiro") ? `, and Jiro has picked the one seat that can't see it` : ``}.`,
+      living: `It's warm enough to take your coat off. What that cost the vault is chalked on the wall${isAlive("jiro") ? `, and Jiro has picked the one seat that can't see it` : ``}.`,
       leansVault: `They've kept a place for you on the vault's side, and they haven't asked. The corridors are colder than they were, and people can add.`,
       leansCrew: `They've kept a place for you on the living side, and they haven't asked. The vault's figure is chalked on the wall. It has been rubbed out and lowered more than once.`,
       even: `You take a cup from each, in turn, and you drink both. Everybody watches you do it.`
@@ -129,7 +129,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
   sun_payoff: () => {
     const others = livesOthers("sela").length;
     return sunPayoffText({
-      wall: `Somebody has written on the wall by the laundry, in pencil, next to number nine, where the vault's power is. HOW LONG WOULD IT TAKE, it says.${others > 1 ? ` In another hand it says, TEN MINUTES.` : ``}${others > 2 ? ` In a third it says, I MEASURED IT. IT'S EIGHT.` : ``}
+      wall: `The vault's power runs behind number nine, by the laundry. There's pencil on the wall next to it. HOW LONG WOULD IT TAKE TO CUT, it says.${others > 1 ? ` In another hand it says, TEN MINUTES.` : ``}${others > 2 ? ` In a third it says, I MEASURED IT. IT'S EIGHT.` : ``}
 
 Under that there's a bright line cut into the yellow, about as long as your finger. Somebody has washed the bread knife, and not very well.`,
       sela: `None of that is my writing. I would have said. But it is a cold ship. I have thought about it myself.`,
@@ -331,7 +331,7 @@ ${crowd ? `You've made a line, from the cold section to the aft lock, and they'v
   // scenes-78.js: the sheet, before the boxes that have been ticked
   left_sign: () => `There's a pen by the outer lock, hanging on a piece of string. It's still swinging. Whoever it was has gone.
 
-They've taped up a sheet of paper. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says across the top. Under that is everybody aboard, one to a line, with a box for YES and a box for NO. There's a space at the bottom, about as wide as your name.
+They've taped up a sheet of paper. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Under that is everybody aboard, with a box for YES and a box for NO. There's a space at the bottom, about as wide as your name.
 
 You wait for somebody to mention it. You wait until after supper, and then you go back and read it properly.`,
 
@@ -449,7 +449,7 @@ function lastOrderLooksBack() {
     const hull = [{
       jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and been put back. It won't like being turned.`
         : `Deck 4 is still on its thin patch, and it's been singing to itself since the weekend. It won't like being turned.`,
-      open_wound: breached ? `Deck 4 never did get mended. It has opened once, and ${f.alarm_elias === "out" ? "the corridor at B-four" : "B-four"} has been shut on it since, and shut isn't mended. A long burn would go looking for that.`
+      open_wound: breached ? `Deck 4 never did get mended. It has opened once, and ${["out", "shut"].includes(f.alarm_elias) ? "the corridor at B-four" : "B-four"} has been shut on it since, and shut isn't mended. A long burn would go looking for that.`
         : `Deck 4 never did get mended. There's a valve, and there's luck. A long burn would go looking for that.`,
       proper_seal: `There's one thing aboard that nobody has had to think about since you paid for it, and it's the Deck 4 seal.${breached ? ` You've had to think about the wall next to it.` : ``} You went short of food for that. It has never once been mentioned.`
     }[f.ship_memory] || `Nothing in the hull is complaining. It's quite unsettling.`];
@@ -468,7 +468,7 @@ function lastOrderLooksBack() {
     const hull = [{
       jury_rig: breached ? `You can hear Deck 4 from here. The thin patch has let go once already, at B-four. If you turn her hard, you'll be asking it again.`
         : `You can hear Deck 4 from here. The thin patch has been humming for days. If you turn her hard, you'll be asking it for more than it was made of.`,
-      open_wound: breached ? `Deck 4 has opened once already, along the seam that never got its metal. ${f.alarm_elias === "out" ? "The corridor at B-four" : "B-four"} is shut now. That isn't the same as sealed. A long burn would find it.`
+      open_wound: breached ? `Deck 4 has opened once already, along the seam that never got its metal. ${["out", "shut"].includes(f.alarm_elias) ? "The corridor at B-four" : "B-four"} is shut now. That isn't the same as sealed. A long burn would find it.`
         : `Deck 4 never got its seal. It's holding on luck and a valve. A long burn would find it.`,
       proper_seal: `Deck 4 is quiet. You paid for that seal in food, and it has held.${breached ? ` It was the wall next to it that let go.` : ``}`
     }[f.ship_memory] || `For once nothing in the hull is making a noise.`];
@@ -494,7 +494,7 @@ function lastOrderLooksBack() {
         : `Deck 4's thin patch has been humming for days. A hard turn or a long burn would ask it for more than it has.\n\n`;
     } else if (mem === "open_wound") {
       t += breached
-        ? `Deck 4 has already opened once, along the seam that was never finished. ${state.flags.alarm_elias === "out" ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A long burn will find the soft place.\n\n`
+        ? `Deck 4 has already opened once, along the seam that was never finished. ${["out", "shut"].includes(state.flags.alarm_elias) ? "The corridor at B-four is" : "B-four is"} closed now, not sealed. A long burn will find the soft place.\n\n`
         : `Deck 4 was never sealed. It's holding on remote valves and luck. A long burn will find the soft place.\n\n`;
     } else if (mem === "proper_seal") {
       t += `Deck 4's proper seal still holds. It was made out of what should have been food, and it doesn't make a sound when the drive runs.\n\n`;

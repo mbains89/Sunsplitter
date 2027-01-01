@@ -30,9 +30,10 @@ export function offshiftChoiceChecks(runtime) {
           // 150 since SUN-TUG-BRANCH-01: the walk chases the signal, and goes aboard the tug.
           // 151 since SUN-CREW-SECRET-01: the walk passes the closet, so what the dead left is found on the spine.
           // 149 since SUN-OPEN-PATHS-01: three pair answers are replies now, and the pump is given away before the crisis.
+          // 148 since SUN-SIX-SCENES-OUT-01: one screen fewer on the way.
           // Tomas's promise is "kept" since SUN-PROMISE-BREATH-01: the walk strips the racks at breath_hub,
           // which keeps it at breath_after. The Off-Shift floor reads only that it is no longer absent.
-          return step === 149 && isAlive("tomas") && !isAlive("sela") &&
+          return step === 148 && isAlive("tomas") && !isAlive("sela") &&
             state.promises.sela === "made" && state.promises.tomas === "kept" &&
             scenes.offshift_tomas.text.includes("He doesn't ask for anything.") &&
             scenes.offshift_tomas.choices.map(c => c.text).join("|") === "Eat with him.|Take yours and go.";

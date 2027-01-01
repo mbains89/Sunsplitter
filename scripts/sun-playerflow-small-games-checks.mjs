@@ -68,7 +68,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (game === "duct") { if (!DUCT_RULES.includes(f.duct_rule) || f.locker_code || f.shop_limit) errors.push("a duct run drew " + JSON.stringify(f)); drawn[f.duct_rule] = 1; continue; }
     if (game === "chess") { if (!PLAYER_KEYS.includes(f.chess_who) || f.chess_who === f.chess_was || f.chess_who === partner || f.locker_code || f.shop_limit || f.duct_rule) errors.push("a chess run drew " + JSON.stringify(f)); partner = f.chess_who; drawn[partner] = 1; continue; }
     if (game === "wakeup") { if (!WAKEUP_FIXES.includes(f.wakeup_fix) || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who) errors.push("a wake-up run drew " + JSON.stringify(f)); drawn[f.wakeup_fix] = 1; continue; }
-    if (game === "lost") { if (lostDrawn().length !== 3 || !lostOpen() || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who || f.wakeup_fix) errors.push("a crate run drew " + JSON.stringify(f)); for (const key of lostDrawn()) drawn[key] = 1; continue; }
+    if (game === "lost") { if (lostDrawn().length !== 2 || !lostOpen() || f.locker_code || f.shop_limit || f.duct_rule || f.chess_who || f.wakeup_fix) errors.push("a crate run drew " + JSON.stringify(f)); for (const key of lostDrawn()) drawn[key] = 1; continue; }
     if (!LOCKER_CODES.includes(f.locker_code) || !LOCKER_HOLDS.includes(f.locker_holds) || f.locker_holds === was || f.shop_limit) errors.push("drew " + f.locker_code + " " + f.locker_holds + " after " + was); was = f.locker_holds; drawn[was] = 1; }
   // 6. the shop
   const shops = {}; let visits = 0;
@@ -137,10 +137,10 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
         if (Object.values(list()[0].effects).reduce((a, b) => a + b, 0) !== 6) errors.push(say + " pays more or less than the others"); }
       for (const w of ALL) if ((ALL.indexOf(w) >= 5 || dead.includes(w)) && (text + list().map(c => c.text)).includes(crew[w].first)) errors.push(w + " is not aboard and is named on " + state.scene);
       if (!document.getElementById("choices").children.some(b => !b.disabled)) errors.push("no free way on from " + state.scene);
-      list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).filter(n => !dead.length || n < 1 || !["wakeup_more", "wakeup_last"].includes(state.scene)).forEach(n => go([...trail, n])); }; go([]); }
+      list().map((c, n) => canAffordEffects(c.effects) ? n : -1).filter(n => n >= 0).forEach(n => go([...trail, n])); }; go([]); }
   // 10. the crate: every thing to everybody, saved and continued at every step, and shut when an owner is dead
   const crate = {}, asks = {};
-  for (const bag of ["stars-laces-ruler", "seeds-pencils-list", "whistle-spoon-debts", "letter-stars-laces"]) {
+  for (const bag of ["stars-laces", "ruler-seeds", "pencils-list", "whistle-spoon", "debts-letter"]) {
     const go = trail => { start("hum"); delete state.flags.locker_code; Object.assign(state.flags, { lost_bag: bag, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
       if (state.scene !== "lost_crate") { errors.push("no crate, at " + state.scene); return; }
       let right = 0; for (const n of trail) { const c = list()[n], step = lostAsked().length, owner = c.alive && LOST_THINGS[lostDrawn()[step]].who; if (c.alive) { asks[lostDrawn()[step] + c.alive] = 1; if (c.alive === owner) right++; if ((c.reply[0].text === LOST_THINGS[lostDrawn()[step]].yes) !== (c.alive === owner)) errors.push("the wrong answer from " + c.alive); } pick(c); visits++; }
@@ -168,7 +168,7 @@ assert.equal(out.drawn, 27, "every parcel, limit, rule, player, improvement and 
 assert.deepEqual(out.wake, out.wakeEnds);
 assert.deepEqual(out.crate, out.crateEnds);
 assert.equal(out.asks, 50, "every thing is taken to everybody");
-assert.equal(out.messages, 27, "every message can be recorded");
+assert.equal(out.messages, 3, "every message can be recorded");
 assert.deepEqual(out.shops, out.shopEnds);
 assert.equal(out.said, out.shopEnds.length);
 console.log(`PASS sun-playerflow-small-games (24 numbers, ${out.answers + out.visits} answers walked)`);

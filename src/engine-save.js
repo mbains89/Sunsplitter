@@ -249,7 +249,14 @@ const RETIRED_SCENE_EXITS = {
   pair_triage_after: "act3_reckoning_pattern",
   pair_seal_after: "act3_spine_next",
   pair_burn_after: "act3_spine_next",
-  pair_fix_after: "act3_spine_next"
+  pair_fix_after: "act3_spine_next",
+  // SUN-SIX-SCENES-OUT-01: six weak screens that Manraj had taken out.
+  custody_onset: "prom_price",
+  reckon_memory: "sun_payoff",
+  act3_lethal_mira_reserve: () => miraAfter(),
+  wakeup_more: "wakeup_box",
+  wakeup_last: "wakeup_box",
+  lost_second: "lost_third"
 };
 function retiredSceneExit(id) {
   if (!Object.prototype.hasOwnProperty.call(RETIRED_SCENE_EXITS, id)) return null;
@@ -355,6 +362,9 @@ function applySnapshot(data) {
   // SUN-DIET-REPLY-FOLD-01: a retired answer screen resumes at its exit (loadGame enters it fresh).
   const retiredExit = retiredSceneExit(sceneId);
   if (retiredExit) state.scene = retiredExit;
+  // A side story may still point to a removed screen. Resume after the order already paid for.
+  const laterExit = typeof state.flags.later_next === "string" && retiredSceneExit(state.flags.later_next);
+  if (laterExit) state.flags.later_next = laterExit;
   return true;
 }
 
@@ -462,7 +472,7 @@ function validImportedSnapshot(data) {
     chess: ["in", ...CHESS_ENDS], chess_who: Object.keys(CHESS_PLAYERS), chess_was: Object.keys(CHESS_PLAYERS), chess_asked: Object.keys(CHESS_PLAYERS), chess_notes: orderedPicks(Object.keys(CHESS_TESTS), 3), // SUN-CHESS-01
     wakeup: ["in", ...WAKEUP_ENDS], wakeup_fix: WAKEUP_FIXES, wakeup_say: WAKEUP_WAYS.flatMap(a => [a, ...WAKEUP_WAYS.flatMap(b => [`${a}-${b}`, ...WAKEUP_WAYS.map(c => `${a}-${b}-${c}`)])]), // SUN-WAKE-UP-CALL-01
     lost_end: ["in", ...LOST_ENDS], lost_gave: LOST_OWNERS.flatMap(a => [a, ...LOST_OWNERS.flatMap(b => [`${a}-${b}`, ...LOST_OWNERS.map(c => `${a}-${b}-${c}`)])]), // SUN-LOST-PROPERTY-01
-    lost_bag: LOST_KEYS.flatMap(a => LOST_KEYS.flatMap(b => LOST_KEYS.filter(c => new Set([a, b, c].map(key => LOST_THINGS[key].who)).size === 3).map(c => `${a}-${b}-${c}`))),
+    lost_bag: LOST_KEYS.flatMap(a => LOST_KEYS.filter(b => LOST_THINGS[a].who !== LOST_THINGS[b].who).map(b => `${a}-${b}`)).concat(LOST_KEYS.flatMap(a => LOST_KEYS.flatMap(b => LOST_KEYS.filter(c => new Set([a, b, c].map(key => LOST_THINGS[key].who)).size === 3).map(c => `${a}-${b}-${c}`)))),
     act1_left: eventOrders("act1"), act1_now: Object.keys(EVENT_GROUPS.act1.entries),
     calls_left: eventOrders("calls"), call_now: Object.keys(EVENT_GROUPS.calls.entries),
     // SUN-REBUILD-SHIP-01, src/scenes-120.js to 123
@@ -509,7 +519,7 @@ function validImportedSnapshot(data) {
     // SUN-LEFT-BEHIND-01 (L-066)
     vess_logs: ["sent"], left_tomas: ["watched", "logged", "shut", "turned"], tomas_missed: LIVING_CREW_KEYS.filter(who => who !== "tomas").reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")), left_jiro: ["open", "locked"], left_vess: ["told", "silent"],
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
-    later_next: Object.keys(scenes), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
+    later_next: Object.keys(scenes).concat(Object.keys(RETIRED_SCENE_EXITS)), tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
     stores_end: ["gel", "lockers", "box", "cabinet"], hull_end: ["jacket", "cabin", "seams"], // SUN-BARE-SHIP-01, src/scenes-104.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
@@ -538,7 +548,8 @@ function validImportedSnapshot(data) {
     sill: ["closed", "knock", "berth"], sill_end: ["open", "talk", "three", "kept", "lay", "shut"],
     minutes: ["left", "joined", "moved"], minutes_with: ["tomas_jiro", "tomas", "jiro"], minutes_end: ["rota", "served", "off", "quorum", "read", "galley"],
     way_lena: ["mira", "amara", "surgery"], way_tomas: ["jiro", "sela", "suits"], way_elias: ["vess", "amara", "archive", "suits"], way_mira: ["jiro", "amara", "sela", "lathe"],
-    alarm_elias: ["sealant", "brace", "kept", "out", "stayed"], alarm_mira: ["both"], alarm_lena: ["ordered", "vault", "taught", "hers"], alarm_tomas: ["loose", "hull", "line", "ordered"], // SUN-TWO-ALARMS-01, src/late-alarms.js // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
+    alarm_elias: ["sealant", "brace", "kept", "out", "shut", "stayed"], alarm_mira: ["both", "cold"], // SUN-TWO-ALARMS-01, src/late-alarms.js, and SUN-OPINIONS-02, src/opinion-alarms.js
+    alarm_lena: ["ordered", "vault", "taught", "hers", "half", "herself"], alarm_tomas: ["loose", "hull", "line", "ordered", "carried", "less"], // SUN-CREW-LIVES-05, SUN-REBUILD-SHIP-01
     cat: ["fed", "hunted", "denied"], cat_end: ["kept", "seen", "read"],
     farewell: ["names", "lamps", "kept"], order_by: ["wait", "kane", "told"], leave_to: ["small", "all", "ask"], ship_did: Object.values(SHIP_DID).flat(), vote: ["cold", "warm", "keys", "aloud"], vote_how: Object.keys(HANDS_END), vote_end: Object.values(HANDS_END).flat(), both: ["door_open", "door_shut", "door_half", "door_talk", "sit_let", "sit_stop", "sit_half", "count_on", "count_off", "count_in"], ifme: ["wrote", "left", "down"], ifme_end: ["done", "slow", "burned", "turned", "stayed"],
     talk: Object.keys(TALKS).flatMap(key => TALKS[key].says.map((_, i) => `${key}-${i + 1}`)), // SUN-LET-THEM-TALK-01
@@ -552,8 +563,8 @@ function validImportedSnapshot(data) {
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
     want_lena: ["slept", "torn", "first"], had_lena: ["signed", "sat", "kept", "done", "left"], want_elias: ["opened", "hour", "off"], had_elias: ["round", "both", "watch", "done", "left"],
     want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
-    wire: ["shut", "space", "woke"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
-    red_light: ["held", "sent", "moved"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm"], good_night_end: ["you", "all", "log"],
+    wire: ["shut", "space", "woke", "beer"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned", "list"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
+    red_light: ["held", "sent", "moved", "hands"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm", "word"], good_night_end: ["you", "all", "log"],
     want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
     want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
     sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01
@@ -601,10 +612,11 @@ function validImportedSnapshot(data) {
     if (/^arc_(lena|mira|amara|sela|vess)$/.test(key)) return isArc(value); // SUN-FIRST-DATES-01
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
+    if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";

@@ -5,6 +5,7 @@
 //
 // WHERE IT COMES FROM: trust, half of closeness, and what they hold for or against you (OPINION_REASONS), read from the run's own flags.
 //   So a save from before this has its opinions too. The big orders please one person and cost another; time spent with somebody mends it.
+// What they do about it in the late emergencies is in src/opinion-alarms.js.
 // STATE WRITES: none. No meter is shown: the words and the reasons are.
 
 // Everybody starts in the same place: not sure about you.
@@ -55,6 +56,7 @@ function opinionReasons(who) {
   const all = OPINION_REASONS.filter(([is, moves]) => moves[who] && is(state.flags)).map(([, moves, words]) => ({ by: moves[who], words }));
   if (state.promises[who] === "broken") all.push({ by: -30, words: "You broke your promise." });
   if (state.promises[who] === "kept") all.push({ by: 14, words: "You kept your promise." });
+  if (weekList("week_cold").includes(who)) all.push({ by: WEEK_COLD_BY, words: "You let two weeks go by, and never came." }); // SUN-WEEKS-01
   return all.sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
 }
 function opinionScore(who) {
@@ -81,37 +83,11 @@ function opinionWhyHtml(who) {
   return side("Thinks well of you:", all.filter(r => r.by > 0)) + side("Holds against you:", all.filter(r => r.by < 0));
 }
 
-// ─── Station B-four (act3_lethal_elias_order) ───
-
 // What it was, when somebody won't, in their own mouth. In plain words, and never a reading of a number.
 function whyNot(who) {
   const against = opinionReasons(who).filter(r => r.by < 0).slice(0, 2).map(r => r.words.replace(/\bher (lamp|circles)\b/, "my $1").replace("threatened him", "threatened me").replace("blame him", "blame me"));
   return `${crew[who].first}: ${against.length ? against.join(" ") : who === "sela" ? `It is not any one thing. It was a lot of small ones, and you never came to ask.` : `It isn't any one thing. It was a lot of small ones, and you never came to ask.`}`;
 }
-// His third way, by hand, in the words of the telling: or else he says that he won't.
-function eliasByHand(line) {
-  return isWary("elias") ? `Elias: Somebody could hold it from the inside. It takes longer than there's air in the suit. I'm not going in there on your word, Commander.` : line;
-}
-function eliasHidOneLine() {
-  return !trustsYou("elias") ? "" : eliasInside() ? `\n\nElias: There's one more cartridge, in my locker, behind the boots. It isn't in the log. I wouldn't tell just anybody that.`
-    : `\n\nElias: There's one more. I kept a cartridge back. It isn't in the log. I wouldn't tell just anybody that.`;
-}
-function eliasOpinionChoices(others) {
-  const next = "act3_lethal_mira_board", inside = eliasInside(), out = [];
-  if (trustsYou("elias")) out.push({ text: "Use the one that he hid. Everybody will hear about it.", flag: { alarm_elias: "kept" }, next, alive: "elias", effects: spareable("cohesion", 2), reply: [
-    inside ? `It's behind his boots, in a sock. You run both ways. It goes in round the edge of the door, and swells up, and sets.` : `It's behind his boots, in a sock. He puts it in the door himself, and it swells up, and sets. The air stops.`,
-    { who: "elias", text: inside ? `He comes out through the compartment behind, and he holds out his hand for the sock.` : `He folds up the sock, and he puts it in his pocket.` },
-    { who: "elias", text: `Elias: That goes in the log now. I'll write it. They can say what they like to me at supper.` }] });
-  // A refusal never leaves only his death: with nothing else to pay with, the corridor goes.
-  if (isWary("elias") && !others.some(c => c.next !== "act3_lethal_elias_end" && choiceIsOpen(c))) {
-    const effects = Object.fromEntries([["integrity", 6], ["supplies", 4]].map(([key, most]) => [key, -Math.min(most, state[key])]).filter(([, by]) => by));
-    out.push({ text: inside ? "Go in, and pull him out. We'll lose the corridor." : "Shut the hatch above. We'll lose the corridor.", flag: { alarm_elias: "out" }, next, alive: "elias", effects, reply: [
-      inside ? `You open the door. He doesn't come. You get him by the harness, and you pull, and the wind does the rest.` : `You both go up the ladder, and the hatch comes down. You can hear the corridor going, one locker at a time.`,
-      { who: "elias", text: `Elias: There were blankets in there. Most of the spare lamps.` }] });
-  }
-  return out;
-}
-
 // ─── The last order (final_choice), Landfall, and the endings ───
 
 const opinionCrew = () => LIVING_CREW_KEYS.filter(isAlive);

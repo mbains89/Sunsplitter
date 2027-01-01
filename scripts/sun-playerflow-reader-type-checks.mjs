@@ -47,7 +47,7 @@ const SURFACES = {
   ".scene-text": [1.02, 1.72],
   ".choice-btn": [1, 1.4],
   ".choice-reason": [0.72, null],
-  ".choice-effects": [0.78, null], // cost tags scale with their choice (Muse and lead, 2026-11-26)
+  ".choice-effects": [0.86, null], // cost tags scale with their choice (Muse and lead, 2026-11-26; larger since SUN-GEMINI-UI-01)
   ".ending-text": [1, 1.75],
   ".cinematic-caption": [1.0625, 1.45]
 };
@@ -331,7 +331,7 @@ async function browserChecks(errors, summary, requireBrowser) {
             if (m.choiceOverflow > 0) errors.push(`${where}: a choice or its cost tag overflows by ${m.choiceOverflow}px`);
             if (m.tags) {
               tagStates++;
-              if (Math.abs(m.tagFont - 0.78 * 16 * SIZE_FACTOR[size]) > 0.05) errors.push(`${where}: cost tag ${m.tagFont}px, want ${(0.78 * 16 * SIZE_FACTOR[size]).toFixed(2)}px`);
+              if (Math.abs(m.tagFont - 0.86 * 16 * SIZE_FACTOR[size]) > 0.05) errors.push(`${where}: cost tag ${m.tagFont}px, want ${(0.86 * 16 * SIZE_FACTOR[size]).toFixed(2)}px`);
             }
             const key = scene;
             if (size === "standard" && spacing === "standard") baseline[key] = m;

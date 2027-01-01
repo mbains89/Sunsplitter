@@ -42,7 +42,7 @@ The instruments are in the top drawer, in order of size. They're all left-handed
         reply: [`You leave the lamp on, because you can't find the switch. You check every so often that it's still pointing at the table.`] }]),
       { text: "Teach everybody to use it. An hour a day, on anything that's handy.", next: "rooms_on", effects: { cohesion: 5 }, flag: { room_surgery: "taught" }, affinity: { lena: 4, sela: 2 },
         reply: [`They learn on one of ${isAlive("elias") ? "Elias's" : "the"} old gloves. By the end of the week it has had its appendix out four times.`,
-          { who: "lena", text: `"It lived twice," says Lena. "That's quite good, for a glove."` }] }
+          { who: "lena", text: `"It lived twice," says Lena. She counts the people round the table. "I've got a staff," she says.` }] }
     ]; }
   },
 
