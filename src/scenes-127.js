@@ -53,7 +53,7 @@ LIVES_BEATS.hour_chair = { cast: [], due: id => (id === "act3_spine_next" ? act3
 // them. first and trouble: [key, button, what happens, what it moves]. log, ask, sign: when you wake up. after: What Remains.
 // What Lena heard in the berths when you gave the vault order. She was on the intercom, and couldn't see you.
 const LENA_HEARD = {
-  future: ` "The vault, Mira. Save the vault."
+  future: ` "The vault. Save the vault."
 
 You know that one. You were in the berths when they gave it, with your thumb on the intercom. You'd been about to tell them how cold it was. Then the lamps went out, one at a time. You let go of the button, so that they wouldn't hear.
 
