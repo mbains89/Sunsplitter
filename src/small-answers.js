@@ -14,7 +14,7 @@
 // corridor would have been (SPINE_RETURNS, src/scenes-16.js), so that a visit there is no longer than it was.
 //
 // STATE WRITES: said_<id> by the choices themselves; said_back (what has been said, in the order of the table, joined with "-")
-//   and said_now (the one on the screen, so that a resume prints it again) by smallAnswersText. All absent in an older save.
+//   said_steam and said_rinse (the shower on the first night, read by `console` and `blister`) and said_now (the one on the screen, so that a resume prints it again) by smallAnswersText. All absent in an older save.
 // DEATH: none. DEAD SPEECH: `who`. CANON: nobody says who asked for the June file, or what is under the ice (ROADMAP §2).
 
 // SUN-THIN-SHIP-01: how the ship itself is doing, when it's bad enough for people to say so.
@@ -24,6 +24,7 @@ function smallHull() { return state.integrity <= 0 ? "zero" : state.integrity <=
 
 const sheetFirst = (a, b) => ["jiro", "vess", "tomas"].indexOf(a) - ["jiro", "vess", "tomas"].indexOf(b);
 const SMALL_CORRIDOR = ["act3_spine_next", "spine_late"];
+const LOVE_LATER = ["offshift_open", "reply_ready", "sun_payoff", "final_choice", "order_out"]; // SUN-RETURNS-ROMANCE-01: where she says it otherwise
 const SMALL_ANSWERS = {
   wall: { who: ["amara"], at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // crisis, SUN-RING-VOICES-01
     asked: `"You opened the channel to us, that time in the ring," says Amara, "and you told us how bad it was." She gives you a tray to hold. "I'd have kept you talking all night, love. I was afraid that you'd go."` } },
@@ -363,19 +364,63 @@ const SMALL_ANSWERS = {
     sela_near: { who: ["sela"], text: `"You told me to be brave anyway, when the lights went white," says Sela. "I did the first part. I have gone over the rest of it since, by myself. It is shorter than I had thought."` },
     sela_talk: { who: ["sela"], text: `"You asked me who I had hoped it would be, under the steps," says Sela. "I gave you a long answer. The short one was 'you.' I thought of it on the way home."` },
     sela_slow: { who: ["sela"], text: `"You told me that the circle comes on again every evening," says Sela. "I went to see. It does. I lay on my own side, and I left room."` } } },
-  weld: { who: ["mira"], at: ["reply_ready", "sun_payoff", "final_choice"], lines: { // offshift_mira
+  weld: { who: ["mira"], at: ["reply_ready", "sun_payoff", "final_choice", "order_out"], place: atOrder, lines: { // offshift_mira
     two: `"Two of us know about the weld behind seventeen," says Mira. "You kept it off the log. I went to look at it an hour ago. I said that I was from both of us."`,
     log: `"You had me log that weld," says Mira. "I thought that people would shout. I've been asked if I'd like a hand with it, twice. I don't know what to do about that. I said yes."`,
     stay: `"You held the lamp, and I took eleven minutes over a panel," says Mira. "I've done six others since. Four minutes each. I timed them. I like the long one best."` } },
-  plain: { who: ["vess"], at: ["offshift_open", "reply_ready", "sun_payoff", "final_choice"], when: () => hangTold("vess"), value: () => ["nothing", "small"].includes(state.flags.close_end) ? state.flags.close_end : "", lines: { // close_vess_late
+  // ── SUN-RETURNS-ROMANCE-01: how you were with her on the first night, said by her the next time that the two of you have an evening. ──
+  console: { who: ["mira"], at: ["date_mira", "close_mira", ...LOVE_LATER], place: atOrder, when: () => loveMaySay("mira"), lines: { // romance_mira_1, mira_shower
+    known: `"You told me that you didn't mind who knows," says Mira. "I'd said that they'd all know by breakfast. Everybody knew by ten past six. I was up, so I saw it go along the corridor."`,
+    only: `"You held on to me that first night, and you didn't promise anything," says Mira. "So there's nothing there that can fail. I still check it. I can't seem to leave it alone."`,
+    get shower() { return state.flags.said_steam === "known" ? `"You said it in the shower, that you didn't mind who knows," says Mira. "The pipes from there go past every bunk. Everybody knew before we were dry. I ought to have thought of that."`
+      : `"You stood in the steam with me until it had gone," says Mira. "The water was four minutes. The steam was nine. I've never put that in the log. I only wanted to tell you that I'd counted."`; } } },
+  soil: { who: ["amara"], at: ["date_amara", "close_amara", ...LOVE_LATER], place: atOrder, when: () => loveMaySay("amara"), lines: { // romance_amara_1
+    bell: `"You stayed in that bed with me until the bell went, love," says Amara, "and I sent you out with your buttons done up wrong. I'd heard about it from everybody before noon. I said that I couldn't think who'd done it."`,
+    once: `"You gave me the one kiss, and off you went before you were missed," says Amara. "I missed you, love. I'd say that you'd got as far as the second left."`,
+    look: `"You stopped on, that first night, to have a look at my behind," says Amara. "I still go down to the far end by the long way, love. Half the time you're not even here."` } },
+  wrist: { who: ["sela"], at: ["date_sela", "close_sela", ...LOVE_LATER], place: atOrder, when: () => loveMaySay("sela"), lines: { // romance_sela_1
+    spoil: `"You promised me, that first night, that nobody would spoil it," says Sela. "I said that you could only remember it correctly. I go through it every morning, from the boots. It is still correct."`,
+    held: `"You held out your wrist to me, that first night, and you did not say anything," says Sela. "I look for the circle when you pass me the bread. I know that I rubbed it away."`,
+    look: `"You stayed to look at me, when I walked out to the next frame with nothing on," says Sela. "I have been past that frame since then in my coat. It was colder in the coat."` } },
+  blister: { who: ["lena"], at: ["date_lena", "close_lena", ...LOVE_LATER], place: atOrder, when: () => loveMaySay("lena"), lines: { // romance_lena_sex, lena_shower
+    time: `"You said that you'd find me some more time, up in the blister," says Lena. "I've had some since then. I can't prove that it was you, so you needn't look pleased."`,
+    quiet: `"You never said a word, that night in the blister, and you didn't go," says Lena. "I'd an answer ready for everything that you might say. I've still got them. They're no use to anybody now."`,
+    get shower() { return state.flags.said_rinse === "time" ? `"You picked the shower to tell me that you'd find me some more time," says Lena. "I'd water all over my face, so you never saw how I took it. I'd like it, please. That's how I took it."`
+      : `"You found me a towel, that night in the blister, and you never said a word," says Lena. "It's a medbay towel. It's down as lost. I know exactly where it is, and I'm not giving it back."`; } } },
+  enough: { at: [...LOVE_LATER, ...["mira", "amara", "sela", "lena"].flatMap(who => [`date_${who}`, `close_${who}`])], place: atOrder, when: () => loveMaySay(state.flags.said_enough), lines: { // pursuit_window: who would have had you back that night
+    lena: { who: ["lena"], text: `"You went back to work, that night, when I'd have had you back," says Lena. "I told myself that it was healthy. I told myself until about four in the morning."` },
+    mira: { who: ["mira"], text: `"You said that it was enough for one night, and you went back to work," says Mira. "I'd got a second hour planned. I've still got it. It doesn't go off."` },
+    amara: { who: ["amara"], text: `"You'd an hour left, that night, love, and you went and gave it to your work," says Amara. "I'd the lamp turned down and all. The beans thought that it was for them."` },
+    sela: { who: ["sela"], text: `"You had an hour left, that night, and you went back to work," says Sela. "I had not put my shirt on again yet. I waited for some time. Then I was cold, and I put it on."` } } },
+  // What you said on the evening after the crisis. Vess has `plain`.
+  evening: { at: ["aftermath_seal", ...LOVE_LATER], place: atOrder, when: () => hangTold({ quiet: "lena", told: "lena", one: "mira", spare: "mira", held: "amara", kept: "amara", why: "sela", apart: "sela" }[state.flags.close_end]),
+    value: () => ["quiet", "told", "one", "spare", "held", "kept", "why", "apart"].includes(state.flags.close_end) ? state.flags.close_end : "", lines: { // close_lena_late and the others
+    quiet: { who: ["lena"], text: `"You asked me what happened to the goat, and I was well for thirty-six minutes," says Lena. "I've remembered another one. It's got two goats in it. Keep an evening free."` },
+    told: { who: ["lena"], text: `"You told me what time it was, and I've never been late with my pills since," says Lena. "I've never forgotten that I was ill, either. Next time, give me another ten minutes."` },
+    one: { who: ["mira"], text: `"You said that you haven't got a spare for me either," says Mira. "I've drawn it. It's two pieces, leaning. It stands up as long as neither of them moves. So tell me before you move."` },
+    spare: { who: ["mira"], text: `"You told me to build a spare, so I've said it out loud now, that I don't sleep," says Mira. "I slept for five hours last night. It's one night. I'm not drawing a line through one point."` },
+    held: { who: ["amara"], text: `"You've brought me that key back every morning," says Amara. "You were late with it the once, love. I'd my good shirt on by then, and I was pretending to look for a bucket."` },
+    kept: { who: ["amara"], text: `"You put the key back on me, love, and you said that it lives there," says Amara. "I slept like a stone. I woke up with the print of it on my chin."` },
+    why: { who: ["sela"], text: `"You asked what I would have done for you, and I said that I would ask you why," says Sela. "This morning you wanted the salt, and I asked you why. You had a good reason. It took four seconds."` },
+    apart: { who: ["sela"], text: `Your jacket is on the hook by the hatch. "You said that you would take it off when it was you," says Sela. "So I look at the hook first now. Then I know who it is that I am talking to."` } } },
+  pot: { who: ["amara"], at: ["reply_ready", "sun_payoff", "final_choice", "order_out"], place: atOrder, lines: { // offshift_amara
+    fault: `"You asked me to tell you that it wasn't your fault," says Amara. "I won't, love. But there'll be a kettle on tomorrow, same as ever, and you can come down and not be told."`,
+    owe: `You had your breakfast with everybody this morning, sitting down. Amara put the bowl in front of you herself. "That's one off what you owe, love," she said.`,
+    tea: `"You never said a word, that night, you only drank your tea," says Amara. "I've had people talk at me in that bay until morning, love, and that's the one that I think about."` } },
+  plain: { who: ["vess"], at: ["aftermath_seal", ...LOVE_LATER], place: atOrder, when: () => hangTold("vess"), value: () => ["nothing", "small"].includes(state.flags.close_end) ? state.flags.close_end : "", lines: { // close_vess_late
     nothing: `"I've had nothing to report for a whole day," says Vess. "You told me that that's all it is." Half a beat. "I didn't log it. It took some doing."`,
     small: `"Left sock," says Vess, when she sees you. "Is there still a hole in it?" There is. "Received," she says. You told her one small thing, and she asks after it every day.` } },
-  rota: { who: ["elias"], at: ["offshift_open", "reply_ready", "sun_payoff", "final_choice"], when: () => hangTold("elias"), value: () => state.flags.file_days || "", lines: { // file_watch
+  rota: { who: ["elias"], at: LOVE_LATER, place: atOrder, when: () => hangTold("elias"), value: () => state.flags.file_days || "", lines: { // file_watch
     work: `"You did your shift, when I had the ship, and then you did the next one on the list," says Elias. "I've still got the sheet. It's the only week when nobody was late."`,
     table: `"You sat with them until the plates were done, when I had the ship," says Elias. "All six days. I watched from the hatch. I've been trying it. I'm told that I hold my fork like a weapon."`,
     watch: `There are two scuffs on the deck by the rail, side by side. "That one's yours," says Elias. "You came up at 0300 and stood the watch with me. I've told them not to polish it."` } },
   ...HANG_ROWS // src/hang-back.js
 };
+// SUN-RETURNS-ROMANCE-01: on her own evening it's hers and nobody else's, and not if she has begun with something about this run already (LOVE_SAYS, src/love-again.js).
+function loveMaySay(who) { const [, hers] = /^(?:date|close)_([a-z]+)$/.exec(state.scene) || []; return hangTold(who) && (!hers || hers === who && !loveEntry(state.scene)?.[2]); }
+// order_out: while they wait for the key to turn, in front of the last thing that's said. Not by somebody who has a line there already, and not where they've just asked you something.
+function atOrder(sceneId) { return sceneId === "order_out" ? "last" : ""; }
+function orderHasRoom(id, raw) { return state.flags.final !== "transmission" && !CREW_ORDER.some(who => smallLine(id).text.includes(`says ${crewFirstName(who)}`) && raw.includes(`says ${crewFirstName(who)}`)); }
 // Somebody who is at odds with you doesn't chat about it. And whose hour it was, with what you did in it.
 function hangTold(who) { return !!who && !isWary(who) && state.promises[who] !== "broken"; }
 function hangPair(who, did) { return who && did ? `${who}_${did}` : ""; }
@@ -392,7 +437,7 @@ const NAMES_TOLD = {
   amara: { who: ["amara"], text: `"So you were told," says Amara. "I'd never have said it to you, love. That's what I had him for." She isn't cross. She has gone back to being grand.` }
 };
 // Answers that one of the lines above reads together with a flag kept elsewhere.
-const SMALL_KEPT = { winch: ["held", "let"], outside: ["talk", "hush"], seat: ["air", "read"] };
+const SMALL_KEPT = { winch: ["held", "let"], outside: ["talk", "hush"], seat: ["air", "read"], steam: ["known", "gone"], rinse: ["time", "towel"] };
 const SMALL_IDS = Object.keys(SMALL_ANSWERS);
 // Every flag and what it may hold, for src/engine-save.js and src/validate.js. Those with a `value` read a flag that is listed there already.
 const SMALL_DOMAINS = Object.fromEntries([
@@ -426,7 +471,7 @@ function smallAnswersText(sceneId, raw, resumed) {
     const said = smallList(flags.said_back);
     const room = raw !== ABSENT_CAST_TEXT && (screenHasRoom(raw) || !eventOrderDrawn("act1")) && // SUN-FEWER-TAPS-01
       !(sceneId === "act3_spine_next" && act3SpineSpent() + hisHours() < 1) && !(sceneId === "final_choice" && (flags.patch === "aborted" || flags.form));
-    const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId)) : [];
+    const due = room ? given.filter(id => smallAnswered.includes(id) && !said.includes(id) && smallDue(id, sceneId) && (sceneId !== "order_out" || orderHasRoom(id, raw))) : [];
     // SUN-THIRD-READING-01: hunger and a torn hull don't wait behind the promises. One line of each goes first,
     // and the other one too once there's nothing left at all.
     const first = toldAgain() ? [...due].reverse() : due; // the two that speak take turns, run by run
