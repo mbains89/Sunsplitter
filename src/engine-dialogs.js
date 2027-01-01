@@ -207,12 +207,30 @@ function offerRunChoices() {
     if (label) label.classList.toggle("hidden", !known);
   }
 }
+// SUN-COMMANDER-FORM-01 (Manraj 2027-01-01: "an ugly screen"): the callsign and the oath are all in sight, to tap. The two lists still hold what is
+// picked; a list that isn't there in a test has nothing to paint. The seals show their pictures, asked for when the form is first opened.
+function paintCommanderPicks() {
+  for (const id of ["commander-callsign", "commander-oath"]) {
+    const list = document.getElementById(id), group = document.getElementById(`${id}-group`);
+    if (!list?.options || typeof group?.append !== "function" || typeof group.querySelectorAll !== "function") continue;
+    if (!group.querySelector("label")) for (const { value } of [...list.options]) {
+      const label = document.createElement("label"), pick = document.createElement("input");
+      Object.assign(pick, { type: "radio", name: `${id}-pick`, value });
+      pick.addEventListener("change", () => { list.value = value; });
+      label.append(pick, value);
+      group.append(label);
+    }
+    group.querySelectorAll("input").forEach(pick => { pick.checked = pick.value === list.value; });
+  }
+  document.querySelectorAll('input[name="commander-seal"]').forEach(({ value, nextElementSibling }) => { if (value && nextElementSibling?.style) nextElementSibling.style.backgroundImage = `url("${lightPicture(value)}")`; });
+}
 function showCommanderCreate() {
   const panel = document.getElementById("commander-create");
   if (!panel) return false;
   hideNewRunConfirm();
   offerLastShip();
   offerRunChoices();
+  paintCommanderPicks();
   panel.classList.remove("hidden");
   panel.classList.add("visible");
   armTitleDialog(panel);
@@ -508,7 +526,7 @@ function setCommanderSigning(on) {
   const cancel = document.getElementById("commander-create-cancel");
   if (cancel) cancel.classList.toggle("hidden", on);
   const help = document.getElementById("commander-create-help"), ok = document.getElementById("commander-create-ok");
-  if (help) help.textContent = on ? "The next thing on the ship's log is a line for whoever is in command. Everybody has left it blank, and they're all looking at you." : "Pick a callsign, optional seal, and oath. Role stays Commander.";
+  if (help) help.textContent = on ? "The ship's log has a line for whoever is in command. Nobody has filled it in, and they're all looking at you." : "Who is in command of this run.";
   if (ok) ok.textContent = on ? "Sign the log" : "Begin run";
 }
 function signCommander() {
