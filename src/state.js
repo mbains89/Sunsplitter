@@ -270,11 +270,12 @@ function eventOrderDrawn(name) {
 const CALL_AFTER = 3, CALL_AGAIN = 2;
 function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
-  const late = Object.keys(group.entries).length - left.length; // how many have been
+  const late = (flagList("calls_drawn").length || Object.keys(group.entries).length) - left.length; // how many have been
+  const last = flagList("calls_had").at(-1), quiet = calmRun() ? last && !isAlive(last) ? 2 : 1 : 0; // SUN-FEWER-EMERGENCIES-01: a first run has longer, and longest after a death
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
   if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -298,6 +299,8 @@ function eventHandoff(id) {
     }
     const breath = name === "calls" && alarmOwed(); // SUN-OTHER-FOUR-01: straight from one alarm to the next
     if (breath) return breath;
+    // SUN-FEWER-EMERGENCIES-01: with no corridor left to stand between them, a first run doesn't have the second one.
+    if (name === "calls" && now && calmRun()) state.flags[group.left] = "none";
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
