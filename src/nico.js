@@ -59,6 +59,33 @@ const nicoKnowsDucts = () => state.flags.nico_one === "ducts" || state.flags.nic
 // What was under his blanket: one thing from everybody who is still here to get it back.
 const NICO_TOOK = { lena: "Lena's good pen", elias: "Elias's thimble", mira: "a ten-millimeter socket", tomas: "one of Tomas's seed packets", amara: "Amara's second-best spoon", jiro: "the jack of clubs", sela: "a stub of yellow chalk", vess: "a page of Vess's log" };
 
+// SUN-NICO-TRIAL-02: outside his own scenes. On everybody's sheet, while he's aboard and after he's dead: "What do you make of Nico?" (src/crew-word.js)
+const NICO_WORDS = {
+  lena: [`"He'd a splinter the size of a pencil," said Lena. "He told me jokes while I got it out. One of them was good. I'm not telling you which."`,
+    `"I'd have liked one minute with him," said Lena. "That's all. People always think that I need an hour."`],
+  elias: [`"I carried him aboard," said Elias. "I've gone over it. That basket was sixty kilos too heavy. I put it down to wet towels."`,
+    `"I didn't count him in," said Elias. "So nobody would have asked me to count him out. I did it anyway."`],
+  mira: [`"He put my socket back," said Mira. "He put it in the wrong slot, but he put it back. I haven't decided what to do about that."`,
+    `"I said four minutes, and I held it for four minutes and two seconds," said Mira. "I've got it written down. It wasn't my hand that slipped."`],
+  tomas: [`"He asks me for a story every night, and he's asleep before the end," said Brother Tomas. "I don't believe that anybody ever told him one before. I've started making them longer."`,
+    `"I never got to the end of a single story," said Brother Tomas. "He was always asleep. I finished one last night, out loud, next to the vent."`],
+  amara: [`"He ate my peaches, love, and then he'd the neck to tell me that they were a bit sweet," said Amara. "I like him. Don't tell him. He'll want seconds."`,
+    `"I still put the good tins at the front," said Amara. "I know, love. I know there's nobody to take them."`],
+  jiro: [`"He cheats at cards," said Jiro. "He won eleven hands out of fourteen. I've asked him to teach me."`,
+    `"I know how he did it, with the cards," said Jiro. "It was the jack. I'd have gone on losing to him."`],
+  sela: [`"He took a place that was somebody's," said Sela. "He knows it. He asked me for the names, and he has learned forty of them."`,
+    `"I have put him on the list," said Sela. "I wrote Nico. I did not know the rest of his name. Nobody did."`],
+  vess: [`"He talks to me through the vent," said Vess. "At 0300, mostly. It's very irregular. I've moved my bunk closer to it."`,
+    `"0300, nothing on the vent," said Vess. "0301, nothing. I know. I log it all the same."`]
+};
+const nicoMet = () => !!state.flags.nico_seat;
+function nicoWord(who) { return nicoMet() && NICO_WORDS[who] ? NICO_WORDS[who][state.flags.nico_end === "lost" ? 1 : 0] : ""; }
+// At the last supper he has a hand up too, or there's a gap by the door.
+function nicoText(id, raw) {
+  if (id !== "faction_split" || !nicoMet()) return raw;
+  return beforeQuestion(raw, state.flags.nico_end === "lost" ? `Nobody has sat down by the door. That was where Nico used to stand, and wait to be asked.` : `Nico has a hand up too. Nobody has told him whether he gets a vote.`, true);
+}
+
 // What the endings say about him. Text only.
 function nicoEndingLine() {
   return {

@@ -70,6 +70,9 @@ const KEEPSAKES = [
   ["roll", f => f.matter === "roll" && f.matter_end === "here", "A very long list of names. Somebody has said \"Here\" next to all of them."],
   ["house", f => f.matter === "dream" && f.matter_one === "drawn" && !!f.matter_end, "Some old charts that fit together into a house. There's one gap."],
   ["tooth", f => f.matter === "tooth" && !!f.matter_end, "A tooth in a jar. The label says COMMAND."],
+  // SUN-NICO-TRIAL-01, src/nico.js
+  ["spoonful", f => !!f.nico_end && f.nico_end !== "lost", "An empty peach tin, scraped very clean."],
+  ["peaches", f => f.nico_end === "lost", "A tin of peaches. Nobody has opened it."],
   // SUN-CRISIS-BRANCHES-01, src/scenes-101.js
   ["scraper", f => f.breath_answer === "alone", "A scraper made out of a tray rail. It's worn down on one side."],
   ["rules", f => f.breath_answer === "oneroom", "A strip of tape. It says ONE LAMP. NO RUNNING."],

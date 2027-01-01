@@ -137,7 +137,7 @@ function paintCrewWords(key) {
   ask.classList.toggle("hidden", !open);
   answer.classList.add("hidden");
   answer.textContent = "";
-  list.innerHTML = open ? Object.entries(CREW_QUESTIONS).map(([id, words]) => `<button type="button" class="btn" data-question="${id}" aria-pressed="false">${escapeHtml(words)}</button>`).join("") : "";
+  list.innerHTML = open ? Object.entries({ ...CREW_QUESTIONS, ...(nicoMet() && { nico: "What do you make of Nico?" }) }).map(([id, words]) => `<button type="button" class="btn" data-question="${id}" aria-pressed="false">${escapeHtml(words)}</button>`).join("") : "";
   crewWordButtons().forEach(button => {
     button.onclick = () => {
       crewWordButtons().forEach(other => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
