@@ -270,6 +270,21 @@ Then she does the last bit of it, where you'd missed.` }] },
     3: { key: "wecame", instead: c => c.flag.order_by === "told", alive: "elias", lean: { living: 1 }, text: `Type: NOBODY ELSE. BUT WE CAME.`,
       reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", text: `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.` }] }
   },
+  // SUN-VESS-AGAIN-01: Vess on the radio, and the last long message.
+  left_vess: {
+    2: { key: "roll", instead: c => c.flag && c.flag.left_vess === "silent", flag: { left_vess: "told" }, lean: {}, text: `Everybody says their name to her. Then you tell her no.`,
+      reply: () => [`You hold the microphone, and you go round with it. They each say it clearly, as you would to somebody who was writing it down. She is. You can hear the pen.`, `Then it's you, and after that there's the other thing.`] },
+    3: { key: "talkfirst", instead: c => c.flag && c.flag.left_vess === "told", text: `Talk with her first. Then tell her no.`,
+      reply: () => [`She hasn't asked about you, and you tell her all the same: what there is to eat, and what the heating's like, and who sings. There's nothing for so long that you check the light. "Go on," says the radio. So you go on, for most of the forty minutes.`] }
+  },
+  vess_transmission: {
+    2: { key: "ournames", instead: c => c.flag && c.flag.vess_logs === "sent", alive: "vess", affinity: { vess: 4 }, trust: { vess: 3 }, text: `Send them, with our names after.`, remember: "Vess sent all six years of her logs through the last long-range window, and the names of this crew went after them.",
+      reply: () => [`Hers go first, in the order that she lost them. Then all six years. There are nine seconds left at the end, and she reads your crew into it, very fast, and you last of all.`,
+        { who: "vess", text: `The light goes out. "That's the first list I've read where people are still using the names," says Vess. She stays where she is for a bit. "Good night, Commander."` }] },
+    3: { key: "second", instead: c => !(c.flag && c.flag.last_tx_spent), alive: "vess", affinity: { vess: 4 }, text: `Read them yourself. Keep the message.`,
+      reply: () => [`She'd wanted there to be two people who'd read them. So you sit down and start. The first year is mostly valves. On page ninety the cook says something about the soup, and you laugh out loud.`,
+        { who: "vess", text: `Vess has her hand over her mouth. "I've been waiting six years for somebody to get to that one," she says.` }] }
+  },
   // SUN-ALARM-AGAIN-01: the four emergencies that are somebody's own mistake (scenes-148.js). Each order writes a value of its own, and last-hour.js has its line.
   wire: {
     2: { key: "flood", instead: c => c.flag.wire === "shut", row: [2, 6, -10], alive: "amara", flag: { wire: "flood" }, trust: { amara: 4 }, text: `Flood the bay with laundry water.`, remember: "Amara had taken the wire off the fire alarm. You put the fire out with the laundry water.",
