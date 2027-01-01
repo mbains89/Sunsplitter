@@ -53,6 +53,10 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const heat = vault => { fresh("2", "a"); state.crisisPath = "custody"; Object.assign(state.flags, { vault_sacrifice: vault, custody_answer: "possession" }); return whatRemainsCrisisFact() + " " + crisisAfterLine(false); };
   if (!/where they slept/.test(heat("future"))) told("the heat", "the plain case has lost its line");
   if (/inhabited|where they slept/.test(heat("behind"))) told("the heat", "a frozen ring, and everybody lives in it");
+
+  // Amara's house, told another way (a later run): a cat lies on you only where somebody has seen one.
+  const house = cat => { fresh("2", "a"); if (cat) state.flags.cat = cat; return LOVE_STORIES.close_amara.more[0].replies[0]().map(l => l.text).join(" "); };
+  if (!/the cat on you/.test(house("fed"))) told("close_amara", "the cat has gone"); if (/the cat on you/.test(house(""))) told("close_amara", "a cat, on a ship without one");
   return wrong;
 })())`, 60_000));
 assert.deepEqual(wrong, []);
