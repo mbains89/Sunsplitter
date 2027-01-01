@@ -1641,7 +1641,7 @@ function crewEpilogues() {
   const pick = f.junctionChoice, late = !pickedLastNight() && LIVING_CREW_KEYS.includes(pick) && lastPrivateHour() !== pick ? lastPrivateHour() : null;
   const stayedLate = late && LATE_HOURS[late].done();
   const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went and stayed with her.` : ""
-    : (late && !stayedLate ? pick : lastPrivateHour()) === k ? late && !stayedLate ? ` When there was one free hour left, you gave it to ${her === "his" ? "him" : "her"}.` : ` ${toldEnding("remains_hour_" + her)}`
+    : (late && !stayedLate ? pick : lastPrivateHour()) === k ? ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
   const out = [];
