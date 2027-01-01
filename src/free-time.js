@@ -15,7 +15,7 @@
 
 // Where there is time to spend, and what the screen asks.
 const FREE_TIME = {
-  crew_walk: "Who do you look in on first?",
+  crew_walk: "Who do you look in on?",
   act3_spine_next: "Who do you want to see?",
   intimacy_window: "Whose door do you knock on?",
   spine_late: "Who do you want to see?",
@@ -52,24 +52,23 @@ const FREE_DO = {
 const FREE_AROUND = ["book_slate", "lead_prompt"];
 
 // SUN-HANG-OUT-01: things to do with somebody that can be picked at any time. A file of scenes adds its own: the scene's id, whose page it's
-// on (`who`, or a list of two), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
-// of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written, or the last
-// first in a second run (SUN-HANG-OUT-02), so that it doesn't begin with the same ones. Each scene leaves by lives_back.
+// on (`who`), two to four words for it (`title`), the button (`text`), and any condition of its own (`open`). It takes one
+// of the corridor's hours, and it's there once a run. Of the things to do with a friend (`friend`) one waits on each page at a time: the one that you
+// haven't had, or had longest ago (friendRows, src/free-time-again.js). Each scene leaves by lives_back.
 const HANGOUTS = {};
-function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
+function hangoutsDone() { return flagList("hangouts"); }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
 // hisHours counts (src/scenes-136.js) have theirs already.
 function hangoutDoors(late = state.scene === "spine_late") {
-  const done = hangoutsDone(), taken = new Set(), doors = [];
+  const done = hangoutsDone(), had = visitsDone(), taken = new Set(), doors = [];
   if (!spinePaced() || spineQuiet(late ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
   for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
-  const rows = Object.entries(HANGOUTS);
-  if (state.flags.round === "2") rows.reverse();
-  for (const [id, h] of rows) {
-    const whose = [].concat(h.who);
-    if (done.includes(id) || whose.some(who => !isAlive(who) || taken.has(who)) || !h.open()) continue;
-    whose.forEach(who => taken.add(who));
-    doors.push({ text: h.text, next: id, aliveAll: whose, tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene } });
+  const open = id => !had.includes(id) && isAlive(HANGOUTS[id].who) && HANGOUTS[id].open(), door = (id, more) => doors.push({ text: HANGOUTS[id].text, next: id, aliveAll: [HANGOUTS[id].who], tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene, ...more } });
+  for (const id of Object.keys(HANGOUTS).filter(key => !HANGOUTS[key].friend && open(key))) door(id); // a partner's evening never waits for anything
+  for (const id of friendRows().filter(open)) {
+    if (taken.has(HANGOUTS[id].who)) continue;
+    taken.add(HANGOUTS[id].who);
+    door(id, visitFlag(id));
   }
   return doors;
 }
@@ -95,6 +94,7 @@ function paintFreeTime() {
   const on = freeTimeOn();
   document.getElementById("app").classList.toggle("free-time", on);
   document.getElementById("app").classList.remove("ship-in"); // whoever was being looked in on, that was another screen
+  document.getElementById("main").classList.remove("ship-read"); // and so were the words that lay open
   if (!on) return;
   const exit = gameplayChoiceButtons().filter(btn => !freeDoWho(btn.__ssChoice).length).pop(); // the way out is a scene's last button
   for (const btn of gameplayChoiceButtons()) {
@@ -111,7 +111,7 @@ function paintFreeTime() {
   if (list.querySelectorAll(".free-aboard").length % 2) exit?.classList.remove("free-aboard"); // an odd one out has the whole width
   const visits = weeksOn() ? 0 : freeTimeVisits(), weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene), board = document.createElement("div"), all = visibleCrewKeys().filter(who => who !== "rourke"), people = [...all.filter(isAlive), ...all.filter(who => !isAlive(who))]; // the dead come last
   board.id = "free-time";
-  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly && gameplayChoiceButtons().length > 1 ? weekLineHtml() : "") +
+  board.innerHTML = `<h2>${FREE_TIME[state.scene]}</h2>` + (state.scene === "crew_walk" ? "<p>There's time for one visit</p>" : visits ? `<p>${visits === 1 ? "One visit left" : `${visits} visits left`}</p>` : "") + (weekly && gameplayChoiceButtons().length > 1 ? weekLineHtml() : "") +
     `<div class="faces" style="--faces:${people.length === 5 ? 5 : 4}">${people.map(who => {
       const name = crew[who].first, alive = isAlive(who), now = freeTimeButtons(who).map(btn => freeDoName(btn.__ssChoice) || "Go and see");
       const word = !alive ? "dead" : now[0] || "busy", more = now.length > 1 ? ` <small>${now.length - 1} more</small>` : "", week = alive && weekly && (now.length || weekFace(who) !== "waiting") ? weekFace(who) : "";

@@ -215,7 +215,7 @@ He looks at his hands.
   quiet: `Nobody asks you for anything. After a while you notice that it has been a good deal longer than four minutes.`,
   ends: {
     names: () => `There's a list of numbers on the wall outside your cabin, from one to six hundred and eleven. When anybody remembers a name, they write it in.`,
-    yes: () => `People still come to your door and ask you for things. You say yes more often than you should. You've found that the ship can stand it.`,
+    yes: () => endingAhead() === "Fracture" ? `People stop at your door, and say what they want in four words. You say yes more often than you should. They've gone before you've said it.` : `People still come to your door and ask you for things. You say yes more often than you should. You've found that the ship can stand it.`,
     none: () => `Now and then somebody comes to your door, and stops, and says what they want very fast. You've told them that there isn't a bell. They look for it anyway.`
   }
 };

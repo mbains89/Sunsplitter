@@ -23,9 +23,9 @@ const HOLD_MOVES = {
 const HOLD_SLIPS = 0.055, HOLD_ENOUGH = 0.2; // of a full grip: lost at each tick, and the least that keeps a line going
 
 const HOLD_RIDER = {
-  elias: `"Steady," says Elias. "Steady."`,
-  mira: `"Nine hundred," says Mira. "Eight-fifty. Don't tell me that you're tired."`,
-  sela: `"I can see in at the windows," says Sela. "Something is moving."`
+  elias: `"Let go of it," says Elias. "That's an order, Commander."`,
+  mira: `"Nine hundred," says Mira. "A thousand and fifty. You ought to have let go."`,
+  sela: `"You are still there," says Sela. "I can tell, because it is still moving."`
 };
 const holdTether = who => ({
   label: "Bring in the line.", art: "rope", moves: () => ["down", state.flags.tether_rushed ? "down" : "side", "down", "down"], loose: "The drum's running. Take hold again.",
@@ -191,5 +191,5 @@ whenPageReady(() => {
   // Safari: a long press would pick the words up, or open a menu, and a pull would move the page.
   for (const type of ["touchstart", "touchmove"]) pad.addEventListener(type, event => event.preventDefault(), { passive: false });
   pad.addEventListener("contextmenu", event => event.preventDefault());
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") holdPause(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && holdNow && (holdNow.down || holdNow.held)) holdPause(); });
 });

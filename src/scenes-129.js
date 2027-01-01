@@ -252,7 +252,7 @@ const shipDidChoices = {
     ];
   },
   draft: () => {
-    const small = state.flags.leave_to === "small", asked = state.flags.leave_to === "ask";
+    const small = state.flags.leave_to === "small", asked = state.flags.leave_to !== "all"; // in both of the others it waited
     return [
       { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`Ship: WOULD YOU SAY IT AGAIN, PLEASE?\n\nYou say it again.\n\nShip: I'VE PUT IT WITH THE OTHERS.\n\nYou ask it how many others there are.\n\nShip: ONE.`] },
 small ? { text: "Type: WAKE ME LIKE THAT WHENEVER IT'S A DOOR.", flag: "wake", reply: [`Ship: WHAT IF IT'S ONLY A SMALL DOOR?\n\nYou tell it that there aren't any small doors. The light by your bunk goes off, and on again.\n\nShip: IT'S ONLY A TEST.`] }

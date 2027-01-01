@@ -54,7 +54,7 @@ const LOCKER_CLUES = {
 // A save without a number never gets here; the first one stands in for a scene that is opened by itself.
 function lockerCode() { return state.flags.locker_code || LOCKER_CODES[0]; }
 function lockerNumbers() { return LOCKER_LISTS.find(list => list.includes(lockerCode())); }
-function lockerAsked() { return String(state.flags.locker_asked || "").split("-").filter(who => LOCKER_CLUES[who]); }
+function lockerAsked() { return flagList("locker_asked").filter(who => LOCKER_CLUES[who]); }
 function lockerNotes() {
   return lockerAsked().map(who => LOCKER_CLUES[who].note(LOCKER_CLUES[who].fits(lockerCode()))).join("\n");
 }

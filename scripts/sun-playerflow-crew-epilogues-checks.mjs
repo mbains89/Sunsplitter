@@ -137,7 +137,7 @@ for (const c of out.promiseDeaths) {
   }
 }
 expectOrder(out.dense, "dense");
-assert.ok(out.eliasReceipt[ORDER.indexOf("elias")].includes("said that the vault was warm anyway.") && !out.eliasDeadReceipt[ORDER.indexOf("elias")].includes("occupied sections"), "Elias custody receipt: wrong word, or a dead Elias still counts");
+assert.ok(out.eliasReceipt[ORDER.indexOf("elias")].includes("said that the vault was full anyway.") && !out.eliasDeadReceipt[ORDER.indexOf("elias")].includes("occupied sections"), "Elias custody receipt: wrong word, or a dead Elias still counts");
 for (const label of ["selaNotAttended", "selaNoHour"]) assert.ok(!out[label][ORDER.indexOf("sela")].includes("at yellow"), `${label}: yellow line printed without her lamp hour`);
 const dense = out.dense.join("\n");
 for (const needle of ["treatment stopped, by order", "you were the one who stayed", "Rourke went into his count by name", "until you had the seal mended properly", "He approved the vent", "justification field blank", "the ship first", "fault report, root cause under it", "eats the paste in company", "the living come first, and he held", "living things matter", "who you keep close", "error bars", "still argues with a dead star catalog", "took it as gospel", "spoke once, at yellow", "neither of you secures the other a place", "second physical key", "relay core online", "one directed burst", "power stayed hers", "last private hour of the run was hers", "counted who in the habitation ring paid for it", "succession notes are in your keeping", "said in your voice beside her"]) {

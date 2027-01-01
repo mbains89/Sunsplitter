@@ -43,7 +43,7 @@ class MovingLight {
         for(float k=0.;k<2.;k++){
           vec2 g=(u*vec2(R.x/R.y,1.))*(13.+k*9.)+vec2(t*(.09+k*.05)+sin(t*.2+k)*.3,-t*(.12+k*.07)), i=floor(g);
           float r=h(i+k*17.); vec2 c=vec2(.2+.6*h(i+3.1),.2+.6*h(i+8.7));
-          a+=(b*2.6+.02)*smoothstep(.07,0.,length(fract(g)-c))*step(.7,r)*(.5+.5*sin(t*(.4+r)+r*40.))*amp*(1.-smoothstep(.12,.3,m)); // never on a face
+          a+=(b*2.6+.02)*(1.-smoothstep(0.,.07,length(fract(g)-c)))*step(.7,r)*(.5+.5*sin(t*(.4+r)+r*40.))*amp*(1.-smoothstep(.12,.3,m)); // never on a face
         }
         float l=dot(a,vec3(.3,.59,.11));
         a=mix(a,a*(.16+max(lamp*.7,.6*smoothstep(.75,1.,m))),dark);

@@ -443,6 +443,7 @@ function beginFreshCampaign(opts) {
   const lastSideStories = lastSides(slot); // SUN-BIG-ORDERS-01
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
+  const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -463,6 +464,7 @@ function beginFreshCampaign(opts) {
     if (lastRooms) state.flags.rooms_was = lastRooms;
     if (lastSideStories) state.flags.sides_was = lastSideStories;
     if (lastCalls) state.flags.alarms_was = lastCalls;
+    if (hadVisits) state.flags.visits_was = hadVisits;
   }
   state.flags.round = round; // SUN-OTHER-ORDERS-01: the draw asks which run this is
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)
@@ -948,7 +950,7 @@ function showScene(id, opts) {
     }
   }
   // SUN-BIG-ORDERS-01, src/shorter-run.js: a step that this run walks through, which has no line to say that the hull has slipped.
-  if (opts.resume) runOpenedAt = Date.now();
+  if (opts.resume || document.getElementById("game-screen").classList.contains("hidden")) runOpenedAt = Date.now();
   const step = opts.resume || opts.skipOnEnter ? null : stepOn(id);
   if (!opts.resume && !step) runTermsSlip(id); // SUN-RUN-TERMS-01: before the screen's prices are read
   if (!opts.resume) lateWear(id); // SUN-TENSER-NUMBERS-01
@@ -1496,6 +1498,7 @@ function finishSceneReveal(source, firstNew) {
   sceneReveal = null;
   setSceneRevealChrome(false);
   revealSettledAt = Date.now();
+  if (!turnPages) showTutorialAtNumbers(); // src/engine-opening.js
   const choicesEl = document.getElementById("choices");
   if (choicesEl && !revealPrefersReducedMotion()) choicesEl.classList.add("reveal-fade");
   if (source === "control-key") {
@@ -2049,8 +2052,7 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
   // SUN-GROK-REDOS-03: so did reckon_public, for a table with nobody at it.
   if (id === "faction_split_alt" || id === "reckon_summary") {
-    const eight = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-    const anyMissing = eight.some(k => !isAlive(k));
+    const anyMissing = LIVING_CREW_KEYS.some(k => !isAlive(k));
     if (anyMissing) {
       if (id === "faction_split_alt") {
         return "images/corridor_variant_3.jpg";

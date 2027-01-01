@@ -177,7 +177,7 @@ function closingOthersLine(title, near) {
   if (!near || near.away || !near.partner) return "";
   const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
   if (!others.length) return "";
-  const names = inWords(others.map(crewFirstName)), one = others.length === 1;
+  const names = namesOf(others), one = others.length === 1;
   if (title === "The Quiet Ship") return `\n\n${names} ${one ? "was" : "were"} on your other side. Nobody had to ask whose turn it was.`;
   if (title === "Landfall") return `\n\n${names} ${one ? "has" : "have"} come round to your other side, out of the wind. There's one blanket, and it's been round everybody twice.`;
   if (title === "The Way Back") return ` ${names} ${one ? "has" : "have"} your other side, and nobody has had to ask for room.`;
@@ -394,14 +394,14 @@ She looks at you.
     image: "images/the_bunks.jpg",
     onEnter: () => { if (bunksPartners().length < 2) return "lives_back"; },
     text: () => {
-      const all = bunksPartners(), names = whatRemainsJoinNames(all);
+      const all = bunksPartners(), names = whatRemainsJoinNames(all), host = all.find(who => who !== "mira"); // Mira's under it
       let t = `Your bunk has gone. There's something else where it was.
 
 It's bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
 
 That's ${names}. They ${all.length === 2 ? "both" : "all"} look at you.
 
-"We had a meeting about you," says ${all.length ? crew[all[0]].first : "somebody"}. "You ${all[0] === "sela" ? "were not" : "weren't"} invited."\n\n`;
+"We had a meeting about you," says ${host ? crew[host].first : "somebody"}. "You ${host === "sela" ? "were not" : "weren't"} invited."\n\n`;
       t += all.map(who => ({
         lena: `Lena is lying on it with her boots off, to see. "It turns out that we agree about hardly anything," she says. "We agree about your bunk. I've had patients come off stretchers wider than that."`,
         mira: `Mira is underneath. You can hear a ratchet. "It's rated for six," she says. "I don't have plans for six. I like a margin."`,

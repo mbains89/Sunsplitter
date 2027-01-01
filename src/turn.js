@@ -36,7 +36,6 @@ let turnLost = 0; // how many were aboard before the order that somebody died of
 let turnLent = null; // the answer is being read on the old picture, and this screen has none of its own, or a map: { bare }
 let turnSide = null; // where the reader was when the phone was turned on its side: the piece, and if the buttons were up
 let turnFaceOf = ""; // the picture that turnFaceUp has placed
-let turnThen = null; // what waits until the answer has been read: the card about the top bar
 
 function turnOn() { return readTextPace() === "paced" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1023px) and (orientation: portrait)").matches; }
 function turnShip() { return !!document.getElementById("ship-board"); } // SUN-ALIVE-SHIP-01: the words stand over the ship, in the lower half
@@ -100,6 +99,7 @@ function turnLook() {
   app.classList.remove("turn-whole", "turn-back", "turn-asks", "turn-card");
   const controls = document.getElementById("reveal-controls"), home = on ? document.getElementById("turn-bar") : document.getElementById("game-screen");
   if (controls.parentElement !== home) { if (on) home.append(controls); else document.getElementById("hold-it").before(controls); }
+  if (!on && turnShip()) shipBoardFits(); // turned on its side
   return on;
 }
 
@@ -151,7 +151,6 @@ function turnDied(body) {
   }
   turnPages.slice(0, at).forEach(page => { page.before = true; if (body) page.still = true; });
 }
-function turnNowThen() { if (!turnThen || openModalDialogElement()) return; const then = turnThen; turnThen = null; then(); } // never under the menu
 function turnPictureAlone() { return !!(turnPages && turnPages[turnAt]?.picture); }
 function turnKnown(page) { const words = page.els.filter(el => el.tagName === "P"); return !page.told && words.length > 0 && words.every(p => hasReadBefore(p.textContent)); }
 
@@ -273,10 +272,11 @@ function turnShow(source) {
   const from = Math.min(...(now.picture ? turnPages[turnAt + 1] : now).els.map(el => all.indexOf(el))), passed = new Set(all.slice(0, from).concat(now.els)), first = now.els.find(el => el.tagName === "P"), over = turnIsOver();
   if (!now.still) turnDropStill();
   if (!now.before && turnLost) { turnLost = 0; renderStatus(); }
-  if (!now.answer) { turnNowThen(); shipAlarm(); }
+  if (!now.answer) shipAlarm();
   if (now.last) {
     sceneReveal = { blocks, shown: blocks.length };
     finishSceneReveal(source, first);
+    showTutorialAtNumbers(); // src/engine-opening.js
   } else {
     blocks.forEach(p => p.classList.toggle("reveal-hidden", !passed.has(p))); // what hasn't been read yet: a named sound waits for its words (src/audio.js)
     sceneReveal = { blocks, shown: blocks.filter(p => passed.has(p)).length };
@@ -397,13 +397,14 @@ function turnShowWhole() {
   turnDropStill();
   if (turnLent) { turnGiveBack(); turnLook(); }
   if (turnLost) { turnLost = 0; renderStatus(); }
-  turnNowThen();
+  showTutorialAtNumbers();
   document.getElementById("game-screen").style.minHeight = "";
   turnPictureHeight(turnPicture(), null);
   turnMapsAt(1);
   for (const el of [...turnMaps(), ...turnText().children]) el.classList.remove("turn-past", "turn-ahead", "reveal-hidden");
   document.getElementById("app").classList.toggle("turn-whole", over || turnShip());
   document.getElementById("app").classList.remove("ship-asks");
+  if (turnShip()) shipBoardFits(); // as it stands under all of the words
   if (over && freeTimeOn()) {
     // The rest of an answer, and under it the faces: without them there would be nobody to go to.
     turnFaces();
@@ -481,7 +482,7 @@ function turnOrders() {
   });
   onScreenChange({ after(id) {
     const app = document.getElementById("app");
-    if (id !== "game") { turnThen = null; app.classList.remove("turning", "turn-over", "turn-whole", "turn-back", "turn-asks", "turn-card"); document.getElementById("turn-bar")?.classList.add("hidden"); }
+    if (id !== "game") { app.classList.remove("turning", "turn-over", "turn-whole", "turn-back", "turn-asks", "turn-card"); document.getElementById("turn-bar")?.classList.add("hidden"); }
     else if (turnPages) turnAgain(); // it was laid out while the screen was still out of sight
   } });
   // Turned on its side there is no room for pages. Held upright again, or in larger letters, the pages are laid out anew, at the piece that was being read.
@@ -490,6 +491,7 @@ function turnOrders() {
     if ((window.innerWidth === width && Math.abs(window.innerHeight - height) < 60)) return;
     width = window.innerWidth; height = window.innerHeight;
     turnAgain();
+    if (currentCinematic) cinematicUp(); // src/engine-opening.js
   });
 })();
 function turnAgain(source = "setting") {

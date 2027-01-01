@@ -144,7 +144,9 @@ const SETTLED = {
   lead_watch: { take: 0, told: () => [`Elias: Lena. She'd say it to your face. Amara. Sela, though you'd have to ask her. That's three.`, `There are four people it could be. He's looking at something on the wall.`, `By the end of the watch, everybody knows that you asked.`] },
   cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take Sela. She's half the size of me. She'll go through it like a letter.`, `Sela says that she can wait. Nobody's listening. Amara has her by the back of the collar, and she pushes.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
 };
-function settledHere(id) { return bigRun() && !!SETTLED[id] && !(id === "cut_out" && laterRound()) && ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
+// A table picks one of a scene's orders by what it writes (habits, other-orders, ask-the-crew), and an order needn't write anything.
+const byOrder = by => c => by({ ...c, flag: c.flag || {} });
+function settledHere(id) { return bigRun() && !!SETTLED[id] && !(id === "cut_out" && laterRound()) && everybodyEarly(); }
 // The one way on, with everything that the settled answer wrote except the ship's numbers.
 function settledChoices(id, list) {
   if (!settledHere(id)) return list;

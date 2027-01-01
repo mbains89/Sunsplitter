@@ -20,7 +20,7 @@ function eliasInsideText() {
   return `By the time you get down the ladder, the door at Station B-four is shut. ${{
     proper_seal: `Your seal is holding. It's the frame next to it that has gone.`,
     open_wound: `There's frost all the way down the seam that didn't get the good stuff.`
-  }[f.ship_memory] || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
+  }[f.ship_memory] || (!f.ship_memory ? `There's a hole in the wall next to it, as long as your arm.` : "") || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
 
 Elias: The catch is bent, so I'm sitting on it. It had six minutes to get to the bunks. It takes you four to get here. I didn't care for what was left.
 

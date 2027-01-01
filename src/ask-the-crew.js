@@ -29,9 +29,9 @@ const ASK_THE_CREW = {
   seal_or_food: { as: c => c.flag.feedstock === "food", who: ["amara"], near: ["elias"], row: [6, -16, 14], text: `Make the food. Ask everybody to take a night at the seal.`,
     reply: [`There are two people at the Deck 4 door every night now, with a mallet and a roll of tape. It isn't mended, but it doesn't get any worse. At supper they fall asleep over full bowls.`,
       crewSays("amara", `Amara: It was my turn last night. Elias gave me his blanket, and then he stood there for an hour, in case I did it wrong.`)] },
-  vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring. Ask everybody to take a tray to bed.`,
-    reply: [`They come up out of the vault in a line, with a tray each, and they get into their bunks with them. Nobody's allowed to turn over. It isn't enough for all of the rows, but it's enough for most of them.`,
-      crewSays("sela", `Sela: I have told mine all of our names. Nobody has slept. I do not think that you can ask them for this twice.`)] },
+  vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring. Ask everybody to pump for the vault by hand.`,
+    reply: [`There's a handle on the end of every rack, for when there's no power. Nobody had ever thought of doing all of them, all night. It isn't enough for every row, but it's enough for most.`,
+      crewSays("sela", `Sela: I have told my row all of our names. Nobody has slept. I do not think that you can ask them for this twice.`)] },
   act2_tether_sighting: { as: c => c.next === "act2_tether_rush", who: ["amara"], row: [8, -16, 4], text: `Catch it fast. Ask everybody for their mattress.`,
     reply: [`They go past you down the corridor, each with a mattress over their head, and they lash them round the collar, where the garden's going to hit. Nobody will sleep on one of those again.`,
       crewSays("amara", `Amara: Mine's the one with the tea on it. I'm to lie on the floor for the rest of my life, so, and he'd better be worth it.`)] },
@@ -59,7 +59,7 @@ function crewIsClose() { return bigRun() && state.cohesion >= CLOSE_CREW; }
 // The scene's buttons, with the crew's own way next to the order that it copies (showScene, src/engine.js).
 function askTheCrew(id, list) {
   const ask = crewIsClose() && visibleLivingCrewCount() >= 3 && Object.prototype.hasOwnProperty.call(ASK_THE_CREW, id) && ASK_THE_CREW[id];
-  const at = ask ? list.findIndex(c => !c.tag && ask.as({ ...c, flag: c.flag || {} })) : -1;
+  const at = ask ? list.findIndex(c => !c.tag && byOrder(ask.as)(c)) : -1;
   if (at < 0 || list.some(c => otherRow(id, c)) || list.filter(choiceHasItsPeople).length >= ASK_ROOM_FOR || !choiceHasItsPeople(list[at]) || ![...ask.who, ...ask.near || []].every(isAlive)) return list;
   const { effects, requires, reply, ...order } = list[at], carried = Math.min(CREW_CARRIED_MAX, Number(state.flags.crew_carried || 0) + 1);
   const made = { ...order, text: ask.text, reply: ask.reply, tag: "carried", flag: { ...order.flag, crew_carried: String(carried) } };

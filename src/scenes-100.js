@@ -51,7 +51,7 @@ It was posted on the day after you left. It isn't to anybody by name. It's to TH
 There isn't a name on it.${isAlive("mira") ? `\n\n"I was," says Mira, after a while. "I was worrying about the kettle."` : `\n\nThere turns out to be somebody aboard who had been worrying about the kettle.`}`,
     choices: [
       { text: "Read it out at supper.", effects: { cohesion: 6 },
-        reply: `Nobody owns up to the sandwich until the plates are being cleared. Then they do. "It was egg," they say. "I hope it was all right." After that it's a rule aboard that whoever is last out of a room turns off the kettle, and says so.` },
+        reply: `Nobody owns up to the sandwich until the plates are being cleared. Then somebody tells their plate. "It was egg. I hope it was all right." After that it's a rule aboard that whoever is last out of a room turns off the kettle, and says so.` },
       { text: "Write back. \"Thank you. It wasn't silly.\"", effects: { cohesion: 4 }, affinity: { sela: 3 }, trust: { elias: 3 },
         reply: `You send it by the same road that it came by. It'll be stamped four times, and it'll be very late. You can't put a name on it, so you put THE PAD CREW, and then, because it looks a bit bare, you put TURN LEFT AT THE JACKETS.` }
     ]

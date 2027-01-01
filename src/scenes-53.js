@@ -1,6 +1,14 @@
 // Sunsplitter — scenes-53.js
 // 0.28.1c size hygiene. Pure mechanical. exclusive: crisis router + declare + breath onset (word folded into its replies)
 // Strict scene shape only: text | choices | onEnter | image
+
+// SUN-WEAKEST-TEN-01: who came aboard last, in the order that they came, and whether there are enough people left for a list on the wall.
+function breathLate() {
+  const late = state.flags.course === "blister" ? ["jiro", "tomas", "vess"] : ["tomas", "jiro", "vess"];
+  return late.filter(who => isAlive(who) && isRecovered(who));
+}
+function breathList() { return !nearlyAlone() && ["lena", "elias", "mira", "amara", "sela"].some(isAlive); }
+
 registerScenes({
 
   // SUN-OPEN-PATHS-01: the ship's two failures arrive together, and the Commander says which one is fixed and which one is
@@ -56,21 +64,26 @@ registerScenes({
         : state.flags.vault_sacrifice === "future" ? `There's a gray film growing in the air pipes, and it eats filters. The scrubbers have run slow since the vault took their power, and now they can't keep up at all.\n\n` // SUN-OPEN-PATHS-01
         : `There's a gray film growing in the air pipes, and it eats filters. The scrubbers can't keep up. They have to do it for everybody you insisted on keeping alive.\n\n`;
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
-      if (isAlive("tomas")) {
+      if (breathList()) {
+        // SUN-WEAKEST-TEN-01: the talk about whoever came aboard last is a sheet of paper, where everybody can see it.
+        const late = breathLate();
+        t += `There's a sheet of paper up by the mask locker. It has everybody's name on it, in the order that you came aboard. ${!late.length ? `There's a ruler hanging next to it, on a string. Nobody has drawn the line yet.`
+          : `Somebody has ruled a line across it. ${inWords(late.map(crewFirstName))} ${late.length > 1 ? "are" : "is"} under the line.`}`;
+        if (isAlive("tomas")) t += `\n\nTomas: That's who stops breathing first. I know the handwriting, and I'm not going to tell you whose it is. It's somebody who's frightened.`;
+      } else if (isAlive("tomas")) {
         t += `Tomas has come to find you, and ${nearlyAlone() ? "he shuts the hatch out of habit" : "he has picked a place where people can hear"}.\n\n`;
-        const afterTomas = [isAlive("vess") && state.recovered.vess && "Vess", isAlive("jiro") && state.flags.course !== "blister" && "Jiro"].filter(Boolean); // who came aboard after him, last first
-        t += accusers
-          ? `"There's talk, Commander," he says. "They're saying that if somebody has to go without air, it ought to be whoever came aboard last. Well, that's ${afterTomas.length ? `${afterTomas.join(", and then ")}, and then it's me` : "me, or near enough"}. I'd like to hear you say that nobody's to blame for having been rescued."`
-          : `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
+        t += `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
+      }
+      if (isAlive("tomas")) {
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = firstAttributableDeath();
         if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
         else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I haven't been able to stop. I'd not like to have to do it for anybody else."`;
+        if (breathList()) t += `\n\nTomas: I could take it down myself. It wouldn't be the same. They're all waiting to see. Will you do it?`;
+      } else if (breathList()) {
+        t += `\n\nNobody has signed it. People have stopped in the corridor, to see what you'll do. Do you take it down?`;
       } else {
         t += nearlyAlone() ? `${visibleLivingCrewCount() ? "There are two of you to breathe it. You have each done the sum, and neither of you has said so." : "There's only you left to breathe it. It still isn't enough."}`
-          : accusers && noLateArrivals() ? `There's talk already. There are no late arrivals to point it at, so it's going round the rest of you, one name at a time. Nobody has told it to stop.` // SUN-LEFT-BEHIND-01
-          : accusers
-          ? `There's talk already: put out whoever came last, and save the filters. Nobody has told it to stop.`
           : `Everybody who's left came in through a rescue hatch, except you. When the air gets short that's an easy line to draw, and there's nobody left to stand in front of it.`;
       }
       return t;
@@ -83,26 +96,26 @@ registerScenes({
     get choices() {
       const accusers = ["lena", "elias", "mira", "amara", "sela"].some(isAlive);
       const next = state.promises.sela === "made" && isAlive("sela") ? "prom_price" : "breath_hub";
-      const given = isAlive("tomas")
+      const list = breathList(), given = isAlive("tomas")
         ? [{ who: "tomas", text: `Tomas nods. ${nearlyAlone() ? "He breathes out." : "He looks round, to see that everybody got that."}` },
            { who: "tomas", text: `Tomas: Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it.` }]
-        : [accusers ? `${nearlyAlone() ? "You say it out loud, to the one person there is to say it to." : "You say it where people can hear. Nobody comes and stands next to you while you do."}`
+        : [accusers ? list ? `You do it slowly, so that everybody sees. Nobody comes and stands next to you while you do.` : `You say it out loud, to the one person there is to say it to.`
              : `You say it out loud. It's very quiet afterward.`,
            `There are still some ways to do this. None of them is a nice one.`];
       return [
         {
-          text: noLateArrivals() ? '"Nobody aboard will be treated as the cause. We find another way."' : '"The rescued will not be treated as the cause. We find another way."',
+          text: list ? breathLate().length ? "Tear it down. Nobody goes short for being rescued." : "Tear it down. Nobody goes under a line." : '"Nobody\'s to blame for still being here."',
           next,
-          flag: { breath_word: "given" },
+          flag: list ? { breath_word: "given", breath_list: "torn" } : { breath_word: "given" },
           reply: given
         },
         {
-          text: '"I make no promises. Survival is hard math."',
+          text: list ? "Leave it up. You can't promise anybody air." : '"I can\'t promise that."',
           next,
-          flag: { breath_word: "refused" },
-          reply: [nearlyAlone() ? `You haven't promised.${visibleLivingCrewCount() ? " It was heard." : ""}` : accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,
+          flag: list ? { breath_word: "refused", breath_list: "left" } : { breath_word: "refused" },
+          reply: [list ? `You walk past it. Everybody has seen you read it.` : nearlyAlone() ? `You haven't promised.${visibleLivingCrewCount() ? " It was heard." : ""}` : accusers || isAlive("tomas") ? `You haven't promised, and everybody heard you not do it.` : `You haven't promised.`,
             { who: "tomas", text: `Tomas doesn't argue. "Then it's your sum, Commander," he says. "I'll not do it for you."` },
-            accusers && !nearlyAlone() ? `People go on saying it. They only say it more quietly.` : `Nobody says anything else. It's not a hard sum.`]
+            list ? `Behind you somebody straightens it, so that it hangs level.` : `Nobody says anything else. It's not a hard sum.`]
         }
       ];
     }

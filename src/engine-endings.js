@@ -41,7 +41,7 @@ const ENDING_MEMORIES = [
   [/^Tomas told you he was running out/, "Tomas told you once that he was running out of something, and that it wasn't faith. You never told anybody."],
   [/^You held Rourke's hand/, "You held Rourke's hand until you were the only one holding on. You still notice when your own are cold."],
   [/^You kept one name from a locker list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
-  [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest, and told you Rourke's name, and wanted nothing for either of them."],
+  [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest. He'd never said yes to Rourke, and he asked you."],
   [/^Elias admitted he was selection security/, "Elias told you once that he used to check names against berth lists. Some nights you think about the ones that weren't on them."],
   [/^Tomas dealt cards/, "Tomas dealt you cards one night, and told you the difference between a priest and a witness. You've been trying to be the second one."],
   [/^Tomas said he refuses to call/, "Tomas told you over cards that the living aren't a deposit on anybody. You hear it whenever somebody does the sums."],
@@ -160,16 +160,16 @@ function resolveEnding() {
 
   if (title !== "The Quiet Ship" && opinionEndingLine()) text += `\n\n${opinionEndingLine(closestLiving() || {})}`; // SUN-OPINIONS-01
   const debt = relationshipDebtors();
-  if (debt.length) {
+  if (debt.length && title !== "The Quiet Ship") { // nobody there has evenings left
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
-    text += `\n\n${inWords(debt.map(crewFirstName))} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
+    text += `\n\n${namesOf(debt)} had hoped for more of your time. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
   }
   const words = endingLastWords(title), closing = endingClosing(title), others = notNamedLine(title, [text, words, closing].join(" "));
   if (others) text += `\n\n${others}`;
   if (words) text += `\n\n${words}`;
   // SUN-ENDINGS-01: the last thing an ending shows is a person. The Yellow Circle has one thing after that.
   text += `\n\n${closing}`;
-  if (title === "The Yellow Circle") text += `\n\nSomebody has painted one on your door. It's at about the height where you'd put your hand.${yellowCircleCold() ? ` It isn't one of Sela's. She thought that you ought to know that.` : ``}`;
+  if (title === "The Yellow Circle") text += `\n\nSomebody has painted a yellow circle on your door. It's at about the height where you'd put your hand.${yellowCircleCold() ? ` It isn't one of Sela's. She thought that you ought to know that.` : ``}`;
 
   document.getElementById("ending-title").textContent = title;
   document.getElementById("ending-text").textContent = text;
@@ -553,7 +553,7 @@ const fractureObeys = () => state.cohesion >= 48;
 
 function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   const first = names => names.map(endingFirstName);
-  let text = `You chose the people who were already breathing.\n\n${state.flags.crisis === "vent" ? `It wasn't what you chose the first time, on the first day, at the airlock. Nobody has ever put the two together out loud.\n\n` : ""}${endedOnce() ? `It's warm. Somebody has hung their washing up in the spine. Nobody has said a word about it.` : `It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.`}\n\n`;
+  let text = `You chose the people who were already breathing.\n\n${state.flags.crisis === "vent" ? `It wasn't what you chose the first time, at the lower ring. Nobody has ever put the two together out loud.\n\n` : ""}${endedOnce() ? `It's warm. Somebody has hung their washing up in the spine. Nobody has said a word about it.` : `It's warm. You notice it when you come off watch. People have stopped wearing their coats to eat.`}\n\n`;
   if (sideSaidLine()) text += `${sideSaidLine()}\n\n`;
   text += lastNightLine("The Living Ship") || `The number outside the vault says ${emb}%. It won't go up again. Somebody keeps the glass over it clean, all the same.`;
   if (futureVoices.length && state.flags.last_night === "galley") { // it hangs where they eat now
@@ -718,7 +718,7 @@ function endingArcLines() {
   else if (hasMark("lena", "held_only") && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed.`);
   else if (hasMark("lena", "held_only")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. You've still got that.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
-  if (hasMark("tomas", "broke")) later.push(`Tomas asked you who you'd shut a hatch for, people or the vault, and you said the vault. He took it the way he'd take a ration cut, and he didn't argue.`);
+  if (hasMark("tomas", "broke")) later.push(`Tomas had told people that you'd come for them before the vault. You said that it wasn't true. He didn't argue. He went round and took it back, one bunk at a time.`);
   else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(`Tomas is still holding. He told you he might not.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
@@ -919,10 +919,10 @@ function crisisAfterLine(ground, vault = true) {
 function closestLiving() {
   const partner = k => !!(state.romance[k] || (k === "tomas" && state.romance.amara_tomas) || (k === "amara" && state.romance.amara_tomas));
   const affinity = k => state.affinity[k] || 0;
-  const last = lastPrivateHour(), picked = pickedLastNight();
-  const near = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]
+  const last = lastPrivateHour(), picked = pickedLastNight(), pickedOne = k => k === picked || picked === "amara_tomas" && ["amara", "tomas"].includes(k);
+  const near = LIVING_CREW_KEYS
     .filter(k => isAlive(k) && (partner(k) || affinity(k) >= 30))
-    .sort((a, b) => (partner(b) - partner(a)) || ((b === picked) - (a === picked)) || (partner(a) ? sharedHistory(b) - sharedHistory(a) : (b === last) - (a === last)) || (affinity(b) - affinity(a)));
+    .sort((a, b) => (partner(b) - partner(a)) || (pickedOne(b) - pickedOne(a)) || (partner(a) ? sharedHistory(b) - sharedHistory(a) : (b === last) - (a === last)) || (affinity(b) - affinity(a)));
   // The night that Elias and you put it right (src/scenes-78.js) stands for the promise that was broken before it.
   const turnedAway = k => isWary(k) || (state.promises[k] === "broken" && !(k === "elias" && state.flags.file_late)) || (k === "tomas" && hasMark("tomas", "broke")) ||
     (k === "sela" && state.flags.sun_doctrine === "scrubbed");

@@ -67,7 +67,7 @@ function backlogCopyEntry(entry) {
   copy.t = entry.t;
   if (entry.m) copy.m = entry.m;
   copy.c = entry.c;
-  for (const key of ["n", "w"]) if (Array.isArray(entry[key]) && entry[key].length === BACKLOG_MOVED.length && entry[key].every(Number.isFinite)) copy[key] = entry[key].slice();
+  for (const key of ["w", "n"]) if (Array.isArray(entry[key]) && entry[key].length === BACKLOG_MOVED.length && entry[key].every(Number.isFinite)) copy[key] = entry[key].slice();
   return copy;
 }
 

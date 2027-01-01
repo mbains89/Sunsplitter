@@ -52,8 +52,8 @@ const LOST_WRONG = {
   sela: [`"It is not mine," says Sela. "I would say yes if I could. You look as if you have carried it a long way."`, `"Nor is that," says Sela. "I have very little, and I know where it is." She thinks. "I knew where most of it was."`]
 };
 
-function lostDrawn() { return String(state.flags.lost_bag || "").split("-").filter(key => LOST_KEYS.includes(key)); }
-function lostAsked() { return String(state.flags.lost_gave || "").split("-").filter(who => LOST_OWNERS.includes(who)); }
+function lostDrawn() { return flagList("lost_bag").filter(key => LOST_KEYS.includes(key)); }
+function lostAsked() { return flagList("lost_gave").filter(who => LOST_OWNERS.includes(who)); }
 function lostRight() { const bag = lostDrawn(); return lostAsked().filter((who, n) => bag[n] && LOST_THINGS[bag[n]].who === who).length; }
 // The crate turns up only when the owners of everything in it are there to have lost them.
 function lostOpen() { const bag = lostDrawn(); return bag.length >= 2 && bag.every(key => isAlive(LOST_THINGS[key].who)); }

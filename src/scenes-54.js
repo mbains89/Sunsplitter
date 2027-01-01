@@ -72,12 +72,16 @@ registerScenes({
       t += state.embryos + 12 >= 100
         ? `One hundred forty thousand and six becomes a smaller number. No one can say now that the vault came through whole.`
         : `One hundred forty thousand and six becomes a smaller number. Viability had already fallen; now whole racks are gone.`;
+      // SUN-WEAKEST-TEN-02: with no Sela there, somebody has carried the rest, and can't carry this one.
+      const who = !isAlive("sela") && ["tomas", "amara", "elias", "mira", "lena", "jiro", "vess"].find(isAlive);
+      if (isAlive("sela")) t += `\n\nThere's one left. Sela hasn't read it out. She's holding it in both arms, and she's looking at you.`;
+      if (who) t += `\n\n${crewFirstName(who)} has carried every one of them but the last, and has put that one down again on the deck. "It's got a name," says ${crewFirstName(who)}. "I read it. I shouldn't have read it. Could it be you?"`;
       return t;
     },
-    choices: [
-      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the number until you're sure that you'd know it again, and then you hand it over.`] },
+    get choices() { const sela = isAlive("sela"), name = !sela && visibleLivingCrewCount() > 0; return [
+      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the ${name ? "name" : "number"} until you're sure that you'd know it again, and then you ${sela ? "hand it over" : "put it in"}.`] },
       { text: "Go before the last cylinder.", flag: { said_work: "counted" }, next: "breath_after" }
-    ]
+    ]; }
   },
 
   // PRE: breath_hub's free trunks choice | WRITES: entry records breath_answer; SUN-PROMISE-BREATH-01
@@ -186,9 +190,10 @@ registerScenes({
     },
     text: () => {
       let t = `The air is clean. You notice it when you wake up, and you haven't got a headache.\n\n`;
-      if (state.flags.breath_word === "given" && isAlive("tomas")) t += nearlyAlone() ? `You gave Tomas your word, and it has held. He hasn't mentioned it again.\n\n` : `You said it in front of everybody, and it has held. When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
-      else if (state.flags.breath_word === "given") t += `You said it out loud, and it has held. ${noLateArrivals() ? "Nobody has gone looking for a name to blame." : "Nobody talks about who came aboard last."}\n\n`;
-      else if (state.flags.breath_word === "refused") t += `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
+      if (state.flags.breath_word === "given" && isAlive("tomas")) t += nearlyAlone() ? `You gave Tomas your word, and it has held. He hasn't mentioned it again.\n\n` : `${state.flags.breath_list ? "You tore that list down in front of everybody, and nobody has put up another one." : "You said it in front of everybody, and it has held."} When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
+      else if (state.flags.breath_word === "given") t += `${state.flags.breath_list ? "You tore that list down, and nobody has put up another one." : "You said it out loud, and it has held."} ${noLateArrivals() ? "Nobody has gone looking for a name to blame." : "Nobody talks about who came aboard last."}\n\n`;
+      else if (state.flags.breath_word === "refused") t += state.flags.breath_list && !nearlyAlone() ? (breathLate().length ? `That list is still up by the mask locker. Somebody has added one more name under the line, and it's in the same handwriting as the rest. It's their own.\n\n` : `That list is still up by the mask locker. Nobody ever drew the line. Somebody has taken the ruler away.\n\n`)
+        : `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
       // this path (the Custody quote-back is in custody_after, so a run renders at most one of them).

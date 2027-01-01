@@ -14,7 +14,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
     if (second && f.course === "blister" && isAlive("jiro")) t += `\n\nJiro: There are two more of them. I'm sorry. I only do where.`;
     else if (isAlive("jiro")) t += `\n\nJiro: I can tell you where they are. I can't tell you what they are. That's usually when people leave the room.`;
     else if (second && isAlive("elias")) t += `\n\nElias: One. And you don't find out about the other. You'd think it'd get easier.`;
-    else if (isAlive("elias")) t += `\n\nElias: You'll wonder about the one you don't pick. I still count the ones at Tube 3. It doesn't help.`;
+    else if (isAlive("elias")) t += `\n\nElias: You'll wonder about the one you don't pick. I still count the ones I left at Tube 3. It doesn't help.`;
     if (second && mira) t += !courseSeen().length
       ? `\n\nMira: Or we stay in, and I mend the hull with it. The frames liked it last time. I have the graph.`
       : `\n\nMira: Or we stay in, and I mend the hull with it. One of the frames has started to tick. Everybody tells me that they can't hear anything.`;
@@ -106,7 +106,7 @@ After the last roll there's a man. He looks at the edge of the hole, and runs hi
     let t = `Jiro has covered the big table with charts. He knows where you are, to inside forty kilometers. ${f.planet === "deferred" ? `There's a planet that you can reach. It's the one from the first sweep, the one you said could wait.` : f.planet !== "committed" ? `There's a planet that you can reach. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
 
 Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day 181, counting from the breach, and it closes on day 184. There's one line in. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
-    t += `\n\nJiro: To land, we'd want ten in the stores, six people, a hull that's nearly whole, and a vault that's nearly full. ${f.vault_sacrifice === "living" ? `Ours isn't. I've drawn a small line next to it.` : `I'd start putting the ten aside.`}`;
+    t += `\n\nJiro: To land, we'd want supplies at ten, six people, a hull that's nearly whole, and a vault that's nearly full. ${f.vault_sacrifice === "living" ? `Ours isn't. I've drawn a small line next to it.` : `I'd start putting the ten aside.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: I had him work out how long I've got, while he was at it. Ninety to a hundred and twenty days. He wouldn't round it up.
 
@@ -172,7 +172,7 @@ You call it out by lot and she says yes, or she says nothing until you've looked
 
 On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. She does it the way other people look at a watch. Then she takes the slate out of your hand and writes it down, with the time, and gives it back. Her writing goes downhill a little at the end. "Next shelf," she says.
 
-${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
+${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : lenaKissed() ? `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "And you kissed me across a menu. I've got them both down as the right call. I'm only saying so because it's late."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
 
 You add it up. She adds it up. The two numbers are the same, to the ampoule, and she writes a zero in the last column and draws a box round it.
 
@@ -528,7 +528,9 @@ Jiro: I've taken the night shift back. I like the ship better when it's only the
 
 Jiro: I wanted to know how long it took somebody to work out our launch. I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June.
 
-He turns a sheet of paper round, and puts his finger under the line for the name. There isn't one.
+He turns a sheet of paper round. There's a line for the name, and there isn't a name on it.
 
-Jiro: I haven't shown anybody else. What would you do with it?`
+Jiro: Look at the margins. That's my section. Seven people taught me to rule a margin like that, and one of them did this sum, and came to lunch.
+
+Jiro: I've kept something that each of them wrote. I could find out tonight. Should I?`
 });

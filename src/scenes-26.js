@@ -27,6 +27,20 @@ function reckonNames() {
     ? `\n\nIn the morning somebody has crossed out PRESSURE FAILURE in the log, and written what it was. It isn't anybody's handwriting. They have each done a letter.` : ``}`];
 }
 
+// SUN-WEAKEST-TEN-02: when it has all been read out, somebody asks the one thing that isn't on the page.
+function reckonAsks() {
+  const who = ["lena", "amara", "sela", "jiro", "tomas", "vess", "elias", "mira"].find(isAlive);
+  return who ? `Nobody gets up yet.\n\n${{
+    lena: `Lena: I've one question, and it isn't a medical one. If it was all tomorrow, would you do the same again?`,
+    amara: `Amara: I've the one question, and then I'll let you sit down. If you'd it all to do over, would you give the same orders?`,
+    sela: `Sela: I would like to ask one thing. If all of it were tomorrow, would you give the same orders?`,
+    jiro: `Jiro: One question. If you were given it all again from the beginning, would you give the same orders?`,
+    tomas: `Tomas: I'd like to ask you something${nearlyAlone() ? `` : `, in front of everybody`}. If you had it all to do again, would you give the same orders?`,
+    vess: `Vess: Query. If it was all to do again. Same orders?`,
+    elias: `Elias: One question. Would you give them again? The same orders?`,
+    mira: `Mira: One question. If you ran it again from the start, would you give the same orders?`
+  }[who]}` : `There's nobody to ask you, so you ask yourself. Would you give the same orders again?`;
+}
 registerScenes({
 
   reckon_public: {
@@ -53,15 +67,13 @@ registerScenes({
         t += `When it's finished, Mira stands up.\n\n`;
         if (state.promises.mira === "kept") t += `"The old rules were refused. The living kept the vote. I check that against the drive every watch. It holds."\n\n`;
         else if (state.promises.mira === "broken") t += `"The hull fails eleven percent less often now," she says. "And nobody gets a vote. I still can't put those two into the same units."\n\n`;
-        t += `"We're still here," she says. "I checked."\n\nThe others get up after her, not all at once.`;
-      } else {
-        t += `When it's finished, nobody makes a speech. They get up, not all at once.`;
+        t += `"We're still here," she says. "I checked."\n\n`;
       }
-      return t;
+      return t + reckonAsks();
     },
     choices: [
-      { text: "Let them go on a bit longer.", flag: { said_room: "held" }, next: "sun_payoff", effects: { cohesion: 2 }, reply: [`You hold the room. Someone passes water down the row, cup by cup, and nobody leaves until you do.`] },
-      { text: "End it. Send them back to work.", flag: { said_room: "ended" }, next: "sun_payoff", reply: [`You end it there. The room is empty before you've folded the page.`] }
+      { text: "\"No. I got some of it wrong.\"", flag: { said_room: "wrong" }, next: "sun_payoff", effects: { cohesion: 2 }, reply: [`Somebody asks you which. So you go back to the top of the page, and you say which. It takes longer than the reading did. Nobody leaves until you've got to the end.`] },
+      { text: "\"Yes. The same orders.\"", flag: { said_room: "same" }, next: "sun_payoff", reply: [`Nobody likes it. Nobody looks away from you, either. Somebody nods, once, the way you'd nod at a price. Then they go back to work.`] }
     ]
   },
   reckon_suppress: {

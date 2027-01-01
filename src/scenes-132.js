@@ -315,7 +315,7 @@ function aboardEndingLine() {
     { table: `Once a week you carry the table out into the spine, and have dinner there.`, swap: `There's a market once a week. You still have half of a mouth organ.`,
       class: `There's a school once a week. You've done your Thursday, and they've asked for it again.` }[f.aboard_day],
     { take: `You've had a birthday. It was the wrong day, and you wouldn't change it.`, tell: `Somebody has put your birthday on the rota for next year. They've got the day right.`,
-      share: `You all have the same birthday now. It saves on lamps.` }[f.aboard_birthday],
+      share: `Everybody has the same birthday now. It saves on lamps.` }[f.aboard_birthday],
     aboardToldLine()
   ].filter(Boolean).join(" ");
 }

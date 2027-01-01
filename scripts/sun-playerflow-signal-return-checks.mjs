@@ -1,5 +1,5 @@
 // SUN-SIGNAL-RETURN-01 — hearing Elias out first does not skip the signal decision.
-// At `transmission` the choice "Not yet. First hear what Elias has on file about you." leads to
+// At `transmission` the choice "Not yet. First ask Elias who the two were." leads to
 // history_elias, prom_make_elias and prom_r_elias. Those used to exit to vault_voice, so a player who
 // took the detour never chose on the signal and flags.signal stayed unset for the rest of the run.
 // The detour now comes back to `transmission` while flags.signal is unset. The return is read from
@@ -22,7 +22,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const RETURN_LINE = "The signal is still repeating on the board when you get back: the same degraded string, the same coordinates that match nothing. No one has logged an order on it.";
-const DETOUR_LABEL = "Not yet. First hear what Elias has on file about you.";
+const DETOUR_LABEL = "Not yet. First ask Elias who the two were.";
 const BRIEFING = ["There's a signal. Faint. Repeating.", "There's a signal. It's faint, and it repeats.", "A repeating carrier wave surfaces on the passive array."];
 // SUN-GEMINI-FULL-09: a ship without a course has none to stay on, so the two that stay say so.
 const SIGNALS = { chase: /^Go and look for whoever is calling\./, ignore: /^Don't go\. (Stay on course|Keep the fuel)\./, study: /^(Stay on course, and|Don't go\.) [Hh]ave Mira work out/ };

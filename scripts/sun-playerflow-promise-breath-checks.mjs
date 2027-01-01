@@ -135,8 +135,8 @@ const SEED = 23, CHUNK = 20, RELOAD_EVERY = 5, RUNS_PER_PICKER = 120, MAX_STEPS 
 const PICKERS = ["random", "cheapest"];
 const SENTENCES = {
   amara: "I will not vent anyone who is still breathing", tomas: "If the vault and the living need the same mercy, the living get it",
-  elias: "f Deck Four comes back, you hear it from me first", lena: "I will never kill one of them to keep you",
-  sela: "I won't let them have you", mira: "The living will decide what the future becomes"
+  elias: "ou'll hear it from me first", lena: "I will never kill one of them to keep you",
+  sela: "I won't let them have you", mira: "The people in her."
 };
 function playChunk(runtime, picker, chunk, runs) {
   const chunkSeed = SEED * 1000 + PICKERS.indexOf(picker) * 100 + chunk;
