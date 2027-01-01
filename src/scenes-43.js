@@ -11,11 +11,11 @@ registerScenes({
     get text() {
       let t = `Amara has the misters turned right down, and she's counting seedlings under her breath. She holds up a finger until she gets to the end of the row.
 
-"Sixty-one," she says. "Do you know what I've never liked about this ship, love? Every vent on it opens outward. It doesn't mind what's on the inside. Bad air, or heat, or greenfly, or you and me. It's all the one lever." She pots a seedling on, and firms it in with two fingers. "The ship keeps a book, and there's only the one column in it. I keep another."`;
+Amara: Sixty-one. Do you know what I've never liked about this ship, love? Every vent on it opens outward. Bad air, or greenfly, or you and me. It's all the one lever.`;
       if (state.flags.amara_vent_delayed) {
-        t += `\n\n"You gave my roots a bit of time once, and you said so out loud, with your own name on it," she says. "I've that written down. It's the only thing on your page that's in credit."`;
+        t += `\n\nAmara: You gave my roots a bit of time once, and you said so out loud, with your own name on it. I've that written down. It's the only thing on your page that's in credit.`;
       }
-      t += `\n\n"I'm not asking you for anything," says Amara. "I'm only telling you that it gets written down."`;
+      t += `\n\nShe pots a seedling on, and firms it in with two fingers.\n\nAmara: So I'd like to hear it from you. Would you ever pull that lever, with one of us on the wrong side of it?`;
       return t;
     },
     choices: [
@@ -91,19 +91,21 @@ She settles back against you. Neither of you performs sleep.`
     onEnter: () => {
       if (!isAlive("lena") || state.promises.lena) return "past_leak";
     },
-    text: () => `Lena takes you back to medbay, because there's something on the wall that she wants you to see. It's a clear tube, about as thick as a finger. It goes from a pump to a bed.
+    text: () => `Lena has something to show you in medbay. It's a clear tube, about as thick as a finger, and it goes from a pump to a bed.
 
-"That's the med-loop," she says. "When somebody's going, and nothing else will hold them for longer than an hour, that will. The ship was built with four. This is the one that still works." She taps it, and a bubble goes along. "It does one person. People always think that I could put a join in it."
+Lena: That's the med-loop. When somebody's going, and nothing else will hold them for longer than an hour, that will. The ship was built with four. This is the one that still works, and it only does one person.
 
 She turns off the light over the bed. She hasn't called you Commander since the blister.
 
-"One day somebody's going to be on that, and I'm going to fall over," says Lena. "I've seen what your face does when one of the numbers is somebody you like. You'd pull it out of them, and you'd give it to me. Promise me that you won't."`,
+Lena: One day somebody's going to be on that, and I'm going to fall over. I've seen what your face does when one of the numbers is somebody you like. You'd pull it out of them, and give it to me.
+
+Lena: Will you promise me that you won't?`,
     choices: [
       { text: `"I will never kill one of them to keep you."`,
         flag: { prom_lena: true },
         remember: "You promised Lena you would never kill one of them to keep her.",
         next: "prom_r_lena" },
-      { text: `"I won't rehearse that call before I have to make it."`,
+      { text: `"I can't promise you that. I don't know what I'd do."`,
         next: "prom_r_lena" }
     ]
   },

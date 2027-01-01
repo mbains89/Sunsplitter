@@ -245,37 +245,37 @@ Object.assign(LIVES_BEATS, {
 // Four nights on, by what was voted for and what you did about it.
 const HANDS_AFTER = {
   live: {
-    cold: () => `You wake up in the night, and it takes you a while to work out what's wrong. Your feet are warm.
+    cold: () => `You gave them the four hours of heat that they'd voted for. So now you wake up in the night, and it takes you a while to work out what's wrong. Your feet are warm.
 
-It's four hours, from midnight. All down the corridor you can hear people turning over, on purpose, to enjoy it. In the morning there's ice on the inside of the hull, as thick as your thumb. That's where it came from.
+All down the corridor you can hear people turning over, on purpose, to enjoy it. In the morning there's ice on the inside of the hull, as thick as your thumb. That's where it came from.
 
 There's a list on the galley door. It says CHIPPING, and it has everybody's name on it, and a time.`,
-    warm: () => `It was the first cold night, and nobody went to bed.
+    warm: () => `They'd voted to give the vault one night of their heat in four, and you said yes. Last night was the first cold one, and nobody went to bed.
 
 They all ended up in the galley, in their coats, and then in each other's coats. Somebody burned some toast for the smell. At four in the morning they went down in a line to look at the number on the vault. It hadn't moved. They stood there and watched it not move, and they were delighted.
 
 There's a list on the galley door, for the next one. It says WHO BRINGS WHAT, and it has everybody's name on it.`,
-    keys: () => `The keys are on a hook in the galley. There's a pencil next to them, on a string.
+    keys: () => `They voted to have the keys where everybody can get at them, and you said yes. So they're on a hook in the galley, with a pencil next to them, on a string.
 
 You had thought that things would go missing, and they have. It's been one jar of plums in four days. It's been signed for. PLUMS, it says. SORRY. THEY WERE VERY GOOD. Under that somebody has put a time, and somebody else has put, WITH WHO?
 
 There's a list beside the hook, for who counts what's left on which night. It has everybody's name on it.`,
-    aloud: () => `You've had four suppers of it now. You read them out over the soup, and then you wait.
+    aloud: () => `They voted to have your orders read out at supper, before they start. You said yes. So you've read them out over the soup for four nights, and then you wait, in case anybody wants to ask why.
 
-Mostly nobody asks. On the second night somebody asked why it was boots off in the pump room, and you opened your mouth, and you didn't know. It was in the book when you got here. Everybody thought about that for some time, and then they went and tried it with their boots on. It's very slippery.
+Mostly nobody does. On the second night somebody asked why it was boots off in the pump room, and you opened your mouth, and you didn't know. It was in the book when you got here. Everybody thought about that for some time, and then they went and tried it with their boots on. It's very slippery.
 
 There's a list on the galley door, for who reads them out. It has everybody's name on it.`
   },
-  fight: () => `Nobody has said a word about it in four days.
+  fight: () => `They voted to change one of your orders, and you told them no. That was four days ago, and nobody has said a word about it since.
 
 They do what you tell them. They do it at once, and they do it well. "Yes, Commander," they say, and it's done before you've got to the end of asking. A great many things have been mended. It's very quiet at supper.
 
 There's something on the galley door, though, in pencil, low down on the left. It's a row of short lines, and you know how many there are without counting. It isn't signed. Nobody looks at it when you're there.`,
   half: {
-    cold: () => `It's been four nights, with four hours of heat in each of them. People have slept. There's ice on the inside of the hull.`,
-    warm: () => `It's been four nights, and one of them was cold. Nobody slept, and they all looked very pleased with themselves in the morning.`,
-    keys: () => `The keys have been on a hook in the galley for four nights. There's one jar of plums missing. It was signed for.`,
-    aloud: () => `You've read them out at supper for four nights. It takes about as long as the soup does. Three times you were asked why, and twice you knew.`
+    cold: () => `You said that they could try it for four nights, and then you'd all count again. So there have been four hours of heat in each of them. People have slept. There's ice on the inside of the hull.`,
+    warm: () => `You said that they could try it for four nights, and then you'd all count again. One of the four was the cold one. Nobody slept, and they all looked very pleased with themselves in the morning.`,
+    keys: () => `You said that they could try it for four nights, and then you'd all count again. So the keys have been on a hook in the galley. There's one jar of plums missing. It was signed for.`,
+    aloud: () => `You said that they could try it for four nights, and then you'd all count again. So you've read your orders out at supper. It takes about as long as the soup does. Three times you were asked why, and twice you knew.`
   }
 };
 // The one who has thought better of it, at the second count.
@@ -333,17 +333,17 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
       const { all, down } = handsVoters(f.vote), few = down.length < Math.floor((all.length - 1) / 2), who = handsTurned(), said = who === "sela" ? `"I have changed my mind," says Sela. "I had forgotten that you are allowed to."` : `"I've changed my mind," says ${crewFirstName(who)}. "I'd forgotten that you're allowed to."`;
       return `${HANDS_AFTER.half[f.vote || handsMotion()]()}
 
-So they count again. It goes more quickly this time. They know where to put their elbows.
+Now they count. It goes more quickly this time. They know where to put their elbows.
 
 ${few ? `Then there are hands that were up before, and they aren't now.` : `Then there's one hand that was up before, and it isn't now.`} ${said} ${visibleLivingCrewCount() % 2 ? `Whoever's on watch has sent a note. It says WHATEVER THE REST OF YOU WANT. ` : ``}Somebody counts, and somebody else counts, and they get the same thing. It's level.
 
-"You've got one too, Commander," somebody says. "We should've said that the first time."`;
+"You've got a hand too, Commander," somebody says. "We should've said that the first time. Is it up, or down?"`;
     },
     get choices() {
       const f = state.flags, motion = f.vote, price = motion === "cold" ? spareable("integrity", 3) : motion === "aloud" ? spareable("integrity", 2) : spareable("supplies", 3);
       return {
         live: [
-          { text: "Write your name at the bottom.", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "joined" },
+          { text: "Write your own name at the bottom of it.", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "joined" },
             reply: [`By the evening somebody has crossed it out, and put it in again higher up, between two of the others.`] },
           { text: "\"You were right about this one.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote_end: "right" }, lean: { living: 1 },
             reply: [`You say it at breakfast, to all of them. Nobody knows where to look. "Would you put that in writing?" somebody says, and then they all start laughing, and one of them has to leave the room.`] },
@@ -351,11 +351,11 @@ ${few ? `Then there are hands that were up before, and they aren't now.` : `Then
             reply: [`"We know," somebody says. They pass you the bread. "You can be wrong and have breakfast."`] }
         ],
         fight: [
-          { text: "Take the pencil, and write CARRIED under it.", next: "lives_back", effects: { cohesion: 5, ...price }, flag: { vote_end: "gave" }, lean: { living: 1 },
+          { text: "Give in. Write CARRIED under it.", next: "lives_back", effects: { cohesion: 5, ...price }, flag: { vote_end: "gave" }, lean: { living: 1 },
             reply: [`You don't say anything about it. You don't have to. It goes round the ship in about a minute and a half, and you can hear it go.`, `At supper there's a noise like a lot of people talking. You'd forgotten what it was like. You ask for the salt, and you get it, and a remark.`] },
-          { text: "Leave the vote on the door.", next: "lives_back", flag: { vote_end: "left" },
+          { text: "Say nothing. Leave it on the door.", next: "lives_back", flag: { vote_end: "left" },
             reply: [`It's still there the next day. Somebody has cleaned the whole of the door, and they've gone round it.`] },
-          { text: "Rub it out.", next: "lives_back", effects: { cohesion: -3, integrity: 2 }, flag: { vote_end: "rubbed" }, lean: { future: 1 },
+          { text: "Rub it out. An order is an order.", next: "lives_back", effects: { cohesion: -3, integrity: 2 }, flag: { vote_end: "rubbed" }, lean: { future: 1 },
             reply: [`It comes off with your thumb. In the morning there's a clean patch on the door, about as big as a hand. It's a good deal easier to see than the pencil was.`] }
         ],
         half: [

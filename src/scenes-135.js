@@ -145,7 +145,7 @@ const NIGHTS = {
     text: () => {
       const here = livesOthers(""), first = ["amara", "sela", "tomas", "jiro", "vess", "mira", "elias"].find(isAlive), name = nightName(first);
       const cards = Object.keys(NIGHT_CARDS).filter(isAlive).slice(0, 4).map(who => NIGHT_CARDS[who]());
-      return `They come down to medbay that evening all the same.
+      return `Lena is dead. That evening they come down to medbay all the same.
 
 ${here.length > 2 ? `There are three of them on the floor outside, in a row, and nobody told them to. ` : `The two of them are on the floor outside, and nobody told them to. `}It's eight o'clock, and that's when it's open. ${name} has burned a thumb. ${first === "jiro" ? `"I did know," says Jiro. "I looked at the clock, and it said eight, so I came down. I hadn't checked the other fact."` : nightSays(first, `"I knew," says ${name}. "I'd got as far as the ladder, and I thought, well, I'll go down."`, `"I did know," says Sela. "I had come as far as the ladder before I remembered. Then I did not like to turn round."`)}${isAlive("elias") && first !== "elias" ? `\n\nElias is there before any of them. He has her coat over his knee, inside out, and a needle that he hasn't threaded. "The pocket went again," he says.` : ""}
 
@@ -162,10 +162,10 @@ Yours is at the back. ${state.romance.lena
       return [
         { text: "Give them each their own card.", flag: { night_lena: "given" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `They read them standing up. Nobody says anything. Then ${nightName(a)} and ${nightName(b)} swap, and read each other's, and that turns out to be better.\n\nIn the morning somebody bangs on your hatch until you come out.` },
-        { text: "Prop the box up under the lamp, and do the surgery yourself.", flag: { night_lena: "surgery" }, effects: { cohesion: 2, integrity: 1 },
+        { text: "See the patients yourself. It's all on her cards.", flag: { night_lena: "surgery" }, effects: { cohesion: 2, integrity: 1 },
           reply: `You do the thumb. You do what it says on the cards. ${state.flags.months === "lena" ? `Somebody has been hiding a cut since Tuesday, and you put three stitches in it. They're good stitches. She'd have unpicked them.` : `It takes you an hour, and it would have taken her ten minutes, and nobody says so.`}\n\nThe next night at eight there they are again, and so are you.` },
         state.romance.lena
-          ? { text: "Let somebody sit there.", flag: { night_lena: "sat" }, effects: { cohesion: 2 }, affinity: { [sits]: 4 },
+          ? { text: "Eat something, and let somebody sit with you.", flag: { night_lena: "sat" }, effects: { cohesion: 2 }, affinity: { [sits]: 4 },
             reply: `${nightName(sits)} puts a bowl down in front of you, and sits. It's a long time before either of you says anything.\n\n${nightSays(sits, `"I can't go until it's empty," says ${nightName(sits)}. "It's on the card."`, `"I cannot go until it is empty," says Sela. "It is on the card."`)}` }
           : { text: "\"It's shut. Go to bed.\"", flag: { night_lena: "shut" }, effects: { cohesion: -2, integrity: 1 }, lean: { future: 1 },
             reply: `They go. In the morning there are some cups on the floor outside medbay, in a row, where they'd been sitting.` }
@@ -178,7 +178,7 @@ Yours is at the back. ${state.romance.lena
     text: () => {
       const here = livesOthers(""), a = ["elias", "mira", "jiro", "lena", "vess", "amara", "sela"].find(isAlive), b = here.find(who => who !== a);
       const c = here.find(who => ![a, b].includes(who)), asks = c || b;
-      return `You only go into the growing bay to see if anybody has done the lamps.
+      return `Tomas is dead. You only go into the growing bay that evening to see if anybody has done the lamps.
 
 There's a crate at the end of the bean rack, on its side, with a sack folded on it. ${nightName(a)} is sitting there, and gets up at once. ${nightSays(a, `"I was looking at the beans," says ${nightName(a)}.`, `"I was looking at the beans," says Sela. "That is not true. I was sitting on the crate."`)} Then ${nightName(b)} comes round the door, and sees the two of you, and looks at the beans as well.
 
@@ -191,7 +191,7 @@ ${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he t
       return [
         ...(state.flags.months === "tomas" ? [{ text: "Read them the last eleven pages.", flag: { night_tomas: "read" }, effects: { cohesion: 5 },
           reply: `They sit down on the floor. It's all about what to do when the pump has stopped. On the last page it says that if none of this has worked, you should go back to page one.\n\nYou shut the book. Nobody gets up. "Well, go on, then," says ${nightName(says)}.` }] : []),
-        { text: "Sit down on the crate. \"Who's next?\"", flag: { night_tomas: "crate" }, effects: { cohesion: 4 }, lean: { living: 1 },
+        { text: "Sit down on his crate, and listen. \"Who's next?\"", flag: { night_tomas: "crate" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You haven't anything to thin out, so you take hold of a bean. For about ten minutes nobody says a word. Then somebody does. It isn't very much. You go on looking at the bean.` },
         { text: "Put the racks to bed, one at a time, the way he did.", flag: { night_tomas: "racks" }, effects: { cohesion: 3 },
           reply: `You start at the far end. You feel a fool, saying good night to the first one. You've stopped feeling it by the fourth. When you've done the last lamp and turned round, they're all still there, in the dark. They've been moving their lips.` },
@@ -208,16 +208,16 @@ ${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he t
     text: () => {
       const here = livesOthers(""), a = here.find(who => !(who === "lena" && livesLove())) || here[0], b = here.find(who => ![a, "lena"].includes(who));
       const lamp = livesLove() && isAlive("lena") ? `\n\nLena's lamp is on. There are two pairs of boots under the second cot, side by side, and one pair of feet.` : ``;
-      if (NIGHTS.elias.roster()) return `The roster's on the wall outside medical. He did it on Sunday, in pencil, and he used the edge of his badge to rule the lines. It goes on for six weeks.
+      if (NIGHTS.elias.roster()) return `Elias is dead, and his roster is still on the wall outside medical. He did it on Sunday, in pencil, and he used the edge of his badge to rule the lines. It goes on for six weeks.
 
 It says who has got the galley, and who has got the filters. He's put everybody down for a morning off. At the bottom of every day there's the same line. DOORS, MIDNIGHT TO SIX. KANE.
 
 There are forty-two of them. ${nightName(a)} has fetched an eraser, and put it down on the ledge, and gone away again. That was this morning. Everybody has been past it since.
 
 It's ten to midnight.${lamp}`;
-      return `You're awake in the dark, and you don't know why.
+      return `Elias is dead. That night you're awake in the dark, and you don't know why.
 
-Then you do. Every night since the pad, at four in the morning, somebody has come along the row and tried the handle of your door. He never opened it. It went down, and it came up. You'd thought for months that it annoyed you.
+Then you do. Every night since the pad, at four in the morning, he has come along the row and tried the handle of your door. He never opened it. It went down, and it came up. You'd thought for months that it annoyed you.
 
 You put your head out. ${nightName(a)} is standing in the next doorway, in a blanket. ${b ? `${nightName(b)} is in the one after that. ` : ``}All the way along the row there are doors open, and people looking down to the end of the corridor.
 
@@ -227,15 +227,15 @@ ${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, 
       const here = livesOthers(""), short = here.find(who => who !== "lena") || here[0];
       const fell = state.flags.months === "elias" ? ` Halfway along you go over a bucket in the dark. You go down, and you come up, and you haven't put your hand out.` : ``;
       if (NIGHTS.elias.roster()) return [
-        { text: "Rub out forty-two names, and put yours.", flag: { night_elias: "mine" }, effects: { integrity: 3 },
+        { text: "Take every night yourself. Rub his name out, and put yours.", flag: { night_elias: "mine" }, effects: { integrity: 3 },
           reply: `It takes you until midnight. Then you go and do the doors.${fell} There are a lot more of them than you'd thought.${state.flags.rounds && isAlive("vess") ? ` At a quarter to four you sit down on your bunk, only for a minute, in your boots.` : ``}` },
         { text: "\"A night each. Bring a pencil.\"", flag: { night_elias: "shared" }, effects: { cohesion: 3, integrity: 1 }, lean: { living: 1 },
           reply: `They come out in their socks and write themselves in. Nobody can get the capitals as straight as his. When you count them up there's one night that two people have both signed for, and they'd rather leave it like that.` },
-        { text: "Leave it up, the way it is.", flag: { night_elias: "left" }, effects: { cohesion: 2, integrity: -1 },
+        { text: "Leave it up, with his name on it.", flag: { night_elias: "left" }, effects: { cohesion: 2, integrity: -1 },
           reply: `Nobody touches it. According to the roster, somebody has the doors tonight. People go to bed. It's surprising how well they sleep.` }
       ];
       return [
-        { text: "Go along the row, and try every handle.", flag: { night_elias: "handles" }, effects: { cohesion: 4 }, lean: { living: 1 },
+        { text: "Do his round for him. Try every handle.", flag: { night_elias: "handles" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You wait until they've all gone in. Then you do it, one after another. Down, and up.${fell} On the other side of every door there's somebody holding on to the handle. You can feel it.` },
         ...(here.length > 2 ? [{ text: "\"We'll take it in turns. Draw for it.\"", flag: { night_elias: "turns" }, effects: { cohesion: 2, integrity: 2 },
           reply: `You do it with spoons. ${nightName(short)} gets the short one, and goes off down the row in socks. It's too quick, and it's far too loud, and one door gets missed, and has to be gone back for. You're all asleep before it's finished.` }] : []),
@@ -252,9 +252,9 @@ ${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, 
       const book = [`TICK, GALLEY WALL, AFTER SIX. COOLING. NORMAL.`, `GROAN, AFT, MIDNIGHT. FRAME TWENTY-TWO. NORMAL. IT'S ONLY OLD.`,
         ...(isAlive("elias") ? [`DOOR HANDLES, BERTH ROW, 0400. ELIAS. NORMAL.`] : []), ...(isAlive("amara") ? [`SINGING, GROWING BAY. AMARA. NORMAL. FLAT.`] : []),
         `KNOCK, THREE, FORWARD PIPES. NOT NORMAL. GET ME.`];
-      return `There's a knock in the pipes, at supper.
+      return `Mira is dead. At supper that evening there's a knock in the pipes.
 
-${here.length > 2 ? `Everybody stops` : `You both stop`} with a fork halfway up. It knocks again. This is where somebody says, "That's the return," without looking up, and then you all go on eating. You wait for it.
+${here.length > 2 ? `Everybody stops` : `You both stop`} with a fork halfway up. It knocks again. This is where she says, "That's the return," without looking up, and then you all go on eating. You wait for it.
 
 ${nightName(up)} gets up, in the end, and comes back with a notebook. It was on a nail beside her console. It says NOISES on the front. She has got every sound that the ship makes in there, and when, and what it is.
 
@@ -265,9 +265,9 @@ There are six in the book that aren't normal. They all say the same thing at the
     choices: () => {
       const here = livesOthers(""), holds = ["elias", "tomas", "jiro", "lena", "amara", "vess", "sela"].find(isAlive);
       return [
-        { text: "Go and find it. All of you.", flag: { night_mira: "fork" }, effects: { cohesion: 2, integrity: 3 },
+        { text: "Go and find what's knocking. All of you.", flag: { night_mira: "fork" }, effects: { cohesion: 2, integrity: 3 },
           reply: `It takes ${here.length > 2 ? `all of you, and ` : `the two of you, and `}most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Next to KNOCK, THREE, under GET ME, somebody writes FORK.` },
-        { text: "Read the book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
+        { text: "Read her book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You do it very quietly, a page at a time. Tick, normal. Groan, normal. By about page eight there's nobody moving about anymore. You leave out the ones that aren't.` },
         state.romance.mira
           ? { text: "Go to bed. Lie down on her side.", flag: { night_mira: "side" }, effects: { cohesion: 1 },

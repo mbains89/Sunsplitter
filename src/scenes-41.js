@@ -19,15 +19,13 @@ registerScenes({
 
   empty_berths: {
     get text() {
-      let t = `Every berth has a card in a slot at the end, with a name on it. There's a family of four, all in a row. There's half a corridor for hydroponics. None of them got any further than the pad.
+      const amara = !state.flags.manifest && isAlive("amara");
+      let t = `You walk through the empty bunks. The ship was built to carry thousands, and every berth still has a card in a slot at the end, with a name on it. None of them got any further than the launch pad.
 
-Somebody has taped a list of first names inside a locker door, and crossed a few of them out, and stopped halfway down.
-
-The screen by the door would like three hundred and forty-one people to come and give it their thumbprints. It says please.
-
-The ship was built for one launch day, and left on another. Nobody has told the lights. They still come on for you, one berth at a time, all the way down.`;
-      if (!state.flags.manifest && isAlive("amara")) {
-        t += `\n\nAmara is at the far end, with a tablet held flat against her leg, so that you can't see the screen.\n\n"I'd the boarding list in my hand when the alarm went," she says. "I was out on the second ring, ticking people off. I ran down the tube, and when I stopped running I was still holding it."\n\nShe doesn't hold it out to you, and she doesn't put it away.`;
+The screen by the door would like three hundred and forty-one people to come and give it their thumbprints. It says please. The lights still come on for you, one berth at a time, all the way down.`;
+      if (!amara) t += `\n\nSomebody has taped a list of first names inside a locker door, and crossed a few of them out, and stopped halfway down.`;
+      if (amara) {
+        t += `\n\nAmara is at the far end, with a tablet held flat against her leg.\n\nAmara: It's the boarding list, love. I was out on the second ring, ticking people off, when the alarm went. I ran down the tube, and when I stopped running I was still holding it.\n\nShe doesn't hold it out to you, and she doesn't put it away.`;
       }
       return t;
     },
@@ -35,14 +33,14 @@ The ship was built for one launch day, and left on another. Nobody has told the 
       if (!state.flags.manifest && isAlive("amara")) {
         return [
           {
-            text: "Read her list.",
+            text: "Read the names on her list.",
             next: "berths_manifest",
             effects: { cohesion: 2 },
             flag: { manifest: "read" },
             remember: "You kept one name from a locker list of people who never boarded."
           },
           {
-            text: "Leave it closed.",
+            text: "Leave it with her. Don't look.",
             next: "berths_manifest",
             effects: { integrity: 1 },
             flag: { manifest: "declined" }
@@ -95,16 +93,16 @@ The ship was built for one launch day, and left on another. Nobody has told the 
   quiet_sela: {
     text: () => `Sela is sitting by the bulkhead that doesn't open any more. The others go past it quickly, and look at the other wall.
 
-She has a loose piece of plating on her knees, and she's painting a yellow circle on it. ${state.flags.list_held ? `It isn't one of the twenty-three. She has looked at the card twice, to be sure.` : `She has a card for the walls, with twenty-three circles on it and the paces for each. It's a blessing, the people who gave it to her said. This one isn't on the card.`}
+She has a loose piece of plating on her knees, and she's painting a yellow circle on it. ${state.flags.list_held ? `It isn't one of the twenty-three. She has looked at the card twice, to be sure.` : `She has a card for the walls, with twenty-three circles on it and the paces for each. She was told that it's a blessing. This one isn't on the card.`}
 
-"I hope that it is allowed," says Sela. "I do not know who I would ask."
+Sela: I hope that it is allowed. I do not know who I would ask.
 
-You sit down. After a while she goes on, and she doesn't look up to do it.
+You sit down next to her. After a while she goes on.
 
-"The daylight panels are still keeping Earth time," she says. "They think that it is a morning in spring. Nobody has told them. I have not liked to do it myself." She turns the plate round, so that you can see. "So I did the sun. It was warm. It got in my eyes, and I complained. Nobody asked me to put that down anywhere. I only thought that somebody should."`,
+Sela: The daylight panels think that it is a morning in spring, on Earth. Nobody has told them. So I did the sun. It was warm, and it got in my eyes, and I complained. Somebody should put that down.`,
     choices: [
       { text: "\"Nobody gave you that one. So it's yours.\"", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"Mine," says Sela, to see how it sounds. "Then I had better sign it." She holds the brush over the plate for a long time. In the end she puts a very small S, and she looks round, in case anybody minds.` }] },
-      { text: "Ask what else she would never let go of.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
+      { text: "Ask what else she wants to keep.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
       { text: "Say nothing. Hold the tin for her.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She dips the brush without looking, and the tin's there. It takes her a minute to notice that it's you. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
     ],
     onEnter: () => {
@@ -138,16 +136,16 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
   // DEATH: none | DEAD SPEECH: entry gates require living, recovered Tomas | IMAGE: REUSE quiet_tomas.jpg
   quiet_tomas: {
     onEnter: () => { state.flags.quiet_tomas_done = true; },
-    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap.
+    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap. You sit down next to him.
 
-He still hasn't got a rank, or a screen to look at. He grows the food. In between, he goes round and finds out how everybody is, and then he remembers it.
+He hasn't got a rank, or a screen to look at. He grows the food, and he goes round and finds out how everybody is.
 
-"They'll come to you with numbers," he says. "I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other."
+Tomas: They'll come to you with numbers. I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other.
 
 That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`,
     choices: [
-      { text: "Tell him you heard him.", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
-      { text: "Leave the silence unbroken.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to the beans.` }] }
+      { text: "\"Bring me the names. I'll listen.\"", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
+      { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to the beans.` }] }
     ]
   },
 

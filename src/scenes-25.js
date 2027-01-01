@@ -214,11 +214,11 @@ registerScenes({
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.aftermath_seal(); // SUN-SECOND-TELLING-03
-      return `Elias is checking a seal that doesn't need it. He hears you come up behind him, and he doesn't stop.\n\n"They gave me ninety seconds," he says. "I shut it at eighty."\n\nThe wheel goes round another quarter turn. It had been as tight as it goes.\n\n"It has a window in it, that hatch. There were people at the window. I knew four of them." He wipes the wheel. "That's the whole report."`;
+      return `Elias is checking a seal that doesn't need it. He hears you come up behind him, and he doesn't stop.\n\nElias: The day we left, they gave me ninety seconds to shut the boarding hatch. I shut it at eighty.\n\nThe wheel goes round another quarter turn. It had been as tight as it goes.\n\nElias: There's a window in it. There were people at the window, and I knew four of them. That's the whole report.`;
     },
     choices: [
-      { text: "Whose order was it?", flag: { said_order: "asked" }, next: "aftermath_seal_order", alive: "elias" },
-      { text: "The seal held.", flag: { said_order: "holds" }, next: "aftermath_seal_holds", alive: "elias" }
+      { text: "\"Whose order was it?\"", flag: { said_order: "asked" }, next: "aftermath_seal_order", alive: "elias" },
+      { text: "\"The seal held. We're here because of it.\"", flag: { said_order: "holds" }, next: "aftermath_seal_holds", alive: "elias" }
     ]
   },
 
