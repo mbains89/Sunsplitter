@@ -94,6 +94,11 @@ const OTHER_ORDERS = {
       reply: () => [state.integrity < 45 ? `Mira: The air has four hours in it, on this hull. The vault has nine. So it's the air. I hadn't wanted it to be that simple.`
         : `Mira: I can clean a filter with my hands. I can't carry heat in them. So it's the vault. I hadn't wanted it to be that simple.`, `She's already walking. The others look at you, and not at her.`] }
   },
+  // SUN-CHANGE-PLACES-01: the same argument, from the other chair. What comes of it: change_places (scenes-26.js).
+  faction_split: {
+    3: { key: "places", instead: c => c.flag.reckon === "public" && !c.flag.side, row: [-2, 12, -6], aliveAll: ["lena", "elias"], next: "change_places", text: `Change places. Argue for the other side.`,
+      reply: () => [`Nobody moves. Then somebody picks up a bowl, and then they all do. It takes some time, because there's a coat on the back of every chair.`] }
+  },
   sun_payoff: {
     2: { key: "labels", instead: c => c.flag.sun_doctrine === "silent", row: [4, 6, 0], aliveAll: ["sela", "jiro"], text: `Label them. Say what each one feeds.`,
       reply: () => [{ who: "jiro", text: `Jiro does the lettering. NUMBER NINE, he puts, by the laundry. SIX THOUSAND PEOPLE. PLEASE DON'T.` },

@@ -34,9 +34,13 @@ const SMALL_ANSWERS = {
   helm: { who: ["jiro"], at: ["final_choice"], place: "last", lines: { // offshift_jiro
     worst: `"It's still one," says Jiro. He means the number of passes. "You asked me for the worst figure. I thought that you'd want it again now."`,
     four: `"If it's the planet, I'd like those four days at the helm," says Jiro. "You asked me what I needed. I'm only reminding you."` } },
-  side: { at: ["final_choice"], place: "last", value: () => state.flags.side || "", lines: { // faction_split
+  side: { at: ["final_choice"], place: "last", value: () => state.flags.swap ? "" : state.flags.side || "", lines: { // faction_split
     room: { who: ["tomas"], text: `"You said that it would be us, if it came to it again," says Tomas. "People have slept better since. I'd like that to still be true in an hour's time."` },
     vault: { who: ["lena"], text: `Nobody has sat next to you since that supper. "You've told us who you'd choose," says Lena. "So nobody in here is holding their breath. Go on."` } } },
+  swap: { at: ["final_choice"], place: "last", value: () => state.flags.swap || "", lines: { // change_places, SUN-CHANGE-PLACES-01
+    elias: { who: ["elias"], text: `"I've been thinking about the tea," says Elias. "I did mean it. I'd like you to know that before you say anything."` },
+    lena: { who: ["lena"], text: `"I go down there most nights now," says Lena. "They still won't say where it hurts. So think of them as well, will you?"` },
+    none: { who: ["mira"], text: `"They never changed back," says Mira. "I used to know which side people were on by the kettle. Now I have to ask them."` } } },
   place: { who: ["sela"], at: ["sun_payoff", "final_choice"], lines: { // offshift_sela, SUN-LAST-DAY-01
     kept: `Sela said the names for the ship this morning. After the last one she waited, for about as long as a breath, and then she turned the lamp down. "That was the place that I am keeping," she says to you afterward. "Nobody asked me what it was."` } },
   order: { who: ["elias"], at: ["final_choice"], place: "last", lines: { // aftermath_seal
