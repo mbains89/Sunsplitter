@@ -523,14 +523,10 @@ Object.assign(THIRD_LATE, {
   // Two parts, with an empty line more between them: src/scenes-15.js puts the first of your dead there.
   observation_nightshift: () => `Jiro has his charts out under the big window. He's got one small lamp, and he keeps moving it, and it hasn't helped.
 
-Jiro: I've taken the night shift back. I like the ship better when it's only the ship.
-
 
 Jiro: I wanted to know how long it took somebody to work out our launch. I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June.
 
-He turns a sheet of paper round. There's a line for the name, and there isn't a name on it.
-
-Jiro: Look at the margins. That's my section. Seven people taught me to rule a margin like that, and one of them did this sum, and came to lunch.
+Jiro: It isn't signed. But that's how my section rules a margin. Seven people taught me that, and one of them did this sum, and came to lunch.
 
 Jiro: I've kept something that each of them wrote. I could find out tonight. Should I?`
 });

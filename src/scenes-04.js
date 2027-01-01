@@ -8,14 +8,14 @@ function signalSpoons() { return state.flags.telling === "a" && isAlive("mira");
 function signalSpoonsText() {
   const names = list => list.map(crewFirstName).join(" and "), go = SPOONS_GO.filter(isAlive), stay = SPOONS_STAY.filter(isAlive);
   if (state.past_known_by && state.past_known_by.elias) return `The signal is still repeating when you get back to the galley. The spoons are where they were, and so's yours.`;
-  let t = `The speaker in the galley has been picking it up since breakfast. It's a voice, worn nearly through. It says a few letters, and then a position, and then it starts again.
+  let t = `A voice has been coming out of the galley speaker since breakfast. It says a few letters, and then a position, and then it starts again.
 
-Mira: It isn't the vault. I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "You set us a course. Looking at this means leaving it, and that" : "Going to look"} costs fuel, and days.
+Mira: I've checked the position, and there's nothing there. ${state.flags.planet === "committed" ? "Looking at this means leaving your course, and that" : "Going to look"} costs fuel, and days.
 
-Somebody has drawn a line down the middle of the table with a wet finger. People are putting their spoons down on one side or the other.`;
-  t += go.length ? `\n\n${names(go)} ${go.length > 1 ? "have" : "has"} put ${go.length > 1 ? "theirs" : "one"} by the door, to go.\n\n${go[0] === "amara" ? `Amara: If it was us out there, love, I'd want somebody to come.` : `Sela: It is asking. I do not know what else it could be doing.`}`
-    : `\n\nThere's nothing on the side by the door. You know whose would have been there.`;
-  if (stay.length) t += `\n\n${names(stay)} ${stay.length > 1 ? "have" : "has"} put ${stay.length > 1 ? "theirs" : "one"} by the kettle, to stay.\n\n${stay[0] === "elias" ? `Elias: It gives a position, and nobody can make out the name. That's how I'd set a trap.${isAlive("amara") ? `\n\nAmara: You'd set one for your own granny.` : ``}` : `Lena: I've got enough people to keep alive.`}`;
+Somebody has drawn a line down the table.`;
+  t += go.length ? ` ${names(go)} ${go.length > 1 ? "have put their spoons" : "has put a spoon"} by the door, to go.` : ` There's no spoon on the side by the door. You know whose would have been there.`;
+  if (stay.length) t += ` ${names(stay)} ${stay.length > 1 ? "have theirs" : "has one"} by the kettle, to stay.\n\n${stay[0] === "elias" ? `Elias: No name. That's how I'd set a trap.` : `Lena: I've got enough people to keep alive.`}`;
+  if (go.length) t += `\n\n${go[0] === "amara" ? `Amara: If it was us, love, I'd want somebody to.` : `Sela: It is asking. I do not know what else it could be doing.`}`;
   return `${t}
 
 Mira: Mine's still in my cup. I'm the one who has to fly it. Where are you putting yours?`;
@@ -24,10 +24,10 @@ function signalSpoonsChoices(heardElias) {
   const amara = isAlive("amara");
   return [
     { text: "Put yours by the door. Go and look.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 },
-      reply: [`Nobody argues. Somebody picks up all the spoons together and washes them. An hour later the ship starts to lean, and the hull complains about it until supper.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel. Don't talk to me."` }] },
+      reply: [`Nobody argues. Somebody picks up all the spoons and washes them.`, { who: "mira", text: `"Drive's holding," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel."` }] },
     ...(heardElias ? [] : [{ text: "Before you put it down, hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),
     { text: "Put yours by the kettle. Hold course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 },
-      reply: [`The voice gets as far as the position again, and Mira turns the speaker down. ${amara ? `Amara takes her spoon back and wipes it on her sleeve, and she doesn't say anything.` : `Nobody touches the spoons until morning.`}`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
+      reply: [`Mira turns the speaker down. ${amara ? `Amara takes her spoon back, and she doesn't say anything.` : `Nobody touches the spoons until morning.`}`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in, so nobody reads it later and thinks we checked."` }] },
     { text: "Keep your spoon. Ask Mira what else is in the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
       reply: [{ who: "mira", text: `Mira gives it three hours of spare power. "I can read forty percent of who it is," she says. "That isn't enough to put a name to it, and I won't guess." You find the spoon in your pocket when you go to bed.` }] }
   ];
@@ -159,9 +159,9 @@ No one living claims the discovery as a conversation. The board simply reports t
       const heardElias = !!(state.past_known_by && state.past_known_by.elias);
       if (signalSpoons()) return signalSpoonsChoices(heardElias);
       return [
-        { text: "Go and look for whoever is calling.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The burn goes in as ordered. The ship leans toward the place where the voice is loudest, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding the load you asked for," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel. Don't talk to me."` }] },
+        { text: "Go and look for whoever is calling.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The ship leans toward the voice, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel."` }] },
         ...(heardElias ? [] : [{ text: "Not yet. First ask Elias who the two were.", next: "history_elias", alive: "elias" }]),
-        { get text() { return state.flags.planet === "committed" ? "Don't go. Stay on course." : "Don't go. Keep the fuel."; }, next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You log the carrier, and you don't turn. The string keeps repeating under the entry.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in the entry too, so nobody reads it later and thinks we checked."` }] },
+        { get text() { return state.flags.planet === "committed" ? "Don't go. Stay on course." : "Don't go. Keep the fuel."; }, next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You don't turn. The voice goes on repeating.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in, so nobody reads it later and thinks we checked."` }] },
         { get text() { return state.flags.planet === "committed" ? "Stay on course, and have Mira work out who it is." : "Don't go. Have Mira work out who it is."; }, next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }
       ];
     }

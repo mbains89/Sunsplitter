@@ -19,6 +19,9 @@ const SCENE_ASKS = {
     { who: "elias", say: "What do they want to hear?", answer: "Elias: Some want rules. Some want to be asked. All of them want to know which it is." },
     { who: "elias", say: "What would you do?", answer: "Elias: Rules. They wouldn't like me. They'd sleep." }
   ],
+  hydroponics: () => [
+    { who: "amara", say: "Who else works in here?", answer: "Amara: Nobody, love. It was built to feed hundreds. My whole shift's still down on the pad." }
+  ],
   seal_or_food: () => [
     { who: "elias", say: "How bad is that seal?", answer: "Elias: Bad. You can hear it whistle at night, and that's our air going. It might hold a month. It might go tonight." },
     { who: "amara", say: "How hungry are they?", answer: "Amara: Hungry enough that they've stopped talking about it, love. I don't like that. I'd sooner have them moaning." }

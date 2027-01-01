@@ -62,12 +62,12 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     text: () => {
       let t = whereToList(); // SUN-LAST-SUPPER-01: src/scenes-116.js
       const third = toldThird() ? THIRD_LATE.observation_nightshift().split("\n\n\n") : null; // what he has found, and what he asks
-      t += third ? third[0] : `Jiro has his charts out under the big window, with one small lamp. It isn't enough to work by.\n\nJiro: I always had the night shift. You could trust the instruments more when nobody was walking about.`;
+      t += third ? third[0] : `Jiro has his charts out under the big window, with one small lamp. It isn't enough to work by.`;
       // SUN-CALLBACKS-01: the dead get a final position logged. Text only; no cause named.
       const first = firstAttributableDeath();
-      if (first && leftBehind(first.who)) t += `\n\nHe turns over a chart.\n\nJiro: ${first.name}. Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date.`; // SUN-LEFT-BEHIND-01
-      else if (first) t += `\n\nHe turns over a chart.\n\nJiro: ${first.name}. Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter.`;
-      t += `\n\n${third ? third[1] : `He squares up a sheet of paper. He doesn't look at you.\n\nJiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. But it's set out the way that my section did it. I trained with seven people, and one of the seven did this. I've got a page from each of them in here.\n\nHe has his hand flat on the book, to keep it shut.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
+      if (first && leftBehind(first.who)) t += `\n\nJiro: ${first.name}. Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date.`; // SUN-LEFT-BEHIND-01
+      else if (first) t += `\n\nJiro: ${first.name}. Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter.`;
+      t += `\n\n${third ? third[1] : `Jiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. I trained with seven people, and one of the seven did this. I've got a page from each of them in here.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
       return t;
     },
     choices: [

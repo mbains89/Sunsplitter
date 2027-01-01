@@ -112,26 +112,21 @@ She holds out her hand for the pen. You give her the pen, and you keep the hand.
   // What she asks of you after that.
   prom_make_lena: { more: [
     {
-      text: () => `There's one bed in medbay that nobody's allowed to put a coat on. Lena takes you over to look at it. There's a pump next to it, with one clear tube.
+      text: () => `There's one bed in medbay that nobody's allowed to put a coat on. There's a pump next to it, with one clear tube.
 
 Lena: That's the med-loop. When somebody's going, and nothing else will hold them for an hour, that will hold them for days. We had four. This is the one that works, and it only does one person.
 
-She runs her thumb along the tube, feeling for a crack. She has done that already today. You can see where the dust isn't.
 
 Lena: So think it through, because I have. Somebody's on that. I go over in the corridor. And there's you, with your hand on the clamp.
 
 Lena: You don't take it out of them and give it to me. Will you promise me that?`
     },
     {
-      text: () => `Lena has put a strip of tape on the med-loop. ONE PERSON, it says. She's standing next to it with the roll still round her wrist.
+      text: () => `Lena has put a strip of tape on the med-loop. ONE PERSON, it says.
 
-Lena: That's so that nobody has to ask. We had four of these, and this one works. It'll hold on to somebody who's going, for as long as we can feed it. It won't hold two.
+Lena: That's so that nobody has to ask. We had four of these, and this one works. It'll hold on to somebody who's going. It won't hold two.
 
-You ask her who she's worried about.
-
-Lena: You. One day there'll be somebody on it, and I'll be on the floor. You'll be quick, and you'll be very sorry, and you'll swap us over.
-
-She tears off another strip of tape, and then she can't think what to write on it.
+Lena: One day there'll be somebody on it, and I'll be on the floor. You'll be quick, and you'll be very sorry, and you'll swap us over.
 
 Lena: I won't have it. Say that you won't.`
     }

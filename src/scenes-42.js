@@ -16,19 +16,11 @@ function windowText() {
     ration: `Under it, smaller, somebody else has put: HAS IT HAD ITS RATION.`,
     planet: `Under it, somebody else has drawn a small planet, with a face. The face isn't sure either.`
   }[state.flags.priority] || `Next to it, somebody else has put a tick.`;
-  return `Elias finds you in the observation blister. He points at the window behind you. There's writing on the glass, in grease pencil, in among the stars.
+  return `Elias finds you in the observation blister, and holds out a clean cloth. There's writing on the glass behind you, in grease pencil.
 
 WHO SAID YOU COULD, it says. ${under}
 
-Elias: It's been there since breakfast. Everybody's been in for a look. Nobody told me about it. I had to find it.
-
-He has a cloth in his hand, and it's clean.
-
-Elias: I haven't rubbed it out. If I do that, it's an answer. They're sitting up in twos, Commander. By the weekend it'll be sides.
-
-He holds out the cloth.
-
-Elias: So who did say you could?`;
+Elias: If I rub it out, it's an answer. They're sitting up in twos, Commander. So who did say you could?`;
 }
 
 const STORES_KEPT = {
@@ -70,14 +62,14 @@ registerScenes({
   bond_elias: {
     onEnter: () => laterHangSay("elias"), // SUN-FREE-TIME-AGAIN-01
     get text() {
-      return withHangNow("elias", toldAgain() ? TOLD_AGAIN.bond_elias() : `Elias doesn't do small talk. It turns out that he does do this. He has a sealed bulb of something that the ship never issued to anybody, and he has poured out two.\n\nThere's nobody else in the common area.\n\n"Rourke used to sit there, after docking runs," he says. "He'd ask me to have one with him. I said that I was on duty. I said it nineteen times. I counted them up, after."\n\nHe moves the other cup across to your side, until it's level with the edge.\n\n"You're on duty," says Elias. "I know that. I'm asking."`); // SUN-SECOND-TELLING-03
+      return withHangNow("elias", toldAgain() ? TOLD_AGAIN.bond_elias() : `Elias doesn't do small talk. He has a bulb of something that the ship never issued to anybody, and he has poured out two.\n\nElias: Rourke used to sit there, after docking runs. He'd ask me to have one with him. I said that I was on duty. I said it nineteen times.\n\nElias: You're on duty. I know that. I'm asking.`); // SUN-SECOND-TELLING-03
     },
     get choices() {
       // 0.23.3: early exit stays lead_prompt; post-vault (recovered path) returns to act3_spine_next
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
         { text: "Sit down. Drink it with him.", flag: { said_cup: "drank" }, next: "bond_elias_mending", affinity: { elias: 12 }, trust: { elias: 10 }, effects: { cohesion: 2 }, mark: { elias: "bonded" }, remember: "Elias shared a non-regulation drink and Rourke's name without demanding anything back.", get reply() { return [toldAgain() ? `Elias sits down. He looks surprised that the chair's there. It tastes of pears and paint. "He'd have been very loud about this," he says.` : `It tastes of pears and paint. Elias drinks his in two goes, and looks at the bottom of the cup. "Nineteen," he says.`]; } },
-        { text: "\"Why did you always say no?\"", flag: { said_cup: "drank" }, next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `Elias turns his cup a quarter turn. "I was security, where they picked people for the ships. I checked names against a list. You don't drink with somebody and then look them up." He drinks. "It's the same job now. The list's shorter. Sit down, Commander."` }] },
+        { text: "\"Why did you always say no?\"", flag: { said_cup: "drank" }, next: "bond_elias_mending", affinity: { elias: 8 }, trust: { elias: 8 }, effects: { cohesion: 1 }, mark: { elias: "bonded" }, remember: "Elias admitted he was selection security long before the cascade — the lists were always his language.", reply: [{ who: "elias", text: `"I was security, where they picked people for the ships," says Elias. "You don't drink with somebody and then look them up. It's the same job now. The list's shorter. Sit down, Commander."` }] },
         { text: "\"Not tonight. I'm on duty.\"", flag: { said_cup: "duty" }, next, affinity: { elias: 2 }, mark: { elias: "bond_skipped" }, reply: [{ who: "elias", text: `"Yes," says Elias. "That's how it goes." He puts a saucer over your cup, so that it will keep.` }] }
       ];
     },
@@ -132,7 +124,7 @@ registerScenes({
       if (!isAlive("mira") && miraDiedByCommanderCall()) {
         return `There's a work jacket folded up next to Elias. The cuff is torn, and there's a needle in it.\n\nHe sees you looking.\n\n"Not tonight, Commander."\n\nHe folds the jacket over the needle. You leave it there.`;
       }
-      return `You're getting up to go when Elias spreads somebody's work jacket out on the table. The cuff has come open along the old stitches.\n\n"Hold that edge, Commander."\n\nYou hold it. He puts the needle back through the same holes. His stitches are very small, and he hides the knot on the inside, where it won't catch on a hatch. Then he pulls at it with both thumbs, to see.\n\n"Do you do everybody's?" you ask him.\n\n"Only the torn ones."\n\nYou look for the list. There's always a list. There isn't one for this.\n\nHe folds the jacket with the good cuff on top. "Leave it on the chair," he says. "They'll know where to look."\n\nIt's the only job that anybody has given you lately that was finished when you'd finished it.`;
+      return `Elias spreads somebody's work jacket out on the table, and has you hold the torn cuff. His stitches are very small. He hides the knot on the inside, where it won't catch on a hatch.\n\n"Do you do everybody's?" you ask him.\n\nElias: Only the torn ones.\n\nYou look for the list. There's always a list. There isn't one for this.`;
     },
     get choices() {
       return [{ text: "Return to the ship's work.", next: state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt" }];
@@ -275,15 +267,17 @@ By the end of the watch, everybody knows that you asked. Nobody knows which thre
 You can turn off everything that people would only miss. Or you can burn the drive capacitors, and nobody goes without anything until the day you need the drive.`;
       return `Mira has the cover off the breakers. The power is swinging, and it'll drop the whole ship inside a week.
 
-"The cure is to turn off eleven percent," she says. "It's the blister, half the lamps, and the daylight panels. I came to do it at six this morning.${isAlive("sela") ? ` The panel was running its sunrise. Sela was in front of it with her eyes shut, and one hand up, to feel whether it was warm." She looks at the breaker. "It isn't. I went away again.` : ` I went away again.`} I'd like it to be an order."
+Mira: The cure is to turn off eleven percent: the blister, half the lamps, and the daylight panels. I'd like that to be an order.${isAlive("sela") ? `
 
-Or she can burn the drive capacitors, and everybody keeps their lights.\n\nMira: Those capacitors are also what I need if we ever want the whole of the drive back.`;
+Mira: I came to do it at six. Sela was in front of the panel with her eyes shut, to feel whether it was warm. It isn't. I went away again.` : ``}
+
+Mira: Or I burn the drive capacitors. Everybody keeps their lights, and we never get the whole drive back. Which is it?`;
     },
     get choices() {
       return [
-        { text: isAlive("sela") ? "Turn off the lamps, and tell Sela yourself." : "Make it an order. Turn it off.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "sela", text: `You get there before six, and you tell her. Sela looks at the panel for some time. "I would like to be the one who does it," she says. "It should be somebody who was fond of it." She lets it get as far as noon.` }, `By the next shift, somebody has taped a printed photograph of stars over the dead panel in the blister.`] },
-        { text: "Use the drive's spare parts. Everybody keeps their lights.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `Mira puts the capacitors in one at a time, and she writes down the serial number of each one before it goes. "Everything's running," she says. "There's one short burn left in the drive, if I'm lucky. Write down that I told you."` }, { who: "sela", text: `At six the next morning the sun comes up in the corridor, on time.` }] },
-        { text: "Ask Mira for another way, even if it's risky.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira's third way is a cross-tie through the dead relay aft, and it runs hotter than it's meant to. "It carries ninety percent of the load on forty percent of the margin," she says. "Somebody has to look at it every two hours, day and night." There's a list by the door for who does it. She has written MIRA in all the boxes.` }] }
+        { text: isAlive("sela") ? "Turn off the lamps, and tell Sela yourself." : "Make it an order. Turn it off.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "sela", text: `You get there before six, and you tell her. "I would like to be the one who does it," says Sela. "It should be somebody who was fond of it."` }] },
+        { text: "Use the drive's spare parts. Everybody keeps their lights.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `"Everything's running," says Mira. "There's one short burn left in the drive, if I'm lucky. Write down that I told you."` }, { who: "sela", text: `At six the next morning the sun comes up in the corridor, on time.` }] },
+        { text: "Ask Mira for another way, even if it's risky.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira runs a cross-tie through the dead relay aft. "Somebody has to look at it every two hours, day and night," she says. There's a list by the door. She has written MIRA in all the boxes.` }] }
       ];
     }
   },
@@ -311,27 +305,27 @@ Or she can burn the drive capacitors, and everybody keeps their lights.\n\nMira:
     get text() {
       const f = state.flags, who = storesKeepers();
       // SUN-GRIPPING-ALARMS-01: it's Elias who has walked past it, hungry, every night.
-      let t = isAlive("elias") ? `Elias shuts the door behind him before he says it. He has never done that.\n\n"Two people are keeping food back," he says. "I go past both of them on my rounds, every night. I'm hungry then. I haven't touched it. I'd like to know if that was stupid."\n\n` : ``;
+      let t = isAlive("elias") ? `Elias shuts the door behind him before he says it.\n\nElias: Two people are keeping food back. I go past both of them on my rounds, every night. I'm hungry then. I haven't touched it. I'd like to know if that was stupid.\n\n` : ``;
       t += who.length === 2 ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}` : `Two people have been holding back a little food.`;
-      t += ` ${f.priority === "ration" ? `You wrote the notice yourself. No private stores, it says. They've both read it.`
-        : f.planet === "committed" ? `They're putting it by for when you get there. Fourteen months is a long time to share a thing.`
+      t += ` ${f.priority === "ration" ? `NO PRIVATE STORES, says your notice. They've both read it.`
+        : f.planet === "committed" ? `They're putting it by for when you get there.`
           : `It wouldn't feed the ship for a morning.`}`;
-      if (isAlive("elias")) t += `\n\n"${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}I can take it, and make an example," says Elias. "Or we didn't notice. Or you can put it to them yourself, all at once."`;
-      const last = {
-        together: `You said that this crew would hold together. You hadn't thought that it would come down to this.`,
-        hard: `There are six rules on the wall, and your name is under them.`,
-        watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One" : "Each"} of the two was on his list already. He hasn't said so. He has only waited a moment, in case you do.` : ``
+      const order = {
+        together: `You said that this crew would hold together.`,
+        hard: `There are six rules on the wall, signed by you.`,
+        watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One of them was" : "They were both"} on his list already.` : ``
       }[f.leadership];
-      return last ? `${t}\n\n${last}` : t;
+      if (order) t += `\n\n${order}`;
+      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}Do I take it off them?` : t;
     },
     get choices() {
       const who = storesKeepers();
       const each = n => Object.fromEntries(who.map(k => [k, n]));
       const items = who.map(k => STORES_KEPT[k].item).join(", and ");
       return [
-        { text: "Take the food. Nobody keeps their own.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, trust: each(-6), reply: [`${isAlive("elias") ? "Elias does it" : "It's done"} at the evening meal, in front of everyone, and nobody raises their voice.`, ...(items ? [`${items}. They look very small on the big table. "Ship's stores," says ${isAlive("elias") ? "Elias" : "somebody"}. Nobody touches them for an hour.`] : [])] },
+        { text: "Take the food. Nobody keeps their own.", next: "coolant_trade", effects: { supplies: 6, cohesion: -9, integrity: 1 }, flag: { stores: "seize" }, lean: { future: 2 }, trust: each(-6), reply: [`${isAlive("elias") ? "Elias does it" : "It's done"} at the evening meal, in front of everyone.`, ...(items ? [`${items}. They look very small on the big table. Nobody touches them for an hour.`] : [])] },
         { text: "Let them keep it, and say nothing.", next: "coolant_trade", effects: { cohesion: 3, supplies: -3 }, flag: { stores: "ignore" }, lean: { living: 1 }, trust: each(4), reply: [{ who: "elias", text: `"Notice what?" says Elias. On his next round he goes past both of the hatches, and he doesn't turn his head. You can hear his stomach from the end of the corridor.` }] },
-        { text: "Tell everybody, and let them vote on it.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`It takes forty minutes and gets louder than you'd expected: rations by need, rations by work, rations by nobody's business. The vote is for one common store. One hand stays down, and nobody looks to see whose.`, { who: "elias", text: `Elias gets his supper that night with everybody else's. Somebody has given him the big spoon. He looks at it for a while, and then he eats every bit of it, standing up.` }] },
+        { text: "Tell everybody, and let them vote on it.", next: "coolant_trade", effects: { cohesion: 6, supplies: 2, integrity: -1 }, flag: { stores: "vote" }, reply: [`It takes forty minutes, and it gets loud. The vote is for one common store. One hand stays down, and nobody looks to see whose.`, { who: "elias", text: `Somebody gives Elias the big spoon. He eats every bit of it, standing up.` }] },
         ...talkOffer("stores")
       ];
     }

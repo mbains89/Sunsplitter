@@ -166,8 +166,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       if (debt.length) {
         // SUN-WEAKEST-TEN-01: the others can be heard not saying it, and then one of them does.
         const who = debtSpeaker(debt), rest = debt.filter(key => key !== who && key !== "tomas" && !state.romance[key]);
-        t += `Not everybody is pleased. You had time for one person, and it wasn't them.`;
-        if (rest.length) t += `\n\n${whatRemainsJoinNames(rest)} ${rest.length > 1 ? "say" : "says"} good morning to the table, and not to you.`;
+        t += `Not everybody is pleased. You had time for one person, and it wasn't them.${rest.length ? ` ${whatRemainsJoinNames(rest)} ${rest.length > 1 ? "say" : "says"} good morning to the table, and not to you.` : ``}`;
         if (who) t += `\n\n${DEBT_ASKS[who].asks}`;
       } else {
         t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody else says a word about it. They're all very polite, and the talk stops when you sit down.`;
@@ -188,7 +187,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       return [
         ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
         { text: "Don't explain yourself. It's nobody else's business.", flag: { said_door: "data" }, next, reply: says("data") || [`You go to work. You can see who looks up when you pass, and who doesn't. By the next watch it's only one more thing that everybody knows.`] },
-        { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, with the cover off and your sleeves pushed back, where anybody can see.`, ...(says("panel") || [{ who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }])] }
+        { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, where anybody can see.`, ...(says("panel") || [{ who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }])] }
       ];
     }
   },

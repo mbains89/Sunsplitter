@@ -35,13 +35,11 @@ Sela: I asked how many people there had been on her ship, and she told me. I had
     ask: `Sela: You are awake. Is that our fault, and do we have to stop?`
   }),
 
-  aftermath_seal: () => `You find Elias at a hatch that passed its inspection this morning. He signed for it himself. He has the wheel in both hands all the same, and he's leaning on it.
+  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. He has the wheel in both hands. He gets another quarter turn out of it.
 
 Elias: I had ninety seconds on the launch pad, and then I was to shut the door on whoever was left. There were ten still on the clock when I did it.
 
-He gets another quarter turn out of it. There was never a quarter turn in it.
-
-Elias: They'd come right up to the glass. Four of them, I knew. The rest I'd only have known to nod to. That's all there is. I don't have a second page.`,
+Elias: They'd come right up to the glass. Four of them, I knew. That's all there is. I don't have a second page.`,
 
   offshift_open: () => {
     let t = `Nothing is on fire. You check, and then you check the thing that tells you. The board gives you an hour, and it doesn't say what for.\n\n`;

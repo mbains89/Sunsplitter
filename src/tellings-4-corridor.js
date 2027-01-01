@@ -26,9 +26,9 @@ He wriggles his toes, and he waits, as if there might be all evening.`}`,
   prom_make_tomas: () => {
     let t = `${bayBare() ? "Tomas is picking the dead sprouts out of a tray, one at a time. He says sorry to them, and puts them in a tin." : "Tomas is taking out every other sprout, so that the ones in between have room. He says sorry to them, and puts them in a tin."}
 
-Tomas: It was the seed or me, out there in the annex. I did it with a pencil, every morning. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
-    if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So you lied for me, and now there's two of us in it. I'm not asking the Commander, then. I'm only asking you.`;
-    return t + `\n\nHe puts the lid on the tin, and he looks at that instead of at you.\n\nTomas: One day you'll have to choose like that, and it'll be all of us. Which would you save, the people or the vault?`;
+Tomas: It was the seed or me, out there in the annex. You'll have noticed that I'm here, and a third of the seed isn't. I was hungry, and I decided it.`;
+    if (state.flags.manifest_lie) t += `\n\nTomas: And you wrote down that the breach got it. So you lied for me, and now there's two of us in it.`;
+    return t + `\n\nTomas: One day you'll have to choose like that, and it'll be all of us. Which would you save, the people or the vault?`;
   },
 
   competence_watch: () => {

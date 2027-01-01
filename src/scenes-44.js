@@ -14,11 +14,11 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.prom_make_tomas(); // SUN-SECOND-TELLING-03
       let t = `${bayBare() ? "Tomas is going through an empty tray, in case something lived. Nothing did. He puts the dead sprouts in a tin." : "Tomas is thinning sprouts into a tin, for his supper, because nothing green dies twice on his watch."}
 
-Tomas: In the annex I did the arithmetic every day. The vault on one side, and me on the other. I know exactly what I decided, because I'm standing here, and a third of the seed isn't.`;
+Tomas: In the annex I did the arithmetic every day, the vault on one side and me on the other. I know what I decided, because I'm standing here, and a third of the seed isn't.`;
       if (state.flags.manifest_lie) {
-        t += `\n\nTomas: You logged my hunger as breach loss. I carry that with you now. So this is me asking the one who shares my books, not the Commander who keeps them.`;
+        t += `\n\nTomas: You logged my hunger as breach loss. So this is me asking the one who shares my books, not the Commander who keeps them.`;
       }
-      t += `\n\nHe sets the tin down.\n\nTomas: One day you'll have to choose like that, with all of us in it. Who comes first, us or the vault?`;
+      t += `\n\nTomas: One day you'll have to choose like that, with all of us in it. Who comes first, us or the vault?`;
       return t;
     },
     choices: [
@@ -60,13 +60,13 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
       if (!isAlive("elias") || state.promises.elias) return state.flags.signal ? "vault_voice" : "transmission";
     },
     get text() {
-      let t = `Elias is down at the Deck Four seal with a hand lamp, and his ear against the frame. Four of his people were on the other side when he shut it, on the day you left.`;
+      let t = `Elias has his ear to the Deck Four seal. Four of his people were on the other side when he shut it.`;
       if (state.flags.ship_memory) {
-        t += `\n\nElias: The ship kept what was said at this door. Now it's putting it back together. It gave back three pieces last night. Half a voice. Half of a crew list. I don't know what the other one is.`;
+        t += `\n\nElias: The ship kept what was said at this door. Now it's putting it back together. It gave back half a voice last night, and half of a crew list.`;
       } else {
-        t += `\n\nElias: The ship kept what was said at this door that day, when the boarding tube was still on the other side of it. Now it's coming out as records. Pieces of them. Nobody built it to do that.`;
+        t += `\n\nElias: The ship kept what was said at this door that day. Now it's coming out as records. Pieces of them. Nobody built it to do that.`;
       }
-      t += `\n\nHe turns the lamp off.\n\nElias: There are four names of mine in there somewhere. If it gives one back, I don't want to read it off a notice.\n\nHe'd like to be told first, and he isn't going to ask. What do you say?`;
+      t += `\n\nElias: There are four names of mine in there. If it gives one back, I don't want to read it off a notice.\n\nHe'd like to be told first, and he isn't going to ask. What do you say?`;
       return t;
     },
     choices: [
@@ -108,13 +108,13 @@ You say that you know what first means. He goes off down the corridor, at the sa
     get text() {
       let t = `Sela is adjusting her lamp. She turns the collar by a very small amount, and looks at the wall, and turns it back.
 
-Sela: I have been watching people go past the vault. They go without things for what is in it, and they cannot be angry with it. So one day they will need somebody else to be angry with.
+Sela: People go without things for what is in the vault, and they cannot be angry with it. So one day they will need somebody else to be angry with.
 
 Sela: I am the nearest. I paint circles on the walls, and nobody can say what they are for.`;
       if (state.flags.sela_vault_vow === "accepted") {
-        t += `\n\nSela: You have promised that you will not use your rank to put me inside the vault. I am speaking now of the other direction. One day a number of people may ask you to put me out.`;
+        t += `\n\nSela: You have promised that you will not use your rank to put me inside the vault. I am speaking now of the other direction.`;
       }
-      t += `\n\nShe sets the lamp to yellow.\n\nSela: It is not today. But when they want somebody to blame, will you let them have me?`;
+      t += `\n\nSela: It is not today. But when they want somebody to blame, will you let them have me?`;
       return t;
     },
     choices: [
@@ -152,13 +152,11 @@ She isn't angry. She goes back to the lamp, and turns the collar by a very small
     onEnter: () => {
       if (!isAlive("mira") || state.promises.mira) return "pursuit_window";
     },
-    text: () => `Mira has a panel open, and a printout taped up next to it. She has her sleeve rolled up, and there's a bruise the whole way round her arm.
+    text: () => `Mira has a printout taped up next to an open panel. There's a bruise the whole way round her arm.
 
 Mira: Junction eleven shut at 0413, with me in the door. There's a safety rule. It had decided that I was the fault.
 
-Mira: A committee wrote that, eight years before any of this, and they're all dead. At 0446 I got the door open my way. It checks my work twice. It never checks theirs.
-
-She has gone quite pink.
+Mira: A committee wrote that, and they're all dead. It checks my work twice. It never checks theirs.
 
 Mira: So who decides what happens to us? The people who built her, or the people in her?`,
     choices: [

@@ -8,22 +8,18 @@ Object.assign(TOLD_AGAIN, {
     if (state.past_known_by && state.past_known_by.elias) {
       return `The voice on the radio is still going when you get back, the same few letters and the same position. Nobody has touched it. Somebody has put a cup of something down next to it.`;
     }
-    const know = f.planet === "committed" ? "You gave us a course. Going to look means coming off it, and it" : "Going to look";
+    const know = f.planet === "committed" ? "Going to look means coming off your course, and it" : "Going to look";
     if (isAlive("jiro")) return `Jiro has heard somebody calling on the radio. He has written it on a card, because he didn't want to say it in the corridor. HUMAN VOICE, it says. REPEATING. NOT US.
 
-Jiro: It says some letters, and then it gives a position. There's nothing at the position, on any chart that I have.
-
-Jiro: To go and look is fuel and days, and we wouldn't get them back.
+Jiro: It gives a position, and there's nothing there, on any chart that I have. To go and look is fuel and days, and we wouldn't get them back.
 
 Jiro: It may be somebody who needs help. It may be somebody who's looking for us. Do we go?`;
     if (isAlive("mira")) return `${{
-      burn: `You left Mira no drive to look after, so she has been listening to the radio. She hands you the headset.`,
-      risk: `Mira has been listening to the radio on her way between two jobs. She hands you the headset.`
-    }[f.power] || `Mira has been listening to the radio. She hands you the headset, to see whether you hear it, too.`} It's a voice, very faint. It says some numbers, and then it says them again.
+      burn: `You left Mira no drive to look after, so she has been listening to the radio.`,
+      risk: `Mira has been listening to the radio, in between two jobs.`
+    }[f.power] || `Mira has been listening to the radio.`} It's a voice, very faint, saying the same numbers over and over.
 
-Mira: It's a person. It isn't an echo of us. I checked for us first. The numbers are a position, and there's nothing there on any chart.
-
-Mira: ${know} costs fuel, and days, and we wouldn't get them back.
+Mira: It's a person, and it isn't us. The numbers are a position, and there's nothing there. ${know} costs fuel and days that we won't get back.
 
 Mira: It could be somebody who needs help. It could be somebody who's looking for us. Do we go?`;
     return `The receiver has found something, and there's nobody on watch to tell. It's a voice, or it was one once. It says a few letters and a position, and then it says them again. There's nothing at that position on any chart you've got.
@@ -216,19 +212,13 @@ They're at the back of the commissioning log. She has marked the place with a fe
     return t;
   },
 
-  bond_elias: () => `Elias has put two cups out in the common area. One of them is where he sits. The other one is where you'd have to sit, if you sat.
+  bond_elias: () => `Elias is standing behind his own chair. He has put two cups out, and a bulb of something with a customs stamp on it, and no label.
 
-There's a bulb of something next to them with a wax seal on it, and a customs stamp, and no label.
+Elias: I confiscated it, from Rourke. He said that we'd open it when I had an evening off. I told him that I didn't have those.
 
-"I confiscated it," he says. "From Rourke. He said that we'd open it when I had an evening off. I told him that I didn't have those."
+Elias: That was his seat. He'd bang the table and tell me that the ship was going to outlive the lot of us. He was right about one of us.
 
-He breaks the seal and pours. He's very exact about it. He bends down to see that they're level.
-
-"That was his seat," he says. "He'd bang the table and tell me that the ship was going to outlive the lot of us." He looks at the table. "He was right about one of us."
-
-He hasn't sat down. He's standing behind his own chair, with both hands on the back of it.
-
-"I'm not off until six," says Elias. "I think that somebody has to tell me."`,
+Elias: I'm not off until six. I think that somebody has to tell me.`,
 
   bond_elias_mending: () => {
     if (!isAlive("mira") && miraDiedByCommanderCall()) return `Elias has the mending box open on the next chair, so that nobody can sit there. The jacket on top of it has a torn cuff. He has threaded the needle, and that's as far as he's got.
@@ -238,15 +228,13 @@ He puts the lid on when he sees you.
 "It'll keep," he says.
 
 You say good night. He says it too, a little late.`;
-    return `"One more thing," says Elias, and he lifts a biscuit tin down from the shelf. There are no biscuits in it. It's all thread.
+    return `Elias lifts a biscuit tin down from the shelf. There are no biscuits in it. It's all thread.
 
-He has somebody's work jacket, and one of the cuffs has come away. You hold it flat for him. It takes a quarter of an hour, and he doesn't talk while he's sewing. Your thumb gets stitched to the jacket once, very lightly. He says that it happens.
+He mends the cuff of somebody's work jacket, and you hold it flat for him. Your thumb gets stitched to it once, very lightly. He says that it happens.
 
-"Whose is it?" you ask him.
+He looks inside the collar for whose it is. The name has been washed out.
 
-He looks inside the collar, where the name ought to be, and then he shows you. It has been washed out. "Medium," he says. "They'll find it."
-
-He bites the thread. He puts the jacket over the back of the chair by the hatch, with the mended cuff showing.`;
+Elias: Medium. They'll find it.`;
   },
 
   // SUN-SECOND-TELLING-02: the boots first, or the needle first.
@@ -421,13 +409,11 @@ Object.assign(TOLD_THIRD, {
     if (state.past_known_by && state.past_known_by.elias) {
       return `You go back to the signal, and it's just where you'd left it, telling an empty room the same few letters and the same place. The log's open next to it. There's a line on the page for your order, and there's nothing on the line.`;
     }
-    if (isAlive("jiro")) return `Jiro asks you to sit down. He has never asked anybody to sit down. He turns the speaker round so that it's facing you. It's faint. There are some letters, and there's a position, and then there are the same letters.
+    if (isAlive("jiro")) return `Jiro asks you to sit down. He has never asked anybody to sit down. Then he turns the speaker to face you. It's faint. There are some letters, and there's a position, and then there are the same letters.
 
-Jiro: That's a person, or it was made out of one. It isn't us, and it isn't the vault. I've looked up the position on every chart aboard, and it's empty.
+Jiro: That's a person, or it was made out of one. The position's empty, on every chart aboard. If we go, it's fuel and it's days, and we don't get those again.
 
-He turns it down, but not off.
-
-Jiro: If we go, it's fuel and it's days, and we don't get those again. If we don't go, it carries on, and I'll know that it's carrying on.
+Jiro: If we don't go, it carries on, and I'll know that it's carrying on.
 
 Jiro: It might not be anybody friendly. I'd sooner say that now. What shall I plot?`;
     if (isAlive("mira")) return `${{
@@ -435,11 +421,9 @@ Jiro: It might not be anybody friendly. I'd sooner say that now. What shall I pl
       risk: `Mira has the cross-tie in one ear, and something else in the other. She takes that one out, and gives it to you.`
     }[f.power] || `Mira has turned off everything in the room that hums. She holds up one finger. After a while you can hear it, too.`} It's a few letters, and then a position, very faint. Then it's the same letters.
 
-Mira: It's somebody. It isn't ours, and it isn't the vault's. The position's real enough. I've looked, and there isn't anything at it.
+Mira: It's somebody, and it isn't ours. There isn't anything at the position. I've looked. ${f.planet === "committed" ? "Going means coming off the course that you gave us. That's fuel, and that's days" : "Going is fuel, and it's days"}, and it's all spent for good.
 
-She has ruled two columns on the back of a work order. One says GO, and it's full. The other says DON'T GO, and there isn't anything in it.
-
-Mira: ${f.planet === "committed" ? "We'd be coming off the course that you gave us. That's fuel, and that's days" : "That's fuel, and that's days"}, and it's all spent for good.
+She has ruled two columns on the back of a work order. One says GO, and it's full. The other says DON'T GO, and it's empty.
 
 Mira: I've been at the other column for an hour. What do I put? Do we go?`;
     return `There's something on the receiver. It's been there for days, by the look of the log, and nobody was listening. It's a few letters and a position, in what used to be a voice. You look up the position, and it's empty.
