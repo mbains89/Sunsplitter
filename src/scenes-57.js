@@ -97,7 +97,7 @@ registerScenes({
         reply: [`It goes up on the duty board. TEN ON SCRAP BEFORE YOU TOUCH A WALL. By the end of the shift there's yellow on the kettle, and on the ladder, and on the back of nearly everybody's neck.`] },
       { text: "Go round Sela's tonight, when nobody's about, and smudge them.", next: "circle_brush", flag: { circle_rule: "thumb" },
         reply: [`You do it with your thumb, out of her own tin of yellow. At number fourteen, at two in the morning, Sela's on her knees with a lamp.`,
-          { who: "sela", text: `"I have been here for an hour," she says. "I cannot make myself." She shuts her eyes. "Please."` }] }
+          { who: "sela", text: `"I have been here for an hour," says Sela. "I cannot make myself." She shuts her eyes. "Please."` }] }
     ]
   },
 

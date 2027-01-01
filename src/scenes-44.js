@@ -132,7 +132,7 @@ Sela: I am the nearest. I paint circles on the walls, and nobody can say what th
     get text() {
       if (!isAlive("sela")) return `The lamp finishes its cycle alone.`;
       return state.promises.sela === "made"
-        ? `"I do not keep many of the things that people say to me," she says. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
+        ? `"I do not keep many of the things that people say to me," says Sela. "I will keep that one. I will put it with the seeds, where it is cold, and I will know which drawer it is in."`
         : `"I see," says Sela. "Thank you. It is better to know what to pack."
 
 She isn't angry. She goes back to the lamp, and turns the collar by a very small amount, and looks at the wall.`;

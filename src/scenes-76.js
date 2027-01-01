@@ -96,7 +96,7 @@ It's a recording. It's a man's voice, quite calm, and very loud. It's coming thr
       { text: "Answer it.", next: "vess_boarding", flag: { collar_end: "answered" },
         reply: [`You find the frequency, and you give the name of your ship. You say that you're here. It stops in the middle of a word.`, `Nobody moves. On the other side of the hatch you hear somebody sit down on the floor.`] },
       { text: "\"Vess. Do you want to do it?\"", next: "vess_boarding", effects: { supplies: -1, cohesion: 4 }, flag: { collar_end: "hers" }, lean: { living: 1 },
-        reply: [`"It has to be somebody else," she says. "I've tried." So you hold your radio up against hers, and she says it, and it's your ship's voice that it hears. It stops.`] },
+        reply: [`"It has to be somebody else," says Vess. "I've tried." So you hold your radio up against hers, and she says it, and it's your ship's voice that it hears. It stops.`] },
       { text: "Pull its cell. We can use it.", next: "vess_boarding", effects: { integrity: 5, cohesion: -2 }, flag: { collar_end: "pulled" }, lean: { future: 1 },
         reply: [`It runs down like a toy. The last thing that it says is DAWN. "Oh," says Vess, on the radio. Then she tells you which way the clips go.`] }
     ]

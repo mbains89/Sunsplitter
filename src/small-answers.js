@@ -136,7 +136,7 @@ const SMALL_ANSWERS = {
     mending: `A pair of reading glasses has a new hinge on them. "I've put up a notice," says Mira. "I think that whoever it is can't read it."` } },
   door: { at: ["course_men", "course_open", "corridor"], lines: { // debt_notice
     door: `The pressure door that you mended opens all the way now. People have started holding it for each other. It doesn't need it.`,
-    panel: `Somebody has the cover off the next junction panel along, in the common corridor, with their sleeves pushed back. They've left room on the deck for you to sit.`,
+    panel: `Somebody has the cover off the next junction panel along, in the common corridor. They've left room on the deck for you to sit.`,
     data: `The pressure door on the spine still sticks at half open. Everybody has learned to go through it sideways. Nobody has brought it up with you.` } },
   count: { who: ["amara"], at: ["corridor"], when: () => !state.flags.manifest_exposed, lines: { // act2_tether_lie
     told: `"You told me I'd counted right, love," says Amara, going by with a crate. "You could say it again some time with the door open."`,

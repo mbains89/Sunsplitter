@@ -73,7 +73,7 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
       { text: "Shut the bay. Let the seedlings burn.", next: "lives_back", effects: { supplies: -6 }, requires: { supplies: { min: 6 }, ...willDo("amara") }, flag: { wire: "shut" }, trust: { amara: 3 }, affinity: { amara: -4 }, remember: "Amara had taken the wire off the fire alarm. You shut the bay on the fire, and on her seedlings.",
         reply: [{ who: "amara", text: `You have to pull her out by the belt. You watch through the glass, for four minutes. "They'd only just come up," says Amara.` }] },
       { text: "Open the duct to space.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { wire: "space" }, trust: { amara: 5 }, remember: "Amara had taken the wire off the fire alarm. You blew the fire out into space, and some of the ship went with it.",
-        reply: [{ who: "amara", text: `The fire goes out into the dark in two seconds, and so does the duct. "It's as well I'd hold of the shelf," she says.` }] },
+        reply: [{ who: "amara", text: `The fire goes out into the dark in two seconds, and so does the duct. "It's as well I'd hold of the shelf," says Amara.` }] },
       { text: "Wake everybody. Wet blankets, now.", next: "lives_back", effects: { cohesion: -3 }, flag: { wire: "woke" }, affinity: { amara: 4 }, remember: "Amara had taken the wire off the fire alarm. Everybody helped to put the fire out, and then she told them.",
         reply: [{ who: "amara", text: `They all come in their socks, with whatever was on their beds. It takes ten minutes. Nobody asks how it started. "It was me," Amara tells them, all the same.` }] },
       ...ownOpinionChoice("amara")
