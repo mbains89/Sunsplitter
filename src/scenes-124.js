@@ -203,7 +203,7 @@ Four centimeters. Behind her a light on the board goes from green to amber, and 
 
 You do a whole bed between you, on your knees, from opposite ends. She tells you about a cow that she knew. She tells you that you hold a trowel like somebody signing a treaty, and that it's no wonder the beans are frightened of you.
 
-"I hold it like a commander."
+You: I hold it like a commander.
 
 "Is that what that is?" says Amara. "God help us."
 

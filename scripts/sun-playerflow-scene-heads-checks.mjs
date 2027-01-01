@@ -34,7 +34,7 @@ const QUIET = /^(romance_.*|pursuit_.*_sex|baths_hour|baths_slow|suite_night|ves
 const silent = out.silent.filter(id => !QUIET.test(id));
 assert.deepEqual(silent, [], "a decision needs its question: in its last line, or third in its heading (src/scene-heads.js)");
 // These only pass the player on, or are told at the top of the next screen.
-const BARE = /^(act3_crisis_router|ending_check|before_.*|event_before|.*_back|rooms_on|observation_nightshift_leave|prom_r_.*|amara_page_reply|pair_shield_cold|records_changeorders_after|sela_past_amber_reply|sunlamp_late|vess_item_two_logged)$/;
+const BARE = /^(act3_crisis_router|ending_check|before_(?!late).*|.*_back|rooms_on|observation_nightshift_leave|prom_r_.*|amara_page_reply|records_changeorders_after|sela_past_amber_reply|vess_item_two_logged)$/;
 const heads = new Set(out.heads.map(([id]) => id));
 const missing = out.scenes.filter(id => !heads.has(id) && !BARE.test(id));
 assert.deepEqual(missing, [], "a new scene needs a line in src/scene-heads.js");

@@ -20,7 +20,7 @@ const MIRROR_WINDOWS = {
   lena: `Lena's is the medbay, and the lamp in it is on. "I look busy," she says.`,
   elias: `Elias finds every hatch before he finds a window.`,
   mira: `Mira is looking at the drive bell. "She's not straight," says Mira. "I've known it for months. It's quite another thing to see it."`,
-  amara: `Amara's is a long green smear low down on the side. "Would you look at that," she says. "We're growing."`,
+  amara: `Amara's is a long green smear low down on the side. "Would you look at that," says Amara. "We're growing."`,
   sela: `Sela can see one of her circles, through the glass of the second gallery. It's very small, and it's the only yellow thing there is.`,
   tomas: `Tomas has found the galley. Somebody has left a cloth hanging out of a drawer. "I'll be told about that," he says.`,
   jiro: `Jiro finds the place on the spine where the blister used to be joined on. He looks at it for just as long as he needs to.`

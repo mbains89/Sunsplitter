@@ -59,7 +59,7 @@ There's a pause.
 
 "Hello. I'm Vess. No. Hello! I'm Vess." Somebody clears her throat. "Vess. Dawnbreak. Comms. How do you do." There's a longer pause. "Nobody says how do you do."`;
       if (isAlive("amara")) t += `\n\nAmara has both hands over her face. "Oh, love," she says into them.`;
-      if (isAlive("mira")) t += `\n\nMira's finger is on the switch. She hasn't pressed it. "I do that," she says, to nobody. "Before meetings."`;
+      if (isAlive("mira")) t += `\n\nMira's finger is on the switch. She hasn't pressed it. "I do that," says Mira, to nobody. "Before meetings."`;
       if (isAlive("tomas")) t += `\n\n"I had one ready as well," says Tomas. "I'd been working on it for weeks. Then the hatch opened, and I told you to count the trays."`;
       if (!["amara", "mira", "tomas"].some(isAlive)) t += `\n\nYou look at the switch. It's a perfectly good switch. You've been standing in front of it for quite a while.`;
       return t;

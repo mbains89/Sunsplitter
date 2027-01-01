@@ -26,7 +26,7 @@ const RADIO_SPOOLS = {
 
 "Year three," Vess says. "Four days I answered that. Protocol three, twice a watch. I had my boots on the whole time, in case somebody came."
 
-"What was it?"
+You: What was it?
 
 "A pipe. Cooling." She listens to it a little longer, with her head on one side. "I kept answering. It was very regular company."`
   },
@@ -159,7 +159,7 @@ You sit. After a while she reaches under the console and brings out a rack of sp
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: () => [`Vess goes round with the microphone held out in front of her like a lit match. "Say anything," she tells them. "It's for level."`,
       ...Object.keys(RADIO_VOICES).filter(isAlive).map(who => RADIO_VOICES[who]),
-      `She does her own last, at the console, facing away from you. "Vess. Comms." The needle waits. "Crew of this ship," she says, and stops the spool.`].join("\n\n"),
+      `Vess does her own last, at the console, facing away from you. "Vess. Comms." The needle waits. "Crew of this ship," says Vess, and stops the spool.`].join("\n\n"),
     choices: [
       { text: "Watch her write the label.", next: "act3_spine_next", reply: [{ who: "vess", text: `She writes the date. Then she writes everybody's name, small, to get them all on.` }] }
     ]

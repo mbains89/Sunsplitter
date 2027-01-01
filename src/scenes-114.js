@@ -68,6 +68,7 @@ You stay with him. It takes twelve minutes.
   },
 
   event: {
+    head: "On every screen | The ship asks your security question || What do you answer?",
     image: "images/observation_bridge_alt_2.jpg",
     text: () => `It comes up on every screen at once.
 
