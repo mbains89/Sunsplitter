@@ -87,7 +87,7 @@ else {
     await take(); await work(600); await send("touchCancel"); await page.clock.runFor(9000); assert.equal(await at(), "act2_tether_hand_elias", "the phone took it away");
     await take(); await work(20000); await send("touchEnd"); assert.equal(await at(), "act2_tether_dock", "pulled in to the end"); assert.ok(!await pad.isVisible(), "still there on the next screen");
     await start("act2_tether_hand_mira"); await take(); await work(2400); await send("touchEnd"); await page.clock.runFor(4000);
-    assert.equal(await at(), "act2_tether_dock"); assert.match(await page.locator("#story").innerText(), /what it weighs/, "letting go");
+    assert.equal(await at(), "act2_tether_dock"); assert.match(await page.locator("#story").innerText(), /why I'm cross|by herself/, "letting go");
     for (const path of ["breath", "custody"]) {
       const self = { press: "self", press_who: "amara", press_how: "asked", path };
       await start("press_in", self); await take(); await work(22000); await send("touchEnd"); assert.equal(await page.evaluate(() => state.flags.press_held), "all", `${path}: to the end`);

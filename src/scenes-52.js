@@ -2,6 +2,17 @@
 // 0.28.1c size hygiene. Pure mechanical. crewpairs: pairs + warmth
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-EVERY-SCENE-03: four of them speak at supper. Whoever has something of this run to say is one of them (voicesInTurn, src/state.js).
+// SUN-WEAKEST-TEN-01: Elias does the berth row by ear at four in the morning, and there's music in it now.
+function musicAsked() { return isAlive("elias") && !nearlyAlone(); }
+// SUN-WEAKEST-TEN-01: somebody has to be on watch while the rest of them eat, and it's the one who never sits down to it.
+const MEAL_WATCH = ["elias", "mira", "jiro", "vess", "sela", "lena"];
+function mealWatch() { return nearlyAlone() ? "" : MEAL_WATCH.find(isAlive) || ""; }
+function mealAsks() {
+  const who = mealWatch(), name = who && crewFirstName(who), he = ["elias", "jiro"].includes(who);
+  if (!who) return "";
+  return "\n\n" + (toldAgain() ? `Tomas: ${name} goes up on watch in five minutes, and that's another supper eaten standing up. There's one place left on this bench, and there are two of you. Who has it?`
+    : `Tomas: It's ${name}'s watch again in five minutes, and ${he ? "he" : "she"} hasn't once sat down to ${he ? "his" : "her"} supper in here. I've kept a place for you as well. Who goes?`);
+}
 function mealVoices(say) { return voicesInTurn(say, 4, [livesMealLine() && "elias", /pepper/.test(say.amara) && "amara"]); }
 
 registerScenes({
@@ -372,12 +383,20 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       if (isAlive("amara")) say.amara = `Amara's watching who passes what to whom. She fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
       if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She counts them. She gets it right.\n\n`;
       if (isAlive("vess")) say.vess = `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
-      return (t + mealVoices(say)).trim();
+      return (t + mealVoices(say)).trim() + mealAsks();
     },
-    choices: [
-      { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, { who: "tomas", text: `Tomas fills your bowl again before you can ask. "I count the seconds as well," he says, "because it's the only way that I ever find out what people think of it."` }] },
-      { text: "Take yours and go.", flag: { said_meal: "go" }, next: "act3_spine_next", reply: [`You take your bowl and go.`, { who: "tomas", text: `"Bring the bowl back," Tomas calls after you, "and bring yourself, some night, because I've got you down for a place."` }] }
-    ]
+    get choices() {
+      const who = mealWatch(), name = who && crewFirstName(who);
+      const second = { who: "tomas", text: `Tomas fills your bowl again before you can ask. "I count the seconds as well," he says, "because it's the only way that I ever find out what people think of it."` };
+      const back = { who: "tomas", text: `"Bring the bowl back," Tomas calls after you, "and bring yourself, some night, because I've got you down for a place."` };
+      return who ? [
+        { text: `Stay and eat. ${name} goes.`, flag: { said_meal: "sat", meal_watch: who }, next: "act3_spine_next", reply: [`${name} goes, and takes the bowl along. You stay for the second pot, and for the scraping of it.`, second] },
+        { text: `Take the watch. ${name} can sit down.`, flag: { said_meal: "watch", meal_watch: who }, next: "act3_spine_next", reply: [`You take your bowl and go. Behind you there's some shoving, and then a bench creaks. That's ${name}.`, back] }
+      ] : [
+        { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, second] },
+        { text: "Take yours and go.", flag: { said_meal: "go" }, next: "act3_spine_next", reply: [`You take your bowl and go.`, back] }
+      ];
+    }
   },
 
   warmth_laughter: {
@@ -394,11 +413,12 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       if (living.length <= 3) {
         t += `\n\nThere used to be a whole mess hall for that. Now it takes two of them, one to tell it and one to laugh. They've managed.`;
       }
+      t += `\n\nIf you go round that corner they'll stop. They stand up, when it's you. Do you go round it?`; // SUN-WEAKEST-TEN-01
       return t;
     },
     choices: [
-      { text: "Stay in the dark, and listen for another minute.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know they had anybody listening.`] },
-      { text: "Move on.", flag: { said_joke: "moved" }, next: "act3_spine_next", reply: [`You go back the way you came. You can hear them laughing for the next three hatches. Then you can't, but you don't think that they've stopped.`] }
+      { text: "Stay in the dark, and listen.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know they had anybody listening.`] },
+      { text: "Go round, and sit down with them.", flag: { said_joke: "joined" }, next: "act3_spine_next", reply: [`They stop. Somebody gets up. You sit down on the deck, and you ask for that one again.`, { who: "vess", text: `Vess: From the top, Commander?\n\nShe tells it all over again, for you. She gets one of the gaps right, and it's you who makes the noise.` }] }
     ]
   },
 
@@ -418,12 +438,19 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       if (isAlive("sela")) {
         t += `Sela is at the far end of the row with her eyes shut. She's keeping time with one finger.\n\n`;
       }
+      if (musicAsked()) return t + `Elias: I can't hear the hull over that. If something goes back here at night, I'll be ten seconds late. So is it on, or off?`; // SUN-WEAKEST-TEN-01
       t += `People slow down as they go by. Nobody turns it off.`;
       return t;
     },
-    choices: [
-      { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until it's finished. It finishes on a long note that's too much for the little speaker. Then the next one starts, and nobody gets up to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, half a beat late. "Logged. Not as a complaint."` }] },
-      { text: "Go.", flag: { said_track: "go" }, next: "act3_spine_next", reply: [`You go. Behind you it carries on, playing to two hundred fourteen berths.`] }
-    ]
+    get choices() {
+      if (musicAsked()) return [
+        { text: "Leave it on. Somebody ought to play them something.", flag: { said_track: "on" }, next: "act3_spine_next", reply: [{ who: "elias", text: `Elias: Understood. Then somebody sits here and listens for the rest.\n\nHe looks round for a chair.` }, { who: "vess", text: `Vess: Logged. Not as a complaint.` }] },
+        { text: "Off at night. Elias has to hear the hull.", flag: { said_track: "off" }, next: "act3_spine_next", reply: [{ who: "elias", text: `Elias: At ten, then.\n\nHe takes his hand off the switch. It's twenty to. He stays where he is.` }, { who: "vess", text: `Vess: I'll do the names, after ten. I still know them.` }] }
+      ];
+      return [
+        { text: "Stay until the track ends.", flag: { said_track: "stay" }, next: "act3_spine_next", reply: [`You stay until it's finished. It finishes on a long note that's too much for the little speaker. Then the next one starts, and nobody gets up to stop it.`, { who: "vess", text: `Vess doesn't look over. "You stayed," she says, half a beat late. "Logged. Not as a complaint."` }] },
+        { text: "Go.", flag: { said_track: "go" }, next: "act3_spine_next", reply: [`You go. Behind you it carries on, playing to two hundred fourteen berths.`] }
+      ];
+    }
   }
 });

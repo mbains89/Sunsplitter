@@ -4,10 +4,11 @@
 registerScenes({
 
   favor_mira: {
-    text: `You ask Mira if there are any parts that she hasn't told you about. She goes on reading the board.\n\nMira: There's a cage of spares on Deck 2. It belongs to a department that nobody ever got round to filling. It's locked, and I have the code. That isn't a work order. That's a favor.\n\nShe looks at you, to see whether you know the difference.\n\nMira: I'll do it once. The next time that you need a miracle, I'll show you the list of parts. Do you want them?`,
+    // SUN-WEAKEST-TEN-01: what the parts were for, and that she had kept them from you.
+    text: `You ask Mira if there are any parts that she hasn't told you about. She goes on reading the board for a bit too long.\n\nMira: There's a locked cage on Deck 2. It's all spares. The label on it says FIRST YEAR ON THE GROUND.\n\nMira: I found it in the first week, and I didn't put it on the list. I was waiting to see if you'd ask what it was for, or only how much there was.\n\nMira: If I open it, we get mended, and whoever lands has nothing to mend with. That isn't a work order. That's a favor, and I'll do it once. Do you want it open?`,
     choices: [
-      { text: "Take the parts. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
-      { text: "Tell her to forget it. It isn't worth a favor.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira.` }] }
+      { text: "Open it. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 } },
+      { text: "Leave it shut. Somebody will need it.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira. She writes the cage on the list after all, with a line through it.` }] }
     ],
     onEnter: () => {
       if (!isAlive("mira")) return "pursuit_window";

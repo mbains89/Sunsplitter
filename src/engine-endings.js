@@ -718,7 +718,7 @@ function endingArcLines() {
   else if (hasMark("lena", "held_only") && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed.`);
   else if (hasMark("lena", "held_only")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. You've still got that.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
-  if (hasMark("tomas", "broke")) later.push(`Tomas asked you who you'd shut a hatch for, people or the vault, and you said the vault. He took it the way he'd take a ration cut, and he didn't argue.`);
+  if (hasMark("tomas", "broke")) later.push(`Tomas had told people that you'd come for them before the vault. You said that it wasn't true. He didn't argue. He went round and took it back, one bunk at a time.`);
   else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(`Tomas is still holding. He told you he might not.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {

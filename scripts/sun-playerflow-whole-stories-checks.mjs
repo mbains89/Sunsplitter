@@ -33,7 +33,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => { const bad = [], W = 
   start({ alarm_mira: "both" }); say(/told to/.test(text("offshift_mira")), "B: you've held it before");
   start(); say(/lower ring/.test(text("offshift_amara")) && scenes.offshift_amara.choices.length === 3 && /\\?$/.test(text("offshift_amara")), "B: what she owes you");
   start({ crisis: "none" }); say(!/lower ring/.test(text("offshift_amara")), "B: you never went down there");
-  start(); state.romance.amara = true; say(/make the tea\\.$/.test(text("offshift_amara")) && scenes.offshift_amara.choices.some(c => c.next === "amara_page"), "B: a partner's hour is as it was");
+  start(); state.romance.amara = true; say(/Does Mira get my key\\?$/.test(text("offshift_amara")) && scenes.offshift_amara.choices.some(c => c.next === "amara_page"), "B: a partner asks about her key, and the hour is there"); kill("mira", "test"); say(/make the tea\\.$/.test(text("offshift_amara")) && scenes.offshift_amara.choices.some(c => c.next === "amara_page"), "B: without Mira a partner's hour is as it was");
   start(); kill("lena", "kept working until the clock ran out"); say(/come about Lena/.test(text("offshift_amara")), "B: a death on you still comes first");
   // C.
   const ways = { alarm_lena: ["half", "taught", "ordered", "vault", "herself"], said_lena: ["power", "sterile"], alarm_mira: ["both", "cold"], said_mira: ["reserve", "collar"], alarm_tomas: ["carried", "line", "loose", "hull", "less"], said_tomas: ["annex", "hull"],
