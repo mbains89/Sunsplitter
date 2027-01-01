@@ -5,6 +5,7 @@
 // - Tomas doesn't say good night "out of habit" to somebody who had died before he came aboard.
 // - "An evening mends it" is said only while one of those who have cooled can be visited.
 // - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
+// - What became of your first order is said once over the signal, not again when you come back to it.
 // - The heading over Tomas's death is about the alarm that he died in.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -47,6 +48,9 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
 
   // Somebody has cooled, and has nothing for you any more.
   for (const week_here of ["mira", "sela"]) { start({ evenings: 6, week_at: 6, week_new: "mira-tomas", week_cold: "mira-tomas", week_here }); const said = weekLineHtml(); is("an evening mends it: " + week_here, said.includes("has cooled") && said.includes("An evening mends it") === (week_here === "mira")); }
+
+  // The signal, before and after Elias and his file.
+  for (const key of ["noon", "days"]) for (const heard of [false, true]) { start({ round: "2", others: key }); state.past_known_by = heard ? { elias: true } : {}; const said = String(scenes.transmission.text); is("the order from the start, " + key + (heard ? ", back again" : ", first time"), laterRound() && /nobody has asked you anything for days|in charge for a week/.test(said) === !heard); }
 
   // Tomas dies for the garden, or for somebody behind the vault door.
   for (const [vault, head] of [["future", "Tomas opened the door"], ["living", "What it cost to save the garden"]]) { start({ vault_sacrifice: vault, tomas: vault }); if (tomasPaysForVault() !== (vault === "future")) errors.push("which alarm: " + vault); scenes.act3_lethal_tomas_end.onEnter(); is("the heading: " + vault, state.dead.includes("tomas") && SCENE_HEADS.act3_lethal_tomas_end.includes(head)); }
