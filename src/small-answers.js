@@ -159,7 +159,7 @@ const SMALL_ANSWERS = {
     collar: `"The drive will never go as hard as it did," says Mira. "That was the price of me. I wouldn't have paid it. I'm glad that nobody asked me."` } },
   lena: { who: ["lena"], at: ["corridor"], lines: { // act3_lethal_lena_clock
     sterile: `Lena clicks when she walks. It's the trauma circuit. "Every sterile pack aboard, and a pump," she says. "I'm the most expensive thing in the medbay. Don't tell the vials."`,
-    power: { who: ["sela"], text: `Sela still reads out a name every day in the vault, and lately Lena goes along, and stands at the back.\n\nLena: A tenth of them went on me. I thought I'd better come and be polite.` } } },
+    power: { who: ["sela"], text: `Sela reads out a name every day in the vault now, and lately Lena goes along, and stands at the back.\n\nLena: A tenth of them went on me. I thought I'd better come and be polite.` } } },
 
   // ── said in the corridor, or over the board, oldest first ──
   log: { at: ["course_men", "course_open", "act2_spine_next", "corridor"], lines: { // competence_watch
@@ -205,7 +205,7 @@ const SMALL_ANSWERS = {
     sela_held: { who: ["sela"], text: `Sela has hung two gloves on one hook, hers and yours, with the same line burned across the palm. "They are a pair now," she says.` },
     sela_let: { who: ["sela"], text: `Sela has kept the gloves that she wore on the tether. They're both burned through. "We would have burned one each, if you had held on," she says.` } } },
   charts: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_cut
-    fed: { who: ["amara", "jiro"], text: `"We're on day six," says Amara, going by with a bowl. Jiro is behind her, with a sheet of paper. "He gets one day to a bowl. It was your idea, love."` }, // fed and dayone: SUN-TALK-AGAIN-02
+    fed: { who: ["amara", "jiro"], text: `"It's day six again," says Amara, going by with a bowl. Jiro is behind her, with a sheet of paper. "He gets one day to a bowl, and when he runs out he starts over. It was your idea, love."` }, // fed and dayone: SUN-TALK-AGAIN-02
     dayone: `"You've had days one to nineteen," says Jiro. "I've begun on what came after. You're in it." He looks at the top sheet. "It's much harder to plot."`,
     charts: `Jiro holds out the end of a chart for somebody to take, and then he sees that it's you. "Good," he says. "You keep your thumbs off the ink."`,
     tomas: { who: ["tomas"], text: `"I told you I'd be civil to Jiro by that first briefing," says Tomas. "Well, I was. Now I save things up to tell him at supper."` },
@@ -266,7 +266,7 @@ const SMALL_ANSWERS = {
   lamp: { who: ["vess"], at: ["corridor"], lines: { // vess_bunk_night
     lamp: `Somebody has offered to mend the lamp over berth fourteen. "Negative," says Vess. "It isn't a fault. It's an address."`,
     number: `"You gave me a number that wasn't yours to give," says Vess. "I've been using it. It works, as long as I don't check."` } },
-  cup: { who: ["elias"], at: ["corridor", "offshift_open", "sun_payoff"], lines: { // bond_elias, SUN-WEAKEST-TEN-02
+  cup: { who: ["elias"], at: ["corridor", "sun_payoff"], lines: { // bond_elias, SUN-WEAKEST-TEN-02
     drank: `Elias is sitting down in the middle of his watch, with a cup in front of him. "Twenty minutes," he says. "I put it on the rota."`,
     duty: `There's still a cup on the end of the table in the common area, with a saucer over it. "It keeps," says Elias, when he sees you looking at it. "I've checked."` } },
   check: { who: ["jiro"], at: ["corridor", "offshift_open", "sun_payoff"], lines: { // bond_jiro, SUN-WEAKEST-TEN-02

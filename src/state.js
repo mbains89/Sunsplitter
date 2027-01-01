@@ -1212,7 +1212,7 @@ const CREW_MARK_WORDS = {
   ],
   sela: [
     [["spoken", "She spoke to you at her yellow circle."]],
-    [["held_only", "You sat with her while she said the names, and only that."],
+    [["held_only", "You sat with her one evening, as her friend, and only that."],
       ["declined", "She asked, in complete sentences; you did not take it further."]],
     [["pursuit_declined", "She asked a second time; you refused the vault vow."]]
   ],
@@ -1285,6 +1285,8 @@ function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amou
 function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
+// The name of the one who is left, when there is one and no more.
+function onlyOneName() { return LIVING_CREW_KEYS.filter(isAlive).length === 1 ? lastOneName() : ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 
 
@@ -1642,7 +1644,7 @@ function crewEpilogues() {
   // The one you picked keeps that line; whoever you went on to afterward, and stayed with, has words of her own.
   const pick = f.junctionChoice, late = !pickedLastNight() && LIVING_CREW_KEYS.includes(pick) && lastPrivateHour() !== pick ? lastPrivateHour() : null;
   const stayedLate = late && LATE_HOURS[late].done();
-  const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went and stayed with her.` : ""
+  const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went on to ${crewFirstName(k)}, and stayed.` : ""
     : (late && !stayedLate ? pick : lastPrivateHour()) === k ? ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
@@ -1696,6 +1698,7 @@ function crewEpilogues() {
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, ${gaveOther("panel") ? "beside a panel out of your cabin" : "because the patch was only half done"}.`;
     if (f.past && !f.file && !f.file_end && f.berth_told) p += ` You told everybody what was in the file that he kept on you. Nobody had made you.`;
+    else if (f.past === "lena_only" && !f.file && !f.file_end) p += ` He told Lena what was in the file that he kept on you, because you had said that he could.`;
     else if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` You took him the Deck Four recording before anybody else, as you had promised.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He read the Deck Four recording when everybody did, with the worst of it taken out.`;
@@ -1753,11 +1756,11 @@ function crewEpilogues() {
     else if (f.trays_dead) p += ` His trays were lost when the annex was caught in a hurry, and the log says so.`;
     else if (f.stores === "seize") p += ` You had taken everybody's private food before he came aboard.`;
     else if (f.stores === "vote") p += ` The others had voted for one common store before he came aboard.`;
-    if (f.tomas === "living") p += tomasCrisisResult() === "kept" ? "" : ` When he asked, you told him that the living come first, and it was enough for him.`; // the promise below says it
+    if (f.tomas === "living") p += tomasCrisisResult() === "kept" ? "" : ` When he asked if you'd always come for them, you told him yes, and it was enough for him.${state.promises.tomas === "declined" ? ` He asked for your word on it as well, and you wouldn't give it.` : ""}`; // the promise below says it
     else if (f.tomas === "future") p += ` When he asked, you told him that the future was worth it; he went very calm, and he didn't argue.`;
     else if (f.tomas === "hold") p += ` When he asked, you told him to hold on a little longer, and he did.`;
     const tomasTest = tomasCrisisResult();
-    if (tomasTest === "kept") p += ` You had promised him that the living would come first, and they did; he counted what it cost.`;
+    if (tomasTest === "kept") p += ` ${f.tomas === "future" ? "Before that you had promised" : "You had promised"} him that the living would come first, and ${f.tomas === "future" ? "in the end " : ""}they did; he counted what it cost.`;
     else if (tomasTest === "broken" && state.crisisPath === "custody") p += ` You had promised him that the living would come first, and then you sent the heat through the ring; he counted who was in there.`;
     else if (tomasTest === "broken") p += ` You had promised him that the living would come first, and then you spared the vault and sent the crew into the ducts; he counted who went.`;
     else if (f.vault_sacrifice === "future") p += ` The power had gone to the vault before he came aboard; he counted who had been cold because of it.`;
@@ -1765,6 +1768,7 @@ function crewEpilogues() {
     else if (f.pair_seal === "names") p += ` What the Deck 4 repair cost is on his slate, under people's names.`;
     else if (f.pair_grudge) p += ` He and Jiro made up their quarrel, and nobody said sorry.`;
     p += livesRemainsLine("tomas"); p += hourRemainsLine("tomas"); // SUN-CREW-LIVES-01
+    if (state.romance.amara_tomas && lastPrivateHour() !== "amara_tomas") p += ` He and Amara asked you to stay one night, and you said yes out loud.`;
     p += lastHour("tomas", "his");
     out.push(p);
   }
@@ -1846,7 +1850,7 @@ function crewEpilogues() {
     else if (state.promises.sela === "broken") p += ` When frightened people wanted her job taken away from her, you let them have it.`;
     if (f.said_place && !dead("sela")) p += ` When she says the names for the ship, there is one place in it that is only yours.`; // SUN-LAST-DAY-01
     if (state.romance.sela) p += ` She chose you, and she didn't ask anybody what they thought.`;
-    else if (hasMark("sela", "held_only")) p += ` You sat with her while she said the names, and only that.`;
+    else if (hasMark("sela", "held_only")) p += ` You sat with her one evening, as her friend, and only that.`;
     else if (hasMark("sela", "declined")) p += ` She asked you once, in complete sentences; you said no.`;
     p += dateRemainsLine("sela") + closeRemainsLine("sela") + quarrelRemainsLine("sela") + homeRemainsLine("sela") + bathRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02

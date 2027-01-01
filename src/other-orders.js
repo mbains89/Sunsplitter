@@ -103,7 +103,7 @@ const OTHER_ORDERS = {
   vault_sacrifice: {
     2: { key: "behind", row: [-14, 6, -10], alive: "mira", when: () => behindOpen(), next: "behind_vault", flag: { vault_sacrifice: "behind" }, trust: { mira: 8, elias: 8, jiro: 8, tomas: 4, amara: 4 }, lean: { future: 4, living: 4 },
       text: `Everybody moves in behind the vault. The ring can freeze.`,
-      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice in the showers.`, { who: "mira", text: `Mira: I've walked past that gap every day for a month, and complained about the heat.` }] }
+      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice on the door handles.`, { who: "mira", text: `Mira: I've walked past that gap every day since we left, and complained about the heat.` }] }
   },
   // One more answer here, because there are only two: somebody else decides.
   act3_crisis_declare: {

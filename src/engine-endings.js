@@ -57,7 +57,7 @@ const ENDING_MEMORIES = [
   [/^You promised Tomas|^If the vault and the living need the same mercy/, "You promised Tomas that the living would get the mercy before the vault did.", "tomas"],
   [/^You took Lena's succession notes/, "Lena gave you her succession notes, and told you how she wanted it to end. You know both of them by heart."],
   [/^You counted Lena's cabinet/, "You counted Lena's cabinet with her one night, every line of it, and nothing was missing. It was a better evening than it sounds."],
-  [/^Elias surrendered his off-log contingency/, "Elias handed over the plan that he'd been keeping off the log. You never told him that you'd have kept one too."],
+  [/^Elias surrendered his off-log contingency/, "Elias gave you the key to a door on Deck One that had only ever opened to him."],
   [/^Elias said she was what the job was for/, "Elias told you that Mira was what the job was for. He only ever said it the once."],
   [/^Mira told you about the weld/, "Mira told you about the weld behind junction seventeen. You still go round the long way."],
   [/^Amara offered absolution for (.+?)\.?$/, "Amara told you that you didn't have to carry $1 by yourself. Some days you believe it."],
@@ -314,7 +314,7 @@ const LANDFALL_SAID = {
   },
   mira: {
     open: () => `Mira: We could land this ship. I've been over the numbers since yesterday, looking for the one that doesn't close.`,
-    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the airlock. It's four seconds too long.`,
+    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the lower ring. It's four seconds too long.`,
     hands: n => `Mira: The drive will take us there. Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time.`,
     spent: () => `Mira: The drive will take us there. There's nothing to land. We spent the restart package on heat. I'm warm, so I can't complain about it accurately.`,
     embryos: n => `Mira: The drive will take us there. There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}.`,
@@ -326,7 +326,7 @@ const LANDFALL_SAID = {
   },
   board: {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
-    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the airlock.`,
+    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the lower ring.`,
     hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
     spent: () => `The landing plan is on the board. The first line of it asks for the restart package, and you spent that on keeping people warm.`,
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
@@ -750,7 +750,7 @@ function endingArcLines() {
   else if (hasMark("lena", "held_only")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. You've still got that.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
   if (hasMark("tomas", "broke")) later.push(`Tomas had told people that you'd come for them before the vault. You said that it wasn't true. He didn't argue. He went round and took it back, one bunk at a time.`);
-  else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(state.flags.tomas === "living" ? `Tomas still tells people that you'd come for them before the vault. You said that it was true, and he's holding you to it.` : `Tomas still tells people that you'd come for them before the vault. You never quite said yes.`);
+  else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(state.flags.side === "vault" ? `Tomas used to tell people that you'd come for them before the vault. Then you stood up at supper and said that it would be the vault. He's stopped.` : state.flags.tomas === "living" ? `Tomas still tells people that you'd come for them before the vault. You said that it was true, and he's holding you to it.` : `Tomas still tells people that you'd come for them before the vault. You never quite said yes.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
     const amber = state.flags.sela_amber === "meaning" ? `You asked her what it meant, for only one person. She said that it was the whole of it.`

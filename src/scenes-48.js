@@ -132,7 +132,7 @@ registerScenes({
     get text() {
       if (toldAgain()) return TOLD_AGAIN.lena_last_hour(); // SUN-SECOND-TELLING-05
       // SUN-LAST-STRETCH-01: the words of this telling, in the way she talks.
-      let t = `"If I can stand up, I'm working," says Lena, and she stands up. She opens the cabinet. You've watched her start this count before. This time she gives you the slate.\n\n`;
+      let t = `"If I can stand up, I'm working," says Lena, and she stands up. She opens the cabinet. It's time for the count, and she gives you the slate.\n\n`;
       t += `"You count, and I'll check," says Lena. "If I go in the middle of a watch, there's nobody left who can find anything in here by feel."\n\n`;
       t += `So you count. She corrects you twice, without looking up. "That one's expired," she says. "It stays. Expired isn't empty."\n\n`;
       t += `Halfway along the second shelf she takes a thin ampoule out of her coat pocket, and gives herself what's in it, in the middle of a sentence. The hand that's holding the slate for you is quite steady. Then, for a count of three, it isn't. "It's charted," she says. "Keep counting."\n\n`;

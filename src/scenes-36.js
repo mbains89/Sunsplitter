@@ -75,7 +75,7 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       const stock = `This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. I can offer prevention after the fact, if it's today. After that it's a termination, or a pregnancy carried to term.`;
       if (!who) return `Lena stops you in the corridor. She has her work face on.\n\nLena: If you've been with anyone, we need to talk about the medical reality. ${stock}\n\nLena: A live one breathes the same air as the rest of us, and eats. So tell me what's true.`;
       if (hers) return `Lena has shut the medbay door, and she hasn't got her coat on.\n\nLena: I'm the doctor and I'm the patient, so be quick, before one of us walks out.\n\nLena: ${stock}\n\n${CHART_ASKS.lena}`;
-      return `Lena has sent for you. ${name} is sitting on the exam table, with her boots off.\n\nLena: ${stock}\n\nLena: It's her body, so it's her say. She wants to hear you first.\n\n${CHART_ASKS[who === "amara" && !state.romance.amara && isAlive("tomas") ? "amara_tomas" : who]}`;
+      return `Lena has sent for you. ${name} is sitting on the exam table, with her boots off.\n\nLena: ${stock}\n\nLena: It's her body, so it's her say. She wants to hear you first.\n\n${CHART_ASKS[who === "amara" && state.romance.amara_tomas && isAlive("tomas") ? "amara_tomas" : who]}`;
     },
     get choices() {
       // 0.25: after pregnancy resolve → tomas_break if recovered, else Elias lethal entry

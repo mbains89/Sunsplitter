@@ -205,7 +205,7 @@ At the bottom somebody has written "Vess". They've left a space after it, and th
 
 There's a bent strut outside, at frame thirty. It isn't urgent. You took it off the board on Tuesday, because it's a bad place to work, and because the only person who could do it quickly is him. He has put it back on the board. He has put himself down for it, alone, at 0400, when you would have been asleep.
 
-He's in the lock with his helmet under his arm. The second key is in the panel. It still looks a good deal like a spoon.
+He's in the lock with his helmet under his arm. The second key is in the panel. He cut it out of a spoon, and it still looks a good deal like one.
 
 "You said two," says Elias.
 

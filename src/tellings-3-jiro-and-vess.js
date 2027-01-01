@@ -267,7 +267,7 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
   },
 
   act3_reckoning_pattern: () => {
-    const f = state.flags, entry = act3ReckoningAllusionsOnEntry, mira = isAlive("mira"), again = `The last time that something out there said the same thing over and over`;
+    const f = state.flags, entry = act3ReckoningAllusionsOnEntry, mira = isAlive("mira"), again = `The ${f.probe ? "time before last" : "last time"} that something out there said the same thing over and over`;
     let t;
     if (mira) {
       t = `${{

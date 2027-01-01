@@ -252,7 +252,7 @@ registerScenes({
     onEnter: () => { const who = closeWho(); if (!DATE_NOTES[who] || !isAlive(who)) return "lives_back"; state.flags.date_asked = who; },
     get text() {
       const who = state.flags.date_asked || closeWho();
-      return `A few quiet days go by. Nothing breaks, and nobody gets hurt. People have started to laugh at supper again.
+      return `A few quiet days go by. Nothing breaks, and nobody gets hurt. ${state.flags.left_tomas && !isAlive("tomas") ? `People have started to talk at supper again, until you sit down.` : `People have started to laugh at supper again.`}
 
 On the third evening there's a note under your cup.
 

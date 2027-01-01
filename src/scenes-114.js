@@ -64,7 +64,7 @@ You stay with him. It takes twelve minutes.
     faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way.` },
     file_spent: { at: "last",
       fix: raw => raw.replace("Then he reads yours.", "Then he reads the one that's inside the collar of your jacket.")
-        .replace(`"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`, state.flags.before_told
+        .replace(`"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`, state.flags.before_end === "told" ? `"You told them the rest yourself," Elias says to you. "This is the part that you left out."` : state.flags.before_told
           ? `"There's something else that you could tell them," Elias says to you. "You told me. I'm not going to do that part for you."` : `"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`),
       line: () => state.flags.before_end === "told" ? `They know that it isn't your name. You told them so at supper. You've got the Commander's place, all the same, and those two haven't got theirs.` : `It's a terrible thing that the Commander did. You've thought so ever since you first heard about it.` },
     final_choice: { at: "last", line: () => `You've never had to choose where it goes. It used to say on the front.` }

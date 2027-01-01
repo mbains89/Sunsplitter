@@ -17,7 +17,7 @@ Jiro: It may be somebody who needs help. It may be somebody who's looking for us
     if (isAlive("mira")) return `${{
       burn: `You left Mira no drive to look after, so she has been listening to the radio.`,
       risk: `Mira has been listening to the radio, in between two jobs.`
-    }[f.power] || `Mira has been listening to the radio.`} It's a voice, very faint, saying the same numbers over and over.
+    }[f.power] || `Mira has been listening to the radio.`} It's a voice, very faint, saying the same few letters and numbers over and over.
 
 Mira: It's a person, and it isn't us. The numbers are a position, and there's nothing there. ${know} costs fuel and days that we won't get back.
 

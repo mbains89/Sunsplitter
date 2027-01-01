@@ -94,7 +94,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
               ? `\n\nElias: You let the last one go. I'm not arguing it. This one's on his own air. Every hour is his.` // SUN-LEFT-BEHIND-01
               : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.` : ``}`;
       }
-      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: That fuel is the difference between landing on soil and starving in orbit over it.${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
+      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: That fuel is the difference between ${state.flags.vault_sacrifice === "living" ? "stopping somewhere and going past it" : "landing on soil and starving in orbit over it"}.${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
       t += `\n\n${mira ? `Mira: Forty minutes, or now, or not at all?` : elias ? `Elias: Now, or not at all?` : `Is it now, or not at all?`}`;
       return t;
     },

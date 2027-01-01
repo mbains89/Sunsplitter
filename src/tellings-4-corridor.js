@@ -55,7 +55,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
     if (!played.length) {
-      let t = `Somebody has wiped down the galley table, and there are too many people round it, on crates, with their knees touching. Tomas is in the middle with his sleeves rolled up. The deck has been through the wash, and it's as soft as cloth.\n\n`;
+      let t = `Somebody has wiped down the galley table, and ${visibleLivingCrewCount() <= 3 ? `everybody who's left is round it, on crates, all at the one end` : `there are too many people round it, on crates, with their knees touching`}. Tomas is in the middle with his sleeves rolled up. The deck has been through the wash, and it's as soft as cloth.\n\n`;
       if (isAlive("amara") && state.promises.amara !== "broken") t += `Amara has got hold of a cushion. She won't say where from, and she won't share it.\n\n`;
       if (isAlive("elias")) t += `Elias has the wall behind him and a clear view of the hatch. He says that it's habit.\n\n`;
       if (isAlive("vess")) t += `Vess has asked twice whether there's a form.\n\n`;
@@ -235,7 +235,7 @@ ${firstSaid(
 ${tomasAsks(name => `Tomas: ${name} asked me last night if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end.`,
   `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-Tomas: I don't know what you'd do, though. Nobody does but you. Was I telling the truth?`;
+Tomas: ${state.promises.tomas === "made" ? "You promised me once, and I'd like to hear it again" : "I don't know what you'd do, though. Nobody does but you"}. Was I telling the truth?`;
   }
 });
 

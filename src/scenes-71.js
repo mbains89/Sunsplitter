@@ -162,7 +162,8 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       else if (heard) t += `\n\nSome of the room had part of this already, over a radio, from a tug with one lamp. They had not had your name in it.`;
       else if (isAlive("amara")) t += `\n\nAmara has put her cup down. "I know who they were," she says. "I'd a shelf cleared for them."`;
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) t += `\n\nLena is looking at the table. She has known for a while, and now everybody can see that too.`;
-      if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
+      if (f.past === "owned" && ["boat", "yard"].includes(f.before) && !state.past_known_by?.elias) t += `\n\n"The Commander owned to another page when I asked," says Elias. "To me, with the door shut. I kept this one back."`;
+      else if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
       else if (f.past === "threatened" && fileCrewApart()) t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.

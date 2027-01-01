@@ -34,7 +34,7 @@ const HANDS_LEAN = {
 };
 
 function handsMotion() {
-  const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
+  const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") && !gaveOther("knock") ? "keys" : "";
   return inTelling([keys, "aloud"], [power, "aloud"], ["aloud"]).find(Boolean);
 }
 // SUN-LATER-UPDATE-02: they voted for the keys on a hook in the galley, and that's where the keys are. Read wherever somebody speaks of Elias's keys.

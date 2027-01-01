@@ -124,13 +124,13 @@ function closeFormLines() {
 // debt_notice, the morning after: what each of them does about it, and about the others. `others` is a list of first names, or "".
 function closeMorningLine(who, others) {
   if (others) return {
-    lena: `"I know about ${others}," says Lena. "People sit on my table and tell me things. I've decided to be very big about it, and I'd like some credit, because it's uphill. Now give me the ship."`,
+    lena: `"I know about ${others}," says Lena. "People sit on my table and tell me things. I've decided to be very big about it, and I'd like some credit, because it's uphill. Now tell me how the ship is."`,
     mira: `"${others}," says Mira. She keeps both of her hands on the board. "I'm not asking you to stop. I noticed that I minded, so I ran a check on why. Nothing's broken. It turns out that I just mind."`,
     amara: `"I know about ${others}," says Amara. She hands you a bowl. "I'm jealous, love. It's like a stitch. You needn't do anything about it, and I'll not run on it. Eat that."`,
     sela: `"I know about ${others}," says Sela. "I was jealous this morning. It lasted from the galley to the second circle. I thought that you should have the figure."`
   }[who];
   return loveMorning(who) || {
-    lena: `Lena has changed your file. Under IN CASE OF EMERGENCY it used to say "none." Now it says "obviously." "It's administrative," she says. "Now give me the ship."`,
+    lena: `Lena has changed your file. Under IN CASE OF EMERGENCY it used to say "none." Now it says "obviously." "It's administrative," she says. "Now tell me how the ship is."`,
     mira: `Mira shows you the log. She has entered the hour as PRIVATE. It wouldn't close until she'd given a reason, so she has given one. It says, "Wanted to."`,
     amara: `Amara tells the whole galley. She does it while she's handing out the bowls, before anybody has had time to whisper. "So now you know," she says, "and you can all go back to looking at your dinners."`,
     sela: `Sela stands next to you for the vault count. She's closer than she was yesterday, by about the width of a hand. "I have thought about where to stand," she says. "It is here."`
@@ -485,7 +485,7 @@ She has some paper with her. She sits down across from you, not next to you.
 She looks at the paper.
 
 "I have been spoken for by a great many people. They were older, and they were kind, and they were usually right. I do not want it from you. I have never had an argument with a person that I wanted to keep, so I have read about how it is done. I believe that I go first, and that you then say something unfair."`;
-      if (others.length) t += `
+      if (others.length && !state.flags.bunks) t += `
 
 She turns the page over. "There is a second item," says Sela. "It is ${crew[others[0]].first}. I do not object to her. I object to hearing it from the corridor. You are to tell me yourself, and I will be jealous for an afternoon, and then I will stop."`;
       return t;

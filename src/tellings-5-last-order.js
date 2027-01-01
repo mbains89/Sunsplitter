@@ -32,7 +32,7 @@ Sela: I asked how many people there had been on her ship. I had not understood t
     ask: `Sela: You are awake. Is that our fault, and do we have to stop?`
   }),
 
-  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. He has the wheel in both hands. He gets another quarter turn out of it.
+  aftermath_seal: () => `Elias is at a hatch that passed its inspection this morning. ${postsHurt().some(hurt => hurt.who === "elias") ? `He has the wheel in his good hand.` : `He has the wheel in both hands.`} He gets another quarter turn out of it.
 
 Elias: I had ninety seconds on the launch pad, and then I was to shut the door on whoever was left. There were ten still on the clock when I did it.
 
@@ -162,7 +162,7 @@ Under that there's a bright line cut into the yellow, about as long as your fing
       : f.planet === "committed" ? `She's pointed at the planet, where you put her. That's only where she's pointed. Nobody has written it down as the last order.`
         : `She isn't pointed at anything. You could set a course for the planet, the one with no star${window ? ` and one way in` : f.planet === "deferred" ? `, that you told to wait` : ``}.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
-    if (f.last_tx_spent && !again) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship.`
+    if (f.last_tx_spent) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship.`
       : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
     if (!again) parts.push(lastOrderPerson(), whoIsWithYou());
     parts.push(`So what do you write?`);
@@ -302,7 +302,7 @@ You move the blanket. The panel has had its screws taken out, and it's only lean
       : f.planet === "committed" ? `She's on the line for the planet. That was one of yours. You can hold her to it, or put something else.`
         : `There's a planet that she could reach, ice over rock, without a star.${window ? ` The way in is chalked up in the corner.` : f.planet === "deferred" ? ` You told it to wait.` : ``}`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
-    if (f.last_tx_spent && !again) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a dead ship's beacon.`
+    if (f.last_tx_spent) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a dead ship's beacon.`
       : isAlive("vess") ? `You've no last message to send with it. Vess had the window, and she said what she'd wanted to.` : `You've no last message to send with it. Vess had the window. She got one burst out of it. It's in the record, and so is her voice.`);
     if (!again) parts.push(lastOrderPerson(), whoIsWithYou());
     parts.push(`What goes up on the board?`);
