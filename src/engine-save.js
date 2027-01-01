@@ -316,6 +316,7 @@ function validSnapshotShape(data) {
 
 function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
+  turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-LIVE-REPAIR-01, src/turn.js)
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
   else loadedGameVersion = VERSION;
