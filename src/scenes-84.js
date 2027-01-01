@@ -363,7 +363,7 @@ You know it. REQUEST, PERSONNEL. To hold hands with crew member. ${state.flags.r
 
 It says: Duration. Next to it, in Vess's square capitals, is UNKNOWN.
 
-"She was very particular about forms," says Sela. "She told me that a form which has not been closed is still open, and somebody has to answer for it. She closed all of Dawnbreak's. She did it at night, when she thought that I was asleep." She has a pen with her. "I can complete it now. I know how long."
+"She was very particular about forms," says Sela. "She told me that a form which has not been closed is still open, and somebody has to answer for it. She closed all of Dawnbreak's. She did it at night, when she thought that nobody saw." She has a pen with her. "I can complete it now. I know how long."
 
 She takes the cap off the pen, and then she stands there.
 

@@ -18,13 +18,14 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way down to a planet, and it's about as wide as a door.`}`;
+    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
 
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. We can't see his air gauge.`
       : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We let the last one go. I'm not bringing it up. We can't see this one's air gauge.`
           : `\n\nElias: He's on his own air. We can't see the gauge. I'd go now.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += f.trays_dead
+    if (isAlive("tomas") && state.recovered.tomas) t += f.crisis === "vent" || f.vault_sacrifice === "living" ? `\n\nTomas: I'd go too. We can't land now, but I'd still like to be able to stop.`
+      : f.trays_dead
       ? `\n\nTomas: You've lost one garden already getting a man home, and I was the man. But if we can't stop, there'll be good ground going past the window.`
       : `\n\nTomas: I'd go too. But if we can't stop, there'll be good ground going past the window, and him looking at it with us.`;
     return `${t}\n\n${mira ? `Mira: Do I get forty minutes to check my figures?` : elias ? `Elias: So do we go, Commander?` : `Do you go and get him?`}`;
@@ -63,7 +64,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
     }
     return `${t}\n\n${mira ? `Mira: He thinks nobody has noticed. What do we do?` : `He thinks that nobody has noticed. What do you do?`}`;
   },
@@ -95,7 +96,7 @@ Rolls of paper come out through the hole. It's ${blisterDays()} days of star cha
     let t = `Jiro has covered the table with charts, good to inside forty kilometers. ${f.planet === "deferred" ? `You can reach a planet. It's the one that you said could wait.` : f.planet !== "committed" ? `You can reach a planet. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
 
 Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day 181, counting from the breach, and it closes on day 184. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
-    t += `\n\nJiro: To land, we'd want ten percent in the stores, over a third of a hull, two thirds of a vault, and six people who'll do as you say. ${f.vault_sacrifice === "living" ? `And the restart package, and we burned that.` : `I'd start putting the ten aside.`}`;
+    t += `\n\nJiro: To land, we'd want ten percent in the stores, over a third of a hull, two thirds of a vault, and six people who'll do as you say.${f.crisis === "vent" ? `\n\nJiro: We don't have the six. We haven't since the lower ring. So we can go there, and we can't land.` : f.vault_sacrifice === "living" ? ` And the restart package, and we burned that.` : ` I'd start putting the ten aside.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: I had him work out how long I've got. Ninety to a hundred and twenty days. He wouldn't round it up.`;
     }
@@ -228,7 +229,7 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
     }[f.dawn_end] ?? ` You let Dawnbreak go this morning. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
 "I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
-    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "When it was the vault or the bunks, you picked the vault. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
     if (lost.length) t += `\n\n"And I saw who isn't here. ${whatRemainsJoinNames(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
@@ -262,12 +263,12 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
       : f.water_vented ? `\n\nElias: We knew that Tomas had nine hours. Nobody knows what Jiro has. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We didn't go for the last one. That's done. I don't know how much air this one's got.`
           : `\n\nElias: I don't know how much air he's got. I'd go now, before it runs out.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`;
+    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} ${f.crisis === "vent" || f.vault_sacrifice === "living" ? `We can't land now, but that fuel's what we stop with.` : `But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`}`;
     return `${t}\n\n${elias ? `Elias: Do we cross that line, Commander?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
   },
 
   act3_reckoning_pattern: () => {
-    const f = state.flags, entry = act3ReckoningAllusionsOnEntry, mira = isAlive("mira"), again = `The last time that something out there said the same thing over and over`;
+    const f = state.flags, entry = act3ReckoningAllusionsOnEntry, mira = isAlive("mira"), again = `The ${f.probe ? "time before last" : "last time"} that something out there said the same thing over and over`;
     let t;
     if (mira) {
       t = `${{
@@ -298,7 +299,7 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
     }
     return `${t}\n\n${mira ? `Mira: I haven't touched anything. What do I do?` : `Nobody has touched anything. What do you do?`}`;
   },
@@ -328,7 +329,7 @@ It's all paper in there, hung up on a wire, like washing: where he was, every fo
     let t = `Jiro has stood a lamp on the floor, in the dark. That's the ship, to inside forty kilometers. He walks away from it, ${f.planet === "deferred" ? `to the planet that you'd said could wait.` : f.planet !== "committed" ? `to a planet, ice over rock, that doesn't belong to any star.` : `to your planet. It has opening hours now.`}
 
 Jiro: The window opens on day one hundred and eighty-one, and it closes on day one hundred and eighty-four, counting from the breach. ${f.planet ? `Not fourteen months. ` : ``}${f.margin_spent_extra ? `We waited a day, so it's narrower now.` : `There's one go at it.`}`;
-    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault. ${f.vault_sacrifice === "living" ? `We don't have most of a vault.` : `I'd like somebody else to remember the ten, in case I don't.`}`;
+    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault.${f.crisis === "vent" ? `\n\nJiro: The six have to do it the second you say so. Since the lower ring, they don't. So we can't go down.` : f.vault_sacrifice === "living" ? ` We don't have most of a vault.` : ` I'd like somebody else to remember the ten, in case I don't.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: He's done one for me as well. It's ninety to a hundred and twenty days. I went over it for mistakes.`;
     }
@@ -433,10 +434,10 @@ You've come up to the observation blister to look at the stars, and she was here
     }[f.dawn_end] ?? ` Dawnbreak went at noon. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
 
 "It said, good evening," says Vess. "Then it said that I'd like to be with you, if you'd like that. There was a bit in the middle about the statistics. They're terrible. I read all of the manuals, and there's a table." She rubs her hand on her leg. "I know that it's early. I did six years of not early. If it's no, you say no, and I'll log it, and I'll still save you a seat."`;
-    if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept all of them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I saw the vault order go by," she says. "You took from the vault, and you kept your people warm. I didn't know that anybody was still doing that. I looked up who'd signed it."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
-    if (lost.length) t += `\n\n"I've put ${whatRemainsJoinNames(lost)} on my list," she says. "The one that I read out at night. I never met ${lost.length === 1 ? "that one" : "any of them"}. I hope that's all right."`;
+    if (lost.length && !gaveOther("ourdead")) t += `\n\n"I've put ${whatRemainsJoinNames(lost)} on my list," she says. "The one that I read out at night. I never met ${lost.length === 1 ? "that one" : "any of them"}. I hope that's all right."`;
     const warm = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
     t += warm.length
       ? `\n\n"And there's ${whatRemainsJoinNames(warm)}," she says. "I do comms. I'd have to be very bad at it not to know. I wouldn't want you to stop. I've shared one cupboard with nobody for six years. I think that I could share."`

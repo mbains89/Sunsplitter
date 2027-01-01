@@ -43,7 +43,7 @@ registerScenes({
       // SUN-SELA-ARC-01: somebody has begun to cut. The same three flags as before; what the paint means has changed.
       return toldOtherwise("sun_payoff") || sunPayoffText({ // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
         wall: `Somebody has been at number nine, by the laundry. The power to the vault runs behind it. There are scratches in the paint, round the edge of the circle, and some of them go down into the metal. The bread knife is back in its drawer. There's yellow on it.`,
-        sela: `I could have told them that a knife would not do it. I do not think that they wanted to stop the vault. I think that they were cold.`,
+        sela: `I could have told them that a knife would not do it. I do not think that they wanted to stop the vault. I think that they were ${state.flags.vault_sacrifice === "living" ? "tired" : "cold"}.`,
         kept: `You stood between me and the room. I would do the same for the wall. But there are twenty-three walls, and there is one of me.`,
         broken: `You left that page up for two suppers, and I ate underneath it. I would like to know, before tonight, if you are going to leave this up as well.`,
         count: `A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross.`,
@@ -141,7 +141,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
         t += `${nearlyAlone() ? `The bridge is quiet.` : `Everybody who's left is on the bridge.`} There's one order left to give: where the ship goes.\n\n`;
         // SUN-SHORT-HUBS-01: only what bears on this order. The rest of what you've left on the ship is on the form (lastOrderLooksBack).
         const mem = state.flags.ship_memory;
-        if (mem === "jury_rig") t += isGameVersionBefore(loadedGameVersion, "0.25") ? `Deck 4 is held by a thin patch. A hard turn would ask it for more than it has.\n\n` : `Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.\n\n`;
+        if (mem === "jury_rig") t += isGameVersionBefore(loadedGameVersion, "0.25") || !metDeckFour() ? `Deck 4 is held by a thin patch. A hard turn would ask it for more than it has.\n\n` : `Deck 4's thin patch has already let go once. A hard turn would ask it to hold again.\n\n`;
         else if (mem === "open_wound") t += `Deck 4 was never sealed. A long burn will find the soft place.\n\n`;
       } else {
         // The hinge above already frames the final orders on first arrival; the abort return keeps
@@ -185,7 +185,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
     },
     asks: () => [
       whyNotAsk(), // SUN-OPINIONS-01
-      { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
+      !refusers().includes("elias") && { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
       { who: "jiro", say: "What if we don't go anywhere?", answer: "Jiro: Then this is where we live. I'd still take a fix every four hours. I did it for nineteen days with nowhere to go." },
       !nearlyAlone() && { who: "lena", say: "How much more can they take?", answer: "Lena: One more hard thing. Anybody can do one. Don't ask me about two." }
     ].filter(ask => ask && isAlive(ask.who)).slice(0, 2),
@@ -220,9 +220,9 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
         if (order.by === "rough") effects.integrity = -4;
         if (state.supplies) effects.supplies = -state.supplies;
         opts.push({ text: `${committed ? "Keep going" : "Set a course"}. ${nearlyAlone() ? "You'll" : "They'll"} go hungry to get there.`, next: holdNext, flag: { final: "hold" }, effects, lean: { future: 2 },
-          reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask it in the mess, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `Tomas: We'll have this on the ground. I'd like to know what it tastes like on the ground.` }]
-            : nearlyAlone() ? [`You say it in the mess, at supper. ${lastOneName() ? `${lastOneName()} says nothing, and takes the plates away` : `Then you take the plate away`}. ${lastOneName() ? "They're" : "It's"} still full.`]
-            : [`You ask it in the mess, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
+          reply: isAlive("tomas") && isRecovered("tomas") ? [`You ask them in the galley, at supper. Nobody says anything. Then Tomas gets up and starts taking the plates away. They're still full.`, { who: "tomas", text: `Tomas: We'll have this on the ground. I'd like to know what it tastes like on the ground.` }]
+            : nearlyAlone() ? [`You say it in the galley, at supper. ${lastOneName() ? `${lastOneName()} says nothing, and takes the plates away` : `Then you take the plate away`}. ${lastOneName() ? "They're" : "It's"} still full.`]
+            : [`You ask them in the galley, at supper. Nobody says anything. Then somebody gets up and starts taking the plates away. They're still full.`] });
       }
       // SUN-YELLOW-CIRCLE-ROUTE-01: comfort and endure go through circle_count, which redirects to the last scene of another ending
       // unless The Yellow Circle is ahead.

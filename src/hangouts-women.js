@@ -22,7 +22,7 @@ Object.assign(HANGOUTS, {
   song_amara: { who: "amara", friend: true, title: "Sing to the beans", text: "Sing to the beans with Amara. She says that it works.", open: () => herDoorOpen("amara")() && !bayBare() && state.flags.hydro !== "minimal" } /* she has one row then, and this has three */,
   race_sela: { who: "sela", friend: true, title: "Race up the ladder", text: "Race Sela up the long ladder. She has been practicing.", open: herDoorOpen("sela") },
   run_vess: { who: "vess", friend: true, title: "Time her run", text: "See how fast Vess can run. She has never had the room.", open: herDoorOpen("vess") },
-  trolley_lena: { who: "lena", friend: true, title: "Race her trolleys", text: "Race Lena on the medbay trolleys. She says that it's a test.", open: herDoorOpen("lena") },
+  trolley_lena: { who: "lena", friend: true, title: "Ride her trolleys", text: "Ride the medbay trolleys with Lena. She says that it's a test.", open: herDoorOpen("lena") },
   drop_mira: { who: "mira", friend: true, title: "Drop things", text: "Drop things down the shaft with Mira. She has a target.", open: herDoorOpen("mira") },
   lies_amara: { who: "amara", friend: true, title: "Two lies and a truth", text: "Play two lies and a truth with Amara. She's very good.", open: herDoorOpen("amara") },
   swear_sela: { who: "sela", friend: true, title: "Teach her to swear", text: "Teach Sela to swear. She has asked you, and she has a list.", open: herDoorOpen("sela") },
@@ -120,7 +120,7 @@ Sela: Which one should I have?`, [
   ]),
   run_vess: hangoutScene("run_vess", "vess", "images/vess.jpg", `Vess has taken her boots off. She's looking down the long straight of the corridor, with one eye shut.
 
-Vess: Ninety meters. Dawnbreak's longest was eleven. You had to go round the table.
+Vess: Ninety meters. Dawnbreak's longest was twenty. You had to go round the table.
 
 She's bouncing on her toes.
 

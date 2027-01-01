@@ -59,7 +59,7 @@ const MONTHS_WITH = {
     () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
     `Sela: It is extremely enjoyable. I do not think that I should do it again.`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
-    `He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the ninetieth he stops outside the laundry.`,
+    `He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the sixtieth he stops outside the laundry.`,
     `Jiro: It's this one. With the blue gate. She used to leave the light on.`],
   vess: ["Vess. She was practicing small talk.",
     `Vess: Twenty minutes. Subject, weather. Go.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
@@ -71,16 +71,19 @@ function monthsText() {
   let t = inTelling(
     `It's the quiet that wakes you up. There has been something every night since the pad, and tonight there isn't. There isn't the next night, either. Your cuffs wear through.
 
-${jiro ? `Jiro: It's been ninety-one days. You could have asked me yesterday, and it would have been ninety.` : `You look it up in the log, in the end. It has been ninety-one days.`}`,
+${jiro ? `Jiro: It's been sixty-one days. You could have asked me yesterday, and it would have been sixty.` : `You look it up in the log, in the end. It has been sixty-one days.`}`,
     `Nothing happens. You lie there that night and wait for it. After about a week you notice that you've been taking your boots off.
 
-${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count. ${jiro ? `\n\nJiro: It's ninety-one. You've done the third row twice.` : `There are ninety-one.`}`,
-    `For ninety-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
+${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count. ${jiro ? `\n\nJiro: It's sixty-one. You've done the third row twice.` : `There are sixty-one.`}`,
+    `For sixty-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
 
 ${elias ? `Elias sat down for a whole supper with a door behind him. Nobody said a word, in case he heard himself.` : `There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word.`}`);
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
-There's a strip of paper in the medicine cabinet. Lena crosses a box off it every morning. Yesterday she got to the last thirty.`;
+There's a strip of paper in the medicine cabinet. Lena crosses a box off it every morning. Yesterday she got to the last sixty.`;
+  if (f.trays_dead) t += `\n\n${isAlive("amara") ? `Amara's second lot is up. There are beans on three racks, and the bay smells like a bay again.` // SUN-RING-AND-GARDEN-01: bayBare() ends here
+    : isAlive("tomas") ? `Tomas has filled the racks again, out of the one tray that he wouldn't put down. There are beans on three of them.`
+    : `Somebody has gone on watering what Tomas carried in under his arm. There are beans on three racks by now, and nobody will own up to it.`}`;
   return `${t}\n\nAfterward, you think mostly of one person. Who was it?`;
 }
 
@@ -195,7 +198,7 @@ ${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he t
     roster: () => !!state.flags.rounds || state.flags.telling === "a",
     text: () => {
       const here = livesOthers(""), a = here.find(who => !(who === "lena" && livesLove())) || here[0], b = here.find(who => ![a, "lena"].includes(who));
-      const lamp = livesLove() && isAlive("lena") ? `\n\nLena's lamp is on. There are two pairs of boots under the second cot, side by side, and one pair of feet.` : ``;
+      const lamp = livesLove() && state.flags.lamp !== "apart" && isAlive("lena") ? `\n\nLena's lamp is on. There are two pairs of boots under the second cot, side by side, and one pair of feet.` : ``;
       if (NIGHTS.elias.roster()) return `Elias is dead, and his roster is still on the wall outside medical. He used the edge of his badge to rule the lines. It goes on for six weeks.
 
 He's put everybody down for a morning off. At the bottom of every day there's the same line. DOORS, MIDNIGHT TO SIX. KANE.
@@ -287,8 +290,8 @@ function monthsRemainsLine(who) {
   if (state.flags.months !== who) return "";
   return {
     lena: ` She taught you to stitch, on a boot. You've kept the boot.`, elias: ` He taught you how to fall over.`,
-    mira: ` You held the torch for her for ninety-one nights, and she made it last.`, tomas: ` You read him the manual for the air pumps, and he worried about the valve.`,
-    amara: ` You did her washing-up for ninety-one nights, and she had you down as straight.`, sela: ` She learned to cheat at cards, and gave back all the biscuits.`,
+    mira: ` You held the torch for her for sixty-one nights, and she made it last.`, tomas: ` You read him the manual for the air pumps, and he worried about the valve.`,
+    amara: ` You did her washing-up for sixty-one nights, and she had you down as straight.`, sela: ` She learned to cheat at cards, and gave back all the biscuits.`,
     jiro: ` He walked home once, along the spine, and you went with him.`, vess: ` She got very good at the weather.`
   }[who] || "";
 }

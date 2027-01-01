@@ -62,7 +62,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Som
       }
       if (isAlive("sela") && state.promises.sela === "made" &&
           (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
-        t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+        t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
       }
       t += `\n\n${mira ? `Mira: Nobody has ever answered him. What are your orders?` : `Nobody has ever answered him. What are your orders?`}`;
       return t;
@@ -83,7 +83,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Som
       const told = toldOtherwise("act3_reckoning_heading"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `The blister hangs on a piece of the spine that has buckled. One good push would swing it back in against the wall, where you could cut him out. It takes the fuel that you've been keeping to stop with.${state.flags.planet === "committed" ? ` You promised these people a landing.` : isAlive("tomas") && state.recovered.tomas ? `` : ` Without that there's one way in to a planet, and it's narrow.`}`;
+      let t = `The blister hangs on a piece of the spine that has buckled. One good push would swing it back in against the wall, where you could cut him out. It takes the fuel that you've been keeping to stop with.${state.flags.planet === "committed" ? state.flags.crisis === "vent" ? ` You promised these people a landing, before the lower ring.` : ` You promised these people a landing.` : isAlive("tomas") && state.recovered.tomas ? `` : ` Without that there's one way in to a planet, and it's narrow.`}`;
       if (mira) t += `\n\nMira: Give me forty minutes with his last telemetry. Before that, I can't even tell you how wrong we are.`;
       if (elias) {
         t += state.flags.tether_rushed
@@ -94,7 +94,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Som
               ? `\n\nElias: You let the last one go. I'm not arguing it. This one's on his own air. Every hour is his.` // SUN-LEFT-BEHIND-01
               : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.` : ``}`;
       }
-      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: That fuel's what we land with. If it's gone, we'll be stuck up above good soil with nothing to eat.${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
+      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${state.flags.crisis === "vent" || state.flags.vault_sacrifice === "living" ? `We can't land now, but that fuel's the only way we have to stop.` : `That fuel's what we land with. If it's gone, we'll be stuck up above good soil with nothing to eat.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
       t += `\n\n${mira ? `Mira: Forty minutes, or now, or not at all?` : elias ? `Elias: Now, or not at all?` : `Is it now, or not at all?`}`;
       return t;
     },
@@ -109,9 +109,9 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Som
         opts.push({ text: "Hear Tomas out first. Then go, a day late.", next: "act3_reckoning_delay", effects: { supplies: -4, cohesion: -1 } });
       }
       // SUN-REVIEW-STORY-01: it was free, and came to the same as the burn that wasn't. The wait costs something, and never the way out (L-021).
-      opts.push({ text: "Go slowly, and save some fuel. It'll take a day longer.", next: "act3_reckoning_cut", effects: spareable("cohesion", 2), flag: { burn_unverified: true, course_option_lost: true, margin_committed: true },
+      opts.push({ text: "Go slowly, and save some fuel. It'll take half a day longer.", next: "act3_reckoning_cut", effects: spareable("cohesion", 2), flag: { burn_unverified: true, course_option_lost: true, margin_committed: true },
         remember: "Committed a slow correction burn on unverified blister telemetry.", // SUN-GPT-DIALOGUE-01: its answer was the fast burn's, and spent the fuel that it saves
-        reply: [`It's a small burn. When it ends there's still a little fuel in the tanks.`, `It takes a day longer, and that's another day of breathing his own air.`] });
+        reply: [`It's a small burn. When it ends there's still a little fuel in the tanks.`, `It takes half a day longer, and Jiro spends it breathing his own air.`] });
       // SUN-LEFT-BEHIND-01 (L-066)
       opts.push({ text: "Keep the fuel. Leave Jiro out there.", next: "left_jiro", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { sela: -6 }, trust: { sela: -8, mira: -4, lena: -4, tomas: -4 } });
       return opts;

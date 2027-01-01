@@ -32,7 +32,7 @@ const OUTSIDE = {
     hush: `You don't answer, and he doesn't need it answered. When the lamp comes back Elias is facing outward with one hand closed on your line, and it has plainly been there the whole time.`
   },
   mira: {
-    get hull() { return `${state.flags.custody_answer === "severed" ? `"The cold from the junction is still in me," Mira says at the lock. "I've allowed for it."\n\n` : ""}"This one is mine," says Mira. "The week of the breach. I was tired. Observe the bead." To you it is a weld. "It's a confession," says Mira. "I'll do that one again myself. You may hold the lamp."`; },
+    get hull() { return `${state.flags.custody_answer === "severed" ? `"The cold from the junction is still in me," Mira says on the radio. "I've allowed for it."\n\n` : ""}"This one is mine," says Mira. "The week of the breach. I was tired. Observe the bead." To you it is a weld. "It's a confession," says Mira. "I'll do that one again myself. You may hold the lamp."`; },
     dark: `"I'm not looking at the stars," Mira says. "I want that understood. I have my hand on the hull, and I'm listening." A long breath over the radio. "From inside, you hear what's failing. From here you hear how much isn't."`,
     say: { text: "\"What does she sound like?\"", reply: `"Like somebody who has been ordered to rest and has no intention of it," Mira says. "I'm fond of her. Don't put that in the log."` },
     hush: `Neither of you says anything. After a while Mira's glove raps the rail twice, beside yours. It is a diagnostic. You are nearly sure that it is also company.`
@@ -58,7 +58,7 @@ const OUTSIDE = {
   sela: {
     // She may have ridden the tether to the annex (act2_tether_hand_sela).
     get hull() {
-      return state.flags.tether_hand_sela ? `Sela has been outside once. "I did not look," she says. "I would like to look." Then she does. "I had thought of it as a great deal of dark, with some stars in it. It is not that. It is..." She does not finish the sentence. She holds out her hand for a plate.`
+      return state.flags.tether_hand_sela ? `Sela has been outside before. "I did not look," she says. "I would like to look." Then she does. "I had thought of it as a great deal of dark, with some stars in it. It is not that. It is..." She does not finish the sentence. She holds out her hand for a plate.`
         : `Sela has never been outside. She is silent for so long that you check her air. "I had imagined a great deal of dark, with some stars in it," she says. "It is not that. It is..." She does not finish the sentence. She holds out her hand for a plate.`;
     },
     dark: `"I am asked sometimes why I draw a sun," Sela says, "when there is not one here." Her voice is quite level. "There are thousands. I can see them. I expect that somebody is standing beside one of them now, and is too warm, and is complaining of it. I do not need it to be me. I am only glad to have checked."`,
@@ -141,7 +141,7 @@ registerScenes({
       if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
       let t = `Nine plates on the outside of the ship have worn through. They've been on the work board since the week of the breach, and there was always something more urgent. Every hard hour since then has gone through that piece of the hull.\n\n`;
       if (state.integrity < 45) t += `With your palm on the inner wall, you can feel it tick.\n\n`;
-      t += `Somebody has to go out there and weld new ones on. You'll do it yourself. There are two suits, and nobody goes out alone.\n\nWho do you want on the other end of your line?`;
+      t += `Somebody has to go out there and weld new ones on. You'll do it yourself. ${state.flags.room_suits ? "You take your suits out of their cases" : "There are two suits"}, and nobody goes out alone.\n\nWho do you want on the other end of your line?`;
       return t;
     },
     get choices() {
@@ -194,7 +194,7 @@ registerScenes({
         { text: talk.say.text, next: "act3_spine_next", flag: { said_outside: "talk" }, effects: { cohesion: 1 }, trust: { [who]: 4 }, affinity: { [who]: 4 }, reply: [{ who, text: talk.say.reply }] },
         { text: "Say nothing. Keep hold of the rail.", next: "act3_spine_next", flag: { said_outside: "hush" }, effects: { cohesion: 1 }, trust: { [who]: 5 }, affinity: { [who]: 3 }, reply: [{ who, text: talk.hush }] }
       ];
-      if (OUTSIDE_CYCLE[who] && landfallPartners().includes(who) && (who !== "vess" || state.flags.vess_intimate)) {
+      if (OUTSIDE_CYCLE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight())) {
         opts.push({ text: "\"The lock takes nine minutes to cycle.\" Say it on the private channel.", next: "outside_cycle", tag: "private", flag: { outside_cycle: true }, trust: { [who]: 3 }, affinity: { [who]: 5 } });
       }
       return opts;

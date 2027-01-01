@@ -202,7 +202,7 @@ She had gone to lie down for five minutes. You were still holding the lamp.`;
 
 function tomasSaysNoText() {
   const f = state.flags;
-  const said = [state.promises.tomas === "made" && `You promised me once that the living would come first. I've been hoping that you meant it.`,
+  const said = [state.promises.tomas === "made" && f.tomas !== "future" && `You promised me once that the living would come first. I've been hoping that you meant it.`,
     { seize: `You took food off two people once, so that it'd go round. Do that one again.`, vote: `Don't put this one to a vote. Somebody'd be brave.` }[f.stores]].filter(Boolean).join(" ");
   return `There's a noise from the far end of the ship, like somebody dragging a wardrobe. The annex is coming loose, and everything green is in it, with a good part of the food.
 

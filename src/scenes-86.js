@@ -267,7 +267,7 @@ ${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes
     text: () => isAlive("jiro")
       ? `Jiro has come to amend a report.
 
-"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}"I've got it down as absent for six nights. It isn't accurate. I can walk straight out of that door. I don't. I step over it."
+"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}"I've got it down as absent, every night since. It isn't accurate. I can walk straight out of that door. I don't. I step over it."
 
 "I did it this morning," says Jiro. "I had a cup in each hand. It's one meter eighty-four long and there's nothing there, and I stepped over it." He looks down at the sheet. "I brought two cups," he says. "I've only just noticed that."
 
@@ -373,7 +373,7 @@ Your name is on the list, at the top. There's a note beside it. It says, "Always
       ];
       return [
         { text: "\"So that was you. Every night.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "rota" }, affinity: { vess: 4 },
-          reply: [{ who: "vess", text: `"Not every night," says Vess. "I'm Wednesdays and Saturdays." She isn't sure what to do now. The minutes don't cover it. "Sorry," she says, and drops the spoon again, and goes.` }] },
+          reply: [{ who: "vess", text: `"Not every night," says Vess. "Wednesdays, Saturdays, and whoever's absent." She isn't sure what to do now. The minutes don't cover it. "Sorry," she says, and drops the spoon again, and goes.` }] },
         { text: "\"Put me on the rota.\"", next: "lives_back", effects: { cohesion: 4, integrity: -1 }, flag: { minutes_end: "served" }, trust: { vess: 6 },
           reply: [{ who: "vess", text: `She gives you the spoon. "You've got to mean it to be an accident," says Vess. She watches you do it once, outside the medbay. "That was deliberate," she says. "Again."` }] },
         { text: "\"Take me off it, Vess. I'm all right.\"", next: "lives_back", effects: { integrity: 1 }, flag: { minutes_end: "off" }, trust: { vess: 2 },

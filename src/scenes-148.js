@@ -137,7 +137,7 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `Jiro: This is the n
 
 "I can't find the one that's wrong," says Jiro. ${{ his: `"You turned the ship on my number, and nobody had checked it. I've been checking it ever since."`, checked: `"You were right to have it checked. So I check it now. Then I check the check."`, list: `"Your list was right. It doesn't say what I do on a day when I'm not tired."`, eyes: `"You had me put down the chart, and look. I'd like to know what the chart would have said."` }[state.flags.rounded] || `"We didn't use my number, in the ice. I'd like to be sure that I would have."`}
 
-He hasn't slept. He's holding the pen very tightly.`;
+He hasn't slept. He's holding the pencil very tightly.`;
     },
     choices: [
       { text: "Take the first page. Burn the rest.", next: "lives_back", flag: { rounded_end: "one" }, trust: { jiro: 8 }, affinity: { jiro: 4 }, remember: "Jiro did the same sum six times. You took the first page, and you burned the others.",
@@ -151,9 +151,9 @@ He hasn't slept. He's holding the pen very tightly.`;
 
   // ═══ Sela ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.red_light | WRITES: red_light, alarm_at; embryos, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/vault_interior_alt.jpg
+  // PRE: LIVES_BEATS.red_light | WRITES: red_light, alarm_at; embryos, supplies, cohesion by choice | DEATH: none | IMAGE: REUSE images/sela_reads_names.jpg
   red_light: {
-    image: "images/vault_interior_alt.jpg",
+    image: "images/sela_reads_names.jpg",
     onEnter: () => alarmStart("sela"),
     get text() {
       return `There's a piece of tape on the vault's alarm board. Under the tape there's a red lamp.
@@ -210,7 +210,7 @@ She puts a piece of tape on your sleeve.
 
 "That's mine," says Vess. She's at the radio, and she's gone white. "I've been saying good night to it. Every night, since I came aboard. I thought it was a buoy."
 
-It's a salvage drone, and it's longer than you are. It has a claw round the stern, and it's starting to squeeze.
+It's a salvage drone, and it's longer than the ship. It has a claw round the stern, and it's starting to squeeze.
 
 PERMISSION RECEIVED, says the radio. THANK YOU, VESS.${ownOpinionLine("vess")}`;
     },
@@ -236,12 +236,12 @@ PERMISSION RECEIVED, says the radio. THANK YOU, VESS.${ownOpinionLine("vess")}`;
 
 ${{ burned: `You think of that voice, asking for her.`, arm: `You think of it going home, with its arm.` }[state.flags.good_night] || `You think of that voice, wishing her good night.`}
 
-"I used to read out the names of the dead, on Dawnbreak. Every night, for years," says Vess. "They never said it back." She looks at the switch. "It said it back."`;
+"I read out the names of the dead. Every night, for years," says Vess. "They've never said it back." She looks at the switch. "It said it back."`;
     },
     choices: [
       { text: "Have her say it to you.", next: "lives_back", flag: { good_night_end: "you" }, affinity: { vess: 9 }, trust: { vess: 3 }, remember: "Vess needed somebody to say good night to. She says it to you.",
         reply: [{ who: "vess", text: `"Good night, Commander," says Vess. You say it back. She waits. "Nothing grabbed us," she says, half a second late, and she goes pink. "I'll do it again tomorrow. To be sure."` }] },
-      { text: "Give her the crew list.", next: "lives_back", effects: { cohesion: 2 }, flag: { good_night_end: "all" }, affinity: { vess: 5 }, trust: { vess: 6 }, remember: "Vess used to read out the dead at night. Now she says good night to everybody who's alive, by name.",
+      { text: "Give her the crew list.", next: "lives_back", effects: { cohesion: 2 }, flag: { good_night_end: "all" }, affinity: { vess: 5 }, trust: { vess: 6 }, remember: "Vess reads out the dead at night. Now she says good night to everybody who's alive as well, by name.",
         reply: [{ who: "vess", text: visibleLivingCrewCount() > 2 ? `She does it on the intercom, by name, one after another. After each of them she stops, and somebody answers, from a bunk or a ladder. "That's all of them," says Vess. "ALL of them."` : `There's one name on it that isn't hers. She says it on the intercom, and she stops, and somebody answers from a bunk. "That's all of them," says Vess. "ALL of them."` }] },
       { text: "Turn the radio on. Stay with her.", next: "lives_back", flag: { good_night_end: "log" }, trust: { vess: 9 }, affinity: { vess: 4 }, remember: "Vess was afraid of the radio. You sat with her while she turned it on again.",
         reply: [{ who: "vess", text: `There's nothing on it but the stars, hissing. You both listen to that. "Log," says Vess, after a while. "Twenty-three ten. Nobody there. Two people here." She turns it off by herself.` }] }

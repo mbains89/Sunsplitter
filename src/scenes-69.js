@@ -208,7 +208,7 @@ registerScenes({
     },
     choices: [
       { text: "Turn the ship off. We'll work by hand lamps.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 5 }, flag: { blister_end: "dark" }, lean: { living: 1 },
-        reply: [`The torch is the only light on the ship, and in a while people start to turn up and sit along the wall by it, with blankets. Someone has brought the cards.`] },
+        reply: [`The torch is the only light on the ship, and in a while people start to turn up and sit along the wall by it, with blankets. Someone has brought soup.`] },
       { text: "Go round it. Take the whole wall off, screw by screw.", next: "act3_reckoning_cut", flag: { blister_end: "round" },
         reply: [`It's an hour before anyone can so much as light the torch. There were thirty-two screws. There are thirty-one in the tin.`] },
       { text: "Move the load on to the vault's line. It can share for one night.", next: "act3_reckoning_cut", effects: { embryos: -3, integrity: 2 }, flag: { blister_end: "vault" }, lean: { living: 2 },

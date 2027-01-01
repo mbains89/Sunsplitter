@@ -55,7 +55,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
     if (!played.length) {
-      let t = `Somebody has wiped down the galley table, and there are too many people round it, on crates, with their knees touching. Tomas is in the middle with his sleeves rolled up. The deck has been through the wash, and it's as soft as cloth.\n\n`;
+      let t = `Somebody has wiped down the galley table, and ${visibleLivingCrewCount() <= 3 ? `everybody who's left is round it, on crates, all at the one end` : `there are too many people round it, on crates, with their knees touching`}. Tomas is in the middle with his sleeves rolled up. The deck has been through the wash, and it's as soft as cloth.\n\n`;
       if (isAlive("amara") && state.promises.amara !== "broken") t += `Amara has got hold of a cushion. She won't say where from, and she won't share it.\n\n`;
       if (isAlive("elias")) t += `Elias has the wall behind him and a clear view of the hatch. He says that it's habit.\n\n`;
       if (isAlive("vess")) t += `Vess has asked twice whether there's a form.\n\n`;
@@ -81,7 +81,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
   warmth_meal: () => {
     const f = state.flags;
     let t = ``;
-    if (!f.trays_dead) {
+    if (!bayBare()) {
       const dead = (state.dead || []).filter(who => who !== "rourke").map(who => (crew[who] && crew[who].name) || who);
       const cut = f.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
       t += `It's a salad. It's about two mouthfuls each, and Tomas has been guarding it since noon.${cut ? ` He'd picked it that morning, and it was in a bowl in the galley when the annex went.` : ``} \n\nHe takes a spoonful of his own over to ${cut ? `the one pot that he's got left` : `the trays`}, and digs it in. "That's rent," he says.${dead.length ? ` Then, quite quietly, to the soil: "${dead.join(". ")}."` : ``}\n\n`;
@@ -92,9 +92,9 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
     const say = {};
     if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
     if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word.\n\n${livesMealLine()}`;
-    if (isAlive("mira")) say.mira = `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her.\n\n`;
-    if (isAlive("jiro")) say.jiro = f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "I've got the date that it went in. I never thought to leave a line for eating it."\n\n`;
-    if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
+    if (isAlive("mira")) say.mira = `${bayBare() ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${bayBare() ? "Mira" : "She"} looks at the big bowl until somebody passes it to her.\n\n`;
+    if (isAlive("jiro")) say.jiro = bayBare() ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "I've got the date that it went in. I never thought to leave a line for eating it."\n\n`;
+    if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !bayBare() ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) say.sela = `Sela asks if she may say something first. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
     if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this."\n\n`;
     return (t + mealVoices(say)).trim() + mealAsks();
@@ -223,7 +223,7 @@ Mira: You've got two other ways to stop it. Don't decide it because of the two o
     return `Tomas has washed the same bowl three times. When he turns round, his face isn't the one that he brings to supper.
 
 Tomas: ${{
-      future: `You'd settled it for the vault before I ever got here. They've no lights at the far end now. I say good night to ${nearlyAlone() ? `it` : `them`} in the dark.`,
+      future: `You'd settled it for the vault before I ever got here. There are no lights at the far end of the ring now. I say good night to ${nearlyAlone() ? `it` : `them`} in the dark.`,
       living: `You picked us. I looked at the vault board, after. I went to say thank you for it, and I couldn't.`
     }[f.vault_sacrifice] || `I've a cupboard of kind things to say. I went to the cupboard this morning, and I could see the back.`}
 
@@ -235,7 +235,7 @@ ${firstSaid(
 ${tomasAsks(name => `Tomas: ${name} asked me last night if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end.`,
   `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-Tomas: I don't know what you'd do, though. Nobody does but you. Was I telling the truth?`;
+Tomas: ${state.promises.tomas === "made" ? "You promised me once, and I'd like to hear it again" : "I don't know what you'd do, though. Nobody does but you"}. Was I telling the truth?`;
   }
 });
 

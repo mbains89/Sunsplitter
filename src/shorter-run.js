@@ -53,6 +53,7 @@ function drawBigOrders() {
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.
   const own = f.own.split("-"), alarm = own.find(key => Object.values(OWN_ALARMS).includes(key)), gives = [...own].reverse().find(key => key !== alarm);
   f.own = own.filter(key => key !== gives).join("-");
+  if (f.round === "1" && !f.day && !was.length) f.calm = "on"; // SUN-FEWER-EMERGENCIES-01, src/first-run.js
   drawAlarms(); // SUN-OTHER-FOUR-01, src/whose-alarms.js
   if (MATTERS[f.side_long]) f.matter = f.side_long; else delete f.matter;
   // Something goes wrong at one of the three rescues, not at all of them.
@@ -84,7 +85,7 @@ const walked = step => sideWaits("steps") ? step : null;
 // Each gives where the run goes on, and may write a flag and tell a line or two at the top of the next screen. Null shows the screen after all.
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
-  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch.`] } : null,
+  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for two months. You take the night watch.`] } : null,
   act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", ...(lateWearTakes("act3_vault_face") && { told: [LATE_WEAR_LINES.act3_vault_face()] }) } : null, // the wear is taken here all the same
   hold_bolts: () => sideWaits("manifest") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
   // The second of the two rescues begins with the order: what was found is told over it.

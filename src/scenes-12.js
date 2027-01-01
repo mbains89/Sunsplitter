@@ -51,7 +51,7 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       if (state.flags.trays_dead) state.flags.tomas_scapegoated = true;
       remember("Told the crew Tomas consumed a third of the germplasm vault to survive.");
       if (state.flags.trays_dead) {
-        remember("The crew held Tomas responsible for the dead vault.");
+        remember("The crew held Tomas responsible for the dead trays.");
       }
     },
     text: () => {

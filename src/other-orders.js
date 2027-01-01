@@ -58,7 +58,7 @@ const OTHER_ORDERS = {
         { who: "elias", text: `Elias sits up at the door, in case. In the morning he's there with his chin on his chest. The hull is a bit worse, and everybody's voice is different.` }] },
     3: { key: "count", instead: c => c.flag.priority === "ration", row: [-4, 2, 12], when: everybodyEarly, next: "crew_walk", flag: { priority: "count" }, trust: { mira: 3 }, text: `Count everything. Open all the lockers.`,
       reply: () => [`It takes until midnight. The lockers in the berths were packed by people who didn't come.`, { who: "amara", text: `Amara: That's nine days of food, love, out of other people's coats. And a trumpet.` },
-        { who: "mira", text: `Mira: It's a good list. The hull dropped two percent while we were making it.` }] }
+        { who: "mira", text: `Mira: It's a good list. The hull dropped four percent while we were making it.` }] }
   },
   lead_prompt: {
     2: { key: "noon", instead: c => c.flag.leadership === "together", row: [-4, 10, 0], when: everybodyEarly, next: () => SETTLED.lead_together.next(), text: `Write under it: ASK ME. Noon, in the galley.`,
@@ -103,7 +103,7 @@ const OTHER_ORDERS = {
   vault_sacrifice: {
     2: { key: "behind", row: [-14, 6, -10], alive: "mira", when: () => behindOpen(), next: "behind_vault", flag: { vault_sacrifice: "behind" }, trust: { mira: 8, elias: 8, jiro: 8, tomas: 4, amara: 4 }, lean: { future: 4, living: 4 },
       text: `Everybody moves in behind the vault. The ring can freeze.`,
-      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice in the showers.`, { who: "mira", text: `Mira: I've walked past that gap every day for a month, and complained about the heat.` }] }
+      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice on the door handles.`, { who: "mira", text: `Mira: I've walked past that gap every day since the breach, and complained about the heat.` }] }
   },
   // One more answer here, because there are only two: somebody else decides.
   act3_crisis_declare: {
@@ -181,7 +181,7 @@ const OTHER_ORDERS = {
       reply: () => [{ who: "tomas", text: `"It's a long one, for a grace," says Tomas. "There are thirty-one in it." He thinks about that. "Well. They all got eaten, so somebody ought to have said it."` }] }
   },
   act3_reckoning_pattern: {
-    2: { key: "unstruck", instead: c => c.flag.said_hello === "going", alive: "mira", text: `Rub the line off his name. Then go.`,
+    2: { key: "unstruck", instead: c => c.flag.said_hello === "going", alive: "mira", text: `He's crossed off on the board. Rub out the line, and go.`,
       reply: () => [`It comes off the board with your thumb. JIRO, it says, and the hours of his watch.`, { who: "mira", text: `Mira: That won't get him here any sooner.
 
 Then she does the last bit of it, where you'd missed.` }] },
@@ -191,14 +191,14 @@ Then she does the last bit of it, where you'd missed.` }] },
   },
   act3_reckoning_cut: {
     2: { key: "fed", instead: c => c.flag.said_charts === "charts", flag: { said_charts: "fed" }, aliveAll: ["jiro", "amara"], affinity: { jiro: 3, amara: 2 }, text: `Feed him first. He can talk and eat.`,
-      reply: () => [`Jiro eats standing up, with the first sheet in his other hand. "Day one," he says. Amara takes the spoon off him, and gives it back the right way up.`, { who: "amara", text: `Amara: Day one can wait for its turn, love. You've the soup of day nineteen in front of you.` }] },
+      reply: () => [`Jiro eats standing up, with the first sheet in his other hand. "Day one," he says. Amara takes the spoon off him, and gives it back the right way up.`, { who: "amara", text: `Amara: Day one can wait for its turn, love. You've the soup of day ${blisterDays()} in front of you.` }] },
     3: { key: "dayone", instead: c => c.flag.said_charts === "charts", flag: { said_charts: "dayone" }, alive: "jiro", affinity: { jiro: 5 }, text: `"Show me. Start at day one."`,
       reply: () => [`He takes you through it on the deck of the corridor, sheet by sheet, until the supper bell. You follow about a third. You find that you can't nod at the wrong place, because he stops, and asks you why.`,
         { who: "jiro", text: `Jiro: Nobody has ever asked for all of it.` }] }
   },
   act3_reckoning_briefing: {
     2: { key: "would", instead: c => c.flag && c.flag.said_brief === "down", flag: { said_brief: "would" }, alive: "jiro", affinity: { jiro: 3 }, text: `"What would you do, Jiro?"`,
-      reply: () => [`Nobody has asked him that for a long time. He looks at the chart, and then at the stores, and then at all of you.`, { who: "jiro", text: `Jiro: I'd go and look. I've had nineteen days of it out of one window. It's the only thing out there that stayed where I'd put it.` }] },
+      reply: () => [`Nobody has asked him that for a long time. He looks at the chart, and then at the stores, and then at all of you.`, { who: "jiro", text: `Jiro: I'd go and look. I've had ${blisterDays()} days of it out of one window. It's the only thing out there that stayed where I'd put it.` }] },
     3: { key: "ten", instead: c => c.flag && c.flag.said_brief === "rest", flag: { said_brief: "ten" }, alive: "jiro", affinity: { jiro: 4 }, text: `"I'll remember the ten."`,
       reply: () => [`You write it on the back of your hand, with his pencil. TEN.`, { who: "jiro", text: `Jiro: That's two of us, then. It washes off. I'll ask you again tomorrow.` }] }
   },
@@ -248,16 +248,16 @@ Then she does the last bit of it, where you'd missed.` }] },
   },
   // SUN-TALK-AGAIN-03: what was left that came back the same. Each of these counts as the usual answer whose flag it writes.
   intro_lena: {
-    2: { key: "afterward", instead: c => c.flag.lena_authority === true, alive: "lena", affinity: { lena: 12 }, trust: { lena: 14 }, text: `"Keep both. Tell me about it afterward."`,
-      reply: () => [{ who: "lena", text: `Lena: Afterward one of us will be asleep, and it won't be me.` }, `She puts both of the keys on one string, and the string round her neck. She's gentler with you for the rest of the morning, and it annoys her.`] },
+    2: { key: "afterward", instead: c => c.flag.lena_authority === true, alive: "lena", affinity: { lena: 12 }, trust: { lena: 14 }, text: `"You decide. Tell me about it afterward."`,
+      reply: () => [{ who: "lena", text: `Lena: Afterward one of us will be asleep, and it won't be me.` }, `${opensOtherwise() ? "She puts both of the keys on one string, and the string round her neck. " : ""}She's gentler with you for the rest of the morning, and it annoys her.`] },
     3: { key: "outloud", instead: c => c.flag.lena_authority === false, alive: "lena", affinity: { lena: 2 }, trust: { lena: 2 }, text: `"Both of us. Out loud, every time."`,
       reply: () => [{ who: "lena", text: `Lena: Out loud? In front of whoever it is?\n\nYou tell her yes.` }, { who: "lena", text: `Lena: That's horrible. No, leave it. It ought to be.` }] }
   },
   vault_voice: {
     2: { key: "sayalong", instead: c => !c.flag.vault_voice, alive: "mira", affinity: { mira: 2 }, text: `Say the names along with it.`,
       reply: () => [`You know most of them. Mira does the ones that you don't, from over by the wall, with a screwdriver in her teeth. Somebody at the end of the corridor joins in for the last one.`, `Ship: Thank you. Have we arrived?`, { who: "mira", text: `Mira: Not yet.\n\nShe has said it before she can stop herself.` }] },
-    3: { key: "tea", instead: c => !c.flag.vault_voice, text: `Drink the tea. Tell it your day.`,
-      reply: () => [`It's cold, and it isn't yours. You sit down with your back to the hatch, and you tell the panel about the day. It doesn't follow very much of it.`, `Ship: Is the cargo well?\n\nYou tell it yes. It tells you good night. Nobody has said that to you since you woke up.`] }
+    3: { key: "tea", instead: c => !c.flag.vault_voice, text: `Sit down by it. Tell it your day.`,
+      reply: () => [`${toldAgain() ? "There's the tea. It's cold, and it isn't yours, and you drink it. " : ""}You sit down with your back to the hatch, and you tell the panel about the day. It doesn't follow very much of it.`, `Ship: Is the cargo well?\n\nYou tell it yes. It tells you good night. Nobody has said that to you since you woke up.`] }
   },
   reckon_public: {
     2: { key: "sick", instead: c => c.flag.said_room === "same", trust: { lena: 3 }, text: `"Yes. And I'd be sick again afterward."`,
@@ -269,7 +269,7 @@ Then she does the last bit of it, where you'd missed.` }] },
     2: { key: "tencount", instead: c => c.flag.order_by === "wait", alive: "elias", trust: { elias: 6 }, text: `Type: COUNT TO TEN FIRST. ALWAYS.`,
       reply: () => [`Ship: ONE. TWO. THREE.\n\nIt does all ten of them, and it doesn't hurry.`, { who: "elias", text: `Elias has been counting with it, under his breath. "That's what I had left on the clock," he says. "It's long. I'd forgotten how long it is."` }, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
     3: { key: "wecame", instead: c => c.flag.order_by === "told", alive: "elias", lean: { living: 1 }, text: `Type: NOBODY ELSE. BUT WE CAME.`,
-      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", text: `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.` }] }
+      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", get text() { return state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones. Say yes to it, Commander.\n\nHe has his gloves on, and both hands on the hatch. He takes them off it.` : `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.`; } }] }
   },
   // SUN-VESS-AGAIN-01: Vess on the radio, and the last long message.
   left_vess: {
@@ -297,7 +297,7 @@ Then she does the last bit of it, where you'd missed.` }] },
     2: { key: "crates", instead: c => c.flag.rounded === "burned", row: [2, 4, -8], alive: "jiro", flag: { rounded: "crates" }, affinity: { jiro: 3 }, text: `Throw the full crates out ahead.`, remember: "Jiro rounded a number, and the ship flew into ice. You threw thirty crates out ahead of her, and they hit it first.",
       reply: () => [`Thirty of them go out in front of her, like dogs. Whatever they hit, she doesn't.`, { who: "jiro", text: `Jiro counts the flashes. "Twenty-six," he says. "So four of them are still out there. They're better at this than I am."` }] },
     3: { key: "eyes", instead: c => c.flag.rounded === "checked", row: [-7, 12, 0], alive: "jiro", flag: { rounded: "eyes" }, trust: { jiro: 4 }, affinity: { jiro: 6 }, text: `Put down the chart. Look outside.`, remember: "Jiro rounded a number, and the ship flew into ice. The two of you steered her through it by eye.",
-      reply: () => [`There's a window in the nose that nobody uses. You kneel at it, side by side. Jiro says left, and the ship goes left. He's late twice.`, { who: "jiro", text: `Then it's clear, and neither of you gets up. "I haven't looked out for a year," says Jiro. "There's such a lot of it."` }] }
+      reply: () => [`There's a window in the nose that nobody uses. You kneel at it, side by side. Jiro says left, and the ship goes left. He's late twice.`, { who: "jiro", text: `Then it's clear, and neither of you gets up. "I only ever look out to measure something," says Jiro. "There's such a lot of it."` }] }
   },
   red_light: {
     2: { key: "ice", instead: c => c.flag.red_light === "sent", row: [0, 6, -7], alive: "sela", flag: { red_light: "ice" }, trust: { sela: 6 }, affinity: { sela: 3 }, text: `Pack the row in drinking ice.`, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You packed the row in the drinking ice while she did it.",
@@ -408,7 +408,7 @@ const OTHER_LATER = {
     ["nights", () => `You've learned to tell a fever from a warm room. Lena says that it's nearly all there is to it.`, "", () => isAlive("lena")]
   ],
   act2_tether_manifest: [
-    ["pupil", () => `It wasn't Lena who found the vein. She'd held the lamp for ${crewFirstName(talkPupil())}, and said nothing, which is as good as a medal.`, "", () => isAlive("lena") && !!talkPupil()],
+    ["pupil", () => `It wasn't Lena who found the vein. She'd held the lamp for ${crewFirstName(talkPupil())}, and said nothing, which is as good as a medal.`, "", () => isAlive("lena") && !!talkPupil() && !state.flags["tether_hand_" + talkPupil()]],
     ["knocked", () => `There's a bunk waiting for him, made up, with a hymn book on it. He has asked who kept it. It was Amara, and you'd knocked.`, "", () => isAlive("amara")]
   ],
   act2_tether_truth: [

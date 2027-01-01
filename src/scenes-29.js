@@ -3,10 +3,10 @@
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-ONE-EVENING-01: what each says when it is the second time. Also pursuit_window's (scenes-32).
 const PURSUIT_LABELS = {
-  mira: "Stay with Mira in the drive bay. She has found you again.",
+  mira: "Go to Mira in the drive bay. She's expecting you.",
   amara: "Go down to Amara in the bay. She'll lock the hatch again.",
   sela: "Go to Sela at the bulkhead. She's waiting, and the pigment is still wet.",
-  lena: "Stop for Lena outside medical. It isn't about a report."
+  lena: "Go in to Lena in medical. It isn't about a report."
 };
 
 // The corridor at night, when there is one hour to give away. Whose doors, and that the rest will have to wait.
@@ -76,7 +76,7 @@ registerScenes({
       let t = waiting
         ? `You're nearly at the door when the hull alarm goes.\n\n`
         : `The hull alarm goes. Nobody says the word that everybody is thinking.\n\n`;
-      t += `All the lights in the corridor turn red. It's Deck 4, the section that you argued about the feedstock for. `;
+      t += `All the lights in the corridor turn red. It's Deck 4. You all argued about the feedstock for it. `;
       if (state.flags.ship_memory === "jury_rig") t += `The jury-rig has started to make a noise like somebody tearing a sheet, very slowly.\n\n`;
       else if (state.flags.ship_memory === "open_wound") t += `It's the seal that you didn't pay for.\n\n`;
       else if (state.flags.ship_memory === "proper_seal") t += `It was mended properly, too. But the ship flexes, and when it does, somebody has to go and stand there with a wrench.\n\n`;

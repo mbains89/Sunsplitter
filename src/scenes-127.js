@@ -134,7 +134,7 @@ You've read a lot of files. Nobody who'd read them would sleep like that.`,
     }
   },
   mira: {
-    chair: `The seat's four centimeters too high. The Commander hasn't noticed. You can tell by the marks on the deck, where only their heels go. You get out a wrench. Then you put it back. It isn't your chair.`,
+    chair: `The seat's four centimeters too high. The Commander hasn't noticed. You can tell by the marks on the deck, where only their toes go. You get out a wrench. Then you put it back. It isn't your chair.`,
     vault: {
       future: `You had your hand on the switch. They said the vault, and the ring went dark. You timed how long it was before anybody spoke. You've never told them the figure.`,
       living: `You had your hand on the switch. They said the living, and a number went down that you can't put back up. You'd asked for an order. You hadn't known until then which one you were asking for.`,
@@ -244,13 +244,13 @@ You lick the pencil. You could settle it tonight, with nobody looking.`,
     ],
     log: { paid: `Not a thing stirring. You owe me a cup of sugar. A.V.`, owes: `Not a thing stirring. Come and see me about your page. It isn't what you think. A.V.`, uneven: `Not a thing stirring. Did my sums. A.V.` },
     ask: {
-      paid: `"There hasn't been any sugar since the launch," you tell her. "I know that, love," says Amara. "Take your time."`,
+      paid: `"I haven't got a cup of sugar," you tell her. "I know that, love," says Amara. "Take your time."`,
       owes: `She has the book behind her back. "You're up," says Amara. "I've been over it twice. It's me that's behind." You've never seen her look so shifty. "Don't go spending it," she says.`,
       uneven: `"Do they come out?" you say. "They do not," says Amara. She sounds delighted about it. She pats the arm of the chair on her way past, and then, since you're next to it, she pats you.`
     },
     sign: `You sign it. She turns the page round, to see what your writing looks like when you've slept. "There," says Amara. "That's a different person altogether."`,
     after: {
-      paid: ` There's a cup of sugar owing on your page in her ledger. There hasn't been any sugar since the launch.`,
+      paid: ` There's a cup of sugar owing on your page in her ledger. She's in no hurry for it.`,
       owes: ` The longest page in her ledger is yours. It turned out that she was the one who owed.`,
       uneven: ` Your page in her ledger is the only one that never came out. She left it like that.`
     }
@@ -468,7 +468,7 @@ registerScenes({
       return `${inTelling(`You're the Commander again. You've got the print of a blanket on your face, and one boot on.`, `You wake up, and you're the Commander again. It takes a second or two. You lie there and let it.`,
         `Then it's you again. You know, because the first thing that you do is listen for the pumps.`)}
 
-The ship's still there. So is ${crew[who].first}, by the chair, with nothing at all to tell you. There's one new entry in the log.
+The ship's still there. So is ${crew[who].first}, with nothing at all to tell you. There's one new entry in the log.
 
 ${HOURS[who].log[state.flags.hour_did] || ""}`;
     },

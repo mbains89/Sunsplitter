@@ -125,7 +125,7 @@ const HANG_NOW = {
     ["ring", flagIs("crisis", "vent"), `Tomas: I say a few words for the lower ring every morning. I don't say them at you. You could come, if you liked.`],
     ["hush", flagIs("reckon", "suppress"), `Tomas: Nobody's talking about what it cost us, because you asked us not to. So we talk about the soup. It isn't that interesting a soup.`],
     ["gap", gapOnes, `Tomas: I've slept beside everybody aboard now, because of you. I said that at supper. I ought to have said that there were coats.`],
-    ["cold", coldOnes, `Tomas: I gave my blanket away three times, when it was cold. It came back three times. They're good people. I was quite cross with them.`],
+    ["cold", coldOnes, `Tomas: The berths have never got properly warm again. I've given my blanket away three times, and it has come back three times. They're good people. I was quite cross with them.`],
     ["warm", warmOnes, `Tomas: You spent the vault's power on us. I've asked to be forgiven for being so glad of it.`],
     ["rules", flagIs("leadership", "hard"), `Tomas: They're a bit afraid of your rules. I tell them to come and sit by you at supper, and then they'd see.`],
     ["ask", flagIs("leadership", "together"), `Tomas: They tell me that you ask people before you give an order. Then they tell me again. They can't get over it.`]
@@ -169,7 +169,7 @@ const HANG_NOW = {
     ["planet", flagIs("priority", "planet"), `Sela: You picked a place for us on the first day, when there was hardly a ship. I think about that.`]
   ],
   vess: [
-    ["lost", lastLost, `Vess: I read NAME's name out last night. We did that on Dawnbreak. You can come, the next time. I've found a chair.`],
+    ["lost", () => !gaveOther("ourdead") && lastLost(), `Vess: I read NAME's name out last night. We did that on Dawnbreak. You can come, the next time. I've found a chair.`],
     ["wary", () => isWary("vess"), `Vess: Logged: I'm still cross with you. Also logged: I said that you could come.`],
     ["hush", flagIs("reckon", "suppress"), `Vess: Nobody's allowed to say what it cost us. I've written it in the second log. You didn't say anything about logs.`],
     ["truth", flagIs("reckon", "public", "truth"), `Vess: You told everybody the truth at supper. I timed it. Nobody ate for four minutes.`],

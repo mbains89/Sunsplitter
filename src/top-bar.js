@@ -30,7 +30,7 @@ function statPanelHtml(key) {
   const early = runBacklog.gap || runBacklog.entries.some(entry => entry.c !== null && !entry.n && !entry.w) && !moves.length;
   const level = value < 30 ? "low" : value < 60 ? "mid" : "high"; // SUN-PLAIN-SCREENS-01: how it stands first and large, and then the rest
   return `<div class="stat-top ${level}"><h2 id="stat-panel-name">${stat.name} <b>${value}%</b></h2><i style="--at: ${value}%"></i><strong>${stat[level]}</strong></div><p>${stat.what}${value < 30 ? " An order that costs more than you have left is closed." : ""}${value < 30 ? dryRule(key) : ""}${aheadRule(key)}${closeCrewRule(key)}</p>` +
-    (room < 100 ? `<p>It can't go above ${room}% again, because of who was left behind.</p>` : "") +
+    (room < 100 ? `<p>It can't go above ${room}% again, because of who you left to die.</p>` : "") +
     `<h3>What moved it</h3>` +
     (moves.length ? `<ul>${moves.slice(0, TOP_MOVES_SHOWN).map(row).join("")}</ul>${rest.length ? `<details><summary>Show ${rest.length} more</summary><ul>${rest.map(row).join("")}</ul></details>` : ""}` : "") +
     (early ? `<p>What moved it earlier in this run wasn't kept.</p>` : moves.length ? "" : `<p>Nothing yet.</p>`);

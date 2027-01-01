@@ -21,7 +21,7 @@
 // What each of them does with the first minute.
 const DRIFT_FIRST = {
   lena: `"If you're going to be sick," Lena tells the corridor at large, "be sick into something with a lid."`,
-  elias: `Elias looks up, and then he looks further up. The room has two more ways out of it than it did a minute ago. He does not care for that.`,
+  elias: `Elias looks up, and then he looks further up. The corridor has two more ways out than it did a minute ago. He does not care for that.`,
   mira: `Mira holds a wrench out at arm's length, opens her fingers, and watches it stay there. She takes it back and does it again. She has known that it would do that since she was nine years old.`,
   tomas: `Tomas lets go of the rail one finger at a time. When he gets to the last one he makes a noise that carries the length of the deck.`,
   amara: `Amara's hair goes everywhere at once. "Oh, that's grand," says Amara, from somewhere inside it.`,
@@ -117,7 +117,7 @@ function driftWinner() {
 
 function driftPartner() {
   const who = state.flags.drift_place;
-  return DRIFT_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || state.flags.vess_intimate) ? who : "";
+  return DRIFT_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight()) ? who : "";
 }
 
 // Every place lets go the same way.
@@ -178,7 +178,7 @@ It needs the Commander's initials.`,
       if ((isAlive("amara") || isAlive("tomas")) && state.flags.breath_answer !== "garden") opts.push({ text: "See what the water is doing in the garden.", next: "drift_garden", flag: { drift_place: "garden" } });
       if (isAlive("jiro") || isAlive("sela")) opts.push({ text: "Go up to the blister. The stars should be standing still.", next: "drift_blister", flag: { drift_place: "blister" } });
       if (isAlive("lena") && !landfallPartners().includes("lena")) opts.push({ text: "Look in on Lena. She has gone back to the medbay without a word.", next: "drift_medbay", alive: "lena", flag: { drift_place: "medbay" } });
-      landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || state.flags.vess_intimate)).forEach(who =>
+      landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || vessNight())).forEach(who =>
         opts.push({ text: who === "lena" ? "Go after Lena. She has gone back to the medbay. She has left the hatch open, and she is looking at you." : `Go in with ${crewFirstName(who)}. She's holding a hatch open, and looking at you.`, next: "drift_private", alive: who, tag: "private", flag: { drift_place: who }, trust: { [who]: 2 }, affinity: { [who]: 5 } }));
       opts.push({ text: "Again. Back the other way.", next: "act3_spine_next", flag: { drift_place: "race" }, effects: { cohesion: 2 },
         reply: [`Somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
@@ -213,7 +213,7 @@ It needs the Commander's initials.`,
     onEnter: () => { if (!isAlive("jiro") && !isAlive("sela")) return "act3_spine_next"; },
     text: () => {
       let t = `Most days they go round. You look out of that glass and the stars wheel by, one turn and then another, until you learn to look at something else.\n\nThey have stopped. Each of them is exactly where it is.`;
-      if (isAlive("jiro")) t += `\n\nJiro has nothing in his hands. He has left the tracker switched off. "I take the turning out of every fix," he says. "Every day of this voyage. I've never had it done for me."`;
+      if (isAlive("jiro")) t += `\n\nJiro has nothing in his hands. He has left the tracker switched off. "I take the turning out of every fix," he says. "Every day of this voyage. It isn't often done for me."`;
       if (isAlive("sela")) t += `\n\nSela floats with one palm against the glass. "I keep waiting for the next one to come around," she says. "There is no next one. These are the ones we have."`;
       return t;
     },
@@ -244,7 +244,7 @@ A pen turns over between you.
     ]
   },
 
-  // PRE: drift_race with a living partner whose promise is not broken (Vess: vess_intimate)
+  // PRE: drift_race with a living partner whose promise is not broken (Vess: vessNight())
   // WRITES: one private memory | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
   drift_private: {
     image: "images/art_r2_empty_berths.jpg",

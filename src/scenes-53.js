@@ -74,7 +74,7 @@ The other is the vault. ${sac === "living" ? `It has gone short since you gave i
       if (isAlive("tomas")) {
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = firstAttributableDeath();
-        if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}. Somebody ought to."`; // SUN-LEFT-BEHIND-01
+        if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${state.dead.filter(who => who !== "rourke").length > 1 ? `the others, and it takes longer than it did` : `${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}`}. Somebody ought to."`; // SUN-LEFT-BEHIND-01
         else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I'd not like to have to do it for anybody else."`;
         if (breathList()) t += `\n\nTomas: I could take it down myself. They're all waiting to see. Will you do it?`;
       } else if (breathList()) {

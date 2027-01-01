@@ -51,7 +51,7 @@ registerScenes({
 
 Then she stops being funny. "I'm no better," says Lena. "It's the same math. If this is pity, the door's behind you."
 
-She hooks the cold drawer open with one foot. There's a single dose in it, with the seal still on. "That's the last of the regenerative," she says. "It'd buy me months. It won't cure anything. It was meant for whoever comes through that door next on a stretcher. If you're staying, then you sign it out to me, and it goes up on the board with my name beside it. I won't have it as a quiet favor. They've a right to know where it went."
+She hooks the cold drawer open with one foot. There's a single dose in it, with the seal still on. "I told you that there was none left. I found one," she says. "It'd buy me months. It won't cure anything. It was meant for whoever comes through that door next on a stretcher. If you're staying, then you sign it out to me, and it goes up on the board with my name beside it. I won't have it as a quiet favor. They've a right to know where it went."
 
 She's looking straight at you. "I've talked myself out of it twice," says Lena. "I'm asking because it turns out that I'd like the months."`,
     choices: [

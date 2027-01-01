@@ -129,7 +129,7 @@ When she takes her hand off the screen there's a small yellow circle in the corn
     text: () => {
       let t = `Everything in the machine shop is under a cloth, and every cloth has been tucked in. There's a lathe as long as a man is tall. There are files hung up on the wall by size, like a family having its picture taken.
 
-There's something still in the lathe. It's brass, and somebody has only got part of the way round it. There's a note leaning against it. BACK AFTER LUNCH.`;
+There's something still in the lathe. It's brass, and somebody has only got part of the way round it. There's a note leaning against it. BACK AT ONE.`;
       if (isAlive("mira")) t += `
 
 Mira reads the note. She takes the cloth off, and folds it in four, and puts it on the bench. Then she stands there with one hand on the wheel, and she doesn't turn it.

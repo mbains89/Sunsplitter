@@ -14,7 +14,7 @@ registerScenes({
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
-        : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
+        : `${state.dead.length > 1 ? "Everyone who is left has" : "Everybody has"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       // SUN-SIX-SCENES-OUT-01: what custody_onset used to say on a screen of its own.
       t += `The pipe that takes the heat away is full. The vault is climbing a degree a shift. The embryos will just stop being any good, one row after another.\n\n`;
       if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. It's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. You'll say it to our faces, Commander.\n\n`;
@@ -70,9 +70,9 @@ registerScenes({
     text: () => {
       let t = `The dump valves open and the ring takes it. The deck is too hot for bare feet, and then for boots. ${nearlyAlone() ? `You carry out what you can hold` : `People carry out what they can hold`}: a blanket, a pan, somebody else's shoes.\n\n`; // SUN-REVIEW-GPT-STORY-01: with one of them left, or none
       t += ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 ? `The vault stays sealed. It keeps what you'd left it.\n\n` : `The vault stays sealed and whole.\n\n`; // SUN-OPEN-PATHS-01
-      if (nearlyAlone()) return `${t}${lastOne() === "lena" ? `Lena does your hands, and then you do hers. She doesn't look at you while she does it.\n\n` : ""}Do you make the ring fit to live in, or seal it, and know why?`;
+      if (nearlyAlone()) return `${t}${lastOne() === "lena" ? `Lena does your hands, and then you do hers. She doesn't look at you while she does it.\n\n` : ""}Do you make the ring fit to live in, or seal it until it cools, and know why?`;
       if (isAlive("lena")) t += `Lena has them sitting along the spine with their palms up. She does not look at you when she gets to the end of the row.\n\n`;
-      t += `Do you make the ring fit to live in, or seal it, and let them know why?`;
+      t += `Do you make the ring fit to live in, or seal it until it cools, and let them know why?`;
       return t;
     },
     get choices() {
@@ -87,13 +87,14 @@ registerScenes({
           text: nearlyAlone() ? "Seal the ring, and sleep in the corridor." : "Seal the ring. They can sleep in the corridor.",
           next: "custody_after",
           effects: { cohesion: -6 },
-          reply: [nearlyAlone() ? `You weld it shut. Then you lay a blanket out along the corridor wall, on the side that's still warm.` : `The hatch is welded shut by supper. They lay their blankets out along the corridor wall, end to end. You have to step over them to get to your own door.`]
+          reply: [nearlyAlone() ? `You shut the hatch and tie the wheel. Then you lay a blanket out along the corridor wall, on the side that's still warm. It'll be days before you can lie down in there.` : `The hatch is shut by supper, with the wheel tied. It'll be days before anybody can lie down in there. They lay their blankets out along the corridor wall, end to end. You have to step over them to get to your own door.`]
         }
       ];
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
         routes.push({
           text: "There's nothing left to treat them with. Seal the ring.",
-          next: "custody_after"
+          next: "custody_after",
+          reply: [nearlyAlone() ? `You shut the hatch, and you hold your hands under the cold tap until the tank runs low. You'll sleep in the corridor until the deck has cooled.` : `You shut the hatch. People hold their hands under the cold tap, in turns, until the tank runs low. They'll sleep in the corridor until the deck has cooled.`]
         });
       }
       return routes;
