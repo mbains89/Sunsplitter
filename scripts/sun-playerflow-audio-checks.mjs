@@ -25,7 +25,7 @@ function tableChecks(errors, summary) {
   const game = loadGame(ROOT);
   const tables = JSON.parse(game.evaluate(`JSON.stringify({
     beds: Object.fromEntries(Object.entries(SOUND_SCENE_BEDS).map(([bed, ids]) => [bed, ids.trim().split(/\\s+/)])),
-    alarm: [...SOUND_ALARM_SCENES], close: [...SOUND_CLOSE_SCENES], company: [...SOUND_COMPANY_SCENES],
+    alarm: [...SOUND_ALARM_SCENES], begins: Object.keys(SHIP_ALARMS), close: [...SOUND_CLOSE_SCENES], date: [...SOUND_DATE_SCENES], company: [...SOUND_COMPANY_SCENES],
     far: [...SOUND_FAR_SCENES], strain: [...SOUND_STRAIN_SCENES], play: [...SOUND_PLAY_SCENES], past: [...SOUND_PAST_SCENES], pastBeds: SOUND_PAST_BEDS, pasts: BEFORE_KEYS, synth: shipSound.touches, touches: SOUND_TOUCHES, private: Object.keys(PRIVATE_HOURS) })`));
   if (Object.keys(tables.beds).join() !== BEDS.join()) errors.push(`A: the beds are ${Object.keys(tables.beds).join()}; expected ${BEDS.join()}`);
   const live = new Set(game.sceneIds);
@@ -36,11 +36,19 @@ function tableChecks(errors, summary) {
     if (!live.has(id)) errors.push(`A: ${bed} names ${id}, which is not a live scene`);
   }
   for (const id of live) if (!seen.has(id)) errors.push(`A: ${id} has no bed; add it to SOUND_SCENE_BEDS in src/audio.js`);
-  const music = [...tables.close, ...tables.company, ...tables.far, ...tables.strain, ...tables.play, ...tables.past];
+  const music = [...tables.close, ...tables.date, ...tables.company, ...tables.far, ...tables.strain, ...tables.play, ...tables.past];
   for (const id of new Set(music.filter((id, i) => music.indexOf(id) !== i))) errors.push(`A: ${id} is in two music tables`);
   for (const id of tables.close) if (!tables.private.includes(id)) errors.push(`A: ${id} has the close cue but no row in PRIVATE_HOURS (src/private-hours.js)`);
-  const story = readdirSync(resolve(ROOT, "src")).filter(f => /^(scenes-\d+|tellings-[\w-]+|first-night)\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
+  const story = readdirSync(resolve(ROOT, "src")).filter(f => /^(scenes-\d+|tellings-[\w-]+|first-night|run-dry|late-alarms)\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
   for (const [words, touch] of tables.touches) if (!story.includes(words)) errors.push(`A: no scene says "${words}" any more; fix or drop its ${touch} sound in SOUND_TOUCHES (src/audio.js)`);
+  // In a conversation the quotation marks and "says Vess" are taken off a line (src/conversation.js), and a sound that waited for them would never come.
+  const lost = JSON.parse(game.evaluate(`JSON.stringify(SOUND_TOUCHES.filter(([words]) => ${JSON.stringify(story.split(/\n\s*\n|\\n\\n|`/))}.some(p => {
+    if (!p.includes(words)) return false;
+    const line = spokenLine(p.trim(), "Elias Vess", null);
+    return !!line && !line.parts.some(part => part.text.includes(words));
+  })).map(([words]) => words))`));
+  for (const words of lost) errors.push(`A: "${words}" is not what the page says once the line is laid out as speech; name other words in SOUND_TOUCHES`);
+  for (const id of tables.begins) if (!tables.alarm.includes(id) && !tables.strain.includes(id)) errors.push(`A: ${id} is an emergency on the ship (SHIP_ALARMS) and sounds like any other evening; give it the strain cue`);
   for (const id of [...tables.alarm, ...music]) if (!live.has(id)) errors.push(`A: a cue table names ${id}, which is not a live scene`);
 
   for (const [id, moved] of Object.entries(tables.pastBeds)) for (const [past, bed] of Object.entries(moved)) {
@@ -60,6 +68,13 @@ function tableChecks(errors, summary) {
         if (soundPlanForScreen("game", id).music) out.push(id + " with " + who + " dead");
         state.dead = [];
       }
+    }
+    for (const id of SOUND_DATE_SCENES) {
+      const who = id.split("_")[1], plan = soundPlanForScreen("game", id);
+      if (plan.music !== "date" || plan.tint !== who) out.push(id + " is not " + who + "'s");
+      state.dead = [who];
+      if (soundPlanForScreen("game", id).music) out.push(id + " with " + who + " dead");
+      state.dead = [];
     }
     // Hours that keep their partner in state: nobody chosen, then somebody who has died since.
     const kept = { landfall_night_hour: "landfall_night", circle_evening_hour: "circle_evening", cards_private: "cards_private",
@@ -81,6 +96,8 @@ function tableChecks(errors, summary) {
     state.dead = [];
     state.integrity = 30;
     if (!soundPlanForScreen("game", "status").worn || soundPlanForScreen("game", "barge_aisle").worn) out.push("a spent hull must be heard aboard this ship and on no other");
+    if (!soundPlanForScreen("game", "spine_late", soundRoomBed("lathe", true)).worn || soundPlanForScreen("game", "spine_late", soundRoomBed("lathe", true)).bed !== "derelict") out.push("a shut room is cold, and still in this hull");
+    for (const place of Object.keys(SHIP_ROOMS)) if (!shipSound.beds.includes(soundRoomBed(place))) out.push("looking into " + place + " has no sound of its own");
     state.integrity = 31;
     if (soundPlanForScreen("game", "status").worn) out.push("a hull above 30 must not rattle");
     // The Commander's past has its own tune and places, and a run without one has neither.
@@ -179,6 +196,35 @@ async function playChecks(browser, base, errors, summary) {
   await scene("lighter_ward");
   await until("another ship has its own bed, and none of this hull's rattle", r => r.bed === "derelict" && !r.worn && !r.music);
 
+  // The answer to an order is read on the old picture, and the old room goes on until it has been.
+  await scene("trouble_live", `state.integrity = 62; state.flags.orders = "big"`);
+  await until("a failing ship plays the strain cue", r => r.bed === "corridor" && r.music === "strain");
+  await page.evaluate(() => { while (turnNext("pointer")); });
+  await page.waitForTimeout(700); // a button that has only just come up doesn't take a tap
+  await page.evaluate(() => { activateGameplayChoice(gameplayChoiceButtons().find(btn => !btn.disabled)); });
+  await page.waitForTimeout(1200);
+  const answer = await page.evaluate(() => ({ ...shipSoundPlayer.report(), answer: !!turnPages?.[turnAt]?.answer, scene: state.scene }));
+  if (!answer.answer || answer.scene === "trouble_live") errors.push(`C: trouble_live no longer has an answer with a page of its own; use another scene here: ${answer.scene}`);
+  else if (answer.bed !== "corridor" || answer.music !== "strain") errors.push(`C: the next room was heard while the answer was still being read: ${JSON.stringify(answer)}`);
+  await page.evaluate(() => { while (turnPages[turnAt].answer) turnNext("pointer"); });
+  const readIt = await report();
+  const next = await page.evaluate(() => soundPlanForScreen("game", state.scene));
+  if (readIt.bed !== next.bed || readIt.bed === "corridor" || readIt.music !== (next.music || "")) errors.push(`C: the next room must be heard as soon as the answer has been read: ${JSON.stringify(readIt)}`);
+
+  // In free time you hear the room that you look into, and then the corridor again.
+  await page.evaluate(() => shipSoundPlayer.roomShown("garden", false));
+  await until("looking into the growing bay", r => r.bed === "garden");
+  await page.evaluate(() => shipSoundPlayer.roomShown("lathe", true));
+  await until("looking into a shut room", r => r.bed === "derelict");
+  await page.evaluate(() => shipSoundPlayer.roomShown(""));
+  await until("out over the ship again", r => r.bed === next.bed);
+
+  // What a page owes is not heard over a later one.
+  await scene("breath_oneroom");
+  await page.evaluate(() => { while (turnNext("pointer")); });
+  const turned = await report();
+  if (!turned.touch && !turned.touches.includes("lock")) errors.push(`C: the thump of the open air loop was lost: ${JSON.stringify(turned)}`);
+
   // A named sound waits for its words, and is not owed again on a resume.
   await scene("file_back", `state.integrity = 62; state.flags.file = "outvoted"; setTextPace("full")`);
   await until("the knock at the door is heard once it is written", r => r.touch);
@@ -224,6 +270,21 @@ async function playChecks(browser, base, errors, summary) {
   await page.evaluate(() => { delete document.visibilityState; document.dispatchEvent(new Event("visibilitychange")); });
   await until("coming back starts it again", r => r.context === "running");
 
+  // Safari after a call: "running", and the clock stands still. Nothing but a new context mends it, and that takes a tap.
+  await page.evaluate(() => {
+    const real = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, "currentTime");
+    let first = null;
+    Object.defineProperty(BaseAudioContext.prototype, "currentTime", { configurable: true, get() { first ||= this; return this === first ? 1 : real.get.call(this); } });
+  });
+  await page.waitForTimeout(5000);
+  const before = await report();
+  await page.evaluate(() => document.dispatchEvent(new Event("pointerup")));
+  await until("a tap gives the sound back after the clock has stood still", r => r.made === 2 && r.context === "running" && !!r.bed);
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => document.dispatchEvent(new Event("pointerup")));
+  const after = await report();
+  if (before.made !== 1 || after.made !== 2) errors.push(`C: a clock that stands still must lead to one new context in a tap, and no more: ${before.made}, then ${after.made}`);
+
   await page.tap("#btn-menu");
   await page.tap("#menu-settings-open");
   await page.tap("#btn-sound");
@@ -246,7 +307,7 @@ async function levelChecks(browser, base, errors, summary) {
   await first.goto(base);
   const touches = await first.evaluate(() => shipSound.touches);
   const plans = [...BEDS.map(bed => [bed, { bed }, 12]), ["worn", { bed: "corridor", worn: true }, 12],
-    ...["theme", "company", "far", "play", "strain"].map(music => [music, { bed: "", music }, 20]), ["speaker", { bed: "", music: "company", tint: "speaker" }, 20], ["film", { bed: "", music: "far", tint: "speaker" }, 20],
+    ...["theme", "company", "far", "play", "strain"].map(music => [music, { bed: "", music }, 20]), ["date", { bed: "", music: "date", tint: "amara" }, 20], ["speaker", { bed: "", music: "company", tint: "speaker" }, 20], ["film", { bed: "", music: "far", tint: "speaker" }, 20],
     ...PARTNERS.map(tint => [`close ${tint}`, { bed: "", music: "close", tint }, 20]), ...PASTS.map(tint => [`past ${tint}`, { bed: "", music: "past", tint }, 20]), ["loss", { bed: "" }, 16], ...touches.map(touch => [`(${touch})`, { bed: "", touch }, 8])];
   const lines = [];
   await Promise.all([0, 1, 2].map(async lane => {

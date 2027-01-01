@@ -250,6 +250,7 @@ function shipGoIn(box, place, from, pic, light, fill) {
   plan.inert = true; box.append(look); box.classList.add("ship-in"); app.classList.add("ship-in");
   look.onkeydown = event => { if (event.key === "Escape") { event.stopPropagation(); shipGoOut(box); } };
   shipLitRoom(look, pic, light); fill(look);
+  shipSoundPlayer.roomShown(place, shipPlaceState(place) === "shut"); // src/audio.js
   requestAnimationFrame(() => look.classList.add("ship-on"));
   if (app.classList.contains("turn-whole")) box.scrollIntoView({ block: "center" }); // all of it was asked for, and the ship is a long way down
   look.querySelector("button")?.focus({ preventScroll: true });
@@ -269,6 +270,7 @@ function shipGoOut(box) {
   box.classList.remove("ship-in"); document.getElementById("app").classList.remove("ship-in"); box.querySelector(".ship-plan").inert = false;
   shipBoardFits(); // the window may have changed in the meantime. It's still drawn large here: offsetHeight doesn't mind
   if (!look) return;
+  shipSoundPlayer.roomShown("");
   look.classList.remove("ship-on"); look.inert = true;
   setTimeout(() => look.remove(), shipStillness() ? 0 : 350);
   look.__from?.focus({ preventScroll: true });
@@ -347,6 +349,7 @@ function paintShipBoard() {
       open.innerHTML = `<span class="choice-label"><b>Open it.</b> ${escapeHtml(room.use)}.</span>${real.disabled ? real.querySelector(".choice-reason")?.outerHTML || "" : showCostsOnChoices() ? real.__ssChoiceEffectsHtml : ""}`;
       open.onclick = tapped => {
         tapped.stopPropagation(); look.inert = true; look.classList.add("ship-lights");
+        shipSoundPlayer.roomOpened();
         shipRoomLight?.set({ dark: 0, amp: 1.25 });
         setTimeout(() => { if (!look.isConnected) return; shipGoOut(box); if (!document.getElementById("game-screen").classList.contains("hidden")) activateGameplayChoice(real); /* not once they have gone to the title */ }, shipStillness() ? 0 : 1100);
       };
