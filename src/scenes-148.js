@@ -78,9 +78,9 @@ The fire has found the air duct. The duct goes to the bunks, and people are asle
     ]; }
   },
 
-  // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: REUSE images/spine_late_night.jpg
+  // PRE: LIVES_BEATS.wire_after | WRITES: wire_end by choice | DEATH: none | IMAGE: REUSE images/quiet_amara.jpg
   wire_after: {
-    image: "images/spine_late_night.jpg",
+    image: "images/quiet_amara.jpg",
     onEnter: () => { if (!livesCast("wire_after")) return "lives_back"; },
     get text() {
       return `The fire alarm goes off at four in the morning. There's no fire. There's Amara in the corridor, with a stopwatch.
