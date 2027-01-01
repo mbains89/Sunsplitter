@@ -34,7 +34,7 @@ const FILE_SIDES = {
     no: `Mira. "I've watched you at full load for long enough to know where you fail," she says. "You fail here."`
   },
   tomas: {
-    yes: `Tomas gets up last. "Everybody at this table is sitting in somebody's chair," he says, "and I'd sooner say so and do the washing up than pretend I walked aboard clean."`,
+    yes: `Tomas is on his feet. "Everybody at this table is sitting in somebody's chair," he says, "and I'd sooner say so and do the washing up than pretend I walked aboard clean."`,
     no: `Tomas. "You'd better hear this from me, Commander," he says. He uses the rank. "Say their names at supper. Every supper, until it's a habit. Then come and ask me again."`
   },
   amara: {

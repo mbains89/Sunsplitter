@@ -19,8 +19,8 @@ const CUSTOMS_DECLARED = {
   lena: [`Lena puts a bottle of whiskey on it. "I told everybody that was for wounds," she says.`, `DUTY PAID`],
   elias: [`Elias puts down four knives. The light waits. He puts down a fifth.`, `THANK YOU`],
   mira: [`Mira puts down one steel bearing, about as big as a plum. "I took it from work," she says. "It was the best one that they ever made, and they were going to weigh it in for scrap."`, `NO COMMERCIAL VALUE`],
-  amara: [`Amara comes back from the ship dragging her mattress. It's full of earth. It's eleven kilos of her own front garden.`, `PROHIBITED. SOIL MAY NOT LEAVE EARTH`, `"Well," says Amara, "it has." She sits down on it.`],
-  sela: [`Sela puts down one yellow crayon, worn to a stub. "I stole it from a school," she says. "I was seven. I have always meant to say."`, `UNDER THE LIMIT`],
+  amara: [`Amara comes back from the ship dragging her mattress. It's full of earth. It's eleven kilos of her own roof garden.`, `PROHIBITED. SOIL MAY NOT LEAVE EARTH`, `"Well," says Amara, "it has." She sits down on it.`],
+  sela: [`Sela puts down one yellow crayon, worn to a stub. "A school lent it to me," she says. "I was seven. I have always meant to return it."`, `UNDER THE LIMIT`],
   tomas: [`"One bottle of altar wine," says Tomas. There's nothing in his hands. "I drank it. The first night. I'd like it written down somewhere."`, `CONSUMED IN TRANSIT`],
   jiro: [`Jiro puts down a library book. He squares it up to the edge of the table. "It's overdue," he says.`, `PLEASE RETURN PROMPTLY`]
 };

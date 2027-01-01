@@ -21,7 +21,7 @@
 // What each of them does with the first minute.
 const DRIFT_FIRST = {
   lena: `"If you're going to be sick," Lena tells the corridor at large, "be sick into something with a lid."`,
-  elias: `Elias looks up, and then he looks further up. The room has two more ways out of it than it did a minute ago. He does not care for that.`,
+  elias: `Elias looks up, and then he looks further up. The corridor has two more ways out than it did a minute ago. He does not care for that.`,
   mira: `Mira holds a wrench out at arm's length, opens her fingers, and watches it stay there. She takes it back and does it again. She has known that it would do that since she was nine years old.`,
   tomas: `Tomas lets go of the rail one finger at a time. When he gets to the last one he makes a noise that carries the length of the deck.`,
   amara: `Amara's hair goes everywhere at once. "Oh, that's grand," says Amara, from somewhere inside it.`,
@@ -213,7 +213,7 @@ It needs the Commander's initials.`,
     onEnter: () => { if (!isAlive("jiro") && !isAlive("sela")) return "act3_spine_next"; },
     text: () => {
       let t = `Most days they go round. You look out of that glass and the stars wheel by, one turn and then another, until you learn to look at something else.\n\nThey have stopped. Each of them is exactly where it is.`;
-      if (isAlive("jiro")) t += `\n\nJiro has nothing in his hands. He has left the tracker switched off. "I take the turning out of every fix," he says. "Every day of this voyage. I've never had it done for me."`;
+      if (isAlive("jiro")) t += `\n\nJiro has nothing in his hands. He has left the tracker switched off. "I take the turning out of every fix," he says. "Every day of this voyage. It isn't often done for me."`;
       if (isAlive("sela")) t += `\n\nSela floats with one palm against the glass. "I keep waiting for the next one to come around," she says. "There is no next one. These are the ones we have."`;
       return t;
     },

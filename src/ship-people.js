@@ -22,7 +22,7 @@ const SHIP_SPOTS = {
     ["garden", "lena", `She's looking at the beans as if they'd come in with a cough.`, { idle: true, if: shipGreen }],
     ["surgery", "lena", `She's washing down the table in here. It was clean.`, { idle: true }],
     ["baths", "lena", `She's sitting on the edge with her trousers rolled up. She's off duty from the knees down, she says.`],
-    ["cinema", "offshift_lena", `She has gone to sleep in the third row. She'll say that she was resting her eyes.`, { idle: true }]
+    ["cinema", "offshift_lena", `She has gone to sleep in one of the seats. She'll say that she was resting her eyes.`, { idle: true }]
   ],
   elias: [
     ["bridge", "elias", `He's standing where he can see both doors.`],
@@ -147,7 +147,7 @@ const SHIP_HEARD = [
 const SHIP_TALK = [
   [["jiro", `That's eleven grams over.`], ["elias", `It's soup.`]], [["vess", `Lena. Lena. What's the purple bit?`], ["lena", `Ask me in ten minutes. Ask me in an hour.`]],
   [["tomas", `Bed, Mira. It'll still be broken in the morning.`], ["mira", `That's what I'm afraid of.`]], [["vess", `Is it always yellow? What if it's Tuesday?`], ["sela", `It is always yellow.`]],
-  [["amara", `Elias, love, I only moved it an inch.`], ["elias", `It was four.`]], [["mira", `Higher. Amara, that's a spoon.`], ["amara", `It's a grand spoon.`]],
+  [["amara", `Elias, love, has somebody moved your chair?`], ["elias", `Two inches.`]], [["mira", `Higher. Amara, that's a spoon.`], ["amara", `It's a grand spoon.`]],
   [["jiro", `I had three aces.`], ["tomas", `You did. You told me so with your eyebrows.`]], [["lena", `Boots off, Mira.`], ["mira", `They're off. That's the floor.`]]
 ];
 const SHIP_MISSED = {
@@ -174,7 +174,7 @@ const SHIP_TRACES = [
   ["berths", "rounds_elias", `Every door handle along here has been tried. They all point the same way.`],
   ["galley", "drink_tomas", `There's a bottle on the top shelf with no label on it. There's less in it than there was.`],
   ["berths", "ball_tomas", `There's a ball made of six socks on top of the lockers. Somebody wants one of them back.`],
-  ["galley", "cards_jiro", `There's a score on the galley wall, in Jiro's writing. He's losing, by his own count.`],
+  ["galley", "cards_jiro", `There's a score on the galley wall, in Jiro's writing. By his own count, he lost.`],
   ["galley", "noodles_jiro", `There's a noodle drying on the back of a chair. It has been measured.`],
   ["medbay", "darts_lena", `There's a poster on the door with nine needles in it. All nine of them are in his nose.`],
   ["medbay", "trolley_lena", `One of the trolleys has a dent in the front. So has the other one.`],

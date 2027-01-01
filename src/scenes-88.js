@@ -38,7 +38,7 @@ function livesCatEnding() {
   const f = state.flags;
   if (!f.cat || livesOthers("").length < 2) return "";
   return {
-    kept: `There is a cat on this ship. It's gray${isAlive("lena") ? `, and it has been vaccinated` : ``}. Nobody has ever seen it, and its saucer is empty every morning.`,
+    kept: `There is a cat on this ship. It's gray${isAlive("lena") ? `, and it has been vaccinated` : ``}. Nobody has seen more of it than the tail, and its saucer is empty every morning.`,
     seen: `Everybody aboard has seen the cat by now. They all agree that it's gray.`,
     read: `There is no cat. It has ${isAlive("sela") ? `a blanket, and ` : ``}a place on the cleaning rota, and people step over it.`
   }[f.cat_end] || "";

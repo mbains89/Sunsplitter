@@ -125,7 +125,7 @@ const CLOSING_BACK_AGAIN = {
   mira: `Mira has brought a wrench. You look at it. "I wanted something to hold," she says. Then she gives it to somebody else, and takes your hand.`,
   tomas: `Tomas has laid the table. Nobody is going to sit down at it for an hour yet. "It's so that there's something to come back to," he tells you. He has got hold of the back of your jacket.`,
   amara: `Amara is humming, and she doesn't know that she is. You lean against her, and she stops. "Don't mind me, love," she says. "I'm only frightened."`,
-  jiro: `Jiro has given somebody else the plot to hold. He hasn't let go of it since the turn. "If it's wrong now, it's only wrong," he says. He moves up, so that you can see too.`,
+  jiro: `Jiro has given somebody else the plot to hold. He hadn't let go of it since the turn. "If it's wrong now, it's only wrong," he says. He moves up, so that you can see too.`,
   sela: `There is yellow paint on two of Sela's fingers, and now there is some on your sleeve. She has left the lamp behind. "I would like to see this one without it," she says.`,
   vess: `Vess has her log open on her knee. She has written down the time, and she has left the next line empty. "You do it," she says, and she gives you the pencil.`
 };

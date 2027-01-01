@@ -32,7 +32,7 @@ const ENDING_MEMORIES = [
   [/^Shared the last long-range window/, "You and Vess used up the last long-range window, and then you had an hour to yourselves. You remember the hour better."],
   [/^The ship interrupted a private hour/, "You had an hour to yourselves once, and the ship interrupted it. You still think about how it was going."],
   [/^Lena came back while her clock/, "Lena came back to you for a second night, with her clock still running. She could have spent it on anything."],
-  [/^Sela chose a second series/, "Sela came back for a second night, and made you a vow about it. You've never repeated it to anybody."],
+  [/^Sela chose a second series/, "Sela came back for a second night, and she asked you for a promise first. You gave it."],
   [/^Sela said refusal is half/, "Sela told you once that refusing is half of what the yellow is for. You're still working on the other half."],
   [/^Sela decided to read to the vault/, "Sela asked you once if a person could simply decide a thing. Then she went down and read to the vault, one name a day."],
   [/^Sela called the Earth sunrise panels/, "Sela told you that nobody has ever told the sunrise panels the truth. You can't walk past one now without feeling sorry for it."],
@@ -40,7 +40,7 @@ const ENDING_MEMORIES = [
   [/^Elias named the cost of your seat/, "Elias told you once what your seat on this ship had cost. Some days you think about it when you sit down."],
   [/^Tomas told you he was running out/, "Tomas told you once that he was running out of something, and that it wasn't faith. You never told anybody."],
   [/^You held Rourke's hand/, "You held Rourke's hand until you were the only one holding on. You still notice when your own are cold."],
-  [/^You kept one name from a locker list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
+  [/^You kept one name from (a locker|Amara's) list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
   [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest. He'd never said yes to Rourke, and he asked you."],
   [/^Elias admitted he was selection security/, "Elias told you once that he used to check names against berth lists. Some nights you think about the ones that weren't on them."],
   [/^Tomas dealt cards/, "Tomas dealt you cards one night, and told you the difference between a priest and a witness. You've been trying to be the second one."],
@@ -314,7 +314,7 @@ const LANDFALL_SAID = {
   },
   mira: {
     open: () => `Mira: We could land this ship. I've been over the numbers since yesterday, looking for the one that doesn't close.`,
-    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the airlock. It's four seconds too long.`,
+    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the lower ring. It's four seconds too long.`,
     hands: n => `Mira: The drive will take us there. Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time.`,
     spent: () => `Mira: The drive will take us there. There's nothing to land. We spent the restart package on heat. I'm warm, so I can't complain about it accurately.`,
     embryos: n => `Mira: The drive will take us there. There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}.`,
@@ -326,7 +326,7 @@ const LANDFALL_SAID = {
   },
   board: {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
-    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the airlock.`,
+    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the lower ring.`,
     hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
     spent: () => `The landing plan is on the board. The first line of it asks for the restart package, and you spent that on keeping people warm.`,
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
@@ -742,7 +742,7 @@ function endingArcLines() {
   // SUN-ROMANCE-ARC-01 (L-050): the arc's end state is cited from run facts only. lena_last_hour
   // is written after her only death site, so it always describes a living Lena.
   if (state.flags.lena_last_hour && hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena hasn't got long, and she spent some of it with you. One hour went on counting the cabinet. Nothing was missing.`);
-  else if (state.flags.lena_last_hour && isAlive("lena") && !hasMark("lena", "held_only")) later.push(`Lena had an hour to herself, and she spent it with you. One hour went on counting the cabinet. Nothing was missing.`);
+  else if (state.flags.lena_last_hour && isAlive("lena") && !hasMark("lena", "held_only")) later.push(`Lena had an hour to herself, and she spent it with you, counting the cabinet. Nothing was missing.`);
   else if (state.flags.lena_last_hour && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. One hour went on counting the cabinet. Nothing was missing.`);
   else if (hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena hasn't got long, and she spent some of it with you.`);
   else if (hasMark("lena", "dying_held")) later.push(`Lena hadn't got long, and she spent some of it with you. You've still got that.`);

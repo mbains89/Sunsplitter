@@ -117,7 +117,7 @@ The loading arm has filled its tanks again. It has enough for one more lift.`,
         reply: `It's dried fruit, and tea, and a case of proper soap. There were always going to be two ships' worth. You leave the netting tight behind you, out of respect.`,
         line: `The soap aboard comes from the ship that you would have been.` },
       { text: "Leave our passenger list there, as it is now.", effects: { cohesion: 5 }, trust: { sela: 4, amara: 4 },
-        reply: () => `It's a much shorter list, and it has been written on. There are lines through names.${["tomas", "jiro", "vess"].some(isAlive) ? ` There's at least one at the bottom, in pencil, that was never on it.` : ``} You clip it up inside the loading door. It looks like the list of a ship that somebody has been living in.`,
+        reply: () => `It's a much shorter list, and it has been written on. There are lines through names.${["sela", "vess"].some(isAlive) ? ` There's at least one at the bottom, in pencil, that was never on it.` : ``} You clip it up inside the loading door. It looks like the list of a ship that somebody has been living in.`,
         line: `The other ship has your passenger list now. It's the one with the crossings-out.` }
     ]
   },
@@ -156,7 +156,7 @@ Everybody on the bridge looks at you.` : `"Is that you?" says the radio. "It is,
 She has been by herself for four years. She has a tin of something open, and you can hear the spoon.`;
     },
     choices: [
-      { text: "\"It wasn't your set. We're right behind you.\"", effects: { cohesion: 4 }, trust: { lena: 4, tomas: 3 },
+      { get text() { return state.flags.sail === "silent" ? "\"It wasn't your set. We're right behind you.\"" : "\"No. We're right behind you.\""; }, effects: { cohesion: 4 }, trust: { lena: 4, tomas: 3 },
         reply: `"Oh," she says. The spoon stops. "Well, I'll leave a light on, then." You keep alongside for nine days, and somebody talks to her in every one of them. It's about the weather, mostly, which she makes up. Then you drop back, and let her go on in front. It's still a race.`,
         line: `The woman with the sail knows that you're behind her. She said that she would leave a light on.` },
       { text: "\"How's the view?\"", effects: { cohesion: 3 }, affinity: { jiro: 4 },

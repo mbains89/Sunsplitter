@@ -14,7 +14,7 @@ registerScenes({
     text: () => {
       const alone = nearlyAlone(), name = lastOneName();
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
-        : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
+        : `${state.dead.length > 1 ? "Everyone who is left has" : "Everybody has"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       // SUN-SIX-SCENES-OUT-01: what custody_onset used to say on a screen of its own.
       t += `The pipe that takes the heat away is full. The vault is climbing a degree a shift. The embryos will just stop being any good, one row after another.\n\n`;
       if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. It's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. You'll say it to our faces, Commander.\n\n`;

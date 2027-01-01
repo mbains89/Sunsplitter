@@ -62,7 +62,7 @@ const HANG_BACK = {
   },
   darts_lena: {
     nose: `Lena: You aimed for that man's nose, and you got him in the ear. I've put a dressing on it. He's the best patient I've got.`,
-    handful: `Lena: You threw the whole handful at once, like my interns did. One of them is still stuck in the light. I look up at it when I'm in a bad mood.`,
+    handful: `Lena: You threw the whole handful at once, like my interns did. One needle is still stuck in the light. I look up at it when I'm in a bad mood.`,
     poster: `Lena: You asked me who the man on the poster was. So I had him down, and I looked on the back. He's called Brian. It's worse, now that I know.`,
     ear: `Lena: That needle that you got him in the ear with is still in my pocket. I've found it twice, with my hand. I'm not throwing it out.`,
     eye: `Lena: You covered one eye to keep me company, and we both missed the whole door. I've taken my dressing off. I'd like to beat you when you can see.`,
@@ -186,7 +186,7 @@ function hangBackLine(word) { const id = HANG_WORDS[word], line = id && HANG_BAC
 // hour that you've had in an earlier run isn't offered second (friendRows, src/free-time-again.js).
 const HANG_MORE = {
   rounds_elias: ["wrestle", ["hands"], [`"Arm wrestle me for the last door."`, `He looks at the door, and then at you, and he rolls up one sleeve.\n\nElias: Put the other one behind your back.\n\nYou last a minute and a half, with the one hand.\n\nElias: That was honest. You can say good night to it.`, 7, 5, "You arm wrestled Elias again, for a door, and you only used one hand."]],
-  ball_tomas: ["drink", ["one", "first"], [`"Has your bean drink had its week?"`, `It's in the left bucket. He has been keeping it cool.\n\nTomas: I thought that I'd have something worth saving, for once.\n\nYou have a mouthful each. It's a good deal worse. Neither of you can see the goal after that, so you call it a draw.`, 8, 3, "Tomas kept his bean drink in the goal. It hadn't got any better."]],
+  ball_tomas: ["drink", ["one"], [`"Has your bean drink had its week?"`, `It's in the left bucket. He has been keeping it cool.\n\nTomas: I thought that I'd have something worth saving, for once.\n\nYou have a mouthful each. It's a good deal worse. Neither of you can see the goal after that, so you call it a draw.`, 8, 3, "Tomas kept his bean drink in the goal. It hadn't got any better."]],
   noodles_jiro: ["cards", ["let"], [`"First to ten noodles. I won't let you win."`, `He cuts as fast as you've ever seen him do anything. He puts down his knife, and he counts yours.\n\nJiro: Eleven. I've got ten.\n\nHe counts them again. He isn't cross at all.\n\nJiro: That one goes in the book.`, 6, 6, "You beat Jiro at cutting noodles, and didn't let him win. It went in the book."]],
   trolley_lena: ["darts", ["poster", "dream"], [`Strap the man on the poster to your trolley.`, `You push him off, and he goes the whole way to the galley on his own, smiling. He gets there before she does.\n\nLena: Beaten by a man who's asleep.\n\nShe stands him up next to the bedpans. He doesn't do any of them.`, 8, 3, "You raced the man on the poster against Lena, and he won, asleep."]],
   drop_mira: ["kettle", ["hold"], [`Drop the screw that was left over.`, `You've had it in your pocket since the kettle. It goes straight down the middle.\n\nMira: That's the spare one.\n\nShe looks down the shaft for a while.\n\nMira: So that's what it was for.`, 7, 5, "You dropped the kettle's spare screw down the shaft, and it hit the middle. Mira says that's what it was for."]],

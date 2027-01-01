@@ -44,7 +44,7 @@ function daysPassText() {
 
   // v0.08 delayed personal echoes
   if (hasMark("sela", "spoken") && isAlive("sela")) {
-    base += `\n\nSela has painted another yellow circle, forty paces on from the last one. It's the same size, and the edge is better. Nobody has asked her how many there are going to be.`;
+    base += `\n\nSela has painted another yellow circle, five paces on from the last one. It's the same size, and the edge is better. Nobody has asked her how many there are going to be.`;
   }
   if (hasMark("mira", "drive_first") && isAlive("mira")) {
     base += `\n\nMira has started to leave you notes on the engineering hatch. They don't ask for anything. They say things like PUMP 2 IS LOUDER THAN PUMP 1, and the time.`;
@@ -137,7 +137,7 @@ registerScenes({
       }[f.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)}${f.priority === "ration" ? ` They've been on short rations for two days, in there as well. They haven't got as much to last on.` : ``}`.trim();
       if (why) t += `\n\n${why}`;
       if (torchInside()) t += `\n\nMira: I can vent the section, and nobody out here gets hurt. I can't cut them out. My torch is in there with them. Sela took it this morning, to open a tin of paint.`; // SUN-OTHER-SIDE-01
-      else if (mira) t += f.priority === "repairs" ? `\n\nMira: We did those seals early, and that gives us a few minutes. I can vent the section, or I can try to cut them out. It isn't as likely to run as it would have been.`
+      else if (mira) t += f.priority === "repairs" ? `\n\nMira: We did those seals early, and that gives us a few minutes. I can vent the section, or I can try to cut them out. The cut isn't as likely to spread as it would have been.`
         : `\n\nMira: I can vent the section, and nobody out here gets hurt. Or I can try to cut them out. A cut can run. If it runs, it comes through here, and we lose more than ${countWord.toLowerCase()}.`;
       if (elias) t += f.elias_power === "high" ? `\n\nElias: Vent it. It takes me nine seconds.`
         : f.elias_power === "limited" ? `\n\nElias: Vent it. I'm waiting on your order.` : `\n\nElias: Vent it. Quickly.`;

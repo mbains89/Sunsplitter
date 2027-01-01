@@ -253,7 +253,7 @@ Amara was always last into the one bath water at home. Sela has taught herself t
 **Things to do with a friend** (all eight, two each, each told two ways, `src/hangouts-men.js`, `src/hangouts-women.js`, `src/hangouts-again.js`; nobody flirts): there's a poster on the medbay door, HEALTHY SLEEP,
 with a smiling man on it, and Lena throws old needles at him; she sleeps in two halves. Mira's kettle has nineteen pieces, boils in four minutes and ten seconds, and has never gone wrong. A nut dropped down the ladder shaft lands to one
 side, because the ship turns. Amara sings to one row of beans and not to the other. A swan bit her on the elbow; at nineteen she ate a beeswax candle for a bet, and won a bicycle; nobody has asked her to be a bridesmaid. The long ladder
-has forty-four rungs, and at the top you weigh as much as a cat. Sela was never taught to swear. Dawnbreak's longest corridor was eleven meters, round the table. Elias learned to arm wrestle from his uncle, the tailor. What somebody says first is
+has forty-four rungs, and at the top you weigh as much as a cat. Sela was never taught to swear. Dawnbreak's longest corridor was twenty meters, round the table. Elias learned to arm wrestle from his uncle, the tailor. What somebody says first is
 about this run (`HANG_NOW`, `src/free-time-again.js`).
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of

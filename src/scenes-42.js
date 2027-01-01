@@ -96,7 +96,7 @@ registerScenes({
   // IMAGE: unchanged bond_jiro.jpg. CHRONOLOGY: VC-09, same quiet interval; recovery ledger applies.
   bond_jiro: {
     onEnter: () => laterHangSay("jiro"),
-    text: () => withHangNow("jiro", `Jiro is trying to get the star tracker to agree with the sky. He hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "Whatever I wrote down, there were seven people to tell me that it was wrong. I've done four hundred fixes since we left. Nobody has said a word."\n\nHe turns the page round, so that it faces you, and puts the pencil down on your side of it.`),
+    text: () => withHangNow("jiro", `Jiro is trying to get the star tracker to agree with the sky. He hooks his foot round the second stool, and moves it about an inch toward you.\n\n"There were going to be eight of us in the section," he says. "Whatever I wrote down, there were seven people to tell me that it was wrong. I've done seven hundred fixes since we left. Nobody has said a word."\n\nHe turns the page round, so that it faces you, and puts the pencil down on your side of it.`),
     get choices() {
       const next = state.flags.vault_sacrifice ? "act3_spine_next" : "lead_prompt";
       return [
@@ -225,7 +225,7 @@ By the next shift the rules are being kept, all six of them, and it's very quiet
     },
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis", effects: { integrity: 1 } },
-      { text: "Cut your own food first, where they can see it.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You mark it on the board in your own hand: one ration short for everyone, you included.`, { who: "elias", text: `"Now it's real," says Elias. "Now they hate the rule instead of me. Thank you, Commander."` }] },
+      { text: "Cut everybody's food by one ration, yours first.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You mark it on the board in your own hand: one ration short for everyone, you included.`, { who: "elias", text: `"Now it's real," says Elias. "Now they hate the rule instead of me. Thank you, Commander."` }] },
       { text: "Leave the PLEASE up. It can be the seventh rule.", next: "power_crisis", effects: { cohesion: 2 }, flag: { rules: "please" }, lean: { living: 1 }, reply: [`Nobody mentions it, and nobody rubs it out.`, { who: "elias", text: `"I can find out whose writing that is," Elias says. You tell him that you'd rather he didn't. He looks relieved.` }] }
     ]
   },
@@ -278,7 +278,7 @@ Mira: Or I burn the drive capacitors. Everybody keeps their lights, and we never
     get choices() {
       return [
         { text: isAlive("sela") ? "Turn off the lamps, and tell Sela yourself." : "Make it an order. Turn it off.", next: "private_stores", effects: { integrity: 9, cohesion: -6, supplies: 3 }, flag: { power: "cut" }, reply: [{ who: "sela", text: `You get there before six, and you tell her. "I would like to be the one who does it," says Sela. "It should be somebody who was fond of it."` }] },
-        { text: "Use the drive's spare parts. Everybody keeps their lights.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `"Everything's running," says Mira. "There's one short burn left in the drive, if I'm lucky. Write down that I told you."` }, { who: "sela", text: `At six the next morning the sun comes up in the corridor, on time.` }] },
+        { text: "Burn the drive capacitors. Everybody keeps their lights.", next: "private_stores", effects: { integrity: -7, supplies: -9, cohesion: 4 }, flag: { power: "burn" }, requires: { supplies: { min: 12 } }, lean: { future: 2 }, reply: [{ who: "mira", text: `"Everything's running," says Mira. "There's one short burn left in the drive, if I'm lucky. Write down that I told you."` }, { who: "sela", text: `At six the next morning the sun comes up in the corridor, on time.` }] },
         { text: "Ask Mira for another way, even if it's risky.", alive: "mira", next: "private_stores", effects: { integrity: -4, supplies: -5, cohesion: 5 }, flag: { power: "risk" }, requires: { trust: { mira: 45 }, supplies: { min: 8 } }, lean: { future: 1 }, reply: [{ who: "mira", text: `Mira runs a cross-tie through the dead relay aft. "Somebody has to look at it every two hours, day and night," she says. There's a list by the door. She has written MIRA in all the boxes.` }] }
       ];
     }
@@ -318,7 +318,7 @@ Mira: Or I burn the drive capacitors. Everybody keeps their lights, and we never
         watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One of them was" : "They were both"} on his list already.` : ``
       }[f.leadership];
       if (order) t += `\n\n${order}`;
-      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said no freelancing, so I'm asking first. " : ""}Do I take it off them?` : t;
+      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said to ask you first, so I'm asking. " : ""}Do I take it off them?` : t;
     },
     get choices() {
       const who = storesKeepers();

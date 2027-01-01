@@ -75,7 +75,7 @@ function livesHandleChoice() {
     `It takes eleven minutes, and most of the bottles. They come out with one mask between them. Elias logs it as two exits.`] }];
   if (way === "amara") return [{ ...base, text: "Work out the air again. Amara knows what he weighs.", reply: [
     { who: "amara", text: `Amara: That's worked out for a man of ninety kilos, love. He's seventy-eight.` },
-    `It comes out four minutes longer. The gauge goes flat with fifty seconds left.`,
+    `It comes out four minutes longer. He's done with fifty seconds left on the gauge.`,
     { who: "elias", text: `Amara's there with a plate when he comes out. He sits down in the corridor, and eats the lot.` }] }];
   return [];
 }
@@ -103,7 +103,7 @@ function livesWayRemains(who) {
   const way = state.flags["way_" + who];
   return {
     lena: { mira: ` Everybody aboard gave her a pint of blood, and it bought her some more time.`, amara: ` Everybody aboard gave her a pint of blood, and it has bought her more time.` },
-    tomas: { jiro: ` He came back from the annex collar with nine seconds of air, because somebody was reading to him.`, sela: ` He came back from the annex collar on thirty-one breaths, said over and over.` },
+    tomas: { jiro: ` He came back from the annex collar with twenty seconds of air, because somebody was reading to him.`, sela: ` He came back from the annex collar on thirty-one breaths, said over and over.` },
     elias: { vess: ` He came out of Station B-four with one mask between two people, and logged it as two exits.`, amara: ` He came out of Station B-four because Amara had weighed the beans.` },
     mira: { jiro: ` She let the two clocks agree, once, and it kept her out of the bay.`, amara: ` She mended a drive with a wooden spoon.`, sela: ` She burst every light on the ship so as not to go into one room.` }
   }[who]?.[way] || ROOMS_WAY_REMAINS[who]?.[way] || alarmRemains(who); // SUN-REBUILD-SHIP-01, SUN-TWO-ALARMS-01
