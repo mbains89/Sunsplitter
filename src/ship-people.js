@@ -60,7 +60,7 @@ const SHIP_SPOTS = {
   ],
   amara: [
     ["garden", "quiet_amara", `She's talking to the beans. She stops when she sees you.`, { if: shipGreen }],
-    ["garden", "hydroponics_amara", `She's up to the wrists in a tray, with a pencil in her teeth.`, { if: shipGreen }],
+    ["garden", "hydroponics_amara", `She has picked one leaf, and she's asking it what's the matter.`, { if: shipGreen }],
     ["garden", "amara", `She's scrubbing out the trays. She won't be helped.`, { if: () => !shipGreen() }],
     ["berths", "amara_berths_list", `She's going round with the blanket list. It doesn't add up.`],
     ["galley", "amara", `She's cutting up one carrot for a lot of people.`, { idle: true }],
@@ -81,7 +81,7 @@ const SHIP_SPOTS = {
   ],
   sela: [
     ["vault", "sela_reads_names", `She's reading the list aloud, one entry at a time.`],
-    ["vault", "sela_ritual", `She's painting a circle where the deck meets the wall.`],
+    ["vault", "sela_ritual", `She's painting on the bulkhead. This one has rays on it.`],
     ["berths", "bond_sela", `She's mixing yellow.`],
     ["berths", "quiet_sela", `She's sitting by herself. She looks as though she's listening to something.`],
     ["galley", "sela", `She's eating her bread in eight pieces. She counts them first.`, { idle: true }],
@@ -118,6 +118,8 @@ const SHIP_DOOR_AT = {
   bond_tomas: "galley", share_mira: "bridge", pair_grudge_settle: "vault", pair_seal_ledger: "vault", pursuit_mira: "engine", tune: "vault", cold_water: "engine", quiet_sela: "vault", red_light_after: "vault", filters_stencil: "vault",
   words: "bridge", offshift_mira: "engine", warmth_meal: "galley", warmth_music: "berths", warmth_laughter: "berths", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden"
 };
+// What somebody is doing, where the door itself says something else than their line for the room would.
+const SHIP_DOOR_LINE = { quiet_mira: `She's been at her console since yesterday. Her eyes keep shutting.` };
 const SHIP_BED_AT = { relay: "bridge", corridor: "berths" };
 
 // What can be heard from the spine: [who, what, who has to be aboard for it]. After a death the first lines are SHIP_MISSED's.
@@ -187,7 +189,7 @@ function shipWhere(doors = who => freeTimeButtons(who).map(btn => btn.__ssChoice
     const all = theirs[who], both = all.find(c => freeDoWho(c).length > 1), c = both || all[0];
     if (!c) continue;
     const place = shipDoorPlace(c), here = SHIP_SPOTS[who].filter(([room, , , more]) => room === place && !more?.idle && (!more?.if || more.if()));
-    put(who, here.length ? here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
+    put(who, here.length ? SHIP_DOOR_LINE[c.next] ? [place, here[0][1], SHIP_DOOR_LINE[c.next]] : here[turn % here.length] : [place, who, `${crew[who].first} is waiting for somebody. It may be you.`]);
   }
   const free = people.filter(who => !out[who]), pairs = SHIP_TOGETHER.filter(([a, b, place]) => free.includes(a) && free.includes(b) && !busy[place] && !shipNarrow(place) && (place !== "garden" || shipGreen()));
   if (pairs.length && turn % 3 !== 2) { const [a, b, ...spot] = pairs[turn % pairs.length]; put(a, spot, b); put(b, spot, a); }
