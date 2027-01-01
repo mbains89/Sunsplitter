@@ -96,7 +96,11 @@ function daysToPlanetWords() { const days = daysToPlanet(); return days ? `${day
 // Under the question, over the faces.
 function weekLineHtml() {
   const fresh = state.flags.evenings === state.flags.week_at && weekList("week_new").length > 0;
-  const line = weekWaiting().length ? "Whoever is still waiting by then will cool toward you." : fresh ? "Two weeks went by, and somebody has cooled toward you. An evening mends it." : "";
+  // SUN-NEW-PLAYERS-01: it says who, and promises an evening only with somebody who has one. Two lines on a phone: more than three are counted.
+  const some = (who, edge) => who.length > 3 ? `${numberWord(who.length)} of them${edge}` : namesOf(who), have = who => who.length > 1 ? "have" : "has";
+  const wait = weekWaiting(), cold = weekList("week_new"), here = cold.filter(who => weekList("week_here").includes(who));
+  const waits = some(wait, ""), line = wait.length ? `${waits.charAt(0).toUpperCase()}${waits.slice(1)} ${have(wait)} waited a week, and will cool toward you if you don't go.`
+    : fresh ? `After two weeks, ${some(cold, " (blue edge)")} ${have(cold)} cooled toward you.${here.length ? ` An evening with ${here.length > 2 ? "each" : namesOf(here)} mends it.` : ""}` : "";
   return `<p class="week-left">${daysToPlanetWords()}${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
 }
 // Whoever waited last week, has something for you now, and hasn't been seen yet.

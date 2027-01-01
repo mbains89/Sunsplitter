@@ -29,6 +29,7 @@ registerScenes({
       let t = `Two alarms go off inside the same hour, at opposite ends of the ship. One is the air. Something is growing in the pipes, and it's eating the filters. The other is the vault. It can't get rid of its heat, and the hatch is getting warm.\n\n`;
       if (sac === "living") t += `The vault has gone short since the fault, because you gave its power to the corridors. Nobody is surprised about the hatch.\n\n`;
       else if (sac === "future") t += `The corridors have gone short since the fault, because you gave their power to the vault. Nobody is surprised about the air.\n\n`;
+      else if (sac === "behind") t += `The ring has been frozen since the fault, and you've all been living on the heat that comes out of the back of the vault. Lately there has been more of it.\n\n`; // SUN-BEHIND-VAULT-01
       else t += `They were both hurt in the fault, and neither of them was ever put right.\n\n`;
       t += isAlive("mira") ? `Mira has carried the last spare pump up from engineering, and now she's sitting on it.\n\nMira: Whichever one gets this is fixed. I'll sign that. The other one we do by hand, and I won't sign anything.\n\n`
         : `There's one spare pump left in engineering. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;

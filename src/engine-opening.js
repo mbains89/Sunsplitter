@@ -107,7 +107,7 @@ function introSlideArt(index) { return currentCinematic.slides[index].art; }
 function retreatCinematic() {
   if (!currentCinematic) return false;
   if (currentCinematic.index > 0) { currentCinematic.index -= 1; renderCinematicFrame(true); return true; }
-  if (currentCinematic.kind === "intro") { cancelCinematic(); showTitleScreen(); return true; }
+  if (currentCinematic.kind === "intro") { cancelCinematic(); const { round, telling } = state.flags; showTitleScreen(); leftInOpening = round && telling ? { round, telling } : null; return true; }
   return false;
 }
 

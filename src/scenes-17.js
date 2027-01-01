@@ -93,7 +93,7 @@ She takes a breath, and the rest of it comes out in one go. "There's a chapter i
         return [{ text: "Go back to your watch.", next: "act3_spine_next" }];
       }
       return [
-        { text: "Accept the offer. Power stays with her.", next: "vess_transmission", tag: "private", mark: { vess: "accepted" }, affinity: { vess: 6 }, trust: { vess: 4 } },
+        { text: "Accept the offer. She decides what, and when.", next: "vess_transmission", tag: "private", mark: { vess: "accepted" }, affinity: { vess: 6 }, trust: { vess: 4 } },
         { text: "Decline. Log it clean.", next: "act3_spine_next", mark: { vess: "declined" }, affinity: { vess: 1 },
           reply: [{ who: "vess", text: `"Copied. Declined," says Vess. She writes it down, and looks at it. "That was a lot quicker than I thought it would be," she says. "I'd allowed forty minutes."` }] }
       ];
