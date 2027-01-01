@@ -33,8 +33,9 @@ const out = run(`
     // 1.
     start(id); enter(id); if (loveWay(id) !== 1 || loveEntry(id)[2]) say(id, "the first time isn't the first way"); const first = { text: text(id), list: list(id) };
     if (!ways.when) {
-      for (let k = 2; k <= n; k++) { start(id, Array.from({ length: k - 1 }, (_, j) => id + "." + (k - 1 - j)).join("-")); enter(id); if (loveWay(id) !== k) say(id, "not way " + k); const t = text(id); enter(id); scenes[id].onEnter({ resume: true }); if (text(id) !== t) say(id, "changes while you look at it"); }
-      start(id, Array.from({ length: n }, (_, j) => id + "." + (n - j)).join("-")); enter(id); if (loveWay(id) !== 1) say(id, "not the one that was longest ago");
+      const order = ways.order || Array.from({ length: n }, (_, j) => j + 1); if ([...order].sort().join() !== Array.from({ length: n }, (_, j) => j + 1).join()) say(id, "a way that never comes: " + order);
+      for (let j = 1; j < n; j++) { const k = order[j]; start(id, order.slice(0, j).reverse().map(x => id + "." + x).join("-")); enter(id); if (loveWay(id) !== k) say(id, "not way " + k); const t = text(id); enter(id); scenes[id].onEnter({ resume: true }); if (text(id) !== t) say(id, "changes while you look at it"); }
+      start(id, [...order].reverse().map(x => id + "." + x).join("-")); enter(id); if (loveWay(id) !== 1) say(id, "not the one that was longest ago");
     }
     // 2 and 3.
     for (let k = 2; k <= n; k++) {
@@ -63,12 +64,14 @@ const out = run(`
   for (const who of Object.keys(LOVE_NOW)) for (const how of ["made", "declined", "broken"]) { const id = (LOVE_SAYS["bond_" + who] ? "bond_" : "date_") + who; start(id, id + ".1"); state.promises[who] = how; enter(id); const t = text(id), rows = LOVE_NOW[who].filter(([, when]) => when()); read(id + " " + how, t); if (rows.length !== (how === "broken" ? 0 : 1) || rows.some(([, , line]) => !t.includes(line)) || LOVE_NOW[who].some(x => !rows.includes(x) && t.includes(x[2]))) say(id, "wrong about a promise: " + how); }
 
   // 5.
-  for (const who of FIVE) { const id = "date_" + who, d = LOVE_DATES[who], old = new Set();
-    start(id, id + ".1"); if (loveDate(id) !== d) say(id, "the door doesn't know"); start(id); if (loveDate(id)) say(id, "the second one comes first"); for (const c of list(id)) old.add(c.flag[id]);
-    for (const c of (start(id, id + ".1", { loves: id + ".2" }), list(id))) { const did = c.flag[id]; if (old.has(did)) say(id, did + " is the first evening's too"); start(id, id + ".1", { loves: id + ".2", [id]: did, loved_now: "" }); if (secondDate(who) !== d || !d.ends[did]) say(id, "no ending for " + did);
-      const s = JSON.parse(JSON.stringify(snapshotState())); if (!validImportedSnapshot(s)) say(id, did + " can't be opened from a save");
-      const shared = sharedEndingLine({ who, partner: true }), line = dateRemainsLine(who); read(id + " ending", line); r[id] = (r[id] || 0) + Number(shared === d.shared() && line === d.ends[did] && dateLateLine(who).includes(d.late)); }
-    for (const x of [d.late, d.shared(), d.door, d.page, d.kept, d.head]) read(id, x); }
+  for (const who of FIVE) { const id = "date_" + who, old = new Set(); start(id); if (loveDate(id)) say(id, "a later one comes first"); for (const c of list(id)) old.add(c.flag[id]);
+    for (const [n, d, had] of [[3, LOVE_EVENINGS[who], id + ".1"], [2, LOVE_DATES[who], id + ".3-" + id + ".1"]]) {
+      start(id, had); if (loveDate(id) !== d) say(id, n + ": the door doesn't know");
+      for (const c of (start(id, had, { loves: id + "." + n }), list(id))) { const did = c.flag[id]; if (old.has(did)) say(id, did + " is another evening's too"); old.add(did); start(id, had, { loves: id + "." + n, [id]: did, loved_now: "" }); if (!d.ends[did] || !secondDate(who) || secondDate(who).head !== d.head) say(id, "no ending for " + did);
+        const s = JSON.parse(JSON.stringify(snapshotState())); if (!validImportedSnapshot(s)) say(id, did + " can't be opened from a save");
+        const own = typeof d.late === "object", late = own ? d.late[did] : d.late, said = own ? d.shared[did] : d.shared();
+        const shared = sharedEndingLine({ who, partner: true }), line = dateRemainsLine(who); for (const x of [late, said, line]) read(id + " " + did, x); r[id] = (r[id] || 0) + Number(shared === said && line === d.ends[did] && dateLateLine(who).includes(late)); }
+      for (const x of [d.door, d.page, d.kept, d.head, d.note || ""]) read(id, x); } }
 
   // 6.
   start("bond_mira", "", { loves: "bond_mira.1-date_mira.2.s", loves_was: "bond_mira.3" }); const snap = () => JSON.parse(JSON.stringify(snapshotState())); if (!validImportedSnapshot(snap())) say("save", "can't be opened");
@@ -95,5 +98,5 @@ const out = run(`
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.next, ["date_mira.2-bond_mira.1-bond_sela.1-date_mira.1", ""], "the latest first, and nobody has had anything in this run yet");
 assert.deepEqual(out.private, [], "the nights stay as they are");
-for (const who of ["lena", "mira", "amara", "sela", "vess"]) assert.equal(out[`date_${who}`], 3, `${who}: the ending knows each answer`);
+for (const who of ["lena", "mira", "amara", "sela", "vess"]) assert.equal(out[`date_${who}`], 6, `${who}: the ending knows each answer`);
 console.log(`romance-again: ok — ${out.ways} other ways, ${out.said} scenes where she says something about this run first`);
