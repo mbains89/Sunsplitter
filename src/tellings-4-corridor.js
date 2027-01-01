@@ -119,7 +119,7 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
     let t = `Somebody is about to tell a joke, round the corner from you. You stay where you are, because they'll stop if they see you.\n\n"It's one of Rourke's," they say first, the way you'd say grace. `;
     t += isAlive("vess") ? `It's Vess. She leaves all the gaps in the wrong places, very carefully, and she gets to the end.` : `They leave all the gaps in the wrong places, and they get to the end.`;
     t += ` It isn't a good joke. The other one laughs, and it's a terrible noise, like something falling down a ladder, and it goes on for longer than the joke did.`;
-    if (["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive).length <= 3) t += `\n\nThere used to be a whole table of them at this hour. You stand there, and you listen as hard as you can.`;
+    if (LIVING_CREW_KEYS.filter(isAlive).length <= 3) t += `\n\nThere used to be a whole table of them at this hour. You stand there, and you listen as hard as you can.`;
     return t;
   },
 

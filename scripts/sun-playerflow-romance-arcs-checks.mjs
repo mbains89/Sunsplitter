@@ -81,6 +81,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (names.includes("Elias") || dead.some(w => names.includes(crew[w].first))) errors.push(title + ": names " + names); if (title === "The Way Back" ? !living.filter(w => w !== "elias").every(w => names.includes(crew[w].first)) : ALL.filter(w => names.includes(crew[w].first)).length < 3) errors.push(title + ": " + names);
     if (notNamedLine(title, living.map(w => crew[w].first).join(" "))) errors.push(title + ": names somebody twice"); r.named++;
   }
+  start([]); for (const title of ["The Quiet Ship", "The Yellow Circle"]) if (notNamedLine(title, "")) errors.push(title + ": nobody there is doing anything now");
 
   // 7. Whoever is left: every one of the close scenes with all, three, two, one and none of the others alive. Nobody dead is named, and no crowd is there that can't be.
   for (const who of CLOSE_PARTNERS) for (const left of [7, 3, 2, 1, 0]) for (const broken of [[], [who]]) for (const c of scenes["close_" + who].choices.map(c => c.flag.close_did)) {

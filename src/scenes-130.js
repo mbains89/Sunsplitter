@@ -57,7 +57,6 @@ function handsAgain() {
   const then = kept.split("-");
   return { all, down: all.filter(who => then.includes(who)), up: [...up, ...down].filter(who => !then.includes(who)) };
 }
-const handsNames = list => whatRemainsJoinNames(list.map(crewFirstName));
 
 const HANDS_READ = {
   cold: () => `When the power went, the Commander gave it to the vault, and took it out of the berths. We kept that order. We would like four hours of heat a night. It can come off the hull.`,
@@ -315,7 +314,7 @@ ${down.length ? `${numberWord(up.length).replace(/^./, c => c.toUpperCase())} ha
 
 ${spoken.up.join("\n\n")}
 
-${down.length ? `${handsNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. ${spoken.down}\n\n` : ``}Then they look at you. Nobody's angry. You had an answer ready for angry.
+${down.length ? `${whatRemainsJoinNames(down)} ${down.length > 1 ? "haven't" : "hasn't"}. ${spoken.down}\n\n` : ``}Then they look at you. Nobody's angry. You had an answer ready for angry.
 
 ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
     },

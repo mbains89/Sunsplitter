@@ -10,7 +10,7 @@ function ringBothInside() { return isAlive("amara") && isAlive("sela"); }
 
 // SUN-OTHER-SIDE-01: in every second run Mira's cutting torch is in there with them, so nobody can cut from this side. Giving them the rest of the ship's
 // air, so that Sela has time to do it from hers, stands in the place of cutting. A first run and a third have the order that they always had.
-function torchInside() { return bigRun() && state.flags.round === "2" && ringBothInside() && ["lena", "elias", "mira"].every(isAlive); }
+function torchInside() { return bigRun() && state.flags.round === "2" && everybodyEarly(); }
 
 // One line in an ending. Each is about somebody, so it goes with them.
 function ringEndingLine() {
@@ -123,7 +123,7 @@ registerScenes({
   other_side: {
     image: "images/self_risk.jpg",
     get text() {
-      if (!ringBothInside() || !["lena", "elias", "mira"].every(isAlive)) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
+      if (!everybodyEarly()) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
       return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. There are sparks behind the hatch, and then there aren't.
 
 Sela: It has gone out. Please tell me which way it turns.
@@ -137,7 +137,7 @@ She has the needle ready.
 Lena: Who sleeps?`;
     },
     get choices() {
-      if (!ringBothInside() || !["lena", "elias", "mira"].every(isAlive)) return [{ text: "Go and count everybody.", next: "aftermath" }];
+      if (!everybodyEarly()) return [{ text: "Go and count everybody.", next: "aftermath" }];
       return [
         { text: "Me. Mira has the ship.", next: "aftermath", flag: { ring: "slept_you" }, trust: { mira: 6, sela: 4 }, affinity: { sela: 2 },
           reply: [`Lena tells you to count back from ten. Through the hatch you can hear Sela counting too, out loud, and she's only on four hundred. You get to seven.`] },

@@ -2049,8 +2049,7 @@ function resolveSceneImageUngated(id, scene) {
   // SUN-ART-REVIEW-01: faction_split left it as well: two shapes at two ends of a corridor, nobody in particular.
   // SUN-GROK-REDOS-03: so did reckon_public, for a table with nobody at it.
   if (id === "faction_split_alt" || id === "reckon_summary") {
-    const eight = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
-    const anyMissing = eight.some(k => !isAlive(k));
+    const anyMissing = LIVING_CREW_KEYS.some(k => !isAlive(k));
     if (anyMissing) {
       if (id === "faction_split_alt") {
         return "images/corridor_variant_3.jpg";

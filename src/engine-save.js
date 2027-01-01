@@ -557,7 +557,7 @@ function validImportedSnapshot(data) {
     lead_from: Object.keys(LEAD_AFTER), ...Object.fromEntries(Object.keys(LEADS).map(who => [`lead_${who}`, leadValues()])), // SUN-WHO-LEADS-01
     almost: ["none", "lena", "mira", "amara", "sela"], almost_did: ["near", "talk", "slow"], almost_end: ["kiss", "wait", "friend", "kept", "given"], // SUN-SLOW-BURN-01
     close: ["lena", "mira", "amara", "sela", "vess"], close_for: LIVES_STORIES.late.of, // SUN-ROMANCES-01
-    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_held: ["all", "shared"], press_for: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"], home_end: ["rule", "held", "apart"],
+    press: ["sent", "spared", "self"], press_who: CLOSE_PARTNERS, press_how: ["asked", "gone"], press_held: ["all", "shared"], press_for: LIVING_CREW_KEYS, home_end: ["rule", "held", "apart"],
     waited: ["no", ...CLOSE_PARTNERS.flatMap(who => ["lena", "tomas", "elias", "mira"].filter(dead => dead !== who).map(dead => `${who}_${dead}`))], // SUN-UNDER-PRESSURE-01
     quarrel_for: LIVES_STORIES.late.of, quarrel: ["said", "sorry", "left"], mend: ["made", "hers", "not"], // SUN-BEING-A-COUPLE-01
     coat: ["rain", "supper", "first", "no"], coat_end: ["worn", "shop", "owed", "bag", "self", "sewn", "theirs", "tin"], pot: ["kept", "asked", "no"], pot_end: ["safe", "listed", "seed", "trays", "shelf"], star: ["told", "far", "named"], // SUN-HIS-OWN-STORY-01
@@ -576,7 +576,7 @@ function validImportedSnapshot(data) {
     // SUN-FIRST-DATES-01
     date_lena: ["looked", "swapped", "dreadful"], date_mira: ["left_in", "capella", "home"], date_amara: ["two_up", "higher", "caught"], date_sela: ["faceless", "turned", "minute"],
     date_vess: ["dubbed", "weather", "four_minutes"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
-    hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
+    supper_now: LIVING_CREW_KEYS, hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
     close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
@@ -619,7 +619,6 @@ function validImportedSnapshot(data) {
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
     if (key === "hour_asks") return isHourAsks(value);
-    if (key === "supper_now") return Object.keys(HOUR_OPEN).includes(value); // SUN-WHOLE-STORIES-01, src/last-hour.js
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01

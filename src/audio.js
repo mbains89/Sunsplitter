@@ -378,7 +378,7 @@ function soundCloseCastPresent(id) {
 }
 
 function soundCompanyPresent() {
-  return ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive).length >= SOUND_COMPANY_LEAST;
+  return LIVING_CREW_KEYS.filter(isAlive).length >= SOUND_COMPANY_LEAST;
 }
 
 // ---------- The synthesizer ----------

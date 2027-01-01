@@ -309,7 +309,7 @@ for (const [test, holder, next, patients] of [["vent", "amara", "prom_deck4", ["
 // registered in the shared test loop above; cast and options are unchanged.
 requireLivingCast("prom_price prom_price_keep prom_price_break", ["sela"],
   () => { if (state.crisisPath == null) state.crisisPath = "custody"; return state.crisisPath === "breath" ? "breath_hub" : "custody_hub"; }); // SUN-SIX-SCENES-OUT-01: the order leads here
-for (const who of ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]) {
+for (const who of LIVING_CREW_KEYS) {
   requireLivingCast(`offshift_${who}`, [who], "faction_split");
 }
 requireLivingCast("offshift_tomas_r", ["tomas"], "faction_split");
@@ -338,7 +338,7 @@ requireLivingCast("filters_stencil", ["sela"], "faction_split");
 requireLivingCast("pair_grudge_settle", ["tomas", "jiro"], "act3_spine_next");
 requireLivingCast("pair_favor_confront", ["amara", "sela"], "act3_spine_next");
 requireLivingCast("warmth_meal", ["tomas"], "act3_spine_next");
-const twoLivingVoices = () => ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive).length >= 2;
+const twoLivingVoices = () => LIVING_CREW_KEYS.filter(isAlive).length >= 2;
 requireLivingCast("warmth_laughter", [], "act3_spine_next", { enter: twoLivingVoices, render: twoLivingVoices });
 requireLivingCast("breath_garden", ["amara"], "breath_after", { preserveEntry: true });
 requireLivingCast("breath_blacksleep", ["lena"], "breath_after", { preserveEntry: true });

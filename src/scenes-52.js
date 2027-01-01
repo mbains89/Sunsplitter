@@ -387,7 +387,7 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_laughter(); // SUN-SECOND-TELLING-04
-      const living = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
+      const living = LIVING_CREW_KEYS.filter(isAlive);
       let t = `You stop just short of the corner, because there's somebody round it telling a joke.\n\n`;
       t += isAlive("vess") ? `It's Vess. She tells it half a beat late, all the way through, like somebody reading music off the page. ` : `Whoever it is keeps stopping, to see how it's going down. `;
       t += `It's one of Rourke's. You can tell by how long it takes to get anywhere. It gets to the end, and there's a second when you think that nothing's going to happen. Then somebody laughs. It's short, and it's ugly, like something that hasn't been let out for a while.`;

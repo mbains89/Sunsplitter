@@ -56,7 +56,7 @@ const FREE_AROUND = ["book_slate", "lead_prompt"];
 // of the corridor's hours, and it's there once a run. One waits on each page at a time, in the order they were written, or the last
 // first in a second run (SUN-HANG-OUT-02), so that it doesn't begin with the same ones. Each scene leaves by lives_back.
 const HANGOUTS = {};
-function hangoutsDone() { return String(state.flags.hangouts || "").split("-").filter(Boolean); }
+function hangoutsDone() { return flagList("hangouts"); }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
 // hisHours counts (src/scenes-136.js) have theirs already.
 function hangoutDoors(late = state.scene === "spine_late") {

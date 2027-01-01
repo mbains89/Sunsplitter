@@ -48,7 +48,7 @@ const CHESS_NIGHTS = 3;
 
 // chess_who is always drawn before this is reached; the first of them stands in for a scene that is opened by itself.
 function chessPlayer() { return CHESS_PLAYERS[state.flags.chess_who] ? state.flags.chess_who : "elias"; }
-function chessTried() { return String(state.flags.chess_notes || "").split("-").filter(key => CHESS_TESTS[key]); }
+function chessTried() { return flagList("chess_notes").filter(key => CHESS_TESTS[key]); }
 function chessNotes() { return chessTried().map(key => CHESS_TESTS[key].notes[CHESS_PLAYERS[chessPlayer()][key] ? 0 : 1]).join("\n"); }
 function chessMoves() {
   const tried = chessTried();

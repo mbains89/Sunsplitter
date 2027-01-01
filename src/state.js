@@ -150,7 +150,7 @@ function drawnOrder(keys) {
 function eventsDrawn(group) {
   const keys = Object.keys(group.entries);
   if (!group.draw) return keys;
-  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !group.apart.includes(key) && !was.includes(key));
+  const was = flagList("act1_was"), open = keys.filter(key => !group.always.includes(key) && !group.apart.includes(key) && !was.includes(key));
   return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
 }
 // SUN-SMALL-GAMES-01 (L-067): a run has one small game before the vault, and never the one that the run before it had.
@@ -188,7 +188,7 @@ function drawEventOrder() {
   if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
   if (state.flags.calls_left) state.flags.calls_drawn = state.flags.calls_left; // SUN-REVIEW-SAVES-01: for "Fly this ship again"
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
-  const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
+  const was = flagList("course_was"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
   drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
   drawMatter(); // SUN-SMALL-MATTERS-01
@@ -209,7 +209,7 @@ const OWN_DRAW = 4;
 // Never more than two of the three who come aboard later, or three of the five who are here from the start: there isn't room for more.
 const OWN_LATE = ["tomas", "jiro", "vess"];
 function drawOwn() {
-  const was = String(state.flags.own_was || "").split("-").filter(Boolean), waited = who => { const at = was.findIndex(key => ownWho(key) === who); return at < 0 ? was.length : at; };
+  const was = flagList("own_was"), waited = who => { const at = was.findIndex(key => ownWho(key) === who); return at < 0 ? was.length : at; };
   const order = drawnOrder(Object.keys(OWN_STORIES)).split("-").sort((a, b) => waited(b) - waited(a)), four = [];
   for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
   // The alarm goes to somebody who hasn't had theirs lately, and first of all to whoever has nothing else that's new.
@@ -229,7 +229,7 @@ const LIVES_STORIES = {
   late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes", "ifme"] }
 };
 function drawLives() {
-  const was = String(state.flags.lives_was || "").split("-");
+  const was = flagList("lives_was");
   return Object.values(LIVES_STORIES).flatMap(({ take, of }) => {
     const drawn = drawnOrder([...of]).split("-");
     const picked = [...drawn.filter(key => !was.includes(key)), ...drawn.filter(key => was.includes(key))].slice(0, take);
@@ -245,10 +245,9 @@ function livesDraws() {
   return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => listsOf(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
 }
 
-function eventsLeft(group) {
-  const left = state.flags[group.left];
-  return left && left !== "none" ? left.split("-") : [];
-}
+// A flag that holds a list: its entries are joined with "-", and "none" is an empty one.
+function flagList(name) { const list = state.flags[name]; return typeof list === "string" && list !== "none" ? list.split("-").filter(Boolean) : []; }
+function eventsLeft(group) { return flagList(group.left); }
 // The next event, read without moving on.
 function eventNext(name) {
   if (name === "calls" && callsMixed()) return (callTurn() || {}).next; // SUN-OTHER-FOUR-01, src/whose-alarms.js
@@ -306,7 +305,7 @@ function eventHandoff(id) {
     const mixed = name === "calls" && callsMixed();
     state.flags[group.left] = (mixed ? callTurn().left : eventsLeft(group).filter(key => key !== next)).join("-") || "none";
     state.flags[group.now] = next;
-    if (mixed) state.flags.calls_had = [...callsOf("calls_had"), next].join("-"); // SUN-OTHER-FOUR-01
+    if (mixed) state.flags.calls_had = [...flagList("calls_had"), next].join("-"); // SUN-OTHER-FOUR-01
     if (!group.entries[next]) state.flags.lives_next = group.entries.elias; // theirs leave by lives_back, which sends the run on to whoever is next
     return group.entries[next] || OWN_ALARMS[next];
   }
@@ -1301,7 +1300,7 @@ function relationshipDebtors() {
   // own numbers say they are fine is listed: trust 60+ (above every starting trust) or affinity 30+
   // (the ending's "still looks for you" bar). See the return below.
   if (!privateHourTaken()) return [];
-  const keys = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
+  const keys = LIVING_CREW_KEYS.filter(isAlive);
   const fav = favoritism();
   const romanced = ["lena", "mira", "amara", "tomas", "sela", "vess"].filter(k => state.romance[k] || state.romance.amara_tomas && (k === "amara" || k === "tomas"));
   const favored = fav ? fav.favored : (romanced.length === 1 ? romanced[0] : null);
@@ -1336,6 +1335,7 @@ function relationshipDebtors() {
 function inWords(list) {
   return list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0] || "";
 }
+function namesOf(keys) { return inWords(keys.map(crewFirstName)); }
 
 function whatRemainsJoinNames(keys) {
   const names = keys.map(key => crew[key] ? crew[key].first : key);

@@ -117,6 +117,6 @@ function notNamedLine(title, text) {
   if (title === "The Quiet Ship" || title === "The Yellow Circle" || nearlyAlone()) return "";
   const missing = Object.keys(NOT_NAMED).filter(who => isAlive(who) && !text.includes(crewFirstName(who)));
   if (!missing.length) return "";
-  if (title === "The Way Back") return `${inWords(missing.map(crewFirstName))} ${missing.length > 1 ? "have" : "has"} been up here since the last watch. Nobody could sleep.`;
+  if (title === "The Way Back") return `${namesOf(missing)} ${missing.length > 1 ? "have" : "has"} been up here since the last watch. Nobody could sleep.`;
   return missing.slice(0, 3).map(who => NOT_NAMED[who][title === "Landfall" ? 1 : 0]).join(" ");
 }
