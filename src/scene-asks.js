@@ -12,7 +12,7 @@ const SCENE_ASKS = {
     { who: "lena", say: "What does eleven degrees do to people?", answer: "Lena: They don't sleep. Then they get ill. Then they come to me, and you've seen my shelf." }
   ],
   status: () => [
-    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Life support's at sixty-two percent, and it won't go up by itself. After that, the patch on Deck 3." },
+    { who: "mira", say: "What breaks first?", answer: "Mira: The air. Life support's low already, and it won't get better by itself. After that, the patch on Deck 3." },
     { who: "amara", say: "Can the food be made to last?", answer: "Amara: It can, love, if everybody goes on half. They'll hate you for it, but they'll be fed for longer." }
   ],
   lead_prompt: () => [
