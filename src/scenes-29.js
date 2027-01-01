@@ -33,7 +33,7 @@ function eveningText() {
   t += doors.length > 1
     ? `\n\nThere are doors that would open to you: ${names}. You've time for one of them. The rest will have to wait for another quiet night, and you'll have to hope that there is one.`
     : `\n\nThere's one door that would open to you: ${names}.`;
-  if (!n) t += `\n\nThere isn't any way to do it that nobody will notice. All the doors are on one corridor, and everybody aboard knows your step. They'll look at you differently in the morning, and it'll depend on whose door it was.`;
+  if (!n) t += `\n\nAll the doors are on one corridor, and everybody aboard knows your step. Whoever it is, they'll all know in the morning, and some of them will mind.`;
   return t;
 }
 
@@ -192,7 +192,7 @@ registerScenes({
         t += avail.length > 1
           ? `${names} would each still open a door to you, and there's time for more than one of them.\n\n`
           : `${names} would still open a door to you.\n\n`;
-        t += `There isn't any way to do it that nobody will notice. All the doors are on one corridor, and everybody aboard knows your step. They'll look at you differently in the morning, and it'll depend on whose door it was.`;
+        t += `All the doors are on one corridor, and everybody aboard knows your step. Whoever it is, they'll all know in the morning, and some of them will mind.`;
       } else {
         t += `There isn't a door on the corridor that would open to you tonight. Each of them has been answered already, or closed. You walk the length of it anyway, and people hear you go by.`;
       }

@@ -27,21 +27,21 @@ registerScenes({
       }
       // SUN-ONE-STORY-01: the window explains itself once. A return only says who is left.
       const again = Object.values(state.pursuit).some(Boolean) || !!state.favors.mira; // SUN-WHOLE-RUN-02: asking Mira for the parts comes back here too
-      let t = again ? `There is a little of the night left, and not much.\n\n` : `There's about an hour left of the night that doesn't belong to anybody.\n\n`;
+      let t = again ? `There is a little of the night left, and not much.\n\n` : `There's about an hour of the night left, and nothing that needs you.\n\n`;
       if (state.romance.vess && isAlive("vess")) {
         t += `Vess has the night watch. She has left your channel open, and you can hear her not saying anything on it.\n\n`;
       }
       if (open.length) {
-        t += again ? `${inWords(open.map(crewFirstName))} may still come looking.\n\n` : `${whatRemainsJoinNames(open)} may still come looking for you. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
+        t += again ? `${inWords(open.map(crewFirstName))} would still have you back tonight.\n\n` : `${whatRemainsJoinNames(open)} would have you back tonight. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
       } else {
         t += `Nobody is coming to look for you.\n\n`;
       }
       if (!eveningSpent() && hasOpenRomanceGates()) {
-        t += `There's time to knock on one more door. It comes out of the same hour.\n\n`;
+        t += `There's time to knock on somebody else's door instead.\n\n`;
       }
       const debt = relationshipDebtors();
       if (debt.length && !again) {
-        t += `${whatRemainsJoinNames(debt)} ${debt.length === 1 ? "goes" : "go"} quiet when you walk past.`;
+        t += `${whatRemainsJoinNames(debt)} ${debt.length === 1 ? "goes" : "go"} quiet when you walk past. It's about who gets your evenings.`;
       }
       return t.trimEnd(); // SUN-EMPTY-PARAGRAPHS-01: no trailing "\n\n" when no one has gone quiet
     },
