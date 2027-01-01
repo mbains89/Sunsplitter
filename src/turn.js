@@ -259,6 +259,7 @@ function turnPictureFirst() {
 
 // "Read on", or a tap on the text. Pages that this browser has shown before are passed over (SUN-READ-BEFORE-01), but never the first.
 function turnNext(source) {
+  orderAnsweredAt = -Infinity; // only the first page after an order is held
   if (turnAt >= turnPages.length - 1) return false;
   const left = document.getElementById("where-you-were");
   left?.remove(); // reading on is carrying on
