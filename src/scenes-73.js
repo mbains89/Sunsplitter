@@ -64,9 +64,7 @@ registerScenes({
     onEnter: () => { if (isRecovered("tomas") || leftBehind("tomas")) return "act2_spine_next"; },
     text: () => {
       if (toldThird()) return THIRD_LATE.left_tomas(); // SUN-THIRD-RUN-05
-      let t = `The burn isn't made, and the ship goes on the way it was going.
-
-For a while it looks like nothing at all. The green light is still there, aft and a little below. Each time you look it is only slightly smaller.`;
+      let t = `You've kept your course, and the ship goes on the way it was going. Tomas's green light is still there, aft and a little below. Each time you look it's only slightly smaller.`;
       if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. "Read that back to me." You do. She leaves the board on that page.`;
       if (isAlive("jiro")) t += `\n\n"I could have done it on half," says Jiro. He says it to the plot, and not to you.`; // the blister was reached first (SUN-COURSE-MAP-01)
       t += `
@@ -76,13 +74,13 @@ People come to the aft glass. They aren't on shift there, and nobody has sent fo
 In the seventh hour the lights on the annex start to go out. They go one rack at a time, from the far end to the near one.`;
       t += isAlive("amara") ? `\n\n"He's putting them to bed," says Amara. "That's the night cycle. You do it a rack at a time or they sulk." She watches the last rack go. "He'll be saying good night to them. I would."`
         : `\n\nIt takes somebody a minute to work out that it isn't a fault. It's the night cycle. He is doing it by hand.`;
-      t += `\n\nOne lamp stays on, by the hatch.\n\nThere are two hours yet before it starts to tumble.`;
+      t += `\n\nOne lamp stays on, by the hatch.\n\nIn two hours it'll start to tumble, and after that nobody can reach him.`;
       return t;
     },
     get choices() { return [
       { text: "Turn the ship. Go and get him, hard and fast.", next: "act2_tether_rush", effects: { integrity: -3, cohesion: 2 }, flag: { left_tomas: "turned" }, lean: { living: 1 },
         reply: `The whole ship leans. Somewhere aft somebody cheers.` },
-      { text: "Hold course.", next: "left_tomas_dark", ...leavingCosts(), lean: { future: 1 } }
+      { text: "Hold course. Leave him there.", next: "left_tomas_dark", ...leavingCosts(), lean: { future: 1 } }
     ]; }
   },
 
@@ -121,11 +119,11 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
     image: "images/observation_bridge_alt_2.jpg",
     onEnter: () => { if (isRecovered("jiro") || leftBehind("jiro")) return "act3_lethal_lena_clock"; },
     text: () => {
-      let t = `The margin stays in the tanks. The heading doesn't change.`;
+      let t = `You keep the fuel, and the ship goes on without Jiro.`;
       if (isAlive("tomas")) t += `\n\n"I made you an argument," Tomas says. He says it quietly, by your rank. "I'd have liked to lose it, Commander."`;
       t += `
 
-Nobody has told Jiro. There isn't a signal for it. At the top of the sixth hour the ring twitches: four, a pause, four more. He is trimming the ship from the wrong side of a buckled spine, the way he has for nineteen days, and he is doing it well.`;
+Nobody has told him. There isn't a signal for it. At the top of the sixth hour the ring twitches: four, a pause, four more. He is trimming the ship from the wrong side of a buckled spine, the way he has for nineteen days, and he is doing it well.`;
       t += isAlive("mira") ? `\n\n"He has us inside a tenth of a degree," says Mira. "I can't do that from here with every instrument I own." She doesn't turn round. "I can lock him out of the ring. Then there's one helm. Or I leave it open, and we fly his numbers for as long as he sends them."`
         : `\n\nThe board offers you a lockout. One key, one helm. Or you can leave the ring open, and fly his numbers for as long as he sends them.`;
       if (isAlive("elias")) t += `\n\n"He'll know," Elias says. "First time the ring doesn't answer him. He'll know."`;
@@ -186,7 +184,7 @@ It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. 
     image: "images/art_r2_observation_wreck.jpg",
     onEnter: () => { if (isRecovered("vess") || leftBehind("vess")) return "act3_spine_next"; },
     text: () => {
-      let t = `You don't answer. The board waits.
+      let t = `You don't answer her. The board waits.
 
 She asks again. She leaves the full interval first, to the second, as you would if you had only ever had yourself to be polite to. It is the same request, in the same flat voice.`;
       if (isAlive("elias")) t += `\n\nElias: She's got our hull number, Commander. She knows there's a ship. She doesn't know there's anybody on it.`;
@@ -199,7 +197,7 @@ She asks again. She leaves the full interval first, to the second, as you would 
       { text: "Acknowledge. Bring her in.", next: "vess_boarding", effects: { cohesion: 1 }, flag: { busDowngraded: true, reaction_mass_spent: true },
         reply: `You key it yourself. For eleven seconds there is nothing. Then there is a docking checklist, read very fast, with a crack in the middle of item two.` },
       { text: "Open the channel, and tell her that you can't.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "told" } },
-      { text: "Keep the channel shut.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "silent" }, lean: { future: 1 } }
+      { text: "Say nothing. Let her think that nobody's here.", next: "left_vess_night", ...leavingCosts(), flag: { left_vess: "silent" }, lean: { future: 1 } }
     ]; }
   },
 
@@ -227,7 +225,7 @@ That night at 0250 the relay picks her up again, fainter. She isn't calling anyb
 
 She does it every night. People find that they are awake. Somebody has started to write the names down.
 
-On the twelfth night it's 0250, and there is only hiss. Somebody turns it up.`;
+On the twelfth night it's 0250, and there is only hiss. Somebody turns it up. Vess has stopped.`;
       if (isAlive("jiro")) t += `\n\n"It could be range," Jiro says. "Insufficient data." You have seen the range. So has he.`;
       else if (isAlive("lena")) t += `\n\n"It could be range," Lena says. She's a doctor. She says it to the board, and not to any of you.`;
       t += leftWeightLine();
@@ -238,7 +236,7 @@ On the twelfth night it's 0250, and there is only hiss. Somebody turns it up.`;
         reply: `You give each one its fact. When you get to the end there is one more. You say that she kept a ship going by herself for six years, and that you heard her.` },
       { text: "Log it. What she asked for, and what you decided.", flag: { said_relay: "log" }, next: "act3_spine_next", trust: { elias: 3, mira: 3 },
         reply: `It comes to four lines. You put her name in the first one, and your own in the last.` },
-      { text: "Take the relay off the night watch.", flag: { said_relay: "off" }, next: "act3_spine_next", effects: { integrity: 1 },
+      { text: "Switch the radio off at night. Let people sleep.", flag: { said_relay: "off" }, next: "act3_spine_next", effects: { integrity: 1 },
         reply: `Nobody mentions it. At 0250 you wake up anyway.` }
     ]
   }

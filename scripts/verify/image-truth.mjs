@@ -178,7 +178,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   })()`);
   if (fixture.wroteState) errors.push("act2_tether_hand_elias image resolve wrote run state");
   if (!fixture.eliasAlive) errors.push("fresh run lost living Elias before tether-hand resolve");
-  if (!String(fixture.livingText || "").startsWith("Elias suits up")) {
+  if (!String(fixture.livingText || "").startsWith("Elias is going out on the line")) {
     errors.push("act2_tether_hand_elias living roster text is no longer Elias");
   }
   for (const field of ["mapped", "declared", "resolved"]) {

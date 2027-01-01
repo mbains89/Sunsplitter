@@ -232,7 +232,7 @@ By the next shift the rules are being kept, all six of them, and it's very quiet
     choices: [
       { get text() { return act1CallText(); }, next: "power_crisis", effects: { integrity: 1 } },
       { text: "Cut your own food first, where they can see it.", next: "power_crisis", effects: { supplies: 5, cohesion: -5, integrity: 1 }, lean: { future: 2 }, reply: [`You do it at the galley hatch yourself: one ration short for everyone, your own included, the cut marked on the board in your hand.`, { who: "elias", text: `Elias watches you mark it. "Now it's real," he says. "Now they hate the rule instead of me. Thank you, Commander." He might even mean it.` }] },
-      { text: "Leave the seventh one up.", next: "power_crisis", effects: { cohesion: 2 }, flag: { rules: "please" }, lean: { living: 1 }, reply: [`Nobody mentions it, and nobody rubs it out.`, { who: "elias", text: `"I can find out whose writing that is," Elias says. You tell him that you'd rather he didn't. He looks relieved.` }] }
+      { text: "Leave the PLEASE up. It can be the seventh rule.", next: "power_crisis", effects: { cohesion: 2 }, flag: { rules: "please" }, lean: { living: 1 }, reply: [`Nobody mentions it, and nobody rubs it out.`, { who: "elias", text: `"I can find out whose writing that is," Elias says. You tell him that you'd rather he didn't. He looks relieved.` }] }
     ]
   },
   lead_watch: {
@@ -275,7 +275,7 @@ You can turn off everything that people would only miss. Or you can burn the dri
 
 "The cure is to turn off eleven percent," she says. "It's the blister, half the lamps, and the daylight panels. I came to do it at six this morning.${isAlive("sela") ? ` The panel was running its sunrise. Sela was in front of it with her eyes shut, and one hand up, to feel whether it was warm." She looks at the breaker. "It isn't. I went away again.` : ` I went away again.`} I'd like it to be an order."
 
-Or she can burn the drive capacitors, and everybody keeps their lights. "Those capacitors are also what I need if we ever want the whole of the drive back."`;
+Or she can burn the drive capacitors, and everybody keeps their lights.\n\nMira: Those capacitors are also what I need if we ever want the whole of the drive back.`;
     },
     get choices() {
       return [

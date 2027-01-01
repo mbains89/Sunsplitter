@@ -201,7 +201,7 @@ Lena looks at the needle. "That's a terrible angle," she says. "Put your name on
   }
   return `She puts out her arm, and looks at the wall.
 
-"You've got that upside down," she says.
+Lena: You've got that upside down.
 
 It takes you three goes, and all of the packs. Then the trace comes down under the red line. It's the first one, the real one. She reaches up with her other hand and rubs out the rest.
 

@@ -171,13 +171,11 @@ There's one set of wet footprints going in, and there are none coming out.`;
     get image() { return isAlive("sela") ? "images/room_cinema.jpg" : "images/time_pass.jpg"; }, // the picture has her circle on the screen
     onEnter: () => { if (!cinemaDue()) return "act3_spine_next"; },
     text: () => {
-      let t = `It's about a woman who lives in a lighthouse. Her father used to keep the light, and he's dead, and she hasn't told anyone, because they'd send another man. She does his voice on the radio. She's very good at it. There's a fishing boat that talks to her every night, to him that is, and the one on the boat has begun to say things to the old man about his daughter.
+      let t = `Everybody has come to see the ship's one film. The last can of it is missing, and nobody has told them.
 
-In the eleventh can there's a storm. The lamp goes out, and she can't mend it. She can hear the boat. She drags her own little boat down the rocks, with a lantern in it, and she gets in, and she has only got one oar.
+It's about a woman who lives in a lighthouse. Her father kept the light, and he's dead, and she hasn't told anyone. She does his voice on the radio. There's a man on a fishing boat who talks to her every night, and thinks that he's talking to the father. He has begun to say things about the daughter.
 
-Then the screen goes white.
-
-Nobody moves. The end of the film goes round and round.`;
+Then there's a storm. The lamp goes out, and she can hear the boat. She gets into her own little one with a lantern and one oar, and the screen goes white.`;
       const says = [];
       if (isAlive("mira")) says.push(`"She should mend the lamp," says Mira. "It's only the wick. I could see it from here."`);
       if (isAlive("tomas")) says.push(`"He knew," says Tomas. "He'd known since the second can. Nobody's father says 'cheerio.'"`);
@@ -187,16 +185,16 @@ Nobody moves. The end of the film goes round and round.`;
       if (isAlive("amara")) says.push(`"She'll get there," says Amara. "Of course she will. They wouldn't have given her a name otherwise."`);
       if (isAlive("sela")) says.push(`"I do not think that the last can was lost," says Sela. "I think that somebody could not bear it, and took it home."`);
       if (isAlive("jiro")) says.push(`"With one oar she'd go in a circle," says Jiro. "About forty meters across." Everybody looks at him. "Unless there was a current," he says.`);
-      if (says.length) t += `\n\n${says.slice(0, 4).join("\n\n")}`;
-      t += `\n\nThen they all turn round in their seats and look at you.`;
+      if (says.length) t += `\n\n${says.slice(0, 3).join("\n\n")}`;
+      t += `\n\nThen they all turn round in their seats and look at you. How does it end?`;
       return t;
     },
     choices: [
       { text: "\"She gets there. He'd never put his light out.\"", next: "act3_spine_next", effects: { cohesion: 5 }, flag: { cinema_end: "rows" }, lean: { living: 1 },
         reply: [`There's a silence, and then there's a kind of a sigh, all along the row. "What does he say?" somebody asks you. You have to make up the whole of it. It takes until two in the morning. She takes over the fishing.`] },
-      { text: "\"She goes back up. She burns the furniture, and the light comes on.\"", next: "act3_spine_next", effects: { cohesion: 4 }, flag: { cinema_end: "light" }, lean: { future: 1 },
+      { text: "\"She goes back up, and burns the furniture for a light.\"", next: "act3_spine_next", effects: { cohesion: 4 }, flag: { cinema_end: "light" }, lean: { future: 1 },
         reply: [`They think about that. "And he gets in," says somebody, "and he never finds out who it was." "He finds out," says somebody else. They're still at it when you leave. You can hear them in the corridor, burning the furniture, one chair at a time.`] },
-      { text: "Turn up the lights. That's where it stops.", next: "act3_spine_next", effects: { cohesion: 3 }, flag: { cinema_end: "stopped" },
+      { text: "Turn up the lights. Tell them that it stops there.", next: "act3_spine_next", effects: { cohesion: 3 }, flag: { cinema_end: "stopped" },
         reply: [`They file out without talking. In the morning somebody has drawn a very small boat on the wall by the galley, with a lantern in it. By the evening it has moved about an inch.`] }
     ]
   }

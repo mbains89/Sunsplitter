@@ -149,7 +149,11 @@ The circuit leaks. She swears at it, quietly, and for some time. The second time
 
 In medical the lamps get brighter. Lena's trace comes down under the red line, and it holds. She doesn't look at it. She's reading the other one.
 
-"I'd have liked to do it the other way round," she says. "I don't know what the other way round would be." She writes both numbers on the slate, and hangs it where you'll see it from the hatch. "There. That's two patients. Don't let me lose either."`,
+Lena: I'd have liked to do it the other way round. I don't know what the other way round would be.
+
+She writes both numbers on the slate, and hangs it where you'll see it from the hatch.
+
+Lena: There. That's two patients. Don't let me lose either.`,
 
   act3_lethal_lena_end: keptVault => `${keptVault ? `The number for the vault holds, all through the watch. In medical there are only the small lamps.
 

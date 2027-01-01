@@ -35,15 +35,15 @@ He hasn't brought it with him. He doesn't need it.
         return `There's nobody left in medical to ask you about it. If anything has come of what people do in private on this ship, you'll find out some other way, or you won't.`;
       }
       const opening = state.romance.lena
-        ? "We crossed that line together. We need to talk about the medical reality."
-        : "If you've been with anyone, we need to talk about the medical reality.";
+        ? "Lena: We crossed that line together. We need to talk about the medical reality.\n\nLena:"
+        : "Lena: If you've been with anyone, we need to talk about the medical reality.\n\nLena:";
       return `Lena stops you in the corridor. She has her work face on, and there's something else under it.
 
-"${opening} This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. A live one breathes the same air as the rest of us, and eats."
+${opening} This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. A live one breathes the same air as the rest of us, and eats.
 
 She waits.
 
-"I can offer prevention after the fact if we're early. If we're late, it's a termination or a pregnancy carried to term. Tell me what's true."`;
+Lena: I can offer prevention after the fact if we're early. If we're late, it's a termination or a pregnancy carried to term. Tell me what's true.`;
     },
     get choices() {
       // 0.25: after pregnancy resolve → tomas_break if recovered, else Elias lethal entry

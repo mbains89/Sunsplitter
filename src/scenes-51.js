@@ -20,7 +20,7 @@ registerScenes({
     image: "images/sela_ritual.jpg",
     onEnter: () => { if (!isAlive("sela")) return "faction_split"; },
     // SUN-SELA-ARC-01: after she has found out what the rest of the package was for. An older save hasn't, and hears only the hand-off.
-    text: () => `Sela is taking a filter out of the crate. There's a stencil on the side of it, with the name of a congregation, and a number. It's enough for thousands.
+    text: () => `Sela is unpacking the air filters that came aboard with her. There's a stencil on the crate, with the name of her church, and a number. It's enough for thousands.
 
 ${listKnown() ? `"They are good filters," says Sela. "I have looked at every one of them. They sent the ship good air, and they sent me to mark where it should be cut. I do not think that it was the same people who did the packing."
 
@@ -29,7 +29,7 @@ She holds one up to the lamp, and looks through it.
 ` : ``}"I was to hand it to somebody, and do my painting, and be back for supper," says Sela. "Then the tube closed. So the hand-off did not occur. I am the hand-off."`,
     // SUN-DIET-REPLY-FOLD-01 (L-057): her answer is the reply over the ritual; filters_stencil_luck/_silent retired.
     choices: [
-      { text: "Luck, then.", next: "offshift_sela", alive: "sela",
+      { text: "\"Was that only luck?\"", next: "offshift_sela", alive: "sela",
         reply: [{ who: "sela", text: `"I do not think so," says Sela. "I think that somebody there was ashamed, and could not say it. So they packed very well."` }] },
       { text: "Say nothing.", next: "offshift_sela", alive: "sela",
         reply: [{ who: "sela", text: `Sela puts the filter in, and she says how many that makes, out loud. Then she says how many are left. She has done it every time, and you'd always thought that it was a prayer.` }] }
@@ -57,7 +57,7 @@ She holds one up to the lamp, and looks through it.
       }
       t += `"I have performed this for the ship since I boarded," she says. "Tonight I perform it for one person. That has never happened before. You are the person. I wanted the sentence said in the light, so that neither of us can misfile it later."`;
       if (romanceOpen("sela")) {
-        t += `\n\nThe lamp holds at full yellow. "The next part is not liturgy. The next part is a question, and I am only asking it once, because I only have the one." She waits. She does not fill the silence. She never has.`;
+        t += `\n\nThe lamp holds at full yellow.\n\nSela: The next part is not liturgy. The next part is a question, and I am only asking it once, because I only have the one.\n\nShe waits. She does not fill the silence. She never has.`;
       }
       const close = lateHour("sela") ? "" : closingPartnerLine();
       if (close) t += `\n\n` + close;
@@ -69,9 +69,9 @@ She holds one up to the lamp, and looks through it.
           // SUN-PRIVATE-HOURS-01: her one question and her answer close the scene in the reply,
           // before afterHour() opens any late hour.
           { text: "Stay past the yellow.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
-            { who: "sela", text: `"This is the question. When I perform the ritual for the ship again, may I keep one place in it that is only yours?"` },
+            { who: "sela", text: `Sela: This is the question. When I perform the ritual for the ship again, may I keep one place in it that is only yours?` },
             `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
-            { who: "sela", text: `"That is an answer. I will not ask again."` }
+            { who: "sela", text: `Sela: That is an answer. I will not ask again.` }
           ] },
           { text: "Let the lamp go amber and step back.", next: afterHour("sela"), mark: { sela: "declined" } }
         ];
@@ -104,35 +104,34 @@ She holds one up to the lamp, and looks through it.
     },
     get text() {
       if (!isAlive("sela")) return `The lamp is cold. Nobody lit it.`;
-      let t = `The lamp goes amber on schedule. She does not relight it.\n\n`;
-      t += `"The ritual is finished," she says. "What follows is not the ritual, so I will say it in ordinary sentences, and I will say it with the lamp down, so that it is not mistaken for liturgy later."\n\n`;
+      let t = `It's the end of Sela's evening with the lamp. It goes down to amber, the way it always does, and tonight she doesn't light it again. She asks you to stay.\n\n`;
+      t += `Sela: The ritual is finished. This is not part of it, so I will use ordinary sentences.\n\n`;
       if (state.flags.pursuit_sela_cost === "vow") {
-        t += `"You spoke the vow where the ship could log it. Neither of us secures the other a place in the vault. I have not read the entry since. I know where it is. It is the only entry about us I wanted to exist."\n\n`;
+        t += `Sela: You said our vow where the ship could write it down. Neither of us will get the other a place in the vault. I have not read it since. I like to know where it is.\n\n`;
       } else if (state.flags.pursuit_sela_cost === "private_vow") {
-        t += `"You spoke the vow to me and not to the ship. I accepted that. I have not forgotten that I accepted it. If the room ever asks, there is no entry to show them. There is my sentence, and I keep my sentences."\n\n`;
+        t += `Sela: You said our vow to me, and not to the ship. If anybody ever asks, there is nothing written down that I can show them. There is only what I say. I keep what I say.\n\n`;
       } else if (state.flags.sela_vault_vow === "refused") {
-        t += `"You refused the vow and left the plate. I counted that as honest. It is still counted. A refusal is also a complete sentence."\n\n`;
+        t += `Sela: I asked you for a vow, and you refused it, and you told me so. I counted that as honest. I still do.\n\n`;
       } else {
-        t += `"There was one measurement. Nothing was asked after it, by either of us. The measurement stands."\n\n`;
+        t += `Sela: There was one night, and afterward neither of us asked the other for anything. I have not changed my mind about the night.\n\n`;
       }
       if (state.flags.custody_answer === "shared") {
-        t += `"You hold the first key to the vault and I hold the second. I told you in the corridor what the second key is not. The sentence it is has one meaning. I will not translate it. The key does not change with the translation."\n\n`;
+        t += `Sela: You have the first key to the vault, and I have the second. I told you in the corridor what that does not mean. I did not tell you what it does mean. I think that you know.\n\n`;
       }
       if (state.promises.sela === "kept") {
-        t += `"You stood between me and the room. I have not thanked you, because it was promised, and one does not thank a kept promise. One records it."\n\n`;
+        t += `Sela: You stood between me and everybody else, when they wanted somebody to blame. You had promised it, so I did not thank you. I wrote it down.\n\n`;
       } else if (state.promises.sela === "broken") {
-        t += `"You let the room have its answer. I said the word spent and I meant it. It is still spent. I am standing here regardless, because standing here is not a claim on you. It is a fact about me."\n\n`;
+        t += `Sela: You let them blame me, when you had promised that you would not. I have not forgiven it. I am here all the same. That is not something that you have earned. It is only true.\n\n`;
       }
-      t += `"Tonight is not a claim on the next watch either. I say that each time so that it stays true."\n\n`;
-      t += `She waits. She does not fill the silence. She never has.`;
+      t += `She starts on another sentence, and she stops in the middle of it.\n\nSela: I have one that I do not say. Is there anything that you would like to ask me?`;
       return t;
     },
     get choices() {
       if (!isAlive("sela")) return [{ text: "Leave the lamp.", next: "faction_split" }];
       return [
-        { text: "Ask what the ritual means when it is for one person.", next: "sela_past_amber_reply", flag: { sela_amber: "meaning" }, affinity: { sela: 5 }, trust: { sela: 2 } },
-        { text: "Ask her for the sentence she is holding.", next: "sela_past_amber_reply", flag: { sela_amber: "sentence" }, affinity: { sela: 5 }, trust: { sela: 2 } },
-        { text: "Say nothing. Stay until the filter stops.", next: "sela_past_amber_reply", flag: { sela_amber: "silence" }, affinity: { sela: 5 }, trust: { sela: 2 } }
+        { text: "\"What does the lamp mean, when it's only for me?\"", next: "sela_past_amber_reply", flag: { sela_amber: "meaning" }, affinity: { sela: 5 }, trust: { sela: 2 } },
+        { text: "\"What is the sentence that you don't say?\"", next: "sela_past_amber_reply", flag: { sela_amber: "sentence" }, affinity: { sela: 5 }, trust: { sela: 2 } },
+        { text: "Say nothing. Stay until the lamp's out.", next: "sela_past_amber_reply", flag: { sela_amber: "silence" }, affinity: { sela: 5 }, trust: { sela: 2 } }
       ];
     }
   },
@@ -153,13 +152,13 @@ She holds one up to the lamp, and looks through it.
       if (!isAlive("sela")) return `The lamp is cold. Nobody lit it.`;
       let t;
       if (state.flags.sela_amber === "meaning") {
-        t = `"For the ship it means the dead are named and the living are counted. For one person it means the person is counted on purpose."\n\nA pause the length of a name.\n\n"That is the whole of the meaning. I have not simplified it. There was never more than that, and it was never less."`;
+        t = `Sela: For the ship, it means that the dead are named and the living are counted. For one person, it means that somebody has counted you on purpose.\n\nShe thinks about it, to see if there's any more.\n\nSela: That is the whole of it. I had thought that it was longer.`;
       } else if (state.flags.sela_amber === "sentence") {
-        t = `"No."\n\nShe says it in the same voice as everything else.\n\n"A finished sentence is a claim, and I said this was not one. I keep one sentence unfinished. It is mine. You may stand near it. That is what you are doing."`;
+        t = `Sela: No.\n\nShe isn't cross. She looks quite pleased to have been asked.\n\nSela: If I finish it, you will have to answer it. I would like to keep it a while longer. You may stand near it.`;
       } else {
-        t = `The filter runs down to nothing. When the dark is complete she says, "That was the correct amount of speech."`;
+        t = `The lamp runs down to nothing. It's some time before she says anything, in the dark.\n\nSela: That was the correct amount of talking.`;
       }
-      t += `\n\nShe leaves the lamp where it is. Tomorrow it will be lit for the ship again.`;
+      t += `\n\nShe leaves the lamp where it is. Tomorrow she'll light it for everybody again.`;
       return t;
     },
     get choices() { return [ { text: "Let it stay down.", next: afterHour("sela") } ]; }
@@ -207,7 +206,7 @@ She holds one up to the lamp, and looks through it.
           next: afterHour("vess"),
           flag: { last_tx_spent: true },
           remember: "spent the last long-range window answering a dead ship's beacon",
-          reply: [`Vess spends the last long-range window on it in one directed burst: your ship's designator, sent back at the beacon's own patient interval.`, { who: "vess", text: `"Transmitted. No reply expected," she logs. "That isn't why you answer."` }]
+          reply: [`Vess spends the last long-range window on it in one directed burst: your ship's designator, sent back at the beacon's own patient interval.`, { who: "vess", text: `Vess: Transmitted. No reply expected. That isn't why you answer.` }]
         });
       }
       // SUN-ROMANCE-ARC-03 (L-050): item two has a scene behind it. Partner only; she initiated above.
