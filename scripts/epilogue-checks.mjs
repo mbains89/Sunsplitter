@@ -80,7 +80,8 @@ export function epilogueChecks(runtime) {
     click("Don't explain yourself.");
     expect(state.scene === "act3_spine_next", "later onward Continue failed");
     const after = JSON.parse(before); after.scene = "act3_spine_next";
-    expect(snapshot() === JSON.stringify(after), "free onward choice replayed encounter state");
+    const unsaid = all => { delete all.flags.said_now; delete all.flags.said_back; return JSON.stringify(all); }; // SUN-SMALL-ANSWERS-01: the corridor may remember something
+    expect(unsaid(JSON.parse(snapshot())) === unsaid(after), "free onward choice replayed encounter state");
   `);
 
   check("accepted, declined, group-only and absent cast are distinct", `
