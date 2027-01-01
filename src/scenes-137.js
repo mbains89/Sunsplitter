@@ -314,8 +314,8 @@ function listRemainsLine() {
   const f = state.flags;
   if (!listKnown()) return "";
   // SUN-SELA-CARD-01: two lines of it are hers now. The Yellow Circle says so by itself, when she has the card back (yellowCircleRouteLines).
-  const hers = isAlive("sela") && f.list_read && ["names", undefined].includes(f.circle_log) ? ` She has written the blessing a new beginning, and now it says NOT THE LINE TO THE CHILDREN, down the side.` : ``;
-  return ` She was given twenty-three circles to paint, and nobody told her what they were for.${hers}${isAlive("sela") ? { mine: ` She touches the top of every door now, because she's allowed to.`, ship: ` She taps three times before she goes through a door, so that the ship will know her.`,
+  const hers = isAlive("sela") && f.list_read && ["names", undefined].includes(f.circle_log) ? ` ${toldEnding("remains_blessing")}` : ``;
+  return ` ${toldEnding("remains_circles")}${hers}${isAlive("sela") ? { mine: ` She touches the top of every door now, because she's allowed to.`, ship: ` She taps three times before she goes through a door, so that the ship will know her.`,
     someone: ` She taps the frame twice, for somebody that she never met.` }[f.frame] || `` : ` She was very careful with the edges.`}`;
 }
 

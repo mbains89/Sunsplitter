@@ -11,7 +11,7 @@
 // PRECONDITIONS: aboardNext(): a run with an event order (never an older save), three people or more. aboard_pass: everybody has
 //   been told about the planet as well, and the ship wasn't turned for home. It goes by once: after the order to keep them alive one
 //   day at a time it is order_out that shows it, and in the second run of three this one stands in its place (passInstead, src/scenes-125.js).
-// STATE WRITES: flags.aboard_alarm (laugh | keep | chair), flags.aboard_day (table | swap | class), flags.aboard_birthday
+// STATE WRITES: flags.aboard_alarm (laugh | keep | chair | sock | hands), flags.aboard_day (table | swap | class | nothing | jobs), flags.aboard_birthday
 //   (take | tell | share), flags.aboard_pass (wave | name | dark), flags.aboard_told (again | wrong | new). Read by aboardEndingLine only. No choice here has an effect, so none can move a run to another ending.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker comes from aboardVoices, which asks isAlive, or is a living
 //   partner (landfallPartners). A partner who has died is a story that other people tell (doorLost), and never speaks.
@@ -293,9 +293,11 @@ function aboardEndingLine() {
   return [
     { wave: `There's a planet somewhere behind you. You all waved.`, name: `There's a planet in the log called THE ONE WE MISSED.`, dark: `You went past a planet once, with the lamps out, and there were stars in the ice.` }[f.aboard_pass],
     f.aboard_told ? "" : { laugh: `The fire alarm is the sound of all of you laughing at a sock.`, keep: `The last time chalked up in the spine is 44 seconds. You've all got very good at being frightened.`,
-      chair: `There's a chair by the alarm panel, with a saucepan on it. Nobody has had to hit it.` }[f.aboard_alarm],
-    { table: `Once a week you carry the table out into the spine, and have dinner there.`, swap: `There's a market once a week. You still have half of a mouth organ.`,
-      class: `There's a school once a week. You've done your Thursday, and they've asked for it again.` }[f.aboard_day],
+      chair: `There's a chair by the alarm panel, with a saucepan on it. Nobody has had to hit it.`, sock: `There are nine socks nailed up by the kettle now. Nobody can remember what the first one did.`,
+      hands: `When anybody's hands shake they hold them up, and so does everybody else. It looks like a robbery.` }[f.aboard_alarm],
+    { table: `Once a week you carry the table out into the spine, and have dinner there.`, swap: `There's a market once a week. You came home from the first one with half of a mouth organ.`,
+      class: `There's a school once a week. You've done your Thursday, and they've asked for it again.`, nothing: `Once a week nobody does anything until supper. You're all getting better at it.`,
+      jobs: `Once a month you all swap jobs, out of a hat. Nobody has asked for yours twice.` }[f.aboard_day],
     { take: `You've had a birthday. It was the wrong day, and you wouldn't change it.`, tell: `Somebody has put your birthday on the rota for next year. They've got the day right.`,
       share: `Everybody has the same birthday now. It saves on lamps.` }[f.aboard_birthday],
     aboardToldLine()
@@ -308,6 +310,6 @@ function aboardToldLine() {
     new: `There was one story that you'd never told anybody. ${whatRemainsJoinNames(doorPeople())} ${doorPeople().length > 1 ? "know" : "knows"} it now.` }[how];
   if (lost) return { again: `They ask you for ${crew[lost].first}'s story, now and then. You put the gaps where she put them.`, wrong: `${crew[lost].first}'s story has six endings now, and somebody is working on a seventh.`,
     new: `There's a story of ${crew[lost].first}'s that nobody else knows the end of. You go through it at night.` }[how];
-  return { again: `In the story about the sock, you put the fire out by yourself. You've given up denying it.`, wrong: `In the story about the sock, everybody's frightened. It's the part that people ask for.`,
+  return { again: `There's a story about a sock that caught fire, and in it you put the fire out by yourself. You've given up denying it.`, wrong: `There's a story about a sock that caught fire, and in it everybody's frightened. It's the part that people ask for.`,
     new: `They know one story about you from before. It has a ladder in it.` }[how];
 }

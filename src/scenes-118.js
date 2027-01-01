@@ -44,10 +44,10 @@ function replyEndingLine() {
   const f = state.flags, alone = nearlyAlone(), later = shipEndingLine(); // SUN-SHIP-WRITES-01: what the two of you came to, if you did
   if (later) return later;
   return {
-    wait: `Every door on this ship waits for ten seconds now, before it shuts. ${alone ? `You've never` : `Nobody has ever`} asked it to stop.`,
-    kane: isAlive("elias") ? `Elias doesn't check the hatch where Tube 3 was any more. He says good night to it.`
+    wait: `You told the ship once that it should have waited longer. Every door waits for ten seconds now, before it shuts. ${alone ? `You've never` : `Nobody has ever`} asked it to stop.`,
+    kane: isAlive("elias") ? `Elias used to go and check the hatch that shut on the people at the launch. Now he says good night to it, and goes to bed.`
       : `Once a week the ship asks E. KANE if he's feeling better. ${alone ? `You always tell it yes.` : `Somebody always tells it yes.`}`,
-    told: `The inventory doesn't ask for anybody in the mornings now. ${alone ? `You still wake up` : `People still wake up`} at the time when it used to.`
+    told: `The ship has stopped asking, every morning, for the people who never got aboard. ${alone ? `You still wake up` : `People still wake up`} at the time when it used to.`
   }[f.order_by] || "";
 }
 

@@ -31,7 +31,7 @@ const BIG_NUMBERS = {
   transmission: { by: "signal", chase: [-4, 8, -2], ignore: [10, -6, 0], study: [0, 8, -4] },
   tug_lamps: { by: "tug", shut: [0, -8, 12] },
   tug_berths: { by: "tug", berthed: [0, 12, -4], stripped: [0, -10, 18], answered: [4, 6, 4] },
-  vault_sacrifice: { by: "vault_sacrifice", future: [-7, -12, -6], living: [6, 10, 8] },
+  vault_sacrifice: { by: "vault_sacrifice", future: [-4, -10, -4], living: [4, 10, 6] },
   // The shut room: what it costs to open, and then what it's for.
   rooms_plan: { by: "rooms_last", none: [14, -4, 0], surgery: [0, 0, -5], kitchen: [-3, 0, -2], baths: [-5, 0, 0], cinema: [0, 0, -3], lathe: [0, 0, -6], suits: [-2, 0, -3], archive: [-3, 0, 0] },
   room_kitchen: { by: "room_kitchen", table: [0, 10, 4], stores: [0, -4, 16] },
@@ -49,13 +49,16 @@ const BIG_NUMBERS = {
   left_jiro: { by: "left_jiro", open: [4, 0, 0], locked: [0, 0, 0], any: [-7, 12, -8] },
   act3_lethal_lena_clock: { by: c => c.next === "act3_lethal_lena_end" ? "dead" : c.next === "act3_lethal_lena_power" ? "vault" : c.next === "clock_marrow" ? "room" : c.next === "clock_blood" ? "blood" : ({ taught: "taught", half: "half", herself: "herself" })[(c.flag || {}).alarm_lena] || "packs",
     packs: [0, 4, -10], taught: [-4, 8, -6], half: [0, 2, -4], herself: [0, -4, -4], vault: [-6, 6, 0], room: [0, 8, -6], blood: [-6, 8, 0], dead: [0, -14, 10] },
-  packs_gone: { by: "packs", stood: [0, 4, -8], table: [0, 8, -8], keys: [0, -8, -8] },
+  packs_gone: { by: "packs", stood: [0, 4, -6], table: [0, 8, -8], keys: [0, -8, -2] },
   // One trip. What you find there keeps its own prices, only bigger (stopNumbers), except where two of them would come out the same.
   hive_telling: { by: "hive_told", dead: [0, 8, 0], going: [0, 4, 4], quiet: [2, 4, 0] },
   relay_read: { by: "relay", opened: [-2, 8, 0], held: [0, 4, 0] },
   course_open: { by: c => String(c.next).startsWith("stop_") ? "went" : "stayed", went: [0, 0, 0], stayed: [12, 0, -4] },
   vess_signal: { by: c => c.next === "left_vess" ? "left" : c.effects ? "fuel" : "dark", fuel: [0, 10, -6], dark: [-7, 12, 0], left: [6, -10, 10] },
   left_vess: { by: c => c.next === "vess_boarding" ? "turned" : "held", turned: [-4, 14, -8], held: [0, 0, 0] },
+  // SUN-MEND-THE-HULL-01: two of a week's three evenings go on a shift outside, so mending the hull mends it. And the potatoes are food.
+  outside_hull: { by: "outside_weld", nine: [8, 0, -4], four: [4, 0, 0], lockers: [2, 0, 6] },
+  trouble_drums: { by: "annex_end", netted: [-3, 0, 6], passed: [0, 0, 0], one: [0, 4, -1] },
   // The end. One of them has made a bad mistake.
   wire: { by: "wire", shut: [0, 4, -10], space: [-9, 4, 0], woke: [4, -8, 4], beer: [0, 8, -4] },
   rounded: { by: "rounded", his: [-4, 8, 0], checked: [-9, 0, 4], burned: [4, 0, -10], list: [0, 8, -2] },
@@ -70,9 +73,9 @@ const BIG_NUMBERS = {
     annex: [0, 4, -11], hull: [-7, 4, 12], rack: [4, 6, 0], yours: [-4, 10, -6], less: [0, -4, -11], jiro: [-6, 10, -4], sela: [-7, 10, -3], suits: [-2, 10, -8], dead: [4, -14, 8] },
   // One pump: the air, or the vault. What you do about the other one.
   breath_hub: { by: "next", breath_racks: [10, -8, 0], breath_trunks: [12, -10, 0], breath_garden: [0, 8, -11], breath_blacksleep: [0, -10, 12], breath_oneroom: [-9, 10, 4], breath_bath: [-4, 10, -8], breath_alone: [-6, 10, 0], breath_bled: [0, 8, -10] },
-  custody_hub: { by: "next", custody_possession: [12, -14, 4], custody_thaw: [0, 4, 8], custody_severed: [-7, -4, 14], custody_shared: [-4, 10, 0], custody_steam: [10, 4, -11], custody_shares: [-4, 10, -4], custody_bath: [-6, 8, -4], custody_alone: [-7, 10, 0] },
+  custody_hub: { by: "next", custody_possession: [12, -14, 4], custody_thaw: [0, 4, 8], custody_severed: [-7, -4, 14], custody_shared: [-4, 10, 0], custody_steam: [10, 4, -11], custody_shares: [-2, 10, -4], custody_bath: [-2, 8, -4], custody_alone: [-7, 14, 0] },
   posts: { by: "posts_end", well: [12, 6, 0], held: [4, 4, 0], hurt: [-4, -2, 0] },
-  faction_split: { by: c => { const f = c.flag || {}; return f.rooms_supper || f.side || f.reckon; }, public: [-4, 10, -4], suppress: [4, -10, 14], room: [-4, 14, -8], vault: [14, -12, 4], memory: [0, 8, 0], truth: [0, 10, -4], table: [0, 14, -8], film: [0, 12, -6] },
+  faction_split: { by: c => { const f = c.flag || {}; return f.rooms_supper || f.side || f.reckon; }, public: [-2, 12, -4], suppress: [4, -10, 14], room: [-4, 14, -8], vault: [14, -12, 4], memory: [0, 8, 0], truth: [0, 10, -4], table: [0, 14, -8], film: [0, 12, -6] },
   sun_payoff: { by: "sun_doctrine", doctrine: [-2, 12, 0], scrubbed: [12, -12, 4], silent: [2, 8, 2] }
 };
 // These keep the numbers that they have: the last order and what comes of it, and a ship that has run out of something.
@@ -96,6 +99,9 @@ function orderRow(id, choice) {
 const SLATE_PRICES = {}, SLATE_FREE = {};
 function slatePrice(effects, had) { return !effects || Object.keys(effects).some(key => had[key] + effects[key] < 0) ? SLATE_FREE : SLATE_PRICES[JSON.stringify(effects)] ||= effects; }
 
+// SUN-FAIR-NUMBERS-01: there are only two or three answers at the vault, so a crew with nothing left to give doesn't shut one of them: it takes what there is.
+const spares = (id, choice) => id === "vault_sacrifice" && (choice.flag || {}).vault_sacrifice === "future";
+
 // A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
 // and moves no ship number. Embryos stay as the scene has them.
 function weighedChoices(id, list) {
@@ -108,7 +114,7 @@ function payableChoices(id, list) {
   const numbers = choice => {
     const row = orderRow(id, choice), kept = choice.effects && choice.effects.embryos ? { embryos: choice.effects.embryos } : {};
     if (row) ["integrity", "cohesion", "supplies"].forEach((key, i) => {
-      const by = choice.least ? Math.max(row[i], -state[key]) : row[i]; // least: what's left, and no more (opinion-alarms.js)
+      const by = choice.least || spares(id, choice) ? Math.max(row[i], -state[key]) : row[i]; // least: what's left, and no more (opinion-alarms.js)
       if (by) kept[key] = by;
     });
     return Object.keys(kept).length ? kept : undefined;

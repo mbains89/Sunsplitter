@@ -66,7 +66,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const title = document.getElementById("ending-title").textContent, gone = set.filter(leftBehind); r.left += gone.length; r.ends[title] = (r.ends[title] || 0) + 1;
     if (!title) errors.push("no ending, seed " + seed); if (gone.length && title === "The Yellow Circle") errors.push("The Yellow Circle with someone left behind");
     const after = document.getElementById("ending-text").textContent + crewEpilogues().join(" ") + whatRemainsDeathFacts().join(" ");
-    for (const w of gone) if (!after.includes(leftEpilogue(w)) || !after.includes(crew[w].first + " was left ") || !after.includes(crew[w].name)) errors.push(w + " is not remembered, seed " + seed);
+    for (const w of gone) if (!after.includes(leftEpilogue(w)) || !after.includes(crew[w].first + " was left ") || !new RegExp("(left|told|heard) " + crew[w].first).test(after)) errors.push(w + " is not remembered, seed " + seed);
     if (/undefined|\\[object/.test(after)) errors.push("broken text at the end, seed " + seed);
   }
   start({ recovered: ["tomas", "jiro", "vess"] }); state.crisisPath = "breath"; state.flags.junctionChoice = "none"; r.none = scenes.faction_split.text + scenes.vess_signal.text() + leftStandingLine();

@@ -302,7 +302,7 @@ You'd both thought that there would be another one.`;
 // The endings. Text only.
 function livesAlmostEnding() {
   const who = almostWith(), end = state.flags.almost_end;
-  if (!who || !isAlive(who)) return "";
+  if (!who || !isAlive(who) || isWary(who) || closeCold(who)) return ""; // not from somebody who has stopped looking for you
   if (end === "friend") return "";
   return {
     lena: { kiss: `There's a specimen jar on the crate by the observation window, with a good many washers in it. Lena says that she's letting you win.`,

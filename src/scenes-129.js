@@ -303,7 +303,7 @@ function shipEndingLine() {
     sleep: `The ship's asleep. You said that you'd mind the doors, and you've been round them all.`,
     right: `${f.leave_to === "all" ? `The ship has shut one door by itself since Tube 3, and it counted first.` : `The ship has shut one more door since Tube 3, and it waited for you to say so.`} It keeps the yes that you gave it in a file of its own.`,
     wake: `When there's a door to be shut in the night, the ship ${f.leave_to === "small" ? `turns your light off and on` : `plays a kettle`} until ${alone || f.leave_to === "small" ? `you come` : `somebody comes`}.`,
-    thanks: `The ship counts ${alone ? `you` : `everybody`} last thing at night, when there isn't a door. ${alone ? `It tells you the number.` : `People have started to wait up for the number.`}`
+    thanks: `The ship counts ${alone ? `you` : `everybody`} last thing at night, though nobody asked it to. ${alone ? `It tells you the number.` : `People have started to wait up for the number.`}`
   }[did] || "";
 }
 

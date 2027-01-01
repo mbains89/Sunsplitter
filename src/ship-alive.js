@@ -198,7 +198,7 @@ const SHIP_TODO = { warmth_meal: "Supper", warmth_music: "Music", warmth_laughte
 function shipTodo(buttons) {
   const out = {};
   for (const real of buttons) {
-    const c = real.__ssChoice, place = FREE_DO[c.next] && shipDoorPlace(c);
+    const c = real.__ssChoice, place = FREE_DO[c.next] && !newOrder(c) && shipDoorPlace(c);
     if (place && !out[place]) out[place] = { real, name: SHIP_TODO[c.next] || FREE_DO[c.next][0], says: c.text };
   }
   return out;

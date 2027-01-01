@@ -82,7 +82,7 @@ function farewellEndingLine() {
     : `Rourke's jacket has been mended twice, and three people have worn it. It's nobody's in particular. It hangs by the galley door.`;
   const lit = ["hold", "turn"].includes(f.final), lamps = f.farewell === "lamps";
   if (lit) return lamps ? `When you lit the drive, the lamps outside the window didn't come with you. They went on the old way, at the old speed, close together. ${nearlyAlone() ? `You` : `Everybody`} stood at the window until there was only one light, and then until there wasn't.`
-    : `When you lit the drive, the dead didn't come with you. They went on the old way, at the old speed. They'll have got further than anybody.`;
+    : `You'd buried the dead outside. When you lit the drive, they didn't come with you. They went on the old way, at the old speed. They'll have got further than anybody.`;
   return lamps ? `The lamps are still outside the window. They haven't fallen behind by so much as a meter. ${nearlyAlone() ? `You say` : `People say`} good night to them.`
     : `The dead are still out there, beside the aft lock, keeping up. ${nearlyAlone() ? `You knock` : `People knock`} on the door, going past.`;
 }

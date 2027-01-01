@@ -8,7 +8,7 @@ function exerciseRemainsLean() {
   // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): match tip state.js staged plates.
   const ART_R2 = {
     romance_lena_1: "images/lena_star_window.jpg",
-    romance_amara_1: "images/amara_single_amber.jpg",
+    romance_amara_1: "images/amara_growing_bay.jpg",
     romance_mira_1: "images/quiet_mira.jpg",
     act2_tether_hand_elias: "images/act2_tether_hand_elias.jpg",
     act3_lethal_elias_order: "images/act3_lethal_elias_order.jpg",
@@ -142,7 +142,7 @@ function exerciseRemainsLean() {
     const facts = whatRemainsFacts();
     const blob = facts.join("\n");
     expect(!BAN.test(blob), "What Remains cited a counterfactual or score: " + blob);
-    expect(facts.some(line => line.includes("Rourke died with company")),
+    expect(facts.some(line => line.includes("Rourke died with you beside him")),
       "logged Rourke cause missing");
     expect(facts.some(line => /\bLena died\b/.test(line)),
       "unknown deathCause must fall back to name + died, not an invented clause");
