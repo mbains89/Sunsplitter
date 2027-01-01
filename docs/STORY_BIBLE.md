@@ -308,6 +308,11 @@ always rounds down when he's tired; *Sela* would let other people help; *Vess* t
 junction seventeen is there whether or not her hand was hurt. So can Amara. With no death between you, she wants to know what she owes you for fetching her out of the lower ring. Whoever is still owed after it has one
 line on the way to supper, from what happened in the run: Lena's chart has a ten on it, for what she cost the vault; Mira has drawn the drive again without the piece you cut off; Tomas has laid one place too many, for the vault.
 
+**Looking round the ship** (SUN-SHIP-FINDS-01, `src/ship-finds.js`; free time, two small finds and one aside to a visit at most, drawn). Lena has a jar marked SWALLOWED: eleven buttons, a washer and a die. Elias marks every quiet watch on a strip of
+tape, and listens for the Commander's two taps on the hatch. Mira's nine bent spoons are tools, but for one. Somebody took Amara's good scissors, and she knows who. Nobody aboard knows the Commander's birthday, and there's a bet on it (the date is never told). Sela
+has painted one small circle that smiles, as a joke. Tomas keeps a bowl warm for whoever comes in late, and calls two of the plants Doris and Big Doris. Jiro's fourth longest pencil is out. Vess stays awake to hear somebody snore, because she hadn't for six years. Each of the dead leaves one
+more thing, and whoever is there has an answer about it. Through a shut door, with a torch: nobody has filled in the name cards in the operating room, the jar in the big kitchen is rising, Aldo's note says BACK AT ONE, and the last suit in the row has a name that begins with C.
+
 **The sofa** (SUN-MEN-EARLY-01, `src/scenes-147.js`; every run where Elias is alive among the first alarms). It comes from the passenger lounge on Deck 2, with the plastic still on. Elias wanted it for the common area,
 because there was one chair too few. He and the Commander got it stuck across the corridor by the berths. Tomas or Jiro, whoever is found on it first, was on it his first night aboard: Tomas couldn't sleep behind a door and shared
 out his last ration bar, or Jiro proved that it couldn't have got in there. It was never stuck. Elias took the legs off on the second night, because people stop there. If he has died, the legs are in his locker, with a label.
