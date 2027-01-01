@@ -1,6 +1,15 @@
 // Sunsplitter — scenes-52.js
 // 0.28.1c size hygiene. Pure mechanical. crewpairs: pairs + warmth
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-EVERY-SCENE-03: four of them speak at supper, in the order that they always did. Whoever has something of this run to say is one
+// of them, and the others go round from run to run.
+function mealVoices(say) {
+  const here = Object.keys(say), due = here.filter(who => who === "elias" && livesMealLine() || who === "amara" && /pepper/.test(say[who]));
+  const rest = here.filter(who => !due.includes(who)), at = runRound() * 4 % (rest.length || 1);
+  const now = [...due, ...rest.slice(at), ...rest.slice(0, at)].slice(0, 4);
+  return here.filter(who => now.includes(who)).map(who => say[who]).join("");
+}
+
 registerScenes({
 
   pair_grudge_settle: {
@@ -359,14 +368,15 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
         if (gone.length) t += ` He has left a space at the rack for ${whatRemainsJoinNames(gone)}, and nobody stands in it.`;
         t += `\n\n`;
       }
-      if (isAlive("lena"))  t += `Lena takes her dose on the dot, in between two mouthfuls. "Eat slower," she tells everybody. "You all eat as if somebody was chasing you."\n\n`;
-      if (isAlive("elias")) t += `Elias eats standing up, where he can see the hatch. He has seconds. For Elias, that's a speech.\n\n${livesMealLine()}`;
-      if (isAlive("mira"))  t += state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." You ask her if that means she likes it. "It means that it has a flavor," says Mira. She has thirds.\n\n`;
-      if (isAlive("jiro"))  t += `"${state.flags.trays_dead ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
-      if (isAlive("amara")) t += `Amara's watching who passes what to whom. She fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
-      if (isAlive("sela"))  t += `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She counts them. She gets it right.\n\n`;
-      if (isAlive("vess"))  t += `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
-      return t.trim();
+      const say = {};
+      if (isAlive("lena")) say.lena = `Lena takes her dose on the dot, in between two mouthfuls.\n\nLena: Eat slower. You all eat as if somebody was chasing you.\n\n`;
+      if (isAlive("elias")) say.elias = `Elias eats standing up, where he can see the hatch. He has seconds. For Elias, that's a speech.\n\n${livesMealLine()}`;
+      if (isAlive("mira")) say.mira = state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." You ask her if that means she likes it. "It means that it has a flavor," says Mira. She has thirds.\n\n`;
+      if (isAlive("jiro")) say.jiro = `"${state.flags.trays_dead ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
+      if (isAlive("amara")) say.amara = `Amara's watching who passes what to whom. She fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
+      if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She counts them. She gets it right.\n\n`;
+      if (isAlive("vess")) say.vess = `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
+      return (t + mealVoices(say)).trim();
     },
     choices: [
       { text: "Stay for the second pot.", flag: { said_meal: "second" }, next: "act3_spine_next", reply: [`You stay for the second pot, and for the scraping of it.`, { who: "tomas", text: `Tomas fills your bowl again before you can ask. "I count the seconds as well," he says, "because it's the only way that I ever find out what people think of it."` }] },

@@ -48,17 +48,17 @@ registerScenes({
         : `The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
       t += `
 
-Vess goes first. She touches the frame on the way through, twice, and doesn't notice that she has done it.
+You've come aboard for the relay core. Vess goes first. She touches the frame on the way through, twice, and doesn't notice that she has done it.
 
-There isn't much of Dawnbreak. There is one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Past that there is nothing. The walls are regulation gray from end to end. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
+There isn't much of Dawnbreak. There's one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Past that there is nothing. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
 
-"Corridor," says Vess. "Galley. Comms. Air's good. Mind the third plate, it's loose." She says it very fast, like somebody reading a label before it's taken away.
+Vess: Corridor. Galley. Comms. Air's good. Mind the third plate, it's loose.
 
-In the galley there is a rack of spoons. All of them are dull except one.
+She says it very fast, like somebody reading a label before it's taken away.
 
-Beside the hatch there is a duty roster, with the same name in every square. At the bottom, once a year, somebody has applied for leave. It has been turned down each time, in the same handwriting.
+Beside the hatch there's a duty roster, with the same name in every square. At the bottom, once a year, somebody has applied for leave. It has been turned down each time, in the same handwriting.
 
-On the wall there is a box marked COMPLAINTS. After the box there is a door that she walked past without reading it out.`;
+On the wall there's a box marked COMPLAINTS. After the box there's a door that she walked past without reading it out.`;
       return t;
     },
     choices: [
