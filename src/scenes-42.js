@@ -305,7 +305,7 @@ Mira: Or I burn the drive capacitors. Everybody keeps their lights, and we never
     get text() {
       const f = state.flags, who = storesKeepers();
       // SUN-GRIPPING-ALARMS-01: it's Elias who has walked past it, hungry, every night.
-      let t = isAlive("elias") ? `Elias shuts the door behind him before he says it.\n\nElias: Two people are keeping food back. I go past both of them on my rounds, every night. I'm hungry then. I haven't touched it. I'd like to know if that was stupid.\n\n` : ``;
+      let t = isAlive("elias") ? `Elias: Two people are keeping food back. I go past both of them on my rounds, every night. I'm hungry then. I haven't touched it. I'd like to know if that was stupid.\n\n` : ``;
       t += who.length === 2 ? `${STORES_KEPT[who[0]].has} ${STORES_KEPT[who[1]].has}` : `Two people have been holding back a little food.`;
       t += ` ${f.priority === "ration" ? `NO PRIVATE STORES, says your notice. They've both read it.`
         : f.planet === "committed" ? `They're putting it by for when you get there.`
