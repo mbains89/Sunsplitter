@@ -130,16 +130,6 @@ Sela: Is this it? Is it going well?`;
   }
 };
 
-// Her answers, for whichever way the evening goes (ALMOST_DATES here, ALMOST_DATES_AGAIN in src/love-again-almost.js).
-function almostLateChoices(who, date) {
-  const [kiss, first, then] = date.kiss, been = !!state.romance[who];
-  return [
-    { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
-    { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
-    ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
-  ];
-}
-
 registerScenes({
 
   // PRE: before time_pass, two or more of the four living | WRITES: almost by choice | DEATH: none
@@ -267,7 +257,12 @@ The lights go white.`, [
     get choices() {
       const who = almostWith();
       if (!who) return [{ text: "Go on.", next: "lives_back" }];
-      return almostLateChoices(who, ALMOST_DATES[who]);
+      const date = ALMOST_DATES[who], [kiss, first, then] = date.kiss, been = !!state.romance[who];
+      return [
+        { text: kiss, next: "lives_back", flag: { almost_end: "kiss" }, affinity: { [who]: 8 }, trust: { [who]: 3 }, effects: { cohesion: 2 }, reply: [first, { who, text: been && date.again || then }] },
+        { text: date.wait[0], next: "lives_back", flag: { almost_end: "wait" }, affinity: { [who]: 4 }, trust: { [who]: 7 }, effects: { cohesion: 2 }, reply: [{ who, text: date.wait[1] }] },
+        ...(been ? [] : [{ text: date.friend[0], next: "lives_back", flag: { almost_end: "friend" }, trust: { [who]: 5 }, effects: { cohesion: 2 }, reply: [{ who, text: date.friend[1] }] }])
+      ];
     }
   },
 
