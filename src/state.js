@@ -83,7 +83,7 @@ const EVENT_GROUPS = {
       // SUN-COMMANDER-PAST-01: never drawn. setBefore (src/scenes-110.js) puts it in the place of one that was.
       before: "event_before",
       plants: "hydroponics" }, // SUN-BIG-ORDERS-01: only in a run with big orders, which draws its own events (src/big-orders.js)
-    always: ["seal"], apart: ["before", "plants"], draw: 4 },
+    always: ["seal"], apart: ["before", "plants"], draw: 4 }, // a run with big orders draws its own: every second one has no seal (src/shorter-run.js)
   // After the corridor: Tomas's warning and the annex, Station B-four, the phase board.
   calls: { left: "calls_left", now: "call_now", exit: "faction_split",
     entries: { tomas: "tomas_break", elias: "act3_lethal_elias_order", mira: "act3_lethal_mira_board" } }
@@ -441,6 +441,8 @@ function eventHandoff(id) {
 // SUN-BIG-ORDERS-01 (L-114), src/big-orders.js and src/shorter-run.js: orders ("big" in a run that plays with fewer choices; no
 //   flag in an older one, which plays as it did), early_side, side_long, side_small and side_turn (the side stories that this run
 //   has, a key of the list of the same name), and sides_was (the ones of the runs before, latest first, joined with "-").
+// SUN-OTHER-ORDERS-01, src/other-orders.js: others (the orders that only a second or a third run offers, those given, joined with "-"); and two more
+//   values each for priority ("sleep" | "count") and signal ("answer" | "light").
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
 //   run's, so the draw takes others first). Each story writes one flag when it opens and one when it is answered:
 //   poppies ("kept" | "shared" | "pulled") and poppies_end; sunlamp ("secret" | "told" | "stopped") and sunlamp_end;
@@ -1805,6 +1807,7 @@ function crewEpilogues() {
     else p = `Sela was alive when the run ended${selaHour ? `; the lamp still goes amber on schedule`
       : f.sun_doctrine === "doctrine" ? `; nobody aboard could tell you anymore which of the yellow circles are hers`
       : f.sun_doctrine === "scrubbed" ? `; her yellow circles were ordered painted over`
+      : gaveOther("labels") ? `; her yellow circles are still up, and each of them says what it feeds`
       : f.sun_doctrine === "silent" ? `; her yellow circles are still up, with no order either way` : ``}.${atYellow ? ` She spoke once, at yellow, and was heard.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
     if (f.vault_face_read && !dead("sela")) p += ` One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.`;

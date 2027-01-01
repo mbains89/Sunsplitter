@@ -84,7 +84,8 @@ function stopNumbers(effects) {
   return ["integrity", "cohesion", "supplies"].map(key => { const v = (effects || {})[key] || 0; return Math.sign(v) * Math.min(16, Math.round(Math.abs(v) * (v < 4 ? 2 : 1.7))); });
 }
 function orderRow(id, choice) {
-  const table = BIG_NUMBERS[id];
+  const table = BIG_NUMBERS[id], other = otherRow(id, choice); // SUN-OTHER-ORDERS-01, src/other-orders.js
+  if (other) return other;
   if (table) return table[typeof table.by === "function" ? table.by(choice) : table.by === "next" ? choice.next : (choice.flag || {})[table.by]] || table.any || null;
   return STOP_SCENE.test(id) && choice.effects ? stopNumbers(choice.effects) : null;
 }
@@ -142,7 +143,7 @@ const SETTLED = {
   lead_watch: { take: 0, told: () => [`Elias: Lena. She'd say it to your face. Amara. Sela, though you'd have to ask her. That's three.`, `There are four people it could be. He's looking at something on the wall.`, `By the end of the watch, everybody knows that you asked.`] },
   cut_out: { take: 0, told: () => [`Every strip of the bulkhead screams as it comes out. At two minutes there's a hole as big as a tea tray.`, `Amara: Take Sela. She's half the size of me. She'll go through it like a letter.`, `Sela comes through. Then she turns round, gets hold of Amara's wrist, and keeps hold of it until the rest of the metal goes.`] }
 };
-function settledHere(id) { return bigRun() && !!SETTLED[id] && ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
+function settledHere(id) { return bigRun() && !!SETTLED[id] && !(id === "cut_out" && laterRound()) && ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
 // The one way on, with everything that the settled answer wrote except the ship's numbers.
 function settledChoices(id, list) {
   if (!settledHere(id)) return list;
