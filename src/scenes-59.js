@@ -134,9 +134,9 @@ function outsideCompanion() {
 registerScenes({
 
   // PRE: hub offer | WRITES: outside_with by choice | DEATH: none
-  // IMAGE: REUSE images/room_suits.jpg (people-free)
+  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
   outside_lock: {
-    image: "images/room_suits.jpg",
+    image: "images/corridor_variant_3.jpg",
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
       let t = `Nine plates on the outside of the ship have worn through. They've been on the work board since the week of the breach, and there was always something more urgent. Every hard hour since then has gone through that piece of the hull.\n\n`;
