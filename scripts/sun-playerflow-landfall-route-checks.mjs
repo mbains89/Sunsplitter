@@ -227,7 +227,7 @@ assert.equal(partners.stranger, "landfall_threshold");
 const saves = run((route) => {
   const L = globalThis.__lf, out = [];
   for (const stop of route) {
-    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", lead_from: "landfall_night_hour", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday" } });
+    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", lead_from: "landfall_night_hour", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday", ...(stop === "year_begin" ? { winter_cradle: "wait" } : {}) } });
     showScene(stop);
     if (!persistSave()) { out.push([stop, "not saved"]); continue; }
     const before = JSON.stringify(state), html = L.text();
