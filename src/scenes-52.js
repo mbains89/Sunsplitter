@@ -353,7 +353,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_meal(); // SUN-SECOND-TELLING-03
       let t = "";
-      if (!state.flags.trays_dead) {
+      if (!bayBare()) {
         const deadNames = (state.dead || []).filter(k => k !== "rourke").map(k => (crew[k] && crew[k].name) || k);
         const cut = state.flags.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
         t += `It's the first meal that you've grown yourselves, and it steams.${cut ? ` Tomas had picked it that morning, and it was in the pot when the annex went.` : ``} Tomas serves everybody. Then he puts one bowl down on the soil, at the end of ${cut ? `the beans` : `the bed`}. "One for the soil," says Tomas. "It's owed."${deadNames.length ? ` Then he says who it's from: ${deadNames.join(", ")}.` : ``}\n\n`;
@@ -367,9 +367,9 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
       const say = {};
       if (isAlive("lena")) say.lena = `Lena: Eat slower. You all eat as if somebody was chasing you.\n\n`;
       if (isAlive("elias")) say.elias = `Elias eats standing up, where he can see the hatch. He has seconds.\n\n${livesMealLine()}`;
-      if (isAlive("mira")) say.mira = state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." She has thirds.\n\n`;
-      if (isAlive("jiro")) say.jiro = `"${state.flags.trays_dead ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
-      if (isAlive("amara")) say.amara = `Amara fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
+      if (isAlive("mira")) say.mira = bayBare() ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." She has thirds.\n\n`;
+      if (isAlive("jiro")) say.jiro = `"${bayBare() ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
+      if (isAlive("amara")) say.amara = `Amara fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !bayBare() ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
       if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She gets it right.\n\n`;
       if (isAlive("vess")) say.vess = `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
       return (t + mealVoices(say)).trim() + mealAsks();

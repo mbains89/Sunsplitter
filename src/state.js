@@ -1281,8 +1281,8 @@ function visibleLivingCrewCount() {
 // A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
 function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
 
-// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes.
-function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
+// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes. What was sown after the catch is up once the ninety-one quiet days are over (SUN-RING-AND-GARDEN-01).
+function bayBare() { return !!state.flags.trays_dead && !state.flags.months || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1744,7 +1744,7 @@ function crewEpilogues() {
     out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
-    const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
+    const bare = bayBare() || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
     else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
     else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
