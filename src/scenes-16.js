@@ -233,7 +233,7 @@ function act3SpineDoors() {
   if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
     rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
-  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn) {
+  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim")) { // that one went on his own numbers, and there's nothing to argue about
     rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
