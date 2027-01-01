@@ -13,7 +13,7 @@ BEFORE.bench = {
     { art: "images/art_r2_empty_berths.jpg", alt: "Two rows of made-up bunks with no one in them, bags left on the floor.",
       text: "Bunks made up for thousands. Six hundred and eleven people came to ask you for one. You had a folding table, in a school gym, and a bell. They had four minutes each." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
-      text: "You said yes to three of them. On the last day somebody offered you a berth of your own. You didn't ask whose it had been." },
+      text: "You said yes to three of them. On the last day somebody told you that you had a berth of your own. You didn't ask whose it had been." },
     { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table. You think that you can hear a bell, and you open your eyes." }
   ],
@@ -54,7 +54,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
     act2_tether_sighting: { at: "end", line: () => `He hasn't asked you for anything. He doesn't know that there's anybody to ask. You find that you've started to count, all the same, and you're already at three minutes.` },
     vess_boarding: { at: "end", line: () => `"Who decides if I can stay?" she asks. They all look at you. It takes you about a second. You'd had no idea that it could be so quick.` },
     faction_split: { at: "last", line: () => `${closeSupper() || visibleLivingCrewCount() <= 4 ? `They've` : `Each table has`} kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
-    file_spent: { at: "last", line: () => `You had heard both names before, on a Tuesday. You'd rung the bell in the middle of the second one.` },
+    file_spent: { at: "last", line: () => `You had heard both voices before, on a Tuesday. You'd rung the bell in the middle of the second one.` },
     final_choice: { at: "last", line: () => `Nobody is going to ring a bell. You had always thought that it would be easier that way.` }
   },
 

@@ -153,7 +153,7 @@ registerScenes({
       return [
         { text: "The basin. Put us down where it's warm.", next: "landfall_night", requires: { integrity: { min: 38 } }, effects: { integrity: -3 }, flag: { landfall_site: "basin" },
           reply: isAlive("mira") ? [{ who: "mira", text: `"Thin ice wants a slow ship, and slow's hard on the tanks," says Mira. "I'm venting two of them now. That's the price. It's paid."` }]
-            : [`Thin ice wants a slow ship, and slow's hard on the hull. Two of the tanks have been vented before the shift's out.`] },
+            : [`Thin ice wants a slow ship, and slow's hard on the hull. Two of the tanks are vented before the shift's out.`] },
         { text: "The shelf. Put us down on something that holds.", next: "landfall_night", flag: { landfall_site: "shelf" },
           reply: isAlive("amara") ? [{ who: "amara", text: `"The rock, so," says Amara. She doesn't argue. She goes below to count the grow lamps, and she counts them twice.` }] : [solid] }
       ];
@@ -233,10 +233,10 @@ registerScenes({
     },
     get choices() {
       const opts = [];
-      if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "winter_first", alive: "sela", flag: { landfall_first: "lamp" } });
-      opts.push({ text: "One name, off the manifest. Noor.", next: "winter_first", flag: { landfall_first: "noor" } });
-      if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anybody's boots.", next: "winter_first", flag: { landfall_first: "dead" } });
-      opts.push({ text: "Nothing first. Open it, and let them walk.", next: "winter_first", flag: { landfall_first: "walk" } });
+      if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "winter_first", alive: "sela", flag: { landfall_first: "lamp" }, reply: [`Sela puts it down on the sill, and gives it a push with two fingers. It slides a long way. You can all see it, burning, and then you can all see what it's standing on.`] });
+      opts.push({ text: "One name, off the manifest. Noor.", next: "winter_first", flag: { landfall_first: "noor" }, reply: [`You say it into the dark. "Noor." Nobody here has met her, and she hasn't been started yet. You say it again, a bit louder, so that it gets there. Then you all go down.`] });
+      if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anybody's boots.", next: "winter_first", flag: { landfall_first: "dead" }, reply: [`You stand at the edge, and read the dead out to it: ${[...new Set(state.dead)].map(crewFirstName).join(", ")}. You leave a gap after ${new Set(state.dead).size > 1 ? "each one" : "it"}, about as long as it takes somebody to step past you. Then it's your turn.`] });
+      opts.push({ text: "Nothing first. Open it, and let them walk.", next: "winter_first", flag: { landfall_first: "walk" }, reply: [`So they walk. Nobody says anything that anybody will want to put on a wall. Somebody says, "Mind, it's slippy."`] });
       return opts;
     }
   }

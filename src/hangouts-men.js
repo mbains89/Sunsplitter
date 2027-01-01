@@ -31,9 +31,9 @@ Elias: Rourke tried it every Friday. He never beat me.
 He holds up his hand, and you take it. He isn't pushing yet.
 
 Elias: Say when.`, [
-    ["\"Now!\" Give it all you've got.", `It takes four minutes, and nobody breathes. Then your hand hits the table.\n\nElias: That's longer than Rourke.\n\nHe's rubbing his wrist, where he thinks that you can't see.`, 6, 3, "You arm wrestled Elias, and you lasted longer than Rourke."],
-    ["Cheat. Use both hands.", `Elias: That's two hands.\n\nHe puts them both flat on the table, one after the other.\n\nElias: He did that as well.\n\nHe's nearly smiling.`, 7, 2, "You arm wrestled Elias with both hands, and you still lost."],
-    ["Let him win.", `He stops halfway down.\n\nElias: No.\n\nHe puts your arm back up where it started, and he looks you in the eye.\n\nElias: Again.`, 4, 5, "You tried to let Elias win at arm wrestling. He wouldn't have it."]
+    ["\"Now!\" Give it all you've got.", `It takes four minutes. Then your hand hits the table.\n\nElias: That's longer than Rourke.\n\nHe's rubbing his wrist.`, 6, 3, "You arm wrestled Elias, and you lasted longer than Rourke."],
+    ["Cheat. Use both hands.", `He puts both your hands flat on the table.\n\nElias: That's two hands. Rourke did that as well.`, 7, 2, "You arm wrestled Elias with both hands, and you still lost."],
+    ["Let him win.", `He stops halfway down, and puts your arm back up.\n\nElias: No. Again.`, 4, 5, "You tried to let Elias win at arm wrestling. He wouldn't have it."]
   ]),
   rounds_elias: hangoutScene("rounds_elias", "elias", "images/elias_waiting_hatch.jpg", `It's four in the morning, and Elias is trying every door on the ship.
 
@@ -42,7 +42,7 @@ Elias: You take the left side. Turn the handle once, and wait for the click.
 At the last one he says good night, very quietly, to the door. Then he remembers that you're there.
 
 Elias: You didn't hear that.`, [
-    ["Say good night to your doors.", `You go back and do all of them. He waits for you at the end.\n\nElias: You missed one.\n\nIt's true. You go back and do that one too.`, 7, 3, "You and Elias said good night to every door on the ship."],
+    ["Say good night to your doors.", `You go back and do all of them.\n\nElias: You missed one.\n\nIt's true. You go back and do that one too.`, 7, 3, "You and Elias said good night to every door on the ship."],
     ["\"Race you to the bow.\"", `Elias: We don't run on rounds.\n\nThen he runs. He's very fast, and he doesn't make a sound. He's leaning on the last hatch when you get there, trying to breathe through his nose.`, 7, 2, "You raced Elias to the bow at four in the morning. He won."],
     ["\"Which door worries you?\"", `Elias: Yours. You leave it open.\n\nHe walks you back to it. He waits outside until he hears the click.`, 4, 6, "Elias walked you back to your cabin, and waited for the click."]
   ], true),
@@ -55,7 +55,7 @@ He pours one for you and one for him. The spoon that he stirred it with has gone
 Tomas: That'll be the iron in it.`, [
     ["Drink it in one.", `You can't see for a moment. When you can, Tomas is holding on to the table, with tears running into his beard.\n\nTomas: It wants another week.`, 7, 3, "You drank what Tomas had made out of beans, in one."],
     ["\"You first.\"", `He drinks it. He puts the cup down very carefully. He opens his mouth, and nothing comes out.\n\nTomas: Lovely. Your turn.`, 6, 3, "You made Tomas go first with his own drink. Neither of you could speak."],
-    ["\"What are we drinking to?\"", `Tomas: To whoever has to wash these cups.\n\nThen he thinks about it properly.\n\nTomas: To not having to drink it on my own.\n\nHe touches his cup to yours.`, 5, 6, "You and Tomas drank to not having to drink on your own."]
+    ["\"What are we drinking to?\"", `Tomas: To whoever has to wash these cups.\n\nThen he thinks about it properly.\n\nTomas: To not having to drink it on my own.`, 5, 6, "You and Tomas drank to not having to drink on your own."]
   ]),
   ball_tomas: hangoutScene("ball_tomas", "tomas", "images/tomas.jpg", `Tomas has made a ball out of six socks. He's standing between two buckets, at the end of the corridor.
 
@@ -66,7 +66,7 @@ He bends his knees.
 Tomas: Go on, then. I'm ready. I'm never ready.`, [
     ["Shoot at the left bucket.", `He goes the right way, and he goes too late. The ball goes in the bucket, and so does Tomas, up to the shoulder.\n\nTomas: One nil.`, 7, 2, "You put a ball of six socks past Tomas, and Tomas went into the bucket."],
     ["\"Swap. I'll go in goal.\"", `He takes a very long run at it. He misses the ball, and his boot comes off, and you save that.\n\nTomas: I'll take it!`, 7, 3, "You were in goal, and you saved Tomas's boot."],
-    ["Shoot gently. Let him save it.", `He goes over sideways, and he comes up with the ball in both arms.\n\nTomas: Did you see that?\n\nHe knows what you did. You can see him decide not to mind.`, 5, 5, "You let Tomas save one, and he knew."]
+    ["Shoot gently. Let him save it.", `Tomas: Did you see that?\n\nHe has the ball in both arms. He knows what you did. You can see him decide not to mind.`, 5, 5, "You let Tomas save one, and he knew."]
   ]),
   cards_jiro: hangoutScene("cards_jiro", "jiro", "images/jiro.jpg", `Jiro has lost to you four times tonight.
 
@@ -76,8 +76,8 @@ He squares up the pack, and he deals. He looks at his cards as if they'd let him
 
 Jiro: You're smiling. Please don't.`, [
     ["Beat him again.", `Jiro looks at your cards for some time. Then he gets out his ruler, and he measures the pack.\n\nJiro: Once more.`, 5, 5, "You beat Jiro at cards, and he measured the pack."],
-    ["Let him win.", `Jiro: You had the ace.\n\nHe turns it over, and there it is. He puts all the cards back in the pack.\n\nJiro: Properly, please.`, 4, 6, "You tried to let Jiro win at cards. He wanted it done properly."],
-    ["\"Swap hands with me.\"", `He plays your cards, and he loses with those as well.\n\nThere's a long silence. Then he makes a noise like a kettle, and it's Jiro laughing.\n\nJiro: It wasn't the damp.`, 8, 2, "You swapped hands with Jiro, and he lost with yours as well."]
+    ["Let him win.", `Jiro turns over your ace, and puts all the cards back in the pack.\n\nJiro: Properly, please.`, 4, 6, "You tried to let Jiro win at cards. He wanted it done properly."],
+    ["\"Swap hands with me.\"", `He loses with your cards as well. Then he makes a noise like a kettle, and it's Jiro laughing.\n\nJiro: It wasn't the damp.`, 8, 2, "You swapped hands with Jiro, and he lost with yours as well."]
   ]),
   noodles_jiro: hangoutScene("noodles_jiro", "jiro", "images/jiro.jpg", `Jiro is making noodles. There's flour on both his arms, and on his ruler, and on one of his ears.
 

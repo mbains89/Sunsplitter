@@ -68,6 +68,7 @@
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/menu-sheet.css">
 <link rel="stylesheet" href="css/journal.css">
+<link rel="stylesheet" href="css/chapters.css">
 <link rel="stylesheet" href="css/course-map.css">
 <link rel="stylesheet" href="css/ship-alive.css">
 <link rel="stylesheet" href="css/memory-board.css">
@@ -150,6 +151,14 @@
     </div>
   </section>
 
+    <!-- SUN-CHAPTERS-01: the page between two chapters. src/chapters.js -->
+    <div id="chapter-page" class="hidden" role="dialog" aria-modal="true" aria-labelledby="chapter-heading">
+      <div id="chapter-body"></div>
+      <div class="chapter-bar">
+        <p id="chapter-saved"></p>
+        <div><button id="chapter-stop" class="btn" type="button" onclick="chapterStop()">Stop here</button><button id="chapter-go" class="btn btn-primary" type="button" onclick="chapterClose()">Go on</button></div>
+      </div>
+    </div>
   <section id="menu-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="menu-heading">
     <div class="menu-panel">
       <div class="menu-top">
@@ -894,6 +903,7 @@ function acknowledgeTone() {
 <script src="src/partner-endings.js"></script>
 <script src="src/fate-endings.js"></script>
 <script src="src/endings-retold.js"></script>
+<script src="src/endings-friends.js"></script>
 <script src="src/engine-save.js"></script>
 <script src="src/engine.js"></script>
 <script src="src/engine-opening.js"></script>
@@ -934,6 +944,7 @@ function acknowledgeTone() {
 <script src="src/hitl-unshadow.js"></script>
 <script src="src/top-bar.js"></script>
 <script src="src/journal.js"></script>
+<script src="src/chapters.js"></script>
 <script src="src/who-dies.js"></script>
 <script src="src/picture-words.js"></script>
 <script src="src/phone-view.js"></script>

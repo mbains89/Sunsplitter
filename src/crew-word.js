@@ -224,7 +224,7 @@ const CREW_WORDS = {
       [c => c.close && c.ring, `"I'd open a door for you without asking what was behind it," said Elias. "That's not nothing. I ask about most doors."`],
       [c => c.wary, `"You ask for my advice, and then you don't listen to it," said Elias. "It's your ship. I'll go on giving it."`],
       [c => c.f.leadership === "together", `"You ask them what they think," said Elias. "It takes longer. Then they do it as if they'd thought of it. I'm still deciding."`],
-      [null, `"I don't know yet," said Elias. "I've read what there is about you, and there isn't much. I'd sooner watch what you do."`]
+      [null, `"I don't know yet," said Elias. "I've read what there is about you. I'd sooner watch what you do."`]
     ],
     last: [
       [c => c.late, `"On the gate," said Elias. "People think that it was loud. It wasn't. I could hear the man next to me unwrap a sandwich. He offered me half." He looked at the wall for a bit. "I said that I was on duty."`],
@@ -421,7 +421,7 @@ const CREW_WORDS = {
     how: [
       [c => c.gone("amara"), `"I have watered the things that Amara would have watered," said Sela. "I do not know the names of all of them. I have been saying good morning to them in general."`],
       [c => c.love, `"I am well," said Sela. "I painted a circle this morning, and it was not for anyone who has died. I had not done that before. I put it where you would see it."`],
-      [c => c.f.crisis === "cut" && c.alive("amara") && c.ring && !c.f.vault_sacrifice, `"I do not sleep very well," said Sela. "I still know how long fifty-one seconds is. I do not have to count. I would be glad to forget it."`],
+      [c => c.f.crisis === "cut" && c.f.ring === "amara" && c.alive("amara") && c.ring && !c.f.vault_sacrifice, `"I do not sleep very well," said Sela. "I still know how long fifty-one seconds is. I do not have to count. I would be glad to forget it."`],
       [c => c.over, `"I whistled this morning, and nobody asked me to stop," said Sela. "I think that they have got used to it. I am not any better at it."`],
       [c => c.late, `"I am twenty," said Sela. "I have been asked today about air, and about water, and about whether it hurts. I should like somebody to ask me about music."`],
       [null, `"I am quite well, thank you," said Sela. She thought about it for a little longer. "That is not true," she said. "But it is what I would like to be asked again tomorrow."`]
@@ -452,7 +452,7 @@ const CREW_WORDS = {
     me: [
       [c => c.broken, `"You told me one thing, and I believed all of it," said Sela. "I will believe you again, I think. It will be about half."`],
       [c => c.love, `"I am careful with words, because I had few people to spend them on," said Sela. "I find that I have been talking to you all day, in my head. You are very quiet there."`],
-      [c => c.f.stores === "seize", `"You took the sweets that I had put by," said Sela. "They were for children. I am not angry. I have the tin, and it is a good tin."`],
+      [c => c.f.stores === "seize" && storesKeepers().includes("sela"), `"You took the sweets that I had put by," said Sela. "They were for children. I am not angry. I have the tin, and it is a good tin."`],
       [c => c.close, `"You look at the circles before you step over them," said Sela. "You are the only one who looks every time."`],
       [c => c.wary, `"When you do not want to answer me, you call me Sela," said Sela. "When you do, you do not call me anything. I thought that you might not have noticed."`],
       [null, `"I think that you are frightened," said Sela, "and that you have been too polite to say so."`]

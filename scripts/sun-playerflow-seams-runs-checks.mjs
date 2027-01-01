@@ -32,7 +32,7 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
 
   // He was asked for his numbers (round 3), or held a page up to the window: he knew that somebody was there.
-  const hello = () => /Nobody signalled/.test(SMALL_ANSWERS.hello.lines.going);
+  const hello = () => /I heard cutting/.test(SMALL_ANSWERS.hello.lines.going);
   fresh("3", "b"); if (!hello()) told("hello", "the plain case has lost its line");
   state.flags.others = "askhim"; if (hello()) told("hello", "nobody signalled, after Mira asked him for his heading");
   fresh("1", "b"); Object.assign(state.flags, { blister_trouble: "page", blister_end: "waited" }); if (hello()) told("hello", "he heard cutting, after he held up a page before the torch was lit");
@@ -67,7 +67,7 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
 
   // The sixth run has the third telling and the roster on the wall, which he has just given you.
-  for (const [telling, waits] of [["b", true], ["a", false]]) { fresh("3", telling).elias_power = "limited"; if (/told if there's a roster/.test(words("status")) !== waits) told("status 3" + telling, "Elias and his roster"); }
+  for (const [telling, waits] of [["b", true], ["a", false]]) { fresh("3", telling).elias_power = "limited"; if (/Is there a roster\?/.test(words("status")) !== waits) told("status 3" + telling, "Elias and his roster"); }
   return wrong;
 })())`, 60_000));
 assert.deepEqual(wrong, []);

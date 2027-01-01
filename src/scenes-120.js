@@ -219,7 +219,7 @@ function roomsVoices() {
 
 function roomsPlanText() {
   // Back from the breaker closet, before the first repair: the drawing was described on the way there.
-  if (roomsStop() === 0 && state.flags.secret_how) return `You come back to the drawing. Nobody has started without you.\n\nThere's still one heater, and one motor, and five doors. Which door?`;
+  if (roomsStop() === 0 && state.flags.secret_how) return `You come back to the drawing. Nobody has started without you.\n\nThere are still parts for one room, and there are five doors. Which door?`;
   const stop = roomsStop(), frail = state.flags.rooms_frail;
   if (state.flags.rooms_last === "closet") {
     const cold = roomsOffered().includes(frail);

@@ -27,7 +27,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ round, flags: { vault_sacrifice: title, final: "endure", leadership: "together" } }); const trail = [show(lastScene())];
     for (let i = 0; i < 12 && state.scene !== "ending_check"; i++) trail.push(pick(0));
     const planet = trail.filter(id => ["order_out", "aboard_pass"].includes(id)), end = document.getElementById("ending-text").textContent;
-    if (planet.length !== 1 || !trail.includes("aboard_told")) errors.push("the planet, run " + round + ": " + trail); if (!/planet/i.test(end)) errors.push("run " + round + ": the ending has no planet"); r.planet[round] = planet[0]; }
+    if (planet.length !== 1 || trail.includes("aboard_told") === (String(round) === "1")) errors.push("the planet, run " + round + ": " + trail); if (!/planet/i.test(end)) errors.push("run " + round + ": the ending has no planet"); r.planet[round] = planet[0]; }
   start({ round: 2, dead: CREW.slice(2), flags: { vault_sacrifice: "living", final: "endure" }, stats: { survivors: 3 } }); r.planet.few = show(lastScene());
   start({ round: 2, flags: { vault_sacrifice: "living", final: "comfort" } }); r.planet.other = show(lastScene());
 

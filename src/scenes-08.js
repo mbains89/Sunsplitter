@@ -23,7 +23,7 @@ registerScenes({
     },
     get choices() {
       const routes = [
-        { text: "Give Amara some of the stores. Keep the plants alive.", next: "arc_living_2", effects: { supplies: -6, cohesion: 6, integrity: -2 }, lean: { living: 3 }, affinity: { amara: 10, lena: 3 }, trust: { amara: 8 }, flag: { hydro: "full" }, requires: { supplies: { min: 8 } }, alive: "amara", reply: [{ who: "amara", text: `Amara has the pumps running again by next shift. "That was a policy, then, love," she says. "Good. I'll hold you to it, and so will the tomatoes."` }] },
+        { text: "Give Amara some of the stores. Keep the plants alive.", next: "arc_living_2", effects: { supplies: -6, cohesion: 6, integrity: -2 }, lean: { living: 3 }, affinity: { amara: 10, lena: 3 }, trust: { amara: 8 }, flag: { hydro: "full" }, requires: { supplies: { min: 8 } }, alive: "amara", reply: [{ who: "amara", text: `Amara has the pumps running again by next shift. "You meant it, then, love," she says. "Good. I'll hold you to it, and so will the tomatoes."` }] },
         { text: "Shut the plants down. Everybody eats paste.", next: "arc_living_2", effects: { supplies: 4, cohesion: -5, integrity: 3 }, lean: { future: 2 }, affinity: { amara: -6, elias: 4 }, trust: { amara: -6 }, flag: { hydro: "minimal" }, reply: [`The trays go dark, one after another.`, { who: "amara", text: `Amara shuts them down herself and asks no one to help. She leaves a little lit at the back, and she does not mention it. When she is done she touches the key at her throat, once. "Paste it is," she says. "I'll remember who ordered the paste."` }] }
       ];
       if (!routes.some(choiceIsOpen)) {
