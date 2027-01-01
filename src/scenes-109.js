@@ -167,8 +167,8 @@ function winterEndingText() {
   t += walkEndingLine(); // SUN-WINTER-COUPLES-01
   t += `\n\n${{
     noor: `In the vault there's one light that's a different color from the others. People stop beside it on their way past. They can't think of what to say to it, so they tell it what's for supper.`,
-    asked: `The last line of the list has a tick beside it. It has been gone over so many times, in so many hands, that it has nearly come through the paper. In the vault there's one light that's a different color from the others.`,
-    wait: `The last line of the list is still empty. Nobody argued with you. Somebody has put a chair in front of the rack, though, turned to face it, and there's nearly always somebody in it.`
+    asked: `The vault's book has a list of what you need before you wake anybody. The last line is SOMEBODY WHO WANTS TO, and there's a tick beside it. It has been gone over so many times, in so many hands, that it's nearly through the paper. In the vault there's one light that's a different color from the others.`,
+    wait: `The vault's book has a list of what you need before you wake anybody. You left the last line empty. Nobody argued with you. Somebody has put a chair in front of the rack, though, turned to face it, and there's nearly always somebody in it.`
   }[f.winter_cradle]}`;
   return t;
 }

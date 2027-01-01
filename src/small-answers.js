@@ -337,12 +337,12 @@ function smallAnswersEndingLine() {
 function smallRoomLine() {
   return !sideSaidLine() && {
     room: `The benches in the common area still face the table where you said that it would be them. Nobody has turned them back.`,
-    vault: `Nobody moves up for you at supper anymore. There's plenty of room. You told them who you'd choose, and they took you at your word.`
+    vault: opinionCrew().filter(trustsYou).length > 2 ? `You told them all at supper that you'd choose the vault. They still move up for you. It takes them a second longer.` : `Nobody moves up for you at supper anymore. There's plenty of room. You told them that you'd choose the vault, and they took you at your word.`
   }[state.flags.side] || {
     wrong: `You told the whole ship which of your orders had been wrong. Since then, when somebody has broken something, they come and stand in the same place to say so.`,
     same: `You told them that you'd give the same orders again. People still say it to each other at the end of a bad watch. Some of them mean it as a complaint.`,
     ended: `The benches in the common area went back into rows within the hour, after you read out the costs. One of them is still the wrong way round. People walk around it.`,
-    named: `Nobody speaks of the crisis, except for the one cost that you named yourself, at supper. People bring that one up quite often. It's the only one they've got.`,
+    named: `You'd ordered everybody not to talk about what the crisis cost. Then you named one thing yourself, at supper. People bring that one up quite often. It's the only one they've got.`,
     closed: `What people put up for the dead is still where the whole ship passes. Nothing has been added to it since you closed it, and nothing has been taken down.`,
     asked: `The odds are up on the wall of the common area, exactly as you gave them. Under them, in your writing, is what the last person you asked said that they still wanted. It has nothing to do with the planet.`
   }[state.flags.said_room] || "";
