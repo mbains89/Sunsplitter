@@ -308,7 +308,7 @@ Object.assign(THIRD_LATE, {
   // scenes-80.js
   refuse_ring: () => `There's something new on Elias's rounds sheet. ENGINEERING, it says. WENT ROUND. PLUS 40 SECONDS. It says it for every watch, for eight days.
 
-So you go and look. There's a strip of yellow tape across the deck. Mira is behind it, in front of the yellow circle under her console.
+So you go and look. There's a strip of yellow tape across the deck. Mira is behind it with her arms folded, in front of the yellow circle under her console.
 
 "I didn't complain," says Elias. "I wrote it down."
 
