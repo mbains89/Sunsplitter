@@ -8,7 +8,8 @@
 // 2. Which ways you've had is kept from run to run. The first time is always the first way. After that it's one that you haven't had, or the one
 //    that you had longest ago. It goes by what you've had, and not by which run it is, so a player who falls for somebody else misses nothing.
 // 3. From the second time on she says something about this run first (LOVE_NOW, and HANG_NOW in src/free-time-again.js), where LOVE_SAYS has her.
-// 4. Each of the five has a second evening out (date_<name>), with three answers of its own.
+// 4. love: a way that's only for the two of you, and not when something is broken (loveShut). Those of src/love-again-stories.js.
+// 5. Each of the five has a second evening out (date_<name>), with three answers of its own.
 // STATE WRITES: flags loves (this run's, "bond_mira.2-date_mira.1.s"; s: she has said something) and loves_was (the runs before, the latest first); hang_now.
 
 const LOVES_KEPT = 80;
@@ -27,7 +28,7 @@ function loveNext(id) {
 }
 // Once, when it begins (onEnter), so that Continue shows the same.
 function loveBegins(id) {
-  if (loveEntry(id) || stepOn(id)) return; // a step that this run walks through (src/shorter-run.js) hasn't been seen
+  if (loveEntry(id) || loveShut(id) || stepOn(id)) return; // a step that this run walks through (src/shorter-run.js) hasn't been seen
   const who = LOVE_SAYS[id], says = !!who && loveHad(id) && isAlive(who) && !(state.flags.crisis === "vent" && ventShadow(who)), way = loveNext(id);
   if (says) {
     const row = (LOVE_NOW[who] || []).find(([key, when]) => when() && !flagList("hang_now").includes(`${who}.${key}`));
@@ -570,12 +571,20 @@ function secondDate(who) { const d = LOVE_DATES[who], did = state.flags[`date_${
 // The door, the page, the heading and the history of whichever of the two it is.
 function loveDate(id) { const d = /^date_/.test(id) && LOVE_DATES[id.slice(5)]; return d && loveNext(id) === 2 ? d : null; }
 
+// The longer stories and the third ways: src/love-again-stories.js
+Object.assign(LOVE_WAYS, LOVE_STORIES);
+for (const id of Object.keys(LOVE_THIRDS)) LOVE_WAYS[id].more.push(LOVE_THIRDS[id]);
+// Whose scene it is, by its id; "" for one that isn't anybody's in particular.
+function loveWhose(id) { return /(^|_)(lena|mira|amara|sela|vess)(_|$)/.exec(id)?.[2] || ""; }
+// A way that is only for the two of you, while nothing has been broken.
+function loveShut(id) { const who = loveWhose(id); return !!LOVE_WAYS[id].love && (!state.romance[who] || closeCold(who)); }
+
 // ─── How a scene goes another way ───
 
 for (const id of Object.keys(LOVE_WAYS)) {
   const scene = scenes[id], { text, choices, image, onEnter } = Object.getOwnPropertyDescriptors(scene);
-  const whose = /(^|_)(lena|mira|amara|sela|vess)(_|$)/.exec(id)?.[2], was = prop => prop.get ? prop.get.call(scene) : prop.value, call = value => typeof value === "function" ? value() : value;
-  const other = () => whose && !isAlive(whose) ? null : LOVE_WAYS[id].more[loveWay(id) - 2]; // whoever isn't there has the first way's empty room
+  const whose = loveWhose(id), was = prop => prop.get ? prop.get.call(scene) : prop.value, call = value => typeof value === "function" ? value() : value;
+  const other = () => whose && !isAlive(whose) || loveShut(id) ? null : LOVE_WAYS[id].more[loveWay(id) - 2]; // whoever isn't there has the first way's empty room
   // A scene keeps the kind of value that it had: words, or something that gives them.
   const instead = (prop, make) => ({ enumerable: true, configurable: true, get() { const value = was(prop), out = () => make(call(value)); return typeof value === "function" ? out : out(); } });
   Object.defineProperty(scene, "text", instead(text, plain => {
