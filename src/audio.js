@@ -2279,11 +2279,12 @@ const shipSoundPlayer = (() => {
 
   onScreenChange({ after: id => shipSoundPlayer.screenShown(id) });
   const previousShowScene = showScene;
+  let shown = 0;
   showScene = function(id, opts) {
-    const deadBefore = state.dead.length;
+    const deadBefore = state.dead.length, mine = ++shown; // one scene can lead straight on to another, in here
     const result = previousShowScene.apply(this, arguments);
     const o = opts || {};
-    shipSoundPlayer.sceneShown(!o.resume && state.dead.length > deadBefore, !(o.resume || o.skipOnEnter) || !!o.firstView, state.scene === id);
+    shipSoundPlayer.sceneShown(!o.resume && state.dead.length > deadBefore, !(o.resume || o.skipOnEnter) || !!o.firstView, shown === mine);
     return result;
   };
   const previousTurnBegins = turnBegins;
