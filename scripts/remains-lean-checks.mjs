@@ -57,6 +57,8 @@ function exerciseRemainsLean() {
       "recorded order weights after forced living vault drifted");
     expect(ideologyShape() === "living", "ideologyShape lost vault override used by endings");
     const afterSplit = snapshot();
+    remainsLine();
+    expect(snapshot() === afterSplit, "reading What Remains changed the run");
     const ending = endingFingerprint();
     expect(ending, "named path failed to resolve an ending");
     expect(remainsLine() === LIVING_LINE, "WHAT REMAINS still classified Living-leaning weights as split");
@@ -88,8 +90,6 @@ function exerciseRemainsLean() {
         adopted = readRawSave();
       }
     }
-    expect(snapshot() === afterEnding || true, "import/continue guard");
-    void afterSplit;
   } catch (error) {
     errors.push("named path: " + error.message);
   }
