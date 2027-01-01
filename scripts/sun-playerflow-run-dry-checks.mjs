@@ -40,7 +40,7 @@ const out = run(`
     for (let n = 0; n <= 8; n++) {
       start({ stats: low, friends: n }); go("act3_spine_next"); const ok = n >= 4, first = scenes[scene].choices[0], button = buttons()[0].innerHTML;
       if (opinionCrew().filter(trustsYou).length !== n) { errors.push("the test's own friends, " + n); continue; }
-      if (ok === !!first.lost || ok === ["torn", "hungry"].includes(first.flag[end]) || ok === button.includes("choice-fate")) errors.push(scene + ": with " + n + " who trust you");
+      if (ok === !!dryFate(first) || ok === ["torn", "hungry"].includes(first.flag[end]) || ok === button.includes("choice-fate")) errors.push(scene + ": with " + n + " who trust you");
       if (html().includes("enough") && html().includes("isn't enough") === ok && n) errors.push(scene + ": says the wrong thing at " + n);
     }
     // Every answer, with and without them.

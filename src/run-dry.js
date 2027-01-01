@@ -54,7 +54,8 @@ function dryRule(stat) {
 }
 // Under an order that would bring one of them on, in red (formatFateHtml, src/who-dies.js). Not once there's no place left for it to come.
 function dryFate(choice) {
-  if (choice.lost) return choice.lost;
+  const lost = { torn: "We lose the hold", hungry: "People go hungry" }[(choice.flag || {}).hull_end || (choice.flag || {}).stores_end];
+  if (lost) return lost; // the crew's own way, when too few of them trust you
   if (state.flags.sun_doctrine || state.scene === "final_choice" || state.scene === "sun_payoff") return "";
   const kind = Object.keys(DRY).find(key => { const has = state[DRY[key].stat], by = (choice.effects || {})[DRY[key].stat] || 0; return dryOpen(key) && by < 0 && has > DRY_AT && has + by <= DRY_AT; });
   return kind ? DRY[kind].fate : "";
@@ -141,9 +142,9 @@ ${says ? `${crewFirstName(says)}: So it's hands, or a wall off the vault, or we 
     get choices() {
       const enough = dryEnough(), no = refusers(), away = no.length ? `${dryNames(no)} ${no.length > 1 ? "come" : "comes"} out to look at it, and then at you.` : `Everybody comes out to look at it. Nobody looks at you.`;
       return [
-        enough ? { text: "Hold the frame together. All night.", next: "later_back", effects: { integrity: 14, ...whatThereIs({ supplies: 4 }) }, least: true, flag: { hull_end: "held" },
+        enough ? { text: "Hold the frame together. All night.", next: "later_back", effects: { integrity: 14, ...whatThereIs({ supplies: 4 }) }, flag: { hull_end: "held" },
           reply: [`You take it in turns, an hour each on the jacks. At four it gets very loud, and nobody lets go. By six it's mended.`, ...drySays(HELD_SAYS)] }
-          : { text: "Try to hold it. There are too few of you.", next: "later_back", lost: "We lose the hold", least: true, effects: { integrity: 2, ...whatThereIs({ cohesion: 10, supplies: 10 }) }, flag: { hull_end: "torn" },
+          : { text: "Try to hold it. There are too few of you.", next: "later_back", effects: { integrity: 2, ...whatThereIs({ cohesion: 10, supplies: 10 }) }, flag: { hull_end: "torn" },
             reply: [`You can't hold a frame with that many hands. At four in the morning it goes, with a bang that you feel in your teeth, and every door on the ship shuts by itself.`,
               `Nobody was in the hold. The winter stores were, and most of what people had brought with them from home.`, away] },
         { text: "Take a wall off the vault. It has two.", next: "later_back", effects: { embryos: -8, integrity: 12 }, flag: { hull_end: "jacket" }, lean: { living: 1 },
@@ -173,7 +174,7 @@ They look into the bowls, and then they look at you.`,
       return [
         dryEnough() ? { text: "Ask them what they've hidden.", next: "later_back", effects: { supplies: 14, cohesion: 2 }, flag: { stores_end: "asked" },
           reply: [`It goes on the table, one thing at a time. There's half a cheese, and forty-one packets of mustard. By the end of it people are laughing.`, ...drySays(GAVE_SAYS, state.flags.hull_end === "held" && dryTrusting()[0])] }
-          : { text: "Ask them what they've hidden. Few of them will say.", next: "later_back", lost: "People go hungry", least: true, effects: { supplies: 2, ...whatThereIs({ cohesion: 10, integrity: 6 }) }, flag: { stores_end: "hungry" },
+          : { text: "Ask them what they've hidden. Few of them will say.", next: "later_back", effects: { supplies: 2, ...whatThereIs({ cohesion: 10, integrity: 6 }) }, flag: { stores_end: "hungry" },
             reply: [`You get a heel of bread and eleven sugar cubes. It goes round the table once. After that nobody has the strength to mend anything.`,
               { who: fell, text: `On the sixth day ${her} falls off a ladder. ${her} had been giving that bowl away every night, and telling everybody that it was empty already.` },
               ...(isAlive("lena") && fell !== "lena" ? [{ who: "lena", text: `Lena: Nobody's going to die of it. But they'll remember it.` }] : [])] },
