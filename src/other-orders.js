@@ -244,6 +244,31 @@ Then she does the last bit of it, where you'd missed.` }] },
     3: { key: "toradio", instead: c => c.flag.good_night_end === "you", alive: "vess", affinity: { vess: 8 }, trust: { vess: 3 }, text: `Say good night to the radio.`, remember: "Vess was afraid of the radio. You said good night to it, and it was off.",
       reply: () => [{ who: "vess", text: `You lean across her, and you say it to the switch. Nothing happens, because it's off. Vess starts to laugh, and stops, and has to start again. "You've lovely manners," she says. "For somebody who's talking to a box."` }] }
   },
+  // SUN-TALK-AGAIN-03: what was left that came back the same. Each of these counts as the usual answer whose flag it writes.
+  intro_lena: {
+    2: { key: "afterward", instead: c => c.flag.lena_authority === true, alive: "lena", affinity: { lena: 12 }, trust: { lena: 14 }, text: `"Keep both. Tell me about it afterward."`,
+      reply: () => [{ who: "lena", text: `Lena: Afterward one of us will be asleep, and it won't be me.` }, `She puts both of the keys on one string, and the string round her neck. She's gentler with you for the rest of the morning, and it annoys her.`] },
+    3: { key: "outloud", instead: c => c.flag.lena_authority === false, alive: "lena", affinity: { lena: 2 }, trust: { lena: 2 }, text: `"Both of us. Out loud, every time."`,
+      reply: () => [{ who: "lena", text: `Lena: Out loud? In front of whoever it is?\n\nYou tell her yes.` }, { who: "lena", text: `Lena: That's horrible. No, leave it. It ought to be.` }] }
+  },
+  vault_voice: {
+    2: { key: "sayalong", instead: c => !c.flag.vault_voice, alive: "mira", affinity: { mira: 2 }, text: `Say the names along with it.`,
+      reply: () => [`You know most of them. Mira does the ones that you don't, from over by the wall, with a screwdriver in her teeth. Somebody at the end of the corridor joins in for the last one.`, `Ship: Thank you. Have we arrived?`, { who: "mira", text: `Mira: Not yet.\n\nShe has said it before she can stop herself.` }] },
+    3: { key: "tea", instead: c => !c.flag.vault_voice, text: `Drink the tea. Tell it your day.`,
+      reply: () => [`It's cold, and it isn't yours. You sit down with your back to the hatch, and you tell the panel about the day. It doesn't follow very much of it.`, `Ship: Is the cargo well?\n\nYou tell it yes. It tells you good night. Nobody has said that to you since you woke up.`] }
+  },
+  reckon_public: {
+    2: { key: "sick", instead: c => c.flag.said_room === "same", trust: { lena: 3 }, text: `"Yes. And I'd be sick again afterward."`,
+      reply: () => [`Nobody had known about that. Somebody asks which time. You tell them which times. It's the only thing you've said all evening that anybody writes down.`] },
+    3: { key: "helpme", instead: c => c.flag.said_room === "wrong", text: `"Some of it. Help me say which."`,
+      reply: () => [`It goes on until the lamps are turned down. They don't agree about which. By the end there's a list, in everybody's handwriting, and some of it's crossed out, and put back in by somebody else. You keep it.`] }
+  },
+  reply_ready: {
+    2: { key: "tencount", instead: c => c.flag.order_by === "wait", alive: "elias", trust: { elias: 6 }, text: `Type: COUNT TO TEN FIRST. ALWAYS.`,
+      reply: () => [`Ship: ONE. TWO. THREE.\n\nIt does all ten of them, and it doesn't hurry.`, { who: "elias", text: `Elias has been counting with it, under his breath. "That's what I had left on the clock," he says. "It's long. I'd forgotten how long it is."` }, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
+    3: { key: "wecame", instead: c => c.flag.order_by === "told", alive: "elias", lean: { living: 1 }, text: `Type: NOBODY ELSE. BUT WE CAME.`,
+      reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", text: `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.` }] }
+  },
   aboard_alarm: {
     2: { key: "sock", instead: c => c.flag.aboard_alarm === "laugh", flag: { aboard_alarm: "sock" }, text: `"Nail up the sock. As a warning."`,
       reply: () => [`It goes up by the kettle, with the date under it. Nobody will say whose it is. By the end of the week there's another one next to it, so that it shouldn't be lonely.`] },
@@ -280,6 +305,13 @@ Then she does the last bit of it, where you'd missed.` }] },
     3: { key: "nearest", instead: c => c.flag.leave_to === "ask", trust: { elias: 3 }, text: `Type: ASK WHOEVER'S NEAREST. ONE YES WILL DO.`,
       reply: () => [`Ship: AND IF NOBODY'S NEAR?\n\nThen it can wait, you type. It tells you that it's good at that.`, `By the evening it has a favorite. ${visibleLivingCrewCount() ? "Somebody has been saying yes with their mouth full since noon, and hasn't looked up once." : "It's you."}`] }
   }
+};
+// Whoever is out on the line, the winch is asked about in the same way (tetherOrders, scenes-11.js). Both of these hold on, and it costs your gloves.
+for (const who of ["elias", "mira", "sela"]) OTHER_ORDERS[`act2_tether_hand_${who}`] = {
+  2: { key: `belt_${who}`, instead: c => c.flag.said_winch === "held", alive: who, affinity: { [who]: 2 }, text: `Clip yourself to the winch. Hold on.`,
+    reply: () => [`You clip your belt to the frame. Two of the bolts come out, and you go a meter along the deck on your knees with the winch. Then you both stop. The line has gone through your gloves.`, { who, text: TETHER_HELD[who] }] },
+  3: { key: `sat_${who}`, instead: c => c.flag.said_winch === "held", alive: who, when: () => visibleLivingCrewCount() >= 4, affinity: { [who]: 2 }, text: `Shout for everybody. Hold on.`,
+    reply: () => [`Everybody comes, and they all sit on it. Two of the bolts go anyway. You keep hold of the line, and it goes through your gloves, and the winch stays where it is, under the whole of the crew.`, { who, text: TETHER_HELD[who] }] }
 };
 const OTHER_KEYS = Object.values(OTHER_ORDERS).flatMap(at => Object.values(at).map(order => order.key));
 function isOtherList(value) {
