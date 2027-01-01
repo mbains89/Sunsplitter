@@ -48,7 +48,7 @@ say that they don't.
 | Eight years before | The directives that Mira distrusts were written | scenes-44, 46 |
 | Six years before | Dawnbreak is lost. Vess, sixteen, is alone from then on: 2,191 days | scenes-16 to 18, 72, 86 |
 | Eleven months before Vess comes aboard | She starts to log this ship's hull number. Its receivers have carried her signal as long. This began before the voyage | chronology §1A |
-| Nine weeks before | Jiro's escape burn was worked out ("June") | scenes-15 |
+| Nine weeks before | The escape burn was worked out ("June"), by one of the seven people Jiro trained with. He finds out which if you tell him to look, and no name is ever given | scenes-15 |
 | The last hours | Tube 3 seals at 04:19:07 | everywhere |
 | First night | The late boat, the breach. Lena goes into the docking collar for Rourke with no suit, before anyone wakes the Commander | first-night.js, scenes-03 |
 | Day one | Wake, Rourke, Lena, Elias, the vault. Food for five weeks at hard ration | scenes-01, 02 |
@@ -165,6 +165,7 @@ The suits that everybody wears outside are the old ones: on the ship's hose as l
 |---|---|
 | The yellow circles | Sela was given a card with the crate, twenty-three lines with a number at each end, and told that it was a blessing (L-098). She was to paint them all in an afternoon and be back for supper, and then the ship left, so she does one a day. **The lines** are a poem, and it is on the screen to read (`BLESSING`). The first letters spell CUT THE LINE TO THE CHILDREN. She knows it by heart, and says it to the vault in the evenings, until `list_words`. **The numbers in front** are paces from the main hatch: where to paint a circle. Every one of the twenty-three is on the hidden power line to the vault, marked for a man with a cutter who was to come aboard after her. One cut is no use, because the ship goes round it: he needed all twenty-three, one a week, so that it looked like wear. He missed the hatch, because Elias had sent him back for a form. **The numbers behind** (from 3011, up by 131) are positions, one for each of the first twenty-three weeks, where a pick-up boat keeps pace with the ship. They are the yellow rings on the course map. She took them for hymn numbers. The boat has one seat. If she dies in the lower ring she has done ten: the eleventh is half done, and somebody else finishes it and the rest, not very well, so there are always twenty-three. She knew none of it until the third watch at the vault. She paints others that aren't on the card: the sun, the dead, Mira's console. When she and Vess paint one along the spine for everybody on Dawnbreak (`names_up`), those are a row of their own and nobody touches them: not whoever wants to be warm, and not the gray paint. If you say that nobody is to hear about the card, it gets out anyway, because she tells whoever asks | scenes-137, 41, 08 |
 | Four hundred circles | The crew find out how to cut the vault's power, and somebody tries, at number nine, by the laundry, with the bread knife. Then you hide the twenty-three among hundreds, or paint them out, or leave them. In The Yellow Circle there are 431, and even Sela can't find number nine | scenes-28, 57 |
+| Small things since SUN-WEAKEST-TEN-02 | Rourke asked Elias to have a drink with him nineteen times, and Elias was always on duty. Sela and Vess aren't on the boarding list, so the old rules give them half a ration. Somebody talks to Tomas in the night, and it's somebody else in each telling. The log's box for why you left without passengers has never been filled in. Amara has one tomato plant that she has no right to |
 | The Commander's file | Elias has it from the day they left. He brings it after the lower ring, and may ask the crew about it at the supper |
 | The two growers | Ring hydroponics, struck from the list for the Commander. They took the pad tug, and followed. They have been dead for four days when you reach them. No names |
 | The lemon tree | From the tug, in a work boot under a helmet. Nine leaves then, fourteen by the end, fifteen if it was planted |
@@ -375,6 +376,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 - What happened to Dawnbreak. How many died. Whose machine the beacon is.
 - What is behind the door that knocks. Why it has the same number on it, 7-4, as the ship's own ground-side hatch.
 - Where the lifeboat's child went. Who the 41 at the diner were to it, and what became of them. The name of the woman in the sail boat.
+- Who asked for the burn in June, and which of Jiro's seven worked it out.
 - Mira's name for the ship. The person whose coat Jiro was holding.
 - The house that everybody dreams about: on a corner, a red carpet with a burn in it, nineteen stairs, the ninth one loose.
 - Whether there is a cat.

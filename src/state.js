@@ -410,6 +410,7 @@ function eventHandoff(id) {
 // SUN-WEAKEST-TEN-01: tomas_asker (who had asked Tomas if you'd come for them; written by tomas_break, read by `hatch` in src/small-answers.js),
 //   breath_list ("torn" | "left"; the list by the mask locker, beside breath_word; read by breath_after), meal_watch (who was due on watch at
 //   warmth_meal) and said_winch ("held" | "let"), which the table reads together with said_meal and tether_hand_<who>. They change no outcome.
+// SUN-WEAKEST-TEN-02: names_who (who had talked to Tomas in the night, once he has told you; written by quiet_tomas, read by `names` in the same table).
 // SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
 //   the crew got by when there was nothing left. Read by What Remains and faction_split. SUN-RUN-DRY-01, src/run-dry.js, for a run with big orders: stores_end
 //   ("asked" | "half" | "hungry") and hull_end ("held" | "severed" | "torn") too, and dry_told, which of the two warnings has been given ("hull", "food", or both, joined with "-").

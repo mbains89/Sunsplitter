@@ -104,7 +104,10 @@ He squares up the report with the edge of the desk. After that it's "Commander,"
 
 His hatch is open when you go by that night. There's a jacket on the table, torn at the shoulder, with his sewing kit next to it. The kit's shut.`;
     },
-    choices: [ { text: "Go on past.", next: "faction_split" } ]
+    choices: [ // SUN-WEAKEST-TEN-02: he still says it once (L-020). Going in gets you no more words out of him.
+      { text: "Go in. Hold the edge for him.", flag: { said_open: "in" }, next: "faction_split", reply: [{ who: "elias", text: `You hold the torn shoulder flat. Elias opens the kit. He threads the needle, and he gets as far as that. After a while he folds the jacket over it, and shuts the lid. "Commander," he says. He doesn't ask you to go, so you don't.` }] },
+      { text: "Go on past.", flag: { said_open: "past" }, next: "faction_split" }
+    ]
   },
 
   // ═══════════════════════════════════════════════════════════════

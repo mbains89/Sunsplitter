@@ -41,7 +41,7 @@ const ENDING_MEMORIES = [
   [/^Tomas told you he was running out/, "Tomas told you once that he was running out of something, and that it wasn't faith. You never told anybody."],
   [/^You held Rourke's hand/, "You held Rourke's hand until you were the only one holding on. You still notice when your own are cold."],
   [/^You kept one name from a locker list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
-  [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest, and told you Rourke's name, and wanted nothing for either of them."],
+  [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest. He'd never said yes to Rourke, and he asked you."],
   [/^Elias admitted he was selection security/, "Elias told you once that he used to check names against berth lists. Some nights you think about the ones that weren't on them."],
   [/^Tomas dealt cards/, "Tomas dealt you cards one night, and told you the difference between a priest and a witness. You've been trying to be the second one."],
   [/^Tomas said he refuses to call/, "Tomas told you over cards that the living aren't a deposit on anybody. You hear it whenever somebody does the sums."],

@@ -1,6 +1,14 @@
 // Sunsplitter — scenes-41.js
 // 0.29 Cascade Allusive: empty_berths manifest insertion
 // Strict scene shape only: text | choices | onEnter | image
+// SUN-WEAKEST-TEN-02: who came to Tomas in the night. Another one in each telling; nobody, when there's nobody left who would.
+function tomasConfider() { return inTelling(["lena", "mira", "elias", "amara"], ["elias", "lena", "amara", "mira"], ["mira", "amara", "lena", "elias"]).find(isAlive); }
+const TOMAS_TELLS = {
+  elias: `"It's Elias," says Tomas. "He wanted to know if God keeps a list. I said that I'd never been shown it."`,
+  lena: `"It's Lena," says Tomas. "She asked me if they were frightened, at the end, the people that I used to sit with. She's a doctor. She knows. She wanted to hear somebody else say it."`,
+  mira: `"It's Mira," says Tomas. "She wanted to know if it counts as praying, when it's to a pump."`,
+  amara: `"It's Amara," says Tomas. "She told me that she was grand, for an hour and ten minutes, and then she cried."`
+};
 registerScenes({
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
@@ -139,12 +147,17 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
     onEnter: () => { state.flags.quiet_tomas_done = true; },
     text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the growing bay where the lamp doesn't reach, and he's sitting there with his hands in his lap. You sit down next to him.
 
-He hasn't got a rank, or a screen to look at. ${bayBare() ? "There's nothing left for him to grow. He still" : "He grows the food, and he"} goes round and finds out how everybody is.
+${tomasConfider() ? `Tomas: Somebody came and talked to me last night. People do. It's nothing that'll hurt the ship. But they aren't right, and I said that I wouldn't tell anybody.
+
+Tomas: You'd be good to them, if you knew. And if they found out, they'd never come to me again. Do you want me to tell you?` : `He hasn't got a rank, or a screen to look at. ${bayBare() ? "There's nothing left for him to grow. He still" : "He grows the food, and he"} goes round and finds out how everybody is.
 
 Tomas: They'll come to you with numbers. I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other.
 
-That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`,
-    get choices() { return [
+That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`}`,
+    get choices() { const confider = tomasConfider(); return confider ? [
+      { text: "\"Keep your word. Look after them.\"", flag: { said_names: "kept" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `Tomas breathes out. "I'd have told you," he says. "I want you to know that. I'd have told you, and I'd have been sorry." He stays where he is for a good while, and so do you.` }] },
+      { text: "\"Tell me. I ought to know.\"", flag: { said_names: "told", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: TOMAS_TELLS[confider] }, `He gets up. "I'll have to go and say that I told you," he says.`] }
+    ] : [
       { text: "\"Bring me the names. I'll listen.\"", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
       { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to ${bayBare() ? "the empty racks" : "the beans"}.` }] }
     ]; }
@@ -156,12 +169,12 @@ That was all he wanted. He doesn't get up. He's waiting to see whether you can s
 
 "The paste will keep us alive," she says. "I've seen people a year on it, love. First they forget what a tomato's like. Then they forget to ask how you are."
 
-She puts a small leaf in your hand. It's pale, and there isn't much of it, but it's alive.
+She sits back, so that you can see what she's got there. She picks the lowest leaf off it and puts that in your hand. It's pale, and there isn't much of it, but it's alive.
 
-"If you're going to call the plants a luxury, say it out loud," says Amara. "I'd rather know."`,
-    choices: [
-      { text: "Promise her that the plants still matter.", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "Put him somewhere that he'll get the light."` }] },
-      { text: "Tell her the math will decide, not sentiment.", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, reply: [{ who: "amara", text: `"Right so," says Amara. She doesn't take the leaf back. "The math and I will get on grand, love. It's whoever's doing it that I'd worry about."` }] }
+Amara: That's a tomato. I'll get the one off it, in ten weeks, and it drinks as much as a whole row of chard. I planted it anyway, and I told nobody. Do I keep it, love?`,
+    choices: [ // SUN-WEAKEST-TEN-02: one plant, and what it drinks
+      { text: "\"Keep it. Living things matter.\"", next: "prom_make_amara", affinity: { amara: 8 }, mark: { amara: "plants_matter" }, flag: { said_tomato: "keep" }, reply: [{ who: "amara", text: `"There, that's out loud," says Amara. She shuts your fingers over the leaf. "And when they're a row of chard short, love, I'll tell them that it was you."` }] },
+      { text: "\"Pull it. The math decides.\"", next: "prom_make_amara", affinity: { amara: -4 }, mark: { amara: "math_first" }, flag: { said_tomato: "pull" }, reply: [{ who: "amara", text: `"Right so," says Amara. She does it there and then, with two fingers. "The math and I will get on grand, love. It's whoever's doing it that I'd worry about."` }] }
     ],
     onEnter: () => remember("Amara put a living leaf in your hand.")
   },
