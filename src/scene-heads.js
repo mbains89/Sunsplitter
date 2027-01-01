@@ -293,6 +293,7 @@ const SCENE_HEADS = {
   act3_reckoning_briefing: "Navigation | Jiro has found a planet",
   observation_nightshift: "Observation window | The night shift with Jiro",
   observation_nightshift_ask: "Observation window | Who planned the launch?",
+  observation_nightshift_leave: "Observation window | You leave Jiro to his charts",
   long_middle: "Around the ship | Three quiet months",
   left_heading: "Bridge | The ship is moving by itself || What do you do about it?",
 

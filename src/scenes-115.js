@@ -94,7 +94,7 @@ registerScenes({
         comfort: `You can hear the pipes knocking, all the way down the spine. That's your last order. People are asleep to the sound of it.`,
         transmission: `The lamp over the radio is out. You've sent what there was to send. Nobody has mentioned it, and somebody has hung a wet sock on the aerial lead.`
       }[f.final] || `Nobody has asked you today where you're going.`}`;
-      t += `\n\nThere's one light on in the long passage. It's the number over the vault, behind its glass. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
+      t += `\n\nThere's one light on in the long passage. It's the number over the vault's door, that says how many of the embryos are still good. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
       t += third && who ? `\n\n${THIRD_LATE.last_warm_who(emb)[who]}` : {
         jiro: `\n\n"${emb.charAt(0).toUpperCase() + emb.slice(1)} percent," says Jiro. "It was ${emb} yesterday. The light behind it takes four watts, and three people have asked me for four watts." He doesn't tell you which three. "I said that I'd put it to you. I've put it."`,
         elias: `\n\n"The light on that takes four watts," says Elias. "It's been on the essential list since the yard. The galley wants it." He waits. "I was told to ask you, Commander. I wasn't told to like it."`,
@@ -107,7 +107,7 @@ registerScenes({
     choices: [
       { text: "Leave it lit. Put a chair in front of it.", next: "ending_check", flag: { last_night: "lit" } },
       { text: "Take the number down to the galley, and hang it where people eat.", next: "ending_check", flag: { last_night: "galley" } },
-      { text: "Let them have the light. We all know what it says.", next: "ending_check", flag: { last_night: "unlit" } }
+      { text: "Let the galley have the light. We all know what it says.", next: "ending_check", flag: { last_night: "unlit" } }
     ]
   },
 
@@ -120,9 +120,9 @@ registerScenes({
       const dead = new Set(state.dead).size;
       let t = `You come up for your watch, and it isn't yours.
 
-The rota's on the hatch, where it always is. Your name has been crossed out from ten at night until six in the morning, with a ruler. The hours are shared out underneath, in ${numberWord(visibleLivingCrewCount())} different kinds of handwriting. ${dead > 1 ? `There's a line for each of the dead as well. There is on every rota. Nobody has ever filled one in, and nobody has ever left one off.` : `There's a line for ${crewFirstName(state.dead[0] || "rourke")} as well. There is on every rota. Nobody has ever filled it in, and nobody has ever left it off.`}
+The rota's on the hatch, where it always is. Your name has been crossed out from ten at night until six in the morning, with a ruler. The hours are shared out underneath, in ${numberWord(visibleLivingCrewCount())} different kinds of handwriting. ${dead > 1 ? `There's a line for each of the dead as well, and nobody has filled those in.` : `There's a line for ${crewFirstName(state.dead[0] || "rourke")} as well, and nobody has filled it in.`}
 
-They've all found some reason to be on the bridge. `;
+They've taken your night watch off you, so that you can sleep. They've all found some reason to be on the bridge, to see how you take it. `;
       t += {
         hold: `The planet's up on the forward screen. It's about as big as a crumb. People keep going over to look at it, and coming back.`,
         comfort: `It's warm enough to sit about in your shirt. That was your last order, and they've all got their sleeves rolled up, as if to show you.`,
@@ -138,7 +138,7 @@ They've all found some reason to be on the bridge. `;
         jiro: `"Two until three," says Jiro. "I asked for it. Nothing has ever happened between two and three. I've looked."`,
         vess: `"Relieving the watch," says Vess. She leaves a gap. "This is where you go to bed."`
       }, 3);
-      t += `\n\nNobody has asked you for an order. It takes you a moment to work out what's missing.`;
+      t += `\n\nNobody has asked you for an order all evening. They're only waiting to see if you'll go to bed.`;
       return t;
     },
     choices: [

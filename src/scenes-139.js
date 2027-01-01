@@ -339,7 +339,7 @@ Jiro: He passes the galley at four in the morning and seven seconds. He has been
     onEnter: () => { if (!state.flags.rob || !isAlive("elias")) return "lives_back"; },
     get text() {
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro"), mates = bandNames(men.filter(who => who !== "elias"));
-      if (state.flags.rob === "glue") return `It's four in the morning. You're behind the big pipe with ${mates}, and all of you are trying to breathe through your noses. The ninth deck plate is a bit shinier than the others.
+      if (state.flags.rob === "glue") return `It's four in the morning, and you're going to rob Elias of a boot. There's glue on the ninth deck plate, and he steps on it every night. You're behind the big pipe with ${mates}, all trying to breathe through your noses.
 
 You can hear the boots coming. They're very regular. Jiro's lips are moving.
 

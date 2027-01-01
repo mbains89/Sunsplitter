@@ -33,10 +33,10 @@ const ABOARD = "Object.assign(state.recovered, { tomas: true, jiro: true, vess: 
 // [label, setup, from scene, choice text prefix, expected next scene, reply lines (exact), expected
 //  state writes besides the choice's declared effects/lean/affinity/trust/mark]
 const FOLDS = [
-  ["bolts again", ABOARD, "hold_bolts", "You'd sign it again?", "act3_spine_next",
-    [`"Ask me on a day the trays are full," Tomas says. "You'll get a cleaner answer, and it'll be worth less."`], {}],
-  ["bolts silent", ABOARD, "hold_bolts", "Say nothing.", "act3_spine_next",
-    [`"Check the torque yourself if you want," Tomas says. "The bolts hold. That was never the question."`], {}],
+  ["bolts again", ABOARD, "hold_bolts", '"Would you sign it again?"', "act3_spine_next",
+    [`"Ask me on a day when the trays are full," says Tomas. "You'll get a cleaner answer, and it'll be worth less."`], {}],
+  ["bolts silent", ABOARD, "hold_bolts", "Say nothing. Let him get on.", "act3_spine_next",
+    [`"You can try them yourself, if you like," says Tomas. "The bolts hold. That was never the question."`], {}],
   ["word given, Tomas aboard", ABOARD + "state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
     [`Tomas nods. He looks round, to see that everybody got that.`, `"Then we'll hold to that, the pair of us, and I'll go and see what can be done. You won't like any of it."`], { breath_word: "given" }],
   ["word given, Tomas dead", ABOARD + "kill('tomas', 'fold fixture'); state.crisisPath = 'breath';", "breath_onset", '"The rescued will not', "breath_hub",
@@ -96,7 +96,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
       expectFlags: writes, choiceFlag: choice.flag || {}, inSave: JSON.stringify(snapshotState()).includes(lines[0].slice(0, 24)) };
   });
   // Alive gates: a dead or unrecovered Tomas/Sela/Elias/Mira hides the folded choice (no reply to read).
-  const gates = [["hold_bolts", "tomas", "You'd sign it again?"], ["filters_stencil", "sela", "Luck, then."],
+  const gates = [["hold_bolts", "tomas", '"Would you sign it again?"'], ["filters_stencil", "sela", "Luck, then."],
     ["arc_living_2", "sela", "Ask what she'd like"], ["act3_lethal_elias_order", "elias", "Blow the brace off"],
     ["act3_lethal_mira_board", "mira", "Throw part of the drive away"]].map(([from, who, prefix]) => {
     resetRunState(); ${ABOARD} state.integrity = 60; kill(who, "fold gate fixture");

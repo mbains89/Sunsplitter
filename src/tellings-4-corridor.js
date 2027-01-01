@@ -51,11 +51,11 @@ Nobody says anything to that. Jiro writes the time down, because it's what he do
 
 "There's only one helm," says Vess to you. "So whose is it?"`,
 
-  patch_fails: () => `She has to be turned before the drive is lit. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
+  patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning. The nose leans on the ship, and the ship leans on Deck 4, and Deck 4 has nothing left to lean on.
 
 ${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
-The heading is still good. You can have it, if you want it, and the ring will pay the rest. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
+You can have the planet, if you want it, and the hull will pay for it. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();

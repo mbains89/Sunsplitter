@@ -83,14 +83,14 @@ registerScenes({
 
   patch_fails: {
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
-    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `The ship has to be turned before the drive is lit, and she turns on Deck 4.
+    text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `You've said to go down to the planet. The ship has to be turned to face it before the drive is lit, and all the strain of that comes on Deck 4.
 
-${state.flags.ship_memory === "open_wound" ? "The seam that never got its seal" : "The thin patch"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
+${state.flags.ship_memory === "open_wound" ? "The seam there never got its seal, and it" : "The patch there was cut thin, and it"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
 
-You can still hold the turn. You'd get your heading, and the ring would be open to it. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
+You can still finish the turn. You'd get to the planet, and the hull would be torn open on that side. ${!nearlyAlone() ? `They've all seen the drawing that says so.` : lastOneName() ? `You've both seen the drawing that says so.` : `You've seen the drawing that says so.`}`,
     choices: [
-      { text: "Hold the turn. The hull will be damaged.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
-      { text: "Stop the turn. Find some other way to finish.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
+      { text: "Finish the turn. The hull will tear.", next: "landfall_window", effects: { integrity: -12, cohesion: -4 }, flag: { final: "hold", patch: "failed" } },
+      { text: "Stop the turn. Give up on the planet.", next: "final_choice", effects: { integrity: -3, cohesion: 2 }, flag: { patch: "aborted" } }
     ],
     image: "images/vent.jpg"
   },

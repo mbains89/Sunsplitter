@@ -155,7 +155,7 @@ No one says anything for a bit.`;
       if (isAlive("lena")) t += isAlive("sela")
         ? `\n\n"That's not what that means," says Lena. She has her own coat off already, and she's doing it up on Sela, all the way to the chin. "Nobody sleeps alone tonight. That isn't an invitation. That's what it says in the book."`
         : `\n\n"Nobody sleeps alone tonight," says Lena. "That isn't an invitation. That's what it says in the book."`;
-      if (isAlive("elias")) t += `\n\n"The galley's smallest," says Elias. "One door. I'd use the galley."`;
+      if (isAlive("elias")) t += `\n\n"The galley's smallest," says Elias. "One door. I'd put everybody in there."`;
       t += `\n\nThe vault has its own line, and that hasn't stopped. It's as cold in there as it ever was. You can hear it from here.`;
       return t;
     },
