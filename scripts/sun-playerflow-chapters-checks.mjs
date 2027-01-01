@@ -56,6 +56,8 @@ try {
       return [quiet, chapterOpen(), chapterNow()];
     });
     assert.deepEqual(old, [false, true, 2], `${width}px: an older save goes on, and meets its next break`);
+    await page.tap("#chapter-stop");
+    assert.deepEqual(await page.evaluate(() => [chapterOpen(), document.getElementById("title-screen").classList.contains("hidden")]), [false, false], `${width}px: the way to stop goes to the title`);
     assert.deepEqual(errors, []);
     await context.close();
   }
