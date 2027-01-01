@@ -121,7 +121,7 @@ ${isAlive("mira") ? `Mira: Those were both good. I can only build for one of the
       t += `So they go the long way round. People say "before," and "since," and don't say what.\n\n`;
       const quiet = [
         isAlive("tomas") ? `Tomas has stacked the chairs that he used to put out in the evenings.` : ``,
-        isAlive("amara") ? `Amara talks to the plants, and stops when you come in.` : ``
+        isAlive("amara") ? state.flags.breath_answer === "garden" ? `Amara talks to the empty racks, and stops when you come in.` : `Amara talks to the plants, and stops when you come in.` : ``
       ].filter(Boolean).join(" ");
       if (quiet) t += `${quiet}\n\n`;
       t += `The order holds. You can hear it holding.`;

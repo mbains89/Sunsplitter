@@ -136,7 +136,7 @@ FOR THE JOURNEY, it says. ONE EACH.
 It's activity sheets. There's a maze, and a rocket to color in, and a word search. There are eight crayons to a packet, and a paper hat that says I'M GOING TO THE STARS. There are one hundred and forty thousand and six of them.${isAlive("amara") ? `\n\nAmara sits down on the deck, and laughs until she has to be thumped on the back. Then she's not laughing. "There's a hat for every one of them," she says.` : `\n\nNobody laughs, though it looks for a time as though somebody might.`}`,
     choices: [
       { text: "Take one each. The rest are for the vault.", effects: { cohesion: 6 }, trust: { sela: 4, amara: 4 },
-        reply: () => `It takes a day and a half. For supper everybody wears the hat, and nobody says anything about it. ${isAlive("elias") ? `Elias has done his rocket in black, right up to the lines. It's extremely good.` : `Somebody has done their rocket in black, right up to the lines. It's extremely good.`}` },
+        reply: () => `It takes a day and a half. ${nearlyAlone() ? "You wear the hat to supper, and nothing is said about it." : "For supper everybody wears the hat, and nobody says anything about it."} ${isAlive("elias") ? `Elias has done his rocket in black, right up to the lines. It's extremely good.` : `Somebody has done their rocket in black, right up to the lines. It's extremely good.`}` },
       { text: "It's paper and wax. We can burn it.", effects: { integrity: 4, supplies: 3 }, trust: { mira: 4 },
         reply: `It burns for two weeks, and it keeps the frost off the aft frame. People find that they need to go and check on it. You've kept back one box, and you haven't told anyone what's in it.` }
     ]

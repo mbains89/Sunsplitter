@@ -91,11 +91,11 @@ function bookPinnedLines() {
   if (took("mira")) lines.push(`Mira, it seems, was approached for an exact figure, and supplied one. Three different people have underlined it.`);
   if (took("amara")) lines.push(`For hydroponics the bet was on volume. It was settled from two decks away.`);
   if (took("sela")) lines.push(`Beside Sela's name somebody has written "none of our business." Under it, in another hand: "Agreed." Under that, the odds have been shortened anyway.`);
-  if (took("vess") && state.flags.vess_intimate) lines.push(`Vess bet on herself. It is in her own writing, with a timestamp from her first watch aboard. Nobody has worked out who told her that there was a book.`);
+  if (took("vess") && vessNight()) lines.push(`Vess bet on herself. It is in her own writing, with a timestamp from her first watch aboard. Nobody has worked out who told her that there was a book.`);
   if (state.romance.amara_tomas && isAlive("amara") && isAlive("tomas")) lines.push(`"All three at once." Twenty to one. Somebody put a month of desserts on it, and somebody has been eating very well.`);
   return lines;
 }
-function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who) && (who !== "vess" || state.flags.vess_intimate)).length; }
+function bookPinnedLost() { return ROMANCEABLE.filter(who => state.romance[who] && !isAlive(who) && (who !== "vess" || vessNight())).length; }
 function bookPinnedThere() { return bookPinnedLines().length > 0 || bookPinnedLost() > 0; }
 
 registerScenes({

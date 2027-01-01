@@ -422,13 +422,13 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
       if (isAlive("vess")) {
         t += `Vess is sitting on the deck at the end of the row. "Somebody ought to play them something," she says. "I used to read the manifest out, in the dark. This is better. Same job. Fewer names."\n\n`;
       } else {
-        t += `Nobody will say whose it is. It's on a timer, so that it goes on after they've gone to bed.\n\n`;
+        t += `${nearlyAlone() ? "You never found out whose it was" : "Nobody will say whose it is"}. It's on a timer, so that it goes on after they've gone to bed.\n\n`;
       }
       if (isAlive("sela")) {
         t += `Sela is at the far end of the row with her eyes shut. She's keeping time with one finger.\n\n`;
       }
       if (musicAsked()) return t + `Elias: I can't hear the hull over that. If something goes back here at night, I'll be ten seconds late. So is it on, or off?`; // SUN-WEAKEST-TEN-01
-      t += `People slow down as they go by. Nobody turns it off.`;
+      t += nearlyAlone() ? `You slow down as you go by. You don't turn it off.` : `People slow down as they go by. Nobody turns it off.`;
       return t;
     },
     get choices() {

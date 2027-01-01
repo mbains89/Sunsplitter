@@ -49,7 +49,8 @@ const OPINION_REASONS = [
   [f => f.vault_sacrifice === "future", { lena: -8, tomas: -8, amara: -8, jiro: 4, elias: 4 }, "You kept the vault running, and let the crew go cold."],
   [() => orderedIn("elias", "held the line"), { lena: -14, vess: -6 }, "You let Elias shut that door, and he didn't come out."],
   [() => orderedIn("mira", "finished the repair") || orderedIn("mira", "would not leave the board"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],
-  [() => orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You gave Lena's medicine to the vault."],
+  [f => f.alarm_lena !== "hers" && orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You gave Lena's medicine to the vault."],
+  [f => f.alarm_lena === "hers" && orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You let Lena say no to being treated."],
   [f => f.alarm_lena !== "hers" && orderedIn("lena", "kept working until the clock ran out"), { tomas: -14, elias: -14, sela: -8 }, "You let Lena work until it killed her."],
   [() => orderedIn("tomas", "went back for the living and did not return"), { amara: -14, lena: -6 }, "You let Tomas go out to the garden, and he didn't come back."],
   [() => orderedIn("tomas", "refused the order and paid for it"), { amara: -14, lena: -6 }, "You shut a door on two people, and Tomas went back for them."],
@@ -77,7 +78,7 @@ function opinionOf(who) { const score = opinionScore(who); return OPINION_LEVELS
 function opinionAtLeast(who, level) { const names = OPINION_LEVELS.map(([name]) => name); return names.indexOf(opinionOf(who)) >= names.indexOf(level); }
 const isWary = who => !opinionAtLeast(who, "unsure"), trustsYou = who => opinionAtLeast(who, "trusts");
 // `requires: { opinion: { elias: "trusts" } }` on a choice: it's there, and shut, with this under it (meetsRequirements, src/engine.js).
-function opinionRefusal(who) { return `${crewFirstName(who)} won't do this for you.`; }
+function opinionRefusal(who) { return `${crewFirstName(who)} is wary of you, and won't do this.`; }
 
 // ─── Their page, and the line after an order ───
 
@@ -121,8 +122,8 @@ function whoIsWithYou() {
   const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
   const are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
-  const rest = no.slice(1);
-  return [(sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`) + (rest.length ? ` ${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no.` : ``),
+  const rest = no.slice(1), near = closestLiving(), came = near && !near.away && !homeLastOrderLine(near); // somebody has just come over to you (beforeLastOrderLine)
+  return [(sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody ${came ? "else is" : "is"} standing very near you.`) + (rest.length ? ` ${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no.` : ``),
     LAST_ORDER_NO[no[0]]].join("\n\n");
 }
 function whyNotAsk() {

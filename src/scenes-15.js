@@ -32,7 +32,7 @@ registerScenes({
 
 Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`; // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered the ship through it
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
-      t += `\n\nJiro: Going down needs supplies at ten, six of us, most of a hull and most of a vault. ${f.vault_sacrifice === "living" ? `Ours isn't most of a vault.` : `I've written it down, so nobody has to find it out on the day.`}`;
+      t += `\n\nJiro: Going down needs ten percent in the stores, over a third of a hull, two thirds of a vault, and six of us who'll do as you say. ${f.vault_sacrifice === "living" ? `And the restart package, which we burned.` : `It's all written down.`}`;
       if (isAlive("lena")) {
         t += `\n\nLena: He did my math as well. Ninety to a hundred and twenty days, and he refused to give me the kind number.`;
       }

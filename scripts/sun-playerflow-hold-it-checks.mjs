@@ -78,10 +78,10 @@ else {
       }
     };
 
-    await start("act2_tether_hand_elias"); assert.equal(await page.locator("#hold-it").getAttribute("aria-hidden"), "true"); assert.match(await page.locator("#hold-how").innerText(), /pulling down/);
+    await start("act2_tether_hand_elias"); assert.equal(await page.locator("#hold-it").getAttribute("aria-hidden"), "true"); assert.match(await page.locator("#hold-how").innerText(), /Pull down/);
     await take(); await page.clock.runFor(500); await send("touchEnd"); await page.clock.runFor(6000); assert.equal(await at(), "act2_tether_hand_elias", "a tap isn't a hold");
     const first = await take(); await page.clock.runFor(4000); await work(1000, "up"); assert.equal(await page.evaluate(() => holdNow.held), 0, "a thumb that lies still, or goes the wrong way, brings in line"); await send("touchEnd");
-    await take(); await work(4200); const later = await pad.boundingBox(); assert.match(await line(), /swing/); assert.match(await page.locator("#hold-how").innerText(), /side to side/);
+    await take(); await work(4200); const later = await pad.boundingBox(); assert.match(await line(), /swing/); assert.match(await page.locator("#hold-how").innerText(), /Slide your thumb/);
     assert.ok(Math.abs(first.y - later.y) < 1 && Math.abs(first.height - later.height) < 1, `the pad moved ${first.y - later.y} px from under the thumb`);
     await send("touchEnd"); await page.clock.runFor(1500); assert.match(await line(), /Take hold again/); assert.equal(await at(), "act2_tether_hand_elias");
     await take(); await work(600); await send("touchCancel"); await page.clock.runFor(9000); assert.equal(await at(), "act2_tether_hand_elias", "the phone took it away");

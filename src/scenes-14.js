@@ -15,7 +15,7 @@ registerScenes({
       remember("Committed the correction burn on unverified blister telemetry.");
     },
     text: () => {
-      let t = `The numbers are eleven days old, and nobody has checked them. The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and you wait, out of habit, for it to come up again.`;
+      let t = `The numbers are eleven days old, and nobody has checked them. The burn lasts for ninety seconds. The needle for the landing fuel goes down, and you wait, out of habit, for it to come up again.`;
       if (isAlive("mira")) {
         t += `\n\nMira does the sums anyway, afterward. She looks at the answer for a moment, and closes the page. She gives you time to ask her. You don't.`;
       }
@@ -35,7 +35,7 @@ registerScenes({
     text: () => {
       let t = `Mira: I'm ninety-four percent sure of the heading. I've looked for the other six, and I can't find them.
 
-The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`;
+The burn lasts for ninety seconds. The needle for the landing fuel goes down, and it stays down.`;
       if (isAlive("tomas") && state.recovered.tomas) {
         t += `\n\nTomas: You spent it. I'll remember what it cost every time we all sit down to eat. I'll try not to say so every time.`;
       }

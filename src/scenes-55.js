@@ -17,7 +17,7 @@ registerScenes({
         : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       // SUN-SIX-SCENES-OUT-01: what custody_onset used to say on a screen of its own.
       t += `The pipe that takes the heat away is full. The vault is climbing a degree a shift. The embryos will just stop being any good, one row after another.\n\n`;
-      if (isAlive("amara")) t += `Amara: The easy way is through the ring, and the ring's where we sleep. You'll say it to our faces, Commander.\n\n`;
+      if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. It's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. You'll say it to our faces, Commander.\n\n`;
       if (isAlive("mira")) t += `Mira: I could cut the junction outside. It's forty minutes, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It takes two people at the doors, and the doors have one key. I am not making an offer.\n\n`;
       t += crisisWayLines("custody") || (isAlive("elias") ? { // SUN-CRISIS-BRANCHES-01
@@ -201,7 +201,7 @@ registerScenes({
     },
     text: () => {
       let t = `The heat goes out of the walls a little at a time. The pipes tick all night. `;
-      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. ${visibleLivingCrewCount() ? "The people have burned hands." : "You have burned hands."}\n\n`;
+      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. ${!nearlyAlone() ? "The people have burned hands." : lastOneName() ? "You've both burned your hands." : "You have burned hands."}\n\n`;
       else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She goes about with both hands inside her jacket.\n\n`;
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela has the second key. You can't open the vault by yourself any more, and neither can she.\n\n`;
@@ -225,7 +225,7 @@ registerScenes({
       return t;
     },
     choices: [
-      { text: "Return to the crew.", next: "prom_vent" }
+      { get text() { return visibleLivingCrewCount() ? "Return to the crew." : "Go back to work."; }, next: "prom_vent" }
     ]
   }
 });

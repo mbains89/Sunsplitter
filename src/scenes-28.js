@@ -202,14 +202,16 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       const holdOffered = state.flags.patch !== "aborted";
       // SUN-LAST-SUPPER-01: somebody who asked for another course answers the order (orderAnswer, src/scenes-116.js). Turning
       // back has turn_count for that, and going hungry for the landing is answered at the table.
+      // SUN-NEW-PLAYERS-01: the button says what landfallSaid() has just said.
+      const noLanding = landfallObstacle(order.cost) ? " You can't land there." : "";
       if (!holdOffered) {
         // no hold option after an aborted burn
       } else if (order.by === "jiro") {
-        opts.push({ text: committed ? "Keep going to the planet." : "Set a course for the planet.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro", reply: orderAnswer("hold") });
+        opts.push({ text: (committed ? "Keep going to the planet." : "Set a course for the planet.") + noLanding, next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 30 }, supplies: { min: 10 } }, lean: { future: 3 }, alive: "jiro", reply: orderAnswer("hold") });
       } else if (order.by === "mira") {
-        opts.push({ text: committed ? "Keep going to the planet. Mira can nurse the drive." : "Set a course for the planet. Mira can nurse the drive.", next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
+        opts.push({ text: (committed ? "Keep going to the planet. Mira can nurse the drive." : "Set a course for the planet. Mira can nurse the drive.") + noLanding, next: holdNext, flag: { final: "hold" }, requires: { integrity: { min: 28 }, supplies: { min: 10 } }, lean: { future: 2 }, alive: "mira", reply: orderAnswer("hold") });
       } else {
-        opts.push({ text: committed ? "Keep going to the planet anyway. You're short of hands, and it'll be rough." : "Set a course for the planet anyway. You're short of hands, and it'll be rough.", next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
+        opts.push({ text: (committed ? "Keep going to the planet anyway. You're short of hands, and it'll be rough." : "Set a course for the planet anyway. You're short of hands, and it'll be rough.") + noLanding, next: holdNext, flag: { final: "hold" }, effects: { integrity: -4, cohesion: -3 }, requires: { integrity: { min: 35 }, supplies: { min: 12 } }, lean: { future: 2 }, reply: orderAnswer("hold") });
       }
       // SUN-NEW-PLAYER-01: a crew that holds together can land on empty stores. Offered only when the stores are all that
       // is in the way, and it pays with what is left of them.
@@ -238,9 +240,9 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       // SUN-TURN-BACK-01 (L-066): redirects to the last scene of another ending unless The Way Back is ahead.
       opts.push({ text: "Turn round. Go back to Earth.", next: "turn_count", flag: { final: "turn" }, requires: { integrity: { min: 24 } } });
       if (!state.flags.last_tx_spent) {
-        opts.push({ text: "Send one last message, and go quiet.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
+        opts.push({ text: "Send one last message, and go quiet. You stay aboard, and drift.", next: "last_warm", flag: { final: "transmission" }, requires: { integrity: { min: 20 } }, reply: orderAnswer("transmission") });
       }
-      opts.push({ text: `${nearlyAlone() ? "Keep going" : "Keep them alive"}, a day at a time. No destination.`, next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
+      opts.push({ text: `${nearlyAlone() ? "Keep going" : "Keep them alive"}, a day at a time. Save the fuel, and go nowhere.`, next: "circle_count", flag: { final: "endure" }, lean: { living: 2 }, reply: orderAnswer("endure") });
       // SUN-ENDINGS-EARNED-01: the form with the figures on it used to stand in front of every last order. Read it or don't.
       if (!state.flags.form && holdOffered) opts.push({ text: "First, look back at what you ordered, and who's left.", next: "reckon_summary" });
       return opts;

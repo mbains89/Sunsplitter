@@ -29,7 +29,7 @@ function wordNow(who) {
   const f = state.flags, trust = state.trust[who], start = freshState().trust[who], settled = !!(f.signal || f.vault_sacrifice);
   return {
     f, alive: isAlive, gone: name => state.dead.includes(name) && !wordJust(WORD_DEATHS, 4),
-    love: !!state.romance[who] && !wordJust(WORD_PRIVATE, 3), broken: state.promises[who] === "broken", kept: state.promises[who] === "kept",
+    love: !!state.romance[who] && !closeCold(who) && !wordJust(WORD_PRIVATE, 3), broken: state.promises[who] === "broken", kept: state.promises[who] === "kept",
     close: trust >= start + 20, wary: trust <= start - 12,
     // The lower ring, from the radio signal on: by then everybody has had some days with it.
     vented: f.crisis === "vent" && settled,

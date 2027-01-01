@@ -49,11 +49,13 @@ function dryHere(kind) {
 let dryWarned = ""; // the warning on this screen. Free time shows one paragraph of its scene, and then it's this one (src/free-time.js)
 function dryText(id, raw, resumed) {
   dryWarned = "";
+  if (!resumed) delete state.flags.dry_now;
   if (!DRY_TOLD_IN.includes(id)) return raw;
-  const told = dryToldOf(), low = Object.keys(DRY).filter(kind => dryOpen(kind) && state[DRY[kind].stat] <= DRY_WARNS_AT);
-  const kind = low.find(key => !told.includes(key)) || resumed && low[0];
-  if (!kind) return aheadText(id, raw, resumed);
-  if (!told.includes(kind)) state.flags.dry_told = [...told, kind].join("-");
+  const now = state.flags.dry_now; // after Continue: the one that stood on this screen, or none
+  if (resumed) return now ? beforeQuestion(raw, dryWarned = AHEAD[now] ? AHEAD[now].says() : dryWarning(now)) : raw;
+  const told = dryToldOf(), kind = Object.keys(DRY).find(key => dryOpen(key) && state[DRY[key].stat] <= DRY_WARNS_AT && !told.includes(key));
+  if (!kind) return aheadText(id, raw);
+  Object.assign(state.flags, { dry_told: [...told, kind].join("-"), dry_now: kind });
   return beforeQuestion(raw, dryWarned = dryWarning(kind));
 }
 // SUN-FAIR-NUMBERS-01: two things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
@@ -73,11 +75,11 @@ const AHEAD = {
         : `Somebody has written on the board, under the planet: TO LAND, HULL ${LANDING_TAKES.integrity}, CREW ${LANDING_TAKES.cohesion}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
   } }
 };
-function aheadText(id, raw, resumed) {
+function aheadText(id, raw) {
   if (!bigRun()) return raw;
-  const told = flagList("told_ahead"), due = Object.keys(AHEAD).filter(key => AHEAD[key].due(id)), key = due.find(one => !told.includes(one)) || resumed && due[0];
+  const told = flagList("told_ahead"), key = Object.keys(AHEAD).find(one => AHEAD[one].due(id) && !told.includes(one));
   if (!key) return raw;
-  if (!told.includes(key)) state.flags.told_ahead = [...told, key].join("-");
+  Object.assign(state.flags, { told_ahead: [...told, key].join("-"), dry_now: key });
   return beforeQuestion(raw, dryWarned = AHEAD[key].says());
 }
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
@@ -109,8 +111,12 @@ const DRY_CAUSES = {
   food: [["crisis", "lent", 12, "spent the stores on getting two people out of the lower ring"], ["signal", "light", 10, "left a week of food out there for a voice on the radio"], ["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["vault_sacrifice", "behind", 10, "let the stores in the ring freeze"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
     ["feedstock", "seal", 8, "sealed the hull with what could have been food"], ["crisis", "self", 8, "used up the stores getting people out of the lower ring"], ["priority", "repairs", 6, "put the repairs first"], ["vault_sacrifice", "future", 4, "kept the vault warm, and let the rest of the ship go short"]]
 };
+// Not when the crew carried the price of it for you (src/ask-the-crew.js): that order took nothing. The Backlog has which of the two it was.
+function dryCarried(flag, answer) {
+  return Object.entries(ASK_THE_CREW).some(([id, ask]) => ask.as({ flag: { [flag]: answer } }) && runBacklog.entries.some(entry => entry.s === id && entry.c === ask.text));
+}
 function dryCause(kind) {
-  const [first, second] = DRY_CAUSES[kind].filter(([flag, answer]) => state.flags[flag] === answer);
+  const [first, second] = DRY_CAUSES[kind].filter(([flag, answer]) => state.flags[flag] === answer && !dryCarried(flag, answer));
   return first ? `\n\nSome of this is your doing. You ${first[3]}${second ? `, and you ${second[3]}` : ``}.` : "";
 }
 // SUN-WORN-SHIP-01: the two endings where the crew stays together come whatever the hull is, so they say what it's like to live on what is left, and which order

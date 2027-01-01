@@ -31,8 +31,8 @@ function ringReturnText() {
       vote: `Somebody has brought the tin of sweets from the galley shelf. It goes round, and it comes back to Sela last, with one in it. Nobody says anything about that.\n\n`
     }[state.flags.stores] || ``;
     t += state.flags.priority === "repairs"
-      ? `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was only small, because of the seals. She sounds almost disappointed.\n\n`
-      : `Something else let go, twenty minutes afterward, the way Mira had said that it would. It was two decks up, and it was big.\n\n`;
+      ? `Another seal let go, twenty minutes afterward. Mira had said that one would. It was only a small one, because of the repairs you ordered. She sounds almost disappointed.\n\n`
+      : `Another seal let go, twenty minutes afterward. Mira had said that one would. It was two decks up, in an empty section, and it was big.\n\n`;
   } else if (/^slept_/.test(state.flags.ring || "") && ringBothInside()) {
     // SUN-OTHER-SIDE-01: everybody's air, by who slept through it. It's only met in a run told the first way, so it has one telling.
     const ask = ["lena", "mira"].filter(isAlive).map(crewFirstName);

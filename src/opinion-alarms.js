@@ -2,7 +2,7 @@
 // SUN-OPINIONS-01 and SUN-OPINIONS-02 (L-113): what somebody's opinion of you does in their own late emergency. Elias at Station B-four, Lena's red line,
 // Mira's welded switch, Tomas's annex. SUN-OPINIONS-03: and in the alarms of the other four (scenes-148.js), at the end of this file. In each of them:
 //   - somebody who trusts you (trustsYou) tells you of a way out that they'd tell nobody else, and says so in the text;
-//   - somebody who's wary of you (isWary) won't do the one thing that only they can do. The order is there, and shut, with "Mira won't do this for you.";
+//   - somebody who's wary of you (isWary) won't do the one thing that only they can do. The order is there, and shut, with "Mira is wary of you, and won't do this.";
 //   - nobody dies of it. If their refusal would leave nothing that you can pay for (leftWithNothing), there's one more way, for what there is.
 // The scenes are in scenes-19, 21, 23 and 24, their other tellings, and late-alarms.js. A new price for a big run goes in BIG_NUMBERS (big-orders.js).
 // STATE WRITES, by choice: alarm_elias ("kept" | "pulled" | "shut"), alarm_lena ("half" | "herself"), alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less").

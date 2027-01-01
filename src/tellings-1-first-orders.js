@@ -329,7 +329,7 @@ ${mira ? `Mira: I can make one of them all right, the vault or the bunks.` : `Th
     if (isAlive("mira")) t += `\n\nMira: Worst first. No destination, and no main drive. The breach on Deck 3 has a patch on it${weak ? `, and the edges are lifting` : ``}. Life support's at ${life} percent${f.vault_priority === "living" ? `, and some of that is the vault's` : f.vault_priority === "future" ? `, and the vault has its share` : ``}. There's food and water for ${weeks} weeks, if we're strict.`;
     else t += `\n\nSomebody has copied the rest of it off the board onto the wall, with the worst first. There's no destination. There's no drive. Life support is at ${life} percent. There's food for ${weeks} weeks, if you're strict.`;
     if (elias) {
-      t += `\n\nElias: There's no ship behind us. ${f.elias_power === "high" ? `I've done the roster.` : f.elias_power === "limited" ? `Is there a roster?` : `I've looked.`}`;
+      t += `\n\nElias: There's no ship behind us. ${f.elias_power === "high" ? `I've done the roster.` : f.elias_power === "limited" ? opensOtherwise() ? `You've got the roster. I've kept the ruler.` : `Is there a roster?` : `I've looked.`}`;
     }
     const list = lena && f.lena_authority === true ? `The treatment list's up, with only my name on it. ` : lena && f.lena_authority === false ? `I've brought the treatment list, and a pen for you. ` : ``;
     if (terms && terms.promise) {

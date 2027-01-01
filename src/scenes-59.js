@@ -119,6 +119,12 @@ You pull her up and she goes up the wall as if she weighed nothing, strong and q
 Vess thinks about it. "Two out," she says. "Two in."`
 };
 
+// Who can be asked. Not somebody with an arm in a sling, strapped ribs or bandaged hands after the late crisis (src/scenes-144.js, src/scenes-141.js).
+function outsideCrew() {
+  const hurt = postsHurt().map(at => at.who);
+  return LIVING_CREW_KEYS.filter(who => OUTSIDE[who] && isAlive(who) && !(who === "amara" && state.promises.amara === "broken") && !pressHands(who) && !(["lena", "elias", "tomas", "sela"].includes(who) && hurt.includes(who)));
+}
+
 // The person outside with you, or "" when they can no longer be there.
 function outsideCompanion() {
   const who = state.flags.outside_with;
@@ -139,7 +145,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = LIVING_CREW_KEYS.filter(who => OUTSIDE[who] && isAlive(who) && !(who === "amara" && state.promises.amara === "broken")).map(who => ({
+      const opts = outsideCrew().map(who => ({
         text: `Ask ${crewFirstName(who)}.`, next: "outside_hull", alive: who, flag: { outside_with: who }
       }));
       opts.push({ text: "Not this shift. Leave it on the board.", next: "act3_spine_next", flag: { outside_with: "none" } });

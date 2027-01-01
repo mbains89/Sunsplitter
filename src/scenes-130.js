@@ -228,6 +228,7 @@ const HANDS_PAST = {
       ["ring", f => handsRing(f) === "mask_sela", `Amara: You'd one mask in there, and you gave it away. I was on the floor, and I saw you do it. I'm voting for that, love. Is there a hand for that?`]
     ],
     jiro: [
+      ["burn", () => gaveOther("askhim"), `Jiro: You asked me for my numbers before you used them. Nobody had ever asked. I've got no complaints.`], // other-orders.js
       ["burn", f => f.margin_committed && !f.burn_unverified && !f.margin_spent_extra, `Jiro: You had my numbers checked before you used them. Nobody had ever checked them. I've got no complaints.`],
       ["found", () => true, `Jiro: You had fuel for something else. You spent it on somebody who might have been dead. I've tried to put my hand up. It won't go.`]
     ],

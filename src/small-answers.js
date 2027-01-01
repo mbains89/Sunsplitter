@@ -113,7 +113,8 @@ const SMALL_ANSWERS = {
     moved: `"I told you how long I've got, and you had somewhere to be," says Lena. "Look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
     lights: `"Somebody blinked the lights," says Jiro. "I'd been sending that for nineteen days, and I hadn't worked out what to do if it came back."`,
-    going: `"I heard cutting," says Jiro. "I had it in the log as debris, and then the debris asked me to stand back."` } },
+    // Not where he has been told: he held a page up to the window before the torch was lit (trouble_page), or he had an answer or a hose through the wall, or Mira asked him for his heading (other-orders.js).
+    get going() { return state.flags.blister_trouble === "page" && state.flags.blister_end || ["tapped", "air"].includes(state.flags.blister_end) || gaveOther("askhim") ? `"I'd worked out that nobody was coming," says Jiro. "I'd checked it twice. So I was wrong by one ship."` : `"I heard cutting," says Jiro. "I had it in the log as debris, and then the debris asked me to stand back."`; } } },
   trays: { who: ["tomas"], at: ["tomas_break"], place: "last", lines: { // act2_tether_dock
     rows: `"You let me show you every row, the day I came aboard," he says. "Nobody hurried me. That's why it's you I've come to with this."`, // rows and soil: SUN-TALK-AGAIN-02
     soil: `"You had your hands in the soil before you'd said a word to me," he says. "That's why it's you I've come to with this."`,
@@ -302,7 +303,7 @@ const SMALL_ANSWERS = {
   chart: { who: ["lena"], at: ["corridor", "offshift_open"], value: () => ({ true: "both", unknown: "unsaid", false: "never" })[String(state.flags.pregnancy_risk)] || "", lines: { // pregnancy_check
     both: `There's a drawer in medbay with no label on it. "That's for anybody who's pregnant," says Lena, and she shuts it with her knee. "Whether they want to be or not. Nobody has needed it yet. If anybody does, they'll tell you themselves, or they won't."`,
     unsaid: `"I'm not asking," says Lena, in the corridor. "I'm only saying that I keep the hatch open until ten. I kept it open until ten yesterday as well."`,
-    get never() { const who = chartWho(); return who && !(state.flags.quarrel && !state.flags.mend) ? { who: [who], text: `${crewFirstName(who)} has started to leave you the warm side of the bed. She hasn't said why, and you haven't asked.` } : ""; } } },
+    get never() { const who = chartWho(); return who && !closeCold(who) && !(state.flags.quarrel && !state.flags.mend) ? { who: [who], text: `${crewFirstName(who)} has started to leave you the warm side of the bed. She hasn't said why, and you haven't asked.` } : ""; } } },
   shelves: { who: ["amara"], at: ["course_open", "corridor"], value: smallStores, lines: {
     thin: `Supper is mostly hot water now. "Tonight it's consommé, love," says Amara. "Don't go looking for the bottom of the bowl. You'll find it."`,
     bare: `The shelves in the stores have been wiped down. There's nothing on them. "I've got us down for tea," says Amara. "I haven't got us down for anything to go with it, love."` } },

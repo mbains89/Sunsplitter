@@ -170,8 +170,9 @@ Change order 4417 brings the launch forward. Change order 4491 brings it forward
     if (hat === "future") return `The vault comes back up, and the number holds. In the ring the pipes tick for a while as they cool, and then they stop ticking. People go and get their other blankets.`;
     if (hat === "split") return `You give half to each. Both of the numbers go down, and both of them stop, a little lower than you could have stood if there'd been only one.`;
     const pri = f.vault_priority || "both", mira = isAlive("mira"), elias = isAlive("elias");
-    const tried = { cut: "Everything's turned down already. ", burn: "There are no capacitors left to burn. ", risk: "I looked for a third way. " }[f.power] || "";
+    const tried = { cut: "Everything's turned down already. ", burn: "There are no capacitors left to burn. ", risk: behindOpen() ? "" : "I looked for a third way. " }[f.power] || "";
     let t = `The power has failed in two places: the vault, and the ring where you all live. ${mira ? `Mira has a hand on each breaker.\n\nMira: ${tried}I can bring one back. Save the vault, and we're cold and dark for good. Save the ring, and some of the embryos are gone.` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
+    t += mira ? `\n\nMira: If it's the ring, the restart package goes in the burner. That was going to be a town. With it gone, we never land.` : `\n\nIf it's the ring, the restart package goes in the burner. That was going to be a town. With it gone, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
     if (f.embryo_ceiling === "lowered") t += `\n\nYou signed for a lower number in the vault, a while ago. Whatever goes now comes off that.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths. SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
     const amara = isAlive("amara") && `Amara: ${{
@@ -182,12 +183,13 @@ Change order 4417 brings the launch forward. Change order 4491 brings it forward
     const voices = [elias && `Elias: First row in the vault's gone amber. That's sixty of them. Now the second.${f.elias_power === "high" ? " You had me keep this ship quiet. This is what it was quiet for." : ""}`,
       isAlive("lena") && !told && `Lena: It's two degrees down here in the bunks. ${{
         vent: "There are two that nobody's going to sleep in. I don't want a third.",
-        cut: ringBothInside() ? "The two that you cut out of that wall are in one. They're breathing slower than I am." : "I can see my breath.",
-        self: ringBothInside() ? "The two that you went in and fetched are in one. They're breathing slower than I am." : "I can see my breath."
+        cut: ringBothInside() ? "Amara and Sela are sharing one, since you cut them out of that wall. They're breathing slower than I am." : "I can see my breath.",
+        self: ringBothInside() ? "Amara and Sela are sharing one, since you fetched them out. They're breathing slower than I am." : "I can see my breath."
       }[f.crisis] || "I've got people in one of them, under everything I own. They're breathing slower than I am."}`, !told && amara].filter(Boolean).slice(0, 2);
     t += voices.map(line => `\n\n${line}`).join("");
     t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've always said that the living come first.` : `\n\nYou've kept them both going until now.`;
-    return `${t}\n\n${mira ? `Mira: ${elias ? "Stop counting, Elias. " : ""}The vault, or the ring?` : `Which one do you bring back?`}`;
+    if (behindOpen()) t += `\n\nMira: Or there's the gap at the back of the vault, where its heat comes out. It's a meter wide, and it's thirty-one degrees. We'd all fit.`; // SUN-BEHIND-VAULT-01
+    return `${t}\n\n${mira ? `Mira: ${elias ? "Stop counting, Elias. " : ""}${behindOpen() ? `The vault, the ring, or the gap?` : `The vault, or the ring?`}` : `Which one do you bring back?`}`;
   },
 
   // SUN-SECOND-TELLING-02: the boots first, or the needle first.,
@@ -445,6 +447,7 @@ ${mira ? `Mira: ${{
       burn: "There aren't any more capacitors. ",
       risk: "There isn't a clever way round this. "
     }[f.power] || ""}I can save one. If it's the vault, the ring stays cold and dark for good. If it's the ring, some of the embryos are gone.` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
+    t += mira ? `\n\nMira: I can heat the ring, but only by burning the restart package. Nobody starts a town without one, so we'd never land.` : `\n\nYou can heat the ring, but only by burning the restart package. Nobody starts a town without one, so you'd never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
     if (f.embryo_ceiling === "lowered") t += `\n\nYou'd already signed for a lower figure in the vault. Whatever goes today goes from that.`;
     // SUN-GRIPPING-ALARMS-01: Elias in the doorway of the one, and Lena in the other. SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
     const told = smallWaits("months"); // as in the second telling

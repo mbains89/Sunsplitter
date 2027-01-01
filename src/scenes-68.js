@@ -30,10 +30,10 @@ const knockAboard = () => Object.keys(crew).filter(isAlive).length + 1;
 // SUN-MORE-PLACES-01: one line for the first quiet walk after the crises (spine_late). Text only.
 function morePlacesLateLine() {
   const f = state.flags;
-  if (f.knock === "stores") return `Halfway along, there's a knock from inside the store. Three, and then one. You stand and look at the door. It's the pipes. You've all agreed that it's the pipes.`;
-  if (f.customs === "all" || f.customs === "signed") return `The form from the customs post is on the wall outside the vault, in a frame that somebody has made out of cable clips. Somebody has also dusted it.`;
+  if (f.knock === "stores") return `Halfway along, there's a knock from inside the store. Three, and then one. You stand and look at the door. It's the pipes. ${nearlyAlone() ? "You've decided" : "You've all agreed"} that it's the pipes.`;
+  if (f.customs === "all" || f.customs === "signed") return nearlyAlone() ? `The form from the customs post is still on the wall outside the vault. You've dusted it.` : `The form from the customs post is on the wall outside the vault, in a frame that somebody has made out of cable clips. Somebody has also dusted it.`;
   if (f.suite === "bath" || f.suite === "night") return `There's a white robe with a heart on the pocket hanging outside the galley. There is a list next to it, for whose turn it is.`;
-  if (f.sail && f.sail !== "silent") return `Someone has worked out how many weeks she has to go, the woman with the sail, and chalked it up by the bridge hatch. Somebody else has been keeping it up to date.`;
+  if (f.sail && f.sail !== "silent") return nearlyAlone() ? `You've worked out how many weeks she has to go, the woman with the sail, and chalked it up by the bridge hatch. You keep it up to date.` : `Someone has worked out how many weeks she has to go, the woman with the sail, and chalked it up by the bridge hatch. Somebody else has been keeping it up to date.`;
   return "";
 }
 

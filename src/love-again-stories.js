@@ -125,7 +125,7 @@ ${[isAlive("elias") && `Elias comes in for a tray. He looks at the floor, and th
     replies: [
       () => {
         const rest = livesOthers("amara");
-        return [{ who: "amara", text: `"That's where I am," says Amara. She doesn't move. You lie down and try to push her over, and she holds on to a rack. ${rest.length > 1 ? `People come in for their trays, and step over the two of you, and give their opinions. ` : rest.length ? `${crew[rest[0]].first} steps over the two of you to get at a tray, and takes Amara's side. ` : ``}"It's drafty, and you'd have the cat on you," she says. In the end you're let have the window until Sunday.` }];
+        return [{ who: "amara", text: `"That's where I am," says Amara. She doesn't move. You lie down and try to push her over, and she holds on to a rack. ${rest.length > 1 ? `People come in for their trays, and step over the two of you, and give their opinions. ` : rest.length ? `${crew[rest[0]].first} steps over the two of you to get at a tray, and takes Amara's side. ` : ``}"It's drafty, and you'd ${state.flags.cat ? `have the cat on you` : `have somebody's feet on you`}," she says. In the end you're let have the window until Sunday.` }];
       },
       [{ who: "amara", text: `She's quiet for so long that you lift up your head to look. "I went up those stairs for eleven years with one hand on the wall," says Amara, to the ceiling. "Everybody who ever came to see me said that somebody ought to do something." She reaches out to where the stairs are, and puts down one bean. "There," she says. "That's your lamp."` }],
       [{ who: "amara", text: `Amara sits up. "No," she says. "There isn't." She winds the string in round her hand, one wall at a time. She picks up the beans as well, because they can be eaten. "I know that there isn't, love. I'd got as far as the bed," she says. "You could have told me on the stairs."` }]
@@ -291,6 +291,7 @@ She has a form on her knee. It's the one for the end of a watch. She has put the
     text: first => loveSwap(first, [
       [/It's the end of Sela's evening with the lamp\.[^\n]*\n\nSela: The ritual is finished\.[^\n]*/, `The lamp goes down to amber. That's when people say good night to her, and find their cups, and go. Sela gets up, and shuts the hatch, and comes back. She sits down a good deal closer than she was.\n\nSela: That was for the ship. This is not. I will talk in the usual way now.`],
       [/Sela: There was one night, and afterward[^\n]*/, `Sela: We had one night, and since then we have both been very polite about it. I would like you to know that I was not being polite at the time.`],
+      [/Sela: Neither of us has asked the other for a vow\.[^\n]*/, `Sela: I have been very polite with you, some of the time. I was not being polite on the first night. I would like you to know that.`],
       [/She starts on another sentence[^\n]*\n\nSela: I have one that I do not say\.[^\n]*/, `She takes a breath, as if she were going to say something long. Then she lets it go again.\n\nSela: There was a sentence there. I do not say that one. Is there anything that you would like to ask me?`]
     ])
   }] },
@@ -381,7 +382,7 @@ Mira has turned right round in her chair, and stopped pretending not to listen. 
   vess_item_two: {
     text: () => `There's a strip of tape down the middle of the chair. It wasn't there yesterday.
 
-"Item two," says Vess. "I've been doing trials. I can get all of me on to this half of it, if I breathe out." She shows you. She nearly can. "${state.flags.vess_intimate ? `I said that I wouldn't ask again, and I haven't. I've only put down tape.` : `You said yes to me, and it's been pending ever since. I didn't want to nag. So I've put down tape.`}"
+"Item two," says Vess. "I've been doing trials. I can get all of me on to this half of it, if I breathe out." She shows you. She nearly can. "${state.flags.vess_intimate ? `I said that I wouldn't ask again, and I haven't. I've only put down tape.` : vessNight() ? `I'm not asking. I've only put down tape.` : `You said yes to me, and it's been pending ever since. I didn't want to nag. So I've put down tape.`}"
 
 She breathes in again, and there she is on both halves.
 

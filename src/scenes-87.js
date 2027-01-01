@@ -102,7 +102,7 @@ function livesPhaseChoice(next) {
 function livesWayRemains(who) {
   const way = state.flags["way_" + who];
   return {
-    lena: { mira: ` She went on for as long as she did with a pint of everybody in her.`, amara: ` She went on for as long as she did with a pint of everybody in her.` },
+    lena: { mira: ` Everybody aboard gave her a pint of blood, and it bought her some more time.`, amara: ` Everybody aboard gave her a pint of blood, and it has bought her more time.` },
     tomas: { jiro: ` He came back from the annex collar with nine seconds of air, because somebody was reading to him.`, sela: ` He came back from the annex collar on thirty-one breaths, said over and over.` },
     elias: { vess: ` He came out of Station B-four with one mask between two people, and logged it as two exits.`, amara: ` He came out of Station B-four because Amara had weighed the beans.` },
     mira: { jiro: ` She let the two clocks agree, once, and it kept her out of the bay.`, amara: ` She mended a drive with a wooden spoon.`, sela: ` She burst every light on the ship so as not to go into one room.` }

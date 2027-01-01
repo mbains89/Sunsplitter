@@ -335,9 +335,10 @@ const NUMBER_WORDS = "none one two three four five six seven eight nine ten elev
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // up to a hundred
 function landfallSaid(cost, need) {
-  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !(why === "willing" && isWary("jiro")), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
+  // Somebody else reads it out when Jiro is wary of you: on the same screen he asks for that (LAST_ORDER_NO, src/opinions.js).
+  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !isWary("jiro"), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
-  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}It would be a heading, and not a landing.`;
+  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
   return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }
@@ -470,10 +471,10 @@ function buildLandfallRouteText(shape, planet) {
     : f.landfall_first === "dead" ? `${dead.length > 1 ? `The first words spoken on this world were the names of people who did not reach it. They were let through the hatch ahead of you, one at a time.` : `The first word spoken on this world was the name of somebody who did not reach it. ${dead[0]} went through the hatch ahead of you.`}\n\n`
     : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
   const many = numberWord(visibleLivingCrewCount() + 1);
-  text += endingTold([`There's enough left in the vault to begin with, and there are ${many} of you to begin it.`, `There are ${many} of you, and there's enough left in the vault to make a start.`,
+  text += state.embryos >= 100 ? `There's a full vault to begin with, and there are ${many} of you to begin it.` : endingTold([`There's enough left in the vault to begin with, and there are ${many} of you to begin it.`, `There are ${many} of you, and there's enough left in the vault to make a start.`,
     `You counted what's left in the vault, and then you counted heads. It's enough to begin with, and there are ${many} of you to do it.`]);
   if (shape === "future") text += ` When there was only power for the vault or the people, you gave it to the vault, and people were cold for a long time. Now they're carrying it down the ramp, a rack at a time, by hand. Nobody lets anybody hurry.`;
-  else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and they're both thin.`;
+  else if (shape === "split") text += ` You tried to keep both of them going, all the way out. They're both here, and ${state.embryos < 100 ? `they're both` : `only one of them is`} thin.`;
   const after = [ledEndingLine(), crisisAfterLine(true)].filter(Boolean).join(" "); // ledEndingLine: SUN-OWN-ENDINGS-01
   if (after) text += `\n\n${after}`;
   if (winterEndingText()) text += `\n\n${winterEndingText()}`; // SUN-FIRST-WINTER-01
@@ -503,13 +504,30 @@ function buildWayBackText() {
   return text;
 }
 
+// SUN-COURSE-SAID-01: whoever set a course for the planet and got another ending couldn't tell if the ship had landed, missed it or was still
+// on her way. This says so, with the one thing that was in the way (landfallObstacle, as the crew said it before the order). "" for any other order.
+function courseLine(final, title) {
+  if (final !== "hold") return "";
+  const n = state.survivors, why = {
+    vent: `Landing takes six people who come when you call them, and you haven't had that since the lower ring.`,
+    hands: n === 1 ? `Landing takes six people, and there's only you.` : `Landing takes six people, and there are ${numberWord(Math.max(n, 0))} of you.`,
+    spent: `What you'd need to start a town with was burned, to keep people warm.`,
+    embryos: `There isn't enough left in the vault to start a town with.`,
+    hull: `The hull would break up on the way down.`,
+    crew: `Landing takes a crew who do what the next person tells them, and you haven't got one.`,
+    willing: `Landing takes six people who'd do it because you asked them, and you haven't got six.`,
+    asked: `Landing takes everybody, and nobody ever asked them if they would.`
+  }[landfallObstacle()];
+  return [toldEnding("course_on"), why, title === "The Quiet Ship" ? `It'll go by outside the window.` : toldEnding("course_past")].filter(Boolean).join(" ");
+}
+
 // SUN-LAST-ORDER-01: once the order has been seen carried out (src/scenes-125.js), the ending says how that went instead.
-function buildFinalOrderText(final) {
-  const done = orderEndingLine();
-  if (done) return `${final === "hold" ? `The course for the rogue planet is still up on the board. ` : ""}${done}\n\n`;
+function buildFinalOrderText(final, courseSaid) {
+  const done = orderEndingLine(), course = courseSaid ? "" : courseLine(final, "The Quiet Ship");
+  if (final === "hold") return [course, done].filter(Boolean).map(line => `${line}\n\n`).join("");
+  if (done) return `${done}\n\n`;
   return {
     turn: `You ordered the ship turned around for Earth. There wasn't enough left of her to finish the turn.\n\n`,
-    hold: `The course for the rogue planet is still up on the board. You gave the order, and nobody has taken it down.\n\n`,
     comfort: `You gave up on getting anywhere, and shared out what that saved. It came to a second blanket each, and hot water on Sundays.\n\n`,
     transmission: `You sent one last message into the dark. Then you turned off the lamp over the radio, and it has been quiet since.\n\n`,
     endure: `You didn't give them anything grand to do. The order was to get up tomorrow, and then to do it again.\n\n`
@@ -560,6 +578,7 @@ const fractureObeys = () => state.cohesion >= 48;
 function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   const first = names => names.map(endingFirstName);
   let text = `${toldEnding("living_open")}\n\n${state.flags.crisis === "vent" ? `It wasn't what you chose the first time, at the lower ring. Nobody has ever put the two together out loud.\n\n` : ""}${toldEnding("living_warm")}\n\n`;
+  if (courseLine(final)) text += `${courseLine(final)}\n\n`;
   if (sideSaidLine()) text += `${sideSaidLine()}\n\n`;
   text += lastNightLine("The Living Ship") || `The number outside the vault says ${emb}%. It won't go up again. Somebody keeps the glass over it clean, all the same.`;
   if (futureVoices.length && state.flags.last_night === "galley") { // it hangs where they eat now
@@ -582,7 +601,7 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
   if (hullWorn()) text += `${wornShipLine()}\n\n`; // src/run-dry.js
   text += buildShipAfterText();
-  text += buildFinalOrderText(final);
+  text += buildFinalOrderText(final, true);
   return text.trimEnd();
 }
 
@@ -635,8 +654,8 @@ function buildStillBurningText(crisis, shape, final) {
   const done = orderEndingLine();
   if (final === "hold") {
     text += state.flags.course_briefed || state.flags.position_certain
-      ? `The course remains locked on the rogue planet. The window is day 181 through day 184, and there's one pass at it. People have started to say "after the window," as if it were a holiday.\n\n`
-      : `The course remains locked on the rogue planet. Fourteen months. No guarantee. Somebody has begun to cross them off.\n\n`;
+      ? `${courseLine(final)} She'll pass it between day 181 and day 184. People have started to say "after the planet," as if it were a holiday.\n\n`
+      : `${courseLine(final)} Fourteen months. No guarantee. Somebody has begun to cross them off.\n\n`;
     if (done) text += `${done}\n\n`;
   }
   else if (done) text += `${done}\n\n`;
@@ -652,6 +671,7 @@ function buildFractureText(shape, leadership, reckon, deadNames, futureVoices, l
   const obeys = fractureObeys();
   let text = obeys ? `${toldEnding("split_obeys")}\n\n`
     : `${toldEnding("split_open")}\n\n`;
+  if (courseLine(final)) text += `${courseLine(final)}\n\n`;
   const night = lastNightLine("Fracture");
   if (night) text += `${night}\n\n`;
   if (shape === "future") text += `You kept the vault going, and you kept the ship cold to do it. There are people who still don't take their gloves off when you come into the room.\n\n`;
@@ -667,7 +687,7 @@ function buildFractureText(shape, leadership, reckon, deadNames, futureVoices, l
   }
   if (hullWorn()) text += obeys ? `The hull is at ${state.integrity}%. They all know it. Nobody has said it to you.\n\n`
     : `The hull is at ${state.integrity}%. There are two lists of which doors to shut, and they aren't in the same order.\n\n`;
-  text += buildFinalOrderText(final);
+  text += buildFinalOrderText(final, true);
   return text.trimEnd();
 }
 
@@ -675,12 +695,11 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   let text = `${toldEnding("dark_open")}${new Set(state.dead).size > 1 && state.flags.round !== "2" && state.flags.round !== "3" ? ", the ones who are left" : ""}. ${toldEnding("dark_after")}\n\n`;
   if (state.flags.crisis === "vent") text += `You don't use the word "all."\n\n`;
   const done = orderEndingLine();
-  if (done) text += `${final === "hold" ? `There may be a planet at the end of this. ` : ""}${done}\n\n`;
-  else if (final === "hold" && planet === "committed") text += `The course remains locked on the rogue planet. You look at the board most days, to see that it hasn't moved.\n\n`;
-  else if (final === "hold") text += `You set a course. There may be a planet at the end of it. People have stopped asking you if it's real, and started asking you what it's called.\n\n`;
+  if (courseLine(final)) text += `${courseLine(final)}\n\n`;
+  if (done) text += `${done}\n\n`;
   else if (final === "transmission") text += `You sent one last message into the dark. Nobody expects an answer. Somebody keeps the headset charged anyway.\n\n`;
   else if (final === "comfort") text += `You spent the fuel on being warm, and it was. You can't see as far ahead as you used to.\n\n`;
-  else text += `There's nowhere that you're going. It's surprising how long it takes for people to stop asking when you'll be there.\n\n`;
+  else if (final !== "hold") text += `There's nowhere that you're going. It's surprising how long it takes for people to stop asking when you'll be there.\n\n`;
   const worn = [
     emb < 60 && `The number outside the vault says ${emb}%. It won't go up again.`,
     integ < 40 && `Getting this far had to be paid for. The hull is at ${integ}%. Everybody knows which doors to shut, and in what order.`,
@@ -922,7 +941,7 @@ function crisisAfterLine(ground, vault = true) {
     bled: `There's always somebody who wakes up on the hour, and feels about for a valve that isn't there.`,
     bath: `When people can't sleep, they still go and lie down on the tiles in the baths, with their faces to the painted sea. That's where the air was good first.`
   }[f.breath_answer] || {
-    possession: `To save the ship, you sent the heat through the ring where the crew slept. The paint has never stuck there since, and nobody goes barefoot.`,
+    possession: `To save the ship, you sent the heat through the ring ${f.vault_sacrifice === "behind" ? "with some of them asleep in it" : "where the crew slept"}. The paint has never stuck there since, and nobody goes barefoot.`,
     thawed: vault && `The outer racks are empty, where the heat went. Somebody dusts them.`,
     severed: isAlive("mira") ? `Mira still picks up hot pans with the wrong hand. Somebody has to tell her.` : `Mira's cut is still there in the spine, very straight. People put a hand on it as they go by.`,
     shared: !vault ? (sela ? `Sela still wears her key to the vault. There's nothing aboard that it opens.` : `You still have both keys to the vault. There's nothing aboard that they open.`) : sela ? `There are two keys to the vault. Sela wears hers. You've never had to ask her for it, and you've both thought about what you'd say.` : `There are two keys to the vault. You have both of them now. It isn't what either of you meant.`,
@@ -1083,10 +1102,10 @@ function endingClosing(title) {
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
     : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
-  const closing = (near.who !== "vess" || state.flags.vess_intimate || state.flags.circle_evening === "vess") && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+  const closing = (near.who !== "vess" || vessNight()) && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
-    : near.who === "vess" && near.partner && !state.flags.vess_intimate && state.flags.circle_evening !== "vess" ? CLOSING_VESS_WAITING
+    : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);

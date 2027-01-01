@@ -62,9 +62,9 @@ Tomas: In the annex I did the arithmetic every day, the vault on one side and me
     get text() {
       let t = `Elias has his ear to the Deck Four seal. Four of his people were on the other side when he shut it.`;
       if (state.flags.ship_memory) {
-        t += `\n\nElias: The ship kept what was said at this door. Now it's putting it back together. It gave back half a voice last night, and half of a crew list.`;
+        t += `\n\nElias: The ship recorded what was said at this door that day. The recording was damaged, and it's mending itself. Last night I got half a voice, and half of a crew list.`;
       } else {
-        t += `\n\nElias: The ship kept what was said at this door that day. Now it's coming out as records. Pieces of them. Nobody built it to do that.`;
+        t += `\n\nElias: The ship recorded what was said at this door that day. The recording was damaged. Now it's coming back, in pieces. Nobody built it to do that.`;
       }
       t += `\n\nElias: There are four names of mine in there. If it gives one back, I don't want to read it off a notice.\n\nHe'd like to be told first, and he isn't going to ask. What do you say?`;
       return t;

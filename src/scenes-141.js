@@ -385,13 +385,13 @@ You tell her that it wasn't about the numbers.
 "I had a hatch, and a clock, and nothing to do," says Mira. "For sixty-seven minutes. I'm not going to have that again. I've made a list. It's everything on this ship that could ever want a person to go in and hold it." She gives you the list. "There are fifty-three."`
   },
   amara: {
-    sent: gone => `${pressAir() ? `Amara has lost the top of her voice. She still sings to the beans. There are some notes that she has to leave out, and she leaves a gap where they go.` : `Amara isn't let put her hands in the soil until they've healed. She sits on an upturned tray with her two white paws in her lap, and she tells you where to dig.`}
+    sent: gone => `${pressAir() ? `Amara has lost the top of her voice. She still sings to the ${bayBare() ? "empty racks" : "beans"}. There are some notes that she has to leave out, and she leaves a gap where they go.` : `Amara isn't let put her hands in the soil until they've healed. She sits on an upturned tray with her two white paws in her lap, and she tells you where to dig.`}
 
 "They've been lovely to me," says Amara. "I can't get to the top of a ladder without somebody taking my bucket off me. And do you know what it is?"
 
 You tell her that they're fond of her.
 
-"They are, of course. That isn't it." She looks at a leaf. "It's you, love. They know now that you'd do it. If you'd ${gone ? "leave me in there" : "send me"}, you'd do it with anybody. So it's fair. So they can sleep." She turns the leaf over, and looks at the back of it. "I'm delighted for them. I only happened to be what it was paid for with. I'd have liked a receipt."`,
+"They are, of course. That isn't it." She looks at ${bayBare() ? "an empty tray" : "a leaf"}. "It's you, love. They know now that you'd do it. If you'd ${gone ? "leave me in there" : "send me"}, you'd do it with anybody. So it's fair. So they can sleep." She turns the ${bayBare() ? "tray" : "leaf"} over, and looks at the back of it. "I'm delighted for them. I only happened to be what it was paid for with. I'd have liked a receipt."`,
     spared: (gone, other, w) => `There's a bowl on the shelf with a plate over it, and it isn't yours. It's for ${other}. Amara takes one along every night, and sits there until it's empty.
 
 "I owe ${w.him} an hour," says Amara. "I've a page for it. What would you say goes against an hour of somebody's ${pressAir() ? "lungs" : "hands"}? I've put soup."
@@ -399,7 +399,7 @@ You tell her that they're fond of her.
 You tell her that it's you who owes it.
 
 "It is not. You ${gone ? "had me out of there" : "rubbed out my name"}, and ${other} got up without a word, and smiled at me, going past. ${w.he === "he" ? "He" : "She"} wasn't even cross." She puts the plate back on, harder than it needs. "I never in my life let somebody else pay for me. I was vain about it. It was about the only thing I'd left to be vain about, and you never asked me if you could have it."`,
-    self: () => `Amara has put you in the growing bay, in the warm, with a blanket round you, next to the tomatoes. ${pressAir() ? `She says that it's the best air on the ship. You cough, and all the leaves shake.` : `Your hands are in a basin of something green, and you're not to ask what's in it.`}
+    self: () => `Amara has put you in the growing bay, in the warm, with a blanket round you, next to the ${bayBare() ? "empty racks" : "tomatoes"}. ${pressAir() ? bayBare() ? `She says that it's the quietest place on the ship. You cough, and all the empty trays rattle.` : `She says that it's the best air on the ship. You cough, and all the leaves shake.` : `Your hands are in a basin of something green, and you're not to ask what's in it.`}
 
 "My brother did that," says Amara. "He went in after a calf. It was up to its neck in the bog, and he was eleven. He got it out, too. My mother hit him with a wet towel the whole way up the field, and she was crying so hard that she kept missing."
 
@@ -424,7 +424,7 @@ She thinks about the next part for so long that you wonder if there is one.
 She sits down on the end of the bunk. She's as straight as a ruler.
 
 "Where I was raised, they told me that I was too important to be told what I was for," she says. "They were kind about it. They kept me out of the rain. You were kind as well. You ${gone ? "called me out of there" : "rubbed me off a slate"}, and then you looked at me as though you had given me a present." She looks at you, and she isn't cross. It would be easier if she were. "I would rather that you had not reminded me of them," says Sela.`,
-    self: () => `Sela has made herself your guard. She sits on the floor outside your hatch with a book, and nobody gets in who only wants an order. She has turned four people away. ${pressAir() ? `When you cough, she knocks on the wall, once, to say that she has heard it.` : `When you want to read, she comes in and turns the pages.`}
+    self: () => `Sela has made herself your guard. She sits on the floor outside your hatch with a book, and nobody gets in who only wants an order. ${visibleLivingCrewCount() > 4 ? "She has turned four people away" : "Nobody has got past her yet"}. ${pressAir() ? `When you cough, she knocks on the wall, once, to say that she has heard it.` : `When you want to read, she comes in and turns the pages.`}
 
 "I had decided to go in," says Sela. She says it through the open hatch, looking straight in front of her. "I had decided it by myself, and I had not asked anybody whether it was a good idea. I had never done that before. Then you took it, and you went in there with it, and you were hurt."
 
@@ -510,7 +510,7 @@ const HOME_ENDS = {
   amara: {
     sent: {
       rule: ["\"Next time you'll hear it from me before they do.\"", `"I'll hear it in bed," says Amara. "Or I'll hear it over the washing-up. I'll not be hearing it in a corridor, off a slate." She holds out her little finger. "That's how we did it at home." You hook yours round it, and she shakes it up and down, once, very hard. "That's binding, that is," she says. "You can go to hell for that."`],
-      held: ["\"I counted the verses.\"", `"You did not," says Amara. You tell her which ones had words missing. It was the last three. She looks away, at the beans, and her chin has begun to go. "Well," she says, when she can. "There's my receipt."`],
+      held: ["\"I counted the verses.\"", `"You did not," says Amara. You tell her which ones had words missing. It was the last three. She looks away, at the racks, and her chin has begun to go. "Well," she says, when she can. "There's my receipt."`],
       apart: ["\"It was your own idea, Amara.\"", `"It was," says Amara. "And you let me. We were both very good." She gets up, and brushes off her knees. "I'll be in the bay," she says. You're in the bay already. She goes and stands at the other end of it.`]
     },
     spared: {
@@ -521,7 +521,7 @@ const HOME_ENDS = {
     self: {
       rule: ["\"Next time I'll tell you first. You can bring the towel.\"", `"I'll bring it wet," says Amara. She laughs, and it goes on for slightly too long, and she has to use the corner of your blanket. "You'll tell me first," she says. "And I'll say, 'Off you go, so,' and I'll be smiling. You're not to believe a word of it."`],
       held: ["\"What did he say? About the towel?\"", `"He said that it was the best day of his life," says Amara. She sits down on the edge of your blanket. "He'd have liked you. He'd have thought that you were very stupid." She stays there until the lamps go down, with her hand on your ankle, in case of calves.`],
-      apart: ["\"Somebody had to get the calf.\"", `She laughs. Then she stops. "They did," says Amara. "It's always somebody, isn't it? It's never anybody that I could do without." She goes to see to the beans. She's a long time about it, and she keeps her back to you.`]
+      apart: ["\"Somebody had to get the calf.\"", `She laughs. Then she stops. "They did," says Amara. "It's always somebody, isn't it? It's never anybody that I could do without." She goes to see to the trays. She's a long time about it, and she keeps her back to you.`]
     }
   },
   sela: {
