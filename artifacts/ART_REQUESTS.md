@@ -1,5 +1,19 @@
 # Sunsplitter — Art Requests
 
+## Five scene assignments (SUN-ART-BATCH-01, 2027-01-01)
+
+Manraj approved each of these existing pictures. The scene or branch below is both its first and last use. Each master has a same-size light copy. No dialogue, choices or save fields change.
+
+| Picture | Scene and visible crew | Place and light | Keep |
+|---|---|---|---|
+| amara_tomas_invitation.jpg | romance_amara_tomas, living Amara and recovered Tomas | Growing bay, warm, invitation | The wet kiss for acceptance, baths and suite |
+| amara_growing_bay.jpg | romance_amara_1, Amara | Growing bay, warm, first night | Amber portrait for earlier memories, rear view for the later choice |
+| mira_baths_slow.jpg | baths_slow with living Mira | Pool, cool, private hour | Empty room for talks and other partners, shower unchanged |
+| vess_amara_way_back.jpg | turn_watch_hour, everyone with only Vess and Amara eligible | Bunk, cool, private hour | Original pair picture on the circle and landfall nights |
+| afterglow_amara_lamp.jpg | pursuit_amara_sex, living Amara after either stay choice, planted bay | Growing bay, warm, second night | Original afterglow for bare trays, promises and suite |
+
+The invitation shows the Commander only from behind. The four private pictures follow the reader’s cover setting. All prior originals stay in place.
+
 ## Lena's first night (2026-12-31)
 
 Manraj approved two assignments using existing pictures in the observation blister.

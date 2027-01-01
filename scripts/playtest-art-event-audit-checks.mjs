@@ -49,8 +49,8 @@ function sourceErrors() {
   if (!/romance_mira_1:[\s\S]*?image: "images\/quiet_mira\.jpg"/.test(bondSource)) {
     errors.push("romance_mira_1 living stand-in must stay quiet_mira.jpg until Grok PASS");
   }
-  if (!/romance_amara_1:[\s\S]*?image: "images\/amara_single_amber\.jpg"/.test(bondSource)) {
-    errors.push("romance_amara_1 must show amara_single_amber.jpg, Manraj's pick");
+  if (!/romance_amara_1:[\s\S]*?image: "images\/amara_growing_bay\.jpg"/.test(bondSource)) {
+    errors.push("romance_amara_1 must show amara_growing_bay.jpg, Manraj's pick");
   }
   if (!/romance_lena_1:\s+['"]images\/lena_star_window\.jpg['"]/.test(stateSource)) {
     errors.push("romance_lena_1 lost Lena's window picture");
@@ -91,7 +91,7 @@ function runtimeErrors(runtime) {
     const prior = {
       romance_lena_1: "images/lena_star_window.jpg",
       romance_lena_sex: "images/romance_lena_1.jpg",
-      romance_amara_1: "images/amara_single_amber.jpg",
+      romance_amara_1: "images/amara_growing_bay.jpg",
       romance_mira_1: "images/quiet_mira.jpg",
       vess_boarding: "images/vess_boarding.jpg",
       warmth_meal: "images/hydroponics.jpg",
