@@ -10,7 +10,7 @@ export function capacitorChecks(runtime) {
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
         const story = () => document.getElementById("story").innerHTML;
-        const burnButton = () => gameplayChoiceButtons().find(b => b.innerHTML.includes("Use the drive"));
+        const burnButton = () => gameplayChoiceButtons().find(b => b.innerHTML.includes("Burn the drive"));
         ${source}
         return true;
       })()`, 30_000), true);
