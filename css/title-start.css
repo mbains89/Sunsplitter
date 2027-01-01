@@ -368,8 +368,6 @@
   flex: none;
   width: 56px;
   height: 56px;
-  border-radius: 10px;
-  object-fit: cover;
 }
 
 .saved-runs-row-text {

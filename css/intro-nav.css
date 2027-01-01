@@ -121,10 +121,23 @@
   white-space: nowrap;
 }
 
-/* The ending's own name, on its last page. */
-.cinematic-end #cinematic-progress {
-  color: var(--bright);
-  font-weight: 600;
+/* SUN-SCREENS-01: the ending's own name, large, over its last words. */
+.cinematic-end #cinematic-heading {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: auto auto 10px;
+  padding: 0 8px;
+  overflow: visible;
+  clip-path: none;
+  color: var(--gold);
+  font-size: calc(34px * var(--reader-size, 1));
+  line-height: 1.15;
+  text-shadow: 0 1px 4px #0c0f13, 0 0 24px #0c0f13;
+}
+.cinematic-end #cinematic-body .cinematic-caption {
+  margin-top: 0;
 }
 
 @media (max-width: 319px) {
@@ -140,5 +153,42 @@
   }
   #cinematic-image {
     object-position: center 30%;
+  }
+}
+
+/* SUN-SCREENS-01: on a computer, and on a phone held sideways, the whole picture stands beside the words, as in the game. Filling the width cut off heads, hands and keys. */
+@media (min-width: 1024px) and (min-height: 501px), (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
+  #cinematic-screen {
+    --shot-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 72px) * 784 / 1168), 48vw);
+  }
+  .cinematic-body {
+    justify-content: center;
+    padding: 24px 32px 24px calc(50% + 16px);
+  }
+  #cinematic-image {
+    inset: 8px auto auto calc(50% - 24px - var(--shot-w));
+    width: var(--shot-w);
+    height: calc(var(--shot-w) * 1168 / 784);
+    border-radius: 12px;
+    object-position: center;
+  }
+  .cinematic-caption,
+  .cinematic-end #cinematic-heading {
+    max-width: 32rem;
+    margin: 0;
+  }
+  .cinematic-caption {
+    padding: 0 8px;
+    background: none;
+  }
+}
+@media (min-width: 1024px) and (min-height: 501px) {
+  #cinematic-body .cinematic-caption { /* over css/reader-settings.css, which sets it for a phone */
+    font-size: calc(1.3rem * var(--reader-size, 1));
+    line-height: calc(1.55 * var(--reader-leading, 1));
+  }
+  .cinematic-end #cinematic-heading {
+    margin-bottom: 18px;
+    font-size: calc(46px * var(--reader-size, 1));
   }
 }

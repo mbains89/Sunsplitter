@@ -55,6 +55,34 @@
   color: var(--bright);
 }
 
+/* SUN-SCREENS-01: only the face of a small picture, as far as --zoom goes: the width shown, in widths of the face. In widths of the picture:
+   how wide the face is, and where the middle of it is. --tall: the height of the place for it, in its widths. */
+.face-crop {
+  --shown: min(1, var(--face) * var(--zoom, 1.8));
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / var(--tall, 1);
+  border-radius: 8px;
+}
+
+.face-crop > img {
+  display: block;
+  width: calc(100% / var(--shown));
+  max-width: none;
+  height: auto;
+  margin: calc(-100% * max(0, var(--down) - var(--shown) * var(--tall, 1) / 2) / var(--shown)) 0 0 calc(-100% * clamp(0, var(--across) - var(--shown) / 2, 1 - var(--shown)) / var(--shown));
+}
+
+.face-of-amara { --face: 0.326; --across: 0.512; --down: 0.440; }
+.face-of-elias { --face: 0.269; --across: 0.524; --down: 0.323; }
+.face-of-jiro { --face: 0.339; --across: 0.464; --down: 0.417; }
+.face-of-lena { --face: 0.332; --across: 0.486; --down: 0.423; }
+.face-of-mira { --face: 0.346; --across: 0.489; --down: 0.426; }
+.face-of-rourke { --face: 0.306; --across: 0.526; --down: 0.373; }
+.face-of-sela { --face: 0.335; --across: 0.484; --down: 0.402; }
+.face-of-tomas { --face: 0.301; --across: 0.508; --down: 0.359; }
+.face-of-vess { --face: 0.326; --across: 0.484; --down: 0.475; }
+
 .crew-chip.dead b,
 .face-dead b {
   text-decoration: line-through;
@@ -62,7 +90,7 @@
 }
 
 /* The one whose page was open. */
-.crew-chip.selected :is(img, i) {
+.crew-chip.selected :is(.face-crop, i) {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
 }
@@ -78,7 +106,7 @@
 /* SUN-TOP-BAR-01: the list under the bar is a row for each: the face, how they stand to you, and what there is to do. */
 #crew-panel .crew-chip {
   display: grid;
-  grid-template-columns: 36px auto minmax(0, 1fr) 76px;
+  grid-template-columns: 44px auto minmax(0, 1fr) 76px;
   align-content: center;
   column-gap: 8px;
   align-items: center;
@@ -86,11 +114,11 @@
   text-align: left;
 }
 
-#crew-panel .crew-chip > :is(img, i) {
+#crew-panel .crew-chip > :is(.face-crop, i) {
   grid-row: 1 / span 2;
-  width: 36px;
-  margin-right: 2px;
-  border-radius: 5px;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 8px;
 }
 
 #crew-panel .crew-chip > b {
@@ -119,7 +147,7 @@
   order: 1;
 }
 
-#crew-panel .crew-chip :is(img, i) {
+#crew-panel .crew-chip :is(.face-crop, i) {
   outline: 0;
 }
 
