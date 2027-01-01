@@ -23,9 +23,11 @@ const table = run(`return { domains: SMALL_DOMAINS, lines: Object.entries(SMALL_
 const written = { said_room: new Set(["closed", "held", "ended"]), said_joke: new Set(["moved"]), said_june: new Set(["ask", "lie"]) }; // only an older run holds these, and it keeps its line: SUN-SIX-SCENES-OUT-01, SUN-WEAKEST-TEN-02
 for (const file of readdirSync(resolve(ROOT, "src")).filter(name => /^scenes-\d+\.js$/.test(name)))
   for (const [, id, value] of readFileSync(resolve(ROOT, "src", file), "utf8").matchAll(/\b(said_[a-z]+): "([a-z]+)"/g)) (written[id] ||= new Set()).add(value);
+// The hours with a friend write theirs by where the answer stands: hangBackFlag, src/hang-back.js, and its own check (free-time-returns).
+Object.assign(written, Object.fromEntries(Object.entries(run(`return HANG_BACK;`)).map(([id, lines]) => [`said_${id.split("_")[0]}`, new Set(Object.keys(lines))])));
 assert.deepEqual(Object.fromEntries(Object.keys(table.domains).sort().map(id => [id, [...table.domains[id]].sort()])),
   Object.fromEntries(Object.keys(written).sort().map(id => [id, [...written[id]].sort()])), "the choices and the table disagree");
-const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"], yellow: ["rourke"], sixth: ["rourke"] }; // the dead, spoken of as dead
+const spokenOf = { ring: ["jiro"], bay: ["rourke"], names: ["rourke"], yellow: ["rourke"], sixth: ["rourke"], wrestle: ["rourke"] }; // the dead, spoken of as dead
 for (const { id, value, text, who, at } of table.lines) {
   const at_ = `${id}/${value}`;
   for (const [key, name] of Object.entries(table.names)) if (new RegExp(`\\b${name}\\b`).test(text)) assert.ok(who.includes(key) || (spokenOf[id] || []).includes(key), `${at_} names ${name}, and doesn't need them`);
@@ -68,7 +70,8 @@ const playFrom = first => run(`
   return { wrong, count, seen: Object.keys(seen), all: SMALL_IDS.length };`);
 const played = playFrom(1), met = new Set(played.seen);
 assert.deepEqual(played.wrong, []);
-assert.ok(played.count.said / played.count.answered > .7, `only ${played.count.said} of ${played.count.answered} answers were remembered`);
+// SUN-FREE-TIME-RETURNS-01: an hour with a friend is often late in a run, and its line goes last, so there are a few more that the run ends before.
+assert.ok(played.count.said / played.count.answered > .68, `only ${played.count.said} of ${played.count.answered} answers were remembered`);
 // Some questions come up in one run of a hundred, so eighty runs can miss a few by chance: then it plays eighty more.
 if (met.size < played.all - 6) { const more = playFrom(81); assert.deepEqual(more.wrong, []); more.seen.forEach(id => met.add(id)); }
 assert.ok(met.size >= played.all - 6, `only ${met.size} of ${played.all} questions came up`);
