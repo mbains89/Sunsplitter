@@ -56,7 +56,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     r.vaults[who] = ["future", "living", "split"].map(vault_sacrifice => { start({ vault_sacrifice }); state.flags.hour = who; const t = scenes.hour_chair.text(); sayings(who + " chair", who, t.slice(t.indexOf(H.chair))); return t; });
     for (const [telling, round] of [["b", "1"], ["a", "1"], ["b", "3"]]) { start({ telling, round }); state.flags.hour = who; if (!scenes.hour_chair.text().includes("You're " + (["sela", "vess"].includes(who) ? crew[who].first : crew[who].name))) errors.push(who + ": does not say who you are"); }
     for (const list of [H.first, H.does]) for (const [key, button, reply] of list) { sayings(who + " " + key, who, reply); sayings(who + " " + key, who, button.replace(/^[^"]*$/, "")); }
-    sayings(who + " trouble", who, who === "sela" ? H.trouble.replace(/"[^"]*"/g, "") : H.trouble); // somebody else is speaking
+    sayings(who + " trouble", who, who === "sela" ? H.trouble.replace(/"[^"]*"/g, "") : typeof H.trouble === "function" ? H.trouble() : H.trouble); // somebody else is speaking
     for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 2; k++) {
       start(); state.flags.hour_was = "none"; state.scene = "bond_elias"; state.flags.hour = undefined; const real = drawHour; go(CALL); state.flags.hour = who; clear(); showScene("hour_chair"); persistSave(); reload(who + " chair");
       for (const [pick, next] of [[i, "hour_alone"], [j, "hour_back"], [k, null]]) { const before = state.scene, c = scenes[before].choices[pick]; clear(); makeChoice(c); if (next) { if (state.scene !== next) errors.push(who + ": " + before + " went to " + state.scene); reload(who + " " + next); }
