@@ -11,7 +11,8 @@
 // STATE WRITES, by choice: others (the keys of those given, joined with "-"), priority ("sleep" | "count"), signal ("answer" | "light"), and what the order it replaces writes.
 
 function laterRound() { return bigRun() && ["2", "3"].includes(state.flags.round); }
-function gaveOther(key) { return String(state.flags.others || "").split("-").includes(key); }
+function gaveOther(key) { return flagList("others").includes(key); }
+// The five who are aboard from the start.
 function everybodyEarly() { return ["lena", "elias", "mira", "amara", "sela"].every(isAlive); }
 
 // Hands up, for the pump: the four who'd say people, the three who'd say the vault, and Mira as you have. Whoever is gone can't vote.
@@ -22,8 +23,8 @@ function pumpHands() {
 }
 function pumpHandsReply() {
   const { air, vault, next } = pumpHands(), count = n => numberWord(n).replace(/^./, c => c.toUpperCase());
-  return [`${count(air)} ${air === 1 ? "hand goes" : "hands go"} up for the air, and ${vault ? numberWord(vault) : "none"} for the vault. By then there's a little less of either.`,
-    next === "prom_price" ? { who: "jiro", text: `Jiro: I was on the other side. I'd like to help with the other one, please.` } : { who: "lena", text: `Lena: I lost that. I'll be in the pipes, then, with a brush.` }];
+  return [`${air ? count(air) : "No"} ${air === 1 ? "hand goes" : "hands go"} up for the air, and ${vault ? numberWord(vault) : "none"} for the vault. ${air === vault ? "So you put up your own, for the air. " : ""}By then there's a little less of either.`,
+    next === "prom_price" ? { who: "jiro", text: `Jiro: I had my hand up for the vault. I'd like to help with the air, please.` } : { who: "lena", text: `Lena: I lost that. I'll be in the pipes, then, with a brush.` }];
 }
 
 const OTHER_ORDERS = {
@@ -36,8 +37,8 @@ const OTHER_ORDERS = {
   vault_reveal: {
     2: { key: "turns", instead: c => c.flag.vault_priority === "both", row: [-5, 8, 0], alive: "mira", text: `Take turns. The vault by day, the berths by night.`,
       reply: () => [{ who: "mira", text: `"That's pulling a live fuse, twice a day," says Mira. She puts on a glove and shows you how. "Left hand. The right one's the one that you need." It leaves a black mark on the wall. "It'll do that every time," she says.` }] },
-    3: { key: "sleepin", instead: c => c.flag.vault_priority === "both", row: [0, 6, -4], text: `Everybody sleeps in the vault. Then there's only one room to keep warm.`,
-      reply: () => [`By ten o'clock you're all in a row on the deck, between the cylinders, under every blanket on the ship. It's the warmest that anybody has been since the breach.`,
+    3: { key: "sleepin", instead: c => c.flag.vault_priority === "both", row: [0, 6, -4], text: `Everybody sleeps behind the vault. Its pumps keep that deck warm.`,
+      reply: () => [`By ten o'clock you're all in a row on the deck, where the vault's pumps blow out, under every blanket on the ship. It's the warmest that anybody has been since the breach.`,
         { who: "lena", text: `"Four nights," says Lena, in the dark. "Then somebody will cough on the future, and it's back to the bunks."` }] }
   },
   status: {
@@ -68,7 +69,7 @@ const OTHER_ORDERS = {
         { who: "amara", text: `Amara: It isn't listening, love. But it's been told. I feel better for it, and I couldn't say why.` }] },
     3: { key: "light", instead: c => c.flag.signal === "study", row: [4, 10, -10], next: "vault_voice", flag: { signal: "light" }, lean: { living: 1 }, text: `Leave a light for them. We aren't turning.`,
       reply: () => [`It's a crate with a lamp on it. There's a week of food inside, and some air. You work out between you where to let go of it, so that it comes to where the voice is.`,
-        { who: "jiro", text: `Jiro: If they're alive, they'll see it. If they aren't, then there's a light there. I think that's all right.` },
+        { who: "sela", text: `Sela: If they are alive, they will see it. If they are not, then there is a light there. I think that is all right.` },
         { who: "elias", text: `Elias: A week of food, Commander. I've written down where it went.` }] }
   },
   act2_tether_sighting: {
@@ -87,12 +88,18 @@ const OTHER_ORDERS = {
       reply: () => [`Mira flashes the outside lamp at the blister: HEADING? It's nine minutes before a light comes on in there. Then he gives it to you, to three decimals, and he gives it to you again, in case.`,
         { who: "mira", text: `Mira: That's better than mine would have been. I'm not even cross.` }, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] }
   },
+  // SUN-BEHIND-VAULT-01: one more answer here too, for the same reason. What comes of it: behind_vault (scenes-09.js).
+  vault_sacrifice: {
+    2: { key: "behind", row: [-14, 6, -10], alive: "mira", when: () => behindOpen(), next: "behind_vault", flag: { vault_sacrifice: "behind" }, trust: { mira: 8, elias: 8, jiro: 8, tomas: 4, amara: 4 }, lean: { future: 4, living: 4 },
+      text: `Everybody moves in behind the vault. The ring can freeze.`,
+      reply: () => [`You don't lose one of them. In the ring the lights go out, and by the evening there's ice in the showers.`, { who: "mira", text: `Mira: I've walked past that gap every day for a month, and complained about the heat.` }] }
+  },
   // One more answer here, because there are only two: somebody else decides.
   act3_crisis_declare: {
     2: { key: "hands", row: [-4, 8, 0], when: () => visibleLivingCrewCount() >= 3, next: () => pumpHands().next, text: `Put it to a vote. Hands up.`, reply: pumpHandsReply },
     3: { key: "herpick", row: [4, -4, 0], alive: "mira", next: () => state.integrity < 45 ? "prom_price" : "breath_onset", trust: { mira: 4 }, text: `"You pick, Mira. You know them both."`,
       reply: () => [state.integrity < 45 ? `Mira: The air has four hours in it, on this hull. The vault has nine. So it's the air. I hadn't wanted it to be that simple.`
-        : `Mira: I can clean a filter with my hands. I can't carry heat in them. So it's the vault. I hadn't wanted it to be that simple.`, `She's already walking. The others look at you, and not at her.`] }
+        : `Mira: I can clean a filter with my hands. I can't carry heat in them. So it's the vault. I hadn't wanted it to be that simple.`, `She's already walking.${nearlyAlone() ? "" : " The others look at you, and not at her."}`] }
   },
   // SUN-CHANGE-PLACES-01: the same argument, from the other chair. What comes of it: change_places (scenes-26.js).
   faction_split: {
@@ -121,9 +128,9 @@ function plainOrder(choice) { return otherInsteadOf.get(choice) || choice; }
 function otherChoices(id, list) {
   const order = laterRound() && (OTHER_ORDERS[id] || {})[state.flags.round];
   if (!order || !Array.isArray(list) || order.when && !order.when()) return list;
-  const find = by => by ? list.findIndex(c => by({ ...c, flag: c.flag || {} })) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
+  const find = by => by ? list.findIndex(byOrder(by)) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
   if (order.instead && !was) return list;
-  const { text, key, next, alive, aliveAll, trust, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...String(state.flags.others || "").split("-"), key])].filter(Boolean).join("-") };
+  const { text, key, next, alive, aliveAll, trust, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...flagList("others"), key])].filter(Boolean).join("-") };
   for (const name of order.drop || []) delete flag[name];
   const made = { text, next: typeof next === "function" ? next() : next || was.next, flag, reply: order.reply() };
   for (const [name, value] of Object.entries({ alive, aliveAll, trust, lean: lean || was && was.lean })) if (value) made[name] = value;
@@ -147,7 +154,7 @@ const OTHER_LATER = {
   ],
   transmission: [
     ["noon", () => `It's noon, and you're in the galley, and nobody has asked you anything for days. They just come.`, "over"],
-    ["days", () => `Nobody has wanted to be in charge for a week now. Jiro asks if he can have ten minutes of it.`, "over", () => isAlive("jiro") && isRecovered("jiro")]
+    ["days", () => `Nobody has wanted to be in charge for a week now. Mira asks if she can have ten minutes of it.`, "over", () => isAlive("mira")]
   ]
 };
 function otherLater(id, raw) {

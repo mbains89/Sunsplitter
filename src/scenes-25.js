@@ -33,7 +33,9 @@ function factionStanding() {
       `There was a fight in the corridor once, and you let them have it. They'll still make room for you on the bench.`,
       `People remember the time that you gave way in the corridor. One or two of them have been nice to you ever since. You'd rather that they stopped.`) + (isAlive("elias") ? say(` Elias remembers it.`, ` Elias won't.`, ` Elias isn't one of them.`) : ``));
   }
-  if (f.elias_power === "high") {
+  if (keysOnHook()) { // SUN-LATER-UPDATE-02
+    standing.push(isAlive("elias") ? `The keys are on their hook by the door, where you all voted to have them. Elias has sat down where he can see it.` : `The keys are on their hook by the door, where you all voted to have them. Nobody sits in the place that Elias used to watch it from.`);
+  } else if (f.elias_power === "high") {
     standing.push(isAlive("elias")
       ? say(`Elias still has the keys that you gave him. He puts them on the table when he sits down.`, `You can hear Elias coming, because of the keys. You gave him those. By the time he's through the hatch, people have finished what they were saying.`,
         `Elias wears the keys that you gave him on a ring at his belt. He's the only one in the room who doesn't seem to hear them.`)
@@ -68,7 +70,7 @@ function factionStanding() {
   if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) {
     standing.push(`Lena knows some of what you did on the ground. She has it down under existing conditions.`);
   }
-  if (f.mira_favor && isAlive("mira")) standing.push(`Mira found you some extra stock, once. She has told you that it was once.`);
+  if (f.mira_favor && isAlive("mira")) standing.push(`Mira opened a cage for you, once. She has told you that it was once.`);
   if (f.elias_power === "limited" && isAlive("elias")) standing.push(f.packs === "keys" ? `Elias still stops outside the stores, on his round, and looks at the lock. He doesn't have the key to it now.` : say(`Elias asks you before he does anything. He makes sure that everybody hears him ask.`, `"Permission to sit down, Commander," says Elias. He has been like that since you cut his powers. He says it quite pleasantly.`, `Elias puts up his hand before he speaks. He has done it since the day that you cut his powers, and he keeps it up until you've nodded.`));
   if (f.mid_arc === shape) { /* same lean as above */ }
   else if (f.mid_arc === "future") standing.push(say(`The work that you chose, back in the middle, was all for the cold end of the ship. The people from the warm end still bring it up.`,
@@ -129,6 +131,7 @@ const SUPPER_FIRST = () => ({
   },
   room: {
     future: `The power went to the vault, and people come in here in their coats.`,
+    behind: `They've all come in from behind the vault, in their coats, and the whole way up the corridor they kept in step. ${{ garden: `Somebody has a bean leaf in their hair.`, curtain: `Two of them were late, and nobody has asked.`, flat: `They've slept.` }[state.flags.behind] || ``}`, // SUN-BEHIND-VAULT-01
     living: `It's warm, because you took it from the vault. ${isAlive("jiro") ? `The number that it cost is up on the wall, and Jiro sits with his back to it.` : `The number that it cost is up on the wall.`}`,
     leansVault: `They all know which one you'd sit at. It has been getting colder in the corridors to prove it.`,
     leansCrew: `They all know which one you'd sit at. The number for the vault is up on the wall, and it only goes one way.`,

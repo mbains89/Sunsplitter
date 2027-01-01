@@ -22,9 +22,9 @@ const seen = ask(fresh(), `
   const clean = JSON.stringify(state) === live, kept = localStorage.getItem(OPENING_SEEN_KEY);
   showCinematic("intro"); const again = currentCinematic.frames; cancelCinematic();
   return { shown, clean, kept, again, short: INTRO_SLIDE_TEXT, crew: OPENING_CREW, faces: PLATE_FACES };`);
-assert.equal(seen.shown.length, 11);
-assert.equal(new Set(seen.shown.map(s => s[0])).size, 11, "a picture comes twice");
-assert.equal(seen.shown[10][3], "11 of 11");
+assert.equal(seen.shown.length, 9);
+assert.equal(new Set(seen.shown.map(s => s[0])).size, 9, "a picture comes twice");
+assert.equal(seen.shown[8][3], "9 of 9");
 assert.deepEqual(seen.crew.flatMap(s => s.who), ["elias", "lena", "mira", "amara", "sela", "tomas", "jiro", "rourke"]);
 assert.ok(seen.clean, "the opening wrote in the run");
 assert.equal(seen.kept, "1");
@@ -66,5 +66,5 @@ for (const [past, [all, own]] of Object.entries(rest.pasts)) {
   assert.deepEqual([all[0], all[1], all[10]], own, past);
   assert.deepEqual(all.slice(2, 10), seen.crew, past);
 }
-assert.deepEqual([rest.back, rest.left, rest.stillLong, rest.blocked, rest.after], [true, [false, false], 11, true, 3]);
-console.log("PASS sun-playerflow-opening-shots (11 shots, 8 people, 4 pasts, seen once)");
+assert.deepEqual([rest.back, rest.left, rest.stillLong, rest.blocked, rest.after], [true, [false, false], 9, true, 3]);
+console.log("PASS sun-playerflow-opening-shots (9 shots, 8 people, 4 pasts, seen once)");

@@ -50,7 +50,7 @@ Amara takes something out of her sleeve and holds it out to him. It's half a rat
 
 Neither of them has looked at you for some time.`;
     }, orders: () => [
-      sameOrder("private_stores", 1, "Leave it there.", { effects: { cohesion: 4, supplies: -3 }, trust: { elias: 2, amara: 2 }, reply: [{ who: "elias", text: `${state.flags.elias_power === "high" ? "The keys are back on his belt in the morning. There's one fewer of them. It was the small one." : "The padlock is on the tool locker in the morning, where there's never been one."}` }] }),
+      sameOrder("private_stores", 1, "Leave it there.", { effects: { cohesion: 4, supplies: -3 }, trust: { elias: 2, amara: 2 }, reply: [{ who: "elias", text: `${state.flags.elias_power === "high" ? "The keys are back on his belt in the morning. There's one fewer of them. It was the one for the food locker." : "The padlock is on the tool locker in the morning, where there's never been one."}` }] }),
       sameOrder("private_stores", 0, "\"Pick that up, Elias. It all comes in, tonight.\"")
     ] }
   ] },
@@ -216,7 +216,7 @@ He stands there with the wet cloth, and he looks at the place. Then he looks rou
 // One of the scene's own answers, in other words. What it costs and what it writes stay as they are unless `other` says so.
 function sameOrder(id, n, text, other) { return { ...scenes[id].choices[n], text, ...other }; }
 function talkNow() {
-  const [name, n] = String(state.flags.talk || "").split("-"), key = TALKS[name] ? name : "stores", at = Math.min(Number(n) || 1, TALKS[key].says.length);
+  const [name, n] = flagList("talk"), key = TALKS[name] ? name : "stores", at = Math.min(Number(n) || 1, TALKS[key].says.length);
   return { key, ...TALKS[key], last: at === TALKS[key].says.length, now: TALKS[key].says[at - 1] };
 }
 // The button that starts it, for the end of the scene's own list. An older run hasn't got it.

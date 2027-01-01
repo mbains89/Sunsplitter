@@ -7,7 +7,7 @@ export function pregnancyLenaChecks(runtime) {
     try {
       assert.equal(runtime.evaluate(`(() => {
         const expect = (ok, message) => { if (!ok) throw new Error(message); };
-        const participant = "We crossed that line together. We need to talk about the medical reality.";
+        const participant = "I'm the doctor and I'm the patient", herself = name => name + " is sitting on the exam table"; // SUN-WEAKEST-TEN-01: whoever it is about is in the room
         const generic = "If you've been with anyone, we need to talk about the medical reality.";
         const snapshot = () => JSON.stringify(state);
         const display = (id, opts) => { document.getElementById("choices").children = []; showScene(id, opts); };
@@ -36,8 +36,8 @@ export function pregnancyLenaChecks(runtime) {
       if (!joined) state.romance.amara = true;
       state.memories = []; display("act3_spine_next"); click("No more visits.");
       expect(state.scene === "pregnancy_check", "medical route lost");
-      expect(html().includes(joined ? participant : generic), "opening ignores actual participation");
-      expect(!html().includes(joined ? generic : participant), "wrong opening also rendered");
+      expect(html().includes(joined ? participant : herself("Amara")), "opening ignores actual participation");
+      expect(!html().includes(joined ? "exam table" : participant) && !html().includes(generic), "wrong opening also rendered");
       expect(state.flags.pregnancy_risk === undefined, "render invented an outcome");
       expect(gameplayChoiceButtons().length === 4, "medical choices changed");
     }
@@ -69,8 +69,9 @@ export function pregnancyLenaChecks(runtime) {
         ]), "dead-Lena exit changed");
         expect(resolveSceneImage("pregnancy_check", scenes.pregnancy_check) === "images/corridor_pressure_3.jpg", "dead portrait returned");
       } else {
-        expect(text.includes(joined ? participant : generic) && !text.includes(joined ? generic : participant), "participation inferred from wrong facts");
-        expect(text.replace(participant, generic) === originalGeneric, "non-opening reproductive prose changed");
+        const who = { mira: "Mira", amara: "Amara", sela: "Sela", vess_hour: "Vess", group: "Amara" }[other];
+        expect(joined ? text.includes(participant) && !text.includes("exam table") : who ? text.includes(herself(who)) && !text.includes(participant) : text === originalGeneric, "participation inferred from wrong facts");
+        for (const fact of ["unplanned pregnancy", "prevention after the fact", "termination", "carried to term"]) expect(text.includes(fact), "not told: " + fact);
         expect(resolveSceneImage("pregnancy_check", scenes.pregnancy_check) === "images/lena.jpg", "existing living image changed");
       }
       expect(snapshot() === before, "render wrote state");
@@ -89,10 +90,10 @@ export function pregnancyLenaChecks(runtime) {
       mark("tomas", "warned"); display("pregnancy_check");
       const next = tomas === "alive" ? "tomas_break" : "act3_lethal_elias_order";
       const expectedChoices = [
-        { text: "\\"Yes, it's possible. Let's be ready for either.\\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
-        { text: "\\"Make sure that it doesn't happen.\\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
-        { text: "\\"That's private.\\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
-        { text: "Refuse to talk about it.", next, flag: { pregnancy_risk: "unknown" } }
+        { text: "\\"I'd want it. Let's be ready for either.\\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
+        { text: "\\"I don't want it. Not out here.\\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
+        { text: joined ? "\\"Ask me when you're off duty.\\"" : "\\"That's private. We'll talk without a doctor.\\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
+        { text: "Say nothing. You don't know.", next, flag: { pregnancy_risk: "unknown" } }
       ];
       expect(JSON.stringify(scenes.pregnancy_check.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(expectedChoices), "medical descriptor changed");
       const c = expectedChoices[pick], expected = JSON.parse(snapshot());
@@ -137,7 +138,7 @@ export function pregnancyLenaChecks(runtime) {
       state.integrity = state.cohesion = state.supplies = state.embryos = 0;
       display("pregnancy_check");
       expect(gameplayChoiceButtons().filter(b => !b.disabled).length === 1, "zero-resource exit changed");
-      click("Refuse to talk about it.");
+      click("Say nothing. You don't know.");
       expect(state.flags.pregnancy_risk === "unknown" && state.scene === "act3_lethal_elias_order", "floor did not advance unchanged");
     }
   `);

@@ -58,9 +58,8 @@ export function playtestTutorialTopfieldsChecks(runtime) {
       }
       finishCinematic();
       const overlay = document.getElementById("tutorial-overlay");
-      // SUN-FIRST-SCENE-CLEAR-01: nothing covers the first scene, and its every choice moves cohesion.
+      // SUN-FIRST-SCENE-CLEAR-01: nothing covers the first scene. SUN-FIRST-FIFTEEN-01: the card comes with the first answers that have a number.
       const clearOnWake = state.scene === "wake" && !isTutorialOpen();
-      const allMoveCohesion = scenes.wake.choices.every(c => c.effects && c.effects.cohesion);
       makeChoice(scenes.wake.choices[1]);
       const copy = [
         document.getElementById("tutorial-copy") && document.getElementById("tutorial-copy").textContent,
@@ -91,10 +90,9 @@ export function playtestTutorialTopfieldsChecks(runtime) {
       makeChoice(scenes.wake.choices[1]);
       const afterReload = resumed && isTutorialOpen();
       dismissTutorial();
-      return { afterIntro, afterSkip, blocked, clearOnWake, allMoveCohesion, again, afterReload };
+      return { afterIntro, afterSkip, blocked, clearOnWake, again, afterReload };
     })()`);
     if (!fixture.clearOnWake) errors.push("something covers the first scene after the intro");
-    if (!fixture.allMoveCohesion) errors.push("a wake choice moves no number; the tutorial's first sentence is not true");
     if (!fixture.afterReload) errors.push("tutorial overlay did not open after a reload in the first scene");
     if (fixture.again) errors.push("tutorial overlay came back after it was seen");
     if (!fixture.afterIntro || !fixture.afterIntro.overlayOpen) {

@@ -21,7 +21,7 @@
 //   Wanted: the command chair from behind, empty, with a jacket over the back of it; the same chair with a cup on the arm.
 // ═════════════════════════════════════════════════════════════════
 
-const HOUR_KEYS = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"];
+const HOUR_KEYS = LIVING_CREW_KEYS;
 
 // The late crew story that gives up its place: one that hasn't begun. A run with only one from the start, because the
 // Commander's past has the place of the other, keeps it; a romance doesn't, so that a warm run gets no longer. Which of two it is

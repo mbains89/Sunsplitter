@@ -17,7 +17,7 @@ Lena: Marcus Rourke. Docking crew. He won't last the hour. How many fingers? Nev
 ` : ""}${isAlive("elias") ? `
 Elias Kane is at the hatch with his arms folded, counting who's left. It isn't taking him long.
 
-Elias: Six of us can stand. We're all waiting for you, Commander.
+Elias: Five of us can stand. We're all waiting for you, Commander.
 ` : ""}
 Whatever you say next, it'll have been all round the ship by supper. What do you say?`;
     },

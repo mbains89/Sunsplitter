@@ -54,13 +54,27 @@ const shipPictures = {};
 function shipPicture(src) {
   return shipPictures[src] ||= new Promise(done => { const img = new Image(); img.onload = () => done(img); img.onerror = () => { delete shipPictures[src]; done(null); }; img.src = lightPicture(src); });
 }
+// SUN-IPHONE-PASS-01: the ship is about twenty pictures, and it shows itself when all of them are in. They're asked for ahead, one after the other, on
+// an early screen that has nothing else to ask for; and so are the people who have something for you, while you look at the ship.
+let shipWarming = null;
+function warmShip() {
+  if (typeof Image !== "function" || shipWarming || !roomsOn()) return shipWarming;
+  const sources = ["images/ship_hull.webp", ...SHIP_DECKS.flat().filter(place => shipPlaceState(place) !== "none").map(shipPlacePicture)];
+  return shipWarming = [...new Set(sources)].reduce((wait, src) => wait.then(() => shipPicture(src)), Promise.resolve());
+}
+async function warmFaces(box, where) {
+  for (const who of Object.keys(where)) {
+    if (!box.isConnected || navigator.connection?.saveData) return;
+    if (freeTimeButtons(who).length) await shipPicture(`images/${where[who].pic}.jpg`);
+  }
+}
+function shipPlacePicture(place) { return ({ shut: "images/map_room_shut.webp", gone: `images/map_frost_${place}.webp` })[shipPlaceState(place)] || `images/ship_${place}.webp`; }
 function shipRandom(seed) { let r = seed; return () => (r = (r * 16807) % 2147483647) / 2147483647; }
 
 // The hull, torn open, with the rooms in it as this run has left them.
 async function shipCompose(canvas, where) {
   const s = SHIP_SHAPE, rects = shipRects(where), names = Object.keys(rects), W = canvas.width = s.wide, H = canvas.height = s.high;
-  const src = place => ({ shut: "images/map_room_shut.webp", gone: `images/map_frost_${place}.webp` })[shipPlaceState(place)] || `images/ship_${place}.webp`;
-  const [hull, ...pics] = await Promise.all(["images/ship_hull.webp", ...names.map(src)].map(shipPicture)), k = canvas.getContext("2d"), worn = state.integrity <= 45, hungry = state.supplies <= 25;
+  const [hull, ...pics] = await Promise.all(["images/ship_hull.webp", ...names.map(shipPlacePicture)].map(shipPicture)), k = canvas.getContext("2d"), worn = state.integrity <= 45, hungry = state.supplies <= 25;
   if (hull) k.drawImage(hull, 0, 0, W, H);
   const torn = (grow, seed) => {
     const rnd = shipRandom(seed), y = s.y * H - grow, foot = (s.y + s.tall) * H + grow, a = shipEdge(s.y) * W - grow, b = shipEdge(s.y + s.tall) * W - grow;
@@ -201,7 +215,7 @@ function paintShipFree(board, todo) {
     plan.append(el);
   }
   if (!state.flags.evenings && !hangoutsDone().length) for (const who in shipStood) delete shipStood[who]; // another run
-  paintShip(box, where);
+  paintShip(box, where).then(() => warmFaces(box, where));
   const placed = () => { if (shipNow?.box === box && box.clientWidth) { const first = !box.__placed; box.__placed = true; shipStand(plan, where, { walk: first }); } };
   if (typeof ResizeObserver === "function") { // the words and the buttons settle after this
     const seen = new ResizeObserver(() => { if (!box.isConnected) return seen.disconnect(); shipBoardFits(); placed(); });
@@ -236,6 +250,7 @@ function shipGoIn(box, place, from, pic, light, fill) {
   plan.inert = true; box.append(look); box.classList.add("ship-in"); app.classList.add("ship-in");
   look.onkeydown = event => { if (event.key === "Escape") { event.stopPropagation(); shipGoOut(box); } };
   shipLitRoom(look, pic, light); fill(look);
+  shipSoundPlayer.roomShown(place, shipPlaceState(place) === "shut"); // src/audio.js
   requestAnimationFrame(() => look.classList.add("ship-on"));
   if (app.classList.contains("turn-whole")) box.scrollIntoView({ block: "center" }); // all of it was asked for, and the ship is a long way down
   look.querySelector("button")?.focus({ preventScroll: true });
@@ -246,13 +261,16 @@ async function shipLitRoom(look, pic, light) {
   if (!img || !look.isConnected) return;
   shipRoomLight ||= new MovingLight();
   shipRoomLight.show(look, img, light);
-  if (light.dark) shipRoomLight.jump({ dark: light.dark });
+  const lit = look.classList.contains("ship-lights"); // it was opened before its picture had come
+  shipRoomLight.jump({ dark: lit ? 0 : light.dark || 0 }); // the last room that was looked into may have been dark
+  if (lit) shipRoomLight.set({ amp: 1.25 });
 }
 function shipGoOut(box) {
   const look = box.querySelector(".ship-look");
   box.classList.remove("ship-in"); document.getElementById("app").classList.remove("ship-in"); box.querySelector(".ship-plan").inert = false;
   shipBoardFits(); // the window may have changed in the meantime. It's still drawn large here: offsetHeight doesn't mind
   if (!look) return;
+  shipSoundPlayer.roomShown("");
   look.classList.remove("ship-on"); look.inert = true;
   setTimeout(() => look.remove(), shipStillness() ? 0 : 350);
   look.__from?.focus({ preventScroll: true });
@@ -322,7 +340,7 @@ function paintShipBoard() {
     if (!tap || tap.closest(".ship-look") || sceneReveal) return; // it's still being read
     event.stopPropagation();
     const place = tap.getAttribute("data-place"), real = shipDoorButton(place);
-    if (!real) return shipPlaceState(place) === "gone" ? shipKnock(tap, "Frozen solid") : shipLookAt(box, {}, place, null, tap);
+    if (!real) return shipPlaceOpen(place) ? shipLookAt(box, {}, place, null, tap) : shipKnock(tap, shipPlaceState(place) === "gone" ? "Frozen solid" : "Still shut");
     shipGoIn(box, place, tap, SHIP_ROOMS[place][1], { aim: 0.3, dark: 1, amp: 0.5 }, look => {
       const room = ROOMS[place], frail = roomsStop() === 1 && state.flags.rooms_frail === place;
       look.innerHTML = `<span class="ship-where">Shut since the first day</span><div class="ship-words"><p><b>${escapeHtml(room.label)}</b>${escapeHtml(byRound(room.hint))}${frail ? " There's frost on the wall. It won't keep." : ""}</p></div><div class="ship-bar"><button type="button" class="ship-back">Not this one</button></div>`;
@@ -331,8 +349,9 @@ function paintShipBoard() {
       open.innerHTML = `<span class="choice-label"><b>Open it.</b> ${escapeHtml(room.use)}.</span>${real.disabled ? real.querySelector(".choice-reason")?.outerHTML || "" : showCostsOnChoices() ? real.__ssChoiceEffectsHtml : ""}`;
       open.onclick = tapped => {
         tapped.stopPropagation(); look.inert = true; look.classList.add("ship-lights");
+        shipSoundPlayer.roomOpened();
         shipRoomLight?.set({ dark: 0, amp: 1.25 });
-        setTimeout(() => { if (!look.isConnected) return; shipGoOut(box); activateGameplayChoice(real); }, shipStillness() ? 0 : 1100);
+        setTimeout(() => { if (!look.isConnected) return; shipGoOut(box); if (!document.getElementById("game-screen").classList.contains("hidden")) activateGameplayChoice(real); /* not once they have gone to the title */ }, shipStillness() ? 0 : 1100);
       };
       look.querySelector(".ship-words").append(open);
       look.querySelector(".ship-back").onclick = back => { back.stopPropagation(); shipGoOut(box); };

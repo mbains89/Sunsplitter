@@ -26,7 +26,7 @@ const HABITS = {
       reply: habitThen(habitSaid("lena", `"From your bunk?" says Lena. She puts the pen down. "What else can you hear from your bunk?" You tell her that you hear most things. "Then you can take the door watch," says Lena, "and forget about the last hour."`)) },
     tap: { as: c => c.flag.tap === "wrench", who: ["elias"], text: `"That's fifteen. It was sixteen on Sunday."`,
       reply: () => [`They all turn round and look at you. "Two weeks," says Elias. You nod. "You could have said," he says. You'd thought that it was only you.`] },
-    observation_nightshift: { as: c => c.flag.said_june === "lie", who: ["jiro"], text: `Let it lie. "I hear you come up here. Ten past, every night."`, trust: { jiro: 3 },
+    observation_nightshift: { as: c => c.flag.said_june === "kept", who: ["jiro"], text: `Leave it shut. "I hear you come up here. Ten past, every night."`, trust: { jiro: 3 },
       reply: () => [habitSaid("jiro", `"Twelve past," says Jiro. He looks very pleased. "I'd thought that nobody knew where I was." He moves the lamp along, so that some of it's yours. Neither of you says any more about June.`)] }
   } },
   hands: { name: "Good with your hands", fact: "You mended several things that weren't broken.", at: {
@@ -98,14 +98,20 @@ function habitList(value) { return Object.keys(HABITS).filter(key => String(valu
 function habitValues() { const keys = Object.keys(HABITS); return keys.flatMap((a, i) => [a, ...keys.slice(i + 1).map(b => `${a}-${b}`)]); }
 function setHabits(value) { const list = habitList(value); if (list.length) state.flags.habits = list.join("-"); }
 
+// Where a screen is full already, the habit's button stands in the place of the order that it copies. It does the same, and gives more (SUN-LATER-UPDATE-01).
+const HABIT_ROOM_FOR = 7;
 function habitChoices(id, list) {
-  return [...list, ...habitList(state.flags.habits).flatMap(key => {
-    const { as, who = [], when, text, reply, trust = {}, warms = who } = HABITS[key].at[id] || {}, own = as && list.map(plainOrder).find(c => as({ ...c, flag: c.flag || {} })); // plainOrder: src/other-orders.js
+  const full = list.filter(choiceHasItsPeople).length >= HABIT_ROOM_FOR, instead = new Map();
+  const added = habitList(state.flags.habits).flatMap(key => {
+    const { as, who = [], when, text, reply, trust = {}, warms = who } = HABITS[key].at[id] || {}, own = as && list.map(plainOrder).find(byOrder(as)); // plainOrder: src/other-orders.js
     if (!own || !choiceHasItsPeople(own) || !who.every(isAlive) || when && !when()) return [];
     const { reply: was, ...order } = own, more = { ...own.trust }, first = warms.find(isAlive);
     for (const name of new Set([...Object.keys(trust), ...(first ? [first] : [])])) more[name] = (more[name] || 0) + (trust[name] || 0) + (name === first ? HABIT_WARMTH : 0);
-    return [{ ...order, text, reply: reply(own), trust: more, tag: key }];
-  })];
+    const made = { ...order, text, reply: reply(own), trust: more, tag: key };
+    if (!full) return [made];
+    instead.set(own, made); return [];
+  });
+  return [...list.map(c => instead.get(plainOrder(c)) || c), ...added];
 }
 // Once the run's own numbers are on the buttons (weighedChoices, src/big-orders.js): where the order moves the ship, the habit's button gives
 // more of one thing. How much more depends on the run, and it's always enough to be seen, though a gain counts for less on a ship that's doing well.

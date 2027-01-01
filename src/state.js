@@ -150,7 +150,7 @@ function drawnOrder(keys) {
 function eventsDrawn(group) {
   const keys = Object.keys(group.entries);
   if (!group.draw) return keys;
-  const was = String(state.flags.act1_was || "").split("-"), open = keys.filter(key => !group.always.includes(key) && !group.apart.includes(key) && !was.includes(key));
+  const was = flagList("act1_was"), open = keys.filter(key => !group.always.includes(key) && !group.apart.includes(key) && !was.includes(key));
   return [...group.always, ...drawnOrder(open).split("-").slice(0, group.draw - group.always.length)];
 }
 // SUN-SMALL-GAMES-01 (L-067): a run has one small game before the vault, and never the one that the run before it had.
@@ -188,7 +188,7 @@ function drawEventOrder() {
   if (state.flags.act1_left) state.flags.act1_drawn = state.flags.act1_left;
   if (state.flags.calls_left) state.flags.calls_drawn = state.flags.calls_left; // SUN-REVIEW-SAVES-01: for "Fly this ship again"
   // SUN-MORE-PLACES-01: the four that last run's map did not have (course_was), so two runs in a row share none.
-  const was = String(state.flags.course_was || "").split("-"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
+  const was = flagList("course_was"), fresh = COURSE_MARKS.filter(key => !was.includes(key));
   state.flags.course_marks = drawnOrder(fresh.length < COURSE_DRAW ? [...COURSE_MARKS] : fresh).split("-").slice(0, COURSE_DRAW).join("-");
   drawRescueTroubles(); // SUN-RESCUE-TROUBLE-01
   drawMatter(); // SUN-SMALL-MATTERS-01
@@ -209,7 +209,7 @@ const OWN_DRAW = 4;
 // Never more than two of the three who come aboard later, or three of the five who are here from the start: there isn't room for more.
 const OWN_LATE = ["tomas", "jiro", "vess"];
 function drawOwn() {
-  const was = String(state.flags.own_was || "").split("-").filter(Boolean), waited = who => { const at = was.findIndex(key => ownWho(key) === who); return at < 0 ? was.length : at; };
+  const was = flagList("own_was"), waited = who => { const at = was.findIndex(key => ownWho(key) === who); return at < 0 ? was.length : at; };
   const order = drawnOrder(Object.keys(OWN_STORIES)).split("-").sort((a, b) => waited(b) - waited(a)), four = [];
   for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
   // The alarm goes to somebody who hasn't had theirs lately, and first of all to whoever has nothing else that's new.
@@ -229,7 +229,7 @@ const LIVES_STORIES = {
   late: { take: 2, of: ["eaten", "rounds", "half", "noise", "bearing", "request", "phrases", "sill", "minutes", "ifme"] }
 };
 function drawLives() {
-  const was = String(state.flags.lives_was || "").split("-");
+  const was = flagList("lives_was");
   return Object.values(LIVES_STORIES).flatMap(({ take, of }) => {
     const drawn = drawnOrder([...of]).split("-");
     const picked = [...drawn.filter(key => !was.includes(key)), ...drawn.filter(key => was.includes(key))].slice(0, take);
@@ -245,10 +245,9 @@ function livesDraws() {
   return Object.values(LIVES_STORIES).reduce((all, { take, of }) => all.flatMap(head => listsOf(of, take).map(tail => [...head, ...tail])), [[]]).map(keys => keys.join("-"));
 }
 
-function eventsLeft(group) {
-  const left = state.flags[group.left];
-  return left && left !== "none" ? left.split("-") : [];
-}
+// A flag that holds a list: its entries are joined with "-", and "none" is an empty one.
+function flagList(name) { const list = state.flags[name]; return typeof list === "string" && list !== "none" ? list.split("-").filter(Boolean) : []; }
+function eventsLeft(group) { return flagList(group.left); }
 // The next event, read without moving on.
 function eventNext(name) {
   if (name === "calls" && callsMixed()) return (callTurn() || {}).next; // SUN-OTHER-FOUR-01, src/whose-alarms.js
@@ -306,7 +305,7 @@ function eventHandoff(id) {
     const mixed = name === "calls" && callsMixed();
     state.flags[group.left] = (mixed ? callTurn().left : eventsLeft(group).filter(key => key !== next)).join("-") || "none";
     state.flags[group.now] = next;
-    if (mixed) state.flags.calls_had = [...callsOf("calls_had"), next].join("-"); // SUN-OTHER-FOUR-01
+    if (mixed) state.flags.calls_had = [...flagList("calls_had"), next].join("-"); // SUN-OTHER-FOUR-01
     if (!group.entries[next]) state.flags.lives_next = group.entries.elias; // theirs leave by lives_back, which sends the run on to whoever is next
     return group.entries[next] || OWN_ALARMS[next];
   }
@@ -395,6 +394,8 @@ function eventHandoff(id) {
 //   group and the endings.
 //   SUN-VESS-ARRIVAL-01, src/scenes-76.js: collar_trouble ("word" | "mike" | "beacon"), collar_was and collar_end, the same for Vess.
 // SUN-OTHER-SIDE-01: crisis is "cut" | "vent" | "self", or "lent" in every second run (the ship's air given to the ring; torchInside, src/scenes-02.js).
+// SUN-BEHIND-VAULT-01: vault_sacrifice is "living" | "future" | "split", or "behind" in every second run; behind ("garden" | "curtain" | "flat") is what came in
+//   there with you (behind_vault, src/scenes-09.js). Read by the supper, the notebooks and the endings.
 // SUN-CHANGE-PLACES-01: swap ("elias" | "lena" | "none"): who won when the two sides argued for each other, in every third run (change_places,
 //   src/scenes-26.js). Read by final_choice and the endings. The first two also set side.
 // SUN-WEAK-SCENES-01: ring (what the Commander did in the middle of the lower ring; src/scenes-02.js lists the values and
@@ -410,6 +411,10 @@ function eventHandoff(id) {
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
+// SUN-WEAKEST-TEN-01: tomas_asker (who had asked Tomas if you'd come for them; written by tomas_break, read by `hatch` in src/small-answers.js),
+//   breath_list ("torn" | "left"; the list by the mask locker, beside breath_word; read by breath_after), meal_watch (who was due on watch at
+//   warmth_meal) and said_winch ("held" | "let"), which the table reads together with said_meal and tether_hand_<who>. They change no outcome.
+// SUN-WEAKEST-TEN-02: names_who (who had talked to Tomas in the night, once he has told you; written by quiet_tomas, read by `names` in the same table).
 // SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
 //   the crew got by when there was nothing left. Read by What Remains and faction_split. SUN-RUN-DRY-01, src/run-dry.js, for a run with big orders: stores_end
 //   ("asked" | "half" | "hungry") and hull_end ("held" | "severed" | "torn") too, and dry_told, which of the two warnings has been given ("hull", "food", or both, joined with "-").
@@ -445,6 +450,8 @@ function eventHandoff(id) {
 // SUN-BIG-ORDERS-01 (L-114), src/big-orders.js and src/shorter-run.js: orders ("big" in a run that plays with fewer choices; no
 //   flag in an older one, which plays as it did), early_side, side_long, side_small and side_turn (the side stories that this run
 //   has, a key of the list of the same name), and sides_was (the ones of the runs before, latest first, joined with "-").
+// SUN-FREE-TIME-AGAIN-01, src/free-time-again.js: visits (this run's hours with a friend, joined with "-"; a 2 after one is the other way of it),
+//   visits_was (the runs before, latest first) and hang_now (what each has said of this run, "who.key").
 // SUN-OTHER-ORDERS-01, src/other-orders.js: others (the orders that only a second or a third run offers, those given, joined with "-"); and two more
 //   values each for priority ("sleep" | "count") and signal ("answer" | "light").
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last
@@ -1303,7 +1310,7 @@ function relationshipDebtors() {
   // own numbers say they are fine is listed: trust 60+ (above every starting trust) or affinity 30+
   // (the ending's "still looks for you" bar). See the return below.
   if (!privateHourTaken()) return [];
-  const keys = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"].filter(isAlive);
+  const keys = LIVING_CREW_KEYS.filter(isAlive);
   const fav = favoritism();
   const romanced = ["lena", "mira", "amara", "tomas", "sela", "vess"].filter(k => state.romance[k] || state.romance.amara_tomas && (k === "amara" || k === "tomas"));
   const favored = fav ? fav.favored : (romanced.length === 1 ? romanced[0] : null);
@@ -1338,6 +1345,7 @@ function relationshipDebtors() {
 function inWords(list) {
   return list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0] || "";
 }
+function namesOf(keys) { return inWords(keys.map(crewFirstName)); }
 
 function whatRemainsJoinNames(keys) {
   const names = keys.map(key => crew[key] ? crew[key].first : key);
@@ -1419,6 +1427,7 @@ function whatRemainsDeathFacts() {
 
 function whatRemainsCrisisFact() {
   const vaultClauses = {
+    behind: "At the vault fault, the ring was left to freeze and everybody moved in behind the vault", // SUN-BEHIND-VAULT-01
     future: "At the vault fault, the restart package was kept and habitation paid the cost",
     living: "At the vault fault, habitation was protected and the embryo count fell",
     split: "At the vault fault, both habitation and the restart package were degraded"
@@ -1642,13 +1651,13 @@ function crewEpilogues() {
       p = `Lena was alive when the run ended, on a clock she had charted herself.`;
     }
     // SUN-FLAG-PAYOFFS-01: the succession notes from offshift_lena (lena_notes).
-    if (f.lena_notes) p += dead("lena") ? ` Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.` : ` Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.`;
+    if (f.lena_notes) p += dead("lena") || endingAhead() === "The Quiet Ship" ? ` Her succession notes were in your keeping, in her handwriting, in the order the next person would need them.` : ` Her succession notes are in your keeping, in her handwriting; the thinner folder still says no last dose.`;
     if (f.rourke === "stopped") p += ` Rourke's chart still reads treatment stopped, by order; the prognosis under it was hers, and she never amended either line.`;
     else if (f.rourke === "tried") p += ` She worked on Rourke for forty-three minutes past her own call.`;
     if (state.promises.lena === "kept") p += ` When the one line that holds a crashing patient was tested, it stayed with the other patient.`;
     else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When the one line that holds a crashing patient was tested, it moved to her.` : ` When the one line that holds a crashing patient was tested, it moved to her, and the other patient died.`;
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
-    else if (hasMark("lena", "held_only")) p += ` You stayed present without the rest.`;
+    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You stayed present one night without the rest, and you kissed her on another.` : ` You stayed present without the rest.`;
     else if (hasMark("lena", "declined")) p += ` She offered once; you stepped back.`;
     p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena") + homeRemainsLine("lena") + bathRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` Rourke stayed a prognosis on her board.`;
@@ -1672,13 +1681,13 @@ function crewEpilogues() {
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
-    if (f.past && !f.file && !f.file_end) p += dead("elias") ? ` The file that he kept on you was still shut.` : ` The file that he keeps on you stayed shut.`; // past_leak
+    if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` The Deck Four record was buried; he heard it from the wall.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate that account reads one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was warm anyway.`;
+    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When the vault was kept at the living's cost, he counted the occupied sections once, and said that the vault was full anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias"); p += hourRemainsLine("elias");
     p += lastHour("elias", "his");
@@ -1723,7 +1732,7 @@ function crewEpilogues() {
     const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He had eaten the paste in company, so the room stayed a room." : "He had tasted the soil bare-handed before planting; nobody commented."}`;
     else if (bare) p = `Tomas was alive when the run ended. He still eats the paste in company, so the room stays a room.`;
-    else p = `Tomas was alive when the run ended. He still tastes the soil bare-handed before planting; nobody comments.`;
+    else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He had tasted the soil bare-handed before planting; nobody commented." : "He still tastes the soil bare-handed before planting; nobody comments."}`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` The trays died in the rushed catch, and the room held him responsible.`;
     else if (f.trays_dead && f.manifest_lie) p += ` The trays died in the rushed catch; the manifest logged what he ate as breach loss.`;
     else if (f.trays_dead) p += ` The trays died in the rushed catch; the manifest told the truth about it.`;

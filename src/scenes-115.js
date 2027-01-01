@@ -94,7 +94,7 @@ registerScenes({
         comfort: `You can hear the pipes knocking, all the way down the spine. That's your last order. People are asleep to the sound of it.`,
         transmission: `The lamp over the radio is out. You've sent what there was to send. Nobody has mentioned it, and somebody has hung a wet sock on the aerial lead.`
       }[f.final] || `Nobody has asked you today where you're going.`}`;
-      t += `\n\nThere's one light on in the long passage. It's the number over the vault's door, that says how many of the embryos are still good. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
+      t += `\n\nThere's one light on in the long passage. It's the number behind the glass over the vault's door, that says how many of the embryos are still good. ${who ? `${crewFirstName(who)} is standing in front of it in shirtsleeves.` : `There's a note stuck to the glass. COULD THE GALLEY HAVE THIS BULB, it says. FOUR WATTS. It isn't signed.`}`;
       t += third && who ? `\n\n${THIRD_LATE.last_warm_who(emb)[who]}` : {
         jiro: `\n\n"${emb.charAt(0).toUpperCase() + emb.slice(1)} percent," says Jiro. "It was ${emb} yesterday. The light behind it takes four watts, and three people have asked me for four watts." He doesn't tell you which three. "I said that I'd put it to you. I've put it."`,
         elias: `\n\n"The light on that takes four watts," says Elias. "It's been on the essential list since the yard. The galley wants it." He waits. "I was told to ask you, Commander. I wasn't told to like it."`,

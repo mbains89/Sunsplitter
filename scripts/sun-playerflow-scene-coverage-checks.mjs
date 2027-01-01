@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 14; // since SUN-OTHER-SIDE-01: 14 passes in 2,280 runs, 15 in 2,420 and 13 in 3,120; 12 misses suite_night
+const SEED = 12; // since SUN-FREE-TIME-AGAIN-01: 12 passes in 1,560 runs
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",

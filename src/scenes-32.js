@@ -32,7 +32,7 @@ registerScenes({
         t += `Vess has the night watch. She has left your channel open, and you can hear her not saying anything on it.\n\n`;
       }
       if (open.length) {
-        t += again ? `${inWords(open.map(crewFirstName))} would still have you back tonight.\n\n` : `${whatRemainsJoinNames(open)} would have you back tonight. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
+        t += again ? `${namesOf(open)} would still have you back tonight.\n\n` : `${whatRemainsJoinNames(open)} would have you back tonight. Once is a night. If it's twice, the crew will have a word for it.\n\n`;
       } else {
         t += `Nobody is coming to look for you.\n\n`;
       }

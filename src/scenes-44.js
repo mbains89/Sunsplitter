@@ -66,15 +66,15 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
       } else {
         t += `\n\nElias: The ship kept what was said at this door that day, when the boarding tube was still on the other side of it. Now it's coming out as records. Pieces of them. Nobody built it to do that.`;
       }
-      t += `\n\nHe turns the lamp off.\n\nElias: If it gives one of them back, somebody's going to hear it before anybody else does.\n\nHe'd like it to be him, and he isn't going to ask. What do you say?`;
+      t += `\n\nHe turns the lamp off.\n\nElias: There are four names of mine in there somewhere. If it gives one back, I don't want to read it off a notice.\n\nHe'd like to be told first, and he isn't going to ask. What do you say?`;
       return t;
     },
     choices: [
-      { text: `"If Deck Four comes back, you hear it from me first."`,
+      { text: `"You'll hear it from me first."`,
         flag: { prom_elias: true },
         remember: "You promised Elias first word if Deck Four comes back.",
         next: "prom_r_elias" },
-      { text: "Say nothing. He hasn't asked.", next: "prom_r_elias" }
+      { text: "\"Everybody hears it together.\"", next: "prom_r_elias" }
     ]
   },
 
@@ -152,23 +152,21 @@ She isn't angry. She goes back to the lamp, and turns the collar by a very small
     onEnter: () => {
       if (!isAlive("mira") || state.promises.mira) return "pursuit_window";
     },
-    text: () => `Mira has a panel open, and she has taped a printout up next to it. She has underlined something twice. For Mira, that's shouting.
+    text: () => `Mira has a panel open, and a printout taped up next to it. She has her sleeve rolled up, and there's a bruise the whole way round her arm.
 
-Mira: Junction eleven said no to me at 0413. There's a safety rule. A committee wrote it, eight years before any of this, and they're all dead.
+Mira: Junction eleven shut at 0413, with me in the door. There's a safety rule. It had decided that I was the fault.
 
-Mira: Theirs was for a ship with nothing wrong with it. At 0446 I did it my way, and mine held. It checks my work twice. It never checks theirs.
+Mira: A committee wrote that, eight years before any of this, and they're all dead. At 0446 I got the door open my way. It checks my work twice. It never checks theirs.
 
 She has gone quite pink.
 
-Mira: I don't need to be in charge. I'd like it to be somebody who's breathing.
-
 Mira: So who decides what happens to us? The people who built her, or the people in her?`,
     choices: [
-      { text: `"The living will decide what the future becomes."`,
+      { text: `"The people in her. I promise."`,
         flag: { prom_mira: true },
-        remember: "You promised Mira the living decide what the future becomes.",
+        remember: "You promised Mira that the people in the ship decide, and not the people who built it.",
         next: "prom_r_mira" },
-      { text: `"The dead built her. They get a vote."`,
+      { text: `"The people who built her get a vote."`,
         next: "prom_r_mira" }
     ]
   },

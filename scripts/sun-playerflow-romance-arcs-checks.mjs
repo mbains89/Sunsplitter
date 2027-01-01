@@ -6,7 +6,8 @@
 //   3. Lena's hour off is cold after that, and offers no hour; Mira gets a last hour like the others, and keeps the pick that you made;
 //   4. the ending goes to whoever the run was about, or to whoever you picked for the last night, and not to the last in a list;
 //   5. the last picture is of what you did in her story, one for every answer; a broken promise is given as the reason, for her or beside somebody else;
-//   6. everybody who lived is in the ending by name, and nobody who didn't; nothing here writes a run, and Sela never shortens a word.
+//   6. everybody who lived is in the ending by name, and nobody who didn't; nothing here writes a run, and Sela never shortens a word;
+//   7. the love stories' own scenes count only whoever is left (none to seven others), and the landing line knows a course that is already set.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -80,9 +81,20 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (names.includes("Elias") || dead.some(w => names.includes(crew[w].first))) errors.push(title + ": names " + names); if (title === "The Way Back" ? !living.filter(w => w !== "elias").every(w => names.includes(crew[w].first)) : ALL.filter(w => names.includes(crew[w].first)).length < 3) errors.push(title + ": " + names);
     if (notNamedLine(title, living.map(w => crew[w].first).join(" "))) errors.push(title + ": names somebody twice"); r.named++;
   }
+  start([]); for (const title of ["The Quiet Ship", "The Yellow Circle"]) if (notNamedLine(title, "")) errors.push(title + ": nobody there is doing anything now");
+
+  // 7. Whoever is left: every one of the close scenes with all, three, two, one and none of the others alive. Nobody dead is named, and no crowd is there that can't be.
+  for (const who of CLOSE_PARTNERS) for (const left of [7, 3, 2, 1, 0]) for (const broken of [[], [who]]) for (const c of scenes["close_" + who].choices.map(c => c.flag.close_did)) {
+    start([who], { close: who, close_did: c }, broken); const rest = ALL.filter(w => w !== who), dead = rest.slice(left); for (const w of dead) kill(w, "test");
+    for (const id of ["close_" + who, "close_" + who + "_late"]) { state.scene = id; const at = id + " " + left, t = pure(() => words(at) + JSON.stringify(list().map(x => x.reply)));
+      if (dead.some(w => new RegExp("\\\\b" + crew[w].first + "\\\\b").test(t))) errors.push(at + ": names the dead");
+      if (/four people/.test(t) && left < 4 || /It was six[.]/.test(t) && left < 5 || /three names/.test(t) && left < 3) errors.push(at + ": a crowd");
+      if (!left && /in front of everybody|People keep|the doorway|everybody aboard|Several people/.test(t)) errors.push(at + ": nobody is left, and they're there"); r.left = (r.left || 0) + 1; }
+  }
+  for (const planet of ["committed", "survey"]) for (const dead of [[], ["lena", "mira", "sela"]]) { start([], { planet, crisis: "vent" }); for (const w of dead) kill(w, "test"); const t = pure(() => landfallSaid(0, 0)); if (/point us at it/.test(t) && planet === "committed" || /keep us on it/.test(t) && planet !== "committed") errors.push("the course: " + t); r.course = (r.course || "") + (/Jiro: I can/.test(t) ? "j" : "-"); }
   return { ...r, errors };
 })())`, 60_000));
 
 assert.deepEqual(out.errors, []);
-assert.deepEqual([out.cold, out.pictures, out.named], [8, 15, 18]);
-console.log(`PASS sun-playerflow-romance-arcs: a broken promise has its moment for ${out.cold / 2} of them, told from nothing; Mira has a last hour; the ending goes to whoever the run was about, with ${out.pictures} last pictures and a reason when there isn't one; everybody who lived is named`);
+assert.deepEqual([out.cold, out.pictures, out.named, out.left, out.course], [8, 15, 18, 300, "jjjj"]);
+console.log(`PASS sun-playerflow-romance-arcs: a broken promise has its moment for ${out.cold / 2} of them, told from nothing; Mira has a last hour; the ending goes to whoever the run was about, with ${out.pictures} last pictures and a reason when there isn't one; everybody who lived is named; her scenes hold with nobody else left`);

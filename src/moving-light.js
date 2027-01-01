@@ -43,7 +43,7 @@ class MovingLight {
         for(float k=0.;k<2.;k++){
           vec2 g=(u*vec2(R.x/R.y,1.))*(13.+k*9.)+vec2(t*(.09+k*.05)+sin(t*.2+k)*.3,-t*(.12+k*.07)), i=floor(g);
           float r=h(i+k*17.); vec2 c=vec2(.2+.6*h(i+3.1),.2+.6*h(i+8.7));
-          a+=(b*2.6+.02)*smoothstep(.07,0.,length(fract(g)-c))*step(.7,r)*(.5+.5*sin(t*(.4+r)+r*40.))*amp*(1.-smoothstep(.12,.3,m)); // never on a face
+          a+=(b*2.6+.02)*(1.-smoothstep(0.,.07,length(fract(g)-c)))*step(.7,r)*(.5+.5*sin(t*(.4+r)+r*40.))*amp*(1.-smoothstep(.12,.3,m)); // never on a face
         }
         float l=dot(a,vec3(.3,.59,.11));
         a=mix(a,a*(.16+max(lamp*.7,.6*smoothstep(.75,1.,m))),dark);
@@ -60,7 +60,7 @@ class MovingLight {
   load() {
     const gl = this.gl; if (!this.image || this.lost) return;
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.image); gl.generateMipmap(gl.TEXTURE_2D);
-    this.stale = true;
+    this.stale = true; this.left = 4;
   }
   // `image`: a picture or a canvas. The canvas goes into `host`, under whatever else is there.
   show(host, image, { aim = .2, drift = 1, fill = false, ...light } = {}) {
@@ -70,12 +70,14 @@ class MovingLight {
     if (!gl) { const c = this.canvas, k = c.getContext("2d"); c.width = image.width; c.height = image.height; k.drawImage(image, 0, 0); c.style.objectFit = fill ? "fill" : "cover"; return; }
     this.load(); MovingLight.wake();
   }
-  set(light) { Object.assign(this.to, light); this.stale = true; }
+  set(light) { Object.assign(this.to, light); this.stale = true; this.left = 4; }
   jump(light) { Object.assign(this.now, light); this.set(light); }
   draw(time) {
     const c = this.canvas, gl = this.gl, still = MovingLight.still.matches;
     if (!this.image || this.lost || !c.isConnected || !c.clientWidth) return;
-    if (still && !this.stale) return;
+    // Nothing moves, so it's drawn when something has changed: four times over, and once a second after that. Safari leaves out the first frame of a new
+    // canvas, and forgets the last one while the phone is locked: the whole ship was black for whoever asks for less motion (SUN-IPHONE-PASS-01).
+    if (still && !this.stale && !(this.left > 0) && time - this.drawn < 1) return;
     const scale = Math.min(1.6, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * scale), tall = Math.round(c.clientHeight * scale);
     if (c.width !== w || c.height !== tall) { c.width = w; c.height = tall; }
     for (const k in this.to) this.now[k] = still ? this.to[k] : this.now[k] + (this.to[k] - this.now[k]) * .09;
@@ -85,7 +87,7 @@ class MovingLight {
     gl.uniform1f(this.at.drift, still ? 0 : this.drift);
     for (const k of ["dark", "red", "cold"]) gl.uniform1f(this.at[k], this.now[k]);
     gl.uniform1f(this.at.amp, still ? 0 : this.now.amp);
-    gl.drawArrays(gl.TRIANGLES, 0, 3); this.stale = false;
+    gl.drawArrays(gl.TRIANGLES, 0, 3); this.stale = false; this.left--; this.drawn = time;
   }
 }
 MovingLight.all = []; MovingLight.last = 0; MovingLight.on = false;
