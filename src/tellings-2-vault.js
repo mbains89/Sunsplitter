@@ -313,7 +313,7 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
       isAlive("lena") && f.crisis === "vent" && `Lena: I can treat thin, and I can treat half blind. I couldn't treat the lower ring.`,
       was)}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-      t += `\n\nAmara says something low, only to you. "The beds are holding. So is your line in my book. I read it over when the air's thin."`;
+      t += `\n\n"The beds are holding," says Amara, low, only to you. "So is your line in my book. I read it over when the air's thin."`;
     }
     return `${t}\n\n${mira ? `Mira: Do we go back for him?` : `Do you go back for him?`}`;
   },
@@ -552,7 +552,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
       isAlive("sela") && `Sela: He has been keeping a garden for people who could not see it. I would like to tell him that we can see it now.`,
       was)}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
-      t += `\n\nAmara says something low, only to you. "The beds are holding. So is your line in my book. I read it over when the air's thin."`;
+      t += `\n\n"The beds are holding," says Amara, low, only to you. "So is your line in my book. I read it over when the air's thin."`;
     }
     return `${t}\n\n${mira ? `Mira: Nine hours. Do I open the valve?` : `Nine hours. Do you open the valve?`}`;
   },

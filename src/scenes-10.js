@@ -67,7 +67,7 @@ registerScenes({
       // 0.27.2 allusion carrier — one-shot, anti-gotcha only
       if (isAlive("amara") && state.promises.amara === "made" &&
           (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && state.flags.prom_amara_alluded))) {
-        t += `\n\nAmara says something low, only to you. "The beds are holding. So is your line in my book. I read it over when the air's thin."`;
+        t += `\n\n"The beds are holding," says Amara, low, only to you. "So is your line in my book. I read it over when the air's thin."`;
       }
       t += `\n\n${mira ? `Mira: Do we fetch him, Commander?` : `Do you go and get him?`}`;
       return t;
