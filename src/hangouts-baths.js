@@ -245,9 +245,9 @@ Vess: I talk all the time. It's how I know that I'm there. I'd like to try being
   },
 
   // The other private hour, in the water or beside it.
-  // PRE: bath_<name>, its partner living | WRITES: one private memory | DEATH: none | IMAGE: REUSE images/room_baths.jpg (people-free)
+  // PRE: bath_<name>, its partner living | WRITES: one private memory | DEATH: none | IMAGE: Mira in the pool or the empty room
   baths_slow: {
-    image: "images/room_baths.jpg",
+    get image() { return bathsWith() === "mira" && isAlive("mira") ? "images/mira_baths_slow.jpg" : "images/room_baths.jpg"; },
     onEnter: () => {
       const who = bathsWith();
       if (!BATHS_SLOW[who] || !isAlive(who)) return "lives_back";

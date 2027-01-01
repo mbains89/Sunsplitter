@@ -716,11 +716,11 @@ const sceneImages = {
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/romance_lena_1.jpg",
-  romance_amara_1:  "images/amara_single_amber.jpg",
+  romance_amara_1:  "images/amara_growing_bay.jpg",
   romance_sela_1:   "images/shower_sela.jpg",
   romance_amara_tomas_sex: "images/romance_amara_tomas.jpg",
   romance_mira_1:      "images/quiet_mira.jpg",
-  romance_amara_tomas: "images/romance_amara_tomas.jpg",
+  romance_amara_tomas: "images/amara_tomas_invitation.jpg",
   romance_lena_1:      "images/lena_star_window.jpg",
 
   // 0.22.1 explicit art utilization (one-shot aftermath variants)

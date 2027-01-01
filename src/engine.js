@@ -179,9 +179,11 @@ const NUDITY_PICTURES = new Set([
   "vess_intimate.jpg",
   // SUN-NIGHT-PICTURES-01
   "afterglow_vess.jpg", "amara_tomas_afterglow.jpg", "lingerie_vess.jpg", "pursuit_mira.jpg", "pursuit_sela.jpg", "rear_vess.jpg",
-  "amara_single_amber.jpg", "night_amara.jpg", "vess_amara_covering.jpg",
+  "night_amara.jpg", "vess_amara_covering.jpg",
+  "amara_growing_bay.jpg", "mira_baths_slow.jpg", "vess_amara_way_back.jpg", "afterglow_amara_lamp.jpg",
   "vess_window_night.jpg", // SUN-VESS-WINDOW-01
   // In images/ but rendered by no scene today.
+  "amara_single_amber.jpg",
   "amara_rear.jpg", "mira_rear.jpg", "mira_shower.jpg", "romance_amara_1.jpg", "romance_mira_1.jpg", "romance_sela_1.jpg", "romance_vess_1.jpg", "sela_rear.jpg"
 ]);
 // Every element setManagedImageSource writes to, plus the title plate.
@@ -2225,6 +2227,11 @@ const PLATE_FACES = {
   "images/pursuit_mira.jpg": ["mira"],
   "images/night_amara.jpg": ["amara"],
   "images/amara_single_amber.jpg": ["amara"],
+  "images/amara_tomas_invitation.jpg": ["amara", "tomas"],
+  "images/amara_growing_bay.jpg": ["amara"],
+  "images/mira_baths_slow.jpg": ["mira"],
+  "images/vess_amara_way_back.jpg": ["vess", "amara"],
+  "images/afterglow_amara_lamp.jpg": ["amara"],
   "images/vess_amara_covering.jpg": ["vess", "amara"],
   "images/amara_tomas_afterglow.jpg": ["amara", "tomas"],
   "images/amara_tomas_2.jpg": ["amara", "tomas"],

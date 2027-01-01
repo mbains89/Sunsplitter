@@ -17,8 +17,8 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
     leftover: { id: "lena_shower", image: "images/shower_lena.jpg" }
   },
   romance_amara_1: {
-    expected: "images/amara_single_amber.jpg", // Manraj's pick (SUN-NIGHT-PICTURES-01)
-    forbidden: ["images/hydroponics.jpg", "images/shower_amara.jpg", "images/romance_amara_1.jpg"],
+    expected: "images/amara_growing_bay.jpg", // SUN-ART-BATCH-01
+    forbidden: ["images/amara_single_amber.jpg", "images/hydroponics.jpg", "images/shower_amara.jpg", "images/romance_amara_1.jpg"],
     textNeedle: "warm trays",
     leftover: { id: "amara_rear", image: "images/rear_amara.jpg" }
   },
