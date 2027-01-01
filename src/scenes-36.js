@@ -96,8 +96,9 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
         return "act3_lethal_elias_order";
       }
       if (!hasMark("tomas", "warned")) {
-        addAffinity("tomas", state.flags.vault_sacrifice === "living" ? 8 : -5);
-        addTrust("tomas", state.flags.vault_sacrifice === "living" ? 10 : -8);
+        const [fond, trust] = { living: [8, 10], behind: [4, 5] }[state.flags.vault_sacrifice] || [-5, -8]; // behind: nobody lost by it (SUN-BEHIND-VAULT-01)
+        addAffinity("tomas", fond);
+        addTrust("tomas", trust);
         mark("tomas", "warned");
         state.flags.tomas_asker = tomasAskerNow();
         remember("Tomas told you he was running out of something quieter than faith.");
@@ -114,7 +115,8 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       let t = `Tomas is standing in the galley hatch, with his hand on the lever. He hasn't made up his mind to come in, and he hasn't made up his mind to go.\n\nHe has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.\n\n`;
       t += {
         future: `Tomas: You'd chosen the vault before I was here to argue about it. So I've been round the ring, where there aren't any lights now. ${visibleLivingCrewCount() < 3 ? `It didn't take long. There are a great many beds.` : `I can tell you who sleeps there, and which of them say that they don't mind.`}`,
-        living: `Tomas: You chose the living, and I was glad of it. Then I went down and read the gauges, and I was still glad. I'd have liked to find out that I was a man who'd be sorrier than that.`
+        living: `Tomas: You chose the living, and I was glad of it. Then I went down and read the gauges, and I was still glad. I'd have liked to find out that I was a man who'd be sorrier than that.`,
+        behind: `Tomas: You found a way through that nobody had to lose by. So I told them that you always will. I said it lying down, with my back to a warm wall. It's easy to be sure of somebody in there.`
       }[state.flags.vault_sacrifice] || `Tomas: I tell people what I've always told them. Last night I could hear myself doing it. There's something that I'm running out of, and I don't think it's faith.`;
       t += `\n\n`;
       // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
