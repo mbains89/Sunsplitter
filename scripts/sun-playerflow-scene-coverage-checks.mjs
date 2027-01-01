@@ -13,6 +13,8 @@ const CHUNK = 20;
 const SEED = 12; // since SUN-GEMINI-FULL-08: 12 passes in 1,780 runs and 14 in 2,840; 13 and 15 miss suite_night and half_left in 4,000
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
+  stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
+  hull_spent: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_hull",
   course_men: "only in a run from before SUN-BIG-ORDERS-01, where the player chose which rescue is first; now the ship is nearer to one",
   act3_crisis_router: "redirect-only: onEnter always returns act3_crisis_declare",
   rooms_on: "redirect-only: onEnter always returns roomsNext() (SUN-REBUILD-SHIP-01)",
@@ -27,7 +29,7 @@ const RARE = {
   phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it",
   bearing_left: "Jiro seldom dies once that story has begun: seeds 13 and 15 meet it, 12 and 14 don't in 4,000 runs; sun-playerflow-crew-lives-checks plays it",
   share_vess: "asking Vess again after a no, through Sela: seed 15 meets it within 940 runs, 12, 13 and 14 don't in 4,000; sun-playerflow-several-partners-checks plays it, from the door on",
-  hull_spent: "needs a player who spends the hull on purpose, and choosing at random never does; sun-playerflow-bare-ship-checks plays whole runs that reach it"
+  dry_hull: "needs a player who spends the hull; choosing at random seldom does; sun-playerflow-run-dry-checks plays whole runs that reach it"
 };
 
 let runtime = loadGame(ROOT);
