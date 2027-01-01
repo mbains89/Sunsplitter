@@ -67,7 +67,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
       const first = firstAttributableDeath();
       if (first && leftBehind(first.who)) t += `\n\nHe turns over a chart.\n\nJiro: ${first.name}. Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date.`; // SUN-LEFT-BEHIND-01
       else if (first) t += `\n\nHe turns over a chart.\n\nJiro: ${first.name}. Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter.`;
-      t += `\n\n${third ? third[1] : `He squares up a sheet of paper. He doesn't look at you.\n\nJiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. But it's set out the way that we did it in my section. I trained with seven people, and one of the seven did this. I've got a page from each of them in here. It'd take me ten minutes.\n\nHe has his hand flat on the book, to keep it shut.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
+      t += `\n\n${third ? third[1] : `He squares up a sheet of paper. He doesn't look at you.\n\nJiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. But it's set out the way that my section did it. I trained with seven people, and one of the seven did this. I've got a page from each of them in here.\n\nHe has his hand flat on the book, to keep it shut.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
       return t;
     },
     choices: [
