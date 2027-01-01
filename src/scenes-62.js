@@ -21,11 +21,11 @@
 // What each of them does with the first minute.
 const DRIFT_FIRST = {
   lena: `"If you're going to be sick," Lena tells the corridor at large, "be sick into something with a lid."`,
-  elias: `Elias looks up, and then he looks further up. The room has two more ways out of it than it did a minute ago. He does not care for that.`,
+  elias: `Elias looks up, and then he looks further up. The corridor has two more ways out than it did a minute ago. He does not care for that.`,
   mira: `Mira holds a wrench out at arm's length, opens her fingers, and watches it stay there. She takes it back and does it again. She has known that it would do that since she was nine years old.`,
   tomas: `Tomas lets go of the rail one finger at a time. When he gets to the last one he makes a noise that carries the length of the deck.`,
   amara: `Amara's hair goes everywhere at once. "Oh, that's grand," says Amara, from somewhere inside it.`,
-  jiro: `"Up is a convention," says Jiro, upside down. "It's been suspended."`,
+  jiro: `"You're a hundred and seventy degrees out," says Jiro, upside down. "Or I am."`,
   sela: `Sela has begun to tilt, very slowly, with her hands folded. She does not correct it. She appears to be waiting to see where it goes.`,
   vess: `Vess doesn't do anything. She was at this end of the corridor, and now she is at the other. Nobody saw her push.`
 };
@@ -35,7 +35,7 @@ const DRIFT_MIRA_HANDS = `Mira holds a wrench out between her two bandages, and 
 
 // How each of them wins it. Vess would win every time, so she gives the others a start and comes second.
 const DRIFT_WIN = {
-  jiro: `Jiro wins. He touched the wall once, at a place that he had marked beforehand with tape. "I don't race," he says. "I arrive."`,
+  jiro: `Jiro wins. He touched the wall once, at a place that he had marked beforehand with tape. "I wasn't racing," he says. "I was checking the tape."`,
   amara: `Amara wins, sideways, with her eyes shut. She would like it known that she doesn't recall any of it.`,
   tomas: `Tomas wins. He is a big man, and once he's going there is nothing on that ship that could stop him, and it turns out that this includes Tomas.`,
   mira: `Mira wins by four meters. "Everyone else was steering," she says. "There's nothing to steer with."`,
@@ -117,11 +117,11 @@ function driftWinner() {
 
 function driftPartner() {
   const who = state.flags.drift_place;
-  return DRIFT_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || state.flags.vess_intimate) ? who : "";
+  return DRIFT_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight()) ? who : "";
 }
 
 // Every place lets go the same way.
-const DRIFT_DOWN = `The bell goes. The ship begins to turn again, so gently that at first you aren't sure. Then your heels find the deck, and stay there, and everything that nobody tied down comes back to earth together, all along the ship, for about a minute.`;
+const DRIFT_DOWN = `The bell goes. The ship begins to turn again. Then your heels find the deck, and everything that nobody tied down comes back to earth together, all along the ship.`;
 
 registerScenes({
 
@@ -178,10 +178,10 @@ It needs the Commander's initials.`,
       if ((isAlive("amara") || isAlive("tomas")) && state.flags.breath_answer !== "garden") opts.push({ text: "See what the water is doing in the garden.", next: "drift_garden", flag: { drift_place: "garden" } });
       if (isAlive("jiro") || isAlive("sela")) opts.push({ text: "Go up to the blister. The stars should be standing still.", next: "drift_blister", flag: { drift_place: "blister" } });
       if (isAlive("lena") && !landfallPartners().includes("lena")) opts.push({ text: "Look in on Lena. She has gone back to the medbay without a word.", next: "drift_medbay", alive: "lena", flag: { drift_place: "medbay" } });
-      landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || state.flags.vess_intimate)).forEach(who =>
+      landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || vessNight())).forEach(who =>
         opts.push({ text: who === "lena" ? "Go after Lena. She has gone back to the medbay. She has left the hatch open, and she is looking at you." : `Go in with ${crewFirstName(who)}. She's holding a hatch open, and looking at you.`, next: "drift_private", alive: who, tag: "private", flag: { drift_place: who }, trust: { [who]: 2 }, affinity: { [who]: 5 } }));
       opts.push({ text: "Again. Back the other way.", next: "act3_spine_next", flag: { drift_place: "race" }, effects: { cohesion: 2 },
-        reply: [`You go back the other way. Then somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
+        reply: [`Somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
       return opts;
     }
   },
@@ -213,7 +213,7 @@ It needs the Commander's initials.`,
     onEnter: () => { if (!isAlive("jiro") && !isAlive("sela")) return "act3_spine_next"; },
     text: () => {
       let t = `Most days they go round. You look out of that glass and the stars wheel by, one turn and then another, until you learn to look at something else.\n\nThey have stopped. Each of them is exactly where it is.`;
-      if (isAlive("jiro")) t += `\n\nJiro has nothing in his hands. He has left the tracker switched off. "I take the turning out of every fix," he says. "Every day of this voyage. I've never had it done for me."`;
+      if (isAlive("jiro")) t += `\n\nJiro has nothing in his hands. He has left the tracker switched off. "I take the turning out of every fix," he says. "Every day of this voyage. It isn't often done for me."`;
       if (isAlive("sela")) t += `\n\nSela floats with one palm against the glass. "I keep waiting for the next one to come around," she says. "There is no next one. These are the ones we have."`;
       return t;
     },
@@ -221,7 +221,7 @@ It needs the Commander's initials.`,
       const who = isAlive("jiro") ? "jiro" : "sela";
       return [
         { text: "Pick one. Look at it until the bell.", next: "act3_spine_next", trust: { [who]: 4 }, effects: { cohesion: 2 }, reply: [`You pick one that isn't bright, low down, on the left. You look at it for thirty-one minutes. You will know it again.`, DRIFT_DOWN] },
-        { text: isAlive("jiro") ? "Ask Jiro which one is home." : "Ask Sela to choose one for the ship.", next: "act3_spine_next", affinity: { [who]: 5 }, reply: [{ who, text: isAlive("jiro") ? `He doesn't point at the Sun. He thinks about it, and then he raps with one knuckle on the frame of the window. "Plus or minus nothing," says Jiro.` : `She takes a long time over it. The one she chooses is small and quite yellow. "That one," Sela says. "It is the only one that I can see without moving my head. I think that is how most homes are chosen."` }, DRIFT_DOWN] }
+        { text: isAlive("jiro") ? "Ask Jiro which one is home." : "Ask Sela to choose one for the ship.", next: "act3_spine_next", affinity: { [who]: 5 }, reply: [{ who, text: isAlive("jiro") ? `He doesn't point at the Sun. He thinks about it, and then he raps with one knuckle on the frame of the window. "Plus or minus nothing," says Jiro.` : `She takes a long time over it. The one she chooses is small and quite yellow. "That one," Sela says. "It is the only one that I can see without moving my head. I would like home to be easy to find."` }, DRIFT_DOWN] }
       ];
     }
   },
@@ -239,12 +239,12 @@ A pen turns over between you.
 
 "It's my hip," says Lena. "And the left hand, mostly, and the long bones, at night. I'd got it down to a sort of noise." She opens one eye. "It's stopped. There's nothing pressing on anything. I'd forgotten that I was carrying it."`,
     choices: [
-      { text: "Stay, and don't talk.", next: "act3_spine_next", trust: { lena: 5 }, affinity: { lena: 3 }, reply: [`You let go of the hatch and float there beside her. For a while the two of you are the only things in the room that nobody has to look after.`, { who: "lena", text: `At the bell she says, without opening her eyes, "Get your hand under my shoulders. I'd like to go down slowly." You get your hand under her shoulders.` }] },
+      { text: "Stay, and don't talk.", next: "act3_spine_next", trust: { lena: 5 }, affinity: { lena: 3 }, reply: [`You float there beside her. For a while the two of you are the only things in the room that nobody has to look after.`, { who: "lena", text: `At the bell she says, without opening her eyes, "Get your hand under my shoulders. I'd like to go down slowly." You get your hand under her shoulders.` }] },
       { text: "\"I could have them stop it again. Once a week.\"", next: "act3_spine_next", trust: { lena: 3 }, affinity: { lena: 5 }, reply: [{ who: "lena", text: `"You'd wreck the bearing," says Lena. She thinks about it for a good while. "Ask me on a bad day," she says. "I'll say no. But ask me."` }, DRIFT_DOWN] }
     ]
   },
 
-  // PRE: drift_race with a living partner whose promise is not broken (Vess: vess_intimate)
+  // PRE: drift_race with a living partner whose promise is not broken (Vess: vessNight())
   // WRITES: one private memory | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
   drift_private: {
     image: "images/art_r2_empty_berths.jpg",

@@ -27,7 +27,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ round, flags: { vault_sacrifice: title, final: "endure", leadership: "together" } }); const trail = [show(lastScene())];
     for (let i = 0; i < 12 && state.scene !== "ending_check"; i++) trail.push(pick(0));
     const planet = trail.filter(id => ["order_out", "aboard_pass"].includes(id)), end = document.getElementById("ending-text").textContent;
-    if (planet.length !== 1 || !trail.includes("aboard_told")) errors.push("the planet, run " + round + ": " + trail); if (!/planet/i.test(end)) errors.push("run " + round + ": the ending has no planet"); r.planet[round] = planet[0]; }
+    if (planet.length !== 1 || trail.includes("aboard_told") === (String(round) === "1")) errors.push("the planet, run " + round + ": " + trail); if (!/planet/i.test(end)) errors.push("run " + round + ": the ending has no planet"); r.planet[round] = planet[0]; }
   start({ round: 2, dead: CREW.slice(2), flags: { vault_sacrifice: "living", final: "endure" }, stats: { survivors: 3 } }); r.planet.few = show(lastScene());
   start({ round: 2, flags: { vault_sacrifice: "living", final: "comfort" } }); r.planet.other = show(lastScene());
 
@@ -52,7 +52,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // 5
   for (const round of [1, 2, 3]) { start({ round, promises: { mira: "made", lena: "made", sela: "made", elias: "made", amara: "made" } });
     for (const id of ["act3_reckoning_pattern", "act2_tether_sighting"]) { scenes[id].onEnter(); const text = value(scenes[id].text);
-      for (const [who, line] of id === "act3_reckoning_pattern" ? [["Mira", "Junction eleven"], ["Lena", "Inventory: one promise"], ["Sela", "I have inventoried"]] : [["Elias", "Deck Four pushed back"], ["Amara", "The beds are holding"]]) {
+      for (const [who, line] of id === "act3_reckoning_pattern" ? [["Mira", "Junction eleven"], ["Lena", "Inventory: one promise"], ["Sela", "I have kept what you said"]] : [["Elias", "Deck Four pushed back"], ["Amara", "The beds are holding"]]) {
         const para = text.split("\\n\\n").find(p => p.includes(line)) || ""; if (!para.includes("says " + who)) errors.push(round + ": nobody says " + line); r.echoes[line] = (r.echoes[line] || 0) + 1; } } }
 
   // 6

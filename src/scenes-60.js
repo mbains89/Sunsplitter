@@ -108,15 +108,15 @@ registerScenes({
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.book_slate(); // SUN-SECOND-TELLING-04
       if (state.flags.book_pin) return `Jiro is still in the hatchway. The page is pinned again. Neither of you is going to discuss it.\n\nThe slate is still in your hand, with your rank across the top and two lines open at the bottom.`;
-      let t = `The galley heater has been rattling for a week. You reach behind it to find out why, and what comes out is a slate.\n\nAcross the top, in capitals, it says THE COMMANDER. Under that is a list of orders, with odds. The crew have been betting on what you'll do next.\n\n`;
-      t += `Jiro is in the hatch. He doesn't come in and he doesn't leave.\n\nJiro: I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace.\n\n`;
+      let t = `You reach behind the galley heater to find out why it rattles, and what comes out is a slate. Across the top it says THE COMMANDER. Under that is a list of orders, with odds. The crew have been betting on what you'll do next.\n\n`;
+      t += `Jiro has stopped in the hatchway.\n\nJiro: I should explain that I inherited it. The early pages aren't mine. The arithmetic was a disgrace.\n\n`;
       const settled = bookSettledLines();
-      if (settled.length) t += settled.join("\n\n") + `\n\n`;
-      t += `Two lines at the bottom are still open. Will you leave the yellow marks on the walls, or paint them out? And when it comes to your last order, will you ${bookCommitted() ? "hold" : "set course"} for the planet? ${bookHoldOdds().replace(/^./, c => c.toUpperCase())} in ten say that you will.\n\n`;
+      if (settled.length) t += settled.join(" ") + `\n\n`;
+      t += `Two lines are still open. Will you leave the yellow marks on the walls? And when it comes to your last order, will you ${bookCommitted() ? "hold" : "set course"} for the planet? ${bookHoldOdds().replace(/^./, c => c.toUpperCase())} in ten say that you will.\n\n`;
       const stakes = bookStakes();
       if (stakes.length) t += bookSome(stakes).join(" ") + `\n\n`;
-      t += `Jiro: There's no line on anybody not coming back. I was offered one. I closed the book for a day.\n\n`;
-      if (bookPinnedThere()) t += `One page has been folded over and pinned shut.`;
+      t += `Jiro: There's no line on anybody not coming back. I was offered one.\n\n`;
+      if (bookPinnedThere()) t += `One page has been pinned shut.`;
       return t.trim();
     },
     get choices() {
@@ -163,7 +163,7 @@ registerScenes({
     text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up.${nearlyAlone() ? "" : " Out in the corridor, somebody has stopped talking."}`,
     get choices() { const held = bookCommitted(); return [
       { text: held ? "\"A week of washing-up says I hold.\"" : "\"A week of washing-up says I set the course.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "hold" },
-        reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "${nearlyAlone() ? "One bettor. One house. I've had busier evenings." : "It'll be round the ship in six minutes. I give that very narrow error bars."}"` }] },
+        reply: [{ who: "jiro", text: `"${held ? "Holds" : "Sets course"}. Accepted." Jiro writes it down and turns the slate so that you can read it. "${nearlyAlone() ? "One bettor. One house. I've had busier evenings." : "It'll be round the ship in six minutes. I've timed it before."}"` }] },
       { text: "\"A week of washing-up says I don't.\"", next: "act3_spine_next", effects: { cohesion: 2 }, affinity: { jiro: 4 }, flag: { book: "leave" },
         reply: [{ who: "jiro", text: `"Doesn't. Accepted." Jiro writes it down. He keeps his eyes on it a moment longer than he needs to. The window on the board is his. "The house has no opinion," he says.` }] },
       { text: "Think better of it. Put the slate back.", next: "act3_spine_next", effects: { cohesion: 1 }, flag: { book: "run" },

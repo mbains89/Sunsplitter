@@ -142,7 +142,7 @@ registerScenes({
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `Two things in the night log need looking into, and nobody can explain either of them.
 
-${mira ? "Mira: One's a light. It's a long way behind us, and it's green, and it has been keeping up with us for days." : "One is a light. It's a long way behind the ship, and it's green, and it has been keeping up with you for days."}
+${mira ? "Mira: One's a light. It's a long way behind us, and it's green, and it has been there for days." : "One is a light. It's a long way behind the ship, and it's green, and it has been there for days."}
 
 ${elias ? "Elias: The other's in the ring. Something nudges it, a very little. A while later it does it again." : "The other is in the ring. Something nudges it, a very little, and a while later it does it again."}`;
       if (mira) t += `\n\nMira: I've got people enough to go after one of them today. The other has to wait. Which one first?`;
@@ -169,20 +169,15 @@ ${elias ? "Elias: The other's in the ring. Something nudges it, a very little. A
 
 The other mark is still there. It ${COURSE_PLACES[reach[0]].sight}. Do you go and see?`;
       }
-      let t = `${second ? `The small tanks have filled again. There is one more short burn in them, out and back.` : `There is a little fuel in the small tanks. It is good for one short trip, out and back.`} Two strange things are close enough to go and look at, and there is only enough for one.
-
-${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
+      let t = `${second ? `The small tanks have filled again. There is one more short burn in them.` : `There is a little fuel in the small tanks. It is good for one short trip.`} Two strange things are close enough. ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
       // The second time of asking, nobody says again what they said at the first.
       const blister = state.flags.course === "blister", eased = !courseSeen().length;
       if (second && blister && isAlive("jiro")) t += `\n\nJiro: Two more. Somebody had a thumb on one of them, so I've drawn it again.`;
       else if (isAlive("jiro")) t += `\n\nJiro: I can place them both to the meter. Please don't ask me what they are.`;
-      else if (second && isAlive("elias")) t += `\n\nElias: Same terms. You get one. You don't get to know about the other.`;
-      else if (isAlive("elias")) t += `\n\nElias: One of them. I'd want to know what I was leaving behind me, too. You don't get that.`;
-      if (second && mira) t += eased
-        ? `\n\nMira: Or give the fuel to the hull again. There's always another frame.`
-        : `\n\nMira: Or give the fuel to the hull. The frames aft sound as if they're about to go.`;
-      else if (mira) t += `\n\nMira: Or give the fuel to the hull. I've asked four times. It's in the log.`;
-      t += `\n\n${mira ? `Mira: What's it for, this time?` : `What do you want it for?`}`;
+      else if (second && isAlive("elias")) t += `\n\nElias: You get one. You don't get to know about the other.`;
+      else if (isAlive("elias")) t += `\n\nElias: I'd want to know what I was leaving behind me, too. You don't get that.`;
+      t += `\n\n${mira ? second ? eased ? `Mira: Or give the fuel to the hull again. What's it for, this time?` : `Mira: Or give the fuel to the hull. The frames aft sound bad. What's it for, this time?`
+        : `Mira: Or give the fuel to the hull. I've asked four times. What's it for, this time?` : `What do you want it for?`}`;
       return t;
     },
     get choices() {
@@ -190,8 +185,8 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
       if (reach.length === 1) opts.push({ text: "Leave it alone. Give the fuel to the hull.", next: courseNext(), flag: { course_spare: "used" }, effects: { integrity: 2 },
         reply: [`The hull settles, all the way along, like somebody sitting down. The mark slides off the edge of the board during the night.`] });
       else opts.push({ text: "Neither. Give the fuel to the hull.", next: courseNext(), effects: { integrity: 2 },
-        reply: [state.flags.course_leg === "second" ? `You give this one to the hull. Aft, a long low note that everybody had taken for a pump stops, and people come out of their berths to ask what the matter is. The two marks go by in the night, one on each side.`
-          : `The burn is so gentle that nobody spills anything. Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
+        reply: [state.flags.course_leg === "second" ? `Aft, a long low note that everybody had taken for a pump stops. People come out of their berths to ask what the matter is. The two marks go by in the night.`
+          : `Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
       return opts;
     }
   },

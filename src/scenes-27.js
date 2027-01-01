@@ -25,7 +25,8 @@ registerScenes({
         { off: `You silenced the voice in the vault.`, on: `You let the voice in the vault go on talking.`, restricted: `You kept the voice in the vault behind two keys.` }[f.vault_voice],
         { present: `You sat with Sela at her circles.`, ignored: `You told Sela the ship runs on numbers, not pigment.` }[f.sela_attention],
         { opened: `You opened the sealed section.`, sealed: `You left the sealed section shut.`, scanned: `You scanned the sealed section, and left it shut.` }[f.abandoned],
-        (sac === "living" || sac === "future") && `When there was power for only one, you ${sac === pri ? "kept to that, and " : ""}gave it to the ${sac === "living" ? "living" : "vault"}.`
+        (sac === "living" || sac === "future") && `When there was power for only one, you ${sac === pri ? "kept to that, and " : ""}gave it to the ${sac === "living" ? "living" : "vault"}.`,
+        sac === "behind" && `When there was power for only one, you gave it to the vault, and everybody slept behind it.`
       ].filter(Boolean);
       t += `ORDERS GIVEN, it says. LIST BRIEFLY. ${orders.join(" ")}`;
       t += `\n`;

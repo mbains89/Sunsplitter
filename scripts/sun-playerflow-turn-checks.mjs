@@ -34,7 +34,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
         for (const who of freeDoWho(c)) if (!isAlive(who)) bad["on a dead person's page: " + c.next] = 1;
       }
       if (!list.length) break;
-      if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && bayBare()) /* there's nothing left to sing to */ && !Object.keys(HANGOUTS).some(hangoutHurts)) /* somebody who is hurt has the next thing on the list */ r.starts[state.flags.round][c.next] = 1;
+      if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && (bayBare() || state.flags.hydro === "minimal")) /* there's nothing to sing to, or only the one row */ && !Object.keys(HANGOUTS).some(hangoutHurts)) /* somebody who is hurt has the next thing on the list */ r.starts[state.flags.round][c.next] = 1;
       if (HANGOUTS[state.scene]) r.met[state.scene] = 1;
       const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next] || c.flag?.lives_next && !HANGOUTS[c.next]);
       const c = hang && hang.length && roll() < 0.6 ? hang[Math.floor(roll() * hang.length)] : list[Math.floor(roll() * list.length)];

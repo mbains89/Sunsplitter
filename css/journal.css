@@ -1,0 +1,44 @@
+/* SUN-JOURNAL-01 — the book in the top bar, with a dot while something in it is new, and its page in the Menu's sheet (src/journal.js). */
+#btn-journal { position: relative; min-width: 0; }
+#btn-journal.has-new::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 15px);
+  right: calc(50% - 15px);
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+#journal-view {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 35rem;
+  margin: 0 auto;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  color: var(--text);
+  line-height: 1.45;
+}
+.journal-here { margin: 4px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--panel); color: var(--bright); font-weight: 600; }
+.journal-here span { display: block; color: var(--dim); font-size: 0.85rem; font-weight: 400; }
+#journal-view h3 { margin: 22px 0 2px; color: var(--dim); font-size: 0.95rem; font-weight: 600; }
+.journal-list { margin: 0; padding: 0; list-style: none; }
+.journal-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.journal-row:last-child { border-bottom: 0; }
+.journal-row h4 { margin: 0; color: var(--bright); font-size: 1rem; font-weight: 600; }
+.journal-row h4 em { margin-left: 4px; color: var(--gold); font-size: 0.82rem; font-style: normal; }
+.journal-row p { margin: 3px 0 0; font-size: 0.95rem; }
+.journal-row ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.92rem; }
+.journal-row .journal-order { color: var(--dim); }
+.journal-order b { font-weight: 600; }
+.journal-faces { position: relative; display: block; width: 48px; height: 48px; }
+.journal-faces .face-crop { width: 48px; height: 48px; }
+.journal-two .face-crop { position: absolute; top: 0; left: 0; width: 34px; height: 34px; }
+.journal-two .face-crop + .face-crop { top: 14px; left: 14px; box-shadow: 0 0 0 2px var(--bg); }
+.journal-ship { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--panel); color: var(--dim); }
+.journal-ship svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.journal-over .journal-faces { opacity: 0.6; }
+.journal-none { color: var(--dim); font-size: 0.95rem; }
+#journal-view summary { min-height: var(--touch); color: var(--bright); line-height: var(--touch); cursor: pointer; }

@@ -9,13 +9,13 @@ registerScenes({
       if (!isAlive("amara") || state.promises.amara) return "lead_prompt";
     },
     get text() {
-      let t = `Amara has the misters turned right down, and she's counting seedlings under her breath. She holds up a finger until she gets to the end of the row.
+      let t = `Amara is counting seedlings under her breath. She holds up a finger until she gets to the end of the row.
 
 Amara: Sixty-one. Do you know what I've never liked about this ship, love? Every vent on it opens outward. Bad air, or greenfly, or you and me. It's all the one lever.`;
       if (state.flags.amara_vent_delayed) {
-        t += `\n\nAmara: You gave my roots a bit of time once, and you said so out loud, with your own name on it. I've that written down. It's the only thing on your page that's in credit.`;
+        t += `\n\nAmara: You gave my roots a bit of time once, with your own name on it. I've that written down.`;
       }
-      t += `\n\nShe pots a seedling on, and firms it in with two fingers.\n\nAmara: So I'd like to hear it from you. Would you ever pull that lever, with one of us on the wrong side of it?`;
+      t += `\n\nAmara: So I'd like to hear it from you. Would you ever pull that lever, with one of us on the wrong side of it?`;
       return t;
     },
     choices: [
@@ -37,11 +37,7 @@ Amara: Sixty-one. Do you know what I've never liked about this ship, love? Every
     get text() {
       if (!isAlive("amara")) return `The trays keep their own count.`;
       return state.promises.amara === "made"
-        ? `"Right so," says Amara. She wipes her hands. She gets a small book out of her apron, and writes in it, with the date. She lets you see that she's writing it, and she doesn't let you see the rest of the page.
-
-"Don't be asking me what it comes to," she says. "You'll know when I call it in."
-
-She goes back to the trays. The next row has fifty-eight.`
+        ? `"Right so," says Amara. She writes it in a small book, with the date, and doesn't let you see the rest of the page. "You'll know when I call it in."`
         : `"Well, I'd sooner have a gap than a lie," says Amara. She gets a small book out of her apron, and leaves one line of it empty, and shows you. "That's you, love. Mind that you chose it."`;
     },
     choices: [ { text: "Leave her to the trays.", next: "lead_prompt" } ]
@@ -80,7 +76,7 @@ She props herself on an elbow, all attention, nothing soft about it. "Every vent
         ? `"Entered," she says, and it has the weight of a signature. "One line, banked. The interest is that I believe it."
 
 She settles back against you. Neither of you performs sleep.`
-        : `"Then we keep clean books. Better a true blank than false credit, love." She reaches past you for the key on the shelf, unoffended, exact about it.`;
+        : `"Then we keep clean books. Better a true blank than false credit, love." She shuts her hand round the key on its string, unoffended, exact about it.`;
     },
     choices: [ { text: "Go, before the corridor invents the rest.", next: "debt_notice" } ]
   },
@@ -91,15 +87,13 @@ She settles back against you. Neither of you performs sleep.`
     onEnter: () => {
       if (!isAlive("lena") || state.promises.lena) return "past_leak";
     },
-    text: () => `Lena has something to show you in medbay. It's a clear tube, about as thick as a finger, and it goes from a pump to a bed.
+    text: () => `Lena shows you a clear tube in medbay. It goes from a pump to a bed.
 
-Lena: That's the med-loop. When somebody's going, and nothing else will hold them for longer than an hour, that will. The ship was built with four. This is the one that still works, and it only does one person.
+Lena: That's the med-loop. When somebody's going, it holds on to them. The ship was built with four. This is the one that still works, and it only does one person.
 
-She turns off the light over the bed. She hasn't called you Commander since the blister.
+Lena: One day somebody's going to be on that, and I'm going to fall over. I've seen what your face does when one of the numbers is somebody you like.
 
-Lena: One day somebody's going to be on that, and I'm going to fall over. I've seen what your face does when one of the numbers is somebody you like. You'd pull it out of them, and give it to me.
-
-Lena: Will you promise me that you won't?`,
+Lena: You'd pull it out of them, and give it to me. Will you promise me that you won't?`,
     choices: [
       { text: `"I will never kill one of them to keep you."`,
         flag: { prom_lena: true },
@@ -119,10 +113,8 @@ Lena: Will you promise me that you won't?`,
     get text() {
       if (!isAlive("lena")) return `Medical keeps its own hours.`;
       return state.promises.lena === "made"
-        ? `"Good," says Lena. She writes it down. You watch her look for the right box on the chart, and there isn't one, so she puts it under ALLERGIES.
-
-She keeps her back to you for rather longer than it takes to write. "You'll want to break that," she says. "You'll have a very good reason. Go and be the Commander somewhere."`
-        : `"That's honest," says Lena. "It's bad medicine, but it's honest." She puts the light on again. "Then I'll tell you what I'd want, and you can forget it until you need it. Not at that price. There. Now nobody can say that I didn't say."`;
+        ? `"Good," says Lena. There isn't a box for it on the chart, so she writes it down under ALLERGIES. "You'll want to break that. You'll have a very good reason."`
+        : `"It's bad medicine, but it's honest," says Lena. "Then I'll tell you what I'd want. Not at that price. There. Now nobody can say that I didn't say."`;
     },
     choices: [ { text: "Leave her to the charts.", next: "past_leak" } ]
   },

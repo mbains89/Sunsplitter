@@ -29,7 +29,7 @@ function livesPaired() { return ["signed", "told"].includes(state.flags.half) ||
 // act3_lethal_mira_board: who is reading her the time.
 function livesBoardLine() {
   return livesPaired() && isAlive("jiro") && isAlive("mira")
-    ? `\n\nJiro is reading her the time over the channel. He is half a second out. She can hear that he is, and she doesn't correct him.` : "";
+    ? `\n\nJiro is reading her the time over the channel, half a second out. She doesn't correct him.` : "";
 }
 
 // act3_lethal_elias_order: who is behind him.
@@ -87,27 +87,23 @@ registerScenes({
     image: "images/art_r2_vault_racks.jpg",
     onEnter: () => { if (!livesCast("eaten")) return "lives_back"; },
     text: () => {
-      let t = `Tomas can't see well yet, so he has done it in very big letters. It covers both sides of four ration sheets. The vault is Sela's, so he has given it to Sela. Now he's standing there with his hands behind him.
+      let t = `Tomas has written out a list of everything he ate, in very big letters, on four ration sheets. The vault is Sela's, so he has given it to Sela.
 
-It is a list of everything he ate.
-
-"Thirty-one kinds," he says. "The rice went first. You know about the rice. Then the rye, because it looked like food, and then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I know because I read the card. I read every card before I did it. I thought that somebody ought to."\n\n`;
-      if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "A third of the seed vault. They know how much. Nobody has asked me what it was."\n\n`;
-      else if (state.flags.manifest_lie) t += `Sela reads down to the bottom of the last sheet. "The log says that these were lost in the breach," she says. She is looking at you when she says it. "A breach does not have handwriting."\n\n`;
-      t += `Sela squares the four sheets against the edge of the rack.
-
-"Nobody will ever grow these again," she says. "I am not saying it to hurt you. I am saying it because it is true, and because it is my job to be the one who says it."
+"Thirty-one kinds," he says. "The rice went first. Then the rye, and then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I read every card before I did it. I thought that somebody ought to."\n\n`;
+      if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "It's been up on the board, next to the rations. Nobody has asked me about one of them."\n\n`;
+      else if (state.flags.manifest_lie) t += `"The log says that these were lost in the breach," says Sela. She is looking at you when she says it. "A breach does not have handwriting."\n\n`;
+      t += `"Nobody will ever grow these again," says Sela. "I am not saying it to hurt you. It is my job to be the one who says it."
 
 "I know," says Tomas. "That's why I brought it here. I'd like to be told what to do about it."
 
-Sela has never been asked that by a grown man. She looks at you.`;
+Sela looks at you.`;
       return t;
     },
     choices: [
       { text: "\"Read them out at yellow, with the rest of the names.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { eaten: "read" }, affinity: { sela: 2 },
-        reply: [{ who: "sela", text: `She reads out all thirty-one, after the people, and at the same speed as the people.` }, { who: "tomas", text: `Tomas stands at the back. When she gets to the bean he says, "That was a good one." Then he has to go and stand in the corridor.` }] },
+        reply: [{ who: "sela", text: `She reads out all thirty-one, after the people.` }, { who: "tomas", text: `When she gets to the bean Tomas says, "That was a good one." Then he has to go and stand in the corridor.` }] },
       { text: "\"Give him thirty-one pots. He can pay it back one at a time.\"", next: "lives_back", effects: { supplies: -4, cohesion: 2 }, flag: { eaten: "owed" }, trust: { tomas: 4 },
-        reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be the ones that came afterward. I do not think that anybody is offered more than that." She is already counting out the pots.` }] },
+        reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be new ones. I will put them on the list, underneath the old ones." She is already counting out the pots.` }] },
       { text: "\"He was starving. Tear it up.\"", next: "lives_back", flag: { eaten: "torn" }, affinity: { tomas: 3 }, trust: { sela: -3 },
         reply: [{ who: "sela", text: `"No," says Sela. She folds the list in four. "He ate them, and he is alive, and I am glad of it. I am also keeping the list." She says it to you, but it's Tomas who looks as if somebody has let go of his collar.` }] }
     ]
@@ -117,15 +113,15 @@ Sela has never been asked that by a grown man. She looks at you.`;
   eaten_row: {
     image: "images/hydroponics.jpg",
     onEnter: () => { if (!livesCast("eaten_row")) return "lives_back"; },
-    text: () => `There is a cut-down cup on the bench with some dirt in it. One green blade is standing up in the dirt. It's as long as your thumbnail. Tomas has told everybody not to breathe on it.
+    text: () => `There is a cut-down cup of dirt on the bench, with one green blade in it, as long as your thumbnail. Tomas has told everybody not to breathe on it.
 
-"It was in the seam of my coat," he says. "The one from the annex. I was unpicking it for patches, and there was one grain. I've gone back over it and over it, and I can't work out if I dropped it or if I hid it." He bends down until his nose is nearly in the cup. "I'd like it if I hid it."
+"It was in the seam of my coat," he says. "The one from the annex. There was one grain, and I can't work out if I dropped it or if I hid it. I'd like it if I hid it."
 
 "It is the rye," says Sela. "It is the second one on the list."
 
-She has the four sheets with her, and a ruler, and a pen with the cap off.${state.flags.eaten === "torn" ? ` You told her to tear those up. She sees you remember it, and she doesn't apologize.` : ``}
+She has the four sheets with her, and a ruler, and a pen.${state.flags.eaten === "torn" ? ` You told her to tear those up. She doesn't apologize.` : ``}
 
-"If I cross it off, the list says that it was never lost," she says. "If I do not cross it off, the list says that it was lost, and there it is." She looks at the cup. "I have been standing here for some time."`,
+"If I cross it off, the list says that it was never lost," she says. "If I do not cross it off, the list says that it was lost, and there it is. I have been standing here for some time."`,
     choices: [
       { text: "\"Cross it off.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { eaten_row: "crossed" }, affinity: { tomas: 3 },
         reply: [`She does it with the ruler. It's one line, and it takes her about a minute.`, { who: "tomas", text: `Tomas asks if he can see. He holds the page an inch from his face, and he can't find it. So he goes down the page with one finger until he feels the groove.` }] },
@@ -143,17 +139,9 @@ She has the four sheets with her, and a ruler, and a pen with the cap off.${stat
   rounds: {
     image: "images/vess.jpg",
     onEnter: () => { if (!livesCast("rounds")) return "lives_back"; },
-    text: () => `Elias does his rounds at four in the morning. Tonight there are two sets of footsteps. The second set starts when his does, and it stops when his does.
+    text: () => `Elias does his rounds at four in the morning. Vess is four paces behind him. She has been there for three nights. He hasn't turned round.
 
-Vess is four paces behind him. She has been there for three nights. He hasn't turned round.
-
-"Permission to speak," says Vess, when she sees you.
-
-"She doesn't need it," says Elias, to the door he's checking.
-
-"Status," says Vess. "I'm not following him. I walked a route every night for six years. Same time. Same doors, more or less. I can't sleep through it. He's just in front."
-
-"She checks what I've checked," says Elias. "Every one."
+"Status," says Vess. "I'm not following him. I walked a route every night for six years. I can't sleep through it. He's just in front."
 
 Vess: He missed one.
 
@@ -161,14 +149,10 @@ Elias: I didn't miss it.
 
 "He logs twelve exits," says Vess. "There are thirteen. The last one's the collar I came in by. He logs it as a wall."
 
-Elias tries the handle. He tries it a second time, which he never does.
-
-"It was a wall," he says. "It was a wall until she came through it."
-
-He has a pencil behind his ear. You can see him wanting to use it.`,
+"It was a wall," says Elias. "It was a wall until she came through it."`,
     choices: [
       { text: "\"Give her half the route.\"", next: "lives_back", effects: { integrity: 2, cohesion: 1 }, flag: { rounds: "half" }, trust: { elias: 3, vess: 5 },
-        reply: [{ who: "elias", text: `"Which half?" says Elias.` }, { who: "vess", text: `"The half with the wall in it," says Vess.` }, `They start from opposite ends. At twenty to five they meet in the middle of the ship. They both say "Clear", and they keep walking.`] },
+        reply: [{ who: "vess", text: `"The half with the wall in it," says Vess.` }, `At twenty to five they meet in the middle of the ship. They both say "Clear", and they keep walking.`] },
       { text: "\"She's done six years of nights. Send her to bed, Elias.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { rounds: "bed" }, affinity: { vess: 3 },
         reply: [{ who: "elias", text: `"You heard," says Elias, and Vess goes, faster than she means to. He finishes the round. Then he comes back and sits down on the deck outside her hatch with his sewing. "Thirteen," he says, when you go past. "I'm watching the wall."` }] },
       { text: "Wait until Vess has gone ahead. \"What are you training her for?\"", next: "lives_back", effects: { integrity: 1 }, flag: { rounds: "asked" }, trust: { elias: 5 },
@@ -189,12 +173,12 @@ He has a pencil behind his ear. You can see him wanting to use it.`,
         handles: `It's four in the morning, and somebody is walking the corridor and trying the doors. For once it isn't you.` }[state.flags.night_elias]
         || `It's four in the morning, and somebody is walking the corridor and trying the doors. You are out of your bunk before you remember.`}
 
-It's Vess. She does his route, at his speed. She stops at every door. It takes you a while to work out what's wrong with it. She is leaving room. There are four paces in front of her, and there's nobody in them.\n\n`;
-      if (state.flags.rounds === "half") t += `Halfway along she stops. "Clear," she says. She waits about as long as you would wait for somebody. Then she goes on.\n\n`;
+It's Vess. She does his route, at his speed. She is leaving room. There are four paces in front of her, and there's nobody in them.\n\n`;
+      if (state.flags.rounds === "half") t += `Halfway along she stops. "Clear," she says, and she waits for somebody. Then she goes on.\n\n`;
       if (state.flags.rounds === "asked") t += `"He told me which door," she says, when she sees you. "Before. He walked me past it and he put his hand on it. I thought he was checking the seal."\n\n`;
       t += `"Dawnbreak registry, appendix," says Vess. "Kane, Elias. Security. Thirteen exits."
 
-Her voice goes. She waits for it to come back.
+Her voice goes.
 
 "I took over his book," she says. "It says twelve every night, all the way back. Then the last night it says thirteen. He never told me. He just wrote it down."`;
       return t;
@@ -217,24 +201,15 @@ Her voice goes. She waits for it to come back.
     image: "images/arc_future_3.jpg",
     onEnter: () => { if (!livesCast("half_second")) return "lives_back"; },
     text: () => {
-      let t = `There are two clocks on this ship that matter. Mira's runs the drive. Jiro's says where you are. They're supposed to agree, and they are half a second apart.
-
-It's ten at night. Mira and Jiro are side by side on the bench with both logs open, looking for the reason. They have done this every night since he could sit up.
+      let t = `There are two clocks on this ship that matter. Mira's runs the drive. Jiro's says where you are. They are half a second apart, and every night since he could sit up the two of them have been on the bench with both logs open, looking for the reason.
 
 "The error is in the nav clock," says Mira.
 
 "It's in engineering," says Jiro. "Half a second is eleven kilometers. I'd have noticed eleven kilometers."
 
-You read the logs, because you're the Commander, and because they've both stopped talking.
-
-Mira found the fault on the second night. She had her clock dead right at 23:40. At 23:55 somebody put it out again by half a second. The entry is in her own handwriting.
-
-So you read the other one. Jiro had his clock right on the second night as well. He put the error back in at 23:52.
+So you read the logs. Mira found the fault on the second night. She had her clock dead right at 23:40. At 23:55 somebody put it out again by half a second. The entry is in her own handwriting. Jiro had his clock right on the second night as well. He put the error back in at 23:52.
 
 It's a long bench. They are using about a third of it. His sleeve is against her sleeve, and neither of them has reported it.`;
-      if (isAlive("elias")) t += `
-
-Elias goes past the hatch. He goes past it every night. Tonight he looks in, and counts two, and doesn't stop.`;
       return t;
     },
     choices: [
@@ -243,7 +218,7 @@ Elias goes past the hatch. He goes past it every night. Tonight he looks in, and
       { text: "\"You both fixed this on the second night.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half: "told" }, affinity: { mira: 2, jiro: 2 },
         reply: [{ who: "mira", text: `"Then there's no technical reason for these meetings," says Mira, after a while. "No," says Jiro. Nobody gets up.` }, { who: "mira", text: `"Twenty-three hundred tomorrow?" says Mira.` }, { who: "jiro", text: `"And half a second," says Jiro.` }] },
       { text: "\"One ship, one time. Set them both now, while I'm here.\"", next: "lives_back", effects: { integrity: 3, cohesion: -2 }, flag: { half: "one" }, trust: { mira: -2, jiro: -2 },
-        reply: [`It takes them under a minute. Both clocks say 23:14.`, { who: "jiro", text: `"That's that, then," says Jiro, and closes his log.` }, { who: "mira", text: `Mira stays on the bench after he's gone. She checks the reading again. It's correct.` }] }
+        reply: [`It takes them under a minute. Both clocks say 23:14.`, { who: "jiro", text: `"That's that, then," says Jiro, and closes his log. Mira stays on the bench, and checks the reading again. It's correct.` }] }
     ]
   },
 
@@ -288,7 +263,7 @@ On Deck 2 the alarm is still going. You could see to it yourself. Or you could w
         { text: "Leave them there. See to the valve yourself.", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { half_end: "slept" }, affinity: { mira: 2, jiro: 3 },
           reply: [`It takes you forty minutes, and you do it badly.`, { who: "mira", text: `In the morning Mira does it again. She doesn't say anything about it. Your wrench is on your bunk when you get back, and somebody has cleaned it.` }] },
         { text: "Wake her.", next: "lives_back", effects: { integrity: 3 }, flag: { half_end: "woke" },
-          reply: [{ who: "mira", text: `Mira is on her feet before you've finished her name. She reads the gauge, and then she looks at Jiro's arm. "You should have woken me at two hours," she tells him. "That's nerve damage." She rubs it until the color comes back. The alarm goes on for the whole time, and she lets it. Then she goes and fixes your valve in his shirt.` }] },
+          reply: [{ who: "mira", text: `"You should have woken me at two hours," Mira tells him. "That's nerve damage." She rubs his arm until the color comes back, and lets the alarm go on. Then she goes and fixes your valve in his shirt.` }] },
         { text: "\"You could log it, Jiro.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "logged" }, trust: { jiro: 5 },
           reply: [{ who: "jiro", text: `He thinks about how. He has to do it with the wrong hand. He writes down the time. Then, where the position goes, he writes "here". By then the alarm has stopped by itself, the way the small ones do.` }] }
       ];

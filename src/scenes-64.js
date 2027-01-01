@@ -46,13 +46,11 @@ Lena: The forty minutes in the power log are mine. You should have had that from
 
 Lena: If the air goes short again, I won't have four minutes to think. So I've done the thinking. That's who I reach for first. That's who I don't get to.
 
-Your name isn't at the top. Hers is at the bottom, with the odds beside it.
+Hers is at the bottom, with the odds beside it.
 
-Lena: If they knew, they'd never let me touch them again. If I don't do it, somebody dies while I'm deciding.
-
-Lena: You've read it now. What do I do with it?`,
+Lena: If they knew, they'd never let me touch them again. What do I do with it?`,
     kept: { text: "\"Keep it, and keep it up to date. Nobody else needs to know.\"", trust: { lena: 10 }, affinity: { lena: 6 }, lean: { future: 1 },
-      reply: `Lena: Then that's two of us with it. I'd say it halves the weight. It doesn't. I checked.
+      reply: `Lena: Then that's two of us with it. I'd say it halves the weight. It doesn't.
 
 She folds the page into the box of gloves that nobody else can wear.` },
     told: { text: "\"Put it on the wall. They should hear it from us.\"", effects: { cohesion: -3 }, trust: { lena: 4 }, lean: { living: 1 },
@@ -62,9 +60,9 @@ Lena looks at the handwriting for a long time. She doesn't correct it.` },
     ended: { text: "\"Burn it. When it happens, treat whoever is in front of you.\"", effects: { cohesion: 3 }, trust: { lena: -4 }, affinity: { lena: 4 }, lean: { living: 1 },
       reply: `Lena: That's worse medicine.
 
-She burns it in a steel dish, and she watches until it's ash.
+She burns it in a steel dish.
 
-Lena: It's a better doctor, though.` },
+Lena: I'd been hoping that somebody would make me.` },
     found: `Nobody has touched the breaker since Lena died. You follow the ring trunk into medbay, to a drawer behind the analyzer, and a page in her writing.
 
 It has the whole crew on it, in an order. It's who she'd have reached for first if the air went short, and who she wouldn't have got to. She did it again every third night. Her own name is at the bottom, with the odds beside it.
@@ -87,7 +85,7 @@ Elias: Good spot. I picked it. Come on.`,
 Elias: Forty minutes in the power log, Commander. Mine. Walk with me.`,
     show: () => `He unlocks the last suit locker in the row. There's one suit in it, and a pack with nine days of air. The suit has been taken in at the shoulders and the legs, in small tight stitches. ${isAlive("mira") ? `The tape on the chest says SOLIS. That's Mira.` : `There was a name on the chest. The tape has been unpicked, one stitch at a time.`}
 
-Elias: Ship goes bad, one person walks out of it. Nine days for something to change.
+Elias: Ship goes bad, one person walks out of it. That's nine days to be found in.
 
 ${isAlive("mira") ? `You: Does she know?
 
@@ -95,17 +93,17 @@ Elias: No. She'd log it.` : `You: Who is it for now?
 
 Elias: Haven't decided. I keep it charged.`}
 
-Elias: It's air the rest of you aren't breathing. I don't dispute it. What are your orders?`,
+Elias: It's air the rest of you aren't breathing. What are your orders?`,
     kept: { text: "\"Lock it. I was never here.\"", trust: { elias: 10 }, affinity: { elias: 6 },
       reply: `Elias: You were never here.
 
-He locks it, and tries the handle once. Then he puts the second key in your hand, and closes your fingers on it, and says nothing about it at all.` },
+He locks it. Then he puts the second key in your hand, and closes your fingers on it.` },
     told: { text: "\"Tell them it exists. One suit, one pack, and no name on it.\"", effects: { cohesion: -3, integrity: 2 }, trust: { elias: -2 }, lean: { living: 1 },
-      reply: () => `He does it at supper.
+      reply: () => `Elias: There's one suit. Nine days' air. It has no name.
 
 Elias: There's one suit. Nine days' air. It has no name.
 
-${isAlive("mira") ? `Mira looks at him. She looks at the stitching. She goes back to her food, and it's a while before she remembers to chew.` : `Nobody asks whose it was.`}` },
+${isAlive("mira") ? `Mira looks at the stitching. She goes back to her food, and it's a while before she remembers to chew.` : `Nobody asks whose it was.`}` },
     ended: { text: "\"Break it up. The air goes back to everybody.\"", effects: { supplies: 4, integrity: 2 }, trust: { elias: -8 }, lean: { living: 1 },
       reply: `He strips the pack himself, and signs it into stores. In the morning your jacket is back on its hook, the one that you'd left out for him to mend. The cuff is still torn.` },
     found: () => `Nobody has touched the breaker since Elias died. You follow the spine trunk to the last suit locker in the row, and the second key on his ring opens it.
@@ -124,35 +122,27 @@ Do you tell the others?`,
 
 Mira: You've been in here for at least fifty minutes. You could have asked. It would have taken one. Come with me.`,
     came: `Mira: I have a fault to report. It's mine. It's the forty minutes in the power log. I should have reported it on the first night, and I'm reporting it now.`,
-    show: () => `The cable ends at the aft frame, at a weld as long as your arm. There's a rig clamped over it, the kind that listens to metal.
+    show: () => `The cable ends at the aft frame, at a weld as long as your arm. There's a rig clamped over it that listens to metal.
 
 Mira: I signed for this on the pad. It needed two tests, and there were nine minutes left before the hatch shut. I did one. I wrote two.
 
-She turns up the rig. There's a tick, very small. There's a long wait. There's another tick.
+She turns up the rig. It ticks.
 
-Mira: That's a crack. It holds for ten months, plus or minus four.
-
-Mira: If I report the crack, I report what I did. Every third night I look for an engineering reason not to. There isn't one.
-
-Mira: So what do I do?`,
+Mira: That's a crack. It holds for ten months, plus or minus four. If I report it, I report what I did. So what do I do?`,
     kept: { text: "\"Mend it at night. Nobody has to know why.\"", effects: { integrity: 2 }, trust: { mira: 6 }, affinity: { mira: 8 },
-      reply: `Mira: One bead every third night. It'll take fifteen weeks. I can do that without being asked a question.
-
-She unclamps the rig.
+      reply: `Mira: One bead every third night. It'll take fifteen weeks.
 
 Mira: I'm glad you know. You can put my initials under that, too.` },
     told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
-      reply: `She reads it out at the change of watch.
+      reply: `Mira: Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help.
 
-Mira: Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help.
-
-It's quiet for a moment. Then people start asking her which tools to bring.` },
+People start asking her which tools to bring.` },
     ended: { text: "\"Fix it now. Take whatever it needs out of stores.\"", effects: { supplies: -6, integrity: 9 }, requires: { supplies: { min: 12 } }, trust: { mira: 2 }, lean: { future: 1 },
-      reply: `It takes her two shifts, and most of the welding stock. She does the first test, and then the second one. Then she does the second one again.
+      reply: `It takes her two shifts, and most of the welding stock. She does the first test, and then the second one.
 
 Mira: Two.
 
-She says it to the log, and holds the key down for longer than the word needs.` },
+She says it to the log.` },
     found: `Nobody has touched the breaker since Mira died. You follow the spine trunk to the aft frame, and a weld as long as your arm. There's a rig clamped over it, still listening. It ticks. After a long wait it ticks again. The weld is cracked.
 
 There's a card tied to the clamp, in her printing. ERROR. ONE TEST PERFORMED, TWO RECORDED. ROOT CAUSE: NINE MINUTES. Under that she has written how to fix it.

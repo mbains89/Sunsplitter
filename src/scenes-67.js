@@ -80,13 +80,9 @@ registerScenes({
   // PRE: the course map | WRITES: suite = "stripped", by choice | DEATH: none | IMAGE: none
   stop_suite: {
     text: () => {
-      let t = `It really is pink.
-
-It's about the size of a house, and it's in the shape of a heart, with a docking collar at the pointed end. Somebody has painted JUST MARRIED along one side of it, and a phone number.
-
-It is a honeymoon suite. You were meant to be flown out to it, two of you at a time, and left there for a week with the door shut. It has a solar panel in the shape of a bow. All the lights are on.`;
-      if (isAlive("lena")) t += `\n\nLena has her head on one side. "That isn't a heart," she says. "From this angle, that's a kidney."`;
-      if (isAlive("elias")) t += `\n\n"Clear," says Elias, who has been round it twice with a lamp. He seems to want to say something else about it. He doesn't.`;
+      let t = `It really is pink. It's the size of a house, with a docking collar at the pointed end. It is a honeymoon suite. Somebody has painted JUST MARRIED along one side of it, and a phone number. All the lights are on.`;
+      t += firstSaid(isAlive("lena") && `\n\n"That isn't a heart," says Lena. "From this angle, that's a kidney."`,
+        isAlive("elias") && `\n\n"Clear," says Elias, who has been round it twice with a lamp. He seems to want to say something else about it. He doesn't.`);
       if (isAlive("mira")) t += `\n\n"It has a power cell in it that's better than any of ours," Mira says. "I could take that off from out here in twenty minutes. I'm only mentioning it."`;
       else t += `\n\nIt has a better power cell than anything you've got. It would come off from the outside.`;
       return t;
@@ -118,9 +114,9 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
     get choices() {
       const opts = [
         { text: "Everybody gets ten minutes in the bath. Draw lots for the order.", next: "course_back", effects: { cohesion: 7 }, flag: { suite: "bath" }, affinity: { mira: 2, amara: 2, lena: 2 },
-          reply: [`By the end the water is gray, and nobody minds. People come out pink and quiet, and sit in a row along the edge of the bed with towels on their heads. It goes round with them. Nobody gets off.`] },
+          reply: [`People come out pink and quiet, and sit in a row along the edge of the bed with towels on their heads. It goes round with them. Nobody gets off.`] },
         { text: "Empty the fridge, and take the linen, the lamps and the tank.", next: "course_back", effects: { supplies: 9 }, flag: { suite: "bar" }, affinity: { elias: 3 },
-          reply: [`It's all useful. You leave the bed, because it won't go through the door, and the card, because it seems to belong to the bed.`] }
+          reply: [`You leave the bed, because it won't go through the door, and the card, because it seems to belong to the bed.`] }
       ];
       for (const who of suitePartners()) opts.push({ text: `Send the others back with the robes. Stay the night with ${suiteName(who)}.`, next: "suite_night", tag: "private", effects: { cohesion: 1 }, flag: { suite: "night", suite_with: who } });
       return opts;
@@ -140,7 +136,7 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
     text: () => suitePartners().includes(state.flags.suite_with) ? SUITE_NIGHTS[state.flags.suite_with] : `The room is empty. The lights have been left on.`,
     get choices() { return [
       { text: "Make the bed before you go.", next: "course_back",
-        reply: [`It takes a long time to make a round bed. You put the card back on the pillow. There's a pencil on a string, so you write under it: "It was lovely. Thank you, Jo."`] },
+        reply: [`It takes a long time to make a round bed. You write on the card: "It was lovely. Thank you, Jo."`] },
       { text: "Leave it as it is.", next: "course_back",
         reply: [`You leave it as it is, with the pillows on the floor. It was built for exactly that, and it had waited long enough.`] },
       ...leadOffer("suite_night")
@@ -152,22 +148,19 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
   stop_sail: {
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
-      let t = `It's a sail. It is as thin as the skin on milk and half a mile across, and it's so clean that you can see your own lamps coming in it. Under it, on four threads, there's a boat about as big as a wardrobe. It has a number on it: 7.
+      let t = `It's a sail, as thin as the skin on milk and half a mile across. Under it, on four threads, there's a boat about as big as a wardrobe. It has a number on it: 7. It is going the other way, and you'll be close enough to talk for about five minutes.
 
-It is going the other way. It is going home.
-
-You won't be able to stop beside it. There'll be about five minutes when the two of you are close enough to talk.
-
-"Hello?" says your radio. It's a woman's voice, not young, and a little hoarse, like someone who hasn't used it lately. "Is that a ship? Oh, good. I say, you're enormous. You're the first people I've seen in four years. You couldn't tell me if I've won?"`;
-      if (isAlive("jiro")) t += `\n\n"There was a race," says Jiro. "Single-handed, sail only, out around the marker and back. Nine boats." He has closed his eyes to remember it. "It was in the newspaper for one day."`;
+"Hello?" says a woman on your radio. She's a little hoarse. "Is that a ship? Oh, good. I say, you're enormous. You're the first people I've seen in four years. You couldn't tell me if I've won?"`;
+      if (isAlive("jiro")) t += `\n\n"There was a race," says Jiro. "Single-handed, sail only, out around the marker and back. Nine boats. It was in the newspaper for one day."`;
       else if (isAlive("mira")) t += `\n\n"There was a race," says Mira. "One person to a boat, and no engines. There were nine of them. I remember thinking that the seams would go."`;
-      else t += `\n\nThere was a race. You remember something about it. One person to a boat, and no engines. It was in the news for a day.`;
+      else t += `\n\nThere was a race. One person to a boat, and no engines. It was in the news for a day.`;
+
       return t;
     },
     choices: [
       { text: "Answer her.", next: "sail_talk" },
       { text: "Don't answer. There's nothing that you could tell her.", next: "course_back", flag: { sail: "silent" }, effects: { integrity: 2 },
-        reply: [`You use the five minutes to lean on the frames instead. She says "Hello?" twice more. Then she says, quite cheerfully, to herself, "It'll be my set."`] }
+        reply: [`She says "Hello?" twice more. Then she says, quite cheerfully, to herself, "It'll be my set."`] }
     ]
   },
 
@@ -175,14 +168,14 @@ You won't be able to stop beside it. There'll be about five minutes when the two
   sail_talk: {
     image: "images/observation_bridge_alt_3.jpg",
     text: () => {
-      let t = `The woman in the boat is delighted. She doesn't stop for some time. She has read all her books twice, and she's read one of them aloud to the kettle. She had a spider for the first year. She's sixty-eight now, unless she's sixty-nine. She has seventeen weeks to go, and there'll be nobody to meet her, because she told them all not to fuss, and she rather hopes that they haven't listened.
+      let t = `The woman in the boat is delighted. She doesn't stop for some time. She has read all her books twice, and she's read one of them aloud to the kettle. She had a spider for the first year. She's sixty-eight now, unless she's sixty-nine. She has seventeen months to go, and there'll be nobody to meet her, because she told them all not to fuss, and she rather hopes that they haven't listened.
 
 "My receiver's no good," she says. "It went very quiet all at once, a while ago. I thought, well, that's the end of that. I can only hear you because you're on top of me." There's a clink, like a cup being put down. "So go on. What have I missed?"
 
 Everyone on the bridge has turned round to look at you.`;
       if (isAlive("lena")) t += `\n\n"I'd tell her," Lena says quietly, with her hand over the microphone. "You don't let people walk into that room without telling them what's in it."`;
-      if (isAlive("tomas")) t += `\n\n"${isAlive("lena") ? "I'd not" : "I'd not tell her"}," says Tomas. "She's seventeen weeks by herself with it, and nobody's hand to hold. I'd ask her what she wants to know. People can generally tell you."`;
-      else if (isAlive("amara")) t += `\n\n"Seventeen weeks on her own with that${isAlive("lena") ? ", though" : ""}," says Amara. "You can't even hand her a cup of tea."`;
+      if (isAlive("tomas")) t += `\n\n"${isAlive("lena") ? "I'd not" : "I'd not tell her"}," says Tomas. "She's seventeen months by herself with it, and nobody's hand to hold. I'd ask her what she wants to know. People can generally tell you."`;
+      else if (isAlive("amara")) t += `\n\n"Seventeen months on her own with that${isAlive("lena") ? ", though" : ""}," says Amara. "You can't even hand her a cup of tea."`;
       if (isAlive("elias")) t += `\n\n"Three minutes," says Elias.`;
       return t;
     },

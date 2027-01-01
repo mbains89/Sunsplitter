@@ -40,8 +40,8 @@ const ENDINGS = {
 };
 const FORK_LABELS = {
   crisis: { breath: "The biofilm", custody: "The thermal-spine overload" },
-  vault: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded" },
-  tether: { slow: "The slow catch", hard: "The hard catch" },
+  vault: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded", behind: "Everybody behind the vault" },
+  tether: { slow: "The slow catch", hard: "The hard catch", push: "The push from his end", bunks: "The bunks thrown out" },
   final: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time", turn: "Back to Earth" }
 };
 const LETHAL_FIRST = { lena: "Lena", tomas: "Tomas", elias: "Elias", mira: "Mira" };
@@ -78,7 +78,7 @@ function fullMemory() {
     endings: { long_dark: 9, fracture: 7, quiet_ship: 6, still_burning: 6, living_ship: 5, landfall: 4, yellow_circle: 3, way_back: 2 },
     lost: { rourke: 40, lena: 12 },
     forks: {
-      crisis: { breath: 20, custody: 20 }, vault: { future: 15, living: 15, split: 10 }, tether: { slow: 20, hard: 20 },
+      crisis: { breath: 20, custody: 20 }, vault: { future: 15, living: 15, split: 5, behind: 5 }, tether: { slow: 15, hard: 15, push: 5, bunks: 5 },
       lethal: { lena: { lived: 5, lost: 5 }, tomas: { lived: 3, lost: 3 }, elias: { lived: 4, lost: 4 }, mira: { lived: 2, lost: 2 } },
       final: { hold: 10, comfort: 10, transmission: 10, endure: 10, turn: 10 }
     },

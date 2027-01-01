@@ -29,7 +29,7 @@ const HANG_BACK = {
     knit: `Elias: You told me that the ticking was knitting. I've been through the lockers. There isn't a needle aboard. I knew that. It still took me an hour.`
   },
   drink_tomas: {
-    one: `Tomas: You drank what I made out of beans, all in one. I've given the rest the other week that it wanted. It has eaten the cork. I thought that you ought to know.`,
+    one: `Tomas: You drank what I made out of beans, all in one. I've given the rest the other week that it wanted. It has eaten the cork. I've put a plate on top.`,
     first: `Tomas: You had me go first with my own drink, and I told you that it was lovely. I couldn't taste my supper for two days. I'm owning up to it.`,
     what: `Tomas: We drank to not having to drink alone, you and I. I've put a second cup next to the bottle, so that I can't forget. It's chipped, and it's yours.`,
     beet: `Tomas: I've been meaning to ask about your teeth. You drank my beetroot, and I think that you did it to be kind. I've put the rest in a lamp. It burns very well.`,
@@ -47,7 +47,7 @@ const HANG_BACK = {
   cards_jiro: {
     beat: `Jiro: You beat me at cards, and I measured the pack. It was one card thin. I'd been sitting on it. It was a two. You'd still have won.`,
     let: `Jiro: You kept back the ace, so that I'd win at cards. I've written that game down as not played. It's the only one in the book without a score.`,
-    swap: `Jiro: You swapped hands with me, and I lost with yours as well. So it isn't the cards. I've started a list of what it might be. It has one entry. It's me.`,
+    swap: `Jiro: You swapped hands with me, and I lost with yours as well. So it isn't the cards. I'm going to try a different chair.`,
     on: `Jiro: You beat me at cards, after I'd ruled a line under my win. I've ruled four more lines since. I'm ahead in the third half.`,
     fold: `Jiro: I bluffed you at cards, and you folded. The best card that I had was a six. I've felt better since I decided to tell you.`,
     stop: `Jiro: You let me stop while I was winning at cards. I've been ahead for three days now. I haven't opened the pack. I don't want to spoil it.`
@@ -62,7 +62,7 @@ const HANG_BACK = {
   },
   darts_lena: {
     nose: `Lena: You aimed for that man's nose, and you got him in the ear. I've put a dressing on it. He's the best patient I've got.`,
-    handful: `Lena: You threw the whole handful at once, like my interns did. One of them is still stuck in the light. I look up at it when I'm in a bad mood.`,
+    handful: `Lena: You threw the whole handful at once, like my interns did. One needle is still stuck in the light. I look up at it when I'm in a bad mood.`,
     poster: `Lena: You asked me who the man on the poster was. So I had him down, and I looked on the back. He's called Brian. It's worse, now that I know.`,
     ear: `Lena: That needle that you got him in the ear with is still in my pocket. I've found it twice, with my hand. I'm not throwing it out.`,
     eye: `Lena: You covered one eye to keep me company, and we both missed the whole door. I've taken my dressing off. I'd like to beat you when you can see.`,
@@ -72,7 +72,7 @@ const HANG_BACK = {
     push: `Lena: You lost to me on the trolleys, and you did every one of the bedpans. You did them properly, too. I've had interns cry over less.`,
     grab: `Lena: You grabbed my trolley, and we both went into the wall. One of my wheels squeaks now. Patients can hear me coming. It's ruining me.`,
     should: `Lena: You asked me if I ought to be racing trolleys, and I said no. I've asked myself the same about the stairs since. I went up them anyway.`,
-    faster: `Lena: You said 'faster,' so I ran the whole corridor with you on a trolley. My legs hurt for two days. I've written it down as exercise. It was fun.`,
+    faster: `Lena: You said 'faster,' so I ran the whole corridor with you on a trolley. My legs hurt for two days, and I told everybody that I'd slipped. It was fun.`,
     patient: `Lena: You pushed me down the corridor, and I told you how to steer. You were too wide on the bend. I've been waiting to tell you since.`,
     corner: `Lena: Show me that elbow. I drove you into a corner on a trolley, so it's mine to look at. It's gone yellow. Yellow's good. You can have it back.`
   },
@@ -82,11 +82,11 @@ const HANG_BACK = {
     tea: `Mira: You asked me for tea when the kettle was in nineteen pieces. So I owe you a cup of tea. It's on my list, between a valve and a fan.`,
     alone: `Mira: You told me not to improve the kettle. I timed it again this morning. Four minutes and ten seconds. I'd have got it to four, and then I'd have been sorry.`,
     whistle: `Mira: You asked me to make the kettle whistle. It goes off at five every morning, and I get shouted at. I've said that it was your order. It was.`,
-    ask: `Mira: You told me to ask the kettle how it does it. I've tried that on the number two pump. I said please. It stopped rattling. I don't want to talk about it.`
+    ask: `Mira: You told me to ask the kettle how it does it. I've tried that on the number two pump. It stopped rattling. I've looked for what I did, and I can't find anything.`
   },
   drop_mira: {
     over: `Mira: You dropped your nuts right over the ring, and they missed. I've been down and measured. Your best one was sixty centimeters out. Mine was ninety. I thought that you should have that.`,
-    middle: `Mira: You hit the middle of that ring on your first go. I've dropped ninety-one since, and I've hit it twice. I'm not cross. I'm a bit cross.`,
+    middle: `Mira: You hit the middle of that ring on your first go. I've dropped ninety-one since, and I've hit it twice. That's two percent, and I'm cross about it.`,
     sum: `Mira: You guessed that I'd done the sum before we dropped anything. It won't wash off my arm. I've got long sleeves on, and it's twenty-six degrees in the drive bay.`,
     where: `Mira: You hit the plate in the dark, one time in three. I'm at four in sixty. I've made a list of who's best. It has two names on it. You're the top one.`,
     three: `Mira: You dropped three nuts down that shaft, and there were four noises. I said that we wouldn't look into it. I looked. There were three nuts.`,
@@ -122,20 +122,20 @@ const HANG_BACK = {
     own: `Sela: You told me to make up a swear word of my own. I hit my thumb yesterday, and I said 'custard.' It helped. I do not think that I could eat any now.`,
     bang: `Sela: You showed me that swearing is in the hand. I have hit the table twice since. The second time there was nothing wrong. I only liked it.`,
     sleeve: `Sela: You taught me to swear into my sleeve. It is very useful at supper. Lately I am asked if I have a cough.`,
-    need: `Sela: You told me that I do not have to swear. I have sworn once every day since. I like it best on the days when nothing has gone wrong.`
+    need: `Sela: You told me that I do not have to swear. I have sworn once every day since. I do it before breakfast, so that it is done.`
   },
   run_vess: {
     time: `Vess: You timed me over ninety meters, so you're the witness. I've beaten it since. Nobody saw. I've logged it as a rumor.`,
     with: `Vess: You ran the long corridor with me, and I went past you twice. I'd only ever raced a clock before. The clock never shouted.`,
     bet: `Vess: You said that I wouldn't run it in twelve. Eleven point nine. I've written it on my hatch, under my name. It looks like a rank.`,
-    clap: `Vess: You clapped, and I ran into a wall. I've got a bruise. I've logged it as a landing.`,
+    clap: `Vess: You clapped, and I ran into a wall. I've got a bruise. It's gone green. I can show you.`,
     wait: `Vess: You made me wait for that clap, and the waiting was the best part. I've tried it with other things since. Soup. Supper. It doesn't work with the bathroom.`,
     chase: `Vess: You chased me into the laundry. I've still got one of your socks. It's down as lost property. You can claim it from 1900.`
   },
   tins_vess: {
-    peach: `Vess: You knew that it was peaches, through the tin. I've been testing you since. I put a button under a cup, and you walked right past it. The case is still open.`,
+    peach: `Vess: You knew that it was peaches, through the tin. I've been testing you since. I put a button under a cup, and you walked right past it. It's still there. Try again.`,
     dog: `Vess: You told me what a dog's like. I've kept a space next to my bunk, the right size. There's nothing in it. I step over it.`,
-    keep: `Vess: You said to keep the tin shut. I have. I shake it on Sundays. Last week it was cake. This week I think that it's a clock.`,
+    keep: `Vess: You said to keep the tin shut. I have. I shake it in the mornings. Yesterday it was cake. Today I think that it's a clock.`,
     heavy: `Vess: You picked the heavy tin, and I had a whole tomato. I've dreamed about it since, twice. It's just red. I'd have it again.`,
     light: `Vess: You picked the light tin, and there was nothing in it. I keep things in it now. I've got a button, and two screws, and the lid.`,
     noisy: `Vess: You opened the noisy tin. I've washed four times since. I found rice pudding behind my ear yesterday. 1800. Still finding it.`
@@ -182,11 +182,12 @@ function hangBackSay(who) {
 }
 function hangBackLine(word) { const id = HANG_WORDS[word], line = id && HANG_BACK[id][state.flags[`said_${word}`]]; return line ? hangLine(id, line) : ""; }
 
-// The second thing that you do with them: [the first one, how it went, one more answer as in hangoutScene]. It's told the first way then: an
+// The second thing that you do with them: [the first one, how it went, one more answer as in hangoutScene]. Not when they, or you, are hurt too
+// badly for the first one (hangoutHurts). It's told the first way then: an
 // hour that you've had in an earlier run isn't offered second (friendRows, src/free-time-again.js).
 const HANG_MORE = {
   rounds_elias: ["wrestle", ["hands"], [`"Arm wrestle me for the last door."`, `He looks at the door, and then at you, and he rolls up one sleeve.\n\nElias: Put the other one behind your back.\n\nYou last a minute and a half, with the one hand.\n\nElias: That was honest. You can say good night to it.`, 7, 5, "You arm wrestled Elias again, for a door, and you only used one hand."]],
-  ball_tomas: ["drink", ["one", "first"], [`"Has your bean drink had its week?"`, `It's in the left bucket. He has been keeping it cool.\n\nTomas: I thought that I'd have something worth saving, for once.\n\nYou have a mouthful each. It's a good deal worse. Neither of you can see the goal after that, so you call it a draw.`, 8, 3, "Tomas kept his bean drink in the goal. It hadn't got any better."]],
+  ball_tomas: ["drink", ["one"], [`"Has your bean drink had its week?"`, `It's in the left bucket. He has been keeping it cool.\n\nTomas: I thought that I'd have something worth saving, for once.\n\nYou have a mouthful each. It's a good deal worse. Neither of you can see the goal after that, so you call it a draw.`, 8, 3, "Tomas kept his bean drink in the goal. It hadn't got any better."]],
   noodles_jiro: ["cards", ["let"], [`"First to ten noodles. I won't let you win."`, `He cuts as fast as you've ever seen him do anything. He puts down his knife, and he counts yours.\n\nJiro: Eleven. I've got ten.\n\nHe counts them again. He isn't cross at all.\n\nJiro: That one goes in the book.`, 6, 6, "You beat Jiro at cutting noodles, and didn't let him win. It went in the book."]],
   trolley_lena: ["darts", ["poster", "dream"], [`Strap the man on the poster to your trolley.`, `You push him off, and he goes the whole way to the galley on his own, smiling. He gets there before she does.\n\nLena: Beaten by a man who's asleep.\n\nShe stands him up next to the bedpans. He doesn't do any of them.`, 8, 3, "You raced the man on the poster against Lena, and he won, asleep."]],
   drop_mira: ["kettle", ["hold"], [`Drop the screw that was left over.`, `You've had it in your pocket since the kettle. It goes straight down the middle.\n\nMira: That's the spare one.\n\nShe looks down the shaft for a while.\n\nMira: So that's what it was for.`, 7, 5, "You dropped the kettle's spare screw down the shaft, and it hit the middle. Mira says that's what it was for."]],
@@ -194,4 +195,4 @@ const HANG_MORE = {
   swear_sela: ["race", ["let"], [`"I let you win. Pick one for me."`, `She reads down the list with one finger. She takes her time over it.\n\nSela: You are a centrifugal pump.\n\nShe watches, to see how you take it.\n\nSela: I feel much better about the ladder.`, 8, 4, "Sela called you a centrifugal pump, for letting her win on the ladder."]],
   tins_vess: ["run", ["with", "bet"], [`"Race you for it. Ninety meters."`, `She's gone before you've finished saying it. When you get to the far end, she's sitting on the deck with the tin open. It's peaches.\n\nVess: 1930. Winner's peaches.\n\nShe has left you exactly half.`, 8, 3, "You raced Vess for a tin with no label. She won, and it was peaches, and she left you half."]]
 };
-function hangMore(id) { const [word, values, answer] = HANG_MORE[id] || []; return word && !hangoutAgain(id) && values.includes(state.flags[`said_${word}`]) ? [answer] : []; }
+function hangMore(id) { const [word, values, answer] = HANG_MORE[id] || []; return word && !hangoutAgain(id) && !hangoutHurts(HANG_WORDS[word]) && values.includes(state.flags[`said_${word}`]) ? [answer] : []; }

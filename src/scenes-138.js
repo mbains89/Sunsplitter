@@ -96,7 +96,7 @@ It's a box about as big as a bar of soap. It has a row of steel strips in it, fi
 
 You ask her if she found out.
 
-"No. And I couldn't get it to go again." She turns the box round, so that the handle's toward you. "I've made this one from memory. All the pins are right. But I don't know how fast it went. I was looking at my mother."
+"No. And it never did more than the four seconds." She turns the box round, so that the handle's toward you. "I've made this one from memory. All the pins are right. But I don't know how fast it went. I was looking at my mother."
 
 She has tried it herself, she says, and all she can hear is somebody turning a handle.
 
@@ -292,7 +292,7 @@ You tell her that you got one. You think that it was a boat.
 
 Half a beat.
 
-"I know what kind sounds like," says Vess. "It has a gap in front of it."
+"There was a gap first," says Vess. "I do radio, Commander. I notice a gap."
 
 She gives you the paper, and stands with her hands behind her back.
 
@@ -314,7 +314,7 @@ She gets herself a pencil.
 "Go down the list," says Vess. "I'll say again after you. If it's bad, say that it's bad."`;
     },
     choices: [
-      { text: "\"Which one was it, at supper?\"", next: "lives_back", flag: { words: "supper" }, affinity: { vess: 7 }, trust: { vess: 3 }, remember: "Vess gave you a list of words that she'd only ever read, and you said them for her.",
+      { text: "\"Say the one from supper again.\"", next: "lives_back", flag: { words: "supper" }, affinity: { vess: 7 }, trust: { vess: 3 }, remember: "Vess gave you a list of words that she'd only ever read, and you said them for her.",
         reply: [{ who: "vess", text: `"I said that the soup was the eppy-tome of soup," says Vess. She waits. You're doing your best. "They all agreed with me," she says, and that's what finishes you, and then it finishes her. She laughs like somebody trying out a door. It's some time before you get to the list.` }] },
       { text: "Read them out, one at a time, and don't laugh.", next: "lives_back", flag: { words: "straight" }, affinity: { vess: 4 }, trust: { vess: 6 }, remember: "Vess gave you a list of words that she'd only ever read, and you said them for her.",
         reply: [{ who: "vess", text: `She gives you each one back until she's got it. It goes well until you get to the colonel. "Say again?" says Vess. You say it again. She looks at the paper, and then she looks at you. "There isn't an R in it," she says. "Who signed that off?"` }] },

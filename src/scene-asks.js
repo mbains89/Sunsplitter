@@ -19,6 +19,9 @@ const SCENE_ASKS = {
     { who: "elias", say: "What do they want to hear?", answer: "Elias: Some want rules. Some want to be asked. All of them want to know which it is." },
     { who: "elias", say: "What would you do?", answer: "Elias: Rules. They wouldn't like me. They'd sleep." }
   ],
+  hydroponics: () => [
+    { who: "amara", say: "Who else works in here?", answer: "Amara: Nobody, love. It was built to feed hundreds. My whole shift's still down on the pad." }
+  ],
   seal_or_food: () => [
     { who: "elias", say: "How bad is that seal?", answer: "Elias: Bad. You can hear it whistle at night, and that's our air going. It might hold a month. It might go tonight." },
     { who: "amara", say: "How hungry are they?", answer: "Amara: Hungry enough that they've stopped talking about it, love. I don't like that. I'd sooner have them moaning." }
@@ -35,7 +38,7 @@ const SCENE_ASKS = {
     { who: "elias", say: "Who else have you told?", answer: "Elias: Nobody. I'd rather have a commander that I know something about than no commander." }
   ],
   transmission: () => state.past_known_by?.elias ? [] : [
-    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd go. We'll miss the fuel later, and I'd still go." : "Mira: Go. Then I'd be cross about the fuel for a month. That isn't advice." }
+    { who: isAlive("jiro") ? "jiro" : "mira", say: "What would you do?", answer: isAlive("jiro") ? "Jiro: I'd go. We'll miss the fuel later, and I'd still go." : "Mira: Go. I'd be cross about the fuel for a month. I'd be cross for longer if we didn't." }
   ],
   vault_voice: () => [
     { who: "mira", say: "Is it alive?", answer: "Mira: No. I took the back off and looked. It's doing a job, and nobody has told it that the job's over." }
@@ -54,7 +57,8 @@ const SCENE_ASKS = {
   ],
   act2_tether_sighting: () => [
     { who: "elias", say: "Who's Brother Tomas?", answer: "Elias: The grower. He was a hospital chaplain before that. He's on my list, so he's ours." },
-    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." }
+    { who: "amara", say: "What's he got in there?", answer: "Amara: The whole farm, love. Beans, and greens, and the seed for more. We'd eat properly." },
+    { who: "jiro", say: "How has he kept up with us?", answer: "Jiro: He's been venting his own water. He's just run out." } // SUN-COURSE-MAP-01: somebody was flying it
   ],
   act2_tether_manifest: () => [
     { who: "tomas", say: "Why are you telling me?", answer: "Tomas: Because you'd have found the gaps, and then you'd have wondered what else there was. There isn't anything else." },
@@ -66,7 +70,8 @@ const SCENE_ASKS = {
     ...(isAlive("tomas") ? [{ who: "sela", say: "What do you make of it, Sela?", answer: "Sela: He did it for nineteen days, and he had no reason to think that anybody would notice. I think that he must be very lonely. I would like to go and get him." }] : [])
   ],
   act3_reckoning_heading: () => [
-    { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
+    state.flags.crisis === "vent" || state.flags.vault_sacrifice === "living" ? { who: "mira", say: "What if we can't stop?", answer: `Mira: We couldn't land there anyway, not since ${state.flags.crisis === "vent" ? "the lower ring" : "we burned the package"}. We'd go past it, and we don't come round again.` }
+      : { who: "mira", say: "Can we still land without that fuel?", answer: "Mira: Yes. Once, and fast. If I get it wrong, we go past, and we don't come round again." },
     { who: "lena", say: "How long has he got?", answer: "Lena: I don't know. Nobody does. He'd tell you that he's fine, and I wouldn't believe him." }
   ],
   act3_reckoning_cut: () => [
@@ -90,7 +95,7 @@ const SCENE_ASKS = {
     { who: "jiro", say: "Do you miss Earth?", answer: "Jiro: I miss knowing what day it was without having to work it out." }
   ],
   vess_signal: () => [
-    { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Six years is a long time to keep up a trick." }
+    { who: "elias", say: "Could it be a trick?", answer: "Elias: It could. Eleven months is a long time to keep up a trick." }
   ],
 
   // the late alarms (SUN-LATE-ALARMS-TALK-01)
@@ -116,7 +121,7 @@ const SCENE_ASKS = {
   good_night: () => [whyNotHere("vess", "Why won't you talk to it?")].filter(Boolean),
   act3_crisis_declare: () => [
     { who: "mira", say: "Which one's worse?", answer: "Mira: The air's faster. The vault's bigger. I tried to make that into one number, and I couldn't." },
-    { who: "elias", say: "What would you do?", answer: "Elias: The air. I can't look after a vault if I can't breathe." }
+    { who: "elias", say: "What would you do?", answer: "Elias: The vault. We can fight for the air. We're awake." }
   ],
   breath_hub: () => [
     { who: "mira", say: "How long have we got?", answer: "Mira: It eats a filter every six hours. A change takes me four. That holds until I need to sleep." }

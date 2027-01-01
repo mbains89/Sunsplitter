@@ -268,7 +268,7 @@ const NAMES = { lena: "Lena", elias: "Elias", mira: "Mira", tomas: "Tomas", amar
 for (const [key, line] of out.stories) for (const who of key.split(",").slice(3)) assert.doesNotMatch(line, new RegExp(`${NAMES[who]} (and|still|sleeps|has|says|puts|presses|sits|sings|keeps|carries|does|talks|counts|writes|is|goes|waits|leaves|looks|won't)`), `${key}: ${line}`);
 assert.ok(out.stories.filter(([key]) => key.split(",").length === 3 && key.split(",")[2]).filter(([, line]) => line).length >= 40, "the stories are forgotten in the endings");
 assert.equal(out.never2, ""); assert.deepEqual(out.mira, [true, false, true, true]); assert.equal(out.miraTaken, false); assert.deepEqual(out.pair, [true, true, false, false, true], "Sela and Vess are not on offer while they are together"); assert.equal(out.draws[0], out.draws[1], "a draw that never comes up");
-for (const re of [/lamp on/, /eight sealed packs/, /line of tape/, /holding the brush/]) assert.match(out.remains, re);
+for (const re of [/lamp in medbay/, /eight sealed packs/, /line of tape/, /holding the brush/]) assert.match(out.remains, re);
 assert.equal(Object.keys(out.waysOut).length, 9); assert.equal(out.fed, false, "told to eat, he weighs what they think he weighs");
 assert.deepEqual(out.half, [false, true, false, true], "Mira is with Amara, and falls asleep on Jiro"); assert.equal(out.club, false, "a man who died before the club met is on its rota");
 assert.match(out.scrubbed, /was scrubbed/); assert.deepEqual(out.cupboard, [], "the sheet is in the cupboard"); assert.equal(out.count, false, "twelve exits after she showed him thirteen");

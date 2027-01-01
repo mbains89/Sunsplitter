@@ -4,7 +4,7 @@
 // Strict scene shape only: text | choices | onEnter | image
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
-// SCENE_IDS: date_lena, date_mira, date_amara, date_sela, date_vess, the_bunks, share_lena, share_mira, share_sela, share_vess
+// SCENE_IDS: date_ask, date_lena, date_mira, date_amara, date_sela, date_vess, the_bunks, share_lena, share_mira, share_sela, share_vess
 // SPINE: date_<name> is a moment in LIVES_BEATS, before a stop on the course map, for the partner whose story this run is
 //   (closeWho). Everybody else's comes from the corridor. arcDoors() puts them there, for both of the corridor's stops, with
 //   the moments of src/scenes-89.js and the quarrels of src/scenes-126.js for every other partner. Each door sends the run
@@ -14,7 +14,7 @@
 // WHOSE STORY: flags.close and the flags that go with it are still one partner's. While a scene of somebody else's is on the
 //   screen, arcOpen puts hers in their place and keeps the first one's in arc_<name>, and lives_back puts them back.
 // PRECONDITIONS: a romance recorded this run, its partner living, and no promise broken to her (her last moment comes all the same).
-// STATE WRITES: flags date_<name> (what the two of you did), arc_<name> ("did/quarrel/mend/end"), arc_last (whose door was opened last, and how late it was), arc_home (whose story it is, while
+// STATE WRITES: flags date_<name> (what the two of you did), date_asked (who has left you a note), arc_<name> ("did/quarrel/mend/end"), arc_last (whose door was opened last, and how late it was), arc_home (whose story it is, while
 //   another's is on the screen), bunks, share_lena, share_mira, share_sela ("yes" | "no"); romance.vess, when the player asks
 //   her again; affinity and trust.
 // DEATH EXPOSURE: none.
@@ -175,7 +175,7 @@ function bunksFormLine() { return state.flags.bunks ? ` There are bunks tied tog
 // The endings: whoever else is there. closestLiving can only bring one of them to the door.
 function closingOthersLine(title, near) {
   if (!near || near.away || !near.partner) return "";
-  const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !isWary(who) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
+  const others = CLOSE_PARTNERS.filter(who => who !== near.who && state.romance[who] && isAlive(who) && !closeCold(who) && !isWary(who) && (who !== "vess" || vessNight()) && !(who === "sela" && state.flags.sun_doctrine === "scrubbed"));
   if (!others.length) return "";
   const names = namesOf(others), one = others.length === 1;
   if (title === "The Quiet Ship") return `\n\n${names} ${one ? "was" : "were"} on your other side. Nobody had to ask whose turn it was.`;
@@ -230,12 +230,42 @@ function nightAllText(where) {
 // Whose hour out it is, before a stop on the map.
 for (const who of CLOSE_PARTNERS) {
   if (who !== "vess") LIVES_BEATS[`date_${who}`] = { cast: [who], due: id => id === "course_open" && state.crisisPath == null && !!state.romance[who] && closeWho() === who &&
-    !closeCold(who) && !(who !== "lena" && state.dying[who]) && !CLOSE_PARTNERS.some(key => state.flags[`date_${key}`]) };
+    !closeCold(who) && !(who !== "lena" && state.dying[who]) && !CLOSE_PARTNERS.some(key => state.flags[`date_${key}`]) && !state.flags.date_asked };
 }
 function dateEnter(who) { if (!isAlive(who)) return "lives_back"; }
+// SUN-DATE-ASK-01 (Manraj 2027-01-01, on a swing straight after a rescue: "This seems a little too jarring of a change"): a few quiet days go by
+// first, and she asks. Only where the run itself brings the hour; from the corridor you've just picked her door. "Not tonight" costs nothing, and the door stays.
+// Another way of an hour in LOVE_DATES (src/love-again.js) may have a `note` of its own.
+const DATE_NOTES = {
+  lena: `Lena: Come and see me after supper. It isn't medical.`,
+  mira: `Mira: Are you free after supper? I want to show you something. It isn't broken.`,
+  amara: `Amara: Come and find me after supper, love. I've found something fun on this ship, and I won't say what.`,
+  sela: `Sela: Please come to me after supper. I have looked, and you are not on watch.`
+};
 function shareEnter(who) { if (!isAlive(who) || !isAlive(ARC_SHARES[who].with)) return "lives_back"; }
 
 registerScenes({
+
+  // PRE: LIVES_BEATS.date_<who>, who living (livesHandoff, src/scenes-80.js); once a run | WRITES: date_asked on entry | DEATH: none | IMAGE: REUSE images/days_go_by.jpg (people-free)
+  date_ask: {
+    image: "images/days_go_by.jpg",
+    onEnter: () => { const who = closeWho(); if (!DATE_NOTES[who] || !isAlive(who)) return "lives_back"; state.flags.date_asked = who; },
+    get text() {
+      const who = state.flags.date_asked || closeWho();
+      return `A few quiet days go by. Nothing breaks, and nobody gets hurt. ${state.flags.left_tomas && !isAlive("tomas") ? `People have started to talk at supper again, until you sit down.` : `People have started to laugh at supper again.`}
+
+On the third evening there's a note under your cup.
+
+${loveDate(`date_${who}`)?.note || DATE_NOTES[who] || ""}`;
+    },
+    get choices() {
+      const who = state.flags.date_asked || closeWho();
+      return [
+        ...(DATE_NOTES[who] ? [{ text: loveDate(`date_${who}`)?.door || ARC_DOORS[who].date, next: `date_${who}`, alive: who }] : []),
+        { text: "Not tonight. Get some sleep.", next: "lives_back", reply: [`You leave a note of your own. It says that you'd like to, and that it can't be tonight. ${DATE_NOTES[who] ? crew[who].first : "She"} says that it'll keep.`] }
+      ];
+    }
+  },
 
   // ─── Lena: a haircut ───
   // PRE: romance.lena, Lena living | WRITES: date_lena by choice | DEATH: none | IMAGE: images/date_lena.jpg

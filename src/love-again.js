@@ -72,11 +72,7 @@ const LOVE_WAYS = {
   // Lena's news, in the observation blister. Everybody has this one in every run, so there are three.
   lena_dying: { more: [
     {
-      text: () => `You stay.
-
-Lena has brought two cups of tea up to the window. She gives you both of them to hold, because she wants to show you something.
-
-She shuts her eyes, and touches the end of her nose with one finger, and then with the other one. She does it fast.
+      text: () => `You stay. Lena gives you two cups of tea to hold, because she wants to show you something. She shuts her eyes, and touches the end of her nose with one finger, and then with the other one.
 
 Lena: That's the test. I do it every morning. On the day that I miss, I put the knife down, and I tell you. You won't have to watch me and wonder.
 
@@ -91,9 +87,7 @@ You put down the cups. She lets you have one of her hands, to see for yourself. 
       ]
     },
     {
-      text: () => `You stay.
-
-"Good," says Lena. "Then you can be useful." She sits you down on the edge of the window, and gives you a pen, and the back of a chart. "Write this down. I'm only going to say it once."
+      text: () => `You stay. "Good," says Lena. "Then you can be useful." She sits you down on the edge of the window, and gives you a pen, and the back of a chart. "Write this down."
 
 Lena: One. I work until my hands go. Two. When they go, you hear it from me, the same day. Three. Nobody's to be nice to me at breakfast.
 
@@ -112,26 +106,21 @@ She holds out her hand for the pen. You give her the pen, and you keep the hand.
   // What she asks of you after that.
   prom_make_lena: { more: [
     {
-      text: () => `There's one bed in medbay that nobody's allowed to put a coat on. Lena takes you over to look at it. There's a pump next to it, with one clear tube.
+      text: () => `There's one bed in medbay that nobody's allowed to put a coat on. There's a pump next to it, with one clear tube.
 
 Lena: That's the med-loop. When somebody's going, and nothing else will hold them for an hour, that will hold them for days. We had four. This is the one that works, and it only does one person.
 
-She runs her thumb along the tube, feeling for a crack. She has done that already today. You can see where the dust isn't.
 
 Lena: So think it through, because I have. Somebody's on that. I go over in the corridor. And there's you, with your hand on the clamp.
 
 Lena: You don't take it out of them and give it to me. Will you promise me that?`
     },
     {
-      text: () => `Lena has put a strip of tape on the med-loop. ONE PERSON, it says. She's standing next to it with the roll still round her wrist.
+      text: () => `Lena has put a strip of tape on the med-loop. ONE PERSON, it says.
 
-Lena: That's so that nobody has to ask. We had four of these, and this one works. It'll hold on to somebody who's going, for as long as we can feed it. It won't hold two.
+Lena: That's so that nobody has to ask. We had four of these, and this one works. It'll hold on to somebody who's going. It won't hold two.
 
-You ask her who she's worried about.
-
-Lena: You. One day there'll be somebody on it, and I'll be on the floor. You'll be quick, and you'll be very sorry, and you'll swap us over.
-
-She tears off another strip of tape, and then she can't think what to write on it.
+Lena: One day there'll be somebody on it, and I'll be on the floor. You'll be quick, and you'll be very sorry, and you'll swap us over.
 
 Lena: I won't have it. Say that you won't.`
     }
@@ -317,7 +306,7 @@ Vess: Whoever set that up did it properly. So it's up to you what happens to it,
     {
       text: () => `"Item two," says Vess. She pats the arm of the chair. She's still sitting in it.
 
-"It's a good chair," she says. "I had one just like it for six years. I know everything about it. I've got no information about two people." She has thought this out, and it's coming a bit fast. "${state.flags.vess_intimate ? `I said that I would not ask again. This isn't asking. It's a question about furniture.` : vessNight() ? `This isn't asking. It's a question about furniture.` : `You said yes to me, and then things kept happening. I've got you down as pending. I don't mind pending. I only thought that I'd mention the chair.`} So what do we do, Captain?"
+"It's a good chair," she says. "I've had it for six years. I know everything about it. I've got no information about two people." She has thought this out, and it's coming a bit fast. "${state.flags.vess_intimate ? `I said that I would not ask again. This isn't asking. It's a question about furniture.` : vessNight() ? `This isn't asking. It's a question about furniture.` : `You said yes to me, and then things kept happening. I've got you down as pending. I don't mind pending. I only thought that I'd mention the chair.`} So what do we do, Captain?"
 
 It takes her a second to hear it.
 

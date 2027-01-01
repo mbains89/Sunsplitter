@@ -134,7 +134,7 @@ You've read a lot of files. Nobody who'd read them would sleep like that.`,
     }
   },
   mira: {
-    chair: `The seat's four centimeters too high. The Commander hasn't noticed. You can tell by the marks on the deck, where only their heels go. You get out a wrench. Then you put it back. It isn't your chair.`,
+    chair: `The seat's four centimeters too high. The Commander hasn't noticed. You can tell by the marks on the deck, where only their toes go. You get out a wrench. Then you put it back. It isn't your chair.`,
     vault: {
       future: `You had your hand on the switch. They said the vault, and the ring went dark. You timed how long it was before anybody spoke. You've never told them the figure.`,
       living: `You had your hand on the switch. They said the living, and a number went down that you can't put back up. You'd asked for an order. You hadn't known until then which one you were asking for.`,
@@ -199,13 +199,13 @@ You know a certain amount about hiding food. You only know about it from the oth
     does: [
       ["warm", "Warm it up, and have it waiting for them.", `You do it over the lamp that might be the doors. It takes the rest of the hour, and it catches a bit on one side. You turn that side to the wall.`, { effects: { cohesion: 2 }, affinity: 2 }],
       ["ate", "It's a sin to waste it. One mouthful.", `You were on your own for a long time, and you don't always hear yourself stop. When you look down, you can see the pattern on the plate. You wash it. Then you wash it again.`, { affinity: 3 }],
-      ["back", "Put it back. You'll find a way to bring it up.", `You put it back with the fork the same way round. You try over what you'll say. "I knew a man who didn't eat." It's a good story. The trouble with it is that it's about you.`, { trust: 3 }]
+      ["back", "Put it back. You'll find a way to bring it up.", `You try over what you'll say. "I knew a man who didn't eat." It's a good story. The trouble with it is that it's about you.`, { trust: 3 }]
     ],
     log: { warm: `Nothing happened. There's a plate on the pipe. Mind, it's hot. Tomas.`, ate: `I ate your supper. I'm very sorry. It was very good. Tomas.`, back: `All quiet. I think that the yellow lamp is the doors. Tomas.` },
     ask: {
       warm: `"It was in the drawer," says Tomas. "I'm not saying anything about it. I've only warmed it up." He sits with you while you eat it. He looks at the wall, so that it isn't like being watched.`,
       ate: `"All of it," says Tomas. He can't look at you. "I'd got as far as the gravy before I knew." Then he brings his hand out from behind his back. It's tomorrow's bread, and it's his. "Fair's fair," he says. "I'd like to see you eat that."`,
-      back: `"Quite quiet," says Tomas. He doesn't get up. "I knew a man who kept his supper in a drawer," he says. "He was a very thin man." You've never heard anybody be so careful, or so loud about it. You get the plate out.`
+      back: `"Quite quiet," says Tomas. He doesn't get up. "I knew a man who kept his supper in a drawer," he says. "He was a very thin man." You get the plate out.`
     },
     sign: `You sign it. "Is that all there is to it?" says Tomas. He gives the chair a good deal of room as he goes past.`,
     after: {
@@ -229,7 +229,7 @@ You know a certain amount about hiding food. You only know about it from the oth
     },
     first: [
       ["feet", "Put your feet up on the board.", `Something beeps. You take them down again. "I never touched you," you tell it.`],
-      ["seat", "Go down the side of the seat, and see what's there.", `There are two crumbs, a button, and a pencil with teeth marks in it. It's the button off their jacket. You've been wondering for weeks where that went. It goes in your pocket, with the thread.`],
+      ["seat", "Go down the side of the seat, and see what's there.", `There are two crumbs, and a pencil with teeth marks in it, and the button off their jacket. It goes in your pocket, with the thread.`],
       ["window", "Have a proper look out of the window.", `There's nothing there, and there's a great deal of it. You give it a minute, to be polite. It's no wonder that they come down to look at the beans.`]
     ],
     trouble: `You've brought the book, to do your sums while it's quiet.
@@ -244,13 +244,13 @@ You lick the pencil. You could settle it tonight, with nobody looking.`,
     ],
     log: { paid: `Not a thing stirring. You owe me a cup of sugar. A.V.`, owes: `Not a thing stirring. Come and see me about your page. It isn't what you think. A.V.`, uneven: `Not a thing stirring. Did my sums. A.V.` },
     ask: {
-      paid: `"There hasn't been any sugar since the launch," you tell her. "I know that, love," says Amara. "Take your time."`,
+      paid: `"I haven't got a cup of sugar," you tell her. "I know that, love," says Amara. "Take your time."`,
       owes: `She has the book behind her back. "You're up," says Amara. "I've been over it twice. It's me that's behind." You've never seen her look so shifty. "Don't go spending it," she says.`,
       uneven: `"Do they come out?" you say. "They do not," says Amara. She sounds delighted about it. She pats the arm of the chair on her way past, and then, since you're next to it, she pats you.`
     },
     sign: `You sign it. She turns the page round, to see what your writing looks like when you've slept. "There," says Amara. "That's a different person altogether."`,
     after: {
-      paid: ` There's a cup of sugar owing on your page in her ledger. There hasn't been any sugar since the launch.`,
+      paid: ` There's a cup of sugar owing on your page in her ledger. She's in no hurry for it.`,
       owes: ` The longest page in her ledger is yours. It turned out that she was the one who owed.`,
       uneven: ` Your page in her ledger is the only one that never came out. She left it like that.`
     }
@@ -439,7 +439,7 @@ registerScenes({
       const who = hourWho();
       if (!who) return ABSENT_CAST_TEXT;
       const { chair, vault } = HOURS[who];
-      return `${hourOpens(who)}\n\n${chair}\n\n${vault[state.flags.vault_sacrifice] ? `${vault[state.flags.vault_sacrifice]}\n\n` : ``}${hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
+      return `${hourOpens(who)}\n\n${chair}\n\n${hourView(who) === HOURS[who].view.mid && vault[state.flags.vault_sacrifice] || hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
     },
     get choices() {
       const who = hourWho();
@@ -468,7 +468,7 @@ registerScenes({
       return `${inTelling(`You're the Commander again. You've got the print of a blanket on your face, and one boot on.`, `You wake up, and you're the Commander again. It takes a second or two. You lie there and let it.`,
         `Then it's you again. You know, because the first thing that you do is listen for the pumps.`)}
 
-The ship's still there. So is ${crew[who].first}, by the chair, with nothing at all to tell you. There's one new entry in the log.
+The ship's still there. So is ${crew[who].first}, with nothing at all to tell you. There's one new entry in the log.
 
 ${HOURS[who].log[state.flags.hour_did] || ""}`;
     },

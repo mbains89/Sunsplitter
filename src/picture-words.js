@@ -5,7 +5,7 @@
 //     person seen only from behind is not named, and the Commander is "you";
 //   - no plot, no verdict, and nothing softened: a nude picture says so.
 // The twelve of SUN-NIGHT-PICTURES-01 are the exception: their lines come from the file names and the art
-// notes, so they say little. Whoever looks at the pictures can say more.
+// notes, so they say little. So are shower_amara and shower_vess. Whoever looks at the pictures can say more.
 // A new picture gets a line when it is wired in: scripts/sun-playerflow-light-load-checks.mjs asks for one.
 const PICTURE_WORDS = new Map([
   ["abandoned_sealed", "A sealed door marked Section 7-4, with sparks spitting along its foot."],
@@ -31,6 +31,7 @@ const PICTURE_WORDS = new Map([
   ["crisis_pump", "Mira sits on a spare pump in a junction, one corridor behind her lit red, the other blue with vapor."],
   ["half_after", "Mira sleeps on Jiro's shoulder on the bench in navigation. He sits very straight and doesn't move."],
   ["lighter_ward", "A hospital ward with nobody in it. Two rows of made beds, with a gown and slippers on each."],
+  ["lighter_outside", "A small old hospital ship, once white, with crossed-out red numbers on its side. WARD CLOSED, it says."],
   ["locked_in", "Elias leans on the wall outside, seen through the window in your door, his eyes nearly shut."],
   ["rob_boot", "A black boot stands by itself in a pool of glue, in the middle of a long, dim corridor."],
   ["sela_card", "Sela's card, with twenty-three handwritten lines on it, lies on a drawing of the ship beside a yellow pencil."], // SUN-SELA-CARD-02
@@ -41,7 +42,7 @@ const PICTURE_WORDS = new Map([
   ["afterglow_mira", "Mira lies naked across dark sheets, smiling."],
   ["afterglow_sela", "Sela lies back naked against the pillows, a sheet at her waist."],
   ["afterglow_vess", "Vess lies naked on her side in bed."],
-  ["aftermath", "An empty, smoky bunkroom, a yellow ring painted on the far door and a key on the floor."],
+  ["aftermath", "An empty, smoky bunkroom, a yellow ring painted on the far door and a key card on the floor."],
   ["aftermath_seal", "Elias grips the wheel of a heavy round door and looks at you."],
   ["aftermath_seal_holds", "Elias stands beside a shut door in a dark, wet corridor and looks back over his shoulder."],
   ["aftermath_seal_order", "Elias grips the wheel of a heavy round door and looks at you."],
@@ -125,7 +126,7 @@ const PICTURE_WORDS = new Map([
   ["elias_waiting_hatch", "Elias stands beside an open hatch, looking straight at you."],
   ["empty_berths", "Amara stands between rows of empty bunks, facing you."],
   ["empty_list", "A blank sheet of paper clipped to a door. Behind the door, two mugs on a galley table."],
-  ["ending_fracture", "The side of the ship split open, glowing red inside."],
+  ["ending_fracture", "The Sunsplitter breaking in two across the middle, glowing red inside."],
   ["ending_landfall", "The Sunsplitter coming down over a sea of cloud."],
   ["ending_landfall_ice", "The Sunsplitter lying on a plain of ice and black rock, its front torn open, one small hatch lit."],
   ["ending_living_ship", "The Sunsplitter's dark hull, close, with one band of windows lit warm and green."],
@@ -268,14 +269,16 @@ const PICTURE_WORDS = new Map([
   ["sela_vess_circles", "Sela kneels, painting a yellow circle on the wall, the last of a long row. Vess stands by with a handset."],
   ["sealed_door", "A heavy steel door, shut. A thin line of gray sealant has set hard down one side. Two empty cans on the deck."],
   ["self_risk", "Your gloved hands hold up a steel hatch, a foot off the wet deck. Behind it there's red light and smoke."],
-  ["ship_drawings", "Two drawings of the ship, one long and perfect, one shorter and patched. A box forced open, and a chisel."],
+  ["ship_drawings", "Two drawings of the ship, one longer and perfect, one shorter and patched. A box forced open, and a chisel."],
   ["ship_exterior_2", "The Sunsplitter from outside, a wide, short hull with its front torn open."],
   ["ship_interrupt", "A long corridor in red alarm light, with a big round door shut at its end. Nobody is in it."],
   ["ship_interrupt_resolve", "Mira, a hand on the wheel of a round door, looks back at you."],
   ["ship_water_vent", "Water bursts out of the side of the ship and freezes into fog."],
+  ["shower_amara", "Amara naked under the shower."],
   ["shower_lena", "Lena naked under the shower, steam around her."],
   ["shower_mira", "Mira naked under the shower, pushing back her wet hair."],
   ["shower_sela", "Sela naked under the shower, her hair wet down her back."],
+  ["shower_vess", "Vess naked in a shower room, in soft purple light."],
   ["silence", "You stand over a body under a white sheet."],
   ["slate_found", "A slate in your hand, headed THE COMMANDER, full of chalk marks. Jiro is in the hatch, rubbing his neck."],
   ["spine_late_night", "A long, quiet corridor of shut doors, a clock on the wall and small warm lamps going away into the dark."],
@@ -287,7 +290,7 @@ const PICTURE_WORDS = new Map([
   ["tap_flood", "Water pours through the galley. Elias holds the broken tap, Tomas plugs a pipe, and Jiro reads the manual."],
   ["tether_dock_ruined", "Tomas in a torn, muddy jacket, holding one tray of green. Everything on the racks behind him is dead."],
   ["tether_line", "Someone in a patched space suit holds a line that runs to a long glass garden, lit green."],
-  ["tether_ride", "Someone in a space suit, close, holds a line that runs to a small module with green plants in its window."],
+  ["tether_ride", "Someone in a space suit, out among the stars, on a line to a small module with green plants in its window."],
   ["tether_rush", "A long glass garden, torn at the ends, comes up fast outside an open hatch. A line with a clip hangs ready."],
   ["the_bunks", "Bunks tied together with orange straps under a string of small lamps, five odd pillows, nobody in them."],
   ["time_pass", "Metal cases and canvas bags in rows on a dark deck, under one lamp."],

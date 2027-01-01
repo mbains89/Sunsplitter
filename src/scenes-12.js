@@ -34,8 +34,8 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       // SUN-WEAK-SCENES-01: how the lower ring was written up is the first thing he has read about you
       if (state.flags.ring === "fault") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, pressure failure. You've a very quiet crew, for people who've had a pressure failure.`;
       else if (state.flags.ring === "carried") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and that you went in afterward and carried them out yourself. I don't know what I think of you. I know that you went back.`; // SUN-REVIEW-STORY-01
-      else if (state.flags.ring === "named") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what I think of you. I know that you can write a thing down.`;
-      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: What you tell the others is up to you, and what I've told you is true. Those two don't have to match. What will you tell them?`;
+      else if (state.flags.ring === "named") t += `\n\nTomas: I read your casualty board while I was waiting. Lower ring, two names, and then yours, and the word ordered. I don't know what to make of you yet. Most people would have left that word out.`;
+      t += `\n\nHe turns his head from the ceiling and looks at you.\n\nTomas: That's the truth, and now you've had it from me. I won't ask you to tell the others the same. What will you tell them?`;
       return t;
     },
     choices: [
@@ -51,36 +51,27 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       if (state.flags.trays_dead) state.flags.tomas_scapegoated = true;
       remember("Told the crew Tomas consumed a third of the germplasm vault to survive.");
       if (state.flags.trays_dead) {
-        remember("The crew held Tomas responsible for the dead vault.");
+        remember("The crew held Tomas responsible for the dead trays.");
       }
     },
     text: () => {
+      const voice = (who, line) => isAlive(who) && !state.flags[`tether_hand_${who}`] && line;
       let t = `You tell them in the mess, with Tomas standing where they can all see him. He was starving, and he ate a third of the seed vault, and he wrote down every one. You put his list up on the board, next to the rations.`;
       if (state.flags.trays_dead) {
-        t += `\n\nNobody says anything. They've all seen what came out over the sill of that hatch. A third of it he ate, and the rest of it is mud, and you can watch people adding the two together.`;
-        if (isAlive("elias") && !state.flags.tether_hand_elias) {
-          t += `\n\n"So that's all the seeds accounted for," says Elias. "And he was in there with them."`;
-        }
-        if (isAlive("mira") && !state.flags.tether_hand_mira) {
-          t += `\n\n"He didn't kill the trays," says Mira. "That was fourteen millibars a second, at the collar. I gave you the number before we did it. What he ate goes on a different line." She says it to the whole room. Nobody is looking at her.`;
-        }
-        if (isAlive("sela") && !state.flags.tether_hand_sela) {
-          t += `\n\n"He did one of those things, and not the other," says Sela. Nobody has asked her. "I do not think that people will remember which."`;
-        }
+        // SUN-LESS-SLOG-01: one voice. Mira's first, because she says what really killed the trays.
+        t += `\n\nNobody says anything. They've all seen the mud that came out over the sill of that hatch, and you can watch people adding the two together.`;
+        t += `\n\n${firstSaid(
+          voice("mira", `"He didn't kill the trays," says Mira. "That was fourteen millibars a second, at the collar. I gave you the number before we did it." She says it to the whole room. Nobody is looking at her.`),
+          voice("sela", `"He did one of those things, and not the other," says Sela. Nobody has asked her. "I do not think that people will remember which."`),
+          voice("elias", `"So that's all the seeds accounted for," says Elias. "And he was in there with them."`))}`;
         t += `\n\nTomas stands there until they've finished looking. Then he says one word to you. It's "Commander."`;
       } else {
-        if (isAlive("amara")) {
-          t += `\n\nAmara gets in first. "A third of it's gone, and two-thirds of it's green," she says. "I've had worse than that off people who'd nothing to be sorry for."`;
-        }
-        if (isAlive("elias") && !state.flags.tether_hand_elias) {
-          t += `\n\n"He's alive," says Elias. "That's worth some seeds." He nods at Tomas, once, and that's him finished with it.`;
-        }
-        if (isAlive("sela") && !state.flags.tether_hand_sela) {
-          t += `\n\n"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I think that the seeds would have agreed to it. They cannot say so. I am saying it for them."`;
-        }
-        if (!isAlive("amara") && !(isAlive("elias") && !state.flags.tether_hand_elias) && !(isAlive("sela") && !state.flags.tether_hand_sela)) // SUN-GEMINI-FULL-01
-          t += `\n\nNobody says anything. Somebody has put a cup of something hot where he can reach it.`;
-        t += `\n\nTomas had got himself ready for something else. You can see him not knowing what to do with it. He thanks you afterward, by the sink, and he calls you by your name.`;
+        t += `\n\n${firstSaid(
+          isAlive("amara") && `Amara gets in first. "A third of it's gone, and two-thirds of it's green," she says. "I've had worse than that off people who'd nothing to be sorry for."`,
+          voice("elias", `"He's alive," says Elias. "That's worth some seeds." He nods at Tomas, once, and that's him finished with it.`),
+          voice("sela", `"He ate the seeds so that there would be somebody to bring us the rest," says Sela. "I would have eaten them too. I would have said their names first."`),
+          `Nobody says anything. Somebody has put a cup of something hot where he can reach it.`)}`; // SUN-GEMINI-FULL-01
+        t += `\n\nTomas had got himself ready for something else. He thanks you afterward, by the sink, and he calls you by your name.`;
       }
       return t;
     },
@@ -99,10 +90,10 @@ Tomas: I kept a list, with every name on it. The first is Hokkaidō cold-line ri
       if (toldAgain()) return TOLD_AGAIN.act2_tether_lie(); // SUN-SECOND-TELLING-05
       let t = `You write it in the log yourself. SEED MISSING. BREACH LOSS. It isn't true, and it doesn't take long to type.`;
       if (isAlive("tomas")) {
-        t += `\n\nTomas watches you file it. He says your name, quietly, for the first time since he came aboard. He doesn't say anything else about it.`;
+        t += `\n\nTomas watches you file it. He says your name, quietly, for the first time since he came aboard.`;
       }
       if (isAlive("amara")) {
-        t += `\n\nAmara finds you two days later, alone, with a tablet under her arm.\n\nAmara: I count everything that's alive on this ship, and everything that feeds it. That breach of yours ate very tidily, love.\n\nShe gives you time to say something.\n\nAmara: I'm not asking. I'm telling you that I noticed, so there's two of us carrying it now. Don't leave it at two.`;
+        t += `\n\nAmara finds you two days later, alone, with a tablet under her arm.\n\nAmara: I count everything that's alive on this ship, and everything that feeds it. That breach of yours ate very tidily, love. So there's two of us carrying it now. Don't leave it at two.`;
       }
       return t;
     },

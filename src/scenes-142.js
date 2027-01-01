@@ -97,7 +97,7 @@ Mira sits. She puts her arm on the bench. She looks round for something to look 
       if (isAlive("elias")) t += `\n\n"Three days," says Elias. "That's one turn of the watch."`;
       if (isAlive("mira")) t += state.embryos < 65 ? `\n\n"You'd want a fuller vault than ours," says Mira. "I know that. I've started on the sum for the drive anyway. I can't see a date and not do it."` : `\n\n"One go," says Mira. "I've never got anything right in one go. I'd like there to be a practice planet."`;
       t += isAlive("tomas") && isRecovered("tomas") ? `\n\n"What happens if we miss it?" says Tomas. "I'd sooner that somebody said it, and then we'll all have heard it."` : `\n\n"Say what happens if we miss it," says Lena. "Out loud. Then we've all heard it."`;
-      return `${t}\n\n"Nothing happens," says Jiro. "That's what it is. It goes by, and we go on."`;
+      return `${t}\n\n"Nothing happens," says Jiro. "It goes by, and I wipe it off the board."`;
     }, orders: () => [
       sameOrder("act3_reckoning_briefing", 0, "\"That's enough for one night. Bed. You as well, Jiro.\""),
       sameOrder("act3_reckoning_briefing", 1, "\"What's down there?\""),
@@ -107,7 +107,7 @@ Mira sits. She puts her arm on the bench. She looks round for something to look 
 
 "For about a day," says Jiro. "You'd want the windows on the left."
 
-"Then it is not nothing," says Sela. "It is a day, with a planet in it."
+"Then I will be at the window on the left," says Sela. "Please tell me which day."
 
 "Somebody save me a seat," says Lena.
 
@@ -188,7 +188,7 @@ They've both said all of it now, and it hasn't helped. It's only that each of th
   count: { from: "both_right", who: ["amara", "jiro"], says: [
     { text: () => `You don't say anything. Amara goes over to the door with her cloth, and she stands there with it.
 
-"If you take it down, they'll ask me," says Jiro. "They'll come one at a time, and they'll ask me what it is. Then I'm the door."
+"If you take it down, they'll ask me," says Jiro. "They'll come one at a time, and they'll ask me what it is. I only wanted to write it once."
 
 "And would that be so bad?" says Amara. "You'd have somebody to say good morning to."
 

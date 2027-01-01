@@ -25,7 +25,7 @@ const supperBriefed = () => !!state.flags.position_certain;
 // The berth is still a secret: the Commander knows that Elias has the file, nobody has read it out, and there's somebody here
 // who hasn't heard.
 function berthUntold() {
-  return !!state.past_known && !state.flags.file && !state.flags.berth_told && Object.keys(BERTH_ANSWERS).some(who => isAlive(who) && !berthHeard().includes(who));
+  return !!state.past_known && (!["boat", "yard"].includes(state.flags.before) || !!state.past_known_by?.elias) && !state.flags.file && !state.flags.berth_told && Object.keys(BERTH_ANSWERS).some(who => isAlive(who) && !berthHeard().includes(who));
 }
 
 // What each person would do with the ship. `order` is the last order that gives it to them. `put` is on the list by the
@@ -33,16 +33,16 @@ function berthUntold() {
 const WHERE_TO = {
   jiro: { order: "hold",
     put: `Jiro's says DAY 181.`,
-    says: `"I put a date," says Jiro. He turns his pencil over. "I'd like it noted that it's also a preference. I've spent my life saying where things are. I'd like to have pointed at something, once, and then stood on it."`,
+    says: `"I put a date," says Jiro. He turns his pencil over. "It's when we'd get there. I'd also like to go. I thought that I'd better say that part out loud."`,
     other: {
-      comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd like it noted that it was a good one."`,
+      comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd got the times down to the minute."`,
       transmission: `"Day 181 will still happen," says Jiro. "I'll go up and look at it go by. There'll be a second chair. I'd draw no conclusion from the chair."`,
       endure: `"Then it's going to be a planet that we went past," says Jiro. He writes that down, with the time. He leaves himself a line underneath for what he thinks about it. He looks at the line for a while, and then he rules it off.` } },
   amara: { order: "turn",
     put: `Amara's says BACK.`,
     says: `"I left a whole shift standing on that pad with their bags," says Amara. "I know what you'll tell me, love. I know what's likely. I'd like to have gone and looked, that's all. I'd like to be somebody who went and looked."`,
     other: {
-      hold: `"So that's us not going back," says Amara. She says it lightly, and then she has to go and see to the beans. When she comes in again she has washed her face. "Right so, love," she says. "Where do you want me?"`,
+      hold: `"So that's us not going back," says Amara. She says it lightly, and then she has to go and see to the trays. When she comes in again she has washed her face. "Right so, love," she says. "Where do you want me?"`,
       comfort: `"Warm, and fast, and going nowhere," says Amara. "I've had boyfriends like that." She pulls her sleeves down over her hands. "I'd have gone back, love. I only want it known that one of us said it."`,
       transmission: `"Did you point it at home?" says Amara. "Some of it, even?" You tell her which way the dish was facing. She nods for a good while. "It might go round the back of something and come out that way," she says. "You don't know."`,
       endure: `"I can do a day," says Amara. "I've done worse than a day." She looks aft, down the whole length of the spine. "I'll stop asking you, so. You'd only have to go on saying no to me."` } },
@@ -50,8 +50,8 @@ const WHERE_TO = {
     put: `Lena's says WARM.`,
     says: `"Warm," says Lena. "That's the whole of it. I don't mind where. I work with my hands, and I'd like to be able to feel them."`,
     other: {
-      hold: `"That's a cold place to point at," says Lena. "I asked for warm." She's already making a list. "I'll want to see everybody's feet before we get anywhere near it. Yours first."`,
-      transmission: `"I asked for warm, and you've given me a telephone call," says Lena. "Fine. I hope that you told them to wear a hat."`,
+      hold: `"That's a cold place to point at," says Lena. "I'd have picked warm." She's already making a list. "I'll want to see everybody's feet before we get anywhere near it. Yours first."`,
+      transmission: `"I'd have picked warm, and you've given me a telephone call," says Lena. "Fine. I hope that you told them to wear a hat."`,
       endure: `"One day at a time," says Lena. "I've said that to a lot of people. It's what you say when you haven't got anything warmer for them." She holds on to the rail. "It does work. That always annoyed me."` } },
   vess: { order: "transmission",
     put: `Vess's says ANYWHERE THAT PICKS UP.`,
@@ -81,7 +81,7 @@ const WHERE_TO = {
     says: `"I'd like to put my hand flat on something, and for it to be the ground," says Tomas. "I don't mind how cold it is. You can bring cold ground round. It takes about a hundred years, and somebody has to have the first go at it."`,
     other: {
       comfort: `"It'll be nice to be warm," says Tomas, and he means it. He has been keeping a jar of the good soil back from the trays, to start the new ground off with. In the evening you see him tipping it back in, a spoonful to each.`,
-      transmission: `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Tell them that we've got beans up. I'd like somebody to know about the beans."`,
+      get transmission() { return `"You can't plant anything in a message," says Tomas. He pats the top of the set all the same, as you would a dog. "Tell them that we${bayBare() ? " had beans up, for a while" : "'ve got beans up"}. I'd like somebody to know about the beans."`; },
       endure: `"Tomorrow, then," says Tomas. "And the one after." He'd wanted ground. He looks at the backs of his hands for a bit, and then at the fronts. "Well, there's a breakfast in that," he says. "I can work with a breakfast."` } },
   mira: { order: "endure",
     put: `Mira's says DON'T CUT HER UP.`,
@@ -120,7 +120,7 @@ function supperTruthOrder(old) {
       : [`You put a note up by the hatch. SUPPER, EVERYBODY. STAY FOR A FEW MINUTES AFTER, PLEASE. People read it, and then they look at you.`] };
   if (nearlyAlone()) return old;
   return { ...old, text: "Ask each of them where they'd go.", next: "reckon_course",
-    reply: [`You unpin the list. It leaves a clean square on the wall. By the end of the shift everybody has noticed the square, and nobody is late for supper.`] };
+    reply: [`There's a list by the galley door, for where the ship ought to go. Everybody has written on it. You unpin it, and it leaves a clean square on the wall. By the end of the shift everybody has noticed the square, and nobody is late for supper.`] };
 }
 // The film in the rebuilt cinema (src/scenes-123.js) goes on to the same place, with a button of its own.
 function supperFilmOrder(old) {
@@ -243,19 +243,19 @@ const DAYS_LEFT = {
     return `${chalk} ${jiro ? `Jiro takes one off every morning, before anybody's up.` : `Jiro used to take one off every morning. Somebody else does it now, and they've tried to copy his fours.`}`;
   },
   faction_split: () => nearlyAlone() ? `The number on the galley door is 16.` : inTelling(
-    `The number on the galley door is 16. People have stopped saying "when we get there." They say "if," and then they talk about something else.`,
-    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.${state.flags.planet === "committed" ? `` : ` It's pointing the other way.`}`,
-    `It's 16 on the galley door. People used to stand in the kettle queue and say what they'd do when they got there. Nobody has for a week.`),
+    `The number on the galley door is 16.`,
+    `It's 16 on the galley door now, in chalk.`,
+    `Somebody has underlined the 16 on the galley door.`),
   final_choice: () => state.flags.form || state.flags.patch ? "" : inTelling(
-    `The number on the galley door is 5. If this ship is going to be there for the window, the drive has to be lit by tomorrow.`,
-    `It's 5 on the galley door. Tomorrow's the last day for lighting the drive. After that the planet goes by, whatever you've written.`,
-    `${nearlyAlone() ? (lastOneName() ? `${lastOneName()} has` : `You've`) : `Somebody has`} gone over the 5 on the galley door until it's twice as thick. It's tomorrow that the drive has to be lit, or not at all.`)
+    `The number on the galley door is 5. To make the window, the drive has to be lit by tomorrow.`,
+    `It's 5 on the galley door. Tomorrow's the last day for lighting the drive.`,
+    `${nearlyAlone() ? (lastOneName() ? `${lastOneName()} has` : `You've`) : `Somebody has`} gone over the 5 on the galley door until it's twice as thick. The drive gets lit tomorrow, or not at all.`)
 };
 // In front of the last paragraph, which is the one that asks for an answer.
 function daysLeftText(id, text) {
   const line = supperBriefed() && eventOrderDrawn("act1") && state.crisisPath != null ? daysLeftMoved(id, DAYS_LEFT[id]()) : "", at = text.lastIndexOf("\n\n");
   return line && at > 0 && (id !== "faction_split" || screenHasRoom(text)) ? // SUN-FEWER-TAPS-01: the supper has enough on it
-    `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text;
+    id === "final_choice" ? text.replace(/(?=\n\n)/, ` ${line}`) : `${text.slice(0, at)}\n\n${line}${text.slice(at)}` : text; // SUN-LESS-SLOG-01: the last order has it beside what it's about
 }
 for (const id of Object.keys(DAYS_LEFT)) {
   const scene = scenes[id], told = Object.getOwnPropertyDescriptor(scene, "text");

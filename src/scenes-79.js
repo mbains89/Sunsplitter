@@ -71,7 +71,7 @@ Nobody says a thing. They each take their own, and put it away, and somebody pat
 
 ` : ``}It isn't only for receiving. You had all forgotten that. There's a slot on the other side that says OUTGOING. Whatever you put in that, it'll send ahead of you, down the beam, all in one second. It'll be there long before you are.
 
-Nobody has written a letter to Earth since the day you left. There's no way of telling if there's anyone to read one. The buoy says it can't confirm delivery. It says so on a small brass plate, and it has always said so.`,
+Hardly anyone has written a letter to Earth since the day you left. There's no way of telling if there's anyone to read one. The buoy says it can't confirm delivery. It says so on a small brass plate, and it has always said so.`,
     choices: [
       { text: "Everybody writes one. Send them all.", effects: { cohesion: 5 }, affinity: { sela: 3, amara: 3 },
         reply: `It takes two days. People ask each other how to spell things. Some of the letters are very long, and one just says "I'm on my way, don't lock the door." You hold the slot open, and feel each of them go past your fingers.`,
@@ -84,7 +84,7 @@ Nobody has written a letter to Earth since the day you left. There's no way of t
   lighter: {
     when: () => ["signed", "shared", "emptied"].includes(state.flags.lighter),
     sight: `the white hospital ship`, order: "Go by the hospital lighter.",
-    image: "images/debris_field_2.jpg",
+    image: "images/lighter_outside.jpg",
     text: () => `WARD CLOSED, it says on the side, with all the crossed-out numbers above it. PLEASE KNOCK.
 
 You knock. You let yourselves in. The beds are still made.
@@ -117,7 +117,7 @@ The loading arm has filled its tanks again. It has enough for one more lift.`,
         reply: `It's dried fruit, and tea, and a case of proper soap. There were always going to be two ships' worth. You leave the netting tight behind you, out of respect.`,
         line: `The soap aboard comes from the ship that you would have been.` },
       { text: "Leave our passenger list there, as it is now.", effects: { cohesion: 5 }, trust: { sela: 4, amara: 4 },
-        reply: () => `It's a much shorter list, and it has been written on. There are lines through names.${["tomas", "jiro", "vess"].some(isAlive) ? ` There's at least one at the bottom, in pencil, that was never on it.` : ``} You clip it up inside the loading door. It looks like the list of a ship that somebody has been living in.`,
+        reply: () => `It's a much shorter list, and it has been written on. There are lines through names.${["sela", "vess"].some(isAlive) ? ` There's at least one at the bottom, in pencil, that was never on it.` : ``} You clip it up inside the loading door. It looks like the list of a ship that somebody has been living in.`,
         line: `The other ship has your passenger list now. It's the one with the crossings-out.` }
     ]
   },
@@ -156,7 +156,7 @@ Everybody on the bridge looks at you.` : `"Is that you?" says the radio. "It is,
 She has been by herself for four years. She has a tin of something open, and you can hear the spoon.`;
     },
     choices: [
-      { text: "\"It wasn't your set. We're right behind you.\"", effects: { cohesion: 4 }, trust: { lena: 4, tomas: 3 },
+      { get text() { return state.flags.sail === "silent" ? "\"It wasn't your set. We're right behind you.\"" : "\"No. We're right behind you.\""; }, effects: { cohesion: 4 }, trust: { lena: 4, tomas: 3 },
         reply: `"Oh," she says. The spoon stops. "Well, I'll leave a light on, then." You keep alongside for nine days, and somebody talks to her in every one of them. It's about the weather, mostly, which she makes up. Then you drop back, and let her go on in front. It's still a race.`,
         line: `The woman with the sail knows that you're behind her. She said that she would leave a light on.` },
       { text: "\"How's the view?\"", effects: { cohesion: 3 }, affinity: { jiro: 4 },
@@ -266,7 +266,7 @@ The little book is by the till. It has forty-one names in it, with the time that
     when: () => ["company", "names", "battery"].includes(state.flags.probe),
     sight: `the old probe, still talking`, order: "Go by the old probe.",
     image: "images/observation_reckon_3.jpg",
-    text: () => `PAGE 126,388, says the probe. ALL SYSTEMS WORKING. PLEASE ACKNOWLEDGE.
+    text: () => `PAGE 126,488, says the probe. ALL SYSTEMS WORKING. PLEASE ACKNOWLEDGE.
 
 You're going the other way this time. For a hundred and thirty years everything it sent went back along this road, and now so are you. In a few hours you'll be farther along it than its voice is good for.
 
@@ -275,7 +275,7 @@ Whoever has the headphones has taken them off and is holding them in their lap.
 "Somebody ought to tell it," they say. "It'll think that it's something it said."`,
     choices: [
       { text: "\"We're going back in, to take your calls from there.\"", effects: { cohesion: 5 }, trust: { jiro: 5 },
-        reply: `It's quiet for three seconds, which is as long as it has ever needed. THANK YOU, it says. There's nothing in the codebook for that. Someone had to have put it in, a hundred and thirty years ago, on their last day, in case. PAGE 126,389.`,
+        reply: `It's quiet for three seconds, which is as long as it has ever needed. THANK YOU, it says. There's nothing in the codebook for that. Someone had to have put it in, a hundred and thirty years ago, on their last day, in case. PAGE 126,489.`,
         line: `If there's still a room with a chair in it and a dish on the roof, you've promised to sit there every nine hours.` },
       { text: "Send it on with a message. Whoever finds it can have that, too.", effects: { cohesion: 4 }, affinity: { sela: 3, vess: 3 },
         reply: `Everybody has an opinion about what it should be, for most of a day. In the end it's: "We went a long way out and we came back to see. If you're reading this, come in. It's open." The probe stores it under TEMPERATURE.`,
@@ -427,9 +427,9 @@ There's ${seen.length > 1 ? `${seen.slice(0, -1).join("; ")}; and ${seen[seen.le
   },
 
   // PRE: turn_watch or its hour | WRITES: turn_first by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/time_pass.jpg (people-free)
+  // IMAGE: REUSE images/galley.jpg (people-free)
   turn_who: {
-    image: "images/time_pass.jpg",
+    image: "images/galley.jpg",
     text: () => {
       const lines = Object.keys(TURN_FIRST).filter(isAlive).map(who => TURN_FIRST[who]);
       return `Somebody starts it, late one evening, when the dishes are done. What will you do first?
