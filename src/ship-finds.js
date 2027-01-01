@@ -16,7 +16,8 @@
 // STATE WRITES: flag looked, the ids of what has been seen, joined with "-" (a find, "<find>_said", an aside, "p_<room>" and then "2" and "3").
 
 const shipBurnt = path => () => state.crisisPath === path;
-const shipLoves = who => () => state.romance[who] === true;
+// Not while the two of you have fallen out.
+const shipLoves = who => () => { const f = state.flags; return state.romance[who] === true && state.promises?.[who] !== "broken" && !(f.quarrel_for === who && f.quarrel && f.quarrel !== "sorry" && !["made", "hers"].includes(f.mend)); };
 const SHIP_FINDS = {
   // ─── Anybody's run ───
   l_jar: { at: "medbay", see: `There's a jar on the shelf behind the desk. The label says SWALLOWED. It has eleven buttons in it, a washer and a die.`, ask: "Ask about the jar",
