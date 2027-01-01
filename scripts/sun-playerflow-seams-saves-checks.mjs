@@ -3,6 +3,7 @@
 // - Whole runs, three in a row on one device: every screen's words, buttons, picture and numbers, after Continue on the same device and after an
 //   import into one that has never seen the game. What the ship remembers from other runs stays on its device, and is left out here.
 // - What an order did is kept until it has been read, and a new picture on its own before it is no reading of it.
+// - A run that was left before its first order doesn't use up a telling.
 // - A warning that the hull or the food is going belongs to the screen that it was given on. It isn't given again by another one that is opened.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -40,6 +41,14 @@ const unread = JSON.parse(live.evaluate(`JSON.stringify((() => {
   turnPages = answerNow = null; turnAt = 0; return at;
 })())`));
 assert.deepEqual(unread, [true, true, false]);
+
+// A run that was left before its first order is no run yet: the next one is told what that one would have been.
+const turns = JSON.parse(live.evaluate(`JSON.stringify((() => {
+  closed(); resetRunState(); const told = [], begin = () => { beginFreshCampaign({ persist: true, slot: 1 }); cancelCinematic(); told.push(state.flags.round + state.flags.telling); };
+  const order = () => { [...document.getElementById("choices").children].find(b => !b.disabled && b.onclick).onclick(); cancelCinematic(); };
+  begin(); begin(); resetRunState(); begin(); order(); begin(); order(); resetRunState(); begin(); return told;
+})())`, 20_000));
+assert.deepEqual(turns, ["1b", "1b", "1b", "2a", "3b"]);
 
 let screens = 0, runs = 0, endings = 0;
 const wrong = [];
