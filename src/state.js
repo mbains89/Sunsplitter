@@ -39,6 +39,7 @@ const VERSION = "0.36";
 //   SUN-OWN-STORY-01 (L-107), src/scenes-145.js and 146: own (this run's four stories in which somebody comes by themselves, joined with "-") and own_was (every one that an earlier run got to, the latest first);
 //   want_<who> (what you said to what they did) and had_<who> (what you said the second time; "done" | "left" when they had died): the values are in those files and in src/engine-save.js. want_at (the corridor hour of
 //   the last first half). Read by those files, the supper, the crew sheet and the endings.
+//   SUN-SECOND-CHAPTERS-01, src/scenes-160.js to 167: two_<who>, two_mira_on and two_<who>_end, by choice; the words are read from the choices there.
 //   SUN-WHOSE-ALARM-01 (L-109), src/scenes-148.js: wire, rounded, red_light, good_night (the order in that emergency), the same with _end, alarm_at (its corridor hour). Read there too.
 //   SUN-IN-ON-IT-01 (L-099), src/scenes-139.js: tap ("wrench" | "manual" | "door" | "bed"), tap_over ("pocket" | "told" | "game") and tap_end ("mira" | "graph" | "on" | "kept", or who had hidden it),
 //   rob ("glue" | "feet" | "laces"), rob_say ("won" | "slow" | "sit") and rob_end ("guard" | "bed" | "boot" | "pair" | "stolen"), lander ("go" | "watch" | "secret"), lander_how ("shout" | "out" | "bet")
@@ -202,7 +203,8 @@ function drawEventOrder() {
 // SUN-OWN-STORY-01 (L-107): who comes to you with something of their own in this run, by the name of the scene it starts with. The first in each row
 // is in src/scenes-145.js or 146.js. All eight take turns: a run has the four who have waited longest, and each of them has the story that hasn't been
 // told lately. own_was is what earlier runs really got to, the latest first, so that somebody who was drawn and never got here is next.
-const OWN_STORIES = { lena: ["unfit"], elias: ["locked_in", "coat"], mira: ["cold_water", "tune"], tomas: ["confession", "pot"], amara: ["your_voice", "jar", "wire"], jiro: ["two_for_it", "jiro_gap", "rounded"], sela: ["ladle", "red_light"], vess: ["mugs", "words", "good_night"] };
+// SUN-SECOND-CHAPTERS-01: the second in each row is that person's second chapter (src/second-chapters.js).
+const OWN_STORIES = { lena: ["unfit", "two_lena"], elias: ["locked_in", "two_elias", "coat"], mira: ["cold_water", "two_mira", "tune"], tomas: ["confession", "two_tomas", "pot"], amara: ["your_voice", "two_amara", "jar", "wire"], jiro: ["two_for_it", "two_jiro", "jiro_gap", "rounded"], sela: ["ladle", "two_sela", "red_light"], vess: ["mugs", "two_vess", "words", "good_night"] };
 // SUN-WHOSE-ALARM-01 (L-109), src/scenes-148.js: the ones that are an emergency. A run has one at most as an own story (and another as a late call, src/whose-alarms.js).
 const OWN_ALARMS = { amara: "wire", jiro: "rounded", sela: "red_light", vess: "good_night" };
 const OWN_DRAW = 4, OWN_LATELY = OWN_DRAW * 2; // the stories told since, for whose turn it is; own_was has them all, for which of somebody's own

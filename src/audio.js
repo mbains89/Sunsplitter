@@ -22,7 +22,7 @@
 // One line per place. sun-playerflow-audio-checks fails if a live scene is missing, listed twice or
 // retired. A scene id goes where its text happens, not where its fallback picture is.
 const SOUND_SCENE_BEDS = {
-  medbay:`dose act2_tether_lie pair_triage_chart
+  medbay:`two_lena two_lena_end two_sela two_sela_end two_tomas dose act2_tether_lie pair_triage_chart
     silence darts_lena unfit_hers date_lena share_lena almost_lena close_lena close_lena_late mend_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check child_coming lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
@@ -30,7 +30,7 @@ const SOUND_SCENE_BEDS = {
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor:`door_six aboard_alarm date_vess wire_after red_light_after off_duty her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play lost_crate lost_third lost_bottom locker_tag locker_ask locker_try locker_open locker_shut event_hum intro_elias
+  corridor:`two_left door_six aboard_alarm date_vess wire_after red_light_after off_duty her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play lost_crate lost_third lost_bottom locker_tag locker_ask locker_try locker_open locker_shut event_hum intro_elias
     past_leak crew_walk lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
@@ -47,7 +47,7 @@ const SOUND_SCENE_BEDS = {
     turn_cost last_warm roll_two roll_three place_back breath_bled custody_shares status
     event_before before_breath
     rooms_plan rooms_on coat_measure coat_done words_right sofa sofa_new sofa_out rob_left reply_ready ship_asks ship_did both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
-  bridge:`lena_dying romance_lena_1
+  bridge:`two_elias two_jiro two_jiro_end lena_dying romance_lena_1
     lander lander_crowd lander_down share_mira rounded rounded_after two_for_it full_house hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -67,7 +67,7 @@ const SOUND_SCENE_BEDS = {
     breath_racks custody_hub
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine:`act3_reckoning_pattern favor_mira tug_tape
+  engine:`two_mira two_mira_on two_mira_end act3_reckoning_pattern favor_mira tug_tape
     pursuit_mira pursuit_mira_sex kettle_mira six_percent date_mira almost_mira mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk other_side priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
@@ -76,7 +76,7 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring half_second half_left
     room_lathe`,
-  berths:`custody_possession warmth_music close_mira close_mira_late quarrel_amara quarrel_lena home_lena quarrel_vess almost tune_left tooth_one locked_in tug_row dawn_marks file_row offshift_elias coat_left rob cold_water wakeup_morning
+  berths:`two_amara two_amara_end two_vess two_tomas_end custody_possession warmth_music close_mira close_mira_late quarrel_amara quarrel_lena home_lena quarrel_vess almost tune_left tooth_one locked_in tug_row dawn_marks file_row offshift_elias coat_left rob cold_water wakeup_morning
     hair rob_back jar jar_open aboard_birthday aboard_told ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night empty_berths berths_manifest bond_sela
     romance_sela_1 pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas sela_past_amber sela_past_amber_reply vess_intimate
@@ -84,7 +84,7 @@ const SOUND_SCENE_BEDS = {
     turn_watch_hour suite_rooms suite_night lead_tonight roll_one dream_three before_late room_cinema`,
   outside:`act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
     landfall_ground outside_cycle stop_barge stop_suite stop_customs stop_mirror mirror_lights custody_steam`,
-  suit:`outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
+  suit:`two_elias_end outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
     knock_answer trouble_lamps trouble_drums act2_tether_hand_elias act2_tether_hand_mira act2_tether_hand_sela
     custody_alone
     room_suits`,
@@ -95,7 +95,7 @@ const SOUND_SCENE_BEDS = {
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
     probe_page probe_answer phrases phrases_late turn_again phrases_left`,
-  galley:`date_ask prom_price prom_price_keep prom_price_break reckon_public reckon_truth lead_hard duct_noise hands_after tap_part rob_night cold_night bond_tomas
+  galley:`two_vess_end date_ask prom_price prom_price_keep prom_price_break reckon_public reckon_truth lead_hard duct_noise hands_after tap_part rob_night cold_night bond_tomas
     door_told tap tap_flood ten_minutes ten_zero good_news hands_up last_plates last_calendar plate priority_ration reckon_confess reckon_course act2_tether_truth aboard_day bond_elias bond_elias_mending stores_bare dry_food unfit confession faction_split change_places reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent

@@ -694,7 +694,9 @@ const SCENE_HEADS = {
   get event_before() { const past = before(); return past ? past.event.head : "Main corridor | Something from your old life || What do you do?"; },
   before_late: "Somebody knows about your old life || What do you do?",
   pair_shield_cold: "The watch board | Elias stays behind after his report || Do you go in?",
-  sunlamp_late: "Sela and Mira, and the yellow light || What do you say?"
+  sunlamp_late: "Sela and Mira, and the yellow light || What do you say?",
+  two_left: "Something that one of the crew wrote || Do you take it with you?",
+  ...twoTable("heads") // SUN-SECOND-CHAPTERS-01, src/second-chapters.js
 };
 
 // { place, title, ask } for a scene, or null. A line with no bar is a title by itself.

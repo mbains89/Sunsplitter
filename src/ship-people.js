@@ -117,6 +117,7 @@ const SHIP_TOGETHER = [
 ];
 // Which room a door leads to, where the sound of its scene (soundBedOf) doesn't say, or says another than its words do.
 const SHIP_DOOR_AT = {
+  ...twoTable("places"), // SUN-SECOND-CHAPTERS-01
   bond_tomas: "galley", share_mira: "bridge", pair_grudge_settle: "vault", pair_seal_ledger: "vault", pursuit_mira: "engine", tune: "vault", cold_water: "engine", quiet_sela: "vault", red_light_after: "vault", filters_stencil: "vault",
   words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden",
   quarrel_vess: "berths", mend_mira: "berths", close_mira_late: "berths", mend_sela: "galley", close_sela_late: "galley"

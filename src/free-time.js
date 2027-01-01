@@ -45,6 +45,7 @@ const FREE_DO = {
   two_for_it: ["Help him find the ship"], full_house: ["The four o'clock fix"], star: ["Why is he running?"], ladle: ["What's she hiding?"], ladle_hers: ["Ask about the ladle"],
   mugs: ["See what she broke"], six_mugs: ["Look in on her"], words: ["Hear her read"], words_right: ["Hear her get it right"],
   wire_after: ["Why the bells?"], rounded_after: ["Why is he late?"], red_light_after: ["Ask about the tape"], good_night_after: ["Sit by the radio"],
+  ...Object.fromEntries(Object.entries(TWO).flatMap(([who, two]) => [[`two_${who}`, [two.short[0]]], [`two_${who}_end`, [two.short[1]]]])), // SUN-SECOND-CHAPTERS-01
   // Nobody's in particular: these stay in the list, and so does a noise that you don't know the reason for.
   warmth_meal: ["Eat with everybody"], warmth_music: ["Follow the music"], warmth_laughter: ["Follow the laughter"], outside_lock: ["Mend the hull"], book_slate: ["Find out what's rattling"],
   baths_evening: ["The baths"], cinema_evening: ["The cinema"], drift_bell: ["A work order"], the_bunks: ["The hammering"], empty_berths: ["The empty berths"]
@@ -71,7 +72,7 @@ function hangoutHurts(id) {
 function hangoutDoors(late = state.scene === "spine_late") {
   const done = hangoutsDone(), had = visitsDone(), taken = new Set(), doors = [];
   if (!spinePaced() || spineQuiet(late ? SPINE_HOURS_ALL : SPINE_HOURS)) return doors;
-  for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
+  for (const own of CREW_ORDER.map(ownReady).filter(Boolean)) doors.push({ ...own, tag: "bond", flag: { ...(["coat_measure", "pot", "locked_in", "two_for_it", "two_elias", "two_jiro"].includes(own.next) ? {} : { hangouts: [...done, own.next].join("-") }), lives_next: state.scene, ...(LIVES_SECOND[own.next] ? { lives_last: own.next } : {}) } });
   const open = id => !had.includes(id) && isAlive(HANGOUTS[id].who) && HANGOUTS[id].open() && !hangoutHurts(id), door = (id, more) => doors.push({ text: HANGOUTS[id].text, next: id, aliveAll: [HANGOUTS[id].who], tag: "bond", flag: { hangouts: [...done, id].join("-"), lives_next: state.scene, ...more } });
   for (const id of Object.keys(HANGOUTS).filter(key => !HANGOUTS[key].friend && open(key))) door(id); // a partner's evening never waits for anything
   for (const id of friendRows().filter(open)) {

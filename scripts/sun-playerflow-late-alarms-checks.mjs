@@ -80,11 +80,12 @@ const part = from => run(`
     if (at.some((step, i) => i && step - at[i - 1] <= 3)) close++;
   }
   return { problems, broke, close };`);
-const parts = [0, 12, 24].map(part);
+// SUN-SECOND-CHAPTERS-01: 72 runs, not 36, with the same shares asked for. Over 180 runs the call broke in 53 times before the second chapters and 55 after, but the first 36 alone fell from 10 to 7.
+const parts = [0, 12, 24, 36, 48, 60].map(part);
 assert.deepEqual(parts.flatMap(p => p.problems), []);
 const broke = parts.reduce((sum, p) => sum + p.broke, 0);
-assert.ok(broke >= 8, `the first call breaks into ${broke} of 36 corridors`);
+assert.ok(broke >= 16, `the first call breaks into ${broke} of 72 corridors`);
 const close = parts.reduce((sum, p) => sum + p.close, 0);
 // SUN-IN-ON-IT-01: over 180 runs it was 126 before the new scenes and 133 after them, so 36 runs land anywhere from 20 to 31. The limit was 24, the average itself.
-assert.ok(close <= 31, `two calls within three screens in ${close} of 36 runs`); // nearly every run, before SUN-SPACED-ALARMS-01
-console.log(`PASS sun-playerflow-late-alarms: two calls close together in ${close} of 36 runs; the first call breaks into the corridor in ${broke} of 36 runs and the corridor goes on; the limit keeps the private evening; four deaths, nobody dead speaks`);
+assert.ok(close <= 62, `two calls within three screens in ${close} of 72 runs`); // nearly every run, before SUN-SPACED-ALARMS-01
+console.log(`PASS sun-playerflow-late-alarms: two calls close together in ${close} of 72 runs; the first call breaks into the corridor in ${broke} of 72 runs and the corridor goes on; the limit keeps the private evening; four deaths, nobody dead speaks`);
