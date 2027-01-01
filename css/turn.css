@@ -58,7 +58,6 @@
 #main.turn #choices .choice-effects { display: block; margin: 2px 0 0; }
 #main.turn #choices .choice-effects > span { display: inline-block; }
 #main.turn #hold-line { min-height: 3em; }
-#main.turn #hold-pad { min-height: 88px; }
 /* What can be asked waits behind the button in the bar. While it is up, the orders wait. */
 #app.turning:not(.turn-asks) #asks, #app.turn-asks #choices > :not(#asks) { display: none; }
 #app.turn-asks :is(#hold-it, #posts-board) { display: none; }
