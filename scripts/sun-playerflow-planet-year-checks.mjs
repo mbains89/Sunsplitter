@@ -1,5 +1,5 @@
-// SUN-PLANET-YEAR-01 — the first month of the year on the ground (src/scenes-160.js to 165). Drives the real scripts through simulate.loadGame. Checks that:
-//   1. whoever stops on day forty gets the Landfall ending as it was, and whoever stays walks all of the scenes and gets to the same ending, told for day seventy;
+// SUN-PLANET-YEAR-01 — the first two parts of the year on the ground (src/scenes-160.js to 170). Drives the real scripts through simulate.loadGame. Checks that:
+//   1. whoever stops on day forty gets the Landfall ending as it was, and whoever stays walks all of the scenes and gets to the same ending, told for day one hundred and thirty;
 //   2. it holds for every way of leading and answering, with anybody lost, with nobody, one or several partners, and with people who are wary of you;
 //   3. nobody dead speaks, Sela never shortens a word, screens are six paragraphs or fewer, and spoken lines are forty words or fewer;
 //   4. no answer moves a number or the ending, and every flag survives Continue.
@@ -46,12 +46,12 @@ const part = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     makeChoice(value(scenes.winter_cradle.choices)[n % 3]);
     if (state.scene !== "year_begin") { r.errors.push(at + ": not offered, " + state.scene); continue; }
     const nums = () => NUMBERS.map(k => state[k]).join() + endingAhead(), before = nums();
-    while (state.scene !== "ending_check" && guard++ < 20) {
+    while (state.scene !== "ending_check" && guard++ < 30) {
       const id = state.scene, s = scenes[id], text = value(s.text), cs = value(s.choices);
       r.seen[id] = (r.seen[id] || 0) + 1; r.images[id] = resolveSceneImage(id, s);
       if (n % 5 === 0) { saveGame(); if (!reload() || state.scene !== id || value(s.text) !== text) r.errors.push(at + "/" + id + ": Continue changed it"); }
       const list = value(s.choices), stop = n % 40 === 39 && id === "year_begin", c = id === "year_begin" ? list[stop ? 1 : 0] : pick(list);
-      if (id !== "year_month" && cs.length < 2) r.errors.push(at + "/" + id + ": " + cs.length + " choices");
+      if (!["year_month", "lamps_page"].includes(id) && cs.length < 2) r.errors.push(at + "/" + id + ": " + cs.length + " choices");
       clear(); makeChoice(c);
       row.screens.push({ id, text, buttons: cs.map(x => x.text), picked: c.text, reply: id === "year_begin" ? [] : said(c) });
       if (nums() !== before) { r.errors.push(at + "/" + id + ": moved something"); break; }
@@ -59,7 +59,7 @@ const part = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (state.scene !== "ending_check") r.errors.push(at + ": stopped at " + state.scene);
     const ending = document.getElementById("ending-text").textContent, title = document.getElementById("ending-title").textContent, went = state.flags.year === "go";
     if (title !== "Landfall") r.errors.push(at + ": ended as " + title);
-    if (ending.includes("It has been seventy days.") !== went || ending.includes("It has been forty days.") === went) r.errors.push(at + ": the ending has the wrong day");
+    if (ending.includes("It has been a hundred and thirty days.") !== went || ending.includes("It has been forty days.") === went) r.errors.push(at + ": the ending has the wrong day");
     row.ending = ending; r.rows.push(row); r.runs++;
   }
   return r;
@@ -75,7 +75,7 @@ for (const row of out.rows) for (const s of row.screens) {
   const paras = s.text.split("\n\n"), all = [...paras, ...s.reply.flatMap(t => t.split("\n\n"))];
   if (paras.length > 7) bad(`${s.id}: ${paras.length} paragraphs`, s.text);
   if (s.reply.length > 3) bad(`${s.id}: ${s.reply.length} replies`, s.reply.join(" / "));
-  if (s.id !== "year_month" && !/\?$/.test(paras.at(-1))) bad(`${s.id}: no question at the end`, paras.at(-1));
+  if (!["year_month", "lamps_page"].includes(s.id) && !/\?$/.test(paras.at(-1))) bad(`${s.id}: no question at the end`, paras.at(-1));
   for (const p of all) {
     if (/undefined|\[object|\bnull\b|NaN|—|: $|\s{2}\S|\.\.(?!\.)/.test(p)) bad(`${s.id}: broken text`, p);
     for (const who of row.dead) if (p.startsWith(`${NAMES[who]}: `) || new RegExp(`"[^"]*" says ${NAMES[who]}\\b`).test(p)) bad(`${s.id}: ${NAMES[who]} is dead and speaks`, p);
@@ -95,5 +95,6 @@ if (process.argv.includes("--dump")) for (const row of out.rows.slice(0, 400).fi
 assert.deepEqual(wrong, []);
 assert.equal(out.runs, 400);
 assert.ok(out.wary > 60, `somebody is wary in ${out.wary}`);
-for (const id of ["year_begin", "year_no", "year_warm", "year_ice", "year_book", "year_doc", "year_house", "year_roll", "year_after", "year_leave", "year_month"]) assert.ok(out.seen[id] > 30, `${id}: met ${out.seen[id] || 0} times`);
+for (const id of ["year_begin", "year_no", "year_warm", "year_ice", "year_book", "year_doc", "year_house", "year_roll", "year_after", "year_leave", "year_month",
+  "lamps_list", "lamps_visit", "lamps_night", "lamps_rule", "lamps_sled", "lamps_pod", "lamps_stones", "lamps_cold", "lamps_share", "lamps_page"]) assert.ok(out.seen[id] > 30, `${id}: met ${out.seen[id] || 0} times`);
 console.log(`PASS: planet year, ${out.runs} landings, ${Object.keys(out.seen).length} scenes, somebody wary in ${out.wary}`);

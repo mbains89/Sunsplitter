@@ -130,6 +130,7 @@ It isn't over, though. The winter has months to run, and there's no ship left to
 // ─── In the ending, for a run that stayed (winterEndingText in src/scenes-109.js, endingClosing in src/engine-endings.js) ───
 
 function yearEndingText() {
+  if (state.flags.lamps_share) return lampsEndingText(); // SUN-PLANET-YEAR-02
   const f = state.flags, { ship, warm, you } = yearSplit();
   const where = keys => keys.length ? whatRemainsJoinNames(keys) : "nobody";
   return `It has been seventy days. There are two lamps on this world, nine kilometers apart. By the ship there's ${you === "ship" ? `you${ship.length ? `, with ${where(ship)}` : ``}` : where(ship)}. On the warm rock there's ${you === "warm" ? `you, with ${where(warm)}` : where(warm)}.
@@ -137,6 +138,12 @@ function yearEndingText() {
 ${{ table: `Everything gets decided at supper, by whoever turns up. You've lost more votes than you've won, and you still go.`, you: `You still say what gets done first. People do it. They've begun to ask you when the winter's over.`, own: `Everybody runs their own work now. If you want a thing done, you go and ask for it, with your hat in your hand.` }[f.year_lead] || ``}
 
 ${{ noor: `In the vault there's one light that's a different color from the others. People still tell it what's for supper.`, asked: `In the vault there's one light that's a different color from the others. People still tell it what's for supper.`, wait: `In the vault all of the lights are still the same color. There's a chair in front of them, and there's nearly always somebody in it.` }[f.winter_cradle]}`;
+}
+// With the snow down there isn't a radio, and nobody can be heard from the other house (src/scenes-170.js).
+function yearClosing(who) {
+  if (!state.flags.lamps_share) return YEAR_CLOSING[who];
+  if (yearAway(who)) return `The last voice on the radio, before it went, was ${crewFirstName(who)}. "Same time tomorrow," it said. So at the same time tomorrow you'll go out, and you'll hold up the lamp.`;
+  return who === "lena" ? `Lena crosses off the snow on the wall, a day at a time. "Still here," she says, every morning. She used to say it as a joke. "You?"` : YEAR_CLOSING[who];
 }
 const YEAR_CLOSING = {
   nobody: `At supper there's a gap on the bench, on both sides of you. Nobody has told you to sit somewhere else. Somebody has put the salt where you can reach it.`,

@@ -50,6 +50,9 @@ const VERSION = "0.36";
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
 //   SUN-PLANET-YEAR-01, src/scenes-160.js to 165: year ("go" | "stop"), year_lead ("table" | "you" | "own"), year_walk (who walked with you | "pair" | "wait"), year_ice ("say" | "stand" | "ask"),
 //   year_raise (a crew key | "all" | "later"), year_doc (a crew key | "you"), year_house ("one" | "two" | "give" | "none"), year_roll ("with" | "rope" | "stop"), year_split ("go" | "wait" | "along").
+//   SUN-PLANET-YEAR-02, src/scenes-166.js to 170: lamps_heater ("them" | "us" | "share"), lamps_visit ("wash" | "ask" | "say"), lamps_night ("slow" | "laugh" | "sleep" | "talk" | "listen" | "quiet"),
+//   lamps_rule ("lamp" | "each" | "you"), lamps_sled ("back" | "why" | "stay"), lamps_moved (a crew key: who changed houses), lamps_pod ("eat" | "plant" | "send"), lamps_names ("say" | "ask" | "quiet"),
+//   lamps_cold ("tell" | "check" | "finder"), lamps_share ("ship" | "warm" | "even").
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.

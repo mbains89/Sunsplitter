@@ -3,7 +3,7 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: year_leave, year_month
-// SPINE: year_after (src/scenes-164.js) → year_leave → year_month → ending_check.
+// SPINE: year_after (src/scenes-164.js) → year_leave → year_month → lamps_list (src/scenes-166.js).
 // PRECONDITIONS: flags.year is go. Any of the crew may be dead. yearSplit never names anybody who is.
 // STATE WRITES: flags.year_split (go | wait | along), by choice. Nothing else, and no order here has an effect.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker and every name comes out of yearSplit, so each of them is alive.
@@ -19,20 +19,22 @@ function yearLeavers() {
   // Whoever has a child coming stays near the medbay.
   const score = who => YEAR_LEAN[who] - (who === childWho() ? 20 : 0) + (walked(who) ? 3 : 0) - (f.year_doc === who ? 4 : 0) - (f.year_raise === who ? 3 : 0)
     - (who === "elias" && isAlive("lena") && livesLove() ? 4 : 0);
-  return here.sort((a, b) => score(b) - score(a)).slice(0, here.length > 6 ? 3 : here.length > 2 ? 2 : 1);
+  return here.sort((a, b) => score(b) - score(a)).slice(0, here.length > 5 ? 3 : here.length > 2 ? 2 : 1);
 }
 function yearLoves() { return doorPeople().filter(who => who !== "tomas" && isAlive(who)); }
 // Who lives where after the button: { ship: [keys], warm: [keys], you: "ship" | "warm" }.
 function yearSplit(how = state.flags.year_split) {
   const going = yearLeavers(), all = Object.keys(YEAR_LEAN).filter(isAlive);
   let warm = going;
-  if (how === "wait") { warm = going.filter(who => !yearWill(who)); if (!warm.length) warm = going.slice(0, 1); }
+  if (how === "wait") { warm = going.filter(who => !yearWill(who)); if (warm.length < 2) warm = [...warm, ...going.filter(who => !warm.includes(who))].slice(0, 2); } // nobody lives out there alone
   if (how === "along") {
     const extra = yearLoves().filter(who => !going.includes(who) && who !== "lena" && state.flags.year_doc !== who && yearWill(who));
     warm = [...going, ...extra];
     if (doorPeople().includes("tomas") && warm.includes("amara") && !warm.includes("tomas") && warm.length + 1 < all.length) warm.push("tomas"); // he goes where Amara goes
     if (warm.length >= all.length && extra.length) warm = warm.slice(0, -1); // somebody has to stay with the vault
   }
+  const moved = state.flags.lamps_moved; // SUN-PLANET-YEAR-02: somebody took the sled, and stayed (src/scenes-168.js)
+  if (all.includes(moved)) warm = warm.includes(moved) ? warm.filter(who => who !== moved) : [...warm, moved];
   return { ship: all.filter(who => !warm.includes(who)), warm, you: how === "along" ? "warm" : "ship" };
 }
 
@@ -140,7 +142,7 @@ registerScenes({
     image: "images/days_go_by.jpg",
     onEnter: () => { if (state.flags.year !== "go") return "ending_check"; },
     text: () => yearMonthText(),
-    choices: [{ text: "Put out the lamp. That's the first month.", next: "ending_check" }]
+    choices: [{ text: "Put out the lamp. That's the first month.", next: "lamps_list" }]
   }
 });
 

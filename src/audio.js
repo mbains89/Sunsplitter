@@ -30,7 +30,7 @@ const SOUND_SCENE_BEDS = {
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor:`door_six aboard_alarm date_vess wire_after red_light_after off_duty her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play lost_crate lost_third lost_bottom locker_tag locker_ask locker_try locker_open locker_shut event_hum intro_elias
+  corridor:`lamps_sled door_six aboard_alarm date_vess wire_after red_light_after off_duty her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play lost_crate lost_third lost_bottom locker_tag locker_ask locker_try locker_open locker_shut event_hum intro_elias
     past_leak crew_walk lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
@@ -47,7 +47,7 @@ const SOUND_SCENE_BEDS = {
     turn_cost last_warm roll_two roll_three place_back breath_bled custody_shares status
     event_before before_breath
     rooms_plan rooms_on coat_measure coat_done words_right sofa sofa_new sofa_out rob_left reply_ready ship_asks ship_did both_right talk_on order_out long_middle night_after list_string list_lines list_words frame_twice`,
-  bridge:`year_warm lena_dying romance_lena_1
+  bridge:`lamps_cold year_warm lena_dying romance_lena_1
     lander lander_crowd lander_down share_mira rounded rounded_after two_for_it full_house hour_chair hour_alone hour_back priority_planet commit_planet lead_prompt competence_watch arc_fork arc_future_3 records_changeorders
     records_changeorders_after act3_reckoning_heading
     act3_reckoning_delay act3_reckoning_briefing observation_nightshift observation_nightshift_ask
@@ -57,7 +57,7 @@ const SOUND_SCENE_BEDS = {
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks dawn_leave left_crate left_heading
     left_fact list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
-  garden:`year_house spoon
+  garden:`lamps_pod year_house spoon
     quiet_tomas offshift_tomas offshift_tomas_r song_amara wire your_voice date_amara almost_amara close_amara close_amara_late mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear water_joint arc_living_1 pot pot_up pot_left prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
@@ -76,14 +76,14 @@ const SOUND_SCENE_BEDS = {
     prom_direct prom_direct_keep prom_direct_break offshift_mira breath_onset breath_hub breath_trunks
     refuse_ring half_second half_left
     room_lathe`,
-  berths:`custody_possession warmth_music close_mira close_mira_late quarrel_amara quarrel_lena home_lena quarrel_vess almost tune_left tooth_one locked_in tug_row dawn_marks file_row offshift_elias coat_left rob cold_water wakeup_morning
+  berths:`lamps_night custody_possession warmth_music close_mira close_mira_late quarrel_amara quarrel_lena home_lena quarrel_vess almost tune_left tooth_one locked_in tug_row dawn_marks file_row offshift_elias coat_left rob cold_water wakeup_morning
     hair rob_back jar jar_open aboard_birthday aboard_told ladle penance mugs date_sela the_bunks close_sela close_sela_late close_vess_late quarrel_mira quarrel_sela mend_sela mend_vess home_mira home_sela home_vess chess_board chess_night empty_berths berths_manifest bond_sela
     romance_sela_1 pursuit_sela pursuit_sela_sex sela_rear prom_make_tomas
     prom_r_tomas sela_past_amber sela_past_amber_reply vess_intimate
     landfall_night_hour circle_evening_hour cards_private vess_bunk vess_bunk_night file_back turn_watch
     turn_watch_hour suite_rooms suite_night lead_tonight roll_one dream_three before_late room_cinema`,
   outside:`act2_tether_sighting act2_tether_vent act2_tether_rush act2_tether_dock vess_boarding trouble_beacon
-    landfall_ground year_begin year_ice outside_cycle stop_barge stop_suite stop_customs stop_mirror mirror_lights custody_steam`,
+    landfall_ground year_begin year_ice lamps_stones lamps_share lamps_page outside_cycle stop_barge stop_suite stop_customs stop_mirror mirror_lights custody_steam`,
   suit:`outside_hull outside_dark tug_cabin tug_berths stop_tender tender_sign tender_done stop_knock
     knock_answer trouble_lamps trouble_drums act2_tether_hand_elias act2_tether_hand_mira act2_tether_hand_sela
     custody_alone
@@ -95,7 +95,7 @@ const SOUND_SCENE_BEDS = {
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
     sail_tin left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
     probe_page probe_answer phrases phrases_late turn_again phrases_left`,
-  galley:`year_no year_after year_leave year_month date_ask prom_price prom_price_keep prom_price_break reckon_public reckon_truth lead_hard duct_noise hands_after tap_part rob_night cold_night bond_tomas
+  galley:`lamps_list lamps_visit lamps_rule year_no year_after year_leave year_month date_ask prom_price prom_price_keep prom_price_break reckon_public reckon_truth lead_hard duct_noise hands_after tap_part rob_night cold_night bond_tomas
     door_told tap tap_flood ten_minutes ten_zero good_news hands_up last_plates last_calendar plate priority_ration reckon_confess reckon_course act2_tether_truth aboard_day bond_elias bond_elias_mending stores_bare dry_food unfit confession faction_split change_places reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
