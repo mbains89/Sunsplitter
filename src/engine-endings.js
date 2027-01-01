@@ -398,7 +398,7 @@ function buildYellowCircleText(vaultSac) {
   if (crisis) text += `${crisis}\n\n`;
   if (vaultSac === "living") text += `When there was only power for the vault or the people, you gave it to the people. Nobody has ever told you that it was right. Most of them have thanked you for it, one at a time, when there was nobody else in the room.\n\n`;
   else if (behindEndingLine()) text += `${behindEndingLine()}\n\n`;
-  if (hullWorn()) text += `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
+  if (hullWorn()) text += `${wornShipLine()}\n\n`; // src/run-dry.js
   if (state.flags.final === "hold") {
     text += `The course is still on the board, and there may be a planet at the end of it. People have started to ask how many circles you'd need to lose a planet.\n\n`;
   } else if (state.flags.final === "comfort") {
@@ -577,7 +577,7 @@ function buildLivingShipText(futureVoices, livingVoices, emb, final) {
   if (isAlive("tomas")) text += `Tomas has pinned up the back of his loading sheet by the galley door. The front was all embryos and seeds. "People were tier four." He says it to anybody who asks. Then he goes back to counting out plates.\n\n`;
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (childComing()) text += `${childLine()}\n\n`; // childLine: SUN-ONE-MORE-01, src/scenes-133.js
-  if (hullWorn()) text += `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.\n\n`;
+  if (hullWorn()) text += `${wornShipLine()}\n\n`; // src/run-dry.js
   text += buildShipAfterText();
   text += buildFinalOrderText(final);
   return text.trimEnd();

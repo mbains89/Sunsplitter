@@ -113,6 +113,17 @@ function dryCause(kind) {
   const [first, second] = DRY_CAUSES[kind].filter(([flag, answer]) => state.flags[flag] === answer);
   return first ? `\n\nSome of this is your doing. You ${first[3]}${second ? `, and you ${second[3]}` : ``}.` : "";
 }
+// SUN-WORN-SHIP-01: the two endings where the crew stays together come whatever the hull is, so they say what it's like to live on what is left, and which order
+// it went on. The lower ring and the vault aren't in it, because the endings tell those already. Under 22 (hullWorn), as before.
+const WORN_THIN = 15, WORN_OUT = 8;
+function wornShipLine() {
+  const at = state.integrity, again = endedOnce();
+  if (at >= WORN_THIN) return `${hullSaid()} There are doors that stay shut for good now, and you've all moved in closer.`;
+  const life = at >= WORN_OUT ? again ? `Every month or so you shut another door for good. People hang the number off it on a wall in the galley.` : `Every month or so you shut another door for good, and whoever lived behind it moves in with somebody else.`
+    : again ? `At night it creaks from one end to the other. People have learned to sleep through that, and to wake up when it stops.` : `You all sleep along one corridor now, and somebody always stays up to listen to the walls.`;
+  const cause = DRY_CAUSES.hull.find(([flag, answer]) => !["crisis", "vault_sacrifice"].includes(flag) && state.flags[flag] === answer);
+  return `${hullSaid()} ${life}${cause ? ` Part of that was you: you ${cause[3]}.` : ``}`;
+}
 
 // ─── The crew ───
 
