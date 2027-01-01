@@ -5,7 +5,8 @@
 //
 // - ASK_THE_CREW[scene]: `as` picks the order that it copies out of the scene's own list, by what that one writes. It goes where that order goes, and writes the same, so
 //   nothing later has to know of it. `row` is its price, [hull, cohesion, supplies], in the place of that order's row in BIG_NUMBERS.
-// - who: everybody that the button or the answer names. The button isn't there if one of them is dead, or wary of you (isWary): they won't do it for you.
+// - who: whoever it hangs on. One of them who is wary of you won't do it (willDo, src/opinion-alarms.js): the button is there, and shut, and says so (L-113).
+//   near: anybody else that the answer names. Without one of all these the button isn't there.
 // - Each row gives the ship as much as the hard order on its screen does, costs more cohesion, and hurts nobody: the price is that they're tired.
 // - embryos: only for the vault, whose orders have a price of their own in them.
 // PRECONDITIONS: a run with big orders. STATE WRITES: crew_carried ("1" to "9"), how many times they've done it; otherwise only what the copied order writes.
@@ -24,9 +25,9 @@ const ASK_THE_CREW = {
   coolant_trade: { as: c => c.flag.coolant === "medical", who: ["lena", "mira"], row: [14, -14, 0], text: `Give it to Lena. Ask everybody to cool the pump by hand.`,
     reply: [`Lena takes the whole hour, and Mira keeps all ten fingers. Down on the lower ring they carry water to the pump in buckets, for three nights. It's forty steps each way, and somebody has counted them.`,
       crewSays("mira", `Mira: It's colder than it has been since the launch. They did that for two fingers. I'm not going to cry. It's the coolant.`)] },
-  seal_or_food: { as: c => c.flag.feedstock === "food", who: ["elias", "amara"], row: [6, -16, 14], text: `Make the food. Ask everybody to take a night at the seal.`,
+  seal_or_food: { as: c => c.flag.feedstock === "food", who: ["amara"], near: ["elias"], row: [6, -16, 14], text: `Make the food. Ask everybody to take a night at the seal.`,
     reply: [`There are two people at the Deck 4 door every night now, with a mallet and a roll of tape. It isn't mended, but it doesn't get any worse. At supper they fall asleep over full bowls.`,
-      crewSays("elias", `Elias: It was Amara's turn last night. I gave her my blanket, and then I stood there for a while, in case she did it wrong.`)] },
+      crewSays("amara", `Amara: It was my turn last night. Elias gave me his blanket, and then he stood there for an hour, in case I did it wrong.`)] },
   vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring. Ask everybody to take a tray to bed.`,
     reply: [`They come up out of the vault in a line, with a tray each, and they get into their bunks with them. Nobody's allowed to turn over. It isn't enough for all of the rows, but it's enough for most of them.`,
       crewSays("sela", `Sela: I have told mine all of our names. Nobody has slept. I do not think that you can ask them for this twice.`)] },
@@ -58,9 +59,10 @@ function crewIsClose() { return bigRun() && state.cohesion >= CLOSE_CREW; }
 function askTheCrew(id, list) {
   const ask = crewIsClose() && visibleLivingCrewCount() >= 3 && Object.prototype.hasOwnProperty.call(ASK_THE_CREW, id) && ASK_THE_CREW[id];
   const at = ask ? list.findIndex(c => !c.tag && ask.as({ ...c, flag: c.flag || {} })) : -1;
-  if (at < 0 || !choiceHasItsPeople(list[at]) || !ask.who.every(who => isAlive(who) && !isWary(who))) return list;
+  if (at < 0 || !choiceHasItsPeople(list[at]) || ![...ask.who, ...ask.near || []].every(isAlive)) return list;
   const { effects, requires, reply, ...order } = list[at], carried = Math.min(CREW_CARRIED_MAX, Number(state.flags.crew_carried || 0) + 1);
   const made = { ...order, text: ask.text, reply: ask.reply, tag: "carried", flag: { ...order.flag, crew_carried: String(carried) } };
+  const no = ask.who.find(isWary); if (no) made.requires = willDo(no);
   if (ask.embryos) made.effects = { embryos: ask.embryos };
   return [...list.slice(0, at + 1), made, ...list.slice(at + 1)];
 }
