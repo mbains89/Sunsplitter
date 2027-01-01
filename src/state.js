@@ -1291,7 +1291,7 @@ function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 // SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the
 // ship interrupted). Read from existing romance/marks/flags only.
 function privateHourTaken() {
-  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
+  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only") || courted(k)) ||
     !!state.romance.amara_tomas ||
     hourInterrupted();
 }

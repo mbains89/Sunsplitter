@@ -13,7 +13,7 @@ Object.assign(LIVES_BEATS, {
   bearing: { cast: ["jiro", "sela"], due: id => ["act3_vault_face", "vess_signal"].includes(id) && livesHas("bearing") && isRecovered("jiro") && !state.flags.bearing },
   bearing_late: { cast: ["jiro", "sela"], due: id => LATE_WATCH.includes(id) && !!state.flags.bearing && !state.flags.bearing_end },
   bearing_left: { cast: ["sela"], due: id => LATE_WATCH.includes(id) && !!state.flags.bearing && !state.flags.bearing_end && !isAlive("jiro") },
-  request: { cast: ["sela", "vess"], due: id => CALL_SCENES.includes(id) && livesHas("request") && isRecovered("vess") && !state.flags.request && !state.romance.sela && !state.romance.vess },
+  request: { cast: ["sela", "vess"], due: id => CALL_SCENES.includes(id) && livesHas("request") && isRecovered("vess") && !state.flags.request && !state.romance.sela && !state.romance.vess && requestMay() },
   request_late: { cast: ["sela", "vess"], due: id => LATE_WATCH.includes(id) && !!state.flags.request && !state.flags.request_end && (!state.romance.sela && !state.romance.vess || shareAgreed("sela")) },
   request_left: { cast: ["sela"], due: id => LATE_WATCH.includes(id) && !!state.flags.request && !state.flags.request_end && !isAlive("vess") }
 });

@@ -232,7 +232,7 @@ for (const who of CLOSE_PARTNERS) {
   if (who !== "vess") LIVES_BEATS[`date_${who}`] = { cast: [who], due: id => id === "course_open" && state.crisisPath == null && !!state.romance[who] && closeWho() === who &&
     !closeCold(who) && !(who !== "lena" && state.dying[who]) && !CLOSE_PARTNERS.some(key => state.flags[`date_${key}`]) };
 }
-function dateEnter(who) { if (!isAlive(who)) return "lives_back"; }
+function dateEnter(who) { dateFirstBack(); if (!isAlive(who)) return "lives_back"; }
 function shareEnter(who) { if (!isAlive(who) || !isAlive(ARC_SHARES[who].with)) return "lives_back"; }
 
 registerScenes({

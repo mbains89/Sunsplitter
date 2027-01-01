@@ -165,11 +165,11 @@ const SPINE_RETURNS_THIRD = [
 // the time between, or once there is nothing else left. Every evening either uses up a door or turns the lamp off.
 function privateEvening(othersLeft) {
   const f = state.flags;
-  if (!eveningCounted() || f.evening_off || !(EVENING_WHO.some(who => eveningFirst(who) || eveningAgain(who)) || eveningWalkIn())) return [];
-  const since = act3SpineHours() - f.evening_at;
+  if (!eveningCounted() || f.evening_off || !(EVENING_WHO.some(who => eveningFirst(who) || eveningAgain(who)) || vessEvening() || eveningWalkIn())) return [];
+  const since = act3SpineHours() - f.evening_at, owed = nightsOwed(); // SUN-DATE-FIRST-01: a night that was promised is not missed for want of an hour
   // SUN-WARM-MIDDLE-01: two other doors between one evening and the next, and never two evenings running before the crisis.
   // Whoever is still waiting then has the second stop, where there is always time.
-  if (f.evening && spinePaced() && state.crisisPath == null && since < (othersLeft ? 2 : 1)) return [];
+  if (f.evening && spinePaced() && state.crisisPath == null && since < (owed ? othersLeft ? 1 : 0 : othersLeft ? 2 : 1)) return [];
   if (f.evening && othersLeft && since < 1 && !(spinePaced() && !f.spine_late)) return []; // the crisis has been the time between
   const flag = { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() }, only = eveningOnly();
   if (only) return [{ ...only, tag: "private", flag: { ...flag, ...only.flag } }];
@@ -182,6 +182,7 @@ function eveningOnly() {
   const doors = eveningDoors();
   if (doors.length !== 1) return null;
   const [door] = doors, who = door.alive;
+  if (/^(date_|romance_lena_1|vess_offer)/.test(door.next)) return door; // SUN-DATE-FIRST-01: it says itself where she is
   return { ...door, text: who ? `Knock on ${crew[who].first}'s door. It's a quiet night, and she has left a lamp on.` : `Go to the hydroponics bay. It's a quiet night, and there's a lamp on.` };
 }
 

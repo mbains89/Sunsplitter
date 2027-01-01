@@ -110,6 +110,7 @@ const SMALL_ANSWERS = {
     outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena. She has turned the intercom down. "Don't ask me today."`,
     green: `"You asked me what I'd like to see," says Lena. She has turned the intercom down. "It's outside, and it's green. So I'd like there to be an outside. That's all I'll say."`, // green and signs: SUN-TALK-AGAIN-02
     signs: `Lena holds one hand out flat, where only you can see it. It's steady. "You said that you'd look," she says. "So look, and then do this."`,
+    hand: `"You asked me for an evening," says Lena. She has turned the intercom down. "I haven't forgotten. Do this first. Then ask me again."`, // SUN-DATE-FIRST-01
     moved: `"I told you how long I've got, and you had somewhere to be," says Lena. She has turned the intercom down. "I didn't mind. But look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
     lights: `"Somebody blinked the lights," says Jiro. "Four, a pause, four more. I'd been sending that for nineteen days, and I hadn't worked out what to do if it came back."`,

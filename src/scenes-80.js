@@ -533,4 +533,4 @@ Vess: I used to do this by myself. It takes half as long with two. No. It takes 
 });
 
 // The Commander is with Lena, or kept her company once: then Elias has only the coat.
-function livesTaken() { return !!state.romance.lena || hasMark("lena", "held_only"); }
+function livesTaken() { return !!state.romance.lena || hasMark("lena", "held_only") || courted("lena"); } // SUN-DATE-FIRST-01

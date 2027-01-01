@@ -405,7 +405,7 @@ Then they all look at you.`;
 };
 
 function loveEvening(opens, heat, known) {
-  const f = state.flags, names = EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first).concat(eveningWalkIn() ? ["the hydroponics bay"] : []);
+  const f = state.flags, names = EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first).concat(vessEvening() ? ["Vess"] : [], eveningWalkIn() ? ["the hydroponics bay"] : []);
   if (!eveningCounted() || f.evening || f.evening_with || !names.length) return null;
   return `${opens}${heat[f.vault_sacrifice] ? ` ${heat[f.vault_sacrifice]}` : ``}
 

@@ -160,7 +160,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
           ? `You were on your way to ${crew[meant].first} last night when the Deck 4 alarm went, and the alarm got the hour instead.\n\nYou never told her why you didn't come.`
           : `You worked through the quiet hours, so nobody can say that you chose one of them over the others.${nearlyAlone() ? `` : ` It hasn't cheered anybody up. They'd been guessing whose door it would be.`}`;
       }
-      let t = `It's morning. All the doors are on one corridor, so the whole ship knows where you spent the night.\n\n`;
+      let t = `It's morning. All the doors are on one corridor, so the whole ship knows where you spent the ${onlySatUp() ? "evening" : "night"}.\n\n`;
 
       // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
       for (const line of closeSaid()) t += line + `\n\n`;
