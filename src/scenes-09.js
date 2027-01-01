@@ -193,7 +193,7 @@ registerScenes({
   behind_vault: {
     image: "images/corridor_vault_ajar.jpg",
     get text() {
-      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long, except at the near end of the bunks, where Mira has left one heater on, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
+      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long, except at the near end of the bunks, where one heater has been left on, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
       if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
       return `${t}\n\n${isAlive("mira") ? `Mira: I've measured. There's room for us, and for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
