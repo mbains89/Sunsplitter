@@ -332,7 +332,8 @@ const NUMBER_WORDS = "none one two three four five six seven eight nine ten elev
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // up to a hundred
 function landfallSaid(cost, need) {
-  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !(why === "willing" && isWary("jiro")), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
+  // Somebody else reads it out when Jiro is wary of you: on the same screen he asks for that (LAST_ORDER_NO, src/opinions.js).
+  const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !isWary("jiro"), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
   if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}It would be a heading, and not a landing.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();

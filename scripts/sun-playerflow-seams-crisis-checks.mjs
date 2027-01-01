@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+// Where the emergencies, the votes, the last order and the endings meet something else. Drives the real scripts.
+// - Jiro doesn't read out the position, and the days that are left, on the screen where he asks for somebody else to do it.
+import assert from "node:assert/strict";
+import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
+const runtime = loadGame(ROOT);
+
+const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
+  const errors = [], is = (at, ok) => { if (!ok) errors.push(at); };
+  const start = (flags = {}, numbers = {}, dead = []) => { resetRunState(); Object.assign(state, { integrity: 60, cohesion: 60, supplies: 40, embryos: 80 }, numbers); kill("rourke", "died with company");
+    Object.assign(state.recovered, { tomas: true, jiro: true, vess: true }); Object.assign(state.flags, { orders: "big", round: "1", telling: "a", act1_drawn: true }, flags); for (const who of dead) kill(who, "test"); };
+  const words = id => { const t = scenes[id].text; return String(typeof t === "function" ? t() : t); };
+
+  // The last order, with a Jiro who won't.
+  for (const telling of ["a", "b", "c"]) for (const trust of [-80, 60]) {
+    start({ telling, both: "count_off", position_certain: true, course_briefed: true }); state.crisisPath = "breath"; state.trust.jiro = trust;
+    const t = words("final_choice"), no = t.includes("if somebody else read it to you"), reads = /Jiro: (I can|We could)/.test(t) || t.includes("Jiro tells you the number himself");
+    is("the last order, telling " + telling + ", " + (trust < 0 ? "wary" : "not wary") + ": " + no + reads, trust < 0 ? isWary("jiro") && no && !reads : !no && reads);
+  }
+  return errors;
+})())`, 120_000));
+assert.deepEqual(errors, []);
+console.log("PASS sun-playerflow-seams-crisis");
