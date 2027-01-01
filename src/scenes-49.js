@@ -35,11 +35,12 @@ registerScenes({
     get choices() {
       const c = [
         // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
-        { text: "\"No. That's between the two of us.\"", next: afterHour("mira"), reply: [{ who: "mira", text: `"Two of us," says Mira. She writes it down on the inside of the panel, where nobody will see it until it's off. "That's better than one. I can prove that."` }] },
-        { text: "\"Log it. They ought to know.\"", next: afterHour("mira"), effects: { cohesion: -1 }, reply: [{ who: "mira", text: `"Sixty percent," says Mira, as she writes it. "I don't like how it looks." By morning there are people walking round junction seventeen on tiptoe.` }] }
+        { text: "\"No. That's between the two of us.\"", next: afterHour("mira"), flag: { said_weld: "two" }, reply: [{ who: "mira", text: `"Two of us," says Mira. She writes it down on the inside of the panel, where nobody will see it until it's off. "That's better than one. I can prove that."` }] },
+        { text: "\"Log it. They ought to know.\"", next: afterHour("mira"), flag: { said_weld: "log" }, effects: { cohesion: -1 }, reply: [{ who: "mira", text: `"Sixty percent," says Mira, as she writes it. "I don't like how it looks." By morning there are people walking round junction seventeen on tiptoe.` }] },
+        ...crisisVisit("mira") // SUN-CRISIS-AFTER-01, src/scenes-101.js
       ];
       if (state.romance.mira && !closeCold("mira")) {
-        c.push({ text: "Stay while she closes it up.", next: afterHour("mira"), reply: [{ who: "mira", text: `You hold the lamp for her. It takes eleven minutes, and it only needed four. "I was being thorough," says Mira.` }] });
+        c.push({ text: "Stay while she closes it up.", next: afterHour("mira"), flag: { said_weld: "stay" }, reply: [{ who: "mira", text: `You hold the lamp for her. It takes eleven minutes, and it only needed four. "I was being thorough," says Mira.` }] });
       }
       return c;
     }
@@ -97,12 +98,14 @@ registerScenes({
       if (made) {
         return [
           { text: "\"I'll think about it. You'll be there.\"", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"I will," says Tomas. He picks his bowl up again. He looks like a man who has put something heavy down for a minute.` }] },
-          { text: "\"A promise is a promise.\"", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"It is," says Tomas. "I said that as well. I said it very nicely." He finishes his supper, and he washes your bowl along with his own.` }] }
+          { text: "\"A promise is a promise.\"", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"It is," says Tomas. "I said that as well. I said it very nicely." He finishes his supper, and he washes your bowl along with his own.` }] },
+          ...crisisVisit("tomas") // SUN-CRISIS-AFTER-01
         ];
       }
       return [
         { text: "Eat with him.", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"You've finished it," says Tomas. He looks into your bowl, to be sure. "You'd be surprised how few people do."` }] },
-        { text: "Take your bowl and go.", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"Mind the step," says Tomas. He goes on eating, by himself, between the rows.` }] }
+        { text: "Take your bowl and go.", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"Mind the step," says Tomas. He goes on eating, by himself, between the rows.` }] },
+        ...crisisVisit("tomas")
       ];
     }
   },

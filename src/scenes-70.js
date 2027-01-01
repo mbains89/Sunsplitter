@@ -109,8 +109,8 @@ They did the sums on the wall, in pencil. One suit, two people: twenty hours eac
       return t;
     },
     choices: [
-      { text: "Read what they were sending.", next: "tug_berths" },
-      { text: "Move the tree onto your own suit's air first. Then read it.", next: "tug_berths",
+      { text: "Read what they were sending.", next: "tug_berths", flag: { said_seat: "read" } },
+      { text: "Move the tree onto your own suit's air first. Then read it.", next: "tug_berths", flag: { said_seat: "air" },
         reply: `You swap the line over with your breath held, as if that would help. The leaves shake, and stop shaking. Now it is breathing what you are breathing.` }
     ]
   },
