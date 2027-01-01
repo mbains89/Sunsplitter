@@ -113,6 +113,6 @@ function childNext() { return state.flags.landfall_first ? "winter_cradle" : las
 function childLine() {
   const who = childWho(), how = state.flags.child_coming;
   return (who && { hand: `There's going to be one more of you. It kicks at four in the morning, and ${crewFirstName(who)} wakes you up for it every time.`,
-    tell: `There's going to be one more of you. It's been said out loud, at supper, and nothing heard. By now it has had a dozen names, and it has grown out of all of them.`,
+    tell: `There's going to be one more of you. You said so out loud, at supper, and ${crewFirstName(who)} has been brought a cushion at every meal since. It has had a dozen names already.`,
     rota: `There's going to be one more of you. There's a line for it on the rota already, with no name in it, and no watches until it's twenty.` }[how]) || ENDING_CHILD_LINE;
 }

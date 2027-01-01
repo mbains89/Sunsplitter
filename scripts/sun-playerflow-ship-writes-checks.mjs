@@ -55,7 +55,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.errors, []);
 assert.deepEqual(out.effects, [], "the last order has been given: nothing after it moves a number");
 assert.deepEqual(out.due, { split: true, payoff: true, elsewhere: false, unanswered: false, twice: false, old: false });
-assert.equal(out.off, "turn_who"); assert.match(out.before, /^Every door on this ship waits/);
+assert.equal(out.off, "turn_who"); assert.match(out.before, /Every door waits for ten seconds/);
 for (const [name, [ending, first, second, road, on]] of Object.entries(out.roads)) assert.deepEqual([first, second, road, on], ["order_out", "ship_did", ending === "The Quiet Ship" ? "quiet" : "draft", true], `${name}: ${ending}`);
 assert.equal(out.roads["The Quiet Ship"][0], "The Quiet Ship");
 for (const [round, first] of [["1", /^The light in your cabin/], ["2", /galley/], ["3", /^The ship has been writing rules/]]) assert.match(out.rows.find(row => row.at.startsWith(`asks ${round}`)).all, first, `run ${round}`);

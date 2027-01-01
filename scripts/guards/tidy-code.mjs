@@ -67,7 +67,7 @@ const BROWSER = new Set(`window document navigator location history localStorage
   arguments Function SyntaxError Float32Array CSSFontFaceRule Object Array String Number Boolean Math JSON Date Map Set WeakMap WeakSet Promise RegExp Error Intl Symbol isNaN parseInt parseFloat
   setTimeout clearTimeout setInterval clearInterval requestAnimationFrame cancelAnimationFrame queueMicrotask matchMedia getComputedStyle confirm alert
   fetch Request Response URL URLSearchParams Blob File FileReader Image Audio AudioContext Event CustomEvent MutationObserver IntersectionObserver
-  ResizeObserver AbortController TextEncoder TextDecoder Element HTMLElement HTMLImageElement Node NodeFilter CSS ClipboardItem MessageChannel
+  ResizeObserver AbortController TextEncoder TextDecoder Element HTMLElement HTMLImageElement Node NodeFilter CSS ClipboardItem MessageChannel CompressionStream Uint8Array
   encodeURIComponent decodeURIComponent structuredClone crypto btoa atob`.split(/\s+/));
 const isFunction = node => /Function/.test(node.type);
 const inside = node => Object.values(node).flat().filter(child => child && typeof child.type === "string");

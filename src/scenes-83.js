@@ -38,7 +38,7 @@ function livesPlateEnding() {
   if (!f.plate_end) return "";
   if (elias && amara) return {
     eaten: `Elias eats at the table now, at the end, next to Amara. She watches the plate. He lets her.`,
-    said: `Amara has a page in her ledger for Elias. It says that he would do it again, and that he told her so. She feeds him anyway.`,
+    said: `Elias used to put a third of his supper back. He told Amara that he'd do it again, and she wrote that down. She feeds him anyway.`,
     standing: `Elias still eats standing up. The plate that Amara leaves out for him is always empty in the morning, and always washed.`
   }[f.plate_end] || "";
   if (elias) return {
