@@ -6,11 +6,13 @@
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: wire, wire_after (Amara), rounded, rounded_after (Jiro), red_light, red_light_after (Sela), good_night, good_night_after (Vess)
 // SPINE: moments in LIVES_BEATS, left by lives_back. They are stories in OWN_STORIES (src/state.js), so one comes in the place of a quieter story of the
-//   same person's, and a run has one at most (OWN_ALARMS, drawOwn). A run with an alarm is no longer than one without.
+//   same person's, and a run has one at most of that kind (OWN_ALARMS, drawOwn). A run with an alarm is no longer than one without.
+//   SUN-OTHER-FOUR-01: one more of them is one of the run's three late calls (src/whose-alarms.js). It comes where a call does, and lives_back sends
+//   the run on to the next one. Its second half is the same.
 //   first half    the quiet stretch after the vault order (Amara, Sela), the vault at night (Jiro, Vess), or the corridor. Never next to one of the three late alarms.
 //   second half   two corridor hours later at the earliest, or after the late crisis, and always before the supper (LIVES_SECOND).
 //   To take them out: empty OWN_ALARMS, and take its four names out of OWN_STORIES.
-// PRECONDITIONS: whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, somebody else alive,
+// PRECONDITIONS (callOpen in src/whose-alarms.js has the same for a late call): whoever it is alive and aboard, not the Commander's partner when it starts, no promise to them broken, somebody else alive,
 //   and a ship that can pay for at least two of the three answers.
 // STATE WRITES: flags wire, rounded, red_light, good_night (what you ordered), the same with _end (what you did about them afterward), alarm_at (the
 //   corridor hour of the first half); integrity, supplies, cohesion, embryos; trust and affinity for the one person; one memory each.
@@ -29,7 +31,7 @@ function alarmDue(who, id) {
   if (!ownHas(key) || state.flags[key] || !state.flags.vault_sacrifice || nearlyAlone() || !hisClear(id) || hisJust(who) || (who === "sela" && state.embryos < 20)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (!corridor && !(OWN_LATE.includes(who) ? id === "act3_vault_face" : herQuiet(id))) return false;
-  return payableChoices(key, scenes[key].choices.map(c => ({ ...c, requires: { ...c.requires, opinion: {} } }))).filter(choiceIsOpen).length > 1; // never to a ship that can't pay for a choice of answers. What they won't do for you is still an answer (SUN-OPINIONS-03)
+  return alarmPays(key);
 }
 function alarmBack(who, id) {
   const key = OWN_ALARMS[who];

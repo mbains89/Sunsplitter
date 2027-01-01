@@ -278,6 +278,7 @@ registerScenes({
       const next = state.flags.lives_next;
       delete state.flags.lives_next;
       if (!next || !scenes[next] || next === "lives_back") return "act3_spine_next";
+      if (OWN_ALARMS[state.flags.call_now]) return laterHandoff(eventHandoff(next)); // SUN-OTHER-FOUR-01: it was one of the late calls
       if (state.flags.lives_more) { // SUN-SELA-ARC-01, src/scenes-137.js: look again for whoever else's moment it stood in front of
         delete state.flags.lives_more;
         const more = livesHandoff(next);

@@ -60,13 +60,13 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const open = scenes[id].choices.filter(choiceIsOpen).length, due = alarmDue(who, "act3_vault_face") || alarmDue(who, "act3_reckoning_pattern"); if (due) poor.came++; else poor.barred++;
     if (due !== open >= 2) errors.push(id + " with hull " + integrity + ", supplies " + supplies + ", cohesion " + cohesion + ", embryos " + embryos + ": " + open + " answers open, and it " + (due ? "comes" : "doesn't come"));
   }
-  // Whole runs: what was drawn comes at most once, never next to one of the three late alarms, and is always finished before the supper.
+  // Whole runs: what was drawn as an own story (the one that's a late call is in sun-playerflow-other-four) comes at most once, never next to one of the three late alarms, and is always finished before the supper.
   const tally = { runs: 0, came: 0, finished: 0 }, value = v => typeof v === "function" ? v() : v, LATE = ["tomas_break", "act3_lethal_elias_order", "act3_lethal_mira_board"];
   lastRuns = () => [];
   for (let run = 0; run < 40; run++) { Math.random = seededRandom(5000 + run * 71); beginFreshCampaign({}); const seq = [];
     for (let i = 0; i < 500 && state.scene !== "ending_check"; i++) { seq.push(state.scene); let open = value(scenes[state.scene].choices).filter(choiceIsOpen); if (!open.length) break;
       const stay = open.filter(c => c.text !== SPINE_LEAVE); if (stay.length) open = stay; makeChoice(open[Math.floor(Math.random() * open.length)]); }
-    const at = seq.map((id, i) => ALARMS.includes(id) ? i : -1).filter(i => i >= 0); tally.runs++;
+    const at = seq.map((id, i) => ALARMS.includes(id) && !calledAlarm(id) ? i : -1).filter(i => i >= 0); tally.runs++;
     if (at.length > 1) errors.push("run " + run + ": two of them came");
     for (const i of at) { tally.came++; const who = Object.keys(OWN_ALARMS).find(w => OWN_ALARMS[w] === seq[i]); if (seq.includes(seq[i] + "_after")) tally.finished++; else if (isAlive(who) && seq.includes("faction_split")) errors.push("run " + run + ": " + seq[i] + " has no second half");
       if ([seq[i - 1], seq[i + 1]].some(id => LATE.includes(id))) errors.push("run " + run + ": " + seq[i] + " stands next to a late alarm"); } }

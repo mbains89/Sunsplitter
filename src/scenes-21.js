@@ -4,6 +4,7 @@
 // The sum Tomas is asked to pay comes in two kinds: somebody on the far side of a seal that protects the vault, or the
 // food stock on the annex. There is none when he isn't aboard, or when there is nobody or nothing left to pay for.
 function tomasPaysForVault() {
+  if (callsMixed() && state.flags.trays_dead) return true; // SUN-OTHER-FOUR-01: with no garden left to save, his emergency is always the door
   return state.flags.vault_sacrifice === "future" && (state.flags.tomas === "future" || hasMark("tomas", "broke"));
 }
 function tomasStranded() { return ["sela", "jiro", "vess", "amara", "mira", "elias", "lena"].find(isAlive); }

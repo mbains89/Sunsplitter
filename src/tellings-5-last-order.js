@@ -444,7 +444,7 @@ The lamp's still lit. They're all looking from it to you.`
 // SUN-SHORT-HUBS-01: what you've left on the ship, all the way along. It stood in front of the last order, some two hundred words of it;
 // now it is on the form that final_choice offers (reckon_summary), for whoever wants to look back. One a run, told three ways.
 function lastOrderLooksBack() {
-  const f = state.flags, breached = !isGameVersionBefore(loadedGameVersion, "0.25"), parts = [];
+  const f = state.flags, breached = !isGameVersionBefore(loadedGameVersion, "0.25") && metDeckFour(), parts = [];
   if (toldThird()) {
     const hull = [{
       jury_rig: breached ? `Deck 4 is still on its thin patch. It has come off once, at B-four, and been put back. It won't like being turned.`
@@ -486,7 +486,7 @@ function lastOrderLooksBack() {
   } else {
     const mem = f.ship_memory;
     let t = ``;
-    // SUN-RECAP-HONESTY-01: from 0.25 every run has met the B-four breach (act3_lethal_elias_order),
+    // SUN-RECAP-HONESTY-01: from 0.25 a run has met the B-four breach (act3_lethal_elias_order; not every run, SUN-OTHER-FOUR-01),
     // where the patch or the seam let go and was closed by cartridges, the brace or Elias; say so.
     if (mem === "jury_rig") {
       t += breached
