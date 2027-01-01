@@ -267,7 +267,7 @@ ${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes
     text: () => isAlive("jiro")
       ? `Jiro has come to amend a report.
 
-"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}"I've got it down as absent for six nights. It isn't accurate. I can walk straight out of that door. I don't. I step over it."
+"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}"I've got it down as absent, every night since. It isn't accurate. I can walk straight out of that door. I don't. I step over it."
 
 "I did it this morning," says Jiro. "I had a cup in each hand. It's one meter eighty-four long and there's nothing there, and I stepped over it." He looks down at the sheet. "I brought two cups," he says. "I've only just noticed that."
 

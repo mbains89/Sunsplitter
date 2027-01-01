@@ -62,7 +62,7 @@ ${TETHER_ASKS.elias}`;
       const rushed = !!state.flags.tether_rushed;
       return `Mira is going out on the line, to catch Tomas's garden and ride it in. You've got the winch.
 
-"I'm the only person who knows where that collar breaks," she says. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
+"I'm the only person who knows where that collar breaks," she says. "So I have to go. I'm also the one who mends the drive, so I shouldn't. Write down that I said both."
 
 ${rushed ? `Mira: Fourteen, as I said. I've got hold of it.` : `Mira: It's beautiful, you know. I've got hold of it.`}
 
@@ -125,7 +125,7 @@ The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree 
         ? `He has one tray held against his chest. He put his body round it when the ships met.`
         : `On his way out he puts a hand on the nearest rack, the way you'd touch the door of a house that you were leaving.`}`;
       // SUN-COURSE-MAP-01: the two of them meet at this hatch when Jiro was brought in first.
-      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.\n\nJiro is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
+      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.${state.dead.some(who => who !== "rourke") ? ` Then ${whatRemainsJoinNames(state.dead.filter(who => who !== "rourke"))}.` : ""}\n\nJiro is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
       else t += `\n\nHe looks at you before he looks at anyone else.`;
       t += `\n\nTomas: Would you count the trays, before you thank me?`;
       return t;

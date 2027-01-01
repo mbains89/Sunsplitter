@@ -30,7 +30,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     look(); if (list().length !== 6 - dead.length) errors.push(at + ": " + list().length + " offers"); reload(at);
     take("Go across with " + crew[who].first); look(); if (!text().includes(crew[who].first)) errors.push(at + ": alone on the tug"); reload(at);
     take("Read what they were sending"); look(); reload(at);
-    if (text().includes("I told you two specialists") !== heard || text().includes("I struck those two") === heard) errors.push(at + ": Elias says the wrong thing");
+    if (text().includes("Those are my two") !== heard || text().includes("I struck those two") === heard) errors.push(at + ": Elias says the wrong thing");
     const before = [state.supplies, state.cohesion], c = take(order);
     if (state.supplies - before[0] !== (c.effects.supplies || 0) || state.cohesion - before[1] !== (c.effects.cohesion || 0)) errors.push(at + ": paid wrong");
     look(); reload(at); take(place); if (state.scene !== "vault_voice" || !text().includes("the names off the tug")) errors.push(at + ": came home to " + state.scene);

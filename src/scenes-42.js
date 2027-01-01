@@ -83,7 +83,7 @@ registerScenes({
       return [
         { text: "Play until the deck runs out. Give no orders.", flag: { said_deal: "witness" }, next: "prom_make_tomas", affinity: { tomas: 12 }, trust: { tomas: 10 }, effects: { cohesion: 3 }, mark: { tomas: "bonded" }, lean: { living: 1 }, remember: "Tomas dealt cards and named the difference between a priest and a witness.", reply: [{ who: "tomas", text: `"You watched every hand and wanted nothing from any of them," says Tomas. "That's a witness. I'd forgotten what one looks like from this side of the table."` }] },
         { text: "Ask what he still refuses to call lost.", flag: { said_deal: "lost" }, next: "prom_make_tomas", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, mark: { tomas: "bonded" }, remember: "Tomas said he refuses to call the living a preliminary cost for the vault.", reply: [{ who: "tomas", text: `"Us," says Tomas. "People talk as if the vault's what matters, and we're only the deposit on it. I won't call anyone breathing a deposit."` }] },
-        { text: "Fold early. Duty is waiting in the corridor.", flag: { said_deal: "fold" }, next: "prom_make_tomas", effects: { integrity: 2 }, affinity: { tomas: 3 }, mark: { tomas: "bond_skipped" }, reply: [{ who: "tomas", text: `Tomas gathers the cards without complaint. "Duty never runs short on this ship," he says. "Go on. The deck will keep."` }] }
+        { text: "Fold early. Duty is waiting in the corridor.", flag: { said_deal: "fold" }, next: "prom_make_tomas", effects: { integrity: 2 }, affinity: { tomas: 3 }, mark: { tomas: "bond_skipped" }, reply: [{ who: "tomas", text: `Tomas gathers the cards without complaint. "There'll always be something that wants doing," he says. "Go on. The deck will keep."` }] }
       ];
     },
     image: "images/bond_tomas.jpg"
@@ -318,7 +318,7 @@ Mira: Or I burn the drive capacitors. Everybody keeps their lights, and we never
         watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One of them was" : "They were both"} on his list already.` : ``
       }[f.leadership];
       if (order) t += `\n\n${order}`;
-      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said to ask you first, so I'm asking. " : ""}Do I take it off them?` : t;
+      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : gaveOther("hook") ? "I said that I'd ask you first, so I'm asking. " : f.elias_power === "limited" ? "You said to ask you first, so I'm asking. " : ""}Do I take it off them?` : t;
     },
     get choices() {
       const who = storesKeepers();

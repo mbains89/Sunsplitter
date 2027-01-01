@@ -135,7 +135,7 @@ There is a chart on the counter with everyone's name on it. She has you down as 
 
 There's blood on his cuff. He has tried to get it out with cold water.
 
-"So tell me how hard I'm allowed to lean. Tell me before I need to."`;
+"So how hard am I allowed to lean, Commander? I need to know before the next shift."`;
     },
     get choices() { return rosterChoices([
       { text: "\"You keep them. Make people work.\"", next: "vault_reveal", effects: { integrity: 3, cohesion: -6 }, flag: { elias_power: "high", leadership_style: "hard" }, affinity: { elias: 12 }, trust: { elias: 15, lena: -5, tomas: -5 }, reply: [{ who: "elias", text: `Elias: It starts next shift. If anybody argues, you'll hear the name from me first.` }, `He doesn't thank you. He puts the keys on his belt.`] },

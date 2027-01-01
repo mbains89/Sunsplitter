@@ -79,7 +79,7 @@ const ROOMS_CRISIS_WAY = {
       : nearlyAlone() ? `The air's bad everywhere except in the baths. That's where you've ended up, without meaning to.`
       : `The air's bad everywhere except in the baths. Nobody noticed at first. They only noticed that everybody was in the baths.`,
     choice: { text: "Put all the ship's air through the baths.", next: "breath_bath", effects: { supplies: -4 }, lean: { living: 1 } } },
-  custody: { line: () => isAlive("mira") ? `Mira: I'd like to point out that we own four hundred tons of cold water. I've been waiting for somebody else to say it.`
+  custody: { line: () => isAlive("mira") ? `Mira: We've got four hundred tons of cold water. I waited for somebody else to say so. I should have said it myself.`
       : `Nobody has mentioned the baths. It's four hundred tons, and it's the coldest thing on the ship.`,
     choice: { text: "Run the vault's heat into the baths.", next: "custody_bath", effects: { integrity: -3, supplies: -2 }, lean: { living: 1 } } }
 };
@@ -147,7 +147,7 @@ In the morning her trace is back under the red line. It isn't by much.
 
 It sounds like a kettle as big as a house. You can hear it from the bridge. The water goes white, and then it goes gray, and then there's a skin on it, like the skin on a stew. Somebody has to stand on the side with a tray on a pole and skim that off. It smells of old fruit.
 
-The clean air comes up first by the painted beach, so that's where ${lastOneName() ? `the two of you go. You bring a blanket each. You lie down at the edge of the water with your faces` : nearlyAlone() ? `you go. You bring a blanket. You lie down at the edge of the water with your face` : `everybody goes. They bring blankets. They lie down in a row at the edge of the water with their faces`} to the wall, and breathe the sea.`;
+The clean air comes up first by the painted beach, so that's where ${onlyOneName() ? `the two of you go. You bring a blanket each. You lie down at the edge of the water with your faces` : nearlyAlone() ? `you go. You bring a blanket. You lie down at the edge of the water with your face` : `everybody goes. They bring blankets. They lie down in a row at the edge of the water with their faces`} to the wall, and breathe the sea.`;
       const lines = [];
       if (isAlive("amara")) lines.push(`Amara says that it's the best holiday she's ever had, and that the bar was that high.`);
       if (isAlive("jiro") && isRecovered("jiro")) lines.push(`Jiro has counted the bubbles across one tile. He has multiplied it, and he feels much better.`);
@@ -159,7 +159,7 @@ The clean air comes up first by the painted beach, so that's where ${lastOneName
     },
     get choices() { return [
       { text: "Leave the pipes in for one more night.", next: "breath_after", effects: { cohesion: 4 },
-        reply: [`There isn't a reason for it. You write one down anyway. ${lastOneName() ? `You both sleep on the tiles again, in the noise, and in the morning ${lastOneName()} has drawn a crab.` : nearlyAlone() ? `You sleep on the tiles again, in the noise, and in the morning you draw a crab.` : `Everybody sleeps on the tiles again, in the noise, and in the morning somebody has drawn a crab.`}`] },
+        reply: [`There isn't a reason for it. You write one down anyway. ${onlyOneName() ? `You both sleep on the tiles again, in the noise, and in the morning ${lastOneName()} has drawn a crab.` : nearlyAlone() ? `You sleep on the tiles again, in the noise, and in the morning you draw a crab.` : `Everybody sleeps on the tiles again, in the noise, and in the morning somebody has drawn a crab.`}`] },
       { text: "Get the pipes out, and get the water clean.", next: "breath_after", effects: { supplies: 3 }, trust: { mira: 4, elias: 2 },
         reply: [`It takes another two days to get the gray out of it. The last of it comes off on a towel. ${isAlive("elias") ? `Elias burns the towel, in a tray, and stands to attention for some reason until it's out.` : nearlyAlone() ? `You burn the towel, in a tray, and watch until it's out.` : `Somebody burns the towel, in a tray, and everybody comes to watch.`}`] }
     ]; }
@@ -176,7 +176,7 @@ The clean air comes up first by the painted beach, so that's where ${lastOneName
     text: () => {
       let t = `You run a loop of pipe from the vault to the baths, and you open it a quarter turn. For an hour nothing happens. Then there's a thread of steam at the deep end, and it's leaning over a little, as if it were listening.
 
-By the evening the whole spine is full of fog. ${lastOneName() ? `You both go about with one hand on the wall, and say "Me," when you hear anybody coming.` : nearlyAlone() ? `You go about with one hand on the wall.` : `People go about with one hand on the wall, and say "Me," when they hear anybody coming.`} The painted beach has begun to sweat. The paint on the sky lets go in one long strip, and there's another sky behind it, in pencil, that somebody had liked less.
+By the evening the whole spine is full of fog. ${onlyOneName() ? `You both go about with one hand on the wall, and say "Me," when you hear anybody coming.` : nearlyAlone() ? `You go about with one hand on the wall.` : `People go about with one hand on the wall, and say "Me," when they hear anybody coming.`} The painted beach has begun to sweat. The paint on the sky lets go in one long strip, and there's another sky behind it, in pencil, that somebody had liked less.
 
 The vault goes down a degree, and then it goes down two.`;
       if (isAlive("sela")) t += `\n\nSela is sitting with her back to the vault door. "It is giving up its fever," she says. "I did not know that a fever could be put somewhere."`;
@@ -185,7 +185,7 @@ The vault goes down a degree, and then it goes down two.`;
     },
     get choices() { return [
       { text: nearlyAlone() ? "Get in." : "Then what are we all standing here for?", next: "custody_after", effects: { cohesion: 6 }, affinity: { lena: 3, amara: 3 },
-        reply: [`${lastOneName() ? `Neither of you gets out until you've gone pink. You can't see across it for the steam.` : nearlyAlone() ? `You don't get out until you've gone pink. You can't see across it for the steam.` : `Nobody gets out until they've gone pink. You can't see across it for the steam, so nobody knows who it was who began to sing.`} A hundred and forty thousand people are getting cooler next door, and you're ${nearlyAlone() ? `` : `all `}sitting in what they gave up. It's as near as you'll ever get to being held by them.`] },
+        reply: [`${onlyOneName() ? `Neither of you gets out until you've gone pink. You can't see across it for the steam.` : nearlyAlone() ? `You don't get out until you've gone pink. You can't see across it for the steam.` : `Nobody gets out until they've gone pink. You can't see across it for the steam, so nobody knows who it was who began to sing.`} A hundred and forty thousand people are getting cooler next door, and you're ${nearlyAlone() ? `` : `all `}sitting in what they gave up. It's as near as you'll ever get to being held by them.`] },
       { text: visibleLivingCrewCount() ? "Nobody goes in until the pipes have been checked." : "Check the pipes first.", next: "custody_after", effects: { integrity: 4 }, trust: { mira: 4, elias: 3 },
         reply: [`There are seven leaks, and all seven are mended by midnight. ${nearlyAlone() ? `Then you leave your boots outside the baths, and go in.` : `Then you say that they can go in. You say it to an empty corridor. There's a row of boots outside the baths, and somebody has already put yours at the end of it, with a towel.`}`] }
     ]; }

@@ -55,7 +55,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
     if (!played.length) {
-      let t = `Somebody has wiped down the galley table, and there are too many people round it, on crates, with their knees touching. Tomas is in the middle with his sleeves rolled up. The deck has been through the wash, and it's as soft as cloth.\n\n`;
+      let t = `Somebody has wiped down the galley table, and ${visibleLivingCrewCount() <= 3 ? `everybody who's left is round it, on crates, all at the one end` : `there are too many people round it, on crates, with their knees touching`}. Tomas is in the middle with his sleeves rolled up. The deck has been through the wash, and it's as soft as cloth.\n\n`;
       if (isAlive("amara") && state.promises.amara !== "broken") t += `Amara has got hold of a cushion. She won't say where from, and she won't share it.\n\n`;
       if (isAlive("elias")) t += `Elias has the wall behind him and a clear view of the hatch. He says that it's habit.\n\n`;
       if (isAlive("vess")) t += `Vess has asked twice whether there's a form.\n\n`;
@@ -93,7 +93,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
     if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
     if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word.\n\n${livesMealLine()}`;
     if (isAlive("mira")) say.mira = `${bayBare() ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${bayBare() ? "Mira" : "She"} looks at the big bowl until somebody passes it to her.\n\n`;
-    if (isAlive("jiro")) say.jiro = bayBare() ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
+    if (isAlive("jiro")) say.jiro = bayBare() ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "I've got the date that it went in. I never thought to leave a line for eating it."\n\n`;
     if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !bayBare() ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) say.sela = `Sela asks if she may say something first. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
     if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this."\n\n`;
@@ -235,7 +235,7 @@ ${firstSaid(
 ${tomasAsks(name => `Tomas: ${name} asked me last night if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end.`,
   `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-Tomas: I don't know what you'd do, though. Nobody does but you. Was I telling the truth?`;
+Tomas: ${state.promises.tomas === "made" ? "You promised me once, and I'd like to hear it again" : "I don't know what you'd do, though. Nobody does but you"}. Was I telling the truth?`;
   }
 });
 
@@ -276,7 +276,7 @@ ${miraByHand(`Mira: Or I go in to the board, and you shut the door behind me. Th
 She puts the cord with her command key round your neck, and gets it to hang straight.
 
 Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't ask.`;
-    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I agreed with you. I still do. It's harder to read from here.`
+    else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I agreed with you. I still do. I didn't think that it would be me.`
       : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when one of them's the only way to mend it.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
     return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: It's your order. How do I stop this?`;

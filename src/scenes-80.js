@@ -164,6 +164,7 @@ function livesMiraTries() {
 // act3_lethal_elias_end: Lena, if they were together.
 function livesEliasEndReply() {
   if (!livesLove() || !isAlive("lena")) return null;
+  if (state.flags.lamp === "apart") return { who: "lena", text: `Lena asks what time it was. You tell her, and she writes it down. "We had nine minutes, when the watch changed," she says. "I never told him that I counted them."` };
   return { who: "lena", text: `Lena asks what time it was. You tell her, and she writes it down. "He did five hours on Tuesday," she says. "Straight through. I never told him. I was saving it up."` };
 }
 
@@ -247,10 +248,10 @@ function livesClosingLine(who) {
 function livesRemainsLine(who) { return livesRemainsFirst(who) + (who === "sela" ? listRemainsLine() : "") + monthsRemainsLine(who); } // SUN-SELA-ARC-01, src/scenes-137.js; SUN-TIME-PASSES-01, src/scenes-135.js
 function livesRemainsFirst(who) {
   const f = state.flags;
-  if (who === "lena" && livesLove()) return ` ${toldEnding("remains_lamp")}`;
-  if (who === "elias" && f.packs) return ` He took eight sealed packs for Lena without an order, and signed for every one.`;
-  if (who === "elias" && livesJealous()) return f.lamp === "asked" ? ` He mended the same pocket of Lena's every week, and in the end he took the coat to her himself.` : ` He mended the same pocket every week and let the laundry have the credit.`;
-  if (who === "mira" && f.refusal === "ring") return ` She put a line of tape between herself and Elias, and measured what it cost him to go round.`;
+  if (who === "lena" && livesLove()) return f.lamp === "apart" ? ` She had the days and Elias had the nights, on your order, and the lamp in medbay was out by ten.` : ` ${toldEnding("remains_lamp")}`;
+  if (who === "elias" && f.packs) return ` He took eight sealed packs for Lena without an order, and he never said that he was sorry.`;
+  if (who === "elias" && livesJealous()) return f.lamp === "asked" ? ` He mended the same pocket of Lena's every week, and in the end he took the coat to her himself.` : f.lamp === "carried" ? ` He mended the same pocket of Lena's every week, until you told her whose stitches they were.` : ` He mended the same pocket of Lena's every week, until you told him to leave it alone.`;
+  if (who === "mira" && f.refusal === "ring") return ` She put a line of tape across engineering once, to keep Elias on the other side of it.`;
   if (who === "mira" && f.refusal === "door") return ` She timed eleven minutes with her hand on the handle at B-four. She told Lena all of it.`;
   if (who === "tomas" && f.refusal === "line") return ` He couldn't look at Lena without counting who wasn't there. He knew it wasn't her doing.`;
   if (who === "vess" && f.names_up) return ` She read the last of Dawnbreak's names with somebody holding the brush.`;

@@ -5,7 +5,7 @@ registerScenes({
 
   favor_mira: {
     // SUN-WEAKEST-TEN-01: what the parts were for, and that she had kept them from you.
-    text: `You ask Mira if there are any parts that she hasn't told you about. She goes on reading the board for a bit too long.\n\nMira: There's a locked cage on Deck 2. It's all spares. The label on it says FIRST YEAR ON THE GROUND.\n\nMira: I found it in the first week, and I didn't put it on the list. I was waiting to see if you'd ask what it was for, or only how much there was.\n\nMira: If I open it, we get mended, and whoever lands has nothing to mend with. That isn't a work order. That's a favor, and I'll do it once. Do you want it open?`,
+    text: `You ask Mira if there are any parts that she hasn't told you about. She goes on reading the board for a bit too long.\n\nMira: There's a locked cage on Deck 2. It's all spares. The label on it says FIRST YEAR ON THE GROUND.\n\nMira: I found it in the first week, and I didn't put it on the list. I was waiting to see if you'd ask what it was for, or only how much there was.\n\nMira: If I open it, we get mended, and whoever lands has nothing to mend with. I won't put it down as work. It'd be a favor, and I'll do it once. Do you want it open?`,
     choices: [
       { text: "Open it. You'll owe her one.", next: "prom_make_mira", effects: { supplies: 8, integrity: 3 }, flag: { mira_favor: true }, trust: { mira: 4 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `She's back in ten minutes with her arms full. "That was the first year on the ground," says Mira. She puts it down on the deck, and she starts at the top of the board.` }] },
       { text: "Leave it shut. Somebody will need it.", flag: { said_favor: "withdrawn" }, next: "prom_make_mira", trust: { mira: 8 }, affinity: { mira: 6 }, reply: [{ who: "mira", text: `"That's the first time that anybody has put one back," says Mira. She writes the cage on the list after all, with a line through it.` }] }
@@ -58,7 +58,7 @@ registerScenes({
           effects: { cohesion: 4, integrity: -4, supplies: -2 },
           flag: { coolant: "medical" },
           reply: patient ? [`It takes an hour, and Lena doesn't hurry any of it. "Ten fingers," she says. "Move them."`, `Mira moves them. Then she goes back to the pump. It's hotter than it was when she left.`]
-            : [`Lena seals the sterile field, and she labels it in her own hand. "I can still operate," she says. "Try not to make me prove it."`],
+            : [`Lena seals the sterile field, and she labels it in her own hand. "I can still operate," she says. "Nobody's to cut themselves just to check."`],
           lean: { living: 1 },
           requires: { trust: { lena: 30 } },
           alive: "lena"

@@ -152,7 +152,7 @@ const CARD_TALK = {
     question: `"Here's mine," Tomas says. "When you walk the corridor at night, what are you checking on? The ship, or us?"`,
     answers: [
       { text: "\"You. The ship's an excuse.\"", trust: 2, reply: `"I thought so. You slow down at the doors." Tomas squares the deck. "People sleep better for it. I was asked to tell you, and I was asked not to say by whom."` },
-      { text: "\"The ship. If it stops, so do you.\"", affinity: 3, reply: `"That's an answer with people in it," Tomas says. "You took the long way round to them, but you got there."` }
+      { text: "\"The ship. If it stops, so do you.\"", affinity: 3, reply: `"That's us as well, then," Tomas says. "You might have just said so. I'd have been very pleased."` }
     ]
   },
   amara: {
@@ -162,15 +162,15 @@ const CARD_TALK = {
     bluffAgain: `"And that jacket," Amara says. "It's very becoming on you."`,
     won: `"Damn," Amara says, and shows you a pair of threes. "One nice thing. I said one nice thing to you, and you called it."`,
     lost: `Five hearts, laid down one after another like somebody setting a table.\n\n"I did say," Amara tells you. "I said it kindly and everything."`,
-    fold: `Amara puts the cards back and pats the deck. "Very wise," she says. "Or very foolish. I'll be smiling about it all week, and you'll never know which."`,
+    fold: `Amara puts the cards back and pats the deck. "Ah, now, was that wise?" she says. "I'd tell you, love, only I'm going to enjoy this all week."`,
     ask: [
       { text: "Ask about the door her key fits.", reply: `"Green," Amara says. "It sticks in the rains. You've to lift it and lean. I still do it in my sleep. I've woken with my shoulder against the bulkhead and it not budging."` },
-      { text: "Ask who owes the most in that ledger of hers.", reply: `"The dead I've closed," Amara says. "Of the living, now, there's one well out in front, and they're sitting across from me asking who it is."` }
+      { text: "Ask who owes the most in that ledger of hers.", reply: `"You do," Amara says. "By a mile, love, and you've the neck to ask me. The dead I've closed."` }
     ],
     question: `"What's one thing you've had from somebody on this ship," Amara says, "that you never said thank you for?"`,
     answers: [
       { text: "\"The good greens. They ended up on my tray and nobody ever said how.\"", trust: 2, reply: `"So you did notice." Amara writes something in a small book and shuts it before you can read it. "That's you paid up. Don't let it go to your head."` },
-      { text: "\"Being told no.\"", affinity: 3, reply: `She laughs, the big one, the one that carries down the corridor. "There's plenty more where that came from, love. It's the one crop that's never failed me."` }
+      { text: "\"Being told no.\"", affinity: 3, reply: `She laughs, the big one, the one that carries down the corridor. "You're very welcome, love. I've another one here for you, and you haven't even asked me yet."` }
     ]
   },
   jiro: {
@@ -178,7 +178,7 @@ const CARD_TALK = {
     realAgain: `"Nineteen in twenty," Jiro says. "Nothing has moved."`,
     bluff: `Jiro lines up the edges of his cards.\n\n"I would guess about half," he says. "Roughly. It might go well for you."`,
     bluffAgain: `"Half or so," says Jiro. "Who can say?"`,
-    won: `He shows you five cards that have never met.\n\n"Position confirmed," says Jiro. "Nowhere."`,
+    won: `He shows you five cards that have never met.\n\n"It wasn't half," says Jiro. "It was nearer to nought."`,
     lost: `Jiro lays down five cards in sequence, evenly spaced.\n\n"As stated," Jiro says.`,
     fold: `Jiro returns the hand to the deck. "The outcome is now unobservable," he says. He seems to be enjoying that more than he would have enjoyed winning.`,
     ask: [
@@ -188,7 +188,7 @@ const CARD_TALK = {
     question: `"When you ask me for a fix," Jiro says, "do you want to know where we are? Or do you want to hear somebody sound certain?"`,
     answers: [
       { text: "\"Where we are. Even when it's bad.\"", trust: 2, reply: `Jiro nods, once. "Then there are two of us," he says. "I'd been working from a count of one."` },
-      { text: "\"Certain. I'm sorry.\"", affinity: 3, reply: `"Understood. I'll continue to sound it," Jiro says. "The fix is also correct. Please consider that a bonus."` }
+      { text: "\"Certain. I'm sorry.\"", affinity: 3, reply: `"Understood. I'll go on sounding it," Jiro says. "The fix is right as well. I do check."` }
     ]
   },
   sela: {
@@ -205,7 +205,7 @@ const CARD_TALK = {
     ],
     question: `"I have had this question for some time," Sela says. "When you pass one of the circles, you do not look at it. You look back at it afterward. Why?"`,
     answers: [
-      { text: "\"I don't want to be caught needing it.\"", trust: 2, reply: `"Everyone is caught," Sela says. "That is what it is for. I will put the next one where you can look at it alone."` },
+      { text: "\"I don't want to be caught needing it.\"", trust: 2, reply: `"I have caught most people," Sela says. I will put the next one where you can look at it alone."` },
       { text: "\"I'm checking that it's still there.\"", affinity: 3, reply: `"It is still there," Sela says. "I check also. We could take turns."` }
     ]
   },
@@ -318,18 +318,18 @@ registerScenes({
         return t;
       }
       if (!cardsOver()) {
-        let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and Tomas has turned the overhead off. The last hand always takes longer to start.\n\n`;
+        let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and Tomas has turned the overhead off. He always takes longer to start the last hand.\n\n`;
         const outcomes = played.map(result => result.split("_")[1]), last = outcomes[outcomes.length - 1];
         const twice = outcomes.length > 1 && outcomes[0] === last;
         t += last === "won" ? (twice ? `"That's two," he says. "Now they'll be careful. It won't help them. Who's next?"` : `"Beginner's luck," he says. "I've seen it kill people. Who's next?"`)
-          : last === "lost" ? (twice ? `"Twice," he says. "I admire a person who won't be taught. Who's next?"` : `"You called that like you give orders," he says. "All at once. Who's next?"`)
-          : (twice ? `"Twice," he says. "The cards are starting to take it personally. Who's next?"` : `"Nothing wrong with a fold," he says. "I've known it to add years. Who's next?"`);
+          : last === "lost" ? (twice ? `"Twice," he says. "I admire a person who won't be taught. Who's next?"` : `"Oh, bad luck," he says. "I'd have told you, if it was allowed. Who's next?"`)
+          : (twice ? `"Twice," he says. "You are allowed to call, you know. Who's next?"` : `"Nothing wrong with a fold," he says. "I've known it to add years. Who's next?"`);
         return t;
       }
       let t = `That is the last hand. Nobody gets up.\n\n`;
       if (won >= 3) t += `Tomas goes through the deck until he finds the queen with the missing corner. He looks at it, and then he puts it in your shirt pocket and buttons the flap.\n\n"Nobody's ever taken three off this table," he says. "I can't have you holding that over us and no proof of it. Bring it back when you're ready to lose."`;
-      else if (won === 0) t += `"I don't think I've ever seen anybody go through a whole night of it like that," Tomas says, with something close to awe. "I say this with love. We should do it every week."`;
-      else t += `Tomas squares the deck and wraps it in its cloth. "You listen better than you used to," he says. "Not well. Better."`;
+      else if (won === 0) t += `"I don't think I've ever seen anybody go through a whole night of it like that," Tomas says. He can't get over it. "I don't mean it unkindly. We should do it every week."`;
+      else t += `Tomas squares the deck and wraps it in its cloth. "You listen better than you used to," he says. "You don't listen well, mind. Come again next week."`;
       t += `\n\nFor a while there is only the sound of people who could go to bed and have decided not to.`;
       return t;
     },

@@ -138,7 +138,7 @@ registerScenes({
         t += `Elias told you that they were choosing people before anything went wrong with the sky.\n\n`;
       }
       const both = isAlive("amara") && isAlive("elias");
-      if (isAlive("amara")) t += `Amara: I was out on the second ring. There was still a line, and security shut the tube on it. That wasn't the sky falling. That was somebody with a badge.\n\n`;
+      if (isAlive("amara")) t += `Amara: I was out on the second ring. There was still a line, and security shut the tube on it. Don't tell me that was the sky, love. He'd a badge on.\n\n`;
       if (isAlive("elias")) t += both
         ? `Elias: That was me. I had an order. Put my name in it.\n\nAmara: I don't want your name in it, Elias. I want theirs.\n\n`
         : `Elias: There was still a line when I shut that tube. I had an order, and I'd do it again. But I'd like it put in.\n\n`;

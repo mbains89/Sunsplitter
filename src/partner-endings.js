@@ -76,7 +76,7 @@ function sharedEndingLine(near, title = "") {
   if (!near || near.away || !near.partner || !state.romance[near.who]) return "";
   const who = near.who, name = crewFirstName(who), arc = arcOf(who);
   if (f.press && f.press_who === who) return {
-    sent: `${toldEnding("worst_job")} You sent ${name}, and you waited outside.`,
+    sent: `${toldEnding("worst_job")} ${f.press_how === "gone" ? `${name} had gone in before you got there, and you let her finish.` : `You sent ${name}, and you waited outside.`}`,
     spared: `${toldEnding("worst_job")} It should have been ${name}'s, and you sent somebody else.`,
     self: `${toldEnding("worst_job")} ${name}'s name was down for it, and you went yourself.`
   }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` It's the one thing that the two of you don't talk about.`));

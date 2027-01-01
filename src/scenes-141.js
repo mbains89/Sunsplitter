@@ -32,7 +32,7 @@ function pressDue(who, id) {
     (!!state.flags.quarrel_for || !before());
 }
 function homeDue(who, id) {
-  return ["spine_late", ...LATE_WATCH].includes(id) && pressOn(who) && state.flags.press_who === who && !!state.flags.press && !state.flags.home_end && arcCrisisOver();
+  return ["spine_late", ...LATE_WATCH].includes(id) && !["prom_line_break", "prom_vent_break"].includes(state.scene) && pressOn(who) && state.flags.press_who === who && !!state.flags.press && !state.flags.home_end && arcCrisisOver();
 }
 // Her last moment waits for it, the way that it waits for the making up.
 function homeWaits(who) { return state.flags.press_who === who && !!state.flags.press && !state.flags.home_end; }
@@ -666,7 +666,7 @@ const HOME_KEPT = {
 function homeRemainsLine(who) {
   const f = state.flags;
   if (f.press_who !== who || arcOf(who).close_end === "cold") return "";
-  const what = { sent: ` You sent her in for an hour, once, and stood outside and listened to it.`, spared: ` You kept her out of the worst hour, once, and sent somebody else.`, self: f.press_held === "shared" ? ` You took the worst hour for yourself, once, and let her have the end of it.` : ` You took the worst hour for yourself, once, and it had been hers.` }[f.press];
+  const what = { sent: f.press_how === "gone" ? ` She went in for an hour, once, without asking you, and you stood outside and listened to it.` : ` You sent her in for an hour, once, and stood outside and listened to it.`, spared: ` You kept her out of the worst hour, once, and sent somebody else.`, self: f.press_held === "shared" ? ` You took the worst hour for yourself, once, and let her have the end of it.` : ` You took the worst hour for yourself, once, and it had been hers.` }[f.press];
   return what + ((HOME_KEPT[who][f.press] || {})[f.home_end] || {
     lena: { rule: ` She heard every order first, after that, and shouted at most of them.`, held: ` She never did get it to add up.`, apart: ` She called it the right order, and turned to the wall.` },
     mira: { rule: ` After that she was told things in person, face visible. It was a cheap part.`, held: ` She kept a gap for it in her log, about as wide as a finger and thumb.`, apart: ` She left the line in her log open.` },

@@ -16,11 +16,11 @@ function livingQuarrel() {
     back: "Back down a step. Sign it, and don't ask what else she's used.",
     backed: [{ who: "lena", text: `"Two packs and a mint," says Lena, though you didn't ask. "The mint was for me."` }],
     hold: "Hold the line. It comes out of her own allocation.",
-    held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "One patient treated, and one Commander obeyed. Only one of those was urgent."` }]
+    held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "It's come off my shelf, and it's signed. Don't come to me with a headache."` }]
   };
   if (isAlive("mira") && isAlive("elias")) return {
     back: "Give way. Mira mends first, and signs afterward.",
-    backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "Then it's not a cage," he says. "It's a shelf."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
+    backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "It's a shelf now," he says. "I'll take it off my round."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
     hold: "Don't give way. Mira signs first, like anybody.",
     held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes a quarter of an hour. "I've logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
   };
@@ -155,7 +155,7 @@ registerScenes({
           vent: "I'm not losing another section to a thermostat.",
           cut: ringBothInside() ? "The two that you got out aren't strong enough for this." : "I'm counting breaths again.",
           lent: "You've all been coughing since you gave those two your air. I'm counting breaths.",
-          self: ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
+          self: ringBothInside() && state.flags.ring === "mask_kept" ? "You went in there yourself to fetch two people. I'm counting their breaths again." : ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
         }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`,
         isAlive("tomas") && `Tomas: Pick the one you could talk about at supper, Commander, and then come to supper.`,
         isAlive("jiro") && `Jiro: The trajectory was always for the package. We were the escort.`,
@@ -195,7 +195,7 @@ registerScenes({
     get text() {
       let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row. You can still go out into the ring, in a coat, and one heater has been left on, at the near end of the bunks, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
-      if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
+      if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. One of you whistles. I'll find out who.`;
       return `${t}\n\n${isAlive("mira") ? `Mira: There's room for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
     },
     get choices() {

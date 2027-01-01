@@ -78,7 +78,7 @@ Mira: ${{
     const asked = lena && f.lena_authority === true ? `You said that the medicine's mine to decide. This isn't.` : lena && f.lena_authority === false ? `You wanted to be asked first. So I'm asking.` : `Well, Commander?`;
     if (terms && terms.promise) {
       t += `\n\n${lena ? `Lena: ${asked} What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
-      if (elias) t += `\n\nElias: That isn't an order, Commander. It's a wish.\n\nYou: Then get it done.`;
+      if (elias) t += `\n\nElias: I can't put that on a rota, Commander.\n\nYou: Then get it done.`;
       return `${t}\n\nIt gets half a laugh out of somebody at the back, and people stand up a little straighter.\n\n${lena ? `Lena: Good. And what comes first?` : `So what comes first?`}`;
     }
     return `${t}\n\n${lena ? `Lena: ${asked} What comes first?` : `They're waiting. What comes first?`}`;
@@ -143,7 +143,7 @@ Elias: They're sitting up in twos. Next it'll be sides. How do you mean to run t
 
 Elias thinks about it for as long as he thinks about most things. "I can work with that," he says. Then he gets up and washes four cups. Only one of them is his.
 
-"Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, I've been in worse, love. I've sung in worse."`,
+"Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, it's not much of a choir, love, but I've sung in worse."`,
 
   // The first half of time_pass. What was done with the food, and everything after it, is the same in both tellings.
   time_pass: () => {
@@ -274,7 +274,7 @@ Whatever you do next, somebody will write it down as an order. What is it going 
 
 Lena: ${{
       stayed: `I counted. Twelve minutes, you gave him. `,
-      stopped: `I've written down that you told me to stop. That isn't a complaint. It's a chart. `,
+      stopped: `I've written down that you told me to stop. It's one line. You can read it. `,
       tried: `There was a lot more on here this morning. I'd do it again. `
     }[rourke] || ``}That's two people who are properly ill, and the one surgical kit. Another lost seal, and the CO₂ gets ahead of me.
 
@@ -305,7 +305,7 @@ Elias: People work if somebody's standing there. I can do a lot of that. How muc
 ${{
         stayed: `Mira: You sat with Rourke. I went and checked the thing that he'd have asked me about. Now you.`,
         stopped: `Mira: You let Rourke go. I'm not saying anything about it. I'm showing you the next one.`,
-        tried: `Mira: You gave Rourke everything in the cupboard. This is the other cupboard.`
+        tried: `Mira: You used everything in the cupboard on Rourke. There isn't a second one of this, so I want you to see it.`
       }[f.rourke] || `Mira: I've been in twice, to make sure. You go in. I'll hold the door.`}`
       : `There's a hatch in the cargo corridor with frost all round the edge of it. You can see your breath before you can see anything else.`;
     t += `\n\nThe lights come on, one after another, a long way back. It's all glass cylinders. EMBRYOS VIABLE — 100%, says a panel, in green.`;

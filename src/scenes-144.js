@@ -141,7 +141,7 @@ const postsRight = slate => POST_KEYS.every(post => slate[post] && postFit(post,
 function postsEnd(slate) {
   const wrong = postsWrong(slate);
   return wrong.length ? `Then it's sixty, and it has worked. ${inWords(wrong.map(post => crewFirstName(slate[post])))} ${wrong.length > 1 ? "are hurt. They weren't right for those posts" : "is hurt. It wasn't the right post"}, and it was your slate.`
-    : `Then it's sixty, and it has worked, and nobody's hurt. "Is that it?" somebody says. That's it.`;
+    : state.flags.posts_to === "custody_possession" ? `Then it's sixty, and it has worked, and nobody's hurt yet. "Is that it?" somebody says. It isn't. Now it has to go through the ring.` : `Then it's sixty, and it has worked, and nobody's hurt. "Is that it?" somebody says. That's it.`;
 }
 
 // One button. What it does is read when it's pressed, because the names change under it.
@@ -170,7 +170,7 @@ registerScenes({
     image: "images/corridor_pressure_3.jpg",
     text: () => {
       const asked = postsVolunteers();
-      return `${state.crisisPath === "custody" ? `To move the heat, you have to turn the vault's cooling off for sixty seconds. Four things have to be held by hand, or the heat goes into the rooms where you sleep.`
+      return `${state.crisisPath === "custody" ? `To move the heat, you have to turn the vault's cooling off for sixty seconds. Four things have to be held by hand, ${state.flags.posts_to === "custody_possession" ? "or the heat gets to the ring before anybody's out of it." : "or the heat goes into the rooms where you sleep."}`
         : `To clean the air, you have to stop every fan on the ship for sixty seconds. Four things have to be held by hand, or the bad air goes everywhere at once.`} There's a slate on the wall for who stands where.
 
 ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join("\n\n")}
