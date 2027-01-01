@@ -25,8 +25,8 @@ registerScenes({
     get text() {
       const first = firstDeathOnYou();
       const whoName = first ? first.name : "the dead";
-      let t = lateHour("amara") ? `${lateHourOpener("amara")}, the light in hydroponics is still on, the way she leaves it.\n\n` : ``;
-      t += `Night-cycle hydroponics. Condensation ticks off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"} one drop at a time, the only clock she keeps, and the kettle between you is real heat you can hold your hands over — an hour of warmth spent here and nowhere else on the ship. Two cups. She was expecting you or she always sets two.\n\n`;
+      let t = lateHour("amara") ? `${lateHourOpener("amara")}, there's still a light on in the growing bay. Amara has left it on for you.\n\n` : ``;
+      t += `The growing bay's dark at night, except for the one lamp. Water drips off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"}. Amara has the kettle on, and two cups out. Either she was expecting you, or she always puts out two.\n\n`;
       // SUN-ONE-STORY-01: what the spare lamp was given to, or what is left of it once the bay is spent.
       const rows = state.flags.amara_rows, spent = state.flags.breath_answer === "garden";
       if (rows === "table") t += spent ? `One dried pepper hangs on a thread above the kettle. It is what is left of the plant.\n\n` : `Three small red peppers sit in a saucer between the cups, like something in a shrine. "Look with your eyes," says Amara.\n\n`;
@@ -36,35 +36,35 @@ registerScenes({
       const hers = !isAlive("mira") && ["quiet", "cough", "sign"].includes(state.flags.spoon_end);
       if (hers) t += `There's a pair of socks on the warming cabinet, folded one on top of the other. They're too small for Amara. She sees you see them. "I keep them warm," she says. "I know. But I do."\n\n`;
       // No death to absolve (a partner's late hour only): the kettle and the stay, nothing else.
-      if (!first) return t + `"Sit. The kettle's honest even when the company isn't."`;
+      if (!first) return t + `Amara: Sit down, love. The kettle's honest, even when the company isn't.`;
       if (hers && first.who === "mira") t += `"You'll have come about Mira," says Amara. She has to put the kettle down to say it. "Sit. I'll not make it easy for you, and I'll not put you out."\n\n`;
-      else t += `"You'll have come about ${whoName}," she says, no cruelty in it, no cushion either. "Sit. The kettle's honest even when the company isn't."\n\n`;
-      t += `She lets you get all the way to the bottom of the first cup before she says the rest. "I'll not tell you it wasn't your doing. I'll tell you I'm still here. Mind the difference."\n\n`;
+      else t += `Amara: You'll have come about ${first.who === "rourke" ? "Rourke" : crewFirstName(first.who)}. Sit. The kettle's honest, even when the company isn't.\n\n`;
+      t += `She lets you get to the bottom of the first cup.\n\nAmara: I'll not tell you it wasn't your doing. I'll tell you that I'm still here. Mind the difference.\n\n`;
       // Granted vs withheld from favoritism / debt read
       const granted = stillFavoring("amara") || (state.affinity.amara || 0) >= 20;
       if (granted) {
-        t += `"And I'll say the name with you at yellow. Every yellow, for as long as I'm here to stand at one. That's absolution as I keep it, love. It doesn't wash anything. It just means you don't carry it in a room by yourself. Take it or leave it, but it's offered the once."`;
+        t += `Amara: When the names are read out, I'll say that one with you, every time, for as long as I'm here. It doesn't wash anything, love. You'd just not be on your own with it. Will you have that?`;
       } else {
-        t += `"The rest, you haven't earned back. The garden's had no hour from you since, the crew's had no face at meals. Absolution isn't a thing I pour, it's a thing you grow. Mind I said back, not never."`;
+        t += `Amara: The rest of it you haven't earned back. You've had no hour for anybody since, and no face on you at meals. I can't pour that out for you, love. It has to grow. Mind, I said back. I didn't say never.`;
       }
       const close = lateHour("amara") ? "" : closingPartnerLine();
-      if (close) t += `\n\n` + close;
+      if (close) t = beforeQuestion(t, close);
       return t;
     },
     get choices() {
       // No death to absolve: the cup, or her stay choice. The ledger is behind the stay, as always.
       if (!firstDeathOnYou()) {
-        const c = [ { text: "Say nothing and drink.", next: afterHour("amara") } ];
-        if (state.romance.amara) c.push({ text: "Stay past the light.", next: "amara_page", tag: "private" });
+        const c = [ { text: "Say nothing. Drink your tea.", next: afterHour("amara") } ];
+        if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
         return c;
       }
       const c = [
-        { text: "Ask her to say it wasn't yours.", next: afterHour("amara") },
-        { text: "Ask what you owe.", next: afterHour("amara") },
-        { text: "Say nothing and drink.", next: afterHour("amara") }
+        { text: "\"Tell me that it wasn't my fault.\"", next: afterHour("amara"), reply: [{ who: "amara", text: `"I will not," says Amara. "I've the one rule about this kettle, and it's that nobody lies next to it." She fills up your cup, all the same.` }] },
+        { text: "\"What do I owe?\"", next: afterHour("amara"), reply: [{ who: "amara", text: `"Breakfast," says Amara. "With the rest of them, sitting down, every day. You can work up from there."` }] },
+        { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }
       ];
       // SUN-ROMANCE-ARC-04 (L-050): a partner may stay past the light; her ledger is behind it.
-      if (state.romance.amara) c.push({ text: "Stay past the light.", next: "amara_page", tag: "private" });
+      if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
       return c;
     }
   },
@@ -90,35 +90,33 @@ registerScenes({
     },
     get text() {
       if (!isAlive("amara")) return `The light in hydroponics is off. Nobody left it on.`;
-      let t = `The kettle's gone cold and she doesn't refill it. That's how you know the hour's run over into something else.\n\n`;
-      t += `She takes a book down from behind the seed trays — cloth-bound, swollen with damp — and opens it to a page with your rank at the top and no name under it.\n\n`;
-      t += `"There's a book I keep on who's owed what aboard," she says. "Handwritten, so it can't be pulled or argued with. This is your page."\n\n`;
-      t += `She reads it to you the way she reads a yield sheet.\n\n`;
+      // SUN-EVERY-SCENE-04: what each line of the book is for, in plain words. The entries are the same.
+      let t = `The kettle has gone cold, and she doesn't fill it again. So this isn't about tea now.\n\nShe gets a book down from behind the seed trays. It has a cloth cover, and the damp has got into it. She opens it at a page with your rank on top, and no name.\n\n`;
+      t += `Amara: I keep a book of who's owed what aboard. It's in ink, so that nobody can argue with it. This is your page.\n\nShe reads it out to you as if it was the yield.\n\n`;
       if (state.flags.pursuit_amara_cost === "vent_delay") {
-        t += `"One cycle of a contaminated vent, held for roots, claimed on the board in your name while you were inside me. I said I'd not edit that line. I haven't. Debit the ship: supplies, hull, the room's temper. Credit you: the roots lived. Both columns, my hand."\n\n`;
+        t += `Amara: One cycle of a contaminated vent, held back for the roots. You put your name to that on the board while you were inside me. I said I'd never edit the line, and I haven't.\n\nAmara: It cost the ship food, and hull, and a good few tempers. The roots lived. I've put down both sides of it.\n\n`;
       } else if (state.flags.pursuit_amara_cost === "half") {
-        t += `"Half a cycle of a contaminated vent, held for roots, haggled down. Debit the ship: a little. Credit you: a little. It's an honest half, love. I've seen it written up as a whole."\n\n`;
+        t += `Amara: Half a cycle of a contaminated vent, held back for the roots. You beat me down to that. It cost the ship a little, and it got you a little. It's an honest half, love.\n\n`;
       } else {
-        t += `"The bay. One entry. Blank's honest."\n\n`;
+        t += `Amara: There's nothing under this bay but the date. Blank's honest.\n\n`;
       }
-      if (state.flags.hydro === "full") t += `"Margin given to the green when the ship wanted it elsewhere. Credit."\n\n`;
-      if (state.flags.breath_answer === "garden") t += `"The garden, spent on breathing. That one's in your credit and it's in my hand. Mind the ink. It doesn't clear the other."\n\n`;
-      if (state.promises.amara === "kept") t += `"A vent held shut with a reader inside it. Kept. That's not credit, love. That's the line you wrote, honored. Different column."\n\n`;
-      else if (state.promises.amara === "broken") t += `"A pocket vented with a reader still breathing. Broken. I don't write that in your column. I write it in mine, as the thing I'll not forget."\n\n`;
-      else if (state.promises.amara === "made") t += `"And a line of yours, banked. Not called yet, so not read."\n\n`;
-      t += `She lays her hand flat on the page, not the book.\n\n`;
-      t += `"Who's owed? That's the question I'm for, and I'll not answer it on your page for you. I read it out so you'd know it's kept."\n\n`;
+      if (state.flags.hydro === "full") t += `Amara: Margin given to the green, when the ship wanted it for something else. That's to your credit.\n\n`;
+      if (state.flags.breath_answer === "garden") t += `Amara: The garden, spent on breathing. That's to your credit as well, and it took me two goes to write it.\n\n`;
+      if (state.promises.amara === "kept") t += `Amara: You gave me your word about the vent, and then there was somebody behind it. Kept. That isn't credit, love. That's only what a word's for.\n\n`;
+      else if (state.promises.amara === "broken") t += `Amara: You vented a pocket, and there was somebody breathing in it. Broken. I don't put that on your page. I put it on mine, with the things that I'll not forget.\n\n`;
+      else if (state.promises.amara === "made") t += `Amara: And there's a promise. Not called yet, so not read.\n\n`;
+      t += `She puts her hand down flat on the page.\n\n`;
       // Same read as the absolution hour: a withheld Amara says the harder thing.
-      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `"You're drawing more than you return on this page, love. I said it kindly. I didn't say it wasn't so."\n\n`;
-      t += `"Now. Do I leave it open?"`;
+      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'm saying it kindly. I'm still saying it.\n\n`;
+      t += `Amara: I'll not add it up for you. I only wanted you to know that somebody's keeping it. Do I leave it open?`;
       return t;
     },
     get choices() {
       if (!isAlive("amara")) return [{ text: "Leave the bay.", next: "faction_split" }];
       return [
-        { text: "Leave it open.", next: "amara_page_reply", flag: { amara_page: "open" }, affinity: { amara: 5 }, trust: { amara: 2 } },
-        { text: "Ask her to close it.", next: "amara_page_reply", flag: { amara_page: "closed" }, affinity: { amara: 5 }, trust: { amara: 2 } },
-        { text: "Ask to see her own page.", next: "amara_page_reply", flag: { amara_page: "hers" }, affinity: { amara: 5 }, trust: { amara: 2 } }
+        { text: "\"Leave it open.\"", next: "amara_page_reply", flag: { amara_page: "open" }, affinity: { amara: 5 }, trust: { amara: 2 } },
+        { text: "\"Close it.\"", next: "amara_page_reply", flag: { amara_page: "closed" }, affinity: { amara: 5 }, trust: { amara: 2 } },
+        { text: "\"Show me your own page.\"", next: "amara_page_reply", flag: { amara_page: "hers" }, affinity: { amara: 5 }, trust: { amara: 2 } }
       ];
     }
   },
@@ -139,11 +137,11 @@ registerScenes({
       if (!isAlive("amara")) return `The light in hydroponics is off. Nobody left it on.`;
       let t;
       if (state.flags.amara_page === "open") {
-        t = `"Open, then." She writes nothing. "Interest runs on an open page. I'll not pretend it doesn't, and I'll not charge it tonight." She puts the book back behind the trays with the page marked by a seed packet.`;
+        t = `Amara: Open, then. Interest runs on an open page, and I'll not pretend that it doesn't. I'll not charge it tonight.\n\nShe marks the place with a seed packet, and she puts the book back behind the trays.`;
       } else if (state.flags.amara_page === "closed") {
-        t = `"Closed." She draws one line under the last entry, straight, with the rule she keeps for it. "Closed isn't forgiven, love. Closed is I've stopped counting. You'll learn the difference the first time you want me to start again."`;
+        t = `She rules a line under the last entry. She has a ruler that's only for that.\n\nAmara: Closed isn't forgiven, love. It only means that I've stopped counting. You'll learn the difference the first time that you want me to start again.`;
       } else {
-        t = `She turns the book around. Her page is long, every name on it in the same hand, and none of them aboard.\n\n"Three habitats' worth. One street in Lagos. All of them owed me and none of them paid, because they couldn't, because they're dead. That's not a grievance. It's what the book's for."${state.promises.amara === "broken" ? ` A beat. "And one from this ship, this watch. That ink's not dry."` : ""} She takes the book back before you can read the names. "Yours is short. Keep it short."`;
+        t = `She turns the book round. Her own page goes on and on, and nobody on it is aboard.\n\nAmara: That's one street in Lagos, mostly. They all owed me something. None of them paid, because they're dead. I'm not complaining. It's what the book's for.${state.promises.amara === "broken" ? ` And there's one off this ship, and the ink's not dry.` : ""}\n\nShe takes it back before you can read the names.\n\nAmara: Yours is short. Keep it short.`;
       }
       t += `\n\nThe light stays on when you go.`;
       return t;

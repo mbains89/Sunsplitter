@@ -399,7 +399,7 @@ She looks at you.
 
 It's bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
 
-That's ${names}. They all look at you.
+That's ${names}. They ${all.length === 2 ? "both" : "all"} look at you.
 
 "We had a meeting about you," says ${all.length ? crew[all[0]].first : "somebody"}. "You ${all[0] === "sela" ? "were not" : "weren't"} invited."\n\n`;
       t += all.map(who => ({

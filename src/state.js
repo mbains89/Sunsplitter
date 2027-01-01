@@ -2084,11 +2084,11 @@ function partnerUnchosen() {
 
 function closingPartnerLine() {
   const p = partnerUnchosen();
-  if (p === "mira") return "Somewhere below, a torque wrench keeps time past shift-end.";
-  if (p === "amara") return "The hydroponics light outlasts you. Barely.";
-  if (p === "sela") return "At cycle-turn, a yellow lamp somewhere reaches amber on schedule.";
-  if (p === "vess") return "The relay bay light is on when you pass. Shut by morning.";
-  if (p === "lena") return "Down-corridor, the medbay channel light burns past cycle-turn. Then it doesn't.";
+  if (p === "mira") return "You can hear a wrench from here, somewhere below. It's Mira's, and her shift was over an hour ago.";
+  if (p === "amara") return "There's a light on in the growing bay. Amara hasn't gone to bed either.";
+  if (p === "sela") return "There's a yellow lamp still lit, at the far end of the corridor. It's Sela's.";
+  if (p === "vess") return "There's a blue light under the relay bay hatch. Vess is still up.";
+  if (p === "lena") return "There's a light on in medbay, at the far end of the corridor. Lena hasn't gone to bed.";
   return "";
 }
 

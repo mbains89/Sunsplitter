@@ -75,20 +75,18 @@ registerScenes({
       remember("You took Lena's succession notes and heard how she wants the clock to end.");
     },
     get text() {
-      let t = lateHour("lena") ? `Down-corridor, the medbay channel light is still burning past cycle-turn. The prescription stands.\n\n` : ``;
-      t += `The sterilizer hood is dark for once, and the medbay smells like tea instead of antiseptic — real leaves, hoarded from somewhere, steaming in two specimen cups. That's the hour, right there: steam you can watch rise, going nowhere, answering no alarm.\n\n`;
-      t += `Two paper folders on the exam table, her handwriting on both. "Succession notes," she says. "Every living body on this ship, what keeps it running, in the order the next person will need to know it. Handwriting, because handwriting survives power loss and I won't."\n\n`;
-      t += `Then the other folder, thinner.\n\nLena: How I want the clock to end. Short version: when it runs out, no last dose. I want the last hour, not the last treatment. Awake. Working if I can stand, watching someone competent work if I can't.\n\nLena: Cause of death gets logged as the exposure. It did the work; it gets the credit.\n\n`;
-      if (state.flags.lena_regen) {
-        t += `"The treatment bought me steadiness, not distance. Worth it. I'd sign for it again."\n\n`;
-      } else {
-        t += `"The last heavy stabilizers went into Rourke, and my math got shorter. I signed for that. I would again."\n\n`;
-      }
+      // SUN-EVERY-SCENE-04: the same two folders and the same facts, as a conversation.
+      let t = lateHour("lena") ? `There's still a light on in medbay, and it's very late. Lena has kept the hour for you.\n\n` : ``;
+      t += `Lena has put the instruments away and made tea. It's real tea, and she won't say where she's been hiding it. She has poured it into two specimen cups. Nothing's ringing.\n\nThere are two folders on the exam table, in her handwriting.\n\n`;
+      t += `Lena: This one's the crew. It says what keeps each of you running, in the order that somebody will need to know it. It's on paper, because paper doesn't mind a power cut.\n\nThe other folder is thinner.\n\n`;
+      t += `Lena: This one's me. When the clock runs out, I don't want a last dose. I want a last hour, awake. Working, if I can stand up. If I can't, I'd like to watch somebody who knows what they're doing.\n\n`;
+      t += state.flags.lena_regen ? `Lena: The treatment bought me steady hands. It didn't buy me much time. I'd sign for it again.\n\n`
+        : `Lena: I got this by going into that docking collar for Rourke. I'd go in again.\n\n`;
       if (state.romance.lena) {
-        t += `She waits until you've taken the folders, then uses your name — the one from before the rank, the one she spends only in private, only before something true. "That's everything I know about keeping them alive. This hour is the one thing I know about keeping me."`;
+        t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.`;
       } else if (hasMark("lena", "held_only")) {
         // SUN-ROMANCE-ARC-01 (L-050): the held-only partner is asked for the hour too. She initiates.
-        t += `She waits until you've taken the folders. "That's everything I know about keeping them alive. You sat with me once and took nothing; I charted it under the right word: competent. This hour is the one thing I know about keeping me."`;
+        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.`;
       }
       const close = lateHour("lena") ? "" : closingPartnerLine();
       if (close) t += `\n\n` + close;
@@ -96,12 +94,12 @@ registerScenes({
     },
     get choices() {
       const c = [
-        { text: "Take both folders.", next: afterHour("lena") },
-        { text: "Ask what she wants said at yellow.", next: afterHour("lena"), reply: [{ who: "lena", text: `"Name, cause, time," Lena says. "Cause is the exposure. Then one line: she was working. Nobody rounds that up to brave."` }] }
+        { text: "Take both folders. Drink your tea.", next: afterHour("lena"), reply: [{ who: "lena", text: `"Don't read mine until you have to," says Lena. "The other one, you can start tonight."` }] },
+        { text: "\"What do you want us to say about you?\"", next: afterHour("lena"), reply: [{ who: "lena", text: `"Name, cause, time," Lena says. "The cause is the exposure. It did the work, so it can have the credit. Then one line: she was working. Nobody's to round that up to brave."` }] }
       ];
       // A broken medical line closes her offers (the existing romanceOpen rule); the hour follows it.
       if ((state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken") {
-        c.push({ text: "Stay the hour.", next: "lena_last_hour", tag: "private" });
+        c.push({ text: "Stay the hour with her.", next: "lena_last_hour", tag: "private" });
       }
       return c;
     }
@@ -167,22 +165,22 @@ registerScenes({
       // SUN-MYTH-WORDING-01: the mending opener belonged to the cut alive-Mira branch (LOCK 4). Every
       // player who reaches this scene has a dead Mira, and the unmended jacket is the cold-Elias
       // symptom (CHARACTER_BIBLE §2); the mending sentence contradicted the paragraph under it.
-      let t = `He walks you back to his quarters. They smell of gun oil and thread. The jacket on the table is torn at the shoulder and unmended. His kit sits closed beside it. He sees you see it and doesn't explain.\n\n`;
+      let t = `Elias takes you back to his cabin. It smells of gun oil. There's a jacket on the table with a torn shoulder, and his sewing kit is next to it, shut. He sees you look at it, and he doesn't explain.\n\n`;
       if (!state.flags.pair_shield) {
-        t += `"You never asked what the job was for. It was Mira." He says it once, at the floor, and picks up the wafer instead of the needle. "That's the once."\n\n`;
+        t += `Elias: You never asked what the job was for. It was Mira.\n\nHe says it to the floor, and he says it once.\n\n`;
       } else {
-        t += `"I've told you about Mira. I said that I'd say it once."\n\n`;
+        t += `Elias: I've told you about Mira. I said that I'd say it once.\n\n`;
       }
-      t += `He slides the wafer across the table to you. It's a key. "Deck one, aft," he says. "There's a door there that only ever opened to my thumb. Now it opens to that. Tell them or don't, Commander."`;
+      t += `He pushes something across the table. It's a key, as thin as a wafer.\n\nElias: Deck one, aft. There's a door there that only ever opened to my thumb. Now it opens to that as well. Tell the others, or don't. Do you want it?`;
       const close = closingPartnerLine();
-      if (close) t += `\n\n` + close;
+      if (close) t = beforeQuestion(t, close);
       return t;
     },
     get choices() {
       // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
       return [
-        { text: "Take the wafer.", next: afterHour("elias") },
-        { text: "Ask who mends the jacket now.", next: afterHour("elias") }
+        { text: "Take the key.", next: afterHour("elias"), reply: [{ who: "elias", text: `"Good," says Elias. "I was tired of being the only one." He puts out the lamp over the table, so that neither of you has to look at the jacket.` }] },
+        { text: "\"Who mends the jackets now?\"", next: afterHour("elias"), reply: [{ who: "elias", text: `"Nobody," says Elias. After a while he moves the kit an inch nearer to him. He gives you the key first, so that he'll have both hands.` }] }
       ];
     }
   },
