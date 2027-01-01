@@ -22,6 +22,7 @@ let suspendedImagePresentation = null;
 // A rapid second pointer click can hit a newly rendered scene's choice.
 // Keep this presentation-only guard outside run state and save data.
 let lastChoicePointerCommitAt = -Infinity;
+let orderAnsweredAt = -Infinity; // when the screen that a tapped order led to was drawn
 let choiceRenderRevision = 0;
 // SUN-PACED-REVEAL-01: reader preference and the in-scene paragraph reveal.
 // Presentation only, like the tone acknowledgement: never in run state, saves or exports.
@@ -1081,6 +1082,7 @@ function showScene(id, opts) {
         if (!canAffordEffects(c.effects)) return;
         if (pointerClick) lastChoicePointerCommitAt = now;
         makeChoice(c);
+        if (pointerClick) orderAnsweredAt = Date.now();
       };
     }
     choicesEl.appendChild(btn);
@@ -1680,8 +1682,9 @@ function activateGameplayChoice(btn, event) {
   return true;
 }
 
-// An order was tapped a moment ago, so this tap is the second of a double one and reads nothing on. As short as the wait for another order.
-function orderJustTapped() { return Date.now() - lastChoicePointerCommitAt < 400; }
+// An order was tapped a moment ago, so this tap is the second of a double one and reads nothing on. Counted from when the answer
+// is drawn: a slow phone can take longer than the wait to draw it.
+function orderJustTapped() { return Date.now() - orderAnsweredAt < 400; }
 
 function handleGameplayKeydown(event) {
   if (!event || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return false;

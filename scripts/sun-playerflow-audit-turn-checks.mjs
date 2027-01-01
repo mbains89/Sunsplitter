@@ -58,11 +58,17 @@ try {
     return at;
   };
   const shown = () => phone.evaluate(() => [turnAt, turnPages?.length]);
-  const { x, y } = await order(), before = await phone.evaluate(() => state.scene);
-  await phone.touchscreen.tap(x, y);
-  await phone.touchscreen.tap(x, y);
-  assert.notEqual(await phone.evaluate(() => state.scene), before, "the order was given");
-  const [page, pages] = await shown();
+  const { x, y } = await order();
+  // Both taps in one go, and a phone that is slow to draw: how busy this computer is makes no difference.
+  const [given, page, pages] = await phone.evaluate(({ x, y }) => {
+    const draw = makeChoice, before = state.scene, tap = el => el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+    makeChoice = c => { draw(c); for (const from = Date.now(); Date.now() - from < 450;); };
+    tap(document.elementFromPoint(x, y));
+    makeChoice = draw;
+    tap(document.querySelector("#story p:not(.turn-past):not(.turn-ahead)"));
+    return [state.scene !== before, turnAt, turnPages?.length];
+  }, { x, y });
+  assert.ok(given, "the order was given");
   assert.ok(pages > 1, "the answer has pages");
   assert.equal(page, 0, "a double tap passed over the first page of the answer");
   await phone.waitForTimeout(450);
