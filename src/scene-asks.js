@@ -68,7 +68,7 @@ const SCENE_ASKS = {
     { who: "lena", say: "How long has he got?", answer: "Lena: I don't know. Nobody does. He'd tell you that he's fine, and I wouldn't believe him." }
   ],
   act3_reckoning_cut: () => [
-    { who: "jiro", say: "How did you stand it?", answer: "Jiro: I sent the signal every four hours. It gave me something to get up for." },
+    { who: "jiro", say: "How did you stand it?", answer: "Jiro: I took a fix every four hours, and I sent the signal every six. It gave me something to get up for." },
     { who: "jiro", say: "Are you hurt?", answer: "Jiro: My knees. There wasn't anywhere to walk to." }
   ],
   act3_reckoning_briefing: () => [

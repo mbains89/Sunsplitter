@@ -90,7 +90,7 @@ const NIGHT_HOME = {
     mira: `"I'd a button of hers to sew on," says Amara. She opens her hand, and there it is.`
   },
   sela: {
-    lena: `There's yellow paint on Sela's sleeve. "I have done hers," she says. "It is beside the door of medical. You did not ask what I was doing, so I am telling you."`,
+    lena: `There's yellow paint on Sela's sleeve. "I have done hers," says Sela. "It is beside the door of medical. You did not ask what I was doing, so I am telling you."`,
     tomas: `"He said good night to me and to the beans," says Sela. "It was the same voice for both. I was glad of that. I would like you to know what it was that we had."`,
     elias: `"He counted me," says Sela. "Every time that I came through a door, he counted me. I did not like it. Tonight I have come through four doors."`,
     mira: `"There is a circle under her console," says Sela. "I went to see if it was dry. It has been dry for months. I do not know what I expected."`

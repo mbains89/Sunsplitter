@@ -43,8 +43,11 @@ function spokenLine(paragraph, before = "", host = null) {
     // Two men, or two women, in one paragraph: "he" could be either.
     if (new Set(names).size > 1) return null;
     const above = String(before).split("\n\n");
+    const here = names.length;
     while (!names.length && above.length) names = named(above.pop());
     if (new Set(names).size !== 1) return null;
+    // "Amara's in the duct. "That's grand," she says." The name above isn't the speaker if this paragraph has somebody else's name in it, even as an owner.
+    if (!here && [...outside.matchAll(new RegExp(`\\b(${SPEAKER_NAMES})\\b`, "g"))].some(m => m[1] !== names[names.length - 1] && fits(m[1]))) return null;
     who = SPEAKERS[names[names.length - 1]];
   } else if (you) { if (new RegExp(`\\b(${SPEAKER_NAMES})\\b`).test(outside)) return null; who = "you"; }
   else {
@@ -73,7 +76,7 @@ function spokenLine(paragraph, before = "", host = null) {
     else {
       const last = parts[parts.length - 1];
       if (last?.said && new RegExp(`^ ${tag},? $`, "i").test(piece)) { goesOn = true; continue; } // "All of us," you say, "or nobody."
-      const rest = last?.said ? piece.replace(new RegExp(`^ ${tag}([.,])`, "i"), (all, stop) => { if (stop === ".") { last.text = last.text.replace(/,$/, "."); return ""; } return all; }) : piece;
+      const rest = last?.said ? piece.replace(new RegExp(`^ ${tag}([.,])`, "i"), (all, stop) => { if (stop === ".") { last.text = last.text.replace(/,('?)$/, ".$1"); return ""; } return all; }) : piece;
       if (rest.trim()) parts.push({ said: false, text: rest.trim() });
     }
   }

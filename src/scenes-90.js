@@ -183,7 +183,7 @@ Then the lamp goes out. It's the cold that's done it. After that it's a good dea
       if (isAlive("amara")) t += `\n\n"Whose elbow is that?" says Amara's voice.`;
       if (isAlive("elias")) t += `\n\n"Mine," says Elias's.`;
       if (isAlive("lena")) t += `\n\n"If anyone gets pregnant tonight, I'm not delivering it," says Lena's.`;
-      if (isAlive("sela")) t += `\n\nThey've put Sela in the middle. "I do not need the middle," she says. Then her teeth start again, and ${isAlive("lena") ? `Lena says, "Good girl," as if she'd won something` : `everybody lies there and listens to them, and is glad`}.`;
+      if (isAlive("sela")) t += `\n\nThey've put Sela in the middle. "I do not need the middle," says Sela. Then her teeth start again, and ${isAlive("lena") ? `Lena says, "Good girl," as if she'd won something` : `everybody lies there and listens to them, and is glad`}.`;
       t += `\n\nThere's one place left. You've got some choice about where it is.`;
       return t;
     },

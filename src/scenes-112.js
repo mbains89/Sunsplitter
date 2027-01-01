@@ -62,6 +62,7 @@ You stay. It takes twelve minutes.`,
   },
 
   event: {
+    head: "Main corridor | The crew want five things, in writing || What do you tell them?",
     image: "images/corridor_pressure_3.jpg",
     text: () => `There's a sheet of paper under your door. WE THE CREW, it says at the top. Then it has numbers.
 

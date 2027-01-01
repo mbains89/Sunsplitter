@@ -670,6 +670,12 @@ const SCENE_HEADS = {
   aboard_birthday: "Your cabin | They've picked you a birthday || What do you do about the birthday?",
   aboard_told: "A few weeks later | An old story, told again || What do you tell them?",
   child_coming: "Medbay | There's going to be one more of you || What do you do first?",
+
+  // SUN-WHOLE-RUN-SLIPS-01: screens that came up with nothing over them. The Commander's old life (src/scenes-110.js to 114) has a line of its own for each past.
+  get event_before() { const past = before(); return past ? past.event.head : "Main corridor | Something from your old life || What do you do?"; },
+  before_late: "Somebody knows about your old life || What do you do?",
+  pair_shield_cold: "The watch board | Elias stays behind after his report",
+  sunlamp_late: "Sela and Mira, and the yellow light || What do you say?"
 };
 
 // { place, title, ask } for a scene, or null. A line with no bar is a title by itself.
