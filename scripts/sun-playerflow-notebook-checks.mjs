@@ -25,7 +25,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     resetRunState(); const f = state.flags;
     for (const who of LATE) if (rnd() < 0.7) state.recovered[who] = true;
     f.rourke = one(["stayed", "stopped", "tried", "ignored"]); f.lena_authority = one([true, false, undefined]); f.elias_power = one(["high", "limited", "low"]);
-    f.leadership = one(["together", "hard", "watch", undefined]); f.crisis = one(["cut", "vent", "self", "lent"]); f.vault_sacrifice = one(["living", "future", "split"]);
+    f.leadership = one(["together", "hard", "watch", undefined]); f.crisis = one(["cut", "vent", "self", "lent"]); f.vault_sacrifice = one(["living", "future", "split", "behind"]);
     f.sela_attention = one(["ignored", "present", undefined]); f.planet = one(["committed", "deferred", undefined]); if (rnd() < 0.3) f.tomas_scapegoated = true;
     kill("rourke", "test"); if (f.crisis === "vent") for (const who of ["amara", "sela"]) kill(who, "test"); // venting kills them
     for (const who of WHO) { if (rnd() < 0.25 && isAlive(who)) kill(who, "test"); state.trust[who] = Math.floor(rnd() * 100); state.affinity[who] = Math.floor(rnd() * 60); if (rnd() < 0.2) state.romance[who] = true; if (rnd() < 0.15) state.promises[who] = "broken"; }

@@ -854,7 +854,7 @@ function endingLaterText(later) {
 function buildShipAfterText({ reckon = true, vault = true } = {}) {
   const f = state.flags;
   const lines = [
-    reckon && (smallRoomLine() || {
+    reckon && (swapEndingLine(vault) || smallRoomLine() || { // swap: SUN-CHANGE-PLACES-01
       public: `The benches in the common area still face the way they did when you read out the costs. Nobody has turned them back.`,
       suppress: `Nobody speaks of the crisis. That was your order, and it has outlasted the reason for it.`,
       memory: new Set(state.dead).size === 1 ? `${crewFirstName(state.dead[0])}'s name hangs where the whole ship passes, in somebody else's handwriting. Nobody has edited it.`
@@ -873,6 +873,7 @@ function buildShipAfterText({ reckon = true, vault = true } = {}) {
         : `The yellow circles are still up, where anybody could count them. There's usually somebody sitting by number nine. Sela's pigment is on the deck there, and nobody has opened it.`
     }[f.sun_doctrine],
     vault && state.flags.vault_sacrifice !== "living" && sideSaidLine(), // once it has been cut loose there has been a next time
+    vault && behindEndingLine(), // SUN-BEHIND-VAULT-01
     crisisAfterLine(false, vault)
   ].filter(Boolean);
   return lines.length ? `${lines.join(" ")}\n\n` : "";

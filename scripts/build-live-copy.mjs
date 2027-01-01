@@ -5,7 +5,8 @@
 // The repository stays as it is written, and still runs as it is: this is only for a deploy (Manraj, 2026-12-30, L-101 and L-102).
 // Taken out of src/, css/ and sw.js: comments, and the spaces that lines begin with. No name, string or line of the story is
 // touched. Every script is read again afterwards, and has to come to the same words in the same order as the original.
-// Then the scripts of src/ go into one file, src/game.js, in the order that index.html loads them.
+// Then the scripts of src/ go into one file, src/game.js, in the order that index.html loads them, and the styles into the page itself:
+// nothing can be shown before the last stylesheet is there, and that one came after the whole of game.js (SUN-FIRST-SCREEN-01, L-123).
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -52,6 +53,14 @@ export function joinScripts(page, read) {
   return { page: joined, files, code: files.map(read).join(";\n") };
 }
 
+export function joinStyles(page, read) {
+  const run = page.match(/(?:<link rel="stylesheet" href="css\/[^"]+">\s*)+/)?.[0] || "";
+  const css = [...run.matchAll(/href="(css\/[^"]+)"/g)].map(m => read(m[1])).join("\n").replaceAll('url("../', 'url("');
+  const joined = page.replace(run, () => `<style>\n${css}</style>\n`);
+  if (!css || /rel="stylesheet"/.test(joined) || /<\/style/i.test(css) || /@import|url\((?!"fonts\/)/.test(css)) throw new Error("the styles don't go into the page");
+  return joined;
+}
+
 export function buildLiveCopy(target, commit = "HEAD") {
   if (existsSync(target) && readdirSync(target).length) throw new Error(`${target} is not empty`);
   mkdirSync(target, { recursive: true });
@@ -65,8 +74,8 @@ export function buildLiveCopy(target, commit = "HEAD") {
   parseScript(code);
   for (const file of files) rmSync(join(target, file));
   writeFileSync(join(target, "src/game.js"), code);
-  writeFileSync(join(target, "index.html"), page);
   for (const file of readdirSync(join(target, "css"))) change(join("css", file), lightStyle);
+  writeFileSync(join(target, "index.html"), joinStyles(page, file => readFileSync(join(target, file), "utf8")));
   // Netlify's own builds are switched off by this line; a deploy that somebody asked for must not be.
   change("netlify.toml", text => text.replace(/^ *ignore = .*\n/m, ""));
 }
