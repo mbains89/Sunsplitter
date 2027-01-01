@@ -24,7 +24,8 @@ function noteChoiceMade(from) {
     return `<span class="effect-${by > 0 ? "pro" : "con"}">${by > 0 ? "+" : "\u2212"}${Math.abs(by)}${key === "embryos" ? "%" : ""} ${CHOICE_MADE_STATS[key]}</span>`;
   });
   // SUN-GEMINI-FULL-04: the order's own numbers, as its button had them, and apart from them what the way to this screen has cost.
-  const numbers = movedNumbers(statsBefore, ordered), then = movedNumbers(ordered, stats);
+  const numbers = movedNumbers(statsBefore, ordered), then = movedNumbers({ ...ordered, survivors: Math.max(ordered.survivors, stats.survivors) }, stats); // who was fetched is for the scene to say
+  const worn = wearsAt(state.scene) && Object.keys(CHOICE_MADE_STATS).every(key => stats[key] === ordered[key] || ["integrity", "supplies"].includes(key) && stats[key] < ordered[key]); // SUN-NEW-PLAYERS-01: not the order's doing
   // What the others think of you can wait then too. It's on their pages.
   const people = LIVING_CREW_KEYS.filter(who => !turnLost && isAlive(who) && felt[who].by !== feltBefore[who].by).map(who => {
     const way = felt[who].by > feltBefore[who].by ? "warmer" : "colder", name = crew[who].first, words = felt[who].is !== feltBefore[who].is ? `${OPINION_WORDS[felt[who].is]} now` : way; // SUN-OPINIONS-01
@@ -36,7 +37,7 @@ function noteChoiceMade(from) {
   const box = document.createElement("div");
   box.id = "choice-made";
   const words = chosen.startsWith('"') ? chosen.replace(/^"([^"]*)"$/, "$1") : turnOn() ? turnOrder(chosen)[0] : chosen;
-  box.innerHTML = (chosen ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(words)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "") + (then.length ? `<div class="moved then"><span>Since then:</span>${then.join("")}</div>` : "");
+  box.innerHTML = (chosen ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(words)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "") + (then.length ? `<div class="moved then"><span>${worn ? "Wear and meals since then:" : "Since then:"}</span>${then.join("")}</div>` : "");
   text.prepend(box);
   box.querySelectorAll("[data-crew]").forEach(button => { button.onclick = event => { event.stopPropagation(); openCrewSheet(button.getAttribute("data-crew")); }; });
 }
@@ -45,8 +46,8 @@ function noteChoiceMade(from) {
 // until the reader has gone on from it, and the run then opens on it again. Only there: never in the save, and read by no scene.
 let answerNow = null; // { scene, made, still }: the last order, as makeChoice carried it out
 function answerUnread() {
-  const page = turnPages?.[turnAt], made = answerNow?.scene === state.scene && answerNow.made;
-  if (!made || !page || !page.answer && !page.els.some(el => el.id === "choice-made")) return null;
+  const made = answerNow?.scene === state.scene && answerNow.made;
+  if (!made || !turnPages?.slice(turnAt).some(page => page.answer || page.els.some(el => el.id === "choice-made"))) return null; // a new picture can stand before it
   return { s: answerNow.scene, chosen: String(made.chosen), only: made.only, before: made.statsBefore, ordered: made.statsOrdered, felt: made.feltBefore, still: answerNow.still?.source };
 }
 // The same, as it was read back; null if it isn't whole, or belongs to another screen.

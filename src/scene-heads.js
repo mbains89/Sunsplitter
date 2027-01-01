@@ -588,7 +588,7 @@ const SCENE_HEADS = {
 
   // The late alarms
   get act3_lethal_tomas_cost() { return tomasPaysForVault() ? "Emergency | A door is closing on somebody. What do you pay?" : "Emergency | The garden is coming loose. Who pays for it?"; },
-  act3_lethal_tomas_end: "Emergency over | What it cost to save the garden",
+  get act3_lethal_tomas_end() { return state.dying?.tomas === "refused the order and paid for it" ? "Emergency over | Tomas opened the door" : "Emergency over | What it cost to save the garden"; },
   act3_lethal_elias_order: "Emergency | The air is going out. How do you shut the door?",
   act3_lethal_elias_sealant: "Emergency over | You used the last of the sealant",
   act3_lethal_elias_end: "Emergency over | Elias shut the door",

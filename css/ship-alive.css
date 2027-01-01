@@ -10,6 +10,8 @@ button.ship-room { cursor: pointer; }
 .ship-room b { top: 4px; }
 .ship-room small { bottom: 4px; font-weight: 400; color: #c7d6dc; }
 .ship-shut b { color: #b3c1c9; }
+.ship-plain:not(.ship-knocked) b { display: none; }
+.ship-plain.ship-knocked :is(b, small) { left: 4px; font-size: 12px; line-height: 1.1; }
 .ship-gone b { color: #dff2fa; }
 .ship-new b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--gold); vertical-align: 2px; }
 .ship-todo { box-shadow: inset 0 0 0 1.5px var(--gold); }
@@ -37,6 +39,11 @@ button.ship-room { cursor: pointer; }
 .ship-lost::after { box-shadow: inset 0 0 0 1px #7c878f99; }
 .ship-said { position: absolute; z-index: 3; max-width: 230px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--bright); font-size: 14px; line-height: 1.28; box-shadow: 0 3px 14px #000b; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
 .ship-said.ship-on { opacity: 1; }
+.ship-said::after { content: ""; position: absolute; left: calc(var(--at, 50%) - 7px); bottom: -7px; border: solid transparent; border-width: 8px 7px 0; border-top-color: #12161b; }
+.ship-said.ship-under::after { top: -7px; bottom: auto; border-width: 0 7px 8px; border-bottom-color: #12161b; }
+.ship-said.ship-beside::after { left: auto; right: -7px; top: calc(50% - 7px); bottom: auto; border-width: 7px 0 7px 8px; border-color: transparent transparent transparent #12161b; }
+.ship-speaks { z-index: 4; }
+.ship-speaks .face-crop { filter: brightness(1.35); }
 .ship-said b { color: var(--gold); font-weight: 600; }
 .ship-in > .ship-said { opacity: 0; }
 
@@ -90,9 +97,17 @@ button.ship-room { cursor: pointer; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p.free-warns { -webkit-line-clamp: none; color: #ffb4a2; } /* what happens at ten is never cut short */
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text:has(> .free-warns) p:not(.free-warns) { display: none; }
+/* SUN-TOLD-WHOLE-01: nor is what comes back of something you said; the ship makes room for it. Where there isn't the height (a small phone, large text) it stays at two lines and a tap. */
+@media (min-height: 601px) {
+  html:not([data-text-size="larger"], [data-text-size="largest"]) #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p.free-told { -webkit-line-clamp: 8; }
+}
 /* Three lines in all, whatever the scene has to say. A tap shows the rest. */
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty) ~ p { display: none; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty):has(~ p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))::after { content: " …"; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text.ship-cut p:not(.ship-short) { display: none; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text.ship-cut p.ship-short { display: -webkit-box !important; -webkit-line-clamp: 4; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text.ship-cut p.ship-short::after { content: none; }
+.scene-text p.ship-short > b { color: var(--gold); font-weight: 600; }
 #app.turning.free-time #main.ship-read .scene-text { max-height: 60dvh; overflow-y: auto; }
 #app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; } /* over the three lines above: unseen, they pushed the way out under the edge */

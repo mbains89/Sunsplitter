@@ -47,6 +47,10 @@ const errors = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   state.cohesion = 40; if (!statPanelHtml("cohesion").includes("they split up")) errors.push("the menu doesn't say that they split up");
   // The vault, with a crew that has nothing left to give.
   for (const cohesion of [0, 5, 60]) { start({ stats: { cohesion } }); const list = weighedChoices("vault_sacrifice", scenes.vault_sacrifice.choices), save = list.find(c => c.flag.vault_sacrifice === "future"); if (!choiceIsOpen(save) || (save.effects.cohesion || 0) !== -Math.min(cohesion, -BIG_NUMBERS.vault_sacrifice.future[1])) errors.push("the vault at " + cohesion + ": " + JSON.stringify(save.effects)); }
+  // SUN-KEPT-PROMISES-01: a button that says what the ship gets or gives up has a number, in a run that plays by the big ones.
+  const KEPT = { turn_over: ["Stop hard", "Stop gently"], favor_mira: ["Open it"], dawn_loose: ["Strip it first"], tug_trunks: ["Open them"], left_crate: ["Plant them"], list_boat: ["Take the coat"], trouble_beacon: ["Pull its cell"], farewell: ["Give each", "Keep the boots"],
+    circle_table: ["Open the good stores"], still_green: ["The vault", "The plate", "The food"], outside_hull: ["All nine", "The four", "The two"], trouble_drums: ["net"] };
+  for (const [id, words] of Object.entries(KEPT)) { start(); const all = scenes[id].choices, list = weighedChoices(id, all); for (const word of words) { const c = list.find(c => c.text.includes(word)); if (!c || !c.effects || !(c.effects.integrity || c.effects.supplies)) errors.push(id + ": " + word + " promises, and moves nothing"); } }
   return [...new Set(errors)]; })())`, 60_000));
 assert.deepEqual(errors, []);
 console.log("SUN-FAIR-NUMBERS-01 PASS — the crew and the landing are each warned of once, in time, by somebody alive, and the vault is never shut to you for want of a happy crew.");

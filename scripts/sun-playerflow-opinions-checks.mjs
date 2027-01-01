@@ -34,9 +34,9 @@ for (const d of door) {
   assert.equal(/one more/.test(d.text), level === "trusts", `${d.at}: he speaks of the cartridge`);
   if (level === "wary") {
     assert.ok(d.ways, `${d.at}: his refusal leaves only his death`);
-    assert.ok(d.shut.includes("Elias won't do this for you."), `${d.at}: nothing says that he won't`);
+    assert.ok(d.shut.includes("Elias is wary of you, and won't do this."), `${d.at}: nothing says that he won't`);
     if (!d.inside) assert.ok(!d.sends && /I'm not going in there on your word/.test(d.text) && !/, or me\?/.test(d.text), `${d.at}: he can be sent in`);
-  } else assert.ok(!d.shut.includes("Elias won't do this for you."), `${d.at}: he refuses, and he isn't wary`);
+  } else assert.ok(!d.shut.includes("Elias is wary of you, and won't do this."), `${d.at}: he refuses, and he isn't wary`);
 }
 assert.deepEqual(new Set(door.map(d => d.inside)), new Set([true, false]), "only one of the two alarms was tried");
 
@@ -131,7 +131,7 @@ for (const l of last) {
   assert.equal(l.why, l.no.length > 2 ? "willing" : null, `${l.at}: Landfall is stopped by ${l.why}`);
   assert.equal(l.ending, l.no.length <= 2, `${l.at}: the gate`);
   assert.ok(l.hold, `${l.at}: the order for the planet is gone`);
-  assert.equal(/It would be a heading, and not a landing/.test(l.text), l.no.length > 2, `${l.at}: what the order can end in`);
+  assert.equal(/So the ship can get there, and it can't land/.test(l.text), l.no.length > 2, `${l.at}: what the order can end in`);
   assert.equal(l.ask?.say === "Why won't you?", l.no.length > 0, `${l.at}: asking why`);
   for (const name of l.names) { assert.ok(l.text.includes(name), `${l.at}: ${name} says nothing about it`); assert.ok(l.line.includes(name), `${l.at}: ${name} isn't in the ending`); }
 }

@@ -118,7 +118,8 @@ const SHIP_TOGETHER = [
 // Which room a door leads to, where the sound of its scene (SOUND_BED_BY_SCENE) doesn't say, or says another than its words do.
 const SHIP_DOOR_AT = {
   bond_tomas: "galley", share_mira: "bridge", pair_grudge_settle: "vault", pair_seal_ledger: "vault", pursuit_mira: "engine", tune: "vault", cold_water: "engine", quiet_sela: "vault", red_light_after: "vault", filters_stencil: "vault",
-  words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden"
+  words: "bridge", offshift_mira: "engine", warmth_meal: "garden", warmth_music: "berths", warmth_laughter: "medbay", outside_lock: "suits", drift_bell: "vault", jar: "berths", jar_open: "berths", confession: "galley", pot: "garden", pot_up: "garden",
+  quarrel_vess: "berths", mend_mira: "berths", close_mira_late: "berths", mend_sela: "galley", close_sela_late: "galley"
 };
 // What somebody is doing, where the door itself says something else than their line for the room would.
 const SHIP_DOOR_LINE = {
@@ -128,7 +129,13 @@ const SHIP_DOOR_LINE = {
   // src/hangouts-two.js
   plaster_lena: `She's stirring a bucket, and looking round for somebody to use it on.`, boots_elias: `He has two pairs of boots on the table. One pair's yours.`, juggle_mira: `Something's going up and down over her head. She isn't looking at it.`,
   hide_tomas: `He's in the corridor, with his hands over his eyes. He's counting.`, leaves_amara: `She has a teapot, and she's looking for somebody to drink it.`, blind_jiro: `He's in the corridor, with a tea towel over his eyes. He's walking into a wall, politely.`,
-  shirt_sela: `She's sitting in front of an open trunk. She hasn't touched anything.`, tea_vess: `She's putting a cloth on a tray. She's measuring how far it hangs down.`
+  shirt_sela: `She's sitting in front of an open trunk. She hasn't touched anything.`, tea_vess: `She's putting a cloth on a tray. She's measuring how far it hangs down.`,
+  // Over a button that says where she is, or what she's holding, and where the same scene has a second button, over either.
+  date_amara: `She isn't working. She has somewhere to show you.`, date_vess: `She's up to something, and she's very bad at hiding it.`, date_sela: `She has put out two chairs, and she's waiting.`,
+  quarrel_vess: `She's sitting on the floor, by your hatch.`, quarrel_mira: `She's in her boots, and she has her arms folded.`, quarrel_amara: `She has a pin in her mouth, and your jacket over her arm.`,
+  mend_mira: `She's outside your hatch, with a list. It has forty-one lines on it.`, mend_vess: `She's at your hatch, with your headset in her hand.`, mend_sela: `She's at the table, on your side of it.`,
+  close_mira_late: `She has a graph rolled up under her arm.`, close_sela_late: `She's still at the table, with her bowl in front of her.`, offshift_elias: `He's at your hatch. He has knocked twice.`,
+  ladle: `She has something behind her back.`, mugs: `She has a mug in her hand, and she's looking at you.`
 };
 const SHIP_BED_AT = { relay: "bridge", corridor: "berths" };
 

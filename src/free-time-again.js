@@ -81,7 +81,7 @@ const HANG_NOW = {
     ["lost", lastLost, `Lena has put NAME's chart away. She hasn't shut the drawer yet.`],
     ["wary", () => isWary("lena"), `Lena: I haven't forgiven you. Come in anyway. I'm sick of my own company.`],
     ["ring", flagIs("crisis", "vent"), `Lena: I can still hear that ring when it's quiet. So let's not have it quiet.`],
-    ["gap", gapOnes, `Lena: You put us all in a row behind the vault. Four people have asked me if snoring is an illness. I've written it down as one.`],
+    ["gap", gapOnes, `Lena: You put us all in a row behind the vault. Everybody has asked me if snoring is an illness. I've written it down as one.`],
     ["cold", coldOnes, `Lena still has two jumpers on, from when the power went to the vault and not to the berths. She looks at you, and she does up another button.`],
     ["warm", warmOnes, `Lena: Everybody's got pink fingers again. That was your doing, with the heat. I've written it down as treatment.`],
     ["keys", keysWithElias, `Lena: You gave Elias the keys to the guns. So I've counted the dressings. That isn't a joke.`],
@@ -120,7 +120,7 @@ const HANG_NOW = {
     ["planet", flagIs("priority", "planet"), `Mira: You picked a planet before I'd mended the ship. I've mended some of it. You can look, if you don't touch.`]
   ],
   tomas: [
-    ["lost", lastLost, `Tomas: I said good night to NAME last night, out of habit. I don't think that I'll stop.`],
+    ["lost", () => diedAtTomasTable().includes(lastLost()), /* not for somebody he never met */ `Tomas: I said good night to NAME last night, out of habit. I don't think that I'll stop.`],
     ["wary", () => isWary("tomas"), `Tomas: Commander. I'll be honest with you, I nearly asked you to come another day. Then I thought, no.`],
     ["blame", () => !!state.flags.tomas_scapegoated, `Tomas: Some of them still say that the garden was my doing. You let them. I'd like an hour off from it.`],
     ["ring", flagIs("crisis", "vent"), `Tomas: I say a few words for the lower ring every morning. I don't say them at you. I wanted you to know that.`],

@@ -103,7 +103,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   const remains = crewEpilogues();
   const para = name => remains.find(p => p.startsWith(name)) || "";
   row.chain = { chain, jc: state.flags.junctionChoice, lastHour: lastPrivateHour(),
-    vessLast: para("Vess").includes("The last private hour of the run was hers."),
+    vessLast: para("Vess").includes("had your last free hour, and then you went and stayed with her."), // SUN-COURSE-SAID-01: the pick is named too
     lenaLast: para("Lena").includes("The last private hour of the run was hers."),
     jiroLast: para("Jiro").includes("The last private hour of the run was his.") };
   // 4b. A declined late hour is still the last hour spent; each later late hour opens later (Myth read).
