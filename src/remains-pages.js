@@ -35,7 +35,8 @@ function turnRemainsTo(page) {
 }
 function remainsNext() {
   const pages = remainsPages(), n = pages.findIndex(page => page.id === remainsAt);
-  if (n === pages.length - 1) { if (Date.now() - remainsTurnedAt > 400) playAgain(); } // not by the second tap of two on Next, which turned to this page
+  if (n === pages.length - 1 && Date.now() - remainsTurnedAt < 400) return; // the second tap of two on Next, which turned to this page
+  if (n === pages.length - 1) playAgain();
   else turnRemainsTo(pages[n + 1]);
 }
 function remainsBack() {
