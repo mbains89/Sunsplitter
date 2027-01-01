@@ -122,7 +122,8 @@ const NIGHT_CLUES = {
     missed: `Jiro had a sighting tube pointed at the ship. You didn't ask him what for.`,
     not: { wreck: `Nobody lights a lamp for wreckage.`, ship: `Then who lit the lamp?`, crew: `Somebody aboard lit a lamp. That isn't the same thing.` } }
 };
-const NIGHT_IDS = Object.keys(NIGHT_CLUES);
+// In the order that saves have had them in since the first version: a list in any other order is refused. Which comes first in a run is for NIGHT_PARTS.
+const NIGHT_IDS = ["twelve", "buckle", "hold", "key", "bunks", "light", "push", "line", "paint", "lamp"];
 // A run is given the first of each list that no run has found yet. One that the last run was given and never came to lets the
 // others go first, so that a player who never takes Vess aboard is not given her clue in every run, and nothing else. One that was
 // on the screen and not looked at comes again: the end of the run has said that it was there.
