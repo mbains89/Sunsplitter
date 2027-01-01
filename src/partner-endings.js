@@ -71,15 +71,15 @@ const SHARED_DATE = {
 };
 function sharedEndingLine(near, title = "") {
   const quiet = title === "The Quiet Ship"; // nobody there has a "now"
-  const f = state.flags, cold = CLOSE_PARTNERS.find(who => state.romance[who] && isAlive(who) && state.promises[who] === "broken" && (quiet || !(near && near.who === who)));
+  const f = state.flags, cold = CLOSE_PARTNERS.find(who => state.romance[who] && isAlive(who) && (state.promises[who] === "broken" || who === "sela" && f.sun_doctrine === "scrubbed") && (quiet || !(near && near.who === who)));
   if (cold) return `${coldOpening(cold)} ${coldReason(cold)}`;
   if (!near || near.away || !near.partner || !state.romance[near.who]) return "";
   const who = near.who, name = crewFirstName(who), arc = arcOf(who);
   if (f.press && f.press_who === who) return {
-    sent: `You sent ${name} in for the worst hour, and you waited outside.`,
-    spared: `You kept ${name} out of the worst hour, and you sent somebody else.`,
-    self: `You took the worst hour yourself, with ${name}'s name already down for it.`
-  }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` The two of you walk round that, very politely.`));
+    sent: `There was one job that nobody could do without getting hurt. You sent ${name}, and you waited outside.`,
+    spared: `There was one job that nobody could do without getting hurt. It should have been ${name}'s, and you sent somebody else.`,
+    self: `There was one job that nobody could do without getting hurt. ${name}'s name was down for it, and you went yourself.`
+  }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` It's the one thing that the two of you don't talk about.`));
   if (quiet) return "";
   if (arc.quarrel && arc.mend) return ["made", "hers"].includes(arc.mend) ? SHARED_QUARREL[who] : `You and ${name} had one real quarrel, and you never finished it. You've both got very good at going round it.`;
   return f[`date_${who}`] && SHARED_DATE[who] ? (secondDate(who)?.shared || SHARED_DATE[who])() : "";
@@ -108,7 +108,7 @@ const NOT_NAMED = {
   elias: [`Elias still checks the doors at midnight, and then he checks them again.`, `Elias counts everybody out through the hatch, and then he counts them all back in.`],
   mira: [`Mira has found something that hums, and she's taking it apart.`, `Mira still wakes up at night, because nothing is humming.`],
   tomas: [`Tomas still puts out one bowl more than he needs, in case.`, `Tomas has soup on. He says that it's the best soup on the planet.`],
-  amara: [`Amara sings in the growing bay, with the door open.`, `Amara keeps some of the ground in a jar, and she talks to it.`],
+  amara: [() => state.flags.breath_answer === "garden" ? `Amara goes in and out of the empty growing bay with a twist of seed in her pocket. She's choosing where to start.` : `Amara sings in the growing bay, with the door open.`, `Amara keeps some of the ground in a jar, and she talks to it.`],
   jiro: [`Jiro reads out the position every four hours, whether or not anybody has asked.`, `Jiro writes down the position every four hours. It's always the same, and he's always pleased.`],
   sela: [`Sela lights the lamp at yellow, and people stop on their way past.`, `Sela takes her lamp out at yellow, and sets it down on the ice.`],
   vess: [`Vess reads the log out at night, and there's always somebody who says good night back.`, `Vess still does the log. She puts the weather in it now, because there is some.`]
@@ -118,5 +118,5 @@ function notNamedLine(title, text) {
   const missing = Object.keys(NOT_NAMED).filter(who => isAlive(who) && !text.includes(crewFirstName(who)));
   if (!missing.length) return "";
   if (title === "The Way Back") return `${namesOf(missing)} ${missing.length > 1 ? "have" : "has"} been up here since the last watch. Nobody could sleep.`;
-  return missing.slice(0, 3).map(who => NOT_NAMED[who][title === "Landfall" ? 1 : 0]).join(" ");
+  return missing.slice(0, 3).map(who => keptLine(who) || [NOT_NAMED[who][title === "Landfall" ? 1 : 0]].map(line => typeof line === "function" ? line() : line)[0]).join(" ");
 }
