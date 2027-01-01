@@ -319,6 +319,14 @@ function paintShipBoard() {
 
 // ─── An emergency begins in its room ───
 
+// Whoever is aboard runs for it. Who doesn't fit in there any more is next door, on the nearest deck that has room.
+function shipRunTo(at, many) {
+  const rects = shipRects(shipWhere(() => [])), decks = SHIP_DECKS.map(([place]) => place), far = place => Math.min(...at.map(one => Math.abs(decks.indexOf(one) - decks.indexOf(place))));
+  const fits = place => Math.max(1, Math.floor(rects[place].w / 0.118)), to = [];
+  for (let n = 0; to.length < many && n < 8; n++) for (const place of at) if (n < fits(place)) to.push(place);
+  for (const place of decks.filter(one => !at.includes(one)).sort((a, b) => far(a) - far(b))) for (let n = 0; n < fits(place); n++) to.push(place);
+  return to.slice(0, many);
+}
 // Over the screen that it leads to, which is there already, once the answer to the last order has been read. Not on Continue, and not for
 // somebody who has asked for less motion.
 let shipAlarmAt = ""; // the scene that was walked into, until it has been seen to
@@ -333,9 +341,8 @@ function shipAlarm() {
   plan.insertAdjacentHTML("beforeend", people.map(who => `<span class="ship-one" data-who="${who}" data-place="${where[who].place}">${faceCrop(who)}<b>${crew[who].first}</b></span>`).join(""));
   canvas.className = "moving-light"; plan.prepend(canvas); shipCompose(canvas, where);
   app.append(box);
-  // Whoever is aboard runs for it. Nobody is in the way of anybody: it's the same number to a room, or nearly.
   shipStand(plan, where);
-  people.forEach((who, n) => plan.querySelector(`[data-who="${who}"]`).setAttribute("data-place", at[n % at.length]));
+  shipRunTo(at, people.length).forEach((place, n) => plan.querySelector(`[data-who="${people[n]}"]`).setAttribute("data-place", place));
   setTimeout(() => { if (box.isConnected) shipStand(plan, where, { walk: true, run: true }); }, 350);
   box.onclick = event => { event.stopPropagation(); gone(); };
   setTimeout(gone, SHIP_ALARM_MS);

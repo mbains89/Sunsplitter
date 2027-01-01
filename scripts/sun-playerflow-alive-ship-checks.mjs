@@ -78,6 +78,12 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     if (new Set(rooms).size < rooms.length) say("rooms", "two things to walk in on in one room: " + rooms);
   }
 
+  // An emergency has somewhere for everybody to run to, with the widest and the narrowest rooms.
+  for (const fixed of ["", "surgery-baths-kitchen", "cinema-lathe-baths"]) for (const [id, at] of Object.entries(SHIP_ALARMS)) {
+    start({ fixed }); const to = shipRunTo(at, 8);
+    if (to.length !== 8 || !at.every(place => to.includes(place)) || to.some(place => !shipPlaceOpen(place) || to.filter(one => one === place).length > 5)) say(id, "they run to " + to);
+  }
+
   // 5. What a run has left.
   start({ flags: { hangouts: "wrestle_elias-drink_tomas", warmth_music: true } });
   if (shipTraces("galley").length !== 2 || shipTraces("berths").length !== 1 || shipFresh() !== "galley") say("traces", "an evening left nothing");
