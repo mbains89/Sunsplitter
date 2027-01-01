@@ -80,7 +80,7 @@ const HANG_NOW = {
     ["lost", lastLost, `Lena has put NAME's chart away. She hasn't shut the drawer yet.`],
     ["wary", () => isWary("lena"), `Lena: I haven't forgiven you. Come in anyway. I'm sick of my own company.`],
     ["ring", flagIs("crisis", "vent"), `Lena: I can still hear that ring when it's quiet. So let's not have it quiet.`],
-    ["gap", gapOnes, `Lena: You put us all in a row behind the vault. Four people have asked me if snoring is an illness. I've written it down as one.`],
+    ["gap", gapOnes, `Lena: You put us all in a row behind the vault. Everybody has asked me if snoring is an illness. I've written it down as one.`],
     ["cold", coldOnes, `Lena still has two jumpers on, from when the power went to the vault and not to the berths. She looks at you, and she does up another button.`],
     ["warm", warmOnes, `Lena: Everybody's got pink fingers again. That was your doing, with the heat. I've written it down as treatment.`],
     ["keys", keysWithElias, `Lena: You gave Elias the keys to the guns. So I've counted the dressings. That isn't a joke.`],

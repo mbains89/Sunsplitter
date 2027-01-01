@@ -137,6 +137,8 @@ You pull her up and she goes up the wall as if she weighed nothing, strong and q
 Vess thinks about it. "Two out," she says. "Two in."`
 };
 
+// Who could be asked to come.
+function outsideAsks() { return LIVING_CREW_KEYS.filter(who => OUTSIDE[who] && isAlive(who) && !(who === "amara" && state.promises.amara === "broken")); }
 // The person outside with you, or "" when they can no longer be there.
 function outsideCompanion() {
   const who = state.flags.outside_with;
@@ -157,7 +159,7 @@ registerScenes({
       return t;
     },
     get choices() {
-      const opts = LIVING_CREW_KEYS.filter(who => OUTSIDE[who] && isAlive(who) && !(who === "amara" && state.promises.amara === "broken")).map(who => ({
+      const opts = outsideAsks().map(who => ({
         text: `Ask ${crewFirstName(who)}.`, next: "outside_hull", alive: who, flag: { outside_with: who }
       }));
       opts.push({ text: "Not this shift. Leave it on the board.", next: "act3_spine_next", flag: { outside_with: "none" } });
