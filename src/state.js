@@ -492,7 +492,7 @@ function eventHandoff(id) {
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
 //   close_did, quarrel, mend and close_end, joined by "/", while the flags above are the first one's), arc_last (whose door was opened last, or "all" for the hatches where there is more than one of them), arc_home (whose the flags above
-//   are, while a scene of somebody else's is on the screen), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
+//   are, while a scene of somebody else's is on the screen), date_asked (who left the note that the first evening out begins with), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
 //   share_sela ("yes" | "no": Elias, Jiro or Vess has said yes too). landfall_night, circle_evening and turn_watch can be "all". Read by
 //   arcOf, the corridor, romanceOpen, the endings and What Remains.
 // SUN-AN-HOUR-AS-01, src/scenes-127.js, an hour as one of the crew: hour (who), hour_was (last run's, which the draw skips), hour_for
@@ -912,7 +912,7 @@ function runTermsDeath(key) {
 const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 55 };
 const LATE_WEAR_LINES = {
   act3_vault_face: () => inTelling(
-    `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
+    `On the way back up you pass two patched frames and the dry store.`,
     `The frames creak with the cold down here, and there was less on the supper list this week.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(
@@ -920,17 +920,17 @@ const LATE_WEAR_LINES = {
     `There's food all along the corridor, shaken out of the dry store.`,
     `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
-    `The cold has got in behind the dry store as well, and some of the food's gone.`,
-    `There's frost inside the dry store as well, and some of the food's ruined.`,
-    `The next frame along has started to tick. The one after that is where you keep the food.`),
+    `The cold has reached the dry store. Some food's gone.`,
+    `There's frost in the dry store. Some food's ruined.`,
+    `The next frame has cracked. Food's going out through it.`),
   act3_crisis_declare: () => inTelling(
-    `A frame at the bow has already warped, and nobody's going to finish that supper.`,
-    `The heat has got into the dry store. You can smell which crates.`,
-    `A frame at the bow has gone soft already, and the dry store smells wrong.`),
+    `A frame at the bow has warped. Supper's ruined.`,
+    `The dry store's hot. You can smell which crates.`,
+    `A frame's gone soft. The dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
-    `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
-    `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
-    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+    `The pot's smaller, and the hull creaks through supper.`,
+    `The pot's half-empty, and you can hear the hull.`,
+    `There's less soup, more draft, and people are snapping.`)
 };
 
 function wearsAt(id) {

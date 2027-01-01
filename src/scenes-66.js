@@ -61,13 +61,11 @@ registerScenes({
   stop_tender: {
     image: "images/debris_field_3.jpg",
     text: () => {
-      let t = `It is a fuel tender, the kind that never had a crew. It is as big as a house, and most of it is tank. The word NINE is painted down the side in letters taller than you are.
+      let t = `It is a fuel tender, the kind that never had a crew. The word NINE is painted down the side. It left the pads on time, because nobody had told it not to, and it has been trying to make its delivery ever since.
 
-It left the pads on time. On that day everything else went late, or didn't go. This went at six minutes past the hour, because nobody had told it not to, and it has been trying to make its delivery ever since.
-
-The ship's radio clicks on by itself. "Good morning," says the tender. It has a cheerful voice, and somebody recorded it a long time ago. "I have a delivery for the docking ring. For the attention of: M. Rourke. Please sign."`;
+The ship's radio clicks on by itself. "Good morning," says the tender. "I have a delivery for the docking ring. For the attention of: M. Rourke. Please sign."`;
       if (isAlive("elias")) t += `\n\n"He'd have made it wait," Elias says. "He made everything wait until he'd read the form."`;
-      if (isAlive("mira")) t += `\n\n"It won't open the valve without a signature," says Mira. "I could ask it with a saw. We'd lose what's in the tank, and keep whatever is in the walls."`;
+      if (isAlive("mira")) t += `\n\n"It won't open the valve without a signature," says Mira. "Or there's a saw. We'd lose what's in the tank, and keep whatever is in the walls."`;
       else t += `\n\nIt won't open the valve without a signature. The other way in is a saw. That would lose what is in the tank, and keep whatever is in the walls.`;
       return t;
     },

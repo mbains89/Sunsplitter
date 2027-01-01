@@ -16,15 +16,14 @@ registerScenes({
       let t = alone ? (name ? `${name} has come down to the hatch with you. It is the warmest place on the ship, and neither of you will stand close to it.\n\n` : `You come down to the hatch by yourself. It is the warmest place on the ship, and you don't stand close to it.\n\n`)
         : `${state.dead.length > 1 ? "Everyone who is left has" : "They have all"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       // SUN-SIX-SCENES-OUT-01: what custody_onset used to say on a screen of its own.
-      t += `The pipe that takes the heat away is full. The vault is seven degrees over, and it's climbing one a shift. The embryos will just stop being any good, one row after another, starting from the outside.\n\n`;
-      if (isAlive("elias") && state.flags.vault_sacrifice === "living") t += `"You took it off the vault to keep the ring warm, Commander," says Elias. "I pulled the breaker for you. Now they're both warm."\n\n`;
-      if (isAlive("elias") && state.flags.vault_sacrifice === "future") t += `"You put the berths in the dark to keep this cold, Commander," says Elias. "I put the lights out for you. It's warm anyway."\n\n`;
-      if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. I know that it's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. If that's the order, Commander, you'll say it to our faces.\n\n`;
-      if (isAlive("mira")) t += `Mira: Cut the junction outside the hull, and the heat goes out. It's forty minutes' work, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
-      if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It would take two people at the doors, and the doors have one key. That is a fact, Commander. I am not making an offer.\n\n`;
-      t += `Or the outer racks could thaw, and soak it up. What's in them would never be any good again.\n\n`;
-      t += crisisWayLines("custody"); // SUN-CRISIS-BRANCHES-01
-      t += `${isAlive("mira") ? `Mira: ` : ``}The heat has to go somewhere. Where do ${isAlive("mira") ? `we` : `you`} send it?`;
+      t += `The pipe that takes the heat away is full. The vault is climbing a degree a shift. The embryos will just stop being any good, one row after another.\n\n`;
+      if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. It's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. You'll say it to our faces, Commander.\n\n`;
+      if (isAlive("mira")) t += `Mira: I could cut the junction outside. It's forty minutes, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
+      if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It takes two people at the doors, and the doors have one key. I am not making an offer.\n\n`;
+      t += crisisWayLines("custody") || (isAlive("elias") ? { // SUN-CRISIS-BRANCHES-01
+        living: `"You took it off the vault to keep the ring warm, Commander," says Elias. "Now they're both warm."\n\n`,
+        future: `"You put the berths in the dark to keep this cold, Commander," says Elias. "I put the lights out for you. It's warm anyway."\n\n` }[state.flags.vault_sacrifice] || "" : "");
+      t += `${isAlive("mira") ? `Mira: ` : ``}Where do ${isAlive("mira") ? `we` : `you`} send the heat?`;
       return t;
     },
     get choices() {
@@ -69,11 +68,11 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The dump valves open and the ring takes it. Paint lifts off the pipes. The deck is too hot for bare feet, and then for boots. ${nearlyAlone() ? `You carry out what you can hold` : `People carry out what they can hold`}: a blanket, a pan, somebody else's shoes.\n\n`; // SUN-REVIEW-GPT-STORY-01: with one of them left, or none
+      let t = `The dump valves open and the ring takes it. The deck is too hot for bare feet, and then for boots. ${nearlyAlone() ? `You carry out what you can hold` : `People carry out what they can hold`}: a blanket, a pan, somebody else's shoes.\n\n`; // SUN-REVIEW-GPT-STORY-01: with one of them left, or none
       t += ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 ? `The vault stays sealed. It keeps what you'd left it.\n\n` : `The vault stays sealed and whole.\n\n`; // SUN-OPEN-PATHS-01
-      if (nearlyAlone()) return `${t}${lastOne() === "lena" ? `Lena does your hands, and then you do hers. She tells you how, and she doesn't look at you while she does it.\n\n` : ""}You can spend stores and hull margin to make the ring fit to live in. Or you can seal it, and sleep in the corridor, and know why.`;
-      if (isAlive("lena")) t += `Lena has them sitting along the spine with their palms up, and she goes down the row. She does not look at you when she gets to the end of it.\n\n`;
-      t += `You can spend stores and hull margin to treat the burns and make the ring fit to live in. Or you can seal it, and they can sleep in the corridor and know why.`;
+      if (nearlyAlone()) return `${t}${lastOne() === "lena" ? `Lena does your hands, and then you do hers. She doesn't look at you while she does it.\n\n` : ""}Do you make the ring fit to live in, or seal it, and know why?`;
+      if (isAlive("lena")) t += `Lena has them sitting along the spine with their palms up. She does not look at you when she gets to the end of the row.\n\n`;
+      t += `Do you make the ring fit to live in, or seal it, and let them know why?`;
       return t;
     },
     get choices() {
@@ -112,12 +111,12 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand. ${visibleLivingCrewCount() > 1 ? "Up in the berths they don't notice anything." : "Nobody has to be told."}\n\n`;
-      if (isAlive("sela")) t += `Sela mops up the water herself. She won't let it go down the drain. When the bucket's full she stands there and holds it, because she hasn't decided where it ought to go.\n\n`;
-      t += `The number on the board goes down while you watch. It doesn't come back up.`;
+      let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand.\n\n`;
+      if (isAlive("sela")) t += `Sela mops up the water herself. When the bucket's full she stands there and holds it, because she hasn't decided where it ought to go.\n\n`;
+      t += `The number on the board goes down while you watch.`;
       return t + ({ // SUN-WEAKEST-TEN-02
-        tomas: `\n\nTomas: I've brought a towel. I'd like to do the floor by hand, and I'd like to say something while I do it. I've never had to say it for anybody who hadn't been born. Would you stay?`,
-        amara: `\n\nAmara: That's forty liters of clean water, love, and I've beds that would drink it by the morning. I can't make up my mind if it's decent. Is it?`,
+        tomas: `\n\nTomas: I'd like to do the floor by hand, and say something while I do it. I've never had to say it for anybody who hadn't been born. Would you stay?`,
+        amara: `\n\nAmara: That's forty liters of clean water, love, and I've beds that would drink it by the morning. Would it be decent?`,
         lena: `\n\nLena: Somebody signs for a number like that. I've signed for every other one on this ship by myself. I'd sooner not do this one by myself.`
       }[thawAsks()] || "");
     },
@@ -147,8 +146,8 @@ registerScenes({
     },
     text: () => {
       let t = `${pressHands("mira") ? `They've only just bandaged Mira's hands. She takes the bandages off again, because the gloves won't go on over them. ` : ``}Mira goes out by herself, with a cutter and a light. She talks the whole way. It's weld numbers and temperatures, and under that, very quietly, she's counting.\n\n`;
-      t += `It's a perfect cut. There were two ways for the heat to go, and now there will only ever be the one. The hatch has gone cool under your hand before she's back inside.\n\n`;
-      t += `She comes in with one hand held away from her, as if it belonged to somebody else. "The junction's clear," she says. "This hand has stopped reading temperature. I don't think that it will start again. I'm not complaining. I'm telling you what I found."`;
+      t += `It's a perfect cut, and the heat will only ever have the one way to go now. The hatch has gone cool under your hand before she's back inside.\n\n`;
+      t += `She comes in with one hand held away from her. "The junction's clear," she says. "This hand has stopped reading temperature. I don't think that it will start again. I'm telling you what I found."`;
       return t;
     },
     choices: [
@@ -164,8 +163,8 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `${nearlyAlone() ? `There's nobody else left to watch you do it.` : `You do it in front of everybody.`} There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
-      t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
+      let t = `${nearlyAlone() ? `There's nobody else left to watch you do it.` : `You do it in front of everybody.`} There's a second key to the vault, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
+      t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, until the spine gives up its heat.\n\n`;
       t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
       if (state.romance.sela) t += `${nearlyAlone() ? "On the way back up she" : "Later, with no one else in the corridor, she"} adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
@@ -201,7 +200,7 @@ registerScenes({
       }
     },
     text: () => {
-      let t = `The heat goes out of the walls a little at a time. The pipes tick all night.\n\n`;
+      let t = `The heat goes out of the walls a little at a time. The pipes tick all night. `;
       if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. ${!nearlyAlone() ? "The people have burned hands." : lastOneName() ? "You've both burned your hands." : "You have burned hands."}\n\n`;
       else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She goes about with both hands inside her jacket.\n\n`;
@@ -216,13 +215,13 @@ registerScenes({
           state.flags.custody_answer && state.flags.custody_answer !== "shared")
         t += `Before the log closes, Sela speaks to you alone. "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it."\n\n`;
       if (state.promises.tomas === "broken" && isAlive("tomas"))
-        t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says. He hangs the list up again ${nearlyAlone() ? "where you can both see it" : "where everybody can see it"}.\n\n`;
+        t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says.\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
         t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
       t += postsAfterLine(); // SUN-POSTS-01
-      t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. ${nearlyAlone() ? "" : "People go past it all day. "}Nobody puts a hand on it.`
-        : `When you pass the vault hatch, you put your palm on it. ${visibleLivingCrewCount() ? "So does the next person. " : ""}By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
+      t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. Nobody puts a hand on it.`
+        : `By the end of the watch there is a clean patch in the frost on the vault hatch, at about the height of a hand.`;
       return t;
     },
     choices: [

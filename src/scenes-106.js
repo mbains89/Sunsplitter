@@ -72,7 +72,7 @@ They've all looked at you, by now, at least once.`;
 
 "Three minutes," says the voice.` },
         { text: "Find where it's coming from.", next: "ten_zero", effects: { integrity: 3, cohesion: -2 }, flag: { ten: "source" }, lean: { future: 1 },
-          reply: `You follow the wire with your hands, out of the galley and along behind the wall. You find a loose clamp, and a cracked pipe, and you do up the one and tape the other, because you're there. You don't find what the wire goes to.
+          reply: `You follow the wire along behind the wall. You find a loose clamp, and a cracked pipe, and you mend them both. You don't find what the wire goes to.
 
 "Three minutes," says the voice, right next to your ear.` },
         { text: "If there's somebody that you'd rather be with, go now.", next: "ten_zero", effects: { cohesion: 2 }, flag: { ten: "leave" },
