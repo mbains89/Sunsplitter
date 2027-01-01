@@ -1911,11 +1911,11 @@ function eveningSpent() { return eveningCounted() && privateHours() > state.flag
 function eveningFirst(who) {
   return romanceOpen(who) && !(who !== "lena" && state.dying[who]) && !(who === "amara" && state.flags.breath_answer === "garden");
 }
-// Who would open it again. Lena's price is the last treatment, and that is settled before the corridor's evenings begin.
+// Who would open it again. Lena's price is the last treatment. In an older save that was settled before the corridor's evenings began.
 function eveningAgain(who) {
   if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
   if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
-  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
+  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro") && !eventOrderDrawn("act1"))) return false; // SUN-DATE-FIRST-01: her first night comes later now, so her second does too
   if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
   if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
   return !(who === "amara" && bayBare());
