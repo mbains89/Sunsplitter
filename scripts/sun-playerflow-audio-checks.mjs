@@ -44,7 +44,7 @@ function tableChecks(errors, summary) {
   const music = [...tables.close, ...tables.date, ...tables.company, ...tables.far, ...tables.strain, ...tables.play, ...tables.past];
   for (const id of new Set(music.filter((id, i) => music.indexOf(id) !== i))) errors.push(`A: ${id} is in two music tables`);
   for (const id of tables.close) if (!tables.private.includes(id)) errors.push(`A: ${id} has the close cue but no row in PRIVATE_HOURS (src/private-hours.js)`);
-  const story = readdirSync(resolve(ROOT, "src")).filter(f => /^(scenes-\d+|tellings-[\w-]+|first-night|run-dry|weeks|late-alarms)\.js$/.test(f)).map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
+  const story = readdirSync(resolve(ROOT, "src")).filter(f => f.endsWith(".js") && f !== "audio.js" && f !== "voices.js").map(f => readFileSync(resolve(ROOT, "src", f), "utf8")).join("\n");
   for (const [words, touch] of tables.touches) if (!story.includes(words)) errors.push(`A: no scene says "${words}" any more; fix or drop its ${touch} sound in SOUND_TOUCHES (src/audio.js)`);
   // In a conversation the quotation marks and "says Vess" are taken off a line (src/conversation.js), and a sound that waited for them would never come.
   const lost = JSON.parse(game.evaluate(`JSON.stringify(SOUND_TOUCHES.filter(([words]) => ${JSON.stringify(story.split(/\n\s*\n|\\n\\n|`/))}.some(p => {
