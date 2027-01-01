@@ -353,8 +353,7 @@ function buildContentNotice({ commit, tree, root }) {
       supports: ["explicit-sexual-content-nudity-and-sexualized-imagery", "resource-scarcity-and-lethal-decisions"],
       requiredStatements: [
         "Adult sexual content is permanent.",
-        "Named characters die. Deaths stick.",
-        "Resources gate options. Numbers are not decoration."
+        "Named characters die. Deaths stick."
       ]
     },
     {
@@ -899,7 +898,7 @@ function buildPrivateDrafts({ commit, tree, version, root, runtimeFiles, externa
     "",
     "**Long description:**",
     "",
-    "Sunsplitter is a short, grim narrative-survival browser game. You are the Commander of a damaged colonization ark built for thousands; nine people cleared the hatch after Earth failed.",
+    "Sunsplitter is a short, grim narrative-survival browser game. You are the Commander of a damaged colonization ark built for thousands; nine people got aboard after Earth fell.",
     "",
     "The Future and the Living both make demands. Resources gate choices, early orders return later, named characters can die, and the ending reflects the run you actually played.",
     "",

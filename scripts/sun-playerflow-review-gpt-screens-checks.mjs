@@ -64,12 +64,12 @@ else {
     // E, G.
     let page = await open(390, 664, () => { beginFreshCampaign({ persist: true }); });
     const card = () => page.evaluate(() => isTutorialOpen());
-    const order = async () => {
+    const order = async (words = "") => {
       await page.evaluate(() => { for (let i = 0; sceneReveal && i < 40; i++) advanceSceneReveal("story-key"); });
       await page.waitForTimeout(700); // the tap that shows the orders can't press one as well
-      await page.evaluate(() => [...document.querySelectorAll("#choices .choice-btn")].find(b => !b.disabled).click());
+      await page.evaluate(words => [...document.querySelectorAll("#choices .choice-btn")].find(b => !b.disabled && b.textContent.includes(words)).click(), words);
     };
-    await page.evaluate(() => { askForTutorialAgain(); }); await order(); assert.equal(await card(), true, "E: no card");
+    await page.evaluate(() => { askForTutorialAgain(); }); await order("dying man"); await page.evaluate(() => { for (let i = 0; sceneReveal && i < 40; i++) advanceSceneReveal("story-key"); }); assert.equal(await card(), true, "E: no card");
     await order(); assert.equal(await card(), false, "E: the card stays up over the next screen");
     const size = id => page.evaluate(id => parseFloat(getComputedStyle(document.getElementById(id)).fontSize), id);
     const before = await size("crew-sheet-bio"); await page.evaluate(() => document.documentElement.setAttribute("data-text-size", "largest"));

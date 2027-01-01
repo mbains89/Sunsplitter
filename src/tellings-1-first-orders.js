@@ -5,8 +5,8 @@
 Object.assign(TOLD_AGAIN, {
   wake: () => {
     const lena = isAlive("lena") && isAlive("rourke"), elias = isAlive("elias");
-    let t = `You wake up on a cot in the medical bay of the Sunsplitter. She was built to carry thousands of people away from Earth. She left in the night, in a hurry, with nine.`;
-    if (lena) t += `\n\nA man is dying on the next cot. The docking ring tore open, with him in it. Dr. Lena Voss is counting his breaths for him, out loud.
+    let t = `You wake up on a cot in the medical bay${lena ? "" : " of the Sunsplitter"}.`; // the title has just said what ship she is
+    if (lena) t += ` A man is dying on the next one. The docking ring tore open, with him in it. Dr. Lena Voss is counting his breaths for him, out loud.
 
 Lena: This is Rourke. He's got an hour, if I'm lucky. You're awake, so that's one thing.`;
     if (elias) t += `\n\nElias Kane, from security, is at the hatch with his arms folded.
@@ -72,7 +72,7 @@ Mira: Embryos. A hundred and forty thousand and six. The ship was built round th
     const f = state.flags, terms = runTerms();
     const weak = !!(terms && terms.slip.integrity), thin = !!(terms && terms.slip.supplies);
     const n = visibleLivingCrewCount(), lena = isAlive("lena"), elias = isAlive("elias");
-    let t = `Everybody who can stand has come to hear your first order. There ${n === 1 ? "is" : "are"} ${["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][n]}, besides you.${isAlive("rourke") ? "" : ` There's one more behind the door, with a tag on.`}`;
+    let t = `Everybody who can stand has come to hear what you want done. There ${n === 1 ? "is" : "are"} ${["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][n]}, besides you.${isAlive("rourke") ? "" : ` There's one more behind the door, with a tag on.`}`;
     const people = [];
     if (isAlive("amara")) people.push(`Amara Vale, who grows the food, has soil up to her elbows.`);
     if (isAlive("sela")) people.push(`Sela is twenty, and nobody has given her a job. She's painting a yellow sun on the wall.`);
@@ -80,18 +80,15 @@ Mira: Embryos. A hundred and forty thousand and six. The ship was built round th
     if (isAlive("sela")) t += `\n\nSela: It is not a sun. It is a circle.`;
     const life = weak ? "forty-six" : "sixty-two", weeks = thin ? "three" : "five";
     if (isAlive("mira")) {
-      t += `\n\nMira: Drive, none. Life support, ${life} percent. ${f.vault_priority === "living" ? `That's with what you took from the vault. ` : f.vault_priority === "future" ? `The vault has the rest. ` : ``}Food and water, ${weeks} weeks, if nobody enjoys it.
-
-Mira: The breach on Deck 3 is sealed${weak ? `, and it's coming open again at the edges` : `, for now`}. Under Destination there's nothing written.`;
+      t += `\n\nMira: Drive, none. Life support, ${life} percent. ${f.vault_priority === "living" ? `That's with what you took from the vault. ` : f.vault_priority === "future" ? `The vault has the rest. ` : ``}Food and water, ${weeks} weeks, if nobody enjoys it. The breach on Deck 3 is sealed, ${weak ? `and coming open again` : `for now`}. Under Destination there's nothing written.`;
     } else t += `\n\nThe rest of it is on the board: no drive, life support at ${life} percent, and ${weeks} weeks of food if nobody enjoys it. Next to DESTINATION there's nothing written at all.`;
     if (elias) t += `\n\nElias: And nobody's coming to help.${f.elias_power === "high" ? ` My work rota starts in forty minutes.` : f.elias_power === "limited" ? ` I haven't drawn up a rota. I'd like that noticed.` : ``}`;
-    const list = lena && f.lena_authority === true ? `My list's on the medical door. Nobody else had to sign it. ` : lena && f.lena_authority === false ? `My list's on the medical door. I've ruled a line for you to sign on. ` : ``;
     if (terms && terms.promise) {
-      t += `\n\n${lena ? `Lena: ${list}Well? What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
+      t += `\n\n${lena ? `Lena: Well? What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
       if (elias) t += `\n\nElias: That isn't an order, Commander. It's a wish.\n\nYou: Then get it done.`;
       return `${t}\n\nIt gets half a laugh out of somebody at the back, and people stand up a little straighter.\n\n${lena ? `Lena: Good. And what comes first?` : `So what comes first?`}`;
     }
-    return `${t}\n\n${lena ? `Lena: ${list}Well, Commander? What comes first?` : `They're waiting. What comes first?`}`;
+    return `${t}\n\n${lena ? `Lena: Well, Commander? What comes first?` : `They're waiting. What comes first?`}`;
   },
 
   seal_or_food: () => {
