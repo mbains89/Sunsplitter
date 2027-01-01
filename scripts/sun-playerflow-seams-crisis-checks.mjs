@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Where the emergencies, the votes, the last order and the endings meet something else. Drives the real scripts.
 // - Jiro doesn't read out the position, and the days that are left, on the screen where he asks for somebody else to do it.
+// - What ran a ship dry isn't an order that the crew carried the price of.
 // - When the vault has been cut loose, no ending has it still aboard.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -25,6 +26,12 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     start({ final: "turn", turn_stop, hull_end: "jacket", stores_end: "gel" });
     const t = bareShipEndingLine() + OWN_ENDS.tomas.vault;
     is("the vault, " + turn_stop, /The vault has one jacket now|Tomas goes and talks to the vault/.test(t) === (turn_stop !== "vault"));
+  }
+  // An order that the crew carried for you took nothing from the hull, so it isn't what broke it.
+  for (const ask of [true, false]) {
+    start({ hydro: "full", power: "burn", dry_told: "hull" }, { integrity: 4 });
+    runBacklog.entries = [{ s: "hydroponics", t: "", c: ask ? ASK_THE_CREW.hydroponics.text : "Light the whole bay." }];
+    is("what broke the hull, carried " + ask, /light the growing bay/.test(words("dry_hull")) === !ask && words("dry_hull").includes("used up the drive's spare parts"));
   }
   return errors;
 })())`, 120_000));

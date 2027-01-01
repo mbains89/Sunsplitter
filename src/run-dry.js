@@ -80,8 +80,12 @@ const DRY_CAUSES = {
   food: [["crisis", "lent", 12, "spent the stores on getting two people out of the lower ring"], ["signal", "light", 10, "left a week of food out there for a voice on the radio"], ["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["vault_sacrifice", "behind", 10, "let the stores in the ring freeze"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
     ["feedstock", "seal", 8, "sealed the hull with what could have been food"], ["crisis", "self", 8, "used up the stores getting people out of the lower ring"], ["priority", "repairs", 6, "put the repairs first"], ["vault_sacrifice", "future", 6, "kept the vault warm, and let the rest of the ship go short"]]
 };
+// Not when the crew carried the price of it for you (src/ask-the-crew.js): that order took nothing. The Backlog has which of the two it was.
+function dryCarried(flag, answer) {
+  return Object.entries(ASK_THE_CREW).some(([id, ask]) => ask.as({ flag: { [flag]: answer } }) && runBacklog.entries.some(entry => entry.s === id && entry.c === ask.text));
+}
 function dryCause(kind) {
-  const [first, second] = DRY_CAUSES[kind].filter(([flag, answer]) => state.flags[flag] === answer);
+  const [first, second] = DRY_CAUSES[kind].filter(([flag, answer]) => state.flags[flag] === answer && !dryCarried(flag, answer));
   return first ? `\n\nSome of this is your doing. You ${first[3]}${second ? `, and you ${second[3]}` : ``}.` : "";
 }
 
