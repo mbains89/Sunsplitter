@@ -4,6 +4,9 @@
 //   run and left a jacket on the seat. Elias had the gate, and said "Commander?", and you said yes. Sela, Mira and Jiro were on
 //   that bus; Lena, Amara, Tomas and Vess never were. The two growers were at the last stop, and weren't on your list.
 
+// Whoever brings up the ice when Amara and Mira, who do it between them, are both gone.
+function iceFirst(who) { return ["amara", "mira", "sela", "jiro", "tomas", "vess", "elias"].find(isAlive) === who; }
+
 const COAT_SUPPER = `You do it standing up. When you've finished, nobody says anything for a long time. "Can you actually fly one of these?" somebody asks. "No," you say. They think about that. Somebody passes you the salt. "Well, it didn't show," they say.`;
 
 BEFORE.coat = {
@@ -151,11 +154,11 @@ It takes twenty-six hours. You stand at the front the whole way, and hold on to 
 You don't think that a commander has ever said that to them before. It takes them a moment to see that it's a real question.${beforeCrew({
       amara: `"Well," says Amara. "There's the ice."`,
       mira: isAlive("amara") ? `"What ice?" says Mira.` : `"There's some ice," says Mira.`,
-      sela: `"On Deck 3," says Sela, "behind the seal. It was water, when the breach came. I have been going there to look at it."`,
-      jiro: `"How thick?" says Jiro. He has already got his pencil out.`,
-      tomas: `"I've been meaning to say about that ice," says Tomas.`,
-      vess: `"You want to put something hot next to it," says Vess. "I could have told you that. I thought you had a reason."`,
-      elias: `Elias takes the keys to Deck 3 off his belt, and puts them down in the middle of the floor. "It wasn't on anybody's list," he says. "I thought you all knew."`,
+      sela: iceFirst("sela") ? `"There is ice on Deck 3," says Sela, "behind the seal. It was water, when the breach came. I have been going there to look at it."` : `"On Deck 3," says Sela, "behind the seal. It was water, when the breach came. I have been going there to look at it."`,
+      jiro: iceFirst("jiro") ? `"There's ice on Deck 3," says Jiro. "I don't know how thick." He has already got his pencil out.` : `"How thick?" says Jiro. He has already got his pencil out.`,
+      tomas: iceFirst("tomas") ? `"There's ice on Deck 3," says Tomas. "I've been meaning to say."` : `"I've been meaning to say about that ice," says Tomas.`,
+      vess: `"You want to put something hot next to ${iceFirst("vess") ? "the ice on Deck 3" : "it"}," says Vess. "I could have told you that. I thought you had a reason."`,
+      elias: `Elias takes the keys to Deck 3 off his belt, and puts them down in the middle of the floor. "${iceFirst("elias") ? "There's ice behind the seal. " : ""}It wasn't on anybody's list," he says. "I thought you all knew."`,
       lena: `"Eleven tons," says Lena. "I fell over it in the first week. I put it in the accident book. Does nobody read the accident book?"`
     })}
 
@@ -223,8 +226,9 @@ He has a very small piece of paper folded up in his notebook. It's a ticket. It 
   quiet: `At the terminal you used to go down the bus, and wake up the ones who'd dropped off. You look along the blankets. You let them sleep.`,
   ends: {
     told: () => `Everybody aboard knows that you drove the bus. They still call you Commander. You've asked them not to, and they say, "Yes, Commander," and they all mind the step.`,
-    kept: known => known && state.flags.past && state.flags.before_with !== "elias" && isAlive("elias") ? `Two people aboard know who you are, and neither of them has ever mentioned it to the other. They lift their feet up a bit high, that's all, when they come in.`
+    kept: known => known && state.flags.before_told && isAlive("elias") ? `Two people aboard know who you are, and neither of them has ever mentioned it to the other. They lift their feet up a bit high, that's all, when they come in.`
       : known ? `One person aboard knows who you are. They've never said a word about it. They lift their feet up a bit high, that's all, when they come in.`
+      : state.flags.before_told && isAlive("elias") ? `Two people aboard knew who you were, and never said. Only Elias is left now who does. He still looks relieved when you turn round.`
       : `Somebody aboard knew who you were, and never said. There's nobody now who does. You've found that you miss it.`,
     none: () => state.flags.before_told && isAlive("elias") ? `Elias has never told anybody who you are. He still says "Commander" as though he's asking, and he still looks relieved when you turn round.`
       : `Nobody has ever asked. The jacket has got your elbows in it now. Every so often you find that you've turned round, to see who they were talking to, and there's only you.`

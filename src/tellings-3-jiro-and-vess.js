@@ -347,7 +347,7 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen she says something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
     }
     return `${t}\n\n${mira ? `Mira: I haven't touched anything. What do I do?` : `Nobody has touched anything. What do you do?`}`;
   },
@@ -401,8 +401,8 @@ It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd pi
       f.lena_authority === true && `\n\nHer initials go next to it. You'd told her on the first day that she needn't ask, and she isn't asking.`,
       f.lena_authority === false && `\n\nLena: You'd better sign. You've signed for everybody else. If I leave you off mine, it'll look like favoritism.`,
       f.lena_regen && `\n\nLena: I've had the regenerative. It was very good. It got me to about here.`); // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `You could open all of the sterile packs that are left, and build a sealed circuit out of them. I'd work. I wouldn't be well. Or run me off the vault's line, and it can keep ten fewer alive.`
-      : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it can keep ten fewer alive.`}`;
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `You could open all of the sterile packs that are left, and build a sealed circuit out of them. I'd work. I wouldn't be well. Or run me off the vault's line, and it loses one in ten.`
+      : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses one in ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02
   },

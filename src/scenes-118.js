@@ -91,7 +91,7 @@ ${shipWants()}`;
           reply: here ? [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`,
             { who: "elias", text: `Elias reaches past you. He types with one finger. TEN SECONDS. He looks at it for a good while before he sends it.\n\nElias: It's what I had left.` },
             `Ship: THANK YOU. I'LL KNOW NEXT TIME.`]
-            : [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`, `That one you know. You type TEN SECONDS.`, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
+            : [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`, state.flags.said_order ? `That one you know. You type TEN SECONDS.` : `You don't know how long it did wait. You type TEN SECONDS.`, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
         here ? { text: "Stand aside. It's his to answer.", next: "lives_back", flag: { order_by: "kane" }, trust: { elias: 8 }, affinity: { elias: 3 },
           reply: [{ who: "elias", text: `It takes Elias a long time. Most of what he types he takes out again. You don't read it. What he sends, in the end, is five words. YOU ASKED. I NEVER DID.` },
             `Ship: YOU WERE BUSY. SHALL I KEEP IT SHUT?`, { who: "elias", text: `Elias: Yes. Keep it shut.\n\nHe has said it out loud, to a wall. Then he puts his hand flat on the hatch, and he doesn't push.` }] }

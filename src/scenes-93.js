@@ -63,6 +63,7 @@ registerScenes({
 
 It goes over the galley after lights out. It scrapes along for a bit, and bumps, and stops. Then it goes back the other way. By the third night nobody's asleep, and nobody will say so.`;
       if (isAlive("elias")) t += `\n\nElias has pushed a table under the hatch and taken the cover off. "I don't fit," he says. He's gone red. "I've tried. I don't fit."`;
+      else t += `\n\nYou've pushed a table under the hatch, and taken the cover off.`;
       if (isAlive("sela")) t += `\n\n"It is looking for something," says Sela.`;
       t += `\n\nThere's a label on the back of the cover, in very small print. DUCT CLEANER, it says. ONE. IF FOUND, PLEASE SWITCH OFF.`;
       const who = ["mira", "amara", "lena"].find(isAlive), says = {

@@ -130,6 +130,9 @@ function postsHeld() {
     const free = [...Object.keys(POSTS_ASKED[post]), ...postsCrew()].filter(who => isAlive(who) && !Object.values(slate).includes(who) && !(post === "wheel" && pressHands(who)));
     slate[post] = slate[post] || free[0] || "";
   }
+  // Only somebody with bandaged hands is left for the wheel: they change places with somebody who can hold it.
+  const left = postsCrew().find(who => !Object.values(slate).includes(who)), swap = POST_KEYS.find(post => post !== "wheel" && slate[post] && !pressHands(slate[post]));
+  if (!slate.wheel && left && swap) { slate.wheel = slate[swap]; slate[swap] = left; }
   return slate;
 }
 const postsWrong = slate => POST_KEYS.filter(post => slate[post] && postFit(post, slate[post]) === "bad");
@@ -174,7 +177,7 @@ There's a slate on the wall for who stands where.
 
 ${Object.keys(asked).map(post => POSTS_ASKED[post][asked[post]]).join("\n\n")}
 
-You can rub that out. Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. An empty place goes to whoever shouts first.
+${Object.keys(asked).length ? `You can rub that out. ` : ``}Everybody aboard is right for one of these and wrong for another, and whoever's in the wrong place is going to get hurt. An empty place goes to whoever shouts first.
 
 You know them by now. Who stands where?`;
     },

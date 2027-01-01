@@ -53,7 +53,7 @@ Over by the hatch, Elias Kane is looking at you. "I know that voice," he says. "
     tug_berths: { at: "last", line: () => `There's a slip of paper taped up under the lamp. You know it by the color. It's from the gym. There are two numbers on it, four hundred and six and four hundred and seven. They'd asked if they could come in together. You had said yes to that.` },
     act2_tether_sighting: { at: "end", line: () => `He hasn't asked you for anything. He doesn't know that there's anybody to ask. You find that you've started to count, all the same, and you're already at three minutes.` },
     vess_boarding: { at: "end", line: () => `"Who decides if I can stay?" she asks. They all look at you. It takes you about a second. You'd had no idea that it could be so quick.` },
-    faction_split: { at: "last", line: () => `Each table has kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
+    faction_split: { at: "last", line: () => `${closeSupper() || visibleLivingCrewCount() <= 4 ? `They've` : `Each table has`} kept you a chair, at the end, where you can see everybody's face. You know that chair.` },
     file_spent: { at: "last", line: () => `You had heard both names before, on a Tuesday. You'd rung the bell in the middle of the second one.` },
     final_choice: { at: "last", line: () => `Nobody is going to ring a bell. You had always thought that it would be easier that way.` }
   },

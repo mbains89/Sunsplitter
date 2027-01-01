@@ -10,11 +10,11 @@ Object.assign(TOLD_AGAIN, {
     else if (sac === "future") t += `You gave the corridors' power to the vault, at the fault, and the air has been making do since then. This is what making do looks like.\n\n`;
     else t += `Each of them got half of what it needed, at the fault, and has been making do since then.\n\n`;
     t += isAlive("mira") ? `Mira: I have a pump. One. It fits both. I wish that it didn't. The one that gets it is mended. The other one, we'll have to do by hand.\n\n`
-      : `There's one spare pump in engineering, and it fits both. The other job gets all of you, with your sleeves rolled up.\n\n`;
+      : `There's one spare pump in engineering, and it fits both. The other job gets ${nearlyAlone() ? lastOneName() ? `the two of you` : `you` : `all of you`}, with your sleeves rolled up.\n\n`;
     if (isAlive("lena") && isAlive("jiro")) t += `Lena: I'd like it noted that I'm breathing.\n\nJiro: I'd like it noted that they haven't had the chance to.\n\n`;
     else if (isAlive("lena")) t += `Lena: I'd like it noted that I'm breathing.\n\n`;
     else if (isAlive("jiro")) t += `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us. I've done that sum twice, and I still can't choose.\n\n`;
-    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the pump. He's got a promise of yours, about a day like this one.\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the lights. He's got a promise of yours, about a day like this one.\n\n`;
     else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
     t += isAlive("mira") ? `Mira: One pump. Do I put it on the air, or on the vault?` : `There's one pump. Does it go on the air, or on the vault?`;
     return t;
@@ -72,9 +72,9 @@ Elias: They'd come right up to the glass. Four of them, I knew. The rest I'd onl
 
   // What the tellings share is supperText, in src/scenes-25.js.
   faction_split: () => supperText({
-    open: ({ near, both, few }) => near ? `You hear them from the corridor, all talking at once. You stand outside for a minute with your hand on the hatch. It sounds like one supper.${both ? ` If you listen for longer, it's two.` : ``}`
+    open: ({ near, both, few }) => near ? `You hear them from the corridor, all talking at once. There are two kettles going. You stand outside for a minute with your hand on the hatch. It sounds like one supper.${both ? ` If you listen for longer, it's two.` : ``}`
       : `You hear it from the corridor: two kettles, coming to the boil a little out of time with each other. There used to be one.${few ? ` There are hardly enough of you left to empty one.` : ``}`,
-    seats: ({ near, future, living }) => !future.length && !living.length ? `No one stops at either for longer than it takes to fill a cup.`
+    seats: ({ near, future, living }) => !future.length && !living.length ? near ? `Nobody has picked a side of the room.` : `No one stops at either for longer than it takes to fill a cup.`
       : [future.length ? `By the hatch it's ${inWords(future)}.` : ``, living.length ? `By the sink it's ${inWords(living)}.` : ``, near || future.length && living.length ? `` : `The other one gets filled all the same, and goes cold.`].filter(Boolean).join(" "),
     order: { future: ["elias", "jiro"], living: ["amara", "lena", "sela", "tomas"] },
     says: {
@@ -140,7 +140,7 @@ Under that there's a bright line cut into the yellow, about as long as your fing
       jiro: `If you painted them out you'd get twenty-three gray patches. I'd find those in the dark. I'm only saying what I'd do.`,
       elias: { fetched: `Elias is there too, with a roller and a tin of gray.`, stays: `Not the one at the end of the corridor. That one's looked after. I'll do the others, if you say so.`,
         bound: `It's the regulation color. I've put it down over there.`, rest: `Can't cut what you can't find.` },
-      close: visibleLivingCrewCount() <= 4 ? `Nobody else has come. It's up to the ones who are here, and one of them has a pencil.` : `There are a few other people standing about who say that they were just passing. Nobody has looked at the writing. They've all been careful to say so.`,
+      close: visibleLivingCrewCount() <= 4 ? `Nobody else has come. Nobody has asked who has a pencil.` : `There are a few other people standing about who say that they were just passing. Nobody has looked at the writing. They've all been careful to say so.`,
       asks: { sela: `I have the brush with me. Should I be using it?`, elias: `Do I open the tin, Commander?`, jiro: `Which is it to be, Commander?`, nobody: `So what happens to the circles now?` }
     });
   },
@@ -176,14 +176,14 @@ Under that there's a bright line cut into the yellow, about as long as your fing
 Object.assign(TOLD_THIRD, {
   act3_crisis_declare: () => {
     const sac = state.flags.vault_sacrifice;
-    let t = `Everybody has woken up with the same headache. Something is growing in the air pipes, and it has gone through a month of filters since midnight.
+    let t = `${nearlyAlone() ? lastOneName() ? `You've both` : `You've` : `Everybody has`} woken up with ${nearlyAlone() && !lastOneName() ? `a` : `the same`} headache. Something is growing in the air pipes, and it has gone through a month of filters since midnight.
 
 You're still looking at it when the other alarm goes, up at the bow. That one's the vault. It can't get rid of its heat, and the frost on the hatch has begun to run.\n\n`;
     if (sac === "living") t += `At the fault you moved the vault's power to the corridors. It's had nothing in hand from that day to this.\n\n`;
     else if (sac === "future") t += `At the fault you moved the corridors' power to the vault. The air has had nothing in hand from that day to this.\n\n`;
     else t += `They both came out of the fault with less than they'd gone in with.\n\n`;
     t += isAlive("mira") ? `Mira is standing halfway between the two, with a pump in her arms. It's heavy, and she won't put it down.\n\nMira: I've got one of these. It'll cure whichever I put it on. We'll have to do the other one by hand.\n\n`
-      : `There's one good pump left in the stores. It would cure whichever you put it on. You'd all have to do the other one by hand, for as long as it took.\n\n`;
+      : `There's one good pump left in the stores. It would cure whichever you put it on. ${nearlyAlone() ? lastOneName() ? `The two of you would` : `You'd` : `You'd all`} have to do the other one by hand, for as long as it took.\n\n`;
     if (isAlive("lena") && isAlive("jiro")) t += `Lena: One of those is people breathing. I'm not going to be fair about it. Somebody else can be fair.\n\nJiro: The other one's a hundred and forty thousand who can't say it. So I'll be fair.\n\n`;
     else if (isAlive("lena")) t += `Lena: One of those is people breathing. I'm not going to be fair about it. Somebody else can be fair.\n\n`;
     else if (isAlive("jiro")) t += `Jiro: I've timed the two of them. They'd both get there within the same ten minutes. I'd hoped that it would be a help.\n\n`;
@@ -226,7 +226,7 @@ Vess: I always did them sitting down. I never knew that they'd go round a corner
   faction_split: () => supperText({
     open: ({ near, both, few }) => near ? `You're late for supper, and they've saved you a place. They've saved you two of them, one by each of the kettles, and everybody's shouting at you to come and sit down. ${both ? `It takes you a moment to see that it's a question.` : `You take the nearest. They cheer, a bit.`}`
       : `You stop in the hatch of the galley with a cup in your hand. There are two kettles in there now, and you find that you have to think about it.${few ? ` It's a great many kettles for so few people.` : ``}`,
-    seats: ({ near, future, living }) => !future.length && !living.length ? `People come in for hot water, and take it away with them.`
+    seats: ({ near, future, living }) => !future.length && !living.length ? near ? `Nobody has picked a kettle.` : `People come in for hot water, and take it away with them.`
       : [future.length ? `Round the dented one it's ${inWords(future)}.` : ``, living.length ? `Round the ${future.length ? "other" : "good"} one it's ${inWords(living)}.` : ``, near || future.length && living.length ? `` : `The other kettle boils, and there's nobody next to it.`].filter(Boolean).join(" "),
     order: { future: ["jiro", "elias"], living: ["tomas", "sela", "lena", "amara"] },
     says: {
@@ -287,7 +287,7 @@ You move the blanket. The panel has had its screws taken out, and it's only lean
     jiro: `It's about a degree warmer. I'd have sat there too. I did, on Sunday.`,
     elias: { fetched: `Elias has the gray paint under his arm.`, stays: `I've written NOT THE END ONE on the lid. That one stays. I'll do the others, or I won't. You say.`,
       bound: `I had to bring it. It's the job.`, rest: `Paint them out, and it's a wall again. Nobody takes a screwdriver to a wall.` },
-    close: visibleLivingCrewCount() <= 4 ? `That's everybody. Nobody has asked whose blanket it is.` : `The corridor has filled up behind you. Somebody would quite like their cup back, and doesn't like to say which it is.`,
+    close: visibleLivingCrewCount() <= 4 ? `Nobody else has come. Nobody has asked whose blanket it is.` : `The corridor has filled up behind you. Somebody would quite like their cup back, and doesn't like to say which it is.`,
     asks: { sela: `I can do the screws. What will you do about the circles?`, elias: `Well, Commander? Do they stay?`, jiro: `What do I put down for tomorrow, Commander: paint, or no paint?`, nobody: `What do you do with all twenty-three?` }
   }),
 
@@ -424,7 +424,7 @@ ${voices}
 
 Somebody shuts it off. It's very quiet after that. There's one pair of hands that hasn't stopped shaking. It's a moment before you see that they're yours.`,
 
-  aboard_birthday: (who, voices) => `They've been up to something for a week. You come round a corner, and three people start talking about pumps. One of them has paint on their elbow.
+  aboard_birthday: (who, voices) => `They've been up to something for a week. You come round a corner, and two of them start talking about pumps. One of them has paint on their elbow.
 
 Then you go to bed, and there are ${numberWord(visibleLivingCrewCount())} people in your cabin, keeping very quiet, and one of them has the hiccups.
 
@@ -461,7 +461,7 @@ function lastOrderLooksBack() {
     if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle on the corner of the board. ${nearlyAlone() ? `You wiped round it. You couldn't say anymore if it matters.` : `Whoever wiped the rest has gone carefully round it, in case it's one of the ones that matter.`}`);
     else if (f.sun_doctrine === "scrubbed") parts.push(`There's a round place on the wall beside the board where the gray doesn't match. Your eye keeps going back to it.`);
     parts.push(bookMarksLine().trim());
-    if (f.departure_truth === "plural") parts.push(nearlyAlone() ? `You know three ways that the boarding went. There's nobody left who minds which.` : `They still don't agree about the boarding. Somebody told it a new way at breakfast, and nobody even put down their spoon.`);
+    if (f.departure_truth === "plural") parts.push(nearlyAlone() ? `You know three ways that the boarding went. ${lastOneName() ? `Neither of you minds which.` : `There's nobody left who minds which.`}` : `They still don't agree about the boarding. Somebody told it a new way at breakfast, and nobody even put down their spoon.`);
     else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The boarding records are in their drawer, and they're still correct. It has stopped making any difference.` : `There's only the one story about the boarding now. It's the one in the records. People say it the way you'd say a date.`);
     parts.push(roomsFinalLine().trim());
   } else if (toldAgain()) {
@@ -480,8 +480,8 @@ function lastOrderLooksBack() {
     if (f.sun_doctrine === "doctrine") parts.push(`There's a yellow circle next to the hatch. ${nearlyAlone() ? `It's one of yours. You can tell by the corner.` : `It wasn't there this morning, and it's still wet, and somebody has already leaned on it.`}`);
     else if (f.sun_doctrine === "scrubbed") parts.push(`There's a patch of newer gray next to the hatch. It's round.`);
     parts.push(bookMarksLine().trim());
-    if (f.departure_truth === "plural") parts.push(`There's still more than one story about who got aboard, and how. ${nearlyAlone() ? `There's nobody left to tell the others.` : `People pass the salt across it.`}`);
-    else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The records still say who got aboard, and how. There's nobody left to read them out to.` : `When somebody wants to end an argument about who got aboard, they still say what the records say.`);
+    if (f.departure_truth === "plural") parts.push(`There's still more than one story about who got aboard, and how. ${nearlyAlone() ? lastOneName() ? `You each have one.` : `There's nobody left to tell the others.` : `People pass the salt across it.`}`);
+    else if (f.departure_truth === "records") parts.push(nearlyAlone() ? `The records still say who got aboard, and how. ${lastOneName() ? `Neither of you needs to look.` : `There's nobody left to read them out to.`}` : `When somebody wants to end an argument about who got aboard, they still say what the records say.`);
     parts.push(roomsFinalLine().trim());
   } else {
     const mem = f.ship_memory;

@@ -80,6 +80,8 @@ function lostAsk(n, next) {
   });
 }
 function lostNext() { return Math.min(lostAsked().length, Math.max(1, lostDrawn().length - 1)); }
+// Older runs have a third thing in the crate.
+function lostMore() { return lostNext() + 1 < lostDrawn().length; }
 function lostThing(n) { const thing = LOST_THINGS[lostDrawn()[n]]; return thing ? thing.text : `There isn't much in it.`; }
 
 // One line in the ending. Text only.
@@ -113,15 +115,15 @@ The first one's on top. ${lostThing(0)}`,
     image: "images/corridor_variant_2.jpg",
     text: () => `By now, people have noticed you going up and down with things in your hands. A door opens as you go by, and shuts again.
 
-The last one has got itself inside a hat. ${lostThing(lostNext())}`,
-    get choices() { const asks = lostAsk(lostNext(), "lost_bottom"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_bottom" }]; }
+The ${lostMore() ? "next" : "last"} one has got itself inside a hat. ${lostThing(lostNext())}`,
+    get choices() { const asks = lostAsk(lostNext(), lostMore() ? "lost_third" : "lost_bottom"); return asks.length ? asks : [{ text: "Put it back.", next: "lost_bottom" }]; }
   },
 
   // PRE: everything taken round | WRITES: lost_end, by choice; declared supplies and cohesion | DEATH: none | IMAGE: as above
   lost_bottom: {
     image: "images/corridor_variant_2.jpg",
     text: () => `${!lostRight() ? `Nothing has gone home. You line it all up on the edge of the crate. By supper there's a queue, and in the morning it's gone. Nobody will say who took what.`
-      : lostRight() < lostDrawn().length ? `One of them has gone home. You leave what's left out on the lid. In the morning it's gone, and there's a note. It says THANKS, and it isn't signed.`
+      : lostRight() < lostDrawn().length ? `${lostRight() > 1 ? "Two of them have" : "One of them has"} gone home. You leave what's left out on the lid. In the morning it's gone, and there's a note. It says THANKS, and it isn't signed.`
       : `They've all gone home. You didn't know that you knew these people. You stand there for a while with your hands empty.`}
 
 There's one more thing, at the very bottom, under the gloves. It's a postcard. The picture on the front is of this ship, from the outside, with the sun on it. It's addressed to WHOEVER'S IN CHARGE, and all it says is WISH YOU WERE HERE.`,

@@ -36,7 +36,7 @@ function toothAloneText() {
 It's the middle of the night. You can't open your mouth properly, and you can't close it. You can feel your own pulse in your ear. ${name ? `${name} has asked you a question about tomorrow, and it was an important one, and what you said was "Out."` : `You've been trying to think about tomorrow, and you've only got as far as "Out."`}`;
   if (two === "returned") t += `\n\nThe bottle's empty. It ran out at noon.`;
   else if (two === "owned") t += `\n\nThe bottle's empty. ${name ? `${name} holds it upside down over a rag and hits the bottom of it, twice, for you.` : `You hold it upside down over a rag and hit the bottom of it, twice, in case.`}`;
-  else if (name) t += `\n\n${name} has had it all ready for weeks. There's a chair, and a lamp, and a bowl.`;
+  else if (name) t += two === "meant" ? `\n\n${name} has got up. There's a chair, and a lamp, and a bowl.` : `\n\n${name} has had it all ready for weeks. There's a chair, and a lamp, and a bowl.`;
   if (!name) return `${t}\n\nThere's a pair of pliers. You've boiled them. You look at them for some time, and you look round at the door, and then you look at the pliers again.`;
   return `${t}\n\nThere's a pair of pliers. They've been boiled. You look at the pliers, and you look at ${name}.\n\n${TOOTH_PULLERS[lastOne()] ? `"Well?" says ${name}. "Who do you want?"` : `${name} looks at the pliers as well, and then holds out the mirror to you.`}`;
 }
@@ -113,7 +113,7 @@ Nobody looks at you. They're all not looking at you so hard that you can feel it
       const one = state.flags.matter_one;
       if (one === "told") return [
         { text: "Let them fuss.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_two: "fuss" },
-          reply: `You try the leaf. You have the soup hot, and then you have it cold. You let somebody sit up with you at four in the morning, and neither of you says a thing. It hurts exactly as much as it did. You'd forgotten that it could be anybody else's business.` },
+          get reply() { return `${isAlive("amara") ? `You try the leaf. ` : ``}You have the soup hot, and then you have it cold. You let somebody sit up with you at four in the morning, and neither of you says a thing. It hurts exactly as much as it did. You'd forgotten that it could be anybody else's business.`; } },
         { text: "\"The next person to mention it gets the bilges.\"", next: "later_back", effects: { integrity: 3 }, flag: { matter_two: "hush" }, trust: { mira: 3, elias: 3 },
           reply: `There's perfect silence for a day and a half, and a great deal gets done. In the bilges you find that somebody has already been down there and cleaned them. There's a note. It says "In case. (It's my turn to ask.) How is it?"` }
       ];
@@ -146,11 +146,11 @@ It's the middle of the night. You can't open your mouth properly, and you can't 
 
 There's a pair of pliers. They've been boiled. You look at the pliers, and you look at all of them.
 
-"Well?" somebody says. "Who do you want?"`;
+${Object.keys(TOOTH_PULLERS).some(isAlive) ? `"Well?" somebody says. "Who do you want?"` : `Nobody moves. Then somebody holds out a mirror.`}`;
     },
     get choices() {
       const opts = Object.keys(TOOTH_PULLERS).filter(isAlive).slice(0, 3).map(who => ({ text: TOOTH_PULLERS[who].text, next: "later_back", effects: { cohesion: 4 }, flag: { matter_end: who }, trust: TOOTH_PULLERS[who].trust, reply: TOOTH_PULLERS[who].reply }));
-      opts.push({ text: "\"Give me those. And a mirror.\"", next: "later_back", effects: { cohesion: 3, integrity: 1 }, flag: { matter_end: "self" },
+      opts.push({ text: visibleLivingCrewCount() ? "\"Give me those. And a mirror.\"" : "Take the pliers, and a mirror.", next: "later_back", effects: { cohesion: 3, integrity: 1 }, flag: { matter_end: "self" },
         reply: nearlyAlone() ? toothAloneReply() : `It takes three goes. There's a time in the middle that you won't remember, and that nobody else will ever forget. Then it's in the bowl, making a noise that's much too small for it. Nobody claps. Somebody gets you a wet cloth. For weeks afterward people get out of your way in the corridors, and say "Morning, Commander," as if you might do it to them.` });
       return opts;
     }

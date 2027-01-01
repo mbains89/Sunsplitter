@@ -34,8 +34,8 @@ const HANDS_LEAN = {
 };
 
 function handsMotion() {
-  const power = state.flags.vault_sacrifice === "future" ? "cold" : "warm", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
-  return inTelling([keys, "aloud"], [power], ["aloud"]).find(Boolean);
+  const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
+  return inTelling([keys, "aloud"], [power, "aloud"], ["aloud"]).find(Boolean);
 }
 const handsScore = (who, motion) => (state.trust[who] || 0) + (state.affinity[who] || 0) / 2 + HANDS_LEAN[motion][who];
 // Who puts a hand up, and who doesn't. Read again on a reload, and the same: nothing between the two moves a number.
@@ -43,6 +43,19 @@ function handsVoters(motion = handsMotion()) {
   const all = HANDS_CREW.filter(isAlive), sorted = [...all].sort((a, b) => handsScore(b, motion) - handsScore(a, motion));
   const down = sorted.slice(0, Math.floor((all.length - 1) / 2)).filter(who => handsScore(who, motion) >= 45);
   return { all, down, up: sorted.filter(who => !down.includes(who)).reverse() };
+}
+// Every way that up to three hands can stay down, in HANDS_CREW's order. Read by the save check.
+function handsDownKeys() {
+  const more = lists => lists.flatMap(list => HANDS_CREW.slice(HANDS_CREW.indexOf(list[list.length - 1]) + 1).map(who => [...list, who]));
+  const one = HANDS_CREW.map(who => [who]), two = more(one);
+  return ["none", ...[...one, ...two, ...more(two)].map(list => list.join("-"))];
+}
+// The second count starts from who kept a hand down at the first, whoever has died or changed since.
+function handsAgain() {
+  const { all, down, up } = handsVoters(state.flags.vote), kept = state.flags.vote_down;
+  if (!kept) return { all, down, up };
+  const then = kept.split("-");
+  return { all, down: all.filter(who => then.includes(who)), up: [...up, ...down].filter(who => !then.includes(who)) };
 }
 const handsNames = list => whatRemainsJoinNames(list.map(crewFirstName));
 
@@ -279,7 +292,7 @@ There's something on the galley door, though, in pencil, low down on the left. I
   }
 };
 // The one who has thought better of it, at the second count.
-const handsTurned = () => { const { down, up } = handsVoters(state.flags.vote); return (down.length ? up : up.slice(1)).slice(-1)[0] || up[0]; };
+const handsTurned = () => { const { down, up } = handsAgain(); return (down.length ? up : up.slice(1)).slice(-1)[0] || up[0]; };
 
 registerScenes({
 
@@ -314,7 +327,7 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
           reply: [`The hands come down one at a time. The last one takes a while.`, `${crewFirstName(up[0])}: ${HANDS_OVERRULED[up[0]] || `Yes, Commander.`}\n\nThe piece of paper gets folded in half, and then in half again, until it won't go any smaller.`] },
         { text: "\"Carried. Write it down.\"", next: "lives_back", effects: { cohesion: 4, ...price }, flag: { vote: motion, vote_how: "live" }, trust: { ...trust(up, 3), ...trust(down, -1) }, lean: { living: 1 },
           reply: [`Nobody moves. They'd got ready for a much longer evening.`, `"Is that it?" somebody says. "Do we just have it now?" You tell them that they just have it now. Then you ask if you can have the salt.`] },
-        { text: "\"Try it for four nights. Then we count again.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote: motion, vote_how: "half" },
+        { text: "\"Try it for four nights. Then we count again.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { vote: motion, vote_how: "half", vote_down: HANDS_CREW.filter(who => down.includes(who)).join("-") || "none" },
           reply: [`They look at each other. It isn't a yes.`, `${crewFirstName(up[0])}: ${{ mira: `Four nights. Where do I initial it?`, vess: `Amendment. That's allowed. There's a form for it.`, tomas: `Four nights. I've seen marriages start on less.`, amara: `Four nights, love. I'll be counting them.` }[up[0]] || `Four nights.`}\n\nIt gets written on the piece of paper. Then the supper's allowed to be supper.`] }
       ];
     }
@@ -330,12 +343,12 @@ ${crewFirstName(reads)}: ${HANDS_ASK[reads]}`;
       const f = state.flags;
       if (f.vote_how === "fight") return HANDS_AFTER.fight();
       if (f.vote_how === "live") return `${HANDS_AFTER.live[f.vote || handsMotion()]()}\n\nYours isn't on it. Nobody had liked to ask.`;
-      const { all, down } = handsVoters(f.vote), few = down.length < Math.floor((all.length - 1) / 2), who = handsTurned(), said = who === "sela" ? `"I have changed my mind," says Sela. "I had forgotten that you are allowed to."` : `"I've changed my mind," says ${crewFirstName(who)}. "I'd forgotten that you're allowed to."`;
+      const { all, down } = handsAgain(), turned = Math.floor(all.length / 2) - down.length, same = turned < 1 - all.length % 2, who = handsTurned(), said = who === "sela" ? `"I have changed my mind," says Sela. "I had forgotten that you are allowed to."` : `"I've changed my mind," says ${crewFirstName(who)}. "I'd forgotten that you're allowed to."`;
       return `${HANDS_AFTER.half[f.vote || handsMotion()]()}
 
 Now they count. It goes more quickly this time. They know where to put their elbows.
 
-${few ? `Then there are hands that were up before, and they aren't now.` : `Then there's one hand that was up before, and it isn't now.`} ${said} ${visibleLivingCrewCount() % 2 ? `Whoever's on watch has sent a note. It says WHATEVER THE REST OF YOU WANT. ` : ``}Somebody counts, and somebody else counts, and they get the same thing. It's level.
+${same ? `Nobody has changed their mind. There are fewer of you to count, that's all.` : `${turned > 1 ? `Then there are hands that were up before, and they aren't now.` : `Then there's one hand that was up before, and it isn't now.`} ${said}`} ${visibleLivingCrewCount() % 2 ? `Whoever's on watch has sent a note. It says WHATEVER THE REST OF YOU WANT. ` : ``}Somebody counts, and somebody else counts, and they get the same thing. It's level.
 
 "You've got a hand too, Commander," somebody says. "We should've said that the first time. Is it up, or down?"`;
     },
@@ -364,7 +377,7 @@ ${few ? `Then there are hands that were up before, and they aren't now.` : `Then
           { text: "Keep your hand down.", next: "lives_back", effects: { integrity: 3, cohesion: -1 }, flag: { vote_end: "down" }, lean: { future: 1 },
             reply: [`"That's that, then," somebody says. Nobody minds as much as you'd thought. They'd had four nights of it, and they'd lost by one, and they knew whose.`] },
           { text: "\"Toss for it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "toss" },
-            reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "${motion === "cold" ? "One night in eight, then," : "Two nights on, and two off,"}" somebody says, very quietly, and that's what it is.`] }
+            reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "${{ cold: "Two hours a night, then,", warm: "One night in eight, then,", keys: "Half of them on the hook, then," }[motion] || "Only the big ones, then,"}" somebody says, very quietly, and that's what it is.`] }
         ]
       }[f.vote_how || "live"];
     }
