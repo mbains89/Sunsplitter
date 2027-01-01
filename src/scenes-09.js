@@ -201,8 +201,8 @@ registerScenes({
     get choices() {
       const then = { next: "intimacy_window" }, evening = { evening_from: privateHours() };
       return [
-        { ...then, text: "The garden. It would die out there.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
-          reply: [`What's left of the garden goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
+        { ...then, text: "The garden. It would do better in here.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
+          reply: [`As much of the garden as will fit goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
         { ...then, text: "A curtain. People need to be alone.", flag: { behind: "curtain", ...evening }, trust: { lena: 2, sela: 4 },
           reply: [`It goes across the far end, with room behind it for two, if they like each other. By the next day there's a list for it.`, { who: "sela", text: `Sela: I have put my name down for the curtain. I only want to read. Nobody believes me.` }] },
         { ...then, text: "Nothing. Leave room to lie flat.", flag: { behind: "flat", ...evening }, trust: { lena: 5, mira: 2 },
