@@ -225,6 +225,7 @@ Older rows are in git's history, word for word: [PR 434 to 889](https://github.c
 | 1101 | SUN-MEND-THE-HULL-01 | **No new lock (calls 3261 to 3263).** From eight simulated first runs: an evening's shift outside to mend the hull moved no number, and six of them thought that it was broken. Now it mends the hull (8, 4 or 2), and the lockers out there and the frozen potatoes give food. Siding with the vault at supper says why it mends the ship. Nothing published. |
 | 1113 | SUN-KEPT-PROMISES-01 | **No new lock (calls 3264 to 3273).** Ten more small scenes had a button that promised food or a repair, or warned of a loss, and moved no number. Now it does: stopping the ship hard costs the hull, the trunks give their stores. Endings measured the same. Nothing published. |
 | 1147 | SUN-CODE-AUDIT-01 | **No new lock (calls 4150 to 4161).** An audit of the older code: 50 faults found, none serious, 41 mended. A double tap on a phone no longer skips the first page of an answer; the crew name what a landing really takes; Vess's last picture follows her own story; hurt hands don't sew or paint; eleven pictures reach the Gallery. Stronger checks for broken scenes, dead people speaking and numbers changed by hand |
+| 1156 | SUN-CODE-AUDIT-02 | **No new lock (calls 4170 to 4172).** After "Paint over them." Sela no longer offers a night that the ending takes back. After Elias dies, Lena's page says so. Once a run somebody says that the vault is getting too low to land, while it can still be kept |
 
 ## Open
 
