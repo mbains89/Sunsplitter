@@ -441,6 +441,7 @@ function validImportedSnapshot(data) {
     ...SMALL_DOMAINS, said_now: SMALL_IDS, // SUN-SMALL-ANSWERS-01
     // SUN-COMMANDER-PAST-01
     habits: habitValues(), // SUN-TWO-HABITS-01
+    crew_carried: Array.from({ length: CREW_CARRIED_MAX }, (_, i) => String(i + 1)), // SUN-ASK-THE-CREW-01
     ...Object.fromEntries(POST_KEYS.map(post => ["post_" + post, LIVING_CREW_KEYS])), posts_end: ["well", "held", "hurt"], // SUN-POSTS-01
     posts_to: `breath_racks breath_trunks breath_garden breath_blacksleep breath_alone breath_oneroom breath_bled breath_bath before_breath
       custody_possession custody_thaw custody_severed custody_shared custody_alone custody_steam custody_shares custody_bath before_custody`.split(/\s+/),

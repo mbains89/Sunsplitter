@@ -50,7 +50,7 @@ function vmSetup(keys) {
     buttons: () => gameplayChoiceButtons().filter(btn => !btn.disabled && typeof btn.onclick === "function"),
     // The order text a rendered button shows (its label, without the [private]/[bond] tag).
     label: btn => {
-      const m = /^<span class="choice-label">([\s\S]*?)(?: <span class="choice-tag">\[[a-z]+\]<\/span>)?<\/span>(?: <span class="choice-fate[^"]*">[^<]*<\/span>)?$/.exec(btn.__ssChoiceLabelHtml || "");
+      const m = /^<span class="choice-label">([\s\S]*?)(?: <span class="choice-tag">\[[a-z' ]+\]<\/span>)?<\/span>(?: <span class="choice-fate[^"]*">[^<]*<\/span>)?$/.exec(btn.__ssChoiceLabelHtml || "");
       return m ? unescape(m[1]) : null;
     },
     click: btn => btn.onclick({ detail: 0 }),
@@ -129,7 +129,7 @@ function vmPlayChunk({ chunkSeed, runs, firstRun, maxSteps }) {
         const btn = buttons[Math.floor(rnd() * buttons.length)];
         const label = B.label(btn);
         const scene = scenes[id];
-        const list = nightChoices(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || []); // SUN-FIRST-NIGHT-01
+        const list = nightChoices(id, askTheCrew(id, (typeof scene.choices === "function" ? scene.choices() : scene.choices) || [])); // SUN-FIRST-NIGHT-01, SUN-ASK-THE-CREW-01
         const taken = list.find(c => c && String(c.text) === label);
         const replyAll = choiceReplyLines(taken && taken.reply);
         const before = runBacklog.entries.length;
