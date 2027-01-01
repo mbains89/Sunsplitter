@@ -381,7 +381,7 @@ Mira has turned right round in her chair, and stopped pretending not to listen. 
   vess_item_two: {
     text: () => `There's a strip of tape down the middle of the chair. It wasn't there yesterday.
 
-"Item two," says Vess. "I've been doing trials. I can get all of me on to this half of it, if I breathe out." She shows you. She nearly can. "${state.flags.vess_intimate ? `I said that I wouldn't ask again, and I haven't. I've only put down tape.` : `You said yes to me, and it's been pending ever since. I didn't want to nag. So I've put down tape.`}"
+"Item two," says Vess. "I've been doing trials. I can get all of me on to this half of it, if I breathe out." She shows you. She nearly can. "${state.flags.vess_intimate ? `I said that I wouldn't ask again, and I haven't. I've only put down tape.` : vessNight() ? `I'm not asking. I've only put down tape.` : `You said yes to me, and it's been pending ever since. I didn't want to nag. So I've put down tape.`}"
 
 She breathes in again, and there she is on both halves.
 

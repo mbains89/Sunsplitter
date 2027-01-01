@@ -19,6 +19,13 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   is("it is Mira's", childWho() === "mira" && value(scenes.child_coming.text).includes("known about Mira")); is("the save holds her", validImportedSnapshot(snapshotState()));
   kill("mira", "test"); is("and nobody else's", childWho() === "");
 
+  // Vess sent her logs and said good night, and the first night was in the baths: nothing's pending after that.
+  for (const telling of ["a", "b", "c"]) for (const bath_vess of ["slow", "showers", "talk"]) {
+    start({ telling, last_tx_spent: true, vess_logs: "sent", bath_vess }, ["vess"]); state.trust.vess = 95; const waits = bath_vess === "talk";
+    is("pending " + telling + bath_vess, value(scenes.vess_item_two.text).includes("pending") === waits);
+    is("closing " + telling + bath_vess, endingClosing("Still Burning").includes("She hasn't asked when that is") === waits);
+  }
+
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);
