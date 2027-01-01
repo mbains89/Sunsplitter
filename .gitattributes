@@ -1,2 +1,0 @@
-# Rows are only ever added here. Two pull requests that each add one keep both, without a conflict.
-artifacts/PROJECT_STATUS.md merge=union

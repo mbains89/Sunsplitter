@@ -1,56 +1,49 @@
-/* SUN-PLAYTEST-ART-DOUBLECLICK-01 — minimize vs maximize-only.
-   Loaded after css/style.css so desktop .minimized is compact again. */
-
 @media (min-width: 1024px) and (min-height: 501px) {
-  #scene-image-wrap.minimized,
-  #scene-image-wrap.intimate.minimized {
-    width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));
-    max-width: calc(100% - 28px);
-    max-height: min(26vh, 200px);
-  }
+#scene-image-wrap.minimized,
+#scene-image-wrap.intimate.minimized {
+width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));
+max-width: calc(100% - 28px);
+max-height: min(26vh, 200px);
 }
-
-/* SUN-036-WHAT-REMAINS-PLATE-01, SUN-AFTER-THE-RUN-01: the ending's picture whole, small enough that everybody's face is under it. */
+}
 #what-remains-image-wrap {
-  display: none;
-  width: calc(min(27dvh, 380px) * 784 / 1168);
-  aspect-ratio: 784 / 1168;
-  margin: 0 auto 16px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0d0d0f;
+display: none;
+width: calc(min(27dvh, 380px) * 784 / 1168);
+aspect-ratio: 784 / 1168;
+margin: 0 auto 16px;
+border-radius: 14px;
+overflow: hidden;
+background: #0d0d0f;
 }
 #what-remains-image-wrap.visible {
-  display: block;
+display: block;
 }
 #what-remains-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  filter: saturate(0.82) contrast(1.06);
+width: 100%;
+height: 100%;
+display: block;
+object-fit: contain;
+filter: saturate(0.82) contrast(1.06);
 }
-
-/* Desktop composition: plate beside words */
 @media (min-width: 1024px) {
-  #ending-screen {
-    display: grid;
-    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-    column-gap: 28px;
-    align-items: start;
-  }
-  #ending-screen > * {
-    grid-column: 1 / -1;
-  }
-  #ending-image-wrap.visible {
-    grid-column: 1;
-    grid-row: 1 / span 8;
-    margin: 0;
-    position: sticky;
-    top: 16px;
-  }
-  #ending-image-wrap.visible ~ * {
-    grid-column: 2;
-    justify-self: start;
-  }
+#ending-screen {
+display: grid;
+grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+column-gap: 28px;
+align-items: start;
+}
+#ending-screen > * {
+grid-column: 1 / -1;
+}
+#ending-image-wrap.visible {
+grid-column: 1;
+grid-row: 1 / span 8;
+margin: 0;
+position: sticky;
+top: 16px;
+}
+#ending-image-wrap.visible ~ * {
+grid-column: 2;
+justify-self: start;
+}
 }

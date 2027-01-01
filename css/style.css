@@ -1,1128 +1,938 @@
-/* Sunsplitter — grimdark industrial UI
-   Version 0.24.7 — Compact minimize size fix */
-
-/* SUN-FAST-OPEN-01: the game's typeface comes with the game. It was a stylesheet on another site, which
-   the page waited for before it drew anything, and which then sent for the files from a third. Same family,
-   Latin letters, licence beside it. */
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+font-family: "IBM Plex Sans";
+src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+font-weight: 400;
+font-style: normal;
+font-display: swap;
+unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+font-family: "IBM Plex Sans";
+src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+font-weight: 600;
+font-style: normal;
+font-display: swap;
+unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
-/* Something to look at while the scripts arrive; the page takes it away once the last one has run. */
 #boot-line {
-  flex: none;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: var(--dim);
-  font-size: 1rem;
+flex: none;
+height: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 12px;
+color: var(--dim);
+font-size: 1rem;
 }
-
 #boot-line b {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 1.7rem;
-  color: #e4e4e4;
+font-family: var(--font-mono);
+font-weight: 400;
+font-size: 1.7rem;
+color: #e4e4e4;
 }
-
 :root {
-  /* SUN-CLEAN-LOOK-01 (Manraj 2026-12-30): one typeface, quiet surfaces, one gold button. */
-  --bg: #0c0f13;
-  --panel: #151a20;
-  --panel-2: #1d232b;
-  --border: #303740;
-  --border-hot: #303740;
-  --text: #d5dae0;
-  --bright: #f0f2f5;
-  --dim: #adb5bf;
-  --gold: #f2b961;
-  --you: #9cc7ea;
-  --bubble: #101318f5;
-  --choice: #28303bf7;
-  --accent: #d16a6a;
-  --accent-dim: #5c2424;
-  --danger: #f28c82;
-  --fate: #8e2b27;
-  --ok: #78d3a3;
-  --pro: #78d3a3;
-  --con: #f28c82;
-  --cyan: #3a7a8a;
-  --focus: #f2b961;
-  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: var(--font-ui);
-  --touch: 48px;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-top: env(safe-area-inset-top, 0px);
+--bg: #0c0f13;
+--panel: #151a20;
+--panel-2: #1d232b;
+--border: #303740;
+--border-hot: #303740;
+--text: #d5dae0;
+--bright: #f0f2f5;
+--dim: #adb5bf;
+--gold: #f2b961;
+--you: #9cc7ea;
+--bubble: #101318f5;
+--choice: #28303bf7;
+--accent: #d16a6a;
+--accent-dim: #5c2424;
+--danger: #f28c82;
+--fate: #8e2b27;
+--ok: #78d3a3;
+--pro: #78d3a3;
+--con: #f28c82;
+--cyan: #3a7a8a;
+--focus: #f2b961;
+--font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+--font-mono: var(--font-ui);
+--touch: 48px;
+--safe-bottom: env(safe-area-inset-bottom, 0px);
+--safe-top: env(safe-area-inset-top, 0px);
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 .scene-text, .choice-btn, .ending-text { overflow-wrap: break-word; }
-
 .sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+position: absolute !important;
+width: 1px !important;
+height: 1px !important;
+padding: 0 !important;
+margin: -1px !important;
+overflow: hidden !important;
+clip: rect(0, 0, 0, 0) !important;
+white-space: nowrap !important;
+border: 0 !important;
 }
-
 html {
-  height: 100%;
-  height: 100dvh;
-  overflow: hidden;
+height: 100%;
+height: 100dvh;
+overflow: hidden;
 }
-
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 1rem; /* respects browser/user text-size preferences */
-  line-height: 1.55;
-  height: 100%;
-  height: 100dvh;
-  min-height: 100%;
-  min-height: 100dvh;
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  /* The body owns safe-area insets; descendants size inside this content box. */
-  padding-top: var(--safe-top);
-  padding-bottom: var(--safe-bottom);
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  overflow: hidden;
-  -webkit-user-select: none;
-  user-select: none;
+background: var(--bg);
+color: var(--text);
+font-family: var(--font-ui);
+font-size: 1rem;
+line-height: 1.55;
+height: 100%;
+height: 100dvh;
+min-height: 100%;
+min-height: 100dvh;
+display: flex;
+justify-content: center;
+padding: 0;
+padding-top: var(--safe-top);
+padding-bottom: var(--safe-bottom);
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+overflow: hidden;
+-webkit-user-select: none;
+user-select: none;
 }
-
-/* subtle scanline / noise overlay */
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.04;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, 0.35) 2px,
-      rgba(0, 0, 0, 0.35) 3px
-    );
+content: "";
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 9999;
+opacity: 0.04;
+background:
+repeating-linear-gradient(
+0deg,
+transparent,
+transparent 2px,
+rgba(0, 0, 0, 0.35) 2px,
+rgba(0, 0, 0, 0.35) 3px
+);
 }
-
 #app {
-  width: 100%;
-  max-width: 720px;
-  height: 100%;
-  max-height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  background:
-    linear-gradient(180deg, rgba(16, 18, 22, 0.92) 0%, rgba(10, 11, 14, 0.96) 100%);
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
+width: 100%;
+max-width: 720px;
+height: 100%;
+max-height: 100%;
+min-height: 0;
+display: flex;
+flex-direction: column;
+background:
+linear-gradient(180deg, rgba(16, 18, 22, 0.92) 0%, rgba(10, 11, 14, 0.96) 100%);
+border-left: 1px solid var(--border);
+border-right: 1px solid var(--border);
+box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+overflow: hidden;
 }
-
-/* ---- Status bar ---- */
 #status {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 52px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.82rem;
-  text-align: center;
-  flex-shrink: 0;
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr)) 52px;
+background: var(--bg);
+border-bottom: 1px solid var(--border);
+font-size: 0.82rem;
+text-align: center;
+flex-shrink: 0;
 }
-
 .stat { padding: 0; }
 #btn-crew, .stat-open { padding: 6px 4px 7px; line-height: 1.25; }
 .stat-label { color: var(--dim); font-size: 0.82rem; line-height: 1.25; }
 .stat-value { display: block; color: var(--bright); font-size: 1rem; font-weight: 600; line-height: 1.25; }
-
-/* How much of it there is, as a bar under the number. */
 .stat-value[style]::after {
-  content: "";
-  display: block;
-  height: 4px;
-  margin: 3px 8px 0;
-  border-radius: 2px;
-  background: linear-gradient(var(--level-color, #5cc48b) 0 0) left / var(--level) 100% no-repeat #2a323c;
-  transition: background-size 0.35s;
+content: "";
+display: block;
+height: 4px;
+margin: 3px 8px 0;
+border-radius: 2px;
+background: linear-gradient(var(--level-color, #5cc48b) 0 0) left / var(--level) 100% no-repeat #2a323c;
+transition: background-size 0.35s;
 }
 .stat-value.low { --level-color: #e0705f; }
 .stat-value.mid { --level-color: #e2b04a; }
 .stat-value.high { --level-color: #5cc48b; }
-
-/* SUN-PRICE-TAGS-01 — after a choice, a value that changed takes its color for a moment. */
 .stat-value.stat-pulse { animation: stat-pulse 0.9s ease-out 1; }
 .stat-up { --moved: var(--pro); }
 .stat-down { --moved: var(--con); }
 @keyframes stat-pulse { 0%, 60% { color: var(--moved); } }
-
-/* SUN-TOP-BAR-01: each of the four opens. */
 #btn-crew, .stat-open, #btn-menu {
-  width: 100%;
-  height: 100%;
-  min-width: var(--touch);
-  min-height: var(--touch);
-  border: 0;
-  background: none;
-  color: var(--bright);
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  outline-offset: -3px;
+width: 100%;
+height: 100%;
+min-width: var(--touch);
+min-height: var(--touch);
+border: 0;
+background: none;
+color: var(--bright);
+font: inherit;
+cursor: pointer;
+touch-action: manipulation;
+outline-offset: -3px;
 }
 #btn-crew, .stat-open { display: flex; flex-direction: column; align-items: center; }
 .stat-open > * { width: 100%; }
 #btn-menu { display: grid; place-items: center; padding: 0; }
 #btn-menu svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-
 :is(#btn-crew, .stat-open, #btn-menu):hover,
 :is(#btn-crew, .stat-open)[aria-expanded="true"] { background: var(--panel-2); }
-
 @media (max-width: 359px) {
-  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 48px; }
-  #btn-crew, .stat-open { padding-inline: 1px; }
-  .stat-label { font-size: 0.76rem; }
+#status { grid-template-columns: repeat(4, minmax(0, 1fr)) 48px; }
+#btn-crew, .stat-open { padding-inline: 1px; }
+.stat-label { font-size: 0.76rem; }
 }
-
-/* ---- Main scroll ---- */
 #main {
-  flex: 1 1 auto;
-  min-height: 0; /* critical: allow flex child to scroll, kill void */
-  display: block;
-  padding: 12px 14px 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  padding-bottom: 20px;
-  scrollbar-color: var(--border) transparent; /* on a computer: the browser's own bar is white, and stands beside the story */
-  scrollbar-width: thin;
+flex: 1 1 auto;
+min-height: 0;
+display: block;
+padding: 12px 14px 20px;
+overflow-y: auto;
+overflow-x: hidden;
+-webkit-overflow-scrolling: touch;
+overscroll-behavior: contain;
+padding-bottom: 20px;
+scrollbar-color: var(--border) transparent;
+scrollbar-width: thin;
 }
-
 #title-screen, #ending-screen, #tone-screen {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-  min-height: calc(100vh - 100px);
-  min-height: calc(100dvh - 100px);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 40px 20px;
+min-height: calc(100vh - 100px);
+min-height: calc(100dvh - 100px);
 }
-
-/* ---- Scene art (0.21.3 pin; 0.24.7 expand full-width → minimize on scroll) ---- */
 #scene-image-wrap {
-  display: none;
-  flex-shrink: 0;
-  margin: 0 auto;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  background: #0d0d0f;
-  box-shadow:
-    0 0 0 1px rgba(139, 58, 58, 0.12),
-    0 8px 32px rgba(0, 0, 0, 0.4);
-  align-self: center;
-  box-sizing: border-box;
-  /* Locked plates are 784×1168 portrait (locked ratio) */
-  aspect-ratio: 784 / 1168;
-  /* 0.24.6 expanded default: full horizontal width */
-  width: calc(100% - 16px);
-  max-width: 100%;
-  /* High enough that width drives size at locked ratio on phone (~full bleed) */
-  max-height: min(72vh, 640px);
-  transition: max-height 0.28s ease, width 0.28s ease, max-width 0.28s ease;
+display: none;
+flex-shrink: 0;
+margin: 0 auto;
+border: 1px solid var(--border);
+border-radius: 8px;
+overflow: hidden;
+background: #0d0d0f;
+box-shadow:
+0 0 0 1px rgba(139, 58, 58, 0.12),
+0 8px 32px rgba(0, 0, 0, 0.4);
+align-self: center;
+box-sizing: border-box;
+aspect-ratio: 784 / 1168;
+width: calc(100% - 16px);
+max-width: 100%;
+max-height: min(72vh, 640px);
+transition: max-height 0.28s ease, width 0.28s ease, max-width 0.28s ease;
 }
-
 #scene-image-wrap.visible {
-  display: block;
+display: block;
 }
-
-/* SUN-IPHONE-READY-01: every capped plate states its width, the one its max-height allows at the locked
-   ratio. With width: auto Safari's engine sized the box from the picture and the picture from the box, and
-   both fell to a few pixels: no plate at all on a short phone, and none once scrolling shrank it. */
-/* 0.24.7 minimized on scroll: same compact size as 0.24.5 minimized */
 #scene-image-wrap.minimized {
-  width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));
-  max-width: calc(100% - 28px);
-  max-height: min(26vh, 200px);
+width: min(calc(100% - 28px), calc(min(26vh, 200px) * 784 / 1168));
+max-width: calc(100% - 28px);
+max-height: min(26vh, 200px);
 }
 #scene-image-wrap.intimate.minimized {
-  width: min(calc(100% - 28px), calc(min(30vh, 230px) * 784 / 1168));
-  max-width: calc(100% - 28px);
-  max-height: min(30vh, 230px);
+width: min(calc(100% - 28px), calc(min(30vh, 230px) * 784 / 1168));
+max-width: calc(100% - 28px);
+max-height: min(30vh, 230px);
 }
-
 #scene-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  /* Soft upper-mid bias: keep heads when any residual crop occurs */
-  object-position: center 18%;
-  filter: saturate(0.82) contrast(1.06);
-  background: #0d0d0f;
+width: 100%;
+height: 100%;
+display: block;
+object-fit: cover;
+object-position: center 18%;
+filter: saturate(0.82) contrast(1.06);
+background: #0d0d0f;
 }
-
-/* Intimate plates: same locked ratio, slightly taller expanded */
 #scene-image-wrap.intimate {
-  aspect-ratio: 784 / 1168;
-  max-height: min(78vh, 680px);
+aspect-ratio: 784 / 1168;
+max-height: min(78vh, 680px);
 }
-
 #scene-image-wrap.intimate #scene-image {
-  object-fit: cover;
-  object-position: center 18%;
+object-fit: cover;
+object-position: center 18%;
 }
-
 @media (max-width: 480px) {
-  #scene-image-wrap {
-    width: calc(100% - 12px);
-    max-width: 100%;
-    max-height: min(68vh, 560px);
-    aspect-ratio: 784 / 1168;
-  }
-  #scene-image-wrap.intimate {
-    max-height: min(74vh, 600px);
-    aspect-ratio: 784 / 1168;
-  }
-  #scene-image-wrap.minimized {
-    width: min(calc(100% - 24px), calc(min(24vh, 180px) * 784 / 1168));
-    max-width: calc(100% - 24px);
-    max-height: min(24vh, 180px);
-  }
-  #scene-image-wrap.intimate.minimized {
-    width: min(calc(100% - 24px), calc(min(28vh, 210px) * 784 / 1168));
-    max-width: calc(100% - 24px);
-    max-height: min(28vh, 210px);
-  }
-  .game-title {
-    font-size: 1.7rem;
-  }
+#scene-image-wrap {
+width: calc(100% - 12px);
+max-width: 100%;
+max-height: min(68vh, 560px);
+aspect-ratio: 784 / 1168;
 }
-
-/* ---- 0.32 PC readiness: widescreen scene composition ---- */
+#scene-image-wrap.intimate {
+max-height: min(74vh, 600px);
+aspect-ratio: 784 / 1168;
+}
+#scene-image-wrap.minimized {
+width: min(calc(100% - 24px), calc(min(24vh, 180px) * 784 / 1168));
+max-width: calc(100% - 24px);
+max-height: min(24vh, 180px);
+}
+#scene-image-wrap.intimate.minimized {
+width: min(calc(100% - 24px), calc(min(28vh, 210px) * 784 / 1168));
+max-width: calc(100% - 24px);
+max-height: min(28vh, 210px);
+}
+.game-title {
+font-size: 1.7rem;
+}
+}
 @media (min-width: 1024px) and (min-height: 501px) {
-  #app {
-    /* SUN-SCREENS-01: the picture is as tall as the room between the bars, and the words start beside it. It was 360px on most laptops. */
-    --plate-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 140px) * 784 / 1168), 46vw, 784px);
-    max-width: calc(var(--plate-w) + 860px);
-    display: grid;
-    grid-template-columns: calc(var(--plate-w) + 16px) minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    column-gap: 32px;
-  }
-
-  #status {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  :is(#crew-panel, #stat-panel) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  #scene-image-wrap,
-  #scene-image-wrap.minimized,
-  #scene-image-wrap.intimate,
-  #scene-image-wrap.intimate.minimized {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: start;
-    justify-self: end;
-    width: var(--plate-w);
-    max-width: none;
-    max-height: none;
-    margin: 12px 0;
-  }
-
-  /* Nobody to look at beside the faces: they have the middle. */
-  #main {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    width: 100%;
-    max-width: 820px;
-    justify-self: center;
-    padding: 28px 36px 32px;
-  }
-
-  #app:not(.free-time) > #scene-image-wrap.visible + #main {
-    grid-column: 2;
-    max-width: 760px;
-  }
-
-  #game-screen {
-    max-width: 68ch;
-    margin: 0 auto;
-  }
-
-  #meta {
-    grid-column: 1 / -1;
-    grid-row: 4;
-  }
+#app {
+--plate-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 140px) * 784 / 1168), 46vw, 784px);
+max-width: calc(var(--plate-w) + 860px);
+display: grid;
+grid-template-columns: calc(var(--plate-w) + 16px) minmax(0, 1fr);
+grid-template-rows: auto auto minmax(0, 1fr) auto;
+column-gap: 32px;
 }
-
+#status {
+grid-column: 1 / -1;
+grid-row: 1;
+}
+:is(#crew-panel, #stat-panel) {
+grid-column: 1 / -1;
+grid-row: 2;
+}
+#scene-image-wrap,
+#scene-image-wrap.minimized,
+#scene-image-wrap.intimate,
+#scene-image-wrap.intimate.minimized {
+grid-column: 1;
+grid-row: 3;
+align-self: start;
+justify-self: end;
+width: var(--plate-w);
+max-width: none;
+max-height: none;
+margin: 12px 0;
+}
+#main {
+grid-column: 1 / -1;
+grid-row: 3;
+width: 100%;
+max-width: 820px;
+justify-self: center;
+padding: 28px 36px 32px;
+}
+#app:not(.free-time) > #scene-image-wrap.visible + #main {
+grid-column: 2;
+max-width: 760px;
+}
+#game-screen {
+max-width: 68ch;
+margin: 0 auto;
+}
+#meta {
+grid-column: 1 / -1;
+grid-row: 4;
+}
+}
 #story {
-  flex: 0 0 auto;
-  margin-bottom: 14px;
-  -webkit-user-select: text;
-  user-select: text;
+flex: 0 0 auto;
+margin-bottom: 14px;
+-webkit-user-select: text;
+user-select: text;
 }
-
 .scene-text {
-  font-size: 1.02rem;
-  line-height: 1.72;
-  color: #d0d4d8;
+font-size: 1.02rem;
+line-height: 1.72;
+color: #d0d4d8;
 }
-
 .scene-text p {
-  margin-bottom: 1.05em;
+margin-bottom: 1.05em;
 }
-
 .scene-text p:last-child {
-  margin-bottom: 0;
+margin-bottom: 0;
 }
-
-/* SUN-REPLY-ENGINE-01: the answer to the order you just gave opens the next screen. Set apart
-   by a rule, not by colour alone; reads as part of the scene, not a notification. */
 .scene-text p.choice-reply {
-  color: var(--text, #e6e8ea);
-  border-left: 2px solid var(--border, #3a3f45);
-  padding-left: 12px;
-  margin-bottom: 1.25em;
+color: var(--text, #e6e8ea);
+border-left: 2px solid var(--border, #3a3f45);
+padding-left: 12px;
+margin-bottom: 1.25em;
 }
-
-/* SUN-PLAIN-STORY-01: where the new scene starts, and what it's about (src/scene-heads.js). */
 .scene-head {
-  margin: 0 0 1em;
-  line-height: 1.35;
-  color: var(--text, #e6e8ea);
+margin: 0 0 1em;
+line-height: 1.35;
+color: var(--text, #e6e8ea);
 }
 .choice-reply + .scene-head {
-  margin-top: 1.5em;
-  padding-top: 1.1em;
-  border-top: 1px solid var(--border, #3a3f45);
+margin-top: 1.5em;
+padding-top: 1.1em;
+border-top: 1px solid var(--border, #3a3f45);
 }
 .scene-place {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 0.78em;
-  color: #9fb4bd;
+display: block;
+margin-bottom: 3px;
+font-size: 0.78em;
+color: #9fb4bd;
 }
 .scene-title {
-  font-size: 1.08em;
-  font-weight: 600;
+font-size: 1.08em;
+font-weight: 600;
 }
-
 #game-screen {
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 auto; /* content-sized — no empty void under choices */
-  width: 100%;
-  align-content: flex-start;
-  justify-content: flex-start;
-  min-height: 0;
+display: flex;
+flex-direction: column;
+flex: 0 0 auto;
+width: 100%;
+align-content: flex-start;
+justify-content: flex-start;
+min-height: 0;
 }
-
-/* ---- Choices: thumb-zone, touch targets ---- */
 #choices {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 0 0 auto;
-  padding-bottom: 4px;
-  margin-bottom: 8px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+flex: 0 0 auto;
+padding-bottom: 4px;
+margin-bottom: 8px;
 }
-
 .choice-btn {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 13px 14px;
-  min-height: var(--touch); /* ≥48px */
-  text-align: left;
-  font-size: 1rem; /* ≥16px — no zoom on iOS */
-  font-family: var(--font-ui);
-  cursor: pointer;
-  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.08s;
-  border-radius: 8px;
-  line-height: 1.4;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  width: 100%;
-  -webkit-user-select: none;
-  user-select: none;
+background: var(--panel-2);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 13px 14px;
+min-height: var(--touch);
+text-align: left;
+font-size: 1rem;
+font-family: var(--font-ui);
+cursor: pointer;
+transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.08s;
+border-radius: 8px;
+line-height: 1.4;
+outline: none;
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
+width: 100%;
+-webkit-user-select: none;
+user-select: none;
 }
-
 .choice-btn:hover {
-  border-color: var(--accent);
-  background: #1a1e26;
-  box-shadow: inset 0 0 0 1px rgba(154, 58, 58, 0.2);
+border-color: var(--accent);
+background: #1a1e26;
+box-shadow: inset 0 0 0 1px rgba(154, 58, 58, 0.2);
 }
-
 .choice-btn:focus-visible {
-  border-color: var(--accent);
-  background: #1a1e26;
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  box-shadow: inset 0 0 0 1px rgba(209, 106, 106, 0.35);
+border-color: var(--accent);
+background: #1a1e26;
+outline: 3px solid var(--focus);
+outline-offset: 2px;
+box-shadow: inset 0 0 0 1px rgba(209, 106, 106, 0.35);
 }
-
 .choice-btn:active {
-  background: #1c222c;
-  border-color: var(--accent-dim);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
-  transform: scale(0.985);
+background: #1c222c;
+border-color: var(--accent-dim);
+box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+transform: scale(0.985);
 }
-
-/* SUN-PREPLAYTEST-FIXES-01: only the order itself dims. The line that says why it is locked stays at full
-   strength, because a reader has to be able to read it; at 48% it was about 2:1 on a phone. */
 .choice-btn:disabled .choice-label,
 .choice-btn.disabled .choice-label {
-  opacity: 0.72;
+opacity: 0.72;
 }
-
 .choice-btn:disabled,
 .choice-btn.disabled {
-  cursor: not-allowed;
-  border-color: var(--border);
-  background: #12151a;
-  color: var(--dim);
-  transform: none;
-  box-shadow: none;
-  pointer-events: none;
+cursor: not-allowed;
+border-color: var(--border);
+background: #12151a;
+color: var(--dim);
+transform: none;
+box-shadow: none;
+pointer-events: none;
 }
-
 .choice-btn:disabled:hover,
 .choice-btn.disabled:hover,
 .choice-btn:disabled:active,
 .choice-btn.disabled:active {
-  border-color: var(--border);
-  background: #12151a;
-  transform: none;
-  box-shadow: none;
+border-color: var(--border);
+background: #12151a;
+transform: none;
+box-shadow: none;
 }
-
 .choice-label {
-  display: block;
-  margin-bottom: 2px;
+display: block;
+margin-bottom: 2px;
 }
-
 .choice-reason {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--dim);
+display: block;
+margin-top: 4px;
+font-family: var(--font-mono);
+font-size: 0.72rem;
+color: var(--dim);
 }
-
 .choice-effects {
-  display: block;
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  font-weight: 500;
+display: block;
+margin-top: 5px;
+font-family: var(--font-mono);
+font-size: 0.86rem;
+font-weight: 500;
 }
-
-/* SUN-WHO-DIES-01: what no number says. */
 .choice-fate {
-  display: table;
-  margin: 4px 0 2px;
-  padding: 1px 8px;
-  border: 1px solid var(--fate);
-  border-radius: 6px;
-  background: var(--fate);
-  color: #fff;
-  font-size: 0.82em;
-  font-weight: 600;
+display: table;
+margin: 4px 0 2px;
+padding: 1px 8px;
+border: 1px solid var(--fate);
+border-radius: 6px;
+background: var(--fate);
+color: #fff;
+font-size: 0.82em;
+font-weight: 600;
 }
 .choice-fate.risks {
-  background: none;
-  border-color: var(--danger);
-  color: var(--danger);
+background: none;
+border-color: var(--danger);
+color: var(--danger);
 }
-
 .choice-tag {
-  margin-left: 0.4em;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--dim);
-  opacity: 0.9;
-  font-weight: 400;
+margin-left: 0.4em;
+font-family: var(--font-mono);
+font-size: 0.72rem;
+color: var(--dim);
+opacity: 0.9;
+font-weight: 400;
 }
-
 .effect-pro {
-  color: var(--pro);
-  margin-right: 0.55em;
+color: var(--pro);
+margin-right: 0.55em;
 }
-
 .effect-con {
-  color: var(--con);
-  margin-right: 0.55em;
+color: var(--con);
+margin-right: 0.55em;
 }
-
 .btn {
-  background: var(--panel-2);
-  border: 1px solid transparent;
-  border-radius: 12px;
-  color: var(--bright);
-  padding: 12px 18px;
-  min-height: var(--touch);
-  font: 600 1rem/1.25 var(--font-ui);
-  cursor: pointer;
-  transition: transform 0.12s, filter 0.12s, background-color 0.12s;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+background: var(--panel-2);
+border: 1px solid transparent;
+border-radius: 12px;
+color: var(--bright);
+padding: 12px 18px;
+min-height: var(--touch);
+font: 600 1rem/1.25 var(--font-ui);
+cursor: pointer;
+transition: transform 0.12s, filter 0.12s, background-color 0.12s;
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
 }
-
 .btn:hover { background: #28303b; }
-
-/* The one thing to do next. There is only ever one on a screen. */
 .btn-primary, .btn-primary:hover { background: var(--gold); color: #17110a; }
 .btn-primary:hover { filter: brightness(1.06); }
 .btn:active, .btn-primary:active { transform: scale(0.985); filter: brightness(0.85); transition-duration: 0.08s; }
-
 .ending-title {
-  margin-bottom: 16px;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--bright);
+margin-bottom: 16px;
+font-size: 24px;
+font-weight: 600;
+line-height: 1.2;
+color: var(--bright);
 }
-
 .ending-subheading {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--bright);
+margin: 0 0 8px;
+font-size: 17px;
+font-weight: 600;
+color: var(--bright);
 }
-
 .ending-text {
-  max-width: 520px;
-  margin-bottom: 32px;
-  padding: 0 4px;
-  color: var(--text);
-  line-height: 1.75;
-  white-space: pre-wrap;
-  text-align: left;
+max-width: 520px;
+margin-bottom: 32px;
+padding: 0 4px;
+color: var(--text);
+line-height: 1.75;
+white-space: pre-wrap;
+text-align: left;
 }
-
-/* SUN-REMAINS-PAGE-01: one line for each person; a tap opens the rest. */
 .remains-folds {
-  white-space: normal;
+white-space: normal;
 }
-
 .remains-folds > p,
 .remains-folds > details {
-  margin: 0;
-  border-bottom: 1px solid var(--border);
+margin: 0;
+border-bottom: 1px solid var(--border);
 }
-
 .remains-folds > p,
 .remains-folds summary {
-  padding: 10px 26px 10px 0;
-  min-height: 44px;
-  box-sizing: border-box;
+padding: 10px 26px 10px 0;
+min-height: 44px;
+box-sizing: border-box;
 }
-
 .remains-folds summary {
-  position: relative;
-  cursor: pointer;
-  list-style: none;
+position: relative;
+cursor: pointer;
+list-style: none;
 }
-
 .remains-folds summary::-webkit-details-marker {
-  display: none;
+display: none;
 }
-
-/* A line with more under it opens, as the rows of the menu do. */
 .remains-folds summary::before {
-  content: "";
-  position: absolute;
-  top: 17px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border: solid var(--dim);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
+content: "";
+position: absolute;
+top: 17px;
+right: 8px;
+width: 7px;
+height: 7px;
+border: solid var(--dim);
+border-width: 0 1.5px 1.5px 0;
+transform: rotate(45deg);
 }
-
 .remains-folds details[open] > summary::before {
-  transform: translateY(4px) rotate(225deg);
+transform: translateY(4px) rotate(225deg);
 }
-
 .remains-folds summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+outline: 2px solid currentColor;
+outline-offset: 2px;
 }
-
 .remains-folds details > div {
-  white-space: pre-wrap;
-  padding: 0 26px 14px 0;
+white-space: pre-wrap;
+padding: 0 26px 14px 0;
 }
-
 .hidden { display: none !important; }
-
 #meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 10px;
-  font-size: 0.68rem;
-  font-family: var(--font-mono);
-  color: var(--dim);
-  border-top: 1px solid var(--border);
-  background: var(--panel);
-  flex-shrink: 0;
-  gap: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 4px 10px;
+font-size: 0.68rem;
+font-family: var(--font-mono);
+color: var(--dim);
+border-top: 1px solid var(--border);
+background: var(--panel);
+flex-shrink: 0;
+gap: 8px;
 }
-
 #meta button {
-  background: none;
-  border: 1px solid transparent;
-  color: var(--dim);
-  cursor: pointer;
-  font-size: 0.72rem;
-  font-family: var(--font-mono);
-  padding: 8px 10px;
-  min-width: var(--touch);
-  min-height: var(--touch);
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+background: none;
+border: 1px solid transparent;
+color: var(--dim);
+cursor: pointer;
+font-size: 0.72rem;
+font-family: var(--font-mono);
+padding: 8px 10px;
+min-width: var(--touch);
+min-height: var(--touch);
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
 }
-
 #meta button:hover,
 #meta button:active {
-  color: var(--text);
-  border-color: var(--border);
+color: var(--text);
+border-color: var(--border);
 }
-
-/* SUN-PRICE-TAGS-01 — "Costs" reader toggle: pressed reads as on without colour alone. */
 #meta button[aria-pressed="true"] {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+color: var(--text);
+text-decoration: underline;
+text-decoration-thickness: 2px;
+text-underline-offset: 4px;
 }
-
 #scene-id {
-  display: none;
-  font-family: var(--font-mono);
-  opacity: 0.7;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 40%;
+display: none;
+font-family: var(--font-mono);
+opacity: 0.7;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+max-width: 40%;
 }
-
 #ending-image-wrap {
-  display: none;
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto 20px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #0d0d0f;
+display: none;
+width: 100%;
+max-width: 520px;
+margin: 0 auto 20px;
+border-radius: 8px;
+overflow: hidden;
+background: #0d0d0f;
 }
-
 #ending-image-wrap.visible {
-  display: block;
+display: block;
 }
-
 #ending-image {
-  width: 100%;
-  height: auto;
-  display: block;
-  max-height: 320px;
-  object-fit: contain;
-  object-position: center top;
-  filter: saturate(0.82) contrast(1.06);
+width: 100%;
+height: auto;
+display: block;
+max-height: 320px;
+object-fit: contain;
+object-position: center top;
+filter: saturate(0.82) contrast(1.06);
 }
-
 @media (max-width: 480px) {
-  #ending-image {
-    max-height: 240px;
-  }
-  #main {
-    padding: 12px 12px 20px;
-  }
+#ending-image {
+max-height: 240px;
 }
-
+#main {
+padding: 12px 12px 20px;
+}
+}
 #meta .meta-actions {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex-shrink: 0;
+display: flex;
+align-items: center;
+gap: 2px;
+flex-shrink: 0;
 }
-
 .save-hint {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 28%;
+font-family: var(--font-mono);
+font-size: 0.65rem;
+color: var(--dim);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+max-width: 28%;
 }
-
 .save-status {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ok);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  white-space: nowrap;
-  pointer-events: none;
+font-family: var(--font-mono);
+font-size: 0.68rem;
+color: var(--ok);
+opacity: 0;
+transition: opacity 0.2s ease;
+white-space: nowrap;
+pointer-events: none;
 }
-
 .save-status.visible {
-  opacity: 1;
+opacity: 1;
 }
-
-/* SUN-PHONE-UI-POLISH-01 — a save notice is transient. Once it fades it takes no room
-   in the bar, so "Resumed" no longer squeezes the slot line for the rest of the run. */
 .save-status:not(.visible) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+position: absolute;
+width: 1px;
+height: 1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
 }
-
 .save-status.error {
-  color: var(--con);
+color: var(--con);
 }
-
 @media (max-width: 480px) {
-  .save-hint {
-    max-width: 22%;
-    font-size: 0.6rem;
-  }
-  #scene-id {
-    max-width: 28%;
-  }
+.save-hint {
+max-width: 22%;
+font-size: 0.6rem;
 }
-
-/* ---- 0.34 real-phone usability: short viewports and compact footer ---- */
+#scene-id {
+max-width: 28%;
+}
+}
 @media (max-width: 360px) {
-  #meta {
-    padding-inline: 8px;
-    gap: 4px;
-  }
-
-  #scene-id {
-    display: none;
-  }
-
-  .save-hint {
-    flex: 1 1 auto;
-    max-width: none;
-  }
+#meta {
+padding-inline: 8px;
+gap: 4px;
 }
-
-/* SUN-FIX-UIUX-P2-WAKE-FOOTER-01 — slot line fully readable on phone.
-   Debug scene-id hid only at ≤360; at ~390 it still took a column and the
-   slot string ellipsized. Hide scene-id through 480px, let the slot wrap,
-   keep Save/Load at 48px. No engine.js. */
+#scene-id {
+display: none;
+}
+.save-hint {
+flex: 1 1 auto;
+max-width: none;
+}
+}
 @media (max-width: 480px) {
-  #scene-id {
-    display: none;
-  }
-  #meta {
-    align-items: center;
-    gap: 6px;
-  }
-  .save-hint {
-    flex: 1 1 auto;
-    max-width: none;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: unset;
-    line-height: 1.35;
-    font-size: 0.68rem;
-  }
-  #meta .meta-actions,
-  #meta button {
-    flex-shrink: 0;
-    min-width: var(--touch);
-    min-height: var(--touch);
-  }
-  /* SUN-PHONE-UI-POLISH-01 — while a notice shows, it takes the slot line's place
-     instead of squeezing it, so the bar keeps its height. */
-  #meta:has(.save-status.visible) .save-hint {
-    display: none;
-  }
-  #meta .save-status.visible {
-    flex: 1 1 auto;
-    min-width: 0;
-    white-space: normal;
-    line-height: 1.35;
-  }
+#scene-id {
+display: none;
 }
-
-/* SUN-SECOND-TAB-GUARD-01 — above phone width a long sticky notice ("Another tab saved Slot 1 ·
-   not saving here · Load in Menu") wraps inside the bar instead of pushing Menu past its edge
-   (844x390, a phone held sideways). SUN-BLOCKED-STORAGE-01's "Can't save in this browser" line
-   wraps here too, at the phone rule's line height. */
+#meta {
+align-items: center;
+gap: 6px;
+}
+.save-hint {
+flex: 1 1 auto;
+max-width: none;
+white-space: normal;
+overflow: visible;
+text-overflow: unset;
+line-height: 1.35;
+font-size: 0.68rem;
+}
+#meta .meta-actions,
+#meta button {
+flex-shrink: 0;
+min-width: var(--touch);
+min-height: var(--touch);
+}
+#meta:has(.save-status.visible) .save-hint {
+display: none;
+}
+#meta .save-status.visible {
+flex: 1 1 auto;
+min-width: 0;
+white-space: normal;
+line-height: 1.35;
+}
+}
 @media (min-width: 481px) {
-  #meta .save-status.visible {
-    min-width: 0;
-    white-space: normal;
-    line-height: 1.35;
-  }
+#meta .save-status.visible {
+min-width: 0;
+white-space: normal;
+line-height: 1.35;
 }
-
+}
 @media (max-width: 480px) and (max-height: 700px) {
-  #scene-image-wrap,
-  #scene-image-wrap.intimate {
-    width: min(calc(100% - 12px), calc(min(48dvh, 320px) * 784 / 1168));
-    max-width: calc(100% - 12px);
-    max-height: min(48dvh, 320px);
-  }
-
-  #scene-image-wrap.minimized,
-  #scene-image-wrap.intimate.minimized {
-    width: min(calc(100% - 20px), calc(min(20dvh, 140px) * 784 / 1168));
-    max-width: calc(100% - 20px);
-    max-height: min(20dvh, 140px);
-  }
-
-  #ending-screen {
-    min-height: 0;
-    justify-content: flex-start;
-  }
-
+#scene-image-wrap,
+#scene-image-wrap.intimate {
+width: min(calc(100% - 12px), calc(min(48dvh, 320px) * 784 / 1168));
+max-width: calc(100% - 12px);
+max-height: min(48dvh, 320px);
 }
-
-/* Browser zoom can create a short viewport wider than a phone breakpoint. */
+#scene-image-wrap.minimized,
+#scene-image-wrap.intimate.minimized {
+width: min(calc(100% - 20px), calc(min(20dvh, 140px) * 784 / 1168));
+max-width: calc(100% - 20px);
+max-height: min(20dvh, 140px);
+}
+#ending-screen {
+min-height: 0;
+justify-content: flex-start;
+}
+}
 @media (min-width: 481px) and (max-width: 1023px) and (max-height: 700px) {
-  #scene-image-wrap,
-  #scene-image-wrap.intimate {
-    width: min(calc(100% - 12px), calc(min(48dvh, 320px) * 784 / 1168));
-    max-width: calc(100% - 12px);
-    max-height: min(48dvh, 320px);
-  }
-
-  #scene-image-wrap.minimized,
-  #scene-image-wrap.intimate.minimized {
-    width: min(calc(100% - 20px), calc(min(20dvh, 140px) * 784 / 1168));
-    max-width: calc(100% - 20px);
-    max-height: min(20dvh, 140px);
-  }
-
-  #ending-screen {
-    min-height: 0;
-    justify-content: flex-start;
-  }
+#scene-image-wrap,
+#scene-image-wrap.intimate {
+width: min(calc(100% - 12px), calc(min(48dvh, 320px) * 784 / 1168));
+max-width: calc(100% - 12px);
+max-height: min(48dvh, 320px);
 }
-
-/* ---- 0.34 accessibility: unmistakable keyboard focus ---- */
+#scene-image-wrap.minimized,
+#scene-image-wrap.intimate.minimized {
+width: min(calc(100% - 20px), calc(min(20dvh, 140px) * 784 / 1168));
+max-width: calc(100% - 20px);
+max-height: min(20dvh, 140px);
+}
+#ending-screen {
+min-height: 0;
+justify-content: flex-start;
+}
+}
 :where(button, input, [role="button"]):focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+outline: 3px solid var(--focus);
+outline-offset: 2px;
 }
-
-/* SUN-PHONE-UI-POLISH-01 (Muse): the Callsign and Oath selects get the same ring. */
 :where(select):focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+outline: 3px solid var(--focus);
+outline-offset: 2px;
 }
-
 #story:focus {
-  outline: none;
+outline: none;
 }
-
-/* SUN-PHONE-UI-POLISH-01 — screen headings take script focus on load so screen readers
-   start there. They are not Tab stops, so they draw no ring; keyboard focus on controls
-   still shows through :focus-visible above. */
 :is(h1, h2)[tabindex="-1"]:focus {
-  outline: none;
+outline: none;
 }
-
-/* ---- 0.34 accessibility: honor reduced-motion preferences ---- */
 @media (prefers-reduced-motion: reduce) {
-  #scene-image-wrap,
-  .choice-btn,
-  .btn,
-  .save-status {
-    transition: none !important;
-  }
-
-  .choice-btn:active,
-  .btn:active {
-    transform: none !important;
-  }
-
-  /* SUN-PRICE-TAGS-01: no motion — a brief static wash, removed by the engine. */
-  .stat-value.stat-pulse {
-    animation: none !important;
-    background-color: rgba(242, 193, 78, 0.22);
-  }
+#scene-image-wrap,
+.choice-btn,
+.btn,
+.save-status {
+transition: none !important;
 }
-
-
-/* SUN-V036-WHAT-REMAINS-ENTRY-01 */
+.choice-btn:active,
+.btn:active {
+transform: none !important;
+}
+.stat-value.stat-pulse {
+animation: none !important;
+background-color: rgba(242, 193, 78, 0.22);
+}
+}
 .ending-next-hint {
-  margin: 0.75rem 0 0.35rem;
-  color: var(--text, #e8dcc8);
-  opacity: 0.85;
-  font-size: 0.95rem;
+margin: 0.75rem 0 0.35rem;
+color: var(--text, #e8dcc8);
+opacity: 0.85;
+font-size: 0.95rem;
 }
 #btn-what-remains {
-  min-width: 12rem;
+min-width: 12rem;
 }
-
 .report-chip {
-  margin: 6px 0 12px;
-  color: var(--dim);
+margin: 6px 0 12px;
+color: var(--dim);
 }
-
-/* SUN-AFTER-THE-RUN-01: What Remains, the memory board and the gallery. The page scrolls if it must, and the bar at the bottom stays. */
 #main:has(> .paged:not(.hidden)) {
-  padding-bottom: 0;
+padding-bottom: 0;
 }
-
 .paged {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 560px;
-  min-width: 0;
-  min-height: 100%;
-  margin: 0 auto;
+display: flex;
+flex-direction: column;
+width: 100%;
+max-width: 560px;
+min-width: 0;
+min-height: 100%;
+margin: 0 auto;
 }
-
 .page-bar {
-  position: sticky;
-  z-index: 2;
-  bottom: 0;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  min-height: 60px;
-  margin: auto 0 0;
-  padding: 0;
-  background: var(--bg);
-  box-shadow: 540px 0 var(--bg), -540px 0 var(--bg), 1080px 0 var(--bg), -1080px 0 var(--bg); /* out to both edges of the screen */
+position: sticky;
+z-index: 2;
+bottom: 0;
+display: flex;
+flex: none;
+align-items: center;
+gap: 8px;
+min-height: 60px;
+margin: auto 0 0;
+padding: 0;
+background: var(--bg);
+box-shadow: 540px 0 var(--bg), -540px 0 var(--bg), 1080px 0 var(--bg), -1080px 0 var(--bg);
 }
-
-/* A page that goes on under the bar fades out over it, so that it's seen to go on. */
 .page-bar::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  height: 32px;
-  background: linear-gradient(transparent, var(--bg));
-  pointer-events: none;
+content: "";
+position: absolute;
+right: 0;
+bottom: 100%;
+left: 0;
+height: 32px;
+background: linear-gradient(transparent, var(--bg));
+pointer-events: none;
 }
-
 .page-bar .btn {
-  min-height: 44px;
-  padding: 8px 18px;
+min-height: 44px;
+padding: 8px 18px;
 }
-
 .page-bar .btn:not(.btn-primary) {
-  padding-inline: 8px;
-  background: none;
-  font-weight: 400;
+padding-inline: 8px;
+background: none;
+font-weight: 400;
 }
-
 .page-bar > .btn-primary:last-child:not(p + *) {
-  margin-left: auto;
+margin-left: auto;
 }
-
 .page-bar p {
-  margin: 0 4px 0 auto;
-  color: var(--dim);
-  white-space: nowrap;
+margin: 0 4px 0 auto;
+color: var(--dim);
+white-space: nowrap;
 }
-
 .remains-page {
-  padding: 4px 0 24px;
+padding: 4px 0 24px;
 }
-
 #remains-page-faces {
-  padding-bottom: 0;
+padding-bottom: 0;
 }
-
 #remains-page-faces .ending-title {
-  margin-bottom: 8px;
+margin-bottom: 8px;
 }
-
 .remains-page .ending-text {
-  max-width: none;
-  margin-bottom: 24px;
-  padding: 0;
-  line-height: 1.6;
+max-width: none;
+margin-bottom: 24px;
+padding: 0;
+line-height: 1.6;
 }
-
 .remains-page .set-group {
-  margin-bottom: 16px;
+margin-bottom: 16px;
 }
-
 .remains-page .btn:not(.btn-quiet) {
-  display: block;
-  width: 100%;
-  margin-bottom: 10px;
+display: block;
+width: 100%;
+margin-bottom: 10px;
 }
-
 @media (orientation: landscape) and (min-width: 700px) {
-  #remains-page-faces {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 24px;
-  }
-  #remains-page-faces > #what-remains-image-wrap {
-    grid-row: 1 / span 3;
-    width: calc(min(64dvh, 300px) * 784 / 1168);
-  }
+#remains-page-faces {
+display: grid;
+grid-template-columns: auto minmax(0, 1fr);
+column-gap: 24px;
 }
-
+#remains-page-faces > #what-remains-image-wrap {
+grid-row: 1 / span 3;
+width: calc(min(64dvh, 300px) * 784 / 1168);
+}
+}
 .report-text {
-  display: block;
-  width: 100%;
-  margin: 0 0 10px;
-  padding: 8px;
-  font: 16px/1.4 var(--font-mono);
-  color: var(--text);
-  background: #101216;
-  border: 1px solid var(--border);
+display: block;
+width: 100%;
+margin: 0 0 10px;
+padding: 8px;
+font: 16px/1.4 var(--font-mono);
+color: var(--text);
+background: #101216;
+border: 1px solid var(--border);
 }
-
-

@@ -1,97 +1,61 @@
-/* SUN-READER-TYPE-01 — reader settings "Size" and "Spacing" (Wave 2 design, WS6 §6-7).
-   Linked last in index.html. engine.js sets data-text-size / data-line-spacing on <html> from the
-   reader's choice (never from run state) and removes them at "standard", where every value below
-   computes to exactly what css/style.css sets. Only the reading surfaces scale: scene text, choices,
-   a locked choice's reason and its cost tags, ending and What Remains text, cinematic captions, the crew sheet.
-   Chrome does not: status bar, meta bar, Read on / Show all, title chips, the names on the crew panel. Browser zoom and
-   the OS text size still multiply on top. D5(a), 2026-11-25: one scene-text size at every width
-   (the dead 1.08rem desktop rule is gone). */
 :root {
-  --reader-size: 1;
-  --reader-leading: 1;
+--reader-size: 1;
+--reader-leading: 1;
 }
-
 html[data-text-size="large"] { --reader-size: 1.15; }
 html[data-text-size="larger"] { --reader-size: 1.3; }
 html[data-text-size="largest"] { --reader-size: 1.5; }
 html[data-line-spacing="relaxed"] { --reader-leading: 1.13; }
 html[data-line-spacing="open"] { --reader-leading: 1.28; }
-
 .scene-text {
-  font-size: calc(1.02rem * var(--reader-size));
-  line-height: calc(1.72 * var(--reader-leading));
+font-size: calc(1.02rem * var(--reader-size));
+line-height: calc(1.72 * var(--reader-leading));
 }
-
 .choice-btn {
-  font-size: calc(1rem * var(--reader-size));
-  line-height: calc(1.4 * var(--reader-leading));
+font-size: calc(1rem * var(--reader-size));
+line-height: calc(1.4 * var(--reader-leading));
 }
-
-/* SUN-REVIEW-GPT-SCREENS-01: the crew sheet is read, not glanced at. */
 #crew-sheet-role,
 #crew-sheet-facts,
 #crew-sheet-now .choice-btn,
 #crew-sheet-bio {
-  font-size: calc(1rem * var(--reader-size));
+font-size: calc(1rem * var(--reader-size));
 }
-
 .choice-reason {
-  font-size: calc(0.72rem * var(--reader-size));
+font-size: calc(0.72rem * var(--reader-size));
 }
-
-/* Cost tags scale with the choice they price: costs decide choices (Muse and lead, 2026-11-26). */
 .choice-effects {
-  font-size: calc(0.86rem * var(--reader-size));
+font-size: calc(0.86rem * var(--reader-size));
 }
-
 .ending-text {
-  font-size: calc(1rem * var(--reader-size));
-  line-height: calc(1.75 * var(--reader-leading));
+font-size: calc(1rem * var(--reader-size));
+line-height: calc(1.75 * var(--reader-leading));
 }
-
-/* SUN-DIM-READ-01: a paragraph read before, on a later run (src/read-before.js). A little darker, and still easy to read. */
 html:not([data-dim-read]) .scene-text > p.read-before {
-  color: #949ba6;
+color: #949ba6;
 }
-
-/* What somebody aboard answers on the crew board, and the page about them under it (SUN-SEND-A-SHIP-02). */
 #crew-sheet-answer {
-  font-size: calc(1rem * var(--reader-size));
-  line-height: calc(1.6 * var(--reader-leading));
+font-size: calc(1rem * var(--reader-size));
+line-height: calc(1.6 * var(--reader-leading));
 }
-
 #crew-sheet-bio {
-  line-height: calc(1.5 * var(--reader-leading));
+line-height: calc(1.5 * var(--reader-leading));
 }
-
 .cinematic-caption {
-  font-size: calc(1.0625rem * var(--reader-size));
-  line-height: calc(1.45 * var(--reader-leading));
+font-size: calc(1.0625rem * var(--reader-size));
+line-height: calc(1.45 * var(--reader-leading));
 }
-
 #settings-sample {
-  font-size: calc(1.0625rem * var(--reader-size));
-  line-height: calc(1.45 * var(--reader-leading));
+font-size: calc(1.0625rem * var(--reader-size));
+line-height: calc(1.45 * var(--reader-leading));
 }
-
-/* SUN-READER-FONT-01 — reader setting "Font" (Wave 2 design, WS6 §6-8, T3; D3(a), 2026-11-25):
-   OpenDyslexic, named as such, with no claim that it helps anyone read. Regular only, bundled byte
-   for byte from its author's release, with its licence beside it (fonts/OFL.txt, SIL Open Font
-   License 1.1). It is declared here and used only under data-reading-font="opendyslexic", which
-   engine.js sets on <html>: a browser fetches a web font only when rendered text uses its family,
-   so a reader on "standard" never downloads it. font-display: swap shows the text at once in the
-   game's own type and swaps when the file arrives. */
 @font-face {
-  font-family: "OpenDyslexic";
-  src: url("../fonts/OpenDyslexic-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+font-family: "OpenDyslexic";
+src: url("../fonts/OpenDyslexic-Regular.woff2") format("woff2");
+font-weight: 400;
+font-style: normal;
+font-display: swap;
 }
-
-/* The surfaces Size scales, and only those. OpenDyslexic's letters run wide, so no tracking is
-   added on top of them (the mono reason and cost-tag faces carry 0.02em), and a word too long for
-   its line wraps inside it rather than pushing the page sideways. Chrome keeps its own type. */
 html[data-reading-font="opendyslexic"] .scene-text,
 html[data-reading-font="opendyslexic"] .choice-btn,
 html[data-reading-font="opendyslexic"] .choice-reason,
@@ -100,7 +64,7 @@ html[data-reading-font="opendyslexic"] .ending-text,
 html[data-reading-font="opendyslexic"] #crew-sheet-answer,
 html[data-reading-font="opendyslexic"] #crew-sheet-bio,
 html[data-reading-font="opendyslexic"] .cinematic-caption {
-  font-family: "OpenDyslexic", var(--font-ui);
-  letter-spacing: normal;
-  overflow-wrap: break-word;
+font-family: "OpenDyslexic", var(--font-ui);
+letter-spacing: normal;
+overflow-wrap: break-word;
 }

@@ -1,490 +1,403 @@
-/* SUN-MENU-SHEET-01, SUN-CLEAN-LOOK-01 — the Menu, over the lower part of the scene, and what it opens: Settings, Read
-   back and the course map, each a page of its own with the way back at its top left. Settings opens from the title too.
-   The reader's Size and Spacing do not scale this. css/reader-settings.css stays last. */
 #menu-sheet,
 #report-sheet {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 40;
+display: none;
+position: fixed;
+inset: 0;
+z-index: 40;
 }
-
 #report-sheet {
-  z-index: 41;
+z-index: 41;
 }
-
 #menu-sheet.visible,
 #report-sheet.visible {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  background: #05070ac0;
+display: flex;
+justify-content: center;
+align-items: flex-end;
+background: #05070ac0;
 }
-
 .menu-panel {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
-  background: var(--bg);
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+width: 100%;
+height: 100%;
+overflow-y: auto;
+overscroll-behavior: contain;
+padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+background: var(--bg);
 }
-
-/* The Menu itself is as tall as what it holds. */
 #menu-sheet:has(#menu-body:not(.hidden)) .menu-panel {
-  height: auto;
-  max-height: calc(100% - max(24px, var(--safe-top) + 8px));
-  max-width: 34rem;
-  border-radius: 18px 18px 0 0;
-  background: var(--panel);
-  animation: menu-rise 0.22s ease-out;
+height: auto;
+max-height: calc(100% - max(24px, var(--safe-top) + 8px));
+max-width: 34rem;
+border-radius: 18px 18px 0 0;
+background: var(--panel);
+animation: menu-rise 0.22s ease-out;
 }
-
 #menu-sheet.visible:has(#menu-body:not(.hidden)) {
-  animation: menu-dim 0.16s;
+animation: menu-dim 0.16s;
 }
-
 @keyframes menu-rise { from { transform: translateY(60%); } }
 @keyframes menu-dim { from { background-color: #05070a00; } }
-
 @media (prefers-reduced-motion: reduce) {
-  #menu-sheet.visible,
-  #menu-sheet .menu-panel {
-    animation: none !important;
-  }
+#menu-sheet.visible,
+#menu-sheet .menu-panel {
+animation: none !important;
 }
-
+}
 .menu-top {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  min-height: 56px;
-  padding: var(--safe-top) max(6px, calc((100% - 35rem) / 2)) 0;
-  background: inherit;
+position: sticky;
+top: 0;
+z-index: 1;
+display: flex;
+flex: none;
+align-items: center;
+gap: 4px;
+min-height: 56px;
+padding: var(--safe-top) max(6px, calc((100% - 35rem) / 2)) 0;
+background: inherit;
 }
-
 #menu-sheet:has(#menu-body:not(.hidden)) .menu-top {
-  padding-top: 0;
+padding-top: 0;
 }
-
 .menu-top h2 {
-  flex: 1;
-  margin: 0;
-  padding-left: 8px;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--bright);
+flex: 1;
+margin: 0;
+padding-left: 8px;
+font-size: 20px;
+font-weight: 600;
+color: var(--bright);
 }
-
 .icon-btn {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  border: 0;
-  border-radius: 24px;
-  background: none;
-  color: var(--bright);
-  cursor: pointer;
+display: grid;
+flex: none;
+place-items: center;
+width: var(--touch);
+height: var(--touch);
+border: 0;
+border-radius: 24px;
+background: none;
+color: var(--bright);
+cursor: pointer;
 }
-
 .icon-btn:active,
 .menu-row:active,
 .set-row:active {
-  background-color: var(--panel-2);
+background-color: var(--panel-2);
 }
-
 .icon-btn svg,
 .menu-row svg {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+flex: none;
+width: 24px;
+height: 24px;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
-
 .menu-body {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 35rem;
-  margin: 0 auto;
-  padding: 0 14px calc(20px + var(--safe-bottom));
+display: flex;
+flex: none;
+flex-direction: column;
+box-sizing: border-box;
+width: 100%;
+max-width: 35rem;
+margin: 0 auto;
+padding: 0 14px calc(20px + var(--safe-bottom));
 }
-
 .menu-body.hidden {
-  display: none;
+display: none;
 }
-
-/* ---- The Menu's rows ---- */
 .menu-row,
 .set-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 50px;
-  margin: 0;
-  padding: 8px 6px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--bright);
-  font: inherit;
-  text-align: left;
+display: flex;
+align-items: center;
+gap: 14px;
+box-sizing: border-box;
+width: 100%;
+min-height: 50px;
+margin: 0;
+padding: 8px 6px;
+border: 0;
+border-radius: 0;
+background: none;
+color: var(--bright);
+font: inherit;
+text-align: left;
 }
-
 .menu-row {
-  cursor: pointer;
+cursor: pointer;
 }
-
 .menu-row + .menu-row,
 .set-row:not(:first-child) {
-  border-top: 1px solid var(--border);
+border-top: 1px solid var(--border);
 }
-
 .menu-row svg {
-  color: var(--dim);
+color: var(--dim);
 }
-
 .menu-row small {
-  flex: 1;
-  color: var(--dim);
-  font-size: 14px;
-  line-height: 1.3;
-  text-align: right;
+flex: 1;
+color: var(--dim);
+font-size: 14px;
+line-height: 1.3;
+text-align: right;
 }
-
 .menu-row:has(#menu-return-title-chip.long) {
-  flex-wrap: wrap;
+flex-wrap: wrap;
 }
-
 #menu-return-title-chip.long {
-  flex-basis: 100%;
-  padding-left: 38px;
-  text-align: left;
+flex-basis: 100%;
+padding-left: 38px;
+text-align: left;
 }
-
 .menu-status,
 .menu-chip {
-  margin: 0;
-  color: var(--dim);
+margin: 0;
+color: var(--dim);
 }
-
 .menu-status {
-  padding: 12px 6px 0;
+padding: 12px 6px 0;
 }
-
 .menu-status:empty {
-  display: none;
+display: none;
 }
-
 .menu-status.error {
-  color: var(--con);
+color: var(--con);
 }
-
 .menu-status b {
-  font-weight: 600;
-  color: var(--bright);
+font-weight: 600;
+color: var(--bright);
 }
-
 .menu-body > .btn {
-  margin-top: 14px;
+margin-top: 14px;
 }
-
-/* ---- Settings: a value for each, or a switch ---- */
 #settings-sample {
-  margin: 4px 0 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--bubble);
-  color: var(--bright);
+margin: 4px 0 0;
+padding: 12px 14px;
+border-radius: 14px;
+background: var(--bubble);
+color: var(--bright);
 }
-
 .menu-group-heading {
-  margin: 24px 2px 8px;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--dim);
+margin: 24px 2px 8px;
+font-size: 14px;
+font-weight: 400;
+color: var(--dim);
 }
-
 .set-group {
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--panel);
+overflow: hidden;
+border-radius: 14px;
+background: var(--panel);
 }
-
 .set-row {
-  justify-content: space-between;
-  padding: 8px 14px;
+justify-content: space-between;
+padding: 8px 14px;
 }
-
 button.set-row {
-  cursor: pointer;
+cursor: pointer;
 }
-
 .set-row em {
-  color: var(--dim);
-  font-style: normal;
+color: var(--dim);
+font-style: normal;
 }
-
 button.set-row:not([aria-pressed])::after {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  border: solid var(--dim);
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
+content: "";
+flex: none;
+width: 8px;
+height: 8px;
+margin-left: -4px;
+border: solid var(--dim);
+border-width: 2px 2px 0 0;
+transform: rotate(45deg);
 }
-
 button.set-row:has(em)::after {
-  margin-left: 0 !important;
+margin-left: 0 !important;
 }
-
 .set-row em {
-  margin-left: auto;
+margin-left: auto;
 }
-
 .set-row[aria-pressed]::after {
-  content: "";
-  flex: none;
-  width: 46px;
-  height: 28px;
-  border-radius: 14px;
-  background: radial-gradient(circle 11px at 14px 14px, #fff 96%, transparent) #3a4350;
-  transition: background-color 0.15s;
+content: "";
+flex: none;
+width: 46px;
+height: 28px;
+border-radius: 14px;
+background: radial-gradient(circle 11px at 14px 14px, #fff 96%, transparent) #3a4350;
+transition: background-color 0.15s;
 }
-
 .set-row[aria-pressed="true"]::after {
-  background: radial-gradient(circle 11px at 32px 14px, #fff 96%, transparent) #3f9d6c;
+background: radial-gradient(circle 11px at 32px 14px, #fff 96%, transparent) #3f9d6c;
 }
-
 .set-note {
-  margin: 0;
-  padding: 0 14px 10px;
-  color: var(--dim);
-  font-size: 14px;
-  line-height: 1.35;
+margin: 0;
+padding: 0 14px 10px;
+color: var(--dim);
+font-size: 14px;
+line-height: 1.35;
 }
-
 .set-note + #voices-setting > .set-row,
 #voices-setting:not(.hidden) + .set-row {
-  border-top: 1px solid var(--border);
+border-top: 1px solid var(--border);
 }
-
 .set-group ~ .set-note {
-  padding: 14px 2px 0;
+padding: 14px 2px 0;
 }
-
-/* ---- Read back (SUN-BACKLOG-VIEW-01), inside the Menu and after an ending. It carries .scene-text, so the reader's
-   Size, Spacing and Font reach it. ---- */
 #backlog-view,
 #course-view {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 35rem;
-  margin: 0 auto;
-  padding: 0 14px calc(20px + var(--safe-bottom));
+box-sizing: border-box;
+width: 100%;
+max-width: 35rem;
+margin: 0 auto;
+padding: 0 14px calc(20px + var(--safe-bottom));
 }
-
 #backlog-note {
-  margin-bottom: 14px;
+margin-bottom: 14px;
 }
-
 .backlog-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow-wrap: break-word;
+list-style: none;
+margin: 0;
+padding: 0;
+overflow-wrap: break-word;
 }
-
 .backlog-list li + li {
-  margin-top: 28px;
+margin-top: 28px;
 }
-
-/* What you ordered stands in from the edge, in your own colour. */
 .backlog-list .backlog-order {
-  padding-left: 22px;
-  color: var(--you);
+padding-left: 22px;
+color: var(--you);
 }
-
 .backlog-order-label {
-  color: var(--dim);
+color: var(--dim);
 }
-
-/* SUN-READ-RUN-01: the same list on its own screen, after an ending. */
 #run-log-screen {
-  padding-top: 4px;
+padding-top: 4px;
 }
-
 #run-log-list {
-  margin: 20px 0;
+margin: 20px 0;
 }
-
-/* ---- SUN-TESTER-READY-02: the report ---- */
 #report-sheet .menu-body {
-  gap: 12px;
+gap: 12px;
 }
-
 #report-note {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 7.5em;
-  flex-shrink: 0;
-  padding: 12px;
-  font: 16px/1.45 var(--font-ui); /* 16px keeps an iPhone from zooming in on the field */
-  color: var(--bright);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  resize: vertical;
+display: block;
+box-sizing: border-box;
+width: 100%;
+min-height: 7.5em;
+flex-shrink: 0;
+padding: 12px;
+font: 16px/1.45 var(--font-ui);
+color: var(--bright);
+background: var(--panel);
+border: 1px solid var(--border);
+border-radius: 12px;
+resize: vertical;
 }
-
 #report-status {
-  margin: 0;
+margin: 0;
 }
-
 #report-status:empty {
-  display: none;
+display: none;
 }
-
 #report-sheet .menu-group-heading {
-  margin: 8px 0 0;
+margin: 8px 0 0;
 }
-
 #report-facts {
-  margin: 0;
-  font: 14px/1.5 var(--font-ui);
-  color: var(--dim);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+margin: 0;
+font: 14px/1.5 var(--font-ui);
+color: var(--dim);
+white-space: pre-wrap;
+overflow-wrap: anywhere;
 }
-
-/* A wide screen: a panel over the scene, not a page. */
 @media (min-width: 1024px) and (min-height: 640px) {
-  #menu-sheet.visible,
-  #report-sheet.visible {
-    align-items: center;
-  }
-  #menu-sheet .menu-panel,
-  #report-sheet .menu-panel {
-    width: min(38rem, calc(100% - 64px));
-    height: auto;
-    max-height: 90dvh;
-    border-radius: 18px !important;
-  }
+#menu-sheet.visible,
+#report-sheet.visible {
+align-items: center;
 }
-
-/* SUN-WHERE-YOU-WERE-01: the last few orders, over the first screen after some time away. */
+#menu-sheet .menu-panel,
+#report-sheet .menu-panel {
+width: min(38rem, calc(100% - 64px));
+height: auto;
+max-height: 90dvh;
+border-radius: 18px !important;
+}
+}
 .where-you-were {
-  margin: 0 0 28px;
-  padding: 14px 16px 16px;
-  border-radius: 14px;
-  background: var(--panel);
+margin: 0 0 28px;
+padding: 14px 16px 16px;
+border-radius: 14px;
+background: var(--panel);
 }
-
 .where-you-were h2 {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--bright);
+margin: 0 0 4px;
+font-size: 1.05rem;
+font-weight: 600;
+color: var(--bright);
 }
-
 .where-you-were p {
-  margin: 0;
-  color: var(--dim);
+margin: 0;
+color: var(--dim);
 }
-
 .where-you-were .where-you-were-note {
-  margin-top: 14px;
-  color: var(--text);
-  font-style: italic;
+margin-top: 14px;
+color: var(--text);
+font-style: italic;
 }
-
 .where-you-were-note .backlog-order-label {
-  font-style: normal;
+font-style: normal;
 }
-
 .where-you-were ul {
-  list-style: none;
-  margin: 14px 0;
-  padding: 0;
+list-style: none;
+margin: 14px 0;
+padding: 0;
 }
-
 .where-you-were li + li {
-  margin-top: 14px;
+margin-top: 14px;
 }
-
 .where-you-were-order {
-  display: block;
-  margin-top: 6px;
-  padding-left: 22px;
-  color: var(--you);
+display: block;
+margin-top: 6px;
+padding-left: 22px;
+color: var(--you);
 }
-
-/* SUN-LOG-LINE-01: one line of the player's own, on What Remains. 16px keeps an iPhone from zooming in on it. */
 #log-line {
-  width: 100%;
-  max-width: 34rem;
-  margin: 8px auto 28px;
+width: 100%;
+max-width: 34rem;
+margin: 8px auto 28px;
 }
-
 #log-line .btn {
-  display: block;
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto 12px;
+display: block;
+width: 100%;
+max-width: 340px;
+margin: 0 auto 12px;
 }
-
 #log-line .report-chip {
-  min-height: 3.2em;
-  margin: 0 auto;
-  text-align: center;
+min-height: 3.2em;
+margin: 0 auto;
+text-align: center;
 }
-
 #log-line label {
-  display: block;
-  margin-bottom: 8px;
-  color: #e0e0e0;
+display: block;
+margin-bottom: 8px;
+color: #e0e0e0;
 }
-
 #log-line-text {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 48px;
-  margin-bottom: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
-  color: #e8e8e8;
-  font: inherit;
-  font-size: max(16px, 1em);
+box-sizing: border-box;
+width: 100%;
+min-height: 48px;
+margin-bottom: 12px;
+padding: 10px 12px;
+border: 1px solid var(--border);
+border-radius: 12px;
+background: var(--panel);
+color: #e8e8e8;
+font: inherit;
+font-size: max(16px, 1em);
 }
-
 #log-line-text:focus-visible {
-  outline: 2px solid #f2b961;
-  outline-offset: 2px;
+outline: 2px solid #f2b961;
+outline-offset: 2px;
 }
-
-/* SUN-OFFLINE-01: a picture that could not be had. */
 #scene-image-wrap.picture-missing {
-  display: none;
+display: none;
 }

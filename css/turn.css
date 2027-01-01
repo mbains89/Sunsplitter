@@ -1,7 +1,3 @@
-/* Sunsplitter — turn.css
-   How a screen plays: conversations (src/conversation.js), pages on a phone (src/turn.js) and free time (src/free-time.js). */
-
-/* SUN-CONVERSATION-01: who says it, and what they say. What they do meanwhile is quieter. The face is there when they aren't in the picture. */
 .scene-text p.spoken:has(> .face-crop) { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-content: start; }
 .scene-text p.spoken > .face-crop { grid-row: 1 / span 2; width: 44px; align-self: start; }
 .scene-text .speaker { display: block; font: 600 0.92em/1.3 var(--font-ui); color: var(--gold); }
@@ -18,10 +14,7 @@
 #asks button[data-closer]:not(.asked) { border-color: var(--gold); color: var(--gold); }
 #asks button.asked { border-color: #48515d; color: #8f98a4; }
 #asks button.asked::after { content: " \2713"; }
-/* A button says the order first. */
 #choices .choice-label > b, #choices .choice-order, #crew-sheet-now .choice-btn > b { font-weight: 600; color: var(--bright); }
-
-/* SUN-THE-TURN-01: a screen on a phone, a page at a time. The picture and the words share one cell between the two bars. */
 #story :is(.turn-past, .turn-ahead) { display: none; }
 #app.turning { display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); }
 #app.turning > * { grid-column: 1; }
@@ -38,7 +31,7 @@
 #app.turning:not(.turn-over) > #meta { grid-row: 5; }
 #scene-image-wrap.turn-sized, #scene-image-wrap.intimate.turn-sized { max-height: var(--turn-picture); width: calc(var(--turn-picture) * 784 / 1168); }
 #turn-still { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: saturate(0.82) contrast(1.06); }
-#main.turn { padding: 12px 14px; -webkit-tap-highlight-color: transparent; } /* a tap reads on: nothing should flash over the picture */
+#main.turn { padding: 12px 14px; -webkit-tap-highlight-color: transparent; }
 #main.turn #story { margin-bottom: 10px; padding-top: 4px; }
 #main.turn .scene-head { margin: 0 0 8px; padding: 0; border: 0; }
 #main.turn .scene-title { display: none; }
@@ -59,11 +52,9 @@
 #main.turn #choices .choice-effects > span { display: inline-block; }
 #main.turn #hold-line { min-height: 3em; }
 #main.turn #hold-pad { min-height: 88px; }
-/* What can be asked waits behind the button in the bar. While it is up, the orders wait. */
 #app.turning:not(.turn-asks) #asks, #app.turn-asks #choices > :not(#asks) { display: none; }
 #app.turn-asks :is(#hold-it, #posts-board) { display: none; }
 #asks:has(> .asked:not([data-card])) p { display: none; }
-/* Many buttons, or long ones: closer together, so that they're all in sight. */
 #main.turn-tight .scene-text { line-height: calc(1.4 * var(--reader-leading, 1)); }
 #main.turn-tight #choices { gap: 5px; }
 #main.turn-tight #choices > button { padding: 6px 12px; line-height: calc(1.2 * var(--reader-leading, 1)); }
@@ -74,12 +65,9 @@
 #main.turn-tight #choices:has(> :nth-last-child(5 of .turn-half)) > .turn-half .choice-label { font-size: 0.88em; }
 #main.turn-tightest #choices .choice-effects { display: inline-block; margin: 0 0 0 4px; }
 #main.turn-tightest #choices > button { padding-block: 4px; min-height: 44px; }
-
-/* On the picture. */
 #app.turn-over > #scene-image-wrap { grid-row: 2; isolation: isolate; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; box-shadow: none; background: none; aspect-ratio: auto; transition: none; }
 #app.turn-over #scene-image, #app.turn-over #turn-still { width: 100%; height: 100%; object-fit: contain; object-position: top; animation: none; }
 #app.turn-over #turn-still { background: var(--bg); }
-/* SUN-SCREENS-01: it goes up by what is above the faces, when the words would stand on them (turnFaceUp, src/turn.js). */
 #app.turn-over > #scene-image-wrap :is(#scene-image, #turn-still) { object-position: center var(--turn-up, 0px); }
 #app.turn-over > #scene-image-wrap.turn-glides :is(#scene-image, #turn-still) { transition: object-position 0.28s ease-out; }
 #app.turn-over #plate-open { display: none; }
@@ -99,14 +87,13 @@
 #app.turn-over #choice-made .moved > span { padding: 0; }
 #app.turn-over #choice-made .moved button { margin: -9px 0; }
 #app.turn-over #choice-made .moved b { text-decoration: none; }
-/* A tap there reads on, as anywhere: a name opens a page only once there is nothing more to read, and never while it's out of sight. */
 #main.turn.reveal-active #choice-made button, #app.turn-over:not(.turn-back, .turn-whole) .turn-past button { pointer-events: none; }
 #main.turn.reveal-active #choice-made b { text-decoration: none; }
 #app.turn-over .scene-text > .turn-question { max-width: 100%; font-weight: 600; color: #fff; }
 #app.turn-over .scene-text > .turn-question.spoken { font-weight: 400; }
 #app.turn-over .scene-text > .scene-head { flex: none; margin: 0 0 7px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); }
 #app.turn-over .scene-text > .turn-past { display: block; opacity: 0; }
-#app.turn-over:not(.turn-back) .scene-text > * { transition: none; } /* what has been read is gone at once: it would slide over the faces on its way out */
+#app.turn-over:not(.turn-back) .scene-text > * { transition: none; }
 #app.turn-over .scene-text > .turn-past.spoken:has(> .face-crop) { display: grid; }
 #app.turn-over:is(.turn-back, .turn-whole) .scene-text > * { opacity: 1; }
 #app.turn-over #choices > button { background: var(--choice); border-color: transparent; }
@@ -116,16 +103,13 @@
 #app.turn-over #asks p { padding: 4px 10px; border-radius: 8px; background: var(--bubble); color: #d5dae0; }
 #app.turn-over #asks button { background: #0d1014f0; }
 #app.turn-over :is(#hold-it, #posts-board) { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bubble); }
-/* What the pad says stands at the top of the picture, off the faces, in place of the words that are read by then, so that nothing is kept empty for it. src/hold-it.js sets its top. */
 #app.turn-over #game-screen:has(#hold-line:not(:empty)) .scene-text { visibility: hidden; }
 #app.turn-over #main.turn #hold-line { position: absolute; left: 0; right: 0; z-index: 1; min-height: 0; pointer-events: none; margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--bg); }
 #app.turn-over #hold-line:empty { display: none; }
-#app.turn-over:has(#hold-line:not(:empty)) > #scene-image-wrap :is(#scene-image, #turn-still) { object-position: top; } /* the line stands over the face, so the picture comes back down */
+#app.turn-over:has(#hold-line:not(:empty)) > #scene-image-wrap :is(#scene-image, #turn-still) { object-position: top; }
 #app.turn-over #choices-more { bottom: 0; }
 #main.turn .scene-text p.reveal-fade, #app.turn-over #choices.reveal-fade { animation: turn-up 0.16s ease-out; }
 @keyframes turn-up { from { opacity: 0; transform: translateY(6px); } }
-
-/* The slate with the four posts (src/scenes-144.js): all of it in sight, the names to tap too. */
 #app.turning #posts-board { padding: 8px; }
 #app.turning #posts-places button { min-height: 44px; margin-bottom: 4px; padding: 3px 10px 4px; line-height: 1.2; }
 #app.turning #posts-board .post-place small { font-size: 0.8rem; line-height: 1.2; }
@@ -135,14 +119,10 @@
 #app.turning #posts-names button { padding: 8px 2px; }
 #app.turn-over #main:has(#posts-board:not(.hidden)) .turn-question { padding: 6px 12px; font-size: calc(0.94rem * var(--reader-size, 1)); }
 #app.turn-over #main.turn:has(#posts-board:not(.hidden)) :is(#posts-board, #choices) { margin-top: 6px; }
-
-/* Her card, as a page to read. */
 #app.turn-card > #scene-image-wrap, #app.turn-card #main.turn :is(.scene-text, #choices, #hold-it) { display: none; }
 #app.turn-card #main.turn .blessing { display: block; margin: 0; }
 #app.turn-card #main.turn .blessing { font-size: calc(min(17px, 2.3vh) * var(--reader-size, 1)); line-height: 1.24; padding-block: 10px; }
 #app.turn-card #game-screen { justify-content: flex-start; }
-
-/* The bar under it. */
 #turn-bar { display: flex; align-items: center; justify-content: flex-end; gap: 2px; min-height: 56px; padding: 4px 8px; border-top: 1px solid var(--border); background: var(--bg); }
 #turn-bar button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: #d5dae0; font: 400 0.97rem/1.2 var(--font-ui); letter-spacing: 0; text-transform: none; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.12s, filter 0.12s; }
 #turn-bar button:active { transform: scale(0.985); filter: brightness(0.85); transition-duration: 0.08s; }
@@ -157,19 +137,15 @@
 #turn-bar.turn-wait #reveal-controls { visibility: hidden; }
 @media (max-width: 359px) { #turn-bar { padding-inline: 4px; } #turn-bar button { padding: 0 8px; } #turn-bar #reveal-next { min-width: 88px; padding: 0 10px; } }
 @media (max-width: 300px) { #turn-bar { gap: 0; } #turn-bar button { padding: 0 6px; font-size: 0.82rem; } #turn-bar #reveal-next { min-width: 72px; padding: 0 10px; } }
-
-/* On a phone the line at the very bottom is only there when a save has gone wrong. The rest of it is in the menu. */
 @media (max-width: 1023px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
-  #meta:not(:has(.save-status.visible.error)), #meta :is(.meta-actions, .save-hint) { display: none; }
+#meta:not(:has(.save-status.visible.error)), #meta :is(.meta-actions, .save-hint) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #main.turn .scene-text p.reveal-fade, #app.turn-over #choices.reveal-fade { animation: none; }
-  #app.turn-over .scene-text > *, #app.turn-over > #scene-image-wrap.turn-glides :is(#scene-image, #turn-still), #turn-bar button, #hold-pad, .stat-value[style]::after, .face, .crew-chip, .set-row[aria-pressed]::after { transition: none !important; }
-  :is(#turn-bar button, #reveal-controls button, .face, .crew-chip):active { transform: none !important; }
-  #hold-line.hold-new { animation: none !important; }
+#main.turn .scene-text p.reveal-fade, #app.turn-over #choices.reveal-fade { animation: none; }
+#app.turn-over .scene-text > *, #app.turn-over > #scene-image-wrap.turn-glides :is(#scene-image, #turn-still), #turn-bar button, #hold-pad, .stat-value[style]::after, .face, .crew-chip, .set-row[aria-pressed]::after { transition: none !important; }
+:is(#turn-bar button, #reveal-controls button, .face, .crew-chip):active { transform: none !important; }
+#hold-line.hold-new { animation: none !important; }
 }
-
-/* SUN-FREE-TIME-01: everybody aboard, to be picked by face (.faces and .face are in css/crew-sheet.css). */
 #app.free-time #scene-image-wrap, #app.free-time .scene-text > p.free-past, #app.free-time .scene-head, #free-time.reveal-hidden, #choices .on-a-page { display: none; }
 #free-time { margin-bottom: 20px; }
 #free-time h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--bright); }
@@ -177,18 +153,16 @@
 #free-time .faces { margin-top: 12px; }
 #free-time .face small { display: block; white-space: nowrap; color: var(--dim); font-size: 13px; }
 #choices > .free-note { margin: 0; color: var(--dim); }
-/* SUN-WEEKS-01: the evenings left this week, and who has been waiting. */
 #free-time .week-wait { margin-top: 6px; color: var(--text); }
 #free-time .face { position: relative; }
 :is(#free-time, #what-remains-faces) :is(.face-crop, .face i) { --zoom: 2.3; --tall: 1.12; aspect-ratio: 1 / 1.12; border-radius: 10px; }
-@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) { #free-time .faces { --faces: 8 !important; } } /* one row, so that what there is to do is in sight */
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) { #free-time .faces { --faces: 8 !important; } }
 #free-time .face-week { position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 6px; font-size: 13px; line-height: 20px; text-decoration: none; background: var(--gold); color: #17120a; }
 #free-time .week-cooler { background: #9db4d3; }
 .week-takes { display: block; margin-top: 2px; color: var(--dim); }
 .free-aboard .week-takes { font-weight: 400; font-size: 13px; }
 #free-time .face-now span { color: var(--gold); }
 #free-time .face:not(.face-now) :is(img, i) { opacity: 0.55; }
-/* SUN-SCREENS-02: on a computer, and on a phone held sideways, what the last order did stands over the faces. It stood under them, where it was read last. */
 #app.free-time:not(.turning) #story { display: flex; flex-direction: column; align-items: stretch; }
 #app.free-time:not(.turning) #story > .scene-text { display: contents; }
 #app.free-time:not(.turning) #free-time { order: 1; }
@@ -196,11 +170,10 @@
 #app.free-time:not(.turning) #story:has(#choice-made, .choice-reply) #free-time { margin-top: 20px; }
 #app.free-time:not(.turning) .scene-text > :not(#choice-made, .choice-reply) { order: 2; }
 @media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) {
-  #app.free-time:not(.turning) #choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  #app.free-time:not(.turning) #choices > * { grid-column: 1 / -1; margin: 0; }
-  #app.free-time:not(.turning) #choices > .free-aboard { grid-column: auto; }
+#app.free-time:not(.turning) #choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#app.free-time:not(.turning) #choices > * { grid-column: 1 / -1; margin: 0; }
+#app.free-time:not(.turning) #choices > .free-aboard { grid-column: auto; }
 }
-/* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
 #app.free-time #main.turn #game-screen { display: flex; flex-direction: column; }
 #app.free-time #main.turn #story { display: contents; }
 #app.free-time #main.turn #free-time { order: 1; margin-bottom: 16px; }
@@ -210,7 +183,6 @@
 #app.free-time #main.turn #choices > .free-aboard { grid-column: auto; }
 #app.free-time #main.turn :is(.free-more, #choices-more) { display: none; }
 #app.free-time #main.turn .scene-text { order: 3; margin-top: 16px; color: var(--dim); }
-/* A full week: smaller faces and closer together, so that the way out is in sight too (turnFaces, src/turn.js). */
 #app.free-time #main.turn-tight #free-time { margin-bottom: 10px; }
 #app.free-time #main.turn-tight #free-time :is(.week-left, .week-wait) { display: inline; }
 #app.free-time #main.turn-tight #free-time .week-left:has(+ .week-wait)::after { content: ". "; }

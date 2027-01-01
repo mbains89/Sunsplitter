@@ -1,206 +1,181 @@
-/* SUN-CLEAN-LOOK-01 — the opening, and the pages before an ending: the picture whole, the words on it, a tap for each. */
 #app #main.cinematic-active {
-  max-width: none;
-  padding: 0;
-  overflow: hidden;
+max-width: none;
+padding: 0;
+overflow: hidden;
 }
-
 #cinematic-screen {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
+position: relative;
+display: flex;
+flex-direction: column;
+height: 100%;
+min-height: 0;
+overflow: hidden;
 }
-
 #cinematic-screen.hidden {
-  display: none;
+display: none;
 }
-
 .cinematic-body {
-  position: relative;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 0 12px 12px;
-  cursor: pointer;
+position: relative;
+display: flex;
+flex: 1 1 auto;
+flex-direction: column;
+min-height: 0;
+overflow-y: auto;
+padding: 0 12px 12px;
+cursor: pointer;
 }
-
-/* Under the words, and never cropped by more than the shape of the screen asks. */
 #cinematic-image {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: calc(100% - 56px); /* the page itself stands clear of the bar at the bottom of the phone */
-  object-fit: cover;
-  object-position: center var(--shot-up, 0px);
-  transition: object-position 0.28s ease-out;
+position: absolute;
+inset: 0 0 auto;
+width: 100%;
+height: calc(100% - 56px);
+object-fit: cover;
+object-position: center var(--shot-up, 0px);
+transition: object-position 0.28s ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
-  #cinematic-image { transition: none; }
+#cinematic-image { transition: none; }
 }
-
-/* SUN-OPENING-FRAMING-01: a shot whose point is low in the picture stands whole, above the words. */
 @media (max-width: 480px) and (min-height: 500px) {
-  .cinematic-whole #cinematic-image {
-    height: calc(100% - 196px);
-    object-fit: contain;
-  }
+.cinematic-whole #cinematic-image {
+height: calc(100% - 196px);
+object-fit: contain;
 }
-
+}
 #cinematic-heading {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+position: absolute;
+width: 1px;
+height: 1px;
+overflow: hidden;
+clip-path: inset(50%);
 }
-
 .cinematic-caption {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 34rem;
-  margin: auto auto 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--bubble);
-  color: var(--bright);
-  font-size: 1.0625rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
+box-sizing: border-box;
+width: 100%;
+max-width: 34rem;
+margin: auto auto 0;
+padding: 12px 14px;
+border-radius: 14px;
+background: var(--bubble);
+color: var(--bright);
+font-size: 1.0625rem;
+line-height: 1.45;
+overflow-wrap: anywhere;
 }
-
 #cinematic-text {
-  margin: 0;
-  white-space: pre-line;
+margin: 0;
+white-space: pre-line;
 }
-
-/* The last line of an ending. */
 .cinematic-last #cinematic-body .cinematic-caption {
-  padding: 0 8px 20px;
-  background: none;
-  font-size: calc(24px * var(--reader-size));
-  font-weight: 600;
-  line-height: 1.25;
-  text-shadow: 0 1px 4px #0c0f13, 0 0 24px #0c0f13;
+padding: 0 8px 20px;
+background: none;
+font-size: calc(24px * var(--reader-size));
+font-weight: 600;
+line-height: 1.25;
+text-shadow: 0 1px 4px #0c0f13, 0 0 24px #0c0f13;
 }
-
 .cinematic-actions {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  min-height: 56px;
-  padding: 0 8px;
-  background: var(--bg);
+position: relative;
+display: flex;
+flex: none;
+align-items: center;
+gap: 8px;
+min-height: 56px;
+padding: 0 8px;
+background: var(--bg);
 }
-
 .cinematic-actions .btn {
-  flex: none;
-  min-height: 44px;
-  padding: 8px 14px;
+flex: none;
+min-height: 44px;
+padding: 8px 14px;
 }
-
 .cinematic-actions .btn:not(.btn-primary) {
-  padding-inline: 8px;
-  background: none;
-  font-weight: 400;
+padding-inline: 8px;
+background: none;
+font-weight: 400;
 }
-
 #cinematic-back {
-  position: absolute;
-  z-index: 1;
-  top: 4px;
-  left: 4px;
-  background: #0c0f1399;
+position: absolute;
+z-index: 1;
+top: 4px;
+left: 4px;
+background: #0c0f1399;
 }
-
 #cinematic-progress {
-  margin: 0 0 0 auto;
-  color: var(--dim);
-  white-space: nowrap;
+margin: 0 0 0 auto;
+color: var(--dim);
+white-space: nowrap;
 }
-
-/* SUN-SCREENS-01: the ending's own name, large, over its last words. */
 .cinematic-end #cinematic-heading {
-  position: relative;
-  width: 100%;
-  max-width: 34rem;
-  height: auto;
-  margin: auto auto 10px;
-  padding: 0 8px;
-  overflow: visible;
-  clip-path: none;
-  color: var(--gold);
-  font-size: calc(34px * var(--reader-size, 1));
-  line-height: 1.15;
-  text-shadow: 0 1px 4px #0c0f13, 0 0 24px #0c0f13;
+position: relative;
+width: 100%;
+max-width: 34rem;
+height: auto;
+margin: auto auto 10px;
+padding: 0 8px;
+overflow: visible;
+clip-path: none;
+color: var(--gold);
+font-size: calc(34px * var(--reader-size, 1));
+line-height: 1.15;
+text-shadow: 0 1px 4px #0c0f13, 0 0 24px #0c0f13;
 }
 .cinematic-end #cinematic-body .cinematic-caption {
-  margin-top: 0;
+margin-top: 0;
 }
-
 @media (max-width: 319px) {
-  .cinematic-actions {
-    flex-wrap: wrap;
-    padding-block: 6px;
-  }
+.cinematic-actions {
+flex-wrap: wrap;
+padding-block: 6px;
 }
-
+}
 @media (min-width: 800px) {
-  .cinematic-body {
-    padding-bottom: 24px;
-  }
-  #cinematic-image {
-    object-position: center 30%;
-  }
+.cinematic-body {
+padding-bottom: 24px;
 }
-
-/* SUN-SCREENS-01: on a computer, and on a phone held sideways, the whole picture stands beside the words, as in the game. Filling the width cut off heads, hands and keys. */
+#cinematic-image {
+object-position: center 30%;
+}
+}
 @media (min-width: 1024px) and (min-height: 501px), (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
-  #cinematic-screen {
-    --shot-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 72px) * 784 / 1168), 48vw);
-    --shot-side: 50%;
-  }
-  .cinematic-body {
-    padding: 24px 32px 24px calc(var(--shot-side) + 16px);
-  }
-  #cinematic-image {
-    inset: 8px auto auto calc(var(--shot-side) - 24px - var(--shot-w));
-    width: var(--shot-w);
-    height: calc(var(--shot-w) * 1168 / 784);
-    border-radius: 12px;
-    object-position: center;
-  }
-  .cinematic-caption,
-  .cinematic-end #cinematic-heading {
-    max-width: 32rem;
-    margin: auto 0; /* in the middle, and a page that is too long begins at the top, where it can be scrolled to (SUN-SCREENS-02) */
-  }
-  .cinematic-end #cinematic-heading { margin-bottom: 10px; }
-  .cinematic-end #cinematic-body .cinematic-caption { margin: 0 0 auto; }
-  .cinematic-caption {
-    padding: 0 8px;
-    background: none;
-  }
+#cinematic-screen {
+--shot-w: min(calc((100dvh - var(--safe-top) - var(--safe-bottom) - 72px) * 784 / 1168), 48vw);
+--shot-side: 50%;
+}
+.cinematic-body {
+padding: 24px 32px 24px calc(var(--shot-side) + 16px);
+}
+#cinematic-image {
+inset: 8px auto auto calc(var(--shot-side) - 24px - var(--shot-w));
+width: var(--shot-w);
+height: calc(var(--shot-w) * 1168 / 784);
+border-radius: 12px;
+object-position: center;
+}
+.cinematic-caption,
+.cinematic-end #cinematic-heading {
+max-width: 32rem;
+margin: auto 0;
+}
+.cinematic-end #cinematic-heading { margin-bottom: 10px; }
+.cinematic-end #cinematic-body .cinematic-caption { margin: 0 0 auto; }
+.cinematic-caption {
+padding: 0 8px;
+background: none;
+}
 }
 @media (min-width: 1024px) and (min-height: 501px) {
-  #cinematic-body .cinematic-caption { /* over css/reader-settings.css, which sets it for a phone */
-    font-size: calc(1.3rem * var(--reader-size, 1));
-    line-height: calc(1.55 * var(--reader-leading, 1));
-  }
-  .cinematic-end #cinematic-heading {
-    margin-bottom: 18px;
-    font-size: calc(46px * var(--reader-size, 1));
-  }
+#cinematic-body .cinematic-caption {
+font-size: calc(1.3rem * var(--reader-size, 1));
+line-height: calc(1.55 * var(--reader-leading, 1));
 }
-/* SUN-SCREENS-02: held sideways, a full page of an ending has the room for its ten lines. */
+.cinematic-end #cinematic-heading {
+margin-bottom: 18px;
+font-size: calc(46px * var(--reader-size, 1));
+}
+}
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
-  #cinematic-screen { --shot-side: max(40%, calc(var(--shot-w) + 32px)); }
-  .cinematic-body { padding-block: 4px; }
-  #cinematic-body .cinematic-caption { padding-block: 4px; font-size: calc(1rem * var(--reader-size, 1)); line-height: calc(1.4 * var(--reader-leading, 1)); }
+#cinematic-screen { --shot-side: max(40%, calc(var(--shot-w) + 32px)); }
+.cinematic-body { padding-block: 4px; }
+#cinematic-body .cinematic-caption { padding-block: 4px; font-size: calc(1rem * var(--reader-size, 1)); line-height: calc(1.4 * var(--reader-leading, 1)); }
 }

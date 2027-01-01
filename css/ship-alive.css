@@ -1,5 +1,3 @@
-/* Sunsplitter — ship-alive.css
-   SUN-ALIVE-SHIP-01: the ship cut open (src/ship-alive.js). In free time, on the screen where a shut room is opened, over an emergency as it begins, and in the Menu. */
 .ship { position: relative; overflow: hidden; width: 100%; max-width: 26rem; margin: 0 auto; aspect-ratio: 780 / 1140; background: #030509; font-family: var(--font-ui); }
 .ship-plan { position: absolute; inset: 0; transition: transform 0.45s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.35s; }
 .moving-light { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -21,8 +19,6 @@ button.ship-room { cursor: pointer; }
 .ship-red::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #ff3b1f; mix-blend-mode: screen; animation: ship-alarm 0.9s ease-in-out infinite; }
 @keyframes ship-glow { 50% { box-shadow: 0 0 0 1.5px #ffcf7d, 0 0 5px #f2b96122; } }
 @keyframes ship-alarm { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.1; } }
-
-/* Everybody aboard. All of one size. Gold: they have something for you. */
 .ship-one { position: absolute; z-index: 2; left: 0; top: 0; width: var(--ship-face, 44px); height: var(--ship-face, 44px); padding: 0; border: 0; border-radius: 10px; background: #11161b; box-shadow: 0 2px 10px #000a; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .ship-one .face-crop { display: block; width: 100%; --zoom: 2.1; --tall: 1; aspect-ratio: 1; border-radius: 10px; }
 .ship-one::before { content: ""; position: absolute; inset: -3px; }
@@ -39,8 +35,6 @@ button.ship-room { cursor: pointer; }
 .ship-said.ship-on { opacity: 1; }
 .ship-said b { color: var(--gold); font-weight: 600; }
 .ship-in > .ship-said { opacity: 0; }
-
-/* In a room. */
 .ship-look { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: #030509; opacity: 0; transition: opacity 0.35s; }
 .ship-look.ship-on { opacity: 1; }
 .ship-where { position: absolute; z-index: 1; left: 12px; top: 10px; padding: 3px 10px 4px; border-radius: 8px; background: var(--bubble); color: var(--dim); font-size: 14px; }
@@ -58,26 +52,22 @@ button.ship-room { cursor: pointer; }
 .ship-bar .ship-other { width: 44px; flex: none; padding: 0; }
 .ship-bar .ship-other .face-crop { display: block; --zoom: 2.1; --tall: 1; aspect-ratio: 1; border-radius: 10px; }
 .ship-lights :is(.ship-words, .ship-bar) { opacity: 0; transition: opacity 0.3s; }
-
-/* Where the ship is, the row of faces isn't, and what stands in a room or on a door isn't in the list. */
 #free-time .faces, #choices > :is(.in-a-room, .on-a-door) { display: none !important; }
 @media (orientation: landscape) and (max-height: 500px) {
-  #free-time > .ship, #ship-board { display: none; }
-  #free-time .faces { display: grid !important; }
-  #choices > :is(.in-a-room, .on-a-door) { display: block !important; }
+#free-time > .ship, #ship-board { display: none; }
+#free-time .faces { display: grid !important; }
+#choices > :is(.in-a-room, .on-a-door) { display: block !important; }
 }
 #free-time > .ship { margin-top: 14px; }
 #ship-board { margin-bottom: 14px; }
-#main.reveal-active #ship-board { pointer-events: none; } /* it's still being read: a tap anywhere reads on */
+#main.reveal-active #ship-board { pointer-events: none; }
 #course-view .ship { margin-top: 18px; border: 1px solid var(--border); }
-
-/* On a phone it fills the room between the bars, and the words stand on it. */
 #app.turning:is(.free-time, .ship-rooms) > #main.turn { position: relative; padding: 0; overflow: hidden; background: #030509; }
 #app.turning:is(.free-time, .ship-rooms) #game-screen { position: static; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; max-width: none; min-height: 100% !important; margin: 0; padding: 0 12px 10px; }
 #app.turning:is(.free-time, .ship-rooms) #story { display: contents; }
 #app.turning.free-time #main.turn #free-time, #app.turning #ship-board { position: absolute; inset: 0; margin: 0; }
 #app.turning :is(#free-time, #ship-board) > .ship { position: absolute; inset: 0; max-width: none; height: 100%; margin: 0; aspect-ratio: auto; }
-#app.turning :is(#free-time, #ship-board) .ship-plan { inset: -1% -9%; } /* the hull goes off the edges, so that the rooms are as wide as they can be */
+#app.turning :is(#free-time, #ship-board) .ship-plan { inset: -1% -9%; }
 #app.turning #free-time > :is(h2, p) { position: relative; z-index: 3; margin: 0; padding: 0 16px; pointer-events: none; }
 #app.turning #free-time > h2 { padding-top: 9px; }
 #app.turning #free-time > p { font-size: 14px; line-height: 1.3; }
@@ -88,14 +78,13 @@ button.ship-room { cursor: pointer; }
 #app.turning.free-time #main.turn .scene-text { order: 1; flex: 1 1 130px; padding: 6px 11px 7px; border-radius: 12px; background: var(--bubble); color: var(--text); }
 #app.turning.free-time #main.turn .scene-text:not(:has(> p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))) { visibility: hidden; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p.free-warns { -webkit-line-clamp: none; color: #ffb4a2; } /* what happens at ten is never cut short */
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p.free-warns { -webkit-line-clamp: none; color: #ffb4a2; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text:has(> .free-warns) p:not(.free-warns) { display: none; }
-/* Three lines in all, whatever the scene has to say. A tap shows the rest. */
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty) ~ p { display: none; }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty):has(~ p:not(.turn-past, .turn-ahead, .reveal-hidden, .free-past, :empty))::after { content: " …"; }
 #app.turning.free-time #main.ship-read .scene-text { max-height: 60dvh; overflow-y: auto; }
 #app.turning.free-time #main.turn .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
-#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; } /* over the three lines above: unseen, they pushed the way out under the edge */
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p:is(.turn-past, .turn-ahead, .reveal-hidden, .free-past) { display: none; }
 #app.turning.free-time #main.turn .scene-text p { margin: 0; font-size: 0.86em; line-height: calc(1.3 * var(--reader-leading, 1)); }
 #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p > .face-crop { display: none; }
 #app.turning.free-time #main.turn .scene-text p + p:not(.turn-past, .free-past) { margin-top: 4px; }
@@ -109,7 +98,6 @@ button.ship-room { cursor: pointer; }
 #app.turning.ship-rooms #choices > button { background: var(--choice); border-color: transparent; }
 #app.turning.ship-rooms:not(.ship-asks) #ship-board { opacity: 0.55; }
 #app.turning #ship-board { transition: opacity 0.4s; }
-/* The question goes up to the bow, and nothing stands on a door. */
 #app.turning #ship-board .ship-plan { inset: 4% -9% -6%; }
 #app.turning.ship-asks.turn-words #main.turn #game-screen { justify-content: space-between; padding-top: 8px; }
 #app.turning.ship-asks .scene-text .scene-head { display: none; }
@@ -118,28 +106,22 @@ button.ship-room { cursor: pointer; }
 #app.turning.ship-asks #choices > button { min-height: 44px; padding-block: 6px; }
 .ship-low .ship-room small { display: none; }
 .ship-low .ship-room b { top: 50%; font-size: 13px; transform: translateY(-50%); white-space: nowrap; }
-@media (max-height: 600px) { /* the largest text would leave no room for the doors between the question and the buttons */
-  #app.turning.ship-asks { --reader-size: 1; }
-  #app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { -webkit-line-clamp: 2; }
+@media (max-height: 600px) {
+#app.turning.ship-asks { --reader-size: 1; }
+#app.turning.free-time:not(.turn-whole) #main.turn:not(.ship-read) .scene-text p { -webkit-line-clamp: 2; }
 }
-
-/* "Show all": the words first, then the ship, as tall as the screen, and it all scrolls. */
 #app.turning.turn-whole:is(.free-time, .ship-rooms) > #main.turn { overflow-y: auto; }
 #app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn #game-screen { flex-flow: column nowrap; align-items: stretch; justify-content: flex-start; min-height: 0 !important; padding-top: 10px; }
 #app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn .scene-text { order: 1; visibility: visible; flex: none; padding: 0; background: none; }
 #app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn :is(#free-time, #ship-board) { position: relative; inset: auto; order: 2; flex: none; height: 74dvh; margin: 0 -12px; opacity: 1; }
 #app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn #choices { order: 3; }
 #app.turning.turn-whole:is(.free-time, .ship-rooms) #main.turn #choices-more { order: 4; }
-
-/* On a computer it stands where the picture does, and the words beside it. */
 @media (min-width: 1024px) and (min-height: 501px) {
-  #app:is(.free-time, .ship-rooms) > #main { position: relative; max-width: none; padding-left: calc(var(--plate-w) + 64px); }
-  #app:is(.free-time, .ship-rooms) #game-screen { margin: 0; }
-  #app :is(#free-time, #ship-board) > .ship { position: absolute; left: 0; top: 12px; width: var(--plate-w); max-width: none; margin: 0; aspect-ratio: 784 / 1168; border-radius: 10px; }
-  #app.free-time:not(.turning) #choices { grid-template-columns: 1fr; }
+#app:is(.free-time, .ship-rooms) > #main { position: relative; max-width: none; padding-left: calc(var(--plate-w) + 64px); }
+#app:is(.free-time, .ship-rooms) #game-screen { margin: 0; }
+#app :is(#free-time, #ship-board) > .ship { position: absolute; left: 0; top: 12px; width: var(--plate-w); max-width: none; margin: 0; aspect-ratio: 784 / 1168; border-radius: 10px; }
+#app.free-time:not(.turning) #choices { grid-template-columns: 1fr; }
 }
-
-/* An emergency, as it begins. */
 #ship-alarm { position: fixed; z-index: 30; inset: 0; max-width: none; height: 100%; aspect-ratio: auto; background: #020304; animation: ship-in 0.2s; }
 #ship-alarm > .ship-plan { inset: 0; margin: auto; width: min(100%, 68dvh); height: 100%; max-height: 1100px; }
 #ship-alarm .moving-light { filter: brightness(0.38) saturate(0.7); }
@@ -149,8 +131,7 @@ button.ship-room { cursor: pointer; }
 .ship-call b { display: block; color: #fff; font-size: 22px; line-height: 1.2; }
 #ship-alarm.ship-over { opacity: 0; transition: opacity 0.3s; }
 @keyframes ship-in { from { opacity: 0; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .ship-plan, .ship-look, .ship-said, .ship-lights :is(.ship-words, .ship-bar), #ship-board { transition: none !important; }
-  .ship-door, .ship-waiting::after, .ship-red::after { animation: none; }
+.ship-plan, .ship-look, .ship-said, .ship-lights :is(.ship-words, .ship-bar), #ship-board { transition: none !important; }
+.ship-door, .ship-waiting::after, .ship-red::after { animation: none; }
 }

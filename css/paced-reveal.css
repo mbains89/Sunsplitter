@@ -1,112 +1,87 @@
-/* SUN-PACED-REVEAL-01 — paced paragraph reveal, text setting, plate drift, choices after text.
-   Loaded after css/pc-viewport.css. Presentation only: engine.js toggles the classes
-   (.reveal-hidden, .reveal-fade, #choices.reveal-pending, #main.reveal-active,
-   #scene-image.plate-drift-a/b); nothing here changes scene text or which choices exist. */
-
-/* ---- Paced reveal ---- */
 .scene-text p.reveal-hidden {
-  display: none;
+display: none;
 }
-
-/* Choices stay in the DOM (keyboard handler, harness) but are not shown or focusable
-   until the last paragraph is out. */
 #choices.reveal-pending {
-  display: none;
+display: none;
 }
-
-/* SUN-HOLD-IT-01 (src/hold-it.js): a pad to keep your thumb on. The line above it has its room already, so that
-   the pad never moves away from under the thumb. */
 #hold-it { margin: 0 0 14px; }
 #hold-it.reveal-pending { display: none; }
 #posts-board.reveal-pending { display: none; }
-
 #hold-line {
-  display: flex;
-  align-items: flex-end;
-  min-height: 4.6em;
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-  line-height: 1.5;
+display: flex;
+align-items: flex-end;
+min-height: 4.6em;
+margin: 0 0 10px;
+font-size: 1.05rem;
+line-height: 1.5;
 }
-
 #hold-line.hold-new { animation: reveal-fade-in 180ms ease-out both; }
-
 #hold-pad {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  align-content: center;
-  align-items: center;
-  gap: 4px 14px;
-  min-height: 104px;
-  padding: 14px;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  touch-action: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-  user-select: none;
-  transition: background 0.3s, box-shadow 0.3s;
+display: grid;
+grid-template-columns: 64px 1fr;
+align-content: center;
+align-items: center;
+gap: 4px 14px;
+min-height: 104px;
+padding: 14px;
+border: 1px solid var(--accent);
+border-radius: 8px;
+background: var(--panel);
+color: var(--text);
+text-align: left;
+cursor: pointer;
+touch-action: none;
+-webkit-touch-callout: none;
+-webkit-tap-highlight-color: transparent;
+-webkit-user-select: none;
+user-select: none;
+transition: background 0.3s, box-shadow 0.3s;
 }
-
 #hold-pad.held {
-  background: var(--accent-dim);
-  box-shadow: inset 0 0 0 3px var(--accent);
+background: var(--accent-dim);
+box-shadow: inset 0 0 0 3px var(--accent);
 }
-
 #hold-how {
-  color: var(--dim);
-  font-size: 0.9rem;
+color: var(--dim);
+font-size: 0.9rem;
 }
-
 #hold-pad.held #hold-how { color: var(--text); }
-
-/* SUN-HAND-MOVES-01: what the thumb is on. --run, --sway, --turned and --grip are set by src/hold-it.js. */
 #hold-label { align-self: end; }
 #hold-how { align-self: start; }
 #hold-art { position: relative; grid-row: 1 / span 2; width: 64px; height: 60px; overflow: hidden; }
 #hold-art > * { position: absolute; display: block; }
 [data-art="rope"] #hold-art i {
-  inset: 0 23px;
-  background: repeating-linear-gradient(150deg, #b09a72 0 6px, #5d4f38 6px 12px) 0 var(--run) / 100% 13.856px;
-  border-radius: 4px;
-  transform: translateX(var(--sway));
+inset: 0 23px;
+background: repeating-linear-gradient(150deg, #b09a72 0 6px, #5d4f38 6px 12px) 0 var(--run) / 100% 13.856px;
+border-radius: 4px;
+transform: translateX(var(--sway));
 }
 [data-art="pipe"] #hold-art i { inset: 34px 0 8px; border-radius: 4px; background: linear-gradient(#8a95a3, #39424d); }
 [data-art="pipe"] #hold-art b { left: 26px; bottom: 26px; width: 12px; height: 34px; border-radius: 6px 6px 0 0; background: linear-gradient(transparent, #8fc4e8); transform: scaleY(calc(1.05 - var(--grip))); transform-origin: bottom; }
 [data-art="flap"] #hold-art { border: solid #48515d; border-width: 0 3px; }
 [data-art="flap"] #hold-art i { left: 0; right: 0; bottom: 4px; height: 9px; border-radius: 3px; background: #b3bcc6; transform: translateY(calc(var(--grip) * -42px)); transition: transform 0.1s linear; }
 [data-art="wheel"] #hold-art i { inset: 0 2px; border: 6px solid #b3bcc6; border-radius: 50%; transform: rotate(var(--turned)); background: linear-gradient(#b3bcc6, #b3bcc6) center / 100% 5px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 5px 100% no-repeat; }
-
-/* SUN-POSTS-01 (src/scenes-144.js): the slate. Four places, and the people who are left. */
 #posts-board { margin: 0 0 16px; }
-
 #posts-board button {
-  min-height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  touch-action: manipulation;
+min-height: 44px;
+border: 1px solid var(--border);
+border-radius: 8px;
+background: var(--panel);
+color: var(--text);
+font: inherit;
+text-align: left;
+cursor: pointer;
+touch-action: manipulation;
 }
-
 #posts-places button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  margin-bottom: 6px;
-  padding: 8px 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+width: 100%;
+margin-bottom: 6px;
+padding: 8px 12px;
 }
-
 #posts-board .post-next { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 #posts-board .post-place b, #posts-board .post-place small { display: block; }
 #posts-board .post-place small { color: var(--dim); font-size: 0.85rem; line-height: 1.35; }
@@ -115,138 +90,92 @@
 #posts-names { display: flex; flex-wrap: wrap; gap: 8px; }
 #posts-names button { flex: 1 0 28%; padding: 8px 12px; text-align: center; }
 #posts-names button:disabled { opacity: 0.45; cursor: default; }
-
 #main.reveal-active {
-  /* Quick taps read on instead of double-tap zooming; pinch zoom and scrolling stay. */
-  touch-action: manipulation;
+touch-action: manipulation;
 }
-
 #main.reveal-active #story {
-  margin-bottom: 0;
-  cursor: pointer;
+margin-bottom: 0;
+cursor: pointer;
 }
-
 .scene-text p.reveal-fade,
 #choices.reveal-fade {
-  animation: reveal-fade-in 180ms ease-out both;
+animation: reveal-fade-in 180ms ease-out both;
 }
-
 @keyframes reveal-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+from { opacity: 0; }
+to { opacity: 1; }
 }
-
 #reveal-controls {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
+display: flex;
+flex-direction: row-reverse;
+align-items: center;
+gap: 8px;
+margin: 0 0 10px;
 }
-
-/* While text is waiting, "Read on" stays in view at the bottom of #main's visible area.
-   On phones the plate takes most of the screen, and a first paragraph of a few lines pushed
-   the controls below the fold: 141 of 193 paced scenes at 390×844 started with Read on out
-   of view. The fade keeps the line under it readable as it scrolls up past the controls. */
-/* Only while #main has room (engine.js sets .reveal-roomy at 160px and up): when something above
-   squeezes #main, a sticky bar would cover the text it leads into, so there the controls stay in
-   normal flow under the paragraph. Phone landscape has room since SUN-LANDSCAPE-PLATE-01 put the
-   plate beside the text (css/pc-viewport.css). */
 #main.reveal-active.reveal-roomy #reveal-controls {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin-bottom: 0;
-  padding-top: 18px;
-  background: linear-gradient(to top, var(--bg) 70%, rgba(12, 15, 19, 0));
-  box-shadow: 0 20px 0 var(--bg); /* #main's own padding is under it, and the next lines showed through there */
+position: sticky;
+bottom: 0;
+z-index: 2;
+margin-bottom: 0;
+padding-top: 18px;
+background: linear-gradient(to top, var(--bg) 70%, rgba(12, 15, 19, 0));
+box-shadow: 0 20px 0 var(--bg);
 }
-
 #reveal-controls button {
-  background: none;
-  border: 0;
-  border-radius: 12px;
-  color: #d5dae0;
-  cursor: pointer;
-  font: 400 0.97rem/1.2 var(--font-ui);
-  min-width: var(--touch);
-  min-height: var(--touch);
-  padding: 10px 14px;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+background: none;
+border: 0;
+border-radius: 12px;
+color: #d5dae0;
+cursor: pointer;
+font: 400 0.97rem/1.2 var(--font-ui);
+min-width: var(--touch);
+min-height: var(--touch);
+padding: 10px 14px;
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
 }
-
-/* As on an upright phone: at the right, under the thumb, with "Show all" beside it. */
 #reveal-controls #reveal-next {
-  min-width: 104px;
-  background: var(--gold);
-  color: #17110a;
-  font-weight: 600;
+min-width: 104px;
+background: var(--gold);
+color: #17110a;
+font-weight: 600;
 }
-
 #reveal-controls button:hover { background: var(--panel-2); }
 #reveal-controls #reveal-next:hover { background: var(--gold); filter: brightness(1.06); }
 #reveal-controls button:active { transform: scale(0.985); filter: brightness(0.85); }
-
-/* ---- Plate drift: the cinematic's slow push-in, without its opacity ramp, so a
-   scene plate is never dimmed. The image scales inside #scene-image-wrap
-   (overflow: hidden), so it stays in its frame and nothing reflows. ---- */
 #scene-image {
-  transform-origin: 50% 18%; /* matches object-position: heads stay put */
+transform-origin: 50% 18%;
 }
-
 #scene-image.plate-drift-a {
-  animation: scene-plate-drift-a 22s ease-in-out infinite alternate both;
+animation: scene-plate-drift-a 22s ease-in-out infinite alternate both;
 }
-
 #scene-image.plate-drift-b {
-  animation: scene-plate-drift-b 22s ease-in-out infinite alternate both;
+animation: scene-plate-drift-b 22s ease-in-out infinite alternate both;
 }
-
-/* Two identical keyframes so swapping the class restarts the drift on a new plate. */
 @keyframes scene-plate-drift-a {
-  from { transform: scale(1); }
-  to { transform: scale(1.035); }
+from { transform: scale(1); }
+to { transform: scale(1.035); }
 }
-
 @keyframes scene-plate-drift-b {
-  from { transform: scale(1); }
-  to { transform: scale(1.035); }
+from { transform: scale(1); }
+to { transform: scale(1.035); }
 }
-
-/* Muse crop check (2026-11-06, 120 scene plates): the push-in removes at most 1.7% a side,
-   0.6% at the top and 2.8% at the bottom on a phone. Only one plate loses anything that matters:
-   in tether_dock_ruined.jpg the subject's face already meets the frame edge at rest, so that
-   plate holds still. Three clipped baked-text letters (medical_bay, transmission, shower_sela)
-   were accepted. */
 #scene-image.plate-drift-a[src*="/tether_dock_ruined."],
 #scene-image.plate-drift-b[src*="/tether_dock_ruined."] {
-  animation: none;
+animation: none;
 }
-
-/* ---- Desktop composition: choices follow the text in normal flow. Since #510
-   (SUN-DESKTOP-CHOICE-OVERLAP-01) that rule lives in css/pc-viewport.css. ---- */
-
-/* ---- Reduced motion: no fade, no pulse, no drift. The reveal itself still paces. ---- */
 @media (prefers-reduced-motion: reduce) {
-  .scene-text p.reveal-fade,
-  #choices.reveal-fade,
-  #scene-image.plate-drift-a,
-  #scene-image.plate-drift-b {
-    animation: none !important;
-  }
-
-  #scene-image {
-    transform: none !important;
-  }
+.scene-text p.reveal-fade,
+#choices.reveal-fade,
+#scene-image.plate-drift-a,
+#scene-image.plate-drift-b {
+animation: none !important;
 }
-
-/* ---- Reader setting: cover nudity in pictures (SUN-NUDITY-FILTER-01, L-040).
-   The engine puts .nudity-covered on a picture element while the setting is on and the picture
-   it shows, or is still showing while the next one loads, is on the audited list. The blur is
-   !important because no other rule may win over the cover, and it has no transition, so a
-   picture is never half covered. The wrap clips the blur's soft edge. ---- */
-#scene-image.nudity-covered { animation: none !important; } /* a blurred picture that drifts is drawn anew all the time */
+#scene-image {
+transform: none !important;
+}
+}
+#scene-image.nudity-covered { animation: none !important; }
 #scene-image.nudity-covered,
 #crew-sheet-image.nudity-covered,
 #cinematic-image.nudity-covered,
@@ -254,49 +183,37 @@
 #what-remains-image.nudity-covered,
 #title-ship-image.nudity-covered,
 img.nudity-covered {
-  filter: blur(36px) saturate(0.7) brightness(0.8) !important;
-  transition: none !important;
+filter: blur(36px) saturate(0.7) brightness(0.8) !important;
+transition: none !important;
 }
-
-/* A short label, so a blurred picture reads as the reader's own setting and not as a fault.
-   Only the scene picture's wrap is positioned for it; no other picture element can show a
-   listed picture today. */
 #scene-image-wrap.picture-covered {
-  position: relative;
+position: relative;
 }
-
 #scene-image-wrap.picture-covered::after {
-  content: "Picture covered · Cover nudity is on";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 10px;
-  margin: 0 auto;
-  width: fit-content;
-  max-width: calc(100% - 16px);
-  box-sizing: border-box;
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  background: rgba(13, 13, 15, 0.86);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.3;
-  text-align: center;
-  pointer-events: none;
+content: "Picture covered · Cover nudity is on";
+position: absolute;
+left: 8px;
+right: 8px;
+bottom: 10px;
+margin: 0 auto;
+width: fit-content;
+max-width: calc(100% - 16px);
+box-sizing: border-box;
+padding: 4px 8px;
+border: 1px solid var(--border);
+background: rgba(13, 13, 15, 0.86);
+color: var(--text);
+font-family: var(--font-mono);
+font-size: 0.68rem;
+line-height: 1.3;
+text-align: center;
+pointer-events: none;
 }
-
-/* Minimized, the plate is too small for a sentence. */
 #scene-image-wrap.picture-covered.minimized::after {
-  content: "Covered";
+content: "Covered";
 }
-
-/* The in-run bar has room for a fifth button only from 720px wide. On an upright phone the slot
-   line wrapped and the bar grew (measured: 57px to 97px at 390px wide, with Load pushed off
-   screen), and from 600px to 660px the sticky "Autosave failed" notice pushed Load off screen
-   (Muse, PR #574). Narrower windows set this on the title screen instead. */
 @media (max-width: 719px) {
-  #meta-cover-nudity {
-    display: none;
-  }
+#meta-cover-nudity {
+display: none;
+}
 }

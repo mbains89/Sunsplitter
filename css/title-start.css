@@ -1,535 +1,434 @@
-/* SUN-CLEAN-LOOK-01 — the notice, the title, the Commander's form, Saved runs and the New run picker.
-   Loaded after css/style.css. */
-
-/* ---- Before you start ---- */
 #tone-screen {
-  box-sizing: border-box;
-  min-height: 100%;
-  padding: 28px 20px 18px;
-  text-align: left;
+box-sizing: border-box;
+min-height: 100%;
+padding: 28px 20px 18px;
+text-align: left;
 }
-
 #tone-screen .tone-panel {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 34rem;
-  min-height: 100%;
-  margin: 0 auto;
+display: flex;
+flex-direction: column;
+width: 100%;
+max-width: 34rem;
+min-height: 100%;
+margin: 0 auto;
 }
-
 .tone-title {
-  margin: 0 0 8px;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--bright);
+margin: 0 0 8px;
+font-size: 24px;
+font-weight: 600;
+line-height: 1.2;
+color: var(--bright);
 }
-
 .tone-body {
-  color: var(--text);
+color: var(--text);
 }
-
 .tone-adults {
-  margin: 12px 0 4px;
-  font-weight: 600;
-  color: var(--bright);
+margin: 12px 0 4px;
+font-weight: 600;
+color: var(--bright);
 }
-
 .tone-list {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
+list-style: none;
+margin: 0 0 20px;
+padding: 0;
 }
-
 .tone-list li {
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
+padding: 11px 0;
+border-bottom: 1px solid var(--border);
 }
-
 #tone-screen .ship-remembers {
-  margin: 0 0 16px;
-  color: var(--dim);
+margin: 0 0 16px;
+color: var(--dim);
 }
-
 #tone-screen .btn {
-  width: 100%;
-  margin-top: auto;
+width: 100%;
+margin-top: auto;
 }
-
-/* ---- The title: the ship, whole and still, and what can be done at the foot of it ---- */
 #title-screen {
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  justify-content: flex-end;
-  align-items: stretch;
-  min-height: 100%;
-  gap: 0;
-  padding: 24px 20px 18px;
-  text-align: left;
+position: relative;
+isolation: isolate;
+box-sizing: border-box;
+justify-content: flex-end;
+align-items: stretch;
+min-height: 100%;
+gap: 0;
+padding: 24px 20px 18px;
+text-align: left;
 }
-
 #main:has(> :is(#title-screen, #tone-screen):not(.hidden)) {
-  max-width: none;
-  padding: 0;
+max-width: none;
+padding: 0;
 }
-
 #title-ship-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+position: absolute;
+inset: 0;
+z-index: -1;
+overflow: hidden;
+pointer-events: none;
 }
-
 #title-ship-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#0c0f1300 30%, #0c0f13d9 66%, var(--bg));
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(#0c0f1300 30%, #0c0f13d9 66%, var(--bg));
 }
-
 #title-ship-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+width: 100%;
+height: 100%;
+object-fit: cover;
 }
-
 #title-screen > :not(#title-ship-bg) {
-  width: 100%;
-  max-width: 26rem;
-  margin-inline: auto;
+width: 100%;
+max-width: 26rem;
+margin-inline: auto;
 }
-
 .game-title {
-  margin-block: 0 10px;
-  font-size: 42px;
-  font-weight: 600;
-  line-height: 1.05;
-  color: var(--bright);
+margin-block: 0 10px;
+font-size: 42px;
+font-weight: 600;
+line-height: 1.05;
+color: var(--bright);
 }
-
 #title-screen :is(.prologue, .title-run, .ship-remembers) {
-  margin-block: 0 14px;
-  color: var(--text);
-  text-shadow: 0 1px 3px #0c0f13;
+margin-block: 0 14px;
+color: var(--text);
+text-shadow: 0 1px 3px #0c0f13;
 }
-
 .prologue p + p {
-  margin-top: 8px;
+margin-top: 8px;
 }
-
-/* With a run to go on with, the line about it stands there instead. */
 #title-screen.has-run .prologue {
-  display: none;
+display: none;
 }
-
 .title-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 8px;
+display: flex;
+flex-wrap: wrap;
+gap: 10px 8px;
 }
-
 .title-actions > * {
-  flex: 1 0 100%;
+flex: 1 0 100%;
 }
-
 .title-actions > .btn-quiet {
-  flex: 1 0 28%;
-  padding-inline: 6px;
+flex: 1 0 28%;
+padding-inline: 6px;
 }
-
-/* Four of them stand two and two. */
 .title-actions:has(> #btn-memory-board:not(.hidden)) > .btn-quiet {
-  flex-basis: 40%;
+flex-basis: 40%;
 }
-
 .btn-quiet {
-  background: none;
-  color: var(--text);
+background: none;
+color: var(--text);
 }
-
-/* Continue is the one filled button. */
 .title-actions #btn-resume:not(.hidden) ~ #btn-begin {
-  background: var(--panel-2);
-  color: var(--bright);
+background: var(--panel-2);
+color: var(--bright);
 }
-
 .title-save-chip,
 .title-save-status {
-  margin: 0;
-  color: var(--text);
+margin: 0;
+color: var(--text);
 }
-
 .title-save-status:empty,
 .title-save-chip:not(.saving-off) {
-  display: none;
+display: none;
 }
-
 .title-save-status.error {
-  color: var(--con);
+color: var(--con);
 }
-
 .title-actions .btn:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
+opacity: 0.48;
+cursor: not-allowed;
 }
-
 #title-screen #review-build-stamp {
-  margin: 0;
-  color: var(--gold);
+margin: 0;
+color: var(--gold);
 }
-
-/* ---- The Commander's form ---- */
 #title-screen #commander-create {
-  padding: 18px 16px;
-  border-radius: 14px;
-  background: var(--panel);
-  color: var(--text);
+padding: 18px 16px;
+border-radius: 14px;
+background: var(--panel);
+color: var(--text);
 }
-
 #title-screen #commander-create.hidden {
-  display: none;
+display: none;
 }
-
 #commander-create-title {
-  margin: 0 0 4px;
-  font-size: 20px;
-  color: var(--bright);
+margin: 0 0 4px;
+font-size: 20px;
+color: var(--bright);
 }
-
 #title-screen #commander-create :is(.commander-create-help, .commander-field) {
-  display: block;
-  margin: 14px 0;
+display: block;
+margin: 14px 0;
 }
-
 .commander-create-chip,
 .commander-req,
 .commander-opt {
-  margin: 0;
-  color: var(--dim);
+margin: 0;
+color: var(--dim);
 }
-
 #title-screen #commander-create fieldset.commander-field {
-  padding: 0;
-  border: 0;
+padding: 0;
+border: 0;
 }
-
 #title-screen #commander-create legend {
-  padding: 0;
-  font-weight: 600;
-  color: var(--bright);
+padding: 0;
+font-weight: 600;
+color: var(--bright);
 }
-
 #title-screen #commander-create fieldset label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  margin: 6px 0;
-  padding: 8px 12px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--panel-2);
+display: flex;
+align-items: center;
+gap: 12px;
+min-height: 48px;
+margin: 6px 0;
+padding: 8px 12px;
+border: 1px solid transparent;
+border-radius: 12px;
+background: var(--panel-2);
 }
-
-/* The one that is picked has a gold edge as well as its dot. */
 #title-screen #commander-create fieldset label:has(input:checked) {
-  border-color: var(--gold);
+border-color: var(--gold);
 }
-
 #title-screen #commander-create fieldset label:has(input:disabled) {
-  opacity: 0.45;
+opacity: 0.45;
 }
-
 #title-screen #commander-create input {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  accent-color: var(--gold);
+flex: none;
+width: 20px;
+height: 20px;
+margin: 0;
+accent-color: var(--gold);
 }
-
 #title-screen #commander-create b,
 .commander-before-about {
-  display: block;
-  color: var(--bright);
+display: block;
+color: var(--bright);
 }
-
 #title-screen #commander-create .commander-before-about {
-  color: var(--dim);
-  line-height: 1.35;
+color: var(--dim);
+line-height: 1.35;
 }
-
 #title-screen #commander-create [role="group"] {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px -16px -18px;
-  padding: 10px 16px 18px;
-  border-radius: 0 0 14px 14px;
-  background: var(--panel);
+position: sticky;
+bottom: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin: 16px -16px -18px;
+padding: 10px 16px 18px;
+border-radius: 0 0 14px 14px;
+background: var(--panel);
 }
-
 #title-screen #commander-create [role="group"] .btn {
-  flex: 1 1 0;
+flex: 1 1 0;
 }
-
-/* While the Commander is being made, only that is on the title. On a first run the form comes in the middle of the
-   story (SUN-ONE-EVENING-01), and then who they were is not asked. */
 #title-screen:has(#commander-create.visible) > :not(.title-actions, #title-ship-bg),
 #title-screen:has(#commander-create.visible) .title-actions > :not(#commander-create),
 #title-screen.commander-signing > :not(.title-actions, #title-ship-bg),
 #title-screen.commander-signing .title-actions > :not(#commander-create),
 #title-screen.commander-signing #commander-before-group {
-  display: none !important;
+display: none !important;
 }
-
-/* ---- Saved runs, and the slot picker for a new run (SUN-SAVED-RUNS-01, SUN-NEW-RUN-SLOT-01) ---- */
 #title-screen :is(#saved-runs, #new-run-confirm).visible {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: block;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: var(--bg);
+position: fixed;
+inset: 0;
+z-index: 60;
+display: block;
+overflow-y: auto;
+overscroll-behavior: contain;
+background: var(--bg);
 }
-
 .saved-runs-panel {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 34rem;
-  min-height: 100%;
-  margin: 0 auto;
-  padding: calc(14px + var(--safe-top)) 14px calc(18px + var(--safe-bottom, 0px));
+box-sizing: border-box;
+display: flex;
+flex-direction: column;
+width: 100%;
+max-width: 34rem;
+min-height: 100%;
+margin: 0 auto;
+padding: calc(14px + var(--safe-top)) 14px calc(18px + var(--safe-bottom, 0px));
 }
-
 .saved-runs-title {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--bright);
+margin: 0 0 6px;
+font-size: 20px;
+font-weight: 600;
+color: var(--bright);
 }
-
 .saved-runs-help {
-  margin: 0 0 14px;
-  color: var(--dim);
+margin: 0 0 14px;
+color: var(--dim);
 }
-
 .saved-runs-slots {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+min-width: 0;
+margin: 0;
+padding: 0;
+border: 0;
 }
-
 .saved-runs-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-sizing: border-box;
-  min-height: 80px;
-  margin: 0 0 8px;
-  padding: 11px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background: var(--panel);
-  cursor: pointer;
+position: relative;
+display: flex;
+align-items: center;
+gap: 12px;
+box-sizing: border-box;
+min-height: 80px;
+margin: 0 0 8px;
+padding: 11px;
+border: 1px solid transparent;
+border-radius: 14px;
+background: var(--panel);
+cursor: pointer;
 }
-
 .saved-runs-row:has(input:checked) {
-  border-color: var(--gold);
+border-color: var(--gold);
 }
-
 .saved-runs-row:has(input:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+outline: 3px solid var(--focus);
+outline-offset: 2px;
 }
-
-/* The whole card is the button; the dot itself is only for a screen reader. */
 .saved-runs-row input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+margin: 0;
+opacity: 0;
+cursor: pointer;
 }
-
 .run-face {
-  flex: none;
-  width: 56px;
-  height: 56px;
+flex: none;
+width: 56px;
+height: 56px;
 }
-
 .saved-runs-row-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow-wrap: anywhere;
+display: flex;
+flex-direction: column;
+min-width: 0;
+overflow-wrap: anywhere;
 }
-
 .run-here {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gold);
+display: flex;
+align-items: center;
+gap: 6px;
+color: var(--gold);
 }
-
-/* Sela's circle, drawn round where you are. */
 .run-ring {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: #f2b72e;
-  stroke-width: 2.6;
-  stroke-linecap: round;
+width: 24px;
+height: 24px;
+fill: none;
+stroke: #f2b72e;
+stroke-width: 2.6;
+stroke-linecap: round;
 }
-
 .saved-runs-row-name {
-  font-weight: 600;
-  color: var(--bright);
+font-weight: 600;
+color: var(--bright);
 }
-
 .saved-runs-row-detail {
-  color: var(--dim);
+color: var(--dim);
 }
-
 .saved-runs-row[data-kind="unreadable"] .saved-runs-row-name {
-  color: var(--con);
+color: var(--con);
 }
-
 .saved-runs-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
 }
-
 .saved-runs-actions > * {
-  flex: 1 0 100%;
+flex: 1 0 100%;
 }
-
 .saved-runs-actions .btn {
-  box-sizing: border-box;
-  width: 100%;
-  white-space: normal;
+box-sizing: border-box;
+width: 100%;
+white-space: normal;
 }
-
 .new-run-actions .btn,
 .saved-runs-delete-confirm .btn {
-  flex: 1 1 0;
+flex: 1 1 0;
 }
-
 .new-run-confirm-chip,
 .export-import-chip,
 .saved-runs-delete-question {
-  margin: 0;
-  color: var(--text);
+margin: 0;
+color: var(--text);
 }
-
-/* Three lines of room, whatever slot is picked, so that Start stays where it is. */
 .new-run-confirm-chip {
-  min-height: 4.7em;
+min-height: 4.7em;
 }
-
 .run-more summary {
-  min-height: 48px;
-  padding: 12px 4px;
-  color: var(--text);
-  cursor: pointer;
-  text-align: center;
-  list-style: none;
+min-height: 48px;
+padding: 12px 4px;
+color: var(--text);
+cursor: pointer;
+text-align: center;
+list-style: none;
 }
-
 .run-more summary::-webkit-details-marker {
-  display: none;
+display: none;
 }
-
 .save-transfer-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+display: flex;
+flex-direction: column;
+gap: 8px;
 }
-
-/* While it asks, only the question is there. */
 .saved-runs-actions:has(#saved-runs-delete-confirm.visible) .run-more {
-  display: none;
+display: none;
 }
-
 .saved-runs-delete-confirm.visible {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
 }
-
 .saved-runs-delete-question {
-  flex: 1 0 100%;
+flex: 1 0 100%;
 }
-
 .saved-runs-status {
-  margin-top: 10px;
+margin-top: 10px;
 }
-
-/* A title dialog ignores the pointer for its first 400ms (engine-dialogs.js armTitleDialog), so the tap that opened it
-   cannot also press something inside it. */
 #title-screen #new-run-confirm.arming .new-run-panel,
 #title-screen #commander-create.arming {
-  pointer-events: none;
+pointer-events: none;
 }
-
-/* The wake's line, on a later run. */
 #story .scene-text > p.ship-remembers {
-  font-style: italic;
+font-style: italic;
 }
-
 @media (max-width: 249px) {
-  .game-title {
-    font-size: 26px;
-  }
-  .title-actions > .btn-quiet {
-    flex-basis: 100%;
-  }
+.game-title {
+font-size: 26px;
 }
-
-/* A phone held sideways: the words on the left, the buttons on the right. */
+.title-actions > .btn-quiet {
+flex-basis: 100%;
+}
+}
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {
-  #title-screen:not(.hidden, :has(#commander-create.visible)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-content: end;
-    column-gap: 24px;
-  }
-  #title-screen:not(:has(#commander-create.visible)) > * {
-    grid-column: 1;
-  }
-  #title-screen:not(:has(#commander-create.visible)) > .title-actions {
-    grid-column: 2;
-    grid-row: 1 / span 6;
-    align-self: end;
-  }
+#title-screen:not(.hidden, :has(#commander-create.visible)) {
+display: grid;
+grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+align-content: end;
+column-gap: 24px;
 }
-
-/* A wide screen: a panel for each of the two lists, and the title at the left foot of the picture. */
+#title-screen:not(:has(#commander-create.visible)) > * {
+grid-column: 1;
+}
+#title-screen:not(:has(#commander-create.visible)) > .title-actions {
+grid-column: 2;
+grid-row: 1 / span 6;
+align-self: end;
+}
+}
 @media (min-width: 1024px) and (min-height: 640px) {
-  #title-screen {
-    padding: 48px 64px;
-  }
-  #title-screen > :not(#title-ship-bg) {
-    margin-inline: 0;
-  }
-  #title-screen:has(#commander-create.visible) > .title-actions {
-    max-width: 34rem;
-    margin-inline: auto;
-  }
-  #title-ship-image {
-    object-position: center 40%;
-  }
+#title-screen {
+padding: 48px 64px;
+}
+#title-screen > :not(#title-ship-bg) {
+margin-inline: 0;
+}
+#title-screen:has(#commander-create.visible) > .title-actions {
+max-width: 34rem;
+margin-inline: auto;
+}
+#title-ship-image {
+object-position: center 40%;
+}
 }
