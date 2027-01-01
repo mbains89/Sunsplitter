@@ -191,6 +191,7 @@ Older rows are in git's history, word for word: [PR 434 to 889](https://github.c
 | Close-out .54 | SUN-CLOSEOUT-54 | **No new lock.** The work branch at 7f3e7d44 (PRs 1068 to 1080) for the live site, in place of .53. Manraj's answer on a card, 2027-01-01 19:36 UTC: "Yes, put it on". Twelve saves of this version are kept for the checks of later ones. NO-PUBLISH / NOT_CERTIFIED stay; no tag, no release. |
 | Close-out .53 | SUN-CLOSEOUT-53 | **No new lock.** The work branch at 0589a878 (PR 1067) for the live site, in place of .52. Manraj's answer on a card, 2027-01-01 16:29 UTC: "Both together". Twelve saves of this version are kept for the checks of later ones. NO-PUBLISH / NOT_CERTIFIED stay; no tag, no release. |
 | Close-out .52 | Saved return after an order | Continue and file import follow a removed screen’s recorded exit when a side story interrupts the order. The player pays for the order once. |
+| 1085 | SUN-FAIR-NUMBERS-01 | **No new lock (calls 3250 to 3259).** Hull, food and cohesion were measured with fourteen kinds of players, three runs in a row. Saving the vault costs less and saving the ring gives a little less, and a hard Commander can always save the vault. Three orders that were worse than the one beside them in every number have prices of their own. Two things are said in good time now: that the crew is about to split up, and that the ship or the crew isn't fit to land. Nothing published. `scripts/sun-playerflow-fair-numbers-checks.mjs` |
 
 ## Open
 

@@ -52,9 +52,38 @@ function dryText(id, raw, resumed) {
   if (!DRY_TOLD_IN.includes(id)) return raw;
   const told = dryToldOf(), low = Object.keys(DRY).filter(kind => dryOpen(kind) && state[DRY[kind].stat] <= DRY_WARNS_AT);
   const kind = low.find(key => !told.includes(key)) || resumed && low[0];
-  if (!kind) return raw;
+  if (!kind) return aheadText(id, raw, resumed);
   if (!told.includes(kind)) state.flags.dry_told = [...told, kind].join("-");
   return beforeQuestion(raw, dryWarned = dryWarning(kind));
+}
+// SUN-FAIR-NUMBERS-01: two things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
+// that warns of the hull or the food. "crew": under CREW_SPLITS they end as two crews. "land": the vault was kept, and the ship or the crew isn't fit to land.
+const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
+const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6;
+const AHEAD = {
+  crew: { due: () => state.cohesion <= CREW_SPLITS_TOLD && visibleLivingCrewCount() > 3, says: () =>
+    isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or we finish this as two crews.`
+      : isAlive("amara") ? `Amara: The table goes quiet when I sit down, love, because I still talk to you. Do something for them soon, or there'll be two crews on this ship.`
+        : `Somebody has written on the board: DO SOMETHING FOR US SOON, OR WE'LL DO IT WITHOUT YOU.` },
+  land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < LANDING_TAKES.integrity || state.cohesion < LANDING_TAKES.cohesion), says: () => {
+    const hull = state.integrity < LANDING_TAKES.integrity && [`the hull at ${numberWord(LANDING_TAKES.integrity)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < LANDING_TAKES.cohesion && [`the crew at ${numberWord(LANDING_TAKES.cohesion)}`, `they're at ${numberWord(state.cohesion)}`];
+    const needs = [hull, them].filter(Boolean), take = needs.map(n => n[0]).join(" and "), have = needs.length > 1 ? `we've got ${numberWord(state.integrity)} and ${numberWord(state.cohesion)}` : needs[0][1];
+    return isAlive("mira") ? `Mira: We kept the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
+      : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
+        : `Somebody has written on the board, under the planet: TO LAND, HULL ${LANDING_TAKES.integrity}, CREW ${LANDING_TAKES.cohesion}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
+  } }
+};
+function aheadText(id, raw, resumed) {
+  if (!bigRun()) return raw;
+  const told = flagList("told_ahead"), due = Object.keys(AHEAD).filter(key => AHEAD[key].due(id)), key = due.find(one => !told.includes(one)) || resumed && due[0];
+  if (!key) return raw;
+  if (!told.includes(key)) state.flags.told_ahead = [...told, key].join("-");
+  return beforeQuestion(raw, dryWarned = AHEAD[key].says());
+}
+// The same two in the menu of the number (statPanelHtml, src/top-bar.js).
+function aheadRule(stat) {
+  if (!bigRun()) return "";
+  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${LANDING_TAKES[stat]}% or more.` : "");
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {
@@ -76,9 +105,9 @@ function dryFate(choice) {
 const DRY_CAUSES = {
   hull: [["crisis", "cut", 14, "cut the lower ring open to get people out"], ["vault_sacrifice", "behind", 14, "let the ring freeze, and moved everybody in behind the vault"], ["hydro", "full", 10, "took power from the ship to light the growing bay"], ["crisis", "self", 8, "went in through the lower ring yourself"],
     ["power", "burn", 8, "used up the drive's spare parts"], ["coolant", "medical", 8, "gave the coolant to the medbay, and not to the pump"], ["feedstock", "food", 8, "made food out of what could have sealed the hull"],
-    ["vault_sacrifice", "future", 7, "kept the vault running, and let the rest of the ship freeze"], ["power", "risk", 6, "ran the power on a repair that wasn't safe"], ["priority", "sleep", 6, "let everybody sleep, and let the hull wait"], ["signal", "chase", 4, "turned the ship round for a voice on the radio"]],
+    ["power", "risk", 6, "ran the power on a repair that wasn't safe"], ["priority", "sleep", 6, "let everybody sleep, and let the hull wait"], ["signal", "chase", 4, "turned the ship round for a voice on the radio"], ["vault_sacrifice", "future", 4, "kept the vault running, and let the rest of the ship freeze"]],
   food: [["crisis", "lent", 12, "spent the stores on getting two people out of the lower ring"], ["signal", "light", 10, "left a week of food out there for a voice on the radio"], ["rourke", "tried", 10, "spent a shelf of medicine on Rourke"], ["vault_sacrifice", "behind", 10, "let the stores in the ring freeze"], ["stores", "ignore", 8, "let people keep what was in their lockers"], ["power", "burn", 8, "used up the spare parts to keep the lights on"], ["coolant", "split", 8, "paid to cool the pump and the medbay both"],
-    ["feedstock", "seal", 8, "sealed the hull with what could have been food"], ["crisis", "self", 8, "used up the stores getting people out of the lower ring"], ["priority", "repairs", 6, "put the repairs first"], ["vault_sacrifice", "future", 6, "kept the vault warm, and let the rest of the ship go short"]]
+    ["feedstock", "seal", 8, "sealed the hull with what could have been food"], ["crisis", "self", 8, "used up the stores getting people out of the lower ring"], ["priority", "repairs", 6, "put the repairs first"], ["vault_sacrifice", "future", 4, "kept the vault warm, and let the rest of the ship go short"]]
 };
 function dryCause(kind) {
   const [first, second] = DRY_CAUSES[kind].filter(([flag, answer]) => state.flags[flag] === answer);
