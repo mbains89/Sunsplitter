@@ -235,6 +235,7 @@ for (const who of CLOSE_PARTNERS) {
 function dateEnter(who) { if (!isAlive(who)) return "lives_back"; }
 // SUN-DATE-ASK-01 (Manraj 2027-01-01, on a swing straight after a rescue: "This seems a little too jarring of a change"): a few quiet days go by
 // first, and she asks. Only where the run itself brings the hour; from the corridor you've just picked her door. "Not tonight" costs nothing, and the door stays.
+// Another way of an hour in LOVE_DATES (src/love-again.js) may have a `note` of its own.
 const DATE_NOTES = {
   lena: `Lena: Come and see me after supper. It isn't medical.`,
   mira: `Mira: Are you free after supper? I want to show you something. It isn't broken.`,
@@ -255,7 +256,7 @@ registerScenes({
 
 On the third evening there's a note under your cup.
 
-${DATE_NOTES[who] || ""}`;
+${loveDate(`date_${who}`)?.note || DATE_NOTES[who] || ""}`;
     },
     get choices() {
       const who = state.flags.date_asked || closeWho();
