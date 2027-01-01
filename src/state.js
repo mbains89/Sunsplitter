@@ -330,6 +330,7 @@ function eventHandoff(id) {
 //   been spent when the player came back to it). Read by act3_spine_next. SUN-GEMINI-FULL-01: call_walk, every visit counted (spineWalks) at that moment, so that the alarm is spoken of once.
 //   SUN-REVIEW-SAVES-01: calls_drawn, the same for calls_left.
 //   SUN-OTHER-FOUR-01, src/whose-alarms.js: in a run with big orders the late calls are any three of seven people (calls_drawn, calls_left, call_now).
+//   SUN-WHOLE-STORIES-01, src/last-hour.js: hour_asks, who asked for the last free hour, joined with "-"; supper_now, whose line the supper has.
 //   calls_had: whose really came, in order. alarms_was: whose came last run, late calls and own alarms together.
 //   SUN-EARLY-EVENTS-01: act1_drawn (what this run drew, kept after act1_left runs out) and act1_was (last run's). From
 //   src/scenes-90.js: mouse ("trapped" | "berthed" | "free"), course_done ("all" | "you" | "broken"), cold ("together" | "vault" |
@@ -458,7 +459,7 @@ function eventHandoff(id) {
 //   and sill_end; minutes ("left" | "joined" | "moved"), minutes_with (who was at that meeting, besides Vess) and minutes_end.
 //   SUN-CREW-LIVES-05, src/scenes-87.js and 88: way_lena, way_tomas, way_elias, way_mira (who found another way out of the
 //   order that would have killed them); cat ("fed" | "hunted" | "denied") and cat_end;
-//   ifme ("wrote" | "left" | "down") and ifme_end. farewell ("names" | "lamps" | "kept"), src/scenes-117.js. order_by ("wait" | "kane" | "told"), src/scenes-118.js. leave_to ("small" | "all" | "ask") and ship_did, src/scenes-129.js. vote, vote_how and vote_end, src/scenes-130.js. both, src/scenes-119.js.
+//   ifme ("wrote" | "left" | "down") and ifme_end. farewell ("names" | "lamps" | "kept"), src/scenes-117.js. order_by ("wait" | "kane" | "told"), src/scenes-118.js. leave_to ("small" | "all" | "ask") and ship_did, src/scenes-129.js. vote, vote_how, vote_down (who kept a hand down at the first count, HANDS_CREW order, "-" between, or "none") and vote_end, src/scenes-130.js. both, src/scenes-119.js.
 //   src/engine-save.js lists the second answers. Read by the group, romanceOpen, the
 //   medical and call scenes, the endings and What Remains.
 // SUN-ROMANCES-01 (L-050), src/scenes-89.js, what goes on between the private hours: close (whose story it is), close_for
@@ -1438,7 +1439,7 @@ function whatRemainsCrisisFact() {
     window: "the biofilm ended with a vent open at each end of the ship, and a dry wind between them"
   };
   const custodyClauses = {
-    possession: ["living", "split"].includes(state.flags.vault_sacrifice) // SUN-OPEN-PATHS-01
+    possession: ["living", "split"].includes(state.flags.vault_sacrifice) || state.embryos < 100 // SUN-OPEN-PATHS-01
       ? "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault kept what it had left"
       : "the thermal-spine overload ended with heat dumped through the inhabited ring while the vault stayed whole",
     thawed: "the thermal-spine overload ended with outer embryo racks thawed to absorb the heat",
@@ -1812,7 +1813,7 @@ function crewEpilogues() {
       : f.sun_doctrine === "doctrine" ? `; nobody aboard could tell you anymore which of the yellow circles are hers`
       : f.sun_doctrine === "scrubbed" ? `; her yellow circles were ordered painted over`
       : gaveOther("labels") ? `; her yellow circles are still up, and each of them says what it feeds`
-      : f.sun_doctrine === "silent" ? `; her yellow circles are still up, with no order either way` : ``}.${atYellow ? ` She spoke once, at yellow, and was heard.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
+      : f.sun_doctrine === "silent" ? `; her yellow circles are still up, where you said that they could stay` : ``}.${atYellow ? ` She spoke once, at yellow, and was heard.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She spoke once at her yellow circle on the bulkhead, and was heard.` : ``}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
     if (f.vault_face_read && !dead("sela")) p += ` One line of the vault manifest was said in your voice beside her: E-6104, name field empty; she did not ask for the next.`;
     if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` The vault vow was spoken to her and not to the ship.` : ` The vault vow was spoken where the ship could log it: neither of you secures the other a place.`;
@@ -2079,9 +2080,9 @@ function diedAtTomasTable() {
 
 function eligLena()  { return isAlive("lena"); }
 function eligElias() { return isAlive("elias") && !isAlive("mira"); } // LOCK 4: alive-Mira branch cut
-function eligMira()  { return isAlive("mira") && state.crisisPath === "custody" && state.flags.custody_answer === "severed"; }
+function eligMira()  { return isAlive("mira"); } // SUN-WHOLE-STORIES-01: this and Amara's were hardly ever open. Who asks is hourAsks, src/last-hour.js
 function eligTomas() { return isAlive("tomas") && (leansLiving() || state.crisisPath === "breath"); }
-function eligAmara() { return isAlive("amara") && !!firstDeathOnYou(); }
+function eligAmara() { return isAlive("amara"); }
 function eligJiro()  { return isAlive("jiro"); }
 function eligSela()  { return isAlive("sela"); }
 function eligVess()  { return isAlive("vess"); }
@@ -2127,12 +2128,13 @@ function lateHourToCome() {
 // scene through that partner's own stay choice, as before. The late hour is the partner's own
 // off-shift scene: Lena's and Vess's last scenes continue theirs, and the endings cite Sela's
 // ritual. Amara's late hour is her absolution hour; with no death to absolve it is the kettle and
-// her stay choice only, so the ledger stays opt-in. Mira's arc ends at the Act III board, before
-// the junction, and is not routed here.
+// her stay choice only, so the ledger stays opt-in. Mira's arc ends at the Act III board when her own
+// emergency is one of the run's; when it isn't, junction seventeen is her last hour (SUN-ROMANCE-ARCS-01).
 // Each `open` is the arc's existing stay gate; `done` is the arc's existing end-state flag. No
 // state is written: the exits read junctionChoice, the arc flags and who is alive and aboard.
 const LATE_HOURS = {
   lena:  { entry: () => "offshift_lena", open: () => (!!state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken", done: () => !!state.flags.lena_last_hour },
+  mira:  { entry: () => "offshift_mira", open: () => !!state.romance.mira && state.promises.mira !== "broken" && !state.flags.mira_root_cause, done: () => !!state.flags.mira_fault_known },
   amara: { entry: () => "offshift_amara", open: () => !!state.romance.amara, done: () => !!state.flags.amara_page },
   sela:  { entry: () => "offshift_sela", open: () => !!state.romance.sela, done: () => !!state.flags.sela_amber },
   vess:  { entry: () => "offshift_vess", open: () => !!state.romance.vess, done: () => !!state.flags.vess_item_two }
@@ -2151,7 +2153,7 @@ function lateHourPending(who) {
 function lateHourOpener(who) {
   const order = Object.keys(LATE_HOURS);
   const before = order.slice(0, order.indexOf(who)).filter(w => lateHour(w) && isAlive(w) && LATE_HOURS[w].open()).length;
-  return ["Past cycle-turn", "Later", "Toward morning", "Nearly morning"][before];
+  return ["Past cycle-turn", "Later", "Toward morning", "Nearly morning", "Just before the first watch"][before];
 }
 // The exit of every off-shift scene; `from` is the crew member whose hour is ending. The junction
 // pick's hour leads to the first late hour, each late hour to the next, the last to the spine.
@@ -2167,9 +2169,9 @@ function afterHour(from) {
 // her late hour; done() also covers one who stayed and died later, should a later death site appear.
 function lastPrivateHour() {
   // SUN-ENDINGS-EARNED-01: the last night before a landing, at the lamp, or on the way back comes after the junction.
-  const f = state.flags, late = [f.landfall_night, f.circle_evening, f.turn_watch].find(k => k === "amara_tomas" || LIVING_CREW_KEYS.includes(k));
+  const late = pickedLastNight(); // src/partner-endings.js
   if (late) return late;
-  const jc = f.junctionChoice;
+  const jc = state.flags.junctionChoice;
   if (!jc || jc === "none") return null;
   let last = jc;
   for (const who of Object.keys(LATE_HOURS)) {

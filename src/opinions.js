@@ -142,7 +142,7 @@ const OPINION_AFTER = {
 function opinionEndingLine(near = {}) {
   if (nearlyAlone()) return "";
   // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
-  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who));
+  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who) && !(state.romance[who] && state.promises[who] === "broken"));
   const names = list => inWords(list.map(crewFirstName));
   const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${names(sure)} stood by you.` : `Nobody has said that they stood by you.`;
   return [stood, ...no.slice(0, 2).map(who => OPINION_AFTER[who]), no.length > 2 ? `${names(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");

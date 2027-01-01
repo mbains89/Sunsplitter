@@ -66,7 +66,7 @@ const OTHER_ORDERS = {
     2: { key: "answer", instead: c => c.flag.signal === "study", row: [-2, 8, 0], next: "vault_voice", flag: { signal: "answer" }, lean: { living: 1 }, text: `Get on the radio. Answer it.`,
       reply: () => [`You give it the ship's name, and then yours, and the time. Everybody has stopped chewing. It says a few letters, and a position, and then it starts again.`,
         { who: "amara", text: `Amara: It isn't listening, love. But it's been told. I feel better for it, and I couldn't say why.` }] },
-    3: { key: "light", instead: c => c.flag.signal === "study", row: [4, 10, -10], next: "vault_voice", flag: { signal: "light" }, lean: { living: 1 }, text: `Leave a light for them. We hold course.`,
+    3: { key: "light", instead: c => c.flag.signal === "study", row: [4, 10, -10], next: "vault_voice", flag: { signal: "light" }, lean: { living: 1 }, text: `Leave a light for them. We aren't turning.`,
       reply: () => [`It's a crate with a lamp on it. There's a week of food inside, and some air. You work out between you where to let go of it, so that it comes to where the voice is.`,
         { who: "jiro", text: `Jiro: If they're alive, they'll see it. If they aren't, then there's a light there. I think that's all right.` },
         { who: "elias", text: `Elias: A week of food, Commander. I've written down where it went.` }] }

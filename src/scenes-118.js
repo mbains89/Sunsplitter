@@ -56,6 +56,7 @@ registerScenes({
   // PRE: before spine_late or faction_split, after the late crisis | WRITES: order_by by choice | DEATH: none
   // IMAGE: images/fault_panel_reply.jpg (people-free), or REUSE images/aftermath_seal_holds.jpg (Elias by the shut hatch) when it is told again and he lives
   reply_ready: {
+    onEnter: () => tellLeftOwed("reply_ready"), // SUN-WHOLE-STORIES-01, src/last-hour.js
     get image() { return toldAgain() && isAlive("elias") ? "images/aftermath_seal_holds.jpg" : "images/fault_panel_reply.jpg"; },
     get text() {
       if (toldThird()) return THIRD_LATE.reply_ready(); // SUN-THIRD-RUN-05
@@ -91,7 +92,7 @@ ${shipWants()}`;
           reply: here ? [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`,
             { who: "elias", text: `Elias reaches past you. He types with one finger. TEN SECONDS. He looks at it for a good while before he sends it.\n\nElias: It's what I had left.` },
             `Ship: THANK YOU. I'LL KNOW NEXT TIME.`]
-            : [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`, `That one you know. You type TEN SECONDS.`, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
+            : [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`, state.flags.said_order ? `That one you know. You type TEN SECONDS.` : `You don't know how long it did wait. You type TEN SECONDS.`, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
         here ? { text: "Stand aside. It's his to answer.", next: "lives_back", flag: { order_by: "kane" }, trust: { elias: 8 }, affinity: { elias: 3 },
           reply: [{ who: "elias", text: `It takes Elias a long time. Most of what he types he takes out again. You don't read it. What he sends, in the end, is five words. YOU ASKED. I NEVER DID.` },
             `Ship: YOU WERE BUSY. SHALL I KEEP IT SHUT?`, { who: "elias", text: `Elias: Yes. Keep it shut.\n\nHe has said it out loud, to a wall. Then he puts his hand flat on the hatch, and he doesn't push.` }] }
@@ -99,7 +100,7 @@ ${shipWants()}`;
             reply: [`Ship: THANK YOU, E. KANE. YOU HAVEN'T BEEN AT ANY OF YOUR DOORS. ARE YOU FEELING BETTER?`, `The square blinks. You stand there with your finger over the Y.`] },
         { text: "Type: NOBODY ELSE IS COMING. STOP WAITING FOR THEM.", next: "lives_back", effects: { integrity: 4, cohesion: -2 }, flag: { order_by: "told" }, lean: { future: 1 }, trust: here ? { elias: -2 } : {},
           reply: [`Ship: OH.\n\nIt has never taken that long over two letters.\n\nShip: ALL OF THEM?\n\nYou tell it yes.\n\nShip: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP.\n\nIn the morning, for the first time since the launch, the inventory doesn't ask for anybody.`,
-            { who: "elias", text: `Elias: Somebody had to tell it.\n\nHe doesn't sound sure.` }] }
+            { who: "elias", text: state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones.\n\nHe has his gloves on. He doesn't say it to anybody.` : `Elias: Somebody had to tell it.\n\nHe doesn't sound sure.` }] }
       ];
     }
   }

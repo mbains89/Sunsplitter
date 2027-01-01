@@ -178,7 +178,7 @@ They've taken your night watch off you, so that you can sleep. They've all found
     },
     choices: [
       { text: "The heater.", next: "ending_check", flag: { last_night: "heater" } },
-      { text: "The radio. We'll say who we were.", next: "ending_check", flag: { last_night: "radio" } },
+      { get text() { return visibleLivingCrewCount() ? `The radio. We'll say who we were.` : `The radio. I'll say who we were.`; }, next: "ending_check", flag: { last_night: "radio" } },
       { text: "The speaker, and whatever's on it.", next: "ending_check", flag: { last_night: "songs" } }
     ]
   },

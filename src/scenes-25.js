@@ -90,20 +90,20 @@ function supperText(w) {
   const f = state.flags, near = closeSupper(), here = side => voicesFor(side).map(endingFirstName); // SUN-SECOND-READING-01
   // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
   const future = here("future"), living = here("living"), both = future.length && living.length;
-  const saying = side => w.order[side].find(k => isAlive(k)), speaks = side => { const who = saying(side); return who ? `${crew[who].first}: ${w.says[who]}\n\n` : ""; };
+  const one = nowAtSupper(), saying = side => w.order[side].find(k => isAlive(k) && k !== one) || w.order[side].find(isAlive), speaks = side => { const who = saying(side); return who ? `${crew[who].first}: ${w.says[who]}\n\n` : ""; };
   let t = `${w.open({ near, both, few: visibleLivingCrewCount() <= 4 })} ${w.seats({ near, future, living })}\n\n${speaks("future")}${speaks("living")}`;
   // SUN-RECAP-HONESTY-01: a vault choice says which way the ship went, so the lean is not said as well.
   t += `${w.room[f.vault_sacrifice] || w.room[{ future: "leansVault", living: "leansCrew" }[ideologyShape()]] || w.room.even}\n\n`;
-  // SUN-ELIAS-FILE-01, SUN-OWN-STORY-01: how one of them is now, somebody who hasn't just spoken if there is one. Then nobody brings up anything else.
-  const mine = CREW_ORDER.filter(who => who !== "mira" && ownNow(who)), one = mine.find(who => ![saying("future"), saying("living")].includes(who)) || mine[0];
-  const own = fileFactionLine() + (one ? `${ownNow(one)}\n\n` : "");
+  // SUN-ELIAS-FILE-01, SUN-OWN-STORY-01: how one of them is now, and somebody else speaks at the kettles if they can (nowAtSupper, src/last-hour.js).
+  // Then nobody brings up anything else.
+  const own = fileFactionLine() + (one && one !== "mira" ? `${ownNow(one)}\n\n` : "");
   // SUN-FEWER-TAPS-01: one of these, and not all of them: how they are now, what somebody brings up, or how they are with you.
   // An empty ship's trust and somebody left behind go first; after them whatever an order of yours did; and small talk goes last.
   const standing = factionStanding(), asides = livesCupLine() + w.asides(near), heavy = new RegExp(`(^|\n)${SUPPER_MARK}[A-H]`).test(asides); // SUN-EMPTY-PLACE-01
   if (own) t += own;
   else if (standing && (state.cohesion <= 0 || leftStandingLine() || !heavy)) t += `${standing}\n\n`;
   else t += supperTrim(asides);
-  if (isAlive("mira") && ownNow("mira") && !own) t += `${ownNow("mira")}\n\n`;
+  if (one === "mira") t += `${ownNow("mira")}\n\n`;
   return t + (isAlive("mira") ? `Mira: ${near ? w.asks.near : w.asks.mira}` : isAlive("vess") ? `Vess: ${w.asks.vess}` : w.asks.nobody);
 }
 const supperLovers = () => ["mira", "lena"].some(who => state.romance[who] && isAlive(who)) || !!state.romance.amara_tomas && isAlive("amara") && isAlive("tomas");
@@ -251,6 +251,7 @@ registerScenes({
         return "offshift_open";
       }
       if (fileDue()) return "file_spent"; // SUN-ELIAS-FILE-01
+      tellLeftOwed(); // SUN-WHOLE-STORIES-01, src/last-hour.js
     },
     // SUN-LAST-TABLE-01: told as one supper at two tables. It used to be a list of what the run had recorded, a line for
     // each; the same facts are here, as things that somebody says or does.

@@ -244,12 +244,12 @@ const DAYS_LEFT = {
   },
   faction_split: () => nearlyAlone() ? `The number on the galley door is 16.` : inTelling(
     `The number on the galley door is 16. People have stopped saying "when we get there." They say "if," and then they talk about something else.`,
-    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.`,
+    `The number on the galley door is 16. Somebody has drawn a very small planet next to it. Somebody else has drawn an even smaller ship.${state.flags.planet === "committed" ? `` : ` It's pointing the other way.`}`,
     `It's 16 on the galley door. People used to stand in the kettle queue and say what they'd do when they got there. Nobody has for a week.`),
   final_choice: () => state.flags.form || state.flags.patch ? "" : inTelling(
     `The number on the galley door is 5. If this ship is going to be there for the window, the drive has to be lit by tomorrow.`,
     `It's 5 on the galley door. Tomorrow's the last day for lighting the drive. After that the planet goes by, whatever you've written.`,
-    `Somebody has gone over the 5 on the galley door until it's twice as thick. It's tomorrow that the drive has to be lit, or not at all.`)
+    `${nearlyAlone() ? (lastOneName() ? `${lastOneName()} has` : `You've`) : `Somebody has`} gone over the 5 on the galley door until it's twice as thick. It's tomorrow that the drive has to be lit, or not at all.`)
 };
 // In front of the last paragraph, which is the one that asks for an answer.
 function daysLeftText(id, text) {

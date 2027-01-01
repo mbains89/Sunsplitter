@@ -78,7 +78,7 @@ Object.assign(LIVES_BEATS, {
 function farewellEndingLine() {
   const f = state.flags;
   if (!f.farewell) return "";
-  if (f.farewell === "kept") return nearlyAlone() ? `You still wear Rourke's jacket. It has been mended twice.`
+  if (f.farewell === "kept") return nearlyAlone() ? `${lastOneName() ? `${lastOneName()} still wears` : `You still wear`} Rourke's jacket. It has been mended twice.`
     : `Rourke's jacket has been mended twice, and three people have worn it. It's nobody's in particular. It hangs by the galley door.`;
   const lit = ["hold", "turn"].includes(f.final), lamps = f.farewell === "lamps";
   if (lit) return lamps ? `When you lit the drive, the lamps outside the window didn't come with you. They went on the old way, at the old speed, close together. ${nearlyAlone() ? `You` : `Everybody`} stood at the window until there was only one light, and then until there wasn't.`
@@ -118,10 +118,10 @@ registerScenes({
       const lamps = farewellAboard().length, crowd = !nearlyAlone(), name = crowd ? "" : lastOneName();
             return [
         { text: "Say who they were. Then let go.", next: "lives_back", effects: { cohesion: 3 }, flag: { farewell: "names" },
-          reply: [`You say each name, and one thing about each of them. They're all small things. It's hard to think of a big one in a cold lock with your hand on a rail.\n\nThen you let go, and they don't go anywhere. ${crowd ? `Nobody was ready for that.` : `You weren't ready for that.`} They stay where they are, an arm's length from the door, until somebody has to shut it.`, farewellSays()] },
-        { text: `Give each of them a lamp. We'll want to know where they are.`, next: "lives_back", effects: { supplies: -4, cohesion: 5 }, flag: { farewell: "lamps" }, lean: { living: 1 },
+          reply: [`You say each name, and one thing about each of them. They're all small things. It's hard to think of a big one in a cold lock with your hand on a rail.\n\nThen you let go, and they don't go anywhere. ${crowd ? `Nobody was ready for that.` : `You weren't ready for that.`} They stay where they are, an arm's length from the door, until ${crowd || name ? `somebody has` : `you have`} to shut it.`, farewellSays()] },
+        { text: `Give each of them a lamp. ${crowd || name ? `We'll` : `I'll`} want to know where they are.`, next: "lives_back", effects: { supplies: -4, cohesion: 5 }, flag: { farewell: "lamps" }, lean: { living: 1 },
           reply: [`They're good lamps, and there won't be any more. You switch them on yourself, and clip them on, and let go.\n\nThere's a window outside the galley. From there you can see ${numberWord(lamps)} small lights, and they don't get any further away. ${crowd ? `Supper is an hour late. Everybody has gone round that way to get to it.` : name ? `You and ${name} have your supper standing up.` : `You have your supper standing up.`}`, farewellSays()] },
-        { text: "Keep the boots and the coats. There are people here who are cold.", next: "lives_back", effects: { supplies: 5, cohesion: -4 }, flag: { farewell: "kept" }, lean: { future: 1 },
+        { text: `Keep the boots and the coats. ${crowd || name ? `There are people here who are cold.` : `It's cold in here.`}`, next: "lives_back", effects: { supplies: 5, cohesion: -4 }, flag: { farewell: "kept" }, lean: { future: 1 },
           reply: [`${crowd || name ? `Nobody argues. It's sensible.` : `It's sensible.`} It takes a long time, because of the buttons. Then you let go of them, in their shirts.\n\n${crowd ? `The day after, you come round a corner and see Rourke's jacket going away from you, with somebody else in it.` : name ? `The day after, you come round a corner and Rourke's jacket is walking toward you. It's ${name}.` : `The day after, you see Rourke's jacket in a dark window, coming toward you. It's you.`}`] }
       ];
     }

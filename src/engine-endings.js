@@ -136,7 +136,6 @@ function resolveEnding() {
   const leadership = state.flags.leadership;
   const reckon = state.flags.reckon;
   const vaultSac = state.flags.vault_sacrifice;
-  const fav = favoritism();
   const shape = ideologyShape();
   const futureVoices = voicesFor("future");
   const livingVoices = voicesFor("living");
@@ -156,18 +155,20 @@ function resolveEnding() {
 
   // Attachment footer
   if (title !== "The Yellow Circle") {
-    text += buildEndingFooter(deadNames, title, fav);
+    text += buildEndingFooter(deadNames, title);
   }
 
   if (title !== "The Quiet Ship" && opinionEndingLine()) text += `\n\n${opinionEndingLine(closestLiving() || {})}`; // SUN-OPINIONS-01
   const debt = relationshipDebtors();
   if (debt.length) {
     // SUN-SHORT-ENDINGS-01: it used to say who "never stopped measuring who got your private hours".
-    text += `\n\n${whatRemainsJoinNames(debt)} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
+    text += `\n\n${inWords(debt.map(crewFirstName))} had hoped for more of your evenings. ${debt.length === 1 ? `It has never been mentioned.` : `Nobody has mentioned it, except to each other.`}`;
   }
-  if (endingLastWords(title)) text += `\n\n${endingLastWords(title)}`;
+  const words = endingLastWords(title), closing = endingClosing(title), others = notNamedLine(title, [text, words, closing].join(" "));
+  if (others) text += `\n\n${others}`;
+  if (words) text += `\n\n${words}`;
   // SUN-ENDINGS-01: the last thing an ending shows is a person. The Yellow Circle has one thing after that.
-  text += `\n\n${endingClosing(title)}`;
+  text += `\n\n${closing}`;
   if (title === "The Yellow Circle") text += `\n\nSomebody has painted one on your door. It's at about the height where you'd put your hand.${yellowCircleCold() ? ` It isn't one of Sela's. She thought that you ought to know that.` : ``}`;
 
   document.getElementById("ending-title").textContent = title;
@@ -328,7 +329,7 @@ const LANDFALL_SAID = {
 };
 const NUMBER_WORDS = "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
-function numberWord(n) { return NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // below a hundred
+function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // up to a hundred
 function landfallSaid(cost, need) {
   const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !(why === "willing" && isWary("jiro")), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
@@ -675,7 +676,7 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   else text += `There's nowhere that you're going. It's surprising how long it takes for people to stop asking when you'll be there.\n\n`;
   const worn = [
     emb < 60 && `The number outside the vault says ${emb}%. It won't go up again.`,
-    integ < 40 && `The hull is at ${integ}%. Everybody knows which doors to shut, and in what order.`,
+    integ < 40 && `Getting this far had to be paid for. The hull is at ${integ}%. Everybody knows which doors to shut, and in what order.`,
     sup < 30 && `The stores are at ${sup}%. Supper gets a little earlier every week, so that there's less of the day to wait through.`
   ].filter(Boolean);
   if (worn.length) text += `${worn.join(" ")}\n\n`;
@@ -689,17 +690,16 @@ function buildLongDarkText(final, planet, emb, shape, integ, sup) {
   return text.trimEnd();
 }
 
-function buildEndingFooter(deadNames, title, fav) {
+function buildEndingFooter(deadNames, title) {
   let text = "";
   if (deadNames.length && title !== "The Quiet Ship") {
     text += `\n\n${deadNames.join(". ")}. ${nearlyAlone() ? "You still say" : "Somebody still says"} the name${deadNames.length > 1 ? "s" : ""} at supper.`;
   }
   const memory = endingMemoryLine();
   if (memory) text += `\n\n${memory}`;
-  if (fav && crew[fav.favored] && isAlive(fav.favored) && visibleLivingCrewCount() > 2) { // SUN-GEMINI-FULL-02: somebody has to be there to be asked
-    // SUN-ENDINGS-01: how that person is with you now is the closing (endingClosing), not a line here.
-    text += `\n\nPeople kept count of how often you went to see ${crewFirstName(fav.favored)}. Ask any of them.`;
-  }
+  // SUN-ROMANCE-ARCS-01: what you and your partner have been through, in the place of "People kept count of how often you went to see" somebody.
+  const shared = sharedEndingLine(closestLiving(), title);
+  if (shared) text += `\n\n${shared}`;
   // No raw ideology debug dump in player-facing text (0.20.2)
   return text + endingLaterText(endingShares(title).here);
 }
@@ -717,7 +717,7 @@ function endingArcLines() {
   else if (hasMark("lena", "held_only") && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed.`);
   else if (hasMark("lena", "held_only")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. You've still got that.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
-  if (hasMark("tomas", "broke")) later.push(`You told Tomas that the future was what made it right. He took it the way he'd take a ration cut, and he didn't argue. Nobody has brought it up since.`);
+  if (hasMark("tomas", "broke")) later.push(`Tomas asked you who you'd shut a hatch for, people or the vault, and you said the vault. He took it the way he'd take a ration cut, and he didn't argue.`);
   else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(`Tomas is still holding. He told you he might not.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
@@ -781,9 +781,9 @@ function endingFeatureLines(title) {
 }
 
 // SUN-SHORT-ENDINGS-01: two thirds of an ending was this list, and what the ending came to was under it. The ending has about
-// a hundred and thirty words of it now: one line from each part of the run, and then a second from each, until it's full. All
+// a hundred and ten words of it now: one line from each part of the run, and then a second from each, until it's full. All
 // the rest is under "Also aboard". The Quiet Ship keeps its own, which are few, and has no such page.
-const ENDING_SHARE = 130;
+const ENDING_SHARE = 112;
 function endingShares(title) {
   const lines = text => text.split("\n\n").map(line => line.trim()).filter(Boolean);
   // Whoever the private line above is about has been spoken of already. The Yellow Circle has no such lines (it skips the footer).
@@ -896,7 +896,7 @@ function crisisAfterLine(ground, vault = true) {
     racks: `Somebody has written on the housing of the air loop, in pencil, very small. It's the numbers of the cylinders that went into it. They're all there.`,
     trunks: visibleLivingCrewCount() > 1 && `The ones that you sent into the trunks still cough at night. You can tell them apart by it.`,
     garden: `The old garden went into the air. When the fans start up in the morning you can still smell it, just for a moment.`,
-    blacksleep: `Some of them never got those nine hours back. They'll stop in the middle of a sentence to work out what day it is.`,
+    blacksleep: `You put them to sleep for nine hours, to save the air, and some of them never got the time back. They'll stop in the middle of a sentence to work out what day it is.`,
     alone: `You still cough in the mornings, from the three days in the trunks. When they hear it, somebody puts the kettle on.`,
     oneroom: `People still drag a blanket into the galley and sleep there, now and then. The air has been good everywhere for a long time.`,
     bled: `There's always somebody who wakes up on the hour, and feels about for a valve that isn't there.`,
@@ -913,16 +913,16 @@ function crisisAfterLine(ground, vault = true) {
   }[f.custody_answer] || "";
 }
 
-// The living person the Commander ended the run closest to: a partner first (the last private hour
-// decides between two), then anyone at affinity 30, the bar the ending has always used. A broken
+// The living person the Commander ended the run closest to: a partner first (between two, the night that you picked her for, and then whoever the
+// run was about: sharedHistory, src/partner-endings.js), then anyone at affinity 30, the bar the ending has always used. A broken
 // promise, or paint over Sela's circles, is a reason that person no longer comes to the door.
 function closestLiving() {
   const partner = k => !!(state.romance[k] || (k === "tomas" && state.romance.amara_tomas) || (k === "amara" && state.romance.amara_tomas));
   const affinity = k => state.affinity[k] || 0;
-  const last = lastPrivateHour();
+  const last = lastPrivateHour(), picked = pickedLastNight();
   const near = ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]
     .filter(k => isAlive(k) && (partner(k) || affinity(k) >= 30))
-    .sort((a, b) => (partner(b) - partner(a)) || ((b === last) - (a === last)) || (affinity(b) - affinity(a)));
+    .sort((a, b) => (partner(b) - partner(a)) || ((b === picked) - (a === picked)) || (partner(a) ? sharedHistory(b) - sharedHistory(a) : (b === last) - (a === last)) || (affinity(b) - affinity(a)));
   // The night that Elias and you put it right (src/scenes-78.js) stands for the promise that was broken before it.
   const turnedAway = k => isWary(k) || (state.promises[k] === "broken" && !(k === "elias" && state.flags.file_late)) || (k === "tomas" && hasMark("tomas", "broke")) ||
     (k === "sela" && state.flags.sun_doctrine === "scrubbed");
@@ -1053,8 +1053,8 @@ function endingClosing(title) {
       : `Nobody waits for you at the end of the watch. They would tell you that you did the job. You would have to ask them.`;
   }
   if (near.away && title === "The Quiet Ship") return `${crewFirstName(near.who)} was on the far side of the blister when the lights went. Neither of you crossed it.`;
-  if (near.away && title === "Landfall") return `${crewFirstName(near.who)} goes out through the hatch without looking round for you. You both know when that stopped.`;
-  if (near.away) return `${crewFirstName(near.who)} used to look for you at the end of the watch. That stopped, and you both know when.`;
+  if (near.away && title === "Landfall") return `${crewFirstName(near.who)} goes out through the hatch without looking round for you. ${coldReason(near.who)}`;
+  if (near.away) return `${coldOpening(near.who)} ${coldReason(near.who)}`;
   // The garden spent on the air (breath_garden): her racks are empty, so what she gives is a seed.
   const racksEmpty = near.who === "amara" && state.flags.breath_answer === "garden";
   const others = closingOthersLine(title, near); // SUN-FIRST-DATES-01
@@ -1063,13 +1063,13 @@ function endingClosing(title) {
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
     : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
-  const closing = racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+  const closing = (near.who !== "vess" || state.flags.vess_intimate || state.flags.circle_evening === "vess") && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
     : near.who === "vess" && near.partner && !state.flags.vess_intimate && state.flags.circle_evening !== "vess" ? CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
-    : (near.partner && (endedOnce() ? CLOSING_PARTNER_AGAIN : CLOSING_PARTNER)[near.who]) || livesClosingLine(near.who) || CLOSING_CLOSE[near.who];
+    : (near.partner && (endedOnce() ? CLOSING_PARTNER_AGAIN : CLOSING_PARTNER)[near.who]) || livesClosingLine(near.who) || CLOSING_CLOSE[near.who]);
   return title === "Fracture" ? `Not everyone has pulled away. ${closing}${others}` : closing + others;
 }
 
