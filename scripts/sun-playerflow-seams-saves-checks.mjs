@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SUN-SEAMS-SAVES-01: a run that is closed and opened again, or brought over in a file, shows the screen that it was left on.
+// SUN-FEATURE-SEAMS-01: a run that is closed and opened again, or brought over in a file, shows the screen that it was left on.
 // - Whole runs, three in a row on one device: every screen's words, buttons, picture and numbers, after Continue on the same device and after an
 //   import into one that has never seen the game. What the ship remembers from other runs stays on its device, and is left out here.
 // - What an order did is kept until it has been read, and a new picture on its own before it is no reading of it.

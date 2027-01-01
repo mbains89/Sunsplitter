@@ -386,7 +386,7 @@ function lastRuns(slot) {
   return [state.flags, ...saved].filter(flags => flags && typeof flags === "object");
 }
 
-// SUN-SEAMS-SAVES-01: the run that was just left from the first page of its opening (retreatCinematic, src/engine-opening.js). Nobody has been told
+// SUN-FEATURE-SEAMS-01: the run that was just left from the first page of its opening (retreatCinematic, src/engine-opening.js). Nobody has been told
 // anything of it, so a run begun from that title takes its turn. Null once another run is taken up.
 let leftInOpening = null;
 
