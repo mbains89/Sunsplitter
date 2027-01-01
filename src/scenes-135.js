@@ -47,7 +47,7 @@ const MONTHS_WITH = {
     `Elias: Everybody wants to learn how to hit. Nobody learns how to fall.\n\nSo you fall off a box for an hour every evening. In the last week he pushes you in the queue for supper, and you come up again with the bowl.`,
     `Elias: That's it. That's all I know.`],
   mira: ["Mira. You held the torch.",
-    `She's going through the whole ship, with the deck plates up. She wants somebody who'll hold the light and not talk. In the seventh week she starts to say what she's doing.\n\nMira: That one's only tired. That one's my fault.`,
+    `She's going through the whole ship, with the deck plates up. You hold the light and don't talk. In the seventh week she starts to say what she's doing.\n\nMira: That one's only tired. That one's my fault.`,
     `Mira: You never asked how long it would take. I'd have had to tell you that I was making it last.`],
   tomas: ["Tomas. You read to him.",
     `His eyes aren't right for print yet. He wants the manual for the air pumps, because nobody can have told him how it ends. By the third month there are people sitting on the floor to hear it.`,
