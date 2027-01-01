@@ -34,7 +34,7 @@ function ownStories() {
   if (!state.flags.own) return null;
   // An alarm that took somebody else's place stays this run's one, or a third person's would come after it.
   const came = Object.values(OWN_ALARMS).find(key => state.flags[key] && !calledAlarm(key)), called = [...flagList("calls_drawn"), ...flagList("calls_had")]; // SUN-OTHER-FOUR-01
-  const drawn = state.flags.own.split("-").map(key => came && Object.values(OWN_ALARMS).includes(key) ? came : key).filter(key => !came || key === came || ownWho(key) !== ownWho(came)), spare = Object.keys(OWN_STORIES).filter(who => !drawn.some(key => ownWho(key) === who)).sort((a, b) => called.includes(a) - called.includes(b) || callsMixed() && ALWAYS_TOLD.indexOf(a) - ALWAYS_TOLD.indexOf(b)).map(who => OWN_STORIES[who][0]);
+  const drawn = state.flags.own.split("-").map(twoOr).map(key => came && Object.values(OWN_ALARMS).includes(key) ? came : key).filter(key => !came || key === came || ownWho(key) !== ownWho(came)), spare = Object.keys(OWN_STORIES).filter(who => !drawn.some(key => ownWho(key) === who)).sort((a, b) => called.includes(a) - called.includes(b) || callsMixed() && ALWAYS_TOLD.indexOf(a) - ALWAYS_TOLD.indexOf(b)).map(who => OWN_STORIES[who][0]);
   const all = [...drawn, ...spare], begun = all.filter(key => state.flags[ownFlag(key)]);
   const four = [...begun, ...all.filter(key => !begun.includes(key) && !ownShut(ownWho(key)))].slice(0, bigRun() ? OWN_DRAW - 1 : OWN_DRAW), alarms = Object.values(OWN_ALARMS), has = key => alarms.includes(key);
   if (!drawn.some(has) || four.some(has)) return four;
@@ -45,16 +45,16 @@ function ownHas(key) { return (ownStories() || []).includes(key); }
 // Somebody else who's here, for a line in passing: the first of these who is alive and aboard.
 function whoElse(...order) { return order.find(who => isAlive(who)) || null; }
 
-function ownDue(who, id) {
-  if (!state.flags.vault_sacrifice || !ownHas(OWN_STORIES[who][0]) || state.flags[`want_${who}`] || !hisClear(id) || hisJust(who)) return false;
+function ownDue(who, id, key = OWN_STORIES[who][0]) {
+  if (!state.flags.vault_sacrifice || !ownHas(key) || state.flags[ownFlag(key)] || !hisClear(id) || hisJust(who)) return false;
   if (livesCast("sofa_new") && LIVES_BEATS.sofa_new.due(id)) return false; // scenes-147.js: that evening has one place
   if (OWN_LATE.includes(who)) return bandCorridor(id) || id === "act3_vault_face";
   // In the order that they were drawn: whoever has waited longest is first.
   const line = ownStories().map(key => [key, ownWho(key)]).filter(([key, other]) => key !== OWN_ALARMS[other] && !OWN_LATE.includes(other) && !state.flags[ownFlag(key)] && !ownShut(other) && !hisJust(other));
   return line[0][1] === who && (bandCorridor(id) || herQuiet(id) || (id === "observation_nightshift" && !!state.flags.vault_sacrifice));
 }
-function ownBack(who, id) {
-  return !!state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !hisJust(who) &&
+function ownBack(who, id, first = `want_${who}`, end = `had_${who}`) {
+  return !!state.flags[first] && !state.flags[end] && !hisJust(who) &&
     (hisLate(id) || (bandCorridor(id) && hisClear(id) && act3SpineSpent() >= (state.flags.want_at || 0) + 2));
 }
 // Tomas, Jiro and Vess come aboard later, and have fewer places than the others: in the corridor theirs go ahead of everybody else's.
@@ -62,6 +62,14 @@ function ownTurn(id) { return bandCorridor(id) && [...Object.values(OWN_ALARMS),
 function ownStart(who) { if (!isAlive(who)) return "lives_back"; state.flags.want_at = act3SpineSpent(); }
 // Not Amara or Sela: they can only die in the lower ring, and that comes before all of this.
 function ownGone() { return CREW_ORDER.find(who => state.flags[`want_${who}`] && !state.flags[`had_${who}`] && !isAlive(who)); }
+
+// SUN-SECOND-CHAPTERS-01 (src/second-chapters.js): the same places for the second chapters. The screen in the middle of one is never due by itself.
+function twoBeats() {
+  return Object.assign({}, ...Object.keys(OWN_STORIES).map(who => ({
+    [`two_${who}`]: { cast: [who], due: id => ownDue(who, id, `two_${who}`) },
+    [`two_${who}_end`]: { cast: [who], due: id => ownBack(who, id, `two_${who}`, `two_${who}_end`) }
+  })), { two_mira_on: { cast: ["mira"], due: () => false } });
+}
 
 livesAhead({ // scenes-139.js
   unfit: { cast: ["lena"], due: id => ownDue("lena", id) },
@@ -80,6 +88,7 @@ livesAhead({ // scenes-139.js
   penance: { cast: ["tomas"], due: id => ownBack("tomas", id) },
   full_house: { cast: ["jiro"], due: id => ownBack("jiro", id) },
   six_mugs: { cast: ["vess"], due: id => ownBack("vess", id) },
+  ...twoBeats(), // SUN-SECOND-CHAPTERS-01
   want_left: { cast: [], due: id => hisLate(id) && !!ownGone() && !CREW_ORDER.some(who => ["done", "left"].includes(state.flags[`had_${who}`])) }
 });
 
@@ -101,7 +110,7 @@ const OWN_FIRST = { coat: "coat_measure" }, OWN_END = { jiro_gap: "star" }, OWN_
 function ownReady(who) {
   const f = state.flags, key = isAlive(who) && (ownStories() || []).find(story => ownWho(story) === who);
   if (!key || !f.vault_sacrifice || (state.crisisPath != null && !hisLate("spine_late")) || f.lull) return null;
-  const [order, why, back, again] = OWN_OPEN[key], ended = OWN_END[key] || (ownFlag(key) === key ? `${key}_end` : `had_${who}`);
+  const two = key === `two_${who}` && TWO[who].open, [order, why, back, again] = two ? [two[0], two[1], `${key}_end`, two[2]] : OWN_OPEN[key], ended = OWN_END[key] || (ownFlag(key) === key ? `${key}_end` : `had_${who}`);
   if (!f[ownFlag(key)]) return order && state.crisisPath == null && !ownShut(who) ? { text: `${order} ${why}`, next: OWN_FIRST[key] || key, alive: who } : null;
   return !f[ended] && (state.crisisPath != null || act3SpineSpent() > (f[OWN_AT[key] || "want_at"] || 0)) ? { text: again, next: back, alive: who } : null;
 }
@@ -138,7 +147,7 @@ const OWN_NOW = {
     enough: `Vess drops a cup, by accident. "VESS!" says the whole table. She goes pink to the ears.`, together: `Vess drops a cup, by accident. "VESS!" says the whole table. She goes pink to the ears.` }
 };
 function ownHad(who) { return state.flags[`had_${who}`] || state.flags[`${OWN_ALARMS[who]}_end`]; } // SUN-WHOSE-ALARM-01
-function ownNow(who) { return (isAlive(who) && (OWN_NOW[who] || {})[ownHad(who)]) || ""; }
+function ownNow(who) { return (isAlive(who) && ((OWN_NOW[who] || {})[ownHad(who)] || twoSays(who, "supper"))) || ""; }
 
 const OWN_ENDS = {
   lena: { signed: `Lena takes one day off in seven. She does the forms for it herself, and she brings them to you to sign.`, sat: `Lena goes to bed when she's told. You have to say it twice, and mean it.`, kept: `Lena never did get her day off. She has it in writing that you owe her one.` },
@@ -155,7 +164,7 @@ const OWN_ENDS = {
   vess: { you: `Vess says good night to you, every night, and she waits until you've said it back.`, all: `Vess reads out the names every night. They're all alive, and they all answer.`, log: `Vess leaves the radio on at night. She doesn't talk to it. She likes to know that it's there.`,
     furious: `Vess loses her temper about twice a week. She's getting very good at it.`, quiet: `Vess is told to keep it down about twice a week. She writes it in the log.`, boring: `Vess hates the washing-up. She has never missed a turn.`, list: `Vess hates the washing-up. She has never missed a turn.`, enough: `There are six mugs left aboard. Vess looks after them.`, together: `There are a few mugs left aboard. You and Vess get the tins.` }
 };
-function ownEndingLine() { return CREW_ORDER.filter(isAlive).map(who => (OWN_ENDS[who] || {})[ownHad(who)]).filter(Boolean).join("\n\n"); }
+function ownEndingLine() { return CREW_ORDER.filter(isAlive).map(who => (OWN_ENDS[who] || {})[ownHad(who)] || twoSays(who, "ending")).filter(Boolean).join("\n\n"); }
 
 // The first of somebody's own rows on the crew sheet, once it's over (src/crew-word.js).
 const OWN_MOODS = {
@@ -172,7 +181,7 @@ const OWN_MOODS = {
   vess: { you: `Looking forward to tonight. She only wants to say two words.`, all: `Learning everybody's middle names, for the list.`, log: `Listening to nothing, on the radio. She says that it's a good night for it.`,
     furious: `Not speaking to somebody. It's going very well.`, quiet: `Being quiet. You can hear it from here.`, boring: `On the washing-up. Ask her about it. She'd love you to.`, list: `On the washing-up. Ask her about it. She'd love you to.`, enough: `Carrying a mug with both hands.`, together: `Drinking out of a tin. She won't say why.` }
 };
-function ownMood(who) { return (OWN_MOODS[who] || {})[ownHad(who)] || ""; }
+function ownMood(who) { return (OWN_MOODS[who] || {})[ownHad(who)] || twoSays(who, "mood"); }
 
 registerScenes({
 

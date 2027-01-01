@@ -437,6 +437,7 @@ function validImportedSnapshot(data) {
   ]);
   // Lists, not Sets: a save sets a few flags, and a Set of every order the map can come in took longer to build than all the rest.
   const flagDomains = saveFlagDomains = saveFlagDomains || {
+    ...twoDomains(), // SUN-SECOND-CHAPTERS-01
     abandoned: ["opened", "sealed", "scanned"], breath_answer: ["racks", "trunks", "garden", "blacksleep", "alone", "oneroom", "bled", "bath", ...BEFORE_KEYS.map(key => BEFORE[key].breath.answer)],
     mira_root_cause: ["drive", "you", "both"], vess_item_two: ["floor", "chair"], amara_page: ["open", "closed", "hers"], sela_amber: ["meaning", "sentence", "silence"],
     // SUN-CREW-FRICTION-01: one flag per pair scene, written by the Commander's answer.

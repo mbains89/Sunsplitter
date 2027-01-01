@@ -80,6 +80,8 @@ const CREW_HOURS = {
   }
 };
 
+for (const [who, two] of Object.entries(TWO)) Object.assign(CREW_HOURS[who], two.titles); // SUN-SECOND-CHAPTERS-01
+
 // Whose scene a screen was, for this person, or "".
 function crewHourTitle(who, id) {
   if (id === "sofa_new" && sofaFirst() !== who) return ""; // Tomas or Jiro, whoever came aboard first
@@ -172,6 +174,10 @@ function crewAhead(who, page = false) { // page: without what stands over it on 
   if (ownHas(OWN_STORIES[who][0])) { // SUN-OWN-STORY-01
     if (f[`want_${who}`] && !f[`had_${who}`] && !crewStoriesOver()) out.push(`What you said to ${them} isn't the end of it. ${they}'ll come back to you.`);
     else if (!f[`want_${who}`] && early && !f.lull && !ownShut(who)) out.push(`${they}'s about to do something without asking you.`);
+  }
+  if (ownHas(`two_${who}`)) { // SUN-SECOND-CHAPTERS-01
+    if (f[`two_${who}`] && !f[`two_${who}_end`] && !crewStoriesOver()) out.push(`What you said to ${them} isn't the end of it. ${they}'ll come back to you.`);
+    else if (!f[`two_${who}`] && early && !f.lull && !ownShut(who)) out.push(`${they} has something to ask you. ${they}'ll come to you.`);
   }
   if (f[OWN_ALARMS[who]] && !f[`${OWN_ALARMS[who]}_end`] && !crewStoriesOver()) out.push(`${they} hasn't got over that alarm. ${they}'ll come back to it.`); // SUN-WHOSE-ALARM-01
   if (state.promises[who] === "made" && !crewStoriesOver()) out.push(`You gave ${them} your word, and it hasn't been tested yet.`);
