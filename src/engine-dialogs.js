@@ -157,12 +157,12 @@ function armTitleDialog(panel) {
 }
 
 // The same for everything else that changes under a finger: a double tap on a face in the ship pressed "Spend the night" in the room that came up, and one
-// on the Menu's Close gave the order behind it. A quick second tap in the same place counts only on what took the first.
+// on the Menu's Close gave the order behind it. An order, a setting or a deletion doesn't take a quick second tap in the same place, unless it took the first.
 let lastTap = null;
 function tapIsEcho(event) {
   if (!event || !(event.detail > 0) || typeof event.target?.closest !== "function") return false; // a key, or the game's own click()
-  const on = event.target.closest("button, a, summary, [data-go]"), before = lastTap, now = event.timeStamp; // when it was tapped: a slow phone hears of the second one late
-  if (before && on && on !== before.on && !(on.id && on.id === before.id) && now - before.at < 400 && Math.hypot(event.clientX - before.x, event.clientY - before.y) < 32) return true;
+  const on = event.target.closest("button, a, summary, [data-go]"), matters = !!on && on.matches(".choice-btn, .set-row, #saved-runs-delete-ok, #memory-forget-ok"), before = lastTap, now = event.timeStamp; // when it was tapped: a slow phone hears of the second one late
+  if (before && matters && on !== before.on && !(on.id && on.id === before.id) && now - before.at < 400 && Math.hypot(event.clientX - before.x, event.clientY - before.y) < 32) return true;
   lastTap = { on, id: on?.id || "", at: now, x: event.clientX, y: event.clientY };
   return false;
 }
