@@ -217,7 +217,7 @@ The door closes, very quietly.`,
       { text: "Close the report. Write: \"Leave where it is.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { sill: "closed" }, affinity: { tomas: 2, jiro: 2 },
         reply: [{ who: "jiro", text: `Jiro sends it back in the morning with one correction. After "obstruction" he has added, "load-bearing".` }] },
       { text: "\"Tomas. Knock, and go in.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { sill: "knock" }, trust: { tomas: 2, jiro: 2 },
-        reply: [{ who: "tomas", text: `He goes in, with his blanket. They lie there all night at opposite ends of the cabin, being polite. Neither of them sleeps at all. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
+        reply: [{ who: "tomas", text: `They lie there all night at opposite ends of the cabin, being polite. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
       { text: "\"It has to be kept clear. Go to your own berth.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { sill: "berth" }, trust: { tomas: -3, jiro: -3 },
         reply: [{ who: "jiro", text: `There's another report on your desk in the morning. The time on it is ten past four. OBSTRUCTION REMOVED, it says. REQUEST ITS RETURN.` }] }
     ]

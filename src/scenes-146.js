@@ -75,7 +75,7 @@ He sits down.
           : { text: "Send him to the vault. It was their food.", next: "lives_back", flag: { had_tomas: "vault" }, affinity: { tomas: 5 }, trust: { tomas: 8 }, remember: "Tomas asked the vault if he could be forgiven.",
         reply: [{ who: "tomas", text: `He comes out an hour later, blue with cold. "I told them all of it," says Tomas. "It's a hundred and forty thousand people. Not one of them said no."` }] },
         { text: "Say no. He ate them, and they're gone.", next: "lives_back", flag: { had_tomas: "no" }, affinity: { tomas: 2 }, trust: { tomas: 9 }, remember: "Tomas asked you if he could be forgiven. You told him the truth.",
-        reply: [{ who: "tomas", text: `Tomas nods. It's some time before he stops. "Yes," he says. "I did, and they are." That night he sleeps. He tells you so in the morning, and he's as surprised as you are.` }] }
+        reply: [{ who: "tomas", text: `"Yes," says Tomas. "I did, and they are." That night he sleeps. He tells you so in the morning, and he's as surprised as you are.` }] }
       ];
     }
   },

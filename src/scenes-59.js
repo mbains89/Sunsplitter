@@ -183,7 +183,7 @@ registerScenes({
       { text: "The four worst, in scrap. Keep the plate.", next: "outside_dark", effects: { integrity: 5 }, flag: { outside_weld: "four" },
         reply: `Four plates, no two of them the same color. It is not handsome. It is a good deal better than it was.` },
       { text: "The two worst. Spend the rest of the shift stripping the lockers in the dead section.", next: "outside_dark", effects: { integrity: 2, supplies: 8 }, flag: { outside_weld: "lockers" },
-        reply: `Nobody has opened those lockers since the breach. There is sealed paste, and wire, and medical tape, and forty tins with a cartoon fish on the label. You fill the crate and clip it to the rail, and it hangs there straight out from the ship, pulling like a dog.` }
+        reply: `There is sealed paste, and wire, and forty tins with a cartoon fish on the label. You clip the crate to the rail, and it hangs there straight out from the ship, pulling like a dog.` }
     ]
   },
 

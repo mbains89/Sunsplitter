@@ -114,7 +114,7 @@ You ask her how long it has been shut.
     choices: [
       { text: "\"Open it. I'll be right behind you.\"", next: "dawn_room", trust: { vess: 3 } },
       { text: "\"It's a good label. Leave it shut.\"", next: "dawn_loose", flag: { dawn_door: "left" }, trust: { vess: 5 }, affinity: { vess: 3 },
-        reply: [{ who: "vess", text: `Vess nods several times. Then she peels the label off, all in one piece, and folds it, and puts it in her pocket. "Fault cleared," she says. She puts her palm flat on the door for a second. It isn't to check anything.` }] }
+        reply: [{ who: "vess", text: `Vess peels the label off, all in one piece, and puts it in her pocket. "Fault cleared," she says. She puts her palm flat on the door for a second. It isn't to check anything.` }] }
     ]
   },
 

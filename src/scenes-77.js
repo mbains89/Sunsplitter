@@ -351,7 +351,7 @@ She goes twenty-six steps, and turns, and comes twenty-six steps back. It's the 
       { text: "Move them down to the vault. Something ought to hum to them.", next: "later_back", effects: { integrity: -1, cohesion: 3 }, flag: { dawn_late: "vault" }, lean: { future: 1 }, trust: { vess: 5 },
         reply: [{ who: "vess", text: `It takes the two of you a day. When the last filter goes in, the frost on the nearest rack shivers, and the whole vault takes up the note. Vess stands in the middle of it with her eyes shut. "That's what I heard first," she says. "Before anything. It's not a bad one to start with."` }] },
       { text: "Take them out. All of them. We'll manage on what we had.", next: "later_back", effects: { supplies: -4 }, flag: { dawn_late: "out" }, trust: { vess: 7 },
-        reply: [{ who: "vess", text: `She holds the torch while you do it, and she tells you which are the good ones. The ship drops half a tone. Vess listens to it, with her head on one side, until she is quite sure. "That's nobody I know," she says, and yawns so hard that she has to hold on to you.` }] }
+        reply: [{ who: "vess", text: `The ship drops half a tone. Vess listens to it, with her head on one side, until she is quite sure. "That's nobody I know," she says, and yawns so hard that she has to hold on to you.` }] }
     ]
   },
 

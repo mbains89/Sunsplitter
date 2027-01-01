@@ -223,7 +223,7 @@ It's the main. Everything's on it. It's the heat, and the lights, and the pumps,
     },
     choices: [
       { text: "Turn the ship off. We'll work by hand lamps.", next: "act3_reckoning_cut", effects: { supplies: -3, cohesion: 5 }, flag: { blister_end: "dark" }, lean: { living: 1 },
-        reply: [`It goes quiet in a way that you'd forgotten about. The torch is the only light on the ship, and in a while people start to turn up and sit along the wall by it, with blankets. Someone has brought the cards.`] },
+        reply: [`The torch is the only light on the ship, and in a while people start to turn up and sit along the wall by it, with blankets. Someone has brought the cards.`] },
       { text: "Go round it. Take the whole wall off, screw by screw.", next: "act3_reckoning_cut", flag: { blister_end: "round" },
         reply: [`It's an hour before anyone can so much as light the torch. There were thirty-two screws. There are thirty-one in the tin.`] },
       { text: "Move the load on to the vault's line. It can share for one night.", next: "act3_reckoning_cut", effects: { embryos: -3, integrity: 2 }, flag: { blister_end: "vault" }, lean: { living: 2 },
@@ -253,7 +253,7 @@ NOT YET, it says. 40 MINUTES.`;
       { text: "Cut. He can be angry with us in here.", next: "act3_reckoning_cut", effects: { integrity: 2, cohesion: -1 }, flag: { blister_end: "cut" },
         reply: [`The page goes away. Another one comes up. It's a single word, in very neat capitals, and nobody would have thought that he knew it.`] },
       { text: "Find some paper. Write back.", next: "act3_reckoning_cut", effects: { supplies: -2, cohesion: 4 }, flag: { blister_end: "wrote" }, lean: { living: 1 },
-        reply: [`TAKE AS LONG AS YOU LIKE, you write. WE'RE NOT GOING ANYWHERE. You hold it up to the glass. He reads it for quite a while. Then a finger comes up on the other side, and rubs at the frost, and draws in a comma.`] }
+        reply: [`TAKE AS LONG AS YOU LIKE, you write. WE'RE NOT GOING ANYWHERE. He reads it for quite a while. Then a finger comes up on the other side, and rubs at the frost, and draws in a comma.`] }
     ]
   }
 });

@@ -133,7 +133,7 @@ At the bottom it says: "I am the responsible adult. I will meet the above at the
     },
     choices: [
       { text: "Sign it.", next: "course_back", effects: { cohesion: 4 }, flag: { customs: "signed" }, trust: { elias: 4, lena: 3 }, lean: { future: 2 },
-        reply: [`You fill in all of it. Under "afraid of the dark" you put "not yet known". The table stamps it, and gives you the bottom copy. HAVE A SAFE JOURN Y, it says. THEY WILL BE LOOKING FOR YOU.`] },
+        reply: [`Under "afraid of the dark" you put "not yet known". The table stamps it, and gives you the bottom copy. HAVE A SAFE JOURN Y, it says. THEY WILL BE LOOKING FOR YOU.`] },
       { text: "Pass the pen round. Everybody signs.", next: "course_back", effects: { cohesion: 7, supplies: -3 }, flag: { customs: "all" }, affinity: { amara: 3, sela: 3 }, lean: { future: 1, living: 1 },
         reply: [`There's only the one line, so people write smaller and smaller. It takes up most of the watch, and somebody goes back for food. The table reads every name, and then stamps it once for each of you.`] },
       { text: "Tick the box for goods.", next: "course_back", effects: { supplies: 11, cohesion: -4 }, flag: { customs: "cargo" }, trust: { sela: -4 },

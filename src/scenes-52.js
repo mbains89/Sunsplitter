@@ -230,9 +230,9 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
           reply: [`Tomas writes BULKHEAD at the bottom, under the last name. "I've put it down, Commander," he says. "When it eats something, I'll put that down as well."`] },
         { text: `Put ${spend} under people's names.`, next: "act3_spine_next", flag: { pair_seal: "names" }, affinity: { tomas: 2, elias: -1 },
           remember: "put the Deck 4 feedstock on Tomas's slate under names",
-          reply: [`Tomas writes it down name by name, with the days next to each one. It takes him some time. Elias stands and watches him do it.`,
+          reply: [`Tomas writes it down name by name, with the days next to each one.`,
             `"That slate doesn't hold any air in," says Elias. "This does. Look at it when you go by." He goes on with his round.`,
-            `Tomas gets to the end of the column. Then he puts his own hand flat on the door, to see what it is that Elias does. "It's cold," he says.`] },
+            `Tomas puts his own hand flat on the door, to see what it is that Elias does. "It's cold," he says.`] },
         { text: "Write it down both ways. You won't choose.", next: "act3_spine_next", flag: { pair_seal: "both" },
           remember: "left Elias's dog and Tomas's slate both open on Deck 4",
           reply: [`So it's written down in two places, in two different ways. Tomas goes off with the slate under his arm. Elias gives the dog a quarter turn that it doesn't need.`,
@@ -419,7 +419,7 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       return t;
     },
     choices: [
-      { text: "Stay in the dark, and listen.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`You give it the minute. There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know they had anybody listening.`] },
+      { text: "Stay in the dark, and listen.", flag: { said_joke: "listened" }, next: "act3_spine_next", reply: [`There's a second joke, and it's worse than the first, and it gets a laugh as well. Then you go round by the long way, so that they'll never know.`] },
       { text: "Go round, and sit down with them.", flag: { said_joke: "joined" }, next: "act3_spine_next", reply: [{ who: "vess", text: `Vess: From the top, Commander?\n\nShe tells it all over again, for you. She gets one of the gaps right, and it's you who makes the noise.` }] }
     ]
   },

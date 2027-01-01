@@ -97,8 +97,8 @@ registerScenes({
       const hers = CHILD[childWithTomas(who) ? "amara_tomas" : who || "amara"];
       return [
         go("hand", "Put your hand there, and wait.", [who && !childWithTomas(who) ? { who, text: hers.hand } : hers.hand]),
-        go("tell", "Say it at supper, out loud, to everybody.", [`You stand up at supper, and you say it. It takes six words. For a moment nobody moves. Then they're all talking at once, because they've had months to think of what they'd say.`,
-          `Somebody goes out, and comes back in with a crate that has had its corners sanded off. There's a blanket in it already. It must have taken weeks. "It's only a crate," they say.`]),
+        go("tell", "Say it at supper, out loud, to everybody.", [`It takes six words. Then they're all talking at once, because they've had months to think of what they'd say.`,
+          `Somebody goes out, and comes back in with a crate that has had its corners sanded off. There's a blanket in it already. "It's only a crate," they say.`]),
         go("rota", "Put a line on the rota for it. No name. No watches.", [`You rule it in yourself, at the bottom, and you leave the name empty. You draw a stroke through all of the watches, as far as the page goes.`,
           `By the morning somebody has written next to it, in pencil, NOT BEFORE SIXTEEN. Somebody else has rubbed out the sixteen, and put TWENTY.`])
       ];

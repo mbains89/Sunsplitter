@@ -95,7 +95,7 @@ You give it a spoonful of flour and some water, since it asked. By the morning i
     },
     get choices() { return [
       { text: "Eat here, all together. One meal a day, and that includes you.", next: "rooms_on", effects: { cohesion: 6, supplies: 2 }, flag: { room_kitchen: "table" }, lean: { living: 1 }, affinity: { amara: 3, lena: 2 },
-        reply: [`The first night, you sit down at one end, and they all sit down at the other. There are twenty meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you, and sits. Then there's another one. It takes about ten minutes, and nobody ever says a word about it.`] },
+        reply: [`The first night, they all sit down at the other end. There are twenty meters between you, and you can hear every fork. After a while somebody picks up a plate and walks the whole way down to you. Then there's another one.`] },
       { text: "Bake for the stores. Use up all the flour.", next: "rooms_on", effects: { supplies: 10 }, flag: { room_kitchen: "stores" }, lean: { future: 1 }, trust: { elias: 2 },
         reply: [`The flour lasts for four days. It comes out as flat squares that you could tile a roof with.`,
           { who: "lena", text: `"They'll keep for nine years," says Lena. She has bitten one. She wraps up the other half, and puts it in her good pocket.` }] }

@@ -320,7 +320,7 @@ registerScenes({
         ...monthsWho().map(who => ({ text: MONTHS_WITH[who][0], next: "lives_back", flag: { months: who }, effects: { cohesion: 1 }, trust: { [who]: 5 }, affinity: { [who]: 4 },
           reply: [read(MONTHS_WITH[who][1]), { who, text: MONTHS_WITH[who][2] }] })),
         { text: "Nobody. You took the night watch.", next: "lives_back", flag: { months: "watch" }, effects: { integrity: 2 },
-          reply: `It's a good watch. You get to know the ship the way that you'd know a house, by where it creaks.\n\nAfter a few weeks somebody starts to leave a cup of something hot on the rail outside, at two in the morning. You never see who. You always find it too late, and drink it cold.` }
+          reply: `It's a good watch. You get to know the ship the way that you'd know a house, by where it creaks.\n\nAfter a few weeks somebody starts to leave a cup of something hot on the rail, at two in the morning. You never see who. You always find it too late.` }
       ];
     }
   },

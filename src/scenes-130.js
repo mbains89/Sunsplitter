@@ -382,7 +382,7 @@ ${same ? `Nobody has changed their mind. There are fewer of you to count, that's
           { text: "Keep your hand down.", next: "lives_back", effects: { integrity: 3, cohesion: -1 }, flag: { vote_end: "down" }, lean: { future: 1 },
             reply: [`"That's that, then," somebody says. Nobody minds as much as you'd thought. They'd had four nights of it, and they'd lost by one, and they knew whose.`] },
           { text: "\"Toss for it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { vote_end: "toss" },
-            reply: [`There isn't a coin aboard. It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "${{ cold: "Two hours a night, then,", warm: "One night in eight, then,", keys: "Half of them on the hook, then," }[motion] || "Only the big ones, then,"}" somebody says, very quietly, and that's what it is.`] }
+            reply: [`It takes them ten minutes to find a washer, and ten more to agree which side of it is heads.`, `It lands on its edge, against the salt. Nobody breathes. "${{ cold: "Two hours a night, then,", warm: "One night in eight, then,", keys: "Half of them on the hook, then," }[motion] || "Only the big ones, then,"}" somebody says, very quietly, and that's what it is.`] }
         ]
       }[f.vote_how || "live"];
     }

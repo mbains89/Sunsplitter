@@ -56,7 +56,7 @@ The last number is a 1. That is crossed out too. Beneath it, in the same paint a
       { text: "Knock.", next: "lighter_ward",
         reply: [`You knock on the hatch with a wrench, three times. You feel a bit foolish. You wait for what seems a decent interval, and then you let yourselves in.`] },
       { text: "Stay outside. Take the oxygen off the hull racks and go.", next: "course_back", effects: { supplies: 3 }, flag: { lighter: "passed" },
-        reply: [`The racks are on the outside, and they come away easily. The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
+        reply: [`The bottles are nearly full. By the end, there can't have been many people breathing it. You are well clear before anyone says so.`] }
     ]
   },
 
@@ -111,7 +111,7 @@ The locker is more than half full.`;
       { text: "Take half. Leave the rest, and switch the hatch lamp on.", next: "course_back", effects: { supplies: 4, cohesion: 5 }, flag: { lighter: "shared" }, affinity: { sela: 3, amara: 3 },
         reply: [`You leave the book on its string and the key on its hook. The lamp by the hatch still works. You can see it for longer than you'd have thought.`] },
       { text: "Take all of it. We have people who are alive.", next: "course_back", effects: { supplies: 11, cohesion: -4 }, flag: { lighter: "emptied" }, affinity: { elias: 4 }, lean: { future: 1 },
-        reply: [`It fills three crates. It's good stock, and all of it is in date. On the way out somebody hangs the key back on its hook, in front of the empty locker.`] }
+        reply: [`It fills three crates, and all of it is in date. On the way out somebody hangs the key back on its hook, in front of the empty locker.`] }
       ];
     }
   },

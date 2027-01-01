@@ -181,7 +181,7 @@ It needs the Commander's initials.`,
       landfallPartners().filter(who => DRIFT_PRIVATE[who] && (who !== "vess" || state.flags.vess_intimate)).forEach(who =>
         opts.push({ text: who === "lena" ? "Go after Lena. She has gone back to the medbay. She has left the hatch open, and she is looking at you." : `Go in with ${crewFirstName(who)}. She's holding a hatch open, and looking at you.`, next: "drift_private", alive: who, tag: "private", flag: { drift_place: who }, trust: { [who]: 2 }, affinity: { [who]: 5 } }));
       opts.push({ text: "Again. Back the other way.", next: "act3_spine_next", flag: { drift_place: "race" }, effects: { cohesion: 2 },
-        reply: [`You go back the other way. Then somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
+        reply: [`Somebody says best of five. By the end there are teams, and an injury, and a song.`, DRIFT_DOWN] });
       return opts;
     }
   },
@@ -239,7 +239,7 @@ A pen turns over between you.
 
 "It's my hip," says Lena. "And the left hand, mostly, and the long bones, at night. I'd got it down to a sort of noise." She opens one eye. "It's stopped. There's nothing pressing on anything. I'd forgotten that I was carrying it."`,
     choices: [
-      { text: "Stay, and don't talk.", next: "act3_spine_next", trust: { lena: 5 }, affinity: { lena: 3 }, reply: [`You let go of the hatch and float there beside her. For a while the two of you are the only things in the room that nobody has to look after.`, { who: "lena", text: `At the bell she says, without opening her eyes, "Get your hand under my shoulders. I'd like to go down slowly." You get your hand under her shoulders.` }] },
+      { text: "Stay, and don't talk.", next: "act3_spine_next", trust: { lena: 5 }, affinity: { lena: 3 }, reply: [`You float there beside her. For a while the two of you are the only things in the room that nobody has to look after.`, { who: "lena", text: `At the bell she says, without opening her eyes, "Get your hand under my shoulders. I'd like to go down slowly." You get your hand under her shoulders.` }] },
       { text: "\"I could have them stop it again. Once a week.\"", next: "act3_spine_next", trust: { lena: 3 }, affinity: { lena: 5 }, reply: [{ who: "lena", text: `"You'd wreck the bearing," says Lena. She thinks about it for a good while. "Ask me on a bad day," she says. "I'll say no. But ask me."` }, DRIFT_DOWN] }
     ]
   },

@@ -131,7 +131,7 @@ Nobody has told him. There isn't a signal for it. At the top of the sixth hour t
     },
     get choices() { return [
       { text: "No. Go and get him. Burn what we have.", next: "act3_reckoning_burn_stale", effects: { supplies: -2, integrity: -2, cohesion: 2 }, lean: { living: 1 },
-        reply: `It is out of your mouth before you have thought of a reason for it. Nobody asks you for one. They are already moving.` },
+        reply: `It is out of your mouth before you have thought of a reason for it. They are already moving.` },
       { text: "Leave the ring open. Let him fly it.", next: "left_jiro_quiet", ...leavingCosts({ integrity: 3 }), flag: { left_jiro: "open" } },
       { text: "Lock the ring. One ship, one helm.", next: "left_jiro_quiet", ...leavingCosts(), flag: { left_jiro: "locked" }, lean: { future: 1 } }
     ]; }

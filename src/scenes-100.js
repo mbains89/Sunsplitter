@@ -124,7 +124,7 @@ There's nothing on your own board at all. There won't be until it's here.${isAli
       { text: "Everything off. Everybody in the middle.", effects: { integrity: 5, cohesion: 3 },
         reply: () => `It goes over you a little before supper. There isn't a sound. Every dial on the ship lies down flat, and after a bit, one by one, they get up. ${state.flags.sail === "silent" ? `When it's gone you find that you've got the handset in your hand. "It wasn't your set," you tell her. She can't hear you from here. You tell her twice more.` : `"Well, I'm still here," says the radio, at about eight. "So are we," everybody says, though she can't hear it.`}` },
       { text: "Turn the vault away from it first. Then us.", effects: { cohesion: 4, integrity: 2 }, trust: { sela: 5, elias: 3 },
-        reply: `It takes five of the six hours to bring her round. The flare goes over. Afterward the radio comes on by itself. "I lost my kettle," she says, to nobody in particular. "It's all right. We weren't speaking."` }
+        reply: `It takes five of the six hours to bring her round. Then it goes over. Afterward the radio comes on by itself. "I lost my kettle," she says, to nobody in particular. "It's all right. We weren't speaking."` }
     ]
   },
   customs: {

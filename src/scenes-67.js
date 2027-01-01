@@ -118,7 +118,7 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
     get choices() {
       const opts = [
         { text: "Everybody gets ten minutes in the bath. Draw lots for the order.", next: "course_back", effects: { cohesion: 7 }, flag: { suite: "bath" }, affinity: { mira: 2, amara: 2, lena: 2 },
-          reply: [`By the end the water is gray, and nobody minds. People come out pink and quiet, and sit in a row along the edge of the bed with towels on their heads. It goes round with them. Nobody gets off.`] },
+          reply: [`People come out pink and quiet, and sit in a row along the edge of the bed with towels on their heads. It goes round with them. Nobody gets off.`] },
         { text: "Empty the fridge, and take the linen, the lamps and the tank.", next: "course_back", effects: { supplies: 9 }, flag: { suite: "bar" }, affinity: { elias: 3 },
           reply: [`You leave the bed, because it won't go through the door, and the card, because it seems to belong to the bed.`] }
       ];

@@ -80,7 +80,7 @@ It's still talking. That's what you've been picking up. It is saying one thing, 
     choices: [
       { text: "Find out what it's saying.", next: "probe_page" },
       { text: "Take the heat source out of it, and go.", next: "course_back", effects: { supplies: 3, integrity: 3 }, flag: { probe: "stripped" }, lean: { future: 1 }, trust: { mira: -3, jiro: -5 },
-        reply: [`It's a small gray cylinder, still warm after a hundred and thirty years. It'll run a lamp for another hundred. The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
+        reply: [`It's a small gray cylinder, still warm after a hundred and thirty years. The quiet voice goes on for a minute or so. Then it gets to the end of a line, and doesn't start the next one.`] },
       { text: "Go by on the far side, slowly, and don't disturb it.", next: "course_back", effects: { cohesion: 1 }, flag: { probe: "passed" },
         reply: [`You go past with the running lights dipped. People stand at the glass. One of them salutes it.`] }
     ]
@@ -131,7 +131,7 @@ You haven't. It's mostly black. A little to the left of the middle, there's a do
       { text: "Scratch your names on the gold plate. All of you.", next: "course_back", effects: { cohesion: 5 }, flag: { probe: "names" }, affinity: { amara: 3, vess: 3 }, lean: { future: 1 },
         reply: `The plate is supposed to say who made it. There's a man on it, and a woman, waving, and a map, and a whale. There's room under the whale. You use a nail. Somebody who can't draw has drawn the ship.` },
       { text: "It's on its last battery. Give it one of ours.", next: "course_back", effects: { supplies: -4, cohesion: 6 }, flag: { probe: "battery" }, affinity: { mira: 6 }, trust: { jiro: 4 },
-        reply: `The fitting is a hundred and thirty years older than the battery, and somebody has to file a bit off. The voice comes up a little, like a person who's been given a chair. ALL SYSTEMS WORKING, it says. It said that before, too. This time it's nearly true.` }
+        reply: `The voice comes up a little, like a person who's been given a chair. ALL SYSTEMS WORKING, it says. It said that before, too. This time it's nearly true.` }
     ]
   },
 

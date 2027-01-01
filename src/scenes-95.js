@@ -65,7 +65,7 @@ They've been doing that since the day the power went.`;
       { text: "Cut the frame loose. They're coming home with us.", next: "hive_telling", effects: { integrity: -3, supplies: 3 }, flag: { hive: "aboard" }, lean: { living: 2 }, affinity: { amara: 6 }, trust: { tomas: 5 },
         get reply() { return [`It takes ${visibleLivingCrewCount() >= 4 ? "four people" : visibleLivingCrewCount() ? "all of you" : "you most of a day"} and all the blankets, and you carry it as you'd carry a full bowl. It goes in hydroponics, at the far end, where the light is best. Nobody slams anything.`]; } },
       { text: "Take one comb. Leave them the rest.", next: "course_back", effects: { supplies: 9 }, flag: { hive: "honey" }, trust: { mira: 3, elias: 2 },
-        reply: [`It weighs as much as a small child. You do it with your bare hands, because gloves are clumsy, and nobody gets stung. They're much too busy to be angry. That night there's honey on everything. People have forgotten that it tastes of a place.`] },
+        reply: [`You do it with your bare hands, and nobody gets stung. They're much too busy to be angry. That night there's honey on everything. People have forgotten that it tastes of a place.`] },
       { text: "Knock on the glass, and tell them. Then leave them be.", next: "course_back", effects: { cohesion: 5 }, flag: { hive: "told" }, trust: { sela: 4, tomas: 4 },
         reply: `You say who has died, and that they are not to wait. You could swear that the note changes. You put your hand on the glass until it's warm.` }
     ]
@@ -167,7 +167,7 @@ The clock over the hatch gets to the hour. It pours the pot away, and it puts an
     },
     choices: [
       { text: "\"They're all in. They got home. You can close.\"", next: "course_back", effects: { cohesion: 2, integrity: 2 }, flag: { diner_end: "closed" }, trust: { lena: 4, amara: 3, mira: -2 },
-        reply: [`"Oh, good," it says. It fills in the forty-one spaces, and puts the pencil down. It turns the chairs up, and wipes the counter from one end to the other, and hangs up the cloth.`, `You're well away when the window goes dark, one lamp at a time. The one over the hatch goes last. You have never seen anything look so tired.`] },
+        reply: [`"Oh, good," it says. It fills in the forty-one spaces, and hangs up the cloth.`, `You're well away when the window goes dark, one lamp at a time. The one over the hatch goes last. You have never seen anything look so tired.`] },
       { text: "\"Not yet. Better leave the light on.\"", next: "course_back", effects: { cohesion: 3 }, flag: { diner_end: "open" }, trust: { sela: 4, tomas: 3 },
         reply: [`"That's what I thought," it says. It sounds as though it's glad to have been told. It gives you a paper cup each to take with you, with the lids pressed down.`, `You can see it from the bridge for three days, one yellow window with nothing at all around it.`] },
       { text: "\"I don't think that they're coming back.\"", next: "course_back", effects: { cohesion: 1 }, flag: { diner_end: "truth" }, trust: { elias: 5, mira: 4, jiro: 4 },
