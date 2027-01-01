@@ -83,15 +83,11 @@ registerScenes({
     image: "images/galley.jpg",
     get text() {
       if (!isAlive("elias") || !isAlive("lena")) return `They've changed places, and nobody wants to start. In the end they only eat.`;
-      return `They sit down in each other's places, and nobody wants to start. Then Elias stands up. He has to speak for the living now, and he does it properly, because it's an order.
+      return `They sit down in each other's places. Elias has to speak for the living now, and he does it properly, because it's an order.
 
 Elias: I know how each of you takes your tea. I don't know that about anybody in the vault. If it were them or you, I'd shut the hatch. I'd do it for the tea.
 
-He sits down. He looks as if somebody has hit him.
-
-Lena: Right. The vault, then. They can't come and tell me where it hurts. That's all of it. I've been aboard for months, and I've never once gone down there to ask.
-
-Nobody has picked up a spoon.
+Lena: Right. The vault, then. They can't come and tell me where it hurts. I've been aboard for months, and I've never once gone down there to ask.
 
 ${isAlive("mira") ? `Mira: Those were both good. I can only build for one of them. Who won?` : `They're all looking at you. Who won?`}`;
     },
@@ -99,11 +95,11 @@ ${isAlive("mira") ? `Mira: Those were both good. I can only build for one of the
       if (!isAlive("elias") || !isAlive("lena")) return [{ text: "Eat with them.", next: "sun_payoff" }];
       return [
         { text: "Elias won. The living come first.", next: "sun_payoff", flag: { swap: "elias", side: "room" }, lean: { living: 3 }, trust: { lena: 4, elias: 2 },
-          reply: [{ who: "elias", text: `"I didn't mean it," says Elias.` }, { who: "lena", text: `"You did," says Lena. "You did it better than I do."` }, `Elias doesn't say anything else until the plates have been washed. He washes them.`] },
+          reply: [{ who: "elias", text: `"I didn't mean it," says Elias.` }, { who: "lena", text: `"You did," says Lena. "You did it better than I do."` }] },
         { text: "Lena won. The vault comes first.", next: "sun_payoff", flag: { swap: "lena", side: "vault" }, lean: { future: 3 }, trust: { elias: 4, jiro: 3 },
-          reply: [{ who: "lena", text: `"I was only showing him how it's done," says Lena. Then she gets her coat.` }, `She goes down to the vault by herself, and she's there for an hour.`, { who: "lena", text: `"I asked them," says Lena, when she comes back. "I thought that somebody should."` }] },
+          reply: [{ who: "lena", text: `"I was only showing him how it's done," says Lena.` }, { who: "lena", text: `She goes down to the vault by herself, and she's there for an hour. "I asked them," says Lena. "I thought that somebody should."` }] },
         { text: "Nobody won. Sit down and eat.", next: "sun_payoff", flag: { swap: "none" }, lean: { living: 1, future: 1 }, trust: { mira: 3, tomas: 3, amara: 3 },
-          reply: [`Nobody changes back. The food's getting cold, so there isn't any point. By the end of it Elias has Lena's cup, and Lena has his chair, and they're having an argument about salt.`] }
+          reply: [`Nobody changes back. By the end of it Elias has Lena's cup, and Lena has his chair, and they're having an argument about salt.`] }
       ];
     }
   },

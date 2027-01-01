@@ -50,9 +50,9 @@ registerScenes({
       if (bounce) return bounce;
       if (!isAlive("mira") || state.flags.changeorders) return "arc_future_4";
     },
-    text: () => toldAgain() ? TOLD_AGAIN.records_changeorders() : `Mira has the commissioning log open — to the unsigned pages, the way she keeps it.\n\nMira: Schedule compressed twice in the last month. Change orders 4417 and 4491. Justification field empty on both. That isn't a conclusion. It's a gap where a reason should be.\n\nShe sets the log where the record terminal can image it, or not. Her hands wait.`,
+    text: () => toldAgain() ? TOLD_AGAIN.records_changeorders() : `Mira has the commissioning log open at two pages that nobody signed.\n\nMira: Schedule compressed twice in the last month. Change orders 4417 and 4491. Justification field empty on both. It's a gap where a reason should be.\n\nShe sets the log by the record terminal. Her hands wait.`,
     choices: [
-      { text: "Put it in the record.", next: "records_changeorders_after", flag: { changeorders: "logged" }, reply: [{ who: "mira", text: `Mira images the unsigned pages into the record and checks the entry twice. "Entered. It proves the schedule moved. Nothing else. I want that on the same line."` }] },
+      { text: "Put it in the record.", next: "records_changeorders_after", flag: { changeorders: "logged" }, reply: [{ who: "mira", text: `Mira checks the entry twice. "Entered. It proves the schedule moved. Nothing else. I want that on the same line."` }] },
       { text: "Leave it out.", next: "records_changeorders_after", flag: { changeorders: "buried" }, reply: [{ who: "mira", text: `"Understood." Mira closes the log. She does not close it all the way.` }] }
     ]
   },

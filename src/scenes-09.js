@@ -142,35 +142,33 @@ registerScenes({
       }
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `The vault and the habitation ring lose power together.${mira ? ` Mira can only hold one of them.` : ``} Save the ring, and some of the embryos are gone for good. Save the vault, and the ring will be cold and dark for as long as you live in it.`;
-      t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+      let t = `The vault and the ring lose power together${mira ? `, and Mira can hold one` : `, and you can hold one`}. The other will be hurt for as long as you live in it.`;
+      t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
-      if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.`;
+      if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe lower number that you accepted for the vault is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
-      if (elias) t += `\n\nElias: They're going from green to amber, along the bottom shelf. It's one every two seconds.${state.flags.elias_power === "high" ? " I've kept this ship quiet so that there'd be something left to deliver." : ""}`;
-      if (isAlive("jiro")) t += `\n\nJiro: The trajectory was always for the package. We were the escort.`;
-      if (isAlive("lena")) t += `\n\nLena: There's ice on the inside of the door, in the berths. ${{
-        vent: "You've given me one section with nobody left in it to treat. I'm not losing the next one to a thermostat.",
-        cut: ringBothInside() ? "The two that you got out aren't strong enough for this. I'm counting breaths again." : "I'm counting breaths again.",
-        lent: "You gave those two your own air, and I've had you all coughing since. I'm counting breaths again.",
-        self: ringBothInside() && state.flags.ring === "mask_kept" ? "You went in there yourself to fetch two people. I'm counting their breaths again." : ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths again." : "I'm counting breaths again."
-      }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`;
-      if (isAlive("tomas")) t += `\n\nTomas: Pick the one you could talk about at supper, Commander, and then come to supper.`;
-      if (isAlive("amara")) t += `\n\nAmara: ${{
-        minimal: "I've my one row up on the top bunk, love, and it's still green.",
-        rebuild: "I've what fits of the little garden up on the top bunk, love, and it's still green."
-      }[state.flags.hydro] || "I've six trays up on the top bunk, love, and they're still green."}`;
-      if (isAlive("sela")) t += `\n\nSela doesn't say anything. You can hear her teeth.`;
+      // SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
+      const asked = smallWaits("months"); // Lena has something of her own to say about it, and she says that instead
+      const voices = [elias && `Elias: They're going amber, along the bottom shelf, one every two seconds.${{ future: " You said that these come first.", living: " You said that the living come first." }[pri] || (state.flags.elias_power === "high" ? " I kept this ship quiet for them." : "")}`,
+        isAlive("lena") && !asked && `Lena: There's ice on the inside of the door, in the berths. ${{
+          vent: "I'm not losing another section to a thermostat.",
+          cut: ringBothInside() ? "The two that you got out aren't strong enough for this." : "I'm counting breaths again.",
+          lent: "You've all been coughing since you gave those two your air. I'm counting breaths.",
+          self: ringBothInside() && state.flags.ring === "mask_kept" ? "You went in there yourself to fetch two people. I'm counting their breaths again." : ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
+        }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`,
+        isAlive("tomas") && `Tomas: Pick the one you could talk about at supper, Commander, and then come to supper.`,
+        isAlive("jiro") && `Jiro: The trajectory was always for the package. We were the escort.`,
+        isAlive("amara") && `Amara: ${{
+          minimal: "I've my one row up on the top bunk, love, and it's still green.",
+          rebuild: "I've what fits of the little garden up on the top bunk, love, and it's still green."
+        }[state.flags.hydro] || "I've six trays up on the top bunk, love, and they're still green."}`,
+        isAlive("sela") && `Sela doesn't say anything. You can hear her teeth.`].filter(Boolean).slice(0, asked ? 1 : 2);
+      t += voices.map(line => `\n\n${line}`).join("");
+      const tried = { cut: "I've dimmed what we could spare. ", burn: "There are no capacitors to spend. ", risk: behindOpen() ? "" : "There's no third option this time. I looked. " }[state.flags.power] || "";
       // SUN-BEHIND-VAULT-01: every second run has a third way.
-      if (behindOpen()) t += `\n\nMira: There's a third way, and it isn't nice. What keeps them cold has to put the heat somewhere, and it puts it out at the back. There's a gap there. It's a meter wide, and it's thirty-one degrees.`;
-      t += pri === "future" ? `\n\nYou've already said that the vault comes first. ${elias ? `Elias has turned round, to see if you meant it.` : ""}`
-        : pri === "living" ? `\n\nYou've already said that the living come first. The vault panel's still counting the others.`
-          : `\n\nYou've tried to keep both of them going. You can't do that anymore.`;
-      t += mira ? `\n\nMira: ${{
-        cut: "I've already dimmed what we could spare. ",
-        burn: "There are no capacitors to spend this time. ",
-        risk: behindOpen() ? "" : "There's no third option this time. I looked. "
-      }[state.flags.power] || ""}I need an order. I don't need anybody's feelings about it. ${behindOpen() ? "Vault, ring, or all of us in the gap?" : "Vault or ring?"}` : `\n\nVault or ring?`;
+      if (behindOpen()) t += `\n\nMira: There's a third way. What keeps them cold puts its heat out at the back, into a gap a meter wide. It's thirty-one degrees in there.`;
+      t += asked || (elias && pri !== "both") ? "" : pri === "future" ? `\n\nYou've already said that the vault comes first.` : pri === "living" ? `\n\nYou've already said that the living come first.` : `\n\nYou've tried to keep both of them going.`;
+      t += mira ? `\n\nMira: ${tried}I need an order. I don't need anybody's feelings about it. ${behindOpen() ? "Vault, ring, or all of us in the gap?" : "Vault or ring?"}` : `\n\nVault or ring?`;
       return t;
     },
     get choices() {
@@ -194,18 +192,18 @@ registerScenes({
   behind_vault: {
     image: "images/corridor_vault_ajar.jpg",
     get text() {
-      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long, except at the near end of the bunks, where one heater has been left on, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
+      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row. You can still go out into the ring, in a coat. One heater has been left on, at the near end of the bunks, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
       if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
-      return `${t}\n\n${isAlive("mira") ? `Mira: I've measured. There's room for us, and for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
+      return `${t}\n\n${isAlive("mira") ? `Mira: There's room for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
     },
     get choices() {
       const then = { next: "intimacy_window" }, evening = { evening_from: privateHours() };
       return [
         { ...then, text: "The garden. It would do better in here.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
-          reply: [`As much of the garden as will fit goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
+          reply: [`As much of the garden as will fit goes in at the foot end.`, { who: "amara", text: `Amara: So that's your feet in the beans, love. Don't kick.` }] },
         { ...then, text: "A curtain. People need to be alone.", flag: { behind: "curtain", ...evening }, trust: { lena: 2, sela: 4 },
-          reply: [`It goes across the far end, with room behind it for two, if they like each other. By the next day there's a list for it.`, { who: "sela", text: `Sela: I have put my name down for the curtain. I only want to read. Nobody believes me.` }] },
+          reply: [`It goes across the far end, with room behind it for two, if they like each other. By the next day there's a list for it.`, { who: "sela", text: `Sela: I only want to read. Nobody believes me.` }] },
         { ...then, text: "Nothing. Leave room to lie flat.", flag: { behind: "flat", ...evening }, trust: { lena: 5, mira: 2 },
           reply: [`Everybody lies down, and nobody has a knee in their back.`, { who: "lena", text: `Lena: Thank you. That's the first order about a spine that anybody has given me.` }] }
       ];

@@ -41,7 +41,7 @@ else {
 
     await page.evaluate(() => { localStorage.setItem("sunsplitter_tutorial_seen_v1", "1"); beginFreshCampaign({ persist: true }); openMenuSheet(); });
     const boxes = await page.evaluate(() => [...document.querySelectorAll("#menu-body > .menu-row")].filter(el => el.offsetWidth).map(el => { const r = el.getBoundingClientRect(); return { left: Math.round(r.left), top: Math.round(r.top) }; }));
-    assert.ok(boxes.length === 7 && boxes.every((b, i) => b.left === boxes[0].left && (!i || b.top > boxes[i - 1].top)), "D: the Menu " + JSON.stringify(boxes));
+    assert.ok(boxes.length === 8 && boxes.every((b, i) => b.left === boxes[0].left && (!i || b.top > boxes[i - 1].top)), "D: the Menu " + JSON.stringify(boxes));
     await page.evaluate(() => openReport());
     const lefts = await page.evaluate(() => [...document.querySelectorAll("#report-sheet .menu-body > *")].filter(el => el.offsetWidth).map(el => Math.round(el.getBoundingClientRect().left)));
     assert.equal(new Set(lefts).size, 1, "D: the report " + lefts);

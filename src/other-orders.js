@@ -93,11 +93,11 @@ const OTHER_ORDERS = {
   },
   act3_reckoning_heading: {
     2: { key: "rope", instead: c => c.flag.burn_unverified, row: [-5, 12, -2], next: "act3_reckoning_cut", text: `Haul him in by hand. Burn half of the fuel, and pull.`,
-      reply: () => [`Half a push brings him to within ninety meters, and leaves him there. After that it's one cable, and everybody who has two hands.`,
-        { who: "tomas", text: `It takes five hours. Tomas calls the time, the way that he'd have called a hymn.` }, `Nobody can hold a spoon at supper.`] },
+      reply: () => [`Half a push brings him to within ninety meters. After that it's one cable, and everybody who has two hands.`,
+        { who: "tomas", text: `It takes five hours. Tomas calls the time. Nobody can hold a spoon at supper.` }] },
     3: { key: "askhim", instead: c => c.flag.burn_unverified, row: [-3, 8, -4], alive: "mira", next: "act3_reckoning_cut", flag: { margin_committed: true }, drop: ["burn_unverified", "course_option_lost"], text: `Ask him for his numbers first. He can see where he is.`,
-      reply: () => [`Mira flashes the outside lamp at the blister: HEADING? It's nine minutes before a light comes on in there. Then he gives it to you, to three decimals, and he gives it to you again, in case.`,
-        { who: "mira", text: `Mira: That's better than mine would have been. I'm not even cross.` }, `The burn lasts for ninety seconds. The needle for the landing fuel goes down, and it stays down.`] }
+      reply: () => [`Mira flashes the outside lamp at the blister: HEADING? Then he gives it to you, to three decimals, and he gives it to you again, in case.`,
+        { who: "mira", text: `Mira: That's better than mine would have been. I'm not even cross.` }, `The burn lasts for ninety seconds. The landing fuel goes.`] }
   },
   // SUN-BEHIND-VAULT-01: one more answer here too, for the same reason. What comes of it: behind_vault (scenes-09.js).
   vault_sacrifice: {

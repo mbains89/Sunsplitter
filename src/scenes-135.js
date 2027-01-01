@@ -41,59 +41,47 @@ function monthsWho() {
 // The button, what the two of you did, and how it came out.
 const MONTHS_WITH = {
   lena: ["Lena. She was teaching you to stitch.",
-    `Lena: That's a boot. That's dreadful. He'll live. If anybody asks, you taught yourself.\n\nYou do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
-    `Lena: Good. That's two of us who can.\n\nShe has been sitting down for all of this, and she'd like you not to mention it.`],
+    `You do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
+    `Lena: Good. That's two of us who can.`],
   elias: ["Elias. He was teaching you to fall over.",
-    `Elias: Everybody wants to learn how to hit. Nobody learns how to fall.\n\nSo you fall over every evening, for an hour, off a box. In the last week he pushes you in the queue for supper. You go down, and you come up again, and you've still got the bowl.`,
-    `Elias: That's it. That's all I know.\n\nHe looks so pleased that two people ask him what's wrong.`],
+    `You fall off a box every evening. Then he pushes you in the queue for supper. You come up again, and you've still got the bowl.`,
+    `Elias: That's it. That's all I know.`],
   mira: ["Mira. You held the torch.",
-    `She's going through the ship from one end to the other, with the deck plates up. She wants somebody who'll hold the light still and not talk. In about the seventh week she starts to say what she's doing.\n\nMira: That one's only tired. That one's my fault.`,
-    `Mira: You never asked how long it would take. Everybody asks me that. I'd have had to tell you that I was making it last.`],
+    `She goes through the whole ship, with the deck plates up. In about the seventh week she starts to say what she's doing.`,
+    `Mira: You never asked how long it would take. I'd have had to tell you that I was making it last.`],
   tomas: ["Tomas. You read to him.",
-    `His eyes aren't right for print yet. He wants the manual for the air pumps, because nobody can have told him how it ends. So you do ten pages every night, after supper. By the third month there are people sitting on the floor.`,
-    `Tomas: You've left out a diagram. Go back. I want to know what it looks like when it's working.\n\nYou go back, and you tell him.`],
+    `His eyes aren't right for print yet. He wants the manual for the air pumps. By the third month there are people sitting on the floor.`,
+    `Tomas: You've left out a diagram. Go back.`],
   amara: ["Amara. You did her washing-up.",
-    `Amara: You're a terrible washer, love. But you stay till the end, and there's many a good one doesn't.\n\nOn the last night she gets out her ledger, and draws a line under your name. You ask her what it was that you owed her.`,
+    `On the last night she draws a line under your name in her ledger. You ask her what it was that you owed her.`,
     `Amara: Not a thing. I couldn't think how else to get you in out of the corridor.`],
   sela: ["Sela. She wanted to learn to cheat at cards.",
-    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nShe's terrible. She puts the card up her sleeve, and then she looks at the sleeve. In the twelfth week she takes fourteen biscuits off you, and you never see how.`,
-    `Sela: You may have them back. I only wanted to know that I could. It is extremely enjoyable. I do not think that I should do it again.`],
+    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
+    `Sela: It is extremely enjoyable. I do not think that I should do it again.`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
-    `He was nineteen days in a chair, so now he walks. He does the spine for two hours every evening, and he hardly says anything. He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the ninetieth he stops outside the laundry.`,
-    `Jiro: It's this one. With the blue gate.\n\nThe two of you stand and look at the laundry. You ask him how far it was.\n\nJiro: I never counted it. She used to leave the light on.`],
+    `He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the sixtieth he stops outside the laundry.`,
+    `Jiro: It's this one. With the blue gate. She used to leave the light on.`],
   vess: ["Vess. She was practicing small talk.",
-    `Vess: Twenty minutes. Subject, weather. Go.\n\nYou tell her that there isn't any weather.\n\nVess: No. It's been like that all week.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
+    `Vess: Twenty minutes. Subject, weather. Go.\n\nShe has written all of the subjects on cards. One night she has put the cards away, and it's an hour before either of you notices that you're still there.`,
     `Vess: That wasn't on a card.`]
 };
 
 function monthsText() {
   const f = state.flags, jiro = isAlive("jiro"), lena = isAlive("lena"), elias = isAlive("elias");
   let t = inTelling(
-    `It's the quiet that wakes you up. There has been something every night since the pad, and tonight there isn't. There isn't the next night, either.
+    `It's the quiet that wakes you up. There has been something every night since the pad, and tonight there isn't. There isn't the next night, either. Your cuffs wear through.
 
-You don't see the time go. You see that your cuffs have worn through. There's a dip in the deck outside the galley, where people stand and wait for the kettle.
-
-${jiro ? `You: How long has it been?
-
-Jiro: Sixty-one days. You could have asked me yesterday, and it would have been sixty.` : `You look it up in the log, in the end. It has been sixty-one days.`}`,
+${jiro ? `Jiro: It's been sixty-one days. You could have asked me yesterday, and it would have been sixty.` : `You look it up in the log, in the end. It has been sixty-one days.`}`,
     `Nothing happens. You lie there that night and wait for it. After about a week you notice that you've been taking your boots off.
 
-${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count.
-
-${jiro ? `Jiro: It's sixty-one. You've done the third row twice.` : `There are sixty-one.`}
-
-${lena ? `Everybody's hair has grown. Lena has the scissors from the trauma kit ready, and nobody has dared to sit down.` : `Everybody's hair has grown, and nobody will let anybody else near it with the scissors.`}`,
+${jiro ? `Jiro` : `Somebody`} puts a pencil line on the wall by the chart table every morning. One day you stand there and count. ${jiro ? `\n\nJiro: It's sixty-one. You've done the third row twice.` : `There are sixty-one.`}`,
     `For sixty-one days you don't give an order that matters. You give plenty of the other sort. Whose turn is it. Is that a smell.
 
-There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word. Everybody has got a chair.${elias ? `
-
-Elias sat down for a whole supper with a door behind him. Nobody said a word, in case he heard himself.` : ``}${jiro ? `
-
-Jiro: I have us at the end of the quiet part. That isn't a forecast. I just don't like the look of it.` : ``}`);
+${elias ? `Elias sat down for a whole supper with a door behind him. Nobody said a word, in case he heard himself.` : `There's a joke about a valve that nobody could ever explain to a stranger. By now it only takes the one word.`}`);
   if (lena && f.clock_known && state.dying && state.dying.lena) t += `
 
-There's a strip of paper inside the medicine cabinet, with a hundred and twenty boxes on it. Lena crosses one off every morning. Yesterday she got to the last sixty.`;
-  return `${t}\n\nWhen you think about it afterward, it's mostly one person. Who was it?`;
+There's a strip of paper in the medicine cabinet. Lena crosses a box off it every morning. Yesterday she got to the last sixty.`;
+  return `${t}\n\nAfterward, you think mostly of one person. Who was it?`;
 }
 
 // The alarm that each of them has, and what the two of you did all that time. In front of the last paragraph. Text only.
@@ -147,11 +135,11 @@ const NIGHTS = {
       const cards = Object.keys(NIGHT_CARDS).filter(isAlive).slice(0, 4).map(who => NIGHT_CARDS[who]());
       return `Lena is dead. That evening they come down to medbay all the same.
 
-${here.length > 2 ? `There are three of them on the floor outside, in a row, and nobody told them to. ` : `The two of them are on the floor outside, and nobody told them to. `}It's eight o'clock, and that's when it's open. ${name} has burned a thumb. ${first === "jiro" ? `"I did know," says Jiro. "I looked at the clock, and it said eight, so I came down. I hadn't checked the other fact."` : nightSays(first, `"I knew," says ${name}. "I'd got as far as the ladder, and I thought, well, I'll go down."`, `"I did know," says Sela. "I had come as far as the ladder before I remembered. Then I did not like to turn round."`)}${isAlive("elias") && first !== "elias" ? `\n\nElias is there before any of them. He has her coat over his knee, inside out, and a needle that he hasn't threaded. "The pocket went again," he says.` : ""}
+${here.length > 2 ? `There are three of them on the floor outside. ` : `The two of them are on the floor outside. `}It's eight o'clock, and that's when it's open. ${name} has burned a thumb. ${first === "jiro" ? `"I did know," says Jiro. "I looked at the clock, and it said eight, so I came down. I hadn't checked the other fact."` : nightSays(first, `"I knew," says ${name}. "I'd got as far as the ladder, and I thought, well, I'll go down."`, `"I did know," says Sela. "I had come as far as the ladder before I remembered. Then I did not like to turn round."`)}${isAlive("elias") && first !== "elias" ? `\n\nElias is there before any of them. He has her coat over his knee, and a needle that he hasn't threaded. "The pocket went again," he says.` : ""}
 
-So you go in, to find something for the thumb. There's a box in the bottom drawer that used to have gloves in it. It's full of cards. There's one for each of you, in square capitals, and she must have started them on the first day.
+You go in, to find something for the thumb. The box in the bottom drawer is full of cards. There's one for each of you, in square capitals, and she must have started them on the first day.
 
-${cards.join("\n\n")}
+${[cards.slice(0, 2), cards.slice(2)].filter(two => two.length).map(two => two.join(" ")).join("\n\n")}
 
 Yours is at the back. ${state.romance.lena
     ? `It says COMMANDER. She has crossed that out, and put MINE.\n\nCOLD FEET. WON'T EAT UNLESS SOMEBODY SITS THERE. SOMEBODY SIT THERE.`
@@ -161,9 +149,9 @@ Yours is at the back. ${state.romance.lena
       const here = livesOthers(""), [a, b] = here, sits = ["amara", "tomas", "mira", "jiro", "sela", "vess", "elias"].find(isAlive);
       return [
         { text: "Give them each their own card.", flag: { night_lena: "given" }, effects: { cohesion: 4 }, lean: { living: 1 },
-          reply: `They read them standing up. Nobody says anything. Then ${nightName(a)} and ${nightName(b)} swap, and read each other's, and that turns out to be better.\n\nIn the morning somebody bangs on your hatch until you come out.` },
+          reply: `They read them standing up. Then ${nightName(a)} and ${nightName(b)} swap, and read each other's, and that turns out to be better.\n\nIn the morning somebody bangs on your hatch until you come out.` },
         { text: "See the patients yourself. It's all on Lena's cards.", flag: { night_lena: "surgery" }, effects: { cohesion: 2, integrity: 1 },
-          reply: `You do the thumb. You do what it says on the cards. ${state.flags.months === "lena" ? `Somebody has been hiding a cut since Tuesday, and you put three stitches in it. They're good stitches. She'd have unpicked them.` : `It takes you an hour, and it would have taken her ten minutes, and nobody says so.`}\n\nThe next night at eight there they are again, and so are you.` },
+          reply: `You do the thumb. ${state.flags.months === "lena" ? `Somebody has been hiding a cut since Tuesday, and you put three stitches in it. They're good stitches. She'd have unpicked them.` : `It takes you an hour, and it would have taken her ten minutes, and nobody says so.`}\n\nThe next night at eight there they are again, and so are you.` },
         state.romance.lena
           ? { text: "Eat something, and let somebody sit with you.", flag: { night_lena: "sat" }, effects: { cohesion: 2 }, affinity: { [sits]: 4 },
             reply: `${nightName(sits)} puts a bowl down in front of you, and sits. It's a long time before either of you says anything.\n\n${nightSays(sits, `"I can't go until it's empty," says ${nightName(sits)}. "It's on the card."`, `"I cannot go until it is empty," says Sela. "It is on the card."`)}` }
@@ -180,21 +168,21 @@ Yours is at the back. ${state.romance.lena
       const c = here.find(who => ![a, b].includes(who)), asks = c || b;
       return `Tomas is dead. You only go into the growing bay that evening to see if anybody has done the lamps.
 
-There's a crate at the end of the bean rack, on its side, with a sack folded on it. ${nightName(a)} is sitting there, and gets up at once. ${nightSays(a, `"I was looking at the beans," says ${nightName(a)}.`, `"I was looking at the beans," says Sela. "That is not true. I was sitting on the crate."`)} Then ${nightName(b)} comes round the door, and sees the two of you, and looks at the beans as well.
+${nightName(a)} is sitting on a crate at the end of the bean rack, and gets up at once. ${nightSays(a, `"I was looking at the beans," says ${nightName(a)}.`, `"I was looking at the beans," says Sela. "That is not true."`)} Then ${nightName(b)} comes in, and looks at the beans as well.
 
-It comes out a bit at a time. ${nightName(a)} had Tuesdays. ${nightName(b)} used to come whenever there'd been an alarm. Tomas would be thinning something out, and he went on doing it, and you could say whatever it was to the back of his neck. None of them knew about the others. He'd never said.
+It comes out slowly. ${nightName(a)} had Tuesdays. ${nightName(b)} came whenever there'd been an alarm. Tomas went on thinning something out, and you told the back of his neck. None of them knew about the others.
 
-${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he tell?" says Sela.`)} ${hasMark("tomas", "warned") ? `You don't say anything. He came and found you, once, when there wasn't anybody about. You'd thought that he wanted an order.` : `Nobody knows. They all look at the crate.`}${state.flags.months === "tomas" ? `\n\nYou've got the manual under your arm. You always do, at this time.` : ``}`;
+${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he tell?" says Sela.`)} ${hasMark("tomas", "warned") ? `You don't say anything. He came and found you, once. You'd thought that he wanted an order.` : `Nobody knows. They all look at the crate.`}${state.flags.months === "tomas" ? `\n\nYou've got the manual under your arm.` : ``}`;
     },
     choices: () => {
       const says = ["amara", "lena", "elias", "jiro", "mira", "vess", "sela"].find(isAlive);
       return [
         ...(state.flags.months === "tomas" ? [{ text: "Read them the last eleven pages.", flag: { night_tomas: "read" }, effects: { cohesion: 5 },
-          reply: `They sit down on the floor. It's all about what to do when the pump has stopped. On the last page it says that if none of this has worked, you should go back to page one.\n\nYou shut the book. Nobody gets up. "Well, go on, then," says ${nightName(says)}.` }] : []),
+          reply: `They sit down on the floor. On the last page it says that if none of this has worked, you should go back to page one.\n\nYou shut the book. Nobody gets up. "Well, go on, then," says ${nightName(says)}.` }] : []),
         { text: "Sit down on Tomas's crate, and listen. \"Who's next?\"", flag: { night_tomas: "crate" }, effects: { cohesion: 4 }, lean: { living: 1 },
-          reply: `You haven't anything to thin out, so you take hold of a bean. For about ten minutes nobody says a word. Then somebody does. It isn't very much. You go on looking at the bean.` },
+          reply: `You haven't anything to thin out, so you take hold of a bean. For about ten minutes nobody says a word. Then somebody does. You go on looking at the bean.` },
         { text: "Put the racks to bed, one at a time, the way Tomas did.", flag: { night_tomas: "racks" }, effects: { cohesion: 3 },
-          reply: `You start at the far end. You feel a fool, saying good night to the first one. You've stopped feeling it by the fourth. When you've done the last lamp and turned round, they're all still there, in the dark. They've been moving their lips.` },
+          reply: `You start at the far end. You feel a fool, saying good night to the first one. You've stopped feeling it by the fourth. When you turn round, they're all still there, in the dark. They've been moving their lips.` },
         ...(state.flags.months === "tomas" ? [] : [{ text: "\"I'd like to know what you told him.\"", flag: { night_tomas: "asked" }, effects: { cohesion: -3, integrity: 2 }, lean: { future: 1 },
           reply: `They look at you, and then they go back to looking at the beans. In the morning the crate has gone. Somebody has got it, and nobody will say who.` }])
       ];
@@ -208,20 +196,16 @@ ${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he t
     text: () => {
       const here = livesOthers(""), a = here.find(who => !(who === "lena" && livesLove())) || here[0], b = here.find(who => ![a, "lena"].includes(who));
       const lamp = livesLove() && state.flags.lamp !== "apart" && isAlive("lena") ? `\n\nLena's lamp is on. There are two pairs of boots under the second cot, side by side, and one pair of feet.` : ``;
-      if (NIGHTS.elias.roster()) return `Elias is dead, and his roster is still on the wall outside medical. He did it on Sunday, in pencil, and he used the edge of his badge to rule the lines. It goes on for six weeks.
+      if (NIGHTS.elias.roster()) return `Elias is dead, and his roster is still on the wall outside medical. He used the edge of his badge to rule the lines. It goes on for six weeks.
 
-It says who has got the galley, and who has got the filters. He's put everybody down for a morning off. At the bottom of every day there's the same line. DOORS, MIDNIGHT TO SIX. KANE.
+He's put everybody down for a morning off. At the bottom of every day there's the same line. DOORS, MIDNIGHT TO SIX. KANE.
 
-There are forty-two of them. ${nightName(a)} has fetched an eraser, and put it down on the ledge, and gone away again. That was this morning. Everybody has been past it since.
-
-It's ten to midnight.${lamp}`;
+${nightName(a)} has fetched an eraser, and put it down on the ledge, and gone away again. Everybody has been past it since. It's ten to midnight.${lamp}`;
       return `Elias is dead. That night you're awake in the dark, and you don't know why.
 
-Then you do. Every night since the pad, at four in the morning, he has come along the row and tried the handle of your door. He never opened it. It went down, and it came up. You'd thought for months that it annoyed you.
+Then you do. Every night since the pad, at four in the morning, he has come along the row and tried the handle of your door. It went down, and it came up. You'd thought for months that it annoyed you.
 
-You put your head out. ${nightName(a)} is standing in the next doorway, in a blanket. ${b ? `${nightName(b)} is in the one after that. ` : ``}${here.length > 2 ? `All the way along the row there are doors open, and people looking down to the end of the corridor.` : `You all look down to the end of the corridor.`}
-
-${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, `"I do not sleep until he has been," says Sela.`)}${lamp}`;
+You put your head out. ${nightName(a)} is in the next doorway, in a blanket. ${b ? `${nightName(b)} is in the one after that. ` : ``}${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, `"I do not sleep until he has been," says Sela.`)}${lamp}`;
     },
     choices: () => {
       const here = livesOthers(""), short = here.find(who => who !== "lena") || here[0];
@@ -249,16 +233,18 @@ ${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, 
     image: "images/after_supper_cold.jpg",
     text: () => {
       const here = livesOthers(""), up = ["jiro", "vess", "elias", "tomas", "lena", "amara", "sela"].find(isAlive);
-      const book = [`TICK, GALLEY WALL, AFTER SIX. COOLING. NORMAL.`, `GROAN, AFT, MIDNIGHT. FRAME TWENTY-TWO. NORMAL. IT'S ONLY OLD.`,
+      const book = [`TICK, GALLEY WALL, AFTER SIX. COOLING. NORMAL.`,
         ...(isAlive("elias") ? [`DOOR HANDLES, BERTH ROW, 0400. ELIAS. NORMAL.`] : []), ...(isAlive("amara") ? [`SINGING, GROWING BAY. AMARA. NORMAL. FLAT.`] : []),
-        `KNOCK, THREE, FORWARD PIPES. NOT NORMAL. GET ME.`];
+        `GROAN, AFT, MIDNIGHT. FRAME TWENTY-TWO. NORMAL. IT'S ONLY OLD.`].slice(0, 3);
       return `Mira is dead. At supper that evening there's a knock in the pipes.
 
-${here.length > 2 ? `Everybody stops` : `You all stop`} with a fork halfway up. It knocks again. This is where she says, "That's the return," without looking up, and then you all go on eating. You wait for it.
+${here.length > 2 ? `Everybody stops` : `You all stop`} with a fork halfway up. This is where she says, "That's the return," without looking up, and then you all go on eating. You wait for it.
 
-${nightName(up)} gets up, in the end, and comes back with a notebook. It was on a nail beside her console. It says NOISES on the front. She has got every sound that the ship makes in there, and when, and what it is.
+${nightName(up)} gets up, in the end, and comes back with a notebook from beside her console. It says NOISES on the front. She has got every sound that the ship makes in there.
 
-${book.join("\n\n")}
+${book.join(" ")}
+
+KNOCK, THREE, FORWARD PIPES. NOT NORMAL. GET ME.
 
 There are six in the book that aren't normal. They all say the same thing at the end.${state.romance.mira ? `\n\nThere's one on the last page that isn't a machine. BREATHING, MY BUNK, SIDE BY THE WALL. SLOW. NORMAL. CHECKED EVERY NIGHT.` : ``}`;
     },
@@ -266,7 +252,7 @@ There are six in the book that aren't normal. They all say the same thing at the
       const here = livesOthers(""), holds = ["elias", "tomas", "jiro", "lena", "amara", "vess", "sela"].find(isAlive);
       return [
         { text: "Go and find what's knocking. All of you.", flag: { night_mira: "fork" }, effects: { cohesion: 2, integrity: 3 },
-          reply: `It takes all of you, and most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Next to KNOCK, THREE, under GET ME, somebody writes FORK.` },
+          reply: `It takes all of you, and most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Under GET ME, somebody writes FORK.` },
         { text: "Read Mira's book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You do it very quietly, a page at a time. Tick, normal. Groan, normal. By about page eight there's nobody moving about anymore. You leave out the ones that aren't.` },
         state.romance.mira
@@ -320,7 +306,7 @@ registerScenes({
         ...monthsWho().map(who => ({ text: MONTHS_WITH[who][0], next: "lives_back", flag: { months: who }, effects: { cohesion: 1 }, trust: { [who]: 5 }, affinity: { [who]: 4 },
           reply: [read(MONTHS_WITH[who][1]), { who, text: MONTHS_WITH[who][2] }] })),
         { text: "Nobody. You took the night watch.", next: "lives_back", flag: { months: "watch" }, effects: { integrity: 2 },
-          reply: `It's a good watch. You get to know the ship the way that you'd know a house, by where it creaks.\n\nAfter a few weeks somebody starts to leave a cup of something hot on the rail outside, at two in the morning. You never see who. You always find it too late, and drink it cold.` }
+          reply: `Somebody starts to leave a cup of something hot on the rail outside. You never see who. You always find it too late, and drink it cold.` }
       ];
     }
   },

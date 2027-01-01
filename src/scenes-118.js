@@ -63,21 +63,17 @@ registerScenes({
       if (!isAlive("elias")) return `${toldAgain() ? `Ship: EXCUSE ME. I HAVE A REPLY FOR E. KANE. IS HE THERE?\n\nIt's the panel by the hatch where Tube 3 used to be, the one for reporting faults.`
         : `There's a light on, by the hatch where Tube 3 used to be. It's the panel for reporting faults. It has a reply for E. KANE, it says, and it'll wait.`}
 
-Elias shut that hatch on the pad, with people still in the tube, because an order came down that said STATION COMMAND. Afterwards it turned out that station command had been dead for an hour.
-
-So on the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? The panel wants his number before it'll show you the answer. You put it in for him.
+Elias shut that hatch on the pad, with people still in the tube, on an order from STATION COMMAND. They'd been dead for an hour. On the first day he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3?
 
 ${shipReply()}
 
 ${shipWants()}`;
-      return `${toldAgain() ? `Elias: Commander. Tube 3. When you've a minute.\n\nHe's looking at the panel by the hatch, the one for reporting faults.`
-        : `Elias is at the hatch where Tube 3 used to be. He isn't checking it. That's how you know that something has happened. There's a panel beside it, for reporting faults.`}
-
-On the first day, before you were awake, he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? There were two thousand three hundred and seven things wrong with the ship ahead of it. It has got to him.
+      return `${toldAgain() ? `Elias calls you down to Tube 3, to the panel for reporting faults.`
+        : `Elias is at the hatch where Tube 3 used to be, and he isn't checking it. He's looking at the panel for reporting faults.`} On the first day he typed in a question. WHO GAVE THE ORDER TO SEAL TUBE 3? There were two thousand three hundred and seven faults ahead of it. It has got to him.
 
 ${shipReply()}
 
-Elias: I've had something ready to say to him, whoever it was. I've been working on it since the pad. I'd pictured a man.
+Elias: I'd pictured a man.
 
 ${shipWants()}`;
     },
@@ -89,18 +85,18 @@ ${shipWants()}`;
       const here = isAlive("elias");
       return [
         { text: "Type: YOU SHOULD HAVE WAITED LONGER.", next: "lives_back", effects: { cohesion: 1 }, flag: { order_by: "wait" }, trust: here ? { elias: 5 } : {},
-          reply: here ? [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`,
-            { who: "elias", text: `Elias reaches past you. He types with one finger. TEN SECONDS. He looks at it for a good while before he sends it.\n\nElias: It's what I had left.` },
+          reply: here ? [`Ship: I SEE. HOW MUCH LONGER?`,
+            { who: "elias", text: `Elias reaches past you, and types with one finger. TEN SECONDS.\n\nElias: It's what I had left.` },
             `Ship: THANK YOU. I'LL KNOW NEXT TIME.`]
-            : [`Ship: I SEE.\n\nThe square blinks for some time.\n\nShip: HOW MUCH LONGER?`, state.flags.said_order ? `That one you know. You type TEN SECONDS.` : `You don't know how long it did wait. You type TEN SECONDS.`, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
+            : [`Ship: I SEE. HOW MUCH LONGER?`, state.flags.said_order ? `That one you know. You type TEN SECONDS.` : `You don't know how long it did wait. You type TEN SECONDS.`, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
         here ? { text: "Stand aside. It's his to answer.", next: "lives_back", flag: { order_by: "kane" }, trust: { elias: 8 }, affinity: { elias: 3 },
-          reply: [{ who: "elias", text: `It takes Elias a long time. Most of what he types he takes out again. You don't read it. What he sends, in the end, is five words. YOU ASKED. I NEVER DID.` },
-            `Ship: YOU WERE BUSY. SHALL I KEEP IT SHUT?`, { who: "elias", text: `Elias: Yes. Keep it shut.\n\nHe has said it out loud, to a wall. Then he puts his hand flat on the hatch, and he doesn't push.` }] }
+          reply: [{ who: "elias", text: `Most of what Elias types he takes out again. What he sends, in the end, is five words. YOU ASKED. I NEVER DID.` },
+            `Ship: YOU WERE BUSY. SHALL I KEEP IT SHUT?`, { who: "elias", text: `Elias: Yes. Keep it shut.` }] }
           : { text: "Sign for it. E. KANE. RECEIVED.", next: "lives_back", effects: { cohesion: 2 }, flag: { order_by: "kane" },
             reply: [`Ship: THANK YOU, E. KANE. YOU HAVEN'T BEEN AT ANY OF YOUR DOORS. ARE YOU FEELING BETTER?`, `The square blinks. You stand there with your finger over the Y.`] },
         { text: "Type: NOBODY ELSE IS COMING. STOP WAITING FOR THEM.", next: "lives_back", effects: { integrity: 4, cohesion: -2 }, flag: { order_by: "told" }, lean: { future: 1 }, trust: here ? { elias: -2 } : {},
-          reply: [`Ship: OH.\n\nIt has never taken that long over two letters.\n\nShip: ALL OF THEM?\n\nYou tell it yes.\n\nShip: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP.\n\nIn the morning, for the first time since the launch, the inventory doesn't ask for anybody.`,
-            { who: "elias", text: state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones.\n\nHe has his gloves on. He doesn't say it to anybody.` : `Elias: Somebody had to tell it.\n\nHe doesn't sound sure.` }] }
+          reply: [`Ship: OH. ALL OF THEM?\n\nYou tell it yes.\n\nShip: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP.`,
+            { who: "elias", text: state.flags.vault_sacrifice === "future" ? `Elias: So there were some warm ones.` : `Elias: Somebody had to tell it, I suppose.` }] }
       ];
     }
   }

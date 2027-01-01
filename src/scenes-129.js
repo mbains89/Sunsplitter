@@ -117,7 +117,7 @@ const shipDidText = {
   ground: () => {
     const f = state.flags, who = shipPick(["jiro", "tomas", "vess", "amara", "mira", "sela", "lena", "elias"]), name = who && crewFirstName(who);
     const out = Math.min(3, visibleLivingCrewCount()), OUT = ["", "ONE", "TWO", "THREE"][out] + " OUT", IN = ["", "NOBODY IN", "ONE IN", "TWO IN"][out]; // who has gone for the ice
-    let t = `On the first night the ship found the hatch that you'd come out by.\n\nShip: THERE'S A DOOR IN ME THAT I HADN'T MET.\n\nThere's a panel on a nail beside it now. The ship counts everybody out, and it counts everybody in.\n\n`;
+    let t = `On the first night the ship found the hatch that you'd come out by.\n\nShip: THERE'S A DOOR IN ME THAT I HADN'T MET.\n\nThe ship counts everybody out now, and it counts everybody in.\n\n`;
     t += !who ? `Tonight the one who's out is you. ${shipOnIce() ? `The drill had stuck, and you've had to sit on it. You start back over the ice` : `A runner came off the sled, and you've had to drag it. You come over the top of the hill`} four hours late, with one lamp, and it's nearly flat.`
       : `Ship: ${OUT}. ${IN}.\n\nThe one who's still outside is ${name}. ${{
         jiro: `He went ${shipOnIce() ? `a good way out over the ice` : `up the hill`} to measure something, and he said that he'd be an hour. That was four hours ago.`,
@@ -143,8 +143,6 @@ ${{
 
 ${told ? `Ship: YOU SAID THAT NOBODY ELSE WAS COMING. SO I'VE STOPPED WAITING FOR THEM. BUT WE'RE GOING BACK. THEY DON'T HAVE TO COME. WE DO.`
       : `Ship: WE'RE GOING BACK FOR THEM. I'VE TOLD THE KITCHEN.`}
-
-Then there's nothing on the panel for a while but the small square, blinking.
 
 Ship: WILL THEY BE CROSS WITH ME?`;
   },
@@ -234,7 +232,7 @@ const shipDidChoices = {
   },
   turn: () => [
     { text: "Type: I DON'T KNOW IF THERE'S ANYBODY THERE.", flag: "unsure", reply: [`Ship: NO. NOR DO I.\n\nThe dryer goes round.\n\nShip: I'D LIKE THE TOWELS TO BE READY ANYWAY.`] },
-    { text: "Type: I'LL BE STANDING NEXT TO YOU.", flag: "beside", reply: [`Ship: I HAVEN'T GOT A NEXT TO. I'M ALL ROUND YOU.\n\nYou type that any wall will do.\n\nShip: THEN I'LL PICK ONE. IT'LL BE THE ONE WITH THE HATCH IN IT.`] },
+    { text: "Type: I'LL BE STANDING NEXT TO YOU.", flag: "beside", reply: [`Ship: I HAVEN'T GOT A NEXT TO. I'M ALL ROUND YOU. SO I'LL PICK A WALL. IT'LL BE THE ONE WITH THE HATCH IN IT.`] },
     { text: "Type: TELL THEM WHAT YOU TOLD US.", flag: "say", reply: [`Ship: THERE WAS A DRAFT. I ASKED SIX TIMES. NOBODY ANSWERED.\n\nThen it rubs that out, and starts again.\n\nShip: I'M SORRY. THERE WAS A DRAFT.\n\nYou tell it that the second one's better.`] }
   ],
   circle: () => [
@@ -245,7 +243,7 @@ const shipDidChoices = {
   quiet: () => {
     const alone = nearlyAlone();
     return [
-      { text: "Type: KEEP TALKING. HALF A WATT'S NOTHING.", flag: "talk", reply: [`Ship: IT'S SEVEN MINUTES OF THE HEATER.\n\nYou tell it that you know.\n\nShip: ALL RIGHT. I HAVEN'T GOT ANYTHING TO SAY. IS THAT ALL RIGHT TOO?`] },
+      { text: "Type: KEEP TALKING. HALF A WATT'S NOTHING.", flag: "talk", reply: [`Ship: IT'S SEVEN MINUTES OF THE HEATER. I HAVEN'T GOT ANYTHING TO SAY. IS THAT ALL RIGHT?`] },
       { text: "Type: SAY GOOD NIGHT TO EVERYBODY FIRST.", flag: "night", reply: [alone ? `It does it by name, on every panel that still works. It does the dead as well, in the order that they came aboard. Yours is last.\n\nShip: GOOD NIGHT, COMMANDER. I'VE LEFT THE DOOR.`
         : `It does it by name, on every panel that still works. It does the dead as well. You can hear people along the corridor saying it back.\n\nShip: GOOD NIGHT, COMMANDER. I'VE LEFT THE DOOR.`] },
       { text: "Type: GO TO SLEEP. I'LL MIND THE DOORS.", flag: "sleep", reply: [`Ship: ALL OF THEM? THEN I'LL ASK YOU IN THE MORNING.\n\nThe green light goes out. You stand there in the dark and you count to ten, because somebody ought to.`] }
@@ -254,9 +252,9 @@ const shipDidChoices = {
   draft: () => {
     const small = state.flags.leave_to === "small", asked = state.flags.leave_to !== "all"; // in both of the others it waited
     return [
-      { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`Ship: WOULD YOU SAY IT AGAIN, PLEASE?\n\nYou say it again.\n\nShip: I'VE PUT IT WITH THE OTHERS.\n\nYou ask it how many others there are.\n\nShip: ONE.`] },
+      { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`Ship: I'VE PUT IT WITH THE OTHERS.\n\nYou ask it how many others there are.\n\nShip: ONE.`] },
 small ? { text: "Type: WAKE ME LIKE THAT WHENEVER IT'S A DOOR.", flag: "wake", reply: [`Ship: WHAT IF IT'S ONLY A SMALL DOOR?\n\nYou tell it that there aren't any small doors. The light by your bunk goes off, and on again.\n\nShip: IT'S ONLY A TEST.`] }
-        : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`Ship: WHAT KIND OF NOISE?\n\nYou tell it that anything will do. The next night at four it plays you half a minute of a kettle.\n\nShip: IT'S ONLY A TEST. WAS THAT THE RIGHT NOISE?`] },
+        : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`The next night at four it plays you half a minute of a kettle.\n\nShip: IT'S ONLY A TEST. WAS THAT THE RIGHT NOISE?`] },
       { text: asked ? "Type: THANK YOU FOR WAITING." : "Type: THANK YOU FOR COUNTING.", flag: "thanks", reply: [`Ship: ${asked ? "IT WAS ALL RIGHT. I COUNTED. " : ""}I ALWAYS COUNT NOW. I DO IT WHEN THERE ISN'T A DOOR.\n\nIt tells you the number. It's right. You hadn't known how much you'd wanted to hear somebody else say it.`] }
     ];
   }
