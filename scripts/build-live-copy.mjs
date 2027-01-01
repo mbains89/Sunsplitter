@@ -6,7 +6,7 @@
 // Taken out of src/, css/ and sw.js: comments, and the spaces that lines begin with. No name, string or line of the story is
 // touched. Every script is read again afterwards, and has to come to the same words in the same order as the original.
 // Then the scripts of src/ go into one file, src/game.js, in the order that index.html loads them, and the styles into the page itself:
-// nothing can be shown before the last stylesheet is there, and that one came after the whole of game.js (SUN-IPHONE-PASS-01).
+// nothing can be shown before the last stylesheet is there, and that one came after the whole of game.js (SUN-FIRST-SCREEN-01, L-123).
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
