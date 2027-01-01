@@ -2062,7 +2062,7 @@ const shipSoundPlayer = (() => {
     voicesChanged() { shipVoices.leave(mixer); },
     settingChanged() {
       if (wanted()) wake(true);
-      else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); rest(0.12); }
+      else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); if (mixer) mixer.dropLoss(); rest(0.12); } // its clock stops: it would go on over another scene
     },
     visibilityChanged() {
       if (hidden()) rest(0.02); // a phone stops this page's clock almost at once
