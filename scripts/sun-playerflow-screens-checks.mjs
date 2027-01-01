@@ -2,7 +2,8 @@
 // A, headless: a picture named after somebody has a row in PICTURE_FACES, and every row has its picture.
 // B, in a real browser at phone size, one whole run at a script's speed: the words and the buttons keep off the faces, and the way out of
 //    free time is in sight. Then the four posts with everybody aboard, Sela's card, and the name of an ending.
-// C, on a laptop: the picture is tall, and stays so when the words are scrolled.
+// C, on a laptop: the picture is tall, and stays so when the words are scrolled. In free time what the last order did is over the faces.
+// D, endings: the ship and the light of Landfall stand clear of the words, and sideways a full page begins at the top.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -70,6 +71,10 @@ async function wholeRun(browser, home) {
   assert.equal(await page.evaluate(`${AT}("posts")`), "posts");
   assert.ok(await page.evaluate(() => Math.max(...[...document.querySelectorAll("#posts-names button, #choices > button")].map(b => b.getBoundingClientRect().bottom)) <= document.getElementById("main").getBoundingClientRect().bottom + 1), "a name or the order is under the edge at the four posts");
 
+  // The rooms behind the panel, with all seven buttons.
+  await page.evaluate(`${AT.replace('state.flags.orders = "big";', 'Object.assign(state.flags, { orders: "big", rooms_draw: "surgery-baths-kitchen-suits-archive", secret: Object.keys(SECRETS)[0] });')}("rooms_plan")`);
+  assert.deepEqual(await page.evaluate(() => { const all = gameplayChoiceButtons(); return [state.scene, all.length, all.pop().getBoundingClientRect().bottom <= document.getElementById("main").getBoundingClientRect().bottom + 1]; }), ["rooms_plan", 7, true], "a button is under the edge where a room is picked");
+
   // Sela's card: it opens as a page, and is put away.
   await page.evaluate(`${AT}("list_words")`);
   await page.locator("#turn-ask").tap();
@@ -99,6 +104,47 @@ async function laptop(browser, home) {
   await page.evaluate(() => { const main = document.getElementById("main"); document.getElementById("story").style.minHeight = "2000px"; main.scrollTop = 900; });
   await page.waitForTimeout(200);
   assert.equal(await tall(), before, "the picture shrinks when the words are scrolled");
+
+  const said = await page.evaluate(async () => {
+    document.getElementById("story").style.minHeight = "";
+    for (let n = 0; n < 2000; n++) {
+      if (n % 40 === 0) await new Promise(done => setTimeout(done, 4));
+      if (sceneReveal) { finishSceneReveal("pointer"); continue; }
+      const made = document.querySelector("#choice-made, .choice-reply");
+      if (freeTimeOn() && made) return [made.getBoundingClientRect().bottom, document.getElementById("free-time").getBoundingClientRect().top];
+      revealSettledAt = 0;
+      const open = gameplayChoiceButtons().filter(btn => !btn.disabled && btn.getAttribute("aria-disabled") !== "true");
+      if (open.length) activateGameplayChoice(open[n * 7 % open.length]); else await new Promise(done => setTimeout(done, 10));
+    }
+    return null;
+  });
+  assert.ok(said, "no free time came after an order");
+  assert.ok(said[0] <= said[1] + 1, `what the last order did stands under the faces: ${said}`);
+  await page.context().close();
+}
+
+async function endings(browser, home) {
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" })).newPage();
+  await page.addInitScript(START);
+  await page.goto(home, { waitUntil: "load" });
+  const pages = title => page.evaluate(async title => {
+    cancelCinematic(); resetRunState(); kill("rourke", "died with company"); document.getElementById("title-screen").classList.add("hidden");
+    endingAhead = () => title; resolveEnding(); showCinematic("ending");
+    // the fullest page there can be
+    currentCinematic.frames[0] = Array(4).fill("There are as many words here as there can be on one page of an ending, twenty to a line.").join("\n\n");
+    renderCinematicFrame(true); await document.getElementById("cinematic-image").decode().catch(() => {}); renderCinematicFrame(true);
+    const img = document.getElementById("cinematic-image"), box = img.getBoundingClientRect(), at = pictureFaces(currentEndingArt), words = document.querySelector(".cinematic-caption").getBoundingClientRect();
+    const tall = Math.max(box.height, box.width * img.naturalHeight / img.naturalWidth), up = parseFloat(getComputedStyle(img).objectPosition.split(" ")[1]) || 0;
+    return { words: words.top, top: document.getElementById("cinematic-body").getBoundingClientRect().top, sight: at && box.top + up + tall * at[1] / 100 };
+  }, title);
+  for (const title of ["Landfall", "The Way Back", "The Long Dark"]) {
+    const at = await pages(title);
+    assert.ok(at.sight && at.sight <= at.words + 1, `${title}: what it is a picture of is behind the words: ${JSON.stringify(at)}`);
+  }
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.evaluate(() => document.documentElement.style.setProperty("--reader-size", "1.3")); // and with larger text
+  const wide = await pages("Landfall");
+  assert.ok(wide.words >= wide.top, `sideways the first line of a full page is over the edge: ${JSON.stringify(wide)}`);
   await page.context().close();
 }
 
@@ -106,6 +152,6 @@ const playwright = await loadPlaywright();
 if (!playwright) console.log("NOT_AVAILABLE sun-playerflow-screens: the browser half needs Playwright");
 else {
   const { server, home } = await serveGame(), browser = await playwright.chromium.launch();
-  try { await Promise.all([wholeRun(browser, home), laptop(browser, home)]); } finally { await browser.close(); server.close(); }
+  try { await Promise.all([wholeRun(browser, home), laptop(browser, home), endings(browser, home)]); } finally { await browser.close(); server.close(); }
 }
 console.log("PASS sun-playerflow-screens");

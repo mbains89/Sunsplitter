@@ -51,7 +51,7 @@ function turnTall(els) { return els.reduce((sum, el) => sum + el.getBoundingClie
 
 // Where the faces in the picture that is shown are, from the top of it, in px: { top, bottom }, or null without any.
 function turnFacesAt(img = document.getElementById("turn-still") || document.getElementById("scene-image")) {
-  const at = PICTURE_FACES[String(img.__ssManagedSource || "").split("/").pop().replace(/\.\w+$/, "")], wrap = turnPicture();
+  const at = pictureFaces(img.__ssManagedSource), wrap = turnPicture();
   if (!at || !wrap) return null;
   const tall = Math.min(wrap.clientHeight, wrap.clientWidth * (img.naturalHeight / img.naturalWidth || 1168 / 784));
   return { top: tall * at[0] / 100, bottom: tall * at[1] / 100 };
@@ -313,6 +313,7 @@ function turnShow(source) {
   if (now.maps) turnMapsAt(Number(now.maps)); // true: as wide as the page
   let rest = game.offsetHeight;
   if (now.last && rest > room - (wrap ? TURN_PICTURE_LEAST : 0)) { main.classList.add("turn-tight"); turnPairs(); rest = game.offsetHeight; }
+  if (now.last && !wrap && rest > room) { main.classList.add("turn-tightest"); rest = game.offsetHeight; } // the rooms behind the panel, seven buttons (SUN-SCREENS-02)
   const tall = wrap ? Math.max(TURN_PICTURE_LEAST, Math.min(good, room - rest)) : 0;
   turnPictureHeight(wrap, wrap ? tall : null);
   game.style.minHeight = `${Math.max(0, room - tall)}px`;

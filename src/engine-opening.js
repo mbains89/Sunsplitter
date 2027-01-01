@@ -34,6 +34,15 @@ function renderCinematicFrame(resetScroll = false) {
     if (img) img.alt = c.slides[c.index].alt || "";
     if (c.index < c.slides.length - 1) warmPicture(introSlideArt(c.index + 1));
   }
+  cinematicUp();
+}
+// SUN-SCREENS-02: on a phone an ending's picture goes up as the words need, as a scene's does (turnFaceUp, src/turn.js).
+function cinematicUp() {
+  const img = document.getElementById("cinematic-image"), at = currentCinematic.kind === "ending" && pictureFaces(currentEndingArt);
+  if (!img?.style?.setProperty) return;
+  const tall = Math.max(img.clientHeight, img.clientWidth * (img.naturalHeight / img.naturalWidth || 1168 / 784)), words = document.querySelector(currentCinematic.index + 1 === currentCinematic.frames.length ? "#cinematic-heading" : ".cinematic-caption");
+  const under = at ? tall * at[1] / 100 + TURN_FACE_GAP - (words.getBoundingClientRect().top - document.getElementById("cinematic-body").getBoundingClientRect().top) : 0;
+  img.style.setProperty("--shot-up", `${-Math.round(Math.min(Math.max(0, under), at ? tall * at[0] / 100 : 0))}px`);
 }
 
 // SUN-OPENING-01: one line for each picture (INTRO_SLIDE_ART). Slide 1 uses the people-free bunks, because the reader has
