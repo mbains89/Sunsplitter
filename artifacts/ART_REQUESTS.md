@@ -14,18 +14,6 @@ Manraj approved each of these existing pictures. The scene or branch below is bo
 
 The invitation shows the Commander only from behind. The four private pictures follow the reader’s cover setting. All prior originals stay in place.
 
-## Wanted for the third evenings out (SUN-LOVE-EVENINGS-01, 2027-01-01)
-
-Each has an existing picture until Manraj has picked a new one. Everybody is dressed.
-
-| Scene | Shows now | Wanted |
-|---|---|---|
-| date_lena, third way | lena_star_window.jpg | Lena in the bridge chair in her socks, one hand on a small brass wheel, grinning at you, stars behind her |
-| date_mira, third way | mira_bunk_lamp.jpg | Mira on her bunk with a sheet of paper on her knees and a pencil, pink to the ears, one lamp, an empty space beside her |
-| date_amara, third way | amara.jpg | Amara at the galley table, sitting on her hands and laughing, a pan on a lit stove in front |
-| date_sela, third way | quiet_sela.jpg | Sela in an empty cabin, one hand held out to dance, looking down at her feet, a handset on the floor |
-| date_vess, third way | vess.jpg | Vess by your bunk with a cup in her hand, looking back over her shoulder, beaming, your jacket on the chair |
-
 ## Lena's first night (2026-12-31)
 
 Manraj approved two assignments using existing pictures in the observation blister.
