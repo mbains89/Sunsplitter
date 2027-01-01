@@ -424,7 +424,7 @@ const SOUND_TOUCHES = [
   ["two lights come on, next to each other on the board", "monitor"],
   ["Somebody knocks on your hatch, and waits exactly", "oneknock"],
   ["Then the other alarm goes, up at the bow", "drill"],
-  ["That night the alarm goes off", "drill"]
+  ["That night the alarm goes off", "drill"],
 ];
 
 const SOUND_BED_BY_SCENE = (() => {
