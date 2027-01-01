@@ -53,8 +53,8 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   };
 })())`, 120_000));
 
-const KEPT_FACT = "At the crisis, the living received the mercy promised to Tomas.";
-const KEPT_EPI = "At the crisis the living got the mercy; he counted the cost.";
+const KEPT_FACT = "You promised Tomas that the living would come first, and they did.";
+const KEPT_EPI = "You had promised him that the living would come first, and they did; he counted what it cost.";
 const ANY_TEST = /promised to Tomas|custody test|At the crisis/;
 
 for (const key of ["vowCustodyPossession", "vowBreathTrunks", "vowBreathRacks"]) {
@@ -72,11 +72,11 @@ for (const key of ["keptCustody", "keptBreath"]) {
   assert.ok(r.tomas.includes(KEPT_EPI), `${key}: Tomas's epilogue lacks the crisis keep: ${r.tomas}`);
 }
 assert.equal(out.brokenCustody.promise, "broken");
-assert.ok(out.brokenCustody.facts.includes("At the custody test, the inhabited ring paid to keep the vault as possession."), "Custody break missing from What Remains");
-assert.ok(out.brokenCustody.tomas.includes("At the custody test the inhabited ring paid to keep the vault, and he counted who paid."), "Custody break missing from the epilogue");
+assert.ok(out.brokenCustody.facts.includes("You promised Tomas that the living would come first, and then you sent the heat through the ring where they slept."), "Custody break missing from What Remains");
+assert.ok(out.brokenCustody.tomas.includes("You had promised him that the living would come first, and then you sent the heat through the ring; he counted who was in there."), "Custody break missing from the epilogue");
 assert.equal(out.brokenBreath.promise, "broken");
-assert.ok(out.brokenBreath.facts.includes("At the crisis, the outer embryo racks were spared while crew went into the trunks."), "Breath break missing from What Remains");
-assert.ok(out.brokenBreath.tomas.includes("At the crisis the outer embryo racks were spared while crew went into the trunks, and he counted who was sent."), "Breath break missing from the epilogue");
+assert.ok(out.brokenBreath.facts.includes("You promised Tomas that the living would come first, and then you spared the vault's racks and sent the crew into the ducts."), "Breath break missing from What Remains");
+assert.ok(out.brokenBreath.tomas.includes("You had promised him that the living would come first, and then you spared the vault and sent the crew into the ducts; he counted who went."), "Breath break missing from the epilogue");
 assert.equal(out.untestedForcedTrunks.promise, "made", "forced trunks resolved Tomas's promise");
 assert.ok(!ANY_TEST.test(out.untestedForcedTrunks.facts) && !ANY_TEST.test(out.untestedForcedTrunks.tomas), "an untested promise reached the ending (L-024)");
 

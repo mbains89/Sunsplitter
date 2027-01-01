@@ -142,7 +142,7 @@ function exerciseRemainsLean() {
     const facts = whatRemainsFacts();
     const blob = facts.join("\n");
     expect(!BAN.test(blob), "What Remains cited a counterfactual or score: " + blob);
-    expect(facts.some(line => line.includes("Rourke died with company")),
+    expect(facts.some(line => line.includes("Rourke died with you beside him")),
       "logged Rourke cause missing");
     expect(facts.some(line => /\bLena died\b/.test(line)),
       "unknown deathCause must fall back to name + died, not an invented clause");
