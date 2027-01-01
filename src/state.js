@@ -1760,7 +1760,10 @@ function crewEpilogues() {
     else if (f.trays_dead) p += ` His trays were lost when the annex was caught in a hurry, and the log says so.`;
     else if (f.stores === "seize") p += ` You had taken everybody's private food before he came aboard.`;
     else if (f.stores === "vote") p += ` The others had voted for one common store before he came aboard.`;
-    if (f.tomas === "living") p += tomasCrisisResult() === "kept" ? "" : ` When he asked if you'd always come for them, you told him yes, and it was enough for him.${state.promises.tomas === "declined" ? ` He asked for your word on it as well, and you wouldn't give it.` : ""}`; // the promise below says it
+    if (f.tomas === "living") {
+      if (tomasCrisisResult() !== "kept") p += ` When he asked if you'd always come for them, you told him yes, and it was enough for him.`; // kept: the promise below says it
+      if (tomasCrisisResult() !== "kept" && state.promises.tomas === "declined") p += ` He asked for your word on it as well, and you wouldn't give it.`;
+    }
     else if (f.tomas === "future") p += ` When he asked, you told him that the future was worth it; he went very calm, and he didn't argue.`;
     else if (f.tomas === "hold") p += ` When he asked, you told him to hold on a little longer, and he did.`;
     const tomasTest = tomasCrisisResult();
