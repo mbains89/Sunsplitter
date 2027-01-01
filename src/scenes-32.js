@@ -67,7 +67,7 @@ registerScenes({
 
 "This is a form," she says. "I'd like you to read it before you look at anything else."
 
-You do try. The ship kept the first time, the form says. It has it as intimate audio fragments, four of them. It has put them in the same file as the things that you said about the vault, when you thought that it was only listening to the pumps.
+You do try. The ship kept the first time, the form says. It has it as intimate audio fragments, four of them. It has put them in the same file as what you've said about the vault, in here, on other nights. It was listening then as well.
 
 "It goes on the status board," says Mira. "The whole file, the vault talk and us. Not a summary. I won't have something on this ship that I'd be ashamed for somebody to find. If you want me again, then that's what it costs. The door doesn't shut any more. They'll know what we said." She turns the clipboard round, so that you can see the bottom of the page. "There's a box for no. I made it the same size as the other one."
 

@@ -106,7 +106,7 @@ After the last roll there's a man. He looks at the edge of the hole, and runs hi
     let t = `Jiro has covered the big table with charts. He knows where you are, to inside forty kilometers. ${f.planet === "deferred" ? `There's a planet that you can reach. It's the one from the first sweep, the one you said could wait.` : f.planet !== "committed" ? `There's a planet that you can reach. It has no star. It's rock, with ice on it.` : `He has a date for the planet that you gave them.`}
 
 Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on day 181, counting from the breach, and it closes on day 184. There's one line in. ${f.margin_spent_extra ? `It was wider before we waited a day.` : `We may try it once.`}`;
-    t += `\n\nJiro: To land, we'd want supplies at ten, six people, a hull that's nearly whole, and a vault that's nearly full. ${f.vault_sacrifice === "living" ? `Ours isn't. I've drawn a small line next to it.` : `I'd start putting the ten aside.`}`;
+    t += `\n\nJiro: To land, we'd want ten percent in the stores, over a third of a hull, two thirds of a vault, and six people who'll do as you say. ${f.vault_sacrifice === "living" ? `And the restart package, and we burned that.` : `I'd start putting the ten aside.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: I had him work out how long I've got, while he was at it. Ninety to a hundred and twenty days. He wouldn't round it up.
 
@@ -228,7 +228,7 @@ You say it, to find out what it sounds like in here. Your breath hangs in the ai
 
 Vess: Authentication request, protocol three. This is Vess, on Dawnbreak, or the part of it that's still got me in it. Sole survivor. I'd like to dock on your aft collar. Acknowledge.
 
-She has been alone on a wreck for six years. She has been calling you for eleven months.`;
+She has been alone on a wreck for six years. She has been calling this ship for eleven months, since before there was anybody aboard to answer.`;
     if (mira) t += `\n\nMira: I can put us beside her once. If I miss, we've spent the fuel, and she's still out there.
 
 Mira: And her relay has to run on our power. ${f.power === "cut" ? `The lights that we cut would have to stay cut` : f.vault_sacrifice === "future" ? `The berths would have to stay dark` : `The outer ring would have to be dimmer`}, and the air would go round more slowly.`;
@@ -354,20 +354,21 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
 
   act3_reckoning_cut: () => {
     const f = state.flags;
-    let t = `Before the torch is lit, somebody says, "Listen." There's a tapping on the other side of the metal. It's Jiro, and he's giving you the time.
+    const silent = f.blister_trouble === "quiet" && f.blister_end; // trouble_quiet: everybody has just listened for it, and it didn't come
+    let t = `${silent ? "" : `Before the torch is lit, somebody says, "Listen." There's a tapping on the other side of the metal. It's Jiro, and he's giving you the time.
 
-It takes six hours to cut through to him. ${isAlive("elias")
+`}It takes six hours to cut through to him. ${isAlive("elias")
       ? f.elias_power === "limited"
         ? `Elias wouldn't light the torch until he'd had it from you as an order. Now he has it, and he won't let anybody spell him.`
         : `Elias has the torch, and he won't let anybody spell him.`
-      : `You pass the torch along when your arms go.`} Then the last edge drops, and the tapping stops.
+      : `You pass the torch along when your arms go.`} Then the last edge drops${silent ? "" : ", and the tapping stops"}.
 
 It's all paper in there, hung up on a wire, like washing. He has worked out where he was every four hours, for ${blisterDays()} days. He won't come out until you've got every sheet.`;
     // SUN-SECOND-RUN-01: he comes back to the crew this run still has
     t += firstSaid( // SUN-FEWER-TAPS-01: one of these, and Tomas
       f.crisis === "vent" && !isAlive("amara") && !isAlive("sela") && `\n\nThen he's out, and he looks for two people who aren't there. He doesn't ask. He looks at you until you have to look at something else.`,
       f.burn_unverified && `\n\nJiro: Somebody flew here on my old numbers.\n\nHe holds out his hand for the burn log, and he reads it standing up. When he gives it back, he looks a little pale.`,
-      isAlive("sela") && `\n\nSela has chalked the days on the deck where he steps out. They're in fives, with four left over.`);
+      isAlive("sela") && `\n\nSela has chalked the days on the deck where he steps out. They're in fives, ${blisterDays() === "twenty" ? "and it comes out even" : "with four left over"}.`);
     if (isAlive("tomas") && state.recovered.tomas && !f.tomas_scapegoated) t += `\n\nTomas is at the back. "Rourke died," he says. He'd meant there to be more to it than that. He goes before anybody can help him.`;
     else if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas isn't there. He'd sent back that he was busy, and he hadn't said what with.`;
     return `${t}\n\nJiro: We aren't lost. I'd like to say that first. It's only that there's nothing near us. Shall I show you?`;
@@ -460,7 +461,7 @@ ${mira ? `Mira: It isn't ours. I've been taking the noise off that channel since
 
 Vess: Protocol three, authentication request. Dawnbreak fragment. One aboard. That's me. I'm Vess. I'm the survivor, there isn't another. May I dock on your aft collar? Acknowledge.
 
-She's had nobody to tell for six years. She has been on your channel for eleven months.`;
+She's had nobody to tell for six years. She has been on this ship's channel for eleven months, since before you had a crew.`;
     if (mira) t += `\n\nMira: She goes past us once. We'd have to burn to meet her, and we don't get that back.
 
 Mira: And she's got a relay that has to be kept running, off us. ${f.power === "cut" ? `You wouldn't be able to turn the lights back on that you cut` : `The lights in the outer ring would have to come down`}, and the air would take longer to get round.`;

@@ -853,8 +853,7 @@ async function browserChecks(requireBrowser) {
       await B.click("#btn-saved-runs");
       await B.click("#saved-runs-row-1");
       await B.click("#saved-runs-more");
-      await B.click("#saved-runs-delete");
-      await B.click("#saved-runs-delete-ok");
+      for (const next of ["#saved-runs-delete", "#saved-runs-delete-ok"]) { await B.waitForTimeout(450); await B.click(next); } // a second tap at once, in the same place, deletes nothing
       const bSaw = await B.evaluate(() => document.getElementById("saved-runs-status").textContent);
       expect(bSaw === DELETED(1), `${label}: B's status "${bSaw}"`);
       const toldA = await A.waitForFunction(text => {

@@ -143,6 +143,7 @@ registerScenes({
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `The vault and the habitation ring lose power together.${mira ? ` Mira can only hold one of them.` : ``} Save the ring, and some of the embryos are gone for good. Save the vault, and the ring will be cold and dark for as long as you live in it.`;
+      t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
       if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe vault was short already. The lower number that you accepted is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
@@ -179,7 +180,7 @@ registerScenes({
       }
       const routes = [
         { text: "Save the vault. The crew go cold and dark.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },
-        { text: "Save the crew's ring. Some of the embryos are lost.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
+        { text: "Save the crew's ring. Some embryos are lost, and you never land.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
       ];
       if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Neither of them can take all of it. Let them both be hurt.", next: "vault_sacrifice", effects: { embryos: -12, integrity: -5, cohesion: -4 }, flag: { vault_sacrifice: "split" }, lean: { future: 3, living: 3 }, affinity: { mira: 6 } });
@@ -193,7 +194,7 @@ registerScenes({
   behind_vault: {
     image: "images/corridor_vault_ajar.jpg",
     get text() {
-      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long.`;
+      let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row, with every blanket on the ship hung up at the two ends. You can still go out into the ring, in a coat. Nobody stays for long, except at the near end of the bunks, where one heater has been left on, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
       if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
       return `${t}\n\n${isAlive("mira") ? `Mira: I've measured. There's room for us, and for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
@@ -201,8 +202,8 @@ registerScenes({
     get choices() {
       const then = { next: "intimacy_window" }, evening = { evening_from: privateHours() };
       return [
-        { ...then, text: "The garden. It would die out there.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
-          reply: [`What's left of the garden goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
+        { ...then, text: "The garden. It would do better in here.", flag: { behind: "garden", ...evening }, trust: { amara: 6 },
+          reply: [`As much of the garden as will fit goes in at the foot end, all along the floor.`, { who: "amara", text: `Amara: So that's your feet in the beans, love, from now on. Don't kick.` }] },
         { ...then, text: "A curtain. People need to be alone.", flag: { behind: "curtain", ...evening }, trust: { lena: 2, sela: 4 },
           reply: [`It goes across the far end, with room behind it for two, if they like each other. By the next day there's a list for it.`, { who: "sela", text: `Sela: I have put my name down for the curtain. I only want to read. Nobody believes me.` }] },
         { ...then, text: "Nothing. Leave room to lie flat.", flag: { behind: "flat", ...evening }, trust: { lena: 5, mira: 2 },

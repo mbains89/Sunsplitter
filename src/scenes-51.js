@@ -1,6 +1,8 @@
 // Sunsplitter — scenes-51.js
 // 0.29 Cascade Allusive: Sela stencil insertion + existing Sela/Vess scenes
 // Strict scene shape only: text | choices | onEnter | image
+// Have you and Vess had a night, wherever it was? She may have sent her logs and said good night, and then met you in the baths.
+function vessNight() { const f = state.flags; return !!f.vess_intimate || ["slow", "showers"].includes(f.bath_vess) || [f.baths_night, f.suite_with, pickedLastNight()].includes("vess"); }
 registerScenes({
 
   // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
@@ -114,6 +116,8 @@ She holds one up to the lamp, and looks through it.
         t += `Sela: You said our vow to me, and not to the ship. If anybody ever asks, there is nothing written down that I can show them. There is only what I say. I keep what I say.\n\n`;
       } else if (state.flags.sela_vault_vow === "refused") {
         t += `Sela: I asked you for a vow, and you refused it, and you told me so. I counted that as honest. I still do.\n\n`;
+      } else if (arcSteps("sela") || state.flags.bath_sela) { // there has been a good deal since
+        t += `Sela: Neither of us has asked the other for a vow. I have not changed my mind about the first night.\n\n`;
       } else {
         t += `Sela: There was one night, and afterward neither of us asked the other for anything. I have not changed my mind about the night.\n\n`;
       }
@@ -244,6 +248,8 @@ She holds one up to the lamp, and looks through it.
       t += `Vess: Item one stays on my page until you've dealt with it, Captain.\n\nShe hears it a beat after you do.\n\nVess: Commander. It'll keep. It has kept for forty-one cycles.\n\n`;
       if (state.flags.vess_intimate) {
         t += `Vess: I said that I would not ask again, and I'm not asking. I'm telling you that this chair takes one, and I'm in it. There's a procedure. It's called a rota, and it needs two people. Solve it.`;
+      } else if (vessNight()) {
+        t += `Vess: I'm not asking. I'm telling you that this chair takes one, and I'm in it. There's a procedure. It's called a rota, and it needs two people. Solve it.`;
       } else {
         t += `Vess: You said yes to me. ${state.flags.vess_logs ? `I sent the logs.` : `The ship kept the window.`} Status: pending. I don't ask about pending items. I just mention them. This chair takes one, and I'm in it. Solve it.`;
       }
