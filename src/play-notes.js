@@ -12,7 +12,7 @@
 const PLAY_NOTES_KEY = "sunsplitter_play_notes_v1";
 const PLAY_NOTES_ON_KEY = "sunsplitter_play_notes_on_v1";
 const PLAY_NOTES_WORDS = 1200; // the most of a screen's text that one note keeps
-const PLAY_NOTES_SCREENS = ["title", "tone", "cinematic", "ending", "what-remains", "run-log", "memory-board", "gallery", "game"];
+const PLAY_NOTES_SCREENS = ["title", "tone", "cinematic", "ending", "what-remains", "run-log", "memory", "gallery", "hours", "game"];
 
 let playNotes = { notes: [], draft: null }; // { id, words, moment }
 let playNoteNow = null; // the one being written
@@ -49,7 +49,7 @@ function playNoteShows(el) {
   return true;
 }
 function playNoteTop() {
-  const dialog = typeof openModalDialogElement === "function" ? openModalDialogElement() : null;
+  const dialog = openModalDialogElement();
   const sheet = dialog || ["plate-viewer", "crew-panel", "stat-panel"].map(id => document.getElementById(id)).find(el => el && el.classList.contains("visible") && playNoteShows(el));
   const screen = PLAY_NOTES_SCREENS.find(id => { const el = document.getElementById(id + "-screen"); return !!el && !el.classList.contains("hidden") && el.getClientRects().length > 0; }) || "other";
   return { screen, sheet };
@@ -105,7 +105,7 @@ function playNoteMoment() {
 // ---------- As text ----------
 function playNoteTime(at) { return new Date(at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
 function playNoteWhere(moment) {
-  const named = { title: "Title", tone: "Content notice", cinematic: "Opening or ending pictures", ending: "Ending", "what-remains": "What remains" }[moment.screen];
+  const named = { title: "Title", tone: "Content notice", cinematic: "Opening or ending pictures", ending: "Ending", "what-remains": "What remains", memory: "Memory board", gallery: "Gallery", hours: "Private hours" }[moment.screen];
   return [named || moment.place || moment.scene || moment.screen, moment.over].filter(Boolean).join(", ");
 }
 function playNoteFacts(moment) {
