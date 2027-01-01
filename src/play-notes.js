@@ -6,7 +6,12 @@
 // For whoever tests the game, not for players: it's there only in a copy that was built with it (a <meta name="play-notes">, written by
 // scripts/build-live-copy.mjs --notes), or in a browser that has opened the game once at #notes. #notes-off takes it away again.
 //
-// The game sends nothing. The notes stay in this browser, under one key, until they're copied or shared by hand, and a note never writes the run.
+// The game sends nothing. The notes stay in this browser until they're copied or shared by hand, and a note never writes the run.
+//
+// SUN-PLAY-NOTES-02 (Manraj 2027-01-01, "my notes are gone"): a note is kept twice, under one key and in a small database beside it, and either
+// copy brings back the other. Nothing is written over unread: what another tab has saved is taken in first. A deleted note can be brought back.
+// When neither copy can be written, the pencil turns red and says so. What can't be mended here: another browser, a private tab, or the page inside
+// another app has a store of its own. The list says which browser it is.
 // The panel is outside #app, so that it works over every dialog; while it's open, all of #app is inert.
 
 const PLAY_NOTES_KEY = "sunsplitter_play_notes_v1";
@@ -14,9 +19,10 @@ const PLAY_NOTES_ON_KEY = "sunsplitter_play_notes_on_v1";
 const PLAY_NOTES_WORDS = 1200; // the most of a screen's text that one note keeps
 const PLAY_NOTES_SCREENS = ["title", "tone", "cinematic", "ending", "what-remains", "run-log", "memory", "gallery", "hours", "game"];
 
-let playNotes = { notes: [], draft: null }; // { id, words, moment }
+let playNotes = { notes: [], draft: null }; // { id, words, moment, at: last changed, gone: deleted }
 let playNoteNow = null; // the one being written
-let playNotesInert = null, playNotesFocus = null, playNotesText = "", playNotesPlace = "", playNotesKept = true;
+let playNotesInert = null, playNotesFocus = null, playNotesText = "", playNotesPlace = "", playNotesLost = false;
+const PLAY_NOTES_GONE_DAYS = 30; // how long a deleted note can be brought back
 
 function playNotesBuild() { return document.querySelector('meta[name="play-notes"]')?.getAttribute("content") || ""; }
 function playNotesOn() {
@@ -27,15 +33,83 @@ function playNotesOn() {
     return !!playNotesBuild() || localStorage.getItem(PLAY_NOTES_ON_KEY) === "1";
   } catch (e) { return !!playNotesBuild() || hash === "#notes"; }
 }
-function readPlayNotes() {
-  try {
-    const kept = JSON.parse(localStorage.getItem(PLAY_NOTES_KEY)), good = n => !!n && typeof n.words === "string" && !!n.moment && typeof n.moment === "object";
-    if (kept && Array.isArray(kept.notes)) playNotes = { notes: kept.notes.filter(good), draft: good(kept.draft) ? kept.draft : null };
-  } catch (e) { /* none yet, or this browser keeps nothing */ }
+function goodPlayNotes(kept) {
+  const good = n => !!n && typeof n.words === "string" && !!n.moment && typeof n.moment === "object";
+  return { notes: Array.isArray(kept?.notes) ? kept.notes.filter(n => good(n) && n.id) : [], draft: good(kept?.draft) ? kept.draft : null };
 }
-function keepPlayNotes() {
-  try { localStorage.setItem(PLAY_NOTES_KEY, JSON.stringify(playNotes)); playNotesKept = true; } catch (e) { playNotesKept = false; }
-  return playNotesKept;
+function playNotesHere() { return playNotes.notes.filter(note => !note.gone); }
+// Two sets of notes as one: every note of either, each as it was last changed.
+function joinPlayNotes(one, other) {
+  const all = new Map(one.map(note => [note.id, note])), since = Date.now() - PLAY_NOTES_GONE_DAYS * 86400000;
+  for (const note of other) if (!all.has(note.id) || (note.at || 0) > (all.get(note.id).at || 0)) all.set(note.id, note);
+  return [...all.values()].filter(note => !note.gone || note.gone > since).sort((a, b) => a.moment.at - b.moment.at);
+}
+// draft: the one that has just been written in, or null when it's done with. Left out, the one in the store stays.
+function takeInPlayNotes(kept, draft) {
+  playNotes = { notes: joinPlayNotes(playNotes.notes, kept.notes), draft: draft === undefined ? kept.draft : draft };
+}
+function readPlayNotes() {
+  try { takeInPlayNotes(goodPlayNotes(JSON.parse(localStorage.getItem(PLAY_NOTES_KEY)))); } catch (e) { /* this browser keeps nothing */ }
+}
+
+// The second copy. Resolves to what it holds afterwards, or null where there is no such thing.
+function playNotesSecond(write) {
+  return new Promise(done => {
+    try {
+      const open = indexedDB.open("sunsplitter-play-notes", 1);
+      open.onupgradeneeded = () => open.result.createObjectStore("notes");
+      open.onerror = open.onblocked = () => done(null);
+      open.onsuccess = () => {
+        const base = open.result;
+        try {
+          const work = base.transaction("notes", write ? "readwrite" : "readonly"), store = work.objectStore("notes"), had = store.get("all");
+          let held = null;
+          had.onsuccess = () => {
+            held = goodPlayNotes(had.result);
+            if (!write) return;
+            held = { notes: joinPlayNotes(playNotes.notes, held.notes), draft: playNotes.draft };
+            store.put(held, "all");
+          };
+          work.oncomplete = () => { base.close(); done(held); };
+          work.onerror = work.onabort = () => { base.close(); done(null); };
+        } catch (e) { base.close(); done(null); }
+      };
+    } catch (e) { done(null); }
+  });
+}
+// True when the notes are in the first copy, read back to be sure. The promise says if they're in either.
+let playNotesSure = Promise.resolve(true);
+function keepPlayNotes(draft) {
+  let kept = false;
+  try {
+    takeInPlayNotes(goodPlayNotes(JSON.parse(localStorage.getItem(PLAY_NOTES_KEY))), draft);
+  } catch (e) { playNotes.draft = draft === undefined ? playNotes.draft : draft; }
+  try {
+    const text = JSON.stringify(playNotes);
+    localStorage.setItem(PLAY_NOTES_KEY, text);
+    kept = localStorage.getItem(PLAY_NOTES_KEY) === text;
+  } catch (e) { /* full, or not allowed: the second copy may still have room */ }
+  playNotesSure = playNotesSecond(true).then(second => {
+    playNotesLost = !kept && !second;
+    paintPlayNotesButton();
+    return !playNotesLost;
+  });
+  return kept;
+}
+// At the start, and on coming back to the page: what another tab wrote, and what only the second copy still has.
+async function refreshPlayNotes() {
+  readPlayNotes();
+  const second = await playNotesSecond(false);
+  if (second) {
+    const before = JSON.stringify(playNotes.notes), other = JSON.stringify(second.notes);
+    playNotes = { notes: joinPlayNotes(playNotes.notes, second.notes), draft: playNotes.draft || (playNotes.notes.length ? null : second.draft) };
+    if ([before, other].some(had => had !== JSON.stringify(playNotes.notes))) keepPlayNotes(playNotes.draft);
+  }
+  paintPlayNotesButton();
+}
+function playNotesBrowser() {
+  const agent = navigator.userAgent, name = /CriOS|Chrome/.test(agent) ? "Chrome" : /FxiOS|Firefox/.test(agent) ? "Firefox" : /EdgiOS|Edg/.test(agent) ? "Edge" : /Safari/.test(agent) ? "Safari" : "this app";
+  return navigator.standalone ? "the Home Screen copy" : name;
 }
 
 // ---------- What was going on ----------
@@ -79,7 +153,7 @@ function playNoteMoment() {
   moment.lines = playNoteLines(root);
   moment.pictures = playNotePictures(document.getElementById("app"));
   if (!sheet && screen === "game" && turnPictureAlone()) moment.lines = ["(the picture alone, before the first words)"];
-  moment.window = `${window.innerWidth}x${window.innerHeight}`;
+  moment.window = `${window.innerWidth}x${window.innerHeight}, ${playNotesBrowser()}`;
   if (problemErrors.length) moment.errors = problemErrors.slice();
   if (!run) return moment;
   moment.scene = state.scene;
@@ -126,7 +200,7 @@ function playNoteFacts(moment) {
 // All the runs as they stood, packed together: they're nearly the same, so many take little more room than one.
 // To read it: base64, then inflate (raw), then JSON, [[note number, save], ...]. scripts/read-play-notes.mjs does it.
 async function playNotesPacked() {
-  const saves = playNotes.notes.map((note, at) => [at + 1, note.moment.save]).filter(row => row[1]);
+  const saves = playNotesHere().map((note, at) => [at + 1, note.moment.save]).filter(row => row[1]);
   if (!saves.length || typeof CompressionStream !== "function") return "";
   const bytes = new Uint8Array(await new Response(new Blob([JSON.stringify(saves)]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
   let text = "";
@@ -134,7 +208,7 @@ async function playNotesPacked() {
   return btoa(text);
 }
 async function buildPlayNotesText() {
-  const all = playNotes.notes.map((note, at) => `## ${at + 1}. ${note.words}\n${playNoteFacts(note.moment)}`);
+  const all = playNotesHere().map((note, at) => `## ${at + 1}. ${note.words}\n${playNoteFacts(note.moment)}`);
   let packed = "";
   try { packed = await playNotesPacked(); } catch (e) { /* the words are what matters */ }
   return `SUNSPLITTER PLAYTEST NOTES (${all.length})\n\n${all.join("\n\n")}${packed ? `\n\n[The runs at these moments, for Claude]\n${packed}\n[end]` : ""}\n`;
@@ -144,9 +218,10 @@ async function buildPlayNotesText() {
 function playNotesEl(id) { return document.getElementById("play-notes-" + id); }
 function playNotesOpen() { const panel = playNotesEl("panel"); return !!panel && !panel.hidden; }
 function paintPlayNotesButton() {
-  const count = playNotes.notes.length, button = playNotesEl("button");
-  playNotesEl("count").textContent = count || "";
-  button.setAttribute("aria-label", count ? `Write a note. ${count} so far` : "Write a note");
+  const count = playNotesHere().length, button = playNotesEl("button");
+  button.classList.toggle("play-notes-lost", playNotesLost);
+  playNotesEl("count").textContent = playNotesLost ? "!" : count || "";
+  button.setAttribute("aria-label", playNotesLost ? "Your notes aren't being saved. Open them and copy them" : count ? `Write a note. ${count} so far` : "Write a note");
 }
 // In the top bar where there is one, and otherwise in a corner that holds nothing to press. It moves only when the screen is another one.
 function placePlayNotesButton() {
@@ -173,7 +248,7 @@ function placePlayNotesButton() {
 }
 function showPlayNotesView(list) {
   for (const id of ["write", "about-it"]) playNotesEl(id).hidden = list;
-  for (const id of ["list", "rows"]) playNotesEl(id).hidden = !list;
+  for (const id of ["list", "rows", "end"]) playNotesEl(id).hidden = !list;
   playNotesEl("status").textContent = "";
   playNotesEl("copied")?.remove();
 }
@@ -199,7 +274,7 @@ function writePlayNote(note) {
   playNotesEl("about").textContent = `${playNoteTime(note.moment.at)} · ${playNoteWhere(note.moment)}`;
   playNotesEl("facts").textContent = playNoteFacts(note.moment);
   playNotesEl("more").open = false;
-  playNotesEl("all").textContent = `All notes (${playNotes.notes.length})`;
+  playNotesEl("all").textContent = `All notes (${playNotesHere().length})`;
   playNotesEl("panel").scrollTop = 0;
   box.focus({ preventScroll: true }); // in the tap itself, or an iPhone leaves its keyboard down
 }
@@ -219,22 +294,20 @@ function closePlayNotes() {
   if (playNotesFocus && playNotesFocus !== document.body && playNotesFocus.isConnected && playNotesFocus !== playNotesEl("button")) playNotesFocus.focus({ preventScroll: true });
   paintPlayNotesButton();
 }
-// null: there was nothing written. false: this browser would not keep it, and the list says so.
+const PLAY_NOTES_LOST = "This browser isn't saving your notes. Copy them now, before you close the game.";
+// Nothing written: null. Otherwise a promise that says if it was kept.
 function storePlayNote() {
   const words = playNotesEl("words").value.trim(), old = playNotes.notes.find(note => note.id === playNoteNow.id);
   if (!words) return null;
-  if (old) old.words = words;
-  else playNotes.notes.push({ id: `${playNoteNow.moment.at}-${playNotes.notes.length}`, words, moment: playNoteNow.moment });
-  playNotes.draft = null;
-  if (keepPlayNotes()) return true;
-  listPlayNotes();
-  playNotesEl("status").textContent = "This browser would not keep the note. Copy it now, before you close the game.";
-  return false;
+  const note = { ...(old || playNoteNow), id: playNoteNow.id || `${playNoteNow.moment.at}-${Math.random().toString(36).slice(2, 8)}`, words, at: Date.now() };
+  playNotes.notes = joinPlayNotes(playNotes.notes, [note]);
+  return keepPlayNotes(null) ? Promise.resolve(true) : playNotesSure;
 }
+function sayPlayNotesLost(stored) { stored.then(kept => { if (kept) return; if (!playNotesOpen()) openPlayNotes(); listPlayNotes(); }); }
 function savePlayNote() {
   const old = playNoteNow.id, stored = storePlayNote();
-  if (stored === null) { playNotesEl("status").textContent = "Write something first."; playNotesEl("words").focus({ preventScroll: true }); }
-  if (!stored) return;
+  if (!stored) { playNotesEl("status").textContent = "Write something first."; playNotesEl("words").focus({ preventScroll: true }); return; }
+  sayPlayNotesLost(stored);
   if (old) return listPlayNotes();
   closePlayNotes();
   const button = playNotesEl("button");
@@ -243,17 +316,20 @@ function savePlayNote() {
   setTimeout(() => { button.classList.remove("play-notes-saved"); playNotesEl("said").textContent = ""; }, 1400);
 }
 function dropPlayNote() {
-  const old = playNotes.notes.some(note => note.id === playNoteNow.id);
-  playNotes.draft = null;
-  keepPlayNotes();
+  const old = playNoteNow.id;
+  keepPlayNotes(null);
   if (old) listPlayNotes(); else closePlayNotes();
 }
 function listPlayNotes() {
   showPlayNotesView(true);
-  const many = playNotes.notes.length;
-  playNotesEl("heading").textContent = many ? `${many} ${many === 1 ? "note" : "notes"}` : "No notes yet";
-  playNotesEl("rows").innerHTML = playNotes.notes.map((note, at) => `<li><p>${escapeHtml(note.words)}</p><small>${at + 1} · ${escapeHtml(playNoteTime(note.moment.at))} · ${escapeHtml(playNoteWhere(note.moment))}</small>` +
-    `<div><button type="button" data-edit="${at}" aria-label="Edit note ${at + 1}">Edit</button><button type="button" data-delete="${at}" aria-label="Delete note ${at + 1}">Delete</button></div></li>`).join("");
+  const here = playNotesHere(), many = here.length, gone = playNotes.notes.length - many;
+  playNotesEl("heading").textContent = many ? `${many} ${many === 1 ? "note" : "notes"}` : "No notes here";
+  playNotesEl("where").textContent = `Kept in ${playNotesBrowser()} on this device, and nowhere else until you copy them.${many ? "" : " If you wrote some, open the game where you played it: another browser, a private tab or a link inside another app has its own notes."}`;
+  playNotesEl("status").textContent = playNotesLost ? PLAY_NOTES_LOST : "";
+  playNotesEl("return").hidden = !gone;
+  playNotesEl("return").textContent = `Bring back deleted notes (${gone})`;
+  playNotesEl("rows").innerHTML = here.map((note, at) => `<li><p>${escapeHtml(note.words)}</p><small>${at + 1} · ${escapeHtml(playNoteTime(note.moment.at))} · ${escapeHtml(playNoteWhere(note.moment))}</small>` +
+    `<div><button type="button" data-edit="${escapeHtml(note.id)}" aria-label="Edit note ${at + 1}">Edit</button><button type="button" data-delete="${escapeHtml(note.id)}" aria-label="Delete note ${at + 1}">Delete</button></div></li>`).join("");
   for (const id of ["copy", "share", "clear"]) playNotesEl(id).hidden = !many || id === "share" && typeof navigator.share !== "function";
   playNotesEl("panel").scrollTop = 0;
   // Made now, because an iPhone copies only in the tap itself, and packing takes a moment.
@@ -277,10 +353,17 @@ function copyPlayNotes() {
 function sharePlayNotes() {
   try { navigator.share({ text: playNotesText }).catch(error => { if (error?.name !== "AbortError") copyPlayNotes(); }); } catch (e) { copyPlayNotes(); }
 }
-function deletePlayNote(at) {
-  if (!window.confirm(at === "all" ? `Delete all ${playNotes.notes.length} notes? This can't be undone.` : "Delete this note?")) return;
-  playNotes.notes = at === "all" ? [] : playNotes.notes.filter((note, i) => i !== at);
-  keepPlayNotes();
+// A deleted note is only put aside, for a month: Delete is one tap from Edit, and Delete all isn't far from Copy.
+function deletePlayNote(id) {
+  const now = Date.now();
+  if (id === "all" && !window.confirm(`Delete all ${playNotesHere().length} notes? You can still bring them back from here.`)) return;
+  playNotes.notes = playNotes.notes.map(note => !note.gone && (id === "all" || note.id === id) ? { ...note, gone: now, at: now } : note);
+  if (!keepPlayNotes()) sayPlayNotesLost(playNotesSure);
+  listPlayNotes();
+}
+function returnPlayNotes() {
+  playNotes.notes = playNotes.notes.map(note => note.gone ? { ...note, gone: 0, at: Date.now() } : note);
+  if (!keepPlayNotes()) sayPlayNotesLost(playNotesSure);
   listPlayNotes();
 }
 function playNotesKeys(event) {
@@ -306,23 +389,28 @@ function playNotesKeys(event) {
 <div id="play-notes-write"><textarea id="play-notes-words" rows="4" maxlength="4000" aria-label="Your note" placeholder="What did you notice?"></textarea>
 <div class="play-notes-row"><button id="play-notes-save" type="button">Save note</button><button id="play-notes-cancel" type="button">Cancel</button><button id="play-notes-all" type="button"></button></div></div>
 <div id="play-notes-list" hidden><div class="play-notes-row"><h2 id="play-notes-heading"></h2><button id="play-notes-back" type="button">Back to the game</button></div>
-<div class="play-notes-row"><button id="play-notes-copy" type="button">Copy all</button><button id="play-notes-share" type="button">Share</button><button id="play-notes-clear" type="button">Delete all</button></div></div>
+<div class="play-notes-row"><button id="play-notes-copy" type="button">Copy all</button><button id="play-notes-share" type="button">Share</button></div><p id="play-notes-where"></p></div>
 <p id="play-notes-status" role="status"></p>
-<div id="play-notes-about-it"><p id="play-notes-about"></p><details id="play-notes-more"><summary>What's kept with it</summary><pre id="play-notes-facts"></pre></details></div><ol id="play-notes-rows"></ol></section>`;
+<div id="play-notes-about-it"><p id="play-notes-about"></p><details id="play-notes-more"><summary>What's kept with it</summary><pre id="play-notes-facts"></pre></details></div><ol id="play-notes-rows"></ol>
+<div id="play-notes-end" class="play-notes-row" hidden><button id="play-notes-return" type="button"></button><button id="play-notes-clear" type="button">Delete all</button></div></section>`;
   document.body.append(holder);
-  const press = { button: openPlayNotes, save: savePlayNote, cancel: dropPlayNote, all: () => { if (storePlayNote() !== false) listPlayNotes(); }, back: closePlayNotes, copy: copyPlayNotes, share: sharePlayNotes, clear: () => deletePlayNote("all") };
+  const press = { button: openPlayNotes, save: savePlayNote, cancel: dropPlayNote, all: () => { const stored = storePlayNote(); if (stored) sayPlayNotesLost(stored); listPlayNotes(); }, back: closePlayNotes, copy: copyPlayNotes, share: sharePlayNotes, clear: () => deletePlayNote("all"), return: returnPlayNotes };
   for (const [id, does] of Object.entries(press)) playNotesEl(id).onclick = does;
   playNotesEl("rows").onclick = event => {
     const edit = event.target.closest("[data-edit]"), remove = event.target.closest("[data-delete]");
-    if (edit) writePlayNote(playNotes.notes[Number(edit.getAttribute("data-edit"))]);
-    if (remove) deletePlayNote(Number(remove.getAttribute("data-delete")));
+    if (edit) writePlayNote(playNotes.notes.find(note => note.id === edit.getAttribute("data-edit")));
+    if (remove) deletePlayNote(remove.getAttribute("data-delete"));
   };
   playNotesEl("words").oninput = () => {
     if (playNoteNow.id) return; // an old note stays as it was until it's saved
-    playNotes.draft = playNotesEl("words").value.trim() ? { id: "", words: playNotesEl("words").value, moment: playNoteNow.moment } : null;
-    keepPlayNotes();
+    keepPlayNotes(playNotesEl("words").value.trim() ? { id: "", words: playNotesEl("words").value, moment: playNoteNow.moment } : null);
   };
   for (const type of ["keydown", "keyup", "keypress"]) window.addEventListener(type, playNotesKeys, true);
+  refreshPlayNotes();
+  window.addEventListener("storage", event => { if (event.key === PLAY_NOTES_KEY && !playNotesOpen()) refreshPlayNotes(); });
+  window.addEventListener("pageshow", () => { if (!playNotesOpen()) refreshPlayNotes(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !playNotesOpen()) refreshPlayNotes(); });
+  navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear them by itself
   paintPlayNotesButton();
   placePlayNotesButton();
   setInterval(placePlayNotesButton, 250);

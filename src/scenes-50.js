@@ -141,7 +141,7 @@ registerScenes({
       else if (state.promises.amara === "made") t += `Amara: And there's a promise. Not called yet, so not read.\n\n`;
       t += `She puts her hand down flat on the page.\n\n`;
       // Same read as the absolution hour: a withheld Amara says the harder thing.
-      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'd not bother telling you if I didn't like you.\n\n`;
+      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'm telling you because I like you.\n\n`;
       t += `Amara: I'll not add it up for you. I only wanted you to know that somebody's keeping it. Do I leave it open?`;
       return t;
     },

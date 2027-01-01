@@ -23,7 +23,7 @@ registerScenes({
       t += crisisWayLines("custody") || (isAlive("elias") ? { // SUN-CRISIS-BRANCHES-01
         living: `"You took it off the vault to keep the ring warm, Commander," says Elias. "Now they're both warm."\n\n`,
         future: `"You put the berths in the dark to keep this cold, Commander," says Elias. "I put the lights out for you. It's warm anyway."\n\n` }[state.flags.vault_sacrifice] || "" : "");
-      t += `${isAlive("mira") ? `Mira: ` : ``}The heat has to go somewhere. Where do ${isAlive("mira") ? `we` : `you`} send it?`;
+      t += `${isAlive("mira") ? `Mira: ` : ``}Where do ${isAlive("mira") ? `we` : `you`} send the heat?`;
       return t;
     },
     get choices() {

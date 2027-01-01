@@ -48,7 +48,7 @@ Vess: It was a wreck with somebody awake in it. There's only one helm. So whose 
 
   patch_fails: () => `To get down to the planet, you've got to point the ship at it before you light the drive. So she's turning, and the whole ship leans on Deck 4.
 
-${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} On the big board, the figure for the hull starts to change.
+${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
 You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if you want it, and the hull will pay for it.`,
 

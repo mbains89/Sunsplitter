@@ -274,7 +274,7 @@ Whatever you do next, somebody will write it down as an order. What is it going 
 
 Lena: ${{
       stayed: `I counted. Twelve minutes, you gave him. `,
-      stopped: `I've written down that you told me to stop. You can read it, if you like. It's one line. `,
+      stopped: `I've written down that you told me to stop. It's one line. You can read it. `,
       tried: `There was a lot more on here this morning. I'd do it again. `
     }[rourke] || ``}That's two people who are properly ill, and the one surgical kit. Another lost seal, and the CO₂ gets ahead of me.
 
