@@ -51,14 +51,14 @@ registerScenes({
     },
     get text() {
       let t = "";
-      if (!state.flags.trays_dead) {
+      if (!bayBare()) {
         t += `The grow deck at night is the warmest room on the ship and the only one that smells alive — wet soil under the lamps, the green breathing out what everyone else breathed in all day. He's eating standing up, unhurried, and hands you a bowl without asking. The chard in it came up crooked. "Grows away from the lamp like it knows something," he says.\n\n`;
       } else {
         t += `The grow deck is clean and dead and he eats paste in it anyway, at the empty racks, on purpose. He hands you a ration without asking. "We eat it here so the room stays a room," he says. "Rooms die when you stop eating in them."\n\n`;
       }
       // MAKE iff promises.tomas absent
       if (!state.promises.tomas) {
-        t += `${state.flags.trays_dead ? "He presses a thumb into the empty medium, the way he does," : "He tastes the soil first, bare-handed, the way he does,"} and then looks at you the way he doesn't. "I want one sentence, said where I can hear it. If the vault and the living need the same mercy, the living get it. That's the whole ask."`;
+        t += `${bayBare() ? "He presses a thumb into the empty medium, the way he does," : "He tastes the soil first, bare-handed, the way he does,"} and then looks at you the way he doesn't. "I want one sentence, said where I can hear it. If the vault and the living need the same mercy, the living get it. That's the whole ask."`;
       } else {
         // BREAK-ASK or FLOOR
         const made = [];
@@ -71,7 +71,7 @@ registerScenes({
         const named = priority.find(p => made.includes(p) && isAlive(p));
         if (named) {
           const names = { lena: "Lena", sela: "Sela", elias: "Elias", mira: "Mira" };
-          t += `He sets his bowl down. "You made a promise once, with witnesses. To ${names[named]}. I've been working out what it costs to keep, and it lands on somebody breathing. I've kept one like that. You feel very clean, and somebody else is dead. If it comes to it, break it in daylight, with me standing there, and I'll carry my share of the breaking."`;
+          t += `He sets his bowl down. "You made a promise once. To ${names[named]}. I've been working out what it costs to keep, and it lands on somebody breathing. I've kept one like that. You feel very clean, and somebody else is dead. If it comes to it, break it in daylight, with me standing there, and I'll carry my share of the breaking."`;
         } else {
           t += `He doesn't ask for anything. He counts the room the way he counts trays, names not numbers, and puts yours last so the count ends on someone still deciding things. "That's the whole meal," he says. "Eat."`;
         }
@@ -115,9 +115,9 @@ registerScenes({
     get text() {
       let t = "";
       if (state.flags.prom_tomas) {
-        t = `He nods once, the way he does at a tray that's finally rooted. "Heard. Witnessed by me and the chard." Your name, not your rank, the whole rest of the hour.`;
+        t = `He nods once, the way he does at a tray that's finally rooted. "Heard. Witnessed by me and ${bayBare() ? "the paste" : "the chard"}." Your name, not your rank, the whole rest of the hour.`;
       } else {
-        t = `He goes back to his bowl. "Then I'll guard what I guard and count what I count, Commander." Rank, not name. The room stays warm. He doesn't.`;
+        t = `He goes back to ${bayBare() ? "his paste" : "his bowl"}. "Then I'll guard what I guard and count what I count, Commander." Rank, not name. ${bayBare() ? "It was a cold room already." : "The room stays warm. He doesn't."}`;
       }
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

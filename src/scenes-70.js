@@ -133,7 +133,7 @@ They were docking the way they had been taught to. You give the ship your berth 
         t += who === "elias" ? `\n\nElias has read the tags on their coveralls. He reads them again.` : `\n\n"Read me the berths," Elias says over the radio. You read them. The channel stays open for some time with nothing on it.`;
         t += state.past_known_by && state.past_known_by.elias
           ? `\n\n"I told you two specialists never made the ring," he says. "I had that wrong. They made it. We'd gone."`
-          : `\n\n"I struck those two," he says. "Two names came off the list so that yours could clear. I had it that they never made the ring. I had that wrong. They made it. We'd gone."`;
+          : `\n\n"I struck those two off the list," he says. He doesn't say why. "I had it that they never made the ring. I had that wrong. They made it. We'd gone."`;
       }
       if (who && TUG_COMPANY[who].berths) t += `\n\n${TUG_COMPANY[who].berths}`;
       t += `\n\nThe lamp blinks. The sender goes round again, and asks.`;

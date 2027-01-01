@@ -28,7 +28,7 @@ registerScenes({
     get choices() {
       const opts = [
         {
-          text: "Send the heat through the ring. People will get burned.",
+          text: visibleLivingCrewCount() ? "Send the heat through the ring. People will get burned." : "Send the heat through the ring. You'll get burned.",
           next: "custody_possession"
         },
         {
@@ -91,7 +91,7 @@ registerScenes({
       ];
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
         routes.push({
-          text: "There's nothing left to treat them with. Seal the ring.",
+          text: "There's nothing left to treat the burns with. Seal the ring.",
           next: "custody_after"
         });
       }
@@ -110,13 +110,13 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand. Up in the berths they don't notice anything.\n\n`;
+      let t = `The outer racks are rolled out into the passage and opened. The frost comes off in sheets, and runs away down the deck, and the hatch goes cool under your hand. ${visibleLivingCrewCount() > 1 ? "Up in the berths they don't notice anything." : "Nobody has to be told."}\n\n`;
       if (isAlive("sela")) t += `Sela mops up the water herself. She won't let it go down the drain. When the bucket's full she stands there and holds it, because she hasn't decided where it ought to go.\n\n`;
       t += `The number on the board goes down while you watch. It doesn't come back up.`;
       return t;
     },
     get choices() {
-      const own = isAlive("sela") && isAlive("amara")
+      const own = isAlive("sela") && isAlive("amara") && !bayBare()
         ? { text: "Ask where the water should go.", flag: { said_work: "water" }, next: "custody_after", reply: [`"To something that will drink it," says Sela, in the end. Amara holds the door of the bay for her, and moves two trays to make room.`] }
         : { text: "Stay until the passage is dry.", next: "custody_after", reply: [`You stay until the passage is dry. It takes longer than you'd thought. Nobody comes to ask what you're doing there.`] };
       return [own, { text: "Let it drain. There's work to do.", flag: { said_work: "bucket" }, next: "custody_after" }];
@@ -152,11 +152,11 @@ registerScenes({
       state.flags.custody_roll = true;
     },
     text: () => {
-      let t = `You do it in front of everybody. There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
+      let t = `${nearlyAlone() ? `There's nobody else left to watch you do it.` : `You do it in front of everybody.`} There's a second key to the vault, in a box that nobody has ever opened, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, and let a little of the cold out of each, until the spine gives up its heat.\n\n`;
       t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
       // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
-      if (state.romance.sela) t += `Later, with no one else in the corridor, she adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
+      if (state.romance.sela) t += `${nearlyAlone() ? "On the way back up she" : "Later, with no one else in the corridor, she"} adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
       t += `She holds out her hand to have it shaken. It's the hand with the key in it.`;
       return t;
     },
@@ -190,7 +190,7 @@ registerScenes({
     },
     text: () => {
       let t = `The heat goes out of the walls a little at a time. The pipes tick all night.\n\n`;
-      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. The people have burned hands.\n\n`;
+      if (state.flags.custody_answer === "possession") t += `The vault has come through it without a mark on it. ${visibleLivingCrewCount() ? "The people have burned hands." : "You have burned hands."}\n\n`;
       else if (state.flags.custody_answer === "thawed") t += `The outer racks are empty.\n\n`;
       else if (state.flags.custody_answer === "severed" && isAlive("mira")) t += `Mira's cut holds. She goes about with both hands inside her jacket.\n\n`;
       else if (state.flags.custody_answer === "shared" && isAlive("sela")) t += `Sela has the second key. You can't open the vault by yourself any more, and neither can she.\n\n`;
@@ -204,13 +204,13 @@ registerScenes({
           state.flags.custody_answer && state.flags.custody_answer !== "shared")
         t += `Before the log closes, Sela speaks to you alone. "The heat question is answered, and the vault still has one key. I will not make the offer, and I am telling you so that you do not wait for it."\n\n`;
       if (state.promises.tomas === "broken" && isAlive("tomas"))
-        t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says. He hangs the list up again where everybody can see it.\n\n`;
+        t += `Tomas has read down the list of burns. "You said: if the vault and the living need the same mercy, the living get it. It was the ring that paid," he says. He hangs the list up again ${nearlyAlone() ? "where you can both see it" : "where everybody can see it"}.\n\n`;
       else if (state.promises.tomas === "kept" && isAlive("tomas"))
         t += `Tomas reads down what it cost, to the bottom of the page. "Whatever the next order is, you'll not have to give it twice," he says.\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
       t += postsAfterLine(); // SUN-POSTS-01
-      t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. People go past it all day. Nobody puts a hand on it.`
-        : `When you pass the vault hatch, you put your palm on it. So does the next person. By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
+      t += state.flags.custody_answer === "possession" ? `By the end of the watch there is frost on the vault hatch again. ${nearlyAlone() ? "" : "People go past it all day. "}Nobody puts a hand on it.`
+        : `When you pass the vault hatch, you put your palm on it. ${visibleLivingCrewCount() ? "So does the next person. " : ""}By the end of the watch there is a clean patch in the frost, at about the height of a hand.`;
       return t;
     },
     choices: [

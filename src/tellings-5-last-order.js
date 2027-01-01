@@ -48,7 +48,7 @@ He gets another quarter turn out of it. There was never a quarter turn in it.
     if (eligLena()) t += `The medbay channel opens.\n\nLena: You're overdue. An hour. You don't need to bring anything, and you don't need to be ill.\n\n`;
     if (eligElias()) t += `Somebody knocks on your hatch, and waits exactly as long as a person should, and knocks once more. Only Elias would time it.\n\n`;
     if (eligMira()) t += `Mira has sent you an appointment. It's for junction seventeen, on deck two. It's for nine minutes. Under PURPOSE she has put a dash.\n\n`;
-    if (eligTomas()) t += state.flags.trays_dead ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.\n\n`
+    if (eligTomas()) t += bayBare() ? `Tomas: I'm on the grow deck, and it's paste. I've put it in the good bowl. It isn't fooled. Come and be rude about it with me.\n\n`
       : `Tomas: Something came up on the grow deck. No, no. Out of the soil. Come and eat it before I give it a name.\n\n`;
     if (eligAmara()) t += `Amara has left the lamp on in hydroponics. She knows that you can see it from the ladder.\n\n`;
     if (eligJiro()) t += `Jiro: I have some figures, in navigation. They won't take the hour. I've put out a chair.\n\n`;
@@ -214,7 +214,7 @@ Vess: I always did them sitting down. I never knew that they'd go round a corner
     if (eligLena()) t += `The medbay channel comes on, and stays on.\n\nLena: You've got an hour. I've looked at the board. Come and waste it here. I'm not going to weigh you.\n\n`;
     if (eligElias()) t += `There are two knocks. You open the hatch, and there's nobody there. Elias is all the way along at the end of the corridor, with his back to you, checking a lock that he checked this morning.\n\n`;
     if (eligMira()) t += `A piece of paper comes in under the hatch. It's a drawing of deck two, to scale. There's an arrow, and JUNCTION SEVENTEEN, and NINE MINUTES, and Mira's initials. There's a very small person on it, walking. It seems to be you.\n\n`;
-    if (eligTomas()) t += state.flags.trays_dead ? `Tomas: I've done the paste in the shape of a fish, up here on the grow deck. It has an eye. Come and tell me that it doesn't help.\n\n`
+    if (eligTomas()) t += bayBare() ? `Tomas: I've done the paste in the shape of a fish, up here on the grow deck. It has an eye. Come and tell me that it doesn't help.\n\n`
       : `Tomas: There's a leaf on the grow deck as big as my hand. I've got two bowls out. I'm not a man who puts out two bowls by accident.\n\n`;
     if (eligAmara()) t += `If you lean out, you can see a line of light under the hatch of hydroponics. Amara turns that lamp off every night, and gives it a pat. She hasn't turned it off.\n\n`;
     if (eligJiro()) t += `Jiro: I'm in observation. There's a number that I'd like somebody else to have heard. It isn't a bad one. I've found you a chair.\n\n`;

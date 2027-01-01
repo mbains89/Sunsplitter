@@ -25,7 +25,7 @@ Object.assign(LATER_SCENES, {
   left_sign: { due: id => id === "act3_spine_next" && anyLeftBehind() && rescueSettled("vess") && !state.flags.left_sign && visibleLivingCrewCount() >= 3 },
   left_crate: { due: id => id === "hold_bolts" && leftBehind("tomas") && !state.flags.left_crate },
   left_heading: { due: id => quietAfterCrisis(id) && leftBehind("jiro") && !state.flags.left_heading },
-  left_fact: { due: id => quietAfterCrisis(id) && leftBehind("vess") && !state.flags.left_fact }
+  left_fact: { due: id => quietAfterCrisis(id) && leftBehind("vess") && !state.flags.left_fact && visibleLivingCrewCount() >= 2 }
 });
 for (const [end, scene] of Object.entries(FILE_LATER)) {
   LATER_SCENES[scene] = { due: id => id === "sun_payoff" && state.flags.file_end === end && !state.flags.file_late && isAlive("elias") };
@@ -172,11 +172,11 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
       ];
       return [
         { text: "Let it.", next: "later_back", effects: { integrity: 3, cohesion: 2 }, flag: { left_heading: "kept" },
-          reply: `Six hours later there are fewer people in the corridor. By the end of the week, there's only somebody putting a kettle on.` },
+          reply: nearlyAlone() ? `Six hours later you wake up for it, and don't get up. By the end of the week you only turn over.` : `Six hours later there are fewer people in the corridor. By the end of the week, there's only somebody putting a kettle on.` },
         { text: "Let it fly. But damp the ring, so that nobody has to feel it.", next: "later_back", effects: { integrity: 3 }, flag: { left_heading: "muffled" }, trust: { lena: 3 },
           reply: `It takes a strip of rubber and ten minutes. At the top of the sixth hour nothing moves. You find that you have woken up anyway, to make sure.` },
         { text: "Move it ten minutes. He was never late.", next: "later_back", effects: { integrity: 2, cohesion: 3 }, flag: { left_heading: "moved" }, trust: { mira: 3, sela: 4 },
-          reply: `At the top of the sixth hour everything is still, and everybody notices, and lets go of whatever they were holding on to. Ten minutes later the ship puts itself right. That one's only a machine. You can go back to sleep after that one.` }
+          reply: `At the top of the sixth hour everything is still, and ${nearlyAlone() ? "you notice, and let go of the rail" : "everybody notices, and lets go of whatever they were holding on to"}. Ten minutes later the ship puts itself right. That one's only a machine. You can go back to sleep after that one.` }
       ];
     }
   },

@@ -36,7 +36,7 @@ registerScenes({
       if (eligLena())  t += `The medbay channel clicks once.\n\nLena: One hour. Bring nothing. That's the whole prescription.\n\n`;
       if (eligElias()) t += `There are two knocks at your hatch, exactly a second apart. It's Elias. Most people knock to be let in. He's only letting you know that he's there.\n\n`;
       if (eligMira())  t += `Mira: Deck two, junction seventeen. I need nine minutes of your time. I've timed it.\n\n`;
-      if (eligTomas()) t += state.flags.trays_dead ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
+      if (eligTomas()) t += bayBare() ? `Tomas: It's the paste again, up on the grow deck. It's winning. You might as well come and lose to it in company.\n\n`
         : `Tomas: It smells like rain on the grow deck tonight. Come up and eat something that grew.\n\n`;
       if (eligAmara()) t += `There's nothing from hydroponics. There's only the light, and it's long past when Amara puts it out. She'd say that she forgot.\n\n`;
       if (eligJiro())  t += `Jiro: Observation here. I have some numbers. They ought to be heard sitting down.\n\nYou can hear him move a chair.\n\n`;

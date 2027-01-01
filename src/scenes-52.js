@@ -13,7 +13,7 @@ registerScenes({
       // SUN-PAIR-WORDS-01
       return `They're counting spares in the trunk. There's one of them at each end of it, and there's a lot of trunk in the middle.
 
-Tomas puts out his hand without turning round, and Jiro puts a wrench in it. "The third rack wants water in forty minutes," says Jiro. The racks are nothing to do with him. He has just started to keep track of them.
+Tomas puts out his hand without turning round, and Jiro puts a wrench in it. ${bayBare() ? `"The galley pump wants bleeding in forty minutes," says Jiro. The pump is nothing to do with him. He has just started to keep track of what Tomas looks after.` : `"The third rack wants water in forty minutes," says Jiro. The racks are nothing to do with him. He has just started to keep track of them.`}
 
 Nobody's going to say sorry. You can tell that from the hatch.
 
@@ -275,7 +275,7 @@ They're both very polite about it. Neither of them has moved.`;
               : `Jiro reads it once. "I'll do the kilometers myself, then," he says. He does them on the back of his hand. It takes him about a minute, and Mira checks it upside down.`] },
         { text: "Log Jiro's width, to the meter. Nothing under it.", next: "act3_spine_next", flag: { pair_burn: "width" }, affinity: { jiro: 2, mira: -1 },
           remember: "logged the burn as Jiro's width, nothing under it",
-          reply: [`Mira reads it out, and Jiro types it in, to the meter. He looks at it for a while. It's a good deal smaller than he'd been afraid of.`,
+          reply: [!state.flags.burn_unverified && state.flags.margin_spent_extra ? `Jiro types it in himself, to the meter. He checks it once against his slate, and then he checks it against Mira's face.` : `Mira reads it out, and Jiro types it in, to the meter. He looks at it for a while. It's a good deal smaller than he'd been afraid of.`,
             rootCause ? `"I've put in my own log that I was told to leave the reason out," says Mira. "It has a time on it." She isn't angry. She'd want somebody to tell her.`
               : `"It's still ninety-four," says Mira. She shuts the file.`,
             `"We're in the same place that we were before," says Jiro. "I only know it better."`] },

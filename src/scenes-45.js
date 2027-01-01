@@ -121,7 +121,7 @@ She doesn't close the channel. She kept one open for six years, in case anybody 
 
 She gets out her book, and puts all of it down, with the time, and who. "The next time you say 'living' to me, I'll show you that page," she says. For the rest of the day, whenever you come into a room, she finds that she's needed in another one.`;
       }
-      if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. People move their chairs in a little, away from yours.`;
+      if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. ${nearlyAlone() ? "You eat standing up." : "People move their chairs in a little, away from yours."}`;
       return t;
     },
     choices: [ { text: "Let her keep the page.", next: "prom_deck4" } ]
@@ -170,9 +170,9 @@ You're the only one who has it. There's a small light on the panel, to tell you 
 
 "That's Reyes, talking," he says. "The others I only knew to nod to. I know what they're called now."
 
-By second shift everybody has heard it. He plays it in the mess, once, as loud as it'll go, and he stands next to the speaker. "They'd got them in a line," he tells the room, when it's over. "They were doing it properly. That's the report."
+${nearlyAlone() ? "He plays it again in the empty mess, once," : "By second shift everybody has heard it. He plays it in the mess, once,"} as loud as it'll go, and he stands next to the speaker. "They'd got them in a line," he tells ${nearlyAlone() ? "you" : "the room"}, when it's over. "They were doing it properly. That's the report."
 
-Nobody gets much done that day.`;
+${nearlyAlone() ? "Neither of you gets" : "Nobody gets"} much done that day.`;
     },
     get choices() { return [ { text: "Let it be a quiet day.", next: state.crisisPath == null ? "act3_lethal_elias_order" : "prom_line" } ]; }
   },
@@ -197,7 +197,7 @@ Elias plays it three times. He has spent his life standing next to doors. "There
         : `Nobody finds it for two weeks. Then the ship clears out its old messages, and plays them all, to see whether anybody wants one.`;
       return `You leave it where it is, and the small light stays on. ${vessLine}
 
-Elias is in the mess when it plays. He hears it standing up, holding a tray, with everybody else.
+Elias is in the mess when it plays. He hears it standing up, holding a tray${nearlyAlone() ? "" : ", with everybody else"}.
 
 "You said: if Deck Four comes back, I hear it from you first." He isn't loud about it. "I heard it from the wall."`;
     },

@@ -181,7 +181,7 @@ registerScenes({
         text: `Spend it with ${names[who] || crewFirstName(who)}.`, next: "landfall_night_hour", tag: "private", flag: { landfall_night: who }
       }));
       if (nightAll()) opts.unshift({ text: "Don't choose. Spend it with all of them.", next: "landfall_night_hour", tag: "private", flag: { landfall_night: "all" } }); // SUN-FIRST-DATES-01
-      const dead = [...new Set(state.dead)].map(crewFirstName);
+      const dead = [...new Set(state.dead)].filter(who => !leftBehind(who)).map(crewFirstName); // whoever was left behind never had a door here
       opts.push({ text: "Walk the ship from end to end. Stop at the doors that the dead used.", next: "landfall_threshold", flag: { landfall_night: "walk" },
         reply: [dead.length > 1 ? `You stop ${numberWord(dead.length)} times, and say ${numberWord(dead.length)} names: ${dead.join(", ")}. Nobody comes to the door. You hadn't thought that they would.`
           : dead.length ? `You stop once, and say one name: ${dead[0]}. Nobody comes to the door. You hadn't thought that anybody would.`

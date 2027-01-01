@@ -75,7 +75,7 @@ Nobody has written a letter to Earth since the day you left. There's no way of t
     choices: [
       { text: "Everybody writes one. Send them all.", effects: { cohesion: 5 }, affinity: { sela: 3, amara: 3 },
         reply: `It takes two days. People ask each other how to spell things. Some of the letters are very long, and one just says "I'm on my way, don't lock the door." You hold the slot open, and feel each of them go past your fingers.`,
-        line: `There are ${knockAboard() > 2 ? "letters" : "two letters"} from this ship that got there before you did. The buoy couldn't confirm delivery.` },
+        line: `There are letters from this ship that got there before you did. The buoy couldn't confirm delivery.` },
       { text: "One letter, from the ship. When we'll be there, and how many for supper.", effects: { cohesion: 4 }, trust: { tomas: 4, elias: 3 },
         reply: () => `You write it standing up. It has the hour in it, as near as anybody can say, and it says ${knockAboard()} for supper. Somebody reads it over your shoulder and adds: "Please don't go to any trouble."`,
         line: `There's a letter ahead of you. It says how many you'll be for supper.` }
@@ -402,13 +402,13 @@ ${isAlive("vess") ? `"Two more days," says Vess, "and it'll be under the noise. 
 The things that you met on the way out are still where you left them, more or less, or they're wandering along at their own speed. One evening the first of them comes up on the board. Then people start to come to the bridge after supper to see what's next, as you would on a train, near home.
 
 There's ${seen.length > 1 ? `${seen.slice(0, -1).join("; ")}; and ${seen[seen.length - 1]}` : seen[0]}.`;
-      t += isAlive("jiro") ? `\n\n"I can bring us close to one," says Jiro. "The rest you'll have to wave at."` : `\n\nYou can bring the ship close to one of them. The rest you'll have to wave at.`;
+      t += isAlive("jiro") ? `\n\n${seen.length > 1 ? `"I can bring us close to one," says Jiro. "The rest you'll have to wave at."` : `"I can bring us close," says Jiro. "Or you can wave."`}` : `\n\n${seen.length > 1 ? `You can bring the ship close to one of them. The rest you'll have to wave at.` : `You can bring the ship close, or you can wave.`}`;
       return t;
     },
     get choices() {
       const opts = turnPlaces().map(key => ({ text: TURN_AGAIN[key].order, next: "turn_again", flag: { turn_place: key } }));
-      opts.push({ text: "Don't stop. Wave at all of them.", next: "turn_watch", effects: { integrity: 1 },
-        reply: `Every light aboard goes on and off, twice, each time that something goes by. Nobody can remember who began it.` });
+      opts.push({ text: opts.length > 1 ? "Don't stop. Wave at all of them." : "Don't stop. Wave as we go by.", next: "turn_watch", effects: { integrity: 1 },
+        reply: opts.length < 2 ? `Every light aboard goes on and off, twice, as it goes by. Nobody can remember who began it.` : `Every light aboard goes on and off, twice, each time that something goes by. Nobody can remember who began it.` });
       return opts;
     }
   },

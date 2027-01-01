@@ -111,7 +111,7 @@ Nobody says anything for a while. Since the day you left, hot water has come fou
 
 A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo and I did your room. The bath takes nine minutes. The bed goes round if you lean on it, sorry. Nobody ever uses the binoculars but there's a lovely view of home. Be nice to each other. J."`;
       if (isAlive("elias")) t += `\n\nElias has found the mirror. He looks at himself in it for a moment, in his boots, with his hand on his sidearm. "Who would want to watch that?" he says.`;
-      if (isAlive("amara")) t += `\n\n"I would," says Amara.`;
+      if (isAlive("elias") && isAlive("amara")) t += `\n\n"I would," says Amara.`;
       if (isAlive("sela")) t += `\n\nSela is holding the card by its edges. "She made the bed for people she would never meet," she says. "And she told them to be nice."`;
       return t;
     },
@@ -181,8 +181,8 @@ You won't be able to stop beside it. There'll be about five minutes when the two
 
 Everyone on the bridge has turned round to look at you.`;
       if (isAlive("lena")) t += `\n\n"I'd tell her," Lena says quietly, with her hand over the microphone. "You don't let people walk into that room without telling them what's in it."`;
-      if (isAlive("tomas")) t += `\n\n"I'd not," says Tomas. "She's seventeen weeks by herself with it, and nobody's hand to hold. I'd ask her what she wants to know. People can generally tell you."`;
-      else if (isAlive("amara")) t += `\n\n"Seventeen weeks on her own with that, though," says Amara. "You can't even hand her a cup of tea."`;
+      if (isAlive("tomas")) t += `\n\n"${isAlive("lena") ? "I'd not" : "I'd not tell her"}," says Tomas. "She's seventeen weeks by herself with it, and nobody's hand to hold. I'd ask her what she wants to know. People can generally tell you."`;
+      else if (isAlive("amara")) t += `\n\n"Seventeen weeks on her own with that${isAlive("lena") ? ", though" : ""}," says Amara. "You can't even hand her a cup of tea."`;
       if (isAlive("elias")) t += `\n\n"Three minutes," says Elias.`;
       return t;
     },

@@ -35,6 +35,7 @@ function livesBoardLine() {
 // act3_lethal_elias_order: who is behind him.
 function livesRoundsOrderLine() {
   if (!state.flags.rounds || !isAlive("vess") || !isAlive("elias")) return "";
+  if (state.flags.rounds === "bed") return `\n\nVess: I can hold a handle.\n\nElias: No. You're off nights.`;
   return state.flags.rounds === "asked"
     ? `\n\nVess is four paces behind him. He looks round at her, once, and then at the hatch, to be sure that she has seen which one it is.`
     : `\n\nVess: I can hold a handle.\n\nElias: No. You've got the other half.`;
@@ -51,7 +52,7 @@ function livesEatenEnding() {
     food: `The rye went in the pot, and nobody could taste it. Tomas has unpicked the rest of the coat that it came out of. He goes over the seams with his fingers.`
   }[f.eaten_row] || "";
   if (sela) return `Sela still has the list. Under the last of the seeds she has added a line. It says Tomas.`;
-  if (tomas) return `Tomas says the seeds himself now, at yellow. He says the people first, the way she used to. She comes just before the rye.`;
+  if (tomas) return `Tomas says the seeds himself now, at yellow. He says the people first, the way she used to. She comes just before the rice.`;
   return "";
 }
 
@@ -301,6 +302,24 @@ On Deck 2 the alarm is still going. You could see to it yourself. Or you could w
     onEnter: () => { if (!halfLeft()) return "lives_back"; },
     text: () => {
       const jiro = halfLeft() === "jiro";
+      if (state.flags.half === "told") return jiro ? `It's ten at night, and Jiro is on the bench in engineering, at one end of it. He has both of the logs, and a clock on each side of him.
+
+They are still half a second apart.
+
+"You told us that we'd both fixed it," he says. "We thanked you, and we went on meeting. She said it was the nav clock, and I said it was hers. Neither of us believed a word of it." He lines the two logs up. "I never told her what I was there for. I thought there was time to be wrong for a bit longer."
+
+He looks at the clocks, first one and then the other.
+
+"I can tell you exactly how long," says Jiro.`
+        : `It's ten at night, and Mira is on the bench in engineering, at one end of it. She has both of the logs. She has carried the nav clock down from the console and put it next to her own.
+
+They are still half a second apart.
+
+"You told us that we'd both fixed it," she says. "I said there was no technical reason for the meetings. That was correct. Then I went on having them." She lines the two logs up. "I never put down what the reason was. I know what it was. I'd only have liked to report it."
+
+She looks at the empty end of the bench.
+
+"To him," says Mira.`;
       return jiro ? `It's ten at night, and Jiro is on the bench in engineering, at one end of it. He has both of the logs. He has the engineering clock on his left and the nav clock on his right.
 
 They are half a second apart.
@@ -321,14 +340,14 @@ She looks at the empty end of the bench.
 "To him," says Mira.`;
     },
     get choices() {
-      const jiro = halfLeft() === "jiro";
+      const jiro = halfLeft() === "jiro", told = state.flags.half === "told"; // told: both of them have known since that night
       return [
-        { text: jiro ? "Show him her log. \"She knew too.\"" : "Show her his log. \"He knew too.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "knew" }, affinity: jiro ? { jiro: 4 } : { mira: 4 },
+        { text: told ? (jiro ? "Show him her log. \"Look at the times.\"" : "Show her his log. \"Look at the times.\"") : jiro ? "Show him her log. \"She knew too.\"" : "Show her his log. \"He knew too.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "knew" }, affinity: jiro ? { jiro: 4 } : { mira: 4 },
           reply: [jiro ? { who: "jiro", text: `You find the page for him. He reads it for a long time. "Twenty-three fifty-five," says Jiro. "I was at fifty-two." He puts his finger on the entry. "She waited for me to go first."` }
             : { who: "mira", text: `You find the page for her. She reads it for a long time. "Twenty-three fifty-two," says Mira. "I was at fifty-five." She puts her finger on the entry. "He went first," she says. "He never goes first."` }] },
         { text: "\"Then log it. I'll sign it.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { half_end: "signed" }, trust: jiro ? { jiro: 4 } : { mira: 4 },
-          reply: [jiro ? { who: "jiro", text: `He writes it out in full. Engineering clock correct. Navigation clock in error. He underlines "correct". You sign it, and he blows on the ink, and he doesn't change the clock.` }
-            : { who: "mira", text: `She writes it out in full. Navigation clock correct. Engineering clock in error. Under "cause" she writes one word, and turns the page so that you can sign without reading it. She doesn't change the clock.` }] },
+          reply: [jiro ? { who: "jiro", text: `He writes it out in full. ${told ? `Both clocks in error, both by hand. He underlines "both".` : `Engineering clock correct. Navigation clock in error. He underlines "correct".`} You sign it, and he blows on the ink, and he doesn't change the clock.` }
+            : { who: "mira", text: `She writes it out in full. ${told ? "Both clocks in error, both by hand." : "Navigation clock correct. Engineering clock in error."} Under "cause" she writes one word, and turns the page so that you can sign without reading it. She doesn't change the clock.` }] },
         { text: "Sit down at the other end of the bench until midnight.", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "sat" },
           reply: [`You don't know anything about clocks. You look at them anyway.`, jiro ? { who: "jiro", text: `"Midnight," says Jiro, in the end. "You can go, Commander. That's all it ever was." He nods at the bench. "It was very good."` }
             : { who: "mira", text: `"It's midnight," says Mira, in the end. "You can go. That's all we ever did." She thinks about it. "It was enough. I measured it."` }] }

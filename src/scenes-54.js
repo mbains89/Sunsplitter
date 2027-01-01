@@ -11,14 +11,14 @@ registerScenes({
     image: "images/power_stress_1.jpg",
     text: () => {
       // SUN-CRISIS-PEOPLE-01: the crisis is met by the people breathing it. Each voice only while alive.
-      let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker. People have started taking the ladders slowly.\n\n`;
+      let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker. ${nearlyAlone() ? "You've started" : "People have started"} taking the ladders slowly.\n\n`;
       if (isAlive("mira")) t += `Mira has drawn the pipes on the deck, in chalk.\n\nMira: The film's from here to here. Don't stand on it. We can kill it, or scrape it, or breathe less. It won't stop by itself.\n\n`;
-      if (isAlive("lena")) t += `Lena: People are lying down in the middle of a shift and calling it tired. It isn't tired. If one more of them tells me that they're fine, I'll scream, and that's air as well.\n\n`;
+      if (isAlive("lena")) t += nearlyAlone() ? `Lena: You lay down in the middle of a shift and called it tired. It isn't tired. Don't tell me that you're fine.\n\n` : `Lena: People are lying down in the middle of a shift and calling it tired. It isn't tired. If one more of them tells me that they're fine, I'll scream, and that's air as well.\n\n`;
       // SUN-WEAK-SCENES-01: some of the people breathing it have breathed bad air before
       const ring = state.flags.ring;
       if (["mask_sela", "mask_amara"].includes(ring)) t += `Your chest hasn't been the same since the lower ring, and it doesn't like this at all.\n\n`;
       else if (ring === "mask_kept" && isAlive("sela")) t += `Sela's cough is back. She does it into her sleeve, and looks to see where you are.\n\n`;
-      else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring. Today other people are doing it too.\n\n`;
+      else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring. ${nearlyAlone() ? "Today you're doing it too." : "Today other people are doing it too."}\n\n`;
       t += crisisWayLines("breath"); // SUN-CRISIS-BRANCHES-01
       t += `${isAlive("lena") ? `Lena: ` : isAlive("mira") ? `Mira: ` : ``}Nobody has to be put out of the lock. Not yet. So how do we clean the air?`;
       return t;
@@ -35,7 +35,7 @@ registerScenes({
         next: "breath_trunks"
       },
       {
-        text: "Clean it with the garden. It'll kill the garden.",
+        text: "Clean it with the garden. It'll kill the garden.", when: () => !bayBare(), // nothing left to cut down
         next: "breath_garden",
         alive: "amara",
         requires: { supplies: { min: 6 }, cohesion: { min: 1 } },
@@ -43,14 +43,14 @@ registerScenes({
         lean: { living: 1 }
       },
       {
-        text: "Put the weakest to sleep. They'll breathe less, and Lena stays awake.",
+        text: "Put the weakest to sleep. They'll breathe less, and Lena stays awake.", when: () => !nearlyAlone(), // she has to have somebody to put to sleep
         next: "breath_blacksleep",
         alive: "lena",
         requires: { supplies: { min: 4 } },
         effects: { supplies: -4, cohesion: 1 },
         lean: { living: 1 }
       }
-    ].concat(crisisWays("breath").map(way => way.choice)); } // SUN-CRISIS-BRANCHES-01: src/scenes-101.js
+    ].filter(({ when }) => !when || when()).map(({ when, ...choice }) => choice).concat(crisisWays("breath").map(way => way.choice)); } // SUN-CRISIS-BRANCHES-01: src/scenes-101.js
   },
 
   // PRE: newly committed racks choice, or a pre-FH-01B save already parked here
@@ -161,7 +161,7 @@ registerScenes({
     text: () => {
       let t = `Lena sets the doses herself. The weakest lungs go under first.\n\n`;
       if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him. "Then I'll want a fix when I wake," he says, and he lies down as if it were an appointment.\n\n`;
-      t += `One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count. She stays awake to watch the margins.\n\n`;
+      t += `${visibleLivingCrewCount() > 2 ? "One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count." : "The talk in the medbay stops. What is left is one person breathing, slow, on a count."} She stays awake to watch the margins.\n\n`;
       t += `"I won't sleep until the loop is stable," she says. "If the numbers drift, I correct. If I drift, hit me."`;
       return t;
     },
@@ -186,8 +186,8 @@ registerScenes({
     },
     text: () => {
       let t = `The air is clean. You notice it when you wake up, and you haven't got a headache.\n\n`;
-      if (state.flags.breath_word === "given" && isAlive("tomas")) t += `You said it in front of everybody, and it has held. When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
-      else if (state.flags.breath_word === "given") t += `You said it out loud, and it has held. Nobody talks about who came aboard last.\n\n`;
+      if (state.flags.breath_word === "given" && isAlive("tomas")) t += nearlyAlone() ? `You gave Tomas your word, and it has held. He hasn't mentioned it again.\n\n` : `You said it in front of everybody, and it has held. When people talk about who came aboard last, they stop if Tomas comes in.\n\n`;
+      else if (state.flags.breath_word === "given") t += `You said it out loud, and it has held. ${noLateArrivals() ? "Nobody has gone looking for a name to blame." : "Nobody talks about who came aboard last."}\n\n`;
       else if (state.flags.breath_word === "refused") t += `You wouldn't promise, and people remember it. They've stopped asking you where you stand.\n\n`;
       t += crisisWayAfter("breath"); // SUN-CRISIS-BRANCHES-01
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
