@@ -152,7 +152,7 @@ body::before {
 /* ---- Status bar ---- */
 #status {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 52px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 44px 48px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   font-size: 0.82rem;
@@ -186,7 +186,7 @@ body::before {
 @keyframes stat-pulse { 0%, 60% { color: var(--moved); } }
 
 /* SUN-TOP-BAR-01: each of the four opens. */
-#btn-crew, .stat-open, #btn-menu {
+#btn-crew, .stat-open, #btn-journal, #btn-menu {
   width: 100%;
   height: 100%;
   min-width: var(--touch);
@@ -201,14 +201,14 @@ body::before {
 }
 #btn-crew, .stat-open { display: flex; flex-direction: column; align-items: center; }
 .stat-open > * { width: 100%; }
-#btn-menu { display: grid; place-items: center; padding: 0; }
-#btn-menu svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+:is(#btn-journal, #btn-menu) { display: grid; place-items: center; padding: 0; }
+:is(#btn-journal, #btn-menu) svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-:is(#btn-crew, .stat-open, #btn-menu):hover,
+:is(#btn-crew, .stat-open, #btn-journal, #btn-menu):hover,
 :is(#btn-crew, .stat-open)[aria-expanded="true"] { background: var(--panel-2); }
 
 @media (max-width: 359px) {
-  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 48px; }
+  #status { grid-template-columns: repeat(4, minmax(0, 1fr)) 44px 44px; }
   #btn-crew, .stat-open { padding-inline: 1px; }
   .stat-label { font-size: 0.76rem; }
 }

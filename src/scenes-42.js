@@ -197,7 +197,7 @@ registerScenes({
     get text() {
       if (!isAlive("elias") || !isAlive("amara")) return `You say it at supper, loud enough to carry. The empty chairs stay empty.`;
       if (toldAgain()) return TOLD_AGAIN.lead_together(); // SUN-SECOND-TELLING-05
-      return `You say it at supper, loud enough to carry. It has to carry a long way. The table was built for forty, and people have been sitting as far apart as they can get.
+      return `You say it at supper, to everybody at once: you're all in this together, and nobody here gets ruled by fear. You say it loud enough to carry. It has to carry a long way. The table was built for forty, and people have been sitting as far apart as they can get.
 
 Nobody claps. You hadn't expected anybody to.
 
@@ -246,7 +246,9 @@ By the next shift the rules are being kept, all six of them, and it's very quiet
     },
     get text() {
       if (!["lena", "mira", "amara", "sela"].every(isAlive)) return `Elias gives you the names without hesitation. By the end of the watch everybody knows that you asked.`;
-      return `"Lena," says Elias. "She'd say it to your face. Amara. Sela, though you'd have to ask her."
+      return `You've asked Elias who's talking against you, and you want names.
+
+"Lena," says Elias. "She'd say it to your face. Amara. Sela, though you'd have to ask her."
 
 He stops. You wait. There are only four people it could be.
 
