@@ -2,7 +2,8 @@
 // The code audit of 2027-01-01, its part about costs and warnings (src/run-dry.js):
 //   1. the hull and the crew that a landing needs, in the warning and in the menus, are enough once the order itself has taken its share;
 //   2. nobody says that you could still land once the vault has too little in it;
-//   3. an ending doesn't blame you for a worn hull over an order that the crew carried for you, and still does when they didn't.
+//   3. an ending doesn't blame you for a worn hull over an order that the crew carried for you, and still does when they didn't;
+//   4. a red "The food runs out" stands on no answer after which it can't come any more, and still does on one after which it can.
 import assert from "node:assert/strict";
 import { createStressRuntime } from "./sun-stress/runtime.mjs";
 import { ROOT } from "./verify/shared.mjs";
@@ -39,6 +40,14 @@ const errors = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     const answer = asked.flag[flag], pick = carried ? asked : list.find(c => c !== asked && c.flag && c.flag[flag] === answer); if (!pick) { errors.push(id + ": no order of your own"); continue; }
     makeChoice(pick); cancelCinematic(); state.integrity = 12; const line = wornShipLine();
     if (state.flags[flag] !== answer || /Part of that was you/.test(line) === carried) errors.push(id + (carried ? ", carried: " : ", yours: ") + line);
+  }
+  // 4. The torn hull, met at the last place of all and at one before it, with fifteen in the stores.
+  for (const place of ["sun_payoff", "aftermath_seal"]) {
+    start({ integrity: 9, supplies: 15, cohesion: 60 }, { act1_drawn: "x", dry_told: "hull-food" }); state.scene = "reply_ready"; showScene(place); cancelCinematic();
+    const cut = gameplayChoiceButtons().map(b => b.__ssChoice).find(c => (c.flag || {}).hull_end === "severed"); if (state.scene !== "dry_hull" || !cut) { errors.push(place + ": no torn hull, but " + state.scene); continue; }
+    const fate = dryFate(cut); makeChoice(cut); cancelCinematic(); if (state.supplies > 10) errors.push(place + ": the stores are at " + state.supplies);
+    if (state.scene === place) { state.scene = "reply_ready"; if (place !== "sun_payoff") showScene("sun_payoff"); cancelCinematic(); } // the next place that it could come at, if there is one
+    if ((state.scene === "dry_food") !== !!fate) errors.push(place + ": the button says '" + fate + "', and then comes " + state.scene);
   }
   return [...new Set(errors)]; })())`, 60_000));
 assert.deepEqual(errors, []);

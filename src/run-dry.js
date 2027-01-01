@@ -99,7 +99,7 @@ function dryRule(stat) {
 function dryFate(choice) {
   const lost = { torn: "We lose the hold", hungry: "People go hungry" }[(choice.flag || {}).hull_end || (choice.flag || {}).stores_end];
   if (lost) return lost; // the crew's own way, when too few of them trust you
-  if (state.flags.sun_doctrine || state.scene === "final_choice" || state.scene === "sun_payoff") return "";
+  if (state.flags.sun_doctrine || state.scene === "final_choice" || state.scene === "sun_payoff" || state.flags.later_next === "sun_payoff") return ""; // later_back goes straight there, and asks for nothing more
   const kind = Object.keys(DRY).find(key => { const has = state[DRY[key].stat], by = (choice.effects || {})[DRY[key].stat] || 0; return dryOpen(key) && by < 0 && has > DRY_AT && has + by <= DRY_AT; });
   return kind ? DRY[kind].fate : "";
 }
