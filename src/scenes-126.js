@@ -214,7 +214,7 @@ You ask her about the other two.
 
 She has a blanket under her arm. You'd thought that it was for something else.`,
     made: ["\"From now on, if I don't know, I'll say that I think so.\"", `"'I think so,'" says Mira. She tries it over. "That's got a tolerance in it." She writes it at the bottom of the list. "I'd like that very much," she says. In the morning there's a cup by the bunk, with a washer on it.`],
-    hers: ["\"Come on. We'll go and look at that valve.\"", `You both put your hands on it. "Shut," you say. "Shut," says Mira. You stand there for longer than it takes to look at a valve. "I'd forgotten that you could do it with two people," she says.`],
+    hers: ["\"Come on. We'll go and look at that valve.\"", `It's forty meters. You both put your hands on it. "Shut," you say. "Shut," says Mira. You stand there for a good deal longer than it takes to look at a valve. "I'd forgotten that you could do it with two people," she says.`],
     not: ["\"You checked all of them? Mira, that isn't normal.\"", `"No," says Mira. "It's the opposite of what I normally do. I normally check them the first time." She folds up the list. She leaves you the blanket, because you'll be cold. She has the figure for it.`]
   },
   amara: {
