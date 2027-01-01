@@ -58,6 +58,11 @@
 // an export. A save that needs the room takes it, and "Forget this ship" clears it.
 //   sunsplitter_read_before_v1
 //
+// Notes written while playing (SUN-PLAY-NOTES-01, play-notes.js), and whether this browser shows their button. One of each per
+// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them.
+//   sunsplitter_play_notes_v1
+//   sunsplitter_play_notes_on_v1
+//
 // Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
 // export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
 // isolation check keeps it out of every other file); the storage-keys check records it too.
@@ -523,7 +528,7 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
-    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
+    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], told_ahead: ["crew", "land", "crew-land", "land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
     ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],
@@ -1838,10 +1843,11 @@ function saveRunStanding(meta) {
 }
 
 // SUN-CLEAN-LOOK-01: a saved run as its card shows it: where it stands, who's aboard, and the face of somebody who is.
+// A scene's question makes no sense away from its scene, so what stands before it is used, or else the place.
 function runWhere(meta) {
   if (!meta || meta.finished) return meta ? "This run is finished" : "";
   const head = sceneHead(meta.scene);
-  return head ? head.title : "";
+  return head ? head.title.replace(/[^.?!]*\?$/, "").trim() || head.place : "";
 }
 function runAboard(meta) {
   if (!meta || meta.livingCrew == null) return "";
@@ -1850,7 +1856,7 @@ function runAboard(meta) {
 // Whoever the scene is about, if its heading names somebody aboard; else the first who is.
 function runFace(meta) {
   if (!meta || !meta.aboard || !meta.aboard.length) return "";
-  const where = runWhere(meta);
+  const where = (sceneHead(meta.scene) || { title: "" }).title;
   return meta.aboard.find(key => where.includes(crewFirstName(key))) || meta.aboard[(meta.slot - 1) % meta.aboard.length];
 }
 // The dot, the slot's name and its line stay for a screen reader (aria-labelledby); the card is what is seen.
@@ -2179,8 +2185,7 @@ function refreshTitleResumeUI() {
 function paintTitleRun(meta) {
   const line = document.getElementById("title-run"), title = document.getElementById("title-screen");
   if (!line || !title) return;
-  const where = runWhere(meta);
-  line.textContent = !meta ? "" : meta.finished ? "Your last run is finished." : (where ? where.replace(/[.]?$/, /[?!]$/.test(where) ? " " : ". ") : "") + runAboard(meta) + ".";
+  line.textContent = !meta ? "" : meta.finished ? "Your last run is finished." : `Your last run: ${runAboard(meta) || "not finished"}.`;
   line.classList.toggle("hidden", !meta);
   title.classList.toggle("has-run", !!meta);
 }

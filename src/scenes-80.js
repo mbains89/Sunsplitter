@@ -191,7 +191,7 @@ function livesPairEnding() {
   if (livesLove()) {
     if (lena && elias) return {
       left: `There is a lamp on in medbay most nights. There is a pair of boots under it.`,
-      watch: `The roster still has a line on it that reads Kane, Voss, off. Nobody has ever asked for that night.`,
+      watch: `The roster still gives Elias and Lena the same night off. Neither of them has ever asked for it.`,
       apart: `Lena has the days and Elias has the nights. They overlap for nine minutes. Nobody books anything in medbay for those nine minutes.`
     }[f.lamp];
     if (elias) return `Elias sleeps in medbay now, on the second cot. He says somebody should.`;
@@ -200,7 +200,7 @@ function livesPairEnding() {
   }
   if (livesJealous() && lena) return {
     asked: elias ? `Elias still mends the pocket of Lena's coat. She leaves it out for him.` : `The pocket of Lena's coat has held. She checks it more often than she needs to.`,
-    carried: `Lena has learned to sew. She is bad at it. She does the pocket herself.`,
+    carried: `Lena mends the pocket of her own coat now. She's bad at it, and she won't be helped.`,
     told: `The pocket of Lena's coat is still torn. She has started carrying things in the other one.`
   }[f.lamp];
   return "";

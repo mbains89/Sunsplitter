@@ -413,6 +413,8 @@ function eventHandoff(id) {
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
+// SUN-FREE-TIME-RETURNS-01: the same for the hours with a friend (said_<the first word of the scene>, src/hang-back.js; some open a button the next time), and said_outside
+//   ("talk" | "hush") and said_seat ("air" | "read"), which the table reads together with outside_with and tug_with.
 // SUN-WEAKEST-TEN-01: tomas_asker (who had asked Tomas if you'd come for them; written by tomas_break, read by `hatch` in src/small-answers.js),
 //   breath_list ("torn" | "left"; the list by the mask locker, beside breath_word; read by breath_after), meal_watch (who was due on watch at
 //   warmth_meal) and said_winch ("held" | "let"), which the table reads together with said_meal and tether_hand_<who>. They change no outcome.
@@ -420,6 +422,7 @@ function eventHandoff(id) {
 // SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
 //   the crew got by when there was nothing left. Read by What Remains and faction_split. SUN-RUN-DRY-01, src/run-dry.js, for a run with big orders: stores_end
 //   ("asked" | "half" | "hungry") and hull_end ("held" | "severed" | "torn") too, and dry_told, which of the two warnings has been given ("hull", "food", or both, joined with "-").
+//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the two that are about how the run ends ("crew": they'll split up; "land": it can't land like this).
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
 // SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station

@@ -97,7 +97,8 @@ registerScenes({
     get choices() {
       const c = [
         { text: "\"I'll say no.\"", next: afterHour("lena"), flag: { said_dose: "no" }, reply: [{ who: "lena", text: `Lena: Good. I'll hate you for it at the time, so I'm thanking you now. That's the only one you'll get.` }] },
-        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn.\n\nShe drinks some of her tea, and looks at you over the top of it.\n\nLena: Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] }
+        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn.\n\nShe drinks some of her tea, and looks at you over the top of it.\n\nLena: Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] },
+        ...crisisVisit("lena") // SUN-CRISIS-AFTER-01, src/scenes-101.js
       ];
       // A broken medical line closes her offers (the existing romanceOpen rule); the hour follows it.
       if ((state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken") {
@@ -183,7 +184,8 @@ registerScenes({
       // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
       return [
         { text: "Take the key.", next: afterHour("elias"), reply: [{ who: "elias", text: `"Good," says Elias. "I was tired of being the only one." He puts out the lamp over the table, so that neither of you has to look at the jacket.` }] },
-        { text: "\"Who mends the jackets now?\"", next: afterHour("elias"), reply: [{ who: "elias", text: `"Nobody," says Elias. After a while he moves the kit an inch nearer to him. He gives you the key first, so that he'll have both hands.` }] }
+        { text: "\"Who mends the jackets now?\"", next: afterHour("elias"), reply: [{ who: "elias", text: `"Nobody," says Elias. After a while he moves the kit an inch nearer to him. He gives you the key first, so that he'll have both hands.` }] },
+        ...crisisVisit("elias") // SUN-CRISIS-AFTER-01
       ];
     }
   },

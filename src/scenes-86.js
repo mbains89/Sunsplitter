@@ -48,7 +48,7 @@ function livesSillEnding() {
   if (!f.sill) return "";
   if (tomas && jiro) return {
     open: `There is a berth on this ship with no door. Two men sleep on either side of where it was. They argue about the draft.`,
-    talk: `At eleven every night Tomas says, "Four centimeters," and a voice on the other side of the door says, "Confirmed."`,
+    talk: f.turn_cost !== "room" && `Tomas and Jiro sleep on either side of one door. At eleven every night Tomas says, "Four centimeters," and Jiro says, "Confirmed."`,
     three: `There is a dent in the deck outside Jiro's door, where people sit. There's room for three.`
   }[f.sill_end] || "";
   if (jiro) return {
@@ -69,7 +69,7 @@ function livesMinutesEnding() {
   if (!f.minutes || !isAlive("vess")) return "";
   return {
     rota: `If you wake at three, there's always somebody going past your door. They drop something. They say sorry. It's a different person every night.`,
-    served: `You're on the rota for Wednesdays. You walk past people's doors at three in the morning and drop a spoon.`,
+    served: `Some of you can't sleep when it's too quiet. On Wednesdays it's your turn to go past the doors at three, and drop a spoon.`,
     off: `You told the club to leave you off the rota. Every night at three, somebody drops a spoon outside your door.`,
     quorum: `The club meets on Thursdays, in the ${f.minutes === "moved" ? "galley" : "outer lock"}. There are two members. One of them is only there because of a technicality.`,
     read: `The club's minutes are kept with the ship's log. Vess reads out the apologies for absence first, and she takes her time.`,

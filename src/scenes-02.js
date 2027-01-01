@@ -17,7 +17,7 @@ function ringEndingLine() {
   const pair = isAlive("amara") && isAlive("sela");
   const line = {
     sela: pair && `Sela still takes Amara by the wrist on ladders. Amara has stopped asking for it back.`,
-    amara: isAlive("sela") && `Sela can still tell you how long fifty-one seconds is. She doesn't tell it as a complaint.`,
+    amara: isAlive("sela") && `You got Amara out of the lower ring first, and Sela waited fifty-one seconds by herself. She can still tell you how long that is. It isn't a complaint.`,
     both: pair && `Amara and Sela have the same scar, on opposite shoulders. When they stand side by side it joins up.`,
     mask_sela: isAlive("sela") && `The mask still hangs by the lower hatch, washed. There's a minute left in it. Sela checks.`,
     mask_amara: isAlive("amara") && `Amara tells the one about the goats whenever somebody's in medbay. It has got longer. You come out of it well.`,

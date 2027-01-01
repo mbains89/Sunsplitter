@@ -1,5 +1,5 @@
 // SUN-SCENE-COVERAGE-01 — every live scene stays reachable from a fresh run.
-// Seeded random play (at least 300 runs, continuing in chunks up to 8,000 until every live scene is
+// Seeded random play (at least 300 runs, continuing in chunks up to 4,000 until every live scene is
 // reached, so rare scenes survive seed drift from unrelated choice changes) through the real engine. Fails when a scene
 // that is not on the allowlist below is never reached, when a run hits a render with no enabled
 // exit, or when a choice throws. A wiring change that orphans a scene shows up here by name.
@@ -8,9 +8,9 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const MIN_RUNS = 300;
-const MAX_RUNS = 8000; // was 2000 (SUN-CREW-LIVES-02), then 4000. It only goes past the usual number when a seed has been unlucky
+const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 13; // since SUN-ALARM-AGAIN-01: 13 passes in 1,940 runs; 12 misses suite_night, by chance, in 4,000
+const SEED = 12; // since the stops on the map are steered to (landing 35), 12, 13 and 14 pass in 900 to 1,200 runs
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
@@ -50,11 +50,13 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
     // Once the usual runs are done, the group that each missing scene belongs to ("suite" of suite_night), to be drawn and steered to.
     const wanted = ${JSON.stringify(runs >= MIN_RUNS ? [...new Set(unreachedNow().map(id => id.split("_")[0]))] : [])};
-    const drawn = () => { const f = state.flags; return [...String(f.lives_draw).split("-").filter(key => !sideWaits("life") || !SIDE_EARLY.life.includes(key)), ...String(f.course_marks).split("-"), ...sidesOf(f)]; }; // SUN-BIG-ORDERS-01
+    const drawn = () => { const f = state.flags; return [...String(f.lives_draw).split("-").filter(key => !sideWaits("life") || !SIDE_EARLY.life.includes(key)), ...String(f.course_marks).split("-").slice(0, 2), ...sidesOf(f)]; }; // SUN-BIG-ORDERS-01
     const enabled = c => c && choiceIsOpen(c);
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
-      state.recovered.tomas = rnd() < 0.7; state.recovered.jiro = rnd() < 0.7; state.recovered.vess = rnd() < 0.7;
+      // Once the usual runs are done, the drawn ones start as a player's does, with nobody fetched yet: the stops on the map come after a rescue.
+      const aboard = () => rnd() < 0.7 && !(r % 2 && wanted.length);
+      state.recovered.tomas = aboard(); state.recovered.jiro = aboard(); state.recovered.vess = aboard();
       if (r % 4 === 1) Object.assign(state.flags, { lives_was: "almost-eaten-half", own_was: drawnOrder(Object.values(OWN_STORIES).map(keys => keys[0])) }); // SUN-SLOW-BURN-01, SUN-OWN-STORY-01: half of those have been played before, and have the other stories
       if (r % 8 === 3) state.flags.sides_was = "months"; // SUN-LATE-BOAT-PAYS-01: the second runs, below, are where Sela's card leads somewhere
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
