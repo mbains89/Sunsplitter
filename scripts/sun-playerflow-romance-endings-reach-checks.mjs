@@ -142,7 +142,7 @@ for (const [key, r] of Object.entries(out.reach)) {
   assert.ok(r.flag, `${key}: end-state flag not written`);
   assert.equal(r.after, "faction_split", `${key}: did not return to the spine (got ${r.after})`);
   assert.equal(r.jcAfter, r.pick, `${key}: junctionChoice changed`);
-  const allowed = new Set(["junctionChoice", "lena_notes", "lena_last_hour", "amara_page", "sela_amber", "vess_item_two", "mira_fault_known", "course_briefed", "prom_tomas"]);
+  const allowed = new Set(["junctionChoice", "lena_notes", "lena_last_hour", "amara_page", "sela_amber", "vess_item_two", "mira_fault_known", "course_briefed", "prom_tomas", "loves"]);
   assert.deepEqual(r.newFlags.filter(k => !allowed.has(k) && !k.startsWith("said_")), [], `${key}: wrote a flag outside the existing inventory`);
 }
 assert.ok(Object.keys(out.reach).length >= 26, `too few arc/pick pairs exercised: ${Object.keys(out.reach).length}`);

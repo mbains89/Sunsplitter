@@ -100,8 +100,9 @@ function galleryRenderableStems() {
       for (const id of Object.keys(scenes)) {
         const field = scenes[id] ? Object.getOwnPropertyDescriptor(scenes[id], "image") : null;
         if (!field) continue;
-        if (typeof field.get === "function") addCode(field.get);
-        else addPath(field.value);
+        const own = field.get && field.get.first || field.get || field.value;
+        if (typeof own === "function") addCode(own);
+        else addPath(own);
       }
     }
   } catch (e) { /* none */ }

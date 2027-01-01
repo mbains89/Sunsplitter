@@ -83,6 +83,7 @@ const CREW_HOURS = {
 // Whose scene a screen was, for this person, or "".
 function crewHourTitle(who, id) {
   if (id === "sofa_new" && sofaFirst() !== who) return ""; // Tomas or Jiro, whoever came aboard first
+  if (id === `date_${who}` && loveDate(id)) return loveDate(id).kept; // SUN-ROMANCE-AGAIN-01
   const own = CREW_HOURS[who]?.[id] || ([].concat(HANGOUTS[id]?.who || []).includes(who) && HANGOUTS[id].title); // a hang-out has its title in src/free-time.js's table
   if (own) return own;
   const hour = PRIVATE_HOURS[id];

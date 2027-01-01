@@ -444,6 +444,7 @@ function beginFreshCampaign(opts) {
   const lastCalls = lastAlarms(slot); // SUN-OTHER-FOUR-01
   const nightRuns = lastRuns(slot); // SUN-FIRST-NIGHT-01
   const hadVisits = lastVisits(slot); // SUN-FREE-TIME-AGAIN-01
+  const hadLoves = lastLoves(slot); // SUN-ROMANCE-AGAIN-01
   const again = opts.ship || (opts.again ? lastShip(slot) : null); // SUN-SEND-A-SHIP-01, SUN-SAME-SHIP-01
   resetRunState();
   // SUN-DAYS-RUN-01: today's ship is the same for everybody, so it doesn't look at this player's last run.
@@ -465,6 +466,7 @@ function beginFreshCampaign(opts) {
     if (lastSideStories) state.flags.sides_was = lastSideStories;
     if (lastCalls) state.flags.alarms_was = lastCalls;
     if (hadVisits) state.flags.visits_was = hadVisits;
+    if (hadLoves) state.flags.loves_was = hadLoves;
   }
   state.flags.round = round; // SUN-OTHER-ORDERS-01: the draw asks which run this is
   drawForDay(day, "run", drawEventOrder); // SUN-EVENT-ORDER-01 (L-067)

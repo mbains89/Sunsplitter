@@ -193,7 +193,7 @@ function hangSay(who) {
 function laterHangSay(who) { if (state.flags.vault_sacrifice && isAlive(who)) hangSay(who); }
 function isHangNow(value) { return typeof value === "string" && value.length < 2000 && /^[a-z]+\.[a-z]+(-[a-z]+\.[a-z]+)*$/.test(value); }
 function hangNow(who) {
-  const key = (flagList("hang_now").filter(entry => entry.startsWith(`${who}.`)).pop() || "").split(".")[1], row = HANG_NOW[who].find(([id]) => id === key);
+  const key = (flagList("hang_now").filter(entry => entry.startsWith(`${who}.`)).pop() || "").split(".")[1], row = [...HANG_NOW[who], ...(LOVE_NOW[who] || [])].find(([id]) => id === key); // LOVE_NOW: src/love-again.js
   if (!row) return "";
   return row[2].replace("NAME", crewFirstName(lastLost() || ""));
 }

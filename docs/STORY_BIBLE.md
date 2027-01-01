@@ -254,6 +254,10 @@ about this run (`HANG_NOW`, `src/free-time-again.js`).
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
 with a man who climbs to a window, and the sound went just after he got there.
+**A second hour out** (the same five, in a later run with the same woman, SUN-ROMANCE-AGAIN-01, `LOVE_DATES` in `src/love-again.js`): Lena has made an eye chart, and the last line of it is too small to read.
+Mira has spent five weeks of breaks on a run for a ball bearing. It takes forty-one seconds, and it isn't for anything. It can be made to rain in the lock where the suits are hosed down; Amara has an umbrella of seed sacks, and hasn't been
+rained on since Lagos. Sela would like to whistle, as you do on the ladders. Vess couldn't get lost on Dawnbreak, and would like to, once. In such a run the scenes round a romance go another way too, and the day Lena tells you, and her promise:
+there was one course of what would have helped her, and it went to Rourke or never came aboard; there were four med-loops, and one works. The nights themselves are always the same.
 **Several at once** (L-084): everybody knows and has agreed. Lena keeps a second cup out for you, and Elias wants to hear it from you and not from the doors. Jiro says that
 a fix takes two stars. Sela and Vess bring an amendment to the form. With two partners or more, they tie bunks together with orange cargo strap. Sela has Thursday.
 **An hour as somebody else** (one of the eight, drawn, L-081, `src/scenes-127.js`): the Commander sleeps, and somebody else has the chair. The Commander learns
