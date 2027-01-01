@@ -30,8 +30,8 @@ const SHIP_MEMORY_CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "se
 // The great forks (D1(a) Act 3 crisis path, D2(a) tether catch). Branch values as run state writes them.
 const SHIP_MEMORY_FORKS = {
   crisis: ["breath", "custody"],
-  vault: ["future", "living", "split"],
-  tether: ["slow", "hard"],
+  vault: ["future", "living", "split", "behind"],
+  tether: ["slow", "hard", "push", "bunks"],
   final: ["hold", "comfort", "transmission", "endure", "turn"]
 };
 // The hard calls (D10): each person's opener and the scene that ends them. A redirected opener is
@@ -417,7 +417,7 @@ function shipMemoryRunForks(trail) {
   const forks = {};
   if (SHIP_MEMORY_FORKS.crisis.includes(state.crisisPath)) forks.crisis = state.crisisPath;
   if (SHIP_MEMORY_FORKS.vault.includes(flags.vault_sacrifice)) forks.vault = flags.vault_sacrifice;
-  const tether = flags.tether_rushed ? "hard" : flags.water_vented ? "slow" : null;
+  const tether = flags.tether_rushed ? "hard" : flags.water_vented ? "slow" : ["push", "bunks"].find(gaveOther); // the last two: other-orders.js
   if (tether) forks.tether = tether;
   const lethal = {};
   for (const [who, [opener, end]] of Object.entries(SHIP_MEMORY_LETHALS)) {
@@ -574,11 +574,14 @@ const SHIP_ECHO_LOG = {
 const SHIP_ECHO_VAULT = {
   future: "Your hand already knows this switch. The last time, it chose the ones who had not been born, and you listened to the corridor afterwards.",
   living: "Your hand already knows this switch. The last time, it chose the ones who were breathing, and afterwards you did not go down to the vault for a long while.",
-  split: "Your hand already knows this switch. The last time, it tried to choose both."
+  split: "Your hand already knows this switch. The last time, it tried to choose both.",
+  behind: "Your hand already knows this switch. The last time, it let the ring freeze, and you all slept behind the vault."
 };
 const SHIP_ECHO_TETHER = {
   slow: "You have watched a green light come in on this line before. It came in slowly, and you heard the water go.",
-  hard: "You have watched a green light come in on this line before. Your knees remember the deck when it hit."
+  hard: "You have watched a green light come in on this line before. Your knees remember the deck when it hit.",
+  push: "You have watched a green light come in on this line before. It had pushed itself off, on its own air, and you waited.",
+  bunks: "You have watched a green light come in on this line before. You had thrown out the empty bunks to slow down for it."
 };
 const SHIP_ECHO_CRISIS = {
   act3_crisis_declare: { // SUN-OPEN-PATHS-01: both failures are on the board, and the pump goes to one of them
