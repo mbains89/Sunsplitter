@@ -8,6 +8,7 @@
 // OTHER_LATER[scene] is what's said of it later on.
 // Also here: who gets out first at the lower ring is asked again in those two runs, where a first run is told of it (settledHere, big-orders.js). The other half
 // of the change is in shorter-run.js: every second run has another early emergency in the place of the last drum.
+// SUN-TALK-AGAIN-01: the screens where you talk have one too.
 // STATE WRITES, by choice: others (the keys of those given, joined with "-"), priority ("sleep" | "count"), signal ("answer" | "light"), and what the order it replaces writes.
 
 function laterRound() { return bigRun() && ["2", "3"].includes(state.flags.round); }
@@ -25,6 +26,14 @@ function pumpHandsReply() {
   const { air, vault, next } = pumpHands(), count = n => numberWord(n).replace(/^./, c => c.toUpperCase());
   return [`${air ? count(air) : "No"} ${air === 1 ? "hand goes" : "hands go"} up for the air, and ${vault ? numberWord(vault) : "none"} for the vault. ${air === vault ? "So you put up your own, for the air. " : ""}By then there's a little less of either.`,
     next === "prom_price" ? { who: "jiro", text: `Jiro: I had my hand up for the vault. I'd like to help with the air, please.` } : { who: "lena", text: `Lena: I lost that. I'll be in the pipes, then, with a brush.` }];
+}
+
+// Who has been reading Lena's book. Sela has the steadiest hands (lenaPupil, late-alarms.js).
+function talkPupil() { return ["sela", "amara", "mira"].find(isAlive) || null; }
+// Whose step stops at your open door: of the four who'd open theirs for the first time tonight, whoever likes you best.
+function doorCaller() {
+  const open = ["mira", "amara", "sela", "lena"].filter(who => eveningFirst(who));
+  return open.sort((a, b) => (state.affinity[b] || 0) - (state.affinity[a] || 0))[0] || null;
 }
 
 const OTHER_ORDERS = {
@@ -113,6 +122,95 @@ const OTHER_ORDERS = {
     3: { key: "heater", instead: c => c.flag.sun_doctrine === "silent", row: [0, 10, -4], text: `Put a heater at number nine. The circles stay.`,
       reply: () => [`It's the one out of your own cabin. It goes next to the saucer with the screws in it.`, { who: "sela", text: `Sela does the last screw up, and sits down against the wall. "They did not want the power," she says. "They only wanted to be warm."` },
         { who: "elias", text: `Elias takes the gray paint back to the stores. When he comes back, he has brought a cup.` }] }
+  },
+  // ─── SUN-TALK-AGAIN-01: the screens where you talk ───
+  // They cost the ship nothing, so there's no `row`. `at: "first"` puts a new one over the way out, which stays. Everything that each of them leads to is known already.
+  crew_walk: {
+    2: { key: "hello", instead: c => c.next === "empty_berths", when: everybodyEarly, next: "lead_prompt", affinity: { sela: 2, mira: 2, amara: 2, lena: 2 }, text: `Say hello to everybody. Don't stop.`,
+      reply: () => [`Mira doesn't wake up, so you put her coat over her. Amara gives you a cup to take to Sela. Sela gives you another one to take back.`,
+        { who: "lena", text: `Lena: You've been round all of them in half an hour. That's how a cold does it.` }] },
+    3: { key: "knocked", missing: true, instead: c => c.next === "empty_berths", when: () => everybodyEarly() && !isRecovered("tomas") && !isRecovered("jiro"), next: "lead_prompt", affinity: { amara: 5 }, trust: { amara: 2 }, text: `Find Amara's two. Knock on their doors.`,
+      reply: () => [`Nobody says "Come in," so you go in. There's a hymn book on the first bunk, with a seed catalog inside it. On the second there's a pencil, sharp at both ends, and a list of things to do on Tuesday.`,
+        { who: "amara", text: `Amara: Leave them made up, love. I've told them that supper's at six.` }] }
+  },
+  aftermath: {
+    2: { key: "pupil", instead: c => c.flag.said_months === "moved", drop: ["said_months"], alive: "lena", when: () => !!talkPupil(), trust: { lena: 4 }, text: `"Pick somebody, Lena. Start teaching them."`,
+      reply: () => [{ who: "lena", text: `Lena: I picked on the second day. I've been leaving a book open on the bench. ${crewFirstName(talkPupil())} is on page ninety, and thinks that I haven't noticed.` },
+        `That night there are two of them in medbay with the lamp on, putting stitches in a pillow. Lena has them all out again, and hands back the needle.`] },
+    3: { key: "nights", instead: c => c.flag.said_months === "moved", drop: ["said_months"], alive: "lena", affinity: { lena: 5 }, trust: { lena: 2 }, text: `"Go to bed, Lena. I'll take your nights."`,
+      reply: () => [{ who: "lena", text: `Lena: You can't tell a fever from a warm room.` }, `You sit in her chair in medbay for four nights, and nobody comes. On the fifth night she's in it, with a blanket. She has brought another chair.`] }
+  },
+  lena_dying: {
+    2: { key: "green", instead: c => c.flag.said_months === "outrank", drop: ["said_months"], alive: "lena", affinity: { lena: 4 }, text: `Ask what she'd like to see.`,
+      reply: () => [{ who: "lena", text: `"Something green," says Lena. "Outside, where nobody has watered it. I'd be very rude about it, and then I'd want to be left alone with it." She takes your pulse. It's a good one. She tells you so.` }] },
+    3: { key: "signs", instead: c => c.flag.said_months === "outrank", drop: ["said_months"], alive: "lena", trust: { lena: 5 }, text: `Ask what you should look for.`,
+      reply: () => [{ who: "lena", text: `"My hands," says Lena. "Then my balance. Then my temper, but you won't be able to tell." She waits to see if you'll laugh. You do, and she looks a good deal better for it.` }] }
+  },
+  // A Commander with a past of their own has other answers here (scenes-111.js to 114).
+  past_leak: {
+    2: { key: "names", instead: c => c.flag.past === "owned", when: () => !before(), alive: "elias", trust: { elias: 4 }, text: `Ask him for their names. Say them.`,
+      reply: () => [{ who: "elias", text: `Elias opens the folder, and holds it so that you can see. You read them both out. He waits for a moment, as if somebody might answer. "Nobody had said those aboard," he says. He shuts it again, and he does it quietly.` }] },
+    3: { key: "pages", instead: c => c.flag.past === "deal", when: () => !before(), alive: "elias", trust: { elias: 3 }, text: `"Leave me some blank pages."`,
+      reply: () => [{ who: "elias", text: `"What for?" says Elias. For whatever you do next, you tell him. He thinks it over, and then he counts four sheets into the back of the folder. He looks at you, and makes it six.` }] }
+  },
+  intimacy_window: {
+    2: { key: "ajar", at: "first", when: () => !state.flags.evening && !!doorCaller(), next: () => `bond_${doorCaller()}`, text: `Leave your own door open. See who comes.`,
+      reply: () => [`For an hour it's only boots, going by, and not slowing down. Then there's somebody who does.`, { who: doorCaller(), text: {
+        mira: `Mira: There's one chair in here. I've got two in engineering. I counted them before I came.`,
+        amara: `Amara: You've your door open, love. You'll have half the ship in. Come on up to mine, where it's warm.`,
+        sela: `Sela: I did not like to knock. It was open, so there was nothing to knock on. Will you come and sit with me?`,
+        lena: `Lena: You'll catch something, sitting in a draft. Come with me. I've got a hatch that shuts.` }[doorCaller()] }] },
+    3: { key: "watch", instead: c => c.next === "debt_notice", when: () => !state.flags.evening, alive: "elias", affinity: { elias: 5 }, trust: { elias: 3 }, text: `Take the night watch. Send Elias to bed.`,
+      reply: () => [{ who: "elias", text: `"Until when?" says Elias. Until the morning, you tell him. He looks along the corridor, at all those doors, and then at you. He's asleep before you've found his lamp.` },
+        `It's very quiet. Somebody laughs, once, behind one of the doors, and you log it.`] }
+  },
+  act2_tether_dock: {
+    2: { key: "rows", instead: c => c.flag.said_trays === "medbay", drop: ["said_trays"], alive: "tomas", when: () => !state.flags.trays_dead, affinity: { tomas: 5 }, text: `Have him show you round. Every row.`,
+      reply: () => [{ who: "tomas", text: `Tomas introduces you. "Beans," he says. "Beans. Those are beans as well. That one's a tomato, and it knows it." At the end of the last row he puts out a hand for the rail. There isn't one, so he gets you.` }] },
+    3: { key: "soil", instead: c => c.flag.said_trays === "thank", drop: ["said_trays"], alive: "tomas", when: () => !state.flags.trays_dead, affinity: { tomas: 4 }, text: `Take your gloves off. Put your hands in.`,
+      reply: () => [`It's cold, and it's wet, and it goes straight under your nails. When you look round, they're all in there with you, each at a tray, up to the wrists. Nobody has said a word.`,
+        { who: "tomas", text: `"That's the way to count them," says Tomas.` }] }
+  },
+  // Two answers in a first run, and a third here: the truth, from somebody else.
+  act2_tether_manifest: {
+    2: { key: "himself", at: "first", alive: "tomas", next: "act2_tether_truth", trust: { tomas: 5 }, text: `"You tell them, Tomas. I'll stand there."`,
+      reply: () => [{ who: "tomas", text: `"Standing up?" says Tomas. He looks at the drip, and then at his feet. "No, you're right. It isn't a thing to say lying down." He asks you for a comb.` }] },
+    3: { key: "grace", at: "first", alive: "tomas", next: "act2_tether_truth", trust: { tomas: 3 }, text: `"Say grace tonight. Read them the list."`,
+      reply: () => [{ who: "tomas", text: `"It's a long one, for a grace," says Tomas. "There are thirty-one in it." He thinks about that. "Well. They all got eaten, so somebody ought to have said it."` }] }
+  },
+  act3_reckoning_pattern: {
+    2: { key: "unstruck", instead: c => c.flag.said_hello === "going", alive: "mira", text: `Rub the line off his name. Then go.`,
+      reply: () => [`It comes off the board with your thumb. JIRO, it says, and the hours of his watch.`, { who: "mira", text: `Mira: That won't get him here any sooner.
+
+Then she does the last bit of it, where you'd missed.` }] },
+    3: { key: "tomashello", instead: c => c.flag.said_hello === "lights", aliveAll: ["tomas", "mira"], text: `"You answer him, Tomas. You know how."`,
+      reply: () => [`Tomas takes the switch for the outside lights. He does four, and a rest, and four, as slowly as a bell.`, { who: "tomas", text: `"Somebody did that for me," he says. "I was beginning to think that I'd made you all up."` },
+        { who: "mira", text: `Mira: He's stopped pushing. He's put both hands over his face, I'd think. I would.` }] }
+  },
+  act3_reckoning_cut: {
+    2: { key: "fed", instead: c => c.flag.said_charts === "charts", drop: ["said_charts"], aliveAll: ["jiro", "amara"], affinity: { jiro: 3, amara: 2 }, text: `Feed him first. He can talk and eat.`,
+      reply: () => [`Jiro eats standing up, with the first sheet in his other hand. "Day one," he says. Amara takes the spoon off him, and gives it back the right way up.`, { who: "amara", text: `Amara: Day one can wait for its turn, love. You've the soup of day nineteen in front of you.` }] },
+    3: { key: "dayone", instead: c => c.flag.said_charts === "charts", drop: ["said_charts"], alive: "jiro", affinity: { jiro: 5 }, text: `"Show me. Start at day one."`,
+      reply: () => [`He takes you through it on the deck of the corridor, sheet by sheet, until the supper bell. You follow about a third. You find that you can't nod at the wrong place, because he stops, and asks you why.`,
+        { who: "jiro", text: `Jiro: Nobody has ever asked for all of it.` }] }
+  },
+  list_lines: {
+    2: { key: "hiding", instead: c => c.flag.list_read === "way", alive: "mira", trust: { mira: 3 }, text: `"It's too long. What's it hiding?"`,
+      reply: () => [{ who: "mira", text: `Mira: That's what I say about reports. You cross out everything that anybody would like to hear, and you look at what's left.` }] },
+    3: { key: "half", instead: c => c.flag.list_read === "way", aliveAll: ["elias", "sela"], trust: { elias: 3 }, text: `"It's half of something. He had the rest."`,
+      reply: () => [{ who: "elias", text: `Elias: He had the bag. I've still got his form. He filled in all of it, except for "reason."` }] }
+  },
+  vess_boarding: {
+    2: { key: "logself", instead: c => c.flag.said_vess === "collar", drop: ["said_vess"], alive: "vess", affinity: { vess: 3 }, trust: { vess: 2 }, text: `"Log your own name. Under the living."`,
+      reply: () => [{ who: "vess", text: `The log is inside her suit. It takes her a while to find a page that hasn't got a list on it. VESS, she puts, and the hour. "There's a box for who to tell," she says. "I'm going to leave that one until after supper."` }] },
+    3: { key: "ourdead", instead: c => c.flag.said_vess === "collar", drop: ["said_vess"], alive: "vess", when: () => state.dead.length > 0, trust: { vess: 4 }, text: `Give her our dead to read.`,
+      reply: () => [{ who: "vess", text: `"${crewFirstName(state.dead[0])}," says Vess, and she writes it. "Have I got that right? How's it said?" You tell her. She says it until she has it. "I'll read yours after mine," she says. "You can have the night off."` }] }
+  },
+  ship_asks: {
+    2: { key: "guess", instead: c => c.flag.leave_to === "all", trust: { elias: -2, mira: 4 }, text: `Type: GUESS. THEN TELL US WHAT YOU GUESSED.`,
+      reply: () => [`Ship: I GUESS THAT YOU'D LIKE YOUR BREAKFAST.\n\nThe door of the galley opens.`, { who: "mira", text: `Mira: It's guessed right eleven times since then. It's told me about nine of them twice.` }, { who: "elias", text: `Elias: Doors as well? I'll sleep in my boots, then.` }] },
+    3: { key: "nearest", instead: c => c.flag.leave_to === "ask", trust: { elias: 3 }, text: `Type: ASK WHOEVER'S NEAREST. ONE YES WILL DO.`,
+      reply: () => [`Ship: AND IF NOBODY'S NEAR?\n\nThen it can wait, you type. It tells you that it's good at that.`, `By the evening it has a favorite. ${visibleLivingCrewCount() ? "Somebody has been saying yes with their mouth full since noon, and hasn't looked up once." : "It's you."}`] }
   }
 };
 const OTHER_KEYS = Object.values(OTHER_ORDERS).flatMap(at => Object.values(at).map(order => order.key));
@@ -130,12 +228,12 @@ function otherChoices(id, list) {
   if (!order || !Array.isArray(list) || order.when && !order.when()) return list;
   const find = by => by ? list.findIndex(byOrder(by)) : -1, at = find(order.instead) < 0 ? find(order.or) : find(order.instead), was = list[at];
   if (order.instead && !was) return list;
-  const { text, key, next, alive, aliveAll, trust, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...flagList("others"), key])].filter(Boolean).join("-") };
+  const { text, key, next, alive, aliveAll, trust, affinity, lean } = order, flag = { ...(was && was.flag), ...order.flag, others: [...new Set([...flagList("others"), key])].filter(Boolean).join("-") };
   for (const name of order.drop || []) delete flag[name];
   const made = { text, next: typeof next === "function" ? next() : next || was.next, flag, reply: order.reply() };
-  for (const [name, value] of Object.entries({ alive, aliveAll, trust, lean: lean || was && was.lean })) if (value) made[name] = value;
+  for (const [name, value] of Object.entries({ alive, aliveAll, trust, affinity, lean: lean || was && was.lean })) if (value) made[name] = value;
   if (!choiceHasItsPeople(made)) return list;
-  if (!was) return [...list, made];
+  if (!was) return order.at === "first" ? [...list.slice(0, -1), made, ...list.slice(-1)] : [...list, made]; // over the way out
   otherInsteadOf.set(made, was);
   return list.map((c, i) => i === at ? made : c);
 }
@@ -147,6 +245,7 @@ function otherRow(id, choice) {
 
 // ─── What's said of it later ───
 // At the end of the scene's own first paragraph, or `over` the whole of it.
+// SUN-TALK-AGAIN-01: or in the place of that paragraph ("for").
 const OTHER_LATER = {
   time_pass: [
     ["sleep", () => `Eight hours is still the rule. It's the only order of yours that nobody has ever argued with.`],
@@ -155,12 +254,28 @@ const OTHER_LATER = {
   transmission: [
     ["noon", () => `It's noon, and you're in the galley, and nobody has asked you anything for days. They just come.`, "over"],
     ["days", () => `Nobody has wanted to be in charge for a week now. Mira asks if she can have ten minutes of it.`, "over", () => isAlive("mira")]
+  ],
+  long_middle: [
+    ["names", () => `Most nights, at the end of his round, Elias stops and says two names, and you say them after him. Nobody has asked who they are.`, "", () => isAlive("elias")],
+    ["nights", () => `You've learned to tell a fever from a warm room. Lena says that it's nearly all there is to it.`, "", () => isAlive("lena")]
+  ],
+  act2_tether_manifest: [
+    ["pupil", () => `It wasn't Lena who found the vein. She'd held the lamp for ${crewFirstName(talkPupil())}, and said nothing, which is as good as a medal.`, "", () => isAlive("lena") && !!talkPupil()],
+    ["knocked", () => `There's a bunk waiting for him, made up, with a hymn book on it. He has asked who kept it. It was Amara, and you'd knocked.`, "", () => isAlive("amara")]
+  ],
+  act2_tether_truth: [
+    ["himself", () => `Tomas tells them himself, in the mess, on his feet, with his hair combed. You stand next to him. He was starving, he says, and he ate a third of the seed vault, and he wrote down every one. He puts the list up on the board, next to the rations.`, "for"],
+    ["grace", () => `Tomas says grace. It begins with Hokkaidō cold-line rice, and it goes on for some time. They're at the eleventh before anybody understands what it's a list of, and then nobody will pick up a spoon. It's a third of the seed vault, he tells them, and he ate it. He puts the list up on the board, next to the rations.`, "for"]
+  ],
+  faction_split: [
+    ["logself", () => `Vess has her log on her knee. There's a page in it for the living now, and she has had to turn over.`, "", () => isAlive("vess")],
+    ["ourdead", () => `At ten o'clock Vess reads out the dead, hers and then yours. Both of the kettles stop for it.`, "", () => isAlive("vess")]
   ]
 };
 function otherLater(id, raw) {
   for (const [key, line, where, when] of laterRound() ? OTHER_LATER[id] || [] : []) if (gaveOther(key) && typeof raw === "string" && raw !== ABSENT_CAST_TEXT && (!when || when())) {
     const at = raw.indexOf("\n\n");
-    raw = where === "over" || at < 0 ? `${line()}\n\n${raw}` : `${raw.slice(0, at)}\n\n${line()}${raw.slice(at)}`;
+    raw = where === "for" ? line() + (at < 0 ? "" : raw.slice(at)) : where === "over" || at < 0 ? `${line()}\n\n${raw}` : `${raw.slice(0, at)}\n\n${line()}${raw.slice(at)}`;
   }
   return raw;
 }
