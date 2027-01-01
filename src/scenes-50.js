@@ -85,8 +85,9 @@ registerScenes({
     get choices() {
       // No death to absolve: the cup, or her stay choice. The ledger is behind the stay, as always.
       if (!firstDeathOnYou()) {
-        if (!state.romance.amara) return amaraOwesChoices();
+        if (!state.romance.amara) return [...amaraOwesChoices(), ...crisisVisit("amara")]; // SUN-CRISIS-AFTER-01, src/scenes-101.js
         const c = amaraKeyAsked() ? amaraKeyChoices() : [ { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] } ];
+        c.push(...crisisVisit("amara"));
         if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
         return c;
       }
@@ -97,6 +98,7 @@ registerScenes({
       ];
       // SUN-ROMANCE-ARC-04 (L-050): a partner may stay past the light; her ledger is behind it.
       if (state.romance.amara) c.push({ text: "Stay, after she's put the lamp out.", next: "amara_page", tag: "private" });
+      else c.push(...crisisVisit("amara"));
       return c;
     }
   },

@@ -51,7 +51,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // G
   fresh(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true }); state.trust.sela = 90; state.affinity.sela = 90; state.romance.sela = true; state.promises.sela = "broken";
   const near = closestLiving(); say(near.away && near.who === "sela", "G: not turned away"); say(!/Sela[^.]* stood by you/.test(opinionEndingLine(near)), "G: " + opinionEndingLine(near));
-  fresh(); kill("lena", "her oxygen ran out"); say(/Voss[^\\n]*still says the name at supper/.test(buildYellowCircleText("living")), "G: the dead of The Yellow Circle");
+  fresh(); kill("lena", "her oxygen ran out"); say(/Lena[^\\n]*still says [^.]* at supper/.test(buildYellowCircleText("living")), "G: the dead of The Yellow Circle");
   fresh(); state.flags.lena_last_hour = true; remember("You counted Lena's cabinet with her, line by line, variance zero."); say(!endingShares("The Quiet Ship").here.some(l => /counting the cabinet/.test(l)), "G: the cabinet twice");
   fresh(); for (const who of ["rourke", "amara", "sela", "elias", "tomas", "jiro", "vess"]) kill(who, "his oxygen ran out"); say(!/Ask any of them/.test(buildEndingFooter([], "The Quiet Ship", { favored: "lena" })), "G: nobody to ask");
   return { wrong, said };

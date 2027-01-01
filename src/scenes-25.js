@@ -89,10 +89,11 @@ function factionStanding() {
 // room has come to, one thing that somebody brings up, how they are with you, and the question. The words of each telling are its own:
 // SUPPER_FIRST below, and TOLD_AGAIN and TOLD_THIRD in src/tellings-5-last-order.js.
 function supperText(w) {
-  const f = state.flags, near = closeSupper(), here = side => voicesFor(side).map(endingFirstName); // SUN-SECOND-READING-01
+  const f = state.flags, near = closeSupper(), here = side => supperSide(side).map(who => crew[who].first), paid = crisisPaid(); // SUN-SECOND-READING-01; SUN-CRISIS-AFTER-01: src/scenes-101.js
   // SUN-BLEAK-ENDING-HONESTY-01: only the living have a seat, and what they talk about is theirs.
   const future = here("future"), living = here("living"), both = future.length && living.length;
-  const one = nowAtSupper(), saying = side => w.order[side].find(k => isAlive(k) && k !== one) || w.order[side].find(isAlive), speaks = side => { const who = saying(side); return who ? `${crew[who].first}: ${w.says[who]}\n\n` : ""; };
+  const one = nowAtSupper(), order = side => w.order[side].filter(who => isAlive(who) && !(paid && paid.who === who)), saying = side => order(side).find(who => who !== one) || order(side)[0];
+  const speaks = side => { if (paid && paid.side === side) return `${crew[paid.who].first}: ${paid.say}\n\n`; const who = saying(side); return who ? `${crew[who].first}: ${w.says[who]}\n\n` : ""; };
   let t = `${w.open({ near, both, few: visibleLivingCrewCount() <= 4 })} ${w.seats({ near, future, living })}\n\n${speaks("future")}${speaks("living")}`;
   // SUN-RECAP-HONESTY-01: a vault choice says which way the ship went, so the lean is not said as well.
   t += `${w.room[f.vault_sacrifice] || w.room[{ future: "leansVault", living: "leansCrew" }[ideologyShape()]] || w.room.even}\n\n`;
@@ -106,7 +107,7 @@ function supperText(w) {
   else if (standing && (state.cohesion <= 0 || leftStandingLine() || !heavy)) t += `${standing}\n\n`;
   else t += supperTrim(asides);
   if (one === "mira") t += `${ownNow("mira")}\n\n`;
-  return t + (isAlive("mira") ? `Mira: ${near ? w.asks.near : w.asks.mira}` : isAlive("vess") ? `Vess: ${w.asks.vess}` : w.asks.nobody);
+  return t + (isAlive("mira") ? `Mira: ${paid && paid.who === "mira" ? paid.say : near ? w.asks.near : w.asks.mira}` : isAlive("vess") ? `Vess: ${w.asks.vess}` : w.asks.nobody);
 }
 const supperLovers = () => ["mira", "lena"].some(who => state.romance[who] && isAlive(who)) || !!state.romance.amara_tomas && isAlive("amara") && isAlive("tomas");
 function supperFavorite() { const fav = favoritism(); return fav && crew[fav.favored] && isAlive(fav.favored) ? crew[fav.favored].first : ""; }
@@ -178,6 +179,7 @@ function lastTableText() {
   const cold = name ? `You've both got your coats on, because the power went to the vault.` : `You've got your coat on, because the power went to the vault.`;
   let t = name ? `There's one kettle on in the galley, and there are two cups. ${name} has put them on the same table.\n\nAll the other chairs are still out. It would take ten minutes to stack them. Neither of you has said so.\n\n`
     : `There's one kettle in the galley, and one cup. You still look round before you sit down.\n\nAll the other chairs are out. It would take ten minutes to stack them.\n\n`;
+  t += crisisLastTable(); // SUN-CRISIS-AFTER-01, src/scenes-101.js
   if (sac === "future") t += `${cold}\n\n`;
   else if (sac === "living") t += `It's warm in here. You took that from the vault, for the people who used to fill the room.\n\n`;
   return t + (name ? `${name} looks at you over the top of a cup. Whatever you say next, that's the whole crew that is going to hear it.\n\nSo what do you say?` : `Whatever you say next, nobody is going to hear it. You find that you want to get it right all the same.\n\nSo what do you say?`);
@@ -269,7 +271,7 @@ registerScenes({
       { who: "jiro", say: "What would you do?", answer: "Jiro: I'd write it down, whichever it was. People can live with a number. They can't live with a shrug." },
       { who: "elias", say: "What would you do?", answer: "Elias: The vault. I'd say it once, out loud, and I'd expect nobody to talk to me for a week." },
       { who: "lena", say: "And you, Lena?", answer: "Lena: Us. You can't carry a vault with nobody left to do the lifting." }
-    ].filter(one => isAlive(one.who)); return isAlive("mira") || isAlive("jiro") ? ask.filter(one => ["mira", "jiro"].includes(one.who)) : ask; },
+    ].filter(one => isAlive(one.who) && (crewLean[one.who] === "swing" || supperSide(crewLean[one.who]).includes(one.who))); return isAlive("mira") || isAlive("jiro") ? ask.filter(one => ["mira", "jiro"].includes(one.who)) : ask; },
     get choices() { return nearlyAlone() ? lastTableOrders() : [
       { text: "Call everybody together, and have it out.", next: "reckon_public", effects: { cohesion: -3, integrity: -2 }, lean: { living: 2 }, requires: { cohesion: { min: 25 }, survivors: { min: 4 } }, flag: { reckon: "public" }, reply: [`The call goes out on the open channel: common area, end of shift, all hands. Nobody acknowledges it. Nobody needs to.`, { who: "elias", text: `Elias: Even this one's a crowd, Commander. I'll take the hatch. You sit near it.` }] },
       { text: "No talk of it. Keep everybody working.", next: "reckon_suppress", effects: { cohesion: 1, supplies: -2, integrity: 2 }, requires: { supplies: { min: 2 } }, flag: { reckon: "suppress" }, reply: [`You post the next duty roster and nothing else. The work gets done on time. Who trades shifts with whom starts telling its own story, and you let it.`, { who: "mira", text: `Mira: I've signed for my section. I've put FAULT DEFERRED, NOT CLEARED under it.` }] },
@@ -279,6 +281,6 @@ registerScenes({
       { text: "Let them talk about the people they've lost.", next: "sun_payoff", effects: { cohesion: 4 }, flag: { reckon: "memory", said_room: "open" }, lean: { living: 1 }, reply: [`You put a sheet of paper up by the galley door, with a pencil on a string. Anybody can write down the people they've lost, in their own words, and nobody is to change a line of it.`, { who: "tomas", text: `Tomas reads the top of the sheet twice. Then, under it, he writes the first name himself.` }, ...reckonNames()] },
       supperTruthOrder({ text: "Tell them everything: the planet, the odds, what's left.", next: "reckon_truth", effects: { cohesion: 1 }, flag: { reckon: "truth" }, lean: { living: 1 }, reply: [`You decide to give them all of it, and you spend a shift writing it down first, so nothing gets rounded off in the telling.`, { who: "jiro", text: `Jiro: I've crossed out one word, and it's APPROXIMATELY. You have the number. Use it.` }] }), // SUN-LAST-SUPPER-01
       ...roomsSupperChoices() // SUN-REBUILD-SHIP-01
-    ]; }
+    ].map(crisisSided); } // SUN-CRISIS-AFTER-01
   },
 });

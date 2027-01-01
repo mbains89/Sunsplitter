@@ -73,27 +73,35 @@ const LEFT_LINES = {
   amara: f => ({
     beer: `The barrel that drowned Amara's fire has been turned over, and people sit on it. "That was for the landing," she says. "Mind your language near it."`,
     woke: `Amara has washed every blanket that went on her fire. They're folded, and they've each got somebody's name on.`,
-    space: `There's a loop of rope by the seedling shelves now. "For the next time you open the wall on me," says Amara.` })[f.wire] ||
+    space: `There's a loop of rope by the seedling shelves now. "For the next time you open the wall on me," says Amara.`,
+    flood: `Amara's seedlings are up again, in the laundry. "They smell better than you do," she says.`,
+    mattress: `Amara asks how you're sleeping. She has asked every day since the fire. It's a good mattress, and there are still some beans in it.` })[f.wire] ||
     (isWary("amara") ? `"Commander," says Amara, as you go past. She doesn't call you anything else now.` :
       ["cut", "self"].includes(f.crisis) ? `Amara is telling somebody how you got her out of the lower ring. You've got taller in it.` : `"There you are, love," says Amara. She had been about to go and look for you. She'd never say so.`),
   jiro: f => ({
     his: `"Ninety meters," says Jiro, when he sees you. It's how he says hello now.`,
     checked: `Jiro gives you tonight's position. Somebody else has put their initials on it. He asked them to.`,
     burned: `Jiro has worked out what that burn cost, in cups of tea. He tells you. He doesn't sound sorry.`,
-    list: `Jiro has shown you the list of what he gets wrong. There's a new line at the end of it. It says SLEEP.` })[f.rounded] ||
+    list: `Jiro has shown you the list of what he gets wrong. There's a new line at the end of it. It says SLEEP.`,
+    crates: `There are four empty crates next to Jiro's desk. He has painted a number on each, for next time.`,
+    eyes: `Jiro has cleaned the window in the nose. He looks out of it before he does his numbers, and he stays too long.` })[f.rounded] ||
     (isWary("jiro") ? `Jiro gives you the position, and then how far out it might be. He used to tell you what he thought, as well.` : `Jiro has the position for you, on a card. There's a small tick in the corner. He tells you that it's a good one.`),
   sela: f => hourAskedSela() ? `Sela said the names at yellow, and you weren't there. "I left a gap," she tells you, "in the place where you would stand."` :
     ({
       held: `"The Commander held the light," Sela is telling somebody. "I did the difficult part."`,
       sent: `Sela has mended a lamp that nobody asked her to mend. She puts it down in front of you, lit, and she goes.`,
       moved: `Sela has counted row seven again. "None lost," she tells you. She says it every night.`,
-      hands: `Sela wants something held, and she asks for it in front of everybody. "It was not so bad," she reminds you.` })[f.red_light] ||
+      hands: `Sela wants something held, and she asks for it in front of everybody. "It was not so bad," she reminds you.`,
+      ice: `Sela brings you a glass of water, with ice in it. "It was round row six," she says. "I have drunk some. I am well."`,
+      shared: `Row six and row seven each have a relay now. Sela has tied a thread between the two. "They were sad to be parted," she says.` })[f.red_light] ||
     (isWary("sela") ? `Sela looks at you for a long time. "No," she says, though you hadn't asked her anything.` : `"I have a question for you," says Sela. "I was going to wait. Then I found that I did not want to."`),
   vess: f => ({
     talked: `The radio clicks, and Vess stops talking. It was only the kettle. "I knew that," she tells you.`,
     burned: `Vess has turned the radio up again, by one notch. She tells you which notch.`,
     arm: `There's a drawing of the cargo arm on the hatch. Vess has written ON LOAN under it.`,
-    word: `"Good night, Sugarplum," you say to Vess. She looks to see who heard. Nobody did.` })[f.good_night] ||
+    word: `"Good night, Sugarplum," you say to Vess. She looks to see who heard. Nobody did.`,
+    paid: `The rest of the receipt has come. Vess has put it up by the hatch, all nine pages. KETTLE, it says, near the end. ONE. THANK YOU.`,
+    tow: `At ten o'clock Vess says good night to each of you, by name. "Before anything else does," she says.` })[f.good_night] ||
     (isWary("vess") ? `Vess has logged where you were for your hour off. That's all that she says about it.` : `Vess has logged where you were for your hour off, with the time. Under that she's put: FORGIVEN, NINETEEN-FORTY.`)
 };
 // Her names are said whether you come or not, so she says if you didn't. Only when she asked you.
@@ -102,7 +110,8 @@ const LEFT_SHOWN = 2, LEFT_ENTRIES = 3; // on a screen that already opens with a
 // How one of them is now (ownNow) has one line at the supper. It goes to whoever has had nothing of you since the late crisis, if it can.
 function nowAtSupper() {
   if (ownNow(state.flags.supper_now)) return state.flags.supper_now;
-  const due = who => { const had = hoursHad(who); return had ? !!had.late * 1000 + had.all : 0; };
+  const paid = (crisisPaid() || {}).who; // SUN-CRISIS-AFTER-01: they have something else to say there
+  const due = who => { const had = hoursHad(who); return (had ? !!had.late * 1000 + had.all : 0) + (who === paid ? 1e6 : 0); };
   return CREW_ORDER.filter(who => who !== "mira" && ownNow(who)).sort((a, b) => due(a) - due(b))[0] || (fileFactionLine() || !ownNow("mira") ? "" : "mira");
 }
 // Those who've had nothing of you since the late crisis, the hour off included, and aren't the supper's one.
@@ -110,7 +119,12 @@ function leftOwed(until) {
   if (nearlyAlone() || !state.flags.junctionChoice || crewWasAt("final_choice")) return [];
   return CREW_ORDER.filter(who => LEFT_LINES[who] && isAlive(who) && !withYou(who) && who !== nowAtSupper() && state.flags.junctionChoice !== who)
     .map(who => ({ who, had: hoursHad(who, until) })).filter(({ had }) => had && !had.late).sort((a, b) => a.had.all - b.had.all).slice(0, LEFT_SHOWN)
-    .map(({ who }) => ({ who, text: LEFT_LINES[who](state.flags) }));
+    .map(({ who }) => ({ who, text: LEFT_LINES[who](state.flags), ...leftHour(who) }));
+}
+// SUN-FREE-TIME-RETURNS-01: somebody who has nothing to say but how you two stand has the last hour that you spent with them instead (src/hang-back.js).
+function leftHour(who) {
+  const word = LEFT_LINES[who](state.flags) === LEFT_LINES[who]({}) && !(who === "sela" && hourAskedSela()) && hangBackNext(who);
+  return word ? { word, text: smallLine(word).text } : {};
 }
 // Under the answer to what came before: the first of them at the ship's answer (reply_ready), when that's straight after the hour, and the other at
 // the supper. Otherwise both at the supper, as far as there's room.
@@ -120,5 +134,7 @@ function tellLeftOwed(at) {
   if (at !== "reply_ready" && nowAtSupper()) state.flags.supper_now = nowAtSupper();
   const early = at !== "reply_ready" && hour >= 0 && entries.findIndex(entry => entry.s === "reply_ready") > hour && leftOwed("reply_ready")[0];
   const room = at === "reply_ready" || early ? 1 : Math.max(1, LEFT_ENTRIES - said.length);
-  pendingChoiceReply = [...said, ...leftOwed().filter(line => !early || line.who !== early.who).slice(0, room)];
+  const told = leftOwed().filter(line => !early || line.who !== early.who).slice(0, room);
+  told.forEach(({ word }) => { if (word) hangBackTold(word); });
+  pendingChoiceReply = [...said, ...told.map(({ who, text }) => ({ who, text }))];
 }
