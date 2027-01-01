@@ -9,6 +9,7 @@
 // Also here: who gets out first at the lower ring is asked again in those two runs, where a first run is told of it (settledHere, big-orders.js). The other half
 // of the change is in shorter-run.js: every second run has another early emergency in the place of the last drum.
 // SUN-TALK-AGAIN-01: the screens where you talk have one too.
+// SUN-ALARM-AGAIN-01: and the four emergencies of scenes-148.js, with values of their own: wire ("flood" | "mattress"), rounded ("crates" | "eyes"), red_light ("ice" | "shared"), good_night ("paid" | "tow").
 // STATE WRITES, by choice: others (the keys of those given, joined with "-"), priority ("sleep" | "count"), signal ("answer" | "light"), and what the order it replaces writes.
 
 function laterRound() { return bigRun() && ["2", "3"].includes(state.flags.round); }
@@ -112,7 +113,7 @@ const OTHER_ORDERS = {
   },
   // SUN-CHANGE-PLACES-01: the same argument, from the other chair. What comes of it: change_places (scenes-26.js).
   faction_split: {
-    3: { key: "places", instead: c => c.flag.reckon === "public" && !c.flag.side, row: [-2, 12, -6], aliveAll: ["lena", "elias"], next: "change_places", text: `Change places. Argue for the other side.`,
+    3: { key: "places", instead: c => c.flag.reckon === "public" && !c.flag.side, row: [-2, 12, -6], aliveAll: ["lena", "elias"], when: () => supperSide("future").includes("elias"), next: "change_places", text: `Change places. Argue for the other side.`,
       reply: () => [`Nobody moves. Then somebody picks up a bowl, and then they all do. It takes some time, because there's a coat on the back of every chair.`] }
   },
   sun_payoff: {
@@ -268,6 +269,46 @@ Then she does the last bit of it, where you'd missed.` }] },
       reply: () => [`Ship: ONE. TWO. THREE.\n\nIt does all ten of them, and it doesn't hurry.`, { who: "elias", text: `Elias has been counting with it, under his breath. "That's what I had left on the clock," he says. "It's long. I'd forgotten how long it is."` }, `Ship: THANK YOU. I'LL KNOW NEXT TIME.`] },
     3: { key: "wecame", instead: c => c.flag.order_by === "told", alive: "elias", lean: { living: 1 }, text: `Type: NOBODY ELSE. BUT WE CAME.`,
       reply: () => [`Ship: I KNOW. I COUNTED YOU IN.\n\nThere's a long gap. The square blinks.`, `Ship: I'VE BEEN KEEPING THEIR CABINS A LITTLE WARM. I'LL STOP. MAY I KEEP YOURS WARM?`, { who: "elias", text: `Elias: Say yes to it, Commander.\n\nHe has both hands on the hatch. He takes them off.` }] }
+  },
+  // SUN-VESS-AGAIN-01: Vess on the radio, and the last long message.
+  left_vess: {
+    2: { key: "roll", instead: c => c.flag && c.flag.left_vess === "silent", flag: { left_vess: "told" }, lean: {}, text: `Everybody says their name to her. Then you tell her no.`,
+      reply: () => [`You hold the microphone, and you go round with it. They each say it clearly, as you would to somebody who was writing it down. She is. You can hear the pen.`, `Then it's you, and after that there's the other thing.`] },
+    3: { key: "talkfirst", instead: c => c.flag && c.flag.left_vess === "told", text: `Talk with her first. Then tell her no.`,
+      reply: () => [`She hasn't asked about you, and you tell her all the same: what there is to eat, and what the heating's like, and who sings. There's nothing for so long that you check the light. "Go on," says the radio. So you go on, for most of the forty minutes.`] }
+  },
+  vess_transmission: {
+    2: { key: "ournames", instead: c => c.flag && c.flag.vess_logs === "sent", alive: "vess", affinity: { vess: 4 }, trust: { vess: 3 }, text: `Send them, with our names after.`, remember: "Vess sent all six years of her logs through the last long-range window, and the names of this crew went after them.",
+      reply: () => [`Hers go first, in the order that she lost them. Then all six years. There are nine seconds left at the end, and she reads your crew into it, very fast, and you last of all.`,
+        { who: "vess", text: `The light goes out. "That's the first list I've read where people are still using the names," says Vess. She stays where she is for a bit. "Good night, Commander."` }] },
+    3: { key: "second", instead: c => !(c.flag && c.flag.last_tx_spent), alive: "vess", affinity: { vess: 4 }, text: `Read them yourself. Keep the message.`,
+      reply: () => [`She'd wanted there to be two people who'd read them. So you sit down and start. The first year is mostly valves. On page ninety the cook says something about the soup, and you laugh out loud.`,
+        { who: "vess", text: `Vess has her hand over her mouth. "I've been waiting six years for somebody to get to that one," she says.` }] }
+  },
+  // SUN-ALARM-AGAIN-01: the four emergencies that are somebody's own mistake (scenes-148.js). Each order writes a value of its own, and last-hour.js has its line.
+  wire: {
+    2: { key: "flood", instead: c => c.flag.wire === "shut", row: [2, 6, -10], alive: "amara", flag: { wire: "flood" }, trust: { amara: 4 }, text: `Flood the bay with laundry water.`, remember: "Amara had taken the wire off the fire alarm. You put the fire out with the laundry water.",
+      reply: () => [`It comes up to your knees, and it's gray. The fire goes out. The seedlings float off down the corridor in their trays, one behind another.`, { who: "amara", text: `"They'll taste of soap," says Amara. She's already wading after them.` }] },
+    3: { key: "mattress", instead: c => c.flag.wire === "space", row: [-6, 8, -2], alive: "amara", flag: { wire: "mattress" }, trust: { amara: 5 }, affinity: { amara: 3 }, text: `Block the duct with your mattress.`, remember: "Amara had taken the wire off the fire alarm. You kept the fire out of the duct with your own mattress.",
+      reply: () => [`Yours is the nearest. You both lean on it. It smolders, and the wall behind it buckles, and it holds until there's nothing left in there to burn.`, { who: "amara", text: `"Where will you sleep?" says Amara. She's black to the elbows. "I've a spare. It has beans in it."` }] }
+  },
+  rounded: {
+    2: { key: "crates", instead: c => c.flag.rounded === "burned", row: [2, 4, -8], alive: "jiro", flag: { rounded: "crates" }, affinity: { jiro: 3 }, text: `Throw the full crates out ahead.`, remember: "Jiro rounded a number, and the ship flew into ice. You threw thirty crates out ahead of her, and they hit it first.",
+      reply: () => [`Thirty of them go out in front of her, like dogs. Whatever they hit, she doesn't.`, { who: "jiro", text: `Jiro counts the flashes. "Twenty-six," he says. "So four of them are still out there. They're better at this than I am."` }] },
+    3: { key: "eyes", instead: c => c.flag.rounded === "checked", row: [-7, 12, 0], alive: "jiro", flag: { rounded: "eyes" }, trust: { jiro: 4 }, affinity: { jiro: 6 }, text: `Put down the chart. Look outside.`, remember: "Jiro rounded a number, and the ship flew into ice. The two of you steered her through it by eye.",
+      reply: () => [`There's a window in the nose that nobody uses. You kneel at it, side by side. Jiro says left, and the ship goes left. He's late twice.`, { who: "jiro", text: `Then it's clear, and neither of you gets up. "I haven't looked out for a year," says Jiro. "There's such a lot of it."` }] }
+  },
+  red_light: {
+    2: { key: "ice", instead: c => c.flag.red_light === "sent", row: [0, 6, -7], alive: "sela", flag: { red_light: "ice" }, trust: { sela: 6 }, affinity: { sela: 3 }, text: `Pack the row in drinking ice.`, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You packed the row in the drinking ice while she did it.",
+      reply: () => [`There's a month of water in the cold store, in blocks. You carry it, and Sela packs it round the trays as if they were fish. It buys her an hour.`, { who: "sela", text: `She uses fifty minutes. The lamp goes green. "You did not ask me why," says Sela. "I had an answer ready."` }] },
+    3: { key: "shared", instead: c => c.flag.red_light === "moved", row: [-7, 6, 0], alive: "sela", flag: { red_light: "shared" }, trust: { sela: 4 }, affinity: { sela: 5 }, text: `Share row seven's relay, by turns.`, remember: "Sela hid a red lamp in the vault, and tried to mend it alone. You ran two rows on one relay until the morning.",
+      reply: () => [`Row seven has the same part, and there it's working. So you take it out, and you put it back, every ten minutes, until the morning. The lights on the rest of the deck don't like it.`, { who: "sela", text: `"It is like feeding twins," says Sela. By then the old one is mended, and she's smiling at it.` }] }
+  },
+  good_night: {
+    2: { key: "paid", instead: c => c.flag.good_night === "burned", row: [2, 4, -9], alive: "vess", flag: { good_night: "paid" }, trust: { vess: 3 }, affinity: { vess: 2 }, text: `Pay it off in spare parts.`, remember: "Vess said good night to a salvage drone until it came for the ship. You paid it in spare parts, and it gave you a receipt.",
+      reply: () => [`They go out of the lock in a net: copper, and two pumps, and a kettle by mistake. The claw opens, to count them. RECEIPT FOLLOWS, says the radio.`, { who: "vess", text: `It follows for six minutes. "Well, it's honest," says Vess. She has some color back.` }] },
+    3: { key: "tow", instead: c => c.flag.good_night === "arm", row: [-8, 10, 2], alive: "vess", flag: { good_night: "tow" }, affinity: { vess: 5 }, trust: { vess: 3 }, text: `Ask it for a tow.`, remember: "Vess said good night to a salvage drone until it came for the ship. You asked it for a tow, and it towed you all night.",
+      reply: () => [`You ask it yourself, into her microphone. It thinks about it. TOWING, says the radio. It pulls you the right way for nine hours, and everything creaks, and everybody sleeps in their boots.`, { who: "vess", text: `Then it lets go. NINE HOURS, says the radio. NO CHARGE FOR FRIENDS.\n\nVess: Friends. Well. I've had worse.` }] }
   },
   aboard_alarm: {
     2: { key: "sock", instead: c => c.flag.aboard_alarm === "laugh", flag: { aboard_alarm: "sock" }, text: `"Nail up the sock. As a warning."`,

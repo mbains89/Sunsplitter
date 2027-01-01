@@ -1,6 +1,6 @@
 // SUN-LIVE-COPY-01: the files that go to the live site, without the notes written for whoever works on the code.
 //
-//   node scripts/build-live-copy.mjs <empty folder> [commit]
+//   node scripts/build-live-copy.mjs <empty folder> [commit] [--notes]
 //
 // The repository stays as it is written, and still runs as it is: this is only for a deploy (Manraj, 2026-12-30, L-101 and L-102).
 // Taken out of src/, css/ and sw.js: comments, and the spaces that lines begin with. No name, string or line of the story is
@@ -61,7 +61,8 @@ export function joinStyles(page, read) {
   return joined;
 }
 
-export function buildLiveCopy(target, commit = "HEAD") {
+// notes: a copy for whoever tests the game, with the notes button on every screen (SUN-PLAY-NOTES-01). Never for the live site.
+export function buildLiveCopy(target, commit = "HEAD", notes = "") {
   if (existsSync(target) && readdirSync(target).length) throw new Error(`${target} is not empty`);
   mkdirSync(target, { recursive: true });
   const tar = execFileSync("git", ["archive", commit, ...LIVE], { cwd: ROOT, maxBuffer: 2 ** 30 });
@@ -75,16 +76,17 @@ export function buildLiveCopy(target, commit = "HEAD") {
   for (const file of files) rmSync(join(target, file));
   writeFileSync(join(target, "src/game.js"), code);
   for (const file of readdirSync(join(target, "css"))) change(join("css", file), lightStyle);
-  writeFileSync(join(target, "index.html"), joinStyles(page, file => readFileSync(join(target, file), "utf8")));
+  const styled = joinStyles(page, file => readFileSync(join(target, file), "utf8"));
+  writeFileSync(join(target, "index.html"), notes ? styled.replace("</head>", () => `<meta name="play-notes" content="${notes}">\n</head>`) : styled);
   // Netlify's own builds are switched off by this line; a deploy that somebody asked for must not be.
   change("netlify.toml", text => text.replace(/^ *ignore = .*\n/m, ""));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   runWithParser();
-  const [target, commit = "HEAD"] = process.argv.slice(2);
+  const notes = process.argv.includes("--notes"), [target, commit = "HEAD"] = process.argv.slice(2).filter(word => word !== "--notes");
   if (!target) throw new Error("say which empty folder it goes in");
-  buildLiveCopy(resolve(target), commit);
+  buildLiveCopy(resolve(target), commit, notes ? execFileSync("git", ["rev-parse", "--short=8", commit], { cwd: ROOT, encoding: "utf8" }).trim() : "");
   const size = folder => readdirSync(folder).reduce((sum, file) => sum + statSync(join(folder, file)).size, 0);
   console.log(`live copy of ${commit} in ${target}: src and css ${Math.round((size(join(target, "src")) + size(join(target, "css"))) / 1024)} KB, were ${Math.round((size(join(ROOT, "src")) + size(join(ROOT, "css"))) / 1024)} KB`);
 }

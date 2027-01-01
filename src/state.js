@@ -413,6 +413,8 @@ function eventHandoff(id) {
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
+// SUN-FREE-TIME-RETURNS-01: the same for the hours with a friend (said_<the first word of the scene>, src/hang-back.js; some open a button the next time), and said_outside
+//   ("talk" | "hush") and said_seat ("air" | "read"), which the table reads together with outside_with and tug_with.
 // SUN-WEAKEST-TEN-01: tomas_asker (who had asked Tomas if you'd come for them; written by tomas_break, read by `hatch` in src/small-answers.js),
 //   breath_list ("torn" | "left"; the list by the mask locker, beside breath_word; read by breath_after), meal_watch (who was due on watch at
 //   warmth_meal) and said_winch ("held" | "let"), which the table reads together with said_meal and tether_hand_<who>. They change no outcome.

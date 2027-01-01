@@ -190,11 +190,12 @@ function hangSay(who) {
   state.flags.hang_now = [...said, `${who}.${row ? row[0] : "none"}`].join("-");
 }
 // The hours from before this (src/scenes-42.js) are also a first evening, when there is hardly a run to speak of yet.
-function laterHangSay(who) { if (state.flags.vault_sacrifice && isAlive(who)) hangSay(who); }
+// What you did in your last hour with them comes before all of it (src/hang-back.js, SUN-FREE-TIME-RETURNS-01).
+function laterHangSay(who) { if (isAlive(who) && !hangBackSay(who) && state.flags.vault_sacrifice) hangSay(who); }
 function isHangNow(value) { return typeof value === "string" && value.length < 2000 && /^[a-z]+\.[a-z]+(-[a-z]+\.[a-z]+)*$/.test(value); }
 function hangNow(who) {
   const key = (flagList("hang_now").filter(entry => entry.startsWith(`${who}.`)).pop() || "").split(".")[1], row = [...HANG_NOW[who], ...(LOVE_NOW[who] || [])].find(([id]) => id === key); // LOVE_NOW: src/love-again.js
-  if (!row) return "";
+  if (!row) return hangBackLine(key);
   return row[2].replace("NAME", crewFirstName(lastLost() || ""));
 }
 // The text of a visit with that in front of it, or behind its first paragraph where that says where you are (`after`).
@@ -210,6 +211,6 @@ function hangoutScene(id, who, image, text, answers, after) {
   return {
     image, text: () => withHangNow(who, hangoutAgain(id) ? HANG_AGAIN[id][0] : text, after),
     onEnter: () => { if (!isAlive(who)) return "lives_back"; laterHangSay(who); },
-    get choices() { return (hangoutAgain(id) ? HANG_AGAIN[id][1] : answers).map(([button, reply, affinity, trust, remember]) => ({ text: button, next: "lives_back", effects: { cohesion: 1 }, affinity: { [who]: affinity }, trust: { [who]: trust }, remember, reply: [{ who, text: typeof reply === "function" ? reply() : reply }] })); }
+    get choices() { return [...(hangoutAgain(id) ? HANG_AGAIN[id][1] : answers), ...hangMore(id)].map(([button, reply, affinity, trust, remember], at) => ({ text: button, next: "lives_back", ...hangBackFlag(id, at), effects: { cohesion: 1 }, affinity: { [who]: affinity }, trust: { [who]: trust }, remember, reply: [{ who, text: typeof reply === "function" ? reply() : reply }] })); }
   };
 }
