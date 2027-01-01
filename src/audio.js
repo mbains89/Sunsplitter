@@ -107,7 +107,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   romance_sela_1 romance_amara_tomas romance_amara_tomas_sex pursuit_mira pursuit_mira_sex pursuit_amara
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
-  prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
+  prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page amara_page_reply
   landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour baths_slow lead_tonight`.trim().split(/\s+/));
 // A date, an hour in the baths, the first time the two of you stand too near: the same tune, kept down.
 const SOUND_DATE_SCENES = new Set(`date_lena date_mira date_amara date_sela date_vess bath_lena bath_mira bath_amara bath_sela bath_vess
