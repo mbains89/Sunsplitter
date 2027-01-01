@@ -134,13 +134,16 @@ function renderMemoryNight(night, remembers) {
 // SUN-LATE-BOAT-PAYS-01: the same after a run, on a page of its own, with what the run walked past. There's no page once it is known
 // what happened, but for the time that the answer is found.
 const NIGHT_LEAD = "Something tore the docking ring open, and Marcus Rourke died of it. Nobody aboard knows what it was.";
+// SUN-LATER-UPDATE-03: after door six somebody aboard does know, whether or not the question has been answered here.
+const NIGHT_LEAD_SEEN = "Something tore the docking ring open, and Marcus Rourke died of it. You've been down to door six, and now you know what it was.";
+let nightSaidAfter = ""; // the run after which the question was answered, so that the page doesn't go away under the answer
 const NIGHT_ON = "You'll know that, the next time you wake up here.";
 function renderRemainsNight(night, remembers) {
   const part = name => document.getElementById(`remains-night-${name}`);
   if (!part("lead")) return;
   const f = state.flags || {}, now = nightList(f.night_found), met = nightList(f.night_met).filter(id => !now.includes(id));
-  const shown = remembers && shipMemoryLastIsThisRun() && (night.found.length > 0 || met.length > 0) && !(nightSolved(night) && nightEnough(nightList(f.night_known)));
-  part("lead").textContent = shown ? NIGHT_LEAD : "";
+  const shown = remembers && shipMemoryLastIsThisRun() && (night.found.length > 0 || met.length > 0) && !(f.night_door === "told" && !now.length && !met.length) && !(nightSolved(night) && nightEnough(nightList(f.night_known)) && nightSaidAfter !== shipMemoryRunPrint());
+  part("lead").textContent = !shown ? "" : ["arrived", "crew", "lit"].includes(f.night_door) ? NIGHT_LEAD_SEEN : NIGHT_LEAD;
   // What this run found stands over the question, and what the runs before it found under the answers, so that the question is in sight on a phone.
   paintNight("remains-night", night, shown && night.found.length > 0, now);
   memoryBoardClear(part("before"));
@@ -175,11 +178,13 @@ function paintNight(at, night, shown, only = night.found) {
   picture.src = NIGHT_IMAGE;
   picture.alt = "The ship from outside, with the docking ring torn open.";
   part("verdict").appendChild(picture);
-  for (const line of NIGHT_ACCOUNT) part("verdict").appendChild(memoryBoardElement("p", "", line));
+  const over = at === "remains-night" && state.flags.night_door === "arrived"; // the heaters have gone off
+  for (const line of over ? NIGHT_ACCOUNT.slice(0, -1) : NIGHT_ACCOUNT) part("verdict").appendChild(memoryBoardElement("p", "", line));
 }
 
 function answerMemoryNight(answer, at = "memory-night") {
   shipMemoryAnswerNight(answer);
+  if (at === "remains-night") nightSaidAfter = shipMemoryRunPrint();
   renderMemoryBoard(at === "memory-night" ? memoryBoardOrigin : "what-remains");
   const button = document.getElementById(`${at}-${answer}`);
   if (button && typeof button.focus === "function") button.focus({ preventScroll: true });

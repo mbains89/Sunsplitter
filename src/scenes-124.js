@@ -83,7 +83,7 @@ Her face is about four inches away.
 
 Mira: Nobody else knows that she does that. Did you like it?`,
     kiss: [`Kiss her.`, `She holds perfectly still for about a second. Then she doesn't.`, `Mira: I had that down for the fourth date.\n\nShe's out of breath, and pleased.\n\nMira: We're ahead of schedule.`],
-    again: `Mira: I've kissed you before. That one had music. I'll have to log it separately.\n\nShe's out of breath, and pleased.`,
+    again: `Mira: I've kissed you before. This one had music. I'll have to log it separately.\n\nShe's out of breath, and pleased.`,
     wait: [`"Does she do it every night?"`, `Mira: Every night. Ten past three. You could come and check that it's reliable. You'd need a lot of nights, to be sure.\n\nShe tucks the blanket in on your side.`],
     friend: [`"I did. I'm glad I'm your friend."`, `She tries how that fits, and she nods.\n\nMira: Friend. That's a good fitting. It doesn't work loose.\n\nShe lets you keep the blanket. She stays to hear it stop ringing, with her shoulder against yours.`]
   },
