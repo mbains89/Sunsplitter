@@ -13,7 +13,7 @@ function mealAsks() {
   return "\n\n" + (toldAgain() ? `Tomas: ${name} goes up on watch in five minutes, and that's another supper eaten standing up. There's one place left on this bench, and there are two of you. Who has it?`
     : `Tomas: It's ${name}'s watch again in five minutes, and ${he ? "he" : "she"} hasn't once sat down to ${he ? "his" : "her"} supper in here. I've kept a place for you as well. Who goes?`);
 }
-function mealVoices(say) { return voicesInTurn(say, 4, [livesMealLine() && "elias", /pepper/.test(say.amara) && "amara"]); }
+function mealVoices(say) { return voicesInTurn(say, 3, [livesMealLine() && "elias", /pepper/.test(say.amara) && "amara"]); }
 
 registerScenes({
 
@@ -379,12 +379,12 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
         t += `\n\n`;
       }
       const say = {};
-      if (isAlive("lena")) say.lena = `Lena takes her dose on the dot, in between two mouthfuls.\n\nLena: Eat slower. You all eat as if somebody was chasing you.\n\n`;
-      if (isAlive("elias")) say.elias = `Elias eats standing up, where he can see the hatch. He has seconds. For Elias, that's a speech.\n\n${livesMealLine()}`;
-      if (isAlive("mira")) say.mira = state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." You ask her if that means she likes it. "It means that it has a flavor," says Mira. She has thirds.\n\n`;
+      if (isAlive("lena")) say.lena = `Lena: Eat slower. You all eat as if somebody was chasing you.\n\n`;
+      if (isAlive("elias")) say.elias = `Elias eats standing up, where he can see the hatch. He has seconds.\n\n${livesMealLine()}`;
+      if (isAlive("mira")) say.mira = state.flags.trays_dead ? `"It's the same paste," says Mira. "It tastes better in here. I can't account for that." She has thirds.\n\n` : `"It's got forty percent more in it than the paste has," says Mira, "and it has a flavor." She has thirds.\n\n`;
       if (isAlive("jiro")) say.jiro = `"${state.flags.trays_dead ? "Nothing on this ship has had a season in it since the breach" : "That's the first thing with a season in it since the breach"}," says Jiro. He writes it down.\n\n`;
-      if (isAlive("amara")) say.amara = `Amara's watching who passes what to whom. She fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
-      if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She counts them. She gets it right.\n\n`;
+      if (isAlive("amara")) say.amara = `Amara fills the cup of the one person that nobody has thought of.${["table", "both"].includes(state.flags.amara_rows) && !state.flags.trays_dead ? ` "There's no pepper yet," she says. "There's four flowers and a rumor."` : ``}\n\n`;
+      if (isAlive("sela")) say.sela = `"I will say the old grace," says Sela. "It is short. It is only the living, counted out loud." She gets it right.\n\n`;
       if (isAlive("vess")) say.vess = `"All bands quiet tonight," says Vess. "First time I've liked it." She looks round, half a beat late, to see whether that was all right. It was.`;
       return (t + mealVoices(say)).trim() + mealAsks();
     },
@@ -412,7 +412,7 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
       const living = LIVING_CREW_KEYS.filter(isAlive);
       let t = `You stop just short of the corner, because there's somebody round it telling a joke.\n\n`;
       t += isAlive("vess") ? `It's Vess. She tells it half a beat late, all the way through, like somebody reading music off the page. ` : `Whoever it is keeps stopping, to see how it's going down. `;
-      t += `It's one of Rourke's. You can tell by how long it takes to get anywhere. It gets to the end, and there's a second when you think that nothing's going to happen. Then somebody laughs. It's short, and it's ugly, like something that hasn't been let out for a while.`;
+      t += `It's one of Rourke's. You can tell by how long it takes to get anywhere. Then somebody laughs. It's short, and it's ugly, like something that hasn't been let out for a while.`;
       if (living.length <= 3) {
         t += `\n\nThere used to be a whole mess hall for that. Now it takes two of them, one to tell it and one to laugh. They've managed.`;
       }
@@ -432,11 +432,11 @@ Vess: I'm the one that never missed a night. Which one are we flying, Commander?
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.warmth_music(); // SUN-SECOND-TELLING-04
-      let t = `Somebody has fixed a little speaker low down on a post in the berth rows, and it's playing a dead person's music at half volume. There are two hundred fourteen berths along here. Hardly any of them was ever slept in.\n\n`;
+      let t = `Somebody has fixed a little speaker low down on a post in the berth rows, and it's playing a dead person's music at half volume. There are two hundred fourteen berths along here, and hardly any was ever slept in.\n\n`;
       if (isAlive("vess")) {
         t += `Vess is sitting on the deck at the end of the row. "Somebody ought to play them something," she says. "I used to read the manifest out, in the dark. This is better. Same job. Fewer names."\n\n`;
       } else {
-        t += `Nobody will say whose it is. It's on a timer, off the maintenance bus. Whoever put it up wanted it to go on after they'd gone to bed.\n\n`;
+        t += `Nobody will say whose it is. It's on a timer, so that it goes on after they've gone to bed.\n\n`;
       }
       if (isAlive("sela")) {
         t += `Sela is at the far end of the row with her eyes shut. She's keeping time with one finger.\n\n`;

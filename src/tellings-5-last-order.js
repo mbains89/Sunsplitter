@@ -22,7 +22,7 @@ Object.assign(TOLD_AGAIN, {
 
   // SUN-SECOND-TELLING-02: found by the paint, where the first telling has the speaker wake you. What the tellings share is namesText, in src/scenes-80.js.
   names_up: () => namesText({
-    start: `There's wet yellow paint on the deck outside your door. You follow the drips past a yellow circle on the wall, and another one. You stop counting at sixty. The speakers overhead are all talking, very low.
+    start: `There's wet yellow paint on the deck outside your door. You follow the drips past sixty yellow circles on the wall. The speakers overhead are all talking, very low.
 
 Vess: Grew tomatoes in a boot. Cheated at cards. Cried at every launch and said it was dust.`,
     dawn: `You know this list. When you heard it before, there were only two of you, and it was very cold.`,
@@ -31,7 +31,7 @@ Vess: Grew tomatoes in a boot. Cheated at cards. Cried at every launch and said 
 Sela: I asked how many people there had been on her ship. I had not understood that she would tell me one at a time.`,
     both: `Sela: We have also discussed you. It took most of a deck.\n\nVess: There was a diagram.`,
     straight: `Vess: Only one to go. My mother. Stand up straight.\n\nSela gets up off her knees for that one.`,
-    silent: `Vess: Only one to go. My mother.\n\nAfter that the speakers only hum. Sela wets the brush again, and gives her as long as it takes.`,
+    silent: `Vess: Only one to go. My mother.\n\nAfter that the speakers only hum.`,
     ask: `Sela: You are awake. Is that our fault, and do we have to stop?`
   }),
 
@@ -165,7 +165,7 @@ Under that there's a bright line cut into the yellow, about as long as your fing
       : window ? `She isn't pointed at anything. Jiro's window at the planet is still on the board. You've tried the hard turn for it once, and Deck 4 won't carry another.`
         : `She isn't pointed at anything. You've tried the hard turn for the planet once, and Deck 4 won't carry another.`)
       : f.planet === "committed" ? `She's pointed at the planet, where you put her. That's only where she's pointed. Nobody has written it down as the last order.`
-        : `She isn't pointed at anything. You could set a course for the planet, the one with no star${window ? ` and one way in` : f.planet === "deferred" ? `, that you told to wait` : ``}. You could also say that a ship doesn't have to be going anywhere.`);
+        : `She isn't pointed at anything. You could set a course for the planet, the one with no star${window ? ` and one way in` : f.planet === "deferred" ? `, that you told to wait` : ``}.`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
     if (f.last_tx_spent) parts.push(f.vess_logs ? `There won't be a last message. The window for it went to Vess's logs, all six years of them.` : !f.vess_intimate ? `There won't be a last message. The window for it went to the beacon of a dead ship.`
       : isAlive("vess") ? `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut.` : `There won't be a last message. The window for it was Vess's. She had one burst, and then it shut. You've still got the record of it.`);
@@ -196,7 +196,7 @@ You're still looking at it when the other alarm goes, up at the bow. That one's 
   },
 
   names_up: () => namesText({
-    start: `You turn left at the yellow circle, the way you always do, and you walk into a cupboard. It's a new circle. There's a whole line of them, and overhead, on every speaker, somebody is reading.
+    start: `You turn left at the yellow circle, and you walk into a cupboard. It's a new circle. There's a whole line of them, and on every speaker, somebody is reading.
 
 Vess: Sang in the shower. Only knew the two songs. Never once shut a locker.`,
     dawn: `You've heard some of these before. You'd had a lever in your hand, and she had got through every one of them.`,
@@ -205,7 +205,7 @@ Vess: Sang in the shower. Only knew the two songs. Never once shut a locker.`,
 Sela: I wanted to know who she reads to at night. She said that it was everybody on Dawnbreak. I said that I had a brush.`,
     both: `Sela: You came up. It was between the thirtieth and the fortieth.\n\nVess: We agree about nearly all of it.`,
     straight: `That leaves one.\n\nVess: My mother. Stand up straight.\n\nUp and down the ship, people do. Sela's circle is going to be the only perfect one.`,
-    silent: `That leaves one.\n\nVess: My mother.\n\nThen there's only the hum, on every deck. Sela takes hold of the other end of the wire, and stands there with her.`,
+    silent: `Vess: That leaves one. My mother.\n\nSela takes hold of the other end of the wire, and stands there with her.`,
     ask: `Vess: You haven't said anything, Commander. Is this all right?`
   }),
 
@@ -310,7 +310,7 @@ You move the blanket. The panel has had its screws taken out, and it's only lean
       : window ? `She's not on the way to anywhere. There's Jiro's window at the planet, and you've had one go at the hard turn for it. Deck 4 won't give you another.`
         : `She's not on the way to anywhere. You've had one go at the hard turn for the planet, and Deck 4 won't give you another.`)
       : f.planet === "committed" ? `She's on the line for the planet. That was one of yours. You can hold her to it, or put something else.`
-        : `There's a planet that she could reach, ice over rock, without a star.${window ? ` The way in is chalked up in the corner.` : f.planet === "deferred" ? ` You told it to wait.` : ``} You could also decide that this is a place, and that you've been living in it.`);
+        : `There's a planet that she could reach, ice over rock, without a star.${window ? ` The way in is chalked up in the corner.` : f.planet === "deferred" ? ` You told it to wait.` : ``}`);
     if (!again) { const order = holdOrder(); parts.push(landfallSaid(order.cost, order.need)); }
     if (f.last_tx_spent) parts.push(f.vess_logs ? `You've no last message to send with it. The window went on six years of Vess's logs.` : !f.vess_intimate ? `You've no last message to send with it. You used up the window on a dead ship's beacon.`
       : isAlive("vess") ? `You've no last message to send with it. Vess had the window, and she said what she'd wanted to.` : `You've no last message to send with it. Vess had the window. She got one burst out of it. It's in the record, and so is her voice.`);

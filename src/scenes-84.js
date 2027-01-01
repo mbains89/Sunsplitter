@@ -175,17 +175,15 @@ Vess stops it there.
     onEnter: () => { if (!livesCast("bearing")) return "lives_back"; },
     text: () => `"I've found an error," says Jiro. "I don't know who to report it to."
 
-He has asked you to come to the end of the corridor. You're standing where Sela stands every day, in front of the bulkhead with the yellow paint on it. He has a protractor.
+You're standing where Sela stands every day, in front of the bulkhead with the yellow paint on it. He has a protractor.
 
-"She told me what it's for," he says. "The nine minutes when the lights ${sunWhite() ? `used to be` : `are`} yellow. I asked. She said that you face the sun, and say who isn't here. I thought that was reasonable. So I worked it out." He turns you round by the shoulders. He turns you a long way. He tips your chin down, politely, with one finger. "That's the sun," says Jiro. "It's through the deck, and through the water tanks, and then a very long way, in a straight line. It's a hundred and sixty-one degrees from the wall."
+"She told me what it's for," he says. "The nine minutes when the lights ${sunWhite() ? `used to be` : `are`} yellow. She said that you face the sun, and say who isn't here. So I worked it out." He turns you a long way round, and tips your chin down, politely, with one finger. "That's the sun," says Jiro. "It's through the deck. It's a hundred and sixty-one degrees from the wall."
 
-You look at the deck.
-
-"She has her back to it," says Jiro. "She's had her back to it since launch. She does it perfectly. She's never missed a day." He puts the protractor in his pocket, and takes it out again. "A kind number is a wrong number. I've always said that. I've said it to people when it was no use to them at all."
+"She's had her back to it since launch," says Jiro. "She's never missed a day. A kind number is a wrong number. I've always said that."
 
 Down the corridor a hatch opens. That will be her. She is always early.
 
-"I could say nothing," says Jiro. He sounds as if he's reading it off something. "I've never tried it."`,
+"I could say nothing," says Jiro. "I've never tried it."`,
     choices: [
       { text: "\"Tell her. She'd want the true one.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { bearing: "told" }, trust: { jiro: 3, sela: 3 },
         reply: [{ who: "sela", text: `Sela listens to all of it. She looks at the wall, and then down at the deck behind her. "Then I have had my back to it," she says. "That is how one leaves a house." She turns round, a hundred and sixty-one degrees, and Jiro corrects her elbow.` }] },
@@ -207,22 +205,18 @@ Down the corridor a hatch opens. That will be her. She is always early.
 "She asked me," says Jiro. "She asked me directly. She said, 'You look at the floor behind me every day, and you look sorry.' I had no answer to that which was both kind and correct."
 
 "I have forgiven the Commander," says Sela. She has her back to the wall, and her face to the deck. "I would have preferred to be told. But I see that somebody thought about it."\n\n`
-        : `There are eleven strips of tape on the deck in front of the bulkhead. They start in the same place, and each of them points in a very slightly different direction, like a fan.
+        : `There are eleven strips of tape on the deck in front of the bulkhead. Each of them points in a very slightly different direction, like a fan.
 
 "The ship turns," says Jiro. He's on his knees, laying the twelfth. "So the sun moves. She needs a new one every day. It's no trouble. I'm up."
 
 "He is up at five," says Sela. "It is a great deal of trouble."\n\n`;
-      t += `${sunWhite() ? `She stands on the tape. The lights stay white, and she begins anyway.` : `She stands on the tape, and the lights go yellow.`} She holds out her hand flat to the side, without looking. It's a while before Jiro understands that it's for him.
+      t += `${sunWhite() ? `She stands on the tape. The lights stay white, and she begins anyway.` : `She stands on the tape, and the lights go yellow.`} She holds out her hand flat to the side, for Jiro.
 
-"I don't do this," says Jiro.
-
-"I know that you do not."
-
-"I don't think anybody hears it. I'd put the probability very low."
+"I don't think anybody hears it," says Jiro. "I'd put the probability very low."
 
 "It is not for them to hear," says Sela. "It is so that we know which way they are. I would have thought that you, of all people."
 
-He gets up off his knees. He stands next to her, on the tape. He doesn't take her hand, but he puts his own out beside it, at the same angle.
+He stands next to her, on the tape. He doesn't take her hand, but he puts his own out beside it, at the same angle.
 
 "I had somebody on the pad," says Jiro. He has never mentioned it. "I've got the position. I never go near it."`;
       return t;

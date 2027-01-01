@@ -439,7 +439,7 @@ registerScenes({
       const who = hourWho();
       if (!who) return ABSENT_CAST_TEXT;
       const { chair, vault } = HOURS[who];
-      return `${hourOpens(who)}\n\n${chair}\n\n${vault[state.flags.vault_sacrifice] ? `${vault[state.flags.vault_sacrifice]}\n\n` : ``}${hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
+      return `${hourOpens(who)}\n\n${chair}\n\n${hourView(who) === HOURS[who].view.mid && vault[state.flags.vault_sacrifice] || hourView(who)}\n\n${who === "sela" ? `You have an hour.` : `You've got an hour.`} What do you do first?`;
     },
     get choices() {
       const who = hourWho();

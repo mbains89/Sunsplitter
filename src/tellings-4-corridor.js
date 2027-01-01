@@ -94,24 +94,24 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
     if (!f.trays_dead) {
       const dead = (state.dead || []).filter(who => who !== "rourke").map(who => (crew[who] && crew[who].name) || who);
       const cut = f.said_tomas === "annex"; // SUN-WHOLE-RUN-02: everything green in the annex went with it, so this was picked that morning
-      t += `It's a salad. It's about two mouthfuls each, and Tomas has been guarding it since noon.${cut ? ` He'd picked it that morning, and it was in a bowl in the galley when the annex went.` : ``} There's hot food as well, and nobody looks at it.\n\nHe serves himself last. Then he takes a spoonful of his own over to ${cut ? `the one pot that he's got left` : `the trays`}, and digs it in. "That's rent," he says.${dead.length ? ` Then, quite quietly, to the soil: "${dead.join(". ")}."` : ``}\n\n`;
+      t += `It's a salad. It's about two mouthfuls each, and Tomas has been guarding it since noon.${cut ? ` He'd picked it that morning, and it was in a bowl in the galley when the annex went.` : ``} \n\nHe takes a spoonful of his own over to ${cut ? `the one pot that he's got left` : `the trays`}, and digs it in. "That's rent," he says.${dead.length ? ` Then, quite quietly, to the soil: "${dead.join(". ")}."` : ``}\n\n`;
     } else {
       const gone = deadSinceTether();
-      t += `It's paste. Tomas has laid the table for it, among the dead trays, with a cloth. "If we stop eating in here, it's a cupboard," he says.${gone.length ? ` There's a gap on the bench where ${whatRemainsJoinNames(gone)} would be. People have sat closer together on both sides of it so as to leave it alone.` : ``}\n\n`;
+      t += `It's paste. Tomas has laid the table for it, among the dead trays, with a cloth. "If we stop eating in here, it's a cupboard," he says.${gone.length ? ` There's a gap on the bench where ${whatRemainsJoinNames(gone)} would be. Nobody has sat in it.` : ``}\n\n`;
     }
     const say = {};
     if (isAlive("lena")) say.lena = `Lena takes her pills with it, at eighteen minutes past, by her watch. "It isn't a race," she says, with her mouth full, to everyone. "Chew."\n\n`;
-    if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word. Tomas looks as if he has been given a medal.\n\n${livesMealLine()}`;
-    if (isAlive("mira")) say.mira = `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her. It takes three goes for her to be done.\n\n`;
+    if (isAlive("elias")) say.elias = `Elias is on his feet at the end of the bench, by the hatch, in case. He holds his bowl out again without a word.\n\n${livesMealLine()}`;
+    if (isAlive("mira")) say.mira = `${f.trays_dead ? `` : `"It's forty percent better than the paste," says Mira. "I measured. It also tastes of something, and I can't measure that." `}${f.trays_dead ? "Mira" : "She"} looks at the pot until somebody passes it to her.\n\n`;
     if (isAlive("jiro")) say.jiro = f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
     if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
-    if (isAlive("sela")) say.sela = `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
-    if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.\n\n`;
+    if (isAlive("sela")) say.sela = `Sela asks if she may say something first. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
+    if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this."\n\n`;
     return (t + mealVoices(say)).trim() + mealAsks();
   },
 
   warmth_music: () => {
-    let t = `There's music in the empty berths. It's coming out of a speaker no bigger than a fist, tied to a post with wire and turned down low. Somebody on Earth put these songs in this order, for a party, or a long drive. Now it has two hundred and fourteen beds to play to.\n\n`;
+    let t = `There's music in the empty berths. It's coming out of a speaker no bigger than a fist, tied to a post with wire and turned down low. Somebody on Earth chose these songs, for a party, or a long drive. Now they have two hundred and fourteen beds to play to.\n\n`;
     t += isAlive("vess")
       ? `Vess is on the deck at the end of the row, with her back against the last bunk. "I used to read them their names," she says. "Now I put this on. It's the same watch."\n\n`
       : `Nobody will tell you who put it there. It's on a timer, and it comes on by itself.\n\n`;
@@ -123,7 +123,7 @@ You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if 
   warmth_laughter: () => {
     let t = `Somebody is about to tell a joke, round the corner from you. You stay where you are, because they'll stop if they see you.\n\n"It's one of Rourke's," they say first, the way you'd say grace. `;
     t += isAlive("vess") ? `It's Vess. She leaves all the gaps in the wrong places, very carefully, and she gets to the end.` : `They leave all the gaps in the wrong places, and they get to the end.`;
-    t += ` It isn't a good joke. The other one laughs, and it's a terrible noise, like something falling down a ladder, and it goes on for longer than the joke did.`;
+    t += ` The other one laughs, and it's a terrible noise, like something falling down a ladder, and it goes on for longer than the joke did.`;
     if (LIVING_CREW_KEYS.filter(isAlive).length <= 3) t += `\n\nThere used to be a whole table of them at this hour. You stand there, and you listen as hard as you can.`;
     t += `\n\nThey get to their feet when you come into a room. They always have, and it finishes whatever they were doing. Do you go in?`; // SUN-WEAKEST-TEN-01
     return t;
@@ -168,21 +168,21 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
   book_slate: () => {
     const f = state.flags;
     if (f.book_pin) return `The page is pinned up again. Jiro is still in the hatch, and he's looking at the frame of it with great interest. That's all that either of you is going to say.\n\nYou've still got the slate, with your rank on it, and two lines at the bottom that nobody has settled.`;
-    let t = `Something has been rattling behind the galley heater for a week. You put your arm in as far as the shoulder, and you pull out a slate.\n\nIt says THE COMMANDER, and it's underlined twice. There's a column of things that you might do, and a column of odds. Your crew have been betting on your orders.\n\n`;
-    t += `Jiro has stopped in the hatch with an empty cup.\n\nJiro: It was already going when I came aboard. I only keep it. When I got it, the odds didn't add up to anything.\n\n`;
+    let t = `Something rattles behind the galley heater. You put your arm in as far as the shoulder, and you pull out a slate. It says THE COMMANDER, with a column of things that you might do, and a column of odds. Your crew have been betting on your orders.\n\n`;
+    t += `Jiro: It was already going when I came aboard. I only keep it. When I got it, the odds didn't add up to anything.\n\n`;
     const settled = [
       { vote: `"Asks everybody about the private stores." Nobody had a thing on that.`, seize: `"Takes the private stores." They'd nearly all gone for that one. They'd nearly all had something to hide.`, ignore: `"Keeps quiet about the private stores." It paid out in fish, and nobody would say whose.` }[f.stores],
       { self: `"Goes in there in person." It was nine to one against. Whoever won it hasn't had to wash a sock since.`, cut: `"Cuts them out." It was even money, and it was settled in desserts.`, vent: `There's one with nothing beside it. It only says "the valve." Nobody has rubbed it out, and nobody has put a mark on it.` }[f.crisis]
     ].filter(Boolean);
-    if (settled.length) t += settled.join("\n\n") + `\n\n`;
-    t += `Two bets are still open. One is whether you'll let the yellow circles be, or paint over them. The other is your very last order, and whether it'll be to ${bookCommitted() ? "keep the" : "set a"} course for the planet. They have that one at ${bookHoldOdds()} in ten.\n\n`;
+    if (settled.length) t += settled.join(" ") + `\n\n`;
+    t += `Two bets are still open. One is whether you'll paint over the yellow circles. The other is whether you'll use your very last order to ${bookCommitted() ? "keep the" : "set a"} course for the planet. They have that one at ${bookHoldOdds()} in ten.\n\n`;
     const stakes = Object.entries({
       elias: `Elias is on yes, with a jacket. It's been mended.`, mira: `Mira is on yes, for a week of going first in the hot shower.`, vess: `Vess is on yes, with a spoon.`,
       tomas: `Tomas is on no, with his good socks.`, amara: `Amara is on no, with a tomato that hasn't grown yet.`, lena: `Lena is on no. She has put up a whole night's sleep.`,
       sela: `Sela has the same blanket on yes and on no, and a note, in small tidy letters: "Either way, may I be there?"`
     }).filter(([who]) => isAlive(who)).map(([, line]) => line);
     if (stakes.length) t += bookSome(stakes).join(" ") + `\n\n`;
-    return t + `Jiro: Nobody is on there for dying. Somebody asked me to put it in. I told them that the book was shut, and I went for a walk.${bookPinnedThere() ? `\n\nThere's one page folded back on itself, with a pin through it.` : ``}`;
+    return t + `Jiro: Nobody is on there for dying. Somebody asked me to put it in, and I shut the book and went for a walk.${bookPinnedThere() ? `\n\nOne page is folded back, with a pin through it.` : ``}`;
   },
 
   act3_lethal_elias_order: () => {

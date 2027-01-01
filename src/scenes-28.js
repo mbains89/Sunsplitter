@@ -162,7 +162,7 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
       } else if (state.flags.planet === "committed") {
         t += `The course is still locked on the rogue planet. That's only where she's pointed. It isn't the last order.\n\n`;
       } else {
-        t += `You still have no destination. There's one planet that you could reach: no star, ice over rock${postedWindow ? `, and one pass at it` : ``}.${!postedWindow && state.flags.planet === "deferred" ? ` You told it to wait.` : ``} Or you can decide that you don't need one.\n\n`;
+        t += `You still have no destination. There's one planet that you could reach: no star, ice over rock${postedWindow ? `, and one pass at it` : ``}.${!postedWindow && state.flags.planet === "deferred" ? ` You told it to wait.` : ``}\n\n`;
       }
       // SUN-NEW-PLAYER-01: what setting the course can end in, and why, before the order is given. Text only.
       if (state.flags.patch !== "aborted" && !formRead) {

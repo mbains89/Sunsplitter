@@ -103,7 +103,7 @@ function livesOwnCircle() {
   if (!lost.length) return "";
   const names = whatRemainsJoinNames(lost), one = lost.length === 1;
   if (toldThird()) return `\n\nBefore you ever heard the reading, you'd passed ${one ? `a circle` : `some circles`} on the other wall.\n\nSela: ${names}. I did ${one ? `that one` : `those`} at the time. I did not wait for a list.`;
-  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall. You'd gone past without thinking.\n\nSela: ${one ? `That is` : `Those are`} ${names}. ${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end.`
+  return toldAgain() ? `\n\nBack by your door ${one ? `there was one circle` : `there were some`} on the other wall.\n\nSela: ${one ? `That is` : `Those are`} ${names}. ${one ? `It is` : `They are`} not on Vess's list. I did not like to leave ${one ? `it` : `them`} until the end.`
     : `\n\nThere's ${one ? `one circle` : `a short row`} on the other wall, and the paint on it is dry.\n\nSela: That is ${names}. Nobody asked me for ${one ? `it` : `them`}. I could not wait until somebody did.`;
 }
 
@@ -512,7 +512,7 @@ Vess: Couldn't whistle. Took sugar. Owed me a pencil.`,
 Vess: I used to do this by myself. It takes half as long with two. No. It takes longer, actually.`,
         both: `Sela: We have also compared notes about you.\n\nVess: It was very informative.`,
         straight: `Vess: There's one left. My mother. Stand up straight.\n\nSela starts that one a little higher than the rest.`,
-        silent: `Vess: There's one left. My mother.\n\nThe whole ship can hear her not saying anything else. Sela waits with the brush up.`,
+        silent: `Vess: There's one left. My mother.\n\nThe whole ship can hear her not saying it. Sela waits with the brush up.`,
         ask: `Sela: We did not ask you first. May we finish?`
       });
     },

@@ -117,7 +117,7 @@ const shipDidText = {
   ground: () => {
     const f = state.flags, who = shipPick(["jiro", "tomas", "vess", "amara", "mira", "sela", "lena", "elias"]), name = who && crewFirstName(who);
     const out = Math.min(3, visibleLivingCrewCount()), OUT = ["", "ONE", "TWO", "THREE"][out] + " OUT", IN = ["", "NOBODY IN", "ONE IN", "TWO IN"][out]; // who has gone for the ice
-    let t = `On the first night the ship found the hatch that you'd come out by.\n\nShip: THERE'S A DOOR IN ME THAT I HADN'T MET.\n\nThere's a panel on a nail beside it now. The ship counts everybody out, and it counts everybody in.\n\n`;
+    let t = `On the first night the ship found the hatch that you'd come out by.\n\nShip: THERE'S A DOOR IN ME THAT I HADN'T MET.\n\nThe ship counts everybody out now, and it counts everybody in.\n\n`;
     t += !who ? `Tonight the one who's out is you. ${shipOnIce() ? `The drill had stuck, and you've had to sit on it. You start back over the ice` : `A runner came off the sled, and you've had to drag it. You come over the top of the hill`} four hours late, with one lamp, and it's nearly flat.`
       : `Ship: ${OUT}. ${IN}.\n\nThe one who's still outside is ${name}. ${{
         jiro: `He went ${shipOnIce() ? `a good way out over the ice` : `up the hill`} to measure something, and he said that he'd be an hour. That was four hours ago.`,
@@ -143,8 +143,6 @@ ${{
 
 ${told ? `Ship: YOU SAID THAT NOBODY ELSE WAS COMING. SO I'VE STOPPED WAITING FOR THEM. BUT WE'RE GOING BACK. THEY DON'T HAVE TO COME. WE DO.`
       : `Ship: WE'RE GOING BACK FOR THEM. I'VE TOLD THE KITCHEN.`}
-
-Then there's nothing on the panel for a while but the small square, blinking.
 
 Ship: WILL THEY BE CROSS WITH ME?`;
   },

@@ -77,21 +77,21 @@ registerScenes({
       const f = state.flags;
       let t = `Every morning at six the ship asks for three hundred and forty-one people.
 
-It's only the inventory. PLEASE COME TO DECK TWO FOR A SHORT HEALTH CHECK, it says, WHEN CONVENIENT. It has asked every day since the pad. Nobody hears it any more.
+PLEASE COME TO DECK TWO FOR A SHORT HEALTH CHECK, it says, WHEN CONVENIENT. It's only the inventory, and nobody hears it any more.
 
-Today it has sent you a note. It's sorry to bother you, it says, but you're down as the Commander. Three hundred and forty-one people haven't come. It has been keeping their breakfast warm. It wonders whether it has said something to upset them.`;
-      if (f.birthday === "off") t += `\n\nIt used to wish them a happy birthday, it says. It was asked to stop. It would quite understand if that was the reason.`;
+Today it has sent you a note. Three hundred and forty-one people haven't come, it says, and it has been keeping their breakfast warm. It wonders whether it has said something to upset them.`;
+      if (f.birthday === "off") t += `\n\nIt used to wish them a happy birthday, it says. It was asked to stop. Was that the reason?`;
       else if (f.birthday === "cake") t += `\n\nIt does have one attendance, for a Daniel. The entry just says CAKE.`;
       else if (f.birthday === "answered") t += `\n\nIt does have one attendance, for a Daniel. It says that Daniel is always very polite.`;
-      t += isAlive("mira") ? `\n\n"It isn't keeping anything warm," says Mira. "It's a number. It takes it off ours every morning and puts it back at night." She looks at the screen for longer. "It doesn't put all of it back."` : `\n\nThere isn't any breakfast. It's a number, and it comes off yours every morning, and goes back at night. It doesn't all go back.`;
+      t += isAlive("mira") ? `\n\n"It isn't keeping anything warm," says Mira. "It's a number. It takes it off ours every morning and puts it back at night. It doesn't put all of it back."` : `\n\nThere isn't any breakfast. It's a number, and it comes off yours every morning, and goes back at night. It doesn't all go back.`;
       t += `\n\nThere's a box at the bottom for your answer.`;
       return t;
     },
     choices: [
       { text: "\"All present.\"", next: "later_back", effects: { supplies: 6 }, flag: { matter_one: "present" },
-        reply: `OH, GOOD, says the ship. Somewhere aft, a locker that nobody has ever found the key to opens by itself. It's full of breakfast. There's a great deal of it. The ship says that it has some forms for everybody, but that they can wait.` },
+        reply: `OH, GOOD, says the ship. Somewhere aft, a locker that nobody has ever found the key to opens by itself. It's full of breakfast. The ship says that it has some forms for everybody, but that they can wait.` },
       { text: "\"They're not coming. This is all of us.\"", next: "later_back", effects: { integrity: 4 }, flag: { matter_one: "truth" },
-        reply: `It takes eleven seconds. It has never needed that long for anything. I SEE, it says. All along deck two the heaters go off, one at a time. You can hear them ticking as they cool.` },
+        reply: `It takes eleven seconds. I SEE, it says. All along deck two the heaters go off, one at a time. You can hear them ticking as they cool.` },
       { text: "\"They're running late.\"", next: "later_back", effects: { cohesion: 4 }, flag: { matter_one: "late" }, lean: { living: 1 },
         reply: `OF COURSE, says the ship. It turns the lamps down on deck two, so as not to hurry anybody. TELL THEM THERE'S NO RUSH.` }
     ]
@@ -106,51 +106,49 @@ Today it has sent you a note. It's sorry to bother you, it says, but you're down
       if (one === "present") {
         let t = `The ship has ${rollCount()} people now, and it has found them all something to do.
 
-There are rotas on every wall. There are forty on nights in the laundry. There's a choir. Someone called P. Adeyemi is in charge of your corridor, and has written to you twice about the state of it.`;
-        if (isAlive("elias")) t += `\n\nElias has been reported. He left his post at the end of the watch without waiting for B. Lindqvist, who was relieving him. "I've had a telling-off," he says, "from someone who isn't here."`;
+There are forty on nights in the laundry. Someone called P. Adeyemi is in charge of your corridor, and has written to you twice about the state of it.`;
+        if (isAlive("elias")) t += `\n\nElias has been reported for leaving his post without waiting for B. Lindqvist. "I've had a telling-off," he says, "from someone who isn't here."`;
         if (isAlive("amara")) t += `\n\n"We've the choir Thursdays," says Amara. "There's eighty in it. I'm second alto."`;
         return `${t}
 
-It was funny until this morning. This morning the galley wouldn't open, because it was the second sitting. All of the suits are signed out. When you ordered the outer door shut, it told you that there were people in the queue.`;
+It was funny until this morning. All of the suits are signed out. When you ordered the outer door shut, it told you that there were people in the queue.`;
       }
       if (one === "truth") {
-        let t = `The ship has sent you some forms.
+        let t = `The ship has sent you some forms. It quite understands that they aren't coming, but it can't close a file without a reason, and it has ${rollCount()} of them open.
 
-It quite understands that they aren't coming. But it can't close a file without a reason, and it has ${rollCount()} of them open. REASON FOR ABSENCE, it says at the top of every sheet. There's a list to choose from.
+REASON FOR ABSENCE: ILLNESS. ANNUAL LEAVE. TRANSPORT. OTHER, PLEASE SAY.
 
-ILLNESS. ANNUAL LEAVE. TRANSPORT. OTHER, PLEASE SAY.
-
-They're on the galley table, in a stack as high as a loaf. Nobody has moved them to eat.`;
-        if (isAlive("sela")) t += `\n\nSela has read the list from the top to the bottom, and again. "They have left a line for it," she says. "It is quite a short line."`;
+They're on the galley table, in a stack as high as a loaf.`;
+        if (isAlive("sela")) t += `\n\n"They have left a line for it," says Sela. "It is quite a short line."`;
         return t;
       }
       let t = `The ship is holding the door for them.
 
-You find it out by accident, going past the lock on deck two in the middle of the night. The lamp's on. It's as warm as a kitchen in there. There's a voice, turned down very low. THIS IS THE FINAL CALL, it says. It waits. A minute later it says it again.
+In the middle of the night, the lock on deck two is lit, and as warm as a kitchen. There's a voice, turned down very low. THIS IS THE FINAL CALL, it says. It waits. A minute later it says it again.
 
 It hasn't let the drive go above ninety-eight percent since you told it. It can't leave properly while there are passengers still boarding.`;
-      t += isAlive("mira") ? `\n\n"I knew," says Mira. "It's two percent. I didn't write it down. I wanted to see if anybody would ask me to mend it."` : `\n\nIt has been costing you two percent, all this time. It says so in the log. It has put it down as COURTESY.`;
+      t += isAlive("mira") ? `\n\n"I knew," says Mira. "It's two percent. I didn't write it down. I wanted to see if anybody would ask me to mend it."` : `\n\nIt's in the log. It has put it down as COURTESY.`;
       return t;
     },
     get choices() {
       const one = state.flags.matter_one;
       if (one === "present") return [
         { text: "Do the shifts. All of them, in their names.", next: "later_back", effects: { cohesion: 5, supplies: 2 }, flag: { matter_two: "shifts" },
-          reply: `It takes nine days. You're each about forty people. You find that P. Adeyemi walks quite fast, and hums. By the end the laundry has never been so clean, and people have begun to ask after each other by the wrong names, and to answer.` },
+          reply: `It takes nine days. You're each about forty people. By the end the laundry has never been so clean, and people have begun to ask after each other by the wrong names, and to answer.` },
         { text: `Send it ${rollCount()} sick notes.`, next: "later_back", effects: { supplies: 4, integrity: 2 }, flag: { matter_two: "sick" },
-          reply: `${isAlive("lena") ? `Lena signs them all. "There's something going round," she writes.` : `You write them all out. "There's something going round," you put.`} The ship is terribly concerned. It gives back the suits and the galley and the second sitting. That evening there's soup outside every door on deck two, and for once it's real, so you eat it.` }
+          reply: `${isAlive("lena") ? `Lena signs them all. "There's something going round," she writes.` : `You write them all out. "There's something going round," you put.`} The ship is terribly concerned. It gives back the suits. That evening there's soup outside every door on deck two, and for once it's real, so you eat it.` }
       ];
       if (one === "truth") return [
         { text: "TRANSPORT. For every one of them.", next: "later_back", effects: { integrity: 2, cohesion: 2 }, flag: { matter_two: "transport" }, trust: { elias: 4 },
           reply: `It's true, after all. The transport left. You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
         { text: "OTHER. A stack each, and make them up.", next: "later_back", effects: { cohesion: 6 }, flag: { matter_two: "made" }, trust: { amara: 4, sela: 4 },
-          reply: `One has gone to see about a boat. Two have eloped. One had to go back because of the oven. It takes four evenings, and people read out the good ones. When it's done you know ${rollCount()} people, and not one of them is dead.` }
+          reply: `One has gone to see about a boat. Two have eloped. It takes four evenings, and people read out the good ones. When it's done you know ${rollCount()} people, and not one of them is dead.` }
       ];
       return [
         { text: "Close the gate.", next: "later_back", effects: { integrity: 4 }, flag: { matter_two: "closed" }, trust: { mira: 3 },
-          reply: `It won't take it from a panel. It has to be somebody's voice. "The gate's closed," you say, in a warm, empty room, at three in the morning. THANK YOU FOR WAITING, says the ship. You hadn't known that you were. The drive comes up by two percent, and everybody turns over in their sleep.` },
+          reply: `It won't take it from a panel. It has to be somebody's voice. "The gate's closed," you say, in a warm, empty room, at three in the morning. THANK YOU FOR WAITING, says the ship. The drive comes up by two percent.` },
         { text: "Leave it open. It's only two percent.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_two: "held" }, affinity: { mira: 4 },
-          reply: `You don't tell the others. It doesn't last a day. After that there's often somebody sitting in the lock on deck two with a book, because it's the warmest place on the ship, and it's nice to be expected.` }
+          reply: `After that there's often somebody sitting in the lock on deck two with a book, because it's the warmest place on the ship, and it's nice to be expected.` }
       ];
     }
   },
@@ -167,15 +165,13 @@ It hasn't let the drive go above ninety-eight percent since you told it. It can'
         made: `The ship has closed all its files. Now and then it asks how the boat's coming along.`, closed: `Since you closed the gate, the ship has had nobody to ask for. It has been very quiet at six in the morning.`, held: `The lamp's still on in the lock on deck two. The ship hasn't given up on them. It has just stopped mentioning it.` })[two] || `It has been very quiet at six in the morning.`;
       t += `
 
-Today, at six, it clears its throat. It makes the noise that a speaker makes. It says that it has been doing this wrong. It has been asking for the people who aren't here, and it has never once said good morning to the ones who are.
+Today, at six, it says that it has been doing this wrong. It has been asking for the people who aren't here, and it has never once said good morning to the ones who are.
 
-Then it reads out the roll.
-
-It reads slowly, and it gets everybody's name right. ${here.length === 1 ? `${here[0]}. It waits, until ${here[0]} says "Here."` : here.length ? `${here.join(". ")}. It waits after each one, until they've said "Here."` : `It says COMMANDER. It waits, until you say "Here."`}
+Then it reads out the roll. ${here.length === 1 ? `${here[0]}. It waits, until ${here[0]} says "Here."` : here.length ? `${here.join(". ")}. It waits after each one, until they've said "Here."` : `It says COMMANDER. It waits, until you say "Here."`}
 
 It hasn't been told to leave anybody out. ${gone.length ? `${gone.join(". ")}. It waits after ${gone.length > 1 ? "each of those" : "that one"}, too.` : `It gets to the end, and it goes on waiting.`}
 
-It's a very polite machine. It'll wait all day.`;
+It'll wait all day.`;
       return t;
     },
     choices: [
