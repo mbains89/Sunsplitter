@@ -22,14 +22,14 @@
 // One line per place. sun-playerflow-audio-checks fails if a live scene is missing, listed twice or
 // retired. A scene id goes where its text happens, not where its fallback picture is.
 const SOUND_SCENE_BEDS = {
-  medbay: `unfit_hers date_lena share_lena almost_lena close_lena close_lena_late quarrel_lena mend_lena home_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
+  medbay: `darts_lena unfit_hers date_lena share_lena almost_lena close_lena close_lena_late quarrel_lena mend_lena home_lena wake dying rourke_end rourke_stop rourke_try intro_lena aftermath lena_dying romance_lena_1
     romance_lena_sex bond_lena pursuit_lena pursuit_lena_sex pregnancy_check child_coming lena_shower lena_rear
     act2_tether_manifest act3_lethal_lena_clock act3_lethal_lena_sterile act3_lethal_lena_power
     act3_lethal_lena_end prom_make_lena prom_r_lena prom_make_lena_ag prom_r_lena_ag prom_line prom_line_keep
     prom_line_break offshift_lena lena_last_hour breath_blacksleep lamp_on packs_gone refuse_door dose_late
     dose_left clock_blood tooth_three before_wake
     room_surgery clock_marrow`,
-  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left rounds_elias ball_tomas wakeup_box wakeup_play wakeup_morning lost_crate lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
+  corridor: `wire_after red_light_after locked_in off_duty cold_water her_voice ladle_hers want_left trolley_lena drop_mira race_sela run_vess rounds_elias ball_tomas wakeup_box wakeup_play wakeup_morning lost_crate lost_third lost_bottom duct_noise locker_tag locker_ask locker_try locker_open locker_shut event_hum silence intro_elias
     past_leak priority_ration crew_walk lead_hard lead_watch private_stores dark_circuit dark_wrong dark_named
     relay_given relay_sela trouble_quiet trouble_live trouble_page trouble_word time_pass arc_living_3
     arc_living_4 act2_spine_next act3_spine_next act3_lethal_tomas_end act3_lethal_elias_end
@@ -55,7 +55,7 @@ const SOUND_SCENE_BEDS = {
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
     left_fact list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
-  garden: `wire your_voice date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
+  garden: `song_amara wire your_voice date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear water_joint arc_living_1 pot pot_up pot_left jar jar_open prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
     warmth_meal breath_garden circle_table drift_garden tug_tree refuse_line poppies poppies_left poppies_spent
@@ -64,7 +64,7 @@ const SOUND_SCENE_BEDS = {
     prom_price prom_price_keep prom_price_break breath_racks custody_hub custody_possession
     custody_thaw custody_severed custody_shared before_custody eaten
     room_archive`,
-  engine: `good_night six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk other_side priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
+  engine: `kettle_mira good_night six_percent date_mira almost_mira close_mira close_mira_late mend_mira press_lena press_mira press_amara press_sela press_vess press_in posts crisis cut_out vent self_risk other_side priority_repairs power_crisis arc_future_1 arc_future_4 quiet_mira
     bond_mira romance_mira_1 mira_shower mira_rear act3_reckoning_burn_stale act3_reckoning_burn_verified
     act3_reckoning_cut act3_lethal_tomas_cost act3_lethal_elias_order act3_lethal_elias_sealant
     act3_lethal_mira_board mira_root_cause mira_root_cause_logged patch_fails
@@ -93,7 +93,7 @@ const SOUND_SCENE_BEDS = {
   galley: `unfit confession faction_split reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
     ifme_back breath_oneroom cards_table cards_hand cards_show book_slate book_pinned book_bet file_spent
-    file_count dawn_slips tomas_break room_kitchen wrestle_elias drink_tomas cards_jiro noodles_jiro`,
+    file_count dawn_slips tomas_break room_kitchen wrestle_elias drink_tomas cards_jiro noodles_jiro lies_amara swear_sela tins_vess`,
   duct: `duct_fork duct_found duct_stuck breath_alone`,
   counter: `shop_open shop_crate shop_bill diner_counter diner_close`,
   baths: `room_baths breath_bath custody_bath baths_evening baths_hour bath_lena bath_mira bath_amara bath_sela bath_vess baths_slow`,

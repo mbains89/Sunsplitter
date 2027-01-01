@@ -621,6 +621,8 @@ function validImportedSnapshot(data) {
     if (key === "hour_asks") return isHourAsks(value);
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
+    if (key === "visits" || key === "visits_was") return isVisitList(value); // SUN-FREE-TIME-AGAIN-01
+    if (key === "hang_now") return isHangNow(value);
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
     if (key === "said_back") return typeof value === "string" && smallJoin(smallList(value)) === value; // SUN-SMALL-ANSWERS-01
     if (key === "pregnancy_risk") return typeof value === "boolean" || value === "unknown";

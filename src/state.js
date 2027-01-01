@@ -442,6 +442,8 @@ function eventHandoff(id) {
 // SUN-BIG-ORDERS-01 (L-114), src/big-orders.js and src/shorter-run.js: orders ("big" in a run that plays with fewer choices; no
 //   flag in an older one, which plays as it did), early_side, side_long, side_small and side_turn (the side stories that this run
 //   has, a key of the list of the same name), and sides_was (the ones of the runs before, latest first, joined with "-").
+// SUN-FREE-TIME-AGAIN-01, src/free-time-again.js: visits (this run's hours with a friend, joined with "-"; a 2 after one is the other way of it),
+//   visits_was (the runs before, latest first) and hang_now (what each has said of this run, "who.key").
 // SUN-OTHER-ORDERS-01, src/other-orders.js: others (the orders that only a second or a third run offers, those given, joined with "-"); and two more
 //   values each for priority ("sleep" | "count") and signal ("answer" | "light").
 // SUN-CREW-LIVES-02 (L-069), src/scenes-81.js and 82: lives_draw (this run's stories, joined with "-") and lives_was (last

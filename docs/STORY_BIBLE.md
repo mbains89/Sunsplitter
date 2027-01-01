@@ -237,6 +237,11 @@ on the left. Elias and Vess hang two handsets, so that berth fourteen can be shu
 **An evening in the baths** (every partner, once the baths are open, `src/hangouts-baths.js`): one each in a run, picked on her own page in free time. The hot pipe comes in by the steps, so that end is always warm.
 Lena tells everybody that the drains are infectious, and would like to be looked after. Mira weighs four kilos in the water, and a wave takes eight seconds there and back (fourteen once a crisis has boiled most of it off).
 Amara was always last into the one bath water at home. Sela has taught herself to race, and goes on two. Vess talks so as to know that she's there, and tries not to: one tap is more, two is something else, three is stop.
+**Things to do with a friend** (all eight, two each, each told two ways, `src/hangouts-men.js`, `src/hangouts-women.js`, `src/hangouts-again.js`; nobody flirts): there's a poster on the medbay door, HEALTHY SLEEP,
+with a smiling man on it, and Lena throws old needles at him; she sleeps in two halves. Mira's kettle has nineteen pieces, boils in four minutes and ten seconds, and has never gone wrong. A nut dropped down the ladder shaft lands to one
+side, because the ship turns. Amara sings to one row of beans and not to the other. A swan bit her on the elbow; at nineteen she ate a beeswax candle for a bet, and won a bicycle; nobody has asked her to be a bridesmaid. The long ladder
+has forty-four rungs, and at the top you weigh as much as a cat. Sela was never taught to swear. Dawnbreak's longest corridor was eleven meters, round the table. Elias learned to arm wrestle from his uncle, the tailor. What somebody says first is
+about this run (`HANG_NOW`, `src/free-time-again.js`).
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,

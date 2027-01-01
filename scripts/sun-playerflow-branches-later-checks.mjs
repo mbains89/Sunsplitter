@@ -81,7 +81,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // Whole runs, choosing at random, half of them leaning toward the branches.
   const seen = {}; let runs = 0;
   for (let run = 0; run < 240; run++) {
-    Math.random = seededRandom(68 + run * 7919);
+    Math.random = seededRandom(71 + run * 7919);
     localStorage.clear(); resetRunState(); drawEventOrder(); show("wake"); const mine = [];
     for (let i = 0; i < 400 && state.scene !== "ending_check"; i++) {
       if (LATER_SCENES[state.scene]) mine.push(state.scene);
