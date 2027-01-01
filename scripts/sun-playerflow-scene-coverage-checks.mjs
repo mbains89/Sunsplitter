@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 13; // since the stops on the map are steered to (landings 35 and 37), 12, 13 and 14 pass, 13 soonest (760 runs)
+const SEED = 16; // since the year on the ground (SUN-PLANET-YEAR-01): 12, 14, 15 and 16 pass, 16 soonest (1,240 runs); 13 misses coat_left, which sun-playerflow-his-own-story-checks plays
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
