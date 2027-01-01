@@ -198,7 +198,7 @@ Then she does the last bit of it, where you'd missed.` }] },
     2: { key: "hiding", instead: c => c.flag.list_read === "way", alive: "mira", trust: { mira: 3 }, text: `"It's too long. What's it hiding?"`,
       reply: () => [{ who: "mira", text: `Mira: That's what I say about reports. You cross out everything that anybody would like to hear, and you look at what's left.` }] },
     3: { key: "half", instead: c => c.flag.list_read === "way", aliveAll: ["elias", "sela"], trust: { elias: 3 }, text: `"It's half of something. He had the rest."`,
-      reply: () => [{ who: "elias", text: `Elias: He had the bag. I've still got his form. He filled in all of it, except for "reason."` }] }
+      reply: () => [{ who: "elias", text: `Elias: He had the bag. I've still got his form. He filled in every box but one. It says REASON.` }] }
   },
   vess_boarding: {
     2: { key: "logself", instead: c => c.flag.said_vess === "collar", drop: ["said_vess"], alive: "vess", affinity: { vess: 3 }, trust: { vess: 2 }, text: `"Log your own name. Under the living."`,
