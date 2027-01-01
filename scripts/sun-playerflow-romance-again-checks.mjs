@@ -8,6 +8,7 @@
 //   6. saves with any of it open, and with anything else are refused; a new run hears of the ones before;
 //   7. her own story with you: each answer before the crisis has its line after it, with others aboard and with nobody, and when something is broken
 //      there's only the first way;
+//   9. the making up goes with the quarrel that you had, and knows how that one was left; the corridor, the heading and her page say which it was;
 //   8. the nights and the private hours have no other way: nothing of theirs is changed here.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -90,6 +91,18 @@ const out = run(`
     if (who === "vess") continue;
     start(late, late + ".1", { close: who, close_did: DID[who][0], breath_answer: "racks" }); state.crisisPath = "breath"; state.promises[who] = "broken"; enter(late); const cold = text(late); if (loveEntry(late)) say(late, "a cold evening counts as one of the ways"); state.flags.loves = late + ".2"; if (text(late) !== cold || list(late).length !== 2) say(late, "warm, after a broken promise"); }
   for (const id of ["offshift_lena", "offshift_mira"]) { start(id, id + ".1", { loves: id + ".2" }); state.romance[whose(id)] = false; const t = text(id); state.flags.loves = ""; if (t !== text(id)) say(id, "a partner's words for a friend"); }
+
+  // 9.
+  for (const who of FIVE) { const q = "quarrel_" + who, m = "mend_" + who, texts = new Set();
+    for (const n of [1, 2]) for (const how of ["said", "sorry", "left"]) for (const alone of [false, true]) {
+      start(m, m + ".1", { close: who, close_did: DID[who][0], quarrel: how, loves: q + "." + n, breath_answer: "racks" }); state.crisisPath = "breath";
+      if (alone) for (const w of ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess"]) if (w !== who) kill(w, "test");
+      if (loveNext(m) !== n) say(m, "doesn't go with quarrel " + n); enter(m); const t = text(m); read(m + " " + n + how, t); if (!alone) texts.add(t);
+      if (list(m).map(c => c.flag.mend).join() !== "made,hers,not") say(m, "other answers");
+      if ((n === 2) !== (crewHourTitle(who, m) === LOVE_QUARRELS[m].more[0].kept)) say(m, "her page is wrong about " + n); }
+    if (texts.size !== 6) say(m, "a quarrel that she has forgotten: " + texts.size);
+    for (const id of [q, m]) { const way = LOVE_QUARRELS[id].more[0]; for (const x of [way.door, way.kept, way.head || ""]) read(id, x); }
+    start(q, q + ".1"); if (loveOwn(q) !== LOVE_QUARRELS[q].more[0]) say(q, "the corridor doesn't know"); start(q); if (loveOwn(q)) say(q, "the second way comes first"); }
 
   // 8.
   r.private = Object.keys(LOVE_WAYS).filter(id => /intimate|afterglow|private|_night|_hour|_sex|pursuit|shower|rear|romance_(mira|amara|sela)/.test(id));

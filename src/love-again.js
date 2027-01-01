@@ -574,9 +574,11 @@ function secondDate(who) {
 }
 // The door, the page, the heading and the history of whichever of the three it is; null for the first.
 function loveDate(id) { return /^date_/.test(id) && LOVE_DATES[id.slice(5)] ? { 2: LOVE_DATES, 3: LOVE_EVENINGS }[loveNext(id)]?.[id.slice(5)] || null : null; }
+// SUN-QUARREL-AGAIN-01: the same for any way that has a door, a heading or a place in the history of its own (src/love-again-quarrels.js).
+function loveOwn(id) { return loveDate(id) || (Object.prototype.hasOwnProperty.call(LOVE_WAYS, id) && !loveShut(id) && LOVE_WAYS[id].more[loveNext(id) - 2]) || null; }
 
 // The longer stories and the third ways: src/love-again-stories.js
-Object.assign(LOVE_WAYS, LOVE_STORIES);
+Object.assign(LOVE_WAYS, LOVE_STORIES, LOVE_QUARRELS); // src/love-again-quarrels.js
 for (const id of Object.keys(LOVE_THIRDS)) LOVE_WAYS[id].more.push(LOVE_THIRDS[id]);
 // Whose scene it is, by its id; "" for one that isn't anybody's in particular.
 function loveWhose(id) { return /(^|_)(lena|mira|amara|sela|vess)(_|$)/.exec(id)?.[2] || ""; }
