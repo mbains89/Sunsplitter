@@ -226,6 +226,7 @@ function paintShipFree(board, todo) {
     plan.append(el);
   }
   if (!state.flags.evenings && !hangoutsDone().length) for (const who in shipStood) delete shipStood[who]; // another run
+  paintLivingCrew(board, box);
   paintShip(box, where).then(() => warmFaces(box, where));
   const placed = () => { if (shipNow?.box === box && box.clientWidth) { const first = !box.__placed; box.__placed = true; shipStand(plan, where, { walk: first }); } };
   if (typeof ResizeObserver === "function") { // the words and the buttons settle after this

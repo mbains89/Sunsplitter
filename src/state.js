@@ -412,6 +412,8 @@ function eventHandoff(id) {
 //   the crew put on the door). Read by the clue draw, small-answers.js and What Remains. Unset in an older save. src/scenes-149.js.
 // SUN-SHIP-FINDS-01: looked (what has been seen on a look round the ship in free time: ids of src/ship-finds.js, joined with "-"). Changes no outcome. Unset until
 //   the first one. Read by the ship and What Remains.
+// SUN-LIVING-CREW-01: living (the crew's own stories told in free time: "<pair>.<a | b | n>.<visits>", up to two joined with "/"). Changes no outcome. Unset until the first one.
+//   Read by the ship and What Remains. src/living-crew.js.
 // SUN-SMALL-ANSWERS-01: said_<id>, one for each question in SMALL_ANSWERS and SMALL_ENDINGS (what the Commander answered;
 //   that table lists the values, the scene that asks, and the line that remembers it), said_back (which have been remembered,
 //   joined with "-") and said_now (the one on the screen). They change no outcome. src/small-answers.js.
@@ -1607,7 +1609,7 @@ function whatRemainsFacts() {
   const facts = [ideologyLines[whatRemainsIdeologyShape()]];
   const day = runDayWords(state.flags.day); // SUN-DAYS-RUN-01
   const terms = [day && `You flew the ship of ${day}. Everybody who started that day had the same one.`,
-    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsHabitsFact(), whatRemainsCarriedFact(), whatRemainsTermsFact(), whatRemainsRoomsFact(), whatRemainsLookedFact()].filter(Boolean).join(" ");
+    state.flags.ship_sent ? "Somebody sent you this ship." : state.flags.again && "You flew the same ship as the run before.", whatRemainsBeforeFact(), whatRemainsHabitsFact(), whatRemainsCarriedFact(), whatRemainsTermsFact(), whatRemainsRoomsFact(), whatRemainsLookedFact(), whatRemainsLivingFact()].filter(Boolean).join(" ");
   if (terms) facts.push(terms);
   facts.push(...whatRemainsDeathFacts());
   const crisis = whatRemainsCrisisFact();

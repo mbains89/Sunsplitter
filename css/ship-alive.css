@@ -174,5 +174,10 @@ button.ship-room { cursor: pointer; }
 }
 
 /* SUN-LIVING-CREW-01: what the crew have been up to, over the ship. */
-.living-crew { position: relative; z-index: 5; padding: 0 16px; font-size: 14px; line-height: 1.35; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
-.living-crew p { margin: 0; }
+.living-crew b { color: var(--bright); font-weight: 600; }
+.living-more { position: relative; padding: 0; border: 0; background: none; color: var(--gold); font: 600 1em/1.3 var(--font-ui); white-space: nowrap; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+.living-more::before { content: ""; position: absolute; inset: -13px -14px; }
+#app.turning #free-time > p.living-crew { margin-top: 3px; }
+.living-flat { margin: 6px 0 12px; }
+#free-time .living-flat p { margin: 0 0 6px; }
+.living-flat .choice-btn { min-height: 48px; margin: 6px 0 0; }

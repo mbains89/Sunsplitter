@@ -972,6 +972,7 @@ function showScene(id, opts) {
   if (step) { takeStep(step); return; }
   const folded = opts.resume || opts.skipOnEnter ? null : foldedExit(id);
   if (folded) { foldScreen(id, folded); return; }
+  if (!opts.resume && !opts.skipOnEnter) livingVisit(); // SUN-LIVING-CREW-01: a save opened again is the same visit
 
   // Scene illustration
   const imgWrap = document.getElementById("scene-image-wrap");
