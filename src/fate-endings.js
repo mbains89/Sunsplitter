@@ -10,7 +10,7 @@
 const LOST_ROURKE = {
   "died with company": `Rourke died with you sitting beside him.`,
   "died in silence while orders waited": `Rourke died while everybody was waiting for you to say something.`,
-  "died while command was taken": `Rourke died while you were giving your first orders.`,
+  "died while command was taken": `Rourke died while you had your back to him.`,
   "ordered to stop treatment": `You had Rourke's treatment stopped.`,
   "attempted rescue, still died": `You spent half of the medbay on Rourke, and he died anyway.`
 };

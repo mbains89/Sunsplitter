@@ -75,7 +75,7 @@ livesAhead({ // scenes-139.js
   unfit_hers: { cast: ["lena"], due: id => ownBack("lena", id) },
   off_duty: { cast: ["elias"], due: id => ownBack("elias", id) },
   six_percent: { cast: ["mira"], due: id => ownBack("mira", id) },
-  her_voice: { cast: ["amara"], due: id => ownBack("amara", id) },
+  her_voice: { cast: ["amara"], due: id => state.promises.amara !== "broken" && ownBack("amara", id) },
   ladle_hers: { cast: ["sela"], due: id => ownBack("sela", id) },
   penance: { cast: ["tomas"], due: id => ownBack("tomas", id) },
   full_house: { cast: ["jiro"], due: id => ownBack("jiro", id) },
@@ -122,7 +122,7 @@ const OWN_NOW = {
     told: `Amara is telling them about her brother, in nobody's voice but her own. It's quieter than you'd expect. They lean in.`, flat: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`,
     badly: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`, grand: `Amara does everybody at the table, one after another. When somebody asks for Amara, she throws a crust at them.`,
     sorry: `Amara does everybody at the table, one after another. When somebody asks for Amara, she throws a crust at them.` },
-  sela: { first: `Sela has brought a screwdriver to supper. She has it next to her spoon.`, fed: `Sela looks into your bowl, to see that it's empty. Then she looks at you, to see that it was you.`, job: `Sela comes in late. "I was working," she says. She has been waiting to say it.`,
+  sela: { first: `Sela has brought a screwdriver to supper. She has it next to her spoon.`, fed: `Sela looks into your bowl, to see that it's empty. Then she looks at you, to see that it was you.`, job: `"I have been working," says Sela. She has been waiting to say it.`,
     asked: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, took: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     fair: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, own: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     mine: `Sela has your pen behind her ear. When you need to sign something, she lends it to you.`, given: `Sela lets her ladle go round the table by itself. She watches it the whole way.` },
@@ -303,7 +303,7 @@ He hasn't let go of the ring yet. He looks as if he hasn't slept since.`;
     onEnter: () => ownStart("mira"),
     get text() {
       const doubt = whoElse("elias", "lena", "jiro", "tomas", "vess");
-      return `Mira has turned off the hot water for the whole ship, without asking anybody. ${visibleLivingCrewCount() < 3 ? "You find out with soap in your hair." : "There are people at your hatch with soap in their hair."}
+      return `Mira has turned off the hot water for the whole ship, without asking anybody. ${visibleLivingCrewCount() <= 3 ? "You find out with soap in your hair." : "There are people at your hatch with soap in their hair."}
 
 "The heater's going to split," says Mira. "Along the back seam, in nine days. I'm ninety-four percent sure."
 
@@ -409,7 +409,7 @@ It's quiet and slow, and there aren't any jokes in it.
 "I'm Amara Vale. I'd a brother. He rang me every birthday at six in the morning, and he sang it flat on purpose." It stops. "Nobody rang this year."
 
 "That's her," says Amara. "She's not much of a laugh, is she?"`;
-      if (state.flags.want_amara === "never") return `The ship has gone flat, and you know why. Nobody's doing the voices. Amara has called you "Commander" ever since you told her never to use yours.
+      if (state.flags.want_amara === "never") return `The ship has gone flat, and you know why. Nobody's doing the voices. It's mostly "Commander" that Amara calls you, since you told her never to use yours.
 
 ${nearlyAlone() ? `Neither of you has said a word about it.` : `People have begun to come and see you about it.`}${!nearlyAlone() && isAlive("elias") ? ` "I'd got used to being the beans' favorite," says Elias.` : ""}
 

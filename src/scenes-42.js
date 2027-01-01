@@ -318,7 +318,7 @@ Mira: Or I burn the drive capacitors. Everybody keeps their lights, and we never
         watch: who.some(k => k !== "mira") ? `${who.includes("mira") && f.elias_list !== "four" ? "One of them was" : "They were both"} on his list already.` : ``
       }[f.leadership];
       if (order) t += `\n\n${order}`;
-      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : f.elias_power === "limited" ? "You said to ask you first, so I'm asking. " : ""}Do I take it off them?` : t;
+      return isAlive("elias") ? `${t}\n\nElias: ${f.elias_power === "high" ? "You gave me security. I suppose that this is it. " : gaveOther("hook") ? "I said that I'd ask you first, so I'm asking. " : f.elias_power === "limited" ? "You said to ask you first, so I'm asking. " : ""}Do I take it off them?` : t;
     },
     get choices() {
       const who = storesKeepers();

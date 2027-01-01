@@ -130,7 +130,7 @@ The second is a berth. Deck two. Row C. Thirty-one and thirty-two. They were doc
       if (isAlive("elias")) {
         t += who === "elias" ? `\n\nElias has read the tags on their coveralls. He reads them again.` : `\n\nYou read the berths out to Elias, over the radio. The channel stays open for some time with nothing on it.`;
         t += state.past_known_by && state.past_known_by.elias
-          ? `\n\nElias: I told you two specialists never made the ring. I had that wrong. They made it. We'd gone.`
+          ? `\n\nElias: Those are my two. I had it that they never made the ring. I had that wrong. They made it. We'd gone.`
           : `\n\nElias: I struck those two off the list. I had it that they never made the ring. I had that wrong. They made it. We'd gone.\n\nHe doesn't say why he did it.`;
       }
       if (who && TUG_COMPANY[who].berths) t += `\n\n${TUG_COMPANY[who].berths}`;

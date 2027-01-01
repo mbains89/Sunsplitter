@@ -90,7 +90,7 @@ registerScenes({
       let t = `Tomas has written out a list of everything he ate, in very big letters, on four ration sheets. The vault is Sela's, so he has given it to Sela.
 
 "Thirty-one kinds," he says. "The rice went first. Then the rye, and then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I read every card before I did it. I thought that somebody ought to."\n\n`;
-      if (state.flags.manifest_exposed) t += `"They've all been told how much," says Tomas. "Nobody has asked me what it was."\n\n`;
+      if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "It's been up on the board, next to the rations. Nobody has asked me about one of them."\n\n`;
       else if (state.flags.manifest_lie) t += `"The log says that these were lost in the breach," says Sela. She is looking at you when she says it. "A breach does not have handwriting."\n\n`;
       t += `"Nobody will ever grow these again," says Sela. "I am not saying it to hurt you. It is my job to be the one who says it."
 

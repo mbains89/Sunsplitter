@@ -57,7 +57,7 @@ const ENDING_MEMORIES = [
   [/^You promised Tomas|^If the vault and the living need the same mercy/, "You promised Tomas that the living would get the mercy before the vault did.", "tomas"],
   [/^You took Lena's succession notes/, "Lena gave you her succession notes, and told you how she wanted it to end. You know both of them by heart."],
   [/^You counted Lena's cabinet/, "You counted Lena's cabinet with her one night, every line of it, and nothing was missing. It was a better evening than it sounds."],
-  [/^Elias surrendered his off-log contingency/, "Elias handed over the plan that he'd been keeping off the log. You never told him that you'd have kept one too."],
+  [/^Elias surrendered his off-log contingency/, "Elias gave you the key to a door on Deck One that had only ever opened to him."],
   [/^Elias said she was what the job was for/, "Elias told you that Mira was what the job was for. He only ever said it the once."],
   [/^Mira told you about the weld/, "Mira told you about the weld behind junction seventeen. You still go round the long way."],
   [/^Amara offered absolution for (.+?)\.?$/, "Amara told you that you didn't have to carry $1 by yourself. Some days you believe it."],
@@ -661,7 +661,7 @@ function buildStillBurningText(crisis, shape, final) {
   if (aboardEndingLine()) text += `${aboardEndingLine()}\n\n`; // SUN-LIFE-ABOARD-01
   if (shape === "future") text += `${endingLeanLine(shape)} People remember how cold it was. ${toldEnding("burn_future")}\n\n`;
   else if (shape === "living") text += `${endingLeanLine(shape)} The number outside the vault is lower than it was. ${toldEnding("burn_living")}\n\n`;
-  else text += `You never did say which side you were on. ${toldEnding("burn_split")}\n\n`;
+  else if (!["room", "vault"].includes(state.flags.side)) text += `You never did say which side you were on. ${toldEnding("burn_split")}\n\n`;
   text += buildShipAfterText();
   const done = orderEndingLine();
   if (final === "hold") {
@@ -756,7 +756,7 @@ function endingArcLines() {
   else if (hasMark("lena", "held_only")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. You've still got that.`);
   // SUN-BLEAK-ENDING-HONESTY-01: what tomas_break's reply shows, not a breakdown it does not show.
   if (hasMark("tomas", "broke")) later.push(`Tomas had told people that you'd come for them before the vault. You said that it wasn't true. He didn't argue. He went round and took it back, one bunk at a time.`);
-  else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(state.flags.tomas === "living" ? `Tomas still tells people that you'd come for them before the vault. You said that it was true, and he's holding you to it.` : `Tomas still tells people that you'd come for them before the vault. You never quite said yes.`);
+  else if (hasMark("tomas", "held") && isAlive("tomas")) later.push(state.flags.side === "vault" ? `Tomas used to tell people that you'd come for them before the vault. Then you stood up at supper and said that it would be the vault. He's stopped.` : state.flags.tomas === "living" ? `Tomas still tells people that you'd come for them before the vault. You said that it was true, and he's holding you to it.` : `Tomas still tells people that you'd come for them before the vault. You never quite said yes.`);
   // SUN-ROMANCE-ARC-05 (L-050): Sela's end state, cited from the answer the run gave.
   if (state.flags.sela_amber) {
     const amber = state.flags.sela_amber === "meaning" ? `You asked her what it meant, for only one person. She said that it was the whole of it.`
@@ -1093,6 +1093,7 @@ const CLOSING_AMARA_BARLEY = `Amara carries a tray of the barley down to the hat
 const CLOSING_AMARA_GRAINS = `Amara stands at the open hatch and undoes a twist of paper, just far enough. There is barley in it, forty grains or so. "There, now," she tells it. "That's a place. You'll only have heard of places."`;
 // You said yes to her, and kept the window for the ship. There has been no night.
 const CLOSING_VESS_WAITING = `Vess sits next to you on watch now. For the first week she left a chair between. She has six years of logs ready, in order, for when you've got the time. She hasn't asked when that is. She has asked whether you'd like tea.`;
+const CLOSING_VESS_READING = `Vess sits next to you on watch now. For the first week she left a chair between. The two of you have got as far as the third year of her logs, and she still waits to see if you'll laugh at the right valve. She has asked whether you'd like tea.`; // you read them yourself
 const CLOSING_VESS_BUNK = `When you call Vess on watch, she answers at once. When her watch is over, she leaves the channel open, and all that comes down it is snoring. She is in berth fourteen, under the bad lamp, and there is somebody else listening.`;
 const CLOSING_TOMAS_WITHOUT_AMARA = `Tomas eats late now, so that you don't have to eat alone. He puts out two bowls and calls you by your name instead of your rank. There is a third bowl on the shelf. He leaves it there, and he does not say whose it is.`;
 function endingClosing(title) {
@@ -1118,7 +1119,7 @@ function endingClosing(title) {
   const closing = sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
-    : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
+    : near.who === "vess" && near.partner && !vessNight() ? gaveOther("second") ? CLOSING_VESS_READING : CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
     : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || friendClosing(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);

@@ -17,7 +17,7 @@ Jiro: It may be somebody who needs help. It may be somebody who's looking for us
     if (isAlive("mira")) return `${{
       burn: `You left Mira no drive to look after, so she has been listening to the radio.`,
       risk: `Mira has been listening to the radio, in between two jobs.`
-    }[f.power] || `Mira has been listening to the radio.`} It's a voice, very faint, saying the same numbers over and over.
+    }[f.power] || `Mira has been listening to the radio.`} It's a voice, very faint, saying the same few letters and numbers over and over.
 
 Mira: It's a person, and it isn't us. The numbers are a position, and there's nothing there. ${know} costs fuel and days that we won't get back.
 
@@ -535,7 +535,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
         chase: { berthed: dead, stripped: dead, answered: dead,
           shut: `We went all the way to that tug, and we never looked inside. I'd like to look inside this.` }[f.tug]
           || `That signal never told us who it was. I know who this is.`,
-        ignore: `I told you to leave that voice on the radio. I had a lot to say about fuel. I haven't today.`
+        ignore: `You left that voice on the radio, and I was glad of the fuel. I'm not going to talk about fuel today.`
       }[f.signal];
       t += signal || !f.vault_sacrifice ? `\n\nElias: ${signal || `It's nine hours, and I want one of them for the suits. You can have the other eight to think.`}` : `\n\n${was}`;
       if (state.promises.elias === "made" && (act2TetherAllusionsOnEntry.elias || (renderingSavedScene && f.prom_elias_alluded))) {
