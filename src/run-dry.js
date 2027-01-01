@@ -105,7 +105,7 @@ const GAVE_SAYS = {
   tomas: `Tomas: I've put a spoonful by at every supper since I came aboard. I never knew who it was for, and now I do.`,
   amara: `Amara: Two jars of honey, love. I want the jars back.`,
   jiro: `Jiro: There are eleven biscuits. I said twelve. I'd sooner you heard it from me.`,
-  sela: `Sela: It is a tin of sweets. I did not hide it. I only did not say.`,
+  sela: `Sela: It is a tin of sweets. I ought to have said so before today.`,
   vess: `Vess: One tin of pears, from Dawnbreak. Best before a date that I'm not going to read out.`
 };
 
