@@ -75,7 +75,7 @@ Then it stops, and they're all looking at you. You haven't had any dreams at all
 They've started to leave things for each other. ${isAlive("mira") && isAlive("elias") ? `Mira says that she left a screwdriver on the ninth stair. She said it to nobody else. The next morning Elias comes in limping, and wants to know who leaves a screwdriver on a stair.` : `One of them says that they left a cup upside down on the back step. They'd said it to nobody. The next morning somebody else comes in and wants to know why.`}`;
         return `${t}
 
-You've counted, and it's the seventh day in a row that everybody was in bed by eight.
+You've counted, and it's the seventh day in a row that everybody has been in bed by eight.
 
 There's still the gap at the end of the landing. Nobody's got the door open. They've begun to ask each other, in a careful sort of way, who it's for.`;
       }

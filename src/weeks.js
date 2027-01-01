@@ -65,7 +65,7 @@ function weekChoices(list) {
 
 const WEEK_TURNS = [
   `A week goes by. Most of it is repairs.`, `That was the week. There's another one on the board, with your watches filled in.`, `The week runs out, the way they do. Somebody wipes the board, and draws the lines again.`,
-  `Another week. It's got the same seven days in it as the last one.`, `The board says that it's a new week. Nobody aboard would have known.`
+  `Another week. It's got the same seven days in it as the last one.`, `The board says that it's a new week. It looks a good deal like the old one.`
 ];
 const WEEK_COLD = {
   lena: `Lena asks how you are, the way that she'd ask a patient.`, elias: `Elias answers what you ask him, and nothing else.`, mira: `Mira walks past you with her eyes on her slate.`, tomas: `Tomas has gone back to calling you Commander.`,
