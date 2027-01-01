@@ -118,7 +118,7 @@ function arcDoors(othersLeft) {
   const again = who => f.arc_last === `${who}-${act3SpineSpent()}`;
   for (const who of waiting.filter(key => !again(key) || !othersLeft && waiting.length === 1)) {
     const step = arcNext(who);
-    doors.push({ text: closeCold(who) ? ARC_COLD.replace("NAME", crew[who].first) : step === "date" && loveDate(`date_${who}`)?.door || ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
+    doors.push({ text: closeCold(who) ? ARC_COLD.replace("NAME", crew[who].first) : loveOwn(ARC_SCENE[step](who))?.door || ARC_DOORS[who][step], next: ARC_SCENE[step](who), alive: who, tag: "bond", flag: { ...flag, arc_last: `${who}-${act3SpineSpent()}` } });
   }
   const shares = Object.keys(ARC_SHARES).filter(shareOpen).map(who => ({ text: ARC_SHARES[who].text, next: `share_${who}`, aliveAll: [who, ARC_SHARES[who].with], tag: "bond", flag: { ...flag, arc_last: `all-${act3SpineSpent()}` } }));
   // Being asked by two people begins a long story, so in a run in weeks the old count of hours holds for it as well (SUN-WEEKS-01).
