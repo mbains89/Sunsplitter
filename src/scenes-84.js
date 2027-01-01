@@ -190,7 +190,7 @@ Down the corridor a hatch opens. That will be her. She is always early.
       { text: "\"Tell her. She'd want the true one.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { bearing: "told" }, trust: { jiro: 3, sela: 3 },
         reply: [{ who: "sela", text: `"Then I have had my back to it," says Sela. "That is how one leaves a house." She turns round, a hundred and sixty-one degrees, and Jiro corrects her elbow.` }] },
       { text: "\"Say nothing. Put a mark on the deck, and see if she asks.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { bearing: "marked" }, affinity: { jiro: 3 },
-        reply: [`He lays one strip of yellow tape on the deck, dead straight, pointing at nothing you can see.`, { who: "sela", text: `Sela stops when she gets to it. She looks along it one way, and then the other. She looks at Jiro, who is studying a pipe. Then she stands on the end of it and turns round. "Thank you," she says, to the pipe.` }] },
+        reply: [`He lays one strip of yellow tape on the deck, dead straight.`, { who: "sela", text: `Sela looks along it one way, and then the other. She looks at Jiro, who is studying a pipe. Then she stands on the end of it and turns round. "Thank you," she says.` }] },
       { text: "\"It isn't a navigation problem, Jiro. Leave her the wall.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { bearing: "kept" }, trust: { jiro: -2 },
         reply: [{ who: "jiro", text: `"Understood," says Jiro. He goes past Sela on his way out, and he stops. "Good afternoon," he says. You can see how much it costs him. He has written the number on his sleeve, and he pulls the sleeve down over it.` }] }
     ]

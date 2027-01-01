@@ -175,7 +175,7 @@ Mira: So who decides what happens to us? The people who built her, or the people
       if (!isAlive("mira")) return `The panel closes on schedule.`;
       return state.promises.mira === "made"
         ? `Mira folds up the printout, and buttons it into her top pocket. "I'm writing down the time that you said that," she says. "They can have a memorial. They can't have the controls."`
-        : `"A vote," says Mira. She works it out. "There's a handful of us. There are several billion of them." She looks at the panel. "Then I already know how it comes out. It comes out like this."`;
+        : `"A vote," says Mira. She works it out. "There's a handful of us. There are several billion of them. Then I already know how it comes out. It comes out like this."`;
     },
     choices: [ { text: "Leave her the panel.", next: "pursuit_window" } ]
   },

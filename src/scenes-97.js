@@ -91,7 +91,7 @@ Today it has sent you a note. It's sorry to bother you, it says, but you're down
       { text: "\"All present.\"", next: "later_back", effects: { supplies: 6 }, flag: { matter_one: "present" },
         reply: `OH, GOOD, says the ship. Somewhere aft, a locker that nobody has ever found the key to opens by itself. It's full of breakfast.` },
       { text: "\"They're not coming. This is all of us.\"", next: "later_back", effects: { integrity: 4 }, flag: { matter_one: "truth" },
-        reply: `It takes eleven seconds. It has never needed that long for anything. I SEE, it says. All along deck two the heaters go off, one at a time. You can hear them ticking as they cool.` },
+        reply: `It takes eleven seconds. I SEE, it says. All along deck two the heaters go off, one at a time.` },
       { text: "\"They're running late.\"", next: "later_back", effects: { cohesion: 4 }, flag: { matter_one: "late" }, lean: { living: 1 },
         reply: `OF COURSE, says the ship. It turns the lamps down on deck two, so as not to hurry anybody. TELL THEM THERE'S NO RUSH.` }
     ]
@@ -142,13 +142,13 @@ It hasn't let the drive go above ninety-eight percent since you told it. It can'
       ];
       if (one === "truth") return [
         { text: "TRANSPORT. For every one of them.", next: "later_back", effects: { integrity: 2, cohesion: 2 }, flag: { matter_two: "transport" }, trust: { elias: 4 },
-          reply: `It's true, after all. The transport left. You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
+          reply: `You tick it ${rollCount()} times, and somewhere after the first hundred you stop being able to do it quickly. THANK YOU, says the ship. WE APOLOGIZE FOR ANY INCONVENIENCE.` },
         { text: "OTHER. A stack each, and make them up.", next: "later_back", effects: { cohesion: 6 }, flag: { matter_two: "made" }, trust: { amara: 4, sela: 4 },
           reply: `Two have eloped. One had to go back because of the oven. It takes four evenings. When it's done you know ${rollCount()} people, and not one of them is dead.` }
       ];
       return [
         { text: "Close the gate.", next: "later_back", effects: { integrity: 4 }, flag: { matter_two: "closed" }, trust: { mira: 3 },
-          reply: `It won't take it from a panel. It has to be somebody's voice. "The gate's closed," you say, in a warm, empty room, at three in the morning. THANK YOU FOR WAITING, says the ship. You hadn't known that you were. The drive comes up by two percent, and everybody turns over in their sleep.` },
+          reply: `It has to be somebody's voice. "The gate's closed," you say, in a warm, empty room, at three in the morning. THANK YOU FOR WAITING, says the ship. The drive comes up by two percent.` },
         { text: "Leave it open. It's only two percent.", next: "later_back", effects: { cohesion: 5 }, flag: { matter_two: "held" }, affinity: { mira: 4 },
           reply: `You don't tell the others. It doesn't last a day. After that there's often somebody sitting in the lock on deck two with a book, because it's the warmest place on the ship, and it's nice to be expected.` }
       ];

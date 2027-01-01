@@ -5,7 +5,7 @@
 function tomasConfider() { return inTelling(["lena", "mira", "elias", "amara"], ["elias", "lena", "amara", "mira"], ["mira", "amara", "lena", "elias"]).find(isAlive); }
 const TOMAS_TELLS = {
   elias: `"It's Elias," says Tomas. "He wanted to know if God keeps a list. I said that I'd never been shown it."`,
-  lena: `"It's Lena," says Tomas. "She asked me if they were frightened, at the end, the people that I used to sit with. She's a doctor. She knows. She wanted to hear somebody else say it."`,
+  lena: `"It's Lena," says Tomas. "She asked me if the people that I used to sit with were frightened, at the end. She's a doctor. She wanted to hear somebody else say it."`,
   mira: `"It's Mira," says Tomas. "She wanted to know if it counts as praying, when it's to a pump."`,
   amara: `"It's Amara," says Tomas. "She told me that she was grand, for an hour and ten minutes, and then she cried."`
 };
@@ -110,8 +110,8 @@ You sit down next to her. After a while she goes on.
 
 Sela: The daylight panels think that it is a morning in spring, on Earth. Nobody has told them. So I did the sun. It was warm, and it got in my eyes, and I complained. Somebody should put that down.`,
     choices: [
-      { text: "\"Nobody gave you that one. So it's yours.\"", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"Mine," says Sela, to see how it sounds. "Then I had better sign it." She holds the brush over the plate for a long time. In the end she puts a very small S, and she looks round, in case anybody minds.` }] },
-      { text: "Ask what else she wants to keep.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. She doesn't have to think. "When the lamp gets to yellow I say the name of everybody who has died, and I say all of it. It is slow. It will become slower. I will not shorten it to save time."` }] },
+      { text: "\"Nobody gave you that one. So it's yours.\"", flag: { said_yellow: "fact", sela_attention: "present" }, next: "prom_make_sela", affinity: { sela: 10 }, effects: { cohesion: 3, supplies: -1 }, lean: { living: 2 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"Mine," says Sela, to see how it sounds. "Then I had better sign it." She puts a very small S, and she looks round, in case anybody minds.` }] },
+      { text: "Ask what else she wants to keep.", flag: { said_yellow: "names" }, next: "prom_make_sela", affinity: { sela: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, mark: { sela: "spoken" }, reply: [{ who: "sela", text: `"The names," says Sela. "When the lamp gets to yellow I say the name of everybody who has died. It is slow. It will become slower. I will not shorten it to save time."` }] },
       { text: "Say nothing. Hold the tin for her.", flag: { said_yellow: "plate" }, next: "prom_make_sela", affinity: { sela: 4 }, effects: { cohesion: 1 }, reply: [{ who: "sela", text: `She dips the brush without looking, and the tin's there. It takes her a minute to notice that it's you. When you get up to go, Sela turns the plate a little toward the light, so that it'll be the first thing that the next person sees.` }] }
     ],
     onEnter: () => {
@@ -156,7 +156,7 @@ Tomas: They'll come to you with numbers. I'll come to you with names. I'd only a
 That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`}`,
     get choices() { const confider = tomasConfider(); return confider ? [
       { text: "\"Keep your word. Look after them.\"", flag: { said_names: "kept", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `Tomas breathes out. "I'd have told you," he says, "and I'd have been sorry." He stays where he is for a good while, and so do you.` }] },
-      { text: "\"Tell me. I ought to know.\"", flag: { said_names: "told", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: TOMAS_TELLS[confider] }, `He gets up. "I'll have to go and say that I told you," he says.`] }
+      { text: "\"Tell me. I ought to know.\"", flag: { said_names: "told", names_who: confider }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: TOMAS_TELLS[confider] }, `"I'll have to go and say that I told you," he says.`] }
     ] : [
       { text: "\"Bring me the names. I'll listen.\"", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
       { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to ${bayBare() ? "the empty racks" : "the beans"}.` }] }

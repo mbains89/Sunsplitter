@@ -429,9 +429,9 @@ Elias puts the tray down on the deck. He pushes it across the tape with his foot
       { text: "\"It was my order. Be angry at me.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { refusal: "ring", refusal_end: "mine" }, affinity: { elias: 4 }, trust: { mira: -8 },
         reply: [{ who: "mira", text: `"I am," says Mira. "You're on a different list. It's longer." She peels up the tape, and sticks it down again along the edge of her own desk.` }] },
       { text: "\"There are four of us to run this ship. You'll work with him. That's an order.\"", next: "lives_back", effects: { integrity: 3, cohesion: -3 }, flag: { refusal: "ring", refusal_end: "order" }, trust: { mira: -3 },
-        reply: [`Mira takes up the tape and works with him. She passes him tools handle first. She never tells him what any of them are for.`, { who: "elias", text: `"It's fine," says Elias, when you ask. He has started eating before he goes down there.` }] },
+        reply: [`Mira takes up the tape and works with him. She never tells him what any of the tools are for.`, { who: "elias", text: `"It's fine," says Elias, when you ask.` }] },
       { text: "\"Keep the tape. I'll carry things across it.\"", next: "lives_back", effects: { cohesion: 1, integrity: -2 }, flag: { refusal: "ring", refusal_end: "apart" }, trust: { mira: 6 },
-        reply: [`You do it twice a day. On the fourth day Elias gives you a reel of thread and a needle to take over. There is a tear in her sleeve.`, { who: "mira", text: `"Return to sender," says Mira. You carry the thread back. It is some time before either of you notices that she has kept the needle.` }] }
+        reply: [`On the fourth day Elias gives you a reel of thread and a needle to take over. There is a tear in her sleeve.`, { who: "mira", text: `"Return to sender," says Mira. You carry the thread back. She has kept the needle.` }] }
     ]
   },
 
@@ -462,7 +462,7 @@ Lena is in the hatchway with her arms folded.
       { text: "\"You need your eyes, and she's the doctor. Go to clinic.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { refusal: "line", refusal_end: "order" }, trust: { tomas: -4 },
         reply: [`Tomas goes to clinic. He is on time. He thanks her, and he calls her Doctor.`, { who: "lena", text: `"I've had patients spit at me," says Lena afterward. "It was friendlier."` }] },
       { text: "\"Give me the bottle. I'll do it.\"", next: "lives_back", effects: { cohesion: 1 }, flag: { refusal: "line", refusal_end: "apart" }, trust: { tomas: 5 },
-        reply: [`You do it twice a day. The first time takes you half an hour. The next morning there is a drawing of an eye on the hatch, with an arrow. It isn't signed.`, { who: "tomas", text: `On the eighth day Tomas asks you to hold the drawing up close, where he can see it. He looks for a long time. "She draws well," he says.` }] }
+        reply: [`You do it twice a day. The next morning there is a drawing of an eye on the hatch, with an arrow.`, { who: "tomas", text: `On the eighth day Tomas asks you to hold the drawing up close, where he can see it. "She draws well," he says.` }] }
     ]
   },
 

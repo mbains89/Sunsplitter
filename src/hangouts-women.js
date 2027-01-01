@@ -83,7 +83,7 @@ She makes room for you on the edge of the tray.
 Amara: You take the sad ones, love. What'll you give them?`, [
     ["Sing the one song you know.", `You only know half of the words, so they get that half twice. Amara puts a low bit in underneath.\n\nAmara: Don't stop. Number six moved.`, 7, 3, "You sang half a song to the beans with Amara, twice. Number six moved."],
     ["Hum. You're no singer.", `Amara: That's all right, love. They're beans. They don't know what good is.\n\nYou hum for a quarter of an hour. She has stopped singing, so that she can hear it.`, 6, 5, "You hummed to the beans, and Amara stopped singing to listen."],
-    ["Read them the maintenance log.", `You do it with feeling. You do the part about the valve twice.\n\nAmara: Stop, stop. They'll never sleep.\n\nShe has to sit down on the floor.`, 8, 2, "You read the maintenance log aloud to the beans, and Amara had to sit down."]
+    ["Read them the maintenance log.", `You do the part about the valve twice.\n\nAmara: Stop, stop. They'll never sleep.\n\nShe has to sit down on the floor.`, 8, 2, "You read the maintenance log aloud to the beans, and Amara had to sit down."]
   ]),
   lies_amara: hangoutScene("lies_amara", "amara", "images/amara.jpg", `Amara turns her chair round to face yours.
 

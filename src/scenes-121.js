@@ -145,7 +145,7 @@ Nobody moves the note. People work around it.`;
     },
     get choices() { return [
       { text: "Give it to Mira. She can make what the ship is short of.", next: "rooms_on", alive: "mira", effects: { integrity: 9 }, flag: { room_lathe: "hers" }, trust: { mira: 6 }, lean: { future: 1 },
-        reply: [{ who: "mira", text: `She's in there for two days. She comes out with brass in her hair, and a tray of things that nobody can put a name to. She goes round the ship with it, and stops at a pipe here and a hinge there. Wherever she has stopped, there's a noise that isn't there any more.` }] },
+        reply: [{ who: "mira", text: `She comes out in two days with brass in her hair. She stops at a pipe here and a hinge there. Wherever she has stopped, there's a noise that isn't there any more.` }] },
       { text: "Let everybody bring one broken thing.", next: "rooms_on", effects: { cohesion: 5, integrity: 3 }, flag: { room_lathe: "mending" }, lean: { living: 1 }, affinity: { mira: 3 },
         reply: [`By the evening there's a queue. There's a kettle, and two pairs of glasses, and a boot, and a music box that turns out to play a tune nobody likes.${isAlive("elias") ? ` Elias has brought a comb with one tooth missing. "It pulls," he says.` : ``}`] }
     ]; }

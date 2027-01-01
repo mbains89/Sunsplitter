@@ -35,7 +35,7 @@ It'll wait for as long as you like. It plays you a tune.${isAlive("elias") ? `\n
         reply: () => state.flags.tender === "cut" ? `"Thank you," it says. "The driver will be so pleased." You put the handset down very quietly. There's a voucher. It's for a drum of water, and it says where they left it, and it's there.`
           : `"Thank you," it says. "The driver will be so pleased." You find that you're smiling at a wall. There's a voucher. It's for a drum of water, and it says where they left it, and it's there.` },
       { text: "Stay on the line. Tell it everything.", effects: { cohesion: 5 },
-        reply: `"I'm sorry to hear that," says the voice, at every place where you stop for breath. It says it at the right moment each time. Other people start to come in, and wait for a turn. By the end of the shift there's a queue, and everyone aboard has made a complaint.` }
+        reply: `"I'm sorry to hear that," says the voice, at every place where you stop for breath. Other people start to come in. By the end of the shift everyone aboard has made a complaint.` }
     ]
   },
   relay: {
@@ -51,7 +51,7 @@ It was posted on the day after you left. It isn't to anybody by name. It's to TH
 There isn't a name on it.${isAlive("mira") ? `\n\n"I was," says Mira, after a while. "I was worrying about the kettle."` : `\n\nThere turns out to be somebody aboard who had been worrying about the kettle.`}`,
     choices: [
       { text: "Read it out at supper.", effects: { cohesion: 6 },
-        reply: `Nobody owns up to the sandwich until the plates are being cleared. Then somebody tells their plate. "It was egg. I hope it was all right." After that it's a rule aboard that whoever is last out of a room turns off the kettle, and says so.` },
+        reply: `Somebody tells their plate. "It was egg. I hope it was all right." After that it's a rule aboard that whoever is last out of a room turns off the kettle, and says so.` },
       { text: "Write back. \"Thank you. It wasn't silly.\"", effects: { cohesion: 4 }, affinity: { sela: 3 }, trust: { elias: 3 },
         reply: `It'll be stamped four times, and it'll be very late. You can't put a name on it, so you put THE PAD CREW, and under that, TURN LEFT AT THE JACKETS.` }
     ]
@@ -67,7 +67,7 @@ DON'T SAVE IT, it says. THEY ALL TRY TO SAVE IT.
 They've looked at the others. It's on every one.${isAlive("lena") ? `\n\nLena turns the bottle over a few times. "I've been doing exactly that," she says. "I've eleven people's worth of being brave written down in that book." It isn't eleven people. She has counted some of you twice.` : `\n\nThere's a list on the locker of who has asked for something, and been told to see how it goes. Everyone aboard is on it.`}`,
     choices: [
       { text: "Open the locker. Everybody, tonight, whatever it is.", effects: { cohesion: 6 }, trust: { lena: 5 },
-        reply: `It's a bad back, and a shoulder, and a burn that somebody had been calling a scratch. It's a knee from before the pad. It takes less than you'd think. In the night you go down the row, and nobody is lying carefully. They're just lying there.` },
+        reply: `It's a bad back, and a shoulder, and a burn that somebody had been calling a scratch. In the night you go down the row, and nobody is lying carefully. They're just lying there.` },
       { text: "Half. We don't know what's coming.", effects: { supplies: 3, cohesion: 3 }, trust: { mira: 3 },
         reply: `You stick the label back down on the ones that you keep. Within the week someone has peeled it off again, on every bottle. It isn't the same person each time. You leave it, in the end. It's perfectly good advice.` }
     ]
@@ -105,7 +105,7 @@ On Thursday it's: "Good morning. It's seven. I've met someone, actually."`,
       { text: "Put it on every speaker.", effects: { cohesion: 6 },
         reply: `Nobody's late for breakfast any more. On the sixth day she doesn't mention him, and nobody can eat. On the seventh she says, "Good morning! Sorry about yesterday. It's fine," and somebody actually cheers.` },
       { text: "Keep it to yourself.", effects: { cohesion: 3, integrity: 2 },
-        reply: `It's four minutes a day, and nobody wants anything from you in it. You lie there with your arm over your eyes. She's thinking of going back to college. She thinks that she'll probably never do it. "You should," you say, every morning, to the ceiling.` }
+        reply: `It's four minutes a day, and nobody wants anything from you in it. She's thinking of going back to college. "You should," you say, every morning, to the ceiling.` }
     ]
   },
   sail: {
@@ -178,10 +178,10 @@ ${isAlive("lena") ? `"It's six weeks," says Lena. "It's all that they get, whate
     choices: [
       { text: () => state.flags.hive === "aboard" ? "Do it standing up. Fly round them." : "Take her up to the garden. Let her see it.", effects: { cohesion: 5 }, affinity: { amara: 4 },
         reply: () => state.flags.hive === "aboard" ? `You lean across them for the helm, with your sleeve an inch away, and you talk to them the whole time, telling them what you're doing and why. It's the best burn you've ever done. They stay three days. Everybody reports to the chair, and it has never been more sympathetic.`
-          : `Somebody carries her along the spine under a glass. She goes round every bean flower in the place, one after another, like an inspector. That was in the morning. The beans set that week, every one of them, right up to the lamps.` },
+          : `Somebody carries her along the spine under a glass. She goes round every bean flower, like an inspector. The beans set that week, every one of them.` },
       { text: () => state.flags.hive === "aboard" ? "Get a box, and a sheet. Ask them nicely." : "Leave her where she is. She chose it.", effects: { cohesion: 3, supplies: 3 }, trust: { amara: 3, mira: 3 },
         reply: () => state.flags.hive === "aboard" ? `You hold the box underneath, and give the chair one knock. They drop into it all together, with a sound like a coat being put down. There's a comb the size of your hand on the headrest. It has taken them forty minutes. Nobody will ever get the smell out, and nobody's going to try.`
-          : `She likes the clock. It's warm, and it hums, and it's nearly the right note. She's there for another week. People have their cups on that side of the table, and lower their voices, and in all that time nobody slams a single door.` }
+          : `She likes the clock. It hums, and it's nearly the right note. She's there for another week, and in all that time nobody slams a single door.` }
     ]
   },
   diner: {

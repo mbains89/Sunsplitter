@@ -104,7 +104,7 @@ const TOLD = {
     story: `There's a rule now. Everybody gets one story a night, and the others have to lie still and listen. Tonight it's an old one. By the second sentence the whole bed is saying it, under its breath, in time.`,
     stop: `Whoever's telling it stops. "That's mutiny," says somebody, in the dark.`,
     again: `So it gets told right through to the end, by everybody at once, and nobody's more than a word out. You all laugh a good deal, mostly at how good you are at it.`,
-    wrong: `Somebody else says that yours is wrong as well. By the time that it's settled there's a boat in it, and a bishop, and nobody can remember whose it was. It belongs to all of you now.`,
+    wrong: `By the time that it's settled there's a boat in it, and a bishop, and nobody can remember whose it was. It belongs to all of you now.`,
     heard: `Nobody says anything. When you've finished, it stays quiet for a while. Then somebody passes you the good pillow, from the far side, over everybody's heads.`
   }
 };
@@ -209,7 +209,7 @@ They've all found somewhere to lean, and they're looking at you. They'd just lik
       { text: "\"A market. Everybody brings one thing that they don't want.\"", next: "aboard_birthday", flag: { aboard_day: "swap" },
         reply: [`There isn't any money, so you swap. You go in with a belt buckle, and you come out with half of a mouth organ. The other half's on the next blanket. They won't sell.`] },
       { text: "\"A school. Everybody teaches one thing.\"", next: "aboard_birthday", flag: { aboard_day: "class" },
-        reply: [`There's a timetable up by supper. MONDAY, KNOTS. TUESDAY, HOW TO TELL IF AN EGG IS OFF, FROM MEMORY. They've put you down for Thursday. Next to your name it says WHAT DO YOU ACTUALLY DO.`] }
+        reply: [`There's a timetable up by supper. TUESDAY, HOW TO TELL IF AN EGG IS OFF, FROM MEMORY. They've put you down for Thursday: WHAT DO YOU ACTUALLY DO.`] }
     ]
   },
 

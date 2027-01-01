@@ -140,11 +140,9 @@ She unclamps the rig.
 
 Mira: I'm glad you know. You can put my initials under that, too.` },
     told: { text: "\"Log it under your own name. Then ask for hands.\"", effects: { cohesion: -2, integrity: 5 }, trust: { mira: 4 },
-      reply: `She reads it out at the change of watch.
+      reply: `Mira: Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help.
 
-Mira: Error. Aft frame, one test performed, two recorded. Root cause: nine minutes. Corrective action: help.
-
-It's quiet for a moment. Then people start asking her which tools to bring.` },
+People start asking her which tools to bring.` },
     ended: { text: "\"Fix it now. Take whatever it needs out of stores.\"", effects: { supplies: -6, integrity: 9 }, requires: { supplies: { min: 12 } }, trust: { mira: 2 }, lean: { future: 1 },
       reply: `It takes her two shifts, and most of the welding stock. She does the first test, and then the second one. Then she does the second one again.
 

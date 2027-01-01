@@ -133,7 +133,7 @@ You look for a letter. Everybody does. You undo every twist and turn it over. It
     },
     choices: [
       { text: "Plant them. All forty, the way it says.", next: "later_back", effects: { supplies: 6 }, flag: { left_crate: "planted" }, lean: { living: 1 }, affinity: { amara: 5 }, trust: { sela: 3 },
-        reply: `It takes until the end of the month, because some of them have to wait for others. The beans go in on a Sunday. Several people come down to see it who don't, as a rule, have anything to do with beans.` },
+        reply: `It takes until the end of the month. The beans go in on a Sunday. Several people come to see it who don't, as a rule, have anything to do with beans.` },
       { text: "Read them out at supper.", next: "later_back", effects: { cohesion: 5 }, flag: { left_crate: "read" }, trust: { amara: 4, lena: 3 },
         reply: `On eleven of them it says NOT WITH THE BEANS, underlined. By the ninth of those they're saying it with you. Then you fold up the last one, and there isn't anything to say.` },
       { text: "Put them down in the vault. They'll keep there.", next: "later_back", effects: { integrity: 2 }, flag: { left_crate: "vault" }, lean: { future: 1 }, trust: { elias: 2, mira: 2 },

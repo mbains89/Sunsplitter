@@ -191,7 +191,7 @@ ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.
         reply: [`The hull settles, all the way along, like somebody sitting down. The mark slides off the edge of the board during the night.`] });
       else opts.push({ text: "Neither. Give the fuel to the hull.", next: courseNext(), effects: { integrity: 2 },
         reply: [state.flags.course_leg === "second" ? `You give this one to the hull. Aft, a long low note that everybody had taken for a pump stops, and people come out of their berths to ask what the matter is. The two marks go by in the night, one on each side.`
-          : `The burn is so gentle that nobody spills anything. Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
+          : `Somewhere aft, a frame that has been complaining since the breach stops. Both marks slide off the edge of the board during the night.`] });
       return opts;
     }
   },

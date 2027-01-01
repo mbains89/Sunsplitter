@@ -67,7 +67,7 @@ They've been doing that since the day the power went.`;
       { text: "Take one comb. Leave them the rest.", next: "course_back", effects: { supplies: 9 }, flag: { hive: "honey" }, trust: { mira: 3, elias: 2 },
         reply: [`It weighs as much as a small child. You do it with your bare hands, because gloves are clumsy, and nobody gets stung. They're much too busy to be angry. That night there's honey on everything. People have forgotten that it tastes of a place.`] },
       { text: "Knock on the glass, and tell them. Then leave them be.", next: "course_back", effects: { cohesion: 5 }, flag: { hive: "told" }, trust: { sela: 4, tomas: 4 },
-        reply: `You knock first. You say who has died. You say that there isn't anybody in the house anymore, and that they are not to wait. The ball goes on turning itself inside out, very slowly. You could swear that the note changes. You put your hand on the glass until it's warm.` }
+        reply: `You say who has died, and that they are not to wait. You could swear that the note changes. You put your hand on the glass until it's warm.` }
     ]
   },
 

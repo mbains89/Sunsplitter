@@ -105,7 +105,7 @@ Sela has never been asked that by a grown man. She looks at you.`;
     },
     choices: [
       { text: "\"Read them out at yellow, with the rest of the names.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { eaten: "read" }, affinity: { sela: 2 },
-        reply: [{ who: "sela", text: `She reads out all thirty-one, after the people.` }, { who: "tomas", text: `Tomas stands at the back. When she gets to the bean he says, "That was a good one." Then he has to go and stand in the corridor.` }] },
+        reply: [{ who: "sela", text: `She reads out all thirty-one, after the people.` }, { who: "tomas", text: `When she gets to the bean Tomas says, "That was a good one." Then he has to go and stand in the corridor.` }] },
       { text: "\"Give him thirty-one pots. He can pay it back one at a time.\"", next: "lives_back", effects: { supplies: -4, cohesion: 2 }, flag: { eaten: "owed" }, trust: { tomas: 4 },
         reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be the ones that came afterward. I do not think that anybody is offered more than that." She is already counting out the pots.` }] },
       { text: "\"He was starving. Tear it up.\"", next: "lives_back", flag: { eaten: "torn" }, affinity: { tomas: 3 }, trust: { sela: -3 },

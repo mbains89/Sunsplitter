@@ -428,7 +428,7 @@ It's been like this since you had them sing. ${crew[asks].first} wants to know w
     get choices() {
       if (state.flags.want_amara === "asked") return [
         { text: "Ask to hear more of her.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "told" }, affinity: { amara: 9 }, trust: { amara: 4 }, remember: "Amara does everybody's voice. You've heard her own.",
-        reply: [{ who: "amara", text: `So you get the time that he fell in the slurry pit, and the time that she did. It's an hour before one of the jokes gets back in. "There, now," says Amara. "I was wondering where I'd got to."` }] },
+        reply: [{ who: "amara", text: `You get the time that he fell in the slurry pit, and the time that she did. It's an hour before one of the jokes gets back in. "There, now," says Amara. "I was wondering where I'd got to."` }] },
         { text: "Sing it to her. Flat.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "flat" }, affinity: { amara: 8 }, trust: { amara: 6 }, remember: "You sang to Amara, flat, the way her brother did.",
         reply: [{ who: "amara", text: `She lets you get to the end of it. She has both hands over her mouth. "Flatter," says Amara, when she can. You do it again. It isn't hard.` }] }
       ];

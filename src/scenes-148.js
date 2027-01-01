@@ -126,7 +126,7 @@ ${isWary("jiro") ? `He has his hand over the new number.` : `He turns the chart 
         { text: checks ? "Have Mira check it first." : "Check it yourself first.", next: "lives_back", effects: { integrity: -5 }, requires: { integrity: { min: 15 } }, flag: { rounded: "checked" }, trust: { jiro: -3 }, remember: "Jiro rounded a number, and the ship flew into ice. You had the next one checked, while it hit you.",
           reply: [{ who: "jiro", text: `It takes three minutes, with the hull ringing. ${checks ? `"It was right," Mira tells him.` : `"It was right," you tell him.`} "Yes," says Jiro. "It was right three minutes ago."` }] },
         { text: "Burn hard, and get well clear.", next: "lives_back", effects: { supplies: -4 }, flag: { rounded: "burned" }, affinity: { jiro: 2 }, remember: "Jiro rounded a number, and the ship flew into ice. You burned the reserve water to get out of it.",
-          reply: [{ who: "jiro", text: `You don't use anybody's number. You point her at the emptiest part of the sky, and you lean on it. A month of water goes out of the back. "That also works," says Jiro. He sits down on the deck.` }] },
+          reply: [{ who: "jiro", text: `You point her at the emptiest part of the sky, and you lean on it. A month of water goes out of the back. "That also works," says Jiro.` }] },
         ...ownOpinionChoice("jiro")
       ];
     }
