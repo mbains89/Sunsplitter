@@ -85,7 +85,7 @@ registerScenes({
     // SUN-LAST-RECAP-01: only a thin patch or a seam that was never sealed comes here, and the screen says which.
     text: () => toldAgain() ? TOLD_AGAIN.patch_fails() : `You've said to go down to the planet. The ship has to be turned to face it before the drive is lit, and all the strain of that comes on Deck 4.
 
-${state.flags.ship_memory === "open_wound" ? "The seam there never got its seal, and it" : "The patch there was cut thin, and it"} gives a long, high scrape, all the way round the hull. The valves slam. On the board the figure for the hull comes down a step, and then another step.
+${state.flags.ship_memory === "open_wound" ? "The seam there never got its seal, and it" : "The patch there was cut thin, and it"} gives a long, high scrape, all the way round the hull. The valves slam. On the board, with ${nearlyAlone() ? "its lamps still on" : "everybody looking"}, the figure for the hull comes down a step, and then another step.
 
 You can still finish the turn. You'd get to the planet, and the hull would be torn open on that side.`,
     choices: [
