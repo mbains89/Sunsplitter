@@ -30,6 +30,27 @@ const LIVING_PAIRS = {
     [["lena", "elias"], "medbay", "Lena has stopped the lessons, and she's counting every bottle.", "Her iodine is gone, and she won't let anybody near a needle without it."],
     [["sela", "lena"], "medbay", "Sela has given Lena back what was left of the iodine.", "Elias told her that the lessons had stopped, and she knew why."],
     [["lena", "elias", "sela"], "medbay", "Elias has closed a real cut, on Lena's own hand.", "There was just enough iodine. Sela held the bottle, and Lena said that it would do."]
+  ],
+  beds_and_chart: [ // Lena sends Mira to bed; Jiro's chart needs Mira's figures
+    [["lena", "mira"], "engine", "Lena has sent Mira to bed in the middle of a job, and taken her lamp.", "Mira had been up for thirty hours, and Lena had counted them."],
+    [["jiro"], "bridge", "Jiro is drawing the whole voyage by hand.", "He wants a chart that still works when the tracker doesn't."],
+    [["jiro", "mira"], "bridge", "Mira is checking Jiro's figures in the middle of the night.", "She can't sleep, and the bridge is the one place where there's still a lamp."],
+    [["jiro", "lena"], "medbay", "Jiro has told Lena where Mira goes at night.", "She fell asleep on his chart, and he didn't know how to move her."],
+    [["lena", "mira", "jiro"], "bridge", "Lena has given Mira her lamp back, and put a cot on the bridge.", "Mira sleeps there, next to somebody counting. Jiro's chart is finished, and it's right."]
+  ],
+  bread_and_party: [ // Amara babies Sela; Vess wants a birthday and asks Sela
+    [["amara", "sela"], "galley", "Sela has given Amara her bread back.", "Amara had cut it up for her, and Sela cuts her own."],
+    [["vess", "sela"], "vault", "Vess has asked Sela to help her have a birthday.", "She hasn't had one since she was sixteen, and Sela doesn't laugh at questions."],
+    [["sela", "vess"], "vault", "Sela has told Vess that there can't be a cake.", "Only Amara can make one, and Sela isn't speaking to her."],
+    [["sela", "amara"], "galley", "Sela has asked Amara for a cake, and let her cut up the bread.", "Vess had crossed the cake off her list, and Sela saw her do it."],
+    [["vess", "sela", "amara"], "galley", "Vess has had her birthday.", "Amara baked, Sela lit a match for a candle, and each of them cut her own slice."]
+  ],
+  count_and_supper: [ // Elias counts Tomas twice; Amara wants a bench where people talk
+    [["elias", "tomas"], "berths", "Elias counts heads at night, and he counts Tomas twice.", "Tomas was lost in the annex once, and Elias hadn't counted that night."],
+    [["amara"], "garden", "Amara is building a bench for the garden out of a crate.", "She wants people to stop and talk, and nobody does that standing up."],
+    [["tomas", "amara"], "garden", "Tomas is spending his nights on Amara's half of a bench.", "He can't sleep while Elias is counting him."],
+    [["amara", "elias"], "berths", "Amara has told Elias where Tomas sleeps now.", "Elias's count was one short, and he was about to wake the ship."],
+    [["elias", "tomas", "amara"], "garden", "Elias has finished the bench, and sat down on it next to Tomas.", "He told him why he counts twice. Amara had gone to fetch tea, slowly."]
   ]
 };
 
