@@ -31,7 +31,7 @@ const MEMORY_BOARD_ENDING_COUNT = 8;
 // fork is the catch.
 const MEMORY_BOARD_FORKS = [
   { fork: "crisis", label: "The crisis", branches: { breath: "The biofilm", custody: "The thermal-spine overload" } },
-  { fork: "vault", label: "The vault fault", branches: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded" } },
+  { fork: "vault", label: "The vault fault", branches: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded", behind: "Everybody behind the vault" } },
   { fork: "tether", label: "The tether", branches: { slow: "The slow catch", hard: "The hard catch" } },
   { fork: "lethal", label: "The hard calls" },
   { fork: "final", label: "The last order", branches: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time", turn: "Back to Earth" } }

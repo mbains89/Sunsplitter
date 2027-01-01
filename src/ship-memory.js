@@ -30,7 +30,7 @@ const SHIP_MEMORY_CREW = ["lena", "elias", "mira", "tomas", "amara", "jiro", "se
 // The great forks (D1(a) Act 3 crisis path, D2(a) tether catch). Branch values as run state writes them.
 const SHIP_MEMORY_FORKS = {
   crisis: ["breath", "custody"],
-  vault: ["future", "living", "split"],
+  vault: ["future", "living", "split", "behind"],
   tether: ["slow", "hard"],
   final: ["hold", "comfort", "transmission", "endure", "turn"]
 };
@@ -574,7 +574,8 @@ const SHIP_ECHO_LOG = {
 const SHIP_ECHO_VAULT = {
   future: "Your hand already knows this switch. The last time, it chose the ones who had not been born, and you listened to the corridor afterwards.",
   living: "Your hand already knows this switch. The last time, it chose the ones who were breathing, and afterwards you did not go down to the vault for a long while.",
-  split: "Your hand already knows this switch. The last time, it tried to choose both."
+  split: "Your hand already knows this switch. The last time, it tried to choose both.",
+  behind: "Your hand already knows this switch. The last time, it let the ring freeze, and you all slept behind the vault."
 };
 const SHIP_ECHO_TETHER = {
   slow: "You have watched a green light come in on this line before. It came in slowly, and you heard the water go.",
