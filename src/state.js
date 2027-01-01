@@ -1684,7 +1684,7 @@ function crewEpilogues() {
     if (hasMark("elias", "approved_vent")) p += ` He approved the vent.`;
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
-    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside half a patch.`;
+    else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, beside ${gaveOther("panel") ? "a panel out of your cabin" : "half a patch"}.`;
     if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` The complete Deck Four record reached him first, as he had been told it would.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He received an edited Deck Four record after the general log already had it.`;

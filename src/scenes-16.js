@@ -230,7 +230,7 @@ function act3SpineDoors() {
   }
   // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
   // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
-  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
+  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal && !gaveOther("panel")) { // none of the food went into that patch
     rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
   if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim")) { // that one went on his own numbers, and there's nothing to argue about

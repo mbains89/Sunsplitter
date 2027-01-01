@@ -71,7 +71,7 @@ const SMALL_ANSWERS = {
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern
     lights: `"Somebody blinked the lights," says Jiro. "Four, a pause, four more. I'd been sending that for nineteen days, and I hadn't worked out what to do if it came back."`,
     // Not where he has been told: he held a page up to the window before the torch was lit (trouble_page), or he had an answer or a hose through the wall, or Mira asked him for his heading (other-orders.js).
-    get going() { return state.flags.blister_trouble === "page" && state.flags.blister_end || ["tapped", "air"].includes(state.flags.blister_end) || gaveOther("askhim") ? `` : `"Nobody signalled," says Jiro. "I heard cutting. I had it in the log as debris, and then the debris asked me to stand back."`; } } },
+    get going() { return state.flags.blister_trouble === "page" && state.flags.blister_end || ["tapped", "air"].includes(state.flags.blister_end) || gaveOther("askhim") ? `"I'd worked out that nobody was coming," says Jiro. "I'd checked it twice. So I was wrong by one ship."` : `"Nobody signalled," says Jiro. "I heard cutting. I had it in the log as debris, and then the debris asked me to stand back."`; } } },
   trays: { who: ["tomas"], at: ["tomas_break"], place: "last", lines: { // act2_tether_dock
     thank: `"You thanked me before you'd counted a single tray," he says. "That's why it's you I've come to with this."`,
     count: `"You stopped and counted, the day I came aboard," he says. "I've thought about that more than you'd suppose. That's why it's you I've come to with this."`,

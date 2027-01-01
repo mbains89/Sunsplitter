@@ -32,12 +32,19 @@ const wrong = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   }
 
   // He was asked for his numbers (round 3), or held a page up to the window: he knew that somebody was there.
-  const hello = () => SMALL_ANSWERS.hello.lines.going;
+  const hello = () => /Nobody signalled/.test(SMALL_ANSWERS.hello.lines.going);
   fresh("3", "b"); if (!hello()) told("hello", "the plain case has lost its line");
   state.flags.others = "askhim"; if (hello()) told("hello", "nobody signalled, after Mira asked him for his heading");
   fresh("1", "b"); Object.assign(state.flags, { blister_trouble: "page", blister_end: "waited" }); if (hello()) told("hello", "he heard cutting, after he held up a page before the torch was lit");
   fresh("3", "b"); Object.assign(state.flags, { blister_trouble: "quiet", blister_end: "cut" }); if (/tapping/.test(words("act3_reckoning_cut"))) told("act3_reckoning_cut", "he taps, a moment after nobody could hear him");
   fresh("3", "b"); state.flags.margin_spent_extra = true; if (/four left over/.test(words("act3_reckoning_cut"))) told("act3_reckoning_cut", "twenty days in fives, with four left over");
+
+  // All of the drum went for food, and the patch came out of your cabin (round 3): there's no half of it to quarrel over.
+  const quarrel = () => { fresh("3", "b"); state.recovered.tomas = true; Object.assign(state.flags, { feedstock: "thin", ship_memory: "jury_rig" }); };
+  quarrel(); if (!/half a patch/.test(crewEpilogues())) told("epilogue", "the plain case has lost its line");
+  quarrel(); state.flags.others = "panel"; if (/half a patch/.test(crewEpilogues())) told("epilogue", "half a patch, after the whole of a panel");
+  const doors = other => { let n = 0; for (let i = 0; i < 20; i++) { quarrel(); state.flags.others = other; state.scene = "act3_spine_next"; if (at("act3_spine_next").some(c => c.next === "pair_seal_ledger")) n++; } return n; };
+  if (!doors("")) told("pair_seal_ledger", "the plain case has lost its door"); if (doors("panel")) told("pair_seal_ledger", "a quarrel over half of the paste, which all went for food");
   return wrong;
 })())`, 60_000));
 assert.deepEqual(wrong, []);
