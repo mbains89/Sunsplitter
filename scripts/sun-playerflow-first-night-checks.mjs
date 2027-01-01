@@ -96,6 +96,8 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start(5, { day: "2026-12-25" }); if (state.flags.night !== day || state.flags.night_door) wrong.push("today's ship, for somebody who knows");
   state.flags.night_door = "lit"; start(5, {}); if (state.flags.night_door !== "told" || state.flags.night !== "none") wrong.push("door six twice");
   const raw = JSON.stringify(snapshotState());
+  for (const mark of ["name", "circles"]) { state.flags.door_mark = mark; if (!smallLine("sixth") || !/door six/.test(smallLine("sixth").text)) wrong.push("nobody remembers what was put on door six: " + mark); }
+  delete state.flags.door_mark;
   if (NIGHT_IDS.length !== Object.keys(NIGHT_CLUES).length || !NIGHT_IDS.every(id => NIGHT_CLUES[id])) wrong.push("a clue that no save can hold");
   for (const list of ["twelve-buckle-hold-key", "bunks-light-push", "line-paint-lamp"]) { // as the saves of close-out .52 have them
     const file = JSON.parse(raw); file.flags.night_known = list; if (!validImportedSnapshot(file)) wrong.push("refuses an older save with " + list);

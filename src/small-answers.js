@@ -43,7 +43,7 @@ const SMALL_ANSWERS = {
   side: { at: ["final_choice"], place: "last", value: () => state.flags.swap ? "" : state.flags.side || "", lines: { // faction_split
     room: { who: ["tomas"], text: `"You said that it would be us, if it came to it again," says Tomas. "People have slept better since. I'd like that to still be true in an hour's time."` },
     vault: { who: ["lena"], text: `Nobody has sat next to you since that supper. "You've told us who you'd choose," says Lena. "So nobody in here is holding their breath. Go on."` } } },
-  door: { at: ["sun_payoff", "offshift_open", "final_choice"], value: () => state.flags.door_mark || "", lines: { // door_told, SUN-LATE-BOAT-PAYS-01
+  sixth: { at: ["sun_payoff", "offshift_open", "final_choice"], value: () => state.flags.door_mark || "", lines: { // door_told, SUN-LATE-BOAT-PAYS-01
     name: `Somebody has polished the lock on door six. You can see where the thumb goes. Rourke's name is the cleanest thing on the ship.`,
     circles: `You come back by way of door six. Somebody has left a mug in front of it, in the middle of the twelve circles. It's still hot.` } },
   swap: { at: ["final_choice"], place: "last", value: () => state.flags.swap || "", lines: { // change_places, SUN-CHANGE-PLACES-01
