@@ -76,7 +76,7 @@ const BIG_NUMBERS = {
   sun_payoff: { by: "sun_doctrine", doctrine: [-2, 12, 0], scrubbed: [12, -12, 4], silent: [2, 8, 2] }
 };
 // These keep the numbers that they have: the last order and what comes of it, and a ship that has run out of something.
-const OWN_NUMBERS = new Set("final_choice patch_fails stores_bare hull_spent".split(" "));
+const OWN_NUMBERS = new Set("final_choice patch_fails stores_bare hull_spent dry_food dry_hull".split(" "));
 
 // What a stop on the one trip gives and takes. The places keep their own balance, at the size of a big order.
 const STOP_SCENE = /^(event_before$|(stop|tender|relay|lighter|barge|suite|sail|customs|knock|hive|diner|probe|mirror)_)/;
