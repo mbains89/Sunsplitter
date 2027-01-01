@@ -58,7 +58,7 @@ function rosterChoices(choices) {
     { text: "\"You decide.\" He runs security, and he sets the hours.",
       reply: [{ who: "elias", text: `NO SUPPER, he writes. He doesn't have to think about it. Then he puts the keys to the gun locker on his belt. "If there's a name, you hear it from me first," he says.` }] },
     { text: "\"Send them to me.\" Security stays with you.",
-      reply: [{ who: "elias", text: `COMES TO SEE THE COMMANDER, he writes. He reads it over. Then he takes the whole roster down off the wall, and gives it to you, with the pencil. "They'll come at three in the morning," says Elias. "They do."` }] }
+      reply: [{ who: "elias", text: `COMES TO SEE THE COMMANDER, he writes. He reads it over. Then he takes the whole roster down off the wall, and gives it to you, with the pencil, and the keys. "They'll come at three in the morning," says Elias. "They do."` }] }
   ]);
 }
 

@@ -226,14 +226,14 @@ Mira: It has to be me. Only I can tell which pump is lying. I meant to teach som
     const f = state.flags;
     let t = `Tomas has washed the same bowl three times. When he turns round, his face isn't the one that he brings to supper.\n\n`;
     t += {
-      future: `Tomas: You'd settled it for the vault before I ever got here. So I went round the ring, to see who it was settled on. They've no lights at the far end. I said good night to them in the dark.`,
+      future: `Tomas: You'd settled it for the vault before I ever got here. So I went round the ring, to see who it was settled on. ${nearlyAlone() ? `There's nobody at the far end now, and no lights. I said good night to it in the dark.` : `They've no lights at the far end. I said good night to them in the dark.`}`,
       living: `Tomas: You picked us. I looked at the vault board, after, and it used to be a bigger number. I went to say thank you for it, and I couldn't. I don't know what that makes me.`
-    }[f.vault_sacrifice] || `Tomas: They tell me things, the ones who are dying, and the ones who'd just like to be let off. I say the right thing. I've a cupboard of it. I went to the cupboard this morning, and I could see the back.`;
+    }[f.vault_sacrifice] || `Tomas: ${nearlyAlone() ? `They told me things, the ones who were dying, and the ones who'd just have liked to be let off. I said the right thing.` : `They tell me things, the ones who are dying, and the ones who'd just like to be let off. I say the right thing.`} I've a cupboard of it. I went to the cupboard this morning, and I could see the back.`;
     t += `\n\n`;
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There are more bowls out than there are people.\n\nTomas: That's Amara's, and that's Sela's. I never sat down with either of them.${table.length ? ` I did with ${names}. I put ${table.length > 1 ? "those" : "that one"} out last.` : ``}\n\n`;
     else if (table.length) t += `There are more bowls out than there are people.\n\nTomas: ${table.length > 1 ? `Those are for ${names}` : `That's for ${names}`}. I can't get out of the habit of setting a place.\n\n`;
-    return t + `Tomas: I can't go on telling them that it's free, being kind. One of these nights I'm going to cry into somebody's supper. I'd sooner that you knew first.
+    return t + `Tomas: I can't go on ${nearlyAlone() ? `saying` : `telling them`} that it's free, being kind. One of these nights I'm going to cry into ${nearlyAlone() ? `your` : `somebody's`} supper. I'd sooner that you knew first.
 
 Tomas: Next time, don't tell me it's settled. Tell me who paid.
 
@@ -288,14 +288,14 @@ Mira: You'd need to know what they sound like when they're about to stop. I'm th
     const f = state.flags;
     let t = `Tomas asks you to help him carry something. When you get to the grow bay, there isn't anything to carry. He shuts the door behind you both, and his hands aren't steady.\n\n`;
     t += {
-      future: `Tomas: It was settled for the vault before I came aboard. I go round the cold end at night with a lamp, and they thank me for it. Last night I went out into the passage and swore.`,
+      future: `Tomas: It was settled for the vault before I came aboard. I go round the cold end at night with a lamp${nearlyAlone() ? `. There's nobody left there to thank me for it` : `, and they thank me for it`}. Last night I went out into the passage and swore.`,
       living: `Tomas: You kept us warm. I had a hot dinner on Tuesday, and I enjoyed it. Then I thought about what had paid for it, and I went on enjoying it. I've not been right since.`
-    }[f.vault_sacrifice] || `Tomas: Somebody came and cried at me last night, and I said the thing that I say. I was listening to me, and I thought, he's very good at this. I don't believe that he means a word of it.`;
+    }[f.vault_sacrifice] || `Tomas: ${nearlyAlone() ? `I said the thing that I say last night, to an empty bunk.` : `Somebody came and cried at me last night, and I said the thing that I say.`} I was listening to me, and I thought, he's very good at this. I don't believe that he means a word of it.`;
     t += `\n\n`;
     const table = diedAtTomasTable(), names = whatRemainsJoinNames(table);
     if (f.crisis === "vent") t += `There's a crate by the door with cups on it. The tea in them has gone cold.\n\nTomas: One's for Amara, and one's for Sela. We were never at a table together, not on this ship.${table.length ? ` I was with ${names}. I pour ${table.length > 1 ? "theirs" : "that one"} last.` : ``}\n\n`;
     else if (table.length) t += `There's a crate by the door with ${table.length > 1 ? "cups" : "a cup"} on it. The tea has gone cold.\n\nTomas: I still pour for ${names}. It would feel rude to stop.\n\n`;
-    return t + `Tomas: I'm who they come to. There isn't one of those for me. I don't think that I can do it for much longer.
+    return t + `Tomas: ${nearlyAlone() ? `I was who they came to.` : `I'm who they come to.`} There isn't one of those for me. I don't think that I can do it for much longer.
 
 Tomas: So don't come and tell me that there was nothing else for it. Say who it cost. I can still stand up under that, if it's true.
 

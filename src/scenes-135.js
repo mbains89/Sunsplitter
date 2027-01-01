@@ -219,7 +219,7 @@ It's ten to midnight.${lamp}`;
 
 Then you do. Every night since the pad, at four in the morning, he has come along the row and tried the handle of your door. He never opened it. It went down, and it came up. You'd thought for months that it annoyed you.
 
-You put your head out. ${nightName(a)} is standing in the next doorway, in a blanket. ${b ? `${nightName(b)} is in the one after that. ` : ``}All the way along the row there are doors open, and people looking down to the end of the corridor.
+You put your head out. ${nightName(a)} is standing in the next doorway, in a blanket. ${b ? `${nightName(b)} is in the one after that. ` : ``}${here.length > 2 ? `All the way along the row there are doors open, and people looking down to the end of the corridor.` : `You all look down to the end of the corridor.`}
 
 ${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, `"I do not sleep until he has been," says Sela.`)}${lamp}`;
     },
@@ -254,7 +254,7 @@ ${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, 
         `KNOCK, THREE, FORWARD PIPES. NOT NORMAL. GET ME.`];
       return `Mira is dead. At supper that evening there's a knock in the pipes.
 
-${here.length > 2 ? `Everybody stops` : `You both stop`} with a fork halfway up. It knocks again. This is where she says, "That's the return," without looking up, and then you all go on eating. You wait for it.
+${here.length > 2 ? `Everybody stops` : `You all stop`} with a fork halfway up. It knocks again. This is where she says, "That's the return," without looking up, and then you all go on eating. You wait for it.
 
 ${nightName(up)} gets up, in the end, and comes back with a notebook. It was on a nail beside her console. It says NOISES on the front. She has got every sound that the ship makes in there, and when, and what it is.
 
@@ -266,7 +266,7 @@ There are six in the book that aren't normal. They all say the same thing at the
       const here = livesOthers(""), holds = ["elias", "tomas", "jiro", "lena", "amara", "vess", "sela"].find(isAlive);
       return [
         { text: "Go and find what's knocking. All of you.", flag: { night_mira: "fork" }, effects: { cohesion: 2, integrity: 3 },
-          reply: `It takes ${here.length > 2 ? `all of you, and ` : `the two of you, and `}most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Next to KNOCK, THREE, under GET ME, somebody writes FORK.` },
+          reply: `It takes all of you, and most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Next to KNOCK, THREE, under GET ME, somebody writes FORK.` },
         { text: "Read Mira's book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You do it very quietly, a page at a time. Tick, normal. Groan, normal. By about page eight there's nobody moving about anymore. You leave out the ones that aren't.` },
         state.romance.mira
@@ -286,7 +286,7 @@ function nightsEndingLine() {
   if (nearlyAlone()) return "";
   const f = state.flags, line = {
     lena: { given: `Everybody still has a card in Lena's capitals. Most of them can say each other's by heart.`, surgery: `Medbay's open at eight. You do it off the cards.` },
-    tomas: { crate: `There's a crate at the end of the bean rack. You're on it most evenings, looking at a bean.`, racks: `Somebody says good night to the racks, one at a time.`,
+    tomas: { crate: `There's a crate at the end of the bean rack. ${bayBare() ? `Nothing grows there now. You're on it most evenings, all the same.` : `You're on it most evenings, looking at a bean.`}`, racks: `Somebody says good night to the ${bayBare() ? `empty racks` : `racks`}, one at a time.`,
       read: `You're on your third time through the manual for the air pumps. People ask for the diagrams.`, asked: `Somebody still has the crate from the growing bay. Nobody will say who.` },
     elias: { handles: `At four in the morning you go along the berths and try every handle, and somebody tries it back.`, turns: `At four in the morning somebody goes along the berths and tries every handle.`,
       mine: `The doors are yours, midnight to six. It's on the roster.`, shared: `The doors get done by somebody different every night. One night in six weeks there are two of them.`,

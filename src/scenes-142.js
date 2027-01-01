@@ -95,7 +95,7 @@ Mira sits. She puts her arm on the bench. She looks round for something to look 
     { text: () => {
       let t = `You don't say anything. As a rule that empties a room, and tonight nobody goes.`;
       if (isAlive("elias")) t += `\n\n"Three days," says Elias. "That's one turn of the watch."`;
-      if (isAlive("mira")) t += `\n\n"One go," says Mira. "I've never got anything right in one go. I'd like there to be a practice planet."`;
+      if (isAlive("mira")) t += state.embryos < 65 ? `\n\n"You'd want a fuller vault than ours," says Mira. "I know that. I've started on the sum for the drive anyway. I can't see a date and not do it."` : `\n\n"One go," says Mira. "I've never got anything right in one go. I'd like there to be a practice planet."`;
       t += isAlive("tomas") && isRecovered("tomas") ? `\n\n"What happens if we miss it?" says Tomas. "I'd sooner that somebody said it, and then we'll all have heard it."` : `\n\n"Say what happens if we miss it," says Lena. "Out loud. Then we've all heard it."`;
       return `${t}\n\n"Nothing happens," says Jiro. "That's what it is. It goes by, and we go on."`;
     }, orders: () => [

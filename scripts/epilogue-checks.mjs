@@ -54,7 +54,7 @@ export function epilogueChecks(runtime) {
     display("vess_boarding");
     for (const label of ["Get Vess through the collar", "Accept the offer",
       "Let her send them", "Let the hour end", "Go in to the growing bay",
-      "Say yes, out loud", "Get dressed, and go", "Stay in the bay with Amara", "Half a cycle, with your name",
+      "Say yes, out loud", "Get dressed, and go", "Go down to Amara in the bay", "Half a cycle, with your name",
       "Walk out of there with her"]) click(label);
     for (let i = 0; i < 12 && state.scene !== "debt_notice"; i++) {
       const b = gameplayChoiceButtons().find(b => !b.disabled);
