@@ -52,7 +52,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   start({ junctionChoice: "mira", lamp: "asked", past: "owned", berth_told: "said", way_lena: "surgery" }); state.romance.lena = state.romance.mira = true;
   const page = who => crewEpilogues().find(p => p.startsWith(who)) || "", hour = /private hour|free hour/;
   if (!hour.test(page("Mira")) || hour.test(page("Lena"))) errors.push("Mira had the last free hour: " + page("Lena"));
-  state.flags.lena_last_hour = true; if (!/Mira had your last free hour, and then you went and stayed with her/.test(page("Lena"))) errors.push("you stayed with Lena afterward: " + page("Lena"));
+  state.flags.lena_last_hour = true; if (!/Mira had your last free hour, and then you went on to Lena, and stayed/.test(page("Lena"))) errors.push("you stayed with Lena afterward: " + page("Lena"));
   if (!/bone marrow/.test(page("Lena")) || /laundry|stayed shut/.test(page("Elias")) || !/told everybody/.test(page("Elias"))) errors.push("the marrow, the coat or the file: " + page("Lena") + page("Elias"));
   state.flags.alarm_lena = "hers"; kill("lena", "resources diverted to the vault"); if (!/said no to being treated/.test(whatRemainsDeathClause("lena", state.deathCause.lena)) || opinionReasons("tomas").some(r => /medicine/.test(r.words))) errors.push("Lena's own no is called your order");
   return { errors, r };
