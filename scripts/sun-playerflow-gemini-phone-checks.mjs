@@ -83,7 +83,7 @@ try {
     const tall = () => text.offsetHeight, out = [tall()]; text.click(); out.push(tall()); text.click(); out.push(tall()); return out; });
   assert.ok(under[0] < 90 && under[1] > 200 && under[2] === under[0], "I: the words under the ship " + under);
   await open("rooms_plan", "state.flags.orders = 'big'; state.flags.rooms_draw = 'surgery-baths-kitchen-cinema-suits'");
-  await page.evaluate(() => { turnShowWhole(); document.getElementById("main").scrollTop = 0; document.querySelector(".ship-door").click(); });
+  await page.evaluate(() => { document.getElementById("reveal-all").click(); document.getElementById("main").scrollTop = 0; document.querySelector(".ship-door").click(); });
   await page.waitForTimeout(600);
   const opened = await page.evaluate(() => { const at = document.querySelector(".ship-open").getBoundingClientRect(), main = document.getElementById("main").getBoundingClientRect(); return at.top >= main.top && at.bottom <= main.bottom; });
   assert.ok(opened, "I: \"Open it\" is in sight");
