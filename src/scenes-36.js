@@ -2,11 +2,13 @@
 // 0.28.1c size hygiene. Pure mechanical. mid-b: history_elias + pregnancy_check + tomas_break
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-WEAKEST-TEN-01: pregnancy_check is asked by whoever it is about. She is in the room, she decides, and she wants to hear the Commander first.
-// Which of several partners: whoever is closest, as in childWho (src/scenes-133.js). "" when none of them is left.
+// Which of several partners: whoever is closest, as in childWho (src/scenes-133.js). "" when none of them is left. Once she has sat on that
+// table it stays her (flag chart_who), whoever is closest later on, and nobody else's if she has gone.
 function chartWho() {
   const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? f.vess_intimate : state.romance[who] || who === "amara" && state.romance.amara_tomas));
-  return could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0] || "";
+  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
+const chartFlag = value => ({ pregnancy_risk: value, ...(chartWho() ? { chart_who: chartWho() } : {}) });
 const CHART_ASKS = {
   lena: `Lena: I've got less time left than a pregnancy takes. You can do that sum. I've done it, and the pill's still in my pocket. What do you want?`,
   mira: `Mira: It's eight percent, for one night. I can carry eight percent. I don't know if you can. What do you want?`,
@@ -82,10 +84,10 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
         return [{ text: "Move on.", next: after }];
       }
       return [
-        { text: "\"I'd want it. Let's be ready for either.\"", next: after, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 }, reply: [{ who: "lena", text: `Lena: Then I stock for a pregnancy carried to term, and for a termination if one is asked for. No names on the board.` }, ...chartSays("want")] },
-        { text: "\"I don't want it. Not out here.\"", next: after, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false }, reply: [...chartSays("not"), { who: "lena", text: `Lena: Chart closed. Not because it was small. Because it belongs to the people in it.` }] },
-        { text: chartWho() === "lena" ? "\"Ask me when you're off duty.\"" : "\"That's private. We'll talk without a doctor.\"", next: after, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" }, reply: [{ who: "lena", text: `Lena: ${chartWho() === "lena" ? "I'm never off duty. That's why I asked you now." : "Then talk fast."} Early is a pill. Late is a termination or a birth. That isn't a threat. That's obstetrics.` }] },
-        { text: "Say nothing. You don't know.", next: after, flag: { pregnancy_risk: "unknown" }, reply: [...chartSays("quiet"), { who: "lena", text: `Lena: My hatch is open until ten.` }] }
+        { text: "\"I'd want it. Let's be ready for either.\"", next: after, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: chartFlag(true), requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 }, reply: [{ who: "lena", text: `Lena: Then I stock for a pregnancy carried to term, and for a termination if one is asked for. No names on the board.` }, ...chartSays("want")] },
+        { text: "\"I don't want it. Not out here.\"", next: after, effects: { supplies: -3, cohesion: 1 }, flag: chartFlag(false), reply: [...chartSays("not"), { who: "lena", text: `Lena: Chart closed. Not because it was small. Because it belongs to the people in it.` }] },
+        { text: chartWho() === "lena" ? "\"Ask me when you're off duty.\"" : "\"That's private. We'll talk without a doctor.\"", next: after, effects: { cohesion: -5, integrity: -1 }, flag: chartFlag("unknown"), reply: [{ who: "lena", text: `Lena: ${chartWho() === "lena" ? "I'm never off duty. That's why I asked you now." : "Then talk fast."} Early is a pill. Late is a termination or a birth. That isn't a threat. That's obstetrics.` }] },
+        { text: "Say nothing. You don't know.", next: after, flag: chartFlag("unknown"), reply: [...chartSays("quiet"), { who: "lena", text: `Lena: My hatch is open until ten.` }] }
       ];
     }
   },

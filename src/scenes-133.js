@@ -16,12 +16,12 @@
 // CHRONOLOGY: some weeks after the evening of stories; on the ground, day thirty-five, between the walk (day thirty-one) and Noor (day forty).
 // ═════════════════════════════════════════════════════════════════
 
-// Whose it is: "lena", "mira", "amara", "sela", "vess", or "". Amara with Tomas is Amara.
+// Whose it is: "lena", "mira", "amara", "sela", "vess", or "". Amara with Tomas is Amara. It's whoever sat on Lena's table (chart_who, src/scenes-36.js), and nobody's if she has gone, or has gone cold.
 function childWho() {
   const f = state.flags;
   if (!childComing()) return "";
   const could = landfallPartners().filter(who => who !== "vess" || f.vess_intimate).map(who => who === "amara_tomas" ? "amara" : who);
-  return could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0] || "";
+  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const childDue = () => !state.flags.child_coming && !!childWho();
 const childWithTomas = who => who === "amara" && !state.romance.amara && !!state.romance.amara_tomas && isAlive("tomas");

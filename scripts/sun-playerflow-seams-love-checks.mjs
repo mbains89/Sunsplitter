@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// SUN-SEAMS-LOVE: where the romances meet each other, the deaths and the later runs. Drives the real scripts.
+import assert from "node:assert/strict";
+import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./verify/shared.mjs";
+const runtime = loadGame(ROOT);
+
+const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
+  const errors = [], is = (at, ok) => { if (!ok) errors.push(at); };
+  let seed = 7; const start = (flags = {}, romance = [], dead = []) => { cancelCinematic(); Math.random = seededRandom(seed++); resetRunState(); Object.assign(state, { integrity: 60, cohesion: 60, supplies: 40 });
+    Object.assign(state.recovered, { tomas: true, jiro: true, vess: true }); Object.assign(state.flags, { round: "1", telling: "a", vault_sacrifice: "living" }, flags);
+    for (const who of romance) state.romance[who] = true; for (const who of dead) kill(who, "test"); };
+  const value = v => typeof v === "function" ? v() : v;
+
+  // The child is hers who sat on Lena's table, whoever is closest by the time that it's said out loud.
+  start({}, ["mira", "amara"]); Object.assign(state.trust, { lena: 60, mira: 50, amara: 40 });
+  is("Mira is on the table", value(scenes.pregnancy_check.text).includes("Mira is sitting on the exam table"));
+  Object.assign(state.flags, value(scenes.pregnancy_check.choices)[0].flag); state.trust.amara = 90;
+  is("it is Mira's", childWho() === "mira" && value(scenes.child_coming.text).includes("known about Mira")); is("the save holds her", validImportedSnapshot(snapshotState()));
+  kill("mira", "test"); is("and nobody else's", childWho() === "");
+
+  return errors;
+})())`, 120_000));
+assert.deepEqual(errors, []);
+console.log("PASS sun-playerflow-seams-love");
