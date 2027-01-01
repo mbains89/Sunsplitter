@@ -285,8 +285,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 52px;
-  margin-bottom: -52px;
+  height: calc(52px + var(--safe-top));
+  margin-bottom: calc(-52px - var(--safe-top));
   padding: var(--safe-top) 8px 0;
 }
 
@@ -554,7 +554,7 @@
 
 /* Beside the words where there is room for both: a phone held sideways, and a wide screen. */
 @media (orientation: landscape) and (min-width: 520px) {
-  #crew-sheet.visible {
+  #crew-sheet.visible:not(.whole) {
     display: grid;
     grid-template-columns: auto minmax(0, 34rem);
     justify-content: center;
@@ -562,12 +562,12 @@
     column-gap: 24px;
     padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
   }
-  #crew-sheet-top {
+  #crew-sheet:not(.whole) #crew-sheet-top {
     grid-column: 1 / -1;
     margin: 0;
     background: var(--bg);
   }
-  #crew-sheet-portrait-wrap.visible {
+  #crew-sheet:not(.whole) #crew-sheet-portrait-wrap.visible {
     top: 60px;
     width: auto;
     height: min(100dvh - 72px, 720px);

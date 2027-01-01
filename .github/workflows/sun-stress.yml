@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sun-stress-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  group: sun-stress-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 env:

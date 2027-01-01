@@ -215,12 +215,14 @@ body,
     border: 3px solid Highlight;
     outline: 3px solid Highlight;
     outline-offset: 2px;
+    background-color: Highlight;
     color: HighlightText;
   }
 
   #btn-crew[aria-expanded="true"] {
     border: 3px solid Highlight;
     outline: 2px solid Highlight;
+    background-color: Highlight;
     color: HighlightText;
   }
 
