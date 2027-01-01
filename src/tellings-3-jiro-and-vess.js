@@ -121,62 +121,48 @@ One hundred and eighty-one is up on the board behind her, quite large. Nobody do
   // SUN-SECOND-TELLING-02: she takes her own blood. The two ways out, and the ten, are the same.
   act3_lethal_lena_clock: () => {
     const f = state.flags;
-    let t = `Lena is taking somebody's blood, one-handed, with the strap in her teeth. It's her own arm. She feeds the sample in, and an alarm goes off. She reaches up and stops it without looking.
+    let t = `Lena is taking somebody's blood, one-handed, with the strap in her teeth. It's her own arm. She feeds the sample in, and an alarm goes off.
 
-Lena: That'll be me. ${leftBehind("jiro") ? `I set that limit. I set it high, so that it'd be a surprise.` : `I set that limit when I did Jiro's. I thought that I'd better have one too.`}
-
-She writes her own name on the triage slate, and after it she writes RED. Then she has to hold on to the bench.`;
-    t += firstSaid(
-      state.romance.lena && `\n\nLena: If you do anything, do it because you need a doctor. Don't do it because of the ${state.pursuit.lena ? "nights" : "night"}. I'd know. Then I'd have to be grateful.`,
-      f.lena_authority === true && `\n\nShe signs for it herself. On the first day you said that you'd never ask her to explain one.`,
-      f.lena_authority === false && `\n\nLena: Every major intervention. It's your rule. Sign there, please, and don't read it out.`,
-      f.lena_regen && `\n\nLena: The last regenerative bought me months. These were the months. There isn't another one.`); // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a sealed circuit. It wouldn't cure me. It'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
-      : `A sealed circuit wouldn't cure me, but it'd keep me on my feet. There aren't enough sterile packs left to build one. There's the vault's power, and then the vault drops by ten.`}`;
+Lena: That'll be me. ${firstSaid(
+      state.romance.lena && `If you do anything, do it because you need a doctor. Don't do it because of the ${state.pursuit.lena ? "nights" : "night"}.`,
+      f.lena_authority === true && `You said that you'd never ask me to explain one.`,
+      f.lena_authority === false && `Every major intervention. It's your rule. Sign there, please, and don't read it out.`,
+      f.lena_regen && `The last regenerative bought me months. These were the months.`,
+      `I set that limit high, so that it'd be a surprise.`)}`; // SUN-FEWER-TAPS-01
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit that'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
+      : `There aren't enough sterile packs left to build a circuit that'd keep me on my feet. There's the vault's power, and then the vault drops by ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`); // SUN-OPINIONS-02
   },
 
   // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.,
 
-  act3_lethal_lena_sterile: () => `Eight packs. Lena opens them herself, because you'd only tear them, and it takes her two goes to find the corner of the first.
-
-The circuit leaks. She swears at it, quietly, and for some time. The second time it leaks less. The third time, the trace on the wall comes down under the red line, and Lena watches it for a whole minute, in case it's lying.
+  act3_lethal_lena_sterile: () => `Lena opens the packs herself, because you'd only tear them. The circuit leaks, and she swears at it, quietly, and for some time. The third time, the trace on the wall comes down under the red line.
 
 "That'll do," she says. "I'm not better. I'm working." She looks past you, at the hatch. "Is that somebody waiting? Send them in."`,
 
-  act3_lethal_lena_power: () => `You can hear the outer pumps stopping, one after another, all the way down in the vault. The number there drops by ten. It won't be coming back up.
+  act3_lethal_lena_power: () => `You can hear the outer pumps stopping, one after another, all the way down in the vault. The number there drops by ten. In medical the lamps get brighter, and Lena's trace comes down under the red line.
 
-In medical the lamps get brighter. Lena's trace comes down under the red line, and it holds. She doesn't look at it. She's reading the other one.
-
-Lena: I'd have liked to do it the other way round. I don't know what the other way round would be.
-
-She writes both numbers on the slate, and hangs it where you'll see it from the hatch.
+She doesn't look at it. She's reading the other one. She writes both numbers on a slate, and hangs it where you'll see it.
 
 Lena: There. That's two patients. Don't let me lose either.`,
 
-  act3_lethal_lena_end: keptVault => `${keptVault ? `The number for the vault holds, all through the watch. In medical there are only the small lamps.
-
-Everything has been left where the next person would look for it. The packs are on the tray, with the seals still on. She could have asked you again, and she didn't. There's a time on the board next to every name. The last one is 03:17, and it's next to Lena's.`
-    : `${visibleLivingCrewCount() > 1 ? `Lena saw everybody. They came in with a cough, or a thumb, and some of them hadn't got anything, and she saw those as well.
-
-The last one was a burn. She put a dressing on it, and said to come back on Thursday, and wrote THURSDAY on the board.` : `There was hardly anybody to see, so Lena saw you. She looked at your hands, and said to come back on Thursday, and wrote THURSDAY on the board.`} There's one more line under that, and it's her own. It has a time on it, 03:17, and nothing else.`}
+  act3_lethal_lena_end: keptVault => `${keptVault ? `The number for the vault holds, all through the watch. The packs are on the tray, with the seals still on. She could have asked you again, and she didn't.`
+    : `${visibleLivingCrewCount() > 1 ? `Lena saw everybody. They came in with a cough, or a thumb, and some of them hadn't got anything, and she saw those as well.` : `There was hardly anybody to see, so Lena saw you. She looked at your hands, and said to come back on Thursday.`}`} The last line on the board is her own. It has a time on it, 03:17, and nothing else.
 
 Afterward she'd lain down on the first cot, and pulled the sheet up herself, so that nobody would have to. She had hung up her coat first.`,
 
-  lena_last_hour: () => `"I'm not going to lie down," says Lena. "I'd only listen to myself."
+  lena_last_hour: () => `"I'm not going to lie down," says Lena. "I'd only listen to myself." So the two of you do the stocktake. It isn't due until the end of the week.
 
-So the two of you do the stocktake. It isn't due until the end of the week. She opens the cabinet, and she pulls a stool up to it for you, and gives you the slate and the pencil. She doesn't take a stool. "You're the hands tonight," she says. "I'm the auditor. There's one person aboard who can find things in here with the lights off, and that's bad practice."
+"You're the hands tonight," she says. "I'm the auditor. There's one person aboard who can find things in here with the lights off, and that's bad practice."
 
-You call it out by lot and she says yes, or she says nothing until you've looked again. Sutures. Saline. A box marked DO NOT USE that she tells you to count as well. "It's not a warning," she says. "It's a lot number with an opinion."
+You call it out by lot and she says yes, or she says nothing until you've looked again. There's a box marked DO NOT USE. "It's not a warning," she says. "It's a lot number with an opinion."
 
-On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. She does it the way other people look at a watch. Then she takes the slate out of your hand and writes it down, with the time, and gives it back. Her writing goes downhill a little at the end. "Next shelf," she says.
+On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. Then she writes it down, with the time. Her writing goes downhill a little at the end. "Next shelf," she says.
 
 ${state.romance.lena ? `When you've done the bottom row she calls you by the name that only she uses. It's twice tonight. You both know what she charges for it. "Somebody's going to say that I should've spent this hour on the ward," she says. "Somebody can put it in writing. I'm where I want to be."` : lenaKissed() ? `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "And you kissed me across a menu. I've got them both down as the right call. I'm only saying so because it's late."` : `When you've done the bottom row she looks at you for a while. "You sat with me once, and you didn't try to make anything of it," she says. "It was the right call. I'm only saying so because it's late."`}
 
-You add it up. She adds it up. The two numbers are the same, to the ampoule, and she writes a zero in the last column and draws a box round it.
-
-"Good," says Lena. "Now there are two of us who can do this in the dark. If it goes the wrong way, you show the next one. If it doesn't, I'll stand behind them and tut." She locks up, puts the lamp out over the sterilizer, and holds out her hand for the pencil.
+You add it up. She adds it up. The two numbers are the same, to the ampoule. "Good," says Lena. "Now there are two of us who can do this in the dark. If it goes the wrong way, you show the next one."
 
 "Go on," she says. "They'll want their Commander."`,
 
@@ -391,17 +377,15 @@ Jiro: This is us, to inside forty kilometers. The window opens on day one hundre
 
   act3_lethal_lena_clock: () => {
     const f = state.flags;
-    let t = `You've only come for a headache pill. Lena gets it down for you, and pours the water, and gives you the cup. Then she sits down on the deck. She does it quite neatly, as if there had been a chair. Something over the bench has started to ring.
+    let t = `You've only come for a headache pill. Lena pours the water. Then she sits down on the deck, as if there had been a chair. Something over the bench has started to ring.
 
-Lena: Would you turn that off? It's only me.
-
-It's her blood count, going over the red limit. ${leftBehind("jiro") ? `She'd picked the limit herself.` : `She'd picked the limit herself, on the night that Jiro gave her the number.`} She has you pass her the triage slate. She writes her name on it, and RED, and the time, and she gets the time right.`;
-    t += firstSaid(
-      state.romance.lena && `\n\nLena: I won't have it be on account of the ${state.pursuit.lena ? "nights" : "night"}. Do it because you need a doctor, or leave it. I couldn't stand to be saved because of that.`,
-      f.lena_authority === true && `\n\nHer initials go next to it. You'd told her on the first day that she needn't ask, and she isn't asking.`,
-      f.lena_authority === false && `\n\nLena: You'd better sign. You've signed for everybody else. If I leave you off mine, it'll look like favoritism.`,
-      f.lena_regen && `\n\nLena: I've had the regenerative. It was very good. It got me to about here.`); // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `You could open all of the sterile packs that are left, and build a sealed circuit out of them. I'd work. I wouldn't be well. Or run me off the vault's line, and it loses one in ten.`
+Lena: Would you turn that off? It's only me. ${firstSaid(
+      state.romance.lena && `And I couldn't stand to be saved on account of the ${state.pursuit.lena ? "nights" : "night"}.`,
+      f.lena_authority === true && `Write me down as RED. I needn't ask, you said.`,
+      f.lena_authority === false && `You'd better sign. If I leave you off mine, it'll look like favoritism.`,
+      f.lena_regen && `I've had the regenerative. It got me to about here.`,
+      `Write me down as RED.`)}`; // SUN-FEWER-TAPS-01
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Use up the sterile packs on a sealed circuit, and I'd work. I wouldn't be well. Or run me off the vault's line, and it loses one in ten.`
       : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses one in ten.`}`;
     t += livesClockLine() + livesBloodLine() + roomsWayLine("lena"); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02

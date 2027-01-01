@@ -913,13 +913,13 @@ const LATE_WEAR_LINES = {
     `There's food all along the corridor, shaken out of the dry store.`,
     `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
-    `The cold has got in behind the dry store as well, and some of the food's gone.`,
-    `There's frost inside the dry store as well, and some of the food's ruined.`,
-    `The next frame along has started to tick. The one after that is where you keep the food.`),
+    `The cold has reached the dry store. Some food's gone.`,
+    `There's frost in the dry store. Some food's ruined.`,
+    `The next frame has cracked. Food's going out through it.`),
   act3_crisis_declare: () => inTelling(
-    `A frame at the bow has already warped, and nobody's going to finish that supper.`,
-    `The heat has got into the dry store. You can smell which crates.`,
-    `A frame at the bow has gone soft already, and the dry store smells wrong.`),
+    `A frame at the bow has warped. Supper's ruined.`,
+    `The dry store's hot. You can smell which crates.`,
+    `A frame's gone soft. The dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
     `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
     `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,

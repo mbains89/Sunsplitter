@@ -25,20 +25,17 @@ act3_lethal_elias_order: {
     if (eliasInside()) return eliasInsideText(); // SUN-TWO-ALARMS-01, src/late-alarms.js
     if (toldAgain()) return toldOtherwise("act3_lethal_elias_order"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
 
-    let t = {
-      proper_seal: `The seal on Deck 4 holds. It was a good seal. It's the frame next to it that goes. The wall folds up round Station B-four, quite slowly, like somebody shutting a book.`,
-      open_wound: `Deck 4 opens along the seam that never got its patch. The plate behind it has begun to lean, and it's leaning on Station B-four.`
-    }[state.flags.ship_memory] || !state.flags.ship_memory ? `There's a hole in the wall on Deck 4 that wasn't there this morning. It's about as long as your arm, and Station B-four is behind it.` : `The thin patch on Deck 4 has come off. It still has the shape of a patch. It just isn't keeping anything in, and Station B-four is behind it.`;
-    t += `
+    let t = `${{
+      proper_seal: `The seal on Deck 4 holds. It's the frame next to it that goes, slowly, like somebody shutting a book.`,
+      open_wound: `Deck 4 opens along the seam that never got its patch.`
+    }[state.flags.ship_memory] || (!state.flags.ship_memory ? `There's a hole in the wall on Deck 4, about as long as your arm.` : "") || `The thin patch on Deck 4 has come off. It still has the shape of a patch.`} Elias has one finger on the map, at Station B-four.
 
-Elias has the map against the wall, and one finger on B-four. The board says that the door there is CLOSED.
+Elias: The board says that the door there's closed. The board's lying. Six minutes, and the air's gone from the berths.
 
-Elias: The board's lying. The air's still going. Six minutes, and it's in with the berths.
+Elias: I've got sealant for one door. Or the brace comes off the outside, and so does that piece of the ship.
 
-Elias: I've got sealant for one door. Or the brace comes off the outside, and the leak goes out that way. So does that piece of the ship.
-
-${eliasByHand(`Elias: Or it's done by hand, from the inside. The suit runs out before the leak does. If I go in, nobody comes in after me. Not till the gauge is flat.`)}`;
-    return t + eliasHidOneLine() + leftSignOrderLine() + livesOrderLine() + livesRoundsOrderLine() + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
+${eliasByHand(`Elias: Or I do it by hand, from the inside. The suit runs out before the leak does.`)}`;
+    return t + eliasHidOneLine() + firstSaid(livesRoundsOrderLine(), livesOrderLine(), leftSignOrderLine()) + roomsWayLine("elias") + `\n\nElias: How do you want it shut, Commander?`; // SUN-BRANCHES-LATER-01, SUN-CREW-LIVES-01 and 02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("elias")) {
@@ -124,11 +121,9 @@ act3_lethal_elias_sealant: {
   get text() {
     if (!isAlive("elias")) return `The sealant rack is empty. Security is gone.`;
     if (state.flags.alarm_elias === "sealant") return eliasSealedText(); // SUN-TWO-ALARMS-01
-    return `The cartridges all go off at once. A lot of gray stuff comes through the seam, and swells up, and sets hard, with the door stuck in the middle of it.
+    return `The cartridges all go off at once. A lot of gray stuff comes through the seam, and swells up, and sets hard, with the door stuck in the middle of it. The air stops.
 
-The pressure goes on dropping for another four seconds. Then it stops. The rack's empty.
-
-Elias looks at every other door on the deck until he's sure of it. "That's that one," he says. ${trustsYou("elias") ? `"I've still got the one behind my boots."` : `"There isn't any for the next one."`}`;
+Elias looks at every other door on the deck. "That's that one," he says. ${trustsYou("elias") ? `"I've still got the one behind my boots."` : `"There isn't any for the next one."`}`;
   },
   choices: [
     { text: "Hang the empty rack back on its hook.", next: "act3_lethal_mira_board" }
@@ -170,15 +165,11 @@ act3_lethal_elias_end: {
   // SUN-LATE-ALARMS-01
   get text() {
     if (state.flags.alarm_elias === "stayed") return eliasStayedText(); // SUN-TWO-ALARMS-01
-    return `The door shuts, and this time it means it.
-
-You can feel it go past under your feet, all that air, looking for another way in. It doesn't find one. The lamps stay on. ${nearlyAlone() ? `In the habitation ring a tap is dripping, and nobody turns it off.` : `In the habitation ring somebody is asking whose turn it is to wash up.`}
-
-There's a gauge on your side for the pressure behind B-four, and a small one next to it for the station suit. Nobody can go in until the big one is flat. The small one gets there first, by eleven minutes.
+    return `The door shuts, and this time it means it. Nobody can go in until the gauge for the corridor is flat. There's a small one next to it, for the suit. The small one gets there first, by eleven minutes.
 
 Elias is dead.
 
-It was his own rule. You stand there for all eleven.`;
+It was his own rule. You stand there for all eleven. ${nearlyAlone() ? `In the habitation ring a tap is dripping, and nobody turns it off.` : `In the habitation ring somebody is asking whose turn it is to wash up.`}`;
   },
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {

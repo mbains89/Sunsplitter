@@ -59,7 +59,7 @@ assert.match(out.seen.act3_lethal_elias_end, /You finished the page/);
 assert.doesNotMatch(out.seen.act3_lethal_elias_end.replace(/<[^>]+>/g, " "), /says Elias|"/);
 assert.match(out.seen.act3_lethal_elias_sealant, /I didn't think you'd spend it/);
 assert.match(out.seen["act3_lethal_mira_end love"], /holding her command key/);
-assert.equal(out.heard, 15);
+assert.equal(out.heard, 9); // SUN-LESS-SLOG-01: the tank, or else the fault, so fewer mixtures are heard
 
 const played = run(`
   const wrong = [], met = {};

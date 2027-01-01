@@ -301,7 +301,7 @@ const SOUND_TOUCHES = [
   ["Something over the bench has started to ring", "monitor"],
   ["I said that I had a brush", "brush"],
   ["one button and then all of them", "spoons"],
-  ["and they're shoving at each other", "pumps"],
+  ["The pumps are shoving at each other", "pumps"],
   ["The other kettle boils, and there's nobody next to it", "kettles"],
   ["You let the hatch close by itself", "hatch"],
   ["some nights, in the dark part of the ship", "hull"],

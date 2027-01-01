@@ -58,9 +58,9 @@ function leftSignOrderLine() {
 }
 // SUN-LATER-UPDATE-02. tomas_break: he ticked YES on that paper himself, so he knows what you did with it. Text only.
 function leftSignTomasLine() {
-  return { yes: `Tomas: I know that you signed the paper on the lock. That's for when there's only fuel on the other side of it. This is about the vault.\n\n`,
-    down: `Tomas: You took the paper down off the lock, and I thought that it was honest of you. People don't stop asking because a paper's gone.\n\n`,
-    mine: `Tomas: You left the paper on the lock for us to tick, and one of those ticks is mine. I'd like to know what I've ticked.\n\n` }[state.flags.left_sign] || "";
+  return { yes: `Tomas: I know that you signed the paper on the lock. That's about fuel. This is about the vault.\n\n`,
+    down: `Tomas: You took the paper down off the lock, and I thought that it was honest of you. People still ask.\n\n`,
+    mine: `Tomas: You left the paper on the lock for us to tick, and one of those ticks is mine.\n\n` }[state.flags.left_sign] || "";
 }
 function fileLaterLine() {
   return {

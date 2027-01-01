@@ -71,10 +71,10 @@ registerScenes({
       names.push("Sela");
       // SUN-RING-VOICES-01: she had asked to be told.
       let t = (state.flags.said_wall === "asked"
-        ? `You say it to them first. It takes five words. Then you give the order.\n\nThe section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
-        : `You give the order.\n\nThe section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + `\n\nThen only the sound of the ship.\n\n${inWords(names)} are dead.${state.promises.amara === "made" ? ` You'd promised Amara that you wouldn't vent anybody who was still breathing. It's in her book, with the date. The book is in there with her.` : ""}\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
+        ? `You say it to them first. It takes five words. Then you give the order. The section seals. The vents open. You've left the channel open, so that there's somebody on the other end of it. The noise lasts eleven seconds.`
+        : `You give the order. The section seals. The vents open. The screaming on the intercom lasts eleven seconds.`) + ` Then only the sound of the ship.\n\n${inWords(names)} are dead.${state.promises.amara === "made" ? ` You'd promised Amara that you wouldn't vent anybody who was still breathing. It's in her book, with the date. The book is in there with her.` : ""}\n\nSela was twenty years old. There's a yellow circle on the bulkhead, above the hatch. She must have done it on her way in this morning.`;
       if (isAlive("lena")) t += `\n\nLena goes back to work. She's counting out bandages. There isn't anybody to put them on.`;
-      if (isAlive("elias")) t += `\n\nElias puts a hand on your shoulder and leaves it there.\n\nElias: I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}\n\nElias: It wants writing up, Commander. What do I write?`;
+      if (isAlive("elias")) t += `\n\nElias: I can put it down as a pressure failure. It was one, by the end. ${isAlive("lena") && isAlive("mira") ? `The only people who know different were in this room.` : `Nobody who wasn't in this room ever has to ask.`}\n\nElias: It wants writing up, Commander. What do I write?`;
       else t += `\n\nThe log is waiting for a cause. It has offered you one already, because it always does. PRESSURE FAILURE, it says. CONFIRM?`;
       return t;
     },
@@ -124,17 +124,15 @@ registerScenes({
     image: "images/press_wheel.jpg",
     get text() {
       if (!everybodyEarly()) return `You turn the wheel, and the air goes to the lower ring. It's long enough.`;
-      return `You turn the wheel yourself. The rest of the ship's air starts to go to the lower ring. There are sparks behind the hatch, and then there aren't.
+      return `You turn the wheel yourself. The ship's air starts to go to the lower ring. There are sparks behind the hatch, and then there aren't.
 
 Sela: It has gone out. Please tell me which way it turns.
 
 Mira: Left. Then don't stop. It'll take you forty minutes.
 
-Lena: They've got air for that now. We haven't. Out here it's thirty minutes, for the four of us. I can put one of us to sleep. Asleep, you only use a third.
+Lena: They've got air for that now. We haven't. Out here it's thirty minutes, for the four of us. Asleep, you only use a third.
 
-She has the needle ready.
-
-Lena: Who sleeps?`;
+Lena: I can put one of us to sleep. Who is it?`;
     },
     get choices() {
       if (!everybodyEarly()) return [{ text: "Go and count everybody.", next: "aftermath" }];

@@ -113,7 +113,7 @@ function nightBefore(who, dead) {
 // The last paragraph of night_after.
 function nightHomeLine(dead) {
   const who = nightHomeWho(dead);
-  return who ? `\n\n${NIGHT_HOME[who][dead]}\n\n${{
+  return who ? `\n\n${NIGHT_HOME[who][dead]} ${{
     home: `She doesn't go on ahead, this time. She gets as far as the hatch, and she stands there, to see which way you'll turn.`,
     crew: `She doesn't look at you. She goes toward your bunk, all the same. She goes as if she isn't expecting anybody.`
   }[nightBefore(who, dead)] || `She looks at you. Then she goes, without waiting, and she goes toward your bunk, and not toward her own.`}` : "";

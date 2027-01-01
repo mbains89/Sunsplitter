@@ -29,13 +29,11 @@ registerScenes({
 
 Tomas puts out his hand without turning round, and Jiro puts a wrench in it. ${bayBare() ? `"The galley pump wants bleeding in forty minutes," says Jiro. The pump is nothing to do with him. He has just started to keep track of what Tomas looks after.` : `"The third rack wants water in forty minutes," says Jiro. The racks are nothing to do with him. He has just started to keep track of them.`}
 
-Nobody's going to say sorry. You can tell that from the hatch.
-
 "I used to lie there and work out where you'd got to," says Tomas. He says it to a crate. "Every night. I've stopped now. I sleep better."
 
 Jiro thinks about that. "I'd have told you," he says. "I didn't know either."
 
-Then there's only one crate left, and it takes two. They pick it up. They aren't the same height. They come out sideways, arguing about which of them has the heavy end.`;
+Then there's only one crate left, and it takes two. They come out sideways, arguing about which of them has the heavy end.`;
     },
     choices: [
       { text: "Leave them to it.", flag: { said_corner: "left" }, next: "act3_spine_next", reply: [`You leave them to it. From the far end of the corridor you can still hear the argument about the weight. Neither of them is winning, and neither of them wants to.`] },
@@ -154,10 +152,6 @@ Lena: I knew at minute one. I went on knowing it for forty-two more. Put the min
 Lena: He had a chest full of the docking ring. He'd have died of it whoever was in charge.`;
       t += `
 
-Tomas: I count everybody who was ever on the ship. I don't take people off because they've died.
-
-Lena turns the board face down.
-
 Lena: Mine's for people that I can do something about. So whose list is the right one, Commander?`;
       return t;
     },
@@ -202,7 +196,7 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       const mem = state.flags.ship_memory;
       const spend = mem === "jury_rig" ? "the halves" : "the ten days";
       // SUN-PAIR-WORDS-01: the same quarrel, in words that somebody would say.
-      let t = `Elias is checking the Deck 4 door, the way he does every watch. Tomas has come down from the galley with the slate that he keeps the food on.\n\n`;
+      let t = `Elias is checking the Deck 4 door, and Tomas has come down with the slate that he keeps the food on.\n\n`;
       if (mem === "open_wound") {
         t += `Tomas: We ate the ten days of paste that was meant for that seal. I'd have done the same. It still has to go down as eaten.\n\n`;
         t += `Elias: There's a hole behind this, where a seal ought to be. I slept next to it. I know what it sounds like.\n\n`;
@@ -210,16 +204,15 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
         t += `Tomas: Half the paste, and half a patch. So people are hungry, and they aren't safe either.\n\n`;
         t += `Elias: It's a thin patch. It'll go. You'll hear about it from me, and I'll tell you which section.\n\n`;
       } else {
-        t += `Tomas: Ten days of paste went into that patch. That's thirty meals for every one of us. I'm not saying that it was wrong. I'm asking who I write it down to.\n\n`;
+        t += `Tomas: Ten days of paste went into that patch. I'm not saying that it was wrong. I'm asking who I write it down to.\n\n`;
         t += `Elias: The seal holds. I've checked it twice today.\n\n`;
       }
       if (state.flags.ship_interrupt === "deferred") {
         t += `Elias: It made a noise, the last time it moved. Somebody was late answering. That's written down too.\n\n`;
       }
-      t += `Tomas: Somebody pays for ${spend} in the end. There's a column here for every person aboard. I'd like to put it under their names.\n\n`;
+      t += `Tomas: Somebody pays for ${spend} in the end. I'd like to put it under people's names.\n\n`;
       t += `Elias: Put it under the bulkhead. A bulkhead won't mind. People mind.\n\n`;
-      t += `Tomas: That's why.\n\n`;
-      t += `They both look at you. Tomas has the chalk out. Who does it go under?`;
+      t += `Tomas: That's why. Who does it go under, Commander?`;
       return t;
     },
     get choices() {
@@ -261,20 +254,18 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
     get text() {
       if (!isAlive("mira") || !isAlive("jiro")) return `The records bay is dark. The boards keep working.`;
       // SUN-PAIR-WORDS-01: the same quarrel, in words that somebody would say.
-      let t = `Mira and Jiro are in the records bay, with their elbows touching, because there's only the one screen. The burn that fetched him still has to go in the log. They can't agree how to write it.\n\n`;
+      let t = `Mira and Jiro are in the records bay, with their elbows touching. The burn that fetched him still has to go in the log, and they can't agree how to write it.\n\n`;
       if (state.flags.burn_unverified) {
-        t += `Mira: I did finish checking the burn. I finished after we'd flown it. The numbers were eleven days old, and that's why we can't be sure where we are.\n\n`;
+        t += `Mira: I did finish checking the burn. I finished after we'd flown it. The numbers were eleven days old, and whoever opens this next ought to know that.\n\n`;
         t += `Jiro: I don't need to know why. I need to know how far out we could be. In meters, if you've got it.\n\n`;
-        t += `Mira: Then whoever opens this next will see how far, and there'll be no reason next to it, and it's got my name at the top.\n\n`;
       } else if (state.flags.margin_spent_extra) {
-        t += `Mira: The numbers were checked, and they were right. We lost fuel because the ship spent a day arguing before it would burn.\n\n`;
-        t += `Jiro: I flew that by hand. Eight corrections, six hours apart. I can tell you to the meter what it cost. It's one number, and I'd like to write it down.\n\n`;
-        t += `Mira: If you write it down without the reason, whoever reads it next is going to blame my numbers.\n\n`;
+        t += `Mira: We lost fuel because the ship spent a day arguing before it would burn. Leave that out, and whoever reads it next is going to blame my numbers.\n\n`;
+        t += `Jiro: I flew that by hand. Eight corrections, six hours apart. I can tell you to the meter what it cost. It's one number.\n\n`;
       } else {
         t += `Mira: Ninety-four percent. I told you that before the burn. It hasn't changed.\n\n`;
         t += `Jiro: What's the other six, in kilometers? I can't steer by a percent.\n\n`;
-        t += `Mira: I can work it out. But the ninety-four's the answer. The rest is only arithmetic.\n\n`;
-        t += `Jiro: It took thirty-eight minutes of my air to get that answer. I was counting them. I'd like it in something that I can measure.\n\n`;
+        t += `Mira: I can work it out. But the ninety-four's the answer.\n\n`;
+        t += `Jiro: It took thirty-eight minutes of my air to get that answer. I'd like it in something that I can measure.\n\n`;
       }
       t += `Mira: It goes in the log tonight. How do we write it, Commander?`;
       return t;
@@ -323,17 +314,13 @@ Lena: Mine's for people that I can do something about. So whose list is the righ
       if (!isAlive("jiro") || !isAlive("vess")) return `The tracker board is dark. The boards keep working.`;
       if (toldAgain()) return TOLD_AGAIN.pair_fix_track(); // SUN-SECOND-TELLING-05
       // SUN-PAIR-WORDS-02
-      const t = `Jiro and Vess don't agree about where the ship is. He has drawn one line on the tracker board. She has put her night log down next to it, and nobody had asked her to.
+      const t = `Jiro and Vess don't agree about where the ship is. He has drawn one line on the tracker board. She has put her night log down next to it.
 
 Vess: I heard your hull ID every night for eleven months. I wrote down which way it came from, and how loud it was. You went right across my sky. That's a track.
 
 Jiro: It says where you were when you heard us. This says where we are. It's good to forty kilometers.
 
-Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still had somebody to keep it.
-
-She turns round to you.
-
-Vess: I'm the one that never missed a night. Which one are we flying, Commander?`;
+Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still had somebody to keep it. Which one are we flying, Commander?`;
       return t;
     },
     choices: [

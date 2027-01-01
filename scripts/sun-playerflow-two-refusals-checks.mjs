@@ -57,7 +57,7 @@ assert.ok([LENA, VAULT].includes(out.told["lena/hers"])); delete out.told["lena/
 assert.deepEqual(out.told, { "lena/ordered": "told", "lena/taught": "told", "lena/vault": "told", "tomas/loose": "told", "tomas/line": "told", "tomas/hull": "told", "tomas/ordered": "went back for the living and did not return" });
 assert.match(out.seen["act3_lethal_lena_sterile/ordered"], /upside down/); assert.match(out.seen["act3_lethal_lena_sterile/taught"], /terrible angle/); assert.match(out.seen["act3_lethal_lena_power/vault"], /You heard me say it/);
 for (const [id, line] of [["act3_lethal_lena_end/hers", /still holding the lamp/], ["act3_lethal_tomas_end/ordered", /still got the key/]]) { assert.match(out.seen[id], line); assert.doesNotMatch(out.seen[id].replace(/<[^>]+>/g, " "), /says (Lena|Tomas)|"/); }
-assert.ok(out.heard >= 14, String(out.heard)); // SUN-FEWER-TAPS-01: she says one of them at a time, so fewer mixtures are heard
+assert.ok(out.heard >= 12, String(out.heard)); // SUN-FEWER-TAPS-01, SUN-LESS-SLOG-01: they say one of them at a time, so fewer mixtures are heard
 assert.deepEqual(Object.keys(out.pupils), ["sela", "amara", "tomas", "jiro", "vess", "mira", "nobody"]); assert.equal(out.pupils.nobody, "3");
 
 const played = run(`

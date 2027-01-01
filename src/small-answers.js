@@ -56,8 +56,8 @@ const SMALL_ANSWERS = {
     get asked() { return state.flags.order_by ? `"That one's been answered," says Elias, next to you. It takes you a moment. He means his question.` : `"Still standing," says Elias, next to you. It takes you a moment. He means the question.`; }, // reply_ready, src/scenes-118.js
     holds: `Elias has stopped checking one of the seals. He tells you which. "It held," he says. "You said so. I've put the time into the others."` } },
   bay: { who: ["lena"], at: ["act3_lethal_lena_clock"], place: "last", lines: { // rourke_end, rourke_stop, rourke_try, silence
-    stay: `"Twelve minutes, you sat with Rourke," says Lena. "Sit down, for God's sake. You're giving me a pain in the neck."`,
-    covered: `"You left Rourke under a sheet and went to see to the living," says Lena. "You were right. I'm one of those, for the moment."`,
+    stay: `"Twelve minutes, you sat with Rourke," says Lena. "Sit down, for God's sake."`,
+    covered: `"You left Rourke under a sheet and went to see to the living," says Lena. "I'm one of those, for the moment."`,
     owned: `"You stopped me working on Rourke, and then you came and said so to my face," says Lena. "So I know that you can say it. Go on."`,
     walked: `"You'd gone before anybody had shut Rourke's eyes," says Lena. "Stay for this one, whichever it is."`,
     thanked: `"You thanked me for Rourke," says Lena. "Forty-three minutes, and he died, and you said thank you. I've had patients who lived who didn't."`,
@@ -73,8 +73,8 @@ const SMALL_ANSWERS = {
     going: `"Nobody signalled," says Jiro. "I heard cutting. I had it in the log as debris, and then the debris asked me to stand back."` } },
   trays: { who: ["tomas"], at: ["tomas_break"], place: "last", lines: { // act2_tether_dock
     thank: `"You thanked me before you'd counted a single tray," he says. "That's why it's you I've come to with this."`,
-    count: `"You stopped and counted, the day I came aboard," he says. "I've thought about that more than you'd suppose. That's why it's you I've come to with this."`,
-    medbay: `"The day I came aboard, you sent me to lie down, and never mind the trays," he says. "I could do with somebody saying that to me again, and it's always me who's meant to say it."` } },
+    count: `"You stopped and counted, the day I came aboard," he says. "I've thought about that more than you'd suppose."`,
+    medbay: `"The day I came aboard, you sent me to lie down," he says. "I could do with somebody saying that to me again."` } },
   // SUN-WEAKEST-TEN-01: whoever had asked Tomas if you'd come for them has heard what you told him.
   hatch: { who: ["tomas"], at: ["spine_late", "offshift_open", "sun_payoff", "final_choice"], value: () => state.flags.tomas_asker && state.flags.tomas ? `${state.flags.tomas_asker}_${state.flags.tomas}` : "", lines: { // tomas_break
     sela_living: { who: ["sela"], text: `"Brother Tomas told me that you would come for me," says Sela. "I asked how he knew. He said that he had gone and asked you." She thinks about it. "I had not known that one could."` },
