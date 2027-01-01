@@ -175,13 +175,14 @@ They're at the back of the commissioning log. She has marked the place with a fe
     if (hat === "split") return `You give half to each. Both of the numbers go down, and both of them stop, a little lower than you could have stood if there'd been only one.`;
     const pri = f.vault_priority || "both", mira = isAlive("mira"), elias = isAlive("elias");
     let t = `The power has failed in two places at once: the vault, and the ring where you all live. ${mira ? `Mira has a hand on each breaker.\n\nMira: I can bring one of them back. Save the vault, and we're cold and dark for good. Save the ring, and some of the embryos are gone.` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
+    t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
     if (f.embryo_ceiling === "lowered") t += `\n\nThe vault was already losing. You signed for that, a while ago. Whatever goes now comes off the smaller number.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths.
     if (elias) t += `\n\nElias: First row in the vault's gone amber. That's sixty of them. Now the second.${f.elias_power === "high" ? " You had me keep this ship quiet. This is what it was quiet for." : ""}`;
     if (isAlive("lena")) t += `\n\nLena: It's two degrees down here in the bunks. ${{
       vent: "There are two that nobody's going to sleep in. I don't want a third.",
-      cut: ringBothInside() ? "The two that you cut out of that wall are in one. They're breathing slower than I am." : "I can see my breath.",
-      self: ringBothInside() ? "The two that you went in and fetched are in one. They're breathing slower than I am." : "I can see my breath."
+      cut: ringBothInside() ? "Amara and Sela are sharing one, since you cut them out of that wall. They're breathing slower than I am." : "I can see my breath.",
+      self: ringBothInside() ? "Amara and Sela are sharing one, since you fetched them out. They're breathing slower than I am." : "I can see my breath."
     }[f.crisis] || "I've got people in one of them, under everything I own. They're breathing slower than I am."}`;
     if (isAlive("amara")) t += `\n\nAmara: ${{
       minimal: "I've the one row in with us, love.",
@@ -480,6 +481,7 @@ Halfway through a sentence about cargo, it starts on the dead. ${vented
     let t = `Two breakers go at once, with a bang that you can feel in your teeth. One of them's the vault. The other's the ring that you all live in.
 
 ${mira ? `Mira: I can save one of these. If it's the vault, the ring stays cold and dark for good. If it's the ring, some of the embryos are gone.` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
+    t += mira ? `\n\nMira: To save the ring I'd burn the restart package, for the heat. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package, for the heat. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
     if (f.embryo_ceiling === "lowered") t += `\n\nYou'd already signed for a lower figure in the vault. Whatever goes today goes from that.`;
     // SUN-GRIPPING-ALARMS-01: Elias in the doorway of the one, and Lena in the other.
     if (isAlive("elias")) t += `\n\nElias is in the door of the vault, with his hand flat on the nearest cylinder.\n\nElias: This was colder a minute ago.${f.elias_power === "high" ? ` You had me stand over people so that this would get there.` : ``}`;

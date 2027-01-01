@@ -48,7 +48,7 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   is("somebody he knew", says(["sela"], "").includes("good night to Sela")); is("somebody he never met", !says(["amara", "sela"], "amara_sela").includes("good night"));
 
   // Somebody has cooled, and has nothing for you any more.
-  for (const week_here of ["mira", "sela"]) { start({ evenings: 6, week_at: 6, week_new: "mira-tomas", week_cold: "mira-tomas", week_here }); const said = weekLineHtml(); is("an evening mends it: " + week_here, said.includes("has cooled") && said.includes("An evening mends it") === (week_here === "mira")); }
+  for (const week_here of ["mira", "sela"]) { start({ evenings: 6, week_at: 6, week_new: "mira-tomas", week_cold: "mira-tomas", week_here }); const said = weekLineHtml(); is("an evening mends it: " + week_here, /ha(s|ve) cooled/.test(said) && /An evening.* mends it/.test(said) === (week_here === "mira")); }
 
   // The signal, before and after Elias and his file.
   for (const key of ["noon", "days"]) for (const heard of [false, true]) { start({ round: "2", others: key }); state.past_known_by = heard ? { elias: true } : {}; const said = String(scenes.transmission.text); is("the order from the start, " + key + (heard ? ", back again" : ", first time"), laterRound() && /nobody has asked you anything for days|in charge for a week/.test(said) === !heard); }

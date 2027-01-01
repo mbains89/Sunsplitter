@@ -1379,11 +1379,11 @@ function whatRemainsDeathClause(key, cause) {
     case "vented at twenty":
       return `${name} died when the lower ring was opened to space; she was twenty`;
     case "resources diverted to the vault":
-      return `${name} died after the power for her treatment went to the vault`;
+      return state.flags.alarm_lena === "hers" ? `${name} died at the end of her watch, after she'd said no to being treated` : `${name} died after the power for her treatment went to the vault`;
     // SUN-BLEAK-ENDING-HONESTY-01: this cause is written only after the Commander kept the packs and
     // power committed elsewhere at act3_lethal_lena_clock, so the clause names that order.
     case "kept working until the clock ran out":
-      return `${name} died finishing her watch, after you kept the packs and the power for something else`;
+      return state.flags.alarm_lena === "hers" ? `${name} died at the end of her watch, after she'd said no to being treated` : `${name} died finishing her watch, after you kept the packs and the power for something else`;
     case "refused the order and paid for it":
       return `${name} died after refusing the order`;
     case "went back for the living and did not return":
@@ -1637,7 +1637,11 @@ function crewEpilogues() {
   const cause = (k) => state.deathCause[k];
   const gone = (k) => `${crew[k] ? crew[k].first : k} was dead when the run ended.`;
   // SUN-ROMANCE-ENDINGS-REACH-01: a partner who stayed after the junction hour had the last one.
-  const lastHour = (k, her) => lastPrivateHour() === k ? ` ${toldEnding("remains_hour_" + her)}`
+  // The one you picked keeps that line; whoever you went on to afterward, and stayed with, has words of her own.
+  const pick = f.junctionChoice, late = !pickedLastNight() && LIVING_CREW_KEYS.includes(pick) && lastPrivateHour() !== pick ? lastPrivateHour() : null;
+  const stayedLate = late && LATE_HOURS[late].done();
+  const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went and stayed with her.` : ""
+    : (late && !stayedLate ? pick : lastPrivateHour()) === k ? ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
   const out = [];
@@ -1689,7 +1693,8 @@ function crewEpilogues() {
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, ${gaveOther("panel") ? "beside a panel out of your cabin" : "because the patch was only half done"}.`;
-    if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
+    if (f.past && !f.file && !f.file_end && f.berth_told) p += ` You told everybody what was in the file that he kept on you, before he had to.`;
+    else if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` You took him the Deck Four recording before anybody else, as you had promised.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He read the Deck Four recording when everybody did, with the worst of it taken out.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` You never told him about the Deck Four recording; he heard it from the ship.`;

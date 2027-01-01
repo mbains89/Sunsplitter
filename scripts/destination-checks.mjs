@@ -82,7 +82,7 @@ function exerciseDestination(fixtures, mode) {
     };
     // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): an aborted hard burn closes Hold.
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
-    else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()], "course label contradicts setup");
+    else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()] + (landfallObstacle(holdOrder().cost) ? " You can't land there." : ""), "course label contradicts setup");
     const comfort = choices.find(c => c.flag && c.flag.final === "comfort");
     // SUN-LAST-ORDERS-OPEN-01: with too little fuel for that, the last of it is burned.
     const wary = relationshipDebtors().some(k => k === "amara" || k === "tomas");

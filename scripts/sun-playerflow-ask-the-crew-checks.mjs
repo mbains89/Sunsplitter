@@ -98,7 +98,7 @@ else {
     page.on("pageerror", error => errors.push(String(error))); await page.goto(home);
     await page.evaluate(() => { beginFreshCampaign({ persist: false }); cancelCinematic(); Object.assign(state, { integrity: 40, cohesion: 90, supplies: 50 }); showScene("vault_sacrifice"); finishSceneReveal("setting"); });
     const button = page.locator(".choice-btn", { hasText: "they'll carry it" }); await button.scrollIntoViewIfNeeded();
-    assert.ok((await button.textContent()).includes("Save the ring. Ask everybody to pump for the vault by hand."));
+    assert.ok((await button.textContent()).includes("Save the ring, and never land. Ask everybody to pump for the vault."));
     for (const part of ["+4 Hull", "-18 Cohesion", "+4 Supplies", "-12% Embryos"]) assert.ok((await button.textContent()).includes(part), part);
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
     const box = await button.boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= 390, "the button is wider than the phone");

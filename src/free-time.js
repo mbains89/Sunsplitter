@@ -139,6 +139,9 @@ function paintFreeTime() {
   // One line of the story is enough over a choice of people, and whatever somebody says. The Backlog has the rest.
   const blocks = sceneRevealBlocks().filter(p => !p.classList.contains("choice-reply")), warns = dryWarned && blocks.find(p => p.textContent.includes(dryWarned.replace(/^[A-Z][a-z]+: /, "")));
   blocks.forEach((p, index) => { p.classList.toggle("free-past", warns ? p !== warns : index > 0 && !p.textContent.includes('"')); p.classList.toggle("free-warns", p === warns); });
+  // SUN-TOLD-WHOLE-01: what comes back of something you said is there in full. Two lines of it didn't say what it was about.
+  const back = state.flags.said_now && smallLine(state.flags.said_now), told = back && back.text.replace(/^[A-Z][a-z]+: /, "").slice(0, 24);
+  blocks.forEach(p => p.classList.toggle("free-told", !!told && p.textContent.includes(told)));
   board.querySelectorAll(".face").forEach(face => { face.onclick = event => { event.stopPropagation(); openCrewSheet(face.getAttribute("data-crew")); }; });
 }
 
