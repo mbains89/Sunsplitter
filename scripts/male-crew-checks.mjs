@@ -43,7 +43,7 @@ export function maleCrewChecks(runtime) {
       if (index === 2) { if (state.scene !== expected || !hasMark(who, "bond_skipped")) return false; continue; }
       const beat = who === "elias" ? "bond_elias_mending" : "bond_jiro_distance";
       if (state.scene !== beat || !hasMark(who, "bonded")) return false;
-      const kept = () => JSON.stringify({ ...state, scene: expected, flags: { ...state.flags, said_now: undefined, said_back: undefined } }), before = kept(); // SUN-SMALL-ANSWERS-01: the corridor may remember something
+      const kept = () => JSON.stringify({ ...state, scene: expected, flags: { ...state.flags, said_now: undefined, said_back: undefined, chapter: undefined, chapter_from: undefined } }), before = kept(); // SUN-SMALL-ANSWERS-01: the corridor may remember something; SUN-CHAPTERS-01: and a chapter begins there
       makeChoice(scenes[beat].choices[0]);
       if (state.scene !== expected || kept() !== before) return false;
     }
@@ -81,9 +81,9 @@ export function maleCrewChecks(runtime) {
       const before = JSON.stringify(state);
       if (!resumeGame() || state.scene !== id || JSON.stringify(state) !== before) return false;
       if (document.getElementById("story").textContent !== beforeText) return false;
-      const after = JSON.stringify({ ...state, scene: "act3_spine_next" });
+      const kept = () => JSON.stringify({ ...state, scene: "act3_spine_next", flags: { ...state.flags, chapter: undefined, chapter_from: undefined } }), after = kept(); // SUN-CHAPTERS-01: a chapter begins at the corridor
       makeChoice(scenes[id].choices[0]);
-      if (JSON.stringify(state) !== after) return false;
+      if (state.scene !== "act3_spine_next" || kept() !== after) return false;
     }
     return true;
   })()`);
