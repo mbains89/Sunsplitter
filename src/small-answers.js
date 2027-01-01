@@ -86,7 +86,7 @@ const SMALL_ANSWERS = {
     mira_future: { who: ["mira"], text: `"Tomas has corrected himself," says Mira. "It's the vault, and then us. I don't mind. I like to know the order." She has dropped the same screw twice.` },
     mira_hold: { who: ["mira"], text: `"Tomas gives me the same answer every time, about you and the hatch," says Mira. "In the same words. That's what a recording does."` } } },
   names: { at: ["act3_crisis_declare", "offshift_open", "sun_payoff"], place: "last", lines: { // quiet_tomas; "kept" and "told" since SUN-WEAKEST-TEN-02
-    kept: { who: ["tomas"], text: `Tomas has come to stand next to you. "They're sleeping again," he says, very quietly. "Whoever it was. I thought that you'd like to know."` },
+    get kept() { return state.dead.includes(state.flags.names_who) ? `` : { who: ["tomas"], text: `Tomas has come to stand next to you. "They're sleeping again," he says, very quietly. "Whoever it was. I thought that you'd like to know."` }; },
     get told() { return NAMES_TOLD[state.flags.names_who] || NAMES_TOLD.elias; },
     heard: { who: ["tomas"], text: `"Rourke used to whistle in the docking tube," says Tomas, next to you, quite quietly. "It drove everyone mad. You said that I could bring you things like that when the numbers got loud."` },
     silence: { who: ["tomas"], text: `Tomas has come to stand next to you. He doesn't say anything. He told you once that you were good at that.` } } },
@@ -143,7 +143,7 @@ const SMALL_ANSWERS = {
     elias_held: { who: ["elias", "tomas"], text: `Tomas is handing out cups, and the first two always go to Elias and to you.\n\nTomas: One of you came out on a rope for me, and the other one wouldn't let go of it.` },
     elias_let: { who: ["elias", "tomas"], text: `Tomas is handing out cups, and the first one always goes to Elias.\n\nTomas: He brought me in by hand. He says that he told you to let go. He's said it to me twice, and I hadn't asked.` },
     sela_held: { who: ["sela"], text: `Sela has hung two gloves on one hook. One is hers, from the tether. The other is yours, from the winch, with the same line burned across the palm. "They are a pair now," she says.` },
-    sela_let: { who: ["sela"], text: `Sela has kept the gloves that she wore on the tether. They're both burned through. "You would have burned one each, if you had held on," she says. "I have only been thinking about it."` } } },
+    sela_let: { who: ["sela"], text: `Sela has kept the gloves that she wore on the tether. They're both burned through. "We would have burned one each, if you had held on," she says. "I have only been thinking about it."` } } },
   charts: { who: ["jiro"], at: ["corridor"], lines: { // act3_reckoning_cut
     charts: `Jiro holds out the end of a chart for somebody to take, and then he sees that it's you. "Good," he says. "You keep your thumbs off the ink."`,
     tomas: { who: ["tomas"], text: `"I told you I'd be civil to Jiro by that first briefing," says Tomas. "Well, I was. Now I save things up to tell him at supper, and most days I'm at his door before then."` },
@@ -228,7 +228,7 @@ const SMALL_ANSWERS = {
     water: { who: ["sela"], text: `The two trays that got the meltwater have come up before any of the others. Sela has stopped to look at them. "They were thirsty," she says.` },
     bucket: { who: ["sela"], text: `There's a bucket by the vault hatch, full to the top, with a lid on. Sela hasn't decided where it should go. Everybody walks round it.` },
     stayed: { who: ["tomas"], text: `There's a towel hung up by the vault hatch, washed, and folded over twice. "I thought I'd leave it," says Tomas. "I hope that nobody needs it."` },
-    beds: { who: ["amara"], text: `One bed in the growing bay has come up before any of the others. Amara hasn't told anybody what it was watered with. "I'll tell them when they've eaten it, love," she says.` },
+    get beds() { return nearlyAlone() ? { who: ["amara"], text: `One bed in the growing bay has come up before any of the others. "We both know what it was watered with, love," says Amara. "You'll eat it all the same."` } : { who: ["amara"], text: `One bed in the growing bay has come up before any of the others. Amara hasn't told anybody what it was watered with. "I'll tell them when they've eaten it, love," she says.` }; },
     signed: { who: ["lena"], text: `Lena has the book open on her knee. She has gone back to the page with the two names on it. "It doesn't look any better," she says. "It looks like less of a mistake, though. With two."` },
     drained: `There's a white line on the deck outside the vault, where the water ran away and dried. People step over it. Nobody has said that they should.`,
     hand: { who: ["mira"], text: `Mira puts two fingers on the back of your hand as she goes past, and waits, and takes them away. "I'm checking it against a known source," she says.` },
@@ -239,7 +239,7 @@ const SMALL_ANSWERS = {
   chart: { who: ["lena"], at: ["corridor", "offshift_open"], value: () => ({ true: "both", unknown: "unsaid", false: "never" })[String(state.flags.pregnancy_risk)] || "", lines: { // pregnancy_check
     both: `There's a drawer in medbay with no label on it. "That's for anybody who's pregnant," says Lena, and she shuts it with her knee. "Whether they want to be or not. Nobody has needed it yet. If anybody does, they'll tell you themselves, or they won't."`,
     unsaid: `"I'm not asking," says Lena, in the corridor. "I'm only saying that I keep the hatch open until ten. I kept it open until ten yesterday as well."`,
-    get never() { const who = chartWho(); return who ? { who: [who], text: `${crewFirstName(who)} has started to leave you the warm side of the bed. She hasn't said why, and you haven't asked.` } : ""; } } },
+    get never() { const who = chartWho(); return who && !(state.flags.quarrel && !state.flags.mend) ? { who: [who], text: `${crewFirstName(who)} has started to leave you the warm side of the bed. She hasn't said why, and you haven't asked.` } : ""; } } },
   shelves: { who: ["amara"], at: ["course_open", "corridor"], value: smallStores, lines: {
     thin: `Supper is mostly hot water now, and Amara gives it a different name every time. "Tonight it's consommé, love," she says. "Don't go looking for the bottom of the bowl. You'll find it."`,
     bare: `The shelves in the stores have been wiped down. You can only do that when there's nothing on them. "I've got us down for tea," says Amara. "I haven't got us down for anything to go with it, love."` } },

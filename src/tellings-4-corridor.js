@@ -60,7 +60,7 @@ Vess: There's only one helm. So whose log is it, Commander, his or mine?`,
 
 ${state.flags.ship_memory === "open_wound" ? `The seam was never sealed. It opens along its whole length, politely, one rivet after another.` : `The patch was cut thin. It goes in the middle, all at once, with a bang that puts out a lamp on the bridge.`} You hear the valves shut, a long way down, in a row. On the big board, ${nearlyAlone() ? `with most of its lamps off` : `where everybody can see it`}, the figure for the hull starts to change.
 
-You can have the planet, if you want it, and the hull will pay for it. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
+You can have ${endingAhead() === "Landfall" ? `the planet` : `the heading`}, if you want it, and the hull will pay for it. ${!nearlyAlone() ? `They've all seen the drawing with this in it.` : `${lastOneName() ? `You've both` : `You've`} seen the drawing with this in it.`}`,
 
   cards_table: () => {
     const played = cardsPlayed(), won = cardsWon();
@@ -106,7 +106,7 @@ You can have the planet, if you want it, and the hull will pay for it. ${!nearly
     if (isAlive("jiro")) say.jiro = f.trays_dead ? `"I'd like it noted that this isn't in season," says Jiro. "Strictly, it has never been in one."\n\n` : `"This was a seed," says Jiro. He holds a leaf up to the lamp. "It has taken exactly as long as it takes. I'd forgotten that anything did."\n\n`;
     if (isAlive("amara")) say.amara = `Amara sees who hasn't got anything to drink, and it's always whoever did the pouring. She does theirs.${["table", "both"].includes(f.amara_rows) && !f.trays_dead ? ` "The pepper's four flowers," she says. "So that's dinner for four bees, if we'd bees."` : ``}\n\n`;
     if (isAlive("sela")) say.sela = `Sela asks if she may say something first, although everybody has started. It's a number. It's how many of you there are. She looks at each person as she gets to them, so that they know they've been counted.\n\n`;
-    if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.`;
+    if (isAlive("vess")) say.vess = `Vess has left the headset in the relay bay. She keeps putting a hand up to where it goes. "Nothing's on," she says. "I checked. It's just this." She seems to think that it's a good program.\n\n`;
     return (t + mealVoices(say)).trim() + mealAsks();
   },
 
@@ -190,7 +190,7 @@ The nothing sounds like rain a long way off. The two of you listen to it for som
     let t = {
       proper_seal: `You're on Deck 4, with Elias. The seal that you paid for is holding. It's the wall next to it that has folded. The door at Station B-four has jammed, and you can hear the air going.`,
       open_wound: `You're on Deck 4, with Elias. The seam that nobody mended has split. The door at Station B-four ought to shut it off, but it has jammed, and you can hear the air going.`
-    }[f.ship_memory] || `You're on Deck 4, with Elias. The patch has come off, one bolt at a time. The door at Station B-four ought to shut the hole off, but it has jammed, and you can hear the air going.`;
+    }[f.ship_memory] || (!f.ship_memory ? `You're on Deck 4, with Elias. The wall has split. The door at Station B-four ought to shut it off, but it has jammed, and you can hear the air going.` : "") || `You're on Deck 4, with Elias. The patch has come off, one bolt at a time. The door at Station B-four ought to shut the hole off, but it has jammed, and you can hear the air going.`;
     t += `
 
 Elias: Six minutes. Then it's in the bunks. The last of the good sealant would shut it. Or we blow the brace off, outside, and the door drops. The hull's never as strong again.
@@ -244,7 +244,7 @@ Mira: It has to be me. Only I can tell which pump is lying. I meant to teach som
 ${tomasAsks(name => `Tomas: ${name} came to me last night, to ask if you'd open a hatch for one of us, with the vault on the other side of it. I said yes before I'd heard the end of the question.`,
   `Tomas: I asked myself last night if you'd open a hatch for me, with the vault on the other side of it. I said yes. I'd have said it to anybody.`)}
 
-${leftSignTomasLine()}Tomas: I don't know that, though. Nobody does but you. Was I telling the truth?`;
+${leftSignTomasLine()}Tomas: I don't know what you'd do, though. Nobody does but you. Was I telling the truth?`;
   }
 });
 
@@ -254,7 +254,7 @@ Object.assign(TOLD_THIRD, {
     let t = `There's a sheet of paper on the deck outside Station B-four, and it's moving. ${{
       proper_seal: `Your seal is as good as the day that you paid for it. It's the frame beside it that has bent, and pushed the door out of its track.`,
       open_wound: `The seam that people have been walking past a little faster every week has cracked from end to end, and pushed the door out of its track.`
-    }[f.ship_memory] || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`} Elias puts his boot on the paper.
+    }[f.ship_memory] || (!f.ship_memory ? `The wall has cracked from end to end, and pushed the door out of its track.` : "") || `The patch has gone the way that a shirt goes, one button and then all of them. It has pushed the door out of its track.`} Elias puts his boot on the paper.
 
 Elias: Six minutes, and it's where people sleep. All of the good sealant would drive that door home. Or there are charges on the outside brace. Blow them, and it falls shut. That side of the ship's weaker for good.
 

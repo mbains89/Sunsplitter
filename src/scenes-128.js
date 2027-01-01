@@ -394,14 +394,14 @@ She looks at you.
     image: "images/the_bunks.jpg",
     onEnter: () => { if (bunksPartners().length < 2) return "lives_back"; },
     text: () => {
-      const all = bunksPartners(), names = whatRemainsJoinNames(all);
+      const all = bunksPartners(), names = whatRemainsJoinNames(all), host = all.find(who => who !== "mira"); // Mira's under it
       let t = `Your bunk has gone. There's something else where it was.
 
 It's bunks, side by side, tied together with about forty meters of orange cargo strap. There are five pillows on it, and no two of them match. One corner is standing on a pile of deck plates. It fills the whole room, so everybody who's in here has had to get on it.
 
 That's ${names}. They ${all.length === 2 ? "both" : "all"} look at you.
 
-"We had a meeting about you," says ${all.length ? crew[all[0]].first : "somebody"}. "You ${all[0] === "sela" ? "were not" : "weren't"} invited."\n\n`;
+"We had a meeting about you," says ${host ? crew[host].first : "somebody"}. "You ${host === "sela" ? "were not" : "weren't"} invited."\n\n`;
       t += all.map(who => ({
         lena: `Lena is lying on it with her boots off, to see. "It turns out that we agree about hardly anything," she says. "We agree about your bunk. I've had patients come off stretchers wider than that."`,
         mira: `Mira is underneath. You can hear a ratchet. "It's rated for six," she says. "I don't have plans for six. I like a margin."`,

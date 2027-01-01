@@ -29,16 +29,17 @@ function reckonNames() {
 
 // SUN-WEAKEST-TEN-02: when it has all been read out, somebody asks the one thing that isn't on the page.
 function reckonAsks() {
-  const who = ["lena", "amara", "sela", "jiro", "tomas", "vess", "elias"].find(isAlive);
+  const who = ["lena", "amara", "sela", "jiro", "tomas", "vess", "elias", "mira"].find(isAlive);
   return who ? `Nobody gets up yet.\n\n${{
     lena: `Lena: I've one question, and it isn't a medical one. If it was all tomorrow, would you do the same again?`,
     amara: `Amara: I've the one question, and then I'll let you sit down. If you'd it all to do over, would you give the same orders?`,
     sela: `Sela: I would like to ask one thing. If all of it were tomorrow, would you give the same orders?`,
     jiro: `Jiro: One question. If you were given it all again from the beginning, would you give the same orders?`,
-    tomas: `Tomas: I'd like to ask you something, in front of everybody. If you had it all to do again, would you give the same orders?`,
+    tomas: `Tomas: I'd like to ask you something${nearlyAlone() ? `` : `, in front of everybody`}. If you had it all to do again, would you give the same orders?`,
     vess: `Vess: Query. If it was all to do again. Same orders?`,
-    elias: `Elias: One question. Would you give them again? The same orders?`
-  }[who]}` : `Nobody gets up yet. They'd like to ask you something, and nobody will. Would you give the same orders again?`;
+    elias: `Elias: One question. Would you give them again? The same orders?`,
+    mira: `Mira: One question. If you ran it again from the start, would you give the same orders?`
+  }[who]}` : `There's nobody to ask you, so you ask yourself. Would you give the same orders again?`;
 }
 registerScenes({
 

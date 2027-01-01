@@ -73,7 +73,7 @@ Lena gets one eye open. "Two patients," she says. "One line." She has to stop, a
       }
       return t;
     },
-    get choices() { return [ { text: "Leave both numbers up.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
+    get choices() { return [ { text: "Go back to work.", next: state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct" } ]; }
   },
 
   // PRE: from prom_line choice 2 | WRITES: onEnter kill(victim) + promises.lena="broken" (idempotent) | DEATH: victim dies onEnter | IMG: reuse

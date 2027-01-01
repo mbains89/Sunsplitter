@@ -33,6 +33,8 @@ const OPINION_REASONS = [
   [f => f.stores === "vote", { lena: 6, elias: -4 }, "You let people vote on their own lockers."],
   [f => f.coolant === "loop", { elias: 6, lena: -4 }, "You gave the coolant to the pump, and not to the medbay."],
   [f => f.coolant === "medical", { lena: 6, elias: -4 }, "You gave the coolant to the medbay, and not to the pump."],
+  [f => f.cold === "ice", { mira: 6, sela: -4 }, "You had everybody up all night, chipping ice, when the heat went off."], // SUN-GEMINI-FULL-10: nobody ever spoke of this order again
+  [f => f.cold === "vault", { sela: 6, jiro: -4 }, "You took the vault's power to heat the ship for a night."],
   [f => f.feedstock === "seal", { mira: 6, amara: -4 }, "You sealed the hull with what could have been food."],
   [f => f.feedstock === "food", { amara: 6, mira: -4 }, "You made food out of what could have sealed the hull."],
   [f => f.signal === "chase", { amara: 6, elias: -4 }, "You turned the ship round for a voice on the radio."],
@@ -115,9 +117,9 @@ const LAST_ORDER_NO = {
 function whoIsWithYou() {
   if (nearlyAlone() || !opinionCrew().length) return "";
   const away = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
-  const no = refusers(), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
+  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
   const are = (list, one, more) => list.length > 1 ? more : one;
-  if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : `They'll do whatever you order, every one of them. You can see it from here.`;
+  if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1);
   return [sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
     LAST_ORDER_NO[no[0]], rest.length ? `${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");

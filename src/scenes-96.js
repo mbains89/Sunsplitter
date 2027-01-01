@@ -144,7 +144,7 @@ You haven't. It's mostly black. A little to the left of the middle, there's a do
 
 It's a wreck. It's long and gray, and it has a hole in it below the middle that you could put a house in. There are plates on it that don't match. One whole ring is dark. It's leaning a little to one side, like somebody carrying a heavy bag. Its lights are on.`;
       if (isAlive("elias")) t += `\n\n"Contact," Elias says. "It's armed. It's got its guns on us." Then he stops. He puts up one hand. You all watch the other ship.`;
-      else t += `\n\n${visibleLivingCrewCount() ? `Somebody blinks the running lights at it, and you all wait.` : `You blink the running lights at it, and wait.`}`;
+      else t += `\n\n${visibleLivingCrewCount() ? `Somebody blinks the running lights at it, and you ${nearlyAlone() ? "both" : "all"} wait.` : `You blink the running lights at it, and wait.`}`;
       t += `\n\nIt takes four seconds. Then the other ship does the same thing back.
 
 It's a mirror. They hung it out here to warm the gardens on the ring. It's a sheet of foil as big as a field, and as thin as a soap bubble, and it's still perfectly smooth. That's you in it. It's you as you were four seconds ago.
@@ -167,9 +167,9 @@ Nobody aboard has ever seen the ship from outside, with themselves in it.`;
       let t = `You come round until the whole of the ship is in it, from one end to the other.${nearlyAlone() ? `` : ` Then people start to find themselves.`}`;
       const lines = Object.keys(MIRROR_WINDOWS).filter(isAlive).map(who => MIRROR_WINDOWS[who]);
       if (lines.length) t += `\n\n${lines.join("\n\n")}`;
-      t += `\n\nYou find yours. It's the front one. ${nearlyAlone() ? `There's one small dark shape in it.` : `There's a row of small dark shapes in it, close together. One is standing a bit apart from the others.`} You take a step to the left. Four seconds later so does the shape.
+      t += `\n\nYou find yours. It's the front one. ${lastOneName() ? `There are two small dark shapes in it.` : nearlyAlone() ? `There's one small dark shape in it.` : `There's a row of small dark shapes in it, close together. One is standing a bit apart from the others.`} You take a step to the left. Four seconds later so does the shape.
 
-${nearlyAlone() ? `You wave, and you wait for it. It waves back.` : `Somebody waves. You all wait for it, and when it comes everybody laughs. Then everyone does it.`}
+${lastOneName() ? `You both wave, and you wait for it. They wave back.` : nearlyAlone() ? `You wave, and you wait for it. It waves back.` : `Somebody waves. You all wait for it, and when it comes everybody laughs. Then everyone does it.`}
 
 There is an enormous amount of nothing all round it. You had known that. You hadn't known how small the lit part was.`;
       return t;
@@ -177,7 +177,7 @@ There is an enormous amount of nothing all round it. You had known that. You had
     get choices() {
       return [
         { text: "Turn on every light we've got. Every window.", next: "course_back", effects: { supplies: -2, cohesion: 8 }, flag: { mirror: "lit" }, lean: { living: 1 }, affinity: { sela: 4, amara: 3 },
-          reply: [`${visibleLivingCrewCount() ? `People run. You can hear them` : `You run. You can hear yourself`} going down the corridors, hitting switches with the flat of the hand. For four seconds it's only a wreck with its lights on inside. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, visibleLivingCrewCount() ? `Nobody says anything for a while. "That's us," says somebody at last.` : `"That's us," you say, after a while.`] },
+          reply: [`${lastOneName() ? `You both run, one each way. You can hear the two of you` : visibleLivingCrewCount() ? `People run. You can hear them` : `You run. You can hear yourself`} going down the corridors, hitting switches with the flat of the hand. For four seconds it's only a wreck with its lights on inside. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, visibleLivingCrewCount() ? `Nobody says anything for a while. "That's us," says somebody at last.` : `"That's us," you say, after a while.`] },
         { text: "Look at the hull. Draw every mark on it, while we can see them all.", next: "course_back", effects: { integrity: 7 }, flag: { mirror: "hull" }, trust: { mira: 6, elias: 3 },
           reply: isAlive("mira") ? [`It takes six hours. Nobody has ever been able to look at all of it at once.`, { who: "mira", text: `"There," says Mira, with her finger on a place that has been making a noise since the breach. "And there. That's the same noise. That's one noise." She's almost singing.` }]
             : [`It takes six hours. Nobody has ever been able to look at all of it at once. There are two places that have been making a noise since the breach, and from here you can see that they're the same crack.`] },

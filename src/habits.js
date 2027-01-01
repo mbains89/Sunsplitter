@@ -111,7 +111,7 @@ function habitChoices(id, list) {
     if (!full) return [made];
     instead.set(own, made); return [];
   });
-  return [...list.map(c => instead.get(c) || c), ...added];
+  return [...list.map(c => instead.get(plainOrder(c)) || c), ...added];
 }
 // Once the run's own numbers are on the buttons (weighedChoices, src/big-orders.js): where the order moves the ship, the habit's button gives
 // more of one thing. How much more depends on the run, and it's always enough to be seen, though a gain counts for less on a ship that's doing well.

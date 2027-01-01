@@ -99,6 +99,7 @@ function turnLook() {
   app.classList.remove("turn-whole", "turn-back", "turn-asks", "turn-card");
   const controls = document.getElementById("reveal-controls"), home = on ? document.getElementById("turn-bar") : document.getElementById("game-screen");
   if (controls.parentElement !== home) { if (on) home.append(controls); else document.getElementById("hold-it").before(controls); }
+  if (!on && turnShip()) shipBoardFits(); // turned on its side
   return on;
 }
 
@@ -403,6 +404,7 @@ function turnShowWhole() {
   for (const el of [...turnMaps(), ...turnText().children]) el.classList.remove("turn-past", "turn-ahead", "reveal-hidden");
   document.getElementById("app").classList.toggle("turn-whole", over || turnShip());
   document.getElementById("app").classList.remove("ship-asks");
+  if (turnShip()) shipBoardFits(); // as it stands under all of the words
   if (over && freeTimeOn()) {
     // The rest of an answer, and under it the faces: without them there would be nobody to go to.
     turnFaces();
@@ -489,6 +491,7 @@ function turnOrders() {
     if ((window.innerWidth === width && Math.abs(window.innerHeight - height) < 60)) return;
     width = window.innerWidth; height = window.innerHeight;
     turnAgain();
+    if (currentCinematic) cinematicUp(); // src/engine-opening.js
   });
 })();
 function turnAgain(source = "setting") {

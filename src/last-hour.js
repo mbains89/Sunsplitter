@@ -45,7 +45,7 @@ const hourAsked = who => hourAsks().includes(who);
 const LEFT_LINES = {
   lena: f => ({
     half: `Lena has done the morning and no more, and shut the medbay door herself. She tells you so. "Mornings," she says.`,
-    taught: `Somebody else took the blood tonight. Lena stood behind them with her arms folded, and she only spoke twice.`,
+    taught: livesOthers("lena").length > 0 && `Somebody else took the blood tonight. Lena stood behind them with her arms folded, and she only spoke twice.`,
     ordered: `Lena holds out her arm as you go past, so that you can see the tape. "Still cross," she says. "Still here."`,
     vault: `There's a ten on Lena's chart now, for what it cost the vault to keep her. She has written next to it: EARN IT.`,
     sterile: `Lena is boiling old needles. "You spent the good ones on me," she says. "I'm not complaining. I'm telling you."`,

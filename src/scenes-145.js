@@ -273,6 +273,11 @@ You ask him how it's going.
 "I locked people in, so that I could sleep," he says. "The rest are on the hook, in the galley. This one does the berths, and nobody had thought to ask me for it. So I've brought it."
 
 He hasn't taken his finger off it yet. He looks as if he hasn't slept since.`;
+      if (state.flags.packs === "keys") return `Elias puts his watch sheet on your desk, and he lines it up with the edge.
+
+"I locked people in, so that I could sleep," he says. "You've had my keys since the packs, and you left me the watch. If it was anybody else, I'd have had it off them that night. So I've brought it."
+
+He hasn't taken his finger off it yet. He looks as if he hasn't slept since.`;
       return `Elias puts all his keys on your desk, and he lines them up with the edge.
 
 "I locked people in, so that I could sleep," he says. "If it was anybody else, I'd have had the keys off them that night. You didn't ask for them. So I've brought them."

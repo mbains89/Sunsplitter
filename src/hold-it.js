@@ -191,5 +191,5 @@ whenPageReady(() => {
   // Safari: a long press would pick the words up, or open a menu, and a pull would move the page.
   for (const type of ["touchstart", "touchmove"]) pad.addEventListener(type, event => event.preventDefault(), { passive: false });
   pad.addEventListener("contextmenu", event => event.preventDefault());
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") holdPause(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && holdNow && (holdNow.down || holdNow.held)) holdPause(); });
 });

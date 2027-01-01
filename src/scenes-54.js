@@ -74,11 +74,12 @@ registerScenes({
         : `One hundred forty thousand and six becomes a smaller number. Viability had already fallen; now whole racks are gone.`;
       // SUN-WEAKEST-TEN-02: with no Sela there, somebody has carried the rest, and can't carry this one.
       const who = !isAlive("sela") && ["tomas", "amara", "elias", "mira", "lena", "jiro", "vess"].find(isAlive);
+      if (isAlive("sela")) t += `\n\nThere's one left. Sela hasn't read it out. She's holding it in both arms, and she's looking at you.`;
       if (who) t += `\n\n${crewFirstName(who)} has carried every one of them but the last, and has put that one down again on the deck. "It's got a name," says ${crewFirstName(who)}. "I read it. I shouldn't have read it. Could it be you?"`;
       return t;
     },
-    get choices() { const name = !isAlive("sela") && visibleLivingCrewCount() > 0; return [
-      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the ${name ? "name" : "number"} until you're sure that you'd know it again, and then you ${name ? "put it in" : "hand it over"}.`] },
+    get choices() { const sela = isAlive("sela"), name = !sela && visibleLivingCrewCount() > 0; return [
+      { text: "Carry the last cylinder yourself.", flag: { said_work: "carried" }, next: "breath_after", reply: [`You carry the last one. It weighs less than a boot. You read the ${name ? "name" : "number"} until you're sure that you'd know it again, and then you ${sela ? "hand it over" : "put it in"}.`] },
       { text: "Go before the last cylinder.", flag: { said_work: "counted" }, next: "breath_after" }
     ]; }
   },

@@ -12,8 +12,9 @@ function amaraOwesText() {
     : `Amara: You've been here a whole minute${wary ? ", Commander" : ", love"}, and you haven't asked me for anything. What is it that you want?`;
 }
 function amaraOwesChoices() {
-  const wary = isWary("amara");
+  const wary = isWary("amara"), ring = ["cut", "self"].includes(state.flags.crisis);
   return [
+    !ring ? { text: "\"Nothing. I came to sit.\"", next: afterHour("amara"), trust: { amara: 4 }, reply: [{ who: "amara", text: `She thinks about that. "Well, then. Sit," says Amara. ${wary ? `"Love," she says, a good while after.` : `She has to go and see to the kettle for a bit.`}` }] } :
     { text: "\"You don't owe me a thing.\"", next: afterHour("amara"), trust: { amara: 4 }, reply: [{ who: "amara", text: `She thinks about that. Then she licks her thumb, and rubs out something on the table that was never there. "Gone," says Amara. ${wary ? `"Love," she says, a good while after.` : `She has to go and see to the kettle for a bit.`}` }] },
     { text: "\"Tell me something about you.\"", next: afterHour("amara"), affinity: { amara: 5 }, reply: [{ who: "amara", text: `"About me?" says Amara. It takes her two goes. There were twenty-two stairs up to her house, in Lagos, with a light that never worked. She's still telling you when the tea's cold.` }] },
     { text: "Say nothing. Drink your tea.", next: afterHour("amara"), reply: [`You finish the pot between you. It takes a good while, and neither of you is in a hurry to get to the end of it.`] }

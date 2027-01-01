@@ -365,7 +365,7 @@ ${shipWants()}`;
   },
 
   // scenes-125.js
-  order_hold: (alone, name) => `There's a key in the wall behind the pilot's seat. It's about as long as your finger, and it has never been turned. It lights the drive, and then you're on your way down to the planet, and there isn't a second try.
+  order_hold: (alone, name) => `There's a key in the wall behind the pilot's seat. It's about as long as your finger, and it has never been turned. It lights the drive, and then you're on your way ${endingAhead() === "Landfall" ? "down to" : "toward"} the planet, and there isn't a second try.
 
 You've been round twice, looking for anything loose. ${!alone ? `Now everybody has found a wall, and sat down with their back to it. They look as if they're waiting for a bus.` : name ? `Now you and ${name} have found a wall, and sat down with your backs to it, as if you were waiting for a bus.` : `Now you've found a wall, and sat down with your back to it, as if you were waiting for a bus.`} For a quarter of an hour the wall's going to be the floor.`,
 
