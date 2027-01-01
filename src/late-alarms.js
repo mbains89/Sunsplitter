@@ -88,15 +88,15 @@ function miraLeftOneOutText() {
   let t = `${{ kept: `It's all yours now, and so is the next thing that breaks. `, broken: `The hull fails eleven percent less often now. That isn't the same as never. ` }[state.promises.mira] || ""}Something in the drive loop has started to knock. You can feel it in your back teeth.
 
 Mira: The switch between the two pumps has welded. ${{
-    loop: "I've used the tank you gave me. ",
-    medical: "Its tank went on my arm. ",
-    split: "The half tank's gone. "
-  }[f.coolant] || {
     burn: "The capacitors would've kicked it open. We burned them. ",
     risk: "It had been carrying my cross-tie. "
   }[f.power] || ""}We have twelve minutes.
 
-Mira: The whole of the sealed reserve would crack the weld. Or we cut the collar, and a piece of the drive goes overboard.
+Mira: ${{
+    loop: "I've used the tank you gave me. ",
+    medical: "Its tank went on my arm. ",
+    split: "The half tank's gone. "
+  }[f.coolant] || ""}The whole of the sealed reserve would crack the weld. Or we cut the collar, and a piece of the drive goes overboard.
 
 She has three fingers up. You ask what the third one is, and she puts the hand in her pocket. "There isn't a third one," says Mira. You wait.
 
@@ -202,17 +202,15 @@ She had gone to lie down for five minutes. You were still holding the lamp.`;
 
 function tomasSaysNoText() {
   const f = state.flags;
+  const said = [state.promises.tomas === "made" && `You promised me once that the living would come first. I've been hoping that you meant it.`,
+    { seize: `You took food off two people once, so that it'd go round. Do that one again.`, vote: `Don't put this one to a vote. Somebody'd be brave.` }[f.stores]].filter(Boolean).join(" ");
   return `There's a noise from the far end of the ship, like somebody dragging a wardrobe. The annex is coming loose, and everything green is in it, with a good part of the food.
 
 Twelve minutes in a suit would mend it, and there's air for nine. But the suits are locked up, and Tomas is sitting in front of them, on a bucket.
 
-Tomas: Nobody's going out there for beans. I ate a third of that stock, because I wanted to go on living. I'd like to be counted in for supper tonight, too.${firstSaid(state.promises.tomas === "made" && `
+Tomas: Nobody's going out there for beans. I ate a third of that stock, because I wanted to go on living. I'd like to be counted in for supper tonight, too.${said ? `
 
-Tomas: You promised me once that the living would come first. I've been hoping that you meant it.`, f.stores === "seize" && `
-
-Tomas: You took food off two people once, so that it'd go round. Do that one again.`, f.stores === "vote" && `
-
-Tomas: Don't put this one to a vote. Somebody'd be brave.`)}${tomasCarryLine()}
+Tomas: ${said}` : ``}${tomasCarryLine()}
 
 Tomas: ${isWary("tomas") ? `If you order me out there, Commander, I'll say no. I've been practicing.` : `If you order me out there, I'll go.`} So what are you going to do?`;
 }

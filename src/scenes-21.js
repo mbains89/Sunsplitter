@@ -54,7 +54,7 @@ Tomas: You can cut it loose, and we all go hungrier. Or you can twist the ship r
 
 ${tomasPushesLine()}${firstSaid(stake && `
 
-Tomas: There's the seeds on one side, and me on the other. You promised me once that the living would come first.`, stores)}${roomsWayLine("tomas")}${tomasCarryLine()}
+Tomas: It's the annex again. There's the seeds on one side, and me on the other. You promised me once that the living would come first.`, stores)}${roomsWayLine("tomas")}${tomasCarryLine()}
 
 Tomas: So who pays for it? ${isWary("tomas") ? `The food, or the ship?` : `The food, the ship, or me?`}`; // SUN-OPINIONS-02
   },

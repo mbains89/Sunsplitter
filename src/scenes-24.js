@@ -47,7 +47,7 @@ Mira: I'd go. You can stop me with the reserve, or with the collar. You can't st
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me once that the ship comes first. I'm only pointing out that it's written down.`
       : hasMark("mira", "people_first") ? `\n\nMira: You told me once that the people come first. I'm a person. I'm also the repair.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
-    return t + (roomsWayLine("mira") + miraTakesYouLine() || livesBoardLine()) + `\n\nMira: What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: What do you want to give up?`; // SUN-CREW-LIVES-02, SUN-REBUILD-SHIP-01
   },
   get choices() {
     if (!isAlive("mira")) {

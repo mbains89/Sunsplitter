@@ -216,7 +216,7 @@ Mira: You've got two other ways to stop it. Don't decide it because of the two o
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You told me that the ship comes first. I'd like to hear you say it now.`
       : hasMark("mira", "people_first") ? `\n\nMira: You told me that the people come first. I'm one of them.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
-    return t + (roomsWayLine("mira") + miraTakesYouLine() || livesBoardLine()) + `\n\nMira: So do we spend something${isWary("mira") ? `, or throw something away` : `, or do you send me in`}?`;
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: So do we spend something${isWary("mira") ? `, or throw something away` : `, or do you send me in`}?`;
   },
 
   tomas_break: () => {
@@ -281,7 +281,7 @@ Mira: You can't just ask me not to. I'd stay. So use one of the others, or don't
     else if (!isWary("mira")) t += hasMark("mira", "drive_first") ? `\n\nMira: You said that the ship comes first. I agreed with you. I still do. It's harder to read from here.`
       : hasMark("mira", "people_first") ? `\n\nMira: You said that the people come first. You didn't say what to do when one of them's the only way to mend it.`
       : ""; // SUN-FEWER-TAPS-01: one of the three
-    return t + (roomsWayLine("mira") + miraTakesYouLine() || livesBoardLine()) + `\n\nMira: It's your order. How do I stop this?`;
+    return t + livesBoardLine() + roomsWayLine("mira") + miraTakesYouLine() + `\n\nMira: It's your order. How do I stop this?`;
   },
 
   tomas_break: () => {
