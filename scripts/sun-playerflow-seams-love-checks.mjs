@@ -37,6 +37,12 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     is("warm side " + broken, !!SMALL_ANSWERS.chart.lines.never === !broken); is("strawberry " + broken, !!livesAlmostEnding() === !broken);
   }
 
+  // "How are you?" on her page: nobody says "move over" to somebody who has broken their word to her.
+  for (const who of ["lena", "mira", "amara", "sela"]) {
+    start({ priority: "ration" }, [who]); const words = () => Object.keys(CREW_QUESTIONS).map(question => crewWord(who, question)), loved = words();
+    state.promises[who] = "broken"; is("asked, " + who, words()[0] !== loved[0]);
+  }
+
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);
