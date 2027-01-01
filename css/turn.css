@@ -186,6 +186,18 @@
 .free-aboard .week-takes { font-weight: 400; font-size: 13px; }
 #free-time .face-now span { color: var(--gold); }
 #free-time .face:not(.face-now) :is(img, i) { opacity: 0.55; }
+/* SUN-SCREENS-02: on a computer, and on a phone held sideways, what the last order did stands over the faces. It stood under them, where it was read last. */
+#app.free-time:not(.turning) #story { display: flex; flex-direction: column; align-items: stretch; }
+#app.free-time:not(.turning) #story > .scene-text { display: contents; }
+#app.free-time:not(.turning) #free-time { order: 1; }
+#app.free-time:not(.turning) .scene-text > :is(#choice-made, .choice-reply) { order: 0; }
+#app.free-time:not(.turning) #story:has(#choice-made, .choice-reply) #free-time { margin-top: 20px; }
+#app.free-time:not(.turning) .scene-text > :not(#choice-made, .choice-reply) { order: 2; }
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) {
+  #app.free-time:not(.turning) #choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #app.free-time:not(.turning) #choices > * { grid-column: 1 / -1; margin: 0; }
+  #app.free-time:not(.turning) #choices > .free-aboard { grid-column: auto; }
+}
 /* On a phone the faces come first, then what there is to do about the ship, and the line about the corridor last. */
 #app.free-time #main.turn #game-screen { display: flex; flex-direction: column; }
 #app.free-time #main.turn #story { display: contents; }
