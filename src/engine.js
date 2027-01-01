@@ -755,8 +755,8 @@ function prefetchChoicePlates(choices) {
 // person in front of you answers the order, rendered as the first paragraph of the next screen.
 // Shape: a string (narration), { who, text }, or an array of those. `who` is a crew key; a line
 // whose speaker is dead or absent when the next screen renders is dropped (the next scene's
-// onEnter may have just killed them). Held in memory only: never written to state or the save,
-// carried across onEnter redirects, dropped on resume and when the choice ends the run.
+// onEnter may have just killed them). Never written to state or the save, carried across onEnter redirects, dropped when the
+// choice ends the run, and on resume unless it hadn't been read yet (L-124, src/choice-made.js).
 let pendingChoiceReply = null;
 // SUN-SHIP-REMEMBERS-01 (L-054): the wake's ship-remembers paragraph shows only on a fresh run, from
 // beginFreshCampaign until the first committed choice. Load, Continue and import never arm it.
@@ -1012,7 +1012,7 @@ function showScene(id, opts) {
   }
   if (rememberedLine) html = rememberedTextHtml(raw, rememberedLine);
 
-  const replyLines = opts.resume ? (pendingChoiceReply = null, []) : takePendingChoiceReplyLines();
+  const replyLines = opts.resume ? (pendingChoiceReply = null, opts.answer || []) : takePendingChoiceReplyLines(); // answer: SUN-ANSWER-AGAIN-01
   document.getElementById("story").innerHTML = `${courseSceneMapHtml(id)}${roomsSceneHtml(id)}<div class="scene-text">${choiceReplyHtml(opts.answered ? [] : replyLines)}${sceneHeadHtml(id)}${html}</div>${listCardHtml(id)}`; // listCardHtml: SUN-SELA-CARD-01, src/scenes-137.js
   // SUN-BACKLOG-RECORD-01 (L-062): a live screen joins the run's backlog as printed. A resume,
   // Continue or the intro's first view re-renders a screen that is already kept (or lost to a gap).
@@ -2516,6 +2516,7 @@ function makeChoice(choice) {
   // Changes from the order and from the next scene's entry both show on the bar.
   pulseChangedStatus(statusBefore);
   turnBegins(still); // SUN-THE-TURN-01, src/turn.js
+  answerNow = made && !commanderSigning ? { scene: state.scene, made, still } : null; // SUN-ANSWER-AGAIN-01
   // Persist after scene is current so resume lands on the post-choice beat
   preserveCompletedSlotUntilChoice = false;
   persistSave({ silent: true });

@@ -2,7 +2,7 @@
 // SUN-WHAT-CHANGED-01 (Manraj 2026-12-30): the first lines of the screen after an order. What you chose, in the button's own words,
 // and what it moved: the ship's numbers, and whoever feels different about you now. A tap on a name opens their page.
 // The answer to the order (SUN-CHOICE-REPLY-01) follows it, and then the new scene.
-// STATE WRITES: none. It isn't kept, so a resumed run opens without it. What the order did to somebody is never told before the tap.
+// STATE WRITES: none. What the order did to somebody is never told before the tap. It's kept beside the save only until it has been read (answerUnread).
 
 const CHOICE_MADE_STATS = { integrity: "Hull", cohesion: "Cohesion", supplies: "Supplies", embryos: "Embryos", survivors: "Crew" };
 function crewFeelings() { return Object.fromEntries(LIVING_CREW_KEYS.map(who => [who, { by: opinionScore(who), is: opinionOf(who) }])); }
@@ -39,4 +39,30 @@ function noteChoiceMade(from) {
   box.innerHTML = (chosen ? `<p class="chose"><b class="speaker">You</b> ${escapeHtml(words)}</p>` : "") + (numbers.length || people.length ? `<div class="moved">${numbers.join("")}${people.join("")}</div>` : "") + (then.length ? `<div class="moved then"><span>Since then:</span>${then.join("")}</div>` : "");
   text.prepend(box);
   box.querySelectorAll("[data-crew]").forEach(button => { button.onclick = event => { event.stopPropagation(); openCrewSheet(button.getAttribute("data-crew")); }; });
+}
+
+// SUN-ANSWER-AGAIN-01 (L-124): a phone can drop the page while the answer to an order is being read. What stood there is kept with the run's backlog
+// until the reader has gone on from it, and the run then opens on it again. Only there: never in the save, and read by no scene.
+let answerNow = null; // { scene, made, still }: the last order, as makeChoice carried it out
+function answerUnread() {
+  const page = turnPages?.[turnAt], made = answerNow?.scene === state.scene && answerNow.made;
+  if (!made || !page || !page.answer && !page.els.some(el => el.id === "choice-made")) return null;
+  return { s: answerNow.scene, chosen: String(made.chosen), only: made.only, before: made.statsBefore, ordered: made.statsOrdered, felt: made.feltBefore, still: answerNow.still?.source };
+}
+// The same, as it was read back; null if it isn't whole, or belongs to another screen.
+function answerFrom(kept) {
+  const numbers = all => !!all && Object.keys(CHOICE_MADE_STATS).every(key => Number.isFinite(all[key])), last = runBacklog.entries[runBacklog.entries.length - 1];
+  if (!kept || kept.s !== state.scene || last?.s !== kept.s || typeof kept.chosen !== "string" || !numbers(kept.before) || !numbers(kept.ordered) ||
+    !LIVING_CREW_KEYS.every(who => Number.isFinite(kept.felt?.[who]?.by) && Object.hasOwn(OPINION_WORDS, kept.felt[who].is))) return null;
+  const source = /^images\/[\w-]+\.jpg$/.test(kept.still) && !(coverNudityInPictures() && pictureShowsNudity(kept.still)) ? kept.still : "";
+  return { scene: kept.s, made: { chosen: kept.chosen, only: kept.only === true, statsBefore: kept.before, statsOrdered: kept.ordered, feltBefore: kept.felt }, lines: last.r || [],
+    still: source ? { src: new URL(lightPicture(source), document.baseURI).href, alt: imageAlternative(source), source } : null };
+}
+function resumeScene(opts, answer) {
+  answerNow = answer;
+  if (!answer) return showScene(state.scene, opts);
+  turnHeld = answer.still || true;
+  try { showScene(state.scene, { ...opts, answer: answer.lines }); } finally { turnHeld = false; }
+  noteChoiceMade(answer.made);
+  turnBegins(answer.still);
 }

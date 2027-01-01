@@ -260,7 +260,9 @@ function turnPictureFirst() {
 // "Read on", or a tap on the text. Pages that this browser has shown before are passed over (SUN-READ-BEFORE-01), but never the first.
 function turnNext(source) {
   if (turnAt >= turnPages.length - 1) return false;
-  document.getElementById("where-you-were")?.remove(); // reading on is carrying on
+  const left = document.getElementById("where-you-were");
+  left?.remove(); // reading on is carrying on
+  if (left && answerUnread()) { turnShow(source); return true; } // the answer stood under it (SUN-ANSWER-AGAIN-01)
   do turnAt++; while (turnAt < turnPages.length - 1 && turnKnown(turnPages[turnAt]));
   turnShow(source);
   return true;

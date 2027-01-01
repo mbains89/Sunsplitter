@@ -606,7 +606,7 @@ function validImportedSnapshot(data) {
     ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
-    vault_sacrifice: ["future", "living", "split"], vault_voice: ["off", "on", "restricted"]
+    swap: ["elias", "lena", "none"], vault_sacrifice: ["future", "living", "split", "behind"], behind: ["garden", "curtain", "flat"], vault_voice: ["off", "on", "restricted"]
   };
   const isArc = value => typeof value === "string" && value.split("/").length === ARC_PARTS.length && value.split("/").every((part, i) => !part || flagDomains[ARC_PARTS[i]].includes(part));
   const isFlagValue = (value, key) => {
@@ -1529,7 +1529,7 @@ function loadGame() {
   // enter the exit and render it as a live entry, exactly as that screen's Continue did.
   const retiredResume = state.scene !== data.scene;
   const sceneEntered = data.sceneEntered === true && !retiredResume;
-  showScene(state.scene, { skipOnEnter: sceneEntered, resume: !retiredResume });
+  resumeScene({ skipOnEnter: sceneEntered, resume: !retiredResume }, sceneEntered ? answerFrom(backlogAnswer) : null); // src/choice-made.js
   // Older snapshots predate the scene-entry marker. Preserve their one-time
   // compatibility entry, then adopt the marker so later resumes stay pure.
   if (!sceneEntered && !persistSave({ silent: true, slot })) {
