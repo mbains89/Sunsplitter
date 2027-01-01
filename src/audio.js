@@ -54,7 +54,7 @@ const SOUND_SCENE_BEDS = {
     pair_fix_track almost_late star landfall_window landfall_night winter_first winter_name aboard_pass winter_door winter_out winter_cold circle_log last_lamps last_fan jiro_gap
     jiro_gap_watch tug_lamps course_men course_open course_back left_tomas left_tomas_dark left_jiro
     left_jiro_quiet turn_count turn_light stop_lighter tug_trunks tug_tape dawn_leave left_crate left_heading
-    left_fact list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
+    list_chart list_boat file_second file_drawer half_after plate_left request request_left turn_pass`,
   garden:`quiet_tomas offshift_tomas offshift_tomas_r song_amara wire your_voice date_amara almost_amara close_amara close_amara_late quarrel_amara mend_amara home_amara hydroponics quiet_amara amara_rows bond_amara romance_amara_1 romance_amara_tomas
     romance_amara_tomas_sex pursuit_amara pursuit_amara_sex amara_rear water_joint arc_living_1 pot pot_up pot_left prom_make_amara prom_r_amara
     prom_make_amara_ag prom_r_amara_ag offshift_amara amara_page amara_page_reply pair_favor_confront
@@ -88,7 +88,7 @@ const SOUND_SCENE_BEDS = {
   adrift:`drift_loose drift_race drift_blister drift_medbay drift_private landfall_threshold turn_over farewell`,
   relay:`words blue blue_log good_night good_night_after six_mugs share_sela share_vess close_vess quarrel_vess transmission vess_signal vess_transmission offshift_vess vess_item_two vess_item_two_logged radio_desk
     radio_first radio_second radio_record radio_round radio_private stop_relay relay_read stop_sail sail_talk
-    sail_tin left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
+    sail_tin left_fact left_vess left_vess_night trouble_refuse trouble_mike noise noise_late noise_left stop_probe
     probe_page probe_answer phrases phrases_late turn_again phrases_left`,
   galley:`door_told tap tap_flood ten_minutes ten_zero good_news hands_up last_plates last_calendar plate priority_ration reckon_confess reckon_course act2_tether_truth aboard_day bond_elias bond_elias_mending stores_bare dry_food unfit confession faction_split change_places reckon_suppress lead_together event_mouse event_course course_test event_birthday
     event_cold chess_table chess_right chess_wrong dream_one dream_two tooth_two turn_who ifme ifme_read
@@ -107,7 +107,7 @@ const SOUND_CLOSE_SCENES = new Set(`romance_lena_1 romance_lena_sex romance_mira
   romance_sela_1 romance_amara_tomas romance_amara_tomas_sex pursuit_mira pursuit_mira_sex pursuit_amara
   pursuit_amara_sex pursuit_sela pursuit_sela_sex pursuit_lena pursuit_lena_sex lena_shower mira_shower
   lena_rear mira_rear amara_rear sela_rear vess_intimate prom_make_amara_ag prom_r_amara_ag
-  prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page
+  prom_make_lena_ag prom_r_lena_ag lena_last_hour sela_past_amber sela_past_amber_reply amara_page amara_page_reply
   landfall_night_hour circle_evening_hour cards_private outside_cycle radio_private drift_private turn_watch_hour suite_night baths_hour baths_slow lead_tonight`.trim().split(/\s+/));
 // A date, an hour in the baths, the first time the two of you stand too near: the same tune, kept down.
 const SOUND_DATE_SCENES = new Set(`date_lena date_mira date_amara date_sela date_vess bath_lena bath_mira bath_amara bath_sela bath_vess
@@ -2033,6 +2033,7 @@ const shipSoundPlayer = (() => {
       if (mixer) mixer.dropTouch();
       shipVoices.leave(mixer);
       room = "";
+      if (screen !== "game") lossWaiting = listening = false; // it led straight to an ending: #story still holds the scene before
       heldBack = !!fresh && screen === "game" && !!mixer && !!mixer.bed && answering();
       follow();
     },
@@ -2062,7 +2063,7 @@ const shipSoundPlayer = (() => {
     voicesChanged() { shipVoices.leave(mixer); },
     settingChanged() {
       if (wanted()) wake(true);
-      else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); rest(0.12); }
+      else { lossWaiting = listening = false; touches = []; shipVoices.leave(mixer); if (mixer) mixer.dropLoss(); rest(0.12); } // its clock stops: it would go on over another scene
     },
     visibilityChanged() {
       if (hidden()) rest(0.02); // a phone stops this page's clock almost at once
