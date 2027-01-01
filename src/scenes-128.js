@@ -13,7 +13,8 @@
 //   has no other door here. A second partner's story is longer by as much of it as the player opens.
 // WHOSE STORY: flags.close and the flags that go with it are still one partner's. While a scene of somebody else's is on the
 //   screen, arcOpen puts hers in their place and keeps the first one's in arc_<name>, and lives_back puts them back.
-// PRECONDITIONS: a romance recorded this run, its partner living, and no promise broken to her (her last moment comes all the same).
+// PRECONDITIONS: a romance recorded this run, its partner living, and no promise broken to her (her last moment comes all the same). SUN-DATE-FIRST-01:
+//   the date comes before the romance now, as the door of a quiet evening (src/date-first.js).
 // STATE WRITES: flags date_<name> (what the two of you did), arc_<name> ("did/quarrel/mend/end"), arc_last (whose door was opened last, and how late it was), arc_home (whose story it is, while
 //   another's is on the screen), bunks, share_lena, share_mira, share_sela ("yes" | "no"); romance.vess, when the player asks
 //   her again; affinity and trust.
