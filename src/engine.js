@@ -2000,6 +2000,8 @@ function resolveSceneImageUngated(id, scene) {
   // Crisis / priority_repairs: Amara + Jiro + Mira faces. Fallback when any missing.
   if (id === "crisis" || id === "priority_repairs" || id === "aftermath") {
     if (state.flags.crisis === "vent" && map.vent) return map.vent;
+    // SUN-GPT-PICTURES-11: after the cut, the hour is Lena's, at the window. Without her, the hole again.
+    if (id === "aftermath" && ["cut", "lent"].includes(state.flags.crisis) && isAlive("lena")) return "images/aftermath_lena.jpg";
     if (["cut", "lent"].includes(state.flags.crisis) && map.cut_out) return map.cut_out; // lent: the same hole, cut from the other side (SUN-OTHER-SIDE-01)
     // SUN-PLATE-FACES-AUDIT-01: the kneeling welder in crisis.jpg reads as Mira (Muse a-m audit).
     // SUN-NEW-PICTURES-01: the crisis has its own plate, Mira at the panel by the bent bulkhead and one hand at the glass.
@@ -2284,6 +2286,7 @@ const PLATE_FACES = {
   "images/sofa_out.jpg": ["elias", "tomas", "jiro"], "images/locked_in.jpg": ["elias"], "images/half_after.jpg": ["mira", "jiro"],
   // SUN-GPT-PICTURES-09
   "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
+  "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2346,7 +2349,8 @@ const PLATE_FACE_FALLBACK = {
   "images/slate_found.jpg": "images/galley.jpg",
   "images/book_slate.jpg": "images/observation_bridge_alt_2.jpg",
   "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
-  "images/tap_flood.jpg": "images/after_supper_cold.jpg"
+  "images/tap_flood.jpg": "images/after_supper_cold.jpg",
+  "images/aftermath_lena.jpg": "images/observation_reckon.jpg" // SUN-GPT-PICTURES-11
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
