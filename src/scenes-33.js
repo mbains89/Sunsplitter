@@ -68,7 +68,7 @@ Then you do the roots. You do them on your knees behind the end racks, the two o
         }
       }
     },
-    image: "images/afterglow_amara.jpg"
+    get image() { return bayBare() ? "images/afterglow_amara.jpg" : "images/afterglow_amara_lamp.jpg"; }
   },
 
   pursuit_sela: {
