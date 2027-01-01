@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SUN-FIRST-NIGHT-01 (L-070): what tore the docking ring open, found out over several runs.
 //   A. played through: a run has up to three things to notice, each after the scene's own text, and looking at one is free: it takes no order's place, moves nothing
-//      and adds no screen; none comes back once it was found; a player who always looks can show the answer after the second or third run (later, when somebody it needs is dead), and the run after that, and
-//      no other, goes by door six (src/scenes-149.js);
+//      and adds no screen; none comes back once it was found; a player who always looks can show the answer after the second or third run (later, when somebody it needs is dead), and the run after that
+//      goes by door six, once (src/scenes-149.js);
 //   B. nobody dead speaks a clue; an older save shows nothing; today's ship has the same three for everybody and forgets nothing; imports are checked;
 //   C. a wrong answer meets something that was found, the right one says what it lacks, and two of each kind show it;
 //   D. a run that was given something and never looked says so on What Remains; the page goes away once it's known what happened;
@@ -161,7 +161,8 @@ assert.deepEqual(out.wrong, []);
 assert.ok(out.seen >= 6, `${out.seen} clues met`);
 // Orders are given at random here, so now and then a run loses whoever it takes: then it's a run or two later, and never out of reach.
 assert.ok(out.atRun.every(run => run >= 2 && run <= 5) && out.atRun.filter(run => run <= 3).length >= 7, `shown after runs ${out.atRun}`);
-assert.ok(out.doors.every((run, n) => run === out.atRun[n] + 1), `door six in runs ${out.doors}`);
+// Door six waits for a place of its own. A run that is full of the crew's own stories may have none, and then the next run goes by it (1 player in 32, 2027-01-01).
+assert.ok(out.doors.every((run, n) => run > out.atRun[n] && run <= out.atRun[n] + 2) && out.doors.filter((run, n) => run === out.atRun[n] + 1).length >= 7, `door six in runs ${out.doors}`);
 assert.ok(existsSync(resolve(ROOT, out.image)), "the picture is in the tree");
 // The breach only: nothing here settles the cascade, the berths or the Commander's boarding (ROADMAP §2).
 for (const line of out.words) assert.doesNotMatch(line, /cascade|manifest|selection|projection|Commander/i);
