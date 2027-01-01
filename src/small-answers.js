@@ -453,7 +453,7 @@ const SMALL_ANSWERS = {
 function loveMaySay(who) { const [, hers] = /^(?:date|close)_([a-z]+)$/.exec(state.scene) || []; return hangTold(who) && (!hers || hers === who && !loveEntry(state.scene)?.[2]); }
 // order_out: while they wait for the key to turn, in front of the last thing that's said. Not by somebody who has a line there already, and not where they've just asked you something.
 function atOrder(sceneId) { return sceneId === "order_out" ? "last" : ""; }
-function orderHasRoom(id, raw) { return state.flags.final !== "transmission" && !CREW_ORDER.some(who => smallLine(id).text.includes(`says ${crewFirstName(who)}`) && raw.includes(`says ${crewFirstName(who)}`)); }
+function orderHasRoom(id, raw) { return SMALL_ANSWERS[id].place === lateAt || state.flags.final !== "transmission" && !CREW_ORDER.some(who => smallLine(id).text.includes(`says ${crewFirstName(who)}`) && raw.includes(`says ${crewFirstName(who)}`)); }
 // Somebody who is at odds with you doesn't chat about it. And whose hour it was, with what you did in it.
 function hangTold(who) { return !!who && !isWary(who) && state.promises[who] !== "broken"; }
 function hangPair(who, did) { return who && did ? `${who}_${did}` : ""; }

@@ -155,7 +155,7 @@ const thin = run(`
   return wrong;`);
 assert.deepEqual(thin, []);
 
-// F. SUN-RETURNS-LATE-01: the late answers, each on the screen that keeps it, and nobody dead in it. Both answers about every place that comes back have a line.
+// G. SUN-RETURNS-LATE-01: the late answers, each on the screen that keeps it, and nobody dead in it. Both answers about every place that comes back have a line.
 const late = run(`
   const wrong = [], ALL = ["lena", "elias", "mira", "amara", "sela", "tomas", "jiro", "vess"];
   const at = (id, flags, dead) => {
