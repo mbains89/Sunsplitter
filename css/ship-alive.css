@@ -174,5 +174,5 @@ button.ship-room { cursor: pointer; }
 }
 
 /* SUN-LIVING-CREW-01: what the crew have been up to, over the ship. */
-.living-crew { padding: 0 4px 10px; line-height: 1.45; }
+.living-crew { position: relative; z-index: 5; padding: 0 16px; font-size: 14px; line-height: 1.35; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
 .living-crew p { margin: 0; }
