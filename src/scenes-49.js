@@ -11,28 +11,29 @@ registerScenes({
       remember("Mira told you about the weld behind junction seventeen.");
     },
     get text() {
-      let t = `Junction seventeen, deck two. The access panel is already off, her worklight clipped to her collar, and the hour smells of hot flux and cold metal — solder smoke curling up through the lamp beam, unhurried, the first smoke on this ship in weeks that doesn't mean anything. She works the iron with the hand that still reads temperature. The other one she uses for holding things now. She doesn't mention it, so neither do you.\n\n`;
-      t += `"The weld behind this panel. I rebuilt it in the dark during the crisis with forty percent of the correct filler and one hundred percent of the available time. Sixty percent it holds to landfall, error of ten either side. Sixty isn't a number I log. I don't have a root cause for it. I don't log what I can't explain."\n\n`;
-      t += `She hands you the worklight so you'll look where she's looking. "Nobody else knows the panel comes off in one move. Now two people do. You're the only redundancy I've got that isn't made of the same alloy as me. If it lets go, you'll know what's behind the alarm before the alarm does."`;
+      // SUN-EVERY-SCENE-04: a conversation, with the same facts.
+      let t = `Mira is on the deck at junction seventeen, with the panel off and a lamp clipped to her collar. She's soldering. It's the first smoke on this ship for weeks that doesn't mean anything.\n\nShe does it with the hand that can still feel heat. The other one's for holding things. She doesn't mention it, so you don't.\n\n`;
+      t += `Mira: There's a weld behind this. I did it in the dark, on the bad day, with less than half the filler. It's sixty percent that it holds as far as landfall. I don't put sixty in the log.\n\n`;
+      t += `She gives you the lamp, and moves over, so that you can see what she's looking at.\n\nMira: This panel comes off in one move. Nobody else knows that. Now it's two of us. If it goes, you'll know what's behind the alarm before the alarm does.`;
       if (state.romance.mira) {
         // SUN-ROMANCE-ARC-02 (L-050): the answer she filed at the board is still open. Text only.
-        if (state.flags.mira_root_cause === "you") t += `\n\n"The fault I filed at the phase board is still open. No corrective action found. I've stopped looking for one."`;
-        else if (state.flags.mira_root_cause === "both") t += `\n\n"The variance from the phase board is still posted. Nobody has resolved it. I didn't expect anyone to."`;
-        else if (state.flags.mira_root_cause === "drive") t += `\n\n"The sixty I logged at the phase board had a root cause. You gave it. That's the difference."`;
-        t += `\n\n"Your pulse is down eight from the hatch. Mine isn't. Noted for the record. Stay while I close this up, or don't — but decide before I re-solder, I only heat this once."`;
-      }
+        if (state.flags.mira_root_cause === "you") t += `\n\nMira: The fault that I filed at the phase board is still open. I put you down as the cause. I've stopped looking for a repair.`;
+        else if (state.flags.mira_root_cause === "both") t += `\n\nMira: What I posted at the phase board is still up, the one with two causes. Nobody has worked out how much of each. I didn't expect them to.`;
+        else if (state.flags.mira_root_cause === "drive") t += `\n\nMira: The last sixty I logged had a cause. You gave me it. This one hasn't got one.`;
+        t += `\n\nMira: Your pulse has come down by eight since you got here. Mine hasn't. I'm only mentioning it. I heat this once, so say before I do. Do I log it, and are you staying?`;
+      } else t += ` Do I have to log it?`;
       const close = closingPartnerLine();
-      if (close) t += `\n\n` + close;
+      if (close) t = beforeQuestion(t, close);
       return t;
     },
     get choices() {
       const c = [
         // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
-        { text: "Keep it between the two of you.", next: afterHour("mira") },
-        { text: "Order it into the log anyway.", next: afterHour("mira"), effects: { cohesion: -1 } }
+        { text: "\"No. That's between the two of us.\"", next: afterHour("mira"), reply: [{ who: "mira", text: `"Two of us," says Mira. She writes it down on the inside of the panel, where nobody will see it until it's off. "That's better than one. I can prove that."` }] },
+        { text: "\"Log it. They ought to know.\"", next: afterHour("mira"), effects: { cohesion: -1 }, reply: [{ who: "mira", text: `"Sixty percent," says Mira, as she writes it. "I don't like how it looks." By morning there are people walking round junction seventeen on tiptoe.` }] }
       ];
       if (state.romance.mira) {
-        c.push({ text: "Stay while she closes it up.", next: afterHour("mira") });
+        c.push({ text: "Stay while she closes it up.", next: afterHour("mira"), reply: [{ who: "mira", text: `You hold the lamp for her. It takes eleven minutes, and it only needed four. "I was being thorough," says Mira.` }] });
       }
       return c;
     }
@@ -52,13 +53,13 @@ registerScenes({
     get text() {
       let t = "";
       if (!bayBare()) {
-        t += `The grow deck at night is the warmest room on the ship and the only one that smells alive — wet soil under the lamps, the green breathing out what everyone else breathed in all day. He's eating standing up, unhurried, and hands you a bowl without asking. The chard in it came up crooked. "Grows away from the lamp like it knows something," he says.\n\n`;
+        t += `It's the warmest room on the ship, and it smells of wet soil. Tomas is having his supper standing up, between the rows. He puts a bowl in your hands before you've said anything. The chard in it grew crooked.\n\nTomas: It leans away from the lamp. I've never got to the bottom of that.\n\n`;
       } else {
-        t += `The grow deck is clean and dead and he eats paste in it anyway, at the empty racks, on purpose. He hands you a ration without asking. "We eat it here so the room stays a room," he says. "Rooms die when you stop eating in them."\n\n`;
+        t += `Nothing grows up here any more. Tomas is having his paste at the empty racks all the same, and he hands you some before you've said anything.\n\nTomas: I could eat it in the galley. I'd sooner that there was somebody in here.\n\n`;
       }
       // MAKE iff promises.tomas absent
       if (!state.promises.tomas) {
-        t += `${bayBare() ? "He presses a thumb into the empty medium, the way he does," : "He tastes the soil first, bare-handed, the way he does,"} and then looks at you the way he doesn't. "I want one sentence, said where I can hear it. If the vault and the living need the same mercy, the living get it. That's the whole ask."`;
+        t += `${bayBare() ? "He runs his thumb along an empty tray" : "He puts a pinch of the soil on his tongue, to see how it is"}, and then he looks at you.\n\nTomas: I want one sentence off you, out loud, where I can hear it. If the vault and the living need the same mercy, the living get it. Will you say that?`;
       } else {
         // BREAK-ASK or FLOOR
         const made = [];
@@ -71,9 +72,9 @@ registerScenes({
         const named = priority.find(p => made.includes(p) && isAlive(p));
         if (named) {
           const names = { lena: "Lena", sela: "Sela", elias: "Elias", mira: "Mira" };
-          t += `He sets his bowl down. "You made a promise once. To ${names[named]}. I've been working out what it costs to keep, and it lands on somebody breathing. I've kept one like that. You feel very clean, and somebody else is dead. If it comes to it, break it in daylight, with me standing there, and I'll carry my share of the breaking."`;
+          t += `He puts his bowl down.\n\nTomas: You made ${names[named]} a promise once. I've been working out what it'd cost to keep, and it lands on somebody who's breathing. I kept one like that. You feel very clean, and somebody else is dead.\n\nTomas: If it comes to it, break it, and do it in daylight. I'll stand next to you while you do, and I'll carry my share of it. Will you think about that?`;
         } else {
-          t += `He doesn't ask for anything. He counts the room the way he counts trays, names not numbers, and puts yours last so the count ends on someone still deciding things. "That's the whole meal," he says. "Eat."`;
+          t += `He doesn't ask for anything. He tells you how everybody is, by name, one after another, and he leaves you until last.\n\nTomas: And then there's you. That's the lot. Eat up.`;
         }
       }
       return t;
@@ -81,21 +82,21 @@ registerScenes({
     get choices() {
       if (!state.promises.tomas) {
         return [
-          { text: "Say the sentence.", next: "offshift_tomas_r", flag: { prom_tomas: true } },
-          { text: "Refuse the words.", next: "offshift_tomas_r" }
+          { text: "\"The living get it. You have my word.\"", next: "offshift_tomas_r", flag: { prom_tomas: true } },
+          { text: "\"I won't say that. I might have to break it.\"", next: "offshift_tomas_r" }
         ];
       }
       const made = ["lena", "sela", "elias", "mira"].some(p => state.promises[p] === "made" && isAlive(p));
       // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
       if (made) {
         return [
-          { text: "Agree to weigh it in daylight.", next: afterHour("tomas") },
-          { text: "Tell him a promise is a promise.", next: afterHour("tomas") }
+          { text: "\"I'll think about it. You'll be there.\"", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"I will," says Tomas. He picks his bowl up again. He looks like a man who has put something heavy down for a minute.` }] },
+          { text: "\"A promise is a promise.\"", next: afterHour("tomas"), reply: [{ who: "tomas", text: `"It is," says Tomas. "I said that as well. I said it very nicely." He finishes his supper, and he washes your bowl along with his own.` }] }
         ];
       }
       return [
         { text: "Eat with him.", next: afterHour("tomas") },
-        { text: "Take yours and go.", next: afterHour("tomas") }
+        { text: "Take your bowl and go.", next: afterHour("tomas") }
       ];
     }
   },
@@ -115,9 +116,9 @@ registerScenes({
     get text() {
       let t = "";
       if (state.flags.prom_tomas) {
-        t = `He nods once, the way he does at a tray that's finally rooted. "Heard. Witnessed by me and ${bayBare() ? "the paste" : "the chard"}." Your name, not your rank, the whole rest of the hour.`;
+        t = `He nods, the way he does at a seedling that has taken.\n\nTomas: Heard. There's me for a witness, and there's ${bayBare() ? "the paste" : "the chard"}.\n\nFor the rest of the hour he calls you by your name, and not by your rank.`;
       } else {
-        t = `He goes back to ${bayBare() ? "his paste" : "his bowl"}. "Then I'll guard what I guard and count what I count, Commander." Rank, not name. ${bayBare() ? "It was a cold room already." : "The room stays warm. He doesn't."}`;
+        t = `He goes back to ${bayBare() ? "his paste" : "his bowl"}.\n\nTomas: Then I'll go on keeping the count, Commander. Somebody had better.\n\nThat's your rank, and not your name. ${bayBare() ? "It was a cold room already." : "It's still the warmest room on the ship. You wouldn't know it."}`;
       }
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

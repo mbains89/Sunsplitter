@@ -162,7 +162,7 @@ Yours is at the back. ${state.romance.lena
       return [
         { text: "Give them each their own card.", flag: { night_lena: "given" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `They read them standing up. Nobody says anything. Then ${nightName(a)} and ${nightName(b)} swap, and read each other's, and that turns out to be better.\n\nIn the morning somebody bangs on your hatch until you come out.` },
-        { text: "See the patients yourself. It's all on her cards.", flag: { night_lena: "surgery" }, effects: { cohesion: 2, integrity: 1 },
+        { text: "See the patients yourself. It's all on Lena's cards.", flag: { night_lena: "surgery" }, effects: { cohesion: 2, integrity: 1 },
           reply: `You do the thumb. You do what it says on the cards. ${state.flags.months === "lena" ? `Somebody has been hiding a cut since Tuesday, and you put three stitches in it. They're good stitches. She'd have unpicked them.` : `It takes you an hour, and it would have taken her ten minutes, and nobody says so.`}\n\nThe next night at eight there they are again, and so are you.` },
         state.romance.lena
           ? { text: "Eat something, and let somebody sit with you.", flag: { night_lena: "sat" }, effects: { cohesion: 2 }, affinity: { [sits]: 4 },
@@ -191,9 +191,9 @@ ${nightSays(asks, `"Who did he tell?" says ${nightName(asks)}.`, `"Whom did he t
       return [
         ...(state.flags.months === "tomas" ? [{ text: "Read them the last eleven pages.", flag: { night_tomas: "read" }, effects: { cohesion: 5 },
           reply: `They sit down on the floor. It's all about what to do when the pump has stopped. On the last page it says that if none of this has worked, you should go back to page one.\n\nYou shut the book. Nobody gets up. "Well, go on, then," says ${nightName(says)}.` }] : []),
-        { text: "Sit down on his crate, and listen. \"Who's next?\"", flag: { night_tomas: "crate" }, effects: { cohesion: 4 }, lean: { living: 1 },
+        { text: "Sit down on Tomas's crate, and listen. \"Who's next?\"", flag: { night_tomas: "crate" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You haven't anything to thin out, so you take hold of a bean. For about ten minutes nobody says a word. Then somebody does. It isn't very much. You go on looking at the bean.` },
-        { text: "Put the racks to bed, one at a time, the way he did.", flag: { night_tomas: "racks" }, effects: { cohesion: 3 },
+        { text: "Put the racks to bed, one at a time, the way Tomas did.", flag: { night_tomas: "racks" }, effects: { cohesion: 3 },
           reply: `You start at the far end. You feel a fool, saying good night to the first one. You've stopped feeling it by the fourth. When you've done the last lamp and turned round, they're all still there, in the dark. They've been moving their lips.` },
         ...(state.flags.months === "tomas" ? [] : [{ text: "\"I'd like to know what you told him.\"", flag: { night_tomas: "asked" }, effects: { cohesion: -3, integrity: 2 }, lean: { future: 1 },
           reply: `They look at you, and then they go back to looking at the beans. In the morning the crate has gone. Somebody has got it, and nobody will say who.` }])
@@ -235,7 +235,7 @@ ${nightSays(a, `"I can't get to sleep until he's been," says ${nightName(a)}.`, 
           reply: `Nobody touches it. According to the roster, somebody has the doors tonight. People go to bed. It's surprising how well they sleep.` }
       ];
       return [
-        { text: "Do his round for him. Try every handle.", flag: { night_elias: "handles" }, effects: { cohesion: 4 }, lean: { living: 1 },
+        { text: "Do Elias's round for him. Try every handle.", flag: { night_elias: "handles" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You wait until they've all gone in. Then you do it, one after another. Down, and up.${fell} On the other side of every door there's somebody holding on to the handle. You can feel it.` },
         ...(here.length > 2 ? [{ text: "\"We'll take it in turns. Draw for it.\"", flag: { night_elias: "turns" }, effects: { cohesion: 2, integrity: 2 },
           reply: `You do it with spoons. ${nightName(short)} gets the short one, and goes off down the row in socks. It's too quick, and it's far too loud, and one door gets missed, and has to be gone back for. You're all asleep before it's finished.` }] : []),
@@ -267,10 +267,10 @@ There are six in the book that aren't normal. They all say the same thing at the
       return [
         { text: "Go and find what's knocking. All of you.", flag: { night_mira: "fork" }, effects: { cohesion: 2, integrity: 3 },
           reply: `It takes ${here.length > 2 ? `all of you, and ` : `the two of you, and `}most of the night. ${state.flags.months === "mira" ? `You hold the torch. You find that you know where to point it. ` : ``}It's only a bracket. It wants one turn of a ten-millimeter socket, and nobody can find the ten-millimeter socket.\n\n${nightName(holds)} wedges it with a fork. Next to KNOCK, THREE, under GET ME, somebody writes FORK.` },
-        { text: "Read her book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
+        { text: "Read Mira's book out over the speaker, until they're asleep.", flag: { night_mira: "aloud" }, effects: { cohesion: 4 }, lean: { living: 1 },
           reply: `You do it very quietly, a page at a time. Tick, normal. Groan, normal. By about page eight there's nobody moving about anymore. You leave out the ones that aren't.` },
         state.romance.mira
-          ? { text: "Go to bed. Lie down on her side.", flag: { night_mira: "side" }, effects: { cohesion: 1 },
+          ? { text: "Go to bed. Lie down on Mira's side.", flag: { night_mira: "side" }, effects: { cohesion: 1 },
             reply: `You've never slept on this side. It's the side by the hatch, so that she could get out without waking you up. There's a cup on the shelf, with a big washer on top to keep the heat in. It's from this morning.\n\nYou don't take the washer off.` }
           : { text: "\"Let it knock. Finish your supper.\"", flag: { night_mira: "supper" }, effects: { cohesion: -2, integrity: -1 }, lean: { future: 1 },
             reply: `They finish their supper. It knocks a dozen more times. ${here.length > 2 ? `Everybody` : `Each of you`} has counted, and nobody says so.` }

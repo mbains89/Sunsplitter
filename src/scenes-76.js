@@ -65,7 +65,7 @@ There's a pause.
       return t;
     },
     choices: [
-      { text: "Turn the speaker off. Let her have her few minutes.", next: "vess_boarding", flag: { collar_end: "private" },
+      { text: "Turn the speaker off. Let Vess have her few minutes.", next: "vess_boarding", flag: { collar_end: "private" },
         reply: [`You turn it off. When the gauge says that it's time, you turn it on again, and there's just somebody breathing in, and breathing out. "Ready," she says. She isn't saying it to you.`] },
       { text: "\"The third one was the best.\"", next: "vess_boarding", effects: { supplies: -1, cohesion: 4 }, flag: { collar_end: "third" },
         reply: [`Nothing comes out of the speaker at all. It goes on for so long that the lock runs through its whole cycle and has to be filled again. "How much of that was received?" it says. You tell her. "The third one," says the speaker, very stiffly. "Noted."`] },

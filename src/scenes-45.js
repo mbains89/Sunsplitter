@@ -124,7 +124,7 @@ She gets out her book, and puts all of it down, with the time, and who. "The nex
       if (v && crew[v]) t += `\n\nSomebody had already laid ${name}'s place for supper. It stays laid. ${nearlyAlone() ? "You eat standing up." : "People move their chairs in a little, away from yours."}`;
       return t;
     },
-    choices: [ { text: "Let her keep the page.", next: "prom_deck4" } ]
+    get choices() { return [ { text: isAlive("amara") ? "Let Amara keep the page." : "Go on.", next: "prom_deck4" } ]; }
   },
 
   // PRE: promises.elias made && isAlive(elias); any ship_memory (SUN-PROMISE-FORWARD-01, decision 27b dropped

@@ -54,7 +54,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   return row;
 })())`, 120_000));
 
-assert.deepEqual(out.open.exits, ["Stay past the yellow.>faction_split", "Let the lamp go amber and step back.>faction_split"], "offshift_sela: the open question's exits changed");
+assert.deepEqual(out.open.exits, ["Stay past the yellow. Hear her question.>faction_split", "Step back. Let the lamp go amber.>faction_split"], "offshift_sela: the open question's exits changed");
 assert.deepEqual(out.declined.exits, ["Stand with her until amber.>faction_split"], "offshift_sela: a declined Sela was offered the partner choice");
 assert.deepEqual(out.partner.exits, ["Stand with her until amber.>faction_split", "Stay past amber.>sela_past_amber"], "offshift_sela: partner choice missing or misrouted");
 for (const answer of ["meaning", "sentence", "silence"]) {

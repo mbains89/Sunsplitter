@@ -58,7 +58,7 @@ ${signed}`;
       return t;
     },
     choices: [
-      { text: "Stand between her and the room.",
+      { text: "Stand between Sela and the room.",
         next: "prom_price_keep",
         effects: { cohesion: -2 },
         remember: "You stood between Sela and the crew's fear." },

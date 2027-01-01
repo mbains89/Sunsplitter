@@ -118,7 +118,7 @@ It doesn't flicker. It goes from one end of the strip to the other, a row at a t
         reply: [`Half of them blow. The other half light up four kilometers of nothing, with one small person hanging in the middle of it. Then one lamp comes back on in the strip, and there's a face up against the glass, with a hand over its eyes. Then they all come on.`] },
       { text: "Keep going. Do it by feel.", next: "act2_tether_dock", flag: { annex_end: "dark" },
         reply: [`It's done by hand, a meter at a time, in the pitch dark. At the end of it somebody knocks on a hatch. Nothing happens for so long that they knock again. Then the green comes on, all in a rush, as if it had been caught asleep.`] },
-      { text: "Find his channel. Everybody talk until he hears.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 3 }, flag: { annex_end: "talk" }, lean: { living: 1 },
+      { text: "Find Tomas's channel. Everybody talk until he hears.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 3 }, flag: { annex_end: "talk" }, lean: { living: 1 },
         reply: [`Nobody can think of what to say, so they say whatever there is. There's the soup, and somebody's sister, and the words of half a song. It goes on for nine minutes. In the middle of the sister, the lights come on.`] }
     ]
   },
@@ -145,7 +145,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
     choices: [
       { text: "Get a net out. We're having those.", next: "act2_tether_dock", effects: { supplies: 6, integrity: -3 }, flag: { annex_end: "netted" },
         reply: [`You get most of them. The rest get you. For ten minutes the hull sounds like somebody emptying a drawer down the stairs, and there are two new dents in the lock, both the same shape.`] },
-      { text: "Let them go by. Go and get him.", next: "act2_tether_dock", flag: { annex_end: "passed" },
+      { text: "Let them go by. Go and get Tomas.", next: "act2_tether_dock", flag: { annex_end: "passed" },
         reply: [`It takes them a while to pass. The last one is very small. It's a good way behind the others, and it's going as fast as it can.`] },
       { text: "Bring one. Only one.", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 4 }, flag: { annex_end: "one" }, lean: { living: 1 },
         reply: [`It costs you a minute of drift, and the water to put that right. It comes back inside somebody's glove, to keep it warm. Nobody says who it's for.`] }
@@ -175,7 +175,7 @@ There's a lot of it. It has come out of a split in the annex's side, and it's sp
         reply: [`"I'm not in your crew," says the radio.`, `Nobody answers him.`, `"Am I?" it says.`] },
       { text: "\"Can the racks cook?\"", next: "act2_tether_dock", effects: { supplies: -1, cohesion: 4 }, flag: { annex_end: "cook" }, lean: { living: 1 },
         reply: [`There's a noise on the radio. It goes on for some time, and you're about to send for somebody when you work out what it is. He's laughing. He's out of practice.`] },
-      { text: "Don't answer him. Get to the hatch before he can think, and knock.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 3 }, flag: { annex_end: "knock" },
+      { text: "Don't answer Tomas. Get to the hatch before he can think, and knock.", next: "act2_tether_dock", effects: { integrity: -2, cohesion: 3 }, flag: { annex_end: "knock" },
         reply: [`The line comes in much too fast, and something on your side of it bends. There are three knocks on the radio. "Oh," says the radio, quite quietly. Then there's a clatter, of a handle being let go of.`] }
     ]
   },

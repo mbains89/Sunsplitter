@@ -46,8 +46,8 @@ She holds one up to the lamp, and looks through it.
       remember("You attended the ritual performed for one person.");
     },
     get text() {
-      let t = lateHour("sela") ? `${lateHourOpener("sela")}, the yellow lamp is still held at amber. She has not let it reach yellow.\n\n` : ``;
-      t += `The lamp is already on when you get there. It's at amber, and it's on its way up to yellow, and the light gets to her hands first. She does this for the whole ship, once a day, and people stand about for it with their cups. Tonight she has put out one cushion.\n\n`;
+      let t = lateHour("sela") ? `${lateHourOpener("sela")}, there's still a light on at Sela's. She has not let it reach yellow. Now that you've come, she does` : `Sela's lamp is already on when you get there. It's at amber, and it's on its way up to yellow`;
+      t += `, and the light gets to her hands first. She does this for the whole ship, once a day, and people stand about for it with their cups. Tonight she has put out one cushion.\n\n`;
       // Names of the dead
       const deadList = (state.dead || []).map(k => (crew[k] && crew[k].name) || k);
       if (deadList.length) {
@@ -68,12 +68,12 @@ She holds one up to the lamp, and looks through it.
         return [
           // SUN-PRIVATE-HOURS-01: her one question and her answer close the scene in the reply,
           // before afterHour() opens any late hour.
-          { text: "Stay past the yellow.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
+          { text: "Stay past the yellow. Hear her question.", next: afterHour("sela"), flag: { said_place: "kept" }, reply: [
             { who: "sela", text: `Sela: This is the question. When I perform the ritual for the ship again, may I keep one place in it that is only yours?` },
             `You stay. The lamp holds at yellow longer than the ritual needs, and she watches it the whole time instead of you.`,
             { who: "sela", text: `Sela: That is an answer. I will not ask again.` }
           ] },
-          { text: "Let the lamp go amber and step back.", next: afterHour("sela"), mark: { sela: "declined" } }
+          { text: "Step back. Let the lamp go amber.", next: afterHour("sela"), mark: { sela: "declined" } }
         ];
       }
       const c = [ { text: "Stand with her until amber.", next: afterHour("sela") } ];
@@ -181,15 +181,16 @@ She holds one up to the lamp, and looks through it.
     },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.offshift_vess(); // SUN-SECOND-TELLING-04
-      let t = lateHour("vess") ? `${lateHourOpener("vess")}, the relay bay light is still on when you pass. The bay pings once, log-flat: "Query, non-urgent, still open. The item kept."\n\n` : ``;
-      t += `The relay bay runs on console light, cyan off the racks, and she sits with all her weight on one elbow, the way she sat for six years in another chair. She gives you the other seat.${state.flags.vess_bunk ? ` She doesn't sleep in hers anymore. The blanket has gone to berth fourteen.` : ``} The hour smells of cold solder and old plastic — the smell of equipment kept alive past its design life by somebody who had to.\n\n`;
-      t += `"Item one. Logged receipt forty-one cycles ago, oh-two-hundred. Automated. Ark-band handshake, station-keeping power signature. Verified six times."\n\n`;
-      t += `She plays it. A preamble tone. A ship designator, repeating, patient as a metronome. Then the gap where an answer would go, and the preamble again.\n\n`;
-      t += `"Crews don't maintain station-keeping beacons," she says, and for once she answers slowly, at human tempo — from her, slow is a gift. "Orphans do. Somewhere out there a ship is saying its own name to nobody, on schedule. I did that for six years. I know the accent." A beat, half a beat late, checking the joke is still allowed: "It's good work. Whoever's not alive over there is doing good work."\n\n`;
+      // SUN-EVERY-SCENE-04: what the signal is, and what she's asking, in plain words.
+      let t = lateHour("vess") ? `${lateHourOpener("vess")}, the relay bay light is still on when you pass. ONE ITEM, says the screen by the hatch. KEPT FOR YOU. NO HURRY.\n\n` : ``;
+      t += `Vess is in the chair in the relay bay, with all her weight on one elbow. She sat like that for six years, on Dawnbreak. The only light comes off the racks. She gives you the other seat.${state.flags.vess_bunk ? ` She doesn't sleep in hers anymore. The blanket has gone to berth fourteen.` : ``}\n\n`;
+      t += `Vess: Item one. It came in forty-one cycles ago, from another ship like this one. It's automatic. I've verified that six times.\n\n`;
+      t += `She plays it. There's a tone, and the number of a ship, and then a gap where somebody would answer. Nobody does, and it starts again.\n\n`;
+      t += `Vess: With a crew, you'd turn it off. You leave it on when there's one of you, or none. I did that for six years. I know the accent.\n\nThere's half a beat, while she checks that the joke's allowed.\n\nVess: It's good work. Whoever's not alive over there is doing good work.\n\n`;
       // SUN-ROMANCE-ARC-03: the Captain reflex, seeded once here; vess_item_two_logged lets it stand.
-      t += `"Disposition is yours, Captain—" A beat. "Commander. The registry stays exact either way. This one gets its own page."`;
+      t += `Vess: So what happens to it is up to you, Captain. Commander. It gets a page to itself, whatever you say.`;
       if (state.romance.vess) {
-        t += `\n\n"Item two, if you're staying: the chair is rated for one and I'm not moving. Solve it."`;
+        t += `\n\nVess: Item two, if you're staying. This chair's rated for one, and I'm not moving. Solve it.`;
       }
       const close = lateHour("vess") ? "" : closingPartnerLine();
       if (close) t += `\n\n` + close;
@@ -197,12 +198,12 @@ She holds one up to the lamp, and looks through it.
     },
     get choices() {
       const c = [
-        { text: "Tell the crew.", next: afterHour("vess"), effects: { cohesion: -1 }, remember: "Vess brought you the beacon alone, and you gave it to the crew.", reply: [{ who: "vess", text: `"Logged for general release," Vess says. Half a beat late: "Copy's on the mess-deck board. It's earned the airtime."` }] },
-        { text: "Hold it between you.", next: afterHour("vess"), remember: "You kept the orphan beacon between the two of you.", reply: [{ who: "vess", text: `"Restricted. Two readers." Vess keys the file shut. "Smallest distribution list I've ever kept. First one I didn't keep alone."` }] }
+        { text: "Tell the crew. They ought to hear it.", next: afterHour("vess"), effects: { cohesion: -1 }, remember: "Vess brought you the beacon alone, and you gave it to the crew.", reply: [{ who: "vess", text: `"Logged for general release," Vess says. Half a beat late: "Copy's on the mess-deck board. It's earned the airtime."` }] },
+        { text: "Keep it between the two of you.", next: afterHour("vess"), remember: "You kept the orphan beacon between the two of you.", reply: [{ who: "vess", text: `"Restricted. Two readers." Vess keys the file shut. "Smallest distribution list I've ever kept. First one I didn't keep alone."` }] }
       ];
       if (!state.flags.last_tx_spent) {
         c.push({
-          text: "Answer it.",
+          text: "Answer it. It'll use up the last long message.",
           next: afterHour("vess"),
           flag: { last_tx_spent: true },
           remember: "spent the last long-range window answering a dead ship's beacon",
@@ -211,7 +212,7 @@ She holds one up to the lamp, and looks through it.
       }
       // SUN-ROMANCE-ARC-03 (L-050): item two has a scene behind it. Partner only; she initiated above.
       if (state.romance.vess) {
-        c.push({ text: "Solve it.", next: "vess_item_two", tag: "private" });
+        c.push({ text: "Stay, and solve item two.", next: "vess_item_two", tag: "private" });
       }
       return c;
     }
@@ -219,7 +220,7 @@ She holds one up to the lamp, and looks through it.
 
   // ═══ SCENE DECLARATION ═══════════════════════════════════════════
   // SCENE_ID: vess_item_two              TICKET: SUN-ROMANCE-ARC-03 (L-050, Wave 1)
-  // PRE: Vess recovered and living, romance.vess; reached only from offshift_vess "Solve it.";
+  // PRE: Vess recovered and living, romance.vess; reached only from offshift_vess "Stay, and solve item two.";
   //   junctionChoice is "vess", or another pick when offshift_vess was her late hour
   //   (SUN-ROMANCE-ENDINGS-REACH-01). Text branches on flags.vess_intimate.
   // WRITES: none on entry. The two answers write flags.vess_item_two ("floor" | "chair") plus
@@ -237,22 +238,20 @@ She holds one up to the lamp, and looks through it.
     },
     get text() {
       if (!isAlive("vess")) return `The relay bay runs on console light and nobody.`;
-      let t = `She does not get up. That is the problem as stated.\n\n`;
-      t += `The chair is rated for one. The arm is worn pale where her elbow has lived. The other seat, the one she gave you for item one, is on the far side of the rack.\n\n`;
-      t += `"Item one stays on my page until you dispose of it. It'll keep. It kept forty-one cycles."\n\n`;
+      let t = `She doesn't get up. That's the problem, the way she has put it.\n\nIt's a chair for one person. The arm has worn pale where her elbow goes. The other seat's on the far side of the rack, and neither of you looks at it.\n\n`;
+      t += `Vess: Item one stays on my page until you've dealt with it, Captain.\n\nShe hears it a beat after you do.\n\nVess: Commander. It'll keep. It has kept for forty-one cycles.\n\n`;
       if (state.flags.vess_intimate) {
-        t += `"I said I would not ask again. I'm not asking. I'm stating a load rating and an occupancy of one, and I'm not moving." Half a beat late: "Procedure for this is a rota. A rota needs two shifts. Solve it."\n\n`;
+        t += `Vess: I said that I would not ask again, and I'm not asking. I'm telling you that this chair takes one, and I'm in it. There's a procedure. It's called a rota, and it needs two people. Solve it.`;
       } else {
-        t += `"Attempt accepted. ${state.flags.vess_logs ? `Logs sent.` : `Window kept by the ship.`} Status: pending. I don't reopen pending items. I state them." Half a beat late: "Load rating one. Occupancy one. Not moving. Solve it."\n\n`;
+        t += `Vess: You said yes to me. ${state.flags.vess_logs ? `I sent the logs.` : `The ship kept the window.`} Status: pending. I don't ask about pending items. I just mention them. This chair takes one, and I'm in it. Solve it.`;
       }
-      t += `"Captain—" She hears it a beat after you do. "Commander."`;
       return t;
     },
     get choices() {
       if (!isAlive("vess")) return [{ text: "Leave the bay.", next: "faction_split" }];
       return [
-        { text: "Take the deck beside the chair. Let her keep it.", next: "vess_item_two_logged", flag: { vess_item_two: "floor" }, affinity: { vess: 5 }, trust: { vess: 2 } },
-        { text: "Share the chair. It is rated for one.", next: "vess_item_two_logged", flag: { vess_item_two: "chair" }, affinity: { vess: 5 }, trust: { vess: 2 } }
+        { text: "Sit on the deck beside her. She keeps the chair.", next: "vess_item_two_logged", flag: { vess_item_two: "floor" }, affinity: { vess: 5 }, trust: { vess: 2 } },
+        { text: "Share the chair. It's only rated for one.", next: "vess_item_two_logged", flag: { vess_item_two: "chair" }, affinity: { vess: 5 }, trust: { vess: 2 } }
       ];
     }
   },
@@ -275,11 +274,11 @@ She holds one up to the lamp, and looks through it.
       if (!isAlive("vess")) return `The relay bay runs on console light and nobody.`;
       let t;
       if (state.flags.vess_item_two === "chair") {
-        t = `The chair takes the load. It complains in the arm she does not use, and she lets it. Her elbow goes to the pale place out of six years of habit, finds yours there instead, and stays.\n\n"Rated for one. Occupancy two. Confirmed." Then, in log register and not quite in log register: "Dawnbreak log, personal: rating exceeded. Holding."\n\n`;
+        t = `The chair holds. It creaks in one arm, and she lets it. Her elbow goes to the pale place, out of six years' habit, and finds yours there, and stays.\n\nVess: Rated for one. Two in it. Confirmed.\n\nThen she does the log. It isn't quite the voice that she does the log in.\n\nVess: Dawnbreak log, personal: rating exceeded. Holding.\n\n`;
       } else {
-        t = `You sit on the deck plating with your back to the rack, below the worn arm. She looks down at the arrangement for the length of a verification cycle.\n\n"Occupancy one. Company present. Confirmed." Then, in log register and not quite in log register: "Dawnbreak log, personal: chair held. Uncontested."\n\n`;
+        t = `You sit down on the deck with your back against the rack, just under her elbow. She looks at that for some time.\n\nVess: One in the chair. Company present. Confirmed.\n\nThen she does the log. It isn't quite the voice that she does the log in.\n\nVess: Dawnbreak log, personal: chair held. Nobody fought me for it.\n\n`;
       }
-      t += `The console light does what it does. She answers the next thing you say a full second late. Not a gift this time. Just her tempo.\n\n"Captain." She does not correct it.`;
+      t += `She's a whole second late with the next thing that she says. It isn't manners, this time. She's only comfortable.\n\nVess: Captain.\n\nShe does not correct it.`;
       return t;
     },
     get choices() { return [ { text: "Let the entry stand.", next: afterHour("vess") } ]; }

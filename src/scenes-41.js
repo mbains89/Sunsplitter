@@ -137,7 +137,7 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
   // DEATH: none | DEAD SPEECH: entry gates require living, recovered Tomas | IMAGE: REUSE quiet_tomas.jpg
   quiet_tomas: {
     onEnter: () => { state.flags.quiet_tomas_done = true; },
-    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap. You sit down next to him.
+    text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the growing bay where the lamp doesn't reach, and he's sitting there with his hands in his lap. You sit down next to him.
 
 He hasn't got a rank, or a screen to look at. ${bayBare() ? "There's nothing left for him to grow. He still" : "He grows the food, and he"} goes round and finds out how everybody is.
 

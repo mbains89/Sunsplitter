@@ -52,7 +52,7 @@ export function epilogueChecks(runtime) {
     // Admit the recovered-Tomas/Jiro context; exercise Vess's actual boarding.
     state.recovered.tomas = state.recovered.jiro = true;
     display("vess_boarding");
-    for (const label of ["Get her through the collar", "Accept the offer",
+    for (const label of ["Get Vess through the collar", "Accept the offer",
       "Let her send them", "Let the hour end", "Go in to the growing bay",
       "Say yes, out loud", "Get dressed, and go", "Stay in the bay with Amara", "Half a cycle, with your name",
       "Walk out of there with her"]) click(label);

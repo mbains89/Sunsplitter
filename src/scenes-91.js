@@ -112,7 +112,7 @@ registerScenes({
       return [
         { text: "Find out which number it is. There's time to ask two people.", next: "locker_ask" },
         { text: "Cut it open.", next: "locker_open", effects: { supplies: -1 }, flag: { locker: "cut" } },
-        { text: "Leave it shut. It's his.", next, effects: { cohesion: 1 }, flag: { locker: "left" },
+        { text: "Leave it shut. It's Rourke's.", next, effects: { cohesion: 1 }, flag: { locker: "left" },
           reply: [`You hang the tag on the handle. By evening the light has gone out, and somebody has polished the door.`] }
       ];
     }
@@ -233,7 +233,7 @@ It was ${lockerCode()}. You work that out on the way back, when it's no use to a
     get choices() {
       const next = asideExit();
       return [
-        { text: "Hang his tag on the handle, and go back to work.", next },
+        { text: "Hang Rourke's tag on the handle, and go back to work.", next },
         { text: "Knock on it, once, before you go.", next, effects: { cohesion: 1 },
           reply: [`Something inside it shifts, and settles. It isn't anything. It's just a shelf.`] }
       ];

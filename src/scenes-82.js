@@ -171,7 +171,7 @@ He has a pencil behind his ear. You can see him wanting to use it.`,
         reply: [{ who: "elias", text: `"Which half?" says Elias.` }, { who: "vess", text: `"The half with the wall in it," says Vess.` }, `They start from opposite ends. At twenty to five they meet in the middle of the ship. They both say "Clear", and they keep walking.`] },
       { text: "\"She's done six years of nights. Send her to bed, Elias.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { rounds: "bed" }, affinity: { vess: 3 },
         reply: [{ who: "elias", text: `"You heard," says Elias, and Vess goes, faster than she means to. He finishes the round. Then he comes back and sits down on the deck outside her hatch with his sewing. "Thirteen," he says, when you go past. "I'm watching the wall."` }] },
-      { text: "Wait until she's gone ahead. \"What are you training her for?\"", next: "lives_back", effects: { integrity: 1 }, flag: { rounds: "asked" }, trust: { elias: 5 },
+      { text: "Wait until Vess has gone ahead. \"What are you training her for?\"", next: "lives_back", effects: { integrity: 1 }, flag: { rounds: "asked" }, trust: { elias: 5 },
         reply: [{ who: "elias", text: `He gets to the end of the row before he answers. "For when you send me through a door, Commander," says Elias. "Somebody should know which one it was."` }] }
     ]
   },
@@ -342,7 +342,7 @@ She looks at the empty end of the bench.
     get choices() {
       const jiro = halfLeft() === "jiro", told = state.flags.half === "told"; // told: both of them have known since that night
       return [
-        { text: told ? (jiro ? "Show him her log. \"Look at the times.\"" : "Show her his log. \"Look at the times.\"") : jiro ? "Show him her log. \"She knew too.\"" : "Show her his log. \"He knew too.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "knew" }, affinity: jiro ? { jiro: 4 } : { mira: 4 },
+        { text: told ? (jiro ? "Show Jiro her log. \"Look at the times.\"" : "Show Mira his log. \"Look at the times.\"") : jiro ? "Show Jiro her log. \"She knew too.\"" : "Show Mira his log. \"He knew too.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { half_end: "knew" }, affinity: jiro ? { jiro: 4 } : { mira: 4 },
           reply: [jiro ? { who: "jiro", text: `You find the page for him. He reads it for a long time. "Twenty-three fifty-five," says Jiro. "I was at fifty-two." He puts his finger on the entry. "She waited for me to go first."` }
             : { who: "mira", text: `You find the page for her. She reads it for a long time. "Twenty-three fifty-two," says Mira. "I was at fifty-five." She puts her finger on the entry. "He went first," she says. "He never goes first."` }] },
         { text: "\"Then log it. I'll sign it.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { half_end: "signed" }, trust: jiro ? { jiro: 4 } : { mira: 4 },

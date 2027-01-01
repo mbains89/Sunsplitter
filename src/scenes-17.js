@@ -46,7 +46,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
       // SUN-DAWNBREAK-01 (L-066)
       { text: "Ask to see her ship, before it has to be cut loose.", next: "dawn_hatch", alive: "vess", affinity: { vess: 4 }, trust: { vess: 2 },
         reply: [{ who: "vess", text: `"It's not tidy," says Vess, instantly. Then, a half beat later: "It's tidy. It's very tidy. I wasn't ready to be asked."` }] },
-      { text: "Get her through the collar. Then talk.", flag: { said_vess: "collar" }, next: "vess_offer" }
+      { text: "Get Vess through the collar. Then talk.", flag: { said_vess: "collar" }, next: "vess_offer" }
     ]
   },
 

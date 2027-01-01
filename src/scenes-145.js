@@ -301,11 +301,11 @@ ${doubt ? `"It sounds all right to me," says ${crew[doubt].first}.
 "It sounds all right NOW," says Mira.` : `It sounds all right to you.`} "If I'm right, somebody gets burned. If I'm wrong, somebody gets cold. I can do that one in my head."`;
     },
     choices: [
-      { text: "Back her. Everybody washes in cold water.", next: "lives_back", effects: { cohesion: -2 }, flag: { want_mira: "off" }, affinity: { mira: 4 }, trust: { mira: 7 }, remember: "Mira turned off the hot water without asking, and you backed her.",
+      { text: "Back Mira. Everybody washes in cold water.", next: "lives_back", effects: { cohesion: -2 }, flag: { want_mira: "off" }, affinity: { mira: 4 }, trust: { mira: 7 }, remember: "Mira turned off the hot water without asking, and you backed her.",
         reply: [{ who: "mira", text: `"Good," says Mira. She'd got eleven pages ready, and she doesn't know what to do with them. She gives them to you anyway.` }] },
-      { text: "Overrule her. Turn it back on.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_mira: "on" }, trust: { mira: -5 }, remember: "Mira turned off the hot water without asking, and you had it turned back on.",
+      { text: "Overrule Mira. Turn it back on.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_mira: "on" }, trust: { mira: -5 }, remember: "Mira turned off the hot water without asking, and you had it turned back on.",
         reply: [{ who: "mira", text: `She does it herself, in front of you. "It's on," says Mira. "I've written down the time, and who said so." Down the corridor somebody cheers. She doesn't look round.` }] },
-      { text: "Have her open it up. You want to see this crack.", next: "lives_back", effects: { supplies: -1 }, flag: { want_mira: "apart" }, affinity: { mira: 5 }, trust: { mira: 3 }, remember: "Mira turned off the hot water without asking. You told her to take the heater apart.",
+      { text: "Have Mira open it up. You want to see this crack.", next: "lives_back", effects: { supplies: -1 }, flag: { want_mira: "apart" }, affinity: { mira: 5 }, trust: { mira: 3 }, remember: "Mira turned off the hot water without asking. You told her to take the heater apart.",
         reply: [{ who: "mira", text: `"That's eleven hours," says Mira. She already has the spanner in her hand.` }] }
     ]
   },
