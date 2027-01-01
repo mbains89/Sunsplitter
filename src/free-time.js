@@ -128,7 +128,8 @@ function paintFreeTime() {
     list.prepend(note);
   }
   // One line of the story is enough over a choice of people, and whatever somebody says. The Backlog has the rest.
-  sceneRevealBlocks().filter(p => !p.classList.contains("choice-reply")).forEach((p, index) => p.classList.toggle("free-past", index > 0 && !p.textContent.includes('"')));
+  const blocks = sceneRevealBlocks().filter(p => !p.classList.contains("choice-reply")), warns = dryWarned && blocks.find(p => p.textContent.includes(dryWarned.replace(/^[A-Z][a-z]+: /, "")));
+  blocks.forEach((p, index) => { p.classList.toggle("free-past", warns ? p !== warns : index > 0 && !p.textContent.includes('"')); p.classList.toggle("free-warns", p === warns); });
   board.querySelectorAll(".face").forEach(face => { face.onclick = event => { event.stopPropagation(); openCrewSheet(face.getAttribute("data-crew")); }; });
 }
 
@@ -144,12 +145,12 @@ function paintFreeTimeNow(who) {
   box.append(...buttons);
 }
 // What the two of you can do now, as buttons for another place than the list. `leave` closes that place first.
-function freeTimeCopies(who, leave) {
-  return freeTimeButtons(who).map(real => {
-    const c = real.__ssChoice, copy = document.createElement("button"), label = real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
-    copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
-    copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
-    copy.onclick = event => { event?.stopPropagation?.(); leave(); activateGameplayChoice(real); };
-    return copy;
-  });
+function freeTimeCopies(who, leave) { return freeTimeButtons(who).map(real => freeTimeCopy(real, leave)); }
+function freeTimeCopy(real, leave) {
+  const c = real.__ssChoice, copy = document.createElement("button"), short = real.classList.contains("free-aboard"); // that one has its short name on it already
+  const label = short ? `<span class="choice-label">${escapeHtml(c.text)}</span>${real.querySelector(".choice-reason")?.outerHTML || ""}` : real.innerHTML.replace(` <span class="choice-tag">`, `<span class="choice-tag" hidden>`);
+  copy.type = "button"; copy.className = "choice-btn"; copy.disabled = real.disabled;
+  copy.innerHTML = (freeDoName(c) ? `<b>${escapeHtml(freeDoName(c))}</b>${label}` : label) + weekTakesHtml(c);
+  copy.onclick = event => { event?.stopPropagation?.(); leave(); activateGameplayChoice(real); };
+  return copy;
 }

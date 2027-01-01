@@ -39,13 +39,15 @@ function dryWarning(kind) {
   return says[who] || (kind === "hull" ? `Somebody has written on the board: AT TEN PERCENT WE LOSE THE AFT HOLD.` : `Somebody has written on the slate: AT TEN PERCENT THERE'S NO SUPPER.`);
 }
 // A scene's text with the warning in it, the first time that somebody has to give one. `resumed`: the same screen again.
+let dryWarned = ""; // the warning on this screen. Free time shows one paragraph of its scene, and then it's this one (src/free-time.js)
 function dryText(id, raw, resumed) {
+  dryWarned = "";
   if (!DRY_TOLD_IN.includes(id)) return raw;
   const told = dryToldOf(), low = Object.keys(DRY).filter(kind => dryOpen(kind) && state[DRY[kind].stat] <= DRY_WARNS_AT);
   const kind = low.find(key => !told.includes(key)) || resumed && low[0];
   if (!kind) return raw;
   if (!told.includes(kind)) state.flags.dry_told = [...told, kind].join("-");
-  return beforeQuestion(raw, dryWarning(kind));
+  return beforeQuestion(raw, dryWarned = dryWarning(kind));
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {

@@ -2,7 +2,8 @@
 // SUN-ALIVE-SHIP-01 (Manraj 2027-01-01, L-119): the ship cut open, with everybody in it. Free time is spent on it, and the shut rooms are opened on it.
 //
 //   free time      everybody is somewhere, doing something (src/ship-people.js). Tap a face and you're in the room with them, with what the two of you
-//                  can do. Back out, and you're over the ship again. Something to do that is nobody's in particular is in its room, in gold.
+//                  can do. Back out, and you're over the ship again. Something to do that is nobody's in particular is in its room, in gold:
+//                  a tap there shows what it is and how many evenings it takes.
 //   a shut room    tap its door and look in. "Open it" puts the lights on, and gives the scene's own order.
 //   an emergency   the ship goes dark, and the room where it happens goes red, for two seconds. It needs no tap, and a tap ends it.
 //   the Menu       the same ship, with nobody to tap.
@@ -210,7 +211,8 @@ function paintShipFree(board, todo) {
   // Three lines of the story are in sight under the ship. A tap on them shows the rest, and another puts it away.
   const main = document.getElementById("main"), said = document.querySelector("#story > .scene-text");
   main.classList.remove("ship-read");
-  if (said) said.onclick = event => { if (!freeTimeOn()) return; event.stopPropagation(); main.classList.toggle("ship-read"); };
+  if (said) said.onclick = event => { if (!freeTimeOn() || sceneReveal) return; // while an answer is being read, a tap turns the page
+    event.stopPropagation(); main.classList.toggle("ship-read"); };
   box.onclick = event => {
     const tap = event.target.closest("button");
     if (!tap || tap.closest(".ship-look")) return;
@@ -218,7 +220,7 @@ function paintShipFree(board, todo) {
     const who = tap.getAttribute("data-who"), place = tap.getAttribute("data-place");
     if (who && !isAlive(who)) return openCrewSheet(who);
     if (who) return shipLookAt(box, where, place, who, tap);
-    if (todo[place]) return activateGameplayChoice(todo[place].real, event);
+    if (todo[place]) return shipLookAt(box, where, place, null, tap, todo[place].real); // what it is and what it takes, before you do it
     if (shipPlaceOpen(place)) return shipLookAt(box, where, place, null, tap);
     shipKnock(tap, shipPlaceState(place) === "gone" ? "Frozen solid" : "Still shut");
   };
@@ -255,9 +257,10 @@ function shipGoOut(box) {
   setTimeout(() => look.remove(), shipStillness() ? 0 : 350);
   look.__from?.focus({ preventScroll: true });
 }
-function shipLookAt(box, where, place, who, from) {
+// `real`: something to do in the room that is nobody's in particular.
+function shipLookAt(box, where, place, who, from, real) {
   const here = Object.keys(where).filter(one => where[one].place === place);
-  who ||= here.find(one => freeTimeButtons(one).length) || here[0];
+  if (!real) who ||= here.find(one => freeTimeButtons(one).length) || here[0];
   const hides = src => !!src && coverNudityInPictures() && pictureShowsNudity(`images/${src}.jpg`);
   const pic = who ? (hides(where[who].pic) ? who : where[who].pic) : SHIP_ROOMS[place][1], dark = !who && (place === "galley" && state.supplies <= 25 || ["engine", "vault"].includes(place) && state.integrity <= 45);
   shipGoIn(box, place, from, pic, { aim: who ? 0.12 : 0.3, dark: dark ? 0.5 : 0 }, look => {
@@ -265,11 +268,11 @@ function shipLookAt(box, where, place, who, from) {
     if (week === "waiting" && buttons.length) words.push(`<p class="ship-old">${name} waited for you last week.</p>`);
     else if (week === "cooler") words.push(`<p class="ship-old">${escapeHtml(weekColdLine(who))}</p>`);
     else if (trace && who) words.push(`<p class="ship-old">${escapeHtml(trace)}</p>`);
-    words.push(who ? `<p><b>${where[who].with ? `${name} and ${crew[where[who].with].first}` : name}</b>${escapeHtml(where[who].line)}</p>` : `<p>${escapeHtml(trace || (shipSideRoom(place) ? byRound(ROOMS[place].seen) : SHIP_NOBODY[place]))}</p>`);
-    const weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene) && buttons.length;
+    if (!real) words.push(who ? `<p><b>${where[who].with ? `${name} and ${crew[where[who].with].first}` : name}</b>${escapeHtml(where[who].line)}</p>` : `<p>${escapeHtml(trace || (shipSideRoom(place) ? byRound(ROOMS[place].seen) : SHIP_NOBODY[place]))}</p>`);
+    const weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene) && (real || buttons.length);
     look.innerHTML = `<span class="ship-where">${SHIP_ROOMS[place][0]}${weekly ? ` · ${weekLeftWords()}` : ""}</span><div class="ship-words">${words.join("")}</div><div class="ship-bar"><button type="button" class="ship-back">Back to the ship</button></div>`;
     const list = look.querySelector(".ship-words"), bar = look.querySelector(".ship-bar");
-    for (const copy of freeTimeCopies(who, () => shipGoOut(box))) list.append(copy);
+    for (const copy of real ? [freeTimeCopy(real, () => shipGoOut(box))] : freeTimeCopies(who, () => shipGoOut(box))) list.append(copy);
     for (const other of here.filter(one => one !== who).slice(0, 3)) {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "ship-other"; btn.setAttribute("aria-label", `${crew[other].first} is here too`); btn.innerHTML = faceCrop(other);
