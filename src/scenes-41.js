@@ -74,12 +74,13 @@ The screen by the door would like three hundred and forty-one people to come and
     get text() {
       if (toldAgain()) return TOLD_AGAIN.competence_watch(); // SUN-SECOND-TELLING-04
       let t = `Nothing goes wrong for nine hours. People don't know what to do with their hands.\n\n`;
-      if (isAlive("mira")) t += `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
-      if (isAlive("jiro")) t += `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
-      if (isAlive("amara")) t += `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
-      if (isAlive("lena")) t += `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
-      if (isAlive("sela")) t += `Sela has been along the whole of the cold rack in thick gloves. Two of the canisters had begun to warm up, and nobody had noticed. "They are cold again," she says. "It was not difficult. It was only slow."\n\n`;
-      t += `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
+      const say = {};
+      if (isAlive("mira")) say.mira = `Mira has got the auxiliary grid to balance. Nobody asked her to. She's sitting in front of it with her arms folded, waiting for it to stop.\n\n`;
+      if (isAlive("jiro")) say.jiro = `Jiro has got a fix out of the star tracker, against a catalog that's nine years old. "We know where we are," he says, to anybody who comes past. "That isn't nothing."\n\n`;
+      if (isAlive("amara")) say.amara = `Amara has found eleven seedlings alive in a tray that was marked dead. She has some hard things to say about whoever marked it. It was her.\n\n`;
+      if (isAlive("lena")) say.lena = `Lena is putting labels on vials. There are nine vials, in a cabinet that was built for four hundred. She has put them in alphabetical order.\n\n`;
+      if (isAlive("sela")) say.sela = `Sela has been along the whole of the cold rack in thick gloves. Two of the canisters had begun to warm up, and nobody had noticed. "They are cold again," she says. "It was not difficult. It was only slow."\n\n`;
+      t += voicesInTurn(say, 3) + `Somebody has got the kettle to work. You can hear it from one end of the ring to the other.`;
       return t;
     },
     choices: [
@@ -138,15 +139,15 @@ She has picked the cable up again while she waits. Her thumb is on the break in 
     onEnter: () => { state.flags.quiet_tomas_done = true; },
     text: () => toldAgain() ? TOLD_AGAIN.quiet_tomas() : `Tomas has found the one end of the common area where the lamp doesn't reach, and he's sitting in it with his hands in his lap. You sit down next to him.
 
-He hasn't got a rank, or a screen to look at. He grows the food, and he goes round and finds out how everybody is.
+He hasn't got a rank, or a screen to look at. ${bayBare() ? "There's nothing left for him to grow. He still" : "He grows the food, and he"} goes round and finds out how everybody is.
 
 Tomas: They'll come to you with numbers. I'll come to you with names. I'd only ask you to listen to the one while you're looking at the other.
 
 That was all he wanted. He doesn't get up. He's waiting to see whether you can sit there without giving somebody an order.`,
-    choices: [
+    get choices() { return [
       { text: "\"Bring me the names. I'll listen.\"", flag: { said_names: "heard" }, next: "act3_spine_next", affinity: { tomas: 10 }, trust: { tomas: 8 }, effects: { cohesion: 2 }, lean: { living: 1 }, reply: [{ who: "tomas", text: `"Then I'll go on bringing them," says Tomas. "Not every day. On the days when the numbers get loud." After that it's an easier sort of quiet.` }] },
-      { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to the beans.` }] }
-    ]
+      { text: "Say nothing. Just sit there with him.", flag: { said_names: "silence" }, next: "act3_spine_next", affinity: { tomas: 5 }, trust: { tomas: 3 }, reply: [{ who: "tomas", text: `Neither of you says anything for quite some time. "You can sit," says Tomas, when he gets up. "There aren't many who can." He goes back to ${bayBare() ? "the empty racks" : "the beans"}.` }] }
+    ]; }
   },
 
 

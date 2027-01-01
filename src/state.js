@@ -910,6 +910,14 @@ function lateWear(id) {
   updateStats(worn);
 }
 
+// SUN-EVERY-SCENE-03: a round of remarks where everybody has one. `most` of them are said, in the order of the list. Who goes round from
+// run to run; whoever is in `due` is always heard.
+function voicesInTurn(say, most, due = []) {
+  const here = Object.keys(say), first = here.filter(who => due.includes(who)), rest = here.filter(who => !first.includes(who));
+  const at = runRound() * most % (rest.length || 1), now = [...first, ...rest.slice(at), ...rest.slice(0, at)].slice(0, most);
+  return here.filter(who => now.includes(who)).map(who => say[who]).join("");
+}
+
 function lateWearText(id, raw) {
   if (!wearsAt(id) || !lateWearTakes(id)) return raw;
   return beforeQuestion(raw, LATE_WEAR_LINES[id](), id === "faction_split"); // SUN-SHORT-VOTES-01: the vote ends on what they're asking you
@@ -1234,6 +1242,8 @@ function visibleLivingCrewCount() {
 // A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
 function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
 
+// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes.
+function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1860,7 +1870,7 @@ function eveningAgain(who) {
   if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
   if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
   if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
-  return !(who === "amara" && (state.flags.trays_dead || state.flags.breath_answer === "garden"));
+  return !(who === "amara" && bayBare());
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.

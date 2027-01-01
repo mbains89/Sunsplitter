@@ -54,7 +54,7 @@ Outside he is slow, and careful, and not graceful. He wants to know what is behi
   amara: {
     hull: `"Oh, I don't like it," says Amara, with all of herself still inside the lock. "I don't like it one bit. Where's the floor gone?" Then she is out, holding on to the rail and to your arm with exactly equal faith.
 
-She hums while she works, a little flat, and forgets that the radio carries it. She talks to the plates as well. "In you go, now. Nobody's going to hurt you."`,
+She hums while she works, a little flat, and forgets that the radio carries it. She talks to the plates as well.\n\nAmara: In you go, now. Nobody's going to hurt you.`,
     dark: `"There's nothing growing," Amara says. "In all of that. I knew it, sure. Everybody knows it. I'd only never stood in front of it." Her glove finds yours. "And here's us, squabbling over whose turn it is to scrub the pots. Would you look at the cheek of it."`,
     say: { text: "\"Something had to go first.\"", reply: `"Some bit of slime with notions," says Amara. She squeezes your hand through both gloves. "I'd like to think we're related."` },
     hush: `You hold on, and so does she. When the lamp comes back Amara lets go first, very brisk, and tells you that your welding is a disgrace.`

@@ -82,7 +82,7 @@ function livesPoppiesEnding() {
   if (lena) return {
     helped: `One poppy came up. Lena leaves it alone. She says it's the hardest thing she has done on this ship.`,
     dry: `There is an empty tray behind the beans. Somebody has written a time on the end of it, in a doctor's hand.`,
-    talked: `Lena talks to a tray of plants at the end of her shift. They're doing well. She has stopped drowning them. She's too busy talking.`
+    talked: f.poppies === "pulled" ? `Lena talks to a saucer of seedlings at the end of her shift. She has stopped asking what the dose is.` : `Lena talks to a tray of plants at the end of her shift. They're doing well. She has stopped drowning them. She's too busy talking.`
   }[f.poppies_end] || "";
   if (amara && f.poppies !== "pulled") return `Amara still grows the poppies. Nobody has asked her for any. She tells them about her day.`;
   return "";

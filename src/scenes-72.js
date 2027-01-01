@@ -21,12 +21,12 @@
 
 // The endings. Text only; one line for the door, one for the box.
 function dawnEndingLine() {
-  const f = state.flags, lines = [], vess = isAlive("vess");
+  const f = state.flags, lines = [], vess = isAlive("vess"), more = ["standing", "dead", "first"].includes(f.dawn_late); // then the line after it says who was added
   const door = {
     measured: vess ? `Vess is four inches taller than the last time anybody checked. She has told everyone, one at a time, as a status report.`
       : `Somewhere behind you there is a door with a pencil line on it, and a date. You drew it. Vess was standing up very straight.`,
-    carried: vess ? `There is a door leaning on the wall by berth fourteen that doesn't open on anything. It has pencil marks on it. There is one more than there used to be.`
-      : `There is a door in the stores that doesn't open on anything. It has pencil marks on it. Nobody has added one.`,
+    carried: vess ? `There is a door leaning on the wall by berth fourteen that doesn't open on anything. It has pencil marks on it.${more ? "" : " There is one more than there used to be."}`
+      : `There is a door in the stores that doesn't open on anything. It has pencil marks on it.${more ? "" : " Nobody has added one."}`,
     waited: vess ? `Vess has a gray jumper that is short in the arms. Mending has been offered. She likes it short in the arms.`
       : `There is a gray jumper, short in the arms, folded on a bunk that nobody else has asked for.`
   }[f.dawn_door];
@@ -48,17 +48,17 @@ registerScenes({
         : `The collar will hold it for two hours. Then it has to come off, whatever is still in it.`;
       t += `
 
-Vess goes first. She touches the frame on the way through, twice, and doesn't notice that she has done it.
+You've come aboard for the relay core. Vess goes first. She touches the frame on the way through, twice, and doesn't notice that she has done it.
 
-There isn't much of Dawnbreak. There is one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Past that there is nothing. The walls are regulation gray from end to end. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
+There isn't much of Dawnbreak. There's one corridor with three rooms off it, and then a bulkhead with a great many welds in it. Past that there is nothing. Down the middle of the deck runs a line of bright metal, about as wide as a boot, where one person has walked up and down.
 
-"Corridor," says Vess. "Galley. Comms. Air's good. Mind the third plate, it's loose." She says it very fast, like somebody reading a label before it's taken away.
+Vess: Corridor. Galley. Comms. Air's good. Mind the third plate, it's loose.
 
-In the galley there is a rack of spoons. All of them are dull except one.
+She says it very fast, like somebody reading a label before it's taken away.
 
-Beside the hatch there is a duty roster, with the same name in every square. At the bottom, once a year, somebody has applied for leave. It has been turned down each time, in the same handwriting.
+Beside the hatch there's a duty roster, with the same name in every square. At the bottom, once a year, somebody has applied for leave. It has been turned down each time, in the same handwriting.
 
-On the wall there is a box marked COMPLAINTS. After the box there is a door that she walked past without reading it out.`;
+On the wall there's a box marked COMPLAINTS. After the box there's a door that she walked past without reading it out.`;
       return t;
     },
     choices: [

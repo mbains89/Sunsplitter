@@ -222,7 +222,7 @@ const SOUND_TOUCHES = [
   ["The ship begins to turn again", "windup"],
   ["Then the lamp cuts out", "lampout"],
   ["They come out of the printer warm", "printer"],
-  ["On the sixth night he knocks", "door"],
+  ["On the sixth night Elias knocks", "door"],
   ["Elias knocks on your door", "door"],
   ["bumps against your chest", "bump"],
   ["Mind the third plate", "plate"],
