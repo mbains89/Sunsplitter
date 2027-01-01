@@ -77,12 +77,12 @@ try {
     showScreen("title"); const kept = isTutorialOpen(); return { under, then, kept }; });
   assert.deepEqual(card, { under: false, then: true, kept: false }, "E");
 
-  // I
+  // I. Up to four lines under the ship, whole sentences (SUN-SHIP-POLISH-01).
   await open("crew_walk");
   const under = await page.evaluate(() => { while (turnNext("pointer")); const text = turnText();
     for (let i = 0; i < 4; i++) { const p = document.createElement("p"); p.textContent = "One more sentence that goes on for a good long while here. ".repeat(3).trim(); text.append(p); }
     const tall = () => text.offsetHeight, out = [tall()]; text.click(); out.push(tall()); text.click(); out.push(tall()); return out; });
-  assert.ok(under[0] < 90 && under[1] > 200 && under[2] === under[0], "I: the words under the ship " + under);
+  assert.ok(under[0] < 100 && under[1] > 200 && under[2] === under[0], "I: the words under the ship " + under);
   await open("rooms_plan", "state.flags.orders = 'big'; state.flags.rooms_draw = 'surgery-baths-kitchen-cinema-suits'");
   await page.evaluate(() => { document.getElementById("reveal-all").click(); document.getElementById("main").scrollTop = 0; document.querySelector(".ship-door").click(); });
   await page.waitForTimeout(600);
