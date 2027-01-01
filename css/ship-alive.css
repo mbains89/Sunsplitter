@@ -172,3 +172,7 @@ button.ship-room { cursor: pointer; }
   .ship-plan, .ship-look, .ship-said, .ship-lights :is(.ship-words, .ship-bar), #ship-board { transition: none !important; }
   .ship-door, .ship-waiting::after, .ship-red::after { animation: none; }
 }
+
+/* SUN-LIVING-CREW-01: what the crew have been up to, over the ship. */
+.living-crew { padding: 0 4px 10px; line-height: 1.45; }
+.living-crew p { margin: 0; }

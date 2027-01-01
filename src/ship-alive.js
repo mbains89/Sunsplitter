@@ -214,7 +214,7 @@ function shipTodo(buttons) {
   }
   return out;
 }
-function shipFreeHtml(todo) { return `<div class="ship" role="group" aria-label="${escapeHtml(shipSays())}">${shipHtml({ where: shipWhere(), tap: true, todo })}<div class="ship-said" aria-hidden="true"></div></div>`; }
+function shipFreeHtml(todo) { return `${livingCrewHtml()}<div class="ship" role="group" aria-label="${escapeHtml(shipSays())}">${shipHtml({ where: shipWhere(), tap: true, todo })}<div class="ship-said" aria-hidden="true"></div></div>`; }
 function paintShipFree(board, todo) {
   const box = board.querySelector(".ship"), where = shipWhere(), plan = box.querySelector(".ship-plan");
   for (const who of visibleCrewKeys().filter(who => who !== "rourke")) {
