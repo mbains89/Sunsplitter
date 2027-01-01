@@ -221,9 +221,9 @@ Then she does the last bit of it, where you'd missed.` }] },
   // The two usual answers each have a screen of their own. These are all said here.
   aftermath_seal: {
     2: { key: "thefour", at: "first", flag: { said_order: "four" }, alive: "elias", next: "offshift_open", trust: { elias: 4 }, text: `"Tell me about the four."`,
-      reply: () => [{ who: "elias", text: `"One of them did the gate," says Elias. "She'd let me off a fine. Two of them, I played cards with. I was ahead." The wheel goes round. "The other one waved."` }] },
-    3: { key: "wheel", at: "first", flag: { said_order: "wheel" }, alive: "elias", next: "offshift_open", affinity: { elias: 4 }, text: `Take one side of the wheel.`,
-      reply: () => [`You pull, and he pulls. It doesn't go any further. It has been shut since the pad.`, { who: "elias", text: `Elias: No. I didn't think that it would.\n\nHe lets go of it first.` }] }
+      reply: () => [{ who: "elias", text: `"One of them did the gate," says Elias. "She'd let me off a fine. Two of them, I played cards with. I was ahead." He presses the panel again. "The other one waved."` }] },
+    3: { key: "wheel", at: "first", flag: { said_order: "wheel" }, alive: "elias", next: "offshift_open", affinity: { elias: 4 }, text: `Put your shoulder to the door, next to his.`,
+      reply: () => [`You push, and he pushes. It doesn't go any further. It has been shut since the pad.`, { who: "elias", text: `Elias: No. I didn't think that it would.\n\nHe steps back from it first.` }] }
   },
   // A late emergency's second half. What each of them leaves behind is a line in what you'll remember.
   wire_after: {
