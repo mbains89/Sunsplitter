@@ -178,7 +178,7 @@ Then the other alarm goes, up at the bow. The vault can't get rid of its heat. $
     t += isAlive("mira") ? `Mira: I've got one of these pumps. It'll cure whichever I put it on. We'll have to do the other one by hand.\n\n`
       : `There's one good pump left. It would cure whichever you put it on. ${nearlyAlone() ? lastOneName() ? `The two of you would` : `You'd` : `You'd all`} have to do the other one by hand.\n\n`;
     if (isAlive("lena")) t += `Lena: One of those is people breathing. Somebody else can be fair.\n\n`;
-    if (isAlive("jiro")) t += isAlive("lena") ? `Jiro: The other one's a hundred and forty thousand who can't say it.\n\n` : `Jiro: I've timed the two of them. They'd both get there within the same ten minutes.\n\n`;
+    if (isAlive("jiro")) t += isAlive("lena") ? `Jiro: The other one's a hundred and forty thousand who can't say it.\n\n` : `Jiro: I've timed the two of them. I was hoping that one of them could wait.\n\n`;
     if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas has a promise from you, and it was for today. He's looking at his hands, so that you won't feel looked at.\n\n`;
     else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
     t += isAlive("mira") ? `Mira: Which way do I carry this? To the air, or to the vault?` : `Which way does the pump go? To the air, or to the vault?`;

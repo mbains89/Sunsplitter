@@ -125,7 +125,7 @@ const HANG_NOW = {
     ["ring", flagIs("crisis", "vent"), `Tomas: I say a few words for the lower ring every morning. I don't say them at you. I wanted you to know that.`],
     ["hush", flagIs("reckon", "suppress"), `Tomas: Nobody's talking about what it cost us, because you asked us not to. I've never heard anything so loud.`],
     ["gap", gapOnes, `Tomas: I've slept beside everybody aboard now, because of you. I said that at supper. I ought to have said that there were coats.`],
-    ["cold", coldOnes, `Tomas: I gave my blanket away three times, when it was cold. It came back three times. They're good people. I thought that you should hear it.`],
+    ["cold", coldOnes, `Tomas: The berths have never got properly warm again. I've given my blanket away three times, and it has come back three times. They're good people. I thought that you should hear it.`],
     ["warm", warmOnes, `Tomas: You spent the vault's power on us. I've asked to be forgiven for being so glad of it.`],
     ["rules", flagIs("leadership", "hard"), `Tomas: They're a bit afraid of your rules. I tell them that you're better company than your notices.`],
     ["ask", flagIs("leadership", "together"), `Tomas: They tell me that you ask people before you give an order. Then they tell me again. They can't get over it.`]

@@ -13,6 +13,7 @@ const VERSION = "0.36";
 //   crisisPath  (top-level: "breath" | "custody" | null)
 // Prefer state.recovered.vess over a separate vessAboard alias.
 // 0.24.1 crisis-request cost flags: pursuit_*_cost, lena_regen, mira_memory_public, amara_vent_delayed
+// SUN-CHAPTERS-01: chapter (2 to 6, none in chapter 1), chapter_from (screens in the Backlog when it began); src/chapters.js.
 // 0.25: state.dying is a map { [name]: causeString }; legacy scalar "lena" normalized on load.
 // L-050 (2026-11-05, Wave 1 romance arcs): lena_last_hour (boolean; written once by the
 //   lena_last_hour scene; read by the ending footer). One flag per arc end state, no meters.
@@ -274,11 +275,12 @@ function eventOrderDrawn(name) {
 const CALL_AFTER = 3, CALL_AGAIN = 2;
 function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
-  const late = Object.keys(group.entries).length - left.length; // how many have been
+  const late = (flagList("calls_drawn").length || Object.keys(group.entries).length) - left.length; // how many have been
+  const last = flagList("calls_had").at(-1), quiet = calmRun() ? last && !isAlive(last) ? 2 : 1 : 0; // SUN-FEWER-EMERGENCIES-01: a first run has longer, and longest after a death
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
   if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -302,6 +304,8 @@ function eventHandoff(id) {
     }
     const breath = name === "calls" && alarmOwed(); // SUN-OTHER-FOUR-01: straight from one alarm to the next
     if (breath) return breath;
+    // SUN-FEWER-EMERGENCIES-01: with no corridor left to stand between them, a first run doesn't have the second one.
+    if (name === "calls" && now && calmRun()) state.flags[group.left] = "none";
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
@@ -429,7 +433,7 @@ function eventHandoff(id) {
 // SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
 //   the crew got by when there was nothing left. Read by What Remains and faction_split. SUN-RUN-DRY-01, src/run-dry.js, for a run with big orders: stores_end
 //   ("asked" | "half" | "hungry") and hull_end ("held" | "severed" | "torn") too, and dry_told, which of the two warnings has been given ("hull", "food", or both, joined with "-").
-//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the two that are about how the run ends ("crew": they'll split up; "land": it can't land like this). dry_now: which of the four is on the screen that is up.
+//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the three that are about how the run ends ("crew": they'll split up; "land": it can't land like this; "vault": too few embryos to land, or nearly). dry_now: which of the five is on the screen that is up.
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
 // SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
@@ -595,7 +599,7 @@ const sceneImages = {
   status:          "images/status_roll.jpg",
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
-  priority_planet: "images/rogue_planet.jpg",
+  priority_planet: "images/dark_planet.jpg",
   commit_planet:   "images/rogue_planet.jpg",
   hydroponics:     "images/hydroponics.jpg",
   empty_berths:     "images/empty_berths.jpg",
@@ -720,7 +724,7 @@ const sceneImages = {
   boarding_stories: "images/corridor.jpg",
   patch_fails:      "images/vent.jpg",
   bond_mira:        "images/quiet_mira.jpg",
-  bond_amara:       "images/amara.jpg",
+  bond_amara:       "images/hydroponics_amara.jpg",
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/romance_lena_1.jpg",
@@ -1054,7 +1058,7 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Lena came back while her clock", "Sela chose a second series under a private vow",
   "Sela said refusal is half", "Sela called the Earth sunrise panels", "Amara put a living leaf",
   "Elias named the cost of your seat", "Tomas told you he was running out", "You held Rourke's hand",
-  "You kept one name from a locker list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
+  "You kept one name from a locker list", "You kept one name from Amara's list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
   "Tomas dealt cards", "Tomas said he refuses to call", "Jiro let you into the dull half", "Jiro said if command went silent",
   "You promised ", "If the vault and the living need the same mercy",
   "You took Lena's succession notes", "You counted Lena's cabinet", "Elias surrendered his off-log contingency",
@@ -1286,8 +1290,8 @@ function visibleLivingCrewCount() {
 // A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
 function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
 
-// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes.
-function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
+// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes. What was sown after the catch is up once the ninety-one quiet days are over (SUN-RING-AND-GARDEN-01).
+function bayBare() { return !!state.flags.trays_dead && !state.flags.months || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
@@ -1749,9 +1753,9 @@ function crewEpilogues() {
     out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
-    const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
+    const bare = bayBare() || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
-    else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
+    else if (bare) p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He ate the paste with everybody else, so that it was a meal." : toldEnding("remains_paste")}`;
     else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` His trays were lost when the annex was caught in a hurry, and people blamed him for it.`;
     else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says that they were lost in the breach.`;

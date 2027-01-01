@@ -211,7 +211,7 @@ registerScenes({
       }[state.flags.want_lena];
       return `${open}
 
-She has the same form with her. ${state.flags.want_lena === "first" ? "It's still got her own name on it" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
+She has the same form with her. ${state.flags.want_lena === "first" ? "It's a clean copy, in her name" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
 
 "You know what my scans say," says Lena. "I don't want to be awake for all of what's left."` : ""}`;
     },
@@ -381,7 +381,7 @@ ${nearlyAlone() ? "She has written you a note" : "She has written a note to ever
 
 "This is the Commander," says your voice. "Everybody is to stop work at noon. That's an order."
 
-It's Amara, in the growing bay, with the microphone in her lap. "I do everybody, love," she says. "For the beans."
+It's Amara, in the growing bay, with the microphone in her lap. "I do everybody, love," she says. "${bayBare() ? "It does for company in here." : "For the beans."}"
 
 You ask her why today.
 
@@ -402,7 +402,7 @@ You ask her why today.
     image: "images/quiet_amara.jpg",
     onEnter: () => { if (!livesCast("her_voice")) return "lives_back"; },
     get text() {
-      if (state.flags.want_amara === "asked") return `Amara has been practicing her own voice, since you asked for it. "Don't look at me," she says. So you look at the beans.
+      if (state.flags.want_amara === "asked") return `Amara has been practicing her own voice, since you asked for it. "Don't look at me," she says. So you look at the ${bayBare() ? "empty racks" : "beans"}.
 
 It's quiet and slow, and there aren't any jokes in it.
 

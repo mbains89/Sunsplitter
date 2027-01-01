@@ -105,7 +105,7 @@ registerScenes({
         t += `Elias: You gave way last time. They'll ask again. They're asking now.\n\n`;
       }
       if (state.flags.cascade_truth === "open") {
-        t += `Someone has written a yellow circle on the status board. It is not Sela's hand.\n\n`;
+        t += `Someone has drawn a yellow circle on the status board. It is not Sela's hand.\n\n`;
       }
       t += `There isn't enough for all three. All you get to say is which one goes short first.`;
       return t;
@@ -143,7 +143,8 @@ registerScenes({
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `The vault and the ring lose power together${mira ? `, and Mira can hold one` : `, and you can hold one`}. The other will be hurt for as long as you live in it.`;
-      t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+      if (state.flags.crisis === "vent") t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It was for starting a town with, and we can't land now anyway.` : `\n\nTo save the ring you'd have to burn the restart package. It was for starting a town with, and you can't land now anyway.`; // SUN-SAY-NO-LANDING-01
+      else t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
       if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe lower number that you accepted for the vault is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
@@ -178,7 +179,7 @@ registerScenes({
       }
       const routes = [
         { text: "Save the vault. The crew go cold and dark.", next: "vault_sacrifice", effects: { integrity: -10, cohesion: -12, supplies: -6 }, flag: { vault_sacrifice: "future" }, lean: { future: 10 }, affinity: { elias: 12, jiro: 10, lena: -10, tomas: -12, amara: -8 }, trust: { elias: 15, jiro: 12, lena: -12, tomas: -15 }, requires: { integrity: { min: 15 }, supplies: { min: 8 } } },
-        { text: "Save the crew's ring. Some embryos are lost, and you never land.", next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
+        { text: `Save the crew's ring. Some embryos are lost${state.flags.crisis === "vent" ? "" : ", and you never land"}.`, next: "vault_sacrifice", effects: { embryos: -28, integrity: 5, cohesion: 8, supplies: 4 }, flag: { vault_sacrifice: "living" }, lean: { living: 10 }, affinity: { lena: 12, tomas: 12, amara: 10, elias: -12, jiro: -10 }, trust: { lena: 14, tomas: 15, elias: -14, jiro: -12 } }
       ];
       if (!routes.some(choiceIsOpen)) {
         routes.push({ text: "Neither of them can take all of it. Let them both be hurt.", next: "vault_sacrifice", effects: { embryos: -12, integrity: -5, cohesion: -4 }, flag: { vault_sacrifice: "split" }, lean: { future: 3, living: 3 }, affinity: { mira: 6 } });

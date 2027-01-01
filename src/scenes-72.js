@@ -92,9 +92,9 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
   },
 
   // PRE: dawn_hatch or dawn_box | WRITES: dawn_door "left" by choice | DEATH: none
-  // IMAGE: REUSE images/abandoned_sealed.jpg (people-free)
+  // IMAGE: REUSE images/sealed_door.jpg (people-free)
   dawn_door: {
-    image: "images/abandoned_sealed.jpg",
+    image: "images/sealed_door.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: `The label on the door says PRESSURE FAULT. DO NOT OPEN. There is a gauge beside it. The gauge is normal.
 

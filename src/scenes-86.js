@@ -373,7 +373,7 @@ Your name is on the list, at the top. There's a note beside it. It says, "Always
       ];
       return [
         { text: "\"So that was you. Every night.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "rota" }, affinity: { vess: 4 },
-          reply: [{ who: "vess", text: `"Not every night," says Vess. "I'm Wednesdays and Saturdays." She isn't sure what to do now. The minutes don't cover it. "Sorry," she says, and drops the spoon again, and goes.` }] },
+          reply: [{ who: "vess", text: `"Not every night," says Vess. "Wednesdays, Saturdays, and whoever's absent." She isn't sure what to do now. The minutes don't cover it. "Sorry," she says, and drops the spoon again, and goes.` }] },
         { text: "\"Put me on the rota.\"", next: "lives_back", effects: { cohesion: 4, integrity: -1 }, flag: { minutes_end: "served" }, trust: { vess: 6 },
           reply: [{ who: "vess", text: `She gives you the spoon. "You've got to mean it to be an accident," says Vess. She watches you do it once, outside the medbay. "That was deliberate," she says. "Again."` }] },
         { text: "\"Take me off it, Vess. I'm all right.\"", next: "lives_back", effects: { integrity: 1 }, flag: { minutes_end: "off" }, trust: { vess: 2 },

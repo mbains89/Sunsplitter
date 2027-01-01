@@ -32,7 +32,7 @@ const ENDING_MEMORIES = [
   [/^Shared the last long-range window/, "You and Vess used up the last long-range window, and then you had an hour to yourselves. You remember the hour better."],
   [/^The ship interrupted a private hour/, "You had an hour to yourselves once, and the ship interrupted it. You still think about how it was going."],
   [/^Lena came back while her clock/, "Lena came back to you for a second night, with her clock still running. She could have spent it on anything."],
-  [/^Sela chose a second series/, "Sela came back for a second night, and made you a vow about it. You've never repeated it to anybody."],
+  [/^Sela chose a second series/, "Sela came back for a second night, and she asked you for a promise first. You gave it."],
   [/^Sela said refusal is half/, "Sela told you once that refusing is half of what the yellow is for. You're still working on the other half."],
   [/^Sela decided to read to the vault/, "Sela asked you once if a person could simply decide a thing. Then she went down and read to the vault, one name a day."],
   [/^Sela called the Earth sunrise panels/, "Sela told you that nobody has ever told the sunrise panels the truth. You can't walk past one now without feeling sorry for it."],
@@ -40,7 +40,7 @@ const ENDING_MEMORIES = [
   [/^Elias named the cost of your seat/, "Elias told you once what your seat on this ship had cost. Some days you think about it when you sit down."],
   [/^Tomas told you he was running out/, "Tomas told you once that he was running out of something, and that it wasn't faith. You never told anybody."],
   [/^You held Rourke's hand/, "You held Rourke's hand until you were the only one holding on. You still notice when your own are cold."],
-  [/^You kept one name from a locker list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
+  [/^You kept one name from (a locker|Amara's) list/, "You kept one name off a list of people who never boarded. You say it now and then, so that somebody does."],
   [/^Elias shared a non-regulation drink/, "Elias poured you a drink once that wasn't on any manifest. He'd never said yes to Rourke, and he asked you."],
   [/^Elias admitted he was selection security/, "Elias told you once that he used to check names against berth lists. Some nights you think about the ones that weren't on them."],
   [/^Tomas dealt cards/, "Tomas dealt you cards one night, and told you the difference between a priest and a witness. You've been trying to be the second one."],
@@ -280,12 +280,13 @@ function showWhatRemains() {
 // The Landfall gate, one source for resolveEnding, for the route that leads there and for what the crew say before the
 // last order. Null when the ship can be landed; else the first thing in the way. cost: what the order itself will take.
 const LANDING_TAKES = { integrity: 35, cohesion: 50 }; // said in good time too: troubleAhead, src/run-dry.js
+const LANDING_VAULT = 65; // embryos: with fewer, mending the ship doesn't help, and nobody says that it would
 function landfallObstacle(cost) {
   const f = state.flags, after = stat => state[stat] - ((cost && cost[stat]) || 0);
   if (f.crisis === "vent") return "vent";
   if (state.survivors < 6) return "hands";
   if (f.vault_sacrifice === "living") return "spent";
-  if (after("embryos") < 65) return "embryos";
+  if (after("embryos") < LANDING_VAULT) return "embryos";
   if (after("integrity") < LANDING_TAKES.integrity) return "hull";
   if (after("cohesion") < LANDING_TAKES.cohesion) return "crew";
   if (willingCount() < 6) return "willing"; // SUN-OPINIONS-01: six who'll do it for you
@@ -306,6 +307,7 @@ const LANDFALL_SAID = {
     hands: n => `Jiro: ${landfallAim()}. Landing takes six of us, and there are ${n}. I've run it with ${n}. I'd rather not show you that one.`,
     spent: () => `Jiro: ${landfallAim()}. There's nothing to start a town with. We burned the restart package, keeping this room warm. I'm in this room. I'm only reading you the plan.`,
     embryos: n => `Jiro: ${landfallAim()}. There isn't a town to put down there. It takes sixty-five percent of a vault, and we have ${n}. I can't round it that far.`,
+    turn: (have, cost) => `Jiro: ${landfallAim()}. The hull's at ${have}. The turn takes ${cost} of that${thinDeck4()}. Braking needs thirty-five. We'd break up.`, // SUN-NEW-PLAYERS-02
     hull: () => `Jiro: ${landfallAim()}. The hull won't stand the braking. We'd get there, and we'd break up.`,
     crew: () => `Jiro: ${landfallAim()}. Landing takes a crew who do what the next person tells them. I've been to supper lately. We haven't got one.`,
     willing: n => `Jiro: ${landfallAim()}. Landing takes six people who'll do it when you say so. I went round and asked. I got as far as ${n}.`,
@@ -314,10 +316,11 @@ const LANDFALL_SAID = {
   },
   mira: {
     open: () => `Mira: We could land this ship. I've been over the numbers since yesterday, looking for the one that doesn't close.`,
-    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the airlock. It's four seconds too long.`,
+    vent: () => `Mira: The drive will take us there. Landing needs six people who answer you at once. I've timed them, since the lower ring. It's four seconds too long.`,
     hands: n => `Mira: The drive will take us there. Landing needs six of us, and there are ${n}. I tried to automate the rest. It fails in the second minute, every time.`,
     spent: () => `Mira: The drive will take us there. There's nothing to land. We spent the restart package on heat. I'm warm, so I can't complain about it accurately.`,
     embryos: n => `Mira: The drive will take us there. There isn't enough to land. It takes sixty-five percent of the vault. We're at ${n}.`,
+    turn: (have, cost) => `Mira: The drive will take us there. The hull's at ${have}. The turn costs ${cost}${thinDeck4()}. Braking needs thirty-five. I've tried that sum in every order there is.`,
     hull: () => `Mira: The drive will take us there. The hull won't take the braking. It isn't close. I'd need a dock, and four months, and a different hull.`,
     crew: () => `Mira: The drive will take us there. Landing takes people who hand each other numbers. This crew isn't handing each other the salt.`,
     willing: n => `Mira: The drive will take us there. Landing needs six people who'll do what you tell them. I asked everybody. It's ${n}.`,
@@ -326,10 +329,11 @@ const LANDFALL_SAID = {
   },
   board: {
     open: () => `The landing plan is on the board, in six columns, one for each station. There's a name at the top of every one of them.`,
-    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the airlock.`,
+    vent: () => `The landing plan is on the board, in six columns, one for each station. Nobody has put a name to any of them since the lower ring.`,
     hands: n => `The landing plan is on the board, in six columns, one for each station. ${n === "one" ? "There's only you." : `There are ${n} of you.`}`,
     spent: () => `The landing plan is on the board. The first line of it asks for the restart package, and you spent that on keeping people warm.`,
     embryos: n => `The landing plan is on the board. The first line of it asks for sixty-five percent of a vault. You have ${n}.`,
+    turn: (have, cost) => `The landing plan is on the board. It says hull, ${have}. Turn, minus ${cost}${thinDeck4()}. Braking, thirty-five or more. Somebody has underlined the last one.`,
     hull: () => `The landing plan is on the board. Somebody has worked out the braking load, and written what the hull has left underneath, and hasn't bothered to do the subtraction.`,
     crew: () => `The landing plan is on the board, in six columns, one for each station. People have put their names down, and other people have crossed them out.`,
     willing: n => `The landing plan is on the board, in six columns, one for each station. ${n === "none" ? "There are no names on it." : n === "one" ? "There's one name on it." : `There are ${n} names on it.`} The others have been asked.`,
@@ -340,11 +344,13 @@ const LANDFALL_SAID = {
 const NUMBER_WORDS = "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
 const TENS_WORDS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 function numberWord(n) { return n === 100 ? "a hundred" : NUMBER_WORDS[n] || TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : ""); } // up to a hundred
+// SUN-NEW-PLAYERS-02: the menu of the hull says thirty-five, so whoever has that, and loses it in the turn, is told where it goes.
+function thinDeck4() { return state.flags.ship_memory === "open_wound" ? ", because Deck 4 never got its seal" : state.flags.ship_memory === "jury_rig" ? ", because the patch on Deck 4 was cut thin" : ""; }
 function landfallSaid(cost, need) {
   // Somebody else reads it out when Jiro is wary of you: on the same screen he asks for that (LAST_ORDER_NO, src/opinions.js).
   const why = landfallObstacle(cost), jiro = isAlive("jiro") && isRecovered("jiro") && !isWary("jiro"), mira = isAlive("mira") && !(why === "willing" && isWary("mira"));
   const said = LANDFALL_SAID[jiro ? "jiro" : mira ? "mira" : "board"];
-  if (why) return `${said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
+  if (why) return `${why === "hull" && state.integrity >= LANDING_TAKES.integrity ? said.turn(numberWord(state.integrity), numberWord(cost.integrity)) : said[why](numberWord(why === "embryos" ? state.embryos : why === "willing" ? willingCount() : state.survivors))}${jiro || mira ? `\n\n` : ` `}So the ship can get there, and it can't land.`;
   const open = jiro && !(isAlive("tomas") && isRecovered("tomas")) ? said.openAlone() : said.open();
   return state.supplies < need ? `${open}\n\n${said.short(numberWord(need), numberWord(state.supplies))}` : open;
 }
@@ -552,8 +558,8 @@ const ENDING_CHILD_LINE = `There may be one more of you before long. Nobody has 
 // SUN-THIRD-READING-01: the two endings above always had it. The others forgot what you had stocked for.
 // SUN-REVIEW-STORY-01: and somebody it could be has to have lived.
 function childComing() {
-  return state.flags.pregnancy_risk === true && (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) ||
-    (!!state.flags.vess_intimate && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
+  return state.flags.pregnancy_risk === true && (!state.flags.chart_who || isAlive(state.flags.chart_who)) && (["lena", "mira", "amara", "sela"].some(who => state.romance[who] && isAlive(who)) ||
+    (vessNight() && isAlive("vess")) || (!!state.romance.amara_tomas && isAlive("amara")));
 }
 function childEndingLine(title) {
   return childComing() && title !== "The Living Ship" && title !== "The Long Dark" && !nearlyAlone() ? childLine() : "";
@@ -742,7 +748,7 @@ function endingArcLines() {
   // SUN-ROMANCE-ARC-01 (L-050): the arc's end state is cited from run facts only. lena_last_hour
   // is written after her only death site, so it always describes a living Lena.
   if (state.flags.lena_last_hour && hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena hasn't got long, and she spent some of it with you. One hour went on counting the cabinet. Nothing was missing.`);
-  else if (state.flags.lena_last_hour && isAlive("lena") && !hasMark("lena", "held_only")) later.push(`Lena had an hour to herself, and she spent it with you. One hour went on counting the cabinet. Nothing was missing.`);
+  else if (state.flags.lena_last_hour && isAlive("lena") && !hasMark("lena", "held_only")) later.push(`Lena had an hour to herself, and she spent it with you, counting the cabinet. Nothing was missing.`);
   else if (state.flags.lena_last_hour && isAlive("lena")) later.push(`Lena asked you to stay, and not for anything else, and you stayed. One hour went on counting the cabinet. Nothing was missing.`);
   else if (hasMark("lena", "dying_held") && isAlive("lena")) later.push(`Lena hasn't got long, and she spent some of it with you.`);
   else if (hasMark("lena", "dying_held")) later.push(`Lena hadn't got long, and she spent some of it with you. You've still got that.`);
@@ -837,6 +843,7 @@ function aboardFeatureLines(title) {
     bothEndingLine(), // SUN-BOTH-RIGHT-01
     courseEndingLine(), // SUN-COURSE-MAP-01 (L-068)
     stopsEndingLine(title), // SUN-COURSE-STOPS-01 (L-066)
+    givenEndingLine(), // SUN-FEWER-EMERGENCIES-01
     earlyEventsEndingLine(title), // SUN-EARLY-EVENTS-01 (L-067)
     troubleEndingLine(), // SUN-RESCUE-TROUBLE-01 (L-067)
     morePlacesEndingLine(title), // SUN-MORE-PLACES-01 (L-068)
@@ -1110,13 +1117,13 @@ function endingClosing(title) {
   if (title === "Landfall") return (near.who === "amara" && ["arrival", "both"].includes(state.flags.amara_rows)
     ? (racksEmpty ? CLOSING_AMARA_GRAINS : CLOSING_AMARA_BARLEY)
     : racksEmpty ? CLOSING_LANDFALL.amara.replace("one pot by the hatch, as near to the ground as it can live,", "one pot by the hatch, with nothing showing in it yet,") : CLOSING_LANDFALL[near.who]) + others;
-  const closing = (near.who !== "vess" || vessNight()) && sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
+  const closing = sharedClosing(near) || (racksEmpty ? CLOSING_AMARA_SEED[near.partner ? "partner" : "close"]
     : near.who === "amara" && !near.partner && state.flags.amara_rows === "table" ? CLOSING_AMARA_PEPPER
     : near.who === "jiro" && state.flags.jiro_gap === "watch" ? CLOSING_JIRO_WATCH
     : near.who === "vess" && near.partner && !vessNight() ? CLOSING_VESS_WAITING
     : near.who === "vess" && !near.partner && state.flags.vess_bunk ? CLOSING_VESS_BUNK
     : near.who === "tomas" && near.partner && (state.promises.amara === "broken" || !isAlive("amara")) ? CLOSING_TOMAS_WITHOUT_AMARA
-    : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);
+    : (near.partner && endingTold([CLOSING_PARTNER, CLOSING_PARTNER_AGAIN, CLOSING_PARTNER_THIRD])[near.who]) || livesClosingLine(near.who) || friendClosing(near.who) || (state.flags.round === "2" ? CLOSING_CLOSE_AGAIN : CLOSING_CLOSE)[near.who]);
   return title === "Fracture" && opinionCrew().filter(trustsYou).length * 2 < visibleLivingCrewCount() ? `Not everyone has pulled away. ${closing}${others}` : closing + others;
 }
 

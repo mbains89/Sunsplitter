@@ -20,7 +20,7 @@
 function childWho() {
   const f = state.flags;
   if (!childComing()) return "";
-  const could = landfallPartners().filter(who => who !== "vess" || f.vess_intimate).map(who => who === "amara_tomas" ? "amara" : who);
+  const could = landfallPartners().filter(who => who !== "vess" || vessNight()).map(who => who === "amara_tomas" ? "amara" : who);
   return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const childDue = () => !state.flags.child_coming && !!childWho();

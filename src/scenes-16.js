@@ -229,10 +229,10 @@ function act3SpineDoors() {
   // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
   // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
   if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal && !gaveOther("panel")) { // none of the food went into that patch
-    rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
+    rows.push({ text: "Go to the Deck 4 door. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
   if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim")) { // that one went on his own numbers, and there's nothing to argue about
-    rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
+    rows.push({ text: "Go to the records bay. Mira and Jiro can't agree how to log the burn that fetched him.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
     rows.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });
@@ -242,7 +242,7 @@ function act3SpineDoors() {
   else if (![state.flags.pair_grudge, state.flags.pair_seal, state.flags.pair_burn, state.flags.pair_fix].some(Boolean)) opts.push(...spineTurn(rows).slice(0, 1));
   const life = [];
   if (isAlive("tomas") && !state.flags.warmth_meal) {
-    life.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
+    life.push({ text: bayBare() ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
   if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !bandHours() && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
     life.push({ text: "Stop before they see you. There's laughter around the spine bend.", next: "warmth_laughter" });
@@ -258,7 +258,7 @@ function act3SpineDoors() {
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
   const f = state.flags, opts = [];
-  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
+  if (cardNightOpen() && !pressHands("tomas") && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
     opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
@@ -435,8 +435,8 @@ registerScenes({
     get choices() {
       const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = freshVisits([...arcs, ...offers, ...hangoutDoors().filter(c => !offers.some(o => o.next === c.next))]); // SUN-FREE-TIME-01: everybody who has something for you. SUN-FIRST-DATES-01: what goes on with the people you're with
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
-      // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
-      const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);
+      // 0.24.2: Vess pregnancy gate keys on physical intimacy (vessNight), not offer acceptance
+      const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || vessNight() || state.romance.amara_tomas);
       if (anyRomance && state.flags.pregnancy_risk === undefined) {
         opts.push({ text: SPINE_LEAVE, next: "pregnancy_check" });
       } else if (isAlive("tomas") && state.recovered && state.recovered.tomas) {

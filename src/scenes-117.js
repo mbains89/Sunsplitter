@@ -21,13 +21,13 @@
 const FAREWELL_WITH = {
   rourke: `Marcus Rourke has a blanket round him now that he didn't have before.`,
   lena: `Lena has a chart clipped to her. It has her own name at the top, and somebody who isn't a doctor has filled in every box.`,
-  elias: `Elias has been buttoned up to the neck. Whoever did it went back afterwards and checked.`,
+  elias: `Elias has been buttoned up to the neck. Whoever did it went back afterward and checked.`,
   mira: `Mira has a ten-millimeter socket in her top pocket. She'd been looking for it since the launch.`,
   tomas: `Tomas has a spoon.`,
   amara: `Amara has soil in both her pockets. It's the good stuff.`,
   sela: `Sela has a yellow circle on the outside of the bag. It isn't as round as hers.`,
   jiro: `Jiro has a new pencil, and it's been sharpened.`,
-  vess: `Vess has our hull number written on her sleeve, in case anybody ever finds her and wants to know whose she is.`
+  vess: `Vess has this ship's hull number written on her sleeve, in case anybody ever finds her and wants to know whose she is.`
 };
 // Who tells you, or has to be told, how long they'll be there.
 const FAREWELL_SAYS = {

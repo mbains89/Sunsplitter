@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 // Pixel-reviewed aliases, not filename-derived expectations. See ART_REQUESTS.
 export const FIXED_EVENT_ART = {
   silence: "images/covered_body.jpg",
-  offshift_lena: "images/medbay_dim.jpg",
+  offshift_lena: "images/prom_make_lena.jpg", // SUN-BETTER-PICTURES-01: her private talk, with no patient in the bed
   breath_blacksleep: "images/medbay_dim.jpg",
   // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff (corridor_pressure_4 alias) is retired; its text is
   // final_choice's first-arrival preamble, under final_choice's own plate (checked below).

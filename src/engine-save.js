@@ -323,6 +323,7 @@ function validSnapshotShape(data) {
 function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
   turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-FEATURE-SEAMS-01, src/turn.js)
+  turnLost = 0; // and so is the number that waited for its words
   leftInOpening = null;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
@@ -471,6 +472,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
+    calm: ["on"], given: orderedPicks(Object.keys(GIVEN), 4), // SUN-FEWER-EMERGENCIES-01
     orders: ["big"], early_side: Object.keys(SIDE_EARLY), side_long: Object.keys(SIDE_LONG), side_small: Object.keys(SIDE_SMALL), side_turn: Object.keys(SIDE_TURN), // SUN-BIG-ORDERS-01
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
@@ -535,7 +537,7 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
-    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], dry_now: ["hull", "food", "crew", "land"], told_ahead: ["crew", "land", "crew-land", "land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
+    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], dry_now: ["hull", "food", "crew", "land", "vault"], told_ahead: ["crew", "land", "vault", "crew-land", "crew-vault", "land-crew", "land-vault", "vault-crew", "vault-land", "crew-land-vault", "crew-vault-land", "land-crew-vault", "land-vault-crew", "vault-crew-land", "vault-land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
     ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],
@@ -933,7 +935,14 @@ async function handleSaveImportSelection(input) {
       flashSaveStatus("Import rejected · file is too large", true, true);
       return false;
     }
-    return importSaveText(await readSaveImportFile(file), slot);
+    const text = await readSaveImportFile(file);
+    // A slow file can arrive once play has begun, and the next order would save that run over the import.
+    const title = document.getElementById("title-screen");
+    if (commanderSigning || !title || title.classList.contains("hidden")) {
+      flashSaveStatus("Import cancelled · go back to the title to import", true, true);
+      return false;
+    }
+    return importSaveText(text, slot);
   } catch (e) {
     flashSaveStatus("Import failed · file could not be read", true, true);
     return false;

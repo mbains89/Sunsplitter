@@ -70,7 +70,7 @@ Lena: Oh. It's me. ${firstSaid(
     opts.push(...lenaOpinionChoices(opts)); // SUN-OPINIONS-02
     opts.push({
       text: state.flags.vault_sacrifice === "future"
-        ? "Leave the power where it is. Let Lena finish her watch."
+        ? "Leave the power where it is. Lena finishes her watch, and she dies."
         : "Do nothing. Lena finishes her watch, and she dies.",
       next: "act3_lethal_lena_end",
       requires: willDo("lena"),

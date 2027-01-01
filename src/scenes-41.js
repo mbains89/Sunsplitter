@@ -45,7 +45,7 @@ The screen by the door would like three hundred and forty-one people to come and
             next: "berths_manifest",
             effects: { cohesion: 2 },
             flag: { manifest: "read" },
-            remember: "You kept one name from a locker list of people who never boarded."
+            remember: "You kept one name from Amara's list of people who never boarded."
           },
           {
             text: "Leave it with her. Don't look.",

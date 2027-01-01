@@ -142,7 +142,7 @@ registerScenes({
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `Two things in the night log need looking into, and nobody can explain either of them.
 
-${mira ? "Mira: One's a light. It's a long way behind us, and it's green, and it has been keeping up with us for days." : "One is a light. It's a long way behind the ship, and it's green, and it has been keeping up with you for days."}
+${mira ? "Mira: One's a light. It's a long way behind us, and it's green, and it has been there for days." : "One is a light. It's a long way behind the ship, and it's green, and it has been there for days."}
 
 ${elias ? "Elias: The other's in the ring. Something nudges it, a very little. A while later it does it again." : "The other is in the ring. Something nudges it, a very little, and a while later it does it again."}`;
       if (mira) t += `\n\nMira: I've got people enough to go after one of them today. The other has to wait. Which one first?`;

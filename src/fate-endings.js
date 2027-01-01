@@ -86,10 +86,10 @@ const KEPT_LINES = {
       out: `You gave up a whole corridor to get Elias out. He says that it was a good corridor.`, pulled: `You gave up a whole corridor to pull Elias out of it. He says that it was a good corridor.`, shut: `You gave up a whole corridor to keep Elias out of it. He says that it was a good corridor.`,
       kept: `Elias told you about the cartridge that he'd hidden, and that's why he's alive. He hasn't hidden anything since. He's told you so twice.` }[how] || "";
   },
-  mira: () => ({ both: `You and Mira mended the drive together, with a minute and a half to spare. She calls it a terrible repair. She won't let anybody touch it.`, cold: `You shut down the whole drive so that Mira didn't have to go in. She says that it sounds different now.`,
+  mira: () => ({ both: `You and Mira mended the drive together, with a minute and a half to spare. She calls it a terrible repair. She won't let anybody touch it.`, cold: `You shut down the whole drive so that Mira didn't have to go in. She has listened to it every night since.`,
     jiro: ``, collar: `You threw away a piece of the drive so that Mira didn't have to go in. She still misses the piece.`, reserve: `You flooded the drive bay so that Mira didn't have to go in. She's still finding water in it.` })[state.flags.alarm_mira || state.flags.way_mira || state.flags.said_mira] || "",
   lena: () => ({ ordered: `You ordered Lena to sit down and be treated. She's alive, and she still hasn't forgiven the tone.`, sterile: `You spent the last of the sterile packs on Lena. She has written it up as waste, and signed it.`,
-    vault: `Lena is alive on power that came out of the vault. She'd said no. She knows what you did, and she has never thanked you for it.`, power: `Lena is alive on power that came out of the vault. She has never asked you how many it cost.`,
+    vault: `Lena is alive on power that came out of the vault. She'd said no. She knows what you did, and she has never thanked you for it.`, power: `Lena is alive on power that came out of the vault. She still looks at the vault's number before she looks at her own.`,
     half: `Lena works half days, and you do the rest. Everybody is very polite about your bandages.`, taught: lenaPupil() ? `Lena is alive because ${crewFirstName(lenaPupil())} can do a thumb now. She still checks every one of them.` : ``, herself: `` })[state.flags.alarm_lena || state.flags.said_lena] || "",
   tomas: () => ({ loose: `You cut the annex loose, with everything green in it, and kept Tomas. Supper is smaller, and he's there to serve it.`, annex: `You cut the annex loose, with everything green in it, and kept Tomas. Supper is smaller, and he's there to serve it.`,
     hull: `You cracked the ship's spine to keep Tomas aboard. She never flew quite straight again.`, carried: `You all stood in a line once and passed the garden out to Tomas. He saved fourteen kinds, and he can say them like a prayer.`, line: `You all stood in a line once and passed the garden out to Tomas. He saved fourteen kinds, and he can say them like a prayer.` })[state.flags.alarm_tomas || state.flags.said_tomas]
@@ -100,14 +100,15 @@ const KEPT_LINES = {
     burned: `Jiro got a number wrong once, and it cost a month of water. He's been washing in a cup ever since.`, list: `Jiro showed you the list of everything that he's ever got wrong. It has one line on it from this ship.` })[state.flags.rounded] || "",
   sela: () => ({ held: `You held the light once, while Sela mended something that she'd hidden. She hasn't hidden anything since. She has tried.`, sent: `You sent Sela away from a thing that she wanted to mend. She has learned how to mend it since.`,
     moved: `You and Sela carried a whole row of the vault through a wall in your arms. She can tell you which ones were heavy.`, hands: `Sela asked for help once, in front of everybody. She says that it was not so bad.` })[state.flags.red_light] || "",
-  amara: () => ({ shut: `You shut the door on Amara's seedlings once, to stop a fire. She's planted the same ones again.`, space: `You blew a fire out into space once, with Amara holding on to a shelf. She's let the shelf stay where it is.`,
+  amara: () => ({ shut: state.flags.breath_answer === "garden" ? `` : `You shut the door on Amara's seedlings once, to stop a fire. She's planted the same ones again.`, space: `You blew a fire out into space once, with Amara holding on to a shelf. She's let the shelf stay where it is.`,
     woke: `Amara started a fire once, and everybody came out in their socks to help. She's darned every one of the socks.`, beer: `You put out Amara's fire with the beer that she'd been hiding. She's brewing again.` })[state.flags.wire] || ""
 };
 function keptLine(who) { return isAlive(who) && KEPT_LINES[who] ? KEPT_LINES[who]() : ""; }
-// One of them has a place in every ending with a crew left in it: first whoever came closest to dying, and not whoever has the closing words.
+// One of them has a place in every ending with a crew left in it: not whoever has the closing words.
 function keptEndingLine(near) {
   if (nearlyAlone()) return "";
-  const who = ["tomas", "mira", "elias", "lena"].filter(k => !(near && near.who === k) && keptLine(k));
+  // SUN-ENDINGS-FRIENDS-01: and the four whose own emergency nobody can die in. Before, theirs was told only if the ending hadn't named them at all.
+  const who = ["tomas", "mira", "elias", "lena", "amara", "jiro", "sela", "vess"].filter(k => !(near && near.who === k) && keptLine(k));
   return who.length ? keptLine(who[sharedPick(who.length)]) : "";
 }
 // Not the same one each time: by how the run went, and the same again when the page is opened a second time.

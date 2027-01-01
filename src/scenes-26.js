@@ -22,7 +22,7 @@ function reckonOneMore() {
 function reckonNames() {
   const named = (state.dead || []).slice(), reader = isAlive("tomas") ? "Tomas" : "Somebody";
   if (!named.some(who => who !== "rourke")) return [];
-  const kept = state.flags.crisis === "vent" ? `They keep Sela's last circle on the bulkhead, and Amara's key on a shelf where she could reach it. ` : ``;
+  const kept = state.flags.crisis === "vent" ? `They keep Sela's last circle on the bulkhead, and Amara's gloves on the edge of the tray where she left them. ` : ``;
   return [`${kept}At supper ${reader === "Tomas" ? reader : "somebody"} reads out the names, once: ${whatRemainsJoinNames(named)}. ${reader === "Tomas" ? `He takes his time over it.` : `Then the crew list goes back in its drawer.`}${state.flags.crisis === "vent" && state.flags.ring === "fault"
     ? `\n\nIn the morning somebody has crossed out PRESSURE FAILURE in the log, and written what it was. It isn't anybody's handwriting. They have each done a letter.` : ``}`];
 }
@@ -49,12 +49,12 @@ registerScenes({
       // SUN-CASCADE-SECOND-FLAG-PAYOFF-01: late pay of midgame manifest write.
       if (state.flags.manifest === "read") {
         t += isAlive("tomas")
-          ? ` Tomas does not ask for the boarding list. Two hundred fourteen confirmed berths are already in the accounting.`
-          : ` The boarding list is already in the accounting. Two hundred fourteen confirmed berths. No one has to open the tablet.`;
+          ? ` Tomas doesn't ask for the boarding list. You've read that out as well, all two hundred and fourteen berths.`
+          : ` You've read out the boarding list as well, all two hundred and fourteen berths. Nobody has to open the tablet.`;
       } else if (state.flags.manifest === "declined") {
         t += isAlive("tomas")
-          ? ` Tomas asks once for the names. You let the manifest stay closed; he counts the estimates and does not nod.`
-          : ` The accounting uses estimates. You let the manifest stay closed.`;
+          ? ` Tomas asks once for the names. You let the boarding list stay shut, so there's only a guess. He doesn't nod.`
+          : ` Some of the numbers are guesses, because you let the boarding list stay shut.`;
       } else if (isAlive("tomas")) {
         t += ` Tomas nods through the entire accounting.`;
       }

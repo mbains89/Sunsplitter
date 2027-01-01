@@ -67,7 +67,7 @@ function cardsBluffing() {
 // The private hand: a partner the routes would also open the door to. Vess only after the hour itself, not
 // the offer alone (scenes-51 still calls that attempt pending).
 function cardsPrivateWith(who) {
-  return !!CARD_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || !!state.flags.vess_intimate);
+  return !!CARD_PRIVATE[who] && landfallPartners().includes(who) && (who !== "vess" || vessNight());
 }
 
 // The deal is read from the run, so a hand is the same hand after Continue, and two runs differ.
@@ -318,7 +318,7 @@ registerScenes({
         return t;
       }
       if (!cardsOver()) {
-        let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and somebody has turned the overhead off. The last hand always takes longer to start.\n\n`;
+        let t = played.length === 1 ? `Tomas shuffles. The cards are so soft that they hardly make a sound.\n\n` : `The bowls have been pushed back and Tomas has turned the overhead off. The last hand always takes longer to start.\n\n`;
         const outcomes = played.map(result => result.split("_")[1]), last = outcomes[outcomes.length - 1];
         const twice = outcomes.length > 1 && outcomes[0] === last;
         t += last === "won" ? (twice ? `"That's two," he says. "Now they'll be careful. It won't help them. Who's next?"` : `"Beginner's luck," he says. "I've seen it kill people. Who's next?"`)
