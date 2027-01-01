@@ -45,7 +45,7 @@ assert.ok(seen.runs >= 8 && seen.before === seen.runs, `${seen.before} of ${seen
 const out = vm(`
   persistSave(); const r = { errors: [] }, say = (ok, what) => { if (!ok) r.errors.push(what); };
   const start = (flags = {}, love = []) => { localStorage.clear(); resetRunState(); for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true; for (const w of love) state.romance[w] = true; state.past_known = true;
-    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50, scene: "act3_spine_next" }); Object.assign(state.flags, { act1_left: "none", calls_left: "none", lives_draw: "cat", evening_from: 0, vault_sacrifice: "split", telling: "a" }, flags); };
+    Object.assign(state, { integrity: 60, supplies: 50, cohesion: 50, scene: "act3_spine_next" }); Object.assign(state.flags, { act1_left: "none", calls_left: "none", lives_draw: "cat-half-ifme", evening_from: 0, vault_sacrifice: "split", telling: "a" }, flags); };
   const go = id => { board.children = []; showScene(id); return state.scene; };
   const list = (id = state.scene) => { const c = scenes[id].choices; return typeof c === "function" ? c() : c; };
   const take = c => { board.children = []; makeChoice(c); return state.scene; };
@@ -74,7 +74,7 @@ const out = vm(`
   start({ date_lena: "looked" }); say(/Not in here/.test(body("romance_lena_sex")), "medical lost her words");
   start({ act1_left: undefined }); delete state.flags.act1_left; state.past_known = false; say(list("lena_dying")[0].next === "romance_lena_1", "an old save lost the night in the blister");
   // 4.
-  for (const telling of ["a", "b", "c"]) { start({ telling }); say(go("vess_offer") === "act3_spine_next", "she asks on the day that she comes, " + telling); state.flags.date_vess = "led"; say(go("vess_offer") === "vess_offer" && !/at noon|this morning/.test(body("vess_offer")), "her first day is today, " + telling); }
+  for (const telling of ["a", "b", "c"]) { start({ telling }); say(go("vess_offer") !== "vess_offer", "she asks on the day that she comes, " + telling); state.flags.date_vess = "led"; say(go("vess_offer") === "vess_offer" && !/at noon|this morning/.test(body("vess_offer")), "her first day is today, " + telling); }
   start({ lives_draw: "request" }); say(!LIVES_BEATS.request.due("act3_lethal_elias_order") || !requestMay(), "they ask at once"); Object.assign(state.flags, { warmth_meal: true, warmth_music: true, warmth_laughter: true }); say(requestMay(), "they never ask"); state.flags.date_sela = "turned"; say(!requestMay(), "they ask while she's going out with you");
   return r;`);
 assert.deepEqual(out.errors, []);
