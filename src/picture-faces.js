@@ -5,6 +5,8 @@
 // STATE WRITES: none.
 
 const PICTURE_FACES = {
+  amara_tomas_invitation: [19, 35], amara_growing_bay: [18, 28], mira_baths_slow: [26, 49],
+  vess_amara_way_back: [27, 51], afterglow_amara_lamp: [27, 44],
   act2_tether_dock: [18, 29], act2_tether_hand_elias: [22, 34], act2_tether_hand_mira: [13, 27], act2_tether_hand_sela: [17, 28],
   act2_tether_lie: [31, 40], act2_tether_truth: [21, 42], act2_tether_vent: [18, 29], act3_lethal_elias_order: [20, 32],
   act3_lethal_mira_board: [19, 32], act3_lethal_mira_reserve: [23, 31], act3_lethal_tomas_cost: [21, 27], act3_reckoning_briefing: [13, 26],

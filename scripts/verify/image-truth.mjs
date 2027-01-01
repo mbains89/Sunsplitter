@@ -103,10 +103,15 @@ export function romanceLena1ImageTruthChecks(runtime) {
 
 export function romanceAmara1ImageTruthChecks(runtime) {
   const errors = [];
-  const expected = "images/amara_single_amber.jpg"; // Manraj's pick (SUN-NIGHT-PICTURES-01)
+  const expected = "images/amara_growing_bay.jpg"; // Manraj's pick (SUN-ART-BATCH-01)
   const forbidden = "images/shower_amara.jpg";
   const linger = "images/rear_amara.jpg";
   const expectedHashes = {
+    "images/amara_tomas_invitation.jpg": "18d74e3e6e28e86466314178c517a7975ce5cd6bd1605c37ea3a6f8f5a153e84",
+    "images/amara_growing_bay.jpg": "a62bba1cbcbc075f87084832aa23b40850f6386af74445ebe2b17d93f94fd329",
+    "images/mira_baths_slow.jpg": "63f41d080366f3f6320f34e09fe85da91e1847c55f781629c1411d19f1335f81",
+    "images/vess_amara_way_back.jpg": "6183f166ea29f2bc97dcdba413820105c80be0a8eece743019e033737f4eed2a",
+    "images/afterglow_amara_lamp.jpg": "22a683aff4bfe12c2990fd5dcc7c1741522e5286f2c114e4aa3157ee6a413268",
     "images/amara_single_amber.jpg": "1b09ab2d430d6751455b8b230137cf35f4ce23ff8688bd7f970f41505cf5cba3",
     "images/shower_amara.jpg": "588ba8e67d7c1c6f44e38f26da7f25f15a412283c65ffed55831b54065e827f9",
     "images/rear_amara.jpg": "e8167625d3facc2af56bdb16cca6f2eb034cf098bd6928bb05fc890d7742a737", // SUN-HITL-LATE-SIX-01: owner-approved Grok card wT0pe (was the as-is plate)
@@ -144,7 +149,7 @@ export function romanceAmara1ImageTruthChecks(runtime) {
   }
   for (const [image, expectedHash] of Object.entries(expectedHashes)) {
     const actualHash = createHash("sha256").update(readFileSync(resolve(ROOT, image))).digest("hex");
-    if (actualHash !== expectedHash) errors.push(`locked Amara leftover plate drifted: ${image} sha256=${actualHash}`);
+    if (actualHash !== expectedHash) errors.push(`locked picture drifted: ${image} sha256=${actualHash}`);
   }
   return errors;
 }
@@ -366,9 +371,9 @@ export function lethalEliasSealantImageTruthChecks(runtime) {
     lenaMapped: "images/lena_star_window.jpg",
     lenaDeclared: "images/lena_star_window.jpg",
     lenaResolved: "images/lena_star_window.jpg",
-    amaraMapped: "images/amara_single_amber.jpg",
-    amaraDeclared: "images/amara_single_amber.jpg",
-    amaraResolved: "images/amara_single_amber.jpg",
+    amaraMapped: "images/amara_growing_bay.jpg",
+    amaraDeclared: "images/amara_growing_bay.jpg",
+    amaraResolved: "images/amara_growing_bay.jpg",
     eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
     eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
     eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
@@ -468,9 +473,9 @@ export function romanceMira1ImageTruthChecks(runtime) {
     lenaMapped: "images/lena_star_window.jpg",
     lenaDeclared: "images/lena_star_window.jpg",
     lenaResolved: "images/lena_star_window.jpg",
-    amaraMapped: "images/amara_single_amber.jpg",
-    amaraDeclared: "images/amara_single_amber.jpg",
-    amaraResolved: "images/amara_single_amber.jpg",
+    amaraMapped: "images/amara_growing_bay.jpg",
+    amaraDeclared: "images/amara_growing_bay.jpg",
+    amaraResolved: "images/amara_growing_bay.jpg",
     eliasTetherMapped: "images/act2_tether_hand_elias.jpg",
     eliasTetherDeclared: "images/act2_tether_hand_elias.jpg",
     eliasTetherResolved: "images/act2_tether_hand_elias.jpg",
