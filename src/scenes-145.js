@@ -211,7 +211,7 @@ registerScenes({
       }[state.flags.want_lena];
       return `${open}
 
-She has the same form with her. ${state.flags.want_lena === "first" ? "It's a clean one, with her own name on it again" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
+She has the same form with her. ${state.flags.want_lena === "first" ? "It's a clean copy, in her name" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
 
 "You know what my scans say," says Lena. "I don't want to be awake for all of what's left."` : ""}`;
     },
