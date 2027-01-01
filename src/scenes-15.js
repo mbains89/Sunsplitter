@@ -51,7 +51,7 @@ Day one hundred eighty-one is on the board behind him. Nobody does the subtracti
     get choices() { return [
       { text: "\"Get some rest, all of you. You too, Jiro.\"", flag: { said_brief: "rest" }, next: "observation_nightshift" },
       { text: "\"What's down there?\"", flag: { said_brief: "down" }, next: "observation_nightshift", reply: [`Jiro: A surface I can chart, and whatever is under it, which I can't. It may be water. I have no figure for that.`, `He begins to roll up the charts, and stops.`, `Jiro: I can tell you to the hour when we'd find out.`] },
-      { text: "Go after Amara.", next: "amara_rows", alive: "amara" },
+      { text: "Go after Amara.", flag: { said_brief: "amara" }, next: "amara_rows", alive: "amara" },
       ...talkOffer("brief")
     ]; }
   },
