@@ -361,12 +361,12 @@ function lastCourseMarks(slot) {
 function lastLives(slot) {
   return lastRunFlag(slot, "lives_draw", drawn => livesDraws().includes(drawn));
 }
-// SUN-OWN-STORY-01 (L-107): the four who had a story of their own in that run, and then the four from the run before it.
+// SUN-OWN-STORY-01 (L-107): the four who had a story of their own in that run, and then everybody's from the runs before it, the latest first.
 function lastOwn(slot) {
   const last = lastRuns(slot).find(flags => isOwnDraw(flags.own));
   if (!last) return null;
   const told = Object.values(OWN_STORIES).flat().filter(key => last[ownFlag(key)]), was = isOwnList(last.own_was) ? last.own_was.split("-") : [];
-  return [...told, ...was.filter(key => !told.includes(key))].slice(0, OWN_DRAW * 2).join("-");
+  return [...told, ...was.filter(key => !told.includes(key))].join("-");
 }
 // SUN-RESCUE-TROUBLE-01 (L-067): what went wrong at a rescue in that run.
 function lastTrouble(slot, place) {

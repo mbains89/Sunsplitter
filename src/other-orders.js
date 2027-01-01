@@ -390,6 +390,8 @@ function otherRow(id, choice) {
 }
 
 // ─── What's said of it later ───
+// Whether you come to the signal for the first time, and not back from Elias and his file in the same hour (src/scenes-04.js).
+function signalIsNew() { return !state.past_known_by?.elias; }
 // At the end of the scene's own first paragraph, or `over` the whole of it.
 // SUN-TALK-AGAIN-01: or in the place of that paragraph ("for").
 const OTHER_LATER = {
@@ -398,8 +400,8 @@ const OTHER_LATER = {
     ["count", () => `The list of what there is, and where, is still up in the galley. Next to the trumpet somebody has written NO.`]
   ],
   transmission: [
-    ["noon", () => `It's noon, and you're in the galley, and nobody has asked you anything for days. They just come.`, "over"],
-    ["days", () => `Nobody has wanted to be in charge for a week now. Mira asks if she can have ten minutes of it.`, "over", () => isAlive("mira")]
+    ["noon", () => `It's noon, and you're in the galley, and nobody has asked you anything for days. They just come.`, "over", signalIsNew],
+    ["days", () => `Nobody has wanted to be in charge for a week now. Mira asks if she can have ten minutes of it.`, "over", () => signalIsNew() && isAlive("mira")]
   ],
   long_middle: [
     ["names", () => `Most nights, at the end of his round, Elias stops and says two names, and you say them after him. Nobody has asked who they are.`, "", () => isAlive("elias")],
