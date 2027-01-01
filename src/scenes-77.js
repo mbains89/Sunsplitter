@@ -373,7 +373,7 @@ This one has a space left at the bottom for somebody else's signature.
 Vess is outside in the corridor. You can see her elbow. She's standing at attention, and she's pretending to read a notice about rinsing your cup.`,
     choices: [
       { text: "\"Granted.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "leave" }, trust: { vess: 7 },
-        reply: [{ who: "vess", text: `She salutes, and goes. Twenty minutes later she's back. "What do people do?" says Vess. You tell her that some of them lie in. She thinks about that as though it were a course correction. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her very carefully and shushing each other.` }] },
+        reply: [{ who: "vess", text: `Twenty minutes later she's back. "What do people do?" says Vess. You tell her that some of them lie in. By noon she's asleep under the table in the common area, with her boots on.` }] },
       { text: "\"Granted. I've got one owing too.\" Take it with her.", next: "later_back", effects: { integrity: -1, cohesion: 1 }, flag: { dawn_late: "together" }, affinity: { vess: 8 },
         reply: [{ who: "vess", text: `"1115, nothing," Vess reads out. "1130, the Commander asked if we should check on anything. Refused." She is lying on the observation deck with her head beside yours, upside down. "1132," she says, more slowly. "Still nothing. It's getting quite good."` }] },
       { text: "\"Refused. We're short of crew.\"", next: "later_back", effects: { integrity: 3 }, flag: { dawn_late: "refused" }, trust: { vess: -6 },
