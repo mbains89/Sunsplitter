@@ -91,7 +91,7 @@ registerScenes({
       ];
       if (!routes.some(choice => canAffordEffects(choice.effects))) {
         routes.push({
-          text: "There's nothing left to treat the burns with. Seal the ring.",
+          text: "There's nothing left to treat them with. Seal the ring.",
           next: "custody_after"
         });
       }
