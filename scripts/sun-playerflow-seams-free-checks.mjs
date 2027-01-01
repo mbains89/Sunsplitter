@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// Free time where two features meet. Drives the real scripts.
+// - Nobody is asked to race up a ladder with an arm in a sling, or to arm wrestle with bandaged hands, after the late crisis.
+// - The corridor doesn't say the same line on two returns running when what came between was a visit to somebody.
+import assert from "node:assert/strict";
+import { loadGame } from "./simulate.mjs";
+import { ROOT } from "./check-helpers.mjs";
+const runtime = loadGame(ROOT);
+
+const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
+  const errors = [], is = (at, ok) => { if (!ok) errors.push(at); };
+  const start = (flags = {}, scene = "spine_late") => { cancelCinematic(); localStorage.clear(); beginFreshCampaign({ persist: false }); cancelCinematic(); Object.assign(state.recovered, { tomas: true, jiro: true, vess: true }); Object.assign(state.flags, { vault_sacrifice: "living", spine_late: "open", evening_from: 0, evening_at: 0 }, flags); state.scene = scene; };
+  const offered = () => hangoutDoors(true).map(c => c.next);
+
+  const ARMS = ["wrestle_elias", "ball_tomas", "race_sela", "trolley_lena"], HANDS = ["cards_jiro", "noodles_jiro", "kettle_mira", "drop_mira", "darts_lena", "tins_vess"];
+  // Hurt at their posts, or in the hour that hurt.
+  const all = () => { const out = new Set(); for (const visits of ["", Object.keys(HANGOUTS).filter((id, i) => HANGOUTS[id].friend && !(i % 2)).join("-"), Object.keys(HANGOUTS).filter((id, i) => HANGOUTS[id].friend && i % 2).join("-")]) { state.flags.visits = visits; offered().forEach(id => out.add(id)); } return out; };
+  state.crisisPath = null; start(); state.crisisPath = "breath"; const well = all();
+  for (const id of [...ARMS, ...HANDS, "run_vess"]) is("there when they're well: " + id, well.has(id));
+  for (const [post, who, id] of [["wheel", "sela", "race_sela"], ["wheel", "lena", "trolley_lena"], ["door", "elias", "wrestle_elias"], ["door", "tomas", "ball_tomas"]]) {
+    start({ posts_end: "hurt", ["post_" + post]: who }); state.crisisPath = "breath"; const now = all(); is("hurt: " + id, !now.has(id) && [...now].some(key => HANGOUTS[key].who === who));
+  }
+  for (const who of ["jiro", "mira", "vess", "lena"]) { start({ press: "sent", press_who: who, home_end: "held" }); state.crisisPath = "custody"; const now = all(); is("bandaged hands: " + who, ![...HANDS].some(id => HANGOUTS[id].who === who && now.has(id))); }
+  start({ press: "self", press_who: "mira", home_end: "held" }); state.crisisPath = "custody"; is("your own hands", !ARMS.some(id => all().has(id)));
+
+  // The corridor, twice.
+  state.crisisPath = null; start({ evenings: 1, week_at: 0, warmth_music: true }, "act3_spine_next"); delete state.flags.spine_late; state.crisisPath = null;
+  const line = () => scenes.act3_spine_next.text().split("\\n\\n")[0], first = line(); is("the line about the light", first.includes("vault"));
+  for (const flags of [{ hangouts: "drink_tomas" }, { want_jiro: "asked" }]) { const was = { ...state.flags }; Object.assign(state.flags, flags); is("another line after " + Object.keys(flags), line() !== first); const second = line(); state.flags.want_elias = "asked"; is("and another", line() !== second); state.flags = was; }
+  return errors;
+})())`, 120_000));
+assert.deepEqual(errors, []);
+console.log("PASS sun-playerflow-seams-free: what's offered to somebody who's hurt, and the corridor's line after a visit");

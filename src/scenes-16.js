@@ -301,7 +301,7 @@ function spineLateDue() {
 
 // SUN-WHOLE-RUN-02: with several partners, most of what goes on with them takes none of the corridor's hours, so the hours alone
 // can't tell one visit from the next. How far each of those stories has got is counted as well, and choosing a door leaves arc_last.
-function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length); }
+function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length + hisHours()); }
 function spineBackFromHer() { return String(state.flags.arc_last || "").endsWith(`-${act3SpineSpent()}`); }
 
 // SUN-ONE-STORY-01: the late corridor is walked up to six times, so it has a line for each.
@@ -400,7 +400,7 @@ registerScenes({
         else if (!offersLeft) t = weekColdFirst() + inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
         else if (weekTurnText()) t = weekTurnText(); // SUN-WEEKS-01
-        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
+        else if (spent === 1 && !again && !hangoutsDone().length && !hisHours()) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = inTelling(SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD)[(spineWalks() + SPINE_RETURNS.length - 2) % SPINE_RETURNS.length];
