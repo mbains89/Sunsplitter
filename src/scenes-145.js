@@ -268,6 +268,11 @@ He isn't asleep. He's at the bend in the corridor, in his socks, watching it bei
 You ask him how it's going.
 
 "I lay down," says Elias. "I looked at the ceiling. There's a bolt missing. Then I sat on the edge for a bit." He looks at the corridor, and at his own feet. "What do people do?"`;
+      if (keysOnHook()) return `Elias puts one key on your desk, and he lines it up with the edge.
+
+"I locked people in, so that I could sleep," he says. "The rest are on the hook, in the galley. This one does the berths, and nobody had thought to ask me for it. So I've brought it."
+
+He hasn't taken his finger off it yet. He looks as if he hasn't slept since.`;
       return `Elias puts all his keys on your desk, and he lines them up with the edge.
 
 "I locked people in, so that I could sleep," he says. "If it was anybody else, I'd have had the keys off them that night. You didn't ask for them. So I've brought them."

@@ -140,7 +140,8 @@ registerScenes({
       if (state.romance.lena) {
         t += `Then she says the name again, the private one. That's twice tonight, and she's meaner with it than she is with the ampoules. "Somebody will have counted that you spent this hour in here," says Lena. "Let them. I'm not going to spend it being sorry."\n\n`;
       } else {
-        t += `"You stayed with me once, and you didn't take the rest," she says. "Correct dose. Don't go changing it now because you're sorry for me. I'd notice, and I'd chart it."\n\n`;
+        t += lenaKissed() ? `"You stayed with me once, and you didn't take the rest," she says. "And you kissed me over a menu with the same soup on it three times. I've charted both. Don't go changing the dose now because you're sorry for me. I'd notice."\n\n` // SUN-LATER-UPDATE-02
+          : `"You stayed with me once, and you didn't take the rest," she says. "Correct dose. Don't go changing it now because you're sorry for me. I'd notice, and I'd chart it."\n\n`;
       }
       t += `You get to the bottom. She goes down your column and then down hers, with one finger, and she doesn't round anything. "Variance zero," she says. She shuts the cabinet with her hip, the way she does when both her hands are full. They aren't.\n\n`;
       t += `"One day somebody's going to stand where you're standing, and they'll want something out of here in a hurry," says Lena. "Now there's a person who can show them. That's what I wanted the hour for. There's a last one, and I'm keeping that. I'd like to watch them get it right."\n\n`;

@@ -37,6 +37,11 @@ function handsMotion() {
   const power = { future: "cold", living: "warm" }[state.flags.vault_sacrifice] || "", keys = isAlive("elias") && state.flags.elias_power && !gaveOther("hook") ? "keys" : "";
   return inTelling([keys, "aloud"], [power, "aloud"], ["aloud"]).find(Boolean);
 }
+// SUN-LATER-UPDATE-02: they voted for the keys on a hook in the galley, and that's where the keys are. Read wherever somebody speaks of Elias's keys.
+function keysOnHook() {
+  const f = state.flags;
+  return f.vote === "keys" && (f.vote_end ? ["joined", "right", "still", "gave", "hand"].includes(f.vote_end) : ["live", "half"].includes(f.vote_how));
+}
 const handsScore = (who, motion) => (state.trust[who] || 0) + (state.affinity[who] || 0) / 2 + HANDS_LEAN[motion][who];
 // Who puts a hand up, and who doesn't. Read again on a reload, and the same: nothing between the two moves a number.
 function handsVoters(motion = handsMotion()) {
