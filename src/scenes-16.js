@@ -260,7 +260,7 @@ function act3SpineDoors() {
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
   const f = state.flags, opts = [];
-  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
+  if (cardNightOpen() && !pressHands("tomas") && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
     opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
