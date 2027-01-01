@@ -42,7 +42,7 @@ export const ART_R2_PLAYTEST_CLOSE_SCENES = {
     deadFallback: "images/corridor_pressure_3.jpg"
   },
   act3_lethal_elias_sealant: {
-    expected: "images/work_elias.jpg",
+    expected: "images/sealed_door.jpg",
     forbidden: ["images/bond_elias.jpg", "images/quiet_elias.jpg", "images/elias.jpg"],
     textNeedle: "cartridges",
     leftover: { id: "bond_elias", image: "images/bond_elias.jpg" },
@@ -112,12 +112,12 @@ function sourceErrors() {
     }
   }
 
-  // HITL split: order → staged plate; sealant keeps work_elias; Mira/Sela tether keep tether_ride.
+  // HITL split: order → staged plate; sealant → sealed_door; Mira/Sela tether keep tether_ride.
   if (!engineSource.includes('return isAlive("elias") ? "images/act3_lethal_elias_order.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Elias lethal-order to act3_lethal_elias_order.jpg");
   }
-  if (!engineSource.includes('return isAlive("elias") ? "images/work_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
-    errors.push("engine no longer resolves living Elias sealant to work_elias.jpg");
+  if (!engineSource.includes('return isAlive("elias") ? "images/sealed_door.jpg" : "images/corridor_pressure_3.jpg"')) {
+    errors.push("engine no longer resolves living Elias sealant to sealed_door.jpg");
   }
   if (!engineSource.includes('return isAlive("elias") ? "images/act2_tether_hand_elias.jpg" : "images/corridor_pressure_3.jpg"')) {
     errors.push("engine no longer resolves living Elias tether-hand to act2_tether_hand_elias.jpg");

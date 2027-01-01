@@ -212,7 +212,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
 
 export function lethalEliasOrderImageTruthChecks(runtime) {
   const errors = [];
-  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; sealant keeps work_elias.
+  // HITL wire (MEASURE_LIVE_VS_HITL_88 + OWNER): staged event_id plate; sealant shows sealed_door.
   const expected = "images/act3_lethal_elias_order.jpg";
   const forbidden = "images/bond_elias.jpg";
   const quietCup = "images/quiet_elias.jpg";
@@ -292,7 +292,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
 
 export function lethalEliasSealantImageTruthChecks(runtime) {
   const errors = [];
-  const expected = "images/work_elias.jpg";
+  const expected = "images/sealed_door.jpg";
   const forbidden = "images/bond_elias.jpg";
   const quietCup = "images/quiet_elias.jpg";
   const officialPortrait = "images/elias.jpg";

@@ -80,7 +80,7 @@ Tomas: In the annex I did the arithmetic every day. The vault on one side, and m
 
   // PRE: entered from prom_make_elias only | WRITES: onEnter promises.elias (idempotent) | DEATH: none | IMG: reuse
   prom_r_elias: {
-    image: "images/work_elias.jpg",
+    image: "images/prom_make_elias.jpg",
     onEnter: () => {
       if (!state.promises.elias) state.promises.elias = state.flags.prom_elias ? "made" : "declined";
     },
