@@ -54,13 +54,27 @@ const shipPictures = {};
 function shipPicture(src) {
   return shipPictures[src] ||= new Promise(done => { const img = new Image(); img.onload = () => done(img); img.onerror = () => { delete shipPictures[src]; done(null); }; img.src = lightPicture(src); });
 }
+// SUN-IPHONE-PASS-01: the ship is about twenty pictures, and it shows itself when all of them are in. They're asked for ahead, one after the other, on
+// an early screen that has nothing else to ask for; and so are the people who have something for you, while you look at the ship.
+let shipWarming = null;
+function warmShip() {
+  if (typeof Image !== "function" || shipWarming || !roomsOn()) return shipWarming;
+  const sources = ["images/ship_hull.webp", ...SHIP_DECKS.flat().filter(place => shipPlaceState(place) !== "none").map(shipPlacePicture)];
+  return shipWarming = [...new Set(sources)].reduce((wait, src) => wait.then(() => shipPicture(src)), Promise.resolve());
+}
+async function warmFaces(box, where) {
+  for (const who of Object.keys(where)) {
+    if (!box.isConnected || navigator.connection?.saveData) return;
+    if (freeTimeButtons(who).length) await shipPicture(`images/${where[who].pic}.jpg`);
+  }
+}
+function shipPlacePicture(place) { return ({ shut: "images/map_room_shut.webp", gone: `images/map_frost_${place}.webp` })[shipPlaceState(place)] || `images/ship_${place}.webp`; }
 function shipRandom(seed) { let r = seed; return () => (r = (r * 16807) % 2147483647) / 2147483647; }
 
 // The hull, torn open, with the rooms in it as this run has left them.
 async function shipCompose(canvas, where) {
   const s = SHIP_SHAPE, rects = shipRects(where), names = Object.keys(rects), W = canvas.width = s.wide, H = canvas.height = s.high;
-  const src = place => ({ shut: "images/map_room_shut.webp", gone: `images/map_frost_${place}.webp` })[shipPlaceState(place)] || `images/ship_${place}.webp`;
-  const [hull, ...pics] = await Promise.all(["images/ship_hull.webp", ...names.map(src)].map(shipPicture)), k = canvas.getContext("2d"), worn = state.integrity <= 45, hungry = state.supplies <= 25;
+  const [hull, ...pics] = await Promise.all(["images/ship_hull.webp", ...names.map(shipPlacePicture)].map(shipPicture)), k = canvas.getContext("2d"), worn = state.integrity <= 45, hungry = state.supplies <= 25;
   if (hull) k.drawImage(hull, 0, 0, W, H);
   const torn = (grow, seed) => {
     const rnd = shipRandom(seed), y = s.y * H - grow, foot = (s.y + s.tall) * H + grow, a = shipEdge(s.y) * W - grow, b = shipEdge(s.y + s.tall) * W - grow;
@@ -201,7 +215,7 @@ function paintShipFree(board, todo) {
     plan.append(el);
   }
   if (!state.flags.evenings && !hangoutsDone().length) for (const who in shipStood) delete shipStood[who]; // another run
-  paintShip(box, where);
+  paintShip(box, where).then(() => warmFaces(box, where));
   const placed = () => { if (shipNow?.box === box && box.clientWidth) { const first = !box.__placed; box.__placed = true; shipStand(plan, where, { walk: first }); } };
   if (typeof ResizeObserver === "function") { // the words and the buttons settle after this
     const seen = new ResizeObserver(() => { if (!box.isConnected) return seen.disconnect(); shipBoardFits(); placed(); });
