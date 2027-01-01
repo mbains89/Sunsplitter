@@ -29,7 +29,7 @@ const ASK_THE_CREW = {
   seal_or_food: { as: c => c.flag.feedstock === "food", who: ["amara"], near: ["elias"], row: [6, -16, 14], text: `Make the food. Ask everybody to take a night at the seal.`,
     reply: [`There are two people at the Deck 4 door every night now, with a mallet and a roll of tape. It isn't mended, but it doesn't get any worse. At supper they fall asleep over full bowls.`,
       crewSays("amara", `Amara: It was my turn last night. Elias gave me his blanket, and then he stood there for an hour, in case I did it wrong.`)] },
-  vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring. Ask everybody to pump for the vault by hand.`,
+  vault_sacrifice: { as: c => c.flag.vault_sacrifice === "living", who: ["amara", "sela"], row: [4, -18, 4], embryos: -12, text: `Save the ring, and never land. Ask everybody to pump for the vault.`,
     reply: [`There's a handle on the end of every rack, for when there's no power. Nobody had ever thought of doing all of them, all night. It isn't enough for every row, but it's enough for most.`,
       crewSays("sela", `Sela: I have told my row all of our names. Nobody has slept. I do not think that you can ask them for this twice.`)] },
   act2_tether_sighting: { as: c => c.next === "act2_tether_rush", who: ["amara"], row: [8, -16, 4], text: `Catch it fast. Ask everybody for their mattress.`,

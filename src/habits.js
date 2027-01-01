@@ -44,9 +44,10 @@ const HABITS = {
   } },
   names: { name: "Never forgets a name", fact: "You never forgot a name.", at: {
     intro_elias: { as: c => c.flag.elias_power === "limited", who: ["elias"], pays: "integrity", text: `Keep the keys yourself. "You'll ask me first, and you'll tell me who it is, by name."`, trust: { elias: 2 },
-      reply: () => [habitSaid("elias", `Elias stops, with his hand on a door. "I had them down as numbers," he says. He shuts the door more quietly than the others. "Understood. When somebody won't turn up at three in the morning, I'll ask you first. And I'll tell you who."`)] },
+      reply: () => [habitSaid("elias", `${opensOtherwise() ? `Elias stops, with his pencil on the paper. "I had them down as hours," he says. Then he takes the key to the gun locker off his belt, and gives it to you.`
+        : `Elias stops, with his hand on a door. "I had them down as numbers," he says. He shuts the door more quietly than the others.`} "Understood. When somebody won't turn up at three in the morning, I'll ask you first. And I'll tell you who."`)] },
     lead_prompt: { as: c => c.flag.leadership === "watch", who: ["elias"], pays: "integrity", text: `Name everybody who's talking against you, and ask him if you've missed one.`,
-      reply: () => [habitSaid("elias", `You get them all, and you get which shift they said it on. "That's everybody," says Elias. He puts his cup down. "I wouldn't do that where they can hear you," he says.`)] },
+      reply: () => [habitSaid("elias", `You get them all, and you get which shift they said it on. "That's everybody," says Elias. ${opensOtherwise() ? "He folds up the cloth." : toldThird() ? "He turns the slate over." : "He puts his cup down."} "I wouldn't do that where they can hear you," he says.`)] },
     dark_named: { as: c => c.flag.secret_end === "kept", who: ["sela"], text: `Leave the lamp on, and learn all their names off the card.`,
       reply: () => [habitSaid("sela", `It takes you a long time. You say all of the names, in order, and for every empty line you leave a gap. Sela follows with her finger. She only stops you once, and it's because she has spelled one wrong. "Now you will not be able to put them down," says Sela. You know. That's how it works. She moves over, and there is room on the step for two.`)] },
     vess_boarding: { as: c => c.flag.said_vess === "answer", who: ["vess"], text: `Welcome her with all of it: her rank, her name, and the name of her ship.`, trust: { vess: 2 },
@@ -70,7 +71,7 @@ const HABITS = {
     aftermath: { as: c => c.next === "lena_dying", who: ["lena"], text: `Stay with Lena, and read the rest of her chart.`,
       reply: () => [habitSaid("lena", `"That's private," says Lena. You've got to the third page. It says there that she isn't sleeping, and that she has been told to eat more, and by whom, and what she said to them. "Well, don't stop now," says Lena. "Nobody else has ever read it. How does it end?"`)] },
     past_leak: { as: c => c.flag.past === "owned", who: ["elias"], text: `Take the folder off him and read it. Then own up.`,
-      reply: habitThen(habitSaid("elias", `You read all of it, standing up, and you don't skip the bad page. The last sheet isn't about you. It's a very careful drawing of a buttonhole. "That's mine," says Elias, and he takes that one back. "Now you say it," he says. So you do.`)) },
+      reply: habitThen(habitSaid("elias", `You read all of it, standing up, and you don't skip the bad page. The last sheet isn't about you. It's a very careful drawing of a buttonhole. "That's mine," says Elias, and he takes that one back. "Now you say it," he says. So you do: people were taken off the list, and you're here because of it.`)) },
     debt_notice: { as: c => c.flag.said_door === "data", when: () => !state.flags.said_door && visibleLivingCrewCount() >= 3, warms: ["amara", "lena", "sela", "elias", "mira"], text: `Stop outside the galley, and listen to what they say about you.`,
       reply: () => [`They aren't being unkind. They've got a bet on. You'd have lost it. Then somebody opens the door, and there isn't any way of standing next to a door that looks like something else.`] },
     tap: { as: c => c.flag.tap === "wrench", warms: ["mira", "amara", "lena"], text: `Look in the cupboard underneath, first.`,

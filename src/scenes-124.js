@@ -26,7 +26,7 @@ function almostWith() { return ALMOST_WHO.includes(state.flags.almost) ? state.f
 const ALMOST_NOTES = {
   lena: `Lena's is on a prescription form. ONE HOUR, it says. TO BE TAKEN WITH WHISKEY.`,
   mira: `Mira's says that the drive bay is at 26 degrees tonight. Underneath she has put, "I am telling you because the rest of the ship is at 14."`,
-  amara: `Amara's is in pencil, on a seed packet. "You owe me for the bread. Come and dig."`,
+  amara: `Amara's is in pencil, on a seed packet. "You had the crust off my bread, and I saw you. Come and dig."`,
   sela: `Sela's is folded in four. "I would like to show you something," it says. "It is not urgent. I would like it to be soon."`
 };
 const ALMOST_GO = {
@@ -252,7 +252,8 @@ The lights go white.`, [
   almost_late: {
     get image() { return (ALMOST_DATES[almostWith()] || ALMOST_DATES.lena).image; },
     onEnter: () => { if (!almostWith() || !isAlive(almostWith())) return "lives_back"; },
-    text: () => almostWith() ? ALMOST_DATES[almostWith()].text() : `The watch goes on.`,
+    text: () => almostWith() ? `It has been quiet for a few days, and tonight you have the evening off.\n\n${ALMOST_DATES[almostWith()].text()}` : // SUN-DATE-ASK-01: it can follow straight on a rescue
+      `The watch goes on.`,
     get choices() {
       const who = almostWith();
       if (!who) return [{ text: "Go on.", next: "lives_back" }];

@@ -3,7 +3,7 @@
 //   A. turned on its side and upright again, the pages are back at the piece that was being read, and the buttons wait for the rest;
 //   B. Read back under a picture leaves nothing that a later change of size can trip over;
 //   C. a change of letter size cuts what hasn't been read yet, and keeps an answer to a question, with its order, where it is;
-//   D. the hold pad answers to one finger, and never lets go behind the menu, a panel or the title;
+//   D. the hold pad answers to one finger, and never answers behind the menu, a panel or the title;
 //   E. the card about the numbers waits for the menu, and never comes up in another run;
 //   F. somebody's page gives the focus back to what opened it, and Escape opens no board; no order while an answer is unread;
 //   H. somebody's page stays clear of the camera in the phone's edge;
@@ -66,8 +66,8 @@ try {
     const id = Object.keys(HOLDS)[0], out = {}; setTextPace("instant"); showScene(id); out.scene = state.scene === id;
     const el = document.getElementById("hold-pad"), send = (type, pointerId) => el.dispatchEvent(new PointerEvent(type, { pointerId, clientX: 50, clientY: 50, bubbles: true }));
     revealSettledAt = 0; el.setPointerCapture = () => {}; send("pointerdown", 7); out.down = holdNow.down; send("pointerup", 8); out.second = holdNow.down; send("pointerup", 7); out.up = !holdNow.down;
-    openMenuSheet(); holdAnswer("letGo"); out.waits = state.scene === id && !!holdNow && !holdNow.down; closeMenuSheet();
-    holdAnswer("letGo"); out.goes = state.scene !== id || !holdNow; return out;
+    openMenuSheet(); holdAnswer(); out.waits = state.scene === id && !!holdNow && !holdNow.down; closeMenuSheet();
+    holdAnswer(); out.goes = state.scene !== id || !holdNow; return out;
   });
   assert.deepEqual(pad, { scene: true, down: true, second: true, up: true, waits: true, goes: true }, "D");
 
@@ -77,12 +77,12 @@ try {
     showScreen("title"); const kept = isTutorialOpen(); return { under, then, kept }; });
   assert.deepEqual(card, { under: false, then: true, kept: false }, "E");
 
-  // I
+  // I. Up to four lines under the ship, whole sentences (SUN-SHIP-POLISH-01).
   await open("crew_walk");
   const under = await page.evaluate(() => { while (turnNext("pointer")); const text = turnText();
     for (let i = 0; i < 4; i++) { const p = document.createElement("p"); p.textContent = "One more sentence that goes on for a good long while here. ".repeat(3).trim(); text.append(p); }
     const tall = () => text.offsetHeight, out = [tall()]; text.click(); out.push(tall()); text.click(); out.push(tall()); return out; });
-  assert.ok(under[0] < 90 && under[1] > 200 && under[2] === under[0], "I: the words under the ship " + under);
+  assert.ok(under[0] < 100 && under[1] > 200 && under[2] === under[0], "I: the words under the ship " + under);
   await open("rooms_plan", "state.flags.orders = 'big'; state.flags.rooms_draw = 'surgery-baths-kitchen-cinema-suits'");
   await page.evaluate(() => { document.getElementById("reveal-all").click(); document.getElementById("main").scrollTop = 0; document.querySelector(".ship-door").click(); });
   await page.waitForTimeout(600);

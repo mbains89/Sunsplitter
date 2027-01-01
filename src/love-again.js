@@ -318,7 +318,7 @@ Vess: Whoever set that up did it properly. So it's up to you what happens to it,
     {
       text: () => `"Item two," says Vess. She pats the arm of the chair. She's still sitting in it.
 
-"It's a good chair," she says. "I had one just like it for six years. I know everything about it. I've got no information about two people." She has thought this out, and it's coming a bit fast. "${state.flags.vess_intimate ? `I said that I would not ask again. This isn't asking. It's a question about furniture.` : `You said yes to me, and then things kept happening. I've got you down as pending. I don't mind pending. I only thought that I'd mention the chair.`} So what do we do, Captain?"
+"It's a good chair," she says. "I had one just like it for six years. I know everything about it. I've got no information about two people." She has thought this out, and it's coming a bit fast. "${state.flags.vess_intimate ? `I said that I would not ask again. This isn't asking. It's a question about furniture.` : vessNight() ? `This isn't asking. It's a question about furniture.` : `You said yes to me, and then things kept happening. I've got you down as pending. I don't mind pending. I only thought that I'd mention the chair.`} So what do we do, Captain?"
 
 It takes her a second to hear it.
 
