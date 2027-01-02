@@ -44,8 +44,7 @@ function wordNow(who) {
 }
 function wordsOpen(who) { return !!CREW_WORDS[who] && !!state.flags.priority && isAlive(who) && !(WORD_BOARDED[who] && wordJust(WORD_BOARDED[who], 6)); }
 function crewWord(who, question) {
-  if (question === "nico") return wordsOpen(who) ? nicoWord(who) : ""; // SUN-NICO-TRIAL-02
-  if (question === "gabriel") return wordsOpen(who) ? gabrielWord(who) : ""; // SUN-GABRIEL-TRIAL-01
+  if (GUEST_QUESTIONS[question]) return wordsOpen(who) ? guestWord(who, question) : ""; // SUN-GUESTS-01
   if (!wordsOpen(who) || !CREW_QUESTIONS[question]) return "";
   const now = wordNow(who);
   return CREW_WORDS[who][question].find(([when]) => !when || when(now))[1];

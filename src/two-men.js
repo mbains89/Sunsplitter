@@ -19,21 +19,20 @@
 
 const TWO_ANSWERS = { two_one: ["out", "nico", "in"], two_two: ["turn", "go", "wait"], two_end: ["chairs", "told", "share", "order", "hand", "read", "sealed"] };
 const bothMen = () => state.flags.side_long === "two_men";
-LATER_SCENES.two_door = { due: id => bothMen() && NICO_PLACES.heard.includes(id) && !!state.flags.nico_seat && !state.flags.two_one };
-LATER_SCENES.two_fire = { due: id => bothMen() && NICO_PLACES.fans.includes(id) && !!state.flags.two_one && !state.flags.two_two };
+LATER_SCENES.two_door = { due: id => bothMen() && GUEST_PLACES.second.includes(id) && !!state.flags.nico_seat && !state.flags.two_one };
+LATER_SCENES.two_fire = { due: id => bothMen() && GUEST_PLACES.third.includes(id) && !!state.flags.two_one && !state.flags.two_two };
 Object.assign(GUEST_NUMBERS, {
   two_fire: { by: c => c.next === "two_gone" && (c.flag || {}).two_two === "go" ? "dead" : (c.flag || {}).two_two, turn: [5, -12, 0], go: [3, 3, -6], dead: [4, -10, -2], wait: [-10, 5, -3] }
 });
 
 // One line from one of them at each of the big decisions. At the supper it's one line for both.
-function guestText(id, raw) {
+function menLine(id) {
   const nico = nicoLine(id), gabriel = gabrielLine(id);
-  const line = id === "faction_split" && nico && gabriel && !nicoLost() && !gabrielDead() ? `Nico has a hand up too. Gabriel reaches over, and puts it down for him. Nobody has told either of them whether he gets a vote.` : gabriel || nico;
-  return line ? beforeQuestion(raw, line, true) : raw;
+  return id === "faction_split" && nico && gabriel && !nicoLost() && !gabrielDead() ? `Nico has a hand up too. Gabriel reaches over, and puts it down for him. Nobody has told either of them whether he gets a vote.` : gabriel || nico;
 }
 
 // What the endings say about them. Text only. In a run with both, one line for the two of them.
-function guestsEndingLine() {
+function menEndingLine() {
   if (!bothMen() || !state.flags.two_end) return gabrielEndingLine() || nicoEndingLine();
   const knew = gabrielKnew();
   return {
@@ -49,6 +48,10 @@ function guestsEndingLine() {
     sealed: `Nico has Gabriel's letter, and it's still shut. He says that he'll open it when he's stopped liking him.`
   }[state.flags.two_end];
 }
+
+Object.assign(GUEST_ANSWERS, TWO_ANSWERS);
+GUEST_LINES.push(menLine);
+GUEST_ENDINGS.push(menEndingLine);
 
 registerScenes({
 

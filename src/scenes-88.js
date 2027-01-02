@@ -7,7 +7,7 @@
 //   galley table with nobody near them.
 
 Object.assign(LIVES_BEATS, {
-  cat: { cast: ["amara", "elias"], due: id => id === "time_pass" && livesHas("cat") && !state.flags.cat },
+  cat: { cast: ["amara", "elias"], due: id => id === "time_pass" && livesHas("cat") && !guestHere("paws") && !state.flags.cat },
   cat_late: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.cat && !state.flags.cat_end && livesOthers("").length > 2 },
   ifme: { cast: [], due: id => CALL_SCENES.includes(id) && livesHas("ifme") && !state.flags.ifme && !ifmeFor() && livesOthers("").length > 3 },
   ifme_read: { cast: [], due: id => LATE_WATCH.includes(id) && !!state.flags.ifme && !state.flags.ifme_end && !!ifmeFor() && livesOthers("").length > 1 },

@@ -5,7 +5,7 @@
 //
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: gabriel_found, gabriel_table, gabriel_clue, gabriel_torch, gabriel_last, gabriel_gone
-// SPINE: a long side story (SIDE_LONG.gabriel, src/shorter-run.js), in the same three places as Nico's (NICO_PLACES): found goes straight on to table; clue comes in
+// SPINE: a long side story (SIDE_LONG.gabriel, src/shorter-run.js), in the same three places as Nico's (GUEST_PLACES): found goes straight on to table; clue comes in
 //   the quiet before the lower ring; torch comes in front of the late crisis, and goes straight on to last or gone. later_back sends the run to where it was going.
 // PRECONDITIONS: flags.side_long is "gabriel". Elias alive for gabriel_found. Somebody of the crew alive for gabriel_torch. Never in an older save.
 // STATE WRITES: gabriel_truth ("knew" | "didnt", drawn with the run), gabriel_one ("out" | "fed" | "asked"), gabriel_seat ("you" | "elias" | "alone"), gabriel_two ("asked" |
@@ -29,12 +29,15 @@ const GABRIEL_ANSWERS = {
   gabriel_three: ["trust", "look", "count"], gabriel_letter: ["read", "sealed"], gabriel_end: ["stays", "told", "lockup", "dead"]
 };
 const gabrielHere = () => state.flags.side_long === "gabriel";
-LATER_SCENES.gabriel_found = { due: id => gabrielHere() && NICO_PLACES.found.includes(id) && !state.flags.gabriel_one && isAlive("elias") };
-LATER_SCENES.gabriel_clue = { due: id => gabrielHere() && NICO_PLACES.heard.includes(id) && !!state.flags.gabriel_seat && !state.flags.gabriel_two };
-LATER_SCENES.gabriel_torch = { due: id => gabrielHere() && NICO_PLACES.fans.includes(id) && !!state.flags.gabriel_two && !state.flags.gabriel_three && !!gabrielMissing() };
+LATER_SCENES.gabriel_found = { due: id => gabrielHere() && GUEST_PLACES.first.includes(id) && !state.flags.gabriel_one && isAlive("elias") };
+LATER_SCENES.gabriel_clue = { due: id => gabrielHere() && GUEST_PLACES.second.includes(id) && !!state.flags.gabriel_seat && !state.flags.gabriel_two };
+LATER_SCENES.gabriel_torch = { due: id => gabrielHere() && GUEST_PLACES.third.includes(id) && !!state.flags.gabriel_two && !state.flags.gabriel_three && !!gabrielMissing() };
 Object.assign(GUEST_NUMBERS, {
   gabriel_torch: { by: c => (c.flag || {}).gabriel_end || (c.flag || {}).gabriel_three, trust: [5, -5, 0], look: [3, 2, -6], dead: [5, -12, 0], count: [-10, 5, -3] }
 });
+
+Object.assign(GUEST_ANSWERS, GABRIEL_ANSWERS);
+GUEST_QUESTIONS.gabriel = { ask: "What do you make of Gabriel?", met: () => gabrielMet(), word: who => gabrielWord(who) };
 
 const gabrielKnew = () => state.flags.gabriel_truth === "knew";
 // Whether he knew is drawn with the run (src/shorter-run.js).

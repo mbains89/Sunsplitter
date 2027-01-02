@@ -14,7 +14,7 @@ function bigRun() { return state.flags.orders === "big"; }
 // `own`: the ways that their opinion of you adds (opinion-alarms.js), each with a price of its own.
 const alarmKey = (who, usual, own = []) => c => { const f = c.flag || {}; return c.next === `act3_lethal_${who}_end` ? "dead" : own.includes(f["alarm_" + who]) ? f["alarm_" + who] : f["said_" + who] || f["way_" + who] || (f["alarm_" + who] ? "yours" : usual); };
 const BIG_NUMBERS = {
-  ...GUEST_NUMBERS, // SUN-NICO-TRIAL-01, SUN-GABRIEL-TRIAL-01: one order each
+  ...GUEST_NUMBERS, // SUN-GUESTS-01: one order each
   dying: { by: "rourke", tried: [0, 12, -10], stayed: [0, 8, -4], stopped: [0, -10, 8] },
   intro_elias: { by: "elias_power", high: [8, -10, 0], limited: [-4, 8, 0] },
   vault_reveal: { by: "vault_priority", living: [0, 8, 0], future: [6, -8, 4], both: [0, 4, -6] },

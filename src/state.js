@@ -397,6 +397,8 @@ function eventHandoff(id) {
 // SUN-SMALL-MATTERS-01 (L-067), src/scenes-97.js to 99: matter ("roll" | "dream" | "tooth"), drawn with the event order and absent in an
 //   older save; matter_was (last run's); matter_one, matter_two and matter_end (MATTERS lists the answers). Read by that
 //   group and the endings.
+// SUN-SHIP-MIND-TRIAL-01, src/ship-mind.js: mind_one, mind_who, mind_two, mind_three and mind_end (MIND_ANSWERS), only in a run whose side_long is "mind".
+// SUN-PAWS-TRIAL-01, src/paws.js: paws_one, paws_name, paws_two, paws_three and paws_end (PAWS_ANSWERS), only in a run whose side_long is "paws".
 // SUN-NICO-TRIAL-01, src/nico.js: nico_one, nico_seat, nico_who, nico_two, nico_three and nico_end (NICO_ANSWERS lists the answers), only in a
 //   run whose side_long is "nico" or "two_men". Read by that group, src/two-men.js and the endings.
 // SUN-GABRIEL-TRIAL-01, src/gabriel.js: gabriel_truth (drawn with the run), gabriel_one, gabriel_seat, gabriel_two, gabriel_who, gabriel_three, gabriel_letter and

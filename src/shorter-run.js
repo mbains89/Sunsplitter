@@ -11,7 +11,7 @@ const SIDE_LONG = {
   sofa: ["sofa", "sofa_new", "sofa_out"], tap: ["tap", "tap_part"], rob: ["rob", "rob_back", "rob_left"], lander: ["lander", "lander_down"],
   roll: ["roll_one", "roll_two", "roll_three"], dream: ["dream_one", "dream_two", "dream_three"], tooth: ["tooth_one", "tooth_two", "tooth_three"],
   ten: ["ten_minutes", "still_green"], hour: ["hour_chair"], nico: ["nico_heard", "nico_fans"], // nico_found is in two of them, and has a guard of its own
-  gabriel: ["gabriel_found", "gabriel_clue", "gabriel_torch"], two_men: ["two_door", "two_fire"], secret: [], voice: [], interrupt: []
+  gabriel: ["gabriel_found", "gabriel_clue", "gabriel_torch"], two_men: ["two_door", "two_fire"], mind: ["mind_one", "mind_two", "mind_three", "mind_last"], paws: ["paws_one", "paws_two", "paws_three", "paws_last"], secret: [], voice: [], interrupt: []
 };
 const SIDE_SMALL = { vote: ["hands_after"], names: ["names_up"], both: ["both_right"], frame: ["frame_twice"], farewell: ["farewell"], count: ["vault_count", "water_joint"],
   did: ["ship_did"], chart: [], night: [] };

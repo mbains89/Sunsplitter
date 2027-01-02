@@ -1016,7 +1016,7 @@ function showScene(id, opts) {
   }
   raw = tightText(id, settledText(id, raw)); // SUN-TIGHT-RUN-01, SUN-BIG-ORDERS-01
   raw = dryText(id, lateWearText(id, runTermsText(id, beforeText(id, raw), !!opts.resume)), !!opts.resume); // SUN-RUN-TERMS-01, SUN-COMMANDER-PAST-01, SUN-TENSER-NUMBERS-01
-  raw = guestText(id, raw); // SUN-NICO-TRIAL-02, SUN-GABRIEL-TRIAL-01
+  raw = guestText(id, raw); // SUN-GUESTS-01
   raw = smallAnswersText(id, raw, !!opts.resume); // SUN-SMALL-ANSWERS-01
   raw = nightText(id, raw, !!opts.resume); // SUN-FIRST-NIGHT-01
   let html = sceneTextHtml(raw);

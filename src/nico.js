@@ -19,20 +19,18 @@
 // CHRONOLOGY: VC-04, VC-07, and before the late crisis.
 // ═════════════════════════════════════════════════════════════════
 
-const NICO_PLACES = { found: ["transmission"], heard: ["act3_reckoning_pattern", "observation_nightshift", "act2_spine_next"], fans: ["act3_crisis_declare", "faction_split"] };
 const NICO_ANSWERS = {
   nico_one: ["bought", "breakfast", "ducts"], nico_seat: ["full", "half", "elias"], nico_who: LIVING_CREW_KEYS,
   nico_two: ["named", "kept", "told"], nico_three: ["in", "line", "cut"], nico_end: ["chair", "works", "wall", "lost"]
 };
-// What the one big order of each guest does to hull, cohesion and supplies (BIG_NUMBERS, src/big-orders.js). Everything else with them is talk.
-const GUEST_NUMBERS = {
-  nico_fans: { by: c => (c.flag || {}).nico_end || (c.flag || {}).nico_three, in: [6, -3, 0], lost: [6, -12, 0], line: [-3, 6, -4], cut: [-10, 4, 0] }
-};
+GUEST_NUMBERS.nico_fans = { by: c => (c.flag || {}).nico_end || (c.flag || {}).nico_three, in: [6, -3, 0], lost: [6, -12, 0], line: [-3, 6, -4], cut: [-10, 4, 0] };
+Object.assign(GUEST_ANSWERS, NICO_ANSWERS);
+GUEST_QUESTIONS.nico = { ask: "What do you make of Nico?", met: () => nicoMet(), word: who => nicoWord(who) };
 const nicoHere = () => state.flags.side_long === "nico";
 // He is found in the same way when Gabriel is aboard too; the rest of that run is in src/two-men.js.
-LATER_SCENES.nico_found = { due: id => (nicoHere() || state.flags.side_long === "two_men") && NICO_PLACES.found.includes(id) && !state.flags.nico_one };
-LATER_SCENES.nico_heard = { due: id => nicoHere() && NICO_PLACES.heard.includes(id) && !!state.flags.nico_seat && !state.flags.nico_two && !!nicoAsker() };
-LATER_SCENES.nico_fans = { due: id => nicoHere() && NICO_PLACES.fans.includes(id) && !!state.flags.nico_two && !state.flags.nico_three };
+LATER_SCENES.nico_found = { due: id => (nicoHere() || state.flags.side_long === "two_men") && GUEST_PLACES.first.includes(id) && !state.flags.nico_one };
+LATER_SCENES.nico_heard = { due: id => nicoHere() && GUEST_PLACES.second.includes(id) && !!state.flags.nico_seat && !state.flags.nico_two && !!nicoAsker() };
+LATER_SCENES.nico_fans = { due: id => nicoHere() && GUEST_PLACES.third.includes(id) && !!state.flags.nico_two && !state.flags.nico_three };
 
 // What he has heard through the wall, and what comes of knowing it. Only ever about somebody alive.
 const NICO_SECRETS = {
