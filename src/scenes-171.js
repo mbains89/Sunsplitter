@@ -15,7 +15,6 @@
 
 const longOurs = () => lampsCells()[lampsOnShip() ? "ship" : "warm"];
 const longTheirs = () => 12 - longOurs();
-const longHome = () => lampsOnShip() ? "the ship" : "the warm house";
 const longHim = who => yearHe(who) === "he" ? "him" : "her";
 const longHis = who => yearHe(who) === "he" ? "his" : "her";
 
