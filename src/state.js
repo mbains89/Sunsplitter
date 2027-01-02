@@ -54,6 +54,11 @@ const VERSION = "0.36";
 //   SUN-PLANET-YEAR-02, src/scenes-166.js to 170: lamps_heater ("them" | "us" | "share"), lamps_visit ("wash" | "ask" | "say"), lamps_night ("slow" | "laugh" | "sleep" | "talk" | "listen" | "quiet"),
 //   lamps_rule ("lamp" | "each" | "you"), lamps_sled ("back" | "why" | "stay"), lamps_moved (a crew key: who changed houses), lamps_pod ("eat" | "plant" | "send"), lamps_names ("say" | "ask" | "quiet"),
 //   lamps_cold ("tell" | "check" | "finder"), lamps_share ("ship" | "warm" | "even").
+//   SUN-PLANET-YEAR-03, src/scenes-171.js to 173: year_warm (who moved to the warm rock on day seventy, joined with "_"), long_keep ("save" | "warm" | "dark"), long_row ("joke" | "row" | "dig"), long_go ("send" | "stay" | "all"),
+//   long_who (a crew key: who was sent), long_wait ("lamp" | "talk" | "work"), long_said ("own" | "ask" | "go"), long_half ("rope" | "hut" | "bell"), long_night ("wash" | "her" | "stay" | "towel" | "wear" | "water" | "short" | "talk" | "even"), long_child ("in" | "wait" | "tell").
+//   SUN-PLANET-YEAR-04, src/scenes-174.js and 175: chair_say ("doc" | "two" | "sick"), chair_lead ("table" | "you" | "own"), chair_cut ("now" | "wait" | "hand"), chair_out ("stones" | "rock" | "up"), chair_race ("push" | "cheat" | "lose").
+//   SUN-PLANET-YEAR-05, src/scenes-176.js and 177: born_told ("log" | "song" | "names"), born_begun ("now" | "asked" | "later"), born_with (a crew key | "all"), born_home ("one" | "turns" | "middle"), born_eve ("sit" | "say" | "list"),
+//   born_first ("give" | "name" | "hold"), born_last ("bed" | "pass" | "up").
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
@@ -564,6 +569,11 @@ const crewLean = {
   vess:   "swing",    // long-range / relay; mourns a ship, not a planet; power stays hers
   rourke: "future"    // died doing the work; docking was for the mission
 };
+
+// The first child in the vault, E-6103, from Jakarta. Her name stands here only, in every scene and ending; flags and saves say "noor" whatever she's called.
+const FIRST_CHILD = "Cahya";
+// SUN-PLANET-YEAR-03: the one death that there can be after a landing, and why (long_stops, src/scenes-172.js).
+const LONG_CAUSE = { sent: "sent out between the houses", held: "held up the lamp" };
 
 const crew = {
   lena:   { name: "Dr. Lena Voss", first: "Lena", role: "Medical", bio: "Ran a trauma ward in the orbital hospitals, and lost her whole staff on the last night. Attractive, sharp, exhausted. Gives orders to everybody, you too. Won't be fussed over. When she's rude to you, she's frightened, or she's grateful.", bioDead: "Ran a trauma ward, and then the medbay here. She gave orders to everybody, you too. She was rudest to the people she was frightened for." },
@@ -1418,6 +1428,11 @@ function whatRemainsDeathClause(key, cause) {
     case "left in the blister":
     case "left on Dawnbreak":
       return `${name} was ${cause}`;
+    // SUN-PLANET-YEAR-03: the long cold, after the landing.
+    case LONG_CAUSE.sent:
+      return `${name} died on the planet, after you sent ${key === "elias" || key === "tomas" || key === "jiro" ? "him" : "her"} out between the two houses`;
+    case LONG_CAUSE.held:
+      return `${name} died on the planet, holding up a light that you saw`;
     default:
       return `${name} died`;
   }

@@ -3,7 +3,7 @@
 
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: lamps_share, lamps_page
-// SPINE: lamps_cold (src/scenes-169.js) → lamps_share → lamps_page → ending_check. Part three, the long cold, begins from here.
+// SPINE: lamps_cold (src/scenes-169.js) → lamps_share → lamps_page → long_cells (src/scenes-171.js). Part three, the long cold, begins from here.
 // PRECONDITIONS: as in src/scenes-166.js.
 // STATE WRITES: flags.lamps_share (ship | warm | even): what the Commander asked for. What they agreed to is lampsCells().
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker and every name is one of the living.
@@ -80,7 +80,7 @@ registerScenes({
         `It'll be three weeks before you can be sure.`
       ].join("\n\n");
     },
-    choices: [{ text: "Hold yours up a bit longer. Then go in.", next: "ending_check" }]
+    choices: [{ text: "Hold yours up a bit longer. Then go in.", next: "long_cells" }]
   }
 });
 

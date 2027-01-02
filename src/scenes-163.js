@@ -193,8 +193,8 @@ function houseCot() {
   const f = state.flags, mine = doorPeople();
   if (f.child_coming && childWho()) return ` There's a small square in the corner. It's marked COT, and then, in another hand, TWO BLANKETS.`;
   if (!["noor", "asked"].includes(f.winter_cradle)) return ``;
-  if (f.year_raise === "all") return ` There's a small square in the corner for Noor's cot. Every house is going to have one.`;
-  return mine.includes(f.year_raise) ? ` There's a small square in the corner for Noor's cot. ${crewFirstName(f.year_raise)} drew it first, before the walls.` : ``;
+  if (f.year_raise === "all") return ` There's a small square in the corner for ${FIRST_CHILD}'s cot. Every house is going to have one.`;
+  return mine.includes(f.year_raise) ? ` There's a small square in the corner for ${FIRST_CHILD}'s cot. ${crewFirstName(f.year_raise)} drew it first, before the walls.` : ``;
 }
 function houseStart() {
   const f = state.flags, where = { porch: "beside the porch", garden: "against the garden wall", hall: "on the end of the hall" }[f.winter_built] || "against the hull";

@@ -13,7 +13,7 @@
 //   her book, and nothing more. The picture follows childWho.
 // CANON: which of them it is, when there are several, is whoever is closest. What it will be, what it's called and how it goes are never said.
 // IMAGE: images/pregnancy_lena, _mira, _amara, _sela and _vess (Manraj's own, approved for a scene 2026-12-28).
-// CHRONOLOGY: some weeks after the evening of stories; on the ground, day thirty-five, between the walk (day thirty-one) and Noor (day forty).
+// CHRONOLOGY: some weeks after the evening of stories; on the ground, day thirty-five, between the walk (day thirty-one) and Cahya (day forty).
 // ═════════════════════════════════════════════════════════════════
 
 // Whose it is: "lena", "mira", "amara", "sela", "vess", or "". Amara with Tomas is Amara. It's whoever sat on Lena's table (chart_who, src/scenes-36.js), and nobody's if she has gone, or has gone cold.
@@ -112,6 +112,7 @@ function childNext() { return state.flags.landfall_first ? "winter_cradle" : las
 // In the endings, wherever a child is coming (src/engine-endings.js). What it said before this scene, for a run that didn't meet it.
 function childLine() {
   const who = childWho(), how = state.flags.child_coming;
+  if (who && state.flags.long_child) return `There's a child under the table, and it's eating somebody's bootlace. ${crewFirstName(who)} says that it's called something. It answers to everything.`; // SUN-PLANET-YEAR-03
   return (who && { hand: `There's going to be one more of you. It kicks at four in the morning, and ${crewFirstName(who)} ${yearAway(who) ? state.flags.lamps_share ? "called you on the radio" : "calls you on the radio" : "wakes you up"} for it every time${yearAway(who) && state.flags.lamps_share ? ", until the radio went" : ""}.`,
     tell: `There's going to be one more of you. You said so out loud, at supper, and ${crewFirstName(who)} has been brought a cushion at every meal since. It has had a dozen names already.`,
     rota: `There's going to be one more of you. There's a line for it on the rota already, with no name in it, and no watches until it's twenty.` }[how]) || ENDING_CHILD_LINE;

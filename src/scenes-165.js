@@ -5,7 +5,7 @@
 // SCENE_IDS: year_leave, year_month
 // SPINE: year_after (src/scenes-164.js) → year_leave → year_month → lamps_list (src/scenes-166.js).
 // PRECONDITIONS: flags.year is go. Any of the crew may be dead. yearSplit never names anybody who is.
-// STATE WRITES: flags.year_split (go | wait | along), by choice. Nothing else, and no order here has an effect.
+// STATE WRITES: flags.year_split (go | wait | along) and flags.year_warm (who moved, as year_split has it), by choice. Nothing else, and no order here has an effect.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker and every name comes out of yearSplit, so each of them is alive.
 // IMAGE: REUSE images/days_go_by.jpg.
 // CHRONOLOGY: day seventy on the ground. Nobody has been born.
@@ -23,8 +23,9 @@ function yearLeavers() {
 }
 function yearLoves() { return doorPeople().filter(who => who !== "tomas" && isAlive(who)); }
 // Who lives where after the button: { ship: [keys], warm: [keys], you: "ship" | "warm" }.
-function yearSplit(how = state.flags.year_split) {
-  const going = yearLeavers(), all = Object.keys(YEAR_LEAN).filter(isAlive);
+// before: as it was before everybody went to the other house (long_go, src/scenes-171.js).
+function yearSplit(how = state.flags.year_split, before = false) {
+  const going = yearLeavers(), all = Object.keys(YEAR_LEAN).filter(isAlive), f = state.flags;
   let warm = going;
   if (how === "wait") { warm = going.filter(who => !yearWill(who)); if (warm.length < 2) warm = [...warm, ...going.filter(who => !warm.includes(who))].slice(0, 2); } // nobody lives out there alone
   if (how === "along") {
@@ -33,9 +34,13 @@ function yearSplit(how = state.flags.year_split) {
     if (doorPeople().includes("tomas") && warm.includes("amara") && !warm.includes("tomas") && warm.length + 1 < all.length) warm.push("tomas"); // he goes where Amara goes
     while (all.length - warm.length < 2 && warm.length > going.length) warm = warm.slice(0, -1); // two of them have to stay with the vault
   }
+  // Written down when they went, so that nobody changes houses because somebody has died since, or has come round to you.
+  if (f.year_warm && how === f.year_split) warm = f.year_warm.split("_").filter(isAlive);
   const moved = state.flags.lamps_moved; // SUN-PLANET-YEAR-02: somebody took the sled, and stayed (src/scenes-168.js)
   if (all.includes(moved)) warm = warm.includes(moved) ? warm.filter(who => who !== moved) : [...warm, moved];
-  return { ship: all.filter(who => !warm.includes(who)), warm, you: how === "along" ? "warm" : "ship" };
+  const you = how === "along" ? "warm" : "ship";
+  if (f.long_go === "all" && !before) return you === "ship" ? { ship: [], warm: all, you: "warm" } : { ship: all, warm: [], you: "ship" }; // SUN-PLANET-YEAR-03
+  return { ship: all.filter(who => !warm.includes(who)), warm, you };
 }
 
 const yearNames = keys => whatRemainsJoinNames(keys);
@@ -119,16 +124,16 @@ registerScenes({
       const wait = at("wait"), kept = going.filter(who => !wait.warm.includes(who)), along = at("along");
       const come = doorPeople().filter(who => along.warm.includes(who)), left = doorPeople().filter(who => along.ship.includes(who));
       return [
-        { text: "Help them load the sled. It's right, and they'd go anyway.", next: "year_month", flag: { year_split: "go" }, reply: [
+        { text: "Help them load the sled. It's right, and they'd go anyway.", next: "year_month", flag: { year_split: "go", year_warm: at("go").warm.join("_") }, reply: [
           ...says(YEAR_THANKS, first),
           `It takes all day to load. Then you walk beside the sled as far as the end of the lamps, with a third of the vault under a blanket.`,
           lovedGo.length ? `${yearNames(lovedGo)} ${yearIs(lovedGo)} last through the hatch. "Nine kilometers," you say. It's all that you can think of. You get kissed for it, and then the hatch shuts.`
             : `That night you put out too many bowls. Nobody says anything. Somebody puts ${going.length === 1 ? "one" : "them"} back.` ] },
-        { text: "Ask them to wait. The ship's short of hands till the winter's over.", next: "year_month", flag: { year_split: "wait" }, reply: [
+        { text: "Ask them to wait. The ship's short of hands till the winter's over.", next: "year_month", flag: { year_split: "wait", year_warm: at("wait").warm.join("_") }, reply: [
           ...says(YEAR_STILL, wait.warm[0]), ...says(YEAR_YES, kept[0]),
           kept.length ? `So ${yearNames(wait.warm)} ${wait.warm.length === 1 ? "goes" : "go"}, and ${yearNames(kept)} ${kept.length === 1 ? "stays" : "stay"} till the winter's over. The vault stays whole for now.`
             : `Nobody stays. You did ask, and they did listen. The vault stays whole for now, and they take the sled.` ] },
-        { text: "Say that you're coming too. You want to live on warm ground.", next: "year_month", flag: { year_split: "along" }, reply: [
+        { text: "Say that you're coming too. You want to live on warm ground.", next: "year_month", flag: { year_split: "along", year_warm: at("along").warm.join("_") }, reply: [
           `Nobody speaks. Then somebody gets up, and fetches another bag, and puts it down by the door with the rest.`,
           come.length || left.length ? `${come.length ? `${yearNames(come)} ${yearIs(come)} going where you're going.${come.includes(childWho()) ? ` ${crewFirstName(childWho())} rides on the sled, because of the baby.` : ``}` : ""}${come.length && left.length ? " " : ""}${left.length ? `${yearNames(left)} ${yearIs(left)} staying on the ship. You've promised to walk over as soon as you can. It's nine kilometers, and you'll do it.` : ""}`
             : `"Well, I'm not carrying your boots," somebody says. That seems to settle it.`,
@@ -173,9 +178,9 @@ function yearMonthText() {
   else if (doc === "you") care.push(`You're the doctor now, out of Lena's cards. So far it's been stitches.`);
   else if (alive(doc)) care.push(`${crewFirstName(doc)} is the doctor now, out of Lena's cards. So far it's been stitches.`);
   const begun = ["noor", "asked"].includes(f.winter_cradle);
-  if (alive(f.year_raise)) care.push(begun ? `${crewFirstName(f.year_raise)} is going to raise Noor, and has started to tell people to keep the noise down.` : `When Noor is begun, ${crewFirstName(f.year_raise)} is going to raise her.`);
-  else if (f.year_raise === "all") care.push(`Everybody's name is in the book next to Noor's. Whoever's nearest will get up in the night.`);
-  else if (f.year_raise === "later") care.push(`The line in the book next to Noor's name is still empty. ${begun ? `There are months yet.` : `There's no hurry.`}`);
+  if (alive(f.year_raise)) care.push(begun ? `${crewFirstName(f.year_raise)} is going to raise ${FIRST_CHILD}, and has started to tell people to keep the noise down.` : `When ${FIRST_CHILD} is begun, ${crewFirstName(f.year_raise)} is going to raise her.`);
+  else if (f.year_raise === "all") care.push(`Everybody's name is in the book next to ${FIRST_CHILD}'s. Whoever's nearest will get up in the night.`);
+  else if (f.year_raise === "later") care.push(`The line in the book next to ${FIRST_CHILD}'s name is still empty. ${begun ? `There are months yet.` : `There's no hurry.`}`);
   if (care.length) out.push(care.join(" "));
 
   const had = housePair().length ? housePair() : [houseGuest()].filter(who => who && yearWill(who)), gone = had.length && had.every(who => warm.includes(who)) ? yearNames(had) : "";

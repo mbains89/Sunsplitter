@@ -130,6 +130,7 @@ It isn't over, though. The winter has months to run, and there's no ship left to
 // ─── In the ending, for a run that stayed (winterEndingText in src/scenes-109.js, endingClosing in src/engine-endings.js) ───
 
 function yearEndingText() {
+  if (state.flags.born_last) return bornEndingText(); // SUN-PLANET-YEAR-05
   if (state.flags.lamps_share) return lampsEndingText(); // SUN-PLANET-YEAR-02
   const f = state.flags, { ship, warm, you } = yearSplit();
   const where = keys => keys.length ? whatRemainsJoinNames(keys) : "nobody";
@@ -141,6 +142,7 @@ ${{ noor: `In the vault there's one light that's a different color from the othe
 }
 // With the snow down there isn't a radio, and nobody can be heard from the other house (src/scenes-170.js).
 function yearClosing(who) {
+  if (state.flags.born_last) return bornClosing(who); // SUN-PLANET-YEAR-05
   if (!state.flags.lamps_share) return YEAR_CLOSING[who];
   if (yearAway(who)) return `The last voice on the radio, before it went, was ${crewFirstName(who)}. "Same time tomorrow," it said. So at the same time tomorrow you'll go out, and you'll hold up the lamp.`;
   return who === "lena" ? `Lena crosses off the snow on the wall, a day at a time. "Still here," she says, every morning. She used to say it as a joke. "You?"` : YEAR_CLOSING[who];

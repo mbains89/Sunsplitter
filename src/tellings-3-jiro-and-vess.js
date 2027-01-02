@@ -123,7 +123,7 @@ Lena: That'll be me. ${firstSaid(
     return t + lenaLastLine(`Lena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`); // SUN-OPINIONS-02
   },
 
-  // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.,
+  // SUN-SECOND-TELLING-02: heard through the door. Cahya, and the count, are the same.,
 
   act3_lethal_lena_sterile: () => `Lena opens the packs herself, because you'd only tear them. The circuit leaks, and she swears at it, quietly, and for some time. The third time, the trace on the wall comes down under the red line.
 
@@ -154,7 +154,7 @@ You add it up. She adds it up. The two numbers are the same, to the ampoule. "Go
 
 "Go on," she says. "They'll want their Commander."`,
 
-  // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.
+  // SUN-SECOND-TELLING-02: heard through the door. Cahya, and the count, are the same.
   act3_vault_face: () => {
     let t = `There's a light on in the vault, in the middle of the night. ${{
       living: `Some of the gauges are lower. You know who lowered them.`,
@@ -162,14 +162,14 @@ You add it up. She adds it up. The two numbers are the same, to the ampoule. "Go
     }[state.flags.vault_sacrifice] || `It's very cold.`}`;
     if (isAlive("sela")) return t + ` Sela is on a crate at the manifest terminal, with a blanket round her, reading out loud.
 
-Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor.
+Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, ${FIRST_CHILD}.
 
 Sela: I do one each day. There are one hundred forty thousand and six, and I am going to be very late. I began near her, because she has a name.
 
 Sela: Now there are two of us who know what she is called. Would you like to do one?`;
     if (isAlive("elias")) return t + ` Elias is standing up very straight in front of the manifest terminal, with his hands behind his back.
 
-Elias: E-6103. That one's got a name. Noor. Jakarta. Both parents dead. Present.
+Elias: E-6103. That one's got a name. ${FIRST_CHILD}. Jakarta. Both parents dead. Present.
 
 Elias: You can't have people aboard and not call the roll. I do one a shift. I've done twenty-seven. I went on ahead for her, because she'd got a name.
 
@@ -178,7 +178,7 @@ Elias: It's a hundred and forty thousand and six. Somebody has to have started. 
 
 There isn't anybody in there. The manifest terminal is on. You sit down to turn it off, and you read it instead. There are one hundred forty thousand and six lines, each with a box for a name, and the box is empty.
 
-Then you come to E-6103, female, both donors deceased, Jakarta arcology, and somebody has filled in the box. It says NOOR. You say it, to find out what it sounds like in here.`;
+Then you come to E-6103, female, both donors deceased, Jakarta arcology, and somebody has filled in the box. It says ${FIRST_CHILD.toUpperCase()}. You say it, to find out what it sounds like in here.`;
   },
 
   vess_signal: () => {
@@ -361,21 +361,21 @@ Lena: Would you turn that off? It's only me. ${firstSaid(
     }[f.vault_sacrifice] || `There's frost on everything that it shines on.`}`;
     if (isAlive("sela")) return t + ` It's Sela, at the manifest terminal. She holds up one finger, without turning round.
 
-Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor.
+Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, ${FIRST_CHILD}.
 
 Sela: I read one out every day. There are one hundred forty thousand and six. Hardly anybody filled in a name. These two had a daughter for the length of one form.
 
 Sela: The next has no name. Will you say it?`;
     if (isAlive("elias")) return t + ` Elias is at attention in front of the manifest terminal.
 
-Elias: Twenty-seven. Present. I call one a shift. There are one hundred forty thousand and six. I went ahead, once, to see if any of them had a name. E-6103. Noor. Jakarta. Her people are dead.
+Elias: Twenty-seven. Present. I call one a shift. There are one hundred forty thousand and six. I went ahead, once, to see if any of them had a name. E-6103. ${FIRST_CHILD}. Jakarta. Her people are dead.
 
 Elias: I've counted everybody that I ever had charge of. Will you call one?`;
     return t + `
 
 There's nobody with it. It's standing next to the manifest terminal, and it's nearly flat.
 
-The list is one hundred forty thousand and six lines long. Every line ends in a box for a name, and every box is empty. Then E-6103 is female, and her donors were in Jakarta, and they're both dead, and the box says NOOR.
+The list is one hundred forty thousand and six lines long. Every line ends in a box for a name, and every box is empty. Then E-6103 is female, and her donors were in Jakarta, and they're both dead, and the box says ${FIRST_CHILD.toUpperCase()}.
 
 You read that one again, out loud. It sounds like somebody being called in for supper.`;
   },

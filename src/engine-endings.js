@@ -94,6 +94,7 @@ function endingMemoryLine() {
 // src/scenes-115.js asks a scene earlier. The order is the ruling, and no gate has moved.
 function endingAhead() {
   const s = state.survivors, c = state.cohesion, emb = state.embryos, integ = state.integrity, f = state.flags;
+  if (f.year === "go") return "Landfall"; // SUN-PLANET-YEAR-03: you've been down for weeks, and losing somebody on the ground doesn't put you back in the sky
   // Rare. Reachable: no vent, Sela spoken + not ignored, living shape, cohesion/survivors, Tomas not broken by player
   // choice, final is endure/hold/comfort.
   if (canYellowCircle()) return "The Yellow Circle";
@@ -479,7 +480,7 @@ function buildLandfallRouteText(shape, planet) {
     : `${toldEnding("land_rock")}\n\n`;
   const dead = [...new Set(state.dead)].map(crewFirstName);
   text += f.landfall_first === "lamp" ? `The first light on this world was a yellow lamp at shoulder height, carried by someone who did not explain it.\n\n`
-    : f.landfall_first === "noor" ? `The first word spoken on this world was a name. Noor hasn't been born, and she was here before any of you.\n\n`
+    : f.landfall_first === "noor" ? `The first word spoken on this world was a name. ${state.flags.born_first ? `${FIRST_CHILD} hadn't been born, and she was here before any of you.` : `${FIRST_CHILD} hasn't been born, and she was here before any of you.`}\n\n`
     : f.landfall_first === "dead" ? `${dead.length > 1 ? `The first words spoken on this world were the names of people who did not reach it. They were let through the hatch ahead of you, one at a time.` : `The first word spoken on this world was the name of somebody who did not reach it. ${dead[0]} went through the hatch ahead of you.`}\n\n`
     : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
   const many = numberWord(visibleLivingCrewCount() + 1);
@@ -625,7 +626,8 @@ const ORDERED_DEATH_CAUSES = [
   "kept working until the clock ran out",
   "held the line",
   "went back for the living and did not return",
-  "lost the shared medical line to Lena"
+  "lost the shared medical line to Lena",
+  ...Object.values(LONG_CAUSE) // SUN-PLANET-YEAR-03
 ];
 function deathByOrder() {
   return (state.dead || []).some(k => attributableDeath(k) ||
@@ -1102,11 +1104,12 @@ function endingClosing(title) {
   if (!near) {
     return title === "The Quiet Ship" && !lastOneName() ? `There wasn't another hand in the dark. You felt about for one all the same.`
       : title === "The Quiet Ship" ? `Nobody reached for your hand in the dark. You did not reach for anyone's.`
-      : title === "Landfall" && state.flags.year_split ? YEAR_CLOSING.nobody // SUN-PLANET-YEAR-01
+      : title === "Landfall" && state.flags.year_split ? yearClosing("nobody") // SUN-PLANET-YEAR-01
       : title === "Landfall" ? `You stand a little way off from the others, on the ground you brought them to. Nobody comes over. You do not call to anyone.`
       : `Nobody waits for you at the end of the watch. They would tell you that you did the job. You would have to ask them.`;
   }
   if (near.away && title === "The Quiet Ship") return `${crewFirstName(near.who)} was on the far side of the blister when the lights went. Neither of you crossed it.`;
+  if (near.away && title === "Landfall" && state.flags.born_last) return doorPeople().includes(near.who) ? yearClosing(near.who) : `${crewFirstName(near.who)} is at the far end of the table. ${yearHe(near.who) === "he" ? "He" : "She"} passes the bread along, and doesn't look to see who gets it.`; // SUN-PLANET-YEAR-05
   if (near.away && title === "Landfall") return `${crewFirstName(near.who)} goes out through the hatch without looking round for you. ${coldReason(near.who)}`;
   if (near.away) return `${coldOpening(near.who)} ${coldReason(near.who)}`;
   // The garden spent on the air (breath_garden): her racks are empty, so what she gives is a seed.

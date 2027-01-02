@@ -505,6 +505,11 @@ function validImportedSnapshot(data) {
     year_house: ["one", "two", "give", "none"], year_roll: ["with", "rope", "stop"], year_split: ["go", "wait", "along"], // SUN-PLANET-YEAR-01
     lamps_heater: ["them", "us", "share"], lamps_visit: ["wash", "ask", "say"], lamps_night: ["slow", "laugh", "sleep", "talk", "listen", "quiet"], lamps_rule: ["lamp", "each", "you"], lamps_sled: ["back", "why", "stay"], lamps_moved: YEAR_KEYS,
     lamps_pod: ["eat", "plant", "send"], lamps_names: ["say", "ask", "quiet"], lamps_cold: ["tell", "check", "finder"], lamps_share: ["ship", "warm", "even"], // SUN-PLANET-YEAR-02
+    year_warm: Object.keys(YEAR_LEAN).reduce((sets, who) => sets.concat(sets.map(set => set.concat(who))), [[]]).filter(set => set.length).map(set => set.join("_")),
+    long_keep: ["save", "warm", "dark"], long_row: ["joke", "row", "dig"], long_go: ["send", "stay", "all"], long_who: YEAR_KEYS, long_wait: ["lamp", "talk", "work"], long_said: ["own", "ask", "go"], long_half: ["rope", "hut", "bell"],
+    long_night: ["wash", "her", "stay", "towel", "wear", "water", "short", "talk", "even"], long_child: ["in", "wait", "tell"], // SUN-PLANET-YEAR-03
+    chair_say: ["doc", "two", "sick"], chair_lead: ["table", "you", "own"], chair_cut: ["now", "wait", "hand"], chair_out: ["stones", "rock", "up"], chair_race: ["push", "cheat", "lose"], // SUN-PLANET-YEAR-04
+    born_told: ["log", "song", "names"], born_begun: ["now", "asked", "later"], born_with: [...YEAR_KEYS, "all"], born_home: ["one", "turns", "middle"], born_eve: ["sit", "say", "list"], born_first: ["give", "name", "hold"], born_last: ["bed", "pass", "up"], // SUN-PLANET-YEAR-05
     landfall_night: ["walk", "watch", "all", "lena", "mira", "amara", "sela", "vess", "amara_tomas"],
     // SUN-YELLOW-CIRCLE-ROUTE-01 (L-051)
     circle_rule: ["worse", "better", "thumb", "walls", "label", "none"], circle_hand: ["paint", "lamp", "names"], circle_table: ["feast", "said", "knife", "paste"],

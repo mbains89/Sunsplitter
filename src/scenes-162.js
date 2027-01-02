@@ -9,7 +9,7 @@
 // READS: winter_cradle (begun if noor or asked), child_coming with childWho, landfall partners, yearAngriest, yearWhy, yearWill.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker comes from yearBookHere, which is the living. Lena dead is her books and cards.
 // IMAGE: REUSE images/vault.jpg and images/medbay_dim_empty.jpg (people-free).
-// CHRONOLOGY: day 53 and day 55. Nobody is born here, and what Noor will be isn't said.
+// CHRONOLOGY: day 53 and day 55. Nobody is born here, and what Cahya will be isn't said.
 // ═════════════════════════════════════════════════════════════════
 
 const yearBookHere = keys => keys.filter(isAlive);
@@ -42,7 +42,7 @@ const yearRaisers = () => yearBookHere(Object.keys(YEAR_RAISE)).filter(who => wh
 
 // Somebody who isn't offering, and isn't Lena, says what's wrong with the question.
 const YEAR_DOUBT = {
-  sela: `Nobody has asked Noor. I know that she cannot answer. I would like it written down that we noticed.`,
+  sela: `Nobody has asked ${FIRST_CHILD}. I know that she cannot answer. I would like it written down that we noticed.`,
   jiro: `I've worked out how old each of us will be when she's eighteen. I won't read it out. One name isn't enough. Put a second one under it.`,
   vess: `Question. What does she call the rest of us? I've been a voice on a radio. I'd like to be an aunt in the room.`,
   mira: `That vault's rack is the only one I can't mend from spares. Whoever it is, they'd better like sleeping near it.`,
@@ -126,20 +126,20 @@ registerScenes({
     text: () => {
       const begun = yearBookBegun(), coming = state.flags.child_coming ? childWho() : "", doubt = yearDoubter();
       return [
-        begun ? `Day fifty-three. In the vault, Noor's light is still a different color from the rest. The book that came with the vault has a new page for you. NO CHILD SHOULD BE RAISED BY A COMMITTEE, it says. WRITE A NAME.`
+        begun ? `Day fifty-three. In the vault, ${FIRST_CHILD}'s light is still a different color from the rest. The book that came with the vault has a new page for you. NO CHILD SHOULD BE RAISED BY A COMMITTEE, it says. WRITE A NAME.`
           : `Day fifty-three. Nobody in the vault has been begun. Somebody has turned the book's page over anyway, to see what comes next. NO CHILD SHOULD BE RAISED BY A COMMITTEE, it says. WRITE A NAME.`,
         isAlive("lena") ? yearBookSays("lena", begun ? `She's the size of a full stop, and she's doing it perfectly. Now pick somebody. I want to teach them which end is which while I'm still here to be rude about it.`
           : `You don't begin a child and then look round for somebody. You find the somebody first. I'd like it done while I'm here to be rude to them.`)
-          : coming ? `${crewFirstName(coming)}'s baby has people already, and has had since before it kicked. Noor has a number, a rack and a page with a line on it.`
+          : coming ? `${crewFirstName(coming)}'s baby has people already, and has had since before it kicked. ${FIRST_CHILD} has a number, a rack and a page with a line on it.`
           : `There's a pencil on a string. Someone has sharpened it. Under the line there are marks where a name has been put in, and rubbed out, and put in again.`,
         ...yearRaisers().map(who => yearBookSays(who, yearRaiseSays(who))),
         ...(doubt ? [yearBookSays(doubt, YEAR_DOUBT[doubt])] : []),
-        begun ? `They've both said it out loud now. Whose name goes in the book?` : `Somebody does want to. Do you write a name for Noor, or leave her asleep?`
+        begun ? `They've both said it out loud now. Whose name goes in the book?` : `Somebody does want to. Do you write a name for ${FIRST_CHILD}, or leave her asleep?`
       ].join("\n\n");
     },
     get choices() {
       const begun = yearBookBegun();
-      const out = yearRaisers().map(who => ({ text: `Write ${crewFirstName(who)}'s name. ${begun ? `The rest of us can help, but she'll know who to shout for.` : `Noor is begun when ${crewFirstName(who)} is ready.`}`,
+      const out = yearRaisers().map(who => ({ text: `Write ${crewFirstName(who)}'s name. ${begun ? `The rest of us can help, but she'll know who to shout for.` : `${FIRST_CHILD} is begun when ${crewFirstName(who)} is ready.`}`,
         next: "year_doc", alive: who, flag: { year_raise: who }, affinity: { [who]: 2 }, reply: yearRaiseReply(who) }));
       const helper = yearRaisers()[0];
       if (begun) out.push({ text: "Write everybody's name. She'll have all of us, whatever the book says.", next: "year_doc", flag: { year_raise: "all" },

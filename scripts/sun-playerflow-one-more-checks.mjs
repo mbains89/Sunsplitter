@@ -1,5 +1,5 @@
 // SUN-ONE-MORE-01 (L-092) — the day that somebody says it out loud (src/scenes-133.js). Drives the real scripts through simulate.loadGame. Checks that:
-//   1. it comes once, after the evening of stories or before Noor, only when the Commander had Lena stock for both outcomes and somebody it could be has lived;
+//   1. it comes once, after the evening of stories or before Cahya, only when the Commander had Lena stock for both outcomes and somebody it could be has lived;
 //   2. the picture is of whoever it is, and she's alive;
 //   3. every answer survives Continue, moves no number and no ending, and has its words in the ending in place of the old line;
 //   4. nobody dead speaks, Sela never shortens a word, and no run without it reads differently.

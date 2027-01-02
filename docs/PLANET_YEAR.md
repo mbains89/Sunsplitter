@@ -1,6 +1,6 @@
 # The year on the ground
 
-`PROPOSAL, NOT FOR LANDING · SUN-PLANET-YEAR-01 · story calls 4500 to 4699`
+`WRITTEN, NOT FOR LANDING · SUN-PLANET-YEAR-01 to 05 · story calls 4500 to 4699`
 
 Manraj chose "Yes, the whole year" on 2027-01-01 (board, q210). By the same board's q250, new stories go into the game only after three
 strangers have played it, so this stays on its own branch until then. A playable sample of the first month is at
@@ -22,9 +22,8 @@ ending, word for word. The year has its own ending page.
 | 1. The first no | 41 to 70 | Somebody refuses an order. Jiro finds warm ground. The ship rolls | Who decides now; who goes, who stays | No |
 | 2. Two lamps | 71 to 130 | Two houses, one sled. What's in the hold is shared out | Who gets the plate, the heater, a third of the vault | No |
 | 3. The long cold | 131 to 200 | The sky snows for three weeks. The sled can make one journey | Which house is kept warm. Who goes out between them | Yes, by an order or a refusal, and the button says so |
-| 4. Lena's chair | 201 to 260 | Lena dies, or the chair has been empty for months | Who is trusted with everybody's life | Lena, if she's alive. It can't be prevented |
-| 5. Somebody new | 261 to 320 | A child is born: Noor, a crew member's, or both | Who is there; who she goes home with | Not the child. See the rulings |
-| 6. One supper | 321 to 365 | A year. One table, for whoever comes | One town, two, or a last order that nobody has to follow | No |
+| 4. Lena's chair | 201 to 260 | Lena's hands shake and she stops working, or the chair has been empty for months | Who is trusted with everybody's life | No |
+| 5. Somebody new | 261 to 312 | The first child of the vault is born, if she was begun on day forty. The story stops that day, at one table | Who she goes home with; a last order that nobody has to follow | No |
 
 ## Who leads
 
@@ -51,22 +50,21 @@ refusal says its reason out loud. You can nearly always do the thing yourself, m
 - On day 58 the first house goes up, and who lives in it is asked, never told.
 - The two houses can be between you and somebody that you love. The walk is nine kilometers.
 - A partner who died is a name on a door, a place at the table, and somebody else's bad joke. A new love may begin from part 2, never in the first month.
-- The private evenings on the ground are written like those on the ship, in full, with the grown-up pictures that exist. Parts 2, 3 and 6 each have room for one.
+- The private evenings on the ground are written like those on the ship, in full, with the grown-up pictures that exist. Parts 2 and 3 have one each.
 
-## Rulings that only Manraj can give, before the part that needs them
+## The rulings (Manraj, the board, 2027-01-02)
 
-| Needed for | Question | What I'd do |
-|---|---|---|
-| Part 3 | May somebody die after a landing? L-074 says no | Yes, one person at most, and only by a button that says so |
-| Part 5 | What becomes of Noor? | She's born, healthy, and we stop on her first day. What she'll be stays unsaid |
-| Part 5 | If a crew member is pregnant, is the child born? | Yes, off the page: a door, a noise, and who comes out to tell you |
-| Part 5 | Whose it is when Amara is with you and Tomas | Nobody asks, and the scene says that nobody asks |
-| Any | Is there water under the ice, or anything alive? | Stays unsaid |
+| Question | Answer |
+|---|---|
+| May somebody die after a landing? L-074 said no | q215, "Yes, one person at most": only by an order or a refusal, and the button says so before it's pressed |
+| What becomes of Noor? | q216, "She's born, and we stop that day", with the note "lets change her name". q218: she's Cahya now. The name is in one line, `FIRST_CHILD` in `src/state.js`. Flags and saves keep the value `noor` |
+| If a crew member is pregnant, is the child born? | q217, "Yes, off the page": a door, a noise, and somebody comes out to tell you. With Amara and Tomas nobody asks whose it is |
+| Is there water under the ice, or anything alive? | Stays unsaid, and so does what the first child will be |
 
-## Size, all estimates
+## Size
 
-About 140 scenes, 65,000 words, 60 pictures and 60 checks. Parts 1 and 2 came out shorter than that: eleven scenes and ten.
-
+The plan said about 140 scenes, 65,000 words and 60 pictures. It came out at forty scenes. Part six was dropped, because the story stops on the day
+that she's born; its supper is the evening of that day.
 
 ## Part two as written (days 71 to 130, `src/scenes-166.js` to `170.js`)
 
@@ -86,3 +84,31 @@ Two houses, one life each, and the question of who may say no to whom. Who lives
 | 130 | `lamps_page` | The snow begins | |
 
 Asking for eight for your own house only works if the houses gave you the last word on day 97, and they only do that if they've let you go on deciding since day 41.
+
+
+## Parts three to five as written (days 131 to 312, `src/scenes-171.js` to `177.js`)
+
+| Day | Scene | What you decide | Where it comes back |
+|---|---|---|---|
+| 133 | `long_cells` | Hide one power cell, use them, or sit in the dark | Whether the person you send lives |
+| 139 | `long_row` | Nine days in one room | The pipe, and the last supper |
+| 145 | `long_lamp` | The other house holds up a light that says COME. Send one person, send nobody, or all go | Who lives, and how many houses there are |
+| 146 or 147 | `long_wait` | How you wait, or how you walk | |
+| 152 | `long_stops` | The snow stops, and the radio comes on. What you say | The ending |
+| 156 | `long_half` | A rope, a hut or a bell at halfway | The last page, and the ending |
+| 163 | `long_night` | The first bath: with a partner, by yourself after one was lost, or a haircut | |
+| 168 | `long_door` | Only if a crew member is pregnant: the child is born behind a door | The supper |
+| 200 | `long_page` | The long cold is over | |
+| 204 | `chair_hands` | Lena's hands shake, or her chair is empty. Who decides when it's bad | Day 221, and the ending |
+| 212 | `chair_winter` | Whether the winter's over, and who leads from now on | The ending |
+| 221 | `chair_toe` | A frozen toe: now, or wait a week | |
+| 233 | `chair_out` | A day out, with Lena on a sled, or on her last card | |
+| 247 | `chair_race` | A sled race | |
+| 262 | `born_glass` | What the first child hears from you; or, if she was never begun, whether to begin now | The ending |
+| 276 | `born_home` | Who takes her home, and where she sleeps | The day itself |
+| 310 | `born_eve` | A night when somebody can't sleep | |
+| 312 | `born_day` | She's born | The ending |
+| 312 | `born_supper` | One last order that nobody has to follow | |
+
+**Who can die.** One person at most, on day 145 or not at all. Sending somebody kills them unless a cell was hidden on day 133. Sending nobody kills whoever holds up the
+lamp over there, unless that house was given eight cells on day 127. All going kills nobody, and your own house freezes for good. Lena, and somebody who's pregnant, is never the one you send.

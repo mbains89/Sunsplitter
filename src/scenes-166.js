@@ -4,7 +4,7 @@
 // ═══ SCENE GROUP DECLARATION ═════════════════════════════════════
 // SCENE_IDS: lamps_list, lamps_visit
 // SPINE: year_month (src/scenes-165.js) → lamps_list → lamps_visit → lamps_night (167) → lamps_rule → lamps_sled (168) → lamps_pod → lamps_stones (169)
-//   → lamps_cold → lamps_share → lamps_page (170) → ending_check.
+//   → lamps_cold → lamps_share → lamps_page (170) → long_cells (171).
 // PRECONDITIONS: flags.year go and flags.year_split, so there are two houses with somebody in each of them. To take part two out: year_month's button goes to ending_check.
 // STATE WRITES: flags.lamps_heater (them | us | share), flags.lamps_visit (wash | ask | say). Affinity only, and no effects.
 // DEATH EXPOSURE: none. DEAD SPEECH/APPEARANCE: every speaker comes out of lampsMine or lampsTheirs, the living.
