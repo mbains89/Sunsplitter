@@ -125,11 +125,11 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
   //   small affinity nudge; no resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to act3_reckoning_pattern when either is
   //   dead (onEnter + living-cast contract); Rourke is named as a chart entry, never speaks.
-  // IMAGE: REUSE images/medbay_dim_empty.jpg (people-free), SUN-BETTER-PICTURES-01: they talk
+  // IMAGE: images/triage_chart.jpg (people-free), SUN-BETTER-PICTURES-01: they talk
   //   at her board in medbay, not in a corridor.
   // ═════════════════════════════════════════════════════════════════
   pair_triage_chart: {
-    image: "images/medbay_dim_empty.jpg",
+    image: "images/triage_chart.jpg",
     onEnter: () => {
       if (!isAlive("lena") || !isAlive("tomas")) return "act3_reckoning_pattern";
     },

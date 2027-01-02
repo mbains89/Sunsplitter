@@ -177,9 +177,9 @@ She's gone pink.
     ]
   },
 
-  // PRE: LIVES_BEATS.six_mugs | WRITES: had_vess by choice | DEATH: none | IMAGE: REUSE images/vess_transmission.jpg
+  // PRE: LIVES_BEATS.six_mugs | WRITES: had_vess by choice | DEATH: none | IMAGE: images/six_mugs.jpg where there are mugs, or REUSE images/vess_transmission.jpg
   six_mugs: {
-    image: "images/vess_transmission.jpg",
+    get image() { return ["shouted", "rota"].includes(state.flags.want_vess) ? "images/vess_transmission.jpg" : "images/six_mugs.jpg"; },
     onEnter: () => { if (!livesCast("six_mugs")) return "lives_back"; },
     get text() {
       const who = whoElse("elias", "jiro", "mira", "tomas", "sela", "lena", "amara");

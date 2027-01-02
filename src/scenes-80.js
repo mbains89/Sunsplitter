@@ -296,9 +296,9 @@ registerScenes({
 
   // PRE: leaving debt_notice, Lena and Elias living | WRITES: lamp by choice | DEATH: none
   // Two versions: they are together, or the Commander is with her and he has been mending her coat.
-  // IMAGE: images/lena_elias_medbay_lamp.jpg (both of them), or REUSE images/quiet_elias.jpg
+  // IMAGE: images/lena_elias_medbay_lamp.jpg (both of them), or images/lamp_on.jpg (Elias and the coat)
   lamp_on: {
-    get image() { return livesTaken() ? "images/quiet_elias.jpg" : "images/lena_elias_medbay_lamp.jpg"; },
+    get image() { return livesTaken() ? "images/lamp_on.jpg" : "images/lena_elias_medbay_lamp.jpg"; },
     onEnter: () => { if (!livesCast("lamp_on")) return "lives_back"; },
     text: () => {
       const told = toldOtherwise("lamp_on"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02

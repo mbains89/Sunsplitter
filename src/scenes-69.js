@@ -92,9 +92,9 @@ function troubleEndingLine() { return troubleLines().join(" "); }
 registerScenes({
 
   // PRE: troubleHandoff, annex_trouble = "lamps" | WRITES: annex_end by choice; declared integrity and cohesion | DEATH: none
-  // IMAGE: REUSE images/tether_line.jpg (one suited figure, no face)
+  // IMAGE: images/trouble_lamps.jpg (one suited figure, no face)
   trouble_lamps: {
-    image: "images/tether_line.jpg",
+    image: "images/trouble_lamps.jpg",
     text: () => {
       const rider = tetherRider();
       const turned = state.flags.left_tomas === "turned"; // SUN-REVIEW-GPT-STORY-01: the racks went out while you watched, and one lamp stayed on
@@ -122,7 +122,7 @@ registerScenes({
   // PRE: troubleHandoff, annex_trouble = "drums" | WRITES: annex_end by choice; declared supplies, integrity, cohesion | DEATH: none
   // IMAGE: as above
   trouble_drums: {
-    image: "images/tether_line.jpg",
+    image: "images/trouble_drums.jpg",
     text: () => {
       const rider = tetherRider();
       let t = `Something is coming the other way. It has come out of a split in the annex's side, and it's spreading as it comes, small and dark and turning over.`;

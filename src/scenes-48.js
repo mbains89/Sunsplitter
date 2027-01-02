@@ -66,7 +66,7 @@ registerScenes({
   // spent the junction hour with someone else; then junctionChoice keeps that pick, a bridge line
   // opens the scene and no closing line prints. Every exit is afterHour("lena").
   offshift_lena: {
-    image: "images/medical_bay.jpg",
+    image: "images/lena_folders.jpg",
     onEnter: () => {
       if (!lateHour("lena")) state.flags.junctionChoice = "lena";
       state.flags.lena_notes = true;
@@ -116,12 +116,10 @@ registerScenes({
   // WRITES: flags.lena_last_hour = true on first entry, plus one memory. No resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to faction_split when Lena is dead
   //   (onEnter + living-cast contract in scenes-55); no dead text is rendered.
-  // IMAGE: REUSE images/medbay_dim.jpg, the owner's pick for offshift_lena (quiet late medbay).
-  //   The face gate shows it only while Lena and Jiro are both present and otherwise serves the
-  //   corridor fallback. No new art.
+  // IMAGE: images/lena_last_hour.jpg (Lena at her cabinet)
   // ═════════════════════════════════════════════════════════════════
   lena_last_hour: {
-    get image() { return state.romance.lena ? "images/offshift_lena.jpg" : "images/lena.jpg"; },
+    image: "images/lena_last_hour.jpg",
     onEnter: () => {
       if (!isAlive("lena")) return "faction_split";
       if (!state.flags.lena_last_hour) {

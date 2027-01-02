@@ -59,7 +59,7 @@ registerScenes({
 
   // PRE: the stop is in reach | WRITES: tender, by choice | DEATH: none | IMAGE: REUSE debris_field_3 (people-free)
   stop_tender: {
-    image: "images/debris_field_3.jpg",
+    image: "images/stop_tender.jpg",
     text: () => {
       let t = `It is a fuel tender, the kind that never had a crew. The word NINE is painted down the side. It left the pads on time, because nobody had told it not to, and it has been trying to make its delivery ever since.
 

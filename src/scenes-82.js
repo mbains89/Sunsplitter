@@ -196,9 +196,9 @@ Her voice goes.
   // ═══ Mira and Jiro ════════════════════════════════════════════════
 
   // PRE: Jiro aboard, Mira living and not with the Commander | WRITES: half by choice | DEATH: none
-  // IMAGE: REUSE images/arc_future_3.jpg (Mira and Jiro at a console)
+  // IMAGE: images/half_second.jpg (Mira and Jiro at a console)
   half_second: {
-    image: "images/arc_future_3.jpg",
+    image: "images/half_second.jpg",
     onEnter: () => { if (!livesCast("half_second")) return "lives_back"; },
     text: () => {
       let t = `There are two clocks on this ship that matter. Mira's runs the drive. Jiro's says where you are. They are half a second apart, and every night since he could sit up the two of them have been on the bench with both logs open, looking for the reason.

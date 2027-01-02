@@ -201,9 +201,9 @@ She puts a piece of tape on your sleeve.
 
   // ═══ Vess ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.good_night | WRITES: good_night, alarm_at; integrity, supplies by choice | DEATH: none | IMAGE: REUSE images/vess_transmission.jpg
+  // PRE: LIVES_BEATS.good_night | WRITES: good_night, alarm_at; integrity, supplies by choice | DEATH: none | IMAGE: images/good_night.jpg
   good_night: {
-    image: "images/vess_transmission.jpg",
+    image: "images/good_night.jpg",
     onEnter: () => alarmStart("vess"),
     get text() {
       return `Something takes hold of the ship. Every cup aboard slides to the left.
@@ -225,9 +225,9 @@ PERMISSION RECEIVED, says the radio. THANK YOU, VESS.${ownOpinionLine("vess")}`;
     ]; }
   },
 
-  // PRE: LIVES_BEATS.good_night_after | WRITES: good_night_end by choice | DEATH: none | IMAGE: REUSE images/vess_signal_2.jpg
+  // PRE: LIVES_BEATS.good_night_after | WRITES: good_night_end by choice | DEATH: none | IMAGE: images/good_night_after.jpg
   good_night_after: {
-    image: "images/vess_signal_2.jpg",
+    image: "images/good_night_after.jpg",
     onEnter: () => { if (!livesCast("good_night_after")) return "lives_back"; },
     get text() {
       return `The radio is off. Vess is sitting in front of it, on her hands.

@@ -52,7 +52,7 @@ Lena: Last one to the galley empties the bedpans.`, [
     ["Grab hold of her trolley.", `You both go into the wall, quite slowly. She laughs until it turns into coughing, and you have to wait for it to finish.\n\nLena: Don't look at me like that. Again.`, 7, 4, "You and Lena drove both of the trolleys into a wall, and she wanted to do it again."],
     ["\"Should you be doing this?\"", `Lena: No.\n\nShe looks at you until you lie down on yours.`, 4, 6, "You asked Lena whether she should be racing trolleys. She said no, and she raced you."]
   ]),
-  kettle_mira: hangoutScene("kettle_mira", "mira", "images/mira_arms_folded.jpg", `Mira has the kettle on the bench, in nineteen pieces. It wasn't broken.
+  kettle_mira: hangoutScene("kettle_mira", "mira", "images/kettle_mira.jpg", `Mira has the kettle on the bench, in nineteen pieces. It wasn't broken.
 
 Mira: It's the only thing aboard that has never gone wrong. I'd like to know why.
 
