@@ -849,6 +849,7 @@ function aboardFeatureLines(title) {
     morePlacesEndingLine(title), // SUN-MORE-PLACES-01 (L-068)
     fartherPlacesEndingLine(title), // SUN-MORE-PLACES-02 (L-068)
     matterEndingLine(title), // SUN-SMALL-MATTERS-01 (L-067)
+    guestsEndingLine(), // SUN-GUESTS-01
     radioEndingLine(title), // SUN-NIGHT-RADIO-01 (L-064)
     asideEndingLine(), // SUN-SMALL-GAMES-01 (L-067)
     bareShipEndingLine(), // SUN-BARE-SHIP-01 (L-067)

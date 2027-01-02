@@ -8,7 +8,7 @@ const RUNS = Number(process.env.RUNS || 60);
 const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   persistSave = () => true;
   const seen = {}, bad = {}, say = (id, why, text) => { bad[why + ": " + id + ": " + text] = 1; };
-  const NAMES = { Lena: "lena", Elias: "elias", Mira: "mira", Tomas: "tomas", Amara: "amara", Jiro: "jiro", Sela: "sela", Vess: "vess", Rourke: "", Ship: "" };
+  const NAMES = { Lena: "lena", Elias: "elias", Mira: "mira", Tomas: "tomas", Amara: "amara", Jiro: "jiro", Sela: "sela", Vess: "vess", Rourke: "", Ship: "", Nico: "", Gabriel: "" };
   const line = (id, paragraph) => {
     if (/&lt;|<(?!\\/?[a-z])/.test(paragraph)) say(id, "an angle bracket, which the player would see or lose words to", paragraph);
     const text = paragraph.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/\\s+/g, " ").trim(), mark = /^([A-Z][a-z]+): (.+)$/.exec(text);
@@ -33,7 +33,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
       const asks = scene.asks ? scene.asks() : [];
       if (asks.length > 3) say(id, "more than three things to ask", asks.length);
       for (const ask of asks) {
-        if (!ask.who || !isAlive(ask.who)) say(id, "asks somebody who isn't there", ask.who);
+        if (!/^Ship: /.test(ask.answer) && (!ask.who || !isAlive(ask.who))) say(id, "asks somebody who isn't there", ask.who);
         const answers = ask.answer.split("\\n\\n");
         if (answers.length > 2 || ask.answer.split(/\\s+/).length > 44) say(id, "a long answer", ask.answer);
         if (!answers.some(part => line(id, part))) say(id, "an answer without a name", ask.answer);

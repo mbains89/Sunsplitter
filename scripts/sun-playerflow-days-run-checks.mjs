@@ -21,7 +21,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   const start = (seed, day) => { cancelCinematic(); Math.random = seededRandom(seed); if (!beginFreshCampaign({ persist: true, slot: 1, day })) wrong.push("did not start"); cancelCinematic(); };
   // Everything that was drawn: the flags of a new run, but for which telling it is, and then the secret.
   const ship = () => { const flags = { ...state.flags }; delete flags.telling; delete flags.round; drawSecret(); flags.secret = state.flags.secret; return JSON.stringify(flags, Object.keys(flags).sort()); };
-  const days = Array.from({ length: 30 }, (_, i) => runDay(new Date(2026, 11, 25 + i)));
+  const days = Array.from({ length: 60 }, (_, i) => runDay(new Date(2026, 11, 25 + i)));
 
   // A. and B.
   const ships = {}, seen = {};
@@ -34,7 +34,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     for (const key of ["aside", "secret", "matter", "annex_trouble", "blister_trouble"]) (seen[key] = seen[key] || {})[state.flags[key]] = 1;
     // the secret is still the same person when somebody else is already dead, and goes to the living when it can't be
     state.flags.side_long = "secret"; drawSecret(); // SUN-BIG-ORDERS-01: the secret takes turns with the other side stories
-    const who = state.flags.secret, other = SECRET_HOLDERS.find(k => k !== who);
+    seen.secret[state.flags.secret] = 1; const who = state.flags.secret, other = SECRET_HOLDERS.find(k => k !== who);
     delete state.flags.secret; kill(other, "test"); drawSecret(); if (state.flags.secret !== who) wrong.push(day + ": the secret moved");
     delete state.flags.secret; kill(who, "test"); drawSecret(); if (!state.flags.secret || !isAlive(state.flags.secret)) wrong.push(day + ": the dead keep the secret");
   }
@@ -46,7 +46,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // D.
   const ends = {};
   for (let seed = 1; seed <= 24; seed++) {
-    start(seed, days[seed % 30]); const rnd = seededRandom(seed * 77);
+    start(seed, days[seed % 60]); const rnd = seededRandom(seed * 77);
     document.getElementById("ending-title").textContent = "";
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
       const open = document.getElementById("choices").children.filter(b => !b.disabled && typeof b.onclick === "function");
@@ -54,9 +54,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       open[Math.floor(rnd() * open.length)].onclick(); cancelCinematic();
     }
     const title = document.getElementById("ending-title").textContent; if (!title) { wrong.push("no ending for " + seed); continue; } ends[title] = 1;
-    const said = "You flew the ship of " + runDayWords(days[seed % 30]) + ".";
+    const said = "You flew the ship of " + runDayWords(days[seed % 60]) + ".";
     if (!whatRemainsFacts().join(" ").includes(said)) wrong.push("What Remains leaves the day out");
-    if (endingCardFacts().day !== runDayWords(days[seed % 30])) wrong.push("the picture leaves the day out");
+    if (endingCardFacts().day !== runDayWords(days[seed % 60])) wrong.push("the picture leaves the day out");
   }
   start(5, days[0]);
   const raw = JSON.stringify(snapshotState());
@@ -73,9 +73,9 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     seen: Object.fromEntries(Object.entries(seen).map(([key, values]) => [key, Object.keys(values).length])) };
 })())`, 110_000));
 assert.deepEqual(out.wrong, []);
-assert.equal(out.ships, 30);
+assert.equal(out.ships, 60);
 assert.equal(out.usual, 12);
-// SUN-BIG-ORDERS-01: "none of them this time" counts as one of the ways now
-assert.deepEqual(out.seen, { aside: 6, secret: 3, matter: 4, annex_trouble: 4, blister_trouble: 4 });
+// SUN-BIG-ORDERS-01: "none of them this time" counts as one of the ways now. The secret is asked for on every day, so all five people have it on some day.
+assert.deepEqual(out.seen, { aside: 6, secret: 6, matter: 4, annex_trouble: 4, blister_trouble: 4 });
 assert(out.ends >= 2);
-console.log(`PASS sun-playerflow-days-run (30 days, 30 ships, 24 runs to ${out.ends} endings)`);
+console.log(`PASS sun-playerflow-days-run (60 days, 60 ships, 24 runs to ${out.ends} endings)`);

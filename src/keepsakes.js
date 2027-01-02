@@ -70,6 +70,16 @@ const KEEPSAKES = [
   ["roll", f => f.matter === "roll" && f.matter_end === "here", "A very long list of names. Somebody has said \"Here\" next to all of them."],
   ["house", f => f.matter === "dream" && f.matter_one === "drawn" && !!f.matter_end, "Some old charts that fit together into a house. There's one gap."],
   ["tooth", f => f.matter === "tooth" && !!f.matter_end, "A tooth in a jar. The label says COMMAND."],
+  // SUN-SHIP-MIND-TRIAL-01, src/ship-mind.js, and SUN-PAWS-TRIAL-01, src/paws.js
+  ["panel", f => !!f.mind_three && f.mind_three !== "cut", "A strip of paper from the panel by your bed. It says GOOD MORNING, and then your name."],
+  ["cutters", f => f.mind_three === "cut", "A pair of cutters, and ten centimeters of blue cable."],
+  ["collar", f => !!f.paws_name, "A very small collar. The tag says BERTH 212."],
+  // SUN-NICO-TRIAL-01, src/nico.js
+  ["spoonful", f => !!f.nico_end && f.nico_end !== "lost", "An empty peach tin, scraped very clean."],
+  ["peaches", f => f.nico_end === "lost", "A tin of peaches. Nobody has opened it."],
+  // SUN-GABRIEL-TRIAL-01, src/gabriel.js
+  ["lockup", f => !!f.gabriel_end && f.gabriel_end !== "dead", "The key to the lockup. Nobody has used it for months."],
+  ["bowl", f => f.gabriel_end === "dead", "A clean bowl, with one edge scraped by a slot in a door."],
   // SUN-CRISIS-BRANCHES-01, src/scenes-101.js
   ["scraper", f => f.breath_answer === "alone", "A scraper made out of a tray rail. It's worn down on one side."],
   ["rules", f => f.breath_answer === "oneroom", "A strip of tape. It says ONE LAMP. NO RUNNING."],

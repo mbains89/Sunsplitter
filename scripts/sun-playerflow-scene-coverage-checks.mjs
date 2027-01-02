@@ -51,7 +51,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
     const visits = {}, stuck = [], errors = [], before = new Set(${JSON.stringify(Object.keys(visits))});
     // Once the usual runs are done, the group that each missing scene belongs to ("suite" of suite_night), to be drawn and steered to.
     const wanted = ${JSON.stringify(runs >= MIN_RUNS ? [...new Set(unreachedNow().map(id => id.split("_")[0]))] : [])};
-    const drawn = () => { const f = state.flags; return [...String(f.lives_draw).split("-").filter(key => !sideWaits("life") || !SIDE_EARLY.life.includes(key)), ...String(f.course_marks).split("-").slice(0, 2), ...sidesOf(f)]; }; // SUN-BIG-ORDERS-01
+    const drawn = () => { const f = state.flags; return [...String(f.lives_draw).split("-").filter(key => !sideWaits("life") || !SIDE_EARLY.life.includes(key)), ...String(f.course_marks).split("-").slice(0, 2), ...sidesOf(f), ...(f.side_long === "two_men" ? ["two"] : [])]; }; // SUN-BIG-ORDERS-01
     const enabled = c => c && choiceIsOpen(c);
     for (let r = 0; r < ${CHUNK}; r++) {
       resetRunState();
@@ -59,7 +59,7 @@ for (let chunk = 0; chunk * CHUNK < MAX_RUNS; chunk++) {
       const aboard = () => rnd() < 0.7 && !(r % 2 && wanted.length);
       state.recovered.tomas = aboard(); state.recovered.jiro = aboard(); state.recovered.vess = aboard();
       if (r % 4 === 1) Object.assign(state.flags, { lives_was: "almost-eaten-half", own_was: drawnOrder(Object.values(OWN_STORIES).map(keys => keys[0])) }); // SUN-SLOW-BURN-01, SUN-OWN-STORY-01: half of those have been played before, and have the other stories
-      if (r % 8 === 3) state.flags.sides_was = "months"; // SUN-LATE-BOAT-PAYS-01: the second runs, below, are where Sela's card leads somewhere
+      if (r % 8 === 3) state.flags.sides_was = "months-nico"; // SUN-TWO-MEN-TRIAL-01: both men come only after a run with one of them; SUN-LATE-BOAT-PAYS-01: the second runs, below, are where Sela's card leads somewhere
       if (r % 2) drawEventOrder(); // as a real new run does, stops on the map included; the other half plays the written order
       for (let again = 0; r % 2 && wanted.length && again < 40 && !drawn().some(key => wanted.includes(key)); again++) drawEventOrder();
       if (r % 4 === 3) setBefore(BEFORE_KEYS[(r >> 2) % 4]); // SUN-COMMANDER-PAST-01: a quarter of them were somebody before
