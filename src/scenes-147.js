@@ -73,9 +73,9 @@ It goes well as far as the bend by the berths. There it jams, right across the c
     }
   },
 
-  // PRE: LIVES_BEATS.sofa_new | WRITES: sofa_new by choice | DEATH: none | IMAGE: REUSE images/tomas.jpg or images/jiro.jpg, whoever is on it
+  // PRE: LIVES_BEATS.sofa_new | WRITES: sofa_new by choice | DEATH: none | IMAGE: images/sofa_new.jpg, or REUSE images/tomas.jpg or images/jiro.jpg when it isn't those two
   sofa_new: {
-    get image() { return `images/${sofaNewcomer(state.flags.lives_next) || "tomas"}.jpg`; },
+    get image() { const who = sofaNewcomer(state.flags.lives_next) || "tomas"; return who === "tomas" && sofaElias() ? "images/sofa_new.jpg" : `images/${who}.jpg`; },
     onEnter: () => { const who = sofaNewcomer(state.flags.lives_next); if (!who || !isAlive(who)) return "lives_back"; },
     get text() {
       const elias = sofaElias();

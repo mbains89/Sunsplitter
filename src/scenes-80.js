@@ -412,9 +412,9 @@ Mira goes back to her console, with the yellow circle on it, and stands there wi
 
   // PRE: Jiro died when the Commander moved the shared line to Lena; Tomas and Lena living | WRITES: refusal and
   //   refusal_end by choice | DEATH: none
-  // IMAGE: REUSE images/tomas.jpg
+  // IMAGE: images/refuse_line.jpg
   refuse_line: {
-    image: "images/tomas.jpg",
+    image: "images/refuse_line.jpg",
     onEnter: () => { if (!livesCast("refuse_line")) return "lives_back"; },
     text: () => `Tomas is on the floor of the growing bay, putting drops in his eyes. He misses, and waters his ear.
 
@@ -437,9 +437,9 @@ Mira goes back to her console, with the yellow circle on it, and stands there wi
 
   // PRE: Lena and Elias were together and he died at Station B-four; Lena and Mira living | WRITES: refusal and
   //   refusal_end by choice | DEATH: none
-  // IMAGE: REUSE images/lena.jpg
+  // IMAGE: images/refuse_door.jpg
   refuse_door: {
-    image: "images/lena.jpg",
+    image: "images/refuse_door.jpg",
     onEnter: () => { if (!livesCast("refuse_door")) return "lives_back"; },
     text: `Mira has burned her hand, and Lena is dressing it. She does it properly. She does it without a word.
 

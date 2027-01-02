@@ -112,9 +112,9 @@ Behind her, on the other side of the hatch glass, is Amara. She has both hands o
   },
 
   // PRE: phrases, both living, late | WRITES: phrases_end by choice | DEATH: none
-  // Vess has known all along. IMAGE: REUSE images/quiet_amara.jpg
+  // Vess has known all along. IMAGE: images/phrases_late.jpg
   phrases_late: {
-    image: "images/quiet_amara.jpg",
+    image: "images/phrases_late.jpg",
     onEnter: () => { if (!livesCast("phrases_late")) return "lives_back"; },
     text: () => `${{
       played: `The greetings have got out. People say them at breakfast.`,

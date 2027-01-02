@@ -195,9 +195,9 @@ The speakers click. It asks again.`;
   },
 
   // PRE: tug "answered", at the vault face | WRITES: tug_end by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_2.jpg (people-free)
+  // IMAGE: images/tug_trunks.jpg (people-free)
   tug_trunks: {
-    image: "images/debris_field_2.jpg",
+    image: "images/tug_trunks.jpg",
     text: () => {
       let t = `Something has been catching up with the ship all week. It has a lamp on the front, and it is about the size of a door.`;
       if (isAlive("elias")) t += ` Elias has been following it back, through a gunsight, in shifts.`;
@@ -226,9 +226,9 @@ It comes into the lock by itself and settles, and puts out its lamp. There are t
   },
 
   // PRE: tug "shut", at the vault face | WRITES: tug_end by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // IMAGE: images/engine_walk.jpg (people-free)
   tug_tape: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/engine_walk.jpg",
     text: () => {
       const who = ["mira", "lena", "amara", "elias", "sela"].find(isAlive);
       let t = who === "mira" ? `"There's a camera on the loading arm," Mira says. "It's for insurance claims. I was looking at the elbow bearing." She has put a tablet down in front of you, with the picture stopped. "I've watched it once. I'd prefer not to do that again, so please hold it yourself."`

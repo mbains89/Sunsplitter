@@ -19,6 +19,7 @@ function livingQuarrel() {
     held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "It's come off my shelf, and it's signed. Don't come to me with a headache."` }]
   };
   if (isAlive("mira") && isAlive("elias")) return {
+    cage: true, // images/parts_cage.jpg, SUN-PICKED-PICTURES-03: the picture is of this quarrel, and of no other
     back: "Give way. Mira mends first, and signs afterward.",
     backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "It's a shelf now," he says. "I'll take it off my round."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
     hold: "Don't give way. Mira signs first, like anybody.",

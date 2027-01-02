@@ -63,7 +63,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/arc_future_3.jpg": ["mira", "jiro"],
     "images/power_crisis.jpg": ["mira"],
     "images/arc_living_3.jpg": ["tomas", "elias"],
-    "images/lead_together.jpg": ["elias", "amara"],
+    "images/lead_together.jpg": ["elias", "amara"], "images/lead_supper.jpg": ["elias", "amara"],
     "images/vault_sacrifice.jpg": ["mira", "elias"],
     "images/ship_interrupt_resolve.jpg": ["mira"]
   };
@@ -74,7 +74,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     "images/observation.jpg": "images/art_r2_observation_wreck.jpg",
     "images/vess_boarding.jpg": "images/art_r2_empty_berths.jpg",
     "images/medbay_dim.jpg": "images/medbay_dim_empty.jpg",
-    "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg",
+    "images/lead_together.jpg": "images/art_r2_observation_wreck.jpg", "images/lead_supper.jpg": "images/art_r2_observation_wreck.jpg",
     "images/act2_tether_truth.jpg": "images/art_r2_observation_wreck.jpg",
     "images/act3_reckoning_pattern.jpg": "images/observation_bridge_alt_2.jpg"
   };
@@ -120,7 +120,7 @@ const result = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
     ["act2_tether_truth", ["tomas"], ["tomas", "sela", "mira", "amara", "elias"], "images/art_r2_observation_wreck.jpg"],
     ["act3_reckoning_pattern", ["tomas"], ["tomas", "lena", "mira", "sela"], "images/observation_bridge_alt_2.jpg"]
   ]) {
-    const own = "images/" + id + ".jpg";
+    const own = id === "lead_together" ? "images/lead_supper.jpg" : "images/" + id + ".jpg";
     const board = () => { resetRunState(); for (const k of aboard) state.recovered[k] = true; };
     board();
     if (resolveSceneImage(id, scenes[id]) !== own) fallbackErrors.push(id + " no longer shows its own plate before Jiro is aboard");

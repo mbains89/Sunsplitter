@@ -122,9 +122,9 @@ registerScenes({
   },
 
   // PRE: landfall_window | WRITES: landfall_site | DEATH: none
-  // IMAGE: REUSE images/bridge_in_cloud.jpg (people-free: empty bridge, cloud at the windows)
+  // IMAGE: images/landfall_ground.jpg (people-free: empty bridge, cloud at the windows)
   landfall_ground: {
-    image: "images/bridge_in_cloud.jpg",
+    image: "images/landfall_ground.jpg",
     text: () => {
       const edge = state.flags.landfall_pass === "edge";
       const shelf = `a shelf of old rock, harder than the hull, and colder than the vault would like. Nothing there's going to melt under you. It isn't going to melt for you, either.\n\n`;

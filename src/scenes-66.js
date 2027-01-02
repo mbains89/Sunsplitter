@@ -125,9 +125,9 @@ When it has kept back just enough for itself, the tender lets go of the line. "R
     }
   },
 
-  // PRE: the stop is in reach | WRITES: relay, by choice | DEATH: none | IMAGE: REUSE observation_bridge_alt_3 (people-free)
+  // PRE: the stop is in reach | WRITES: relay, by choice | DEATH: none | IMAGE: stop_relay (people-free)
   stop_relay: {
-    image: "images/observation_bridge_alt_3.jpg",
+    image: "images/stop_relay.jpg",
     text: () => {
       let t = `It is a mail buoy. When a ship was out of range, its letters used to be left with one of these, and the next ship past would pick them up. It blinks once a minute to say that it is holding something.
 

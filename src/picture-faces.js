@@ -5,6 +5,12 @@
 // STATE WRITES: none.
 
 const PICTURE_FACES = {
+  // SUN-PICKED-PICTURES-03
+  almost_amara: [6, 30], amara_page: [7, 36], arc_future_1: [14, 39], bond_amara: [3, 32], breath_garden: [6, 28], cards_table: [21, 47],
+  amara_tea: [6, 29], parts_cage: [6, 35], phrases_late: [14, 36], your_voice: [6, 31],
+  // SUN-PICKED-PICTURES-02
+  words: [8, 31], sofa_new: [3, 59], jiro_second_chair: [16, 40], lander: [7, 32], book_bet: [18, 45], mugs: [8, 29], jar: [8, 36],
+  refuse_line: [6, 52], confession: [8, 53], history_elias: [6, 41], file_drawer: [5, 38], refuse_door: [11, 38], dose_late: [8, 58],
   // SUN-PICKED-PICTURES-01
   good_night_after: [16, 39], lander_crowd: [13, 43], mira_cuts_pipe: [17, 42], file_second: [10, 31], six_mugs: [13, 39],
   cold_water: [6, 27], pot_up: [8, 48], star: [5, 39], tune: [7, 30], noodles_jiro: [5, 39], half_second: [16, 38], coat_measure: [5, 45],
@@ -13,10 +19,10 @@ const PICTURE_FACES = {
   off_duty: [5, 37], lena_last_hour: [10, 32], tug_tree: [8, 34], drift_loose: [3, 22], good_night: [9, 37], blue: [4, 32], kettle_mira: [2, 38],
   amara_tomas_invitation: [19, 35], amara_growing_bay: [18, 28], mira_baths_slow: [26, 49],
   vess_amara_way_back: [27, 51], afterglow_amara_lamp: [27, 44],
-  act2_tether_dock: [4, 25], act2_tether_hand_elias: [19, 33], act2_tether_hand_mira: [13, 27], act2_tether_hand_sela: [17, 28],
-  act2_tether_lie: [31, 40], act2_tether_truth: [21, 42], act2_tether_vent: [18, 29], act3_lethal_elias_order: [17, 38],
+  act2_tether_dock: [4, 25], act2_tether_hand_elias: [6, 32], act2_tether_hand_mira: [13, 27], act2_tether_hand_sela: [17, 28],
+  act2_tether_lie: [12, 42], act2_tether_truth: [21, 42], act2_tether_vent: [18, 29], act3_lethal_elias_order: [17, 38],
   act3_lethal_mira_board: [19, 32], act3_lethal_mira_reserve: [23, 31], act3_lethal_tomas_cost: [21, 27], act3_reckoning_briefing: [13, 26],
-  act3_reckoning_burn_stale: [16, 29], act3_reckoning_burn_verified: [22, 34], act3_reckoning_cut: [8, 28], act3_reckoning_delay: [21, 32],
+  act3_reckoning_burn_stale: [16, 29], act3_reckoning_burn_verified: [8, 36], act3_reckoning_cut: [8, 28], act3_reckoning_delay: [21, 32],
   act3_reckoning_heading: [33, 45], act3_reckoning_pattern: [17, 32], afterglow_amara: [19, 28], afterglow_lena: [26, 44], afterglow_mira: [22, 33],
   afterglow_sela: [30, 44], afterglow_vess: [21, 36], lena_clock: [13, 32], amara_drill: [13, 32], aftermath_seal: [15, 27], aftermath_seal_holds: [14, 32], aftermath_seal_order: [15, 27],
   amara: [18, 41], amara_berths_list: [18, 33], amara_leak: [25, 40], amara_rear: [16, 28], amara_single_amber: [40, 51], amara_tomas_2: [22, 44],
@@ -29,7 +35,7 @@ const PICTURE_FACES = {
   custody_shared: [21, 36], cut_out: [40, 74], date_amara: [20, 28], date_lena: [25, 53], date_mira: [18, 31], date_sela: [17, 30], date_vess: [20, 34],
   elias: [14, 34], elias_amara_seal: [21, 35], elias_asks_ship: [26, 40], elias_sews_jacket: [17, 28], elias_waiting_hatch: [15, 32],
   empty_berths: [28, 35], evening_sela: [18, 36], half_after: [17, 32], hydroponics_amara: [21, 35], jiro: [20, 46], jiro_star_window: [17, 30],
-  jiro_vault_count: [12, 32], lead_prompt: [26, 38], lead_together: [13, 33], lena: [19, 41], lena_elias_medbay_lamp: [24, 53],
+  jiro_vault_count: [12, 32], lead_prompt: [26, 38], lead_together: [13, 33], lead_supper: [16, 42], lena: [19, 41], lena_elias_medbay_lamp: [24, 53],
   lena_star_bench: [13, 30], lena_star_window: [13, 29], lingerie_amara: [12, 26], lingerie_lena: [17, 30], lingerie_mira: [16, 28], lingerie_sela: [18, 28],
   lingerie_vess: [15, 29], locked_in: [12, 24], medbay_dim: [18, 33], medical_bay: [16, 33], mend_sela: [14, 32], mira: [19, 42],
   mira_arms_folded: [28, 44], mira_bunk_lamp: [26, 36], mira_rear: [23, 35], mira_shower: [28, 41], mira_thermal_cut: [21, 38],
@@ -38,14 +44,14 @@ const PICTURE_FACES = {
   offshift_jiro: [25, 39], offshift_lena: [19, 36], offshift_mira: [16, 31], offshift_sela: [29, 46], offshift_sela_lamp: [28, 46],
   offshift_tomas: [25, 44], offshift_tomas_r: [22, 35], offshift_vess: [20, 35], opening_blister: [20, 45], opening_count: [16, 30],
   opening_hands: [16, 30], opening_hatch: [16, 26], opening_keys: [10, 29], opening_listen: [21, 33], opening_names: [10, 49], opening_seeds: [24, 41],
-  pair_grudge_settle: [22, 29], power_crisis: [17, 29], pregnancy_amara: [14, 30], pregnancy_lena: [15, 29], pregnancy_mira: [15, 30],
+  pair_grudge_settle: [12, 32], power_crisis: [17, 29], pregnancy_amara: [14, 30], pregnancy_lena: [15, 29], pregnancy_mira: [15, 30],
   pregnancy_sela: [14, 32], pregnancy_vess: [19, 37], priority_ration: [24, 42], priority_repairs: [21, 34], private_stores: [35, 43],
-  prom_direct: [26, 33], prom_direct_break: [21, 33], prom_direct_keep: [30, 42], prom_line: [31, 56], prom_line_keep: [31, 56],
+  prom_direct: [26, 33], prom_direct_break: [21, 33], prom_direct_keep: [9, 36], prom_line: [9, 48], prom_line_keep: [31, 56],
   prom_make_elias: [22, 33], prom_make_lena: [6, 23], prom_make_tomas: [12, 22], prom_price: [34, 43], prom_price_break: [34, 43],
-  prom_price_keep: [34, 43], prom_r_tomas: [22, 35], prom_vent: [33, 46], prom_vent_break: [33, 46], prom_vent_keep: [33, 46], pursuit_amara: [24, 40],
+  prom_price_keep: [34, 43], prom_r_tomas: [22, 35], prom_vent: [33, 46], prom_vent_break: [33, 46], prom_vent_keep: [14, 33], pursuit_amara: [24, 40],
   pursuit_lena: [15, 30], pursuit_mira: [18, 34], pursuit_sela: [15, 30], quarrel_sela: [12, 27], quiet_amara: [24, 38], quiet_elias: [34, 47],
   quiet_mira: [16, 31], quiet_sela: [14, 32], quiet_tomas: [22, 35], quiet_tomas_2: [33, 50], rear_amara: [16, 28], rear_lena: [17, 30],
-  rear_mira: [23, 35], rear_sela: [22, 34], rear_vess: [18, 32], reckoning_pattern_three: [35, 45], records_changeorders: [24, 34],
+  rear_mira: [23, 35], rear_sela: [22, 34], rear_vess: [18, 32], reckoning_pattern_three: [11, 43], records_changeorders: [4, 33],
   records_changeorders_after: [26, 36], repairs_three: [11, 45], romance_amara_1: [21, 36], romance_amara_tomas: [28, 44], romance_lena_1: [28, 36],
   romance_mira_1: [26, 37], romance_sela_1: [24, 39], romance_vess_1: [16, 34], rourke: [17, 37], sela: [17, 40], sela_reads_names: [46, 52],
   sela_rear: [22, 34], sela_ritual: [28, 37], sela_vess_circles: [14, 51], ship_interrupt_resolve: [12, 33], shower_amara: [24, 41],
@@ -54,7 +60,7 @@ const PICTURE_FACES = {
   tomas_medbay_confession: [29, 43], tomas_reads_motion: [16, 43], tomas_vault_bolts: [20, 32], transmission: [13, 28], vault_opens: [19, 33],
   vault_reveal: [34, 43], vault_sacrifice: [13, 35], vent: [46, 60], vess: [23, 44], vess_amara_covering: [28, 41], vess_boarding: [14, 31],
   vess_cost: [17, 33], vess_intimate: [21, 30], vess_offer: [9, 31], vess_signal: [9, 33], vess_signal_2: [19, 43], vess_signal_3: [14, 27],
-  vess_transmission: [18, 33], vess_window_night: [30, 43], warmth_laughter: [25, 35], warmth_music: [25, 35], work_elias: [31, 44],
+  vess_transmission: [18, 33], vess_window_night: [30, 43], warmth_laughter: [26, 46], warmth_music: [25, 35], work_elias: [31, 44],
   work_jiro_nav: [22, 35]
 };
 function pictureFaces(src) { return PICTURE_FACES[String(src || "").split("/").pop().replace(/\.\w+$/, "")]; }
