@@ -463,9 +463,9 @@ Jiro: You won't tell anybody, will you?`;
     ]
   },
 
-  // PRE: lander answered | WRITES: lander_how by choice | DEATH: none | IMAGE: REUSE images/bond_jiro.jpg
+  // PRE: lander answered | WRITES: lander_how by choice | DEATH: none | IMAGE: images/lander_crowd.jpg
   lander_crowd: {
-    image: "images/bond_jiro.jpg",
+    image: "images/lander_crowd.jpg",
     onEnter: () => { if (!state.flags.lander || !isAlive("jiro") || bandBy("lander").length < 2 || bandLost("lander").length) return "lives_back"; },
     get text() {
       const by = bandBy("lander"), elias = by.includes("elias"), tomas = by.includes("tomas");

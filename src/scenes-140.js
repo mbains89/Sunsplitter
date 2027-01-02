@@ -34,9 +34,9 @@ function blueRemains(who) {
 
 registerScenes({
 
-  // PRE: LIVES_BEATS.blue | WRITES: blue by choice | DEATH: none | IMAGE: REUSE images/vess_signal_3.jpg
+  // PRE: LIVES_BEATS.blue | WRITES: blue by choice | DEATH: none | IMAGE: images/blue.jpg
   blue: {
-    image: "images/vess_signal_3.jpg",
+    image: "images/blue.jpg",
     onEnter: () => { if (!livesCast("blue")) return "lives_back"; bandMore(); if (state.crisisPath != null) state.flags.blue_late = true; },
     get text() {
       const open = toldAgain() ? `Vess is sitting on the deck of the relay bay with the lid of a crate on her knees. She doesn't see you.
@@ -73,9 +73,9 @@ You sit down on the other side of the lid. She thinks about whether to tell you 
     ]
   },
 
-  // PRE: LIVES_BEATS.blue_log | WRITES: blue_end by choice | DEATH: none | IMAGE: REUSE images/vess_transmission.jpg
+  // PRE: LIVES_BEATS.blue_log | WRITES: blue_end by choice | DEATH: none | IMAGE: images/blue_log.jpg
   blue_log: {
-    image: "images/vess_transmission.jpg",
+    image: "images/blue_log.jpg",
     onEnter: () => { if (!livesCast("blue_log") || !state.flags.blue) return "lives_back"; bandMore(); if (weekList("week_wait").length) state.flags.week_wait = weekJoin(weekList("week_wait").filter(who => who !== "vess")); },
     get text() {
       return `${state.flags.blue_late ? `You and Vess have played her game every night since.` : `You and Vess play her game every night now, on the deck of the relay bay, with the crate lid between you.`} She has beaten you every time but three. Before you, for six years, there was only Blue. Blue was Vess as well, playing the other side.

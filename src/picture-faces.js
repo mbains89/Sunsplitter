@@ -5,9 +5,15 @@
 // STATE WRITES: none.
 
 const PICTURE_FACES = {
+  // SUN-PICKED-PICTURES-01
+  good_night_after: [16, 39], lander_crowd: [13, 43], mira_cuts_pipe: [17, 42], file_second: [10, 31], six_mugs: [13, 39],
+  cold_water: [6, 27], pot_up: [8, 48], star: [5, 39], tune: [7, 30], noodles_jiro: [5, 39], half_second: [16, 38], coat_measure: [5, 45],
+  lena_folders: [13, 30], tomas_supper: [3, 40], mira_asleep: [17, 42], vess_and_mira: [10, 40], radio_first: [8, 38], drink_tomas: [4, 41],
+  lamp_on: [7, 31], triage_chart: [7, 37], wrestle_elias: [12, 41], sofa: [10, 31], pot: [5, 44], blue_log: [4, 29],
+  off_duty: [5, 37], lena_last_hour: [10, 32], tug_tree: [8, 34], drift_loose: [3, 22], good_night: [9, 37], blue: [4, 32], kettle_mira: [2, 38],
   amara_tomas_invitation: [19, 35], amara_growing_bay: [18, 28], mira_baths_slow: [26, 49],
   vess_amara_way_back: [27, 51], afterglow_amara_lamp: [27, 44],
-  act2_tether_dock: [18, 29], act2_tether_hand_elias: [19, 33], act2_tether_hand_mira: [13, 27], act2_tether_hand_sela: [17, 28],
+  act2_tether_dock: [4, 25], act2_tether_hand_elias: [19, 33], act2_tether_hand_mira: [13, 27], act2_tether_hand_sela: [17, 28],
   act2_tether_lie: [31, 40], act2_tether_truth: [21, 42], act2_tether_vent: [18, 29], act3_lethal_elias_order: [17, 38],
   act3_lethal_mira_board: [19, 32], act3_lethal_mira_reserve: [23, 31], act3_lethal_tomas_cost: [21, 27], act3_reckoning_briefing: [13, 26],
   act3_reckoning_burn_stale: [16, 29], act3_reckoning_burn_verified: [22, 34], act3_reckoning_cut: [8, 28], act3_reckoning_delay: [21, 32],
@@ -42,12 +48,12 @@ const PICTURE_FACES = {
   rear_mira: [23, 35], rear_sela: [22, 34], rear_vess: [18, 32], reckoning_pattern_three: [35, 45], records_changeorders: [24, 34],
   records_changeorders_after: [26, 36], repairs_three: [11, 45], romance_amara_1: [21, 36], romance_amara_tomas: [28, 44], romance_lena_1: [28, 36],
   romance_mira_1: [26, 37], romance_sela_1: [24, 39], romance_vess_1: [16, 34], rourke: [17, 37], sela: [17, 40], sela_reads_names: [46, 52],
-  sela_rear: [22, 34], sela_ritual: [28, 37], sela_vess_circles: [14, 51], ship_interrupt_resolve: [22, 32], shower_amara: [24, 41],
+  sela_rear: [22, 34], sela_ritual: [28, 37], sela_vess_circles: [14, 51], ship_interrupt_resolve: [12, 33], shower_amara: [24, 41],
   shower_lena: [20, 35], shower_mira: [28, 41], shower_sela: [19, 35], shower_vess: [26, 39], sofa_out: [12, 24], status_roll: [20, 32],
   sun_drawing_adult: [40, 47], sun_payoff: [5, 28], tether_dock_ruined: [9, 27], tomas: [18, 41], tomas_break: [12, 28],
   tomas_medbay_confession: [29, 43], tomas_reads_motion: [16, 43], tomas_vault_bolts: [20, 32], transmission: [13, 28], vault_opens: [19, 33],
-  vault_reveal: [34, 43], vault_sacrifice: [13, 35], vent: [46, 60], vess: [23, 44], vess_amara_covering: [28, 41], vess_boarding: [21, 32],
-  vess_cost: [17, 33], vess_intimate: [21, 30], vess_offer: [31, 43], vess_signal: [9, 33], vess_signal_2: [19, 43], vess_signal_3: [14, 27],
+  vault_reveal: [34, 43], vault_sacrifice: [13, 35], vent: [46, 60], vess: [23, 44], vess_amara_covering: [28, 41], vess_boarding: [14, 31],
+  vess_cost: [17, 33], vess_intimate: [21, 30], vess_offer: [9, 31], vess_signal: [9, 33], vess_signal_2: [19, 43], vess_signal_3: [14, 27],
   vess_transmission: [18, 33], vess_window_night: [30, 43], warmth_laughter: [25, 35], warmth_music: [25, 35], work_elias: [31, 44],
   work_jiro_nav: [22, 35]
 };

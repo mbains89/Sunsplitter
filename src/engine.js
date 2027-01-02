@@ -1953,7 +1953,7 @@ function resolveSceneImageUngated(id, scene) {
   // still use the existing guards below. No story object or save format changes.
   const eventArt = {
     silence: "images/covered_body.jpg",
-    offshift_lena: "images/prom_make_lena.jpg", // SUN-BETTER-PICTURES-01: no patient at a private talk
+    offshift_lena: "images/lena_folders.jpg", // SUN-PICKED-PICTURES-01
     breath_blacksleep: "images/medbay_dim.jpg",
     // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff is retired (its text opens final_choice, which keeps
     // images/final_choice.jpg); the corridor_pressure_4 alias went with it.
@@ -2305,6 +2305,18 @@ const PLATE_FACES = {
   "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
   "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
   "images/lena_clock.jpg": ["lena"], "images/amara_drill.jpg": ["amara"], // SUN-GPT-PICTURES-13
+  // SUN-PICKED-PICTURES-01: each made for its own scene.
+  "images/lander_crowd.jpg": ["jiro"], "images/file_second.jpg": ["elias"], "images/pot_up.jpg": ["tomas"],
+  "images/star.jpg": ["jiro"], "images/noodles_jiro.jpg": ["jiro"], "images/half_second.jpg": ["mira", "jiro"],
+  "images/coat_measure.jpg": ["elias"], "images/tomas_supper.jpg": ["tomas"], "images/vess_and_mira.jpg": ["vess", "mira"],
+  "images/drink_tomas.jpg": ["tomas"], "images/lamp_on.jpg": ["elias"], "images/triage_chart.jpg": ["tomas", "lena"],
+  "images/wrestle_elias.jpg": ["elias"], "images/sofa.jpg": ["elias"], "images/pot.jpg": ["tomas"],
+  "images/off_duty.jpg": ["elias"], "images/good_night_after.jpg": ["vess"], "images/six_mugs.jpg": ["vess"],
+  "images/radio_first.jpg": ["vess"], "images/blue_log.jpg": ["vess"], "images/good_night.jpg": ["vess"],
+  "images/blue.jpg": ["vess"], "images/mira_cuts_pipe.jpg": ["mira"], "images/cold_water.jpg": ["mira"],
+  "images/tune.jpg": ["mira"], "images/mira_asleep.jpg": ["mira"], "images/kettle_mira.jpg": ["mira"],
+  "images/tug_tree.jpg": ["amara"],
+  "images/drift_loose.jpg": ["amara"], "images/lena_folders.jpg": ["lena"], "images/lena_last_hour.jpg": ["lena"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2370,7 +2382,12 @@ const PLATE_FACE_FALLBACK = {
   "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
   "images/tap_flood.jpg": "images/after_supper_cold.jpg",
   "images/aftermath_lena.jpg": "images/observation_reckon.jpg", // SUN-GPT-PICTURES-11
-  "images/lena_clock.jpg": "images/medbay_dim_empty.jpg", "images/amara_drill.jpg": "images/corridor_variant_3.jpg" // SUN-GPT-PICTURES-13
+  "images/lena_clock.jpg": "images/medbay_dim_empty.jpg", "images/amara_drill.jpg": "images/corridor_variant_3.jpg", // SUN-GPT-PICTURES-13
+  // SUN-PICKED-PICTURES-01: what the scene showed before, where somebody in the new picture can be missing.
+  "images/tug_tree.jpg": "images/hydroponics.jpg",
+  "images/triage_chart.jpg": "images/medbay_dim_empty.jpg",
+  "images/lena_folders.jpg": "images/medbay_dim_empty.jpg",
+  "images/mira_cuts_pipe.jpg": "images/corridor_pressure_3.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];

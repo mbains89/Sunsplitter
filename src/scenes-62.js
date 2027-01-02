@@ -141,9 +141,9 @@ It needs the Commander's initials.`,
   },
 
   // PRE: drift_bell | WRITES: drift by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: images/drift_loose.jpg (people-free)
   drift_loose: {
-    image: "images/corridor_variant_3.jpg",
+    image: "images/drift_loose.jpg",
     text: () => {
       const lines = Object.keys(DRIFT_FIRST).filter(isAlive).map(who => who === "mira" && pressHands("mira") ? DRIFT_MIRA_HANDS : DRIFT_FIRST[who]);
       return [`They've stopped the ship turning, so for an hour nobody weighs anything. The hum that you'd stopped hearing runs down the scale and goes out. Your stomach lifts. Then the rest of you does.`, ...lines,
@@ -207,9 +207,9 @@ It needs the Commander's initials.`,
   },
 
   // PRE: Jiro or Sela living | WRITES: small trust | DEATH: none
-  // IMAGE: REUSE images/art_r2_observation_wreck.jpg (people-free)
+  // IMAGE: images/drift_blister.jpg (people-free)
   drift_blister: {
-    image: "images/art_r2_observation_wreck.jpg",
+    image: "images/drift_blister.jpg",
     onEnter: () => { if (!isAlive("jiro") && !isAlive("sela")) return "act3_spine_next"; },
     text: () => {
       let t = `Most days they go round. You look out of that glass and the stars wheel by, one turn and then another, until you learn to look at something else.\n\nThey have stopped. Each of them is exactly where it is.`;

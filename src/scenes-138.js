@@ -83,9 +83,9 @@ registerScenes({
 
   // ═══ Mira ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.tune | WRITES: tune by choice | DEATH: none | IMAGE: REUSE images/records_changeorders.jpg
+  // PRE: LIVES_BEATS.tune | WRITES: tune by choice | DEATH: none | IMAGE: images/tune.jpg
   tune: {
-    image: "images/records_changeorders.jpg",
+    image: "images/tune.jpg",
     onEnter: () => herStart("tune"),
     get text() {
       if (toldAgain()) return `"Sit there," says Mira. "Don't look at me. Look at this."
