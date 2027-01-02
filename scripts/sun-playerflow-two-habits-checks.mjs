@@ -29,7 +29,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     }
     if (was) state.flags.orders = was; else delete state.flags.orders;
   } };
-  for (let run = 0; run < 66; run++) {
+  for (let run = 0; run < 88; run++) {
     const two = habitValues().filter(v => v.includes("-"))[run % 15], off = run % 11 === 10; beginFreshCampaign({ persist: false, habits: off ? "" : two }); if (off && state.flags.habits) r.errors.push("habits that nobody ticked");
     const mine = off ? [] : two.split("-"), seen = new Set(); if (!off && state.flags.habits !== two) r.errors.push("lost " + two); for (const k of mine) r.runs[k] = (r.runs[k] || 0) + 1;
     for (let i = 0; i < 400; i++) {

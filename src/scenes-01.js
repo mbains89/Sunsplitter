@@ -134,7 +134,7 @@ registerScenes({
         loop: ` The loop that got the coolant is holding. Nothing else down there is.`,
         medical: ` The secondary loop went first. The coolant that it needed is in Lena's sterile field.`,
         split: ` The secondary loop went first. It was running on half a tank.`
-      }[f.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)}${f.priority === "ration" ? ` They've been on short rations for two days, in there as well. They haven't got as much to last on.` : ``}`.trim();
+      }[f.coolant] || ``}${ringWhyText(`It had been off for some time before anybody knew. You'd let the long duct sing, and you can't hear anything behind it.`, `It's dark in there, too. That was one of the lamps that you had cut.`)}${f.priority === "ration" ? ` Everybody has been on short rations for two days, and so have they. They haven't got as much to last on.` : ``}`.trim();
       if (why) t += `\n\n${why}`;
       if (torchInside()) t += `\n\nMira: I can vent the section, and nobody out here gets hurt. I can't cut them out. My torch is in there with them. Sela took it this morning, to open a tin of paint.`; // SUN-OTHER-SIDE-01
       else if (mira) t += f.priority === "repairs" ? `\n\nMira: We did those seals early, and that gives us a few minutes. I can vent the section, or I can try to cut them out. The cut isn't as likely to spread as it would have been.`

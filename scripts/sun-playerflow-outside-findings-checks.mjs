@@ -62,6 +62,15 @@ const out = run(`
   // Forgetting that fails can be tried again, and an imported run's chapter starts from what it has.
   localStorage.setItem(SHIP_MEMORY_KEY, JSON.stringify({ ...shipMemoryEmpty(), runs: 3 })); shipMemoryRead(); const real = localStorage.removeItem; localStorage.removeItem = () => { throw new Error("no"); }; shipMemoryForget(); localStorage.removeItem = real; r.forget = shipMemoryRead().runs; shipMemoryForget();
   start({ chapter: 3, chapter_from: 40 }); chapterGate("corridor", {}); r.chapter = state.flags.chapter_from;
+  // SUN-OUTSIDE-FINDINGS-05. An order's price in embryos is what will be left, and letting Lena say no is never too dear.
+  start(); Object.assign(state, { embryos: 100 }); const price = by => formatEffectsHtml({ embryos: by }).replace(/<[^>]*>/g, "").trim(); r.price = [price(-28)]; state.embryos = 5; r.price.push(price(-28));
+  aboard({ telling: "b", round: "2", orders: "big", events: state.flags.events }); drawEventOrder(); Object.assign(state.flags, { telling: "b", round: "2", orders: "big" }); state.cohesion = 3; r.no = [lenaSaysNo(), weighedChoices("act3_lethal_lena_clock", lenaSaysNoChoices()).filter(choiceIsOpen).some(c => c.flag.alarm_lena === "hers")];
+  // The baths that gave their pumps away were opened all the same.
+  const key = ROOM_KEYS.filter(k => k !== "baths").slice(0, 4).concat("baths"); start({ rooms_draw: ROOM_KEYS.filter(k => key.includes(k)).join("-"), rooms_stop: "1", rooms_fixed: "baths", given: "baths" }); r.baths = [whatRemainsRoomsFact(), roomsFinalLine()];
+  // Nobody that you went out with says that you walked past. A wrong turn isn't offered twice. Everybody is at the two suppers.
+  start({ crisis: "cut", date_mira: "x" }); state.romance.lena = true; Object.assign(state.affinity, { lena: 80, mira: 0, elias: 0 }); Object.assign(state.trust, { mira: 20, elias: 20 }); r.passed = [relationshipDebtors().includes("mira"), debtPassedBy().includes("mira"), debtPassedBy().includes("elias")];
+  start({ duct_rule: "warm", duct_step: "2", duct_wrong: "0" }); const ways = () => scenes.duct_fork.choices; const wrong = ways().find(c => c.flag.duct_wrong); Object.assign(state.flags, wrong.flag); r.duct = [ways().length, ways().some(c => c.text === wrong.text), ways().some(c => c.next === "duct_stuck")]; state.flags.duct_wrong = "1"; r.duct.push(ways().length);
+  aboard({}, [], "jiro", "vess"); state.cohesion = 20; r.supper = [/Mira and Vess are eating in the doorway/.test(say("last_plates")), sceneHead("last_plates").title]; kill("elias", "x"); r.supper.push(/stop talking/.test(say("last_plates"))); state.cohesion = 60; r.supper.push(sceneHead("last_plates").title);
   return r;`);
 assert.deepEqual(out.link, [true, true], "an older ship link gives the same ship");
 assert.deepEqual(out.orders, ["aftermath", "rounds", "act3_reckoning_cut", "act2_tether_rush", "breath_hub"].map(id => "order in " + id));
@@ -77,4 +86,8 @@ assert.deepEqual(out.late, [true, true]); assert.ok(out.never.every(Boolean), "a
 assert.deepEqual(out.meal, ["images/hydroponics.jpg", "images/tomas_bare_racks.jpg", "images/dark_bay.jpg"]); assert.match(out.over, /That stopped/); assert.deepEqual(out.away, [true, null]);
 assert.deepEqual(out.named, [true, true, true, false, true]); assert.equal(out.trace[0], "galley"); assert.match(out.trace[1], /elbow/); assert.match(out.trace[2], /elbow/); assert.equal(out.worn, 4);
 assert.equal(out.forget, 3); assert.equal(out.chapter, 0);
+assert.deepEqual(out.price, ["-28% Embryos (72% left)", "-5% Embryos (all that's left)"]); assert.deepEqual(out.no, [true, true]);
+assert.match(out.baths[0], /^You opened the baths, and left .* shut\. Later you took the pumps out/); assert.match(out.baths[1], /the other four rooms are still shut/);
+assert.deepEqual(out.passed, [true, false, true]); assert.deepEqual(out.duct, [2, false, true, 3]);
+assert.deepEqual(out.supper, [true, "There are two suppers, and a plate for you at both", false, "Nobody will say what's wrong"]);
 console.log("outside findings: ok");

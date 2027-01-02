@@ -163,7 +163,7 @@ function lenaSaysNoChoices() {
       effects: { supplies: -5, cohesion: -3 }, requires: { supplies: { min: 5 }, cohesion: { min: 3 } }, aliveAll: ["lena", pupil], trust: { lena: 5, [pupil]: 3 } }] : []),
     { text: "Say all right. Run it off the vault, and tell her afterward.", flag: { said_lena: "power", alarm_lena: "vault" }, next: "act3_lethal_lena_power",
       effects: { embryos: -10 }, requires: { embryos: { min: 10 } }, alive: "lena", trust: { lena: -5 } },
-    { text: "\"All right. It's your no.\" Stay with her until the end of the watch.", flag: { alarm_lena: "hers" }, next: "act3_lethal_lena_end", alive: "lena" }
+    { text: "\"All right. It's your no.\" Stay with her until the end of the watch.", flag: { alarm_lena: "hers" }, next: "act3_lethal_lena_end", alive: "lena", least: true } // it's hers to say, whatever the ship can pay
   ];
   return [...list.slice(0, -1), ...lenaOpinionChoices(list), ...list.slice(-1)]; // SUN-OPINIONS-02
 }

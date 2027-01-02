@@ -70,7 +70,8 @@ Mira: It won't carry both. The other goes on the old line, at part power. Which 
 function fuseChoices(choices) {
   if (!isAlive("mira")) return choices;
   return saidOtherwise(choices, [
-    { text: "BERTHS. People will be warmer, and a few of the embryos won't last." },
+    { text: "BERTHS. People will be warmer, and a few of the embryos won't last.",
+      reply: [{ who: "mira", text: `You push it in, and something behind the wall starts to hum. "That's twelve percent of the vault's power," says Mira. "It'll cost some of the embryos. I'll put the number up every day."` }, { who: "lena", text: `Behind you, Lena breathes out.` }] },
     { text: "VAULT. Nothing in it is lost, and the berths stay cold, and everybody will know why." },
     { text: "Both. Have her make a second fuse, out of the stores.",
       reply: [{ who: "mira", text: `Mira makes it out of a door hinge and the copper from six good radios. It goes in next to the other one, and it hums. "That holds until it doesn't," she says. "I'll tell you which week. I won't be early."` }] }

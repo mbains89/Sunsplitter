@@ -1884,7 +1884,7 @@ function formatEffectsHtml(effects, vault) {
     // Show the real applied delta (honest); if clamp truncated, note it
     let note = "";
     if (applied !== v) note = v < 0 ? " (all that's left)" : " (all it can take)";
-    if (k === "embryos") note += ` (now ${cur}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
+    if (k === "embryos" && applied === v) note = v < 0 ? ` (${cur + applied}% left)` : ` (up to ${cur + applied}%)`; // SUN-CLEAN-LOOK-01: that number isn't on the bar at the top
     parts.push(`<span class="${cls}">${sign}${applied}${k === "embryos" ? "%" : ""} ${labels[k]}${note}</span>`);
   }
   if (vault) parts.push(`<span>${state.embryos}% of the embryos are alive</span>`);

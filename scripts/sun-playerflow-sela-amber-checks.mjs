@@ -44,7 +44,7 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   // The vow lands inside prom_price; the key is named in custody_shared; choices unchanged.
   const price = (partner, cost) => { fresh(); state.promises.sela = "made"; if (partner) state.romance.sela = true; if (cost) state.flags.pursuit_sela_cost = cost; showScene("prom_price"); return { scene: state.scene, text: story(), choices: scenes.prom_price.choices.map(c => c.text + ">" + c.next) }; };
   row.price = { vow: price(true, "vow"), privateVow: price(true, "private_vow"), unpursued: price(true, null), other: price(false, "vow") };
-  const key = (partner) => { fresh(); if (partner) state.romance.sela = true; showScene("custody_shared"); return { text: story(), choices: scenes.custody_shared.choices.map(c => c.text + ">" + c.next) }; };
+  const key = (partner) => { fresh(); if (partner) state.romance.sela = true; showScene("custody_shared"); return { text: story() + JSON.stringify(scenes.custody_shared.choices[0].reply || ""), choices: scenes.custody_shared.choices.map(c => c.text + ">" + c.next) }; };
   row.key = { partner: key(true), other: key(false) };
   // Ending footer and the Yellow Circle text.
   const footer = (setup) => { fresh(); state.romance.sela = true; setup(); state.integrity = 70; state.cohesion = 30; state.supplies = 50; resolveEnding(); if (typeof finishCinematic === "function" && currentCinematic) finishCinematic(); return { title: document.getElementById("ending-title").textContent, text: document.getElementById("ending-text").textContent }; };

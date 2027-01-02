@@ -91,7 +91,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (const rule of DUCT_RULES) for (const o of [{}, { dead: ["mira", "amara"] }, { dead: ALL.slice(0, 5), stats: { supplies: 0, cohesion: 0, integrity: 0, embryos: 0 } }]) {
     const go = trail => { start("hum", o); delete state.flags.locker_code; Object.assign(state.flags, { duct_rule: rule, act1_now: "hum", act1_left: "seal" }); document.getElementById("choices").children = []; showScene("seal_or_food");
       if (state.scene !== "duct_noise") { errors.push("no noise, at " + state.scene); return; } let wrong = 0, right = 0;
-      for (const n of trail) { if (state.scene === "duct_fork") DUCT_FORKS[ductStep() - 1].ways[n][0] === rule ? right++ : wrong++;
+      for (const n of trail) { if (state.scene === "duct_fork") DUCT_FORKS[ductStep() - 1].ways.find(way => way[1] === list()[n].text)[0] === rule ? right++ : wrong++;
         pick(list()[n]); visits++; const at = state.scene;
         if (at === "duct_found" && (right !== 3 || wrong > 1) || at === "duct_stuck" && wrong !== 2) errors.push(at + " after " + right + " right and " + wrong + " wrong"); }
       if (trail.length) resumes();

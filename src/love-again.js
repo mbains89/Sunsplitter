@@ -366,7 +366,7 @@ She wipes her hand down your sleeve. Some of the number comes off on you. "Now y
 
 There isn't any floor inside. There's a bed. It's every spare bunk on the deck, pushed up together from wall to wall, and strapped at the corners. ${whatRemainsJoinNames(all)} are sitting along the edge of it, like people outside an office.
 
-"We didn't ask you," says ${crew[all[0]].first}, "because you'd have said that it was too much trouble."
+${all[0] === "sela" ? `"We did not ask you," says Sela, "because you would have said that it was too much trouble."` : `"We didn't ask you," says ${crew[all[0]].first}, "because you'd have said that it was too much trouble."`}
 
 ${all.map(who => ({
     lena: `"My back's been bad since the launch," says Lena. "I'm prescribing this. It's the only thing left in the cupboard that works."`,
