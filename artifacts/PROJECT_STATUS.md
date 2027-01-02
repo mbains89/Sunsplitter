@@ -31,6 +31,7 @@ Finished work goes into the work branch and waits here for the update after .56.
 |---|---|---|
 | this PR | SUN-SHORT-STATUS-01 | **No new lock.** Nothing the player sees. This page is one short page again, and `verify` says so when it grows past 16,000 characters |
 | this PR | SUN-OUTSIDE-FINDINGS-01 | **No new lock.** Seven unclear places that GPT and Gemini found, mended in a few words in every telling: why the lower ring can't be left and where its back hatch is, the way out through a hatch a foot wide, what the restart package is, the day in medbay before "the alarm is over", Mira's "six of us", and the button that asks Elias about his file. Calls 5000 to 5006 |
+| this PR | SUN-FOLD-REPORTS-01 | **No new lock.** On the way to fetch Jiro, "Go now, on the old numbers" and "Hear Tomas out first" no longer open a screen that only reports the burn. The report is the answer to the order, read on that screen's picture (Manraj, board q290). Runs saved before the shorter runs keep both screens. Calls 5020 to 5022 |
 
 ## Where to look
 
