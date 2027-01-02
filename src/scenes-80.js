@@ -370,7 +370,7 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
 
 "I was going to put it to you tonight," she says. "There's a procedure." She turns her head. "That was my death, Elias, and I had it in order."
 
-"Eight packs," says Elias. "You put me on the doors, Commander. Stores is a door. I'd sooner you had me up for it than ask you and hear no."`;
+"Eight packs," says Elias. "${state.flags.elias_power === "limited" ? "I'm meant to ask you first, Commander. I didn't." : "You put me on the doors, Commander. Stores is a door."} I'd sooner you had me up for it than ask you and hear no."`;
       if (state.flags.vault_sacrifice === "future") t += `\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
       // SUN-THIRD-READING-01: the second key, in a run that opened with it (src/scenes-39.js).
       if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. It's for a different cupboard. It was meant to stop the same thing.`;

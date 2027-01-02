@@ -324,6 +324,7 @@ function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
   turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-FEATURE-SEAMS-01, src/turn.js)
   turnLost = 0; // and so is the number that waited for its words
+  journalNow = journalSeen = null; // the journal, too: what was old in that run isn't new in this one (src/journal.js)
   leftInOpening = null;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
@@ -790,7 +791,8 @@ function commitImportedSave(raw, slot) {
   const hadOriginal = keys.some(key => originals[key] !== null);
   let priorRaw = null;
   try {
-    priorRaw = readRawSave(slot);
+    // A first save that was cut short is all that the slot has: it's kept as the way back until the import is in.
+    priorRaw = readRawSave(slot) || originals[slotKeys.live];
     putSaveBytes(slotKeys.staging, raw);
     if (localStorage.getItem(slotKeys.staging) !== raw || !validRawSnapshot(raw)) throw new Error("staging verification failed");
     if (validRawSnapshot(priorRaw)) {
@@ -1089,6 +1091,7 @@ function saveSlotTakenElsewhere(slot) {
   const current = readRawSave(slot);
   if (current === seen) return false;
   if (!validRawSnapshot(current)) {
+    if (!hasSave(slot) && slotMidSaveElsewhere(slot)) return true; // the other tab is halfway through its save: it isn't a newer version
     const bytes = unreadableSaveRaw(slot);
     if (!bytes || bytes === seen) return false;
     saveSlotTaken[slot] = "newer";
@@ -1340,6 +1343,7 @@ function persistSave(opts) {
   const retireLegacy = !!opts.retireLegacy && !!slotKeys.legacy;
   const snap = snapshotState();
   let previousRaw = null;
+  let keptBacklog = null;
   let previousValid = false;
   let liveBefore = null;
   let previousLegacyRaw = null;
@@ -1390,6 +1394,7 @@ function persistSave(opts) {
   try {
     // L-062: the slot's backlog never takes the room this transaction needs; it is written again,
     // bound to the new save, once the save has verified.
+    keptBacklog = backlogRaw(slot);
     backlogClear(slot);
     // Stage and verify before touching the live slot. If a prior slot exists,
     // preserve its exact bytes until the replacement has also verified.
@@ -1449,6 +1454,7 @@ function persistSave(opts) {
     // new run keeps what this tab held before: it did not take the slot.
     if (guarded) saveSlotSeen[slot] = saveSlotBytesNow(slot);
     remarkNewRunSlot(slot);
+    if (priorRecoverable) backlogPutBack(slot, keptBacklog); // it belongs to the save that is still there
     reportSaveWriteFailure(silent, priorRecoverable);
     updateMetaSaveHint();
     return false;

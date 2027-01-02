@@ -128,7 +128,7 @@ ${firstSaid( // SUN-CALLBACKS-01, SUN-DEATH-REACTIONS-01: the ring's dead, and t
         table.length && `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves.\n\n`,
         leftSignTomasLine())}Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me.
 
-${tomasAsks(name => `Tomas: ${name} wanted to know if you'd come for us, if it was us or the vault. I said that ${state.promises.tomas === "made" ? "you'd promised me. Then I lay awake as well" : "you would. I said it as if I'd asked"}.`,
+${tomasAsks(name => `Tomas: ${name} wanted to know if you'd come for us, if it was us or the vault. I said that ${state.promises.tomas === "made" ? "you'd promised me. Then I lay awake" : "you would. I said it as if I'd asked"}.`,
   `Tomas: There's only me now to lie awake over it. If it was me or the vault, would you come? I've been telling myself that you would.`)}
 
 Tomas: ${state.promises.tomas === "made" ? "So I'm asking again. Is it still true?" : "So I'm asking now. Is it true, what I said?"}`;

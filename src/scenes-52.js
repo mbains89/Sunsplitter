@@ -140,7 +140,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
       t += {
         stopped: `Tomas: Rourke. It says: Treatment stopped, by order. I wasn't here to be asked about that. I keep a list as well, and he goes on it, by name.
 
-Lena: He had a chest full of the docking ring. He'd had the last of the stabilizers already. The order changed when he died. He'd have died all the same.`,
+Lena: He had a chest full of the docking ring. The order changed when he died. He'd have died all the same.`,
         stayed: `Tomas: It says that somebody sat with him. That's the first thing I've seen on this ship that I'd have done myself. I keep a list as well, and he goes on it, by name.
 
 Lena: He had a chest full of the docking ring. He was lost when I first looked at him. Somebody sat down, and I was glad of it, and it isn't medical.`,

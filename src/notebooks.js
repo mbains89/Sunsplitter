@@ -89,7 +89,7 @@ const NOTEBOOKS = {
       [c => c.f.crisis === "lent", `Lower ring. 1 wall, cut from the inside, by somebody who'd used my torch on 1 tin. The edges are straighter than mine. I measured them twice.`],
       [c => c.f.crisis === "self", `The Commander went into the lower ring, and I had the pumps. I've got all of the readings. There's a stretch of 40 seconds where I didn't take any.`]],
     [[c => c.f.vault_sacrifice === "living", `Vault draw is down, and the bunks are up by 4 degrees. I posted the figure. Somebody drew a smile on it, and somebody else rubbed it off.`],
-      [c => c.f.vault_sacrifice === "behind", `Vault at full. Ring at minus 9. Gap at 31. All that heat was going to waste, and I walked past it for a month. I've written down the month.`],
+      [c => c.f.vault_sacrifice === "behind", `Vault at full. Ring at minus 9. Gap at 31. All that heat was going to waste, and I walked past it for weeks. I've written down how many.`],
       [c => c.f.vault_sacrifice === "future", `Vault at full. I've moved the return pipe so that it runs behind the bunks. That wasn't in the order. It wasn't not in it.`],
       [c => c.f.vault_sacrifice === "split", `Power split. I had to build the thing that splits it. It hums. I've told people that it's meant to.`]],
     [[c => c.broken, `1 promise, past its tolerance. I've tied a red tag on it.`],

@@ -18,7 +18,7 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
+    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : f.vault_sacrifice === "living" ? ` That was before you burned the restart package.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
 
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. We can't see his air gauge.`
       : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know. I'd go now.`
@@ -114,7 +114,7 @@ Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on
 Lena: That'll be me. ${firstSaid(
       state.romance.lena && `If you do anything, do it because you need a doctor. Don't do it because of the ${state.pursuit.lena ? "nights" : "night"}.`,
       f.lena_authority === true && `You said that you'd never ask me to explain one.`,
-      f.lena_authority === false && `Every major intervention. It's your rule. Sign there, please, and don't read it out.`,
+      f.lena_authority === false && `Every major intervention. It's your rule. Sign the slate, please, and don't read it out.`,
       f.lena_regen && `The last regenerative bought me months. These were the months.`,
       `I set that limit high, so that it'd be a surprise.`)}`; // SUN-FEWER-TAPS-01
     t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit that'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
@@ -329,7 +329,7 @@ It's all paper in there, hung up on a wire, like washing: where he was, every fo
     let t = `Jiro has stood a lamp on the floor, in the dark. That's the ship, to inside forty kilometers. He walks away from it, ${f.planet === "deferred" ? `to the planet that you'd said could wait.` : f.planet !== "committed" ? `to a planet, ice over rock, that doesn't belong to any star.` : `to your planet. It has opening hours now.`}
 
 Jiro: The window opens on day one hundred and eighty-one, and it closes on day one hundred and eighty-four, counting from the breach. ${f.planet ? `Not fourteen months. ` : ``}${f.margin_spent_extra ? `We waited a day, so it's narrower now.` : `There's one go at it.`}`;
-    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault.${f.crisis === "vent" ? `\n\nJiro: The six have to do it the second you say so. Since the lower ring, they don't. So we can't go down.` : f.vault_sacrifice === "living" ? ` We don't have most of a vault.` : ` I'd like somebody else to remember the ten, in case I don't.`}`;
+    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, over a third of a hull, and two thirds of a vault.${f.crisis === "vent" ? `\n\nJiro: The six have to do it the second you say so. Since the lower ring, they don't. So we can't go down.` : f.vault_sacrifice === "living" ? ` And we'd want the restart package, and we burned it.` : ` I'd like somebody else to remember the ten, in case I don't.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: He's done one for me as well. It's ninety to a hundred and twenty days. I went over it for mistakes.`;
     }
@@ -344,11 +344,11 @@ Jiro: The window opens on day one hundred and eighty-one, and it closes on day o
 Lena: Would you turn that off? It's only me. ${firstSaid(
       state.romance.lena && `And I couldn't stand to be saved on account of the ${state.pursuit.lena ? "nights" : "night"}.`,
       f.lena_authority === true && `Write me down as RED. I needn't ask, you said.`,
-      f.lena_authority === false && `You'd better sign. If I leave you off mine, it'll look like favoritism.`,
+      f.lena_authority === false && `You'd better sign my slate. If I leave you off mine, it'll look like favoritism.`,
       f.lena_regen && `I've had the regenerative. It got me to about here.`,
       `Write me down as RED.`)}`; // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Use up the sterile packs on a sealed circuit, and I'd work. I wouldn't be well. Or run me off the vault's line, and it loses one in ten.`
-      : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses one in ten.`}`;
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Use up the sterile packs on a sealed circuit, and I'd work. I wouldn't be well. Or run me off the vault's line, and it loses ten.`
+      : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses ten.`}`;
     t += (livesBloodLine() + roomsWayLine("lena") || livesClockLine()); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02
   },
@@ -456,7 +456,7 @@ Object.assign(THIRD_LATE, {
 
 Jiro: I wanted to know how long it took somebody to work out our launch. I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June.
 
-Jiro: It isn't signed. But that's how my section rules a margin. Seven people taught me that, and one of them did this sum, and came to lunch.
+Jiro: It isn't signed. But that's how my section rules a margin. I trained with seven people who do it like that, and one of them did this sum, and came to lunch.
 
 Jiro: I've kept something that each of them wrote. I could find out tonight. Should I?`
 });
