@@ -89,11 +89,11 @@ It goes over the galley after lights out. It scrapes along for a bit, and bumps,
     image: "images/duct_fork.jpg",
     text: () => DUCT_FORKS[ductStep() - 1].text,
     get choices() {
-      const step = ductStep(), lost = state.flags.duct_wrong === "1";
-      return DUCT_FORKS[step - 1].ways.map(([kind, text]) => {
+      const step = ductStep(), was = state.flags.duct_wrong || "0", lost = was !== "0"; // "1" in an older save, and since then the fork and the way
+      return DUCT_FORKS[step - 1].ways.filter(([kind]) => was !== step + kind).map(([kind, text]) => {
         if (kind === ductRule()) return step === DUCT_FORKS.length ? { text, next: "duct_found" }
           : { text, next: "duct_fork", flag: { duct_step: String(step + 1) }, reply: [`There's a small scrape, somewhere in front of you. It stops when you stop.`] };
-        return lost ? { text, next: "duct_stuck", flag: { duct: "stuck" } } : { text, next: "duct_fork", flag: { duct_wrong: "1" }, reply: [DUCT_WRONG[step - 1]] };
+        return lost ? { text, next: "duct_stuck", flag: { duct: "stuck" } } : { text, next: "duct_fork", flag: { duct_wrong: step + kind }, reply: [DUCT_WRONG[step - 1]] };
       });
     }
   },

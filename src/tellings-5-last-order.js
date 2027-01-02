@@ -11,7 +11,7 @@ There's a film growing in the air pipes, and the vault can't get rid of its heat
       : `There's one spare pump, and it fits both. The other job gets ${nearlyAlone() ? lastOneName() ? `the two of you` : `you` : `all of you`}, with your sleeves rolled up.\n\n`;
     if (isAlive("lena")) t += `Lena: I'd like it noted that I'm breathing.\n\n`;
     if (isAlive("jiro")) t += isAlive("lena") ? `Jiro: They haven't had the chance to.\n\n` : `Jiro: One of those has a hundred and forty thousand people behind it, and the other one has us.\n\n`;
-    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the lights. He's got a promise of yours, about a day like this one.\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas looks at you, and not at the lights. He's got a promise of yours. It isn't about who gets the pump. It's about who pays for the one that doesn't.\n\n`;
     else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
     t += isAlive("mira") ? `Mira: One pump. Do I put it on the air, or on the vault?` : `There's one pump. Does it go on the air, or on the vault?`;
     return t;
@@ -179,7 +179,7 @@ Then the other alarm goes, up at the bow. The vault can't get rid of its heat. $
       : `There's one good pump left. It would cure whichever you put it on. ${nearlyAlone() ? lastOneName() ? `The two of you would` : `You'd` : `You'd all`} have to do the other one by hand.\n\n`;
     if (isAlive("lena")) t += `Lena: One of those is people breathing. Somebody else can be fair.\n\n`;
     if (isAlive("jiro")) t += isAlive("lena") ? `Jiro: The other one's a hundred and forty thousand who can't say it.\n\n` : `Jiro: I've timed the two of them. I was hoping that one of them could wait.\n\n`;
-    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas has a promise from you, and it was for today. He's looking at his hands, so that you won't feel looked at.\n\n`;
+    if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas has a promise from you, about who pays for the one that doesn't get it. He's looking at his hands, so that you won't feel looked at.\n\n`;
     else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
     t += isAlive("mira") ? `Mira: Which way do I carry this? To the air, or to the vault?` : `Which way does the pump go? To the air, or to the vault?`;
     return t;
@@ -339,7 +339,7 @@ Ship: THERE WAS A DRAFT IN THE TUBE, AND IT WAS GETTING WORSE. I ASKED STATION C
 
 Ship: I'M NOT ALLOWED TO GIVE AN ORDER TO A PERSON, SO I USED STATION COMMAND'S FORM. THE DOOR WAS SHUT, AND WHEN THE DOOR IS SHUT WE LEAVE. WAS THAT ALL RIGHT?
 
-${here ? `Elias: I had it all worked out, what I'd say to him.` : `Then it has a question of its own, for him.`}
+${here ? `Elias: I had it all worked out, what I'd say to whoever gave that order.` : `Then it has a question of its own, for him.`}
 
 ${shipWants()}`;
   },

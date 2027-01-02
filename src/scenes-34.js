@@ -43,6 +43,9 @@ const DEBT_ASKS = {
 };
 function debtSpeaker(debt) { return inTelling(["sela", "elias", "jiro", "amara", "mira", "lena"], ["amara", "mira", "lena", "sela", "elias", "jiro"], ["elias", "jiro", "lena", "mira", "sela", "amara"]).find(who => debt.includes(who) && !state.romance[who]); }
 
+// SUN-OUTSIDE-FINDINGS-05: whoever you've been out with, or went to see last night, can't say that you walked past their door.
+function debtPassedBy() { return relationshipDebtors().filter(who => !courted(who) && state.flags.evening_with !== who); }
+
 registerScenes({
 
   pursuit_lena: {
@@ -143,7 +146,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       closeTell();
     },
     get text() {
-      const debt = relationshipDebtors();
+      const debt = debtPassedBy();
       // SUN-PRIVATE-HOURS-01: a later return does not replay the first notice word for word.
       if (rescueSettled("tomas")) {
         let r = `Another night off is over, and everybody aboard knows how you spent it.\n\n`;
@@ -186,7 +189,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
           { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "door" }, effects: { cohesion: 3, integrity: 1 }, reply: [`A pressure door on the spine sticks at half-open. You take the track apart out in the open, and people step around you.`, { who: "elias", text: eliasCool ? `Elias steps around you like everybody else, and he doesn't slow down.` : `Elias stops long enough to hold the door while you reseat the track. Then he goes back to his round.` }] }
         ];
       }
-      const meant = privateHourTaken() ? null : debtNoticeMeant(), asks = debtSpeaker(relationshipDebtors()), says = key => asks ? [{ who: asks, text: DEBT_ASKS[asks][key] }] : null;
+      const meant = privateHourTaken() ? null : debtNoticeMeant(), asks = debtSpeaker(debtPassedBy()), says = key => asks ? [{ who: asks, text: DEBT_ASKS[asks][key] }] : null;
       return [
         ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
         { text: "Don't explain yourself. It's nobody else's business.", flag: { said_door: "data" }, next, reply: says("data") || [`You go to work. You can see who looks up when you pass, and who doesn't. By the next watch it's only one more thing that everybody knows.`] },

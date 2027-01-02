@@ -646,14 +646,14 @@ const SCENE_HEADS = {
   reckon_summary: "Bridge | The form: who's left, and what you ordered || Are you ready to give the order?",
   ship_asks: "All over the ship | The ship asks permission for everything",
   sun_payoff: "By the laundry | What do you do about the yellow circles?",
-  patch_fails: "Emergency | The patch on Deck 4 is tearing || Do you finish the turn?",
+  patch_fails: "Emergency | Deck 4 is tearing || Do you finish the turn?",
   final_choice: "Bridge | Your last order: where does the ship go?",
   order_out: "Bridge | Your last order is carried out || What do you do now?",
   ship_did: "Main corridor | The ship waited to be asked",
   last_warm: "Outside the vault | One light, and who should have it || What happens to the light?",
   last_lamps: "Your watch | Somebody has crossed out your name || Do you let them have your watch?",
   last_fan: "Observation window | What the last power is for || What gets the last of it?",
-  last_plates: "Supper | Nobody will say what's wrong || How do you get through supper?",
+  get last_plates() { return fractureObeys() ? "Supper | Nobody will say what's wrong || How do you get through supper?" : "Supper | There are two suppers, and a plate for you at both || Where do you sit?"; },
   last_calendar: "Galley | The calendar has run out || What comes after the last page?",
 
   // The routes to an ending

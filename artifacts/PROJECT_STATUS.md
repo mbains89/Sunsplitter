@@ -38,7 +38,8 @@ Finished work goes into the work branch and waits here for the update after .56.
 | 1182 | SUN-PICKED-PICTURES-03 | **No new lock.** Sixteen more pictures that Manraj picked on 2027-01-02, most of Amara: no old metal key on her, and Rourke's kind of key only where the story has it. The quarrel over the parts cage shows Mira and Elias |
 | 1184 | SUN-CAHYA-01 | **No new lock.** The first child in the vault is called Cahya, not Noor (Manraj, the board, q218). Runs that have begun show the new name too |
 | 1186 | SUN-OUTSIDE-FINDINGS-03 | **No new lock.** Small things that the reviews suggested, on top of SUN-OUTSIDE-FINDINGS-02. Four headlines don't give the scene away, or ask what has one button. Elias at the power fault, and the late crisis, know that the vault had given up power before. Sela remembers whether you spoke to them before you came into the ring. Calls 5035 to 5039 |
-| this PR | SUN-OUTSIDE-FINDINGS-04 | **No new lock.** Forty faults from the outside reviews: lines that could never come up, people in the wrong place, two answers fixed when the game loads, a free-time name that changed by itself, and words that came out of nowhere. Calls 5050 to 5059 |
+| 1188 | SUN-OUTSIDE-FINDINGS-04 | **No new lock.** Forty faults from the outside reviews: lines that could never come up, people in the wrong place, two answers fixed when the game loads, a free-time name that changed by itself, and words that came out of nowhere. Calls 5050 to 5059 |
+| this PR | SUN-OUTSIDE-FINDINGS-05 | **No new lock.** The last five outside reviews: an order's price in embryos says what will be left, Lena's no can always be respected, and about twenty places where a line didn't fit the run. Calls 5060 to 5069 |
 
 ## Where to look
 

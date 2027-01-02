@@ -35,7 +35,7 @@ The other is the vault. ${sac === "living" ? before ? `You've taken power from i
         : `There's one spare pump left. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
       if (isAlive("lena")) t += `Lena: People can't hold their breath while you think.\n\n`;
       if (isAlive("jiro")) t += isAlive("lena") ? `Jiro: Nor can the ones in the vault.\n\n` : `Jiro: The hatch goes up a degree while you think about it.\n\n`;
-      if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He asked you once what kind of answer you'd be, on a day like this one.\n\n`;
+      if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He has a promise from you. It isn't about who gets the pump. It's about who pays for the one that doesn't.\n\n`;
       else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
       t += isAlive("mira") ? `Mira: So who gets the pump? The air, or the vault?` : `Who gets the pump: the air, or the vault?`;
       return t;

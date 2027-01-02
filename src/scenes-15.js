@@ -110,7 +110,7 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
       if (told) return told;
       let t = `It's the third watch.${leftBehind("tomas") ? " Two decks up there's a collar with nothing on the other end of it." : ""} ${{
         living: `Some of the gauges are lower, because of what you ordered. `,
-        future: `The gauges are where you told them to stay. `
+        future: `${state.embryos < 100 ? "Most of the" : "The"} gauges are where you told them to stay. `
       }[state.flags.vault_sacrifice] || ``}There's a light on in the vault.`;
       if (isAlive("sela")) {
         t += ` Sela's sitting at the manifest terminal, reading aloud to nobody.

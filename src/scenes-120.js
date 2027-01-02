@@ -137,6 +137,7 @@ function roomLists(n) {
 function roomsOn() { return roomsListed("rooms_draw").length > 0; }
 function roomsStop() { return Number(state.flags.rooms_stop) || 0; }
 function roomsFixed() { return roomsListed("rooms_fixed").filter(key => !hasGiven(key)); } // SUN-FEWER-EMERGENCIES-01: the baths may have gone for somebody
+function roomsGave() { return roomsListed("rooms_fixed").some(hasGiven); }
 function roomFixed(key) { return roomsFixed().includes(key); }
 function roomsShut() { return roomsListed("rooms_draw").filter(key => !roomFixed(key) && !hasGiven(key)); }
 function roomsOffered() { return roomsShut().filter(key => key !== state.flags.rooms_gone); }
@@ -312,11 +313,11 @@ function roomsQuietLine() {
 function roomsFinalLine() {
   if (!roomsOn() || !roomsStop()) return "";
   const open = roomsFixed(), shut = roomsShut();
-  if (!open.length) return `All five of the shut rooms are still shut. The hull had the parts. You could go round and knock.\n\n`;
+  if (!open.length) return `${roomsGave() ? `The pumps are out of the baths again, and the other ${numberWord(shut.length)} rooms are still shut.` : `All five of the shut rooms are still shut.`} The hull had the parts. You could go round and knock.\n\n`;
   return `You go the long way round, and leave the lights on behind you: ${roomsNamed(open)}. Then you're in the dark, outside ${roomsNamed(shut)}. That was you as well.\n\n`;
 }
 function whatRemainsRoomsFact() {
   if (!roomsOn() || !roomsStop()) return "";
-  const open = roomsFixed();
-  return open.length ? `You opened ${roomsNamed(open)}, and left ${roomsNamed(roomsShut())} shut.` : `You left all of the shut rooms shut.`;
+  const opened = roomsListed("rooms_fixed"); // the baths as well, if they've gone for somebody since
+  return opened.length ? `You opened ${roomsNamed(opened)}, and left ${roomsNamed(roomsShut())} shut.${roomsGave() ? ` Later you took the pumps out of the baths, to save somebody.` : ``}` : `You left all of the shut rooms shut.`;
 }

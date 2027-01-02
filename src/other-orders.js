@@ -27,7 +27,7 @@ function pumpHands() {
 function pumpHandsReply() {
   const { air, vault, next } = pumpHands(), count = n => numberWord(n).replace(/^./, c => c.toUpperCase());
   return [`${air ? count(air) : "No"} ${air === 1 ? "hand goes" : "hands go"} up for the air, and ${vault ? numberWord(vault) : "none"} for the vault. ${air === vault ? "So you put up your own, for the air. " : ""}By then there's a little less of either.`,
-    next === "prom_price" ? { who: "jiro", text: `Jiro: I had my hand up for the vault. I'd like to help with the air, please.` } : { who: "lena", text: `Lena: I lost that. I'll be in the pipes, then, with a brush.` }];
+    next === "prom_price" ? { who: "jiro", text: `Jiro: I had my hand up for the vault. I'd like to help with it, please.` } : { who: "lena", text: `Lena: I lost that. I'll be in the pipes, then, with a brush.` }];
 }
 
 // Who has been reading Lena's book. Sela has the steadiest hands (lenaPupil, late-alarms.js).
@@ -347,7 +347,7 @@ Then she does the last bit of it, where you'd missed.` }] },
   },
   ship_asks: {
     2: { key: "guess", instead: c => c.flag.leave_to === "all", trust: { elias: -2, mira: 4 }, text: `Type: GUESS. THEN TELL US WHAT YOU GUESSED.`,
-      reply: () => [`Ship: I GUESS THAT YOU'D LIKE YOUR BREAKFAST.\n\nThe door of the galley opens.`, { who: "mira", text: `Mira: It's guessed right eleven times since then. It's told me about nine of them twice.` }, { who: "elias", text: `Elias: Doors as well? I'll sleep in my boots, then.` }] },
+      reply: () => [`Ship: I GUESS THAT YOU'D LIKE YOUR COFFEE.\n\nIn the galley, the coffee machine starts up by itself.`, { who: "mira", text: `Mira: It's guessed right eleven times since then. It's told me about nine of them twice.` }, { who: "elias", text: `Elias: Doors as well? I'll sleep in my boots, then.` }] },
     3: { key: "nearest", instead: c => c.flag.leave_to === "ask", trust: { elias: 3 }, text: `Type: ASK WHOEVER'S NEAREST. ONE YES WILL DO.`,
       reply: () => [`Ship: AND IF NOBODY'S NEAR?\n\nThen it can wait, you type. It tells you that it's good at that.`, `By the evening it has a favorite. ${visibleLivingCrewCount() ? "Somebody has been saying yes with their mouth full since noon, and hasn't looked up once." : "It's you."}`] }
   }

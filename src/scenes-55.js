@@ -167,14 +167,14 @@ registerScenes({
       let t = `${nearlyAlone() ? `There's nobody else left to watch you do it.` : `You do it in front of everybody.`} There's a second key to the vault, and you give it to Sela. She closes ${pressHands("sela") ? `her bandages` : `her hand`} round it, and waits until it's as warm as she is.\n\n`;
       t += `Then the two of you go down the inner racks and turn your keys together at every door, sixty-two of them, until the spine gives up its heat.\n\n`;
       t += `"You will not decide this alone again," she says. "If any of them are to be spent, there will be both names on the order."\n\n`;
-      // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
-      if (state.romance.sela) t += `${nearlyAlone() ? "On the way back up she" : "Later, with no one else in the corridor, she"} adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."\n\n`;
       t += `She holds out her hand to have it shaken. It's the hand with the key in it.`;
       return t;
     },
     choices: [
       {
         text: "\"Both names.\" Shake on it.",
+        // SUN-ROMANCE-ARC-05 (L-050): a partner hears what the second key is where she was raised. Text only.
+        get reply() { return state.romance.sela ? [{ who: "sela", text: `${nearlyAlone() ? "On the way back up she" : "Later, with no one else in the corridor, she"} adds three sentences. "Where I was raised, a second key to the vault is not a political instrument. I am telling you what you have signed. I am not asking you to answer it."` }] : undefined; },
         next: "custody_after",
         effects: { cohesion: 2 },
         lean: { living: 1 }

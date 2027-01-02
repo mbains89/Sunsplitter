@@ -203,11 +203,12 @@ You ask for the salt. Three hands get to it at the same time, and then none of t
 
 Your last order's on the wall by the hatch. Somebody has put it in a frame.`;
       }
+      const either = ["mira", "vess"].filter(isAlive); // they lean to neither side
       const [far, near] = ["future", "living"].map(side => voicesFor(side).map(endingFirstName));
       const seats = far.length && near.length ? `At one end of the galley it's ${inWords(far)}. At the other it's ${inWords(near)}.` : `There's one at each end of the galley, and a good deal of floor in the middle.`;
       return `You're late, and both of the suppers have started.
 
-${seats} They stop talking when you come in. They do it at exactly the same moment. ${livesLove() && state.flags.lamp !== "apart" && ["lena", "elias"].every(isAlive) ? "Two of them will go to the same bunk tonight, all the same." : "It's the first thing they've done together all week."}
+${seats}${either.length ? ` ${namesOf(either)} ${either.length > 1 ? "are" : "is"} eating in the doorway, so as not to choose.` : ``} ${Math.min(far.length, near.length) > 1 ? `They stop talking` : `They put their spoons down`} when you come in. They do it at exactly the same moment. ${livesLove() && state.flags.lamp !== "apart" && ["lena", "elias"].every(isAlive) ? "Two of them will go to the same bunk tonight, all the same." : "It's the first thing they've done together all week."}
 
 Your last order's on the wall. There are two copies of it, one at each end, and they've underlined different words.
 

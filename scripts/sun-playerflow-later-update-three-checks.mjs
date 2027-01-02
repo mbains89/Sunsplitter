@@ -42,7 +42,7 @@ const errors = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   start({ door_mark: "name", night_door: "arrived" }, LIVING_CREW_KEYS.filter(who => who !== "elias")); is("nobody left to knock", !buildShipAfterText().includes("door six"));
 
   // The warm bunks.
-  for (const vault_sacrifice of ["living", "future", "behind"]) { start({ vault_sacrifice, round: "2", telling: "b" }); state.recovered.tomas = false; const t = NIGHT_CLUES.bunks.see(); is("bunks, " + vault_sacrifice, /it's warm\\.$/.test(t) && t.includes("ice") === (vault_sacrifice === "behind")); }
+  for (const vault_sacrifice of ["living", "future", "behind"]) { start({ vault_sacrifice, round: "2", telling: "b" }); state.recovered.tomas = false; const t = NIGHT_CLUES.bunks.see(); is("bunks, " + vault_sacrifice, /it's warm\\.( Nobody has ever slept in it\\.)?$/.test(t) && t.includes("ice") === (vault_sacrifice === "behind")); }
   return errors;
 })())`, 120_000));
 assert.deepEqual(errors, []);

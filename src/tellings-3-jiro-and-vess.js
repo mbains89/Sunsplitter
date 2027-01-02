@@ -158,7 +158,7 @@ You add it up. She adds it up. The two numbers are the same, to the ampoule. "Go
   act3_vault_face: () => {
     let t = `There's a light on in the vault, in the middle of the night. ${{
       living: `Some of the gauges are lower. You know who lowered them.`,
-      future: `The gauges are all where they were on the day that you gave the order.`
+      future: state.embryos < 100 ? `Some of the gauges have dropped since you gave the order. Most of them haven't.` : `The gauges are all where they were on the day that you gave the order.`
     }[state.flags.vault_sacrifice] || `It's very cold.`}`;
     if (isAlive("sela")) return t + ` Sela is on a crate at the manifest terminal, with a blanket round her, reading out loud.
 
@@ -357,7 +357,7 @@ Lena: Would you turn that off? It's only me. ${firstSaid(
     const f = state.flags;
     let t = `Somebody has brought a lamp into the vault. ${{
       living: `By its light the gauges are lower than they were, by the amount that you said.`,
-      future: `By its light you can see the gauges. They haven't moved.`
+      future: state.embryos < 100 ? `By its light you can see the gauges. Most of them haven't moved.` : `By its light you can see the gauges. They haven't moved.`
     }[f.vault_sacrifice] || `There's frost on everything that it shines on.`}`;
     if (isAlive("sela")) return t + ` It's Sela, at the manifest terminal. She holds up one finger, without turning round.
 
