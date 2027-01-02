@@ -426,6 +426,7 @@ function releasePostureChecks() {
   if (!status.includes("`version_integrity: NOT_CERTIFIED`")) errors.push("STATUS integrity state is not NOT_CERTIFIED");
   if (!status.includes("PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT")) errors.push("STATUS art posture missing");
   for (const token of ["L-025 — LOCKED", "L-026 — LOCKED", "L-027 — LOCKED", "L-028 — DEFERRED"]) if (!status.includes(token)) errors.push(`STATUS missing ${token}`);
+  if (status.length > 16000) errors.push(`STATUS is ${status.length} characters long: take out the rows of a version that is on main already (git keeps them) and name the commit that holds them`);
   // Without this line every push to GitHub would put the site live.
   if (!readFileSync(resolve(ROOT, "netlify.toml"), "utf8").includes('ignore = "exit 0"')) errors.push("netlify.toml lost its ignore line");
   return errors;
