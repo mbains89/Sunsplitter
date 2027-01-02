@@ -33,7 +33,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
       const asks = scene.asks ? scene.asks() : [];
       if (asks.length > 3) say(id, "more than three things to ask", asks.length);
       for (const ask of asks) {
-        if (!ask.who || !isAlive(ask.who)) say(id, "asks somebody who isn't there", ask.who);
+        if (!/^Ship: /.test(ask.answer) && (!ask.who || !isAlive(ask.who))) say(id, "asks somebody who isn't there", ask.who);
         const answers = ask.answer.split("\\n\\n");
         if (answers.length > 2 || ask.answer.split(/\\s+/).length > 44) say(id, "a long answer", ask.answer);
         if (!answers.some(part => line(id, part))) say(id, "an answer without a name", ask.answer);

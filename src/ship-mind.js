@@ -95,7 +95,7 @@ registerScenes({
     get choices() {
       const next = "later_back";
       return [
-        { text: "\"Look after the doors.\"", next, ...(isAlive("elias") ? { trust: { elias: 3 } } : {}), flag: { mind_one: "doors" },
+        { text: "\"Look after the doors.\" The galley one sticks.", next, ...(isAlive("elias") ? { trust: { elias: 3 } } : {}), flag: { mind_one: "doors" },
           reply: [`Ship: I'M GOOD AT DOORS. I DID ONE ALL BY MYSELF, ON THE FIRST DAY. NOBODY HAS TOLD ME HOW THAT WENT.`, `You're nearly asleep by then. You type: I'M SURE IT WAS FINE. In the morning every door aboard opens just before you get to it, and nobody can find out who has done it.`] },
         { text: "\"Keep an eye on people.\" Tell me who's struggling.", next, flag: { mind_one: "people" },
           reply: [`Ship: ALL OF THEM?`, `You type: WHOEVER NEEDS IT. It says that it'll make a list. By breakfast the list has everybody on it, and you're at the top.`] },

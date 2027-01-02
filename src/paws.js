@@ -55,7 +55,7 @@ const PAWS_LINES = {
 GUEST_LINES.push(id => pawsMet() && PAWS_LINES[id] ? PAWS_LINES[id](pawsCalled()) : "");
 
 GUEST_ENDINGS.push(() => !pawsMet() ? "" : {
-  shared: `There are six cats, and every one of them belongs to somebody. ${pawsCalled()} belongs to nobody, and sleeps on all of you in turn.`,
+  shared: `The four kittens each belong to somebody by now. ${pawsCalled()} belongs to nobody, and sleeps on all of you in turn.`,
   berth: `Berth 212 is full. There are six names on the card by the curtain, and the last four are in pencil, because people are still arguing.`,
   free: `There are six cats. Nobody looks after them. Everybody will tell you so, with a tin in one hand.`
 }[state.flags.paws_end] || (state.flags.paws_three === "seal" ? `${pawsCalled()} still has some yellow foam in its tail. It sits with its back to you, but it sits next to you.` : `${pawsCalled()} has the warm place by the galley stove. There's a list of whose turn it is to be sat on.`));
