@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 35; // SUN-FOLD-REPORTS-01: 35 meets every scene, in 2,820 runs; each of 32, 33, 34 and 36 misses one or two rare ones in 4,000, and not the same ones
+const SEED = 39; // SUN-PLANET-YEAR-05: with the year on the ground, 39 meets every scene in 2,320 runs; 35 misses share_sela and home_amara in 4,000
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
