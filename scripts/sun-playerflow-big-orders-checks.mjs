@@ -106,4 +106,25 @@ const rest = run(`
 assert.deepEqual(rest.wrong, []);
 assert.equal(Object.keys(rest.up).length, 3, "a number that no order raises"); assert.ok(rest.talk > 100, `only ${rest.talk} scenes of talk`);
 for (const [key, { early, late }] of Object.entries(rest.up)) assert.ok(early >= 5 && late >= 10, `${key} can go up in ${early} early orders and ${late} later ones`);
+
+// F. SUN-FOLD-REPORTS-01: two screens that only reported how the trip to Jiro began are told as the answer, with all that they said and wrote, in every
+// run with big orders. An older run, and a save made on one of them, have the screen.
+const reports = run(`
+  const wrong = [], go = (id, orders, turn, dead) => {
+    cancelCinematic(); localStorage.clear(); resetRunState(); kill("rourke", "test"); dead.forEach(who => kill(who, "test")); state.recovered.tomas = true;
+    if (orders) Object.assign(state.flags, { orders, side_turn: turn }); showScene(id); return document.getElementById("story").innerHTML.replace(/<[^>]+>/g, " ");
+  };
+  for (const id of ["act3_reckoning_burn_stale", "act3_reckoning_delay"]) for (const dead of [[], ["mira"], ["amara"]]) {
+    for (const turn of ["steps", "boat"]) {
+      const shown = go(id, "big", turn, dead), at = id + " " + turn + " " + dead, late = id === "act3_reckoning_delay";
+      if (state.scene !== "act3_reckoning_cut" || !isRecovered("jiro")) wrong.push(at + ": ends on " + state.scene);
+      for (const part of ["needle", late ? "a day late" : "eleven days old", ...(!late && !dead.includes("mira") ? ["Mira does the sums"] : []), ...(late && !dead.includes("amara") ? ["not a vote"] : [])]) if (!shown.includes(part)) wrong.push(at + " doesn't say: " + part);
+      if (dead.some(who => scenes[id].text().includes(crew[who].first))) wrong.push(at + ": somebody dead is in it");
+      if (!state.flags.margin_committed || !!state.flags.margin_spent_extra !== late || !!state.flags.burn_unverified === late) wrong.push(at + ": the order wasn't kept");
+    }
+    go(id, "", "", dead); if (state.scene !== id) wrong.push(id + ": an older run has lost its screen");
+  }
+  go("act3_reckoning_delay", "", "", []); state.flags.orders = "big"; showScene(state.scene, { resume: true }); if (state.scene !== "act3_reckoning_delay") wrong.push("a save made on the screen doesn't open on it");
+  return wrong;`);
+assert.deepEqual(reports, []);
 console.log(`PASS sun-playerflow-big-orders: ${line.join("; ")}; ${rest.talk} scenes of talk; orders that raise each number, early and late: ${Object.entries(rest.up).map(([k, v]) => `${k} ${v.early}+${v.late}`).join(", ")}`);

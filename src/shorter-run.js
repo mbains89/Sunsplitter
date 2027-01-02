@@ -81,6 +81,7 @@ function lineRider() { return ["elias", "mira", "sela"].filter(isAlive).sort((a,
 function sentOut() { const who = lineRider(); return !who ? { next: "act2_tether_dock" } : { next: "act2_tether_hand_" + who }; }
 
 const walked = step => sideWaits("steps") ? step : null;
+const reported = id => ({ next: scenes[id].choices[0].next, told: scenes[id].text().split("\n\n"), plate: id });
 
 // Each gives where the run goes on, and may write a flag and tell a line or two at the top of the next screen. Null shows the screen after all.
 const STEPS = {
@@ -98,7 +99,9 @@ const STEPS = {
   act2_tether_vent: () => walked({ ...sentOut(), told: [state.flags.tether_jiro ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. Half of the water goes out of the back as fog. The other half stays in the tanks, where he said it would.` : `The whole ship shudders, all the way along, and the water goes out of the back as fog.`] }),
   act2_tether_rush: () => walked({ ...sentOut(), told: [...(isAlive("amara") ? [`Amara: Eleven meters a second, Commander. You're going to catch a greenhouse by running into it.`] : [`The water stays in the tanks, and you come in at eleven meters a second.`])] }),
   act2_tether_lie: () => walked({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: That seed never went out through any hole, love. I can count. I'm the only one who's noticed, and I'd sooner that I wasn't.`] : [])] }),
-  act3_reckoning_burn_stale: () => walked({ next: "act3_reckoning_cut", told: [`The burn goes at the top of the hour, on numbers that are eleven days old. The needle for the landing fuel goes down, and it stays down.`] }),
+  // SUN-FOLD-REPORTS-01 (Manraj 2027-01-02): these two only said how the trip began, so they are the answer to the order in every run, on their own picture.
+  act3_reckoning_burn_stale: () => reported("act3_reckoning_burn_stale"),
+  act3_reckoning_delay: () => reported("act3_reckoning_delay"),
   act3_reckoning_burn_verified: () => walked({ next: "act3_reckoning_cut", told: [`Mira: I'm ninety-four percent sure of the heading. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the landing fuel goes down, and it stays down.`] })
 };
 // The way on from a step that this run walks through, or null.
@@ -110,5 +113,6 @@ function stepOn(id) {
 function takeStep(step) {
   if (step.told) pendingChoiceReply = [...(pendingChoiceReply || []), ...choiceReplyLines(step.told)];
   if (step.flag) Object.assign(state.flags, step.flag);
+  if (step.plate) turnHoldOn(resolveSceneImage(step.plate, scenes[step.plate]), sceneImages[step.plate]);
   showScene(step.next);
 }

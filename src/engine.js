@@ -2531,7 +2531,8 @@ function paintCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene, still = turnStill();
+  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene;
+  let still = turnStill();
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2559,7 +2560,7 @@ function makeChoice(choice) {
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   turnHeld = still || true;
   chapterFrom = from; // SUN-CHAPTERS-01
-  try { showScene(choice.next); } finally { turnHeld = false; }
+  try { showScene(choice.next); still = turnHeld.source ? turnHeld : still; } finally { turnHeld = false; } // turnHoldOn may have changed it
   backlogRecordMoves("w", afterOrder, state.scene);
   if (made) made.statsOrdered = afterOrder;
   if (commanderSigning && !commanderWaits()) commanderSigning.made = made; // the form is up: it's told on the screen after it
