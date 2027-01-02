@@ -35,6 +35,7 @@ Finished work goes into the work branch and waits here for the update after .56.
 | this PR | SUN-PICKED-PICTURES-01 | **No new lock.** Fifty scenes show a picture of their own that Manraj picked on 2027-01-02, where most borrowed one that didn't fit: Vess and her six mugs, Jiro's noodles, the sofa stuck in the corridor, the lemon tree, Tomas strong again at the garden |
 | this PR | SUN-PICKED-PICTURES-02 | **No new lock.** Thirty-nine more pictures that Manraj picked on 2027-01-02: Vess telling a joke to Jiro, Amara and her jar, the sofa at night, the children's boots, an engine deck without valve wheels and fire |
 | this PR | SUN-PICKED-PICTURES-03 | **No new lock.** Sixteen more pictures that Manraj picked on 2027-01-02, most of Amara: no old metal key on her, and Rourke's kind of key only where the story has it. The quarrel over the parts cage shows Mira and Elias |
+| this PR | SUN-CAHYA-01 | **No new lock.** The first child in the vault is called Cahya, not Noor (Manraj, the board, q218). Runs that have begun show the new name too |
 
 ## Where to look
 
