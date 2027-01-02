@@ -446,7 +446,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
         { text: "\"Yes. It's done. Go home and tell them.\"", next: "lives_back", flag: { list_boat: "lied" }, effects: { integrity: 1 }, ...(sela ? { affinity: { sela: 4 } } : {}),
           reply: [`ALL TWENTY-THREE? says the boat. You tell it that you did all twenty-three. THANK YOU, BROTHER, it says. THEY'LL BE SO GLAD. It asks if you're sure that you won't come. It shuts its hatch very gently, and turns round, and goes.`,
             sela ? { who: "sela", text: `"Then nobody will be sent after him," says Sela. She thinks about it for most of the way back. "That was a lie, and I would like to have thought of it."` } : `So nobody will be sent after him. You hang on the line and watch the lamp until it's too small to see.`, ...listLoveReply()] },
-        { text: "Take the coat, the flask and the heater. Put the lamp out.", next: "lives_back", flag: { list_boat: "stripped" }, effects: { supplies: 5 },
+        { text: "Take the coat, the flask and the food. Put the lamp out.", next: "lives_back", flag: { list_boat: "stripped" }, effects: { supplies: 5 },
           reply: [`It lets you. It thinks that you're moving in. There's a month of food under the seat, for one, and all of it's good. When you've got the last of it out the boat asks if you're comfortable, and you put out the lamp.`,
             sela ? { who: "sela", text: `Sela comes back across in the coat. It's down to her ankles. "It is a very good coat," she says. "It is not mine. I will wear it until he asks for it."` } : `The coat would fit two of you.`, ...listLoveReply()] }
       );

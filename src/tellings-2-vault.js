@@ -188,7 +188,7 @@ Change order 4417 brings the launch forward. Change order 4491 brings it forward
         self: ringBothInside() ? "Amara and Sela are sharing one, since you fetched them out. They're breathing slower than I am." : "I can see my breath."
       }[f.crisis] || "I've got people in one of them, under everything I own. They're breathing slower than I am."}`, !told && amara].filter(Boolean).slice(0, 2);
     t += voices.map(line => `\n\n${line}`).join("");
-    t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've always said that the living come first.` : `\n\nYou've kept them both going until now.`;
+    t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've always said that the living come first.` : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've kept them both going until now.`;
     if (behindOpen()) t += `\n\nMira: Or there's the gap at the back of the vault, where its heat comes out. It's a meter wide, and it's thirty-one degrees. We'd all fit.`; // SUN-BEHIND-VAULT-01
     return `${t}\n\n${mira ? `Mira: ${elias ? "Stop counting, Elias. " : ""}${behindOpen() ? `The vault, the ring, or the gap?` : `The vault, or the ring?`}` : `Which one do you bring back?`}`;
   },
@@ -470,7 +470,7 @@ ${mira ? `Mira: ${{
     t += voices.map(line => `\n\n${line}`).join("");
     t += told ? "" : pri === "future" ? `\n\nYou've told them that the vault comes first.`
       : pri === "living" ? `\n\nYou've told them that the people out here come first.`
-        : `\n\nYou've been saying "both" since the first day.`;
+        : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've been saying "both" since the first day.`;
     return `${t}\n\n${mira ? `Mira: I have one hand free. Which one?` : `You have one hand free. Which of them does it go on?`}`;
   },
 
@@ -528,7 +528,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
       future: `You've ${lately}let the corridors go cold, for people who'll need somebody to show them how to grow things. There he is.`,
       living: `You've ${lately}spent some of the vault, to keep everybody warm. You'd counted everybody, and you hadn't counted him.`
     }[f.vault_sacrifice] || (jiro ? `You've had Jiro home for days. There were two of them out there, and only one of them had a way to knock.` : `From the window it's about as big as the light over a fire exit.`)}`;
-    if (mira) t += `\n\nMira: After nine hours you can't dock with it. To match it, we throw out eleven hundred liters.`;
+    if (mira) t += `\n\nMira: After nine hours you can't dock with it. To match it, we throw out eleven hundred liters of water.`;
     else t += `\n\nThe board gives it nine hours. After that it starts to roll, and nothing can dock with it. To match it, you'd have to throw eleven hundred liters of the reserve water out of the back of the ship. That's as low as the number goes.`;
     if (isAlive("elias")) {
       const dead = `We went after that tug, and they'd been dead for days. This one's got his lamp on.`;

@@ -19,7 +19,7 @@ There's a film growing in the air pipes, and the vault can't get rid of its heat
 
   // SUN-SECOND-TELLING-02: found by the paint, where the first telling has the speaker wake you. What the tellings share is namesText, in src/scenes-80.js.
   names_up: () => namesText({
-    start: `There's wet yellow paint on the deck outside your door. You follow the drips past sixty yellow circles on the wall. The speakers overhead are all talking, very low.
+    start: `There's wet yellow paint on the deck outside your door. You follow the drips past the yellow circles on the wall. The speakers overhead are all talking, very low.
 
 Vess: Grew tomatoes in a boot. Cheated at cards. Cried at every launch and said it was dust.`,
     dawn: `You know this list. When you heard it before, there were only two of you, and it was very cold.`,

@@ -97,7 +97,7 @@ function journalThreads() {
   // The first day, and the emergencies.
   if (f.rourke) add("rourke", "", "Marcus Rourke", "He was hurt when the docking ring tore open on the first night, and he died on the first day.", true, "dying rourke_");
   if (f.crisis || saw("crisis")) {
-    const lost = ["amara", "sela"].filter(dead), in_ = ["amara", "jiro", "sela"].filter(isAlive), on = !f.crisis || inOne("ring_channel", "cut_out", "other_side", "self_risk");
+    const lost = f.crisis === "vent" ? ["amara", "jiro", "sela"].filter(who => dead(who) && /^vented (with the lower ring|at twenty)$/.test((state.deathCause || {})[who] || (who === "jiro" ? "" : "vented at twenty"))) : [], in_ = ["amara", "jiro", "sela"].filter(isAlive), on = !f.crisis || inOne("ring_channel", "cut_out", "other_side", "self_risk");
     if (on) add("ring", in_.join(" "), "Trapped on the lower ring", `The air has stopped on the lower ring, and the door has jammed. ${inWords(in_.map(crewFirstName))} ${in_.length === 1 ? "is" : "are"} shut in behind it. ${{ cut: "You've ordered the door cut open, to get them out.", self: "You've gone in yourself, to get them out.", lent: "You're giving them the ship's air, so that Sela can cut her own way out." }[f.crisis] || "There are less than four minutes of air in there."}`, false, "crisis ring_channel cut_out other_side self_risk vent");
     else add("ring", lost.join(" ") || "amara sela", "The lower ring", `The air stopped on the lower ring, with people shut in. ${{ vent: "You let the rest of the air out, to save the ship.", cut: "You had the door cut open.", self: "You went in for them yourself.", lent: "You gave them the ship's air, and Sela cut the way out." }[f.crisis]} ${lost.length ? `${inWords(lost.map(crewFirstName))} died.` : "Everybody got out."}`, true, "crisis ring_channel cut_out other_side self_risk vent");
   }
@@ -201,9 +201,11 @@ function journalIsNew(thread) { return !["supplies", "integrity"].includes(threa
 
 // ─── The page ───
 
+// Scenes whose names begin like a thread's, and that belong to another.
+const JOURNAL_NOT = { aftermath: ["aftermath_seal"], rounds: ["rounds_elias"], act3_reckoning: ["act3_reckoning_briefing"], act2_tether: ["act2_tether_manifest", "act2_tether_truth", "act2_tether_lie"] };
 // Where in the run a thread was last on a screen, and the last order that was given there.
 function journalLast(thread) {
-  const entries = runBacklog.entries || [], own = id => thread.scenes.some(start => id.startsWith(start));
+  const entries = runBacklog.entries || [], own = id => thread.scenes.some(start => id.startsWith(start) && !(JOURNAL_NOT[start] || []).some(other => id.startsWith(other)));
   let at = -1, order = "";
   entries.forEach((entry, i) => { if (own(entry.s)) { at = i; if (entry.c && !/^(Go on|Continue)\.$/.test(entry.c)) order = entry.c; } });
   return { at, order, here: own(state.scene) };

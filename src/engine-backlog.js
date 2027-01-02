@@ -185,6 +185,13 @@ function backlogLoad(slot, savedAt) {
 }
 
 // clearSave: the backlog goes with its slot's save.
+function backlogRaw(slot) {
+  try { return localStorage.getItem(backlogKey(slot)); } catch (e) { return null; }
+}
+function backlogPutBack(slot, raw) {
+  if (raw === null) return;
+  try { localStorage.setItem(backlogKey(slot), raw); } catch (e) { /* there was no room for it */ }
+}
 function backlogClear(slot) {
   const key = backlogKey(slot);
   if (!key) return;

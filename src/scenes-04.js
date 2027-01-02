@@ -15,7 +15,7 @@ Mira: I've checked the position, and there's nothing there. ${state.flags.planet
 Somebody has drawn a line down the table.`;
   t += go.length ? ` ${names(go)} ${go.length > 1 ? "have put their spoons" : "has put a spoon"} by the door, to go.` : ` There's no spoon on the side by the door. You know whose would have been there.`;
   if (stay.length) t += ` ${names(stay)} ${stay.length > 1 ? "have theirs" : "has one"} by the kettle, to stay.\n\n${stay[0] === "elias" ? `Elias: No name. That's how I'd set a trap.` : `Lena: I've got enough people to keep alive.`}`;
-  if (go.length) t += `\n\n${go[0] === "amara" ? `Amara: If it was us, love, I'd want somebody to.` : `Sela: It is asking. I do not know what else it could be doing.`}`;
+  if (go.length) t += `\n\n${go[0] === "amara" ? `Amara: If it was us, love, I'd want somebody to come.` : `Sela: It is asking. I do not know what else it could be doing.`}`;
   return `${t}
 
 Mira: Mine's still in my cup. I'm the one who has to fly it. Where are you putting yours?`;

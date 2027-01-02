@@ -64,7 +64,7 @@ const LOVE_NOW = {
   ]
 };
 
-const fromRourke = (yes, no) => state.flags.rourke ? yes : no;
+const fromRourke = (yes, no) => state.flags.rourke === "tried" ? yes : no;
 
 // ─── What leads up to it ───
 

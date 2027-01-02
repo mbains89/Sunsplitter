@@ -121,7 +121,7 @@ function crewRomance(who) {
     if (who === "tomas" && eveningWalkIn() && !crewEveningsOver()) return ["", "There may be a night with him and Amara, if you go to the growing bay late.", true];
     return ["", "There's no romance with him, only friendship."];
   }
-  if (romance.sela && who === "sela" && selaPaintedOut() && promises.sela !== "broken") return ["it's over", "You were together. That stopped on the day that you painted over her circles."]; // call 4170
+  if (romance.sela && who === "sela" && selaPaintedOut()) return ["it's over", `You were together. That stopped on the day that you painted over her circles.${promises.sela === "broken" ? " You broke your promise to her, too." : ""}`]; // call 4170
   if (romance[who]) return ["together", promises[who] === "broken" ? "You're together, and you broke your promise to her." : "You're together."];
   if (promises[who] === "broken" && who === "amara" && romance.amara_tomas) return ["let down", "You've had a night with her and Tomas, and you broke your promise to her."];
   if (promises[who] === "broken") return ["let down", "You broke your promise to her. Nothing can begin between you now, in this run."];
