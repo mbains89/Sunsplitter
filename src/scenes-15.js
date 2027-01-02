@@ -115,7 +115,7 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
       if (isAlive("sela")) {
         t += ` Sela's sitting at the manifest terminal, reading aloud to nobody.
 
-Sela: E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is Noor.
+Sela: E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is ${FIRST_CHILD}.
 
 Sela: I read one out each day. There are one hundred forty thousand and six, and I will not finish. But each one has been said out loud, once, by somebody who is alive.
 
@@ -123,13 +123,13 @@ Sela: There is time for one more tonight. Will you read it?`;
       } else if (isAlive("elias")) {
         t += ` Elias is at the manifest terminal. He heard you thirty meters ago.
 
-Elias: I've done twenty-seven. It's one a shift. There are one hundred forty thousand and six. I went on ahead once, to see if any of them had a name. E-6103. Noor. Jakarta. The parents are dead.
+Elias: I've done twenty-seven. It's one a shift. There are one hundred forty thousand and six. I went on ahead once, to see if any of them had a name. E-6103. ${FIRST_CHILD}. Jakarta. The parents are dead.
 
 Elias: I count doors. These haven't got any doors yet. I thought that somebody had better count them. Do you want one?`;
       } else {
         t += `\n\nThere's nobody there. The terminal has been left on, so you sit down and read it. There's one line for each of them, and there are one hundred forty thousand and six lines.
 
-On nearly all of them, the box for a name is empty. At E-6103 it isn't. Female. Both donors deceased. Jakarta arcology. Noor. You say it out loud. Nobody has ever said a name in here before.`;
+On nearly all of them, the box for a name is empty. At E-6103 it isn't. Female. Both donors deceased. Jakarta arcology. ${FIRST_CHILD}. You say it out loud. Nobody has ever said a name in here before.`;
       }
       return t;
     },

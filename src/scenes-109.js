@@ -131,7 +131,7 @@ ${jiro ? `"There's a day of air in here," says Jiro. "I've done it twice. The se
 
 A ROOF. WATER. AIR THAT STAYS IN. SOMEWHERE WARM TO PUT THEM DOWN. On the fortieth day somebody has been through it with a pencil, and has ticked every line but one. The last line says SOMEBODY WHO WANTS TO.
 
-You wouldn't have to wake them all. The book says to begin with one. ${state.flags.landfall_first === "noor" ? `It gives a number, and it's one that you know. You said her name when the hatch opened: Noor, Jakarta.` : `It gives a number, and after the number there's a name: Noor, Jakarta.`}`;
+You wouldn't have to wake them all. The book says to begin with one. ${state.flags.landfall_first === "noor" ? `It gives a number, and it's one that you know. You said her name when the hatch opened: ${FIRST_CHILD}, Jakarta.` : `It gives a number, and after the number there's a name: ${FIRST_CHILD}, Jakarta.`}`;
       if (isAlive("lena")) t += `\n\n"It takes nine months," says Lena. "It's no quicker in there than it is anywhere else. I can't promise to be here at the end of it." She has put on a clean coat. "I'd like to have been here for the start."`;
       if (isAlive("sela")) t += `\n\n"I have read her name aloud every day that I could," says Sela. "I do not know what I will do if she answers."`;
       else if (isAlive("tomas")) t += `\n\n"I've been making a list of what I'd have to explain," says Tomas. "I've got as far as spoons."`;
@@ -139,7 +139,7 @@ You wouldn't have to wake them all. The book says to begin with one. ${state.fla
       return `${t}\n\n${shipNote("winter_cradle")}`.trim();
     },
     choices: [
-      { text: "Begin with Noor.", next: "ending_check", flag: { winter_cradle: "noor" } },
+      { text: `Begin with ${FIRST_CHILD}.`, next: "ending_check", flag: { winter_cradle: "noor" } },
       { text: "Put the pencil down next to the list, and go out. It isn't an order.", next: "ending_check", flag: { winter_cradle: "asked" } },
       { text: "Not yet. Let her sleep until there's something to wake up to.", next: "ending_check", flag: { winter_cradle: "wait" } }
     ]

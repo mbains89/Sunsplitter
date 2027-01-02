@@ -100,7 +100,7 @@ These rules survive every version unless Manraj explicitly reopens one and Grok 
 - The ship is a full O'Neill cylinder. Interior art uses rectangular rooms, bays, and straight corridors; no curved-ring interior architecture.
 - Named non-player cast is exactly nine: Lena, Elias, Mira, Tomas, Amara, Jiro, Sela, Rourke, and Vess. Rourke dies early; Vess arrives later. No permanent character may be added. **L-051 (2026-11-05):** Story growth II widens the existing Landfall and Yellow Circle endings into full routes with this cast; a new post-ending act with its own cast is rejected.
 - **Commander identity (L-025, Option B):** player-shaped, second person, faceless, no portrait, gender assignment, or identity system. Reproductive facts are handled deliberately. Manraj opened one part of this on 2026-12-25: the player may pick what the Commander did before the ship (L-071, §14A). Face, portrait, gender and name stay out. Since 2027-01-01 (Manraj, playing: "arent we trying to not show commander") views from behind count too: outside the romance scenes a new picture shows what the Commander sees, with the Commander's hands at most. The older pictures are replaced as Manraj picks.
-- Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Noor, Jakarta.
+- Constants do not drift: `04:19:07`, Tube 3, 214 berths, change orders 4417/4491, 61/19/42 systems, manifest tiers 1–4, nine through the hatch, spoken embryo residue **one hundred forty thousand and six**, and ship name `Sunsplitter`. HUD `embryos` remains a 0–100 pressure meter, not a headcount. Named line remains E-6103 Cahya, Jakarta.
 - Earth departure remains a colonization mission overtaken by a sudden cascade measured in hours to roughly two days. The official account appears first; contested truths remain plural.
 - Fixed event order was an accepted pre-1.0 limitation until Manraj reopened it on 2026-12-24. Two groups of events now come in a different order each run (L-067, §14A).
 
@@ -1016,7 +1016,7 @@ Manraj asked, 2026-12-28 06:19 UTC: "can you see if any scenes for the unused ar
 
 Manraj, on the art review page, 2026-12-28: yes to a scene for the five pregnancy pictures in the Drive folder.
 
-- **One scene, once a run at most** (SUN-ONE-MORE-01, `src/scenes-133.js`, `child_coming`), in a run where the Commander told Lena to stock for both outcomes and somebody it could be has lived and wasn't wronged. It comes last in the chapter aboard, or on day thirty-five after a landing, before Noor. Everybody has known for months, and it's the day that somebody says it out loud. Each of the five has words and a picture of her own, and so have Amara and Tomas together.
+- **One scene, once a run at most** (SUN-ONE-MORE-01, `src/scenes-133.js`, `child_coming`), in a run where the Commander told Lena to stock for both outcomes and somebody it could be has lived and wasn't wronged. It comes last in the chapter aboard, or on day thirty-five after a landing, before Cahya. Everybody has known for months, and it's the day that somebody says it out loud. Each of the five has words and a picture of her own, and so have Amara and Tomas together.
 - The Commander puts a hand there, or says it at supper, or rules a line on the rota. The ending says so, in place of the line that was there for a child on the way.
 - When there are several partners it is whoever trusts the Commander the most. What the child will be, what it's called and how it goes are never said. Nothing has a price, nobody can die, and no ending's gate, title or meaning changes. To take it out: make `childWho` return "".
 
@@ -1098,7 +1098,7 @@ Manraj chose "The first winter after Landfall" from three ideas for the next big
 - **One building.** There is plate and gas for two doors, a garden or a room. What was built gives another way through the cold, and stands in the ending.
 - **A name.** Three of whoever is alive have each chalked a word for the place on the wall. The Commander writes one of them in the log, or none.
 - **The cold.** The top of the sky freezes, and snows on the pipe that the ship breathes through. Every answer gets everybody through. Good suits, the cinema and the big kitchen each change how.
-- **Noor.** The book that came with the vault says to begin with one. The Commander begins with her, or leaves it to the crew, or waits. She isn't born in the game.
+- **Cahya** (called Noor until Manraj renamed her, board q218, 2027-01-02). The book that came with the vault says to begin with one. The Commander begins with her, or leaves it to the crew, or waits. She isn't born in the game.
 - **The ending changes with it:** what was built, the name, the cold and the vault, and a new last picture of the person the Commander is closest to.
 - No order there has a price, and nobody can die, so a landing can't be lost once it's made. The old Landfall text stays for saves that ended before this.
 

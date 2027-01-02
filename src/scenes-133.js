@@ -13,7 +13,7 @@
 //   her book, and nothing more. The picture follows childWho.
 // CANON: which of them it is, when there are several, is whoever is closest. What it will be, what it's called and how it goes are never said.
 // IMAGE: images/pregnancy_lena, _mira, _amara, _sela and _vess (Manraj's own, approved for a scene 2026-12-28).
-// CHRONOLOGY: some weeks after the evening of stories; on the ground, day thirty-five, between the walk (day thirty-one) and Noor (day forty).
+// CHRONOLOGY: some weeks after the evening of stories; on the ground, day thirty-five, between the walk (day thirty-one) and Cahya (day forty).
 // ═════════════════════════════════════════════════════════════════
 
 // Whose it is: "lena", "mira", "amara", "sela", "vess", or "". Amara with Tomas is Amara. It's whoever sat on Lena's table (chart_who, src/scenes-36.js), and nobody's if she has gone, or has gone cold.

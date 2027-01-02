@@ -479,7 +479,7 @@ function buildLandfallRouteText(shape, planet) {
     : `${toldEnding("land_rock")}\n\n`;
   const dead = [...new Set(state.dead)].map(crewFirstName);
   text += f.landfall_first === "lamp" ? `The first light on this world was a yellow lamp at shoulder height, carried by someone who did not explain it.\n\n`
-    : f.landfall_first === "noor" ? `The first word spoken on this world was a name. Noor hasn't been born, and she was here before any of you.\n\n`
+    : f.landfall_first === "noor" ? `The first word spoken on this world was a name. ${FIRST_CHILD} hasn't been born, and she was here before any of you.\n\n`
     : f.landfall_first === "dead" ? `${dead.length > 1 ? `The first words spoken on this world were the names of people who did not reach it. They were let through the hatch ahead of you, one at a time.` : `The first word spoken on this world was the name of somebody who did not reach it. ${dead[0]} went through the hatch ahead of you.`}\n\n`
     : `Nobody said anything first. There were boots, and breathing, and then somebody laughing because the ground was cold.\n\n`;
   const many = numberWord(visibleLivingCrewCount() + 1);

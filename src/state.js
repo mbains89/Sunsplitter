@@ -560,6 +560,9 @@ const crewLean = {
   rourke: "future"    // died doing the work; docking was for the mission
 };
 
+// The first child in the vault, E-6103, from Jakarta. Her name stands here only, in every scene and ending; flags and saves say "noor" whatever she's called.
+const FIRST_CHILD = "Cahya";
+
 const crew = {
   lena:   { name: "Dr. Lena Voss", first: "Lena", role: "Medical", bio: "Ran a trauma ward in the orbital hospitals, and lost her whole staff on the last night. Attractive, sharp, exhausted. Gives orders to everybody, you too. Won't be fussed over. When she's rude to you, she's frightened, or she's grateful.", bioDead: "Ran a trauma ward, and then the medbay here. She gave orders to everybody, you too. She was rudest to the people she was frightened for." },
   elias:  { name: "Elias Kane", first: "Elias", role: "Security", bio: "Used to be corporate security. Tall, scarred, hard to look away from. Never raises his voice; it only gets shorter. He'll tell you once that you're wrong, and then he'll do exactly what you said. Checks every door. Vain about his sewing.", bioDead: "Security. He told you once when you were wrong, and then he did what you said. There isn't a door aboard that he didn't check." },
