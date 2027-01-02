@@ -830,6 +830,23 @@ const shipSound = (() => {
       tone(p, at, freq, gain, 0.008, 0.12, { hold: length, pan });
     }
 
+    // What the quiet pads sound like (SUN-MORE-HANDS-01, src/hold-it.js), by what is on them: on the way, and at the end of a line.
+    let pin = 0;
+    const HAND_SOUNDS = {
+      // Thick cloth, and the button through it.
+      button: (p, at, end) => { puff(p, at, "lowpass", end ? 900 : between(420, 620), 0.6, end ? 0.24 : 0.16, 0.03, end ? 0.1 : 0.16); if (end) ticks(p, at + 0.03, 1, 0.1, 520, 0.2, 0); },
+      // The next pin of the music box, as fast as you turn it.
+      box: (p, at) => tone(p, at, [783.99, 659.26, 880, 783.99, 523.25, 587.33, 659.26, 493.88][pin++ % 8], 0.11, 0.003, 0.9, { type: "triangle", cut: 3200 }),
+      // Keeping hold makes no sound. The hull does, once for each line.
+      rail: (p, at, end) => { if (end) ticks(p, at, 3, 0.16, 310, 0.16, -0.1); },
+      // Your sleeve, and your boots finding the wall.
+      door: (p, at, end) => end ? knock(p, at, 0.1, 118, 0) : puff(p, at, "bandpass", between(500, 760), 0.8, 0.09, 0.03, 0.14),
+      // A breath on it, and a drop that stays whole.
+      water: (p, at, end) => end ? tone(p, at, 330, 0.16, 0.01, 0.4, { glide: 1.9, glideTime: 0.14 }) : puff(p, at, "bandpass", between(620, 900), 0.7, 0.12, 0.05, 0.2),
+      // Static, and the click of something coming in.
+      dial: (p, at, end) => { puff(p, at, "bandpass", end ? 1500 : between(1800, 3600), 1.4, end ? 0.24 : 0.14, 0.01, end ? 0.45 : 0.12); if (end) ticks(p, at, 1, 0.1, 980, 0.14, 0); }
+    };
+
     // A handful of small dry clicks, about `gap` seconds apart and never quite even.
     function ticks(p, at, count, gap, pitch, gain, pan) {
       let when = at;
@@ -1951,8 +1968,9 @@ const shipSound = (() => {
         if (now < handAt) return false;
         handAt = now + (end ? 0.16 : 0.07);
         if (!hands) { hands = part(0.5, master, 0.35); hands.fadeTo(0.5, now, 0.001); }
-        const at = now + 0.01;
-        if (art === "pipe") puff(hands, at, "bandpass", end ? 620 : between(900, 1400), 1.1, end ? 0.4 : 0.2, 0.02, end ? 0.7 : 0.16, { glide: 0.7 });
+        const at = now + 0.01, quiet = HAND_SOUNDS[art];
+        if (quiet) quiet(hands, at, end);
+        else if (art === "pipe") puff(hands, at, "bandpass", end ? 620 : between(900, 1400), 1.1, end ? 0.4 : 0.2, 0.02, end ? 0.7 : 0.16, { glide: 0.7 });
         else if (end) knock(hands, at, 0.2, art === "rope" ? 150 : 196, 0);
         else if (art === "rope") ticks(hands, at, 1, 0.1, 760, 0.16, 0.1);
         else tone(hands, at, art === "wheel" ? 236 : 148, 0.07, 0.02, 0.22, { type: "sawtooth", cut: 900, glide: between(0.9, 1.1) });
@@ -2306,11 +2324,19 @@ const shipSoundPlayer = (() => {
   };
   const previousHoldDrag = holdDrag;
   holdDrag = function(x, y) {
-    const art = holdNow?.down && thumb ? HOLDS[holdNow.id].art : "";
+    const art = holdNow?.down && thumb && holdNow.moves[holdNow.at] !== "keep" ? HOLDS[holdNow.id].art : "";
     const result = previousHoldDrag.apply(this, arguments);
     if (!art) return result;
     shipSoundPlayer.handMoved(art, Math.hypot(x - thumb.x, y - thumb.y), !holdNow || holdNow.at > thumb.at);
     thumb = { x, y, at: holdNow?.at };
+    return result;
+  };
+  // To keep hold is done by the clock, not by moving (src/hold-it.js).
+  const previousHoldKeep = holdKeep;
+  holdKeep = function() {
+    const was = holdNow, at = was?.at;
+    const result = previousHoldKeep.apply(this, arguments);
+    if (was && was.at > at) shipSoundPlayer.handMoved(HOLDS[was.id].art, 0, true);
     return result;
   };
   // The answer on the memory board can bring its music with it.

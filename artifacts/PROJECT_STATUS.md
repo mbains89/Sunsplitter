@@ -30,6 +30,7 @@ Finished work goes into the work branch and waits here for the update after .56.
 | PR | Ticket | Player-visible change |
 |---|---|---|
 | this PR | SUN-SHORT-STATUS-01 | **No new lock.** Nothing the player sees. This page is one short page again, and `verify` says so when it grows past 16,000 characters |
+| 1157 | SUN-MORE-HANDS-01 | **No new lock (calls 4280 to 4288; L-103 reworded).** Six quiet moments can be done by thumb, each standing for a button its scene already had: Elias's coat, Mira's music box, the rail outside, the jump and the ball of water in the hour without weight, and Vess's radio |
 
 ## Where to look
 

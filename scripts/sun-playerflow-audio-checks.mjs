@@ -292,6 +292,28 @@ async function playChecks(browser, base, errors, summary) {
     return shipSoundPlayer.report().notches - before;
   });
   if (!(pulled >= 2)) errors.push(`C: the handle makes no sound under the thumb: ${pulled}`);
+  // SUN-MORE-HANDS-01: each quiet pad has a sound of its own, not the flap's creak, and keeping hold sounds when a line ends, never when the thumb slips.
+  const quiet = await page.evaluate(async () => {
+    const made = [], real = AudioParam.prototype.setValueAtTime, rest = ms => new Promise(r => setTimeout(r, ms));
+    AudioParam.prototype.setValueAtTime = function(value) { if (value > 20) made.push(Math.round(value)); return real.apply(this, arguments); };
+    const heard = {};
+    for (const art of ["button", "box", "rail", "door", "water", "dial"]) for (const end of [false, true]) { await rest(260); made.length = 0; shipSoundPlayer.handMoved(art, 99, end); heard[art + (end ? " end" : "")] = made.slice(); }
+    await rest(260); AudioParam.prototype.setValueAtTime = real;
+    return heard;
+  });
+  for (const [at, made] of Object.entries(quiet)) if (made.includes(148) || (at === "rail" ? made.length : !made.length)) errors.push(`C: the wrong sound for ${at}: ${made}`);
+  await scene("outside_dark", `state.flags.outside_with = "lena"; setTextPace("full")`);
+  await page.waitForTimeout(900);
+  const kept = await page.evaluate(async () => {
+    const count = () => shipSoundPlayer.report().notches, pad = document.getElementById("hold-art").getBoundingClientRect(), before = count(), rest = ms => new Promise(r => setTimeout(r, ms));
+    if (!holdDown(pad.left + 20, pad.top + 20)) return "can't be taken";
+    for (let i = 1; i <= 6; i++) { holdDrag(pad.left + 20 + i * 12, pad.top + 20); await rest(60); }
+    const slipped = count() - before;
+    for (let i = 0; i < 60 && holdNow?.at === 0; i++) await rest(100);
+    const line = count() - before; if (holdNow) holdUp();
+    return `${slipped} ${line}`;
+  });
+  if (kept !== "0 1") errors.push(`C: keeping hold: sounds for a slip, and with the first line: ${kept}`);
   await page.evaluate(() => showScreen("title"));
   await until("leaving the run drops the loss cue", r => !r.loss && r.music === "theme");
   await page.evaluate(() => { showScreen("game"); });
