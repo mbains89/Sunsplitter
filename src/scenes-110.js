@@ -146,7 +146,7 @@ registerScenes({
 
   // PRE: act1 draw, with a past | WRITES: before_did; declared resources | DEATH: none | IMAGE: people-free, by past
   event_before: {
-    get image() { return before() ? before().event.image : "images/corridor_pressure_4.jpg"; },
+    get image() { return before() ? before().event.image : "images/engine_walk.jpg"; },
     text: () => before() ? before().event.text() : `The watch goes on.`,
     get choices() { return before() ? before().event.choices.map(({ did, ...c }) => ({ ...c, next: "seal_or_food", flag: { before_did: did } })) : beforeGoOn("seal_or_food"); }
   },

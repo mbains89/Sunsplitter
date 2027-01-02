@@ -2317,6 +2317,13 @@ const PLATE_FACES = {
   "images/tune.jpg": ["mira"], "images/mira_asleep.jpg": ["mira"], "images/kettle_mira.jpg": ["mira"],
   "images/tug_tree.jpg": ["amara"],
   "images/drift_loose.jpg": ["amara"], "images/lena_folders.jpg": ["lena"], "images/lena_last_hour.jpg": ["lena"],
+  // SUN-PICKED-PICTURES-02: each made for its own scene.
+  "images/words.jpg": ["vess"], "images/sofa_new.jpg": ["tomas", "elias"], "images/jiro_second_chair.jpg": ["jiro"],
+  "images/lander.jpg": ["jiro"], "images/book_bet.jpg": ["jiro"], "images/mugs.jpg": ["vess"],
+  "images/jar.jpg": ["amara"], "images/refuse_line.jpg": ["tomas", "lena"], "images/confession.jpg": ["tomas", "lena"],
+  "images/history_elias.jpg": ["elias"], "images/file_drawer.jpg": ["elias"], "images/refuse_door.jpg": ["lena", "mira"],
+  "images/dose_late.jpg": ["lena", "mira"], "images/warmth_laughter.jpg": ["vess", "jiro"], "images/prom_line.jpg": ["lena", "jiro"],
+  "images/prom_vent_keep.jpg": ["amara"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };

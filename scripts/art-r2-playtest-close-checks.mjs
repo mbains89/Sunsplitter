@@ -56,7 +56,7 @@ const LOCKED_HASHES = {
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
   "images/quiet_mira.jpg": "21ffb93c83f07f8d9c79d84546a068ec6f57ee44d90be4d41a71cbc9eb4adac8",
-  "images/act2_tether_hand_elias.jpg": "ff1a382d6cdaf496cc516cf32577cefb86d925c1788e4e057df49ddf808c1513",
+  "images/act2_tether_hand_elias.jpg": "cb1ba3112e2132bb65a416b80b60af0e811250d9153c9776db2d6f518fabe441",
   "images/tether_ride.jpg": "8e404b93340582b0590f12a922331efb6d2e6333d6beb30d366abfb127aeb37c",
   "images/act3_lethal_elias_order.jpg": "55c4bffe9b4f44dd799d5c0a87c1ae9b76513c45ee4fb77318c77cadb6b7da75",
   "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
