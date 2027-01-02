@@ -42,14 +42,15 @@ const OPINION_REASONS = [
   [f => f.signal === "answer", { amara: 6, mira: -4 }, "You talked to a voice on the radio that couldn't hear you."],
   [f => f.signal === "light", { jiro: 6, elias: -4 }, "You left food and a lamp behind for a voice on the radio."],
   [f => f.elias_power === "high", { amara: -8, lena: -6, elias: 4 }, "You gave Elias the keys to the guns."],
-  [f => f.power === "cut", { sela: -10 }, "You turned off her lamp."],
+  [f => f.power === "cut", { sela: -10 }, "You had the daylight panels turned off."],
   [f => f.past === "threatened", { elias: -14 }, "You threatened him over your file."],
   [f => f.vault_sacrifice === "living", { jiro: -8, elias: -8, lena: 4, tomas: 4 }, "You spent the vault to keep the crew warm."],
   [f => f.vault_sacrifice === "behind", { jiro: 4, elias: 4, mira: 6, amara: 4 }, "You found room for everybody behind the vault."], // SUN-BEHIND-VAULT-01
   [f => f.vault_sacrifice === "future", { lena: -8, tomas: -8, amara: -8, jiro: 4, elias: 4 }, "You kept the vault running, and let the crew go cold."],
   [() => orderedIn("elias", "held the line"), { lena: -14, vess: -6 }, "You let Elias shut that door, and he didn't come out."],
   [() => orderedIn("mira", "finished the repair") || orderedIn("mira", "would not leave the board"), { jiro: -14, amara: -6 }, "You let Mira do the repair, and she didn't come out."],
-  [() => orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You gave Lena's medicine to the vault."],
+  [f => f.alarm_lena !== "hers" && orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You gave Lena's medicine to the vault."],
+  [f => f.alarm_lena === "hers" && orderedIn("lena", "resources diverted to the vault"), { tomas: -14, elias: -14, sela: -8 }, "You let Lena say no to being treated."],
   [f => f.alarm_lena !== "hers" && orderedIn("lena", "kept working until the clock ran out"), { tomas: -14, elias: -14, sela: -8 }, "You let Lena work until it killed her."],
   [() => orderedIn("tomas", "went back for the living and did not return"), { amara: -14, lena: -6 }, "You let Tomas go out to the garden, and he didn't come back."],
   [() => orderedIn("tomas", "refused the order and paid for it"), { amara: -14, lena: -6 }, "You shut a door on two people, and Tomas went back for them."],
@@ -77,7 +78,7 @@ function opinionOf(who) { const score = opinionScore(who); return OPINION_LEVELS
 function opinionAtLeast(who, level) { const names = OPINION_LEVELS.map(([name]) => name); return names.indexOf(opinionOf(who)) >= names.indexOf(level); }
 const isWary = who => !opinionAtLeast(who, "unsure"), trustsYou = who => opinionAtLeast(who, "trusts");
 // `requires: { opinion: { elias: "trusts" } }` on a choice: it's there, and shut, with this under it (meetsRequirements, src/engine.js).
-function opinionRefusal(who) { return `${crewFirstName(who)} won't do this for you.`; }
+function opinionRefusal(who) { return `${crewFirstName(who)} is wary of you, and won't do this.`; }
 
 // ─── Their page, and the line after an order ───
 
@@ -90,8 +91,8 @@ function opinionSentence(who) {
 }
 // The two that weigh most on each side.
 function opinionWhyHtml(who) {
-  const all = opinionReasons(who), side = (title, list) => list.length ? `<p class="crew-why"><b>${title}</b> ${list.slice(0, 2).map(r => escapeHtml(r.words)).join(" ")}</p>` : "";
-  return side("Thinks well of you:", all.filter(r => r.by > 0)) + side("Holds against you:", all.filter(r => r.by < 0));
+  const all = opinionReasons(who), side = (title, list, way) => list.length ? `<p class="crew-why ${way}"><b>${title}</b> ${list.slice(0, 2).map(r => escapeHtml(r.words)).join(" ")}</p>` : "";
+  return side("Thinks well of you:", all.filter(r => r.by > 0), "is-good") + side("Holds against you:", all.filter(r => r.by < 0), "is-bad");
 }
 
 // What it was, when somebody won't, in their own mouth. In plain words, and never a reading of a number.
@@ -109,21 +110,23 @@ const LAST_ORDER_NO = {
   elias: `Elias: I'll stand my watch. I won't stand this one. You can log that I said so.`,
   mira: `Mira: I'll keep the drive running, because there are people on it. I won't do the rest. Not for you.`,
   tomas: `Tomas: I'll see that everybody's fed, Commander. I'd sooner not have a hand in the other thing.`,
-  amara: `Amara: Not this time, Commander. Write that down, if you're writing.`,
+  amara: `Amara: Not this time, Commander. I'd never get my dinner down after it.`,
   jiro: `Jiro: The position's on the board. I'd prefer it if somebody else read it to you.`,
   sela: `Sela: No. I have thought about it for a long time, and it is still no.`,
   vess: `Vess: One order, declined. I've put the time next to it.`
 };
+// Elias read your file out, and asked for your keys: he isn't counted as standing by you (SUN-ONE-GAME-01).
+const askedForKeys = who => who === "elias" && !!state.flags.file;
 // Who is with you, before the order is given: one paragraph, and one voice from whoever is furthest from you.
 function whoIsWithYou() {
   if (nearlyAlone() || !opinionCrew().length) return "";
   const away = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
-  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
+  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who) && !askedForKeys(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
   const are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
-  const rest = no.slice(1);
-  return [sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody is standing very near you.`,
-    LAST_ORDER_NO[no[0]], rest.length ? `${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no as well.` : ``].filter(Boolean).join("\n\n");
+  const rest = no.slice(1), near = closestLiving(), came = near && !near.away && !homeLastOrderLine(near); // somebody has just come over to you (beforeLastOrderLine)
+  return [(sure.length ? `${namesOf(sure)} ${are(sure, "is", "are")} with you.${wait.length ? ` ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : ``}` : `Nobody ${came ? "else is" : "is"} standing very near you.`) + (rest.length ? ` ${namesOf(rest)} ${are(rest, "has", "have")} stayed over by the hatch, and that's a no.` : ``),
+    LAST_ORDER_NO[no[0]]].join("\n\n");
 }
 function whyNotAsk() {
   const [who] = nearlyAlone() ? [] : refusers();
@@ -144,7 +147,7 @@ const OPINION_AFTER = {
 function opinionEndingLine(near = {}) {
   if (nearlyAlone()) return "";
   // SUN-GEMINI-FULL-02: whoever has stopped looking for you, in the closing words, isn't said to have stood by you.
-  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !(near.away && who === near.who) && !(state.romance[who] && state.promises[who] === "broken"));
+  const no = refusers().filter(who => who !== near.who), sure = opinionCrew().filter(who => trustsYou(who) && !askedForKeys(who) && !(near.away && who === near.who) && !(state.romance[who] && (state.promises[who] === "broken" || who === "sela" && state.flags.sun_doctrine === "scrubbed")));
   const stood = !refusers().length && sure.length === opinionCrew().length ? `Every one of them would do it again, if you asked them to.` : sure.length ? `${namesOf(sure)} stood by you.` : `Nobody has said that they stood by you.`;
-  return [stood, ...no.slice(0, 2).map(who => OPINION_AFTER[who]), no.length > 2 ? `${namesOf(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
+  return [stood, ...no.slice(0, 2).map(who => (state.flags.round === "2" ? OPINION_AFTER_AGAIN : OPINION_AFTER)[who]), no.length > 2 ? `${namesOf(no.slice(2))} ${no.length > 3 ? "don't" : "doesn't"} sit down when you do.` : ``].filter(Boolean).join(" ");
 }

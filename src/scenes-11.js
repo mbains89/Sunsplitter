@@ -5,26 +5,26 @@
 // SUN-WEAKEST-TEN-01: the winch is coming loose, and whoever is on the line tells you to let go of it, for your own sake. So holding on goes
 // against them, and letting go is doing what you were told. Flag said_winch ("held" | "let"), read by `rope` in src/small-answers.js.
 const TETHER_ASKS = {
-  elias: `Elias: That winch was made for crates. If it goes, it takes you with it. Let go, and get behind the door. I'll bring it in by hand.`,
-  mira: `Mira: It's rated for nine hundred kilos, and this is eleven hundred. I'd sooner lose the winch than whoever's standing next to it. Let go. I can bring it in by hand.`,
+  elias: `Elias: That winch was made for crates. If it goes, it takes you with it. Let go, and get behind the door.`,
+  mira: `Mira: It's rated for nine hundred kilos, and this is eleven hundred. I'd sooner lose the winch than whoever's standing next to it. Let go.`,
   sela: `Sela: If the line breaks, it will come back to where you are standing. I have thought about it, and I would like you to let go. I have two hands.`
 };
 const TETHER_LOOSE = {
-  elias: `Elias brings it in by himself, hand over hand.\n\nElias: You did what I said. Good.\n\nElias: I didn't think you would.`,
-  mira: `Mira brings it in by herself. All you get is her breathing.\n\nMira: It was the right answer. I gave it to you. I don't know why I'm cross.`,
-  sela: `Sela brings it in by herself, and it takes her a long time.\n\nSela: I did ask you to. I had not thought that you would say yes.`
+  elias: `Elias brings it in by himself, hand over hand.\n\nElias: You did what I said. I didn't think you would.`,
+  mira: `Mira brings it in by herself.\n\nMira: It was the right answer. I gave it to you. I don't know why I'm cross.`,
+  sela: `Sela brings it in by herself, slowly.\n\nSela: I did ask you to. I had not thought that you would say yes.`
 };
 const TETHER_HELD = {
-  elias: `Elias: I said let go.\n\nYou tell him that you heard him.`,
+  elias: `Elias: I said let go.`,
   mira: `Mira: You're still there. That's stupid. Keep it level.`,
-  sela: `Sela: You are still holding it. Good. I did not like to say so, but I would rather that you were.`
+  sela: `Sela: You are still holding it. Good. I did not like to say so.`
 };
 // What everybody can see, just before they say it.
-const TETHER_BOLT = `By your knee, one of the four bolts that hold the winch to the deck has started to turn by itself.`;
+const TETHER_BOLT = `Four bolts hold the winch down. One is turning.`;
 function tetherOrders(who) {
   return [
-    { text: "Hold on. Bring them both in.", next: "act2_tether_dock", flag: { said_winch: "held" }, reply: [`Two of the bolts come out, and roll away. The line takes the skin off your hands. The other two bolts stay in.`, { who, text: TETHER_HELD[who] }] },
-    { text: `Let go. ${crewFirstName(who)} brings it in alone.`, next: "act2_tether_dock", flag: { said_winch: "let" }, trust: { [who]: -2 }, reply: [`The drum runs, and then it stops running.`, { who, text: TETHER_LOOSE[who] }] }
+    { text: "Hold on. Bring them both in.", next: "act2_tether_dock", flag: { said_winch: "held" }, reply: [`Two of the bolts come out, and roll away. The line takes the skin off your hands.`, { who, text: TETHER_HELD[who] }] },
+    { text: `Let go. ${crewFirstName(who)} brings it in alone.`, next: "act2_tether_dock", flag: { said_winch: "let" }, trust: { [who]: -2 }, reply: [{ who, text: TETHER_LOOSE[who] }] }
   ];
 }
 
@@ -41,11 +41,11 @@ registerScenes({
     onEnter: () => { state.flags.tether_hand_elias = true; },
     text: () => {
       const rushed = !!state.flags.tether_rushed;
-      let t = `Elias is going out on the line, to catch Tomas's garden and ride it in. You've got the winch. He checks the shackle three times.`;
+      let t = `Elias is going out on the line, to catch Tomas's garden and ride it in. You've got the winch.`;
       if (isAlive("mira")) {
-        t += `\n\nMira catches him at the lock. "If the first ring jams, you've got twelve seconds before the second one goes," she says. "I told everybody else that the collar is safe. It is, for them." She does up a strap on his shoulder that was done up already.`;
+        t += `\n\n"I told everybody else that the collar is safe," says Mira. "It is, for them." She does up a strap on his shoulder that was done up already.`;
       }
-      t += `\n\nThen there are four kilometers of nothing under his boots, and you can't hear any difference in his voice. "I've got hold of it," he says. "${rushed ? "It's coming in fast, and it's going to bang." : "It's coming in slow, and it's swinging."}"
+      t += `\n\nElias: ${rushed ? "Got it. It's fast, and it's going to bang." : "Got it. It's slow, and it's swinging."}
 
 ${TETHER_BOLT}
 
@@ -62,9 +62,9 @@ ${TETHER_ASKS.elias}`;
       const rushed = !!state.flags.tether_rushed;
       return `Mira is going out on the line, to catch Tomas's garden and ride it in. You've got the winch.
 
-"I'm the only person who knows where that collar breaks," she says, through the last of the gap in her helmet. "So I'm the right one to send. I'm also the wrong one to lose. I'd like both of those written down."
+"I'm the only person who knows where that collar breaks," she says. "So I have to go. I'm also the one who mends the drive, so I shouldn't. Write down that I said both."
 
-${rushed ? `"I said fourteen millibars a second," says Mira, a long way out, "and it's going to be fourteen. I was hoping that I'd got it wrong. I've got hold of it."` : `"Two meters a second," says Mira, a long way out. "The collar could take forty times that. It's very beautiful, you know. Nobody told me. I've got hold of it."`}
+${rushed ? `Mira: Fourteen, as I said. I've got hold of it.` : `Mira: It's beautiful, you know. I've got hold of it.`}
 
 ${TETHER_BOLT}
 
@@ -76,9 +76,11 @@ ${TETHER_ASKS.mira}`;
   act2_tether_hand_sela: {
     image: "images/act2_tether_hand_sela.jpg",
     onEnter: () => { state.flags.tether_hand_sela = true; },
-    text: () => `Sela is going out on the line, to catch Tomas's garden and ride it in. You've got the winch. Nobody has had to show her twice how the suit goes on. "I have caught things before," she says. "They were smaller. I believe that it is done in the same way."
+    text: () => `Sela is going out on the line, to catch Tomas's garden and ride it in. You've got the winch.
 
-On the line she gives you the range, and nothing else. At two hundred meters she says something that isn't a number. "There is green light coming through the strip," says Sela. "It is the correct color. I wanted somebody else to know that, in case I am busy afterward. I have hold of it now."
+"I have caught things before," says Sela. "They were smaller. I believe that it is done in the same way."
+
+Sela: The light is the correct green. I have it.
 
 ${TETHER_BOLT}
 
@@ -112,7 +114,7 @@ The hatch opens, and it's wet inside. Where the trays were there's gray-green ma
       } else {
         t = `It takes eight minutes, and there's hardly any noise. The tether hums once as it takes the weight, and then the collar closes. Through the strip the trays are still standing in their racks, row after row of them, all green.
 
-The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree ? `this much soil` : `soil`} in a long time.`;
+The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree ? `this much soil` : `soil`} since the pad.`;
       }
       // Rider-comm payoffs (guarded)
       if (f.tether_hand_sela && isAlive("sela")) t += f.tether_rushed ? `\n\nSela: Sealed.\n\nShe doesn't say anything else until the hatch.` : `\n\nSela: The green light is holding.\n\nShe doesn't sound surprised.`;
@@ -123,7 +125,7 @@ The hatch opens, and you can smell soil. Nobody aboard has smelled ${f.tug_tree 
         ? `He has one tray held against his chest. He put his body round it when the ships met.`
         : `On his way out he puts a hand on the nearest rack, the way you'd touch the door of a house that you were leaving.`}`;
       // SUN-COURSE-MAP-01: the two of them meet at this hatch when Jiro was brought in first.
-      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.\n\nHe is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
+      if (isAlive("jiro")) t += `\n\nTomas: Who did we lose?\n\nJiro: Rourke. First.${state.dead.some(who => who !== "rourke") ? ` Then ${whatRemainsJoinNames(state.dead.filter(who => who !== "rourke"))}.` : ""}\n\nJiro is the one who looks away.\n\nTomas: You went for the navigator before me, Commander. Well. So would I.`;
       else t += `\n\nHe looks at you before he looks at anyone else.`;
       t += `\n\nTomas: Would you count the trays, before you thank me?`;
       return t;

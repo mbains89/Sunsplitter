@@ -27,6 +27,6 @@ function whoDiesOf(choice) {
 function formatFateHtml(choice) {
   const names = whoDiesOf(choice).map(who => crew[who].first), last = names.pop();
   if (last) return ` <span class="choice-fate">${names.length ? `${names.join(", ")} and ${last} die` : `${last} dies`}</span>`;
-  const risks = RISKS_A_LIFE.includes(choice.next) ? "Risks a life" : dryFate(choice); // SUN-RUN-DRY-01
+  const risks = RISKS_A_LIFE.includes(choice.next) ? "Risks a life" : choice.takes ? GIVEN[choice.takes].label : dryFate(choice); // SUN-RUN-DRY-01, SUN-FEWER-EMERGENCIES-01
   return risks ? ` <span class="choice-fate risks">${risks}</span>` : "";
 }

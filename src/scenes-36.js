@@ -2,14 +2,16 @@
 // 0.28.1c size hygiene. Pure mechanical. mid-b: history_elias + pregnancy_check + tomas_break
 // Strict scene shape only: text | choices | onEnter | image
 // SUN-WEAKEST-TEN-01: pregnancy_check is asked by whoever it is about. She is in the room, she decides, and she wants to hear the Commander first.
-// Which of several partners: whoever is closest, as in childWho (src/scenes-133.js). "" when none of them is left.
+// Which of several partners: whoever is closest, as in childWho (src/scenes-133.js). "" when none of them is left. Once she has sat on that
+// table it stays her (flag chart_who), whoever is closest later on, and nobody else's if she has gone.
 function chartWho() {
-  const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? f.vess_intimate : state.romance[who] || who === "amara" && state.romance.amara_tomas));
-  return could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0] || "";
+  const f = state.flags, could = ["lena", "mira", "amara", "sela", "vess"].filter(who => isAlive(who) && (who === "vess" ? vessNight() : state.romance[who] || who === "amara" && state.romance.amara_tomas));
+  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => !!state.pursuit[b] - !!state.pursuit[a] || (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
+const chartFlag = value => ({ pregnancy_risk: value, ...(chartWho() ? { chart_who: chartWho() } : {}) });
 const CHART_ASKS = {
   lena: `Lena: I've got less time left than a pregnancy takes. You can do that sum. I've done it, and the pill's still in my pocket. What do you want?`,
-  mira: `Mira: It's eight percent, for one night. I can carry eight percent. I don't know if you can. What do you want?`,
+  mira: `Mira: It's eight percent, for any one night. I can carry eight percent. I don't know if you can. What do you want?`,
   amara: `Amara: Everybody who ever called me family is gone, love. So I'm not the one to ask if it's sensible. What do you want?`,
   amara_tomas: `Amara: Tomas is out in the passage with soup. He wants whatever I want, he says, so he's no help at all. What about you, love? What do you want?`,
   sela: `Sela: I was taught that nobody should be born who has not been asked. I cannot ask. I have tried all night to think how. So I am asking you. What do you want?`,
@@ -73,7 +75,7 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       const stock = `This ship isn't stocked for an unplanned pregnancy. The only nursery aboard is the vault, and it's frozen. I can offer prevention after the fact, if it's today. After that it's a termination, or a pregnancy carried to term.`;
       if (!who) return `Lena stops you in the corridor. She has her work face on.\n\nLena: If you've been with anyone, we need to talk about the medical reality. ${stock}\n\nLena: A live one breathes the same air as the rest of us, and eats. So tell me what's true.`;
       if (hers) return `Lena has shut the medbay door, and she hasn't got her coat on.\n\nLena: I'm the doctor and I'm the patient, so be quick, before one of us walks out.\n\nLena: ${stock}\n\n${CHART_ASKS.lena}`;
-      return `Lena has sent for you. ${name} is sitting on the exam table, with her boots off.\n\nLena: ${stock}\n\nLena: It's her body, so it's her say. She wants to hear you first.\n\n${CHART_ASKS[who === "amara" && !state.romance.amara && isAlive("tomas") ? "amara_tomas" : who]}`;
+      return `Lena has sent for you. ${name} is sitting on the exam table, with her boots off.\n\nLena: ${stock}\n\nLena: It's her body, so it's her say. She wants to hear you first.\n\n${CHART_ASKS[who === "amara" && state.romance.amara_tomas && isAlive("tomas") ? "amara_tomas" : who]}`;
     },
     get choices() {
       // 0.25: after pregnancy resolve → tomas_break if recovered, else Elias lethal entry
@@ -82,10 +84,10 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
         return [{ text: "Move on.", next: after }];
       }
       return [
-        { text: "\"I'd want it. Let's be ready for either.\"", next: after, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 }, reply: [{ who: "lena", text: `Lena: Then I stock for a pregnancy carried to term, and for a termination if one is asked for. No names on the board.` }, ...chartSays("want")] },
-        { text: "\"I don't want it. Not out here.\"", next: after, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false }, reply: [...chartSays("not"), { who: "lena", text: `Lena: Chart closed. Not because it was small. Because it belongs to the people in it.` }] },
-        { text: chartWho() === "lena" ? "\"Ask me when you're off duty.\"" : "\"That's private. We'll talk without a doctor.\"", next: after, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" }, reply: [{ who: "lena", text: `Lena: ${chartWho() === "lena" ? "I'm never off duty. That's why I asked you now." : "Then talk fast."} Early is a pill. Late is a termination or a birth. That isn't a threat. That's obstetrics.` }] },
-        { text: "Say nothing. You don't know.", next: after, flag: { pregnancy_risk: "unknown" }, reply: [...chartSays("quiet"), { who: "lena", text: `Lena: My hatch is open until ten.` }] }
+        { text: "\"I'd want it. Let's be ready for either.\"", next: after, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: chartFlag(true), requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 }, reply: [{ who: "lena", text: `Lena: Then I stock for a pregnancy carried to term, and for a termination if one is asked for. No names on the board.` }, ...chartSays("want")] },
+        { text: "\"I don't want it. Not out here.\"", next: after, effects: { supplies: -3, cohesion: 1 }, flag: chartFlag(false), reply: [...chartSays("not"), { who: "lena", text: `Lena: Then I'm shutting the chart. What's in it belongs to the people in it.` }] },
+        { text: chartWho() === "lena" ? "\"Ask me when you're off duty.\"" : "\"That's private. We'll talk without a doctor.\"", next: after, effects: { cohesion: -5, integrity: -1 }, flag: chartFlag("unknown"), reply: [{ who: "lena", text: `Lena: ${chartWho() === "lena" ? "I'm never off duty. That's why I asked you now." : "Then talk fast."} Early is a pill. Late is a termination or a birth. So don't tell me late.` }] },
+        { text: "Say nothing. You don't know.", next: after, flag: chartFlag("unknown"), reply: [...chartSays("quiet"), { who: "lena", text: `Lena: My hatch is open until ten.` }] }
       ];
     }
   },
@@ -112,26 +114,24 @@ Elias: I said that I'd keep it quiet. I can. I don't sleep much on it. Who else 
       const told = toldOtherwise("tomas_break"); // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
       if (told) return told;
       // SUN-LAST-STRETCH-01: the words of this telling, in the way he talks.
-      let t = `Tomas is standing in the galley hatch, with his hand on the lever. He hasn't made up his mind to come in, and he hasn't made up his mind to go.\n\nHe has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.\n\n`;
-      t += {
-        future: `Tomas: You'd chosen the vault before I was here to argue about it. So I've been round the ring, where there aren't any lights now. ${visibleLivingCrewCount() < 3 ? `It didn't take long. There are a great many beds.` : `I can tell you who sleeps there, and which of them say that they don't mind.`}`,
-        living: `Tomas: You chose the living, and I was glad of it. Then I went down and read the gauges, and I was still glad. I'd have liked to find out that I was a man who'd be sorrier than that.`,
-        behind: `Tomas: You found a way through that nobody had to lose by. So I told them that you always will. I said it lying down, with my back to a warm wall. It's easy to be sure of somebody in there.`
-      }[state.flags.vault_sacrifice] || `Tomas: I tell people what I've always told them. Last night I could hear myself doing it. There's something that I'm running out of, and I don't think it's faith.`;
-      t += `\n\n`;
-      // SUN-CALLBACKS-01: the ring's dead, through a present habit. Text only.
-      // SUN-DEATH-REACTIONS-01: and the dead he ate beside after the tether, in order of death.
-      const table = diedAtTomasTable();
-      const tableNames = whatRemainsJoinNames(table);
-      if (state.flags.crisis === "vent") t += `Tomas: I put a plate out for Amara at supper, and one for Sela. I never got to eat with either of them here.${table.length ? ` I did eat with ${tableNames}.` : ``} My hands do it by themselves.\n\n`;
-      else if (table.length) t += `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves. If I made them stop, I'd have to think about why.\n\n`;
-      t += `Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me than came in and found it.
+      const table = diedAtTomasTable(), tableNames = whatRemainsJoinNames(table);
+      return `Tomas is in the galley hatch. He has a calm that he puts on in the morning, the way other people put on a shirt. He hasn't got it on.
 
-${tomasAsks(name => `Tomas: ${name} can't sleep, and wanted to know why I was so sure that you'd come for us, if it was us or the vault. I said that I knew you. I said it as if I'd asked.`,
+Tomas: ${{
+        future: `You'd chosen the vault before I was here to argue about it. I've been round the ring, where there aren't any lights now.`,
+        living: `You chose the living, and I was glad of it. Then I read the gauges, and I was still glad. I'd hoped to be sorrier than that.`,
+        behind: `You found a way through that nobody had to lose by. So I told them that you always will.`
+      }[state.flags.vault_sacrifice] || `Last night I could hear myself telling people what I always tell them. It used to come by itself, being kind. Now I have to go and look for it.`}
+
+${firstSaid( // SUN-CALLBACKS-01, SUN-DEATH-REACTIONS-01: the ring's dead, and the dead he ate beside after the tether, through a present habit
+        state.flags.crisis === "vent" && `Tomas: I put a plate out for Amara at supper, and one for Sela${table.length ? `, and for ${tableNames}` : ``}. My hands do it by themselves.\n\n`,
+        table.length && `Tomas: I still put ${table.length > 1 ? "plates" : "a plate"} out for ${tableNames} at supper. My hands do it by themselves.\n\n`,
+        leftSignTomasLine())}Tomas: If I'm told one more time that it couldn't be helped, I'm going to go to pieces. I'd sooner that you heard that from me.
+
+${tomasAsks(name => `Tomas: ${name} wanted to know if you'd come for us, if it was us or the vault. I said that ${state.promises.tomas === "made" ? "you'd promised me. Then I lay awake as well" : "you would. I said it as if I'd asked"}.`,
   `Tomas: There's only me now to lie awake over it. If it was me or the vault, would you come? I've been telling myself that you would.`)}
 
-${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
-      return t;
+Tomas: ${state.promises.tomas === "made" ? "So I'm asking again. Is it still true?" : "So I'm asking now. Is it true, what I said?"}`;
     },
     get choices() {
       if (!isAlive("tomas") || !state.recovered || !state.recovered.tomas) {
@@ -147,7 +147,7 @@ ${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
           lean: { living: 4 },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas: Always is a long word. I'm going to hold you to every letter of it.\n\nThe calm takes a while to come back, but it does, and this time it stays.` }]
+          reply: [{ who: "tomas", text: `Tomas: Always? You're sure? Only I'll be holding you to it.\n\nThe calm takes a while to come back, but it does, and this time it stays.` }]
         },
         {
           text: "\"It isn't true. The vault comes first.\"",
@@ -167,7 +167,7 @@ ${leftSignTomasLine()}Tomas: So I'm asking now. Is it true, what I said?`;
           requires: { trust: { tomas: 45 } },
           mark: { tomas: "held" },
           alive: "tomas",
-          reply: [{ who: "tomas", text: `Tomas: That isn't a yes.\n\nHe waits, and you don't say anything else.\n\nTomas: I can do a little longer. I've done it on less. I only wish that you hadn't let me see you think about it.` }]
+          reply: [{ who: "tomas", text: `Tomas: That isn't a yes. I can do a little longer. I've done it on less. I only wish that you hadn't let me see you think about it.` }]
         }
       ];
     },

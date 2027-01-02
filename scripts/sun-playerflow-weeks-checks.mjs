@@ -27,15 +27,22 @@ const out = run(`
 
   // One week, and then another.
   start(); go(HUB); take("wrestle_elias"); take("date_mira"); r.gone = weekLeft(); go(HUB);
-  r.two = { left: weekLeft(), wait: names("week_wait"), cold: names("week_cold"), text: words(HUB), face: [weekFace("lena"), weekFace("elias")], line: weekLineHtml() }; valid("the second week");
+  r.two = { left: weekLeft(), wait: names("week_wait"), cold: names("week_cold"), text: words(HUB), face: [LIVING_CREW_KEYS.filter(w => weekFace(w) === "waiting").length, weekFace("elias")], line: weekLineHtml() }; valid("the second week");
   const told = words(HUB); persistSave(); const raw = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, raw); resumeGame(); cancelCinematic(); r.again = [words(HUB) === told, weekLeft(), names("week_wait").length === r.two.wait.length];
-  start(); Object.assign(state.flags, { evenings: 3, week_at: 0, week_here: weekJoin(LIVING_CREW_KEYS), week_seen: "mira" }); go(HUB);
-  Object.assign(state.flags, { evenings: 6, week_seen: weekJoin(["elias", "lena"]), week_here: weekJoin(LIVING_CREW_KEYS.filter(w => w !== "vess")) }); const before = Object.fromEntries(LIVING_CREW_KEYS.map(w => [w, opinionScore(w)])); go(HUB);
+  start(); Object.assign(state.flags, { evenings: 3, week_at: 0, week_here: weekJoin(LIVING_CREW_KEYS), week_seen: "mira" }); state.trust.jiro = 90; go(HUB);
+  Object.assign(state.flags, { evenings: 6, week_seen: weekJoin(["elias", "lena"]), week_here: weekJoin(LIVING_CREW_KEYS.filter(w => w !== "vess")) }); r.due = weekDue(); const before = Object.fromEntries(LIVING_CREW_KEYS.map(w => [w, opinionScore(w)])); go(HUB);
   r.three = { cold: names("week_cold"), wait: names("week_wait"), by: LIVING_CREW_KEYS.map(w => opinionScore(w) - before[w]), why: opinionReasons("jiro").map(x => x.words), text: words(HUB), over: spineQuiet(SPINE_HOURS), lateOver: spineQuiet(SPINE_HOURS_ALL) }; valid("the third week");
+  // SUN-FREE-EVENINGS-01: one evening with the one who's named, and nobody cools.
+  { const keep = JSON.parse(JSON.stringify(state.flags)); Object.assign(state.flags, { evenings: 6, week_at: 3, week_wait: weekJoin(LIVING_CREW_KEYS), week_cold: "", week_here: weekJoin(LIVING_CREW_KEYS), week_seen: weekDue() || "jiro" }); r.spared = weekEnds().week_new;
+    state.flags.week_seen = ""; r.partner = (state.flags.week_wait = weekJoin(LIVING_CREW_KEYS), weekDue()); r.night = [weekPrivate({ next: "bond_sela", alive: "sela" }), weekPrivate({ next: "bond_mira", alive: "mira" }), weekPrivate({ next: "wrestle_elias", alive: "elias" })]; state.flags = keep; }
   r.kept = scenes[HUB].choices.map(c => c.next).filter(n => /^(bond_(mira|lena|amara|sela)|date|pursuit)/.test(n)); // whoever you're with
   // After the crisis there is a week with everybody in it, and a visit mends it.
   state.crisisPath = "breath"; go(LATE); r.late = { left: weekLeft(), at: F().week_late, here: names("week_here"), cold: names("week_cold") }; const jiro = scenes[LATE].choices.find(c => freeDoWho(c).includes("jiro"));
   r.jiro = !!jiro; if (jiro) applied(jiro); r.end = scenes[LATE].choices.at(-1).flag; Object.assign(state.flags, r.end); r.mended = [names("week_cold").includes("jiro"), opinionReasons("jiro").some(x => x.words.includes("two weeks"))]; valid("the end");
+  // SUN-DAYS-TO-PLANET-01: the days go down with the evenings, they're always more than the 44 at the hour off, and nobody is told before Jiro's report.
+  { const days = (scene, flags) => { start(); delete state.flags.both; Object.assign(state.flags, { position_certain: true, week_at: 0 }, flags); state.scene = scene; return [daysToPlanet(), /[0-9] days to the planet[.] /.test(weekLineHtml())]; };
+    r.days = [...[0, 1, 3, 5, 6, 12].map(evenings => days(HUB, { evenings })[0]), ...[0, 1, 3, 9].map(n => days(LATE, { evenings: 6 + n, week_late: 6 })[0])];
+    r.daysTold = [days(HUB, { evenings: 0 })[1], days(HUB, { evenings: 0, position_certain: false })[1], days(LATE, { evenings: 6, week_late: 6, both: "count_off" })[1], days(LATE, { evenings: 6, week_late: 6, both: "count_on" })[1]]; }
   // SUN-GEMINI-FULL-01: leaving free time without seeing anybody is a week gone by, before the crisis and after it. The weeks that only somebody
   // you're with has a door in are not, and a line about who cooled isn't said again after the crisis.
   start(); state.crisisPath = "breath"; Object.assign(state.flags, { week_wait: "jiro", evenings: 6, week_at: 6, week_seen: "" }); go(LATE); r.atOnce = [scenes[LATE].choices.at(-1).flag.week_cold || ""]; Object.assign(state.flags, { evenings: 9, week_at: 9 }); r.atOnce.push("week_cold" in scenes[LATE].choices.at(-1).flag);
@@ -58,11 +65,13 @@ assert.deepEqual(out.price, [1, 2]); assert.deepEqual(out.words, ["", "Takes two
 assert.ok(!out.way || !("evenings" in out.way)); assert.deepEqual(out.last, [3, ""]);
 assert.equal(out.gone, 0); assert.equal(out.two.left, 3); assert.deepEqual(out.two.cold, []);
 assert.ok(out.two.wait.includes("lena") && !out.two.wait.includes("elias") && !out.two.wait.includes("mira"), String(out.two.wait));
-assert.deepEqual(out.two.face, ["waiting", ""]); assert.match(out.two.line, /Three evenings left this week.*still waiting/); assert.match(out.two.text, /week/);
+assert.deepEqual(out.two.face, [1, ""], "only the one who will cool is marked"); assert.match(out.two.line, /Three evenings left this week.*waited a week/); assert.match(out.two.text, /week/);
 assert.deepEqual(out.again, [true, 3, true]);
-assert.deepEqual(out.three.cold, ["tomas", "amara", "jiro", "sela"]); assert.deepEqual(out.three.wait, ["mira", "vess"], "Mira was seen the week before, and Vess had nothing this week");
-assert.deepEqual(out.three.by, [0, 0, 0, -8, -8, -8, -8, 0]); assert.ok(out.three.why.includes("You let two weeks go by, and never came."));
-assert.match(out.three.text, /Tomas has gone back to calling you Commander\. Amara puts your bowl down.*Jiro and Sela don't look round/);
+assert.equal(out.due, "jiro"); assert.deepEqual(out.three.cold, ["jiro"], "one in a week, whoever minds most");
+assert.ok(["tomas", "sela", "vess"].every(w => out.three.wait.includes(w)) && !out.three.wait.includes("jiro"), String(out.three.wait));
+assert.equal(out.spared, ""); assert.equal(out.partner, "mira", "somebody you are with minds most"); assert.deepEqual(out.night, [true, false, false]);
+assert.deepEqual(out.three.by, [0, 0, 0, 0, 0, -8, 0, 0]); assert.ok(out.three.why.includes("You let two weeks go by, and never came."));
+assert.match(out.three.text, /Jiro has started to bring a book to supper\./);
 assert.ok(out.three.over && !out.three.lateOver); assert.ok(out.kept.length, "somebody you're with still has a door open");
 assert.equal(out.late.left, 3); assert.equal(out.late.at, 6); assert.ok(out.late.here.length > 3); assert.ok(out.late.cold.includes("jiro"));
 assert.ok(out.jiro); assert.deepEqual(out.mended, [false, false]); assert.ok("week_cold" in out.end);
@@ -97,4 +106,6 @@ const played = run(`
   return { wrong: wrong.slice(0, 12), met };`);
 assert.deepEqual(played.wrong, []);
 assert.ok(played.met.cold > 20 && played.met.mended > 3 && played.met.late > 50, JSON.stringify(played.met));
+assert.deepEqual(out.days, [79, 77, 72, 68, 65, 60, 58, 56, 51, 46], "the days to the planet go down with the evenings");
+assert.deepEqual(out.daysTold, [true, false, false, true], "the days are there once Jiro has reported, and not once they've been wiped off");
 console.log(`PASS sun-playerflow-weeks: the price of an evening, the turn of a week, who waits, who cools and what mends it; in 50 whole runs ${JSON.stringify(played.met)}`);

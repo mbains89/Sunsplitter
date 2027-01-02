@@ -21,6 +21,7 @@ function debtNoticeAnswer(who) {
 // SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
 // SUN-FIRST-NIGHT-03: what there is to notice here (the warm bunks, src/first-night.js) leaves by the same way.
 function debtNoticeNext() {
+  if (state.flags.night_back === "open") return "course_open"; // SUN-DATE-FIRST-01
   return !rescueSettled("tomas") ? "act2_tether_sighting" : rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern";
 }
 
@@ -28,7 +29,7 @@ function debtNoticeNext() {
 // What they say to each answer: `data` (you don't explain) and `panel` (you make up for it).
 const DEBT_ASKS = {
   elias: { asks: `Elias: I knocked at your cabin at four, about a seal. You weren't in it. If that had been an alarm, whose door do I knock on?`,
-    data: `Elias: Understood. Then I'll knock on all of them.`, panel: `Elias stops on his round and hands you the right driver without being asked.\n\nElias: Your own door, then. That's where I'll knock.` },
+    data: `Elias: Understood. Then I'll knock on all of them.`, panel: `Elias hands you the right driver without being asked.\n\nElias: Your own door, then. That's where I'll knock.` },
   mira: { asks: `Mira: I had the fault list ready for you last night. Nineteen lines. You went past at a quarter past eleven, nearly running. I did them by myself. Do I wait for you tonight, or don't I?`,
     data: `Mira tears the list off the pad. She gives you the bottom half of it, and goes.`, panel: `Mira watches you do one screw, and then she takes the driver off you.\n\nMira: I'll do it. You read me the list. There are four new ones.` },
   amara: { asks: `Amara: I'd your supper on the warm pipe until eleven, Commander. Then I ate it myself, for spite. Will I keep you one tonight, or will I not bother?`,
@@ -36,7 +37,7 @@ const DEBT_ASKS = {
   lena: { asks: `Lena: I don't care whose bed it was. I had a dose to ask you about at two this morning, and I couldn't find you, so I guessed. I guessed right. Do I go on guessing?`,
     data: `Lena: Fine. I'll go on guessing, and you go on hoping that I'm good at it.`, panel: `Lena holds the lamp for you, for nine minutes.\n\nLena: That's you forgiven. Don't tell anybody that it only took nine.` },
   sela: { asks: `Sela: I heard you go past my door, and I heard where you stopped. I had something to ask you. Is there a list, for when you visit people? I would like to know where I am on it.`,
-    data: `Sela: Then I am not on it.\n\nShe nods. She isn't being rude. She only wanted to know.`, panel: `Sela sits down on the deck next to you.\n\nSela: I was going to ask how one can tell that a person is only being polite. I think that I know now.` },
+    data: `Sela: Then I am not on it.\n\nShe only wanted to know.`, panel: `Sela sits down on the deck next to you.\n\nSela: I was going to ask how one can tell that a person is only being polite. I think that I know now.` },
   jiro: { asks: `Jiro: I had your footsteps at 2310, going forward, and again at 0555. I log everything. There's a column for the reason, and it's empty. What do I put?`,
     data: `Jiro: "Private."\n\nHe writes it down. It takes him some time. He has never used that one before.`, panel: `Jiro reads you the wire numbers off the cover, so that you needn't look round.\n\nJiro: I've put "late." It's true, and it isn't anybody's business.` }
 };
@@ -51,7 +52,7 @@ registerScenes({
 
 Then she stops being funny. "I'm no better," says Lena. "It's the same math. If this is pity, the door's behind you."
 
-She hooks the cold drawer open with one foot. There's a single dose in it, with the seal still on. "That's the last of the regenerative," she says. "It'd buy me months. It won't cure anything. It was meant for whoever comes through that door next on a stretcher. If you're staying, then you sign it out to me, and it goes up on the board with my name beside it. I won't have it as a quiet favor. They've a right to know where it went."
+She hooks the cold drawer open with one foot. There's a single dose in it, with the seal still on. "I told you that there was none left. I found one," she says. "It'd buy me months. It won't cure anything. It was meant for whoever comes through that door next on a stretcher. If you're staying, then you sign it out to me, and it goes up on the board with my name beside it. I won't have it as a quiet favor. They've a right to know where it went."
 
 She's looking straight at you. "I've talked myself out of it twice," says Lena. "I'm asking because it turns out that I'd like the months."`,
     choices: [
@@ -132,7 +133,9 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
     // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
     onEnter: (entry = {}) => {
       if (entry.resume) return;
+      if (state.flags.night_back === "open" && !closeSaid().length) return "course_open"; // SUN-DATE-FIRST-01: nobody has anything to say about it
       if (state.flags.evening && rescueSettled("tomas") && rescueSettled("jiro")) {
+        if (nearlyAlone()) return "act3_spine_next"; // there's no crew left to face
         // SUN-ROMANCES-01: once more, for a second partner. SUN-WARM-MIDDLE-01: and the first time only if somebody has something to say.
         if (state.flags.evening_seen ? !closeSecond() : eventOrderDrawn("act1") && !closeSaid().length) return "act3_spine_next";
         state.flags.evening_seen = true;
@@ -159,15 +162,14 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
           ? `You were on your way to ${crew[meant].first} last night when the Deck 4 alarm went, and the alarm got the hour instead.\n\nYou never told her why you didn't come.`
           : `You worked through the quiet hours, so nobody can say that you chose one of them over the others.${nearlyAlone() ? `` : ` It hasn't cheered anybody up. They'd been guessing whose door it would be.`}`;
       }
-      let t = `It's morning. All the doors are on one corridor, so the whole ship knows where you spent the night.\n\n`;
+      let t = `It's morning. All the doors are on one corridor, so the whole ship knows where you spent the ${onlySatUp() ? "evening" : "night"}.\n\n`;
 
       // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
       for (const line of closeSaid()) t += line + `\n\n`;
       if (debt.length) {
         // SUN-WEAKEST-TEN-01: the others can be heard not saying it, and then one of them does.
         const who = debtSpeaker(debt), rest = debt.filter(key => key !== who && key !== "tomas" && !state.romance[key]);
-        t += `Not everybody is pleased. You had time for one person, and it wasn't them.`;
-        if (rest.length) t += `\n\n${whatRemainsJoinNames(rest)} ${rest.length > 1 ? "say" : "says"} good morning to the table, and not to you.`;
+        t += `Not everybody is pleased. You had time for one person, and it wasn't them.${rest.length ? ` ${whatRemainsJoinNames(rest)} ${rest.length > 1 ? "say" : "says"} good morning to the table, and not to you.` : ``}`;
         if (who) t += `\n\n${DEBT_ASKS[who].asks}`;
       } else {
         t += onlySatUp() ? `You only talked. You say so, once, to somebody who hadn't asked, and you can hear it being not believed all the way down the corridor.` : `Nobody else says a word about it. They're all very polite, and the talk stops when you sit down.`;
@@ -188,7 +190,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
       return [
         ...(meant ? [{ text: `Go and tell ${crew[meant].first} why you never came.`, next, alive: meant, affinity: { [meant]: 6 }, trust: { [meant]: 4 }, reply: [{ who: meant, text: debtNoticeAnswer(meant) }] }] : []),
         { text: "Don't explain yourself. It's nobody else's business.", flag: { said_door: "data" }, next, reply: says("data") || [`You go to work. You can see who looks up when you pass, and who doesn't. By the next watch it's only one more thing that everybody knows.`] },
-        { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, with the cover off and your sleeves pushed back, where anybody can see.`, ...(says("panel") || [{ who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }])] }
+        { text: "Make up for it. Work an extra hour where they can see you.", next, flag: { said_door: "panel" }, effects: { cohesion: 3, integrity: 1 }, reply: [`You spend the hour on the junction panel in the common corridor, where anybody can see.`, ...(says("panel") || [{ who: "elias", text: eliasCool ? `Elias passes on his round, sees which driver you picked, and keeps walking.` : `Elias stops on his round and hands you the right driver without being asked. Then he keeps walking.` }])] }
       ];
     }
   },

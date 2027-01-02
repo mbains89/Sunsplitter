@@ -16,12 +16,12 @@
 // CHRONOLOGY: some weeks after the evening of stories; on the ground, day thirty-five, between the walk (day thirty-one) and Noor (day forty).
 // ═════════════════════════════════════════════════════════════════
 
-// Whose it is: "lena", "mira", "amara", "sela", "vess", or "". Amara with Tomas is Amara.
+// Whose it is: "lena", "mira", "amara", "sela", "vess", or "". Amara with Tomas is Amara. It's whoever sat on Lena's table (chart_who, src/scenes-36.js), and nobody's if she has gone, or has gone cold.
 function childWho() {
   const f = state.flags;
   if (!childComing()) return "";
-  const could = landfallPartners().filter(who => who !== "vess" || f.vess_intimate).map(who => who === "amara_tomas" ? "amara" : who);
-  return could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0] || "";
+  const could = landfallPartners().filter(who => who !== "vess" || vessNight()).map(who => who === "amara_tomas" ? "amara" : who);
+  return (f.chart_who ? could.find(who => who === f.chart_who) : could.sort((a, b) => (state.trust[b] || 0) - (state.trust[a] || 0))[0]) || "";
 }
 const childDue = () => !state.flags.child_coming && !!childWho();
 const childWithTomas = who => who === "amara" && !state.romance.amara && !!state.romance.amara_tomas && isAlive("tomas");
@@ -86,7 +86,7 @@ registerScenes({
       out.push(`Everybody has known about ${name} for a long time. You can't hide a thing like that on a ship this size, and nobody has tried. She gets an extra spoonful every night, and nobody lets her lift anything. But nobody has said it out loud. They're afraid that something might hear.`);
       if (who !== "lena" && isAlive("lena")) out.push(`Lena goes past you in the doorway, with her sleeves rolled up. "Two heartbeats," she says, "and they're both better than yours. I'm going to go and wash my hands for a quarter of an hour."`);
       else if (who !== "lena") out.push(`Nobody has moved any of Lena's things. There's a book of hers open on the counter, with a mug on it to keep the place.`);
-      if (others.length) out.push(others.length > 1 ? `You've come past ${whatRemainsJoinNames(others)}, out in the passage. They were looking for something. None of them could tell you what it was.`
+      if (others.length) out.push(others.length > 1 ? `You've come past ${whatRemainsJoinNames(others)}, out in the passage. They were looking for something. ${others.length > 2 ? `None` : `Neither`} of them could tell you what it was.`
         : `You've come past ${whatRemainsJoinNames(others)}, out in the passage. She was looking for something. She couldn't tell you what it was.`);
       out.push(`${name} is sitting up on the table, with both hands on her belly, as if it might roll away. The drawer that never had a label on it is open behind her, and it's empty. Everything that was in it has been put out on a clean towel, in a row.`);
       out.push(says);
@@ -97,8 +97,8 @@ registerScenes({
       const hers = CHILD[childWithTomas(who) ? "amara_tomas" : who || "amara"];
       return [
         go("hand", "Put your hand there, and wait.", [who && !childWithTomas(who) ? { who, text: hers.hand } : hers.hand]),
-        go("tell", "Say it at supper, out loud, to everybody.", [`You stand up at supper, and you say it. It takes six words. For a moment nobody moves. Then they're all talking at once, because they've had months to think of what they'd say.`,
-          `Somebody goes out, and comes back in with a crate that has had its corners sanded off. There's a blanket in it already. It must have taken weeks. "It's only a crate," they say.`]),
+        go("tell", "Say it at supper, out loud, to everybody.", [`It takes six words. Then they're all talking at once, because they've had months to think of what they'd say.`,
+          `Somebody goes out, and comes back in with a crate that has had its corners sanded off. There's a blanket in it already. "It's only a crate," they say.`]),
         go("rota", "Put a line on the rota for it. No name. No watches.", [`You rule it in yourself, at the bottom, and you leave the name empty. You draw a stroke through all of the watches, as far as the page goes.`,
           `By the morning somebody has written next to it, in pencil, NOT BEFORE SIXTEEN. Somebody else has rubbed out the sixteen, and put TWENTY.`])
       ];
@@ -113,6 +113,6 @@ function childNext() { return state.flags.landfall_first ? "winter_cradle" : las
 function childLine() {
   const who = childWho(), how = state.flags.child_coming;
   return (who && { hand: `There's going to be one more of you. It kicks at four in the morning, and ${crewFirstName(who)} wakes you up for it every time.`,
-    tell: `There's going to be one more of you. It's been said out loud, at supper, and nothing heard. By now it has had a dozen names, and it has grown out of all of them.`,
+    tell: `There's going to be one more of you. You said so out loud, at supper, and ${crewFirstName(who)} has been brought a cushion at every meal since. It has had a dozen names already.`,
     rota: `There's going to be one more of you. There's a line for it on the rota already, with no name in it, and no watches until it's twenty.` }[how]) || ENDING_CHILD_LINE;
 }

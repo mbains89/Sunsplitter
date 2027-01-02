@@ -58,9 +58,9 @@ function leftSignOrderLine() {
 }
 // SUN-LATER-UPDATE-02. tomas_break: he ticked YES on that paper himself, so he knows what you did with it. Text only.
 function leftSignTomasLine() {
-  return { yes: `Tomas: I know that you signed the paper on the lock. That's for when there's only fuel on the other side of it. This is about the vault.\n\n`,
-    down: `Tomas: You took the paper down off the lock, and I thought that it was honest of you. People don't stop asking because a paper's gone.\n\n`,
-    mine: `Tomas: You left the paper on the lock for us to tick, and one of those ticks is mine. I'd like to know what I've ticked.\n\n` }[state.flags.left_sign] || "";
+  return { yes: `Tomas: I know that you signed the paper on the lock. That's about fuel. This is about the vault.\n\n`,
+    down: `Tomas: You took the paper down off the lock, and I thought that it was honest of you. People still ask.\n\n`,
+    mine: `Tomas: You left the paper on the lock for us to tick, and one of those ticks is mine.\n\n` }[state.flags.left_sign] || "";
 }
 function fileLaterLine() {
   return {
@@ -76,12 +76,12 @@ function fileLaterLine() {
 
 // left_sign: what each of them has written beside their own name.
 const LEFT_SIGNED = {
-  mira: `Mira has added a column for how much fuel, and filled hers in. It isn't a large number.`,
-  lena: `Lena has written: "Don't. Do the sum first." It's crossed out. Under it, smaller, she has written "Yes, all right."`,
   elias: `The printing is Elias's. He has left his own line blank.`,
-  amara: `Amara's says: "Bring a flask."`,
+  lena: `Lena has written: "Don't. Do the sum first." Under it, smaller, she has written "Yes, all right."`,
+  tomas: `Tomas has ticked YES, in ink.`,
   sela: `Sela has written: "Yes or no. Not both."`,
-  tomas: `Tomas has ticked YES, in ink. Beside it he has written: "And I'd do the same for any of you."`,
+  amara: `Amara's says: "Bring a flask."`,
+  mira: `Mira has added a column for how much fuel, and filled hers in. It isn't a large number.`,
   jiro: `Jiro has put his position, in case it helps.`,
   vess: `Vess hasn't written anything. She has underlined the question.`
 };
@@ -94,24 +94,18 @@ registerScenes({
     image: "images/form_on_airlock.jpg",
     text: () => {
       const gone = ["tomas", "jiro", "vess"].filter(leftBehind);
-      let t = toldThird() ? `${THIRD_LATE.left_sign()}\n\n` : `There's a sheet of paper taped to the inside of the outer lock. It wasn't there yesterday.
-
-IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Everybody has a line, with a box for YES and a box for NO. There's a space for your signature at the bottom, and a pen on a string.
-
-Nobody has said anything to you about it.\n\n`;
-      t += Object.keys(LEFT_SIGNED).filter(isAlive).map(who => LEFT_SIGNED[who]).join("\n\n");
-      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${namesOf(gone)}. The boxes for NO have been ticked already.`}
-
-The pen has been chewed.`;
+      let t = toldThird() ? `${THIRD_LATE.left_sign()}\n\n` : `There's a sheet of paper taped to the inside of the outer lock. IF I AM OUTSIDE, YOU WILL COME BACK FOR ME, it says. Everybody has a box for YES and a box for NO, and there's a space at the bottom for your signature.\n\n`;
+      t += Object.keys(LEFT_SIGNED).filter(isAlive).slice(0, 2).map(who => LEFT_SIGNED[who]).join(" "); // SUN-LESS-SLOG-01: two of them, read at a glance
+      t += `\n\nAt the very end somebody has added ${gone.length === 1 ? `another line. It says ${crewFirstName(gone[0])}. The box for NO has been ticked already.` : `more lines. They say ${namesOf(gone)}. The boxes for NO have been ticked already.`}`;
       return t;
     },
     choices: [
       { text: "Tick YES, all the way down. Sign it.", next: "later_back", effects: { cohesion: 5 }, flag: { left_sign: "yes" }, lean: { living: 1 },
-        reply: [`You do them one at a time, and you say each name as you do it. When you've signed, you find that somebody has been standing behind you. They don't say anything. They go and hang their suit up. It has been lying ready on their bunk for a week.`] },
+        reply: [`You say each name as you do it. Somebody has been standing behind you. They go and hang their suit up. It has been lying ready on their bunk for a week.`] },
       { text: "Take it down. \"I don't promise what I can't be sure of.\"", next: "later_back", effects: { integrity: 2, cohesion: -3 }, flag: { left_sign: "down" }, lean: { future: 1 }, trust: { mira: 3, elias: 3, jiro: 2 },
-        reply: [`It comes away cleanly. They'd used good tape.`, `The next day three people turn down a shift on the hull.`] },
+        reply: [`It comes away cleanly. They'd used good tape. The next day three people turn down a shift on the hull.`] },
       { text: "Write your own name at the bottom, and leave the boxes for them.", next: "later_back", effects: { cohesion: 3 }, flag: { left_sign: "mine" },
-        reply: [`You don't look at it for the rest of the day. It's surprisingly difficult.`, `By morning it has been ticked by everybody. One of them has pressed so hard on YES that it has gone through the paper. One has ticked it, crossed it out, and ticked it again.`] }
+        reply: [`By morning it has been ticked by everybody. One of them has pressed so hard on YES that it has gone through the paper. One has ticked it, crossed it out, and ticked it again.`] }
     ]
   },
 
@@ -120,24 +114,20 @@ The pen has been chewed.`;
   left_crate: {
     image: "images/left_crate.jpg",
     text: () => {
-      let t = `Something small has been catching up with you for weeks. ${isAlive("jiro") ? `Jiro has been watching it. "It's on our course," he says. "Exactly on it. Somebody pushed it."` : `It is exactly on your course. It didn't drift there. Somebody pushed it.`}
+      let t = `Something small has caught up with you. It is a growing crate from the annex, tied shut with a bootlace. It didn't drift here. Somebody pushed it.
 
-It is a growing crate from the annex. It's lined with foil and has been tied shut with a bootlace. He'd have had to wait until the hatch was facing you, and get it out before the annex began to tumble.
-
-There are forty twists of paper in it. In each one there's a kind of seed. On each one, in pencil, there's what it is, and when it wants to go in, and how deep.
-
-You look for a letter. Everybody does. You undo every twist and turn it over. It's all about water.`;
-      if (isAlive("amara")) t += `\n\n"He's the beans down for a Sunday," says Amara. She has to stop for a bit. "What's a Sunday to a bean?"`;
-      if (isAlive("elias")) t += `\n\nElias looks at the bootlace. Then he looks at the clock on the wall, and you can see him work out which hour that was.`;
+There are forty twists of paper in it, with a kind of seed in each, and in pencil what it is, and when it wants to go in, and how deep. You look for a letter. It's all about water.`;
+      if (isAlive("amara")) t += `\n\n"He's the beans down for a Sunday," says Amara. "What's a Sunday to a bean?"`;
+      if (isAlive("elias")) t += `\n\nElias looks at the bootlace. Then he looks at the clock, and you can see him work out which hour that was.`;
       return t;
     },
     choices: [
       { text: "Plant them. All forty, the way it says.", next: "later_back", effects: { supplies: 6 }, flag: { left_crate: "planted" }, lean: { living: 1 }, affinity: { amara: 5 }, trust: { sela: 3 },
-        reply: `It takes until the end of the month, because some of them have to wait for others. The beans go in on a Sunday. Several people come down to see it who don't, as a rule, have anything to do with beans.` },
+        reply: `It takes until the end of the month. The beans go in on a Sunday. Several people come down to see it who don't, as a rule, have anything to do with beans.` },
       { text: "Read them out at supper.", next: "later_back", effects: { cohesion: 5 }, flag: { left_crate: "read" }, trust: { amara: 4, lena: 3 },
-        reply: `It takes an hour. On eleven of them it says NOT WITH THE BEANS, underlined, and by the fifth of those people are waiting for it. By the ninth they're saying it with you. Then you come to the last one, and you have to fold it up, and there isn't anything to say after that.` },
+        reply: `On eleven of them it says NOT WITH THE BEANS, underlined, and by the ninth of those people are saying it with you. Then you come to the last one, and there isn't anything to say after that.` },
       { text: "Put them down in the vault. They'll keep there.", next: "later_back", effects: { integrity: 2 }, flag: { left_crate: "vault" }, lean: { future: 1 }, trust: { elias: 2, mira: 2 },
-        reply: `There's an empty drawer between two racks of people who haven't been born. It's the right temperature. There is a card on the front for whoever the drawer belongs to. You hold the pen for a while, and then you leave it blank.` }
+        reply: `There's an empty drawer between two racks of people who haven't been born. There is a card on the front for whoever it belongs to. You hold the pen for a while, and then you leave it blank.` }
     ]
   },
 
@@ -148,31 +138,25 @@ You look for a letter. Everybody does. You undo every twist and turn it over. It
     image: "images/observation_bridge_alt_2.jpg",
     text: () => {
       const mira = isAlive("mira");
-      if (state.flags.left_jiro === "locked") return `The ship is two degrees off.
+      if (state.flags.left_jiro === "locked") return `The ship is two degrees off, and the board says NO FAULTS.${mira ? `\n\n"It started when you locked the ring," says Mira.` : ` It started when you locked the ring.`}
 
-Nobody noticed, because the board says NO FAULTS. The board isn't wrong. It was only ever asked whether anything was broken.
+The ring refused every correction that came in from the blister, and it saved every one that it refused. There are a hundred and twenty-eight of them, in fours.
 
-${mira ? `"I went to find out when it started," says Mira. "It started when you locked the ring." She turns the screen round.` : `You go back through the log to see when it started. It started when you locked the ring.`}
-
-It has kept a list. The ring refused every correction that came in from the blister, and it saved every one that it refused, with the time. There are a hundred and twenty-eight of them. They're in fours.
-
-${mira ? `"They were right," Mira says. "I've checked each of them against the stars we actually passed. If I give them to her now, in order, from the first one, she'll come back to true. It'll take four days, because it took him four days." She has her hand flat on the console. "I'd rather not be the person who decides that."` : `They were right. You check them against the stars that you've actually passed. If you gave them to the ship now, in order, from the first one, it would come back to true. It would take four days, because it took him four days.`}`;
-      return `At the top of the sixth hour, the ring moves. Four, a pause, four.
-
-It hasn't done that since the fifth day after you left Jiro in the blister. ${nearlyAlone() ? `You sit up in your bunk.` : `All along the row people sit up in their bunks.`} By the time you have your boots on, ${nearlyAlone() ? `it's over, and you stand in the corridor, not saying it` : `there are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it`}.
+${mira ? `"They were right," Mira says. "If I give them to her now, in order, she'll come back to true. It'll take four days, because it took him four days. I'd rather not be the person who decides that."` : `They were right. If you gave them to the ship now, in order, it would come back to true. It would take four days, because it took him four days.`}`;
+      return `At the top of the sixth hour, the ring moves. Four, a pause, four. It hasn't done that since you left Jiro in the blister. ${nearlyAlone() ? `You stand in the corridor, not saying it` : `There are ${visibleLivingCrewCount() >= 4 ? "four people" : "people"} in the corridor, and none of them is saying it`}.
 
 It isn't him.
 
-${mira ? `"It's the autopilot," says Mira. "It watched him do it for twenty-three days. It's decided that this is how a ship is flown." She checks the plot. She checks it again. "It isn't a bad pupil. It's inside a fifth of a degree."` : `It is the autopilot. It watched him do it for twenty-three days, and it has decided that this is how a ship is flown. It isn't as good as he was. It's better than you are.`}
+${mira ? `"It's the autopilot," says Mira. "It watched him do it for twenty-three days. It's decided that this is how a ship is flown. It isn't a bad pupil."` : `It is the autopilot. It watched him do it for twenty-three days, and it has decided that this is how a ship is flown. It isn't as good as he was. It's better than you are.`}
 
-It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," says Sela. "I did not know that they could. I do not know if I am pleased."` : ``}`;
+It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," says Sela. "I did not expect that."` : ``}`;
     },
     get choices() {
       if (state.flags.left_jiro === "locked") return [
         { text: "Unlock the ring. Play them back, on the hour, from the first one.", next: "later_back", effects: { integrity: 5 }, flag: { left_heading: "played" }, trust: { mira: 5, tomas: 5, sela: 3 },
-          reply: `Four, a pause, four. It goes on for four days. Nobody was told when it would start, and nobody asks what it is. On the last one, everyone who can be is standing in the corridor. It is inside a tenth of a degree.` },
+          reply: `Four, a pause, four. It goes on for four days. On the last one, ${!nearlyAlone() ? `everyone who can be is` : lastOneName() ? `you're both` : `you're`} standing in the corridor. It is inside a tenth of a degree.` },
         { text: "Do our own sums. It'll cost fuel.", next: "later_back", effects: { supplies: -3, integrity: 3 }, flag: { left_heading: "own" }, trust: { elias: 3 },
-          reply: `It takes a day and a half, and ${visibleLivingCrewCount() > 2 ? `three people checking each other` : `you do every line of it twice`}. When it's done, you compare it with the last number on the list. You were out by a sixth of a degree. You put the difference right, and don't write down where you got it.` },
+          reply: `It takes a day and a half, and ${visibleLivingCrewCount() > 2 ? `three people checking each other` : `you do every line of it twice`}. You were out by a sixth of a degree. You put the difference right from his list, and don't write down where you got it.` },
         { text: "Leave it. Two degrees won't kill us this week.", next: "later_back", flag: { left_heading: "off" }, trust: { mira: -4 },
           reply: `The board says NO FAULTS. You've started to dislike the way it says it.` }
       ];
@@ -182,7 +166,7 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
         { text: "Let it fly. But damp the ring, so that nobody has to feel it.", next: "later_back", effects: { integrity: 3 }, flag: { left_heading: "muffled" }, trust: { lena: 3 },
           reply: `It takes a strip of rubber and ten minutes. At the top of the sixth hour nothing moves. You find that you have woken up anyway, to make sure.` },
         { text: "Move it ten minutes. He was never late.", next: "later_back", effects: { integrity: 2, cohesion: 3 }, flag: { left_heading: "moved" }, trust: { mira: 3, sela: 4 },
-          reply: `At the top of the sixth hour everything is still, and ${nearlyAlone() ? "you notice, and let go of the rail" : "everybody notices, and lets go of whatever they were holding on to"}. Ten minutes later the ship puts itself right. That one's only a machine. You can go back to sleep after that one.` }
+          reply: `At the top of the sixth hour everything is still, and ${nearlyAlone() ? "you notice, and let go of the rail" : "everybody notices, and lets go of whatever they were holding on to"}. Ten minutes later the ship puts itself right. That one's only a machine.` }
       ];
     }
   },
@@ -192,25 +176,23 @@ It'll do it again in six hours.${isAlive("sela") ? `\n\n"It learned a person," s
   left_fact: {
     image: "images/art_r2_observation_wreck.jpg",
     text: () => {
-      let t = `There's a list on the wall by the relay. It's in several different hands, because it was written down in the dark by whoever was awake.
+      let t = `There's a list on the wall by the relay, in several different hands. They are the names from Dawnbreak, in the order that they were lost.
 
-They are the names from Dawnbreak, in the order that they were lost. After each name there is one fact. Couldn't whistle. Took sugar. Cheated at dice, and was so bad at it that they let him. She read them out every night, and people here learned them without meaning to. ${isAlive("amara") ? `Amara has caught herself putting out a spoon of sugar for somebody she never met.` : `Somebody has started leaving out a spoon of sugar.`}
+After each name there is one fact. Couldn't whistle. Took sugar. Cheated at dice, and was so bad at it that they let him.
 
-At the bottom, last week, somebody wrote "Vess".
-
-They've left a space after it, and the pencil's on the ledge.`;
+At the bottom somebody has written "Vess". They've left a space after it, and the pencil.`;
       if (isAlive("jiro")) t += `\n\n"It should be exact," Jiro says. He's looking at the pencil, and not at you. "Hers were."`;
-      else if (isAlive("sela")) t += `\n\n"It should be true," says Sela. "It does not have to be kind."`;
+      else if (isAlive("sela")) t += `\n\n"You may put a rude one," says Sela. "It should be true."`;
 
       return t;
     },
     choices: [
       { text: "Write: \"Asked politely, and waited the full time for an answer.\"", next: "later_back", effects: { cohesion: 1 }, flag: { left_fact: "asked" }, trust: { sela: 4, jiro: 4 },
-        reply: `It just fits on the line. Next day you see somebody read it on their way past. They go on for three or four steps, and stop, and then go on again.` },
+        reply: `It just fits on the line. Next day somebody reads it on their way past. They go on for three or four steps, and stop, and then go on again.` },
       { text: "Write: \"Kept a ship going for six years, by herself.\"", next: "later_back", effects: { cohesion: 2 }, flag: { left_fact: "kept" }, trust: { mira: 3, elias: 3 },
         reply: `After that people look after the relay better. Nobody has asked them to. There's a cloth next to it now, folded in four.` },
       { text: "Write: \"I heard her.\" Sign it.", next: "later_back", effects: { cohesion: 3 }, flag: { left_fact: "me" }, trust: { elias: 5, tomas: 4 },
-        reply: `It's the only line on the wall with two names on it. At 0250 that night the relay is hissing to itself, and somebody is standing there reading the list out loud. They read yours the same as the others.` }
+        reply: `It's the only line on the wall with two names on it. At 0250 that night somebody ${state.flags.said_relay === "off" ? "has switched the relay on again, and " : ""}is standing there reading the list out loud. They read yours the same as the others.` }
     ]
   },
 
@@ -223,7 +205,7 @@ They've left a space after it, and the pencil's on the ledge.`;
 
 There's a bent strut outside, at frame thirty. It isn't urgent. You took it off the board on Tuesday, because it's a bad place to work, and because the only person who could do it quickly is him. He has put it back on the board. He has put himself down for it, alone, at 0400, when you would have been asleep.
 
-He's in the lock with his helmet under his arm. The second key is in the panel. It still looks a good deal like a spoon.
+He's in the lock with his helmet under his arm. The second key is in the panel. He cut it out of a spoon, and it still looks a good deal like one.
 
 "You said two," says Elias.
 
@@ -249,7 +231,7 @@ He isn't angry. He's stating the position. It takes both keys to open the lock.`
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: () => `The small key turns out to open the decorations.
 
-You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
+You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || gaveOther("hook") || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
 
 It's full of paper hats.
 

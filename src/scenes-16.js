@@ -51,21 +51,19 @@ function spinePlate() {
 // The burn, the seal and the refusal are the same three; what you tell her comes back (`mass`, src/small-answers.js).
 function costText() {
   const f = state.flags, mira = isAlive("mira");
-  let t = `The long-range board lights up. There's a voice in it. It has been there for eleven months, and that's longer than the ship has had a crew.${{
-    chase: f.tug ? ` It isn't the tug. The tug went quiet behind you a long time ago.` : ` It isn't the one that you turned the ship for. That one never became anybody.`,
-    ignore: ` It isn't the one that you logged and left. That one only repeated itself.`,
-    answer: ` It isn't the one that you answered. That one never heard you.`, light: ` It isn't the one that you left a light for. That one never said if it had seen it.`,
-    study: ` It isn't the one that you had forty percent of. This one gives you all of it.`
+  let t = `There's somebody on the long-range board.${{
+    chase: f.tug ? ` This isn't the tug.` : ` The one that you turned the ship for never became anybody.`,
+    ignore: ` The one that you logged and left only repeated itself.`,
+    answer: ` The one that you answered never heard you.`, light: ` The one that you left a light for never said if it had seen it.`,
+    study: ` You only ever had forty percent of the other one.`
   }[f.signal] || ``}
 
-Vess: Authentication request. Protocol three. This is Vess. Dawnbreak fragment. Sole survivor. Request docking on your aft collar.
-
-It's a woman's voice, quite flat, and it gives the time after every line. Nobody has touched the switch.`;
+Vess: Authentication request. This is Vess. Dawnbreak fragment. Sole survivor. Request docking on your aft collar.`;
   const costs = `Her relay would run off our bus, so ${f.power === "cut" ? `the lights that you cut would stay cut` : `the outer ring would get dimmer`}, and the air would go round more slowly.`;
   t += mira
-    ? `\n\nMira: We can meet her once, on this heading. It takes all the reaction mass we'd kept spare, and that doesn't come back.\n\nMira: ${costs} She'll have most of that already. She wants to hear if we'll say it.`
+    ? `\n\nMira: She's been calling for eleven months. We can meet her once. It takes all the reaction mass we'd kept spare.\n\nMira: ${costs} She wants to hear if we'll say it.`
     : `\n\nThe board has already drawn it. You can meet her once, on this heading. It takes all the reaction mass that you'd kept spare, and that doesn't come back. ${costs.replace("our bus", "your bus")}`;
-  if (isAlive("elias")) t += `\n\nElias: She's had our number for eleven months, and now she wants to know what we're short of. Bring her in, or don't. But think about what you tell her.`;
+  if (isAlive("elias") && !mira) t += `\n\nElias: She's had our number for eleven months, and now she wants to know what we're short of. Bring her in, or don't. But think about what you tell her.`;
   if (anyLeftBehind()) t += `\n\nNobody in the room mentions the last person that you worked this out for.`;
   return `${t}\n\nVess: Correction. Don't acknowledge yet. I've been working out your mass from your drift. What would I cost you?`;
 }
@@ -165,11 +163,11 @@ const SPINE_RETURNS_THIRD = [
 // the time between, or once there is nothing else left. Every evening either uses up a door or turns the lamp off.
 function privateEvening(othersLeft) {
   const f = state.flags;
-  if (!eveningCounted() || f.evening_off || !(EVENING_WHO.some(who => eveningFirst(who) || eveningAgain(who)) || eveningWalkIn())) return [];
-  const since = act3SpineHours() - f.evening_at;
+  if (!eveningCounted() || f.evening_off || !(EVENING_WHO.some(who => eveningFirst(who) || eveningAgain(who)) || vessEvening() || eveningWalkIn())) return [];
+  const since = act3SpineHours() - f.evening_at, owed = nightsOwed(); // SUN-DATE-FIRST-01: a night that was promised is not missed for want of an hour
   // SUN-WARM-MIDDLE-01: two other doors between one evening and the next, and never two evenings running before the crisis.
   // Whoever is still waiting then has the second stop, where there is always time.
-  if (f.evening && spinePaced() && state.crisisPath == null && since < (othersLeft ? 2 : 1)) return [];
+  if (f.evening && spinePaced() && state.crisisPath == null && (owed ? othersLeft && !dateWhileAgo() : since < (othersLeft ? 2 : 1))) return [];
   if (f.evening && othersLeft && since < 1 && !(spinePaced() && !f.spine_late)) return []; // the crisis has been the time between
   const flag = { evening: (f.evening || 0) + 1, evening_at: act3SpineHours(), evening_from: privateHours() }, only = eveningOnly();
   if (only) return [{ ...only, tag: "private", flag: { ...flag, ...only.flag } }];
@@ -182,6 +180,7 @@ function eveningOnly() {
   const doors = eveningDoors();
   if (doors.length !== 1) return null;
   const [door] = doors, who = door.alive;
+  if (/^(date_|romance_lena_1|vess_offer)/.test(door.next)) return door; // SUN-DATE-FIRST-01: it says itself where she is
   return { ...door, text: who ? `Knock on ${crew[who].first}'s door. It's a quiet night, and she has left a lamp on.` : `Go to the hydroponics bay. It's a quiet night, and there's a lamp on.` };
 }
 
@@ -230,11 +229,11 @@ function act3SpineDoors() {
   }
   // SUN-CREW-FRICTION-01 (§14A Wave 1, workstream 3): crew disagreeing with each other, one-shot,
   // gated on both living and on the run fact they argue about. One flag per pair, written by the answer.
-  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal) {
-    rows.push({ text: "Go to the Deck 4 dog. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
+  if (isAlive("elias") && isAlive("tomas") && !state.flags.tomas_scapegoated && state.flags.ship_memory && !state.flags.pair_seal && !gaveOther("panel")) { // none of the food went into that patch
+    rows.push({ text: "Go to the Deck 4 door. Elias and Tomas are arguing about the feedstock.", next: "pair_seal_ledger" });
   }
-  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn) {
-    rows.push({ text: "Go to the records bay. Jiro has asked Mira for her solution, and the pane is closed.", next: "pair_burn_archive" });
+  if (isAlive("mira") && isAlive("jiro") && state.flags.margin_committed && !state.flags.pair_burn && !gaveOther("askhim") && !gaveOther("rope")) { // that one went on his own numbers, and there's nothing to argue about
+    rows.push({ text: "Go to the records bay. Mira and Jiro can't agree how to log the burn that fetched him.", next: "pair_burn_archive" });
   }
   if (isAlive("jiro") && isAlive("vess") && state.flags.position_certain && !state.flags.pair_fix) {
     rows.push({ text: "Go to the tracker board, where Jiro's fix and Vess's night log sit side by side. Jiro and Vess are not looking at each other.", next: "pair_fix_track" });
@@ -244,7 +243,7 @@ function act3SpineDoors() {
   else if (![state.flags.pair_grudge, state.flags.pair_seal, state.flags.pair_burn, state.flags.pair_fix].some(Boolean)) opts.push(...spineTurn(rows).slice(0, 1));
   const life = [];
   if (isAlive("tomas") && !state.flags.warmth_meal) {
-    life.push({ text: state.flags.trays_dead ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
+    life.push({ text: bayBare() ? ((state.dead || []).some(k => k !== "rourke") ? "Follow the sound of everyone left in one room." : "Follow the sound of the whole crew in one room.") : "Follow the smell of green down-corridor.", next: "warmth_meal" });
   }
   if (["lena","elias","mira","tomas","amara","jiro","sela","vess"].filter(isAlive).length >= 2 && !state.flags.warmth_laughter && !bandHours() && !roomFixed("cinema") && !roomFixed("baths")) { // SUN-REBUILD-SHIP-01: those runs have an evening of their own, and warmth_music keeps the picture
     life.push({ text: "Stop before they see you. There's laughter around the spine bend.", next: "warmth_laughter" });
@@ -260,11 +259,11 @@ function act3SpineDoors() {
 // The evenings (L-064) that this run has not taken, for either corridor stop.
 function eveningOffers() {
   const f = state.flags, opts = [];
-  if (cardNightOpen() && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
+  if (cardNightOpen() && !pressHands("tomas") && !f.cards_night && (hasMark("tomas", "bonded") || hasMark("tomas", "bond_skipped") || spinePaced() && f.quiet_tomas_done)) {
     opts.push({ text: "Join the card game in the galley. Tomas has kept you a crate.", next: "cards_table", alive: "tomas", tag: "bond" });
   }
   // SUN-OUTSIDE-SHIFT-01: while the hull or the stores need it.
-  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25)) {
+  if (!f.outside_with && (state.integrity <= 70 || state.supplies <= 25) && outsideCrew().length) {
     opts.push({ text: "Go outside and mend the hull.", next: "outside_lock" });
   }
   // SUN-THE-BOOK-01 and SUN-NIGHT-RADIO-01: found once the corridor has been walked a while.
@@ -301,7 +300,7 @@ function spineLateDue() {
 
 // SUN-WHOLE-RUN-02: with several partners, most of what goes on with them takes none of the corridor's hours, so the hours alone
 // can't tell one visit from the next. How far each of those stories has got is counted as well, and choosing a door leaves arc_last.
-function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length); }
+function spineWalks() { return act3SpineSpent() + CLOSE_PARTNERS.reduce((sum, who) => sum + arcSteps(who) + (state.flags[`share_${who}`] ? 1 : 0), (state.flags.bunks ? 1 : 0) + hangoutsDone().length + hisHours()); }
 function spineBackFromHer() { return String(state.flags.arc_last || "").endsWith(`-${act3SpineSpent()}`); }
 
 // SUN-ONE-STORY-01: the late corridor is walked up to six times, so it has a line for each.
@@ -393,14 +392,14 @@ registerScenes({
         if (!again && afterCall && visibleLivingCrewCount() > 2 && eventsLeft(EVENT_GROUPS.calls).length < 2) t = inTelling(`They come out of their hatches faster than they did last time, and it takes them longer to go back in. Somebody has brought crackers.`,
           `They were out here before you were, this time, and they'd got their boots on. Somebody had slept in them.`,
           `There's a row of mugs along the deck. Nobody's pretending anymore that they're going back to bed, and somebody has seen to the kettle.`); // SUN-SPACED-ALARMS-01
-        else if (!again && afterCall && visibleLivingCrewCount() > 2) t = inTelling(`Nobody has gone back to bed. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
+        else if (!again && afterCall && visibleLivingCrewCount() > 2) t = inTelling(`People have got up again. They stand about in the spine in their socks and count each other, and pretend that they aren't.`, `The alarm has stopped. There's somebody standing in every hatch along the spine, half dressed, and they're all counting.`,
           `The alarm's off, and nobody trusts it. They've sat down along the spine with their backs to the wall, in their blankets, and they keep looking along the row.`); // SUN-LATE-ALARMS-01
         else if (!offersLeft && act3SpineDoors().length) t = weekColdFirst() + inTelling(`Most of the hatches are shut now, and the lamps are down. People have gone to bed. What's left out here is the work.`, `The spine has gone dark, one hatch at a time. You can hear somebody cleaning their teeth. There's nothing else for you out here tonight but work.`,
           `The hatches have been going shut one after another, and the lamps with them. Whatever's left on the sheet will have to be done without company.`); // SUN-ONE-EVENING-01
         else if (!offersLeft) t = weekColdFirst() + inTelling(`You've been in at every door along the spine. What's left is the work.`, `You've been in at every door along here, and they've all been shut again after you, quite kindly. There's only the one at the end.`,
           `You've been all the way along, and there isn't a door left with anybody behind it who wants you. There's only what's on the sheet.`);
         else if (weekTurnText()) t = weekTurnText(); // SUN-WEEKS-01
-        else if (spent === 1 && !again) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
+        else if (spent === 1 && !again && !hangoutsDone().length && !hisHours()) t = inTelling(`The vault light is still on. The work order under it hasn't gotten any shorter.`, `The light at the vault end hasn't been turned off. The work order under it is one line longer than it was.`,
           `There's still that light, down at the vault. The sheet by the ladder has got a second sheet behind it.`);
         // SUN-REPEAT-LINES-01: a full run comes back here about fifteen times, so there is a line for each.
         else t = inTelling(SPINE_RETURNS, SPINE_RETURNS_AGAIN, SPINE_RETURNS_THIRD)[(spineWalks() + SPINE_RETURNS.length - 2) % SPINE_RETURNS.length];
@@ -411,7 +410,7 @@ registerScenes({
           `The spine's dark, except for right at the end. They've left the light on at the vault again, and it reaches about as far as the second bulkhead.`);
         if (isAlive("tomas") && isAlive("jiro")) t += inTelling(` Two men who'd been written off are back aboard, and somebody has had to change the list.`,
           ` Two men whom everybody had given up on are walking about, complaining of the cold. The line through their names is still on the board, so somebody has written STET.`,
-          ` Two men have come off the list of the missing, and they've both been round to ask who's got their blankets.`);
+          ` Two men have come off the list of the missing, and nobody has ever owned up to having their blankets.`);
         if (isAlive("vess")) {
           // SUN-NEW-CODE-REVIEW-01: counted from who was brought back, since either man can have been left behind.
           const back = ["tomas", "jiro"].filter(who => state.recovered && state.recovered[who]).length;
@@ -437,8 +436,8 @@ registerScenes({
     get choices() {
       const offers = act3SpineOffers(), arcs = arcDoors(offers.length > 0), opts = freshVisits([...arcs, ...offers, ...hangoutDoors().filter(c => !offers.some(o => o.next === c.next))]); // SUN-FREE-TIME-01: everybody who has something for you. SUN-FIRST-DATES-01: what goes on with the people you're with
       // Preserve pregnancy check if any romance occurred; then tomas_break is reachable
-      // 0.24.2: Vess pregnancy gate keys on physical intimacy (vess_intimate), not offer acceptance
-      const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || state.flags.vess_intimate || state.romance.amara_tomas);
+      // 0.24.2: Vess pregnancy gate keys on physical intimacy (vessNight), not offer acceptance
+      const anyRomance = !!(state.romance.lena || state.romance.mira || state.romance.amara || state.romance.sela || vessNight() || state.romance.amara_tomas);
       if (anyRomance && state.flags.pregnancy_risk === undefined) {
         opts.push({ text: SPINE_LEAVE, next: "pregnancy_check" });
       } else if (isAlive("tomas") && state.recovered && state.recovered.tomas) {
@@ -506,7 +505,7 @@ registerScenes({
     },
     get choices() { return saidOtherwise([
       { text: "Bring Vess aboard. Spend the fuel.", next: "vess_boarding", effects: { supplies: -3, integrity: -1 }, flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The burn is clean and expensive. Mira reads the reaction-mass figure aloud once, to the tenth of a percent, and never says it again.` }] },
-      { text: "Bring Vess aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour.\n\nMira: Rough. Not failing. Rough is a condition I can live with. I'll check it again in the night.` }] },
+      { text: "Bring Vess aboard with everything turned off. It'll be rough.", next: "vess_boarding", flag: { busDowngraded: true, reaction_mass_spent: true }, reply: [{ who: "mira", text: `The seal takes on the third try. Mira stays at the collar with her palm flat on the weld until the pressure has held for an hour.\n\nMira: It's rough, and it holds. I can live with that. I'll check it again in the night.` }] },
       // SUN-LEFT-BEHIND-01 (L-066)
       { text: "Don't answer. Leave her out there.", next: "left_vess", effects: { cohesion: -4 }, lean: { future: 2 }, affinity: { jiro: -6 }, trust: { jiro: -8, amara: -4, lena: -4, tomas: -6 } }
     ], [

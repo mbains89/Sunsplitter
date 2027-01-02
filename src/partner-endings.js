@@ -71,15 +71,15 @@ const SHARED_DATE = {
 };
 function sharedEndingLine(near, title = "") {
   const quiet = title === "The Quiet Ship"; // nobody there has a "now"
-  const f = state.flags, cold = CLOSE_PARTNERS.find(who => state.romance[who] && isAlive(who) && state.promises[who] === "broken" && (quiet || !(near && near.who === who)));
+  const f = state.flags, cold = CLOSE_PARTNERS.find(who => state.romance[who] && isAlive(who) && (state.promises[who] === "broken" || who === "sela" && f.sun_doctrine === "scrubbed") && (quiet || !(near && near.who === who)));
   if (cold) return `${coldOpening(cold)} ${coldReason(cold)}`;
   if (!near || near.away || !near.partner || !state.romance[near.who]) return "";
   const who = near.who, name = crewFirstName(who), arc = arcOf(who);
   if (f.press && f.press_who === who) return {
-    sent: `You sent ${name} in for the worst hour, and you waited outside.`,
-    spared: `You kept ${name} out of the worst hour, and you sent somebody else.`,
-    self: `You took the worst hour yourself, with ${name}'s name already down for it.`
-  }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` The two of you walk round that, very politely.`));
+    sent: `${toldEnding("worst_job")} ${f.press_how === "gone" ? `${name} had gone in before you got there, and you let her finish.` : `You sent ${name}, and you waited outside.`}`,
+    spared: `${toldEnding("worst_job")} It should have been ${name}'s, and you sent somebody else.`,
+    self: `${toldEnding("worst_job")} ${name}'s name was down for it, and you went yourself.`
+  }[f.press] + ({ rule: quiet ? ` ${name} heard every order first, after that.` : ` ${name} hears every order first now.`, held: quiet ? ` You talked about it, some nights, for as long as there were nights.` : ` Some nights the two of you still talk about it.` }[f.home_end] || (quiet ? ` The two of you never did talk about that.` : ` It's the one thing that the two of you don't talk about.`));
   if (quiet) return "";
   if (arc.quarrel && arc.mend) return ["made", "hers"].includes(arc.mend) ? SHARED_QUARREL[who] : `You and ${name} had one real quarrel, and you never finished it. You've both got very good at going round it.`;
   return f[`date_${who}`] && SHARED_DATE[who] ? (secondDate(who)?.shared || SHARED_DATE[who])() : "";
@@ -88,14 +88,14 @@ function sharedEndingLine(near, title = "") {
 // Somebody who doesn't come to the door any more, and the order that did it.
 function coldOpening(who) { return `${crewFirstName(who)} used to look for you at the end of the watch.`; }
 function coldReason(who) {
-  const f = state.flags, last = f.prom_line_other;
-  if (state.promises[who] === "broken") return {
-    lena: `That stopped when you ${last && !isAlive(last) ? `let ${crewFirstName(last)} die to keep her` : `let somebody die to keep her`}. She'd asked you for one thing, and it was that you wouldn't.`,
+  const f = state.flags, last = LIVING_CREW_KEYS.find(key => orderedIn(key, "lost the shared medical line to Lena")); // not prom_line_other: Amara's test writes that over
+  if (state.promises[who] === "broken" && !(who === "elias" && f.file_late)) return { // as in closestLiving: he and you put it right
+    lena: `That stopped when you ${last ? `let ${crewFirstName(last)} die to keep her` : `let somebody die to keep her`}. She'd asked you for one thing, and it was that you wouldn't.`,
     mira: `That stopped when you gave everybody's vote to a rule book. You'd told her that whoever was alive would decide.`,
     amara: `That stopped when you opened a vent with somebody breathing behind it. You'd given her your word.`,
     sela: `That stopped when you let frightened people take the vault away from her. You'd told her that you wouldn't.`,
     elias: `That stopped over the recording from Deck Four. He'd asked to have it from you, first and whole, and he didn't get it.`,
-    tomas: f.crisisPath === "breath" || state.crisisPath === "breath" ? `That stopped when you sent people into the trunks. You'd promised him that the vault would pay first.` : `That stopped when you took the heat out of the berths to save the vault. You'd promised him that people would come first.`
+    tomas: f.crisisPath === "breath" || state.crisisPath === "breath" ? `That stopped when you sent people into the trunks. You'd promised him that the vault would pay first.` : `That stopped when you sent the vault's heat through the berths to save it. You'd promised him that people would come first.`
   }[who] || `That stopped, and you both know when.`;
   if (who === "sela" && f.sun_doctrine === "scrubbed") return `That stopped on the day that you painted over her circles.`;
   if (who === "tomas" && hasMark("tomas", "broke")) return `That stopped on the day that he told you he was going to pieces, and you told him about the future.`;
@@ -108,7 +108,7 @@ const NOT_NAMED = {
   elias: [`Elias still checks the doors at midnight, and then he checks them again.`, `Elias counts everybody out through the hatch, and then he counts them all back in.`],
   mira: [`Mira has found something that hums, and she's taking it apart.`, `Mira still wakes up at night, because nothing is humming.`],
   tomas: [`Tomas still puts out one bowl more than he needs, in case.`, `Tomas has soup on. He says that it's the best soup on the planet.`],
-  amara: [`Amara sings in the growing bay, with the door open.`, `Amara keeps some of the ground in a jar, and she talks to it.`],
+  amara: [() => state.flags.breath_answer === "garden" ? `Amara goes in and out of the empty growing bay with a twist of seed in her pocket. She's choosing where to start.` : `Amara sings in the growing bay, with the door open.`, `Amara keeps some of the ground in a jar, and she talks to it.`],
   jiro: [`Jiro reads out the position every four hours, whether or not anybody has asked.`, `Jiro writes down the position every four hours. It's always the same, and he's always pleased.`],
   sela: [`Sela lights the lamp at yellow, and people stop on their way past.`, `Sela takes her lamp out at yellow, and sets it down on the ice.`],
   vess: [`Vess reads the log out at night, and there's always somebody who says good night back.`, `Vess still does the log. She puts the weather in it now, because there is some.`]
@@ -118,5 +118,5 @@ function notNamedLine(title, text) {
   const missing = Object.keys(NOT_NAMED).filter(who => isAlive(who) && !text.includes(crewFirstName(who)));
   if (!missing.length) return "";
   if (title === "The Way Back") return `${namesOf(missing)} ${missing.length > 1 ? "have" : "has"} been up here since the last watch. Nobody could sleep.`;
-  return missing.slice(0, 3).map(who => NOT_NAMED[who][title === "Landfall" ? 1 : 0]).join(" ");
+  return missing.slice(0, 3).map(who => keptLine(who) || [NOT_NAMED[who][title === "Landfall" ? 1 : 0]].map(line => typeof line === "function" ? line() : line)[0]).join(" ");
 }

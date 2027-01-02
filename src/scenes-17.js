@@ -44,7 +44,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
       { text: "Ask what she needs first.", flag: { said_vess: "door" }, next: "vess_offer", alive: "vess", affinity: { vess: 3 },
         reply: [{ who: "vess", text: `"A door," says Vess, almost before you have finished. "With somebody on the other side of it." She looks past you, through the open hatch. "This one will do."` }] },
       // SUN-DAWNBREAK-01 (L-066)
-      { text: "Ask to see her ship, before it has to be cut loose.", next: "dawn_hatch", alive: "vess", affinity: { vess: 4 }, trust: { vess: 2 },
+      { text: "Ask to see her ship, before it has to be cut loose.", flag: { said_vess: "ship" }, next: "dawn_hatch", alive: "vess", affinity: { vess: 4 }, trust: { vess: 2 },
         reply: [{ who: "vess", text: `"It's not tidy," says Vess, instantly. Then, a half beat later: "It's tidy. It's very tidy. I wasn't ready to be asked."` }] },
       { text: "Get Vess through the collar. Then talk.", flag: { said_vess: "collar" }, next: "vess_offer" }
     ]
@@ -54,6 +54,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
     image: "images/vess_offer.jpg",
     onEnter: () => {
       if (!isAlive("vess")) return "act3_spine_next";
+      if (vessEvening() && dateFirst("vess")) return "act3_spine_next"; // SUN-DATE-FIRST-01: she asks on a later evening, and after her date
     },
     text: () => {
       const told = toldOtherwise("vess_offer"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
@@ -63,7 +64,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
         stripped: ` There's still a coil of good wire over her shoulder. She has forgotten that it's there.`,
         hand: ``
-      }[state.flags.dawn_end] ?? ` Her ship was cut loose at noon. She worked the lever, and she hasn't mentioned it since.`}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
+      }[state.flags.dawn_end] ?? ` Her ship was cut loose ${courted("vess") ? "on the day that she came" : "at noon"}. She worked the lever, and she hasn't mentioned it since.`}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
 
 "It's early," says Vess. "Confirmed, it's early. I waited six years for a good time, and I don't recommend it."
 
@@ -93,7 +94,7 @@ She takes a breath, and the rest of it comes out in one go. "There's a chapter i
         return [{ text: "Go back to your watch.", next: "act3_spine_next" }];
       }
       return [
-        { text: "Accept the offer. Power stays with her.", next: "vess_transmission", tag: "private", mark: { vess: "accepted" }, affinity: { vess: 6 }, trust: { vess: 4 } },
+        { text: "Accept the offer. She decides what, and when.", next: "vess_transmission", tag: "private", mark: { vess: "accepted" }, affinity: { vess: 6 }, trust: { vess: 4 } },
         { text: "Decline. Log it clean.", next: "act3_spine_next", mark: { vess: "declined" }, affinity: { vess: 1 },
           reply: [{ who: "vess", text: `"Copied. Declined," says Vess. She writes it down, and looks at it. "That was a lot quicker than I thought it would be," she says. "I'd allowed forty minutes."` }] }
       ];

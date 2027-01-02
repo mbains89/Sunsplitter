@@ -89,7 +89,7 @@ for (const [policy, seed] of [["living", 37001], ["future", 37001], ["pragmatic"
     writer.evaluate(`(() => {
       const scene = scenes[state.scene];
       const written = typeof scene.choices === "function" ? scene.choices() : scene.choices;
-      const choices = settledHere(state.scene) ? settledChoices(state.scene, written) : weighedChoices(state.scene, written); // SUN-BIG-ORDERS-01: as in simulate.mjs
+      const choices = settledHere(state.scene) ? settledChoices(state.scene, written) : savingPrice(state.scene, weighedChoices(state.scene, written)); // SUN-BIG-ORDERS-01: as in simulate.mjs
       const choice = choices.find(c => c.text === __continueChoiceText);
       if (!choice) throw new Error("Route choice missing at " + state.scene);
       makeChoice(choice);

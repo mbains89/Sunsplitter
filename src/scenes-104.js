@@ -35,7 +35,8 @@ function bareShipEndingLine() {
     hungry: `Nobody on this ship leaves anything in a bowl.`,
     box: `The box is still outside your door.${nearlyAlone() ? `` : ` Things still turn up in it.`}`
   }[state.flags.stores_end], {
-    jacket: `The vault has one jacket now. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`,
+    jacket: state.flags.turn_stop === "vault" ? `The vault went on without you, with one jacket. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`
+      : `The vault has one jacket now. The other one is on the outside of the ship, and you can tell it from the rest because it shines.`,
     cabin: `There's no lining on the walls of your cabin. One of the pipes hums.`,
     held: `There are hand marks in the paint on frame nine. Nobody has painted over them.`,
     severed: `The ship ends at frame nine now. It's a very straight cut, and you made it.`,
@@ -75,7 +76,7 @@ Nobody has announced it. The bowls are out, and there's somebody behind each of 
     },
     get choices() { const cabin = state.flags.hull_end === "cabin", two = visibleLivingCrewCount() === 2; return [
       { text: "Open the vault's feed tanks. It's meant for the children, and it's food.", next: "later_back", effects: { embryos: -4, supplies: 8 }, flag: { stores_end: "gel" }, lean: { living: 2 }, trust: { sela: -4, lena: 3 },
-        reply: [`It's pink, and it tastes of vitamins, and it was going to be somebody's first week. Everybody gets a mugful. Nobody says what it is, so you say it again.`,
+        reply: [`It's pink, and it tastes of vitamins. Everybody gets a mugful. Nobody says what it is, so you say it again.`,
           { who: "sela", text: `Sela drinks hers standing up. "I have written down how many first weeks that was," she says. "I would like somebody other than me to know the number."` }] },
       { text: cabin ? "Search the lockers. Everybody's." : "Search the lockers. Everybody's. Start with mine.", next: "later_back", effects: { supplies: 7, cohesion: -6 }, flag: { stores_end: "lockers" }, lean: { future: 1 }, trust: { elias: 3 },
         reply: [`It takes an hour, and nobody talks. There are twenty-six sugar cubes, and half a cheese, and forty-one packets of mustard, all from the same locker. Nobody says whose.${state.flags.stores === "ignore" && !isAlive("sela") && String(state.flags.stores_who || "").includes("sela") ? ` There's a tin in Sela's, with fourteen sweets in it. Everybody knew the number. You shut that one again.` : ``}`,

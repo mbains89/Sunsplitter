@@ -13,7 +13,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   };
   const text = id => { state.scene = id; const t = scenes[id].text; return String(typeof t === "function" ? t() : t); };
   const take = words => { const c = scenes.vess_transmission.choices.find(c => c.text === words); if (c) makeChoice(c); return c; };
-  const HOUR = "Let her send them. All six years.", LOGS = "Let her send them, and then say good night.", KEEP = "Keep it for the ship. Her logs can wait.";
+  const HOUR = "Let her send them, all six years, and stay with her.", LOGS = "Let her send them, and then say good night.", KEEP = "Keep it for the ship. Her logs can wait.";
 
   start(); say(scenes.vess_transmission.choices.map(c => c.text).join("|") === [HOUR, LOGS, KEEP].join("|"), "the three orders, the private hour first");
   take(HOUR); say(state.scene === "vess_intimate" && state.flags.vess_intimate && !state.flags.vess_logs, "the private hour has moved");
@@ -30,7 +30,7 @@ const wrong = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
     const said = text("final_choice"); say(/logs/.test(said) && !/beacon/.test(said) && !/one burst/.test(said), "the last order, telling " + round);
     say(!scenes.final_choice.choices.some(c => c.flag && c.flag.final === "transmission"), "a last message is still offered");
   }
-  after(LOGS); const page = JSON.stringify(crewEpilogues()); say(/carried her logs/.test(page) && !/orphan beacon/.test(page), "What Remains");
+  after(LOGS); const page = JSON.stringify(crewEpilogues()); say(/could send was her logs/.test(page) && !/orphan beacon/.test(page), "What Remains");
   after(LOGS); const kept = JSON.parse(JSON.stringify(snapshotState())); say(validImportedSnapshot(kept), "the save is refused"); kept.flags.vess_logs = "burned"; say(!validImportedSnapshot(kept), "a wrong value is loaded");
   return wrong;
 })())`));

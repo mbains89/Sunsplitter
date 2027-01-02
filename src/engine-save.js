@@ -58,6 +58,12 @@
 // an export. A save that needs the room takes it, and "Forget this ship" clears it.
 //   sunsplitter_read_before_v1
 //
+// Notes written while playing (SUN-PLAY-NOTES-01, play-notes.js), and whether this browser shows their button. One of each per
+// browser, only where the notes were switched on. Never in a snapshot or an export, and no game code reads them. A second copy of the
+// notes is in IndexedDB (database "sunsplitter-play-notes").
+//   sunsplitter_play_notes_v1
+//   sunsplitter_play_notes_on_v1
+//
 // Ship memory (L-054). One key per browser, outside the save slots and never in a snapshot or an
 // export. Its name is written only in src/ship-memory.js and src/state.js (the ship memory
 // isolation check keeps it out of every other file); the storage-keys check records it too.
@@ -316,6 +322,9 @@ function validSnapshotShape(data) {
 
 function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
+  turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-FEATURE-SEAMS-01, src/turn.js)
+  turnLost = 0; // and so is the number that waited for its words
+  leftInOpening = null;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
   else loadedGameVersion = VERSION;
@@ -463,6 +472,7 @@ function validImportedSnapshot(data) {
     ...Object.fromEntries(Object.entries(RESCUE_TROUBLES).flatMap(([place, trouble]) => [[`${place}_trouble`, Object.keys(trouble.draws)], [`${place}_was`, Object.keys(trouble.draws)],
       [`${place}_end`, Object.values(trouble.draws).flat()]])),
     // SUN-EVENT-ORDER-01 (L-067)
+    calm: ["on"], given: orderedPicks(Object.keys(GIVEN), 4), // SUN-FEWER-EMERGENCIES-01
     orders: ["big"], early_side: Object.keys(SIDE_EARLY), side_long: Object.keys(SIDE_LONG), side_small: Object.keys(SIDE_SMALL), side_turn: Object.keys(SIDE_TURN), // SUN-BIG-ORDERS-01
     act1_drawn: eventOrders("act1"), calls_drawn: eventOrders("calls"), act1_was: eventOrders("act1"),
     mouse: ["trapped", "berthed", "free"], course_done: ["all", "you", "broken"], cold: ["together", "vault", "ice"], cold_by: Object.keys(COLD_BESIDE),
@@ -486,7 +496,7 @@ function validImportedSnapshot(data) {
     secret_how: ["left", "asked", "wrong", "caught", "came", "found"], secret_end: ["kept", "told", "ended"],
     // SUN-LANDFALL-ROUTE-01 (L-051)
     landfall_pass: ["centre", "stores", "edge"], landfall_site: ["basin", "shelf"], landfall_first: ["lamp", "noor", "dead", "walk"],
-    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair"], aboard_day: ["table", "swap", "class"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
+    winter_built: ["porch", "garden", "hall"], winter_name: ["none", ...Object.keys(WINTER_WORDS)], winter_door: ["ours", "hers", "theirs", "turns", "open"], winter_out: ["names", "stay", "dark"], aboard_alarm: ["laugh", "keep", "chair", "sock", "hands"], aboard_day: ["table", "swap", "class", "nothing", "jobs"], aboard_birthday: ["take", "tell", "share"], aboard_pass: ["wave", "name", "dark"], aboard_told: ["again", "wrong", "new"], child_coming: ["hand", "tell", "rota"], water_joint: ["held", "shut", "trays"], vault_count: ["asked", "opened", "column"],
     night_door: ["open", "arrived", "crew", "lit", "told"], door_mark: ["name", "circles"], // SUN-LATE-BOAT-PAYS-01
     months: ["lena", "elias", "mira", "tomas", "amara", "jiro", "sela", "vess", "watch"], night_lena: ["given", "surgery", "shut", "sat", "home"], night_tomas: ["crate", "racks", "read", "asked", "home"],
     night_elias: ["handles", "turns", "bed", "mine", "shared", "left", "home"], night_mira: ["fork", "aloud", "supper", "side", "home"], // SUN-TIME-PASSES-01
@@ -523,7 +533,7 @@ function validImportedSnapshot(data) {
     // SUN-BRANCHES-LATER-01, src/scenes-77.js and 78
     later_next: SCENES_EVER, tug_end: ["planted", "kept", "sent", "confirmed", "pulled", "owned", "opened", "shelved", "given", "shown", "wiped", "named"],
     dawn_late: ["signed", "upheld", "nine", "standing", "dead", "first", "watch", "vault", "out", "leave", "together", "refused"],
-    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
+    stores_end: ["gel", "lockers", "box", "cabinet", "asked", "half", "hungry"], hull_end: ["jacket", "cabin", "seams", "held", "severed", "torn"], dry_told: ["hull", "food", "hull-food", "food-hull"], dry_now: ["hull", "food", "crew", "land", "vault"], told_ahead: ["crew", "land", "vault", "crew-land", "crew-vault", "land-crew", "land-vault", "vault-crew", "vault-land", "crew-land-vault", "crew-vault-land", "land-crew-vault", "land-vault-crew", "vault-crew-land", "vault-land-crew"], // SUN-BARE-SHIP-01, src/scenes-104.js; SUN-RUN-DRY-01, src/run-dry.js
     lull: ["sat", "mended", "evening"], green_end: ["vault", "plate", "store", "pan"], // SUN-SECOND-READING-01, src/scenes-105.js
     ten: ["dark", "table", "source", "leave"], ten_end: ["cut", "kept"], // SUN-TEN-MINUTES-01, src/scenes-106.js
     left_sign: ["yes", "down", "mine"], left_crate: ["planted", "vault", "read"], left_heading: ["played", "own", "off", "kept", "muffled", "moved"], left_fact: ["asked", "kept", "me"],
@@ -565,8 +575,8 @@ function validImportedSnapshot(data) {
     tune: ["fast", "slow", "hum", "no"], tune_end: ["nine", "dusted", "played", "logged", "wound"], jar: ["rules", "noise", "boots"], jar_end: ["crowd", "elias", "step"], words: ["supper", "straight", "yours"], words_end: ["known", "said", "looked"], // SUN-HER-OWN-STORY-01
     want_lena: ["slept", "torn", "first"], had_lena: ["signed", "sat", "kept", "done", "left"], want_elias: ["opened", "hour", "off"], had_elias: ["round", "both", "watch", "done", "left"],
     want_mira: ["off", "on", "apart"], had_mira: ["right", "again", "shout", "listen", "signed", "note", "done", "left"], want_amara: ["sung", "asked", "never"], had_amara: ["told", "flat", "badly", "sorry", "grand"],
-    wire: ["shut", "space", "woke", "beer"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned", "list"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
-    red_light: ["held", "sent", "moved", "hands"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm", "word"], good_night_end: ["you", "all", "log"],
+    wire: ["shut", "space", "woke", "beer", "flood", "mattress"], wire_end: ["cross", "seeds", "drill"], rounded: ["his", "checked", "burned", "list", "crates", "eyes"], rounded_end: ["one", "aloud", "night"], // SUN-WHOSE-ALARM-01
+    red_light: ["held", "sent", "moved", "hands", "ice", "shared"], red_light_end: ["first", "fed", "job"], good_night: ["talked", "burned", "arm", "word", "paid", "tow"], good_night_end: ["you", "all", "log"],
     want_sela: ["back", "kept", "soup"], had_sela: ["mine", "given", "fair", "own", "asked", "took"], want_tomas: ["week", "tins", "asked"], had_tomas: ["too", "sela", "vault", "no", "done", "left"],
     want_jiro: ["held", "read", "sent"], had_jiro: ["lamp", "error", "box", "mine", "chair", "asked", "done", "left"], want_vess: ["shouted", "rota", "careful"], had_vess: ["furious", "quiet", "boring", "list", "enough", "together", "done", "left"], // SUN-OWN-STORY-01
     sofa: ["push", "sat", "saw"], sofa_new: ["slept", "asked", "pass", "sat", "ruler", "cups"], sofa_end: ["stuck", "room", "legs"], // SUN-MEN-EARLY-01
@@ -577,12 +587,12 @@ function validImportedSnapshot(data) {
     // SUN-FIRST-DATES-01
     date_lena: ["looked", "swapped", "dreadful", "read", "told", "tested"], date_mira: ["left_in", "capella", "home", "again", "catch", "nothing"],
     date_amara: ["two_up", "higher", "caught", "dance", "wet", "door"], date_sela: ["faceless", "turned", "minute", "note", "kiss", "tune"],
-    date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
+    date_asked: ["lena", "mira", "amara", "sela"], date_vess: ["dubbed", "weather", "four_minutes", "asked", "found", "led"], bunks: ["in", "asked", "rota"], share_lena: ["yes", "no"], share_mira: ["yes", "no"], share_sela: ["yes", "no"], arc_home: ["lena", "mira", "amara", "sela", "vess"],
     supper_now: LIVING_CREW_KEYS, hour: HOUR_KEYS, hour_was: HOUR_KEYS, hour_for: LIVES_STORIES.late.of, hour_end: ["asked", "signed"], // SUN-AN-HOUR-AS-01
     hour_first: HOUR_KEYS.flatMap(who => HOURS[who].first.map(([key]) => key)), hour_did: HOUR_KEYS.flatMap(who => HOURS[who].does.map(([key]) => key)),
     close_did: ["signed", "hers", "torn", "away", "bearing", "unknown", "window", "light", "none", "argued", "owned", "asked", "line", "knock", "backs"],
     close_end: ["quiet", "told", "one", "spare", "held", "kept", "why", "apart", "nothing", "small", "cold"],
-    tomas_asker: ["", ...TOMAS_ASKERS], breath_list: ["torn", "left"], meal_watch: MEAL_WATCH, // SUN-WEAKEST-TEN-01
+    chart_who: CLOSE_PARTNERS, tomas_asker: ["", ...TOMAS_ASKERS], breath_list: ["torn", "left"], meal_watch: MEAL_WATCH, // SUN-WEAKEST-TEN-01
     names_who: Object.keys(NAMES_TOLD), // SUN-WEAKEST-TEN-02
     breath_word: ["given", "refused"], cascade_truth: ["open", "sealed", "senior"], changeorders: ["logged", "buried"],
     coolant: ["loop", "medical", "split"], crisis: ["vent", "cut", "self", "lent"],
@@ -604,7 +614,7 @@ function validImportedSnapshot(data) {
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study", "answer", "light"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
-    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], night_back: ["open", "done"], evening_with: ["mira", "amara", "sela", "lena", "vess", "amara_tomas"], // SUN-ONE-EVENING-01
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     swap: ["elias", "lena", "none"], vault_sacrifice: ["future", "living", "split", "behind"], behind: ["garden", "curtain", "flat"], vault_voice: ["off", "on", "restricted"]
@@ -618,7 +628,7 @@ function validImportedSnapshot(data) {
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_walk") return Number.isInteger(value) && value >= 0; // SUN-GEMINI-FULL-01
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "date_at", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_met", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
@@ -626,6 +636,7 @@ function validImportedSnapshot(data) {
     if (WEEK_LISTS.includes(key)) return isWeekList(value); // SUN-WEEKS-01
     if (key === "others") return isOtherList(value); // SUN-OTHER-ORDERS-01
     if (key === "visits" || key === "visits_was") return isVisitList(value); // SUN-FREE-TIME-AGAIN-01
+    if (key === "looked") return isLookedList(value); // SUN-SHIP-FINDS-01
     if (key === "hang_now") return isHangNow(value);
     if (key === "loves" || key === "loves_was") return isLoveList(value); // SUN-ROMANCE-AGAIN-01
     if (key === "sides_was") return isSideList(value); // SUN-BIG-ORDERS-01
@@ -920,7 +931,14 @@ async function handleSaveImportSelection(input) {
       flashSaveStatus("Import rejected · file is too large", true, true);
       return false;
     }
-    return importSaveText(await readSaveImportFile(file), slot);
+    const text = await readSaveImportFile(file);
+    // A slow file can arrive once play has begun, and the next order would save that run over the import.
+    const title = document.getElementById("title-screen");
+    if (commanderSigning || !title || title.classList.contains("hidden")) {
+      flashSaveStatus("Import cancelled · go back to the title to import", true, true);
+      return false;
+    }
+    return importSaveText(text, slot);
   } catch (e) {
     flashSaveStatus("Import failed · file could not be read", true, true);
     return false;
@@ -1838,10 +1856,11 @@ function saveRunStanding(meta) {
 }
 
 // SUN-CLEAN-LOOK-01: a saved run as its card shows it: where it stands, who's aboard, and the face of somebody who is.
+// A scene's question makes no sense away from its scene, so what stands before it is used, or else the place.
 function runWhere(meta) {
   if (!meta || meta.finished) return meta ? "This run is finished" : "";
   const head = sceneHead(meta.scene);
-  return head ? head.title : "";
+  return head ? head.title.replace(/[^.?!]*\?$/, "").trim() || head.place : "";
 }
 function runAboard(meta) {
   if (!meta || meta.livingCrew == null) return "";
@@ -1850,7 +1869,7 @@ function runAboard(meta) {
 // Whoever the scene is about, if its heading names somebody aboard; else the first who is.
 function runFace(meta) {
   if (!meta || !meta.aboard || !meta.aboard.length) return "";
-  const where = runWhere(meta);
+  const where = (sceneHead(meta.scene) || { title: "" }).title;
   return meta.aboard.find(key => where.includes(crewFirstName(key))) || meta.aboard[(meta.slot - 1) % meta.aboard.length];
 }
 // The dot, the slot's name and its line stay for a screen reader (aria-labelledby); the card is what is seen.
@@ -1862,6 +1881,7 @@ function paintRunCard(prefix, row) {
   old.forEach(el => el.remove());
   const meta = row.meta, words = label.querySelector(".saved-runs-row-text");
   words.classList.toggle("sr-only", !!meta);
+  label.classList.toggle("is-empty", row.kind === "empty"); // SUN-PLAIN-SCREENS-01
   if (!meta) return;
   const face = runFace(meta), when = formatSaveWhen(meta.savedAt);
   words.insertAdjacentHTML("beforebegin", (face ? `<span class="run-face">${faceCrop(face)}</span>` : "") +
@@ -2179,8 +2199,7 @@ function refreshTitleResumeUI() {
 function paintTitleRun(meta) {
   const line = document.getElementById("title-run"), title = document.getElementById("title-screen");
   if (!line || !title) return;
-  const where = runWhere(meta);
-  line.textContent = !meta ? "" : meta.finished ? "Your last run is finished." : (where ? where.replace(/[.]?$/, /[?!]$/.test(where) ? " " : ". ") : "") + runAboard(meta) + ".";
+  line.textContent = !meta ? "" : meta.finished ? "Your last run is finished." : `Your last run: ${runAboard(meta) || "not finished"}.`;
   line.classList.toggle("hidden", !meta);
   title.classList.toggle("has-run", !!meta);
 }

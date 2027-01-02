@@ -131,7 +131,7 @@ export function renderPurityChecks(runtime) {
   if (!fixture.reckoningFlags.mira || !fixture.reckoningFlags.lena || !fixture.reckoningFlags.sela) {
     errors.push("reckoning promise allusions were not consumed on entry");
   }
-  for (const needle of ["Junction eleven quoted the dead", "Inventory: one promise", "I have inventoried what you have given me"]) {
+  for (const needle of ["Junction eleven quoted the dead", "Inventory: one promise", "I have kept what you said to me"]) {
     if (!fixture.reckoning.first.includes(needle)) errors.push(`reckoning promise allusion missing: ${needle}`);
   }
   if (fixture.spineRedirect || fixture.tomasFlag || !fixture.spineExitsSpend ||
@@ -296,7 +296,7 @@ export function romanceOpenGateChecks(runtime) {
 export function lastTransmissionChecks(runtime) {
   const errors = [];
   const fixture = runtime.evaluate(`(() => {
-    const transmissionText = "Send one last message, and go quiet.";
+    const transmissionText = "Send one last message, and go quiet. You stay aboard, and drift.";
     const finalTransmission = () => scenes.final_choice.choices.find(choice => choice.text === transmissionText);
     const hasOffshiftAnswer = () => scenes.offshift_vess.choices.some(choice => choice.text.startsWith("Answer it."));
 
@@ -361,7 +361,7 @@ export function vessTransmissionReplayChecks(runtime) {
     resetRunState();
     state.recovered.vess = true;
     showScene("vess_transmission");
-    const choice = scenes.vess_transmission.choices.find(item => item.text === "Let her send them. All six years.");
+    const choice = scenes.vess_transmission.choices.find(item => item.text === "Let her send them, all six years, and stay with her.");
     const unspentEntry = {
       scene: state.scene,
       romance: !!state.romance.vess,

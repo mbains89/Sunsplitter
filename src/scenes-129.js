@@ -37,7 +37,7 @@ Object.assign(LIVES_BEATS, {
 function shipLastRequest() {
   return {
     wait: `Ship: REQUEST 112. I'VE WAITED TEN SECONDS AFTER EVERY ONE OF THESE, AS YOU SAID. IS THAT RIGHT FOR A KETTLE?`,
-    kane: isAlive("elias") ? `Ship: REQUEST 112. E. KANE SAID THAT I ASKED AND HE DIDN'T. HAVE I GOT THE HANG OF IT NOW?`
+    kane: isAlive("elias") ? `Ship: REQUEST 112. E. KANE SAID THAT I ASKED AND HE DIDN'T. WOULD HE LIKE A TURN NOW?`
       : `Ship: REQUEST 112. E. KANE HASN'T BEEN AT ANY OF HIS DOORS. MAY I LEAVE A LIGHT ON FOR HIM?`,
     told: `Ship: REQUEST 112. THERE ARE ${shipStillWaits()} PILLOWS THAT NOBODY NEEDS. MAY ${visibleLivingCrewCount() ? "PEOPLE" : "YOU"} HAVE TWO?`
   }[state.flags.order_by];
@@ -53,12 +53,12 @@ You type yes. The light comes on. You go to wash your face.
 
 Ship: REQUEST 2. MAY I RUN THE TAP?
 
-It has been thinking about Tube 3 all night. So now it asks about everything, and it waits for the answer.
+It has been thinking about Tube 3 ever since. So now it asks about everything, and it waits for the answer.
 
 ${lastVoices({
     lena: `Lena: It asked if it could open the medicine cabinet. I was bleeding at the time.`,
     tomas: `Tomas: I was in the shower, with the soap on, and I had to come out and type yes. Then it thanked me.`,
-    mira: `Mira: It's asked me about the pumps fourteen times. It's right to ask. I'd like it to be right more quietly.`,
+    mira: `Mira: It's asked me about the pumps fourteen times. It's right to ask. Once would have done.`,
     amara: `Amara: I told it yes to everything, love. Then it asked if it could believe me.`,
     vess: `Vess: The first request was lovely. The second one was fine. I'd like the form for complaints.`,
     jiro: `Jiro: It's thirty-one requests an hour. Each.`,
@@ -72,14 +72,14 @@ ${lastVoices({
 Ship: REQUEST 61. MAY I OPEN THIS?
 
 ${lastVoices({
-    tomas: nearlyAlone() ? `Tomas: I've told it yes. It thanked me, and then it said that it'd wait for you.` : `Tomas: We've all told it yes. It thanked every one of us, and then it said that it'd wait for you.`,
+    tomas: nearlyAlone() ? `Tomas: I've told it yes. It thanked me, and then it said that it'd wait for you.` : `Tomas: I told it that I was hungry. It said that it was sorry to hear that.`,
     sela: nearlyAlone() ? `Sela: I have said yes. It said that it was very kind of me. It is waiting for you.` : `Sela: We have all said yes. It said that it was very kind of us. It is waiting for you.`,
     amara: `Amara: ${nearlyAlone() ? `I've told it yes myself.` : `We've every one of us told it yes.`} It wants it from you, love. I've porridge on in there.`,
     mira: `Mira: I could have it open in four minutes, with a bar. It asked me not to. It said please.`,
     jiro: nearlyAlone() ? `Jiro: It's had one yes. It says that I'm not station command. I told it that nobody is.` : `Jiro: It's had ${numberWord(visibleLivingCrewCount())} yeses. It says none of them is station command. I told it that nobody is.`,
     lena: `Lena: Say yes to it. I've had no coffee${nearlyAlone() ? `` : `, and I've a list of people I'm going to be sorry I spoke to`}.`,
-    vess: `Vess: It's a good door. Very well brought up.`,
-    elias: `Elias: It won't take it from me. I've been a bit hurt about that.`
+    vess: `Vess: It says thank you. I've said yes four times.`,
+    elias: `Elias: It won't take it from me. I said it again, louder. It still won't.`
   }, 2) || `You press yes. Then you read what it has put underneath.`}
 
 Ship: STATION COMMAND STILL HASN'T ANSWERED. ARE YOU STATION COMMAND NOW?
@@ -101,7 +101,7 @@ ${lastVoices({
     lena: `Lena: Rule nineteen is wrong. You can flush without a witness. I've told it so, as a doctor.`,
     jiro: `Jiro: Three and four don't contradict each other. I checked. It took me longer than I'd like.`,
     sela: `Sela: I have read them all. I think that it is frightened of its hands.`,
-    vess: `Vess: Dawnbreak's rules started like that. They got shorter. This is better.`,
+    vess: `Vess: Dawnbreak's rules started like that. This one's left out running. I've said nothing.`,
     mira: `Mira: Rule twenty-six is mine. It asked. It's about not touching the reactor. I'd keep that one.`,
     amara: `Amara: Number thirty says it's to be kind to beans. I didn't put it up to that. I'd like that known.`,
     tomas: `Tomas: There's one about me. It isn't to tell me what's for supper, because I like to guess. I'd only said it the once.`
@@ -117,7 +117,7 @@ const shipDidText = {
   ground: () => {
     const f = state.flags, who = shipPick(["jiro", "tomas", "vess", "amara", "mira", "sela", "lena", "elias"]), name = who && crewFirstName(who);
     const out = Math.min(3, visibleLivingCrewCount()), OUT = ["", "ONE", "TWO", "THREE"][out] + " OUT", IN = ["", "NOBODY IN", "ONE IN", "TWO IN"][out]; // who has gone for the ice
-    let t = `On the first night the ship found the hatch that you'd come out by.\n\nShip: THERE'S A DOOR IN ME THAT I HADN'T MET.\n\nThere's a panel on a nail beside it now. The ship counts everybody out, and it counts everybody in.\n\n`;
+    let t = `On the first night the ship found the hatch that you'd come out by.\n\nShip: THERE'S A DOOR HERE THAT ISN'T ON MY LIST. I'VE ADDED IT.\n\nThe ship counts everybody out now, and it counts everybody in.\n\n`;
     t += !who ? `Tonight the one who's out is you. ${shipOnIce() ? `The drill had stuck, and you've had to sit on it. You start back over the ice` : `A runner came off the sled, and you've had to drag it. You come over the top of the hill`} four hours late, with one lamp, and it's nearly flat.`
       : `Ship: ${OUT}. ${IN}.\n\nThe one who's still outside is ${name}. ${{
         jiro: `He went ${shipOnIce() ? `a good way out over the ice` : `up the hill`} to measure something, and he said that he'd be an hour. That was four hours ago.`,
@@ -141,10 +141,8 @@ ${{
       ask: `Ship: I DID ASK. IT WAS BETWEEN A KETTLE AND A FAN. MAY I WASH SOMETHING? YOU SAID YES. I'D LIKE TO DO THE BEDS NEXT.`
     }[state.flags.leave_to]}
 
-${told ? `Ship: YOU SAID THAT NOBODY ELSE WAS COMING. SO I'VE STOPPED WAITING FOR THEM. BUT WE'RE GOING BACK. THEY DON'T HAVE TO COME. WE DO.`
+${told ? `Ship: YOU SAID THAT NOBODY ELSE WAS COMING. SO I STOPPED WAITING FOR THEM. NOW WE'RE GOING BACK. I'VE STARTED AGAIN.`
       : `Ship: WE'RE GOING BACK FOR THEM. I'VE TOLD THE KITCHEN.`}
-
-Then there's nothing on the panel for a while but the small square, blinking.
 
 Ship: WILL THEY BE CROSS WITH ME?`;
   },
@@ -208,7 +206,7 @@ Ship: I ASKED IF I COULD SHUT THE DOOR. YOU WERE ASLEEP. I ASKED SIX TIMES. NOBO
 You look at the pipes. It takes you a moment to understand that it's proud of itself. You tell it yes, and it shuts the door.`
     }[state.flags.leave_to];
     return told + say({
-      elias: `Elias: ${asked ? `It waited to be told. That's three pipes. I'd pay that.` : `That's how you shut a door. I'm going back to bed.`}`,
+      elias: `Elias: ${asked ? `I was on my rounds. It waited to be told. That's three pipes. I'd pay that.` : `That's how you shut a door. I'm going back to bed.`}`,
       mira: `Mira: It's a crack in the outer skin. I'll do it after breakfast. ${all ? `I'd have shut it sooner.` : `It asked properly.`}`,
       tomas: `Tomas: Well, good lad. I'm only talking to the wall. Don't mind me.`,
       sela: `Sela: ${asked ? `It asked six times. I did not know that anybody else had such patience.` : `It counted us. I did not know that anybody else did that.`}`,
@@ -234,7 +232,7 @@ const shipDidChoices = {
   },
   turn: () => [
     { text: "Type: I DON'T KNOW IF THERE'S ANYBODY THERE.", flag: "unsure", reply: [`Ship: NO. NOR DO I.\n\nThe dryer goes round.\n\nShip: I'D LIKE THE TOWELS TO BE READY ANYWAY.`] },
-    { text: "Type: I'LL BE STANDING NEXT TO YOU.", flag: "beside", reply: [`Ship: I HAVEN'T GOT A NEXT TO. I'M ALL ROUND YOU.\n\nYou type that any wall will do.\n\nShip: THEN I'LL PICK ONE. IT'LL BE THE ONE WITH THE HATCH IN IT.`] },
+    { text: "Type: I'LL BE STANDING NEXT TO YOU.", flag: "beside", reply: [`Ship: I HAVEN'T GOT A NEXT TO. I'M ALL ROUND YOU. SO I'LL PICK A WALL. IT'LL BE THE ONE WITH THE HATCH IN IT.`] },
     { text: "Type: TELL THEM WHAT YOU TOLD US.", flag: "say", reply: [`Ship: THERE WAS A DRAFT. I ASKED SIX TIMES. NOBODY ANSWERED.\n\nThen it rubs that out, and starts again.\n\nShip: I'M SORRY. THERE WAS A DRAFT.\n\nYou tell it that the second one's better.`] }
   ],
   circle: () => [
@@ -245,7 +243,7 @@ const shipDidChoices = {
   quiet: () => {
     const alone = nearlyAlone();
     return [
-      { text: "Type: KEEP TALKING. HALF A WATT'S NOTHING.", flag: "talk", reply: [`Ship: IT'S SEVEN MINUTES OF THE HEATER.\n\nYou tell it that you know.\n\nShip: ALL RIGHT. I HAVEN'T GOT ANYTHING TO SAY. IS THAT ALL RIGHT TOO?`] },
+      { text: "Type: KEEP TALKING. HALF A WATT'S NOTHING.", flag: "talk", reply: [`Ship: IT'S SEVEN MINUTES OF THE HEATER. I HAVEN'T GOT ANYTHING TO SAY. IS THAT ALL RIGHT?`] },
       { text: "Type: SAY GOOD NIGHT TO EVERYBODY FIRST.", flag: "night", reply: [alone ? `It does it by name, on every panel that still works. It does the dead as well, in the order that they came aboard. Yours is last.\n\nShip: GOOD NIGHT, COMMANDER. I'VE LEFT THE DOOR.`
         : `It does it by name, on every panel that still works. It does the dead as well. You can hear people along the corridor saying it back.\n\nShip: GOOD NIGHT, COMMANDER. I'VE LEFT THE DOOR.`] },
       { text: "Type: GO TO SLEEP. I'LL MIND THE DOORS.", flag: "sleep", reply: [`Ship: ALL OF THEM? THEN I'LL ASK YOU IN THE MORNING.\n\nThe green light goes out. You stand there in the dark and you count to ten, because somebody ought to.`] }
@@ -254,9 +252,9 @@ const shipDidChoices = {
   draft: () => {
     const small = state.flags.leave_to === "small", asked = state.flags.leave_to !== "all"; // in both of the others it waited
     return [
-      { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`Ship: WOULD YOU SAY IT AGAIN, PLEASE?\n\nYou say it again.\n\nShip: I'VE PUT IT WITH THE OTHERS.\n\nYou ask it how many others there are.\n\nShip: ONE.`] },
+      { text: "Type: YES. THAT WAS RIGHT.", flag: "right", reply: [`Ship: I'VE PUT IT WITH THE OTHERS.\n\nYou ask it how many others there are.\n\nShip: ONE.`] },
 small ? { text: "Type: WAKE ME LIKE THAT WHENEVER IT'S A DOOR.", flag: "wake", reply: [`Ship: WHAT IF IT'S ONLY A SMALL DOOR?\n\nYou tell it that there aren't any small doors. The light by your bunk goes off, and on again.\n\nShip: IT'S ONLY A TEST.`] }
-        : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`Ship: WHAT KIND OF NOISE?\n\nYou tell it that anything will do. The next night at four it plays you half a minute of a kettle.\n\nShip: IT'S ONLY A TEST. WAS THAT THE RIGHT NOISE?`] },
+        : { text: "Type: NEXT TIME, WAKE ME. MAKE A NOISE.", flag: "wake", reply: [`The next night at four it plays you half a minute of a kettle.\n\nShip: IT'S ONLY A TEST. WAS THAT THE RIGHT NOISE?`] },
       { text: asked ? "Type: THANK YOU FOR WAITING." : "Type: THANK YOU FOR COUNTING.", flag: "thanks", reply: [`Ship: ${asked ? "IT WAS ALL RIGHT. I COUNTED. " : ""}I ALWAYS COUNT NOW. I DO IT WHEN THERE ISN'T A DOOR.\n\nIt tells you the number. It's right. You hadn't known how much you'd wanted to hear somebody else say it.`] }
     ];
   }
@@ -273,7 +271,7 @@ function shipNote(id) {
     final_choice: { all: `There's a line on the panel by your hand. I'VE WARMED UP THE PILOT'S CHAIR, it says. I THOUGHT IT WAS RIGHT.`,
       small: `There's a line on the panel by your hand. I'VE PUT THE LIGHT ON FOR YOU, it says. THE REST ISN'T SMALL.`,
       ask: `There's a line on the panel by your hand. MAY I LISTEN? it says. You tell it yes.` },
-    winter_cradle: { all: `The room outside the vault is warm already. Nobody turned it up. I THOUGHT IT WAS RIGHT, says the panel. IT'S ONLY A ROOM.`,
+    winter_cradle: { all: `The room outside the vault is warm already. Nobody turned it up. I DID IT IN THE NIGHT, says the panel. IT'S ONLY A ROOM.`,
       small: `There's a lamp lit beside the first cradle. It's the smallest one that the ship has got.`,
       ask: `MAY I WARM THE ROOM? says the panel by the vault. IT'S ONLY IN CASE.` },
     turn_light: { all: `Every hatch on the ship has come open, one after another. I THOUGHT THAT PEOPLE WOULD WANT TO GET BY, says the panel.`,
@@ -305,7 +303,7 @@ function shipEndingLine() {
     sleep: `The ship's asleep. You said that you'd mind the doors, and you've been round them all.`,
     right: `${f.leave_to === "all" ? `The ship has shut one door by itself since Tube 3, and it counted first.` : `The ship has shut one more door since Tube 3, and it waited for you to say so.`} It keeps the yes that you gave it in a file of its own.`,
     wake: `When there's a door to be shut in the night, the ship ${f.leave_to === "small" ? `turns your light off and on` : `plays a kettle`} until ${alone || f.leave_to === "small" ? `you come` : `somebody comes`}.`,
-    thanks: `The ship counts ${alone ? `you` : `everybody`} last thing at night, when there isn't a door. ${alone ? `It tells you the number.` : `People have started to wait up for the number.`}`
+    thanks: `The ship counts ${alone ? `you` : `everybody`} last thing at night, though nobody asked it to. ${alone ? `It tells you the number.` : `People have started to wait up for the number.`}`
   }[did] || "";
 }
 
@@ -329,7 +327,7 @@ Ship: WHAT MAY I DO WITHOUT ASKING?`,
       { text: "Type: WHATEVER YOU THINK IS RIGHT. DOORS TOO.", next: "lives_back", effects: { integrity: 3 }, flag: { leave_to: "all" }, trust: { elias: -4, mira: 4 }, lean: { future: 1 },
         reply: [`Ship: ARE YOU SURE?\n\nYou tell it yes.\n\nShip: THEN I'LL COUNT FIRST.`, { who: "mira", text: `Mira: It's balanced two pumps that have been fighting since the launch. I'd been leaving them for a bad day.` }, { who: "elias", text: `Elias: Doors. Right.\n\nHe sleeps with his boots on.` }] },
       { text: "Type: NOTHING. KEEP ASKING, AND SOMEBODY WILL ANSWER.", next: "lives_back", effects: { cohesion: -1 }, flag: { leave_to: "ask" }, trust: { elias: 5 }, lean: { living: 1 },
-        reply: [`Ship: EVERY TIME? THAT'S VERY KIND. IT NEVER USED TO BE ANYBODY.`, { who: "elias", text: `Elias: I'll take nights.\n\nHe pulls a chair up to the panel. Before you've got to the end of the corridor, you hear him say yes to a fan.` }] }
+        reply: [`Ship: EVERY TIME? THAT'S VERY KIND. LAST TIME NOBODY DID.`, { who: "elias", text: `Elias: I'll take nights.\n\nHe pulls a chair up to the panel. Before you've got to the end of the corridor, you hear him say yes to a fan.` }] }
     ]
   },
 

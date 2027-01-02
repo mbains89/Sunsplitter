@@ -31,8 +31,8 @@ const MEMORY_BOARD_ENDING_COUNT = 8;
 // fork is the catch.
 const MEMORY_BOARD_FORKS = [
   { fork: "crisis", label: "The crisis", branches: { breath: "The biofilm", custody: "The thermal-spine overload" } },
-  { fork: "vault", label: "The vault fault", branches: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded" } },
-  { fork: "tether", label: "The tether", branches: { slow: "The slow catch", hard: "The hard catch" } },
+  { fork: "vault", label: "The vault fault", branches: { future: "The restart package kept", living: "Habitation kept", split: "Both degraded", behind: "Everybody behind the vault" } },
+  { fork: "tether", label: "The tether", branches: { slow: "The slow catch", hard: "The hard catch", push: "The push from his end", bunks: "The bunks thrown out" } },
   { fork: "lethal", label: "The hard calls" },
   { fork: "final", label: "The last order", branches: { hold: "The course held", comfort: "Speed and comfort", transmission: "A final transmission", endure: "One day at a time", turn: "Back to Earth" } }
 ];
@@ -70,26 +70,26 @@ const OTHER_ROADS = [
     const f = state.flags, why = landfallObstacle();
     if (!why) return f.final === "hold" ? "" : `The landing plan is still up on the board. The hull would have stood it, and there were enough of you. It only wanted the order.`;
     return {
-      vent: `The landing plan is still up on the board. It wants six stations, and people who answer when somebody calls them. It was never the hull that was short of that. It was the first day.`,
+      vent: `The landing plan is still up on the board. It wants six stations, and people who answer when somebody calls them. It was never the hull that was short of that. It was the lower ring.`,
       hands: `The landing plan is still up on the board. It wants six people, one to a column. There were more than enough of you, once.`,
-      spent: `The landing plan is still up on the board. The first line of it asks for the restart package. There was one, until the night when there was power for only one of them.`,
+      spent: `The landing plan is still up on the board. The first line of it asks for the restart package. There was one, until the night when you burned it to keep people warm.`,
       embryos: `The landing plan is still up on the board. The first line of it asks for sixty-five percent of a vault, and you had ${numberWord(state.embryos)}.`,
       hull: `The landing plan is still up on the board. Everything on it has a tick, down as far as the hull. It asks for thirty-five percent, and a bit over for the braking.`,
       crew: `The landing plan is still up on the board. There was enough of the vault, and there was enough of the hull. It says that everybody has to do what the next person tells them, for nineteen minutes.`,
-      willing: `The landing plan is still up on the board. It wants six people, one to a column. There were six of you. There weren't six who'd have done it for you.`,
+      willing: `The landing plan is still up on the board. It wants six people, one to a column. There were enough of you. There weren't six who'd have done it for you.`,
       asked: `The landing plan is still up on the board, with a blank at the top of every column. They might have said yes. Nobody ever got them all in one room and asked.`
     }[why] || "";
   }],
   ["yellow_circle", () => {
     const f = state.flags;
     if (f.crisis === "vent" || !isAlive("sela") || f.vault_sacrifice === "future") return "";
-    return f.sun_doctrine === "scrubbed" ? `Elias still has most of a tin of gray paint. You can see where the circles were. Sela would have painted four hundred, so that nobody could tell which of them mattered. She had already been to look for a bigger pot.`
+    return f.sun_doctrine === "scrubbed" ? `${isAlive("elias") ? "Elias still has most of" : "There's still most of"} a tin of gray paint. You can see where the circles were. Sela would have painted four hundred, so that nobody could tell which of them mattered. She had already been to look for a bigger pot.`
       : f.sela_attention === "ignored" ? `Early on, Sela asked you to come and sit with her, and you had numbers to look at. She has never mentioned it. She still sits on the left, and leaves the rest of the step.`
       : anyLeftBehind() ? `Sela goes round with the lamp in the evenings, and there's one name that she won't say until you've gone past.` : "";
   }],
   ["way_back", title => state.flags.final !== "turn" && state.integrity >= 24 && state.survivors >= 5
-    ? `${title === "Landfall" ? "She could have turned round, and gone the other way" : "She would still turn round, if anybody asked her to"}. ${isAlive("jiro") ? "Jiro worked it out once, and didn't show it to anyone." : isAlive("mira") ? "Mira worked it out once, and didn't show it to anyone." : "Somebody worked it out once, on the back of a duty sheet."}` : ""],
-  ["living_ship", () => state.flags.vault_sacrifice === "future" ? `There was power for only one of them, that night. You know what this one cost. You'll never know what they'd have talked about at supper, if it had been warm.` : ""],
+    ? `${title === "Landfall" ? "The ship could have turned round, and gone the other way" : "The ship would still turn round, if anybody asked her to"}. ${isAlive("jiro") ? "Jiro worked it out once, and didn't show it to anyone." : isAlive("mira") ? "Mira worked it out once, and didn't show it to anyone." : "Somebody worked it out once, on the back of a duty sheet."}` : ""],
+  ["living_ship", () => state.flags.vault_sacrifice === "future" ? `There was power for the vault or the people, that night. You know what the vault cost. You'll never know what they'd have talked about at supper, if it had been warm.` : ""],
   ["still_burning", () => state.cohesion < 48 && ["suppress", "truth"].includes(state.flags.reckon) ? `There was a night when there were two kettles going in the galley, and everybody was in the one room. They'd have stayed, if you had asked them to.` : ""],
   ["quiet_ship", () => state.survivors >= 5 ? `You never found out how it would have been with only three or four of you. ${isAlive("elias") ? "Elias" : "Somebody"} drew up a rota for that, near the start. It's still at the back of the drawer.` : ""]
 ];

@@ -135,8 +135,8 @@ registerScenes({
       if (!isAlive("amara")) return `The trays tick over by themselves. Nobody is with them.`;
       let t = `Amara is back among the trays before you catch up with her. The number on her hand is 181.\n\n`;
       t += `"Everyone in that room was counting the days of air, love," she says. "I was counting what I could get up and growing by then."\n\n`;
-      t += `She has the last spare grow lamp under one arm. She sets it down between two trays. One is barley, a finger high. The other is a pepper plant, just the one, coming into flower.\n\n`;
-      t += `"The barley's no use to anybody aboard. It's so that something gets there already growing, and not out of a freezer. The pepper is my mother's kind. There's no nourishment in it worth writing down. It would only make the paste taste of something, and make ${isAlive("elias") ? "Elias" : "grown adults"} cry."\n\n`;
+      t += `She sets the last spare grow lamp down between two trays. One is barley, a finger high. The other is a single pepper plant, coming into flower.\n\n`;
+      t += `"The barley's so that something gets there already growing, and not out of a freezer. The pepper is my mother's kind. It would only make the paste taste of something, and make ${isAlive("elias") ? "Elias" : "grown adults"} cry."\n\n`;
       if (hasMark("amara", "plants_matter")) t += `She folds her arms. "You told me that living things matter. Well, there's two of them, and there's one lamp."`;
       else if (hasMark("amara", "math_first")) t += `She folds her arms. "You told me once that the math would decide. I've asked it. It says it's never tasted either of them."`;
       else t += `She folds her arms. "One lamp. I'm too fond of the pair of them to be honest about it, so you're to say."`;

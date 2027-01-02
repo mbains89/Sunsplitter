@@ -89,17 +89,18 @@ export function pregnancyLenaChecks(runtime) {
       // unchanged first Tomas-warning entry effect.
       mark("tomas", "warned"); display("pregnancy_check");
       const next = tomas === "alive" ? "tomas_break" : "act3_lethal_elias_order";
+      const table = joined ? { chart_who: "lena" } : {}; // who sat there, so that it is still her later on
       const expectedChoices = [
-        { text: "\\"I'd want it. Let's be ready for either.\\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
-        { text: "\\"I don't want it. Not out here.\\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false } },
-        { text: joined ? "\\"Ask me when you're off duty.\\"" : "\\"That's private. We'll talk without a doctor.\\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown" } },
-        { text: "Say nothing. You don't know.", next, flag: { pregnancy_risk: "unknown" } }
+        { text: "\\"I'd want it. Let's be ready for either.\\"", next, effects: { cohesion: -2, supplies: -6, embryos: -3 }, flag: { pregnancy_risk: true, ...table }, requires: { supplies: { min: 12 }, trust: { lena: 40 } }, lean: { living: 3 } },
+        { text: "\\"I don't want it. Not out here.\\"", next, effects: { supplies: -3, cohesion: 1 }, flag: { pregnancy_risk: false, ...table } },
+        { text: joined ? "\\"Ask me when you're off duty.\\"" : "\\"That's private. We'll talk without a doctor.\\"", next, effects: { cohesion: -5, integrity: -1 }, flag: { pregnancy_risk: "unknown", ...table } },
+        { text: "Say nothing. You don't know.", next, flag: { pregnancy_risk: "unknown", ...table } }
       ];
       expect(JSON.stringify(scenes.pregnancy_check.choices.map(({ reply, ...choice }) => choice)) === JSON.stringify(expectedChoices), "medical descriptor changed");
       const c = expectedChoices[pick], expected = JSON.parse(snapshot());
       expected.scene = next;
       for (const [k, v] of Object.entries(c.effects || {})) expected[k] += v;
-      expected.flags.pregnancy_risk = c.flag.pregnancy_risk;
+      Object.assign(expected.flags, c.flag);
       if (c.lean) expected.ideology.living += 3;
       click(escapeHtml(c.text));
       expect(snapshot() === JSON.stringify(expected), "medical choice changed more than original delta");

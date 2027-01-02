@@ -53,6 +53,7 @@ function drawBigOrders() {
   // Three of the crew have a story of their own, not four. An alarm is an order, so it stays, and whoever waits is first in the next run.
   const own = f.own.split("-"), alarm = own.find(key => Object.values(OWN_ALARMS).includes(key)), gives = [...own].reverse().find(key => key !== alarm);
   f.own = own.filter(key => key !== gives).join("-");
+  if (f.round === "1" && !f.day && !was.length) f.calm = "on"; // SUN-FEWER-EMERGENCIES-01, src/first-run.js
   drawAlarms(); // SUN-OTHER-FOUR-01, src/whose-alarms.js
   if (MATTERS[f.side_long]) f.matter = f.side_long; else delete f.matter;
   // Something goes wrong at one of the three rescues, not at all of them.
@@ -84,21 +85,21 @@ const walked = step => sideWaits("steps") ? step : null;
 // Each gives where the run goes on, and may write a flag and tell a line or two at the top of the next screen. Null shows the screen after all.
 const STEPS = {
   vault_voice: () => sideWaits("voice") && !nightClueAt("vault_voice") ? { next: "arc_fork" } : null,
-  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for three months. You take the night watch, and you get to know the ship the way that you'd know a house, by where it creaks.`] } : null,
+  long_middle: () => sideWaits("months") ? { next: "lives_back", flag: { months: "watch" }, told: [`Nothing goes wrong for two months. You take the night watch.`] } : null,
   act3_vault_face: () => sideWaits("manifest") ? { next: "hold_bolts", ...(lateWearTakes("act3_vault_face") && { told: [LATE_WEAR_LINES.act3_vault_face()] }) } : null, // the wear is taken here all the same
   hold_bolts: () => sideWaits("manifest") && !nightClueAt("hold_bolts") ? { next: "act3_spine_next" } : null,
   // The second of the two rescues begins with the order: what was found is told over it.
-  act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") && !nightClueAt("act3_reckoning_pattern") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days. It's four small pushes, a pause, and four more, every six hours, to within a second. A fault doesn't keep time. Somebody in the astrogation blister is doing it by hand.`, `The blister went in the breach, on the end of a piece of the spine, and it was crossed off in the first count. It was Jiro's station.`] } : null,
+  act3_reckoning_pattern: () => state.flags.course === "annex" && isAlive("mira") && sideWaits("steps") && !nightClueAt("act3_reckoning_pattern") ? { next: "act3_reckoning_heading", told: [`Mira: The ring's been correcting itself for nineteen days, to within a second. A fault doesn't keep time. Somebody's doing it by hand, in the blister that we crossed off. Jiro's station.`] } : null,
   observation_nightshift: () => sideWaits("night") && !nightClueAt("observation_nightshift") && state.promises.lena !== "made" ? { next: "act3_lethal_lena_clock" } : null,
   // Nobody has to choose which of the two comes first: the ship is nearer to one of them.
   course_men: () => { const annex = String(state.flags.course_marks).length % 2 === 0; return { next: annex ? "act2_tether_sighting" : "act3_reckoning_pattern", flag: { course: annex ? "annex" : "blister" } }; },
   // The way back past everybody's doors, unless there is somebody to tell why you never came.
   debt_notice: list => list.some(choice => choice.trust) || nightClueAt("debt_notice") ? null : { next: list[0].next },
   act2_tether_vent: () => walked({ ...sentOut(), told: [state.flags.tether_jiro ? `Jiro does it in four short vents, with his eyes shut, counting under his breath. Half of the water goes out of the back as fog. The other half stays in the tanks, where he said it would.` : `The whole ship shudders, all the way along, and the water goes out of the back as fog.`] }),
-  act2_tether_rush: () => walked({ ...sentOut(), told: [`The water stays in the tanks, and you come in at eleven meters a second.`, ...(isAlive("amara") ? [`Amara: It's a greenhouse, Commander. You're going to catch a greenhouse by running into it.`] : [])] }),
-  act2_tether_lie: () => walked({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: The vault manifest and the breach report don't shake hands, love. I'm the only one who's noticed. I'd sooner that I wasn't.`] : [])] }),
-  act3_reckoning_burn_stale: () => walked({ next: "act3_reckoning_cut", told: [`The burn goes at the top of the hour, on numbers that are eleven days old. The needle for the last of the fuel goes down, and it stays down.`] }),
-  act3_reckoning_burn_verified: () => walked({ next: "act3_reckoning_cut", told: [`Mira asked for forty minutes, and she takes thirty-eight.`, `Mira: I'm ninety-four percent sure of the heading. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the last of the fuel goes down, and it stays down.`] })
+  act2_tether_rush: () => walked({ ...sentOut(), told: [...(isAlive("amara") ? [`Amara: Eleven meters a second, Commander. You're going to catch a greenhouse by running into it.`] : [`The water stays in the tanks, and you come in at eleven meters a second.`])] }),
+  act2_tether_lie: () => walked({ next: "act2_spine_next", told: [`You write it yourself: GERMPLASM SHORTFALL, BREACH LOSS. It doesn't take long to type.`, ...(isAlive("amara") ? [`Two days later Amara finds you alone.\n\nAmara: That seed never went out through any hole, love. I can count. I'm the only one who's noticed, and I'd sooner that I wasn't.`] : [])] }),
+  act3_reckoning_burn_stale: () => walked({ next: "act3_reckoning_cut", told: [`The burn goes at the top of the hour, on numbers that are eleven days old. The needle for the landing fuel goes down, and it stays down.`] }),
+  act3_reckoning_burn_verified: () => walked({ next: "act3_reckoning_cut", told: [`Mira: I'm ninety-four percent sure of the heading. I've looked for the other six, and I can't find them.`, `The burn lasts for ninety seconds. The needle for the landing fuel goes down, and it stays down.`] })
 };
 // The way on from a step that this run walks through, or null.
 function stepOn(id) {

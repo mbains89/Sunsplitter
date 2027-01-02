@@ -75,7 +75,7 @@ for (const r of [out.custodyKeep, out.custodyVessKeep]) {
   assert.equal(r.result, "prom_vent_keep"); assert.equal(r.promise, "kept", "Custody keep did not keep the promise");
   assert.ok(!r.dead.includes(r.reader), "Custody keep killed the reader");
   assert.ok(r.resultText.includes("heat-sick, breathing") && !r.resultText.includes("coughing") && !r.resultText.includes("re-fouls"), "Custody keep text is not the heat form");
-  assert.ok(r.facts.includes("At the service-pocket test, the vent stayed shut until the reader came out breathing."), "Custody keep missing from What Remains");
+  assert.ok(r.facts.includes("You promised Amara that nobody breathing would be vented, and you kept the vent shut until everybody was out."), "Custody keep missing from What Remains");
 }
 for (const r of [out.custodyBreak, out.custodyVessBreak]) {
   assert.equal(r.result, "prom_vent_break"); assert.equal(r.promise, "broken", "Custody break did not break the promise");
@@ -85,7 +85,7 @@ for (const r of [out.custodyBreak, out.custodyVessBreak]) {
   const name = r.reader === "jiro" ? "Jiro" : "Vess";
   const deathPrints = r.facts.filter(f => f.includes(name) && /died/.test(f)).length;
   assert.equal(deathPrints, 1, "Custody break: the reader's death does not print exactly once in What Remains");
-  assert.ok(r.facts.includes("At the service-pocket test, the vent did not stay shut."), "Custody break: What Remains does not use the fatal promise line");
+  assert.ok(r.facts.includes("You promised Amara that the vent would stay shut, and it didn't."), "Custody break: What Remains does not use the fatal promise line");
   assert.ok(!/reader still breathing/.test(r.epilogues), "Custody break: the epilogue repeats the death");
 }
 assert.ok(out.breathKeep.text.includes(BIOFILM) && !out.breathKeep.text.includes(HEAT), "Breath lost the biofilm form");

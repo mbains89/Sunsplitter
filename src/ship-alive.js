@@ -11,7 +11,8 @@
 // The scenes say what can be done, as ever: every order here is a button of theirs in #choices (src/free-time.js). On a phone held sideways there
 // isn't the height for a ship, and the faces stand in a row.
 // TO CHANGE THE SHIP: the picture is images/ship_hull.webp, and SHIP_SHAPE is where the cut in its side is. Nothing else knows its shape.
-// STATE WRITES: none.
+//   looking round  a gold dot by a room's name: there's something in it to see, or two people to overhear (src/ship-finds.js).
+// STATE WRITES: none of its own. What has been seen is written by src/ship-finds.js.
 
 // In parts of the picture's width and height. y and tall: the cut, from the bow down. bow and drive: how wide it is at each end. lane: the spine.
 const SHIP_SHAPE = { wide: 780, high: 1140, y: 0.172, tall: 0.645, bow: 0.64, drive: 0.64, lane: 0.046, gap: 0.007 };
@@ -39,12 +40,14 @@ function shipAsksForRoom() { return state.scene === "rooms_plan" && roomsStop() 
 function shipCut(part) { return SHIP_SHAPE.bow + (SHIP_SHAPE.drive - SHIP_SHAPE.bow) * part; }
 function shipEdge(y) { return (1 - shipCut((y - SHIP_SHAPE.y) / SHIP_SHAPE.tall)) / 2; }
 // { place: { x, y, w, h } }, in parts of the picture. An open room with more people in it than the one beside it has more of the deck.
-// While you pick a shut one, their doors are wide: the name fits on one line, and a thumb on the door.
+// While you pick a shut one, their doors are wide: the name fits on one line, and a thumb on the door. While you look for people they're narrow,
+// with no name on them until you knock: the rooms that are lived in have the place (SUN-SHIP-POLISH-01).
 function shipRects(where = {}) {
+  const peopled = Object.keys(where).length > 0;
   const s = SHIP_SHAPE, out = {}, tall = (s.tall - s.gap * (SHIP_DECKS.length - 1)) / SHIP_DECKS.length, count = place => Object.values(where).filter(at => at.place === place).length;
   SHIP_DECKS.forEach(([main, side], i) => {
     const kind = shipPlaceState(side), y = s.y + i * (tall + s.gap), wide = shipCut(i / (SHIP_DECKS.length - 1)), x = (1 - wide) / 2 + s.lane, w = wide - s.lane;
-    const small = kind === "none" ? 0 : w * (kind !== "open" ? shipAsksForRoom() && kind === "shut" ? 0.47 : 0.31 : count(side) > count(main) ? 0.6 : 0.46);
+    const small = kind === "none" ? 0 : w * (kind !== "open" ? shipAsksForRoom() && kind === "shut" ? 0.47 : peopled && kind === "shut" ? 0.19 : 0.31 : count(side) > count(main) ? 0.6 : 0.46);
     out[main] = { x, y, w: w - small - (small ? 0.008 : 0), h: tall };
     if (small) out[side] = { x: x + w - small, y, w: small, h: tall };
   });
@@ -120,9 +123,9 @@ function shipHtml({ where = {}, tap = false, todo = {}, alarm = [] } = {}) {
   const rooms = Object.entries(rects).map(([place, r]) => {
     const kind = shipPlaceState(place), frail = asks && roomsStop() === 1 && state.flags.rooms_frail === place, order = todo[place];
     const note = kind === "gone" ? "Frozen" : asks && kind === "shut" ? (frail ? "Won't keep" : "") : order ? order.name : "";
-    const cls = ["ship-room", kind === "open" ? "" : `ship-${kind}`, asks && kind === "shut" ? "ship-door" : "", order ? "ship-todo" : "", alarm.includes(place) ? "ship-red" : "", tap && !order && shipFresh() === place ? "ship-new" : ""].filter(Boolean).join(" ");
+    const cls = ["ship-room", kind === "open" ? "" : `ship-${kind}`, kind === "shut" && !asks && Object.keys(where).length ? "ship-plain" : "", asks && kind === "shut" ? "ship-door" : "", order ? "ship-todo" : "", alarm.includes(place) ? "ship-red" : "", tap && (shipToSee(place, where).length || !order && shipFresh() === place) ? "ship-new" : ""].filter(Boolean).join(" ");
     const said = { shut: ", shut", gone: ", lost to the frost" }[kind] || "";
-    return `<${el}${tap ? ` type="button"` : ""} class="${cls}" data-place="${place}" style="left:${pc(r.x)};top:${pc(r.y)};width:${pc(r.w)};height:${pc(r.h)}"${tap ? ` aria-label="${escapeHtml(order ? order.says : SHIP_ROOMS[place][0] + said)}"` : ""}><b>${SHIP_ROOMS[place][0]}</b>${note ? `<small>${escapeHtml(note)}</small>` : ""}</${el}>`;
+    return `<${el}${tap ? ` type="button"` : ""} class="${cls}" data-place="${place}" style="left:${pc(r.x)};top:${pc(r.y)};width:${pc(r.w)};height:${pc(r.h)}"${tap ? ` aria-label="${escapeHtml((order ? order.says : SHIP_ROOMS[place][0] + said) + (shipToSee(place, where).length ? ", something to look at" : ""))}"` : ""}><b>${SHIP_ROOMS[place][0]}</b>${note ? `<small>${escapeHtml(note)}</small>` : ""}</${el}>`;
   }).join("");
   return `<div class="ship-plan">${rooms}</div>`;
 }
@@ -173,20 +176,28 @@ function shipStand(plan, where, { walk = false, run = false } = {}) {
       run ? { duration: 700 + far * 1.6, delay: n * 40, easing: "ease-in-out", fill: "backwards" } : { duration: 900 + far * 3, delay: 250 + n * 90, easing: "ease-in-out", fill: "backwards" });
   });
 }
+function shipAsleep(at) { return /asleep|to sleep|keep shutting/.test(at?.line || ""); }
 // What they say to each other, one line at a time, over whoever says it. It waits for nobody.
 function shipOverhear() {
-  const mine = shipNow, said = mine.box.querySelector(".ship-said"), lines = shipHeard().flat();
+  const mine = shipNow, said = mine.box.querySelector(".ship-said"), lines = shipHeard().filter(talk => !talk.some(([who]) => shipAsleep(mine.where[who]))).flat();
   let at = 0;
   const live = () => shipNow === mine && mine.box.isConnected, next = () => {
     if (!live() || !lines.length) return;
     const [who, line] = lines[at++ % lines.length], spot = shipStood[who], face = mine.box.querySelector(`.ship-one[data-who="${who}"]`);
     if (spot && face && mine.box.clientWidth && !mine.box.classList.contains("ship-in") && !document.hidden) {
       said.innerHTML = `<b>${crew[who].first}</b> ${escapeHtml(line)}`;
+      face.classList.add("ship-speaks");
       const plan = mine.box.querySelector(".ship-plan"), W = mine.box.clientWidth, s = face.offsetWidth, x = spot.x + plan.offsetLeft, y = spot.y + plan.offsetTop, up = y > mine.box.clientHeight * 0.3;
-      said.style.left = `${Math.max(8, Math.min(W - said.offsetWidth - 8, x + s / 2 - said.offsetWidth * 0.7))}px`; said.style.top = `${up ? y - said.offsetHeight - 6 : y + s + 6}px`;
+      // Beside them, over their own room. Over or under them if there's somebody else in it, or no room for the words.
+      const lane = (shipRects(mine.where)[spot.place].x + 0.006) * plan.clientWidth + plan.offsetLeft, beside = x - lane > 150 && Object.values(mine.where).filter(at => at.place === spot.place).length < 2;
+      said.style.maxWidth = beside ? `${x - lane - 10}px` : "";
+      said.style.left = `${beside ? x - said.offsetWidth - 10 : Math.max(8, Math.min(W - said.offsetWidth - 8, x + s / 2 - said.offsetWidth * 0.7))}px`;
+      said.style.top = `${beside ? y + (s - said.offsetHeight) / 2 : up ? y - said.offsetHeight - 8 : y + s + 8}px`;
+      said.classList.toggle("ship-beside", beside); said.classList.toggle("ship-under", !beside && !up);
+      said.style.setProperty("--at", `${x + s / 2 - parseFloat(said.style.left)}px`); // the point of it is at their face
       said.classList.add("ship-on");
     }
-    setTimeout(() => { if (live()) { said.classList.remove("ship-on"); setTimeout(next, 1500); } }, 3600);
+    setTimeout(() => { if (live()) { said.classList.remove("ship-on"); face?.classList.remove("ship-speaks"); setTimeout(next, 1500); } }, 3600);
   };
   setTimeout(next, 2400);
 }
@@ -198,7 +209,7 @@ const SHIP_TODO = { warmth_meal: "Supper", warmth_music: "Music", warmth_laughte
 function shipTodo(buttons) {
   const out = {};
   for (const real of buttons) {
-    const c = real.__ssChoice, place = FREE_DO[c.next] && shipDoorPlace(c);
+    const c = real.__ssChoice, place = FREE_DO[c.next] && !newOrder(c) && shipDoorPlace(c);
     if (place && !out[place]) out[place] = { real, name: SHIP_TODO[c.next] || FREE_DO[c.next][0], says: c.text };
   }
   return out;
@@ -218,7 +229,7 @@ function paintShipFree(board, todo) {
   paintShip(box, where).then(() => warmFaces(box, where));
   const placed = () => { if (shipNow?.box === box && box.clientWidth) { const first = !box.__placed; box.__placed = true; shipStand(plan, where, { walk: first }); } };
   if (typeof ResizeObserver === "function") { // the words and the buttons settle after this
-    const seen = new ResizeObserver(() => { if (!box.isConnected) return seen.disconnect(); shipBoardFits(); placed(); });
+    const seen = new ResizeObserver(() => { if (!box.isConnected) return seen.disconnect(); shipShortStory(); shipBoardFits(); placed(); });
     [box, plan, document.getElementById("choices"), document.querySelector("#story > .scene-text")].forEach(el => el && seen.observe(el));
   } else placed();
   shipOverhear();
@@ -226,7 +237,7 @@ function paintShipFree(board, todo) {
   const main = document.getElementById("main"), said = document.querySelector("#story > .scene-text");
   main.classList.remove("ship-read");
   if (said) said.onclick = event => { if (!freeTimeOn() || sceneReveal) return; // while an answer is being read, a tap turns the page
-    event.stopPropagation(); main.classList.toggle("ship-read"); };
+    event.stopPropagation(); main.classList.toggle("ship-read"); shipShortStory(); };
   box.onclick = event => {
     const tap = event.target.closest("button");
     if (!tap || tap.closest(".ship-look")) return;
@@ -236,10 +247,43 @@ function paintShipFree(board, todo) {
     if (who) return shipLookAt(box, where, place, who, tap);
     if (todo[place]) return shipLookAt(box, where, place, null, tap, todo[place].real); // what it is and what it takes, before you do it
     if (shipPlaceOpen(place)) return shipLookAt(box, where, place, null, tap);
-    shipKnock(tap, shipPlaceState(place) === "gone" ? "Frozen solid" : "Still shut");
+    tap.classList.add("ship-knocked"); // from now on its name is on it
+    shipPeekIn(box, place, tap);
   };
 }
-function shipKnock(room, words) { const note = room.querySelector("small") || room.appendChild(document.createElement("small")); note.textContent = words; }
+// Something has been seen: its room has no dot any more.
+function shipDots(box, where) {
+  for (const room of box.querySelectorAll(".ship-room.ship-new")) {
+    const place = room.getAttribute("data-place");
+    if (shipToSee(place, where).length || !room.classList.contains("ship-todo") && shipFresh() === place) continue;
+    room.classList.remove("ship-new"); room.setAttribute("aria-label", room.getAttribute("aria-label").replace(/, something to look at$/, ""));
+  }
+}
+// A torch to the glass of a door that stays shut.
+function shipPeekIn(box, place, from) {
+  const gone = shipPlaceState(place) === "gone";
+  shipGoIn(box, place, from, SHIP_ROOMS[place][1], { aim: 0.3, dark: gone ? 0.82 : 0.68, amp: 0.7 }, look => {
+    look.innerHTML = `<span class="ship-where">${SHIP_ROOMS[place][0]} · ${gone ? "lost to the frost" : "shut"}</span><div class="ship-words"><p>${escapeHtml(shipPeekText(place))}</p></div><div class="ship-bar"><button type="button" class="ship-back">Back to the ship</button></div>`;
+    look.querySelector(".ship-back").onclick = event => { event.stopPropagation(); shipGoOut(box); };
+  });
+}
+function shipKnock(room, words) { room.classList.add("ship-knocked"); const note = room.querySelector("small") || room.appendChild(document.createElement("small")); note.textContent = words; }
+
+// The story under the ship, as many whole sentences as three lines hold, and "More". The story itself stays as it is, out of sight.
+function shipShortStory() {
+  const app = document.getElementById("app"), main = document.getElementById("main"), said = document.querySelector("#story > .scene-text");
+  if (!said || typeof said.querySelectorAll !== "function") return;
+  said.querySelector(".ship-short")?.remove(); said.classList.remove("ship-cut");
+  if (!freeTimeOn() || sceneReveal || !app.classList.contains("turning") || app.classList.contains("turn-whole") || main.classList.contains("ship-read") || said.querySelector(".free-warns")) return;
+  const all = [...said.querySelectorAll("p")].filter(p => !p.closest("#choice-made, .turn-past, .turn-ahead, .reveal-hidden, .free-past") && p.textContent.trim()), first = all[0];
+  if (!first || all.length < 2 && first.scrollHeight <= first.clientHeight + 2) return;
+  const line = first.cloneNode(true); line.querySelector(".face-crop")?.remove();
+  const name = line.querySelector(".speaker")?.textContent || "", parts = (line.querySelector(".line") || line).textContent.trim().match(/[^.?!]+[.?!]+["”]?\s*|[^.?!]+$/g) || [], short = document.createElement("p"), words = document.createElement("span"), more = document.createElement("b");
+  short.className = "ship-short"; more.textContent = "More"; short.append(words, " ", more); said.append(short); said.classList.add("ship-cut");
+  let many = parts.length;
+  do words.textContent = (name ? name + ": " : "") + parts.slice(0, many).join("").trim(); while (short.scrollHeight > short.clientHeight + 2 && --many > 0);
+  if (!many) { short.remove(); said.classList.remove("ship-cut"); } // one sentence that is longer than that
+}
 
 // Into a room. `fill` puts the words and the buttons there; `light` is how it's lit.
 function shipGoIn(box, place, from, pic, light, fill) {
@@ -250,7 +294,7 @@ function shipGoIn(box, place, from, pic, light, fill) {
   plan.inert = true; box.append(look); box.classList.add("ship-in"); app.classList.add("ship-in");
   look.onkeydown = event => { if (event.key === "Escape") { event.stopPropagation(); shipGoOut(box); } };
   shipLitRoom(look, pic, light); fill(look);
-  shipSoundPlayer.roomShown(place, shipPlaceState(place) === "shut"); // src/audio.js
+  shipSoundPlayer.roomShown(place, shipPlaceState(place) !== "open"); // src/audio.js
   requestAnimationFrame(() => look.classList.add("ship-on"));
   if (app.classList.contains("turn-whole")) box.scrollIntoView({ block: "center" }); // all of it was asked for, and the ship is a long way down
   look.querySelector("button")?.focus({ preventScroll: true });
@@ -275,22 +319,45 @@ function shipGoOut(box) {
   setTimeout(() => look.remove(), shipStillness() ? 0 : 350);
   look.__from?.focus({ preventScroll: true });
 }
-// `real`: something to do in the room that is nobody's in particular.
-function shipLookAt(box, where, place, who, from, real) {
+// What somebody says, for the words in a room.
+function shipSpoken(who, text) { return text.split("\n\n").map((part, n) => `<p>${n ? "" : `<b>${crew[who].first}</b>`}${escapeHtml(part)}</p>`).join(""); }
+// `real`: something to do in the room that is nobody's in particular. `asked`: the find that `who` has just been asked about.
+function shipLookAt(box, where, place, who, from, real, asked) {
   const here = Object.keys(where).filter(one => where[one].place === place);
   if (!real) who ||= here.find(one => freeTimeButtons(one).length) || here[0];
   const hides = src => !!src && coverNudityInPictures() && pictureShowsNudity(`images/${src}.jpg`);
   const pic = who ? (hides(where[who].pic) ? who : where[who].pic) : SHIP_ROOMS[place][1], dark = !who && (place === "galley" && state.supplies <= 25 || ["engine", "vault"].includes(place) && state.integrity <= 45);
   shipGoIn(box, place, from, pic, { aim: who ? 0.12 : 0.3, dark: dark ? 0.5 : 0 }, look => {
     const words = [], trace = shipTraces(place).slice(-1)[0], name = who && crew[who].first, buttons = who ? freeTimeButtons(who) : [], week = who ? weekFace(who) : "";
-    if (week === "waiting" && buttons.length) words.push(`<p class="ship-old">${name} waited for you last week.</p>`);
+    const found = !who && !real && shipToSee(place, where)[0] || "";
+    if (asked) { shipLook(`${asked}_said`); words.push(shipSpoken(who, SHIP_FINDS[asked].say[who])); }
+    else if (week === "waiting" && buttons.length) words.push(`<p class="ship-old">${name} waited for you last week.</p>`);
     else if (week === "cooler") words.push(`<p class="ship-old">${escapeHtml(weekColdLine(who))}</p>`);
     else if (trace && who) words.push(`<p class="ship-old">${escapeHtml(trace)}</p>`);
-    if (!real) words.push(who ? `<p><b>${where[who].with ? `${name} and ${crew[where[who].with].first}` : name}</b>${escapeHtml(where[who].line)}</p>` : `<p>${escapeHtml(trace || (shipSideRoom(place) ? byRound(ROOMS[place].seen) : SHIP_NOBODY[place]))}</p>`);
+    if (found) { shipLook(found); words.push(`<p>${escapeHtml(SHIP_FINDS[found].see)}</p>`); }
+    else if (!real && !asked) words.push(who ? `<p><b>${where[who].with ? `${name} and ${crew[where[who].with].first}` : name}</b>${escapeHtml(where[who].line)}</p>` : `<p>${escapeHtml(trace || (shipSideRoom(place) ? byRound(ROOMS[place].seen) : SHIP_NOBODY[place]))}</p>`);
     const weekly = weeksOn() && ["act3_spine_next", "spine_late"].includes(state.scene) && (real || buttons.length);
     look.innerHTML = `<span class="ship-where">${SHIP_ROOMS[place][0]}${weekly ? ` · ${weekLeftWords()}` : ""}</span><div class="ship-words">${words.join("")}</div><div class="ship-bar"><button type="button" class="ship-back">Back to the ship</button></div>`;
     const list = look.querySelector(".ship-words"), bar = look.querySelector(".ship-bar");
     for (const copy of real ? [freeTimeCopy(real, () => shipGoOut(box))] : freeTimeCopies(who, () => shipGoOut(box))) list.append(copy);
+    // Looking round. In an empty room it's what you see first; with somebody there it's a button, out of the way of what the two of you can do.
+    const ask = id => { const teller = shipFindTeller(id), btn = document.createElement("button"); btn.type = "button"; btn.className = "choice-btn ship-ask"; btn.innerHTML = `<b>${teller === who ? escapeHtml(SHIP_FINDS[id].ask) : `Go and ask ${crew[teller].first}`}</b>`; btn.onclick = event => { event.stopPropagation(); shipLookAt(box, where, where[teller].place, teller, from, null, id); }; list.append(btn); };
+    const see = who || real ? shipToSee(place, where)[0] : "";
+    if (found) ask(found); else if (who && !asked && shipToAsk(who)) ask(shipToAsk(who));
+    if (see) {
+      const btn = document.createElement("button"), heard = !!SHIP_ASIDES[see];
+      btn.type = "button"; btn.className = "ship-round"; btn.textContent = heard ? "Listen" : "Look round";
+      btn.onclick = event => {
+        event.stopPropagation(); btn.remove(); shipLook(see);
+        list.innerHTML = heard ? SHIP_ASIDES[see].map(([one, line]) => shipSpoken(one, line)).join("") : `<p>${escapeHtml(SHIP_FINDS[see].see)}</p>`;
+        if (!heard) ask(see);
+        const on = document.createElement("button"); on.type = "button"; on.className = "choice-btn ship-ask"; on.innerHTML = `<b>${heard ? "Go in" : who ? `Turn back to ${name}` : "Go on"}</b>`;
+        on.onclick = back => { back.stopPropagation(); shipLookAt(box, where, place, who, from, real); };
+        list.append(on); shipDots(box, where); list.querySelector("button").focus({ preventScroll: true });
+      };
+      look.append(btn);
+    }
+    shipDots(box, where);
     for (const other of here.filter(one => one !== who).slice(0, 3)) {
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "ship-other"; btn.setAttribute("aria-label", `${crew[other].first} is here too`); btn.innerHTML = faceCrop(other);

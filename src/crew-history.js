@@ -17,7 +17,7 @@ const CREW_HOURS = {
     almost_lena: "Whiskey, up to the first line", act3_lethal_lena_clock: "The alarm in medbay", clock_marrow: "Awake for it", locker_tag: "What was in Rourke's pocket",
     room_surgery: "The clean room", stop_lighter: "The hospital lighter", pregnancy_check: "Her work face", date_lena: "A haircut", close_lena: "The handover sheet",
     close_lena_late: "After the crisis", quarrel_lena: "The quarrel over her watch", mend_lena: "The roster, on the floor", share_lena: "Three chairs, with Elias",
-    press_lena: "Holding the flap", home_lena: "Her cough", prom_line: "One line for the pump", drift_medbay: "Medbay, without weight", poppies: "The tray behind the beans",
+    press_lena: "Her name on the slate", home_lena: "After that hour", prom_line: "One line for the pump", drift_medbay: "Medbay, without weight", poppies: "The tray behind the beans",
     dose: "The dose, and Mira's seven hours", dose_late: "The pen torch", pair_triage_chart: "Tomas on the chart"
   },
   elias: {
@@ -35,8 +35,8 @@ const CREW_HOURS = {
     quiet_mira: "Waking her at the console", act2_tether_hand_mira: "She went out on the line", prom_make_mira: "The printout, underlined twice", favor_mira: "The cage on Deck 2",
     records_changeorders: "Two pages nobody signed", vess_signal: "The signal that wasn't noise", act3_lethal_mira_board: "The shudder in the drive", almost_mira: "Two seat cushions",
     tune: "The music box", hair: "The fault that she'd found", room_lathe: "The machine shop", date_mira: "Three hundred and six stars", close_mira: "The graph in her locker",
-    close_mira_late: "After the crisis", quarrel_mira: "The quarrel over the valve", mend_mira: "The list, and the blanket", share_mira: "The third log, with Jiro", press_mira: "Holding the wheel",
-    home_mira: "Writing her log for her", spoon: "The warming cabinet", spoon_late: "The noise complaint", sunlamp: "The hour of yellow light", dose: "The seven hours she lost",
+    close_mira_late: "After the crisis", quarrel_mira: "The quarrel over the valve", mend_mira: "The list, and the blanket", share_mira: "The third log, with Jiro", press_mira: "Her name on the slate",
+    home_mira: "After that hour", spoon: "The warming cabinet", spoon_late: "The noise complaint", sunlamp: "Nine minutes of yellow light", dose: "The seven hours she lost",
     pair_burn_archive: "Her and Jiro, one screen", custody_severed: "She went out with the cutter", commit_planet: "The blank line on her clipboard"
   },
   tomas: {
@@ -51,7 +51,7 @@ const CREW_HOURS = {
     hydroponics: "The half-dead bay", quiet_amara: "Between the roots", water_joint: "Behind the bean rack", prom_make_amara: "Counting seedlings", empty_berths: "The empty berths",
     almost_amara: "A trowel each", pair_favor_confront: "Who you keep favoring", room_kitchen: "The big kitchen", tug_tree: "The lemon tree", jar: "Somebody under your bunk", jar_open: "The bang at four in the morning",
     date_amara: "The swing in the cargo well", close_amara: "Holding the key", close_amara_late: "After the crisis", quarrel_amara: "The quarrel over your supper", mend_amara: "One pot, very late",
-    press_amara: "Holding the wheel", home_amara: "Her hands", breath_garden: "She cut the garden down", poppies: "Eleven poppies", poppies_spent: "The row about the poppies", spoon: "The warming cabinet",
+    press_amara: "Her name on the slate", home_amara: "After that hour", breath_garden: "She cut the garden down", poppies: "Eleven poppies", poppies_spent: "The row about the poppies", spoon: "The warming cabinet",
     plate: "Making Elias sit down", dark_named: "The dark, and a name"
   },
   jiro: {
@@ -67,15 +67,15 @@ const CREW_HOURS = {
     list_string: "The ball of string", quiet_sela: "The lamp, and the tin", prom_make_sela: "What she would like to know", act2_tether_hand_sela: "She went out on the line", act3_vault_face: "At the vault door",
     frame_twice: "Her question about the doors", list_lines: "The card in the pocket", list_words: "What the card says", list_boat: "The boat that came to a lamp", list_chart: "The circles, on a chart",
     filters_stencil: "The name on the filter", room_cinema: "Forty seats", almost_sela: "Behind the steps", date_sela: "A shape that isn't a circle", close_sela: "The argument at nineteen hundred",
-    close_sela_late: "After the crisis", quarrel_sela: "The quarrel, and the wall", mend_sela: "Your side of the table", share_sela: "The form, with Vess", press_sela: "Holding the wheel", home_sela: "Two circles",
-    custody_shared: "The second key", sunlamp: "The hour of yellow light", eaten: "What Tomas told her", request: "The request, with Vess", circle_brush: "Number one"
+    close_sela_late: "After the crisis", quarrel_sela: "The quarrel, and the wall", mend_sela: "Your side of the table", share_sela: "The form, with Vess", press_sela: "Her name on the slate", home_sela: "Two circles",
+    custody_shared: "The second key", sunlamp: "Nine minutes of yellow light", eaten: "What Tomas told her", request: "The request, with Vess", circle_brush: "Number one"
   },
   vess: {
     good_night: "Good night to a buoy", good_night_after: "The radio, turned off", mugs: "The third mug", six_mugs: "After the mugs",
     dawn_door: "The door that wasn't a fault", dawn_room: "Her cabin", dawn_loose: "Letting Dawnbreak go", vess_boarding: "She came aboard", vess_offer: "What she asked you", vess_transmission: "The last long message",
     radio_desk: "The spare half of the headset", radio_first: "Year five", dawn_box: "The complaints box", dawn_slips: "The complaints box, again", dawn_hum: "Twenty-six steps", dawn_leave: "Annual leave",
     words: "Radio check", words_right: "The words she'd got wrong", blue: "Her board game", blue_log: "Another game", date_vess: "Something at your hatch", close_vess: "Your headset, on its hook",
-    close_vess_late: "After the crisis", quarrel_vess: "The quarrel over the headset", mend_vess: "The back off your headset", share_vess: "Asking her again", press_vess: "Holding the flap", home_vess: "Her cough",
+    close_vess_late: "After the crisis", quarrel_vess: "The quarrel over the headset", mend_vess: "The back off your headset", share_vess: "Asking her again", press_vess: "Her name on the slate", home_vess: "After that hour",
     noise: "Under the console", request: "The form that she made", rounds: "Two sets of footsteps", pair_fix_track: "Her track, and Jiro's fix"
   }
 };
@@ -121,19 +121,23 @@ function crewRomance(who) {
     if (who === "tomas" && eveningWalkIn() && !crewEveningsOver()) return ["", "There may be a night with him and Amara, if you go to the growing bay late.", true];
     return ["", "There's no romance with him, only friendship."];
   }
+  if (romance.sela && who === "sela" && selaPaintedOut() && promises.sela !== "broken") return ["it's over", "You were together. That stopped on the day that you painted over her circles."]; // call 4170
   if (romance[who]) return ["together", promises[who] === "broken" ? "You're together, and you broke your promise to her." : "You're together."];
   if (promises[who] === "broken" && who === "amara" && romance.amara_tomas) return ["let down", "You've had a night with her and Tomas, and you broke your promise to her."];
   if (promises[who] === "broken") return ["let down", "You broke your promise to her. Nothing can begin between you now, in this run."];
   if (shareToCome(who)) return ["perhaps", `${her} is with ${crew[ARC_SHARES[who].with].first}. They may both ask you in.`, true];
   if (who === "vess" && hasMark("vess", "declined")) return shareToCome("sela") || !f.share_sela && !state.romance.sela && isAlive("sela") && !crewHoursOver()
-    ? ["said no", "She asked you, and you said no. There's one way back, and it goes through Sela.", true] : ["said no", "She asked you, and you said no. That's settled, for this run."];
-  if (hasMark(who, "declined")) return ["said no", "She asked, and you said no. That's settled, for this run."];
+    ? ["you said no", "She asked you, and you said no. There's one way back, and it goes through Sela.", true] : ["you said no", "She asked you, and you said no. That's settled, for this run."];
+  if (hasMark(who, "declined")) return ["you said no", "She asked, and you said no. That's settled, for this run."];
   if (hasMark(who, "held_only")) return ["stayed close", "You stayed with her for an evening, and left it there. That's settled, for this run."];
   if (who === "amara" && romance.amara_tomas) return ["a night, with Tomas", "You've had a night with her and Tomas."];
+  if (who === "lena" && livesLove() && !isAlive("elias") && !romanceOpen(who)) return ["was with Elias", "She was with Elias, and he's dead. She isn't looking for anybody else."]; // call 4171
   if (!romanceOpen(who)) return ["with somebody", `${her} is with somebody else.`];
-  if (who === "vess") return ["romance open", "Romance is open. She'll ask you herself.", true];
-  if (!eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
+  if (who === "vess" && !vessEvening()) return ["romance open", "Romance is open. She'll ask you herself.", true];
+  if (who !== "vess" && !eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
   if (crewEveningsOver()) return ["", "Nothing began between you, and the quiet evenings are over for this run."];
+  if (courted(who)) return ["been out together", `You've been out with ${her} once. Go to her on a quiet evening, when her lamp is on.`, true]; // SUN-DATE-FIRST-01
+  if (dateFirst(who)) return ["romance open", who === "lena" && !state.past_known ? "Romance is open. Ask her for an evening when she tells you how she is, or go to her on a quiet one." : "Romance is open. Go out with her on a quiet evening, when her lamp is on.", true];
   return ["romance open", who === "lena" && !state.past_known ? "Romance is open. Stay with her when she tells you how she is, or go to her on a quiet night." : "Romance is open. Go to her on a quiet night, when her lamp is on.", true];
 }
 // Two of them who have talked about you, or still might.
@@ -200,11 +204,12 @@ function crewHistoryHtml(who) {
   const row = h => `<li><b>${escapeHtml(h.title)}</b>${h.order ? `<span>${escapeHtml(h.order)}</span>` : ""}</li>`;
   const past = done.slice().reverse(), rest = past.slice(CREW_HOURS_SHOWN); // the newest first: that is what is looked for
   const marks = alive ? crewMarkWords(who) : "";
-  return `<h3>You and ${escapeHtml(her)}</h3>` +
-    `<p class="crew-stand">${[alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ")}</p>` + (alive ? opinionWhyHtml(who) : "") +
-    (alive ? `<h4>What's left</h4>${ahead.length ? `<ul class="crew-ahead">${ahead.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : `<p class="crew-none">Nothing more that you can start, in this run.</p>`}` : "") +
-    `<h4>What you've done</h4>` +
+  const card = html => `<section class="crew-card">${html}</section>`; // SUN-PLAIN-SCREENS-01
+  const stands = [alive ? (open ? "" : stand) : "", alive ? opinionSentence(who) : "", { kept: "You kept your promise.", declined: "You made no promise.", broken: alive && /broke your promise/.test(stand) ? "" : "You broke your promise." }[state.promises[who]] || ""].filter(Boolean).map(escapeHtml).join(" ");
+  return (alive || stands ? card(`<h3>You and ${escapeHtml(her)}</h3><p class="crew-stand">${stands}</p>` + (alive ? opinionWhyHtml(who) : "")) : "") +
+    (alive ? card(`<h4>What's left</h4>${ahead.length ? `<ul class="crew-ahead">${ahead.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : `<p class="crew-none">Nothing more that you can start, in this run.</p>`}`) : "") +
+    card(`<h4>What you've done</h4>` +
     (done.length ? `<ol class="crew-past" reversed>${past.slice(0, CREW_HOURS_SHOWN).map(row).join("")}</ol>${rest.length ? `<details class="crew-past-more"><summary>Show ${rest.length} more</summary><ol class="crew-past">${rest.map(row).join("")}</ol></details>` : ""}` : `<p class="crew-none">No time alone together yet.</p>`) +
     (runBacklog.gap ? `<p class="crew-none">The start of this run wasn't kept, so something may be missing here.</p>` : "") +
-    (marks ? `<p class="crew-marks">${escapeHtml(marks)}</p>` : "");
+    (marks ? `<p class="crew-marks">${escapeHtml(marks)}</p>` : ""));
 }

@@ -28,7 +28,7 @@ registerScenes({
 
   // PRE: LIVES_BEATS.confession | WRITES: want_tomas by choice | DEATH: none | IMAGE: REUSE images/prom_make_tomas.jpg
   confession: {
-    image: "images/prom_make_tomas.jpg",
+    get image() { return ["mira", "amara", "sela", "elias"].every(isAlive) ? "images/tomas_reads_motion.jpg" : "images/prom_make_tomas.jpg"; },
     onEnter: () => ownStart("tomas"),
     get text() {
       return `Tomas has stood up at supper to say that he's a thief.
@@ -75,7 +75,7 @@ He sits down.
           : { text: "Send him to the vault. It was their food.", next: "lives_back", flag: { had_tomas: "vault" }, affinity: { tomas: 5 }, trust: { tomas: 8 }, remember: "Tomas asked the vault if he could be forgiven.",
         reply: [{ who: "tomas", text: `He comes out an hour later, blue with cold. "I told them all of it," says Tomas. "It's a hundred and forty thousand people. Not one of them said no."` }] },
         { text: "Say no. He ate them, and they're gone.", next: "lives_back", flag: { had_tomas: "no" }, affinity: { tomas: 2 }, trust: { tomas: 9 }, remember: "Tomas asked you if he could be forgiven. You told him the truth.",
-        reply: [{ who: "tomas", text: `Tomas nods. It's some time before he stops. "Yes," he says. "I did, and they are." That night he sleeps. He tells you so in the morning, and he's as surprised as you are.` }] }
+        reply: [{ who: "tomas", text: `"Yes," says Tomas. "I did, and they are." That night he sleeps. He tells you so in the morning, and he's as surprised as you are.` }] }
       ];
     }
   },
@@ -97,7 +97,7 @@ Jiro has seen you see it. He goes on sharpening. There isn't very much pencil le
       { text: "Hold up the lamp. Say nothing about it.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_jiro: "held" }, affinity: { jiro: 8 }, trust: { jiro: 3 }, remember: "Jiro told you that a one-person job takes two. You held the lamp anyway.",
         reply: [{ who: "jiro", text: `"Thank you," says Jiro. It takes him a while to find his place on the page. "The error is much smaller with two," he says. He doesn't say which error.` }] },
       { text: "Read him the instructions. It's a job for one.", next: "lives_back", flag: { want_jiro: "read" }, trust: { jiro: 1 }, remember: "Jiro told you that a one-person job takes two. You read him the instructions.",
-        reply: [{ who: "jiro", text: `"Yes," says Jiro. He hangs the lamp on its hook. It takes him eight minutes, without the ink. "One operator," he says, and he writes down the time.` }] },
+        reply: [{ who: "jiro", text: `"Yes," says Jiro. He hangs the lamp on its hook. It takes him eight minutes, without the sharpening. "One operator," he says, and he writes down the time.` }] },
       { text: "Send somebody else tomorrow. You need the sleep.", next: "lives_back", flag: { want_jiro: "sent" }, affinity: { jiro: 3 }, trust: { jiro: 2 }, remember: "Jiro told you that a one-person job takes two. You sent him somebody else.",
         reply: [{ who: "jiro", text: `"If you like," says Jiro. "It isn't skilled work." When you get up, he puts your chair back where it was, to the centimeter.` }] }
     ]
@@ -144,7 +144,7 @@ You carry it back up at four. He's working, with the lamp on its hook.
       ];
       return [
         { text: "Sit down in the chair. Hold out your hand for the lamp.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_jiro: "chair" }, affinity: { jiro: 8 }, trust: { jiro: 5 }, remember: "Jiro sent back your chair. You brought it up again, and sat in it.",
-        reply: [{ who: "jiro", text: `He takes the lamp down from its hook, and he gives it to you. "There's no need for it," says Jiro. "No," you tell him. It takes twenty-six minutes. It's glue, tonight.` }] },
+        reply: [{ who: "jiro", text: `He takes the lamp down from its hook, and he gives it to you. "There's no need for it," says Jiro. "No," you tell him. It takes twenty-six minutes. He sharpens his pencil four times.` }] },
         { text: "Tell him to ask you. He never has.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_jiro: "asked" }, affinity: { jiro: 6 }, trust: { jiro: 8 }, remember: "Jiro asked you to come and keep him company. He'd never asked anybody.",
         reply: [{ who: "jiro", text: `"Would you like to come and hold a lamp that has a hook?" says Jiro. You would. He writes it down, with the date. "That was much less trouble," he says.` }] }
       ];
@@ -218,7 +218,7 @@ She isn't pink this time. She looks tired.
         { text: "Take the mugs away. Tell her that's enough.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_vess: "enough" }, affinity: { vess: 6 }, trust: { vess: 8 }, remember: "Vess wanted somebody to tell her to stop. You told her.",
         reply: [{ who: "vess", text: `You say it in the voice that you use on everybody. All the breath goes out of her. "Right," says Vess. "Yes. Sorry." She gets as far as the hatch. "Can I have one back? To drink out of?"` }] },
         { text: "Break one with her. You may as well.", next: "lives_back", effects: { cohesion: 2 }, flag: { had_vess: "together" }, affinity: { vess: 9 }, trust: { vess: 4 }, get remember() { return nearlyAlone() ? "You broke a mug with Vess, and then you shouted at her." : "You broke a mug with Vess. You were both shouted at."; },
-        reply: [`It makes a very good noise. You both look at it. ${visibleLivingCrewCount() > 1 ? `Somebody comes in and shouts at the two of you for a quarter of an hour. Vess holds your sleeve the whole time. She's trying not to laugh.` : `"VESS!" you shout. She has to sit down on the deck, because she's laughing so much.`}`] }
+        reply: [`It makes a very good noise. ${visibleLivingCrewCount() > 1 ? `Somebody comes in and shouts at the two of you. Vess holds your sleeve the whole time. She's trying not to laugh.` : `"VESS!" you shout. She has to sit down on the deck, because she's laughing so much.`}`] }
       ];
     }
   },
@@ -241,14 +241,16 @@ It needs two signatures, and there's only one on it. She never asked you. She'd 
 Elias did it every night, going by. You'd never once heard it. You can hear it now.`}
 
 Elias's list is on the wall by the berths, with a pencil on a string. The last tick is from the night before he died.`,
-        mira: `There's a tag on the water heater, in Mira's writing. DO NOT TRUST THIS. M. SOLIS.
+        mira: state.flags.want_mira === "apart" ? `There's a tag on the water heater, in Mira's writing. MENDED. STILL MENDED. M. SOLIS.
+
+Under it she has written down the days, and ticked them, one by one. She was still coming down here to listen to it. She'd got as far as the day before she died.` : `There's a tag on the water heater, in Mira's writing. DO NOT TRUST THIS. M. SOLIS.
 
 Under it she has written down the days, and crossed them off, one by one. She was still coming down here to check on it. She'd got as far as the day before she died.
 
 ${state.flags.want_mira === "off" ? `It's still turned off. You never found out whether she was right.` : `It sounds all right to you. But it always did.`}`,
         tomas: `There are two tins of fruit on the shelf in the galley, with a piece of paper under them. It's in very big letters.
 
-THESE ARE THE ONES I SAID I TOOK, it says. I WENT AND FOUND THEM. I'M SORRY I SAID IT. I WANTED TO BE SORRY FOR SOMETHING THAT I COULD PUT BACK. TOMAS.
+THESE ARE THE ONES I SAID I TOOK, it says. I'M SORRY I SAID IT. I WANTED TO BE SORRY FOR SOMETHING THAT I COULD PUT BACK. TOMAS.
 
 Nobody has touched them. They've been there since before he died.`,
         jiro: `The lamp's still on in observation, at four in the morning. Jiro always turned it off when he'd finished.
@@ -268,7 +270,7 @@ The last page of her log is about somebody who had left rice in the pan. She'd u
       const [did, didReply, left, leftReply] = {
         lena: ["Sign it. Better late.", `You date it from today. You put down as long as it takes.`, "Put it back under the bandages.", `You take the bandage that you came for. You sit down while you put it on, since nobody's going to tell you to.`],
         elias: ["Do Elias's round for him.", `They're all shut. You write it down, every one. ${left_ ? `In the morning somebody has done the ones for the next night.` : `Tomorrow night you'll do them again.`}`, "Go back to bed, and listen.", `You leave your own door open a hand's width. He'd have hated that. Nobody goes by.`],
-        mira: ["Open it up. Find out if she was right.", `It takes you a week. There's a crack in the back seam, as long as a fingernail. You mend it, badly. Then you take the tag off.`, "Carry on with her list.", `You come back tomorrow, and you do the next one. ${left_ ? `After a few days there's somebody else's writing on it as well.` : `After a few days the writing's nearly all yours.`}`],
+        mira: state.flags.want_mira === "apart" ? ["Sit down and listen to it.", `It makes the same small noise for an hour, and nothing else. You find her pencil, and you tick today.`, "Carry on with her list.", `You come back tomorrow, and you do the next one.`] : ["Open it up. Find out if she was right.", `It takes you a week. There's a crack in the back seam, as long as a fingernail. You mend it, badly. Then you take the tag off.`, "Carry on with her list.", `You come back tomorrow, and you do the next one. ${left_ ? `After a few days there's somebody else's writing on it as well.` : `After a few days the writing's nearly all yours.`}`],
         tomas: [left_ ? "Open them, and pass them round." : "Open them.", left_ > 1 ? `It's peaches. Everybody gets one and a half. Nobody can swallow, for a minute, and then they can.` : `It's peaches. ${left_ ? `You have a tin each. Neither of you` : `You eat them at the galley table. You`} can${left_ ? `` : `'t`} swallow, for a minute, and then you can.`, "Put them back in the stores.", `You put them behind the flour, where they'd been. You leave the paper on the shelf.`],
         jiro: ["Take the four o'clock fix.", `It takes you an hour and ten minutes, and it's wrong. You write it in his book anyway. Next to it you put ONE. ${state.flags.want_jiro === "read" ? `You look at the folded chair for some time.` : `Then you look at the other chair, and you cross that out.`}`, "Turn off the lamp.", `${state.flags.want_jiro === "read" ? `You unfold the chair, and you sit in it.` : `You leave the chair where it is.`} You're there in the dark for longer than you meant to be.`],
         vess: ["Hang it with the others.", `Nobody drinks out of it. ${left_ ? `Somebody does wash it, now and then, and hangs` : `You do wash it, now and then, and you hang`} it up again with the label facing out.`, "Leave it there. It says not to touch.", `So you don't.`]

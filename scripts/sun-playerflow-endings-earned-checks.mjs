@@ -78,7 +78,7 @@ const form = run(`
   state.flags.last_tx_spent = true; go("final_choice"); const orders = () => scenes.final_choice.choices.filter(c => c.flag && c.flag.final).map(c => c.text), first = orders(), offer = scenes.final_choice.choices.find(c => c.next === "reckon_summary");
   const was = JSON.stringify([state.integrity, state.supplies, state.cohesion, state.memories]); makeChoice(offer); r.at = state.scene; r.blank = screen().includes("it's blank");
   makeChoice(scenes.reckon_summary.choices[1]); r.back = state.scene; r.same = JSON.stringify(orders()) === JSON.stringify(first); r.free = was === JSON.stringify([state.integrity, state.supplies, state.cohesion, state.memories]);
-  r.once = !scenes.final_choice.choices.some(c => c.next === "reckon_summary"); r.short = !/There is one order left|no destination|locked on the rogue planet|no final transmission left/.test(screen()) && screen().includes("What do you order?");
+  r.once = !scenes.final_choice.choices.some(c => c.next === "reckon_summary"); r.short = !/There(?:'s| is) one order left|no destination|locked on the rogue planet|no final transmission left/.test(screen()) && screen().includes("What do you order?");
   return r;`);
 assert.deepEqual(form, { table: ["public>reckon_public", "suppress>reckon_suppress", "public>reckon_public", "public>reckon_public", "memory>sun_payoff", "truth>reckon_truth"],
   old: ["reckon_truth", "reckon_truth"], at: "reckon_summary", blank: true, back: "final_choice", same: true, free: true, once: true, short: true });
@@ -126,7 +126,7 @@ assert.deepEqual(saves, { back: [true, true], ended: ["The Long Dark", true], ba
 const honest = run(`
   const r = {}, end = (name, final, flags, more = () => {}) => { localStorage.clear(); begin(name, final, [], flags); more(); go("ending_check"); return told("ending-text"); };
   r.love = [end("Fracture", "endure", { lamp: "apart" }), end("Fracture", "endure", {})].map(t => /(Elias|Lena) and (Elias|Lena) send each other notes/.test(t));
-  r.hull = Object.keys(RUNS).slice(0, 7).filter(n => !["Still Burning", "The Quiet Ship", "Landfall"].includes(n)).map(n => /The hull is at 0%/.test(end(n, "endure", {}, () => { state.integrity = 0; })));
+  r.hull = Object.keys(RUNS).slice(0, 7).filter(n => !["Still Burning", "The Quiet Ship", "Landfall"].includes(n)).map(n => /The hull is at 0%|The hull gauge has gone down/.test(end(n, "endure", {}, () => { state.integrity = 0; })));
   r.whole = Object.keys(RUNS).slice(0, 5).some(n => /The hull is at/.test(end(n, "endure", {})));
   r.side = [["The Living Ship", "vault"], ["The Living Ship", "room"], ["Still Burning", "room"], ["Still Burning", "vault"]].map(([n, side]) => /next time it would be/.test(end(n, "endure", { side })));
   const vess = () => { state.romance.vess = true; };

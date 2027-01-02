@@ -162,8 +162,8 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   const oldStandIn = "images/tether_ride.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
-    "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
-    "images/tether_ride.jpg": "e4ea149a6f36b1a8eeb18db0ff2194faac3bead80866ef9000119cbc7c03c6cd",
+    "images/act2_tether_hand_elias.jpg": "ff1a382d6cdaf496cc516cf32577cefb86d925c1788e4e057df49ddf808c1513",
+    "images/tether_ride.jpg": "8e404b93340582b0590f12a922331efb6d2e6333d6beb30d366abfb127aeb37c",
     "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
   };
@@ -224,7 +224,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
   const oldStandIn = "images/work_elias.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
-    "images/act3_lethal_elias_order.jpg": "801046e8d1604fd2d7a84d48881b03c5d1457191afce47577f9c40a4d1ffaa01",
+    "images/act3_lethal_elias_order.jpg": "55c4bffe9b4f44dd799d5c0a87c1ae9b76513c45ee4fb77318c77cadb6b7da75",
     "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
     "images/bond_elias.jpg": "d86d8fec8335efbb16566e13bcc0e49d1b76936c6174f3343c117e06f56057e3",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
@@ -419,7 +419,7 @@ export function romanceMira1ImageTruthChecks(runtime) {
   const linger = "images/shower_mira.jpg";
   const expectedHashes = {
     // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
-    "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
+    "images/quiet_mira.jpg": "21ffb93c83f07f8d9c79d84546a068ec6f57ee44d90be4d41a71cbc9eb4adac8",
     "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
     "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
     "images/bodysuit_mira.jpg": "8ce4d2df5df20ef7c02599e406eb74c76c1284a49d7f9ceda491caa389a8c887",

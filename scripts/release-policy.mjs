@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { ROOT } from "./verify/shared.mjs";
 
 const FIXTURE_PATH = "scripts/fixtures/main-reconcile-ci-pr-baseline.json";
-const WORKFLOWS = [".github/workflows/release-policy.yml", ".github/workflows/verify.yml"];
+const RELEASE_WORKFLOWS = [".github/workflows/release-policy.yml", ".github/workflows/verify.yml"];
 const EXPECTED_REPOSITORY = "mbains89/Sunsplitter";
+const SUPPRESSED = /continue-on-error:\s*true|\|\|\s*true/;
 const ZERO_SHA = "0".repeat(40);
 
 function readText(path, root = ROOT) {
@@ -52,6 +53,7 @@ function workflowErrors(workflows) {
   const errors = [];
   const joined = Object.values(workflows).join("\n");
   for (const [path, text] of Object.entries(workflows)) {
+    const release = RELEASE_WORKFLOWS.includes(path);
     const onLine = text.match(/^on:[ \t]*(.*)$/m);
     if (!onLine || onLine[1].trim()) errors.push(`${path}: trigger declaration must be a block-form on:`);
     const onBlock = text.match(/^on:[ \t]*\r?\n((?:[ \t]+.*(?:\r?\n|$))*)/m)?.[1] || "";
@@ -62,7 +64,7 @@ function workflowErrors(workflows) {
     if (!/^permissions:\s*\n\s+contents:\s*read\s*$/m.test(text)) errors.push(`${path}: root permissions must be contents: read`);
     if (text.split(/\r?\n/).some(line => /^\s{4,}permissions:\s*$/.test(line))) errors.push(`${path}: job-level permissions are forbidden`);
     if (!/runs-on:\s*ubuntu-24\.04\b/.test(text)) errors.push(`${path}: runner is not pinned to ubuntu-24.04`);
-    if (!/NODE_VERSION:\s*["']22\.16\.0["']/.test(text)) errors.push(`${path}: Node 22.16.0 is not pinned`);
+    if (!(release ? /NODE_VERSION:\s*["']22\.16\.0["']/ : /(?:NODE_VERSION|node-version):\s*["']22\.16\.0["']/).test(text)) errors.push(`${path}: Node 22.16.0 is not pinned`);
     if (!/actions\/checkout@11d5960a326750d5838078e36cf38b85af677262/.test(text)) errors.push(`${path}: checkout action pin mismatch`);
     if (!/actions\/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020/.test(text)) errors.push(`${path}: setup-node action pin mismatch`);
     if (!/persist-credentials:\s*false/.test(text)) errors.push(`${path}: checkout credentials are not disabled`);
@@ -70,7 +72,7 @@ function workflowErrors(workflows) {
     if (!/cancel-in-progress:\s*true/.test(text)) errors.push(`${path}: concurrency cancellation missing`);
     if (/\b(?:permissions:\s*(?:write-all|read-all)|contents:\s*write|id-token:\s*write|packages:\s*write|deployments:\s*write)\b/i.test(text)) errors.push(`${path}: write-capable permission is forbidden`);
     if (/\b(?:pull_request_target|workflow_dispatch|repository_dispatch|git\s+push|git\s+tag|gh\s+(?:api|release)|netlify\s+(?:deploy|build)|npm\s+publish|actions\/upload-artifact|pages|secrets\.)\b/i.test(text)) errors.push(`${path}: mutation, upload, secret, publication, or deployment capability is forbidden`);
-    if (/continue-on-error:\s*true|\|\|\s*true/.test(text)) errors.push(`${path}: failure suppression is forbidden`);
+    if (release && SUPPRESSED.test(text)) errors.push(`${path}: failure suppression is forbidden`);
     for (const match of text.matchAll(/^[ \t]*(?:-[ \t]*)?uses:[ \t]*([^\s#]+).*$/gm)) {
       if (!new Set([
         "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
@@ -170,11 +172,16 @@ function repositoryErrors(facts, fixture) {
   return errors;
 }
 
+// Every workflow there is, so that a new one can't get a right that these may not have. A line that hides a failure
+// is an error in the two release workflows; in any other it is said aloud, and a person judges it.
 function currentDocuments(root = ROOT) {
+  const names = readdirSync(resolve(root, ".github/workflows")).filter(name => /\.ya?ml$/.test(name)).sort();
+  const workflows = Object.fromEntries([...new Set([...RELEASE_WORKFLOWS, ...names.map(name => `.github/workflows/${name}`)])].map(path => [path, readText(path, root)]));
+  for (const [path, text] of Object.entries(workflows)) if (!RELEASE_WORKFLOWS.includes(path) && SUPPRESSED.test(text)) console.log(`NOTE ${path}: a step hides a failure`);
   return {
     status: readText("artifacts/PROJECT_STATUS.md", root),
     pushRules: readText("artifacts/GITHUB_PUSH_RULES.md", root),
-    workflows: Object.fromEntries(WORKFLOWS.map(path => [path, readText(path, root)]))
+    workflows
   };
 }
 
@@ -228,12 +235,13 @@ function runSelfTest() {
   assert.deepEqual(evaluatePolicy(futureMainFacts, fixture, documents), []);
 
   const documentCases = [
-    ["write permission", docs => { docs.workflows[WORKFLOWS[0]] += "\npermissions: write-all\n"; }],
-    ["forbidden trigger", docs => { docs.workflows[WORKFLOWS[0]] += "\npull_request_target:\n"; }],
-    ["flow trigger", docs => { docs.workflows[WORKFLOWS[0]] = docs.workflows[WORKFLOWS[0]].replace("on:\n  pull_request:", "on: [pull_request, push]"); }],
-    ["extra top-level trigger", docs => { docs.workflows[WORKFLOWS[0]] = docs.workflows[WORKFLOWS[0]].replace("on:\n  pull_request:", "on:\n  issues:\n  pull_request:"); }],
-    ["unpinned action", docs => { docs.workflows[WORKFLOWS[0]] += "\n      - uses: actions/cache@v4\n"; }],
-    ["credential persistence", docs => { docs.workflows[WORKFLOWS[0]] = docs.workflows[WORKFLOWS[0]].replace("persist-credentials: false", "persist-credentials: true"); }],
+    ["write permission", docs => { docs.workflows[RELEASE_WORKFLOWS[0]] += "\npermissions: write-all\n"; }],
+    ["forbidden trigger", docs => { docs.workflows[RELEASE_WORKFLOWS[0]] += "\npull_request_target:\n"; }],
+    ["flow trigger", docs => { docs.workflows[RELEASE_WORKFLOWS[0]] = docs.workflows[RELEASE_WORKFLOWS[0]].replace("on:\n  pull_request:", "on: [pull_request, push]"); }],
+    ["extra top-level trigger", docs => { docs.workflows[RELEASE_WORKFLOWS[0]] = docs.workflows[RELEASE_WORKFLOWS[0]].replace("on:\n  pull_request:", "on:\n  issues:\n  pull_request:"); }],
+    ["unpinned action", docs => { docs.workflows[RELEASE_WORKFLOWS[0]] += "\n      - uses: actions/cache@v4\n"; }],
+    ["credential persistence", docs => { docs.workflows[RELEASE_WORKFLOWS[0]] = docs.workflows[RELEASE_WORKFLOWS[0]].replace("persist-credentials: false", "persist-credentials: true"); }],
+    ["another workflow that can write", docs => { docs.workflows[".github/workflows/extra.yml"] = docs.workflows[RELEASE_WORKFLOWS[0]].replace("contents: read", "contents: write"); }],
     ["false release state", docs => { docs.status = docs.status.replace("`release_state: NO-PUBLISH`", "`release_state: RELEASED`"); }],
     ["false certification", docs => { docs.status = docs.status.replace("`version_integrity: NOT_CERTIFIED`", "`version_integrity: CERTIFIED`"); }]
   ];

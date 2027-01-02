@@ -2,7 +2,7 @@
 // SUN-OPINIONS-01 and SUN-OPINIONS-02 (L-113): what somebody's opinion of you does in their own late emergency. Elias at Station B-four, Lena's red line,
 // Mira's welded switch, Tomas's annex. SUN-OPINIONS-03: and in the alarms of the other four (scenes-148.js), at the end of this file. In each of them:
 //   - somebody who trusts you (trustsYou) tells you of a way out that they'd tell nobody else, and says so in the text;
-//   - somebody who's wary of you (isWary) won't do the one thing that only they can do. The order is there, and shut, with "Mira won't do this for you.";
+//   - somebody who's wary of you (isWary) won't do the one thing that only they can do. The order is there, and shut, with "Mira is wary of you, and won't do this.";
 //   - nobody dies of it. If their refusal would leave nothing that you can pay for (leftWithNothing), there's one more way, for what there is.
 // The scenes are in scenes-19, 21, 23 and 24, their other tellings, and late-alarms.js. A new price for a big run goes in BIG_NUMBERS (big-orders.js).
 // STATE WRITES, by choice: alarm_elias ("kept" | "pulled" | "shut"), alarm_lena ("half" | "herself"), alarm_mira ("both" | "cold"), alarm_tomas ("line" | "carried" | "less").
@@ -17,11 +17,16 @@ function whatThereIs(most) { return Object.fromEntries(Object.entries(most).map(
 
 // His third way, by hand, in the words of the telling: or else he says that he won't.
 function eliasByHand(line) {
-  return isWary("elias") ? `Elias: Somebody could hold it from the inside. It takes longer than there's air in the suit. I'm not going in there on your word, Commander.` : line;
+  return isWary("elias") ? `Elias: Somebody could hold it from the inside, for longer than there's air in the suit. I'm not going in there on your word.` : line;
 }
 function eliasHidOneLine() {
-  return !trustsYou("elias") ? "" : eliasInside() ? `\n\nElias: There's one more cartridge, in my locker, behind the boots. It isn't in the log. I wouldn't tell just anybody that.`
-    : `\n\nElias: There's one more. I kept a cartridge back. It isn't in the log. I wouldn't tell just anybody that.`;
+  return !trustsYou("elias") ? "" : eliasInside() ? `\n\nElias: There's one more cartridge, in my locker, behind the boots. I wouldn't tell just anybody that.`
+    : `\n\nElias: There's one more. I kept a cartridge back. I wouldn't tell just anybody that.`;
+}
+// SUN-LESS-SLOG-01: what leads to a way out is always said. Who is standing near him only when there's nothing like that to say.
+function eliasMoreLines() {
+  const ways = eliasHidOneLine() + roomsWayLine("elias");
+  return ways && !livesMiraTries() ? ways : ways + firstSaid(livesRoundsOrderLine(), livesOrderLine(), leftSignOrderLine());
 }
 function eliasOpinionChoices(others) {
   const next = "act3_lethal_mira_board", inside = eliasInside(), out = [];
@@ -43,7 +48,7 @@ function eliasOpinionChoices(others) {
 
 // The last thing she says, over the buttons, when she'd let you do neither; or else that she won't.
 function lenaLastLine(line) {
-  return `${trustsYou("lena") ? `\n\nLena: There's a third way, and I wouldn't say it to anybody else. I need to lie down. A small circuit, and half days, and you do the thumbs.` : ``}\n\n${isWary("lena")
+  return `${trustsYou("lena") ? `\n\nLena: There's a third way, and I wouldn't say it to anybody else. A small circuit, and half days, and you do the thumbs.` : ``}\n\n${isWary("lena")
     ? `Lena: You don't get to do nothing. I'm not dying to save you a crate. Which one is it?` : line}`;
 }
 // In the telling where she says no to being treated.
@@ -76,7 +81,7 @@ For an hour there's no sound at all. Then there's some bad language, and somethi
 
 // Her repair by hand, in the words of the telling; or else that she won't.
 function miraByHand(line) {
-  return isWary("mira") ? `Mira: Or somebody goes in, and brings the pumps together by hand. It takes longer than there's air in the suit. I'm not going in there on one of your numbers.` : line;
+  return isWary("mira") ? `Mira: Or somebody goes in, for longer than there's air in the suit. I'm not doing that on one of your numbers.` : line;
 }
 function miraTakesYouLine() { return trustsYou("mira") ? `\n\nMira: Two people could do it in half the time. I'd only take you.` : ""; }
 // A partner is asked afterward whether it was the drive or her. Not if she had said no.
@@ -98,16 +103,16 @@ function miraOpinionChoices(others) {
 // ─── Tomas: the annex (act3_lethal_tomas_cost) ───
 
 function tomasPushesLine() {
-  return `Tomas: Or somebody goes out there and pushes. That's twelve minutes' work, and there are nine minutes in the suit. ${isWary("tomas") ? `I'd have gone for some people, Commander. I'm not going for you.` : `That'd be me.`}`;
+  return `Tomas: Or somebody goes out there and pushes, for twelve minutes, with nine in the suit. ${isWary("tomas") ? `I'd have gone for some people, Commander. I'm not going for you.` : `That'd be me.`}`;
 }
 function tomasLineOpen() { return trustsYou("tomas") && visibleLivingCrewCount() >= 4; }
-function tomasCarryLine() { return tomasLineOpen() ? `\n\nTomas: There's one more way. We open the door, and we carry out what we can. I'd say when to stop, and you'd have to believe me.` : ""; }
+function tomasCarryLine() { return tomasLineOpen() ? `\n\nTomas: There's one more way. We carry out what we can. I'd say when to stop, and you'd have to believe me.` : ""; }
 function tomasOpinionChoices(others) {
   const out = [], next = "act3_lethal_elias_order";
   if (tomasLineOpen()) out.push({ text: "\"Everybody in a line. What we can carry in five minutes, we keep.\"", flag: { alarm_tomas: tomasSaysNo() ? "line" : "carried" }, next,
     effects: { supplies: -4, integrity: -3 }, requires: { supplies: { min: 4 }, integrity: { min: 13 } }, alive: "tomas", affinity: { tomas: 4 }, reply: [
       { who: "tomas", text: `You stand all down the corridor, and pass things. Tomas has to say what goes into the next pair of hands. Then you let the rest of it go.` },
-      { who: "tomas", text: `Tomas: Fourteen kinds. There were more. Fourteen's a garden.` }] });
+      { who: "tomas", text: `Tomas: Fourteen kinds. There were more. Still, that's a different supper every night for a fortnight.` }] });
   if (leftWithNothing("tomas", others, "act3_lethal_tomas_cost", "act3_lethal_tomas_end")) out.push({ text: "Let it go. We'll all eat less.", flag: { said_tomas: "annex", alarm_tomas: "less" }, next, alive: "tomas", least: true, effects: whatThereIs({ supplies: 8 }), reply: [
     `The bolts go by themselves in the end. Nobody has given an order.`,
     { who: "tomas", text: `Tomas: That's that, then, Commander. I'll do the sums for supper.` }] });

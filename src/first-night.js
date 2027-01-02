@@ -100,10 +100,10 @@ const NIGHT_CLUES = {
     get look() { return isAlive("sela") ? "Show me the orange one." : "Go and look at the orange one."; },
     get answer() {
       return `All the edges of the ring bend inward, where it's torn. There's orange paint along one of them, right beside door six. It's thick, and it's smeared, the way it is when a car has been along a wall.\n\n` +
-        (isAlive("sela") ? `Sela: There is nothing orange on this ship. I have looked. I would have liked to use it.` : `There's nothing orange on this ship. You go round again, to be sure.`);
+        (isAlive("sela") ? `Sela: There is no orange paint on this ship. I have looked. I would have liked to use it.` : `There's no orange paint on this ship. You go round again, to be sure.`);
     },
     ties: [["twelve", `You think of the ship, reading out its list. Door six. Twelve.`], ["bunks", `You think of twelve warm bunks.`], ["key", `You think of Rourke's key, turned to OPEN.`]],
-    board: `The torn edges of the ring bend inward. There's orange paint on one of them, beside door six, and nothing on the ship is orange.`,
+    board: `The torn edges of the ring bend inward. There's orange paint on one of them, beside door six, and there's no orange paint aboard.`,
     missed: `There was an orange mark by the docking ring. You didn't go and look.`,
     not: { ship: `The edges bend inward. It came from outside.`, crew: `The edges bend inward. It came from outside.` } },
   line: { at: "vess_boarding", who: "vess", shows: "door",
@@ -117,7 +117,7 @@ const NIGHT_CLUES = {
   lamp: { at: "observation_nightshift", who: "jiro", shows: "door",
     see: `There's a sighting tube clamped to the rail beside him. It isn't pointed at a star. It's pointed back along the ship.`,
     look: "What's that one for?",
-    answer: `Jiro: Door six. There's a lamp outside it. I could see it from the blister. I measured from it for nineteen days, because it was the one thing out there that I could be sure was us.\n\nHe gives the tube a quarter turn.\n\nJiro: It can only be lit from inside, by hand. I've been meaning to thank somebody.`,
+    answer: `Jiro: Door six. There's a lamp outside it. I could see it from the blister. I measured from it the whole time, because it was the one thing out there that I could be sure was us.\n\nHe gives the tube a quarter turn.\n\nJiro: It can only be lit from inside, by hand. I've been meaning to thank somebody.`,
     ties: [["light", `You think of the other lamp, the one that was flashing at you.`], ["key", `You think of Rourke's key, turned to OPEN.`]],
     board: `The lamp outside door six is lit. It can only be lit by hand, from inside.`,
     missed: `Jiro had a sighting tube pointed at the ship. You didn't ask him what for.`,
@@ -136,9 +136,9 @@ const NIGHT_ANSWERS = { wreck: "A piece of wreckage hit it.", ship: "The ship di
 const NIGHT_TRUTH = "boat";
 const NIGHT_NEEDS = 2;
 const NIGHT_CASE = {
-  outside: [`Nothing says that it came from outside.`, `You've one thing that says it came from outside, and one thing can be a mistake.`],
-  people: [`Nothing says that there was anybody there.`, `You've one thing that says there was somebody there, and one thing can be a mistake.`],
-  door: [`Nothing says that anybody here knew.`, `You've one thing that says somebody here went to the door, and one thing can be a mistake.`]
+  outside: [`You haven't found anything yet that says it came from outside.`, `You've found one sign that it came from outside. It takes two to be sure, and another run has others to find.`],
+  people: [`You haven't found anything yet that says there was anybody there.`, `You've found one sign that there was somebody there. It takes two to be sure, and another run has others to find.`],
+  door: [`You haven't found anything yet that says anybody here knew.`, `You've found one sign that somebody here went to the door. It takes two to be sure, and another run has others to find.`]
 };
 const NIGHT_PERHAPS = `It could have been. Nothing that you've found says it wasn't.`;
 const NIGHT_IMAGE = "images/ship_exterior_2.jpg";
@@ -182,15 +182,18 @@ function drawNight(runs, day) {
   state.flags.night = nightJoin(NIGHT_PARTS.map(pick)) || "none";
 }
 
-// What there is to notice in the scene on screen, or null.
-function nightClueAt(sceneId) {
-  const found = nightList(state.flags.night_found);
+// What there is to notice in the scene on screen, or null. Continue (`again`) has the one that was looked at on this screen too,
+// so that it can be read, and asked about, after the phone dropped the page.
+let nightAgain = false;
+function nightClueAt(sceneId, again) {
+  const found = again ? [] : nightList(state.flags.night_found);
   const id = nightList(state.flags.night).find(key => NIGHT_CLUES[key].at === sceneId && !found.includes(key));
   return !id || (NIGHT_CLUES[id].who && !isAlive(NIGHT_CLUES[id].who)) ? null : id;
 }
 // Called by showScene for every screen, resumed or not, so every telling of a scene has it.
-function nightText(sceneId, text) {
-  const id = nightClueAt(sceneId), see = id && NIGHT_CLUES[id].see;
+function nightText(sceneId, text, again) {
+  nightAgain = !!again;
+  const id = nightClueAt(sceneId, nightAgain), see = id && NIGHT_CLUES[id].see;
   if (!see) return text;
   state.flags.night_met = nightJoin([...nightList(state.flags.night_met), id]);
   // A scene that ends on what you're asked keeps that last.
@@ -199,7 +202,7 @@ function nightText(sceneId, text) {
 }
 // "Look closer", for the list of what can be asked on a screen (src/conversation.js): [] or one.
 function nightAsks(sceneId) {
-  const id = nightClueAt(sceneId), clue = NIGHT_CLUES[id];
+  const id = nightClueAt(sceneId, nightAgain), clue = NIGHT_CLUES[id];
   return clue ? [{ say: clue.look, does: !!clue.does, answer: nightAnswer(id), asked: () => nightLook(id) }] : [];
 }
 function nightAnswer(id) {

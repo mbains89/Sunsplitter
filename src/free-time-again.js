@@ -80,20 +80,20 @@ const HANG_NOW = {
     ["lost", lastLost, `Lena has put NAME's chart away. She hasn't shut the drawer yet.`],
     ["wary", () => isWary("lena"), `Lena: I haven't forgiven you. Come in anyway. I'm sick of my own company.`],
     ["ring", flagIs("crisis", "vent"), `Lena: I can still hear that ring when it's quiet. So let's not have it quiet.`],
-    ["gap", gapOnes, `Lena: You put us all in a row behind the vault. Four people have asked me if snoring is an illness. I've written it down as one.`],
+    ["gap", gapOnes, `Lena: You put us all in a row behind the vault. Everybody has asked me if snoring is an illness. I've written it down as one.`],
     ["cold", coldOnes, `Lena still has two jumpers on, from when the power went to the vault and not to the berths. She looks at you, and she does up another button.`],
-    ["warm", warmOnes, `Lena: Everybody's got pink fingers again. That was your doing, with the heat. I've written it down as treatment.`],
-    ["keys", keysWithElias, `Lena: You gave Elias the keys to the guns. So I've counted the dressings. That isn't a joke.`],
-    ["fridge", flagIs("coolant", "medical"), `Lena: My fridge is cold, because you picked it over the pump. I don't say thank you. This is me not saying it.`],
-    ["shelf", flagIs("coolant", "loop"), `Lena: I lost half a shelf when you gave my coolant to the pump. I've mostly stopped being angry. Mostly.`],
+    ["warm", warmOnes, `Lena: Everybody's got pink fingers again. That was your doing, with the heat. I'd got used to blue.`],
+    ["keys", keysWithElias, `Lena: You gave Elias the keys to the guns. So I've counted the dressings. Twice.`],
+    ["fridge", flagIs("coolant", "medical"), `Lena: My fridge is cold, because you picked it over the pump. So you can come in without being ill, this once.`],
+    ["shelf", flagIs("coolant", "loop"), `Lena: I lost half a shelf when you gave my coolant to the pump. I'm only angry about it now when I open the door.`],
     ["ask", flagIs("leadership", "together"), `Lena: You asked me what I thought before you gave an order. I've told everybody. Nobody believes me.`],
-    ["crew", flagIs("vault_priority", "living"), `Lena: You put the crew before the vault. I heard. Don't just stand there, or I'll say something nice.`],
+    ["crew", flagIs("vault_priority", "living"), `Lena: You put the crew before the vault. I heard. I'd had a whole speech ready for you, and now I can't use it.`],
     ["vault", flagIs("vault_priority", "future"), `Lena: You put the vault before the crew. So they've got the power, and I've got a cough to listen to.`]
   ],
   elias: [
     ["lost", lastLost, `Elias has written out a new watch list. There's still a line on it for NAME.`],
     ["wary", () => isWary("elias"), `Elias: I don't agree with how you run this ship. I've said it once now. I won't say it twice.`],
-    ["ring", flagIs("crisis", "vent"), `Elias: You gave the order for that ring. I've given one like it. Nobody tells you what to do with your hands afterward.`],
+    ["ring", flagIs("crisis", "vent"), `Elias: You gave the order for that ring. I've given one like it. I've got a box of buttons, if you want a job for your hands.`],
     ["gap", gapOnes, `Elias: We sleep behind the vault now, on your order. I know who talks in their sleep. I've told them that nobody does.`],
     ["cold", coldOnes, `Elias: It was cold in the berths, and you kept the vault on. I'd have done the same. It isn't much comfort.`],
     ["warm", warmOnes, `Elias: You kept us warm with the vault's power. I'd have gone cold. I'm told that I'd have been the only one.`],
@@ -119,15 +119,15 @@ const HANG_NOW = {
     ["planet", flagIs("priority", "planet"), `Mira: You picked a planet before I'd mended the ship. I've mended some of it. You can look, if you don't touch.`]
   ],
   tomas: [
-    ["lost", lastLost, `Tomas: I said good night to NAME last night, out of habit. I don't think that I'll stop.`],
+    ["lost", () => diedAtTomasTable().includes(lastLost()), /* not for somebody he never met */ `Tomas: I said good night to NAME last night, out of habit. I don't think that I'll stop.`],
     ["wary", () => isWary("tomas"), `Tomas: Commander. I'll be honest with you, I nearly asked you to come another day. Then I thought, no.`],
     ["blame", () => !!state.flags.tomas_scapegoated, `Tomas: Some of them still say that the garden was my doing. You let them. I'd like an hour off from it.`],
-    ["ring", flagIs("crisis", "vent"), `Tomas: I say a few words for the lower ring every morning. I don't say them at you. I wanted you to know that.`],
-    ["hush", flagIs("reckon", "suppress"), `Tomas: Nobody's talking about what it cost us, because you asked us not to. I've never heard anything so loud.`],
+    ["ring", flagIs("crisis", "vent"), `Tomas: I say a few words for the lower ring every morning. I don't say them at you. You could come, if you liked.`],
+    ["hush", flagIs("reckon", "suppress"), `Tomas: Nobody's talking about what it cost us, because you asked us not to. So we talk about the soup. It isn't that interesting a soup.`],
     ["gap", gapOnes, `Tomas: I've slept beside everybody aboard now, because of you. I said that at supper. I ought to have said that there were coats.`],
-    ["cold", coldOnes, `Tomas: I gave my blanket away three times, when it was cold. It came back three times. They're good people. I thought that you should hear it.`],
+    ["cold", coldOnes, `Tomas: The berths have never got properly warm again. I've given my blanket away three times, and it has come back three times. They're good people. I was quite cross with them.`],
     ["warm", warmOnes, `Tomas: You spent the vault's power on us. I've asked to be forgiven for being so glad of it.`],
-    ["rules", flagIs("leadership", "hard"), `Tomas: They're a bit afraid of your rules. I tell them that you're better company than your notices.`],
+    ["rules", flagIs("leadership", "hard"), `Tomas: They're a bit afraid of your rules. I tell them to come and sit by you at supper, and then they'd see.`],
     ["ask", flagIs("leadership", "together"), `Tomas: They tell me that you ask people before you give an order. Then they tell me again. They can't get over it.`]
   ],
   amara: [
@@ -152,7 +152,7 @@ const HANG_NOW = {
     ["truth", flagIs("reckon", "public", "truth"), `Jiro: You told them the truth at supper. I'd brought the figures, in case you didn't. I didn't need them.`],
     ["gap", gapOnes, `Jiro: You let the ring freeze. The vault stayed at its number, and so did we. I looked for what it cost. Most of it's in the hull.`],
     ["warm", warmOnes, `Jiro: I've counted what the vault lost, so that we could be warm. I am warm. I haven't decided about it.`],
-    ["cold", coldOnes, `Jiro: The vault stayed at its number. The berths didn't. I recorded both, in the same size of writing.`],
+    ["cold", coldOnes, `Jiro: The vault stayed at its number. The berths didn't. I've been doing the log in gloves.`],
     ["lamp", flagIs("signal", "light"), `Jiro: We left a lamp behind us, for that voice. I've worked out where it is today. It should still be lit.`],
     ["ask", flagIs("leadership", "together"), `Jiro: You asked for my opinion, and I hadn't got one ready. I have one now. It's quite long.`]
   ],
@@ -169,15 +169,15 @@ const HANG_NOW = {
     ["planet", flagIs("priority", "planet"), `Sela: You picked a place for us on the first day, when there was hardly a ship. I think about that.`]
   ],
   vess: [
-    ["lost", lastLost, `Vess: I read NAME's name out last night. We did that on Dawnbreak. You can come, the next time. I've found a chair.`],
+    ["lost", () => !gaveOther("ourdead") && lastLost(), `Vess: I read NAME's name out last night. We did that on Dawnbreak. You can come, the next time. I've found a chair.`],
     ["wary", () => isWary("vess"), `Vess: Logged: I'm still cross with you. Also logged: I said that you could come.`],
     ["hush", flagIs("reckon", "suppress"), `Vess: Nobody's allowed to say what it cost us. I've written it in the second log. You didn't say anything about logs.`],
     ["truth", flagIs("reckon", "public", "truth"), `Vess: You told everybody the truth at supper. I timed it. Nobody ate for four minutes.`],
     ["wall", () => state.crisisPath === "custody", `Vess: 2300. I put my hand on that wall again. It's still not hot. I'll do it tomorrow as well.`],
-    ["air", () => state.crisisPath === "breath", `Vess: I still count when I breathe out. There's been enough air for days. I still count.`],
-    ["gap", gapOnes, `Vess: You put us all in one row, and I picked the end. On Dawnbreak I had a whole deck to myself. This is better. Nobody's to tell them.`],
+    ["air", () => state.crisisPath === "breath", `Vess: I still count when I breathe out. There's been enough air for days. I do it out loud. Sorry about supper.`],
+    ["gap", gapOnes, `Vess: You put us all in one row, and I picked the end. On Dawnbreak I had a whole deck to myself. I don't want it back. Don't say that I said.`],
     ["rules", flagIs("leadership", "hard"), `Vess: There are rules here. I like rules. I've broken one. It was about running.`],
-    ["ask", flagIs("leadership", "together"), `Vess: You ask people what they think before you order it. I never got asked, on Dawnbreak. I'm getting good at it.`],
+    ["ask", flagIs("leadership", "together"), `Vess: You ask people what they think before you order it. I never got asked, on Dawnbreak. Ask me first, next time.`],
     ["watch", flagIs("leadership", "watch"), `Vess: You wanted names, of who talks about you. Mine's on top. I put the times next to it.`]
   ]
 };
@@ -190,11 +190,12 @@ function hangSay(who) {
   state.flags.hang_now = [...said, `${who}.${row ? row[0] : "none"}`].join("-");
 }
 // The hours from before this (src/scenes-42.js) are also a first evening, when there is hardly a run to speak of yet.
-function laterHangSay(who) { if (state.flags.vault_sacrifice && isAlive(who)) hangSay(who); }
+// What you did in your last hour with them comes before all of it (src/hang-back.js, SUN-FREE-TIME-RETURNS-01).
+function laterHangSay(who) { if (isAlive(who) && !hangBackSay(who) && state.flags.vault_sacrifice) hangSay(who); }
 function isHangNow(value) { return typeof value === "string" && value.length < 2000 && /^[a-z]+\.[a-z]+(-[a-z]+\.[a-z]+)*$/.test(value); }
 function hangNow(who) {
   const key = (flagList("hang_now").filter(entry => entry.startsWith(`${who}.`)).pop() || "").split(".")[1], row = [...HANG_NOW[who], ...(LOVE_NOW[who] || [])].find(([id]) => id === key); // LOVE_NOW: src/love-again.js
-  if (!row) return "";
+  if (!row) return hangBackLine(key);
   return row[2].replace("NAME", crewFirstName(lastLost() || ""));
 }
 // The text of a visit with that in front of it, or behind its first paragraph where that says where you are (`after`).
@@ -210,6 +211,6 @@ function hangoutScene(id, who, image, text, answers, after) {
   return {
     image, text: () => withHangNow(who, hangoutAgain(id) ? HANG_AGAIN[id][0] : text, after),
     onEnter: () => { if (!isAlive(who)) return "lives_back"; laterHangSay(who); },
-    get choices() { return (hangoutAgain(id) ? HANG_AGAIN[id][1] : answers).map(([button, reply, affinity, trust, remember]) => ({ text: button, next: "lives_back", effects: { cohesion: 1 }, affinity: { [who]: affinity }, trust: { [who]: trust }, remember, reply: [{ who, text: typeof reply === "function" ? reply() : reply }] })); }
+    get choices() { return [...(hangoutAgain(id) ? HANG_AGAIN[id][1] : answers), ...hangMore(id)].map(([button, reply, affinity, trust, remember], at) => ({ text: button, next: "lives_back", ...hangBackFlag(id, at), effects: { cohesion: 1 }, affinity: { [who]: affinity }, trust: { [who]: trust }, remember, reply: [{ who, text: typeof reply === "function" ? reply() : reply }] })); }
   };
 }

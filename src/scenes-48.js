@@ -88,7 +88,7 @@ registerScenes({
         t += `She waits until you've got both of them under your arm. Then she uses your name, the one from before the rank. She only uses it in private, and only when she means what comes next.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.\n\n${wants}`;
       } else if (hasMark("lena", "held_only")) {
         // SUN-ROMANCE-ARC-01 (L-050): the held-only partner is asked for the hour too. She initiates.
-        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. You sat up with me once, and you didn't take anything for it. I wrote that up as competent. This hour's the only thing I know about keeping me.\n\n${wants}`;
+        t += `She waits until you've got both of them under your arm.\n\nLena: That's everything I know about keeping them alive. This hour's the only thing I know about keeping me.\n\n${wants}`;
       }
       const close = lateHour("lena") ? "" : closingPartnerLine();
       if (close) t = beforeQuestion(t, close);
@@ -97,7 +97,8 @@ registerScenes({
     get choices() {
       const c = [
         { text: "\"I'll say no.\"", next: afterHour("lena"), flag: { said_dose: "no" }, reply: [{ who: "lena", text: `Lena: Good. I'll hate you for it at the time, so I'm thanking you now. That's the only one you'll get.` }] },
-        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn.\n\nShe drinks some of her tea, and looks at you over the top of it.\n\nLena: Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] }
+        { text: "\"If you ask me, I'll give it to you.\"", next: afterHour("lena"), flag: { said_dose: "yes" }, reply: [{ who: "lena", text: `Lena: Damn. Everybody else would've said no, and then done it. All right. Then I'll have to not ask.` }] },
+        ...crisisVisit("lena") // SUN-CRISIS-AFTER-01, src/scenes-101.js
       ];
       // A broken medical line closes her offers (the existing romanceOpen rule); the hour follows it.
       if ((state.romance.lena || hasMark("lena", "held_only")) && state.promises.lena !== "broken") {
@@ -131,21 +132,17 @@ registerScenes({
     get text() {
       if (toldAgain()) return TOLD_AGAIN.lena_last_hour(); // SUN-SECOND-TELLING-05
       // SUN-LAST-STRETCH-01: the words of this telling, in the way she talks.
-      let t = `Lena won't let it be a quiet hour.\n\n`;
-      t += `"If I can stand up, I'm working," she says, and she stands up. She puts the light on in the sterilizer hood, and she opens the cabinet. You've watched her start this count before, from the corridor side of the glass. This time she stops, and she gives you the slate.\n\n`;
-      t += `"You count, and I'll check," says Lena. "If I go in the middle of a watch, there's nobody left who can find anything in here by feel. It's all in the folders. I'd like it to be in somebody's hands as well."\n\n`;
-      t += `So you count. You do the ampoules by lot, and what's left of the packs by date. She corrects you twice, without looking up. "That one's expired," she says. "It stays. Expired isn't empty." Once she doesn't say anything at all, and it's a while before you see that it's the one you got right.\n\n`;
-      t += `Halfway along the second shelf she takes a thin ampoule out of her coat pocket, no bigger than the bone in a finger, and gives herself what's in it, in the middle of a sentence about filter cartridges. The sentence keeps going. The hand that's holding the slate for you is quite steady. Then, for a count of three, it isn't.\n\n`;
-      t += `"It's charted," she says, when she sees that you saw. "Under my name. Keep counting."\n\n`;
+      let t = `"If I can stand up, I'm working," says Lena, and she stands up. She opens the cabinet. It's time for the count, and she gives you the slate.\n\n`;
+      t += `"You count, and I'll check," says Lena. "If I go in the middle of a watch, there's nobody left who can find anything in here by feel."\n\n`;
+      t += `So you count. She corrects you twice, without looking up. "That one's expired," she says. "It stays. I've given people worse."\n\n`;
+      t += `Halfway along the second shelf she takes a thin ampoule out of her coat pocket, and gives herself what's in it, in the middle of a sentence. The hand that's holding the slate for you is quite steady. Then, for a count of three, it isn't. "It's charted," she says. "Keep counting."\n\n`;
       if (state.romance.lena) {
         t += `Then she says the name again, the private one. That's twice tonight, and she's meaner with it than she is with the ampoules. "Somebody will have counted that you spent this hour in here," says Lena. "Let them. I'm not going to spend it being sorry."\n\n`;
       } else {
         t += lenaKissed() ? `"You stayed with me once, and you didn't take the rest," she says. "And you kissed me over a menu with the same soup on it three times. I've charted both. Don't go changing the dose now because you're sorry for me. I'd notice."\n\n` // SUN-LATER-UPDATE-02
           : `"You stayed with me once, and you didn't take the rest," she says. "Correct dose. Don't go changing it now because you're sorry for me. I'd notice, and I'd chart it."\n\n`;
       }
-      t += `You get to the bottom. She goes down your column and then down hers, with one finger, and she doesn't round anything. "Variance zero," she says. She shuts the cabinet with her hip, the way she does when both her hands are full. They aren't.\n\n`;
-      t += `"One day somebody's going to stand where you're standing, and they'll want something out of here in a hurry," says Lena. "Now there's a person who can show them. That's what I wanted the hour for. There's a last one, and I'm keeping that. I'd like to watch them get it right."\n\n`;
-      t += `She puts out the light in the hood. It's as dark as it was when you came in.\n\n`;
+      t += `You get to the bottom. She goes down your column and then down hers, with one finger, and she doesn't round anything. "Variance zero," she says. "Now there's a person who can show the next one. That's what I wanted the hour for."\n\n`;
       t += `"Go on. Take the ship back," she says.`;
       return t;
     },
@@ -183,7 +180,8 @@ registerScenes({
       // SUN-ROMANCE-ENDINGS-REACH-01: a partner's late hour follows this one.
       return [
         { text: "Take the key.", next: afterHour("elias"), reply: [{ who: "elias", text: `"Good," says Elias. "I was tired of being the only one." He puts out the lamp over the table, so that neither of you has to look at the jacket.` }] },
-        { text: "\"Who mends the jackets now?\"", next: afterHour("elias"), reply: [{ who: "elias", text: `"Nobody," says Elias. After a while he moves the kit an inch nearer to him. He gives you the key first, so that he'll have both hands.` }] }
+        { text: "\"Who mends the jackets now?\"", next: afterHour("elias"), reply: [{ who: "elias", text: `"Nobody," says Elias. After a while he moves the kit an inch nearer to him. He gives you the key first, so that he'll have both hands.` }] },
+        ...crisisVisit("elias") // SUN-CRISIS-AFTER-01
       ];
     }
   },

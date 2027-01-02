@@ -25,16 +25,14 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("act3_crisis_declare"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
-      const sac = state.flags.vault_sacrifice;
-      let t = `Two alarms go off inside the same hour, at opposite ends of the ship. One is the air. Something is growing in the pipes, and it's eating the filters. The other is the vault. It can't get rid of its heat, and the hatch is getting warm.\n\n`;
-      if (sac === "living") t += `The vault has gone short since the fault, because you gave its power to the corridors. Nobody is surprised about the hatch.\n\n`;
-      else if (sac === "future") t += `The corridors have gone short since the fault, because you gave their power to the vault. Nobody is surprised about the air.\n\n`;
-      else t += `They were both hurt in the fault, and neither of them was ever put right.\n\n`;
-      t += isAlive("mira") ? `Mira has carried the last spare pump up from engineering, and now she's sitting on it.\n\nMira: Whichever one gets this is fixed. I'll sign that. The other one we do by hand, and I won't sign anything.\n\n`
-        : `There's one spare pump left in engineering. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
-      if (isAlive("lena") && isAlive("jiro")) t += `Lena: People can't hold their breath while you think about it.\n\nJiro: Nor can the ones in the vault.\n\n`;
-      else if (isAlive("lena")) t += `Lena: People can't hold their breath while you think about it.\n\n`;
-      else if (isAlive("jiro")) t += `Jiro: The hatch goes up a degree while you think about it. I'm only telling you the rate.\n\n`;
+      const sac = state.flags.vault_sacrifice; // which of them you took the power from, at the fault
+      let t = `Two alarms go off inside the same hour. One is the air. ${sac === "future" ? `It has gone short since you gave its power to the vault, and now something` : `Something`} is growing in the pipes, and it's eating the filters.
+
+The other is the vault. ${sac === "living" ? `It has gone short since you gave its power to the corridors, and it` : `It`} can't get rid of its heat.${sac === "behind" ? ` The ring has been frozen since the fault, and you've all been living behind the vault, on that heat. Lately there has been more of it.` : sac === "living" || sac === "future" ? `` : ` They were both hurt in the fault, and neither was ever put right.`}\n\n`;
+      t += isAlive("mira") ? `Mira: I've one spare pump. Whichever one gets this is fixed. I'll sign that. The other one we do by hand, and I won't sign anything.\n\n`
+        : `There's one spare pump left. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
+      if (isAlive("lena")) t += `Lena: People can't hold their breath while you think.\n\n`;
+      if (isAlive("jiro")) t += isAlive("lena") ? `Jiro: Nor can the ones in the vault.\n\n` : `Jiro: The hatch goes up a degree while you think about it.\n\n`;
       if (isAlive("tomas") && state.promises.tomas === "made") t += `Tomas doesn't say anything. He asked you once what kind of answer you'd be, on a day like this one.\n\n`;
       else if (closeDeclareLine()) t += `${closeDeclareLine()}\n\n`;
       t += isAlive("mira") ? `Mira: So who gets the pump? The air, or the vault?` : `Who gets the pump: the air, or the vault?`;
@@ -69,17 +67,16 @@ registerScenes({
         const late = breathLate();
         t += `There's a sheet of paper up by the mask locker. It has everybody's name on it, in the order that you came aboard. ${!late.length ? `There's a ruler hanging next to it, on a string. Nobody has drawn the line yet.`
           : `Somebody has ruled a line across it. ${inWords(late.map(crewFirstName))} ${late.length > 1 ? "are" : "is"} under the line.`}`;
-        if (isAlive("tomas")) t += `\n\nTomas: That's who stops breathing first. I know the handwriting, and I'm not going to tell you whose it is. It's somebody who's frightened.`;
+        if (isAlive("tomas")) t += `\n\nTomas: That's who stops breathing first. I know the handwriting. It's somebody who's frightened.`;
       } else if (isAlive("tomas")) {
-        t += `Tomas has come to find you, and ${nearlyAlone() ? "he shuts the hatch out of habit" : "he has picked a place where people can hear"}.\n\n`;
-        t += `"Everybody who's left came in through a rescue hatch, Commander, bar you," he says. "When the air gets short, people draw a line, and I can see where they'd put this one. I'd like to hear you say that nobody's to blame for having been rescued."`;
+        t += `"Everybody who's left came in through a rescue hatch, Commander, bar you," says Tomas. "When the air gets short, people draw a line. I'd like to hear you say that nobody's to blame for having been rescued."`;
       }
       if (isAlive("tomas")) {
         // SUN-CALLBACKS-01: who pays, through a present habit. Text only.
         const first = firstAttributableDeath();
-        if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}. Somebody ought to. I'd not like to have to count anybody else."`; // SUN-LEFT-BEHIND-01
-        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I haven't been able to stop. I'd not like to have to do it for anybody else."`;
-        if (breathList()) t += `\n\nTomas: I could take it down myself. It wouldn't be the same. They're all waiting to see. Will you do it?`;
+        if (first && !diedAtTomasTable().includes(first.who)) t += `\n\n"I count the mouths every night," says Tomas. "Then I count ${state.dead.filter(who => who !== "rourke").length > 1 ? `the others, and it takes longer than it did` : `${crewFirstName(first.who)}, ${leftBehind(first.who) ? `who never got as far as a plate` : `who was gone before I ever sat down here`}`}. Somebody ought to."`; // SUN-LEFT-BEHIND-01
+        else if (first) t += `\n\n"I still count ${(crew[first.who] && crew[first.who].first) || first.name} when I count the mouths," says Tomas. "I'd not like to have to do it for anybody else."`;
+        if (breathList()) t += `\n\nTomas: I could take it down myself. They're all waiting to see. Will you do it?`;
       } else if (breathList()) {
         t += `\n\nNobody has signed it. People have stopped in the corridor, to see what you'll do. Do you take it down?`;
       } else {

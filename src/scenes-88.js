@@ -38,7 +38,7 @@ function livesCatEnding() {
   const f = state.flags;
   if (!f.cat || livesOthers("").length < 2) return "";
   return {
-    kept: `There is a cat on this ship. It's gray${isAlive("lena") ? `, and it has been vaccinated` : ``}. Nobody has ever seen it, and its saucer is empty every morning.`,
+    kept: `There is a cat on this ship. It's gray${isAlive("lena") ? `, and it has been vaccinated` : ``}. Nobody has seen more of it than the tail, and its saucer is empty every morning.`,
     seen: `Everybody aboard has seen the cat by now. They all agree that it's gray.`,
     read: `There is no cat. It has ${isAlive("sela") ? `a blanket, and ` : ``}a place on the cleaning rota, and people step over it.`
   }[f.cat_end] || "";
@@ -147,7 +147,7 @@ There's a pencil on a string. Down at the bottom, somebody has ruled one more li
     get choices() {
       return [
         { text: "Pick up the pencil, and write your own.", next: "lives_back", effects: { cohesion: 3 }, flag: { ifme: "wrote" },
-          reply: [`You put: COMMANDER: CARRY ON.`, `By the evening there's something under it, in somebody else's writing. THAT ISN'T A LINE. THAT'S A MUG.`, `So you cross it out. It takes you two days to think of the real one. COMMANDER: SOMEBODY SIT IN THE CHAIR. PUT YOUR FEET UP ON THE CONSOLE. I ALWAYS WANTED TO.`] },
+          reply: [`You put: COMMANDER: CARRY ON. By the evening somebody has written under it. THAT ISN'T A LINE. THAT'S A MUG.`, `It takes you two days to think of the real one. COMMANDER: SOMEBODY SIT IN THE CHAIR. PUT YOUR FEET UP ON THE CONSOLE. I ALWAYS WANTED TO.`] },
         { text: "Leave it up, and leave your line empty.", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { ifme: "left" },
           reply: [`You sharpen the pencil before you go. They notice. In the morning somebody has written on your line for you, very faintly, so that you can rub it out. COMMANDER: NOT ALLOWED.`] },
         { text: "Take it down. \"Nobody's dying this week.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { ifme: "down" },

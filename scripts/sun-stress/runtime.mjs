@@ -64,8 +64,12 @@ function install() {
     showScreen("game");
     showScene("wake");
   }
+  // Somebody who died on the way into the scene on the screen may still have their last words in it.
+  let deadBefore = [], deadHere = [], sceneHere = null;
   function absent() {
-    return Object.keys(crew).filter(key => !isAlive(key)).map(key => ({ key, name: crew[key].first || crew[key].name.split(" ")[0] }));
+    if (state.scene !== sceneHere) { deadBefore = deadHere; sceneHere = state.scene; }
+    deadHere = state.dead.slice();
+    return Object.keys(crew).filter(key => !isAlive(key)).map(key => ({ key, name: crew[key].first || crew[key].name.split(" ")[0], dying: state.dead.includes(key) && !deadBefore.includes(key), elsewhere: !state.dead.includes(key) }));
   }
   function inspectView() {
     const stateCopy = clone(state);
@@ -89,6 +93,7 @@ function install() {
     try { reset(seed); }
     catch (error) { return { seed, steps: 0, completed: false, ending: null, state: clone(state), failures: [{ seed, step: 0, scene: state.scene || "wake", rule: "runtime_exception", message: error.stack || error.message }], trace, saves }; }
     current = { seed, step: 0, scene: state.scene, failures: [], choice: null };
+    deadBefore = []; deadHere = []; sceneHere = null;
     let ending = null, stopped = false;
     for (let step = 0; step <= maxSteps; step++) {
       current.step = step; current.scene = state.scene;

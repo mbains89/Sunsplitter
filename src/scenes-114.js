@@ -18,7 +18,7 @@ BEFORE.coat = {
   slides: [
     { art: "images/art_r2_empty_berths.jpg", alt: "Two rows of made-up bunks with no one in them, bags left on the floor.",
       text: "You drove the pad bus for nineteen years. You took people out to the ships, and you told them to mind the step, and then you went back for the next lot." },
-    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, its hull plates torn open.",
+    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, a wide, short hull with its front torn open.",
       text: "On the last run the Commander got off to make a call, and didn't get back on. The jacket was still on the seat. It was a cold night, so you'd put it on. At the gate somebody said, \"Commander?\" You looked behind you. Then you said yes." },
     { art: "images/onboarding_background.jpg", alt: "A dark corridor through an open door: red alarm light, a torn wall, a stretcher on its side.",
       text: "Alarm lights run the length of the corridor. In the medical bay, a man is dying on the next table. Somebody has hung the jacket up for you, where you'll see it when you open your eyes." }
@@ -61,12 +61,12 @@ You stay with him. It takes twelve minutes.
     tug_berths: { at: "last", line: () => `You know them. You'd know them anywhere. They were at the last stop, with one case between them, and they weren't on your list. You'd told them that there would be another bus.` },
     act2_tether_sighting: { at: "end", line: () => `There's always one. You've pulled out, and you look in the mirror, and there's somebody running. You always used to stop.` },
     vess_boarding: { at: "end", line: () => `"Mind the step," you tell her. It's out before you can help it. She looks down, very carefully, and minds it.` },
-    faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way. You wonder if that was all it was.` },
+    faction_split: { at: "last", line: () => `Nobody ever took sides on the bus. They all sat facing the same way.` },
     file_spent: { at: "last",
       fix: raw => raw.replace("Then he reads yours.", "Then he reads the one that's inside the collar of your jacket.")
-        .replace(`"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`, state.flags.before_told
+        .replace(`"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`, state.flags.before_end === "told" ? `"You told them the rest yourself," Elias says to you. "This is the part that you left out."` : state.flags.before_told
           ? `"There's something else that you could tell them," Elias says to you. "You told me. I'm not going to do that part for you."` : `"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`),
-      line: () => `It's a terrible thing that the Commander did. You've thought so ever since you first heard about it.` },
+      line: () => state.flags.before_end === "told" ? `They know that it isn't your name. You told them so at supper. You've got the Commander's place, all the same, and those two haven't got theirs.` : `It's a terrible thing that the Commander did. You've thought so ever since you first heard about it.` },
     final_choice: { at: "last", line: () => `You've never had to choose where it goes. It used to say on the front.` }
   },
 
@@ -227,7 +227,7 @@ He has a very small piece of paper folded up in his notebook. It's a ticket. It 
   ends: {
     told: () => `Everybody aboard knows that you drove the bus. They still call you Commander. You've asked them not to, and they say, "Yes, Commander," and they all mind the step.`,
     kept: known => known && state.flags.before_told && state.flags.before_with !== "elias" && isAlive("elias") ? `Two people aboard know who you are, and neither of them has ever mentioned it to the other. They lift their feet up a bit high, that's all, when they come in.`
-      : known ? `One person aboard knows who you are. They've never said a word about it. They lift their feet up a bit high, that's all, when they come in.`
+      : known ? `One person aboard knows who you are. They've never said a word about it to anybody else. They lift their feet up a bit high, that's all, when they come in.`
       : state.flags.before_told && isAlive("elias") ? `Two people aboard knew who you were, and never said. Only Elias is left now who does. He still looks relieved when you turn round.`
       : `Somebody aboard knew who you were, and never said. There's nobody now who does. You've found that you miss it.`,
     none: () => state.flags.before_told && isAlive("elias") ? `Elias has never told anybody who you are. He still says "Commander" as though he's asking, and he still looks relieved when you turn round.`

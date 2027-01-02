@@ -86,8 +86,16 @@ export function byteVerdict(path, beforeBytes, afterBytes, labelOk = false) {
   return { path, before, after, lost, ratio, gut, kind: "bytes", bypassed: Boolean(labelOk) && gut };
 }
 
+// The playerflow job runs whatever files match its pattern, so a check that is gone would not be missed.
+// A check that only changes its name is not gone, as long as the job still finds it.
+export function lostCheck(from, to = "") {
+  const was = /^scripts\/(sun-playerflow-)?[^/]+-checks\.mjs$/.exec(from), is = /^scripts\/(sun-playerflow-)?[^/]+-checks\.mjs$/.exec(to);
+  return Boolean(was && (!is || (was[1] && !is[1])));
+}
+
 export function evaluateChange(change, { labelOk = false } = {}) {
   const path = change?.path || "";
+  if (change?.deleted) return { path, before: change.beforeLines, after: 0, lost: change.beforeLines, ratio: 1, gut: true, kind: "lines", bypassed: Boolean(labelOk) };
   if (isExempt(path)) return { path, gut: false, bypassed: false, kind: "exempt" };
   if (isTextPath(path)) {
     if (change.beforeText != null || change.afterText != null) {
@@ -168,6 +176,10 @@ function gatherChanges(baseSha, headSha) {
     }
     changes.push(change);
   }
+  for (const line of git(["diff", "--name-status", "--find-renames", "--diff-filter=DR", baseSha, headSha, "--", "scripts"]).split("\n").filter(Boolean)) {
+    const [, from, to] = line.split("\t");
+    if (lostCheck(from, to)) changes.push({ path: from, deleted: true, beforeLines: lineCount(git(["show", `${baseSha}:${from}`])) });
+  }
   return changes;
 }
 
@@ -187,7 +199,7 @@ function runLive() {
   const rows = scanModified(baseSha, headSha, labelOk);
   const guts = rows.filter(row => row.gut);
   if (!guts.length) {
-    console.log(`PASS file-shrink (${rows.length} modified files, none gutted)`);
+    console.log(`PASS file-shrink (${rows.length} modified files, none gutted, no check deleted)`);
     return;
   }
   for (const row of guts) console.error((row.bypassed ? "BYPASS " : "GUT ") + formatVerdict(row));
@@ -195,7 +207,7 @@ function runLive() {
     console.log(`BYPASS file-shrink: label ${LABEL}`);
     return;
   }
-  console.error("FAIL file-shrink: existing file lost too many lines or too many bytes");
+  console.error("FAIL file-shrink: existing file lost too many lines or too many bytes, or a check was deleted");
   process.exit(1);
 }
 
@@ -220,6 +232,8 @@ function runSelfTest() {
     { name: "cut_out.jpg cut to 1 byte fails", rows: scanModified(null, null, false, [{ path: "images/cut_out.jpg", beforeBytes: 594906, afterBytes: 1 }]), expectFail: true },
     { name: "engine.js git-binary still line-checked", rows: scanModified(null, null, false, [jsBinary]), expectFail: true },
     { name: "big-delete-ok image passes", rows: scanModified(null, null, true, [{ path: "images/cut_out.jpg", beforeBytes: 594906, afterBytes: 1 }]), expectFail: false },
+    { name: "deleted check fails", rows: scanModified(null, null, false, [{ path: "scripts/new-run-checks.mjs", deleted: true, beforeLines: 9 }]), expectFail: true },
+    { name: "big-delete-ok deleted check passes", rows: scanModified(null, null, true, [{ path: "scripts/new-run-checks.mjs", deleted: true, beforeLines: 9 }]), expectFail: false },
   ];
   let failed = 0;
   for (const c of cases) {

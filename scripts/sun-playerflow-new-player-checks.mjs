@@ -1,7 +1,7 @@
 // SUN-NEW-PLAYER-01 — what five new players tripped over.
 //   A. what is said before the last order is true: an order to set the course reaches the planet when somebody says the
 //      ship can be landed, and never when they say that it can't; so does going hungry, which is offered only then;
-//   B. whoever says it is alive and aboard, and both briefings name supplies at ten;
+//   B. whoever says it is alive and aboard, and both briefings name ten percent in the stores;
 //   C. Lena and Mira speak of the airlock when it was opened, and never otherwise; a partner is named only when she is alive.
 import assert from "node:assert/strict";
 import { loadGame } from "./simulate.mjs";
@@ -33,7 +33,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   for (let i = 0; i < 1500; i++) {
     const f = {}; for (const [k, list] of fits) f[k] = pick(i % 2 ? list.slice(0, Math.max(1, list.length - 1)) : list);
     start(f); go("final_choice");
-    const text = read("final_choice"), blocked = text.includes("not a landing"), hungry = scenes.final_choice.choices.some(c => /hungry/.test(c.text));
+    const text = read("final_choice"), blocked = text.includes("it can't land"), hungry = scenes.final_choice.choices.some(c => /hungry/.test(c.text));
     if (/undefined|null|NaN/.test(text)) wrong.push("words: " + JSON.stringify(f));
     if (!isAlive("jiro") && /Jiro says/.test(text) || !isAlive("mira") && /Mira says/.test(text)) wrong.push("the dead speak: " + JSON.stringify(f));
     const course = land(f, "Set a course for the planet");
@@ -50,7 +50,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
 assert.deepEqual(out.wrong.slice(0, 5), [], `${out.wrong.length} wrong`);
 assert.ok(out.tally.open > 50 && out.tally.blocked > 50 && out.tally.hungry > 20, JSON.stringify(out.tally));
 for (const [split, living] of out.brief) {
-  assert.match(split, /supplies at ten/); assert.match(living, /supplies at ten/);
+  assert.match(split, /ten percent in the stores/); assert.match(living, /ten percent in the stores/);
   assert.ok(living !== split, "a spent vault is not named in the briefing");
 }
 for (const text of out.hours[0]) assert.doesNotMatch(text, /You gave that order|airlock log/);

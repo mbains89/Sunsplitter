@@ -30,9 +30,9 @@ const MIRROR_WINDOWS = {
 function fartherPlacesLateLine() {
   const f = state.flags;
   if (f.hive === "aboard") return `There's a bee in the corridor. It's going the same way as you are. You walk along together as far as hydroponics, and you hold the hatch for it.`;
-  if (f.diner_end && f.diner !== "beans") return `Somebody has started calling everybody "hon". It's spreading. You said it yourself this morning, to a valve.`;
-  if (f.diner_end) return `Somebody has put a pot of coffee on in the galley. It's on the hour. On the hour somebody pours it away, and puts on another. You haven't asked them to stop.`;
-  if (f.probe === "company" || f.probe === "names") return `A page has come in from the old probe. It says that it's minus two hundred and seventy, and that everything is working. Somebody has already written "Received, thank you" underneath.`;
+  if (f.diner_end && f.diner !== "beans") return nearlyAlone() ? `You said "hon" this morning, to a valve.` : `Somebody has started calling everybody "hon". It's spreading. You said it yourself this morning, to a valve.`;
+  if (f.diner_end) return nearlyAlone() ? `There's a pot of coffee on in the galley. It's on the hour. On the hour you pour it away, and put on another.` : `Somebody has put a pot of coffee on in the galley. It's on the hour. On the hour somebody pours it away, and puts on another. You haven't asked them to stop.`;
+  if (f.probe === "company" || f.probe === "names") return `A page has come in from the old probe. It says that it's minus two hundred and seventy, and that everything is working. ${nearlyAlone() ? "You've" : "Somebody has"} already written "Received, thank you" underneath.`;
   if (f.mirror && f.mirror !== "passed") return `You catch yourself waving at a dark window on your way past. You wait four seconds before you go on.`;
   return "";
 }
@@ -67,20 +67,18 @@ registerScenes({
   stop_probe: {
     image: "images/observation_reckon_3.jpg",
     text: () => {
-      let t = `It is about as big as a kitchen table, and it was made by hand. You can see the marks.
+      let t = `It is about as big as a kitchen table, with a gold plate bolted to one side. It was on the wall in every school. It's the first one. People made it by hand and sent it up a hundred and thirty years ago, to see what was out here.
 
-There's a dish on it, and three thin legs that were never for standing on. It has a gold plate bolted to one side. You all know what it is. It was on the wall in every school. It's the first one. People made it and sent it up a hundred and thirty years ago, to see what was out here, and it never came back, because it was never meant to.
-
-It's still talking. That's what you've been picking up. It is saying one thing, very quietly, over and over.`;
+It's still talking. It is saying one thing, very quietly, over and over.`;
       if (isAlive("jiro")) t += `\n\n"We're overtaking it," says Jiro. He has gone pink. "I had a poster."`;
       else t += `\n\nYou're overtaking it. Nobody seems to think that it's very polite.`;
-      if (isAlive("mira")) t += `\n\nMira has come up close to it with her hands behind her back, so as not to touch. "They used real screws," she says.`;
+      if (isAlive("mira")) t += `\n\nMira has her hands behind her back, so as not to touch. "They used real screws," she says.`;
       return t;
     },
     choices: [
       { text: "Find out what it's saying.", next: "probe_page" },
       { text: "Take the heat source out of it, and go.", next: "course_back", effects: { supplies: 3, integrity: 3 }, flag: { probe: "stripped" }, lean: { future: 1 }, trust: { mira: -3, jiro: -5 },
-        reply: [`It's a small gray cylinder, still warm after a hundred and thirty years. It'll run a lamp for another hundred. The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
+        reply: [`The quiet voice goes on for a minute or so after you've taken it. Then it gets to the end of a line, and doesn't start the next one.`] },
       { text: "Go by on the far side, slowly, and don't disturb it.", next: "course_back", effects: { cohesion: 1 }, flag: { probe: "passed" },
         reply: [`You go past with the running lights dipped. People stand at the glass. One of them salutes it.`] }
     ]
@@ -117,7 +115,7 @@ Somebody used to say so, every nine hours, from a room on Earth. They did it for
 
 Then there is a picture.
 
-It only had the one camera, and it was told to use it once. When it was as far out as you are now, it turned round and took a photograph of where it had come from. It has offered the photograph to every night shift since. They all had it already.
+It only had the one camera, and it was told to use it once. When it was about halfway to here, it turned round and took a photograph of where it had come from. It has offered the photograph to every night shift since. They all had it already.
 
 You haven't. It's mostly black. A little to the left of the middle, there's a dot. It's blue. It's slightly smudged, as if someone had put a thumb on it.`;
       if (isAlive("lena")) t += `\n\n"That's everybody," says Lena.`;
@@ -131,7 +129,7 @@ You haven't. It's mostly black. A little to the left of the middle, there's a do
       { text: "Scratch your names on the gold plate. All of you.", next: "course_back", effects: { cohesion: 5 }, flag: { probe: "names" }, affinity: { amara: 3, vess: 3 }, lean: { future: 1 },
         reply: `The plate is supposed to say who made it. There's a man on it, and a woman, waving, and a map, and a whale. There's room under the whale. You use a nail. Somebody who can't draw has drawn the ship.` },
       { text: "It's on its last battery. Give it one of ours.", next: "course_back", effects: { supplies: -4, cohesion: 6 }, flag: { probe: "battery" }, affinity: { mira: 6 }, trust: { jiro: 4 },
-        reply: `The fitting is a hundred and thirty years older than the battery, and somebody has to file a bit off. The voice comes up a little, like a person who's been given a chair. ALL SYSTEMS WORKING, it says. It said that before, too. This time it's nearly true.` }
+        reply: `The voice comes up a little, like a person who's been given a chair. ALL SYSTEMS WORKING, it says. It said that before, too. This time it's nearly true.` }
     ]
   },
 
@@ -140,22 +138,18 @@ You haven't. It's mostly black. A little to the left of the middle, there's a do
   stop_mirror: {
     image: "images/ship_exterior_2.jpg",
     text: () => {
-      let t = `There's another ship, coming straight at you.
-
-It's a wreck. It's long and gray, and it has a hole in it below the middle that you could put a house in. There are plates on it that don't match. One whole ring is dark. It's leaning a little to one side, like somebody carrying a heavy bag. Its lights are on.`;
-      if (isAlive("elias")) t += `\n\n"Contact," Elias says. "It's armed. It's got its guns on us." Then he stops. He puts up one hand. You all watch the other ship.`;
+      let t = `There's another ship, coming straight at you. It's a wreck. It has a hole in it below the middle that you could put a house in, and one whole ring is dark. Its lights are on.`;
+      if (isAlive("elias")) t += `\n\n"Contact," Elias says. "It's armed. It's got its guns on us." Then he stops. He puts up one hand.`;
       else t += `\n\n${visibleLivingCrewCount() ? `Somebody blinks the running lights at it, and you ${nearlyAlone() ? "both" : "all"} wait.` : `You blink the running lights at it, and wait.`}`;
       t += `\n\nIt takes four seconds. Then the other ship does the same thing back.
 
-It's a mirror. They hung it out here to warm the gardens on the ring. It's a sheet of foil as big as a field, and as thin as a soap bubble, and it's still perfectly smooth. That's you in it. It's you as you were four seconds ago.
-
-Nobody aboard has ever seen the ship from outside, with themselves in it.`;
+It's a mirror, a sheet of foil as big as a field, hung out here to warm the gardens on the ring. That's you in it, as you were four seconds ago.`;
       return t;
     },
     choices: [
       { text: "Go in closer. Let everybody come to a window.", next: "mirror_lights" },
       { text: "Cut off as much of the foil as we can carry.", next: "course_back", effects: { supplies: 7 }, flag: { mirror: "cut" }, lean: { living: 1 }, trust: { tomas: 2 },
-        reply: [`It weighs nothing. An armful of it fills a room. When the first cut goes in, the other ship folds up without a sound, from one end to the other, and then there are only stars there. The beans get twice the light.`] }
+        reply: [`When the first cut goes in, the other ship folds up without a sound, and then there are only stars there. The beans get twice the light.`] }
     ]
   },
 
@@ -167,9 +161,9 @@ Nobody aboard has ever seen the ship from outside, with themselves in it.`;
       let t = `You come round until the whole of the ship is in it, from one end to the other.${nearlyAlone() ? `` : ` Then people start to find themselves.`}`;
       const lines = Object.keys(MIRROR_WINDOWS).filter(isAlive).map(who => MIRROR_WINDOWS[who]);
       if (lines.length) t += `\n\n${lines.join("\n\n")}`;
-      t += `\n\nYou find yours. It's the front one. ${lastOneName() ? `There are two small dark shapes in it.` : nearlyAlone() ? `There's one small dark shape in it.` : `There's a row of small dark shapes in it, close together. One is standing a bit apart from the others.`} You take a step to the left. Four seconds later so does the shape.
+      t += `\n\nYou find yours. It's the front one. ${onlyOneName() ? `There are two small dark shapes in it.` : nearlyAlone() ? `There's one small dark shape in it.` : `There's a row of small dark shapes in it, close together. One is standing a bit apart from the others.`} You take a step to the left. Four seconds later so does the shape.
 
-${lastOneName() ? `You both wave, and you wait for it. They wave back.` : nearlyAlone() ? `You wave, and you wait for it. It waves back.` : `Somebody waves. You all wait for it, and when it comes everybody laughs. Then everyone does it.`}
+${onlyOneName() ? `You both wave, and you wait for it. They wave back.` : nearlyAlone() ? `You wave, and you wait for it. It waves back.` : `Somebody waves. You all wait for it, and when it comes everybody laughs. Then everyone does it.`}
 
 There is an enormous amount of nothing all round it. You had known that. You hadn't known how small the lit part was.`;
       return t;
@@ -177,7 +171,7 @@ There is an enormous amount of nothing all round it. You had known that. You had
     get choices() {
       return [
         { text: "Turn on every light we've got. Every window.", next: "course_back", effects: { supplies: -2, cohesion: 8 }, flag: { mirror: "lit" }, lean: { living: 1 }, affinity: { sela: 4, amara: 3 },
-          reply: [`${lastOneName() ? `You both run, one each way. You can hear the two of you` : visibleLivingCrewCount() ? `People run. You can hear them` : `You run. You can hear yourself`} going down the corridors, hitting switches with the flat of the hand. For four seconds it's only a wreck with its lights on inside. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, visibleLivingCrewCount() ? `Nobody says anything for a while. "That's us," says somebody at last.` : `"That's us," you say, after a while.`] },
+          reply: [`${onlyOneName() ? `You both run, one each way. You can hear the two of you` : visibleLivingCrewCount() ? `People run. You can hear them` : `You run. You can hear yourself`} hitting switches with the flat of the hand. Then the other ship comes up out of the dark, one window after another, from end to end, like a street.`, visibleLivingCrewCount() ? `"That's us," says somebody at last.` : `"That's us," you say, after a while.`] },
         { text: "Look at the hull. Draw every mark on it, while we can see them all.", next: "course_back", effects: { integrity: 7 }, flag: { mirror: "hull" }, trust: { mira: 6, elias: 3 },
           reply: isAlive("mira") ? [`It takes six hours. Nobody has ever been able to look at all of it at once.`, { who: "mira", text: `"There," says Mira, with her finger on a place that has been making a noise since the breach. "And there. That's the same noise. That's one noise." She's almost singing.` }]
             : [`It takes six hours. Nobody has ever been able to look at all of it at once. There are two places that have been making a noise since the breach, and from here you can see that they're the same crack.`] },

@@ -383,6 +383,28 @@ function validatorChecks(runtime) {
       errors.push(`validator missed injected Vess ${expected}`);
     }
   }
+  // Scenes that are broken in one way each: the validator names each of them, as an error.
+  const missed = runtime.evaluate(`(() => {
+    const button = more => ({ text: "A scene.", choices: [{ text: "Go on", next: "wake", ...more }] });
+    const broken = {
+      "choices threw": { text: "A scene.", get choices() { throw new Error("broken on purpose"); } },
+      "no choices": { text: "A scene.", choices: [] },
+      'effects "hull"': button({ effects: { hull: -5 } }),
+      'affinity "bob"': button({ affinity: { bob: 5 } }),
+      'trust "bob"': button({ trust: { bob: 5 } }),
+      'alive "bob"': button({ alive: "bob" }),
+      'aliveAll "bob"': button({ aliveAll: ["lena", "bob"] }),
+      'aliveAny "bob"': button({ aliveAny: ["lena", "bob"] })
+    };
+    const whats = Object.keys(broken), said = console.error;
+    console.error = () => {};
+    try {
+      whats.forEach((what, i) => { scenes["broken_scene_" + i] = broken[what]; });
+      const found = window.validateSunsplitter().errors;
+      return whats.filter((what, i) => !found.some(error => error.startsWith("broken_scene_" + i + ": ") && error.includes(what)));
+    } finally { whats.forEach((_, i) => { delete scenes["broken_scene_" + i]; }); console.error = said; }
+  })()`);
+  errors.push(...Array.from(missed, what => `validator missed a broken scene: ${what}`));
   return { errors, result };
 }
 
@@ -657,6 +679,10 @@ async function main() {
   add("version + What Remains HTML surfaces", versionSurfaceChecks(), `v${observedVersion}`);
   add("0.32 widescreen scene composition", desktopCompositionChecks());
   add("0.36 short desktop viewport", pcViewportChecks(ROOT));
+  add("SUN-FREE-TIME-RETURNS-01 what you did in an hour with one of the crew comes back",
+    await import("./sun-playerflow-free-time-returns-checks.mjs").then(() => [], error => [error.stack || error.message]));
+  add("SUN-CRISIS-AFTER-01 the late crisis is remembered before the last order",
+    await import("./sun-playerflow-crisis-after-checks.mjs").then(() => [], error => [error.stack || error.message]));
   add("0.34 real-phone layout + gesture contract", mobileUsabilityContractChecks());
   add("0.34 accessibility source contract", accessibilitySourceChecks());
   add("0.34 image + lifecycle performance source contract", performanceSourceChecks());

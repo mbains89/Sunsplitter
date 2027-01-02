@@ -46,7 +46,7 @@ const LOST_KEYS = Object.keys(LOST_THINGS);
 // Anybody else who's asked. The second line is for asking the same person again.
 const LOST_WRONG = {
   lena: [`"It isn't mine," says Lena. She has a good look at it, with her head on one side. "It isn't catching, either. That's as far as I can take it."`, `Lena sees what you're carrying. "Still no," she says. "You can come in and sit down, if that's what this is about."`],
-  elias: [`"No," says Elias. He looks at the back of it, in case. "They'll know it's gone. They won't ask. People don't."`, `"No," says Elias. He's keeping count. He'd tell you if he minded.`],
+  elias: [`"No," says Elias. He looks at the back of it, in case. "They'll know it's gone. They won't ask me. They think there's a form."`, `"No," says Elias. He's keeping count. He'd tell you if he minded.`],
   mira: [`"That isn't mine," says Mira. She doesn't let go of it while she's telling you that. You have to ask for it back.`, `"That isn't mine either," says Mira. "There's a fault in your method. I'd look for that first."`],
   amara: [`"It's never mine, love," says Amara. "But if nobody's come for it by Sunday, it might be."`, `"Are you clearing out the whole ship onto me?" says Amara. "Not mine, love. Go on. Try somebody with a bigger bunk."`],
   sela: [`"It is not mine," says Sela. "I would say yes if I could. You look as if you have carried it a long way."`, `"Nor is that," says Sela. "I have very little, and I know where it is." She thinks. "I knew where most of it was."`]
@@ -124,7 +124,7 @@ The ${lostMore() ? "next" : "last"} one has got itself inside a hat. ${lostThing
     image: "images/corridor_variant_2.jpg",
     text: () => `${!lostRight() ? `Nothing has gone home. You line it all up on the edge of the crate. By supper there's a queue, and in the morning it's gone. Nobody will say who took what.`
       : lostRight() < lostDrawn().length ? `${lostRight() > 1 ? "Two of them have" : "One of them has"} gone home. You leave what's left out on the lid. In the morning it's gone, and there's a note. It says THANKS, and it isn't signed.`
-      : `They've all gone home. You didn't know that you knew these people. You stand there for a while with your hands empty.`}
+      : `Everything has gone home. You didn't know that you knew these people. You stand there for a while with your hands empty.`}
 
 There's one more thing, at the very bottom, under the gloves. It's a postcard. The picture on the front is of this ship, from the outside, with the sun on it. It's addressed to WHOEVER'S IN CHARGE, and all it says is WISH YOU WERE HERE.`,
     get choices() {

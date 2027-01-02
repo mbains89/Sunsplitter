@@ -48,7 +48,7 @@ function livesSillEnding() {
   if (!f.sill) return "";
   if (tomas && jiro) return {
     open: `There is a berth on this ship with no door. Two men sleep on either side of where it was. They argue about the draft.`,
-    talk: `At eleven every night Tomas says, "Four centimeters," and a voice on the other side of the door says, "Confirmed."`,
+    talk: f.turn_cost !== "room" && `Tomas and Jiro sleep on either side of one door. At eleven every night Tomas says, "Four centimeters," and Jiro says, "Confirmed."`,
     three: `There is a dent in the deck outside Jiro's door, where people sit. There's room for three.`
   }[f.sill_end] || "";
   if (jiro) return {
@@ -69,7 +69,7 @@ function livesMinutesEnding() {
   if (!f.minutes || !isAlive("vess")) return "";
   return {
     rota: `If you wake at three, there's always somebody going past your door. They drop something. They say sorry. It's a different person every night.`,
-    served: `You're on the rota for Wednesdays. You walk past people's doors at three in the morning and drop a spoon.`,
+    served: `Some of you can't sleep when it's too quiet. On Wednesdays it's your turn to go past the doors at three, and drop a spoon.`,
     off: `You told the club to leave you off the rota. Every night at three, somebody drops a spoon outside your door.`,
     quorum: `The club meets on Thursdays, in the ${f.minutes === "moved" ? "galley" : "outer lock"}. There are two members. One of them is only there because of a technicality.`,
     read: `The club's minutes are kept with the ship's log. Vess reads out the apologies for absence first, and she takes her time.`,
@@ -186,13 +186,11 @@ Amara turns back a page, to the front. There is a list there of eleven greetings
   sill: {
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (!livesCast("sill")) return "lives_back"; },
-    text: () => `Jiro has reported an obstruction. He has done it in writing.
+    text: () => `Jiro has reported something in writing.
 
 OBSTRUCTION, EXTERNAL, AT MY HATCH. LENGTH 1.84 METERS. PRESENT 23:00 TO 05:00, NINE NIGHTS RUNNING. WARM. BREATHES.
 
-So at half past eleven you go and look. It's Tomas. He's lying on the deck in a blanket, with his back up against Jiro's door. He opens one eye.
-
-"It's a corridor," says Tomas. "I'm allowed."
+So at half past eleven you go and look. It's Tomas, lying on the deck in a blanket, with his back up against Jiro's door.
 
 ${state.flags.pair_grudge ? `You tell him you'd heard that the two of them had settled it.
 
@@ -200,24 +198,22 @@ ${state.flags.pair_grudge ? `You tell him you'd heard that the two of them had s
 
 "I'm not speaking to him now," says Tomas. "I'm asleep."`}
 
-He shuts the eye. After a while he goes on, without opening it.
+After a while he goes on.
 
-"There was a door on the annex. I used to lie up against that. I knew there was nobody on the other side, because I'd have heard them." He pulls the blanket up. "I can hear him. He turns over every forty minutes, on the minute. I can't get off without it. I could have picked anybody's door. But I was angry with him, and it turned out that's a kind of company."
+"There was a door on the annex, and I used to lie up against that, with nobody on the other side. I can hear him. He turns over every forty minutes, on the minute. I was angry with him, and it turned out that's a kind of company."
 
-Behind his head the door slides open by the width of a hand. There's a face in the gap. It's sideways, and it's a good deal nearer to the floor than it ought to be. Jiro's bunk belongs against the far wall. It's right up against the door.
+Behind his head the door slides open by the width of a hand. There's a face in the gap, sideways, near the floor. Jiro's bunk belongs against the far wall. It's right up against the door.
 
 "Is it still there?" says Jiro.
 
 "Yes," you tell him.
 
-"I see," says Jiro. He looks at the back of Tomas's head. "It isn't urgent."
-
-The door closes, very quietly.`,
+"I see," says Jiro. "It isn't urgent."`,
     choices: [
       { text: "Close the report. Write: \"Leave where it is.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { sill: "closed" }, affinity: { tomas: 2, jiro: 2 },
         reply: [{ who: "jiro", text: `Jiro sends it back in the morning with one correction. After "obstruction" he has added, "load-bearing".` }] },
       { text: "\"Tomas. Knock, and go in.\"", next: "lives_back", effects: { cohesion: 1, integrity: 1 }, flag: { sill: "knock" }, trust: { tomas: 2, jiro: 2 },
-        reply: [{ who: "tomas", text: `He goes in, with his blanket. They lie there all night at opposite ends of the cabin, being polite. Neither of them sleeps at all. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
+        reply: [{ who: "tomas", text: `They lie there all night at opposite ends of the cabin, being polite. The next night Tomas is back in the corridor.\n\nTomas: It was too close. I couldn't hear him for breathing.` }] },
       { text: "\"It has to be kept clear. Go to your own berth.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { sill: "berth" }, trust: { tomas: -3, jiro: -3 },
         reply: [{ who: "jiro", text: `There's another report on your desk in the morning. The time on it is ten past four. OBSTRUCTION REMOVED, it says. REQUEST ITS RETURN.` }] }
     ]
@@ -230,27 +226,23 @@ The door closes, very quietly.`,
     onEnter: () => { if (!livesCast("sill_late")) return "lives_back"; },
     text: () => `At ten to three the power dips, and Jiro's door locks itself, with Jiro inside.
 
-It would be nothing, on another door. The lights in there are out. The fan has stopped. It's a small, dark place with a hatch that won't open, and he has already done nineteen days in one of those.
+It's a small, dark place with a hatch that won't open, and he has already done nineteen days in one of those. You can hear him from the end of the corridor, reading out numbers, very fast. None of them are the right ones.
 
-You can hear him from the end of the corridor. He isn't shouting. He's reading out numbers, very fast, and none of them are the right ones.
+${state.flags.sill === "berth" ? `You ordered Tomas off this piece of deck. He's here before you all the same, in his socks.` : `Tomas got there first. He only had to turn over.`} He has both hands flat against the door.
 
-${state.flags.sill === "berth" ? `You ordered Tomas off this piece of deck. He's here before you all the same, in his socks.` : `Tomas got there first. He only had to turn over.`} He has both hands flat against the door, and his forehead between them.
-
-"I'm here," says Tomas. "I'm on the other side. I'm not going anywhere."
+"I'm on the other side," says Tomas. "I'm not going anywhere."
 
 The numbers stop.
 
-"State your position," says Jiro. His voice is much too high.
+Jiro: State your position.
 
 Tomas: I'm at the door.
 
 Jiro: That's not a position.
 
-Tomas thinks. He looks at the edge of the frame, where you can see how thick the door is.
+Tomas looks at how thick the door is.
 
 "Four centimeters," says Tomas.
-
-There is a long breath on the other side.
 
 "What's the error?" says Jiro.
 
@@ -273,24 +265,18 @@ ${isAlive("mira") ? `Mira is on her way, with the crank. She says twenty minutes
     get image() { return isAlive("jiro") ? "images/jiro.jpg" : "images/tomas.jpg"; },
     onEnter: () => { if (!sillLeft()) return "lives_back"; },
     text: () => isAlive("jiro")
-      ? `Jiro has come to amend a report.${state.flags.sill === "closed" ? ` It's one that you closed.` : ``}
+      ? `Jiro has come to amend a report.
 
-"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}He puts the sheet down on your desk, and lines it up. "I open it at 23:00 every night, and I close it at 05:00. I've got it down as absent for six nights. It isn't accurate." He takes out his pencil. "An obstruction is a thing that stops you getting out. I can get out. I open the door, and I can walk straight out."
+"It's the obstruction," he says. ${state.flags.sill === "closed" ? `"I've had to open it again." ` : ``}"I've got it down as absent, every night since. It isn't accurate. I can walk straight out of that door. I don't. I step over it."
 
-You wait.
+"I did it this morning," says Jiro. "I had a cup in each hand. It's one meter eighty-four long and there's nothing there, and I stepped over it." He looks down at the sheet. "I brought two cups," he says. "I've only just noticed that."
 
-"I don't," says Jiro. "I step over it. I did it this morning. I had a cup in each hand. It's one meter eighty-four long and there's nothing there, and I stepped over it, and I didn't spill any." He looks down at the sheet. "I brought two cups," he says. "I've only just noticed that."
-
-${state.flags.pair_grudge ? `"We'd settled it," says Jiro. "Everybody says how good it is that we settled it. We settled it by not saying anything. I'd got as far as the first sentence of something. I was going to say it through the door."` : `"He never forgave me," says Jiro. "I'd like that to be in the record. He came every night, and he never forgave me. I found it very restful. I don't know how to log it."`}`
+${state.flags.pair_grudge ? `"We settled it by not saying anything," says Jiro. "I'd got as far as the first sentence of something. I was going to say it through the door."` : `"He never forgave me," says Jiro. "I'd like that to be in the record. He came every night, and he never forgave me. I found it very restful."`}`
       : `Tomas is lying in the corridor, with his blanket, against Jiro's door. It's four in the afternoon. The door is open, and there's nobody on the other side of it.
 
-"Look at this," he says.
+The bunk ought to be against the far wall. Jiro had moved it toward the door, a little at a time, and each time he'd ruled a line on the deck where the leg was, with the date.
 
-There are marks on the deck inside the cabin. The bunk ought to be against the far wall. Somebody has moved it toward the door, a little at a time, and each time he has ruled a line where the leg was, in pencil, with the date.
-
-"Eleven centimeters," says Tomas. "Every night. He's measured it. He'd got right up to the door." He puts his hand on the end of the bunk, and then on the place where his own back goes. They're about as far apart as the pages of a book. "I was that close. I was lying there being angry with him, and he was that close, and he'd measured it."
-
-He looks up at you.
+"Eleven centimeters," says Tomas. "Every night. He'd got right up to the door. I was lying there being angry with him, and he was that close, and he'd measured it."
 
 "You knew," says Tomas. "You saw him, that night, when he stuck his head out. You saw where his bed was."
 
@@ -320,29 +306,23 @@ You did. You didn't say so.`,
     onEnter: () => { if (!livesCast("minutes") || !clubMembers().some(isAlive)) return "lives_back"; },
     text: () => {
       const who = clubMembers().filter(isAlive), tomas = who.includes("tomas"), jiro = who.includes("jiro");
-      let t = `The outer lock is shut, and there's a sheet of paper stuck to it. MEETING IN PROGRESS. You knock. It opens by about the width of a hand, and Vess looks out.
+      let t = `There's a sheet of paper stuck to the outer lock. MEETING IN PROGRESS. You knock. Vess looks out. Past her shoulder you can see a lamp on the deck, with some crates round it. ${tomas && jiro ? `Tomas is on one of them, and Jiro is on another.` : `${tomas ? "Tomas" : "Jiro"} is sitting on one of them.`}
 
-"Members only," says Vess.
-
-Past her shoulder you can see a lamp on the deck, with some crates round it. ${tomas && jiro ? `Tomas is on one of them, and Jiro is on another. They're not doing anything.` : `${tomas ? "Tomas" : "Jiro"} is sitting on one of them. He isn't doing anything.`} ${tomas && jiro ? "They look" : "He looks"} very comfortable.
-
-You ask her what it's a club for.
-
-"People who've been by themselves," says Vess. "You need seven days to get in. We voted on it."\n\n`;
+"Members only," says Vess. "It's for people who've been by themselves. You need seven days to get in."\n\n`;
       if (jiro) t += `"Nineteen," says Jiro, from his crate.\n\n`;
       if (tomas) t += `"I lost count," says Tomas. "${jiro ? "They" : "Vess"} let me in on the seeds."\n\n`;
-      t += `"I'm in the chair," says Vess. "I've got two thousand one hundred and ninety-one." She has a notebook. She turns it round so that you can see the agenda.
+      t += `"I'm in the chair," says Vess. "I've got two thousand one hundred and ninety-one." She has a notebook, with the agenda in it.
 
 1. NOISES THAT TURNED OUT TO BE NOBODY.
 2. WHAT YOU SAID TO THE WALL.
 3. PEOPLE WHO ASK IF YOU'RE ALL RIGHT. (Carried over.)
 
-"Mostly we just sit here," says Vess. "It's quiet, and there's somebody in it. You can't get that anywhere else on the ship." She looks you over, and she isn't being rude. She has a form to fill in. "Have you ever been by yourself, Commander? Seven days, consecutive?"`;
+"Mostly we just sit here," says Vess. "It's quiet, and there's somebody in it. Have you ever been by yourself, Commander? Seven days, consecutive?"`;
       return t;
     },
     get choices() { const minutes_with = clubMembers().filter(isAlive).join("_"); return [
       { text: "\"No. I'll leave you to it.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { minutes: "left", minutes_with }, trust: { vess: 4 },
-        reply: [{ who: "vess", text: `"That's the right answer," says Vess. "Most people say that we're all alone, really. We've got a stamp for that." She shows you the stamp. It says NO. The door closes, and just before it does she says, "Thank you for knocking."` }] },
+        reply: [{ who: "vess", text: `"Most people say that we're all alone, really," says Vess. "We've got a stamp for that." The stamp says NO. Just before the door closes she says, "Thank you for knocking."` }] },
       { text: "\"Most nights. At about three.\"", next: "lives_back", effects: { cohesion: 3, integrity: -1 }, flag: { minutes: "joined", minutes_with }, affinity: { vess: 4 },
         get reply() { return [{ who: "vess", text: `"That isn't consecutive," says Vess. She looks round at ${clubMembers().filter(isAlive).length > 1 ? "the others" : crewFirstName(clubMembers().find(isAlive))}, and then the door closes, and you stand there in the corridor for four minutes while they vote on you.` }, `It opens again. There's a crate. Nobody asks if you're all right. You hadn't known how tired you were of being asked.`]; } },
       { text: "\"That's an airlock, Vess. Hold it in the galley.\"", next: "lives_back", effects: { integrity: 2, cohesion: -2 }, flag: { minutes: "moved", minutes_with }, trust: { vess: -3 },
@@ -363,24 +343,20 @@ The lamp is on. There are the chairs, in a ring, and Vess is on one of them, wit
 
 ${f.minutes === "joined" ? `You're late. She has left it off the latch for you.` : `You knock, and nobody comes, so you open it.`} The lamp is on. There are the crates, in a ring, and Vess is on one of them, with the notebook on her knee. She's by herself.`}
 
-"Apologies for absence," says Vess. She reads out ${gone.length > 1 ? `two names` : `one name`}. She doesn't look up. "${f.minutes === "joined" ? `It needs three for a quorum. It's in the rules. So even with you it isn't a meeting.` : `It needs two for a quorum. It's in the rules. So this isn't a meeting.`} I'm just sitting here." She turns over a page. "I've been not having a meeting for some time."
+"Apologies for absence," says Vess. She reads out ${gone.length > 1 ? `two names` : `one name`}. "${f.minutes === "joined" ? `It needs three for a quorum. It's in the rules. So even with you it isn't a meeting.` : `It needs two for a quorum. It's in the rules. So this isn't a meeting.`} I'm just sitting here."
 
-It's very quiet. It's the kind that has nobody in it.
-
-"I was good at this," says Vess. "I did two thousand one hundred and ninety-one days. I thought that I'd be able to go back to it. I thought it would be like riding a—" She stops. "I never had one of those," she says. "It's just what people say. I've lost the knack, Commander. I've only been out of it for a few weeks, and I can't do it anymore."`;
+"I was good at this," says Vess. "I did two thousand one hundred and ninety-one days. I thought that I'd be able to go back to it. I've only been out of it for a few weeks, and I can't do it anymore."`;
       return `At three in the morning, somebody drops a spoon outside your door.
 
-It's the fourth time this week. You've got used to it. You're usually awake. There's a clatter, and a voice says sorry, and there are feet going away. It's oddly easy to get to sleep afterward.
+It's the fourth time this week. It's oddly easy to get to sleep afterward. Tonight you open the door. It's Vess, with the spoon in one hand and a notebook in the other.
 
-Tonight you open the door. It's Vess. She has the spoon in one hand and a notebook in the other, and she has the look of somebody who has been caught signaling.
-
-"Motion four," says Vess, after a moment. "It was carried unanimously." She holds out the notebook.
+"Motion four," says Vess. "It was carried unanimously."
 
 THAT NOBODY ON THIS SHIP SHALL WAKE UP AT THREE AND THINK THERE'S NOBODY THERE.
 
 Under it there's a rota. It covers every door on the ship. ${gone.length ? `It has ${here.map(crewFirstName).join(" and ")} on it, and Vess, and it still has ${gone.join(" and ")}, down for ${gone.length > 1 ? "Mondays and Tuesdays" : "Mondays"}. Next to that, in pencil, it says "Apologies for absence", and Vess has done those nights herself.` : `It has ${here.map(crewFirstName).join(" and ")} on it, and Vess. They've been doing it for weeks.`}
 
-"You can't knock," says Vess. "If you knock, they say that they're all right. We discussed it. It's got to be an accident." She looks at the spoon. "You only need to hear somebody. It doesn't matter who. We all said the same thing."
+"You can't knock," says Vess. "If you knock, they say that they're all right. We discussed it. It's got to be an accident. You only need to hear somebody."
 
 Your name is on the list, at the top. There's a note beside it. It says, "Always awake."`;
     },
@@ -397,7 +373,7 @@ Your name is on the list, at the top. There's a note beside it. It says, "Always
       ];
       return [
         { text: "\"So that was you. Every night.\"", next: "lives_back", effects: { cohesion: 3 }, flag: { minutes_end: "rota" }, affinity: { vess: 4 },
-          reply: [{ who: "vess", text: `"Not every night," says Vess. "I'm Wednesdays and Saturdays." She isn't sure what to do now. The minutes don't cover it. "Sorry," she says, and drops the spoon again, and goes.` }] },
+          reply: [{ who: "vess", text: `"Not every night," says Vess. "Wednesdays, Saturdays, and whoever's absent." She isn't sure what to do now. The minutes don't cover it. "Sorry," she says, and drops the spoon again, and goes.` }] },
         { text: "\"Put me on the rota.\"", next: "lives_back", effects: { cohesion: 4, integrity: -1 }, flag: { minutes_end: "served" }, trust: { vess: 6 },
           reply: [{ who: "vess", text: `She gives you the spoon. "You've got to mean it to be an accident," says Vess. She watches you do it once, outside the medbay. "That was deliberate," she says. "Again."` }] },
         { text: "\"Take me off it, Vess. I'm all right.\"", next: "lives_back", effects: { integrity: 1 }, flag: { minutes_end: "off" }, trust: { vess: 2 },

@@ -34,7 +34,7 @@ const FILE_SIDES = {
     no: `Mira. "I've watched you at full load for long enough to know where you fail," she says. "You fail here."`
   },
   tomas: {
-    yes: `Tomas gets up last. "Everybody at this table is sitting in somebody's chair," he says, "and I'd sooner say so and do the washing up than pretend I walked aboard clean."`,
+    yes: `Tomas is on his feet. "Everybody at this table is sitting in somebody's chair," he says, "and I'd sooner say so and do the washing up than pretend I walked aboard clean."`,
     no: `Tomas. "You'd better hear this from me, Commander," he says. He uses the rank. "Say their names at supper. Every supper, until it's a habit. Then come and ask me again."`
   },
   amara: {
@@ -162,12 +162,13 @@ He reads it out. It takes less than a minute. Two people from ring hydroponics h
       else if (heard) t += `\n\nSome of the room had part of this already, over a radio, from a tug with one lamp. They had not had your name in it.`;
       else if (isAlive("amara")) t += `\n\nAmara has put her cup down. "I know who they were," she says. "I'd a shelf cleared for them."`;
       if (state.past_known_by && state.past_known_by.lena && isAlive("lena")) t += `\n\nLena is looking at the table. She has known for a while, and now everybody can see that too.`;
-      if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
+      if (f.past === "owned" && ["boat", "yard"].includes(f.before) && !state.past_known_by?.elias) t += `\n\n"The Commander owned to another page when I asked," says Elias. "To me, with the door shut. I kept this one back."`;
+      else if (f.past === "owned") t += `\n\n"The Commander owned it when I asked," says Elias. "To me, with the door shut. That's not the same as this."`;
       else if (f.past === "threatened" && fileCrewApart()) t += `\n\n"I was told to be ready for what comes after," says Elias. "I'm ready."`;
       t += livesFileLine(); // SUN-CREW-LIVES-01
       t += `\n\nHe folds the page in half.
 
-Elias: I want the keys. ${keysOnHook() ? "The ones for the stores are on a hook. I need the rest." : f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said no freelancing. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}
+Elias: I want the keys. ${keysOnHook() ? "The ones for the stores are on a hook. I need the rest." : f.elias_power === "high" ? "You gave me the doors. I need the rest." : f.packs === "keys" ? "You took mine, over eight packs. So I'm asking in front of everyone." : gaveOther("hook") ? "They're on a nail, where everybody can see them. So I'm asking in front of everyone." : f.elias_power === "limited" ? "You said to ask you first. So I'm asking in front of everyone." : "All of them."} ${fileCrewApart() ? "This ship can't agree on what time to eat. It can agree on this." : "Or they can say you keep them. Either way, they say it knowing."}
 
 Everybody is looking at you. They haven't done that for a while.`;
       return t;
@@ -213,7 +214,7 @@ Everybody is looking at you. They haven't done that for a while.`;
         { text: noKeys ? "Take Elias off the doors. He can stand a watch like everybody else." : "Take Elias's keys. He can stand a watch like everybody else.", next: "faction_split", effects: { integrity: 2 }, flag: { file: "held", file_end: "keys", elias_power: "limited" }, trust: { elias: -8 },
           reply: [{ who: "elias", text: hook ? `He puts one small key on the table. "This one never went on the hook," he says. "Nobody knew what to write next to it. I've tried it in everything."` : noKeys ? `He puts one small key on the table. "You missed this one," he says. "Don't ask me what it's for. I've tried it in everything."` : `He lays them out on the table in a row, largest to smallest. "Inventory's complete," he says. "Don't ask me about the small one. I've tried it in everything."` }] },
         { text: "Pin the page up by the hatch, where everybody has to pass it.", next: "faction_split", effects: { cohesion: 4 }, flag: { file: "held", file_end: "wall" }, lean: { living: 1 }, trust: { tomas: 5, amara: 5, jiro: 3 },
-          reply: [`You use four pins. The two names are at the top, and yours is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }
+          reply: [`You use four pins. The two names are at the top, and ${state.flags.before === "coat" ? "the Commander's" : "yours"} is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }
       ];
     }
   },
@@ -268,7 +269,7 @@ Elias: I can make either one stick. I can't pick it. I went through your logs to
       { text: "\"Sit there. We'll pick it together. After this there are two keys.\"", next: "faction_split", effects: { cohesion: 3, integrity: 2 }, flag: { file_end: "shared" }, affinity: { elias: 6 }, trust: { elias: 8 },
         reply: [`It takes until four in the morning, and it is row B. Neither of you enjoys it.`, { who: "elias", text: `"Two keys," says Elias at the hatch. "Who breaks a tie?" You tell him you'll have to talk to each other. He looks at you for a long time. "I'd have preferred a third key," he says.` }] },
       { text: "\"Row B. And give me the page.\" Pin it up by the hatch yourself.", next: "faction_split", effects: { cohesion: 4 }, flag: { file_end: "wall" }, lean: { living: 1 }, trust: { tomas: 5, amara: 5, jiro: 3 },
-        reply: [`You use four pins. The two names are at the top, and yours is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }
+        reply: [`You use four pins. The two names are at the top, and ${state.flags.before === "coat" ? "the Commander's" : "yours"} is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }
     ]
   }
 });

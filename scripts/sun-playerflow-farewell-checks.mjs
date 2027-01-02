@@ -40,7 +40,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     start({ dead }); show("faction_split"); saveGame(); const raw = localStorage.getItem(SAVE_KEY), seen = text(); resetRunState(); localStorage.setItem(SAVE_KEY, raw); clear();
     if (!resumeGame() || state.scene !== "farewell") r.errors.push("Continue lost the scene");
     const c = value(scenes.farewell.choices)[n], was = [state.supplies, state.cohesion]; clear(); makeChoice(c);
-    r.paid.push([state.supplies - was[0] - (c.effects.supplies || 0), state.cohesion - was[1] - (c.effects.cohesion || 0), state.flags.farewell, state.scene, state.flags.lives_next || "", document.getElementById("choices").children.length]);
+    r.paid.push([state.supplies - was[0] - (c.effects.supplies || 0), state.cohesion - was[1] - (c.effects.cohesion || 0), state.flags.farewell, state.scene, !LIVES_BEATS[state.scene] && state.flags.lives_next || "" /* the next moment has a bookmark of its own */, document.getElementById("choices").children.length]);
     const kept = localStorage.getItem(SAVE_KEY); resetRunState(); localStorage.setItem(SAVE_KEY, kept); if (!resumeGame() || !state.flags.farewell) r.errors.push("the flag is lost on Continue");
   }
   start({ dead: casts[1], stats: { supplies: 0, cohesion: 0 } }); show("faction_split"); r.poor = document.getElementById("choices").children.filter(b => !b.disabled).length;
@@ -60,9 +60,9 @@ for (const { dead, text, choices, telling } of out.rows) {
     assert.doesNotMatch(all, new RegExp(`(says|asks) ${NAMES[w]}|^${NAMES[w]}: |${NAMES[w]} (says|asks|counts|worked)`, "m"), `${at}: ${w} is dead and speaks`);
   }
   const left = 8 - dead.length;
-  assert.equal(/you've all come down|Nobody has owned up/.test(text), left > 1, `${at}: the crowd`);
+  assert.equal(/You've all come down|Nobody has owned up/.test(text), left > 1, `${at}: the crowd`);
   assert.equal(/There was nobody to take the other end/.test(text), left === 0, `${at}: alone`);
-  assert.equal(/Everybody has gone round|somebody else in it/.test(all), left > 1, `${at}: the crowd in the answers`);
+  assert.equal(/with somebody else in it/.test(all), left > 1, `${at}: the crowd in the answers`);
   assert.equal(/The lower ring is still shut/.test(text), dead.includes("sela") && dead.includes("amara") && dead.includes("lena") && dead.length === 3, `${at}: the ring`);
   assert.equal(choices.length, 3);
 }

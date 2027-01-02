@@ -38,7 +38,7 @@ function livesPlateEnding() {
   if (!f.plate_end) return "";
   if (elias && amara) return {
     eaten: `Elias eats at the table now, at the end, next to Amara. She watches the plate. He lets her.`,
-    said: `Amara has a page in her ledger for Elias. It says that he would do it again, and that he told her so. She feeds him anyway.`,
+    said: `Elias used to put a third of his supper back. He told Amara that he'd do it again, and she wrote that down. She feeds him anyway.`,
     standing: `Elias still eats standing up. The plate that Amara leaves out for him is always empty in the morning, and always washed.`
   }[f.plate_end] || "";
   if (elias) return {
@@ -158,7 +158,7 @@ You wait.
 
 Tonight Amara has followed him. You find them in the corridor outside stores. He has his back against a door, because it's the only way he'll stand, and she's in front of him with a second plate.
 
-"You think I don't know why," says Amara. "The intercom was open, Elias. You'd your thumb on it. I was behind that wall with Sela's head in my lap, and I heard you. 'Vent it.' You've a very clear voice."
+"You think I don't know why," says Amara. "The intercom was open, Elias. You'd your thumb on it. I was behind that wall with Sela beside me, and I heard you. 'Vent it.' You've a very clear voice."
 
 "Yes," says Elias.
 

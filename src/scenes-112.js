@@ -11,7 +11,7 @@ BEFORE.yard = {
   fact: "Before the ship you led out the yard that was building it, for eleven weeks. You called it off, on your own, when they offered you the command.",
   trust: { amara: 6, tomas: 5, elias: -5, mira: -5 },
   slides: [
-    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, its hull plates torn open.",
+    { art: "images/ship_exterior_2.jpg", alt: "The Sunsplitter from outside, a wide, short hull with its front torn open.",
       text: "Four thousand people built her. For eleven weeks you kept every one of them on the wrong side of the gate, in the rain, until somebody agreed to talk about the air filters." },
     { art: "images/abandoned_sealed.jpg", alt: "A sealed hatch in an empty corridor.",
       text: "On the last night they offered you a chair. It was the one on the bridge. You called it off at six in the morning, on your own. Nobody voted. By nine they were all back at work." },
@@ -57,7 +57,7 @@ You stay. It takes twelve minutes.`,
     act2_tether_sighting: { at: "end", line: () => `You know that annex. It was put together at night, in week two, by whoever would cross. You had stood at the gate and told them that it would never hold. You've never been so glad to be wrong.` },
     vess_boarding: { at: "end", line: () => `She stops with one boot in the air. "Is there a line?" she asks. "I don't want to cross anything." You look down. You really do have to look.` },
     faction_split: { at: "last", line: () => `There's one flask, and it goes ${closeSupper() || visibleLivingCrewCount() <= 4 ? "round the table" : "from table to table"}. It doesn't come to you. You know what it means when a crew does that. You used to be so pleased when you saw it.` },
-    file_spent: { at: "last", line: () => `"The soup," somebody says. "That was the two with the soup." You hadn't known until now. You find that you can still taste it.` },
+    file_spent: { at: "last", line: () => `"The soup," somebody says. "That was the two with the soup." Nobody looks at you. You find that you can still taste it.` },
     final_choice: { at: "last", line: () => `You ought to ask them. There isn't time for a vote. There wasn't the last time, either, and that time you had until nine o'clock.` }
   },
 
@@ -182,7 +182,7 @@ She waits.
       elias: {
         text: () => `Elias has brought two cups. He gives you one of them, and stands beside you, facing the same way that you are.
 
-"They gave me sixty men and a Friday," he says. "Week ten. I was to have that gate clear by breakfast. I had it in writing." He drinks some. "I told them that the trucks wouldn't start."
+"They gave me sixty men and a Friday," he says. "Week eleven. I was to have that gate clear by breakfast. I had it in writing." He drinks some. "I told them that the trucks wouldn't start."
 
 You wait for the rest of it.
 
@@ -204,7 +204,7 @@ He turns his own hands over, and looks at them.
           { end: "told", text: "\"It was. I sold it, in week eleven.\"", trust: { tomas: 5 },
             reply: [{ who: "tomas", text: `Tomas nods for quite a long time. "He went very easy," he says. "I won't be taking it back off him." He pats your knee as he gets up, twice, like somebody testing a loaf.` }] },
           { end: "vote", text: "\"We'll vote on it. This crew votes from now on.\"", affinity: { tomas: 5 },
-            reply: [{ who: "tomas", get text() { return `"On whether I lied to a dying man?" says Tomas. ${state.flags.room_cinema === "fridays" ? "It's the first thing that the ship has voted on since Friday." : "It's the first thing that the ship ever votes on."} He's let off, and he's the only one who votes against it.`; } }] }
+            reply: [{ who: "tomas", get text() { return `"On whether I lied to a dying man?" says Tomas. ${state.flags.room_cinema === "fridays" ? "It's the first thing that the ship has voted on since Friday." : "The ship has never voted on anything like it."} He's let off, and he's the only one who votes against it.`; } }] }
         ]
       }
     }

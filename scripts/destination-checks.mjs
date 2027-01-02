@@ -57,7 +57,7 @@ function exerciseDestination(fixtures, mode) {
       "setup lost committed-course truth");
     // SUN-DIET-MEMORY-FOLD-01: the folded ship_memory_payoff text opens the first arrival only; the
     // aborted-burn return has already collected those debts.
-    expect(html().includes("There is one order left to give, and it settles where the ship goes.") === (state.flags.patch !== "aborted"),
+    expect(html().includes("There's one order left to give: where the ship goes.") === (state.flags.patch !== "aborted"),
       "memory preamble printed on the wrong arrival");
     // SUN-RECAP-HONESTY-01: from 0.25 the run has met the B-four breach, and the preamble says so.
     const memoryLines = { proper_seal: "Deck 4's proper seal still holds.", jury_rig: "Deck 4's thin patch has already let go once, at B-four.",
@@ -82,7 +82,7 @@ function exerciseDestination(fixtures, mode) {
     };
     // SUN-FINAL-HOLD-ONCE-01 (Manraj 2026-11-05, option A): an aborted hard burn closes Hold.
     if (state.flags.patch === "aborted") expect(!hold, "aborted hard burn re-offered Hold");
-    else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()], "course label contradicts setup");
+    else expect(hold.text === (committed ? oldLabels : newLabels)[navBranch()] + (landfallObstacle(holdOrder().cost) ? " You can't land there." : ""), "course label contradicts setup");
     const comfort = choices.find(c => c.flag && c.flag.final === "comfort");
     // SUN-LAST-ORDERS-OPEN-01: with too little fuel for that, the last of it is burned.
     const wary = relationshipDebtors().some(k => k === "amara" || k === "tomas");
