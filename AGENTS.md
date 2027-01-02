@@ -46,6 +46,7 @@ Never infer that a roadmap gate is closed from implementation alone.
 
 - **Work branch:** `version/0.30.1-main-reconcile-ci.1` until Manraj approves a close-out to `main` or names a new one. STATUS records the current work branch.
 - **One concern per ticket.** Branch `ticket/<short-name>` from the current work-branch tip. Open one PR into the work branch.
+- **Draft until it lands.** Open every PR as a draft: a push to a draft runs the quick checks only. Finished PRs go together into one landing PR. Mark that one ready when nothing more goes into it: that starts the full check, once for the batch. Merge only after that run is green. A skipped check is not a green one. (Manraj picked this on a card on 2027-01-02, before the repository goes private: private checks cost money.)
 - **Merge rules:** CI green on every required workflow (`verify`, `sun-playerflow-tests`, `repo-guards`, `release-policy`, and `sun-stress` where it runs), the PR reviewed by the lead, then a **merge commit**. No squash, no rebase-merge, no direct pushes to the work branch or `main`, no force-push to any shared branch.
 - **`main`** changes only through a consolidated close-out PR that Manraj approves.
 - **Never without Manraj's explicit go:** merge to `main`, tag, GitHub Release, deploy, Netlify pin or repin, certification, public itch page.
