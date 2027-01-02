@@ -99,7 +99,7 @@
 [data-move="dial"] #hold-art b { top: 6px; left: calc(var(--pos) * (100% - 44px)); }
 [data-move="dial"] #hold-art i { left: 22px; right: 22px; top: 18px; bottom: auto; width: auto; height: 20px; border-radius: 0; background: linear-gradient(var(--pull), var(--pull)) center / 100% calc(2px + var(--near) * 18px) no-repeat; -webkit-mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 9px); mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 9px); opacity: calc(0.35 + var(--near) * 0.65); }
 [data-move="dial"] #hold-art::after { display: none; }
-[data-art="water"] { --pull: #8fc3dd; }
+#hold-pad[data-art="water"] { --pull: #8fc3dd; }
 [data-art="water"] #hold-art b { background: radial-gradient(circle at 35% 30%, #e6f6ff 0 12%, #8fc3dd 30%, #3f7391 100%); }
 [data-art="button"] #hold-art b { background: radial-gradient(circle at 38% 50%, #2b2013 0 4px, transparent 5px), radial-gradient(circle at 62% 50%, #2b2013 0 4px, transparent 5px), var(--pull); }
 

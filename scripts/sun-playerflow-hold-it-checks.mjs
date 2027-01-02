@@ -104,6 +104,8 @@ else {
     await start("outside_dark", QUIET.outside_dark[0]); await take(); await page.clock.runFor(900); await send("touchEnd"); const kept = (await now()).pos; await page.clock.runFor(30000); assert.ok(kept > 0.3 && (await now()).pos === kept, "keeping hold waits for the thumb");
     await start("good_night_after", QUIET.good_night_after[0]); await take(); await to(x + 60, y); await send("touchEnd"); assert.ok((await now()).pos > 0.1, "the dial stays where it was left");
     await start("coat_done", QUIET.coat_done[0]); for (let i = 0; i < 2; i++) { await take(); await to(x + 140, y); await send("touchEnd"); } assert.equal((await now()).at, 1, "a button goes through in two goes from the middle of the pad");
+    await start("good_night_after", QUIET.good_night_after[0]); await take(); for (let i = 0; i < 12; i++) { await to(x + 1, y); await new Promise(done => setTimeout(done, 15)); } assert.match(await line(), /It hisses/, "a slow slide shows the first line"); await send("touchEnd");
+    await start("drift_garden"); assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("hold-pad")).getPropertyValue("--pull").trim()), "#8fc3dd", "water isn't gold");
     await page.evaluate(() => { for (const button of gameplayChoiceButtons()) if (/^Turn the radio on/.test(button.__ssChoice.text)) button.remove(); holdDraw("good_night_after"); }); assert.ok(!await pad.isVisible(), "no pad without its button");
     for (const path of ["breath", "custody"]) {
       await start("press_in", { press: "self", press_who: "amara", press_how: "asked", path }); await take(); for (let i = 0; i < 5; i++) await pull();

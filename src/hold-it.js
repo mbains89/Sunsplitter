@@ -235,7 +235,7 @@ function holdDrag(x, y) {
   if (move === "dial") {
     const from = now.pos, spot = HOLD_SPOTS[now.at % HOLD_SPOTS.length];
     now.pos = Math.max(0, Math.min(1, from + (x - now.x) / Math.max(40, art.width - HOLD_KNOB))); now.x = x; now.y = y;
-    if (Math.abs(now.pos - from) > 0.005) now.moved = true;
+    if (now.pos !== from) now.moved = true; // however slowly
     if (Math.abs(now.pos - spot) < HOLD_NEAR || (from - spot) * (now.pos - spot) < 0) { now.pos = spot; return holdNext(); }
     return holdShow();
   }
