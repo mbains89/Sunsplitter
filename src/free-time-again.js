@@ -74,6 +74,8 @@ function lastLost() { return [...state.dead].reverse().find(who => shipLost().in
 const flagIs = (key, ...values) => () => values.includes(state.flags[key]);
 const keysWithElias = () => state.flags.elias_power === "high" && isAlive("elias") && !keysOnHook(); // SUN-LATER-UPDATE-02
 const coldOnes = flagIs("vault_sacrifice", "future"), warmOnes = flagIs("vault_sacrifice", "living"), gapOnes = flagIs("vault_sacrifice", "behind"), ringOpened = flagIs("crisis", "cut", "self", "lent");
+// SUN-OUTSIDE-FINDINGS-03: you could have opened the channel to them first (ring_channel), and you gave the order without a word.
+const wentInSilent = () => flagIs("crisis", "cut", "self")() && eventOrderDrawn("act1") && !state.flags.said_wall && !ringSpokeAlready();
 // who: [key, when, what]. The first that is true and hasn't been said, and one that nobody else has brought up if there is one. NAME is whoever died last.
 const HANG_NOW = {
   lena: [
@@ -159,6 +161,8 @@ const HANG_NOW = {
   sela: [
     ["lost", lastLost, `Sela: I said NAME's whole name again tonight. It takes me longer than it did. I go slowly on purpose.`],
     ["wary", () => isWary("sela"), `Sela: I have not decided about you. I thought that you should know that before we begin.`],
+    ["told", () => ringOpened() && state.flags.said_wall === "asked", `Sela: You told us how bad it was, in that ring. People do not tell me things like that. They look at me, and they say that it is fine.`],
+    ["noise", () => wentInSilent(), `Sela: Nobody told us that you were coming, in that ring. I found out from the noise. I had been breathing very little, so that Amara could have it.`],
     ["ring", ringOpened, `Sela: You got us out of that ring. I have looked for the right size of thank you. I have not found it yet.`],
     ["lamp", flagIs("power", "cut"), `Sela: It is darker, since you turned off my lamp. I have learned where the walls are. I did it with my elbows.`],
     ["over", flagIs("sun_doctrine", "scrubbed"), `Sela: You had them painted over. There is still yellow on the brush. I have not washed it.`],
