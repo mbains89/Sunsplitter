@@ -20,6 +20,8 @@ const WHO_DIES = {
   prom_line_break: () => [state.promises.lena === "made" ? state.flags.prom_line_other : ""]
 };
 const RISKS_A_LIFE = ["left_tomas", "left_jiro", "left_vess"];
+// SUN-PLANET-YEAR-03: told a week after the order that did it. That order's own button says "Risks a life" (longRisks, src/scenes-171.js).
+const DIES_LATER = ["long_stops"];
 
 function whoDiesOf(choice) {
   return Object.hasOwn(WHO_DIES, choice.next) ? WHO_DIES[choice.next]().filter(who => who && !state.dead.includes(who)) : [];
@@ -27,6 +29,6 @@ function whoDiesOf(choice) {
 function formatFateHtml(choice) {
   const names = whoDiesOf(choice).map(who => crew[who].first), last = names.pop();
   if (last) return ` <span class="choice-fate">${names.length ? `${names.join(", ")} and ${last} die` : `${last} dies`}</span>`;
-  const risks = RISKS_A_LIFE.includes(choice.next) ? "Risks a life" : choice.takes ? GIVEN[choice.takes].label : dryFate(choice); // SUN-RUN-DRY-01, SUN-FEWER-EMERGENCIES-01
+  const risks = RISKS_A_LIFE.includes(choice.next) || longRisks(choice) ? "Risks a life" : choice.takes ? GIVEN[choice.takes].label : dryFate(choice); // SUN-RUN-DRY-01, SUN-FEWER-EMERGENCIES-01
   return risks ? ` <span class="choice-fate risks">${risks}</span>` : "";
 }

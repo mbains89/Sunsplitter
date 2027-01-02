@@ -9,7 +9,7 @@ import { ROOT, loadPlaywright, serveGame } from "./check-helpers.mjs";
 const r = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
   localStorage.clear(); localStorage.setItem("sunsplitter_text_pace_v1", "instant"); window.confirm = () => true;
   const source = id => { const about = Object.getOwnPropertyDescriptors(scenes[id]); return String(about.onEnter?.value || ""); };
-  const unlisted = Object.keys(scenes).filter(id => /\\bkill\\((?!"rourke")/.test(source(id)) && !WHO_DIES[id]);
+  const unlisted = Object.keys(scenes).filter(id => /\\bkill\\((?!"rourke")/.test(source(id)) && !WHO_DIES[id] && !DIES_LATER.includes(id)); // sun-playerflow-planet-year-checks: what the order says, and who is lost
   const wrong = [], met = new Set(), risks = new Set(); let deaths = 0;
   for (let seed = 1; seed <= 60; seed++) {
     Math.random = seededRandom(seed * 7919); const pick = seededRandom(seed);
@@ -22,7 +22,7 @@ const r = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
       const before = [...state.dead], said = whoDiesOf(choice).sort().join();
       makeChoice(choice);
       const died = state.dead.filter(who => who !== "rourke" && !before.includes(who)).sort().join();
-      if (died !== said) wrong.push(id + ", " + choice.text + ": says [" + said + "], and [" + died + "] died");
+      if (died !== said && !DIES_LATER.includes(choice.next)) wrong.push(id + ", " + choice.text + ": says [" + said + "], and [" + died + "] died");
       if (died) { deaths++; met.add(choice.next); }
     }
   }

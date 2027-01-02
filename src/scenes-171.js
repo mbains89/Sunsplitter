@@ -81,12 +81,13 @@ function longGoer() { const sent = state.flags.long_who, fit = lampsFit(lampsMin
 // Who stands out there and holds it up.
 function longHolder() { const can = lampsFit(lampsTheirs()); return ["vess", "elias", "sela", "tomas", "jiro", "amara", "mira", "lena"].find(who => can.includes(who)) || ""; }
 // Who it costs, once the order has been given. "" for nobody.
-function longFate() {
-  const f = state.flags;
-  if (f.long_go === "send") return f.long_keep === "save" ? "" : f.long_who || "";
-  if (f.long_go === "stay") return longTheirs() >= 8 ? "" : longHolder();
+function longFate(go = state.flags.long_go, who = state.flags.long_who) {
+  if (go === "send") return state.flags.long_keep === "save" ? "" : who || "";
+  if (go === "stay") return longTheirs() >= 8 ? "" : longHolder();
   return "";
 }
+// The button says so, before it's pressed (src/who-dies.js).
+function longRisks(choice) { return !!choice.flag?.long_go && !!longFate(choice.flag.long_go, choice.flag.long_who); }
 
 registerScenes({
 

@@ -56,13 +56,14 @@ const part = JSON.parse(rt.evaluate(`JSON.stringify((() => {
       const list = value(s.choices), stop = n % 40 === 39 && id === "year_begin", c = id === "year_begin" ? list[stop ? 1 : 0] : pick(list);
       if (!["year_month", "lamps_page", "long_page"].includes(id) && cs.length < 2) r.errors.push(at + "/" + id + ": " + cs.length + " choices");
       const dead = state.dead.slice();
-      clear(); makeChoice(c); if (id === "long_lamp") warned = /may (kill|die)/.test(c.text);
+      clear(); makeChoice(c); if (id === "long_lamp") { warned = formatFateHtml(c).includes("Risks a life"); if (warned !== /may (kill|die)/.test(c.text)) r.errors.push(at + ": the mark and the words differ, " + c.text); }
       row.screens.push({ dead, id, text, buttons: cs.map(x => x.text), picked: c.text, reply: id === "year_begin" ? [] : said(c) });
       if (state.dead.length !== dead.length) {
         const who = state.dead.at(-1); row.lost = who + " (" + state.deathCause[who] + ")"; r.lost[state.flags.long_go] = (r.lost[state.flags.long_go] || 0) + 1;
         if (id !== "long_wait" || !warned || state.dead.length !== starting + 1) r.errors.push(at + "/" + id + ": " + who + " died, warned " + warned);
         before = nums();
       }
+      if (id === "long_wait" && warned !== (state.dead.length > starting)) r.errors.push(at + ": warned " + warned + ", and " + (state.dead.length - starting) + " died");
       if (nums() !== before) { r.errors.push(at + "/" + id + ": moved something"); break; }
     }
     if (state.scene !== "ending_check") r.errors.push(at + ": stopped at " + state.scene);

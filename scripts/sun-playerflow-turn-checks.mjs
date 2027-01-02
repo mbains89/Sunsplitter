@@ -65,6 +65,7 @@ const untold = loadGame(ROOT).evaluate(`(() => {
   for (const id of Object.keys(scenes)) if (/\\bkill\\(/.test(String(scenes[id].onEnter || "")) && id !== "before_wake" && !Object.hasOwn(TURN_DIED, id)) bad.push(id + ": no row in TURN_DIED");
   for (const [id, words] of Object.entries(TURN_DIED)) for (const telling of ["a", "b"]) for (const round of ["1", "3"]) {
     beginFreshCampaign({ persist: false }); Object.assign(state.flags, { telling, round, prom_line_other: "jiro" }); Object.assign(state.promises, { amara: "broken", lena: "broken" });
+    if (id === "long_stops") { for (const w of ["tomas", "jiro", "vess"]) state.recovered[w] = true; Object.assign(state.flags, { year_split: "go", year_warm: "jiro_vess", lamps_share: "even", long_keep: "warm", long_go: "send", long_who: "mira" }); scenes.long_stops.onEnter(); } // SUN-PLANET-YEAR-03
     const text = scenes[id].text; if (!words.test(typeof text === "function" ? text() : text)) bad.push(id + ": not said in telling " + telling + round);
   }
   return bad;
