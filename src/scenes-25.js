@@ -118,7 +118,7 @@ const SUPPER_FIRST = () => ({
   seats: ({ near, future, living }) => {
     const sit = names => `${inWords(names)} ${names.length === 1 ? "sits" : "sit"}`;
     if (!future.length && !living.length) return `Nobody sits by either of them for long enough to argue.`;
-    if (!future.length || !living.length) return `${sit([...future, ...living])} by the ${near ? "loud" : "first"} one.${near ? `` : ` Nobody sits by the other. Somebody still fills it.`}`;
+    if (!future.length || !living.length) return `${sit([...future, ...living])} by the ${near ? "loud" : "first"} one.${near ? `` : (isAlive("mira") ? ` Mira has the other to herself.` : ` Nobody sits by the other. Somebody still fills it.`)}`;
     return near ? `${sit(future)} at the far end. ${sit(living)} at this one.` : `${sit(future)} by the first one. ${sit(living)} by the other.`;
   },
   order: { future: ["jiro", "elias"], living: ["lena", "amara", "tomas", "sela"] },
@@ -219,7 +219,7 @@ registerScenes({
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
     get text() {
       if (toldAgain()) return TOLD_AGAIN.aftermath_seal(); // SUN-SECOND-TELLING-03
-      return `Elias is checking a seal that doesn't need it. He hears you come up behind him, and he doesn't stop.\n\nElias: The day we left, they gave me ninety seconds to shut the boarding hatch. I shut it at eighty.\n\nThe wheel goes round another quarter turn. It had been as tight as it goes.\n\nElias: There's a window in it. There were people at the window, and I knew four of them. That's the whole report.`;
+      return `Elias is checking a seal that doesn't need it. He hears you come up behind him, and he doesn't stop.\n\nElias: The day we left, they gave me ninety seconds to shut the boarding hatch. I shut it at eighty.\n\nHe leans on the door and presses the panel again. It had said SHUT the first time.\n\nElias: There's a window in it. There were people at the window, and I knew four of them. That's the whole report.`;
     },
     choices: [
       { text: "\"Whose order was it?\"", flag: { said_order: "asked" }, next: "aftermath_seal_order", alive: "elias" },
@@ -230,7 +230,7 @@ registerScenes({
   aftermath_seal_order: {
     image: "images/corridor_variant.jpg",
     onEnter: () => { if (!isAlive("elias")) return "offshift_open"; },
-    text: `"The order to shut the hatch said STATION COMMAND," says Elias. "Station command had been dead for an hour. It's in the debris log. So whose order did I follow?"\n\nHe sets the wheel.\n\nElias: Standing question.`,
+    text: `"The order to shut the hatch said STATION COMMAND," says Elias. "Station command had been dead for an hour. It's in the debris log. So whose order did I follow?"\n\nHe keeps his shoulder to the door.\n\nElias: Standing question.`,
     choices: [ { text: "Leave him to it.", next: "offshift_open" } ]
   },
 

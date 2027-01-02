@@ -131,7 +131,7 @@ export function renderPurityChecks(runtime) {
   if (!fixture.reckoningFlags.mira || !fixture.reckoningFlags.lena || !fixture.reckoningFlags.sela) {
     errors.push("reckoning promise allusions were not consumed on entry");
   }
-  for (const needle of ["Junction eleven quoted the dead", "Inventory: one promise", "I have inventoried what you have given me"]) {
+  for (const needle of ["Junction eleven quoted the dead", "Inventory: one promise", "I have kept what you said to me"]) {
     if (!fixture.reckoning.first.includes(needle)) errors.push(`reckoning promise allusion missing: ${needle}`);
   }
   if (fixture.spineRedirect || fixture.tomasFlag || !fixture.spineExitsSpend ||

@@ -18,13 +18,13 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way down to a planet, and it's about as wide as a door.`}`;
+    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
 
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. We can't see his air gauge.`
       : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We let the last one go. I'm not bringing it up. We can't see this one's air gauge.`
           : `\n\nElias: He's on his own air. We can't see the gauge. I'd go now.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += f.crisis === "vent" ? `\n\nTomas: I'd go too. We can't land now, but I'd still like to be able to stop.`
+    if (isAlive("tomas") && state.recovered.tomas) t += f.crisis === "vent" || f.vault_sacrifice === "living" ? `\n\nTomas: I'd go too. We can't land now, but I'd still like to be able to stop.`
       : f.trays_dead
       ? `\n\nTomas: You've lost one garden already getting a man home, and I was the man. But if we can't stop, there'll be good ground going past the window.`
       : `\n\nTomas: I'd go too. But if we can't stop, there'll be good ground going past the window, and him looking at it with us.`;
@@ -64,7 +64,7 @@ Elias: Four pushes. A rest. Four more. Every six hours, for nineteen days. Machi
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
     }
     return `${t}\n\n${mira ? `Mira: He thinks nobody has noticed. What do we do?` : `He thinks that nobody has noticed. What do you do?`}`;
   },
@@ -127,7 +127,7 @@ Lena: That'll be me. ${firstSaid(
 
   act3_lethal_lena_sterile: () => `Lena opens the packs herself, because you'd only tear them. The circuit leaks, and she swears at it, quietly, and for some time. The third time, the trace on the wall comes down under the red line.
 
-"That'll do," she says. "I'm not better. I'm working." She looks past you, at the hatch. "Is that somebody waiting? Send them in."`,
+"That'll do," she says. "I'm still ill, but I can stand up." She looks past you, at the hatch. "Is that somebody waiting? Send them in."`,
 
   act3_lethal_lena_power: () => `You can hear the outer pumps stopping, one after another, all the way down in the vault. The number there drops by ten. In medical the lamps get brighter, and Lena's trace comes down under the red line.
 
@@ -144,7 +144,7 @@ Afterward she'd lain down on the first cot, and pulled the sheet up herself, so 
 
 "You're the hands tonight," she says. "I'm the auditor. There's one person aboard who can find things in here with the lights off, and that's bad practice."
 
-You call it out by lot and she says yes, or she says nothing until you've looked again. There's a box marked DO NOT USE. "It's not a warning," she says. "It's a lot number with an opinion."
+You call it out by lot and she says yes, or she says nothing until you've looked again. There's a box marked DO NOT USE. "It's stock," she says. "It can be as rude as it likes."
 
 On the second shelf she stops you with one finger, takes a small glass ampoule out of her own pocket, and gives herself what's in it. Then she writes it down, with the time. Her writing goes downhill a little at the end. "Next shelf," she says.
 
@@ -226,10 +226,10 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
       relieved: ` "I'd three hours with nothing to do," she tells the window. "So there were drafts."`,
       stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`,
       hand: ``
-    }[f.dawn_end] ?? ` You let Dawnbreak go this morning. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
+    }[f.dawn_end] ?? ` You let Dawnbreak go ${courted("vess") ? "on the day that she came" : "this morning"}. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
 "I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
-    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "You kept the vault whole. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "When it was the vault or the bunks, you picked the vault. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I've read your traffic," she says. "You spent some of the vault to keep people warm. I'd been cold for eleven months when I read that. I read it twice."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
     if (lost.length) t += `\n\n"And I saw who isn't here. ${whatRemainsJoinNames(lost)}. I said ${lost.length === 1 ? "it" : "them"} out loud when it came over the beacon. There wasn't anyone to hear. It seemed rude not to."`;
@@ -250,7 +250,7 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
     let t = `${second ? `Somebody has been round the small tanks with a dipstick again. It comes to one more trip.` : `The small tanks have a hand's width of fuel in the bottom. It's enough to go and look at something.`} There are two somethings. ${reach.map((key, i) => `${i ? "The other" : "One"} ${COURSE_PLACES[key].sight}.`).join(" ")}`;
     if (second && f.course === "blister" && isAlive("jiro")) t += `\n\nJiro: Two positions. They're very good ones. Nobody ever says so.`;
     else if (isAlive("jiro")) t += `\n\nJiro: They're both exactly where I say they are. I've never liked guessing out loud.`;
-    else if (second && isAlive("elias")) t += `\n\nElias: Pick one. I still think about the last lot.`;
+    else if (second && isAlive("elias")) t += `\n\nElias: Pick one. Don't ask me next week what the other one was. I won't know.`;
     else if (isAlive("elias")) t += `\n\nElias: There's fuel for one. So we'll never know if it was the right one.`;
     return `${t}\n\n${mira ? second && courseSeen().length ? `Mira: Or the hull could have it. There's a frame aft that moves. Which is it?` : `Mira: Or the hull could have it. Which is it?` : `Which one do you spend it on?`}`;
   },
@@ -263,12 +263,12 @@ There's only the other mark now. It ${COURSE_PLACES[reach[0]].sight}. Is it wort
       : f.water_vented ? `\n\nElias: We knew that Tomas had nine hours. Nobody knows what Jiro has. I'd go now.`
         : leftBehind("tomas") ? `\n\nElias: We didn't go for the last one. That's done. I don't know how much air this one's got.`
           : `\n\nElias: I don't know how much air he's got. I'd go now, before it runs out.`;
-    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} ${f.crisis === "vent" ? `We can't land now, but that fuel's what we stop with.` : `But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`}`;
+    if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${f.trays_dead ? `You broke a garden getting me home, Commander.` : `You came for me, Commander.`} ${f.crisis === "vent" || f.vault_sacrifice === "living" ? `We can't land now, but that fuel's what we stop with.` : `But that fuel's for landing. There may come a day when there's the ground, and we can't stop.`}`;
     return `${t}\n\n${elias ? `Elias: Do we cross that line, Commander?` : mira ? `Mira: Do we go over the line, or don't we?` : `Do you go over the line for him?`}`;
   },
 
   act3_reckoning_pattern: () => {
-    const f = state.flags, entry = act3ReckoningAllusionsOnEntry, mira = isAlive("mira"), again = `The last time that something out there said the same thing over and over`;
+    const f = state.flags, entry = act3ReckoningAllusionsOnEntry, mira = isAlive("mira"), again = `The ${f.probe ? "time before last" : "last time"} that something out there said the same thing over and over`;
     let t;
     if (mira) {
       t = `${{
@@ -284,7 +284,7 @@ Mira: It's the ring, being nudged, every six hours. A sensor can go wrong, but i
     } else if (isAlive("elias")) {
       t = `Elias has taken on the wear log, because nobody else had the hours for it.
 
-Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six hours, and then it does it again. It's done it for nineteen days. Nobody told it to. Somebody's telling it to.`;
+Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six hours, and then it does it again. It's done it for nineteen days. Nobody aboard is doing it. I've asked them all.`;
     } else {
       t = `There's a flag on the wear log. The ring has been moving, a hair at a time: four nudges, a gap, four more, and then nothing for six hours. It has done that for nineteen days. Nobody aboard has told it to.`;
     }
@@ -299,7 +299,7 @@ Elias: The ring's moving. Four nudges, a gap, four more. Then nothing for six ho
       t += `\n\nThere are two fingers on your wrist before you've noticed. "Inventory: one promise, stable," says Lena, so that only you can hear. "I check it more often than I check you."`;
     }
     if (isAlive("sela") && state.promises.sela === "made" && (entry.sela || (renderingSavedScene && f.prom_sela_alluded))) {
-      t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+      t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
     }
     return `${t}\n\n${mira ? `Mira: I haven't touched anything. What do I do?` : `Nobody has touched anything. What do you do?`}`;
   },
@@ -427,17 +427,17 @@ It goes wrong on "answered." She puts it right, and says it again.`;
     const f = state.flags;
     let t = `"Hold on," says Vess. "I've got it written down." She turns her hand over, and looks at the palm of it, and then she shuts it again. She has washed her hair. It has run.
 
-You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. It's the first time that you've seen where her shoulders are. Everything that she has on is clean, and it's all been folded in the same places for years.${{
+You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. ${courted("vess") ? `She looks as if she'd put down something heavy.` : `It's the first time that you've seen where her shoulders are.`} Everything that she has on is clean, and it's all been folded in the same places for years.${{
       relieved: ` "Somebody took my watch," she says. "I'd three hours with my hands empty. This is what came of it."`,
       stripped: ` She has hung her coil of good wire on the rail, where other people would put a coat.`,
       hand: ``
-    }[f.dawn_end] ?? ` Dawnbreak went at noon. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
+    }[f.dawn_end] ?? ` Dawnbreak went ${courted("vess") ? "on her first day" : "at noon"}. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
 
 "It said, good evening," says Vess. "Then it said that I'd like to be with you, if you'd like that. There was a bit in the middle about the statistics. They're terrible. I read all of the manuals, and there's a table." She rubs her hand on her leg. "I know that it's early. I did six years of not early. If it's no, you say no, and I'll log it, and I'll still save you a seat."`;
-    if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept all of them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
+    if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
     else if (f.vault_sacrifice === "living") t += `\n\n"I saw the vault order go by," she says. "You took from the vault, and you kept your people warm. I didn't know that anybody was still doing that. I looked up who'd signed it."`;
     const lost = (state.dead || []).filter(k => k !== "rourke" && crew[k]);
-    if (lost.length) t += `\n\n"I've put ${whatRemainsJoinNames(lost)} on my list," she says. "The one that I read out at night. I never met ${lost.length === 1 ? "that one" : "any of them"}. I hope that's all right."`;
+    if (lost.length && !gaveOther("ourdead")) t += `\n\n"I've put ${whatRemainsJoinNames(lost)} on my list," she says. "The one that I read out at night. I never met ${lost.length === 1 ? "that one" : "any of them"}. I hope that's all right."`;
     const warm = ["lena", "mira", "amara", "sela"].filter(k => state.romance[k] && isAlive(k));
     t += warm.length
       ? `\n\n"And there's ${whatRemainsJoinNames(warm)}," she says. "I do comms. I'd have to be very bad at it not to know. I wouldn't want you to stop. I've shared one cupboard with nobody for six years. I think that I could share."`

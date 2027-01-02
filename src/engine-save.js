@@ -618,7 +618,7 @@ function validImportedSnapshot(data) {
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study", "answer", "light"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
-    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], night_back: ["open", "done"], evening_with: ["mira", "amara", "sela", "lena", "vess", "amara_tomas"], // SUN-ONE-EVENING-01
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     swap: ["elias", "lena", "none"], vault_sacrifice: ["future", "living", "split", "behind"], behind: ["garden", "curtain", "flat"], vault_voice: ["off", "on", "restricted"]
@@ -632,7 +632,7 @@ function validImportedSnapshot(data) {
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_walk") return Number.isInteger(value) && value >= 0; // SUN-GEMINI-FULL-01
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "date_at", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_met", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);

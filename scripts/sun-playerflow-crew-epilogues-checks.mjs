@@ -65,8 +65,8 @@ const out = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   dense(); state.flags.junctionChoice = "vess"; row.selaNotAttended = crewEpilogues();
   dense(); state.flags.junctionChoice = "none"; row.selaNoHour = crewEpilogues();
   // SUN-RECAP-HONESTY-01: the custody receipt is Elias's own word, and only a living Elias said it.
-  dense(); state.crisisPath = "custody"; row.eliasReceipt = crewEpilogues();
-  dense(); state.crisisPath = "custody"; kill("elias", "held the line"); row.eliasDeadReceipt = crewEpilogues();
+  dense(); state.crisisPath = "custody"; state.flags.custody_answer = "possession"; row.eliasReceipt = crewEpilogues();
+  dense(); state.crisisPath = "custody"; state.flags.custody_answer = "possession"; kill("elias", "held the line"); row.eliasDeadReceipt = crewEpilogues();
   dense(); kill("jiro", "vented with the lower ring"); kill("amara", "vented with the lower ring"); row.denseDead = crewEpilogues();
   // Purity and rendering.
   dense(); const before = JSON.stringify(state); const a = crewEpilogues(), b = crewEpilogues();
@@ -140,7 +140,7 @@ expectOrder(out.dense, "dense");
 assert.ok(out.eliasReceipt[ORDER.indexOf("elias")].includes("said that the vault was full anyway.") && !out.eliasDeadReceipt[ORDER.indexOf("elias")].includes("who was sleeping there"), "Elias custody receipt: wrong word, or a dead Elias still counts");
 for (const label of ["selaNotAttended", "selaNoHour"]) assert.ok(!out[label][ORDER.indexOf("sela")].includes("at yellow"), `${label}: yellow line printed without her lamp hour`);
 const dense = out.dense.join("\n");
-for (const needle of ["treatment stopped, by order", "you were the one who stayed", "You had Rourke put on his list, by name", "until you had the seal mended properly", "He agreed with you about opening the lower ring", "nothing written under REASON", "that the ship came first", "the number, and the reason for it", "eats the paste with everybody else", "that the living come first, and it was enough for him", "living things matter", "who your favorites are", "he never got to check them", "still argues with a dead star catalog", "through both of their logs together", "You sat with her once at yellow", "so that it's in the log, that neither of you", "the second key to the vault", "fuel that the ship still misses", "could send was hers", "was hers to say", "last private hour of the run was hers", "counted who had been cold because of it", "You have her succession notes", "You read her one line out of the vault's list"]) {
+for (const needle of ["treatment stopped, by order", "you were the one who stayed", "You had Rourke put on his list, by name", "until you had the seal mended properly", "He agreed with you about opening the lower ring", "nothing written under REASON", "that the ship came first", "the number, and the reason for it", "eats the paste with everybody else", "if you'd always come for them, you told him yes, and it was enough for him", "living things matter", "who your favorites are", "he never got to check them", "still argues with a dead star catalog", "through both of their logs together", "You sat with her once at yellow", "so that it's in the log, that neither of you", "the second key to the vault", "fuel that the ship still misses", "could send was hers", "was hers to say", "last private hour of the run was hers", "counted who had been cold because of it", "You have her succession notes", "You read her one line out of the vault's list"]) {
   assert.ok(dense.includes(needle), `dense: missing "${needle}"`);
 }
 for (const [needle, owner] of [["You had Rourke put on his list", "tomas"], ["in the log her way", "mira"], ["through both of their logs together", "vess"], ["who your favorites are", "amara"], ["succession notes", "lena"], ["the vault's list", "sela"]]) {

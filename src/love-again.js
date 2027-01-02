@@ -394,8 +394,8 @@ Then they all look at you.`;
 };
 
 function loveEvening(opens, heat, known) {
-  const f = state.flags, names = EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first).concat(eveningWalkIn() ? ["the hydroponics bay"] : []);
-  if (!eveningCounted() || f.evening || f.evening_with || !names.length) return null;
+  const f = state.flags, names = EVENING_WHO.filter(who => eveningFirst(who) || eveningAgain(who)).map(who => crew[who].first).concat(vessEvening() ? ["Vess"] : [], eveningWalkIn() ? ["the hydroponics bay"] : []);
+  if (!eveningCounted() || f.evening || f.night_back === "open" || f.evening_with || !names.length) return null;
   return `${opens}${heat[f.vault_sacrifice] ? ` ${heat[f.vault_sacrifice]}` : ``}
 
 ${names.length > 1 ? `These would open a door to you: ${inWords(names)}. You've time for one of them, and the rest would have to wait for another night.` : `One door would open to you: ${names[0]}.`}

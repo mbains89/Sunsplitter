@@ -41,7 +41,7 @@ function dryWarning(kind) {
 }
 function dryHere(kind) {
   const says = kind === "hull" ? { mira: `Mira: We're past the last good plates. The aft hold is going to come off the back of the ship, and it won't be long.`, elias: `Elias: The hull's as good as gone. We're going to lose the aft hold.` }
-    : { tomas: `Tomas: I've done the sums for the food again. There's going to be no supper soon, for anybody.`, elias: `Elias: The stores are as good as gone. Soon there's no supper. I've counted twice.` };
+    : { tomas: `Tomas: I've done the sums for the food again. There's going to be no supper soon, for anybody.`, elias: `Elias: The stores are as good as gone. I've been along every shelf with a lamp. Soon there's no supper.` };
   const who = Object.keys(says).find(isAlive);
   return says[who] || (kind === "hull" ? `Somebody has written on the board: WE ARE GOING TO LOSE THE AFT HOLD.` : `Somebody has written on the slate: SOON THERE'S NO SUPPER.`);
 }
@@ -66,7 +66,7 @@ const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrific
 const landingNeeds = stat => LANDING_TAKES[stat] + holdOrder().cost[stat];
 const AHEAD = {
   crew: { due: () => state.cohesion <= CREW_SPLITS_TOLD && visibleLivingCrewCount() > 3, says: () =>
-    isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or we finish this as two crews.`
+    isAlive("elias") ? `Elias: They do what you tell them, Commander. They stop talking when you come in. Do something for them soon, or by the end it's two crews, and I've only got one roster.`
       : isAlive("amara") ? `Amara: The table goes quiet when I sit down, love, because I still talk to you. Do something for them soon, or there'll be two crews on this ship.`
         : `Somebody has written on the board: DO SOMETHING FOR US SOON, OR WE'LL DO IT WITHOUT YOU.` },
   land: { due: id => id !== "vault_sacrifice" && keptVault() && (state.integrity < landingNeeds("integrity") || state.cohesion < landingNeeds("cohesion")), says: () => {
@@ -162,7 +162,7 @@ const HELD_SAYS = {
   vess: `Vess: Log, 0600. One ship. All of it still attached.`
 };
 const GAVE_SAYS = {
-  lena: `Lena: Chocolate. It's medical chocolate. Don't write that down.`,
+  lena: `Lena: Chocolate. I told everybody that we'd run out. I lied.`,
   elias: `Elias: It's food for one person, for nine days. So that's supper.`,
   mira: `Mira: It's 1.4 kilos of raisins. I was keeping them for the day that something stayed mended.`,
   tomas: `Tomas: I've put a spoonful by at every supper since I came aboard. I never knew who it was for, and now I do.`,
@@ -245,7 +245,7 @@ They look into the bowls, and then they look at you.`,
           reply: [`It's pink, and it tastes of vitamins. Everybody gets a mugful.`,
             { who: "sela", text: `Sela: I have written down how many first weeks that was. I would like somebody other than me to know the number.` }] },
         { text: "Half bowls, and everybody rests. Nothing gets mended.", next: "later_back", effects: { supplies: 10, integrity: -8, cohesion: -2 }, flag: { stores_end: "half" }, lean: { living: 1 },
-          reply: [`For nine days the whole ship lies down. You can hear it creak.`,
+          reply: [`For days the whole ship lies down. You can hear it creak.`,
             { who: "tomas", text: `Tomas: I read to them in the evenings. I got through two whole books, and nobody can remember the second one.` }] },
         ...(bareCabinet() ? [{ text: "Open Amara's cabinet. This is the very good reason.", next: "later_back", effects: { supplies: 11, cohesion: 3 }, flag: { stores_end: "cabinet" }, trust: { amara: 5 },
           reply: [isAlive("amara") ? { who: "amara", text: `Amara: It's six days, and there's a share for everybody, and they're all the same size. I did think that it'd be a grander reason, love.` }

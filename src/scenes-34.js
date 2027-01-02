@@ -21,6 +21,7 @@ function debtNoticeAnswer(who) {
 // SUN-LEFT-BEHIND-01: a refused rescue is behind the run as much as a made one; it never goes back for it.
 // SUN-FIRST-NIGHT-03: what there is to notice here (the warm bunks, src/first-night.js) leaves by the same way.
 function debtNoticeNext() {
+  if (state.flags.night_back === "open") return "course_open"; // SUN-DATE-FIRST-01
   return !rescueSettled("tomas") ? "act2_tether_sighting" : rescueSettled("jiro") ? "act3_spine_next" : "act3_reckoning_pattern";
 }
 
@@ -132,6 +133,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
     // SUN-ONE-EVENING-01: the corridor's evenings end here too. It says its piece about them once.
     onEnter: (entry = {}) => {
       if (entry.resume) return;
+      if (state.flags.night_back === "open" && !closeSaid().length) return "course_open"; // SUN-DATE-FIRST-01: nobody has anything to say about it
       if (state.flags.evening && rescueSettled("tomas") && rescueSettled("jiro")) {
         if (nearlyAlone()) return "act3_spine_next"; // there's no crew left to face
         // SUN-ROMANCES-01: once more, for a second partner. SUN-WARM-MIDDLE-01: and the first time only if somebody has something to say.
@@ -160,7 +162,7 @@ It takes you less. Afterward she puts on the white coat, with nothing under it, 
           ? `You were on your way to ${crew[meant].first} last night when the Deck 4 alarm went, and the alarm got the hour instead.\n\nYou never told her why you didn't come.`
           : `You worked through the quiet hours, so nobody can say that you chose one of them over the others.${nearlyAlone() ? `` : ` It hasn't cheered anybody up. They'd been guessing whose door it would be.`}`;
       }
-      let t = `It's morning. All the doors are on one corridor, so the whole ship knows where you spent the night.\n\n`;
+      let t = `It's morning. All the doors are on one corridor, so the whole ship knows where you spent the ${onlySatUp() ? "evening" : "night"}.\n\n`;
 
       // SUN-ROMANCES-01: what each of them does about it, and about the others; then somebody you turned down.
       for (const line of closeSaid()) t += line + `\n\n`;

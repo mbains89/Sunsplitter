@@ -182,7 +182,7 @@ After each name there is one fact. Couldn't whistle. Took sugar. Cheated at dice
 
 At the bottom somebody has written "Vess". They've left a space after it, and the pencil.`;
       if (isAlive("jiro")) t += `\n\n"It should be exact," Jiro says. He's looking at the pencil, and not at you. "Hers were."`;
-      else if (isAlive("sela")) t += `\n\n"It should be true," says Sela. "It does not have to be kind."`;
+      else if (isAlive("sela")) t += `\n\n"You may put a rude one," says Sela. "It should be true."`;
 
       return t;
     },
@@ -192,7 +192,7 @@ At the bottom somebody has written "Vess". They've left a space after it, and th
       { text: "Write: \"Kept a ship going for six years, by herself.\"", next: "later_back", effects: { cohesion: 2 }, flag: { left_fact: "kept" }, trust: { mira: 3, elias: 3 },
         reply: `After that people look after the relay better. Nobody has asked them to. There's a cloth next to it now, folded in four.` },
       { text: "Write: \"I heard her.\" Sign it.", next: "later_back", effects: { cohesion: 3 }, flag: { left_fact: "me" }, trust: { elias: 5, tomas: 4 },
-        reply: `It's the only line on the wall with two names on it. At 0250 that night somebody is standing there reading the list out loud. They read yours the same as the others.` }
+        reply: `It's the only line on the wall with two names on it. At 0250 that night somebody ${state.flags.said_relay === "off" ? "has switched the relay on again, and " : ""}is standing there reading the list out loud. They read yours the same as the others.` }
     ]
   },
 
@@ -205,7 +205,7 @@ At the bottom somebody has written "Vess". They've left a space after it, and th
 
 There's a bent strut outside, at frame thirty. It isn't urgent. You took it off the board on Tuesday, because it's a bad place to work, and because the only person who could do it quickly is him. He has put it back on the board. He has put himself down for it, alone, at 0400, when you would have been asleep.
 
-He's in the lock with his helmet under his arm. The second key is in the panel. It still looks a good deal like a spoon.
+He's in the lock with his helmet under his arm. The second key is in the panel. He cut it out of a spoon, and it still looks a good deal like one.
 
 "You said two," says Elias.
 
@@ -231,7 +231,7 @@ He isn't angry. He's stating the position. It takes both keys to open the lock.`
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: () => `The small key turns out to open the decorations.
 
-You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
+You find it by accident. There's a panel in the common area that has always rattled, and behind the panel there is a cupboard door, and in the door there's a very small lock. ${keysOnHook() || gaveOther("hook") || state.flags.packs === "keys" ? "You have had his small key in your pocket since he gave it to you" : "You have had his keys in your pocket since you took them off him"}. You try it without expecting anything.
 
 It's full of paper hats.
 

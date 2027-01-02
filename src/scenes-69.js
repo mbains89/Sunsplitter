@@ -155,7 +155,7 @@ registerScenes({
       t += `\n\n${{
         elias: `"Commander," says Elias, on the line. "He's serious."`,
         mira: `"His figures are right," says Mira, on the line. She sounds furious about it.`,
-        sela: `"He is asking us to be sensible," says Sela, on the line. "I do not think that we should be."`
+        sela: `"He has his hand on it now," says Sela, on the line. "Please tell him to take it off."`
       }[rider] || `You're on the line, with one glove round it, and he's talking in your ear. He doesn't know how close you are.`}`;
       // SUN-LESS-SLOG-01: one of the two
       t += firstSaid(isAlive("jiro") && `\n\n${rider ? `Jiro has turned away from the plot.` : `Then it's Jiro, on the same channel.`} He was the one behind a wall not long ago. "Say something to him," he says. "It doesn't matter what it is."`,

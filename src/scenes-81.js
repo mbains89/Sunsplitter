@@ -227,7 +227,7 @@ Neither of you says the words "lower ring". She said them once, the day after, i
       if (f.poppies === "shared") t += `"The label says general use," says Lena.\n\n"I know what it says! I watched you write it!"\n\n`;
       t += who === "tomas"
         ? `"He had two burned eyes," says Lena. She's leaning on the beans with her arms folded. "He was telling me that he was fine. He was thanking people."\n\n`
-        : `"He'd had nineteen days of cold in his hands, and they were coming back to life," says Lena. She's leaning on the beans with her arms folded. "He kept telling me what time it was. It was so as not to make another noise."\n\n`;
+        : `"${state.flags.prom_line_other === "jiro" ? "He'd had the nav bay go off in his hands" : "He'd had nineteen days of cold in his hands, and they were coming back to life"}," says Lena. She's leaning on the beans with her arms folded. "He kept telling me what time it was. It was so as not to make another noise."\n\n`;
       t += `"And you?" says Amara. "What'll you do?"
 
 "I'll be in pain," says Lena. "Later. It isn't complicated. He was in it now."

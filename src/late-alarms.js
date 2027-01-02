@@ -105,7 +105,7 @@ Mira: ${isWary("mira") ? `Somebody goes in. It takes longer than the suit's got.
   if (state.romance.mira && state.pursuit.mira) t += `
 
 Mira: I'd pick that one. Don't stop me because of what happened between us.`;
-  else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. I know what that makes me.`;
+  else if (hasMark("mira", "drive_first")) t += `\n\nMira: You told me that the ship comes first. The reserve's part of the ship, and so is the collar. I'm not.`;
   else if (hasMark("mira", "people_first")) t += `\n\nMira: You told me that the people come first. I wanted to see how long I could just be one.`;
   return `${t}${livesBoardLine()}${miraTakesYouLine()}\n\nMira: I left it off the list. I've never done that. Which one is it?`;
 }
@@ -202,7 +202,7 @@ She had gone to lie down for five minutes. You were still holding the lamp.`;
 
 function tomasSaysNoText() {
   const f = state.flags;
-  const said = [state.promises.tomas === "made" && `You promised me once that the living would come first. I've been hoping that you meant it.`,
+  const said = [state.promises.tomas === "made" && f.tomas !== "future" && `You promised me once that the living would come first. I've been hoping that you meant it.`,
     { seize: `You took food off two people once, so that it'd go round. Do that one again.`, vote: `Don't put this one to a vote. Somebody'd be brave.` }[f.stores]].filter(Boolean).join(" ");
   return `There's a noise from the far end of the ship, like somebody dragging a wardrobe. The annex is coming loose, and everything green is in it, with a good part of the food.
 

@@ -62,7 +62,7 @@ Lena looks at the handwriting for a long time. She doesn't correct it.` },
 
 She burns it in a steel dish.
 
-Lena: It's a better doctor, though.` },
+Lena: I'd been hoping that somebody would make me.` },
     found: `Nobody has touched the breaker since Lena died. You follow the ring trunk into medbay, to a drawer behind the analyzer, and a page in her writing.
 
 It has the whole crew on it, in an order. It's who she'd have reached for first if the air went short, and who she wouldn't have got to. She did it again every third night. Her own name is at the bottom, with the odds beside it.
@@ -85,7 +85,7 @@ Elias: Good spot. I picked it. Come on.`,
 Elias: Forty minutes in the power log, Commander. Mine. Walk with me.`,
     show: () => `He unlocks the last suit locker in the row. There's one suit in it, and a pack with nine days of air. The suit has been taken in at the shoulders and the legs, in small tight stitches. ${isAlive("mira") ? `The tape on the chest says SOLIS. That's Mira.` : `There was a name on the chest. The tape has been unpicked, one stitch at a time.`}
 
-Elias: Ship goes bad, one person walks out of it. Nine days for something to change.
+Elias: Ship goes bad, one person walks out of it. That's nine days to be found in.
 
 ${isAlive("mira") ? `You: Does she know?
 
@@ -99,7 +99,7 @@ Elias: It's air the rest of you aren't breathing. What are your orders?`,
 
 He locks it. Then he puts the second key in your hand, and closes your fingers on it.` },
     told: { text: "\"Tell them it exists. One suit, one pack, and no name on it.\"", effects: { cohesion: -3, integrity: 2 }, trust: { elias: -2 }, lean: { living: 1 },
-      reply: () => `Elias: There's one suit. Nine days' air. It has no name.
+      reply: () => `He does it at supper.
 
 Elias: There's one suit. Nine days' air. It has no name.
 

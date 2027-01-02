@@ -43,7 +43,7 @@ registerScenes({
       // SUN-SELA-ARC-01: somebody has begun to cut. The same three flags as before; what the paint means has changed.
       return toldOtherwise("sun_payoff") || sunPayoffText({ // SUN-SECOND-TELLING-03, SUN-THIRD-RUN-03
         wall: `Somebody has been at number nine, by the laundry. The power to the vault runs behind it. There are scratches in the paint, round the edge of the circle, and some of them go down into the metal. The bread knife is back in its drawer. There's yellow on it.`,
-        sela: `I could have told them that a knife would not do it. I do not think that they wanted to stop the vault. I think that they were cold.`,
+        sela: `I could have told them that a knife would not do it. I do not think that they wanted to stop the vault. I think that they were ${state.flags.vault_sacrifice === "living" ? "tired" : "cold"}.`,
         kept: `You stood between me and the room. I would do the same for the wall. But there are twenty-three walls, and there is one of me.`,
         broken: `You left that page up for two suppers, and I ate underneath it. I would like to know, before tonight, if you are going to leave this up as well.`,
         count: `A person can count to twenty-three. I do not think that a person could count to four hundred, and still be cross.`,
@@ -185,8 +185,8 @@ You can still finish the turn. You'd get to the planet, and the hull would be to
     },
     asks: () => [
       whyNotAsk(), // SUN-OPINIONS-01
-      { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
-      { who: "jiro", say: "What if we don't go anywhere?", answer: "Jiro: Then this is where we live. I'd have to stop calling it a position, and start calling it an address." },
+      !refusers().includes("elias") && { who: "elias", say: "What would you do?", answer: "Elias: Say it once, and don't explain it. I'll see that it happens." },
+      { who: "jiro", say: "What if we don't go anywhere?", answer: "Jiro: Then this is where we live. I'd still take a fix every four hours. I did it for nineteen days with nowhere to go." },
       !nearlyAlone() && { who: "lena", say: "How much more can they take?", answer: "Lena: One more hard thing. Anybody can do one. Don't ask me about two." }
     ].filter(ask => ask && isAlive(ask.who)).slice(0, 2),
     get choices() {

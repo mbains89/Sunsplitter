@@ -16,11 +16,11 @@ function livingQuarrel() {
     back: "Back down a step. Sign it, and don't ask what else she's used.",
     backed: [{ who: "lena", text: `"Two packs and a mint," says Lena, though you didn't ask. "The mint was for me."` }],
     hold: "Hold the line. It comes out of her own allocation.",
-    held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "One patient treated, and one Commander obeyed. Only one of those was urgent."` }]
+    held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "It's come off my shelf, and it's signed. Don't come to me with a headache."` }]
   };
   if (isAlive("mira") && isAlive("elias")) return {
     back: "Give way. Mira mends first, and signs afterward.",
-    backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "Then it's not a cage," he says. "It's a shelf."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
+    backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "It's a shelf now," he says. "I'll take it off my round."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
     hold: "Don't give way. Mira signs first, like anybody.",
     held: [{ who: "mira", text: `Mira signs. It takes her four seconds. Finding the pen takes a quarter of an hour. "I've logged the pen," she says.` }, { who: "elias", text: `Elias hangs the door again himself, and oils it.` }]
   };
@@ -143,8 +143,8 @@ registerScenes({
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
       let t = `The vault and the ring lose power together${mira ? `, and Mira can hold one` : `, and you can hold one`}. The other will be hurt for as long as you live in it.`;
-      if (state.flags.crisis === "vent") t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It was for starting a town with, and we can't land now anyway.` : `\n\nTo save the ring you'd have to burn the restart package. It was for starting a town with, and you can't land now anyway.`; // SUN-SAY-NO-LANDING-01
-      else t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+      if (state.flags.crisis === "vent") t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It was the heat for our first town, and we can't land now anyway.` : `\n\nTo save the ring you'd have to burn the restart package. It was the heat for your first town, and you can't land now anyway.`; // SUN-SAY-NO-LANDING-01
+      else t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's the heat for our first town, and there's no sun down there. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's the heat for your first town, and there's no sun down there. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
       if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe lower number that you accepted for the vault is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
@@ -155,7 +155,7 @@ registerScenes({
           vent: "I'm not losing another section to a thermostat.",
           cut: ringBothInside() ? "The two that you got out aren't strong enough for this." : "I'm counting breaths again.",
           lent: "You've all been coughing since you gave those two your air. I'm counting breaths.",
-          self: ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
+          self: ringBothInside() && state.flags.ring === "mask_kept" ? "You went in there yourself to fetch two people. I'm counting their breaths again." : ringBothInside() ? "You burned your lungs to fetch two people. I'm counting their breaths." : "I'm counting breaths again."
         }[state.flags.crisis] || "I've put everybody into one corner, and I'm counting breaths."}`,
         isAlive("tomas") && `Tomas: Pick the one you could talk about at supper, Commander, and then come to supper.`,
         isAlive("jiro") && `Jiro: The trajectory was always for the package. We were the escort.`,
@@ -195,7 +195,7 @@ registerScenes({
     get text() {
       let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row. You can still go out into the ring, in a coat, and one heater has been left on, at the near end of the bunks, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;
-      if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. I'd like that written down.`;
+      if (isAlive("lena")) t += `\n\nLena: I can hear every one of you breathing, and I don't have to get up. One of you whistles. I'll find out who.`;
       return `${t}\n\n${isAlive("mira") ? `Mira: There's room for one more thing. What comes in?` : `There's room for all of you, and for one more thing. What comes in?`}`;
     },
     get choices() {

@@ -78,7 +78,7 @@ Mira: ${{
     const asked = lena && f.lena_authority === true ? `You said that the medicine's mine to decide. This isn't.` : lena && f.lena_authority === false ? `You wanted to be asked first. So I'm asking.` : `Well, Commander?`;
     if (terms && terms.promise) {
       t += `\n\n${lena ? `Lena: ${asked} What are your orders?` : `Somebody asks you what your orders are.`}\n\nYou: Nobody else dies.`;
-      if (elias) t += `\n\nElias: That isn't an order, Commander. It's a wish.\n\nYou: Then get it done.`;
+      if (elias) t += `\n\nElias: I can't put that on a rota, Commander.\n\nYou: Then get it done.`;
       return `${t}\n\nIt gets half a laugh out of somebody at the back, and people stand up a little straighter.\n\n${lena ? `Lena: Good. And what comes first?` : `So what comes first?`}`;
     }
     return `${t}\n\n${lena ? `Lena: ${asked} What comes first?` : `They're waiting. What comes first?`}`;
@@ -143,7 +143,7 @@ Elias: They're sitting up in twos. Next it'll be sides. How do you mean to run t
 
 Elias thinks about it for as long as he thinks about most things. "I can work with that," he says. Then he gets up and washes four cups. Only one of them is his.
 
-"Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, I've been in worse, love. I've sung in worse."`,
+"Is that us now?" says Amara. "Are we holding together?" She looks along the counter at everybody, one after another, and nobody looks away. "Well, it's not much of a choir, love, but I've sung in worse."`,
 
   // The first half of time_pass. What was done with the food, and everything after it, is the same in both tellings.
   time_pass: () => {
@@ -177,7 +177,7 @@ Something in the dark part of the ship knocks, now and then. It's only the hull.
     if (isAlive("amara")) trapped.push("Amara");
     if (isAlive("jiro")) trapped.push("Jiro");
     if (isAlive("sela")) trapped.push("Sela");
-    let t = `The air has stopped on the lower ring, and the door has jammed. ${trapped.length ? `${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)} are` : `${trapped[0]} is`} shut in behind it.` : `Nobody's behind it.`}${ringBothInside() ? ` It was Amara's shift. Sela had only gone down to keep her company.` : ``}`;
+    let t = `The air has stopped on the lower ring, and the door has jammed. ${trapped.length ? `${trapped.length > 1 ? `${trapped.slice(0, -1).join(", ")} and ${trapped.at(-1)} are` : `${trapped[0]} is`} shut in behind it.` : `Nobody's behind it.`} The bad air in there is getting out to the rest of you.${ringBothInside() ? ` It was Amara's shift. Sela had only gone down to keep her company.` : ``}`;
     const why = `${{
       loop: ` The loop that you gave the coolant to is all that's still running in there.`,
       medical: ` The coolant that would have saved it is in Lena's sterile field.`,
@@ -199,10 +199,11 @@ Something in the dark part of the ship knocks, now and then. It's only the hull.
   aftermath: () => {
     const f = state.flags, n = visibleLivingCrewCount(), vented = Object.values(state.deathCause || {}).filter(cause => /vented/i.test(cause)).length;
     // After a day in medbay, the lights come after it.
-    let t = /^mask_/.test(f.ring || "") ? ringReturnText() : ``;
-    t += `The alarm is over. You count people as the lights come back on. ${n ? `It comes to ${numberWord(n)}, and you.` : `It comes to you.`}${f.crisis === "vent" ? `\n\n${vented === 1 ? `One of the bunks is made. Nobody had the heart to strip it.` : `${numberWord(vented).replace(/^./, c => c.toUpperCase())} of the bunks are made. Nobody had the heart to strip them.`}` : ``}\n\n`;
+    const mask = /^mask_/.test(f.ring || "");
+    let t = mask ? ringReturnText() : ``;
+    t += `${mask ? `On your first evening up again you count people.` : `The alarm is over. You count people as the lights come back on.`} ${n ? `It comes to ${numberWord(n)}, and you.` : `It comes to you.`}${f.crisis === "vent" ? `\n\n${vented === 1 ? `One of the bunks is made. Nobody had the heart to strip it.` : `${numberWord(vented).replace(/^./, c => c.toUpperCase())} of the bunks are made. Nobody had the heart to strip them.`}` : ``}\n\n`;
     if (f.crisis === "vent") t += ringVentedText();
-    else if (ringReturnText()) t += /^mask_/.test(f.ring) ? `` : ringReturnText();
+    else if (ringReturnText()) t += mask ? `` : ringReturnText();
     else {
       if (isAlive("amara")) t += `Amara's on the deck with her boots off. She hasn't said a word for an hour. Nobody aboard has ever known that to happen.\n\n`;
       if (isAlive("jiro") && isAlive("sela")) t += `Sela has gone to sleep against Jiro's arm. He's been holding it at the same angle for some time.\n\n`;
@@ -217,7 +218,7 @@ Something in the dark part of the ship knocks, now and then. It's only the hull.
       t += `\n\n`;
     }
     const fav = favoritism();
-    if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") t += `When the last light came on, you'd looked for ${crewFirstName(fav.favored)} first. Elias had been watching to see who it would be.\n\n`;
+    if (fav && isAlive(fav.favored) && isAlive("elias") && fav.favored !== "elias") t += `${mask ? `When they let you out of medbay` : `When the last light came on`}, you'd looked for ${crewFirstName(fav.favored)} first. Elias had been watching to see who it would be.\n\n`;
     if (!isAlive("lena")) return `${t}Nobody comes to tell you how long anybody has got. There's a stool in medical for whoever would, and it has been pushed in under the bench.`;
     return `${t}Lena finds you at the observation window. She has a chart with her, and the name on it is hers.
 
@@ -274,7 +275,7 @@ Whatever you do next, somebody will write it down as an order. What is it going 
 
 Lena: ${{
       stayed: `I counted. Twelve minutes, you gave him. `,
-      stopped: `I've written down that you told me to stop. That isn't a complaint. It's a chart. `,
+      stopped: `I've written down that you told me to stop. It's one line. You can read it. `,
       tried: `There was a lot more on here this morning. I'd do it again. `
     }[rourke] || ``}That's two people who are properly ill, and the one surgical kit. Another lost seal, and the CO₂ gets ahead of me.
 
@@ -305,7 +306,7 @@ Elias: People work if somebody's standing there. I can do a lot of that. How muc
 ${{
         stayed: `Mira: You sat with Rourke. I went and checked the thing that he'd have asked me about. Now you.`,
         stopped: `Mira: You let Rourke go. I'm not saying anything about it. I'm showing you the next one.`,
-        tried: `Mira: You gave Rourke everything in the cupboard. This is the other cupboard.`
+        tried: `Mira: You used everything in the cupboard on Rourke. There isn't a second one of this, so I want you to see it.`
       }[f.rourke] || `Mira: I've been in twice, to make sure. You go in. I'll hold the door.`}`
       : `There's a hatch in the cargo corridor with frost all round the edge of it. You can see your breath before you can see anything else.`;
     t += `\n\nThe lights come on, one after another, a long way back. It's all glass cylinders. EMBRYOS VIABLE — 100%, says a panel, in green.`;
@@ -437,7 +438,7 @@ There's a knock, some nights, in the dark part of the ship, and it's only the hu
     if (isAlive("sela")) trapped.push("Sela");
     let t = `The speaker plays two notes, and the second is lower than the first. There's no life support on the lower habitation ring.
 
-The bulkhead has bent in its frame, and it won't open for anybody. ${["There's nobody", "There's one person", "There are two people", "There are three people"][trapped.length]} on the wrong side of it${trapped.length ? `: ${inWords(trapped)}` : ``}.${ringBothInside() ? ` Amara was working. Sela had gone back down to help.` : ``}`;
+The bulkhead has bent in its frame, and it won't open for anybody. ${["There's nobody", "There's one person", "There are two people", "There are three people"][trapped.length]} on the wrong side of it${trapped.length ? `: ${inWords(trapped)}` : ``}. Their bad air is coming through the gap, and it won't stop at this corridor.${ringBothInside() ? ` Amara was working. Sela had gone back down to help.` : ``}`;
     const why = `${{
       loop: ` The loop that you gave the coolant to is still turning over. Nothing else is.`,
       medical: ` The secondary loop went before anything else did. Its coolant went to Lena, for her sterile field.`,

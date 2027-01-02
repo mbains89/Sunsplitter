@@ -24,7 +24,7 @@ Object.assign(LIVES_BEATS, {
 });
 
 // How many it's still waiting for: the two from the tug are in, if they were laid in their berths (src/scenes-70.js).
-function shipStillWaits() { return state.flags.tug === "berthed" ? "339" : "341"; }
+function shipStillWaits() { return state.flags.tug === "berthed" || state.flags.tug_end === "shelved" ? "339" : "341"; }
 
 // SUN-VOTES-FINALE-01: the ship speaks, a paragraph at a time, and what it wants to know comes last, over the answers.
 function shipReply() {

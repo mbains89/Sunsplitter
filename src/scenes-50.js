@@ -57,7 +57,7 @@ registerScenes({
       const first = firstDeathOnYou();
       const whoName = first ? first.name : "the dead";
       let t = lateHour("amara") ? `${lateHourOpener("amara")}, there's still a light on in the growing bay. ${closeCold("amara") ? "Amara didn't leave it on for you. She doesn't put it out when she sees you, either." : "Amara has left it on for you."}\n\n` : ``;
-      t += `The growing bay's dark at night, except for the one lamp. Water drips off the ${state.flags.breath_answer === "garden" ? "empty racks" : "leaves"}. Amara has the kettle on, and two cups out. Either she was expecting you, or she always puts out two.\n\n`;
+      t += `The growing bay's dark at night, except for the one lamp. Water drips off the ${bayBare() ? "empty racks" : "leaves"}. Amara has the kettle on, and two cups out. Either she was expecting you, or she always puts out two.\n\n`;
       // SUN-ONE-STORY-01: what the spare lamp was given to, or what is left of it once the bay is spent.
       const rows = state.flags.amara_rows, spent = state.flags.breath_answer === "garden";
       if (rows === "table") t += spent ? `One dried pepper hangs on a thread above the kettle. It is what is left of the plant.\n\n` : `Three small red peppers sit in a saucer between the cups, like something in a shrine. "Look with your eyes," says Amara.\n\n`;
@@ -132,16 +132,16 @@ registerScenes({
       } else if (state.flags.pursuit_amara_cost === "half") {
         t += `Amara: Half a cycle of a contaminated vent, held back for the roots. You beat me down to that. It cost the ship a little, and it got you a little. It's an honest half, love.\n\n`;
       } else {
-        t += `Amara: There's nothing down against you here, love. There's only the date.\n\n`;
+        t += `Amara: There's nothing down against you here, love. I've put the date, and I'm still waiting.\n\n`;
       }
       if (state.flags.hydro === "full") t += `Amara: Margin given to the green, when the ship wanted it for something else. That's to your credit.\n\n`;
       if (state.flags.breath_answer === "garden") t += `Amara: The garden, spent on breathing. That's to your credit as well, and it took me two goes to write it.\n\n`;
-      if (state.promises.amara === "kept") t += `Amara: You gave me your word about the vent, and then there was somebody behind it. Kept. That isn't credit, love. That's only what a word's for.\n\n`;
+      if (state.promises.amara === "kept") t += `Amara: You gave me your word about the vent, and then there was somebody behind it. Kept. I went over that one twice, love, so it'd come out darker.\n\n`;
       else if (state.promises.amara === "broken") t += `Amara: You vented a pocket, and there was somebody breathing in it. Broken. I don't put that on your page. I put it on mine, with the things that I'll not forget.\n\n`;
       else if (state.promises.amara === "made") t += `Amara: And there's a promise. Not called yet, so not read.\n\n`;
       t += `She puts her hand down flat on the page.\n\n`;
       // Same read as the absolution hour: a withheld Amara says the harder thing.
-      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'm saying it kindly. I'm still saying it.\n\n`;
+      if (!(stillFavoring("amara") || (state.affinity.amara || 0) >= 20)) t += `Amara: You're drawing more than you return on this, love. I'm telling you because I like you.\n\n`;
       t += `Amara: I'll not add it up for you. I only wanted you to know that somebody's keeping it. Do I leave it open?`;
       return t;
     },
@@ -173,7 +173,7 @@ registerScenes({
       if (state.flags.amara_page === "open") {
         t = `Amara: Open, then. Interest runs on an open page, and I'll not pretend that it doesn't. I'll not charge it tonight.\n\nShe marks the place with a seed packet, and she puts the book back behind the trays.`;
       } else if (state.flags.amara_page === "closed") {
-        t = `She rules a line under the last entry. She has a ruler that's only for that.\n\nAmara: Closed isn't forgiven, love. It only means that I've stopped counting. You'll learn the difference the first time that you want me to start again.`;
+        t = `She rules a line under the last entry. She has a ruler that's only for that.\n\nAmara: I've stopped counting, love, and that's all I've done. Don't go thinking that you're forgiven.`;
       } else {
         t = `She turns the book round. Her own page goes on and on, and nobody on it is aboard.\n\nAmara: That's one street in Lagos, mostly. They all owed me something. None of them paid, because they're dead. I'm not complaining. It's what the book's for.${state.promises.amara === "broken" ? ` And there's one off this ship, and the ink's not dry.` : ""}\n\nShe takes it back before you can read the names.\n\nAmara: Yours is short. Keep it short.`;
       }
@@ -204,7 +204,7 @@ registerScenes({
       if (state.flags.jiro_gap === "marked") t += `"One entry behind those numbers says 'estimated.' I'd expected to mind that more."\n\n`;
       else if (state.flags.jiro_gap === "kept") t += `"Day fourteen is under all of this. You and I know where. It holds."\n\n`;
       else if (state.flags.jiro_gap === "watch") t += `"I slept until six. The figures are better for it, and I can prove that."\n\n`;
-      t += `There's a book under the page, Celestial Navigation, with a library's stamp on the edge. "I was going to hand it in on the way to the pad," says Jiro, "and ${state.flags.before === "coat" ? "your bus" : "the bus"} went the other way."\n\n`;
+      t += `There's a book under the page, Celestial Navigation, with a library's stamp on the edge. "I was going to hand it in on the way to the pad," says Jiro, "and ${state.flags.before === "coat" && (state.flags.before_end === "told" || state.flags.before_with === "jiro") ? "your bus" : "the bus"} went the other way."\n\n`;
       t += `Somebody has done the exercises, in pencil, as far as chapter six. "They got the last one wrong," he says. "I've had it open at that page forty-one times." He looks at the pencil, and he doesn't pick it up.`;
       const close = closingPartnerLine();
       if (close) t += `\n\n` + close;

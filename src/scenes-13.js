@@ -44,7 +44,7 @@ Mira: The ring's been correcting itself for nineteen days. It's four small pushe
       } else if (isAlive("elias")) {
         t = `It's Elias who finds it, checking the ring for wear, because nobody else had the time.
 
-Elias: Four corrections. A pause. Four more. Every six hours, to the second. That's a drill. A fault doesn't drill.`;
+Elias: Four corrections. A pause. Four more. Every six hours, to the second. Somebody's doing that by hand.`;
       } else {
         t = `It turns up when you check the ring for wear: four small corrections, a pause, four more, every six hours, to the second. A fault doesn't keep time. Somebody in the blister is doing it by hand.`;
       }
@@ -62,14 +62,14 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
       }
       if (isAlive("sela") && state.promises.sela === "made" &&
           (act3ReckoningAllusionsOnEntry.sela || (renderingSavedScene && state.flags.prom_sela_alluded))) {
-        t += `\n\nThen there's something else, and it's only to you. "I have inventoried what you have given me," says Sela. "It is one promise. I have used a little of it today."`;
+        t += `\n\nThen there's something else, and it's only to you. "I have kept what you said to me," says Sela. "I used a little of it today. There is a good deal left."`;
       }
       t += `\n\n${mira ? `Mira: Nobody has ever answered him. What are your orders?` : `Nobody has ever answered him. What are your orders?`}`;
       return t;
     },
     choices: [
-      { text: "Go and get him.", flag: { said_hello: "going" }, next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `Mira: Good. I'd already started.` }] },
-      { text: "Answer Jiro first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `Mira: That isn't navigation. That's hello.` }] }
+      { text: "Go and get him.", flag: { said_hello: "going" }, next: "act3_reckoning_heading", reply: [`Nobody says anything against it. That'll come later.`, { who: "mira", text: `Mira: Good. I got his last telemetry out while you were all standing there.` }] },
+      { text: "Answer Jiro first. Blink the lights, four times and four times.", flag: { said_hello: "lights" }, next: "act3_reckoning_heading", reply: [`The running lights go out and come back. Nothing, for seven minutes. Then the ring twitches once, off its schedule.`, { who: "mira", text: `Mira: He's never once been off his schedule. He saw the lights.` }] }
     ]
   },
 
@@ -94,7 +94,7 @@ Elias: Four corrections. A pause. Four more. Every six hours, to the second. Tha
               ? `\n\nElias: You let the last one go. I'm not arguing it. This one's on his own air. Every hour is his.` // SUN-LEFT-BEHIND-01
               : `\n\nElias: We can't see his gauge. He can.${mira ? ` That's forty minutes of his air.` : ``}`;
       }
-      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${state.flags.crisis === "vent" ? `We can't land now, but that fuel's the only way we have to stop.` : `That fuel is the difference between landing on soil and starving in orbit over it.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
+      if (isAlive("tomas") && state.recovered.tomas) t += `\n\nTomas: ${state.flags.crisis === "vent" || state.flags.vault_sacrifice === "living" ? `We can't land now, but that fuel's the only way we have to stop.` : `That fuel's what we land with. If it's gone, we'll be stuck up above good soil with nothing to eat.`}${state.flags.trays_dead ? ` You've broken one garden for a man already, and I was the man.` : ``}`;
       t += `\n\n${mira ? `Mira: Forty minutes, or now, or not at all?` : elias ? `Elias: Now, or not at all?` : `Is it now, or not at all?`}`;
       return t;
     },

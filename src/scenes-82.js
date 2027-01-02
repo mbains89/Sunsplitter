@@ -10,7 +10,7 @@ const CALL_SCENES = Object.values(EVENT_GROUPS.calls.entries);
 Object.assign(LIVES_BEATS, {
   eaten: { cast: ["tomas", "sela"], due: id => ["act3_vault_face", "vess_signal"].includes(id) && livesHas("eaten") && isRecovered("tomas") && !state.flags.eaten },
   eaten_row: { cast: ["tomas", "sela"], due: id => LATE_WATCH.includes(id) && !!state.flags.eaten && !state.flags.eaten_row },
-  half_second: { cast: ["mira", "jiro"], due: id => id === "vess_signal" && livesHas("half") && isRecovered("jiro") && !state.flags.half && !state.romance.mira && !spoonTogether() },
+  half_second: { cast: ["mira", "jiro"], due: id => id === "vess_signal" && livesHas("half") && isRecovered("jiro") && !state.flags.half && !state.romance.mira && !courted("mira") && !spoonTogether() },
   half_after: { cast: ["mira", "jiro"], due: id => LATE_WATCH.includes(id) && !!state.flags.half && !state.flags.half_end && (!state.romance.mira || shareAgreed("mira")) },
   half_left: { cast: [], due: id => LATE_WATCH.includes(id) && ["signed", "told"].includes(state.flags.half) && !state.flags.half_end && !!halfLeft() },
   rounds: { cast: ["elias", "vess"], due: id => CALL_SCENES.includes(id) && livesHas("rounds") && isRecovered("vess") && !state.flags.rounds },
@@ -90,7 +90,7 @@ registerScenes({
       let t = `Tomas has written out a list of everything he ate, in very big letters, on four ration sheets. The vault is Sela's, so he has given it to Sela.
 
 "Thirty-one kinds," he says. "The rice went first. Then the rye, and then the barleys. There was a bean that came from one village, and the village was four houses and a shop. I read every card before I did it. I thought that somebody ought to."\n\n`;
-      if (state.flags.manifest_exposed) t += `"They've all been told how much," says Tomas. "Nobody has asked me what it was."\n\n`;
+      if (state.flags.manifest_exposed) t += `"They've all been told," says Tomas. "It's been up on the board, next to the rations. Nobody has asked me about one of them."\n\n`;
       else if (state.flags.manifest_lie) t += `"The log says that these were lost in the breach," says Sela. She is looking at you when she says it. "A breach does not have handwriting."\n\n`;
       t += `"Nobody will ever grow these again," says Sela. "I am not saying it to hurt you. It is my job to be the one who says it."
 
@@ -103,7 +103,7 @@ Sela looks at you.`;
       { text: "\"Read them out at yellow, with the rest of the names.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { eaten: "read" }, affinity: { sela: 2 },
         reply: [{ who: "sela", text: `She reads out all thirty-one, after the people.` }, { who: "tomas", text: `When she gets to the bean Tomas says, "That was a good one." Then he has to go and stand in the corridor.` }] },
       { text: "\"Give him thirty-one pots. He can pay it back one at a time.\"", next: "lives_back", effects: { supplies: -4, cohesion: 2 }, flag: { eaten: "owed" }, trust: { tomas: 4 },
-        reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be the ones that came afterward. I do not think that anybody is offered more than that." She is already counting out the pots.` }] },
+        reply: [{ who: "tomas", text: `"They won't be the same ones," says Tomas.` }, { who: "sela", text: `"No," says Sela. "They will be new ones. I will put them on the list, underneath the old ones." She is already counting out the pots.` }] },
       { text: "\"He was starving. Tear it up.\"", next: "lives_back", flag: { eaten: "torn" }, affinity: { tomas: 3 }, trust: { sela: -3 },
         reply: [{ who: "sela", text: `"No," says Sela. She folds the list in four. "He ate them, and he is alive, and I am glad of it. I am also keeping the list." She says it to you, but it's Tomas who looks as if somebody has let go of his collar.` }] }
     ]

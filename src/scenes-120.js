@@ -180,7 +180,7 @@ const ROOMS_TOLD = {
     1: () => [`${roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `Nobody has said anything about the five doors. They've only started walking past them more slowly.`}
 
 ${isAlive("mira") ? `Mira has taken the heater out of her own cabin. There's ice on her collar.` : `Somebody has left a heater outside engineering, with a blanket folded on top of it.`}`,
-      isAlive("mira") ? `Mira: I was too warm. That makes one more. Which do you want?` : `That makes one more. Which do you want?`],
+      isAlive("mira") ? `Mira: I only sleep in there. That heater will do a whole room. Which do you want?` : `That makes one more. Which do you want?`],
     3: () => [roomsLast() ? byRound(ROOMS[roomsLast()].seen) : `The five doors are still shut. Somebody has oiled the hinges, all the same.`,
       isAlive("mira") ? `Mira: I've had the heater out of the crate store. None of the crates has complained. So which room's next?` : `Crates don't mind the cold, so somebody has taken the heater out of their store. Which room's next?`]
   },

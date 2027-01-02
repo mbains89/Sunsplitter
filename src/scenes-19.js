@@ -78,7 +78,7 @@ Lena: Oh. It's me. ${firstSaid(
     });
     return opts;
   },
-  image: "images/medbay_dim.jpg"
+  image: "images/lena_clock.jpg"
 },
 
 // ═══ SCENE DECLARATION ═══════════════════════════════════════════

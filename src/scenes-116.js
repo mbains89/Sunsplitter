@@ -25,7 +25,7 @@ const supperBriefed = () => !!state.flags.position_certain;
 // The berth is still a secret: the Commander knows that Elias has the file, nobody has read it out, and there's somebody here
 // who hasn't heard.
 function berthUntold() {
-  return !!state.past_known && !state.flags.file && !state.flags.berth_told && Object.keys(BERTH_ANSWERS).some(who => isAlive(who) && !berthHeard().includes(who));
+  return !!state.past_known && (!["boat", "yard"].includes(state.flags.before) || !!state.past_known_by?.elias) && !state.flags.file && !state.flags.berth_told && Object.keys(BERTH_ANSWERS).some(who => isAlive(who) && !berthHeard().includes(who));
 }
 
 // What each person would do with the ship. `order` is the last order that gives it to them. `put` is on the list by the
@@ -33,9 +33,9 @@ function berthUntold() {
 const WHERE_TO = {
   jiro: { order: "hold",
     put: `Jiro's says DAY 181.`,
-    says: `"I put a date," says Jiro. He turns his pencil over. "I'd like it noted that it's also a preference. I've spent my life saying where things are. I'd like to have pointed at something, once, and then stood on it."`,
+    says: `"I put a date," says Jiro. He turns his pencil over. "It's when we'd get there. I'd also like to go. I thought that I'd better say that part out loud."`,
     other: {
-      comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd like it noted that it was a good one."`,
+      comfort: `Jiro takes the window off the board. He does it with a cloth, from left to right, and he does the numbers last. "There was only one pass," he says. "I'd got the times down to the minute."`,
       transmission: `"Day 181 will still happen," says Jiro. "I'll go up and look at it go by. There'll be a second chair. I'd draw no conclusion from the chair."`,
       endure: `"Then it's going to be a planet that we went past," says Jiro. He writes that down, with the time. He leaves himself a line underneath for what he thinks about it. He looks at the line for a while, and then he rules it off.` } },
   amara: { order: "turn",
@@ -50,8 +50,8 @@ const WHERE_TO = {
     put: `Lena's says WARM.`,
     says: `"Warm," says Lena. "That's the whole of it. I don't mind where. I work with my hands, and I'd like to be able to feel them."`,
     other: {
-      hold: `"That's a cold place to point at," says Lena. "I asked for warm." She's already making a list. "I'll want to see everybody's feet before we get anywhere near it. Yours first."`,
-      transmission: `"I asked for warm, and you've given me a telephone call," says Lena. "Fine. I hope that you told them to wear a hat."`,
+      hold: `"That's a cold place to point at," says Lena. "I'd have picked warm." She's already making a list. "I'll want to see everybody's feet before we get anywhere near it. Yours first."`,
+      transmission: `"I'd have picked warm, and you've given me a telephone call," says Lena. "Fine. I hope that you told them to wear a hat."`,
       endure: `"One day at a time," says Lena. "I've said that to a lot of people. It's what you say when you haven't got anything warmer for them." She holds on to the rail. "It does work. That always annoyed me."` } },
   vess: { order: "transmission",
     put: `Vess's says ANYWHERE THAT PICKS UP.`,
@@ -120,7 +120,7 @@ function supperTruthOrder(old) {
       : [`You put a note up by the hatch. SUPPER, EVERYBODY. STAY FOR A FEW MINUTES AFTER, PLEASE. People read it, and then they look at you.`] };
   if (nearlyAlone()) return old;
   return { ...old, text: "Ask each of them where they'd go.", next: "reckon_course",
-    reply: [`You unpin the list. It leaves a clean square on the wall. By the end of the shift everybody has noticed the square, and nobody is late for supper.`] };
+    reply: [`There's a list by the galley door, for where the ship ought to go. Everybody has written on it. You unpin it, and it leaves a clean square on the wall. By the end of the shift everybody has noticed the square, and nobody is late for supper.`] };
 }
 // The film in the rebuilt cinema (src/scenes-123.js) goes on to the same place, with a button of its own.
 function supperFilmOrder(old) {

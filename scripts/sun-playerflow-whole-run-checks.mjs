@@ -52,7 +52,7 @@ const out = JSON.parse(rt.evaluate(`JSON.stringify((() => {
   // 5
   for (const round of [1, 2, 3]) { start({ round, promises: { mira: "made", lena: "made", sela: "made", elias: "made", amara: "made" } });
     for (const id of ["act3_reckoning_pattern", "act2_tether_sighting"]) { scenes[id].onEnter(); const text = value(scenes[id].text);
-      for (const [who, line] of id === "act3_reckoning_pattern" ? [["Mira", "Junction eleven"], ["Lena", "Inventory: one promise"], ["Sela", "I have inventoried"]] : [["Elias", "Deck Four pushed back"], ["Amara", "The beds are holding"]]) {
+      for (const [who, line] of id === "act3_reckoning_pattern" ? [["Mira", "Junction eleven"], ["Lena", "Inventory: one promise"], ["Sela", "I have kept what you said"]] : [["Elias", "Deck Four pushed back"], ["Amara", "The beds are holding"]]) {
         const para = text.split("\\n\\n").find(p => p.includes(line)) || ""; if (!para.includes("says " + who)) errors.push(round + ": nobody says " + line); r.echoes[line] = (r.echoes[line] || 0) + 1; } } }
 
   // 6
