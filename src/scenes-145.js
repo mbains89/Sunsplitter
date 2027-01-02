@@ -75,7 +75,7 @@ livesAhead({ // scenes-139.js
   unfit_hers: { cast: ["lena"], due: id => ownBack("lena", id) },
   off_duty: { cast: ["elias"], due: id => ownBack("elias", id) },
   six_percent: { cast: ["mira"], due: id => ownBack("mira", id) },
-  her_voice: { cast: ["amara"], due: id => ownBack("amara", id) },
+  her_voice: { cast: ["amara"], due: id => state.promises.amara !== "broken" && ownBack("amara", id) },
   ladle_hers: { cast: ["sela"], due: id => ownBack("sela", id) },
   penance: { cast: ["tomas"], due: id => ownBack("tomas", id) },
   full_house: { cast: ["jiro"], due: id => ownBack("jiro", id) },
@@ -122,7 +122,7 @@ const OWN_NOW = {
     told: `Amara is telling them about her brother, in nobody's voice but her own. It's quieter than you'd expect. They lean in.`, flat: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`,
     badly: `Amara does you, to your face, with the pause. Everybody looks at you, to see whether they can laugh.`, grand: `Amara does everybody at the table, one after another. When somebody asks for Amara, she throws a crust at them.`,
     sorry: `Amara does everybody at the table, one after another. When somebody asks for Amara, she throws a crust at them.` },
-  sela: { first: `Sela has brought a screwdriver to supper. She has it next to her spoon.`, fed: `Sela looks into your bowl, to see that it's empty. Then she looks at you, to see that it was you.`, job: `Sela comes in late. "I was working," she says. She has been waiting to say it.`,
+  sela: { first: `Sela has brought a screwdriver to supper. She has it next to her spoon.`, fed: `Sela looks into your bowl, to see that it's empty. Then she looks at you, to see that it was you.`, job: `"I have been working," says Sela. She has been waiting to say it.`,
     asked: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, took: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     fair: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`, own: `Sela serves the soup. It's her ladle, and she looks at everybody before she decides how much.`,
     mine: `Sela has your pen behind her ear. When you need to sign something, she lends it to you.`, given: `Sela lets her ladle go round the table by itself. She watches it the whole way.` },
@@ -191,7 +191,7 @@ registerScenes({
     },
     choices: [
       { text: "Go to bed. She can have the ship for a day.", next: "lives_back", effects: { cohesion: 1 }, flag: { want_lena: "slept" }, affinity: { lena: 5 }, trust: { lena: 5 }, remember: "Lena took you off duty for a day, on paper, and you went.",
-        reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom. No, they can't talk to the Commander, and does it hurt when they press on it?` }] },
+        reply: [{ who: "lena", text: `She takes your boots, so that you can't change your mind. The last thing you hear is Lena on the intercom, telling somebody that they can't talk to the Commander.` }] },
       { text: "Tear it up. You're still in command.", next: "lives_back", effects: { cohesion: -1 }, flag: { want_lena: "torn" }, trust: { lena: -4 }, remember: "Lena tried to take you off duty, and you tore it up.",
         reply: [{ who: "lena", text: `Lena picks up both halves, and she puts them in her pocket. "Of course," she says. She's polite to you for nine days.` }] },
       { text: "Send her to bed instead. She hasn't slept either.", next: "lives_back", flag: { want_lena: "first" }, affinity: { lena: 6 }, trust: { lena: 2 }, remember: "Lena tried to take you off duty. You sent her to bed instead.",
@@ -211,7 +211,7 @@ registerScenes({
       }[state.flags.want_lena];
       return `${open}
 
-She has the same form with her. ${state.flags.want_lena === "first" ? "It's still got her own name on it" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
+She has the same form with her. ${state.flags.want_lena === "first" ? "It's a clean copy, in her name" : "This time it's her own name on it"}, and the line for the second signature is empty.${state.dying && state.dying.lena ? `
 
 "You know what my scans say," says Lena. "I don't want to be awake for all of what's left."` : ""}`;
     },
@@ -303,7 +303,7 @@ He hasn't let go of the ring yet. He looks as if he hasn't slept since.`;
     onEnter: () => ownStart("mira"),
     get text() {
       const doubt = whoElse("elias", "lena", "jiro", "tomas", "vess");
-      return `Mira has turned off the hot water for the whole ship, without asking anybody. ${visibleLivingCrewCount() < 3 ? "You find out with soap in your hair." : "There are people at your hatch with soap in their hair."}
+      return `Mira has turned off the hot water for the whole ship, without asking anybody. ${visibleLivingCrewCount() <= 3 ? "You find out with soap in your hair." : "There are people at your hatch with soap in their hair."}
 
 "The heater's going to split," says Mira. "Along the back seam, in nine days. I'm ninety-four percent sure."
 
@@ -381,7 +381,7 @@ ${nearlyAlone() ? "She has written you a note" : "She has written a note to ever
 
 "This is the Commander," says your voice. "Everybody is to stop work at noon. That's an order."
 
-It's Amara, in the growing bay, with the microphone in her lap. "I do everybody, love," she says. "For the beans."
+It's Amara, in the growing bay, with the microphone in her lap. "I do everybody, love," she says. "${bayBare() ? "It does for company in here." : "For the beans."}"
 
 You ask her why today.
 
@@ -402,14 +402,14 @@ You ask her why today.
     image: "images/quiet_amara.jpg",
     onEnter: () => { if (!livesCast("her_voice")) return "lives_back"; },
     get text() {
-      if (state.flags.want_amara === "asked") return `Amara has been practicing her own voice, since you asked for it. "Don't look at me," she says. So you look at the beans.
+      if (state.flags.want_amara === "asked") return `Amara has been practicing her own voice, since you asked for it. "Don't look at me," she says. So you look at the ${bayBare() ? "empty racks" : "beans"}.
 
 It's quiet and slow, and there aren't any jokes in it.
 
 "I'm Amara Vale. I'd a brother. He rang me every birthday at six in the morning, and he sang it flat on purpose." It stops. "Nobody rang this year."
 
 "That's her," says Amara. "She's not much of a laugh, is she?"`;
-      if (state.flags.want_amara === "never") return `The ship has gone flat, and you know why. Nobody's doing the voices. Amara has called you "Commander" ever since you told her never to use yours.
+      if (state.flags.want_amara === "never") return `The ship has gone flat, and you know why. Nobody's doing the voices. It's mostly "Commander" that Amara calls you, since you told her never to use yours.
 
 ${nearlyAlone() ? `Neither of you has said a word about it.` : `People have begun to come and see you about it.`}${!nearlyAlone() && isAlive("elias") ? ` "I'd got used to being the beans' favorite," says Elias.` : ""}
 
@@ -429,7 +429,7 @@ It's been like this since you had them sing. ${crew[asks].first} wants to know w
     get choices() {
       if (state.flags.want_amara === "asked") return [
         { text: "Ask to hear more of her.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "told" }, affinity: { amara: 9 }, trust: { amara: 4 }, remember: "Amara does everybody's voice. You've heard her own.",
-        reply: [{ who: "amara", text: `So you get the time that he fell in the slurry pit, and the time that she did. It's an hour before one of the jokes gets back in. "There, now," says Amara. "I was wondering where I'd got to."` }] },
+        reply: [{ who: "amara", text: `You get the time that he fell in the slurry pit, and the time that she did. It's an hour before one of the jokes gets back in. "There, now," says Amara. "I was wondering where I'd got to."` }] },
         { text: "Sing it to her. Flat.", next: "lives_back", effects: { cohesion: 1 }, flag: { had_amara: "flat" }, affinity: { amara: 8 }, trust: { amara: 6 }, remember: "You sang to Amara, flat, the way her brother did.",
         reply: [{ who: "amara", text: `She lets you get to the end of it. She has both hands over her mouth. "Flatter," says Amara, when she can. You do it again. It isn't hard.` }] }
       ];

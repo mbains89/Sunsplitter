@@ -64,7 +64,7 @@ So that's where you are, on a heap of towels, with the water still running over 
 She lies along you until you've both stopped shaking. Then she wets one finger, and draws a circle on your chest.
 
 "That was where it was," says Sela.`,
-  vess: `All of the showers are on, all eleven of them, at both sides, and Vess is standing in the middle in the steam with her arms a little way out from her body.
+  vess: `All of the showers are on, all eleven of them, and Vess is standing in the middle in the steam with her arms a little way out from her body.
 
 "I had one," she says, when you're close enough to hear. "On Dawnbreak. It ran for forty seconds. I used to count." She has got her head back, and her hair's stuck to her all the way down like a coat of white paint. "This one doesn't stop. I keep waiting for it to stop. How long do you get?"
 
@@ -171,7 +171,7 @@ There's one set of wet footprints going in, and there are none coming out.`;
     get image() { return isAlive("sela") ? "images/room_cinema.jpg" : "images/time_pass.jpg"; }, // the picture has her circle on the screen
     onEnter: () => { if (!cinemaDue()) return "act3_spine_next"; },
     text: () => {
-      let t = `Everybody has come to see the ship's one film. The last can of it is missing, and nobody has told them.
+      let t = `${state.flags.room_cinema === "fridays" ? `It's Friday, and everybody has come to see the ship's one film again. The last can of it is still missing, and tonight somebody says that it's time they had an ending.` : `Everybody has come to see the ship's one film. The last can of it is missing, and nobody has told them.`}
 
 It's about a woman who lives in a lighthouse. Her father kept the light, and he's dead, and she hasn't told anyone. She does his voice on the radio. There's a man on a fishing boat who talks to her every night, and thinks that he's talking to the father. He has begun to say things about the daughter.
 

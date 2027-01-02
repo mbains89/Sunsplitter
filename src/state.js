@@ -13,6 +13,7 @@ const VERSION = "0.36";
 //   crisisPath  (top-level: "breath" | "custody" | null)
 // Prefer state.recovered.vess over a separate vessAboard alias.
 // 0.24.1 crisis-request cost flags: pursuit_*_cost, lena_regen, mira_memory_public, amara_vent_delayed
+// SUN-CHAPTERS-01: chapter (2 to 6, none in chapter 1), chapter_from (screens in the Backlog when it began); src/chapters.js.
 // 0.25: state.dying is a map { [name]: causeString }; legacy scalar "lena" normalized on load.
 // L-050 (2026-11-05, Wave 1 romance arcs): lena_last_hour (boolean; written once by the
 //   lena_last_hour scene; read by the ending footer). One flag per arc end state, no meters.
@@ -269,11 +270,13 @@ function eventOrderDrawn(name) {
 const CALL_AFTER = 3, CALL_AGAIN = 2;
 function corridorCallDue() {
   const f = state.flags, group = EVENT_GROUPS.calls, left = eventsLeft(group);
-  const late = Object.keys(group.entries).length - left.length; // how many have been
+  const late = (flagList("calls_drawn").length || Object.keys(group.entries).length) - left.length; // how many have been
+  const last = flagList("calls_had").at(-1), quiet = calmRun() ? last && !isAlive(last) ? 2 : 1 : 0; // SUN-FEWER-EMERGENCIES-01: a first run has longer, and longest after a death
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
   if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
+  // SUN-DATE-FIRST-01: an evening out with her counts as one of the hours before the first call.
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() + (f.date_at > 0 ? 1 : 0) >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -297,6 +300,8 @@ function eventHandoff(id) {
     }
     const breath = name === "calls" && alarmOwed(); // SUN-OTHER-FOUR-01: straight from one alarm to the next
     if (breath) return breath;
+    // SUN-FEWER-EMERGENCIES-01: with no corridor left to stand between them, a first run doesn't have the second one.
+    if (name === "calls" && now && calmRun()) state.flags[group.left] = "none";
     const next = eventNext(name);
     if (!next) {
       delete state.flags[group.now];
@@ -424,7 +429,7 @@ function eventHandoff(id) {
 // SUN-BARE-SHIP-01, src/scenes-104.js: stores_end ("gel" | "lockers" | "box" | "cabinet") and hull_end ("jacket" | "cabin" | "seams"), how
 //   the crew got by when there was nothing left. Read by What Remains and faction_split. SUN-RUN-DRY-01, src/run-dry.js, for a run with big orders: stores_end
 //   ("asked" | "half" | "hungry") and hull_end ("held" | "severed" | "torn") too, and dry_told, which of the two warnings has been given ("hull", "food", or both, joined with "-").
-//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the two that are about how the run ends ("crew": they'll split up; "land": it can't land like this). dry_now: which of the four is on the screen that is up.
+//   SUN-FAIR-NUMBERS-01: told_ahead, the same for the three that are about how the run ends ("crew": they'll split up; "land": it can't land like this; "vault": too few embryos to land, or nearly). dry_now: which of the five is on the screen that is up.
 // SUN-SECOND-READING-01, src/scenes-105.js: lull ("sat" | "mended" | "evening"), what you did with the quiet hour before the crisis;
 //   green_end ("vault" | "plate" | "store" | "pan"), what you ran to when the panel turned out to be dead. Read by What Remains.
 // SUN-TWO-ALARMS-01, src/late-alarms.js: alarm_elias ("sealant" | "brace" | "out" | "stayed"), how it ended when he had gone into Station
@@ -490,7 +495,7 @@ function eventHandoff(id) {
 //   "sorry" | "left") and mend ("made" | "hers" | "not"). Read by that file, close_<name>_late, livesHas and What Remains.
 // SUN-FIRST-DATES-01 (L-084), src/scenes-128.js: date_<name> (what the two of you did on her hour out), arc_<name> (another partner's
 //   close_did, quarrel, mend and close_end, joined by "/", while the flags above are the first one's), arc_last (whose door was opened last, or "all" for the hatches where there is more than one of them), arc_home (whose the flags above
-//   are, while a scene of somebody else's is on the screen), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
+//   are, while a scene of somebody else's is on the screen), date_asked (who left the note that the first evening out begins with), bunks ("in" | "asked" | "rota"), and share_lena, share_mira and
 //   share_sela ("yes" | "no": Elias, Jiro or Vess has said yes too). landfall_night, circle_evening and turn_watch can be "all". Read by
 //   arcOf, the corridor, romanceOpen, the endings and What Remains.
 // SUN-AN-HOUR-AS-01, src/scenes-127.js, an hour as one of the crew: hour (who), hour_was (last run's, which the draw skips), hour_for
@@ -590,7 +595,7 @@ const sceneImages = {
   status:          "images/status_roll.jpg",
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
-  priority_planet: "images/rogue_planet.jpg",
+  priority_planet: "images/dark_planet.jpg",
   commit_planet:   "images/rogue_planet.jpg",
   hydroponics:     "images/hydroponics.jpg",
   empty_berths:     "images/empty_berths.jpg",
@@ -715,7 +720,7 @@ const sceneImages = {
   boarding_stories: "images/corridor.jpg",
   patch_fails:      "images/vent.jpg",
   bond_mira:        "images/quiet_mira.jpg",
-  bond_amara:       "images/amara.jpg",
+  bond_amara:       "images/hydroponics_amara.jpg",
   bond_sela:        "images/bond_sela.jpg", // SUN-SELA-PICTURES-01
   bond_lena:        "images/lena.jpg",
   romance_lena_sex: "images/romance_lena_1.jpg",
@@ -910,7 +915,7 @@ function runTermsDeath(key) {
 const LATE_WEAR = { integrity: 0.06, supplies: 0.06, cohesion: 0.25, trustFrom: 55 };
 const LATE_WEAR_LINES = {
   act3_vault_face: () => inTelling(
-    `On the way back up you pass two patched frames and the dry store. You've started adding them up without meaning to.`,
+    `On the way back up you pass two patched frames and the dry store.`,
     `The frames creak with the cold down here, and there was less on the supper list this week.`,
     `There's a new patch on the stairs, next to the old patch. The bowls were smaller tonight, and everybody was very polite about it.`),
   act3_lethal_mira_board: () => inTelling(
@@ -918,17 +923,17 @@ const LATE_WEAR_LINES = {
     `There's food all along the corridor, shaken out of the dry store.`,
     `Behind you something heavy comes off the galley wall, and then lighter things that sound like supper.`),
   act3_lethal_elias_order: () => inTelling(
-    `The cold has got in behind the dry store as well, and some of the food's gone.`,
-    `There's frost inside the dry store as well, and some of the food's ruined.`,
-    `The next frame along has started to tick. The one after that is where you keep the food.`),
+    `The cold has reached the dry store. Some food's gone.`,
+    `There's frost in the dry store. Some food's ruined.`,
+    `The next frame has cracked. Food's going out through it.`),
   act3_crisis_declare: () => inTelling(
-    `A frame at the bow has already warped, and nobody's going to finish that supper.`,
-    `The heat has got into the dry store. You can smell which crates.`,
-    `A frame at the bow has gone soft already, and the dry store smells wrong.`),
+    `A frame at the bow has warped. Supper's ruined.`,
+    `The dry store's hot. You can smell which crates.`,
+    `A frame's gone soft. The dry store smells wrong.`),
   faction_split: () => nearlyAlone() ? `The pot's a lot smaller than it was, and you can hear the hull over it.` : inTelling(
-    `The pot's smaller than it was, and the hull creaks all through supper. Everybody's a little shorter with everybody.`,
-    `They're tired, and the pot's half the size that it was. When somebody snaps, you can hear the hull in the quiet afterward.`,
-    `There's less in the pot, and there's more of a draft. People have begun to finish each other's sentences, and not kindly.`)
+    `The pot's smaller, and the hull creaks through supper.`,
+    `The pot's half-empty, and you can hear the hull.`,
+    `There's less soup, more draft, and people are snapping.`)
 };
 
 function wearsAt(id) {
@@ -1049,7 +1054,7 @@ const PRIVATE_MEMORY_OPENINGS = [
   "Lena came back while her clock", "Sela chose a second series under a private vow",
   "Sela said refusal is half", "Sela called the Earth sunrise panels", "Amara put a living leaf",
   "Elias named the cost of your seat", "Tomas told you he was running out", "You held Rourke's hand",
-  "You kept one name from a locker list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
+  "You kept one name from a locker list", "You kept one name from Amara's list", "Elias shared a non-regulation drink", "Elias admitted he was selection security",
   "Tomas dealt cards", "Tomas said he refuses to call", "Jiro let you into the dull half", "Jiro said if command went silent",
   "You promised ", "If the vault and the living need the same mercy",
   "You took Lena's succession notes", "You counted Lena's cabinet", "Elias surrendered his off-log contingency",
@@ -1172,7 +1177,7 @@ const CREW_MARK_WORDS = {
   lena: [
     [["watched_vent", "She watched you vent the lower ring."]],
     [["dying_held", "She said the sex did not change the math, and that she was glad it happened."],
-      ["held_only", "You held her hand one night, and only that."],
+      ["held_only", "You sat up with her one night, and only that."],
       ["declined", "She offered; you stepped back."]],
     [["pursuit_declined", "She asked a second time; you would not spend the last dose."]]
   ],
@@ -1212,7 +1217,7 @@ const CREW_MARK_WORDS = {
   ],
   sela: [
     [["spoken", "She spoke to you at her yellow circle."]],
-    [["held_only", "You sat with her while she said the names, and only that."],
+    [["held_only", "You sat with her one evening, as her friend, and only that."],
       ["declined", "She asked, in complete sentences; you did not take it further."]],
     [["pursuit_declined", "She asked a second time; you refused the vault vow."]]
   ],
@@ -1281,17 +1286,19 @@ function visibleLivingCrewCount() {
 // A small price for a button that has to stay open whatever is left: taken when there's enough of it to spare.
 function spareable(stat, amount) { return state[stat] > amount ? { [stat]: -amount } : {}; }
 
-// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes.
-function bayBare() { return !!state.flags.trays_dead || state.flags.breath_answer === "garden"; }
+// Nothing grows in the bay: the annex trays died in the rushed catch, or the garden went into the air pipes. What was sown after the catch is up once the ninety-one quiet days are over (SUN-RING-AND-GARDEN-01).
+function bayBare() { return !!state.flags.trays_dead && !state.flags.months || state.flags.breath_answer === "garden"; }
 function nearlyAlone() { return visibleLivingCrewCount() <= 1; }
 function lastOne() { return LIVING_CREW_KEYS.find(isAlive) || ""; }
+// The name of the one who is left, when there is one and no more.
+function onlyOneName() { return LIVING_CREW_KEYS.filter(isAlive).length === 1 ? lastOneName() : ""; }
 function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 
 
 // SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the
 // ship interrupted). Read from existing romance/marks/flags only.
 function privateHourTaken() {
-  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
+  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only") || courted(k)) ||
     !!state.romance.amara_tomas ||
     hourInterrupted();
 }
@@ -1335,7 +1342,7 @@ function relationshipDebtors() {
   }
   // Cap so debt stays readable. SUN-RECAP-HONESTY-01: then drop anyone whose own numbers say they
   // are fine, so the list only ever loses names the old rule printed.
-  return debtors.slice(0, 4).filter(k => (state.trust[k] || 0) < 60 && (state.affinity[k] || 0) < 30 && k !== state.flags.junctionChoice && !hasMark(k, "held_only"));
+  return debtors.slice(0, 4).filter(k => (state.trust[k] || 0) < 60 && (state.affinity[k] || 0) < 30 && k !== state.flags.junctionChoice && !hasMark(k, "held_only") && !(k === "lena" && livesLove()));
 }
 
 // ═══ CONTENT-BLOCK DECLARATION ══════════════════════════════════
@@ -1642,7 +1649,7 @@ function crewEpilogues() {
   // The one you picked keeps that line; whoever you went on to afterward, and stayed with, has words of her own.
   const pick = f.junctionChoice, late = !pickedLastNight() && LIVING_CREW_KEYS.includes(pick) && lastPrivateHour() !== pick ? lastPrivateHour() : null;
   const stayedLate = late && LATE_HOURS[late].done();
-  const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went and stayed with her.` : ""
+  const lastHour = (k, her) => late === k ? stayedLate ? ` ${crewFirstName(pick)} had your last free hour, and then you went on to ${crewFirstName(k)}, and stayed.` : ""
     : (late && !stayedLate ? pick : lastPrivateHour()) === k ? ` ${toldEnding("remains_hour_" + her)}`
     : lastPrivateHour() === "amara_tomas" && ["amara", "tomas"].includes(k) ? ` The last private hour of the run was ${k === "amara" ? "hers and Tomas's" : "his and Amara's"}.` : "";
   const rootCause = f.burn_unverified || f.margin_spent_extra;
@@ -1671,7 +1678,7 @@ function crewEpilogues() {
     if (state.promises.lena === "kept") p += ` When there was one medical line for two patients, you left it with the other patient, as she had asked.`;
     else if (state.promises.lena === "broken") p += whatRemainsPromiseCausedDeath("lena") ? ` When there was one medical line for two patients, you gave it to her.` : ` When there was one medical line for two patients, you gave it to her, and the other patient died.`;
     if (state.romance.lena) p += ` You had sex with her, not out of pity, and you were the one who stayed.`;
-    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You held her hand one night, and only that, and you kissed her on another.` : ` You held her hand one night, and only that.`;
+    else if (hasMark("lena", "held_only")) p += lenaKissed() ? ` You sat up with her one night, and only that, and you kissed her on another.` : ` You sat up with her one night, and only that.`;
     else if (hasMark("lena", "declined")) p += ` She asked you to stay once, and you didn't.`;
     p += dateRemainsLine("lena") + closeRemainsLine("lena") + quarrelRemainsLine("lena") + homeRemainsLine("lena") + bathRemainsLine("lena"); // SUN-ROMANCES-01
     if (f.pair_triage === "chart") p += ` You said that Rourke didn't belong on her list, because it was for the living.`;
@@ -1684,7 +1691,7 @@ function crewEpilogues() {
   // Elias — by what he covers.
   {
     let p;
-    if (dead("elias")) p = `${gone("elias")} Nobody counts the doors on his round now.`;
+    if (dead("elias")) p = `${gone("elias")}${f.before_end || ["mine", "shared", "turns", "handles"].includes(f.night_elias) ? "" : " Nobody counts the doors on his round now."}`;
     else p = `Elias was alive when the run ended, ${toldEnding("remains_elias")}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
     // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
@@ -1695,14 +1702,15 @@ function crewEpilogues() {
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
     else if (f.ship_memory === "jury_rig") p += ` He slept against the Deck 4 door every other night, ${gaveOther("panel") ? "beside a panel out of your cabin" : "because the patch was only half done"}.`;
-    if (f.past && !f.file && !f.file_end && f.berth_told) p += ` You told everybody what was in the file that he kept on you, before he had to.`;
+    if (f.past && !f.file && !f.file_end && f.berth_told) p += ` You told everybody what was in the file that he kept on you. Nobody had made you.`;
+    else if (f.past === "lena_only" && !f.file && !f.file_end) p += ` He told Lena what was in the file that he kept on you, because you had said that he could.`;
     else if (f.past && !f.file && !f.file_end) p += dead("elias") || endingAhead() === "The Quiet Ship" ? ` The file that he kept on you was still shut.` : gaveOther("pages") ? ` The file that he keeps on you stayed shut. He had filled in five of your six pages by then, and it isn't all bad.` : ` The file that he keeps on you stayed shut.`; // past_leak
     if (state.promises.elias === "kept") p += ` You took him the Deck Four recording before anybody else, as you had promised.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_edited) p += ` He read the Deck Four recording when everybody did, with the worst of it taken out.`;
     else if (state.promises.elias === "broken" && f.prom_deck4_buried) p += ` You never told him about the Deck Four recording; he heard it from the ship.`;
     if (f.pair_shield) p += ` After Mira he said once what she was to him, and did not say it again.`;
     else if (f.pair_seal === "bulkhead") p += ` On the galley slate, what the Deck 4 repair cost is down under one word: bulkhead.`;
-    if (f.vault_sacrifice === "future" && state.crisisPath === "custody" && !dead("elias")) p += ` When you sent the heat through the ring to save the vault, he counted who was sleeping there, and said that the vault was full anyway.`;
+    if (f.vault_sacrifice === "future" && f.custody_answer === "possession" && !dead("elias")) p += ` When you sent the heat through the ring to save the vault, he counted who was sleeping there, and said that the vault was full anyway.`;
     p += livesRemainsLine("elias"); // SUN-CREW-LIVES-01
     p += secretRemainsLine("elias"); p += hourRemainsLine("elias");
     p += lastHour("elias", "his");
@@ -1723,7 +1731,7 @@ function crewEpilogues() {
     if (f.custody_answer === "severed") p += ` She cut the melted junction by hand, out in the cold, and it hurt her for good.`;
     else if (f.changeorders === "logged") p += ` The papers that show the launch was moved up went into the log, with nothing written under REASON.`;
     else if (f.changeorders === "buried") p += ` You kept the papers that show the launch was moved up out of the log.`;
-    if (hasMark("mira", "drive_first")) p += ` You had told her early on that the ship came first, and at her board she held you to it.`;
+    if (hasMark("mira", "drive_first")) p += ` You had told her early on that the ship came first.`;
     else if (hasMark("mira", "people_first")) p += ` You had told her early on that she was a person, and not only the repair, and at her board she reminded you.`;
     if (state.promises.mira === "kept") p += ` You said no to the founders' rules, and she took their names off every lock.`;
     else if (state.promises.mira === "broken") p += ` You let the founders' rules run the ship, and she watched the rations change that night.`;
@@ -1744,27 +1752,31 @@ function crewEpilogues() {
     out.push(leftBehind("tomas") ? leftEpilogue("tomas") : `Tomas was never brought aboard.`);
   } else {
     let p;
-    const bare = f.trays_dead || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
+    const bare = bayBare() || f.said_tomas === "annex"; // nothing left to plant in: they died, or they went with the annex
     if (dead("tomas")) p = `${gone("tomas")} ${bare ? "He ate the paste with everybody else, so that it was a meal." : "He used to taste the soil before he planted anything; nobody said a word."}`;
-    else if (bare) p = "Tomas was alive when the run ended. " + toldEnding("remains_paste");
+    else if (bare) p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He ate the paste with everybody else, so that it was a meal." : toldEnding("remains_paste")}`;
     else p = `Tomas was alive when the run ended. ${endingAhead() === "The Quiet Ship" ? "He used to taste the soil before he planted anything; nobody said a word." : toldEnding("remains_soil")}`;
     if (f.trays_dead && f.tomas_scapegoated) p += ` His trays were lost when the annex was caught in a hurry, and people blamed him for it.`;
     else if (f.trays_dead && f.manifest_lie) p += ` His trays were lost when the annex was caught in a hurry; he had eaten some of the seeds, and the log says that they were lost in the breach.`;
     else if (f.trays_dead) p += ` His trays were lost when the annex was caught in a hurry, and the log says so.`;
     else if (f.stores === "seize") p += ` You had taken everybody's private food before he came aboard.`;
     else if (f.stores === "vote") p += ` The others had voted for one common store before he came aboard.`;
-    if (f.tomas === "living") p += ` When he asked, you told him that the living come first, and it was enough for him.`;
+    if (f.tomas === "living") {
+      if (tomasCrisisResult() !== "kept") p += ` When he asked if you'd always come for them, you told him yes, and it was enough for him.`; // kept: the promise below says it
+      if (tomasCrisisResult() !== "kept" && state.promises.tomas === "declined") p += ` He asked for your word on it as well, and you wouldn't give it.`;
+    }
     else if (f.tomas === "future") p += ` When he asked, you told him that the future was worth it; he went very calm, and he didn't argue.`;
     else if (f.tomas === "hold") p += ` When he asked, you told him to hold on a little longer, and he did.`;
     const tomasTest = tomasCrisisResult();
-    if (tomasTest === "kept") p += ` You had promised him that the living would come first, and they did; he counted what it cost.`;
+    if (tomasTest === "kept") p += ` ${f.tomas === "future" ? "Before that you had promised" : "You had promised"} him that the living would come first, and ${f.tomas === "future" ? "in the end " : ""}they did; he counted what it cost.`;
     else if (tomasTest === "broken" && state.crisisPath === "custody") p += ` You had promised him that the living would come first, and then you sent the heat through the ring; he counted who was in there.`;
     else if (tomasTest === "broken") p += ` You had promised him that the living would come first, and then you spared the vault and sent the crew into the ducts; he counted who went.`;
     else if (f.vault_sacrifice === "future") p += ` The power had gone to the vault before he came aboard; he counted who had been cold because of it.`;
     if (f.pair_triage === "count") p += ` You had Rourke put on his list, by name.`;
     else if (f.pair_seal === "names") p += ` What the Deck 4 repair cost is on his slate, under people's names.`;
-    else if (f.pair_grudge) p += ` He and Jiro stopped fighting about the aft duct, and nobody said sorry.`;
+    else if (f.pair_grudge) p += ` He and Jiro made up their quarrel, and nobody said sorry.`;
     p += livesRemainsLine("tomas"); p += hourRemainsLine("tomas"); // SUN-CREW-LIVES-01
+    if (state.romance.amara_tomas && lastPrivateHour() !== "amara_tomas") p += ` He and Amara asked you to stay one night, and you said yes out loud.`;
     p += lastHour("tomas", "his");
     out.push(p);
   }
@@ -1846,7 +1858,7 @@ function crewEpilogues() {
     else if (state.promises.sela === "broken") p += ` When frightened people wanted her job taken away from her, you let them have it.`;
     if (f.said_place && !dead("sela")) p += ` When she says the names for the ship, there is one place in it that is only yours.`; // SUN-LAST-DAY-01
     if (state.romance.sela) p += ` She chose you, and she didn't ask anybody what they thought.`;
-    else if (hasMark("sela", "held_only")) p += ` You sat with her while she said the names, and only that.`;
+    else if (hasMark("sela", "held_only")) p += ` You sat with her one evening, as her friend, and only that.`;
     else if (hasMark("sela", "declined")) p += ` She asked you once, in complete sentences; you said no.`;
     p += dateRemainsLine("sela") + closeRemainsLine("sela") + quarrelRemainsLine("sela") + homeRemainsLine("sela") + bathRemainsLine("sela");
     p += livesRemainsLine("sela"); // SUN-CREW-LIVES-02
@@ -1911,18 +1923,19 @@ function eveningSpent() { return eveningCounted() && privateHours() > state.flag
 function eveningFirst(who) {
   return romanceOpen(who) && !(who !== "lena" && state.dying[who]) && !(who === "amara" && state.flags.breath_answer === "garden");
 }
-// Who would open it again. Lena's price is the last treatment, and that is settled before the corridor's evenings begin.
+// Who would open it again. Lena's price is the last treatment. In an older save that was settled before the corridor's evenings began.
 function eveningAgain(who) {
   if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
   if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
-  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
+  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro") && !eventOrderDrawn("act1"))) return false; // SUN-DATE-FIRST-01: her first night comes later now, so her second does too
   if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
   if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
   return !(who === "amara" && bayBare());
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
-  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
+  // SUN-DATE-FIRST-01: nor while she's expecting you by herself, after the two of you have been out.
+  return isAlive("amara") && isAlive("tomas") && !(courted("amara") && eveningFirst("amara")) && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
 }
 
 

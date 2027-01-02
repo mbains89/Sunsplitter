@@ -30,7 +30,7 @@ const RELAY_LETTERS = {
     does: `Mira takes hers back to her bench. An hour later you hear her say to nobody, very quietly, "I know I was."`
   },
   amara: {
-    paper: `To A. Vale, from the house next door: "I've watered the front. That key you gave me doesn't turn, so I've been going over the wall, at my age. Come home and mend your own door."`,
+    paper: `To A. Vale, from the house next door: "I've watered your pots. That key you gave me doesn't turn, so I've been going over the roof, at my age. Come home and mend your own door."`,
     does: `Amara laughs so hard that she has to sit down. Then she isn't laughing. "Lift it and lean," she tells the page. "I told you. You've to lift it, and lean."`
   },
   tomas: {
@@ -48,7 +48,7 @@ const relayReaders = () => Object.keys(RELAY_LETTERS).filter(isAlive);
 function courseEndingLine() {
   const f = state.flags, lines = [];
   if (!turnMet("tender") && (f.tender === "signed" || f.tender === "rourke")) lines.push(`Somewhere ${f.turn_stop ? "in front of" : "behind"} you, a tender with nothing left to deliver is on its way back to a depot, on time.`);
-  if (isAlive("lena") && (f.relay === "given" || f.relay === "opened")) lines.push(`There has never been a day on this ship when it mattered that it was Thursday. Lena covers it anyway.`);
+  if (isAlive("lena") && (f.relay === "given" || f.relay === "opened")) lines.push(`There is no ward left for anybody to cover on a Thursday. Lena covers it anyway.`);
   else if (f.relay === "held") lines.push(isAlive("lena") ? `There is a letter for Lena in your desk. You have moved it twice, to other drawers.` : `There is a letter for Lena in your desk. You never found the day for it.`);
   else if (f.relay === "left" && !turnMet("relay")) lines.push(`The buoy will have stopped blinking a long time ago. It still has everybody's mail in it.`);
   if (f.relay_sela && isAlive("sela")) lines.push(`Sela has a letter. It is from you, and it is one page long. She has never said what she thinks of it, and she has read it until the folds are soft.`);
@@ -61,13 +61,11 @@ registerScenes({
   stop_tender: {
     image: "images/debris_field_3.jpg",
     text: () => {
-      let t = `It is a fuel tender, the kind that never had a crew. It is as big as a house, and most of it is tank. The word NINE is painted down the side in letters taller than you are.
+      let t = `It is a fuel tender, the kind that never had a crew. The word NINE is painted down the side. It left the pads on time, because nobody had told it not to, and it has been trying to make its delivery ever since.
 
-It left the pads on time. On that day everything else went late, or didn't go. This went at six minutes past the hour, because nobody had told it not to, and it has been trying to make its delivery ever since.
-
-The ship's radio clicks on by itself. "Good morning," says the tender. It has a cheerful voice, and somebody recorded it a long time ago. "I have a delivery for the docking ring. For the attention of: M. Rourke. Please sign."`;
+The ship's radio clicks on by itself. "Good morning," says the tender. "I have a delivery for the docking ring. For the attention of: M. Rourke. Please sign."`;
       if (isAlive("elias")) t += `\n\n"He'd have made it wait," Elias says. "He made everything wait until he'd read the form."`;
-      if (isAlive("mira")) t += `\n\n"It won't open the valve without a signature," says Mira. "I could ask it with a saw. We'd lose what's in the tank, and keep whatever is in the walls."`;
+      if (isAlive("mira")) t += `\n\n"It won't open the valve without a signature," says Mira. "Or there's a saw. We'd lose what's in the tank, and keep whatever is in the walls."`;
       else t += `\n\nIt won't open the valve without a signature. The other way in is a saw. That would lose what is in the tank, and keep whatever is in the walls.`;
       return t;
     },

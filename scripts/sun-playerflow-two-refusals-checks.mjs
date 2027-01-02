@@ -62,7 +62,7 @@ assert.deepEqual(Object.keys(out.pupils), ["sela", "amara", "tomas", "jiro", "ve
 
 const played = run(`
   const wrong = [], met = { clock: 0, no: 0, annex: 0, beans: 0 };
-  for (let seed = 1; seed <= 70; seed++) {
+  for (let seed = 1; seed <= 100; seed++) {
     const rnd = seededRandom(seed * 7001);
     cancelCinematic(); localStorage.clear(); resetRunState(); document.getElementById("ending-title").textContent = ""; Math.random = rnd; beginFreshCampaign({ persist: false }); state.flags.telling = "b"; delete state.flags.round; cancelCinematic();
     for (let i = 0; i < 700 && !document.getElementById("ending-title").textContent; i++) {
@@ -78,4 +78,4 @@ const played = run(`
   return { wrong, met };`);
 assert.deepEqual(played.wrong, []);
 assert.ok(played.met.no >= 5 && played.met.beans >= 5, JSON.stringify(played.met));
-console.log(`SUN-TWO-REFUSALS-01 PASS — six answers and two deaths, each told; in 70 whole runs ${JSON.stringify(played.met)}.`);
+console.log(`SUN-TWO-REFUSALS-01 PASS — six answers and two deaths, each told; in 100 whole runs ${JSON.stringify(played.met)}.`);

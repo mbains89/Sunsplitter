@@ -57,7 +57,9 @@ registerScenes({
         opts.push({ text: "Ask Mira for a quiet favor. She has parts that nobody else can get at.", next: "favor_mira", alive: "mira" });
       }
       // 0.23.3: close private hours into debt_notice so recovery spine (Tomas/Jiro + vault face) is reachable
-      opts.push({ text: "That's enough for one night. Go back to work.", next: "debt_notice" });
+      const waits = ["mira", "amara", "sela", "lena"].find(pursuitTonight);
+      const enough = { mira: { said_enough: "mira" }, amara: { said_enough: "amara" }, sela: { said_enough: "sela" }, lena: { said_enough: "lena" } }[waits]; // who'd have had you back, src/small-answers.js
+      opts.push({ text: "That's enough for one night. Go back to work.", next: "debt_notice", ...(enough ? { flag: enough } : {}) });
       return opts;
     }
   },
@@ -90,7 +92,7 @@ There's a pencil behind her ear. She has been standing on a steel deck in her ba
 
 She says it up at the ceiling, quite clearly, in the voice that she uses for a pressure test. The time. The date. Your name, and hers. "Commander's mouth," says Mira. "Left breast. Good. Moving down." You move down. "Stomach. Inside of the thigh. The Commander is going the long way round, and I'd like that noted." Then you stop going the long way round, and the next entry's only a breath. She tries again. She gets as far as the time.
 
-It isn't like the first night. Nobody's angry, and there's nobody to be quiet for. When she has had all that she can stand of your mouth she hauls you up by the ears, and puts you on your back, and gets on top of you. She takes you in an inch at a time with her eyes open, looking straight down at you, and it's the looking that nearly finishes you. The drive comes up through the deck into both of you. She rocks on it, and on you, slowly, and then not slowly, with her hands braced on your chest and the sweat running down between her breasts. She makes the ship one more entry, at the very end, a good deal louder than the others. It's just your name.
+It isn't like the first time. Nobody's angry, and there's nobody to be quiet for. When she has had all that she can stand of your mouth she hauls you up by the ears, and puts you on your back, and gets on top of you. She takes you in an inch at a time with her eyes open, looking straight down at you, and it's the looking that nearly finishes you. The drive comes up through the deck into both of you. She rocks on it, and on you, slowly, and then not slowly, with her hands braced on your chest and the sweat running down between her breasts. She makes the ship one more entry, at the very end, a good deal louder than the others. It's just your name.
 
 Then she lies flat out across the sheets, and grins at the ceiling. "End of entry," says Mira.\n\n`;
       if (state.flags.pursuit_mira_cost === "disclosed") {

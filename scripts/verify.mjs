@@ -383,6 +383,28 @@ function validatorChecks(runtime) {
       errors.push(`validator missed injected Vess ${expected}`);
     }
   }
+  // Scenes that are broken in one way each: the validator names each of them, as an error.
+  const missed = runtime.evaluate(`(() => {
+    const button = more => ({ text: "A scene.", choices: [{ text: "Go on", next: "wake", ...more }] });
+    const broken = {
+      "choices threw": { text: "A scene.", get choices() { throw new Error("broken on purpose"); } },
+      "no choices": { text: "A scene.", choices: [] },
+      'effects "hull"': button({ effects: { hull: -5 } }),
+      'affinity "bob"': button({ affinity: { bob: 5 } }),
+      'trust "bob"': button({ trust: { bob: 5 } }),
+      'alive "bob"': button({ alive: "bob" }),
+      'aliveAll "bob"': button({ aliveAll: ["lena", "bob"] }),
+      'aliveAny "bob"': button({ aliveAny: ["lena", "bob"] })
+    };
+    const whats = Object.keys(broken), said = console.error;
+    console.error = () => {};
+    try {
+      whats.forEach((what, i) => { scenes["broken_scene_" + i] = broken[what]; });
+      const found = window.validateSunsplitter().errors;
+      return whats.filter((what, i) => !found.some(error => error.startsWith("broken_scene_" + i + ": ") && error.includes(what)));
+    } finally { whats.forEach((_, i) => { delete scenes["broken_scene_" + i]; }); console.error = said; }
+  })()`);
+  errors.push(...Array.from(missed, what => `validator missed a broken scene: ${what}`));
   return { errors, result };
 }
 
@@ -404,6 +426,7 @@ function releasePostureChecks() {
   if (!status.includes("`version_integrity: NOT_CERTIFIED`")) errors.push("STATUS integrity state is not NOT_CERTIFIED");
   if (!status.includes("PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT")) errors.push("STATUS art posture missing");
   for (const token of ["L-025 — LOCKED", "L-026 — LOCKED", "L-027 — LOCKED", "L-028 — DEFERRED"]) if (!status.includes(token)) errors.push(`STATUS missing ${token}`);
+  if (status.length > 16000) errors.push(`STATUS is ${status.length} characters long: take out the rows of a version that is on main already (git keeps them) and name the commit that holds them`);
   // Without this line every push to GitHub would put the site live.
   if (!readFileSync(resolve(ROOT, "netlify.toml"), "utf8").includes('ignore = "exit 0"')) errors.push("netlify.toml lost its ignore line");
   return errors;

@@ -88,7 +88,7 @@ const ENDING_TOLD = {
   remains_vess: [`and she still kept the list of everybody who was lost on Dawnbreak, in order.`, `and she could say the name of everybody who was lost on Dawnbreak, in order, without the list.`, `and her list of everybody who was lost on Dawnbreak had nobody left off it.`],
   remains_fuel: [`Getting her aboard used up fuel that the ship still misses.`, `It took fuel to get her aboard, and nobody has said that it wasn't worth it.`, `You burned fuel to fetch her that you'd meant for something else.`],
   remains_lamp: [`She and Elias kept a lamp on. She never found the form for it.`, `There was a lamp that she and Elias kept lit, and neither of them ever wrote down why.`, `She and Elias shared a lamp, and it was always on.`],
-  remains_circles: [`She was given twenty-three circles to paint, and nobody told her what they were for.`, `She painted twenty-three circles because she was asked to, and she was never told why.`, `Somebody gave her twenty-three circles to paint, and never gave her the reason.`],
+  remains_circles: [`She was given twenty-three circles to paint, and she had to find out for herself what they were for.`, `She was painting twenty-three circles because she was asked to, and the people who asked had never told her why.`, `Somebody gave her twenty-three circles to paint, and left her to find the reason.`],
   remains_blessing: [`She has written the blessing a new beginning, and now it says NOT THE LINE TO THE CHILDREN, down the side.`, `She has changed the first lines of the blessing, and down the side she has put NOT THE LINE TO THE CHILDREN.`,
     `The blessing begins her way now, and it says NOT THE LINE TO THE CHILDREN down the side.`],
   remains_hour_hers: [`The last private hour of the run was hers.`, `You spent the last free hour of the run with her.`, `When there was one free hour left, you gave it to her.`],
@@ -125,7 +125,7 @@ const CLOSING_BACK_AGAIN = {
   mira: `Mira has brought a wrench. You look at it. "I wanted something to hold," she says. Then she gives it to somebody else, and takes your hand.`,
   tomas: `Tomas has laid the table. Nobody is going to sit down at it for an hour yet. "It's so that there's something to come back to," he tells you. He has got hold of the back of your jacket.`,
   amara: `Amara is humming, and she doesn't know that she is. You lean against her, and she stops. "Don't mind me, love," she says. "I'm only frightened."`,
-  jiro: `Jiro has given somebody else the plot to hold. He hasn't let go of it since the turn. "If it's wrong now, it's only wrong," he says. He moves up, so that you can see too.`,
+  jiro: `Jiro has given somebody else the plot to hold. He hadn't let go of it since the turn. "If it's wrong now, it's only wrong," he says. He moves up, so that you can see too.`,
   sela: `There is yellow paint on two of Sela's fingers, and now there is some on your sleeve. She has left the lamp behind. "I would like to see this one without it," she says.`,
   vess: `Vess has her log open on her knee. She has written down the time, and she has left the next line empty. "You do it," she says, and she gives you the pencil.`
 };

@@ -12,13 +12,13 @@ registerScenes({
     text: () => {
       // SUN-CRISIS-PEOPLE-01: the crisis is met by the people breathing it. Each voice only while alive.
       let t = `The air is turning. You can taste it now, sweet, like fruit left in a locker. ${nearlyAlone() ? "You've started" : "People have started"} taking the ladders slowly.\n\n`;
-      if (isAlive("mira")) t += `Mira has drawn the pipes on the deck, in chalk.\n\nMira: The film's from here to here. Don't stand on it. We can kill it, or scrape it, or breathe less. It won't stop by itself.\n\n`;
-      if (isAlive("lena")) t += nearlyAlone() ? `Lena: You lay down in the middle of a shift and called it tired. It isn't tired. Don't tell me that you're fine.\n\n` : `Lena: People are lying down in the middle of a shift and calling it tired. It isn't tired. If one more of them tells me that they're fine, I'll scream, and that's air as well.\n\n`;
+      if (isAlive("mira")) t += `Mira: I've drawn the pipes on the deck, in chalk. Don't stand on them. We can kill the film, or scrape it, or breathe less.\n\n`;
+      if (isAlive("lena")) t += nearlyAlone() ? `Lena: You lay down in the middle of a shift and called it tired. It isn't tired.\n\n` : `Lena: People are calling it tired. It isn't tired. If one more of them tells me that they're fine, I'll scream, and that's air as well.\n\n`;
       // SUN-WEAK-SCENES-01: some of the people breathing it have breathed bad air before
       const ring = state.flags.ring;
       if (["mask_sela", "mask_amara"].includes(ring)) t += `Your chest hasn't been the same since the lower ring, and it doesn't like this at all.\n\n`;
       else if (ring === "mask_kept" && isAlive("sela")) t += `Sela's cough is back. She does it into her sleeve, and looks to see where you are.\n\n`;
-      else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring. ${nearlyAlone() ? "Today you're doing it too." : "Today other people are doing it too."}\n\n`;
+      else if (["sela", "amara", "both"].includes(ring) && isAlive("amara")) t += `Amara has stood next to the door, in every room, since the lower ring.\n\n`;
       t += crisisWayLines("breath"); // SUN-CRISIS-BRANCHES-01
       t += `${isAlive("lena") ? `Lena: ` : isAlive("mira") ? `Mira: ` : ``}Nobody has to be put out of the lock. Not yet. So how do we clean the air?`;
       return t;
@@ -63,19 +63,15 @@ registerScenes({
       state.flags.breath_answer = "racks";
     },
     text: () => {
-      let t = `The racks weren't built to be emptied by hand. Every cylinder is about as long as your forearm. Every one has a number on it, and there's a space next to the number, on the manifest, for a name.\n\n`;
+      let t = `The sterile filters go into the air loop, and the cold stock goes in after them, one cylinder at a time. The slime in the pipes begins to die back.\n\n`;
       if (isAlive("sela")) t += `Sela stands at the hatch while they go by, and reads out the ones that have names. It takes her most of an hour. Nobody asks her to hurry.\n\n`;
-      t += `The sterile filters go into the air loop, and the cold stock goes in after them, one cylinder at a time. The slime in the pipes begins to die back.\n\n`;
-      // SUN-BLEAK-ENDING-HONESTY-01: "came through whole" only while the embryos were at full viability
-      // before this choice's -12 (embryos cap at 100, effects are unscaled). This is the embryo vault; the
-      // germplasm vault is named apart wherever it is meant (#556).
       t += state.embryos + 12 >= 100
         ? `One hundred forty thousand and six becomes a smaller number. No one can say now that the vault came through whole.`
         : `One hundred forty thousand and six becomes a smaller number. Viability had already fallen; now whole racks are gone.`;
       // SUN-WEAKEST-TEN-02: with no Sela there, somebody has carried the rest, and can't carry this one.
       const who = !isAlive("sela") && ["tomas", "amara", "elias", "mira", "lena", "jiro", "vess"].find(isAlive);
       if (isAlive("sela")) t += `\n\nThere's one left. Sela hasn't read it out. She's holding it in both arms, and she's looking at you.`;
-      if (who) t += `\n\n${crewFirstName(who)} has carried every one of them but the last, and has put that one down again on the deck. "It's got a name," says ${crewFirstName(who)}. "I read it. I shouldn't have read it. Could it be you?"`;
+      if (who) t += `\n\n${crewFirstName(who)} has carried every one of them but the last. "It's got a name," says ${crewFirstName(who)}. "I shouldn't have read it. Could it be you?"`;
       return t;
     },
     get choices() { const sela = isAlive("sela"), name = !sela && visibleLivingCrewCount() > 0; return [
@@ -105,11 +101,11 @@ registerScenes({
     text: () => {
       if (nearlyAlone()) { // SUN-STORY-BIBLE-01: nobody to send
         const name = lastOneName();
-        return `You go in head first, in a suit, with a scraper made out of a tray rail. The trunks are sixty centimeters across. ${name ? `${name} is in the next one. You can hear each other the whole way along: a scrape, a stop, somebody coughing inside a helmet, a scrape.` : `You can hear yourself the whole way along: a scrape, a stop, a cough inside the helmet, a scrape.`}\n\nFour hours in, the air behind you starts to move, and all it smells of is cold.\n\nIt's clear as far as frame nine. Frame ten is still foul, and your hands won't close anymore.`;
+        return `You go in head first, in a suit, with a scraper made out of a tray rail. ${name ? `${name} is in the next one. You can hear each other the whole way along: a scrape, a stop, somebody coughing inside a helmet.` : `You can hear yourself the whole way along: a scrape, a stop, a cough inside the helmet.`}\n\nFour hours in, the air behind you starts to move, and all it smells of is cold. It's clear as far as frame nine. Frame ten is still foul, and your hands won't close anymore.`;
       }
-      let t = `They go in head first, in suits, with scrapers made out of tray rails. The trunks are sixty centimeters across. You can follow the work along the corridor by ear: a scrape, a stop, somebody coughing inside a helmet, a scrape.\n\n`;
+      let t = `They go in head first, in suits, with scrapers made out of tray rails. You can follow the work along the corridor by ear: a scrape, a stop, somebody coughing inside a helmet.\n\n`;
       t += `Four hours in, the grille over your head breathes out, and all it smells of is cold.\n\n`;
-      if (isAlive("elias")) t += `Elias has the front of the line. He comes on the suit channel. "Clear to frame nine," he says. "Ten's foul. My hands won't close. I can't do ten."\n\n`;
+      if (isAlive("elias")) t += `Elias has the front of the line. "Clear to frame nine," he says. "Ten's foul. My hands won't close. I can't do ten."\n\n`;
       else t += `The suit channel says that it is clear as far as frame nine. Frame ten is still foul. Whoever is at the front can't close their hands anymore.\n\n`;
       t += `Nobody has asked who chose the names. They all know.`;
       return t;
@@ -119,7 +115,7 @@ registerScenes({
         text: nearlyAlone() ? "Come out. Log the exposure." : "Pull them out, and write down who went.", flag: nearlyAlone() ? {} : { said_work: "pulled" }, // with nobody else in the trunks there is nobody to come back to it
         next: "breath_after",
         effects: { cohesion: -5, integrity: -1 }, trust: { lena: 5, tomas: 4 },
-        reply: nearlyAlone() ? [`You come out with one frame still to do. It all goes on the exposure log, with every minute.`] : [`You call the suits back with one frame still to do. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "Logged exposure I can treat," she says. "Unlogged, it's just people coughing in the dark."` }]
+        reply: nearlyAlone() ? [`You come out with one frame still to do. It all goes on the exposure log, with every minute.`] : [`You call the suits back with one frame still to do. Every name goes on the exposure log, with every minute, where anyone can read who was sent.`, { who: "lena", text: `Lena opens a chart for each name on it. "If it's logged, I can treat it," she says. "If it isn't, I have to go round asking who's been coughing."` }]
       },
       {
         text: "Shut off the foul one. Nobody else goes in.", flag: nearlyAlone() ? {} : { said_work: "sealed" },
@@ -139,12 +135,11 @@ registerScenes({
       state.flags.breath_answer = "garden";
     },
     text: () => {
-      let t = `Amara doesn't look at you while she cuts the old plants down. She does the oldest ones first, and she does them with her own knife.\n\n`;
-      t += `"These were to be the first thing planted, wherever we got to," she says. "Now they're a filter, the creatures."\n\n`;
+      let t = `Amara doesn't look at you while she cuts the old plants down, with her own knife. "These were to be the first thing planted, wherever we got to," she says. "Now they're a filter, the creatures."\n\n`;
       // SUN-ROMANCE-ARC-04 (L-050): the private debt lands inside the hard decision. Text only.
-      if (state.romance.amara && state.flags.amara_vent_delayed) t += `Amara: I kept roots alive on your name once, love, and the ship paid for it on the board. This is the roots paying it back. Don't you go feeling even.\n\n`;
-      else if (state.romance.amara) t += `Amara: Don't stand there owing me, love. Stand there breathing.\n\n`;
-      t += `It's loud. Nobody had told you that it would be loud. There are the blowers, and there are the stems going through the grille. Half the bay's a brown mat already, and the air has begun to turn. The ration boards aren't going to get over it.`;
+      if (state.romance.amara && state.flags.amara_vent_delayed) t += `Amara: You held a vent for these roots once, love, and the whole ship went short for it. This is the roots paying it back. Don't think that settles you and me.\n\n`;
+      else if (state.romance.amara) t += `Amara: You owe me nothing, love. Stand there breathing, and don't be annoying me.\n\n`;
+      t += `It's loud. Nobody had told you that it would be loud. Half the bay's a brown mat already, and the air has begun to turn. The ration boards aren't going to get over it.`;
       return t;
     },
     choices: [
@@ -165,7 +160,7 @@ registerScenes({
     text: () => {
       let t = `Lena sets the doses herself. The weakest lungs go under first.\n\n`;
       if (isAlive("jiro")) t += `Jiro asks for the interval before he asks for the dose. "Nine hours," Lena tells him. "Then I'll want a fix when I wake," he says, and he lies down as if it were an appointment.\n\n`;
-      t += `${visibleLivingCrewCount() > 2 ? "One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count." : "The talk in the medbay stops. What is left is one person breathing, slow, on a count."} She stays awake to watch the margins.\n\n`;
+      t += `${visibleLivingCrewCount() > 2 ? "One at a time the voices in the medbay stop. What is left is breathing, slow, all of it on the same count." : "The talk in the medbay stops. What is left is one person breathing, slow, on a count."}\n\n`;
       t += `"I won't sleep until the loop is stable," she says. "If the numbers drift, I correct. If I drift, hit me."`;
       return t;
     },
@@ -198,9 +193,9 @@ registerScenes({
       // SUN-PROMISE-BREATH-01: one Tomas line per outcome; the break line is the promise's quote-back on
       // this path (the Custody quote-back is in custody_after, so a run renders at most one of them).
       if (state.promises.tomas === "broken" && state.flags.breath_answer === "trunks" && isAlive("tomas"))
-        t += `Tomas has the trunk roster in his hand, every name on it. "You said: if the vault and the living need the same mercy, the living get it. The racks were on that board. I counted them into the trunks and out again, Commander. Same names. Not the same lungs."\n\n`;
+        t += `Tomas has the trunk roster in his hand. "You said: if the vault and the living need the same mercy, the living get it. The racks were on that board. I counted them into the trunks and out again, Commander. Same names. Not the same lungs."\n\n`;
       else if (state.promises.tomas === "kept" && state.flags.breath_answer !== "trunks" && isAlive("tomas"))
-        t += `Tomas reads the shift board twice, names, not numbers. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : state.flags.breath_answer === "hearing" ? BEFORE.bench.breath.kept : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
+        t += `Tomas reads the shift board twice. ${state.flags.breath_answer === "alone" ? "There is one name against the trunks, and it isn't one of theirs." : state.flags.breath_answer === "hearing" ? BEFORE.bench.breath.kept : "Nobody on it went into the trunks."} "Whatever it cost instead," he says, "put me down for a share."\n\n`;
       t += pressAfterLine(); // SUN-UNDER-PRESSURE-01
       t += postsAfterLine(); // SUN-POSTS-01
       if (nearlyAlone()) return t + (state.flags.breath_answer === "trunks" ? `You stop halfway up a ladder, and wait, and go on.` : `You run up a ladder, just because you can.`);

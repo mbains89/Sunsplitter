@@ -120,7 +120,7 @@ You've agreed on it. There won't be any words. One tap is more of that. Two is s
 
 You can hear how hard she finds it. She breathes in to say something, and she lets it out again. Then her hands come up out of the water and go over your face, all of it, like somebody reading a label in a power cut. You do the same to her. Her eyes are shut, although it wouldn't make any difference. When she kisses you it goes on for a long while, because there's nobody to say what it's like.
 
-You sit on the steps, and she sits astride you, with the water round her waist. You learn her by taps. There's one when you kiss her neck. There's one for her shoulder. When you get your mouth to her breast there are a whole row of them, one after another, in case you hadn't heard. Then there are two, and she takes hold of your hand, and puts it where she would rather have it. She moves against it. You can feel her shaking, and some of it is that she's dying to tell somebody.
+You sit on the steps, and she sits astride you, with the water round her waist. You learn her by taps. There's one when you kiss her neck. There's one for her shoulder. When you get your mouth to her breast there's a whole row of them, one after another, in case you hadn't heard. Then there are two, and she takes hold of your hand, and puts it where she would rather have it. She moves against it. You can feel her shaking, and some of it is that she's dying to tell somebody.
 
 When she takes you into her she stops dead, and so do you. You can hear the drips coming off her elbows. Then there's one tap, right in the middle of your back.
 

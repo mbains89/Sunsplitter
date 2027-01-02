@@ -1,16 +1,43 @@
 # Sunsplitter — Current Status
 
-`schema_version: 3`
-`updated_utc: 2026-12-28`
+`schema_version: 4`
+`updated_utc: 2027-01-02`
 `work_branch: version/0.30.1-main-reconcile-ci.1`
-`work_branch_tip: the merge of the PR that carries this line (SUN-SAY-HOW-01); rows below run through it`
-`main_sha: 718a184 (close-out PR #625, 2026-12-22, lane through 6f6573e; NOT_CERTIFIED)`
-`source_main_sha: 8d23109b63b844e0703fb36643f14b91b8800c90`
-`netlify_production: deploy 6b2a10adfeb53a8d4d1d3f3a · commit 718a184 (PR #625, 2026-12-22) · rollback 6b2a06eec148b2adebdf7cce (commit 3c17465)`
 
-This is the live page: where the work branch is, what landed, what is open, and the single next action. Process is in `/AGENTS.md` (contract v2), dispositions are in `LOCKS.md`, and approved scope and order are in `ROADMAP.md`. Vocabulary follows ROADMAP §1. **LANDED ON VERSION LANE** means merge-committed into the work branch. It is not on `main` and not certified.
+One short page: what is live, what is frozen, what comes next, and where to look. Process is in `/AGENTS.md`, decisions are in `LOCKS.md`, approved scope and order are in `ROADMAP.md`.
 
-## Release and authority state
+## Live now
+
+- https://sunsplitter.netlify.app shows **close-out .55**: `main` at `2744ae7c` (PR #1084), Netlify deploy `6b382c1c02049d7523ea0ca3`.
+- To go back one version: .54, `main` at `e2a4c1aa`, deploy `6b3804aa9d1e9cbe932a890a`.
+- The live site changes only on Manraj's typed yes, each time.
+
+## Frozen: the next live update
+
+- **Close-out .56**, PR #1172, head `a89dbe83`: the work branch at `4185f6c9`. Nothing more goes into it. Only a fault that Manraj's own run finds changes it, on a branch from that commit, as the close-out after it.
+- It waits for Manraj: a run of their own on the iPhone, a typed yes, and who uploads it.
+
+## Next
+
+1. Manraj's run, then .56 goes live.
+2. Three strangers play it. Until they have, no new emergencies, hangouts, dates, side stories or people go in (Manraj, 2027-01-01). Fixes and chapters go on.
+3. Waiting for them, as open pull requests: #1159 (love scenes), #1128 and #1145 (hangouts), #1136 and #1139 (emergencies), #1141 (second chapters), #1160 (the living crew), #1137 (Nico and Gabriel, a trial). #1157 (six quiet moments by thumb) waits for Manraj to try it.
+
+## Merged since the frozen version
+
+Finished work goes into the work branch and waits here for the update after .56. One row for each pull request, in one or two sentences. When a close-out is made, its rows go: git keeps them.
+
+| PR | Ticket | Player-visible change |
+|---|---|---|
+| this PR | SUN-SHORT-STATUS-01 | **No new lock.** Nothing the player sees. This page is one short page again, and `verify` says so when it grows past 16,000 characters |
+
+## Where to look
+
+- Every row from PR 891 to 1171, the old open points and decisions 1 to 38, word for word: [this page at 4185f6c9](https://github.com/mbains89/sunsplitter/blob/4185f6c97dc683e18b3a3cc4c46da270621fa23a/artifacts/PROJECT_STATUS.md). "STATUS decision 27" in another document means the list there. Questions marked open there are still unruled.
+- Rows from PR 434 to 889: [in git's history too](https://github.com/mbains89/sunsplitter/blob/779c000eeda7c6fff19c0af218b0ce8a622b32d8/artifacts/archive/STATUS_ROWS_434_TO_889.md).
+- What each close-out brought: the pull requests from `version/0.30.1-main-closeout.*` into `main`.
+
+## Release state
 
 `last_certified_baseline_label: 0.28.1d`
 `version_integrity: NOT_CERTIFIED`
@@ -18,9 +45,6 @@ This is the live page: where the work branch is, what landed, what is open, and 
 `release_artifact: none authorized`
 `deployment: none authorized`
 `sequential_gate_closure: none credited from 0.28.2 onward`
-`pc_readiness_0_36: tip-named pack closed-for-FEED (NOT certified; 0.36 PAINT; last certified 0.28.1d)`
-`pc_readiness_0_36_bot_evidence: docs/SUN_036_BROWSER_EVIDENCE.md — candidate evidence for the ROADMAP §11 exit; not an exit`
-`browser_bot_latest: 73b8901 (SUN-NUDITY-FILTER-01, the build PR #574 lands), 2026-11-24 — 8/8 runs reached an ending, 0 findings. Six chaos runs with the nudity setting on (3 desktop/mouse, 3 iPhone 13/touch; 120 reloads plus Continue): a listed picture was on screen and covered at 51 screen samples, none bare. Two phone/keys runs with it off: nothing covered. Before that: 6d44217 (after #570), 7/7 chaos runs, 0 findings.`
 
 - `main` is `718a184`, the close-out of the lane through `6f6573e` (PR #625). It followed `3c17465`, the close-out through `57315ba` (PR #622), and `e4e3ef7`, the close-out through `fcf9506` (PR #617). All three were on 2026-12-22, under Manraj's go that day ("you can merge to main", and yes to merging finished work to `main` as it passes checks). The one before was `e5a71fc` (PR #492, 2026-11-05). The `main` gates passing is evidence, not certification. `source_main_sha` above stays the lane's starting point.
 - **Netlify production follows the work branch, on Manraj's go.** On 2026-12-22 he asked for the live site to be brought to the latest version, and then for it to be updated each time finished work merges. The deploy that day is `6b29f58d188463421c8acd9e`, from work-branch commit `f064b9f`; to roll back, restore `6ab363f139fc952b12339989` (commit `0e7535d`, 2026-09-23). Later deploys of the same night are listed in Netlify. A deploy is not a release or a certification.
@@ -367,5 +391,8 @@ L-020 through L-024 remain ruled.
 ## Next action
 
 **Lead:** the development plan's next features; the next engine-split move (reveal); a close-out to `main` and a site update after each batch (approved 2026-12-22). **Manraj:** finish the playtest (gate 1, first half; the last build sent is `playtest-5c4b1ed`) and say when the notes are complete; reverse any of the seven story calls in decision 37 he disagrees with; name the gate-1 stranger (D10).
+- No tag, GitHub Release or certification without Manraj's word. A site update is none of these. `VERSION.md` is paint, not certification.
+- Current art is **PRESENT / UNRECONCILED / NO INTEGRATION OR RELEASE CREDIT**: a picture in the repository implies no approval, publication right or release credit.
+- **L-025 — LOCKED**, **L-026 — LOCKED**, **L-027 — LOCKED**, **L-028 — DEFERRED**: the words are in `LOCKS.md`. L-020 to L-024 remain ruled.
 
 <!-- STATUS_COMPLETE -->

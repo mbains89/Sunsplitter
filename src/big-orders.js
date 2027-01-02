@@ -111,7 +111,7 @@ const SLATE_PRICES = {}, SLATE_FREE = {};
 function slatePrice(effects, had) { return !effects || Object.keys(effects).some(key => had[key] + effects[key] < 0) ? SLATE_FREE : SLATE_PRICES[JSON.stringify(effects)] ||= effects; }
 
 // SUN-FAIR-NUMBERS-01: there are only two or three answers at the vault, so a crew with nothing left to give doesn't shut one of them: it takes what there is.
-const spares = (id, choice) => id === "vault_sacrifice" && (choice.flag || {}).vault_sacrifice === "future";
+const spares = (id, choice) => id === "vault_sacrifice" && (choice.flag || {}).vault_sacrifice === "future" || (choice.flag || {}).green_end === "pan";
 
 // A screen's buttons, with the numbers that this run plays by. Whatever isn't an order is talk: it keeps its answers, its trust and its closeness,
 // and moves no ship number. Embryos stay as the scene has them.
@@ -154,7 +154,7 @@ const SETTLED = {
   rourke_stop: { take: 1, told: () => [`Lena's hands stop. Rourke makes one small sound, and it isn't a word. After that you can hear the lamp.`, `She writes on his chart: TREATMENT STOPPED, BY ORDER, and the time. You've gone to see to the others before anybody has closed his eyes.`] },
   rourke_try: { take: 0, told: () => [`It takes forty-three minutes, and Rourke dies anyway. Half of what was on the shelf has gone with him. You thank Lena for trying.`, `Lena: Don't thank me. I'm putting him down as tried, though. I'm not putting him down as wasted.`] },
   priority_repairs: { take: 1, next: "crew_walk", told: () => [`You put Mira and Amara on the hull and the life support. Neither of them had ever mended a hull.`, `Elias: That'll hold a month. Then what?`, `Amara: Then we've had a month, love. Hold the torch.`] },
-  priority_ration: { take: 1, next: "crew_walk", told: () => [`At supper you're served last. Everybody looks into your bowl. It's half full, like theirs, and after that they start to eat.`, `Lena: If anybody goes without to be noble, I want the name. That isn't kindness. That's a second patient.`] },
+  priority_ration: { take: 1, next: "crew_walk", told: () => [`At supper you're served last. Everybody looks into your bowl. It's half full, like theirs, and after that they start to eat.`, `Lena: If anybody goes without to be noble, I want the name. I'll feed them myself, with a spoon.`] },
   priority_planet: { take: 0, next: "crew_walk", told: () => [`You ask Mira to find you somewhere to go, anywhere at all. It takes her nine hours.`, `Mira: I have one. It's a planet, and it hasn't got a star. Fourteen months, if I ever get you any thrust. Jiro's the navigator. He'd have given you the hour, if we knew where he was.`, `Elias: I've had worse postings.`, `Mira: Name one.`, `You set the course. Elias thinks about it for the rest of the meeting.`] },
   lead_together: { take: 0, next: () => state.flags.early_side === "evening" ? "competence_watch" : "power_crisis", told: () => [`You say it at supper, to everybody at once: you're all in this together, and nobody here gets ruled by fear. The table was built for forty, and people sit as far apart as they can get.`, `Elias: Together. Is that an order?`, `You tell him that it is. He picks up his plate and moves three places nearer.`] },
   lead_hard: { take: 0, told: () => [`You put up six rules by the galley. By the next shift people keep all six, and it's very quiet at meals.`, `Somebody has added a seventh in pencil. It says PLEASE.`] },

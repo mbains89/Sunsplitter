@@ -130,7 +130,7 @@ It's one in the morning. You can't sleep for it, and when you get there it turns
       if (jiro) who.push(`"It's one every four seconds," says Jiro. "That's twenty-one thousand, six hundred a day. I've been lying there."`);
       return `${open}
 
-${who.join(" ")}
+${who.join("\n\n")}
 
 Everybody listens to it for a minute. That's fifteen.
 
@@ -294,23 +294,15 @@ ${state.flags.tap_over === "told" ? `Mira: I wanted to see what you'd do if ther
     onEnter: () => bandStart("rob"),
     get text() {
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro");
-      const open = toldAgain() ? `Elias shuts your hatch behind him, and he checks that it's shut, and then he looks under your bunk.
+      const open = toldAgain() ? `Elias shuts your hatch behind him, and then he looks under your bunk.
 
-Elias: I want to be robbed.
+Elias: I want to be robbed. On the pad somebody tried it twice a week. Here, nobody has so much as leaned on me. If I'm getting slow, I'll only find that out on the day.`
+        : `Elias sits down across from you. He never sits down. You wait to hear who has died.
 
-You wait for the rest of it.
-
-Elias: On the pad somebody tried it twice a week. They'd be after keys, or a pass. It's been months. Nobody has so much as leaned on me. I'm getting slow, and you only find that out on the day.`
-        : `Elias sits down across from you. He never sits down. You put your cup on the table, and you wait to hear who has died.
-
-Elias: Nobody has tried to rob me.
-
-You ask him if he'd say that again.
-
-Elias: Twice a week, on the pad. Keys. Passes. One of them went for my hat. Here, nothing. If I've gone soft I'd like to know before it matters.`;
+Elias: Nobody has tried to rob me. On the pad it was twice a week. One of them went for my hat. Here, nothing. If I've gone soft I'd like to know before it matters.`;
       return `${open}
 
-He wants something stolen by Sunday, and he won't make it easy. He thinks about what.
+He wants something stolen by Sunday, and he won't make it easy.
 
 Elias: Left boot.
 
@@ -322,7 +314,7 @@ You tell ${tomas && jiro ? `Tomas and Jiro` : tomas ? `Tomas` : `Jiro`} in the d
 
 Tomas: In it? Oh, God love him.${jiro ? `` : ` And how are we going to do that?`}` : ``}${jiro ? `
 
-Jiro: He passes the galley at four in the morning and seven seconds. He has been early once. It was by two. So how do we do it?` : ``}`;
+Jiro: He passes the galley at four in the morning and seven seconds. So how do we do it?` : ``}`;
     },
     get choices() {
       const men = bandMen(), list = [];
@@ -339,49 +331,37 @@ Jiro: He passes the galley at four in the morning and seven seconds. He has been
     onEnter: () => { if (!state.flags.rob || !isAlive("elias")) return "lives_back"; },
     get text() {
       const men = bandMen(), tomas = men.includes("tomas"), jiro = men.includes("jiro"), mates = bandNames(men.filter(who => who !== "elias"));
-      if (state.flags.rob === "glue") return `It's four in the morning, and you're going to rob Elias of a boot. There's glue on the ninth deck plate, and he steps on it every night. You're behind the big pipe with ${mates}, ${men.length > 2 ? "all" : "both"} trying to breathe through your noses.
-
-You can hear the boots coming. They're very regular. Jiro's lips are moving.
+      if (state.flags.rob === "glue") return `It's four in the morning, and you're going to rob Elias of a boot. There's glue on the ninth deck plate, and he steps on it every night. You're behind the big pipe with ${mates}, ${men.length > 2 ? "all" : "both"} trying to breathe through your noses. You can hear the boots coming.
 
 "Now," says Jiro.
 
-Nothing happens. The boots have stopped.
+The boots have stopped. Elias is standing on the eighth plate. He looks at the pipe. Then he takes off his left boot, and stands it in the exact middle of the glue, and goes on with his rounds. It's a boot, and then a sock, and then a boot.
 
-Elias is standing on the eighth plate. He looks at the ninth one. He looks at the pipe. Then he bends down, and he undoes his left boot, and takes it off, and stands it in the exact middle of the glue with the toe pointing forward. He goes on with his rounds. You can hear him all the way to the bow. It's a boot, and then a sock, and then a boot.
+There's a note in it. GOOD PLAN, it says. I COULD SMELL IT FROM THE GALLEY. KANE.
 
-There's a note in it. He must have been carrying it about for days. GOOD PLAN, it says. I COULD SMELL IT FROM THE GALLEY. KANE.
-
-You ${men.length > 2 ? "all" : "both"} get hold of the boot, and you pull. It isn't ever going to come up.
-
-He's in the galley at breakfast, eating his porridge standing up, in one boot. He doesn't look at you. He's enjoying himself so much that it must hurt.`;
-      if (state.flags.rob === "feet") return `Tomas asks him. That's all there is to the plan. He stands in front of Elias with a bowl of warm water, and a towel over his arm. He says that he used to do it on the wards once a year, on a Thursday, for anybody who'd let him, and that he misses it.
+You ${men.length > 2 ? "all" : "both"} get hold of the boot, and pull. It isn't ever going to come up. He's in the galley at breakfast, in one boot. He's enjoying himself so much that it must hurt.`;
+      if (state.flags.rob === "feet") return `Tomas asks him. That's all there is to the plan. He stands in front of Elias with a bowl of warm water. He says that he used to do it on the wards once a year, for anybody who'd let him, and that he misses it.
 
 You're behind the door${jiro ? " with Jiro" : ""}. You're supposed to go in when the boot comes off.
 
-It takes Elias a long time to say anything. "This is a trick," he says.
+"This is a trick," says Elias.
 
 "It was," says Tomas. "I'd like to do it anyway."
-
-You hear a lace. It goes through every hole. After that there's only the water.
 
 "How did you do that one?" says Tomas, once.
 
 "Door," says Elias.
 
-That's all that either of them says. The boot's just inside. You could reach it from where you are. ${jiro ? `You look at Jiro, and Jiro looks at you, and neither of you puts out a hand.` : `You don't put out a hand.`}
+The boot's just inside. You could reach it from where you are. ${jiro ? `You look at Jiro, and Jiro looks at you, and neither of you puts out a hand.` : `You don't put out a hand.`}
 
-When Elias comes out he's in his socks. He walks as though the deck was new. He knew that you were there, of course. He gives you the boot as he goes by.
+He knew that you were there, of course. He gives you the boot as he goes by.
 
 "Stand it by a heater," says Elias. "It's damp."`;
-      return `You drop your spoon at supper, and you go down after it.
+      return `You drop your spoon at supper, and you go down after it. ${jiro ? `Jiro's feet are exactly side by side. ` : ``}${tomas ? `Tomas puts his hand down and gives you a wave. ` : ``}Elias is on his feet at the end of the table, because that's how he eats, and his left boot has sixteen holes in it and a double knot.
 
-It's another world under there. ${jiro ? `Jiro's feet are exactly side by side. ` : ``}${tomas ? `Tomas puts his hand down and gives you a wave. ` : ``}Elias is on his feet at the end of the table, because that's how he eats, and his left boot has sixteen holes in it and a double knot.
+Up above, Elias has started to talk. You've never known him do it. He tells the table about doors. When the knot sticks he tells them about hinges. Then he lifts up his foot, an inch, and the boot comes off in your hands.
 
-It takes you four minutes. Up above, Elias has started to talk. You've never known him do it. He tells the table about doors. When the knot sticks he tells them about hinges. ${mates} ${men.length > 2 ? "ask" : "asks"} him some very good questions about hinges.
-
-You've got it down to the last hole when he lifts up his foot. It's only an inch. He might have had an itch. The boot comes off in your hands.
-
-"And that's all that I know about doors," says Elias. He finishes his soup, and he walks out of there in one boot and one sock.
+"And that's all that I know about doors," says Elias. He walks out of there in one boot and one sock.
 
 ${isAlive("amara") ? `"Isn't it lovely to see him coming out of himself?" says Amara.` : `Nobody else at the table has noticed a thing.`}
 
@@ -404,17 +384,13 @@ He's waiting for you round the corner.`;
     get text() {
       const mates = bandMen().filter(who => who !== "elias"), jiro = mates.includes("jiro"), tomas = mates.includes("tomas");
       const help = `${tomas ? `Tomas is holding your lamp up, like something in a stable at Christmas. ` : ``}${jiro ? `Jiro has a stopwatch. "Nineteen minutes," says Jiro. "You turned over twice. We waited."` : ``}`.trim();
-      return `You wake up because you're cold. You haven't got a blanket.
+      return `You wake up because you're cold. You're lying on the bare frame, and there's nothing else in the room. The shelf has gone, and so have the four screws that held it up. The hatch is locked, from the inside, the way you left it.
 
-You haven't got a pillow. You haven't got a mattress, either. You're lying on the bare frame, and there's nothing else in the room. The lamp has gone, and the shelf has gone, and so have the four screws that held it up. The hatch is locked, from the inside, the way you left it.
-
-It's all out in the corridor. It's against the opposite wall, just as it was, with the blanket turned down, and the mug on the shelf with its handle to the left. Elias is sitting on the end of your bed.
+It's all out in the corridor, just as it was, with the blanket turned down. Elias is sitting on the end of your bed.
 
 ${help ? `${help}\n\n` : ``}"That's how it's done," says Elias.
 
-He's trying to keep his face straight. He's had a lifetime of practice, and it isn't enough, and it goes all over the place.
-
-It takes him some time to put it away again. "You sleep like somebody who thinks that there's a guard on," he says.`;
+He's trying to keep his face straight, and it isn't enough. "You sleep like somebody who thinks that there's a guard on," he says.`;
     },
     get choices() {
       return [
@@ -433,14 +409,12 @@ It takes him some time to put it away again. "You sleep like somebody who thinks
     image: "images/corridor_variant_2.jpg",
     onEnter: () => { if (isAlive("elias") || !state.flags.rob) return "lives_back"; },
     get text() {
-      const other = state.flags.rob === "glue" ? `The other one's on the ninth deck plate, where he stood it. It still won't come up.` : `You've got the other one. He never asked for it back. He'd gone and drawn a spare pair, and he said that he couldn't think what had happened to the first.`;
-      return `The laundry has sent up a bag, because it doesn't know who else to send it to. KANE, it says on the tag.
-
-There are two shirts in it, and a cloth for his needles, and one boot. It's the right one.
+      const other = state.flags.rob === "glue" ? `The other one's on the ninth deck plate, where he stood it. It still won't come up.` : `You've got the other one. He never asked for it back.`;
+      return `The laundry has sent up a bag. KANE, it says on the tag. There are two shirts in it, and a cloth for his needles, and his right boot.
 
 ${other}
 
-There's something stuffed down in the toe. It's a note. It's been folded very small, and it isn't dated, so he must have put it in there to be ready.
+There's a note stuffed down in the toe. It isn't dated, so he must have put it in there to be ready.
 
 RIGHT BOOT, it says. UNTIL SUNDAY. I WON'T HELP. KANE.`;
     },

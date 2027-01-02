@@ -34,7 +34,7 @@ const out = JSON.parse(loadGame(ROOT).evaluate(`JSON.stringify((() => {
         for (const who of freeDoWho(c)) if (!isAlive(who)) bad["on a dead person's page: " + c.next] = 1;
       }
       if (!list.length) break;
-      if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && bayBare()) /* there's nothing left to sing to */ && !Object.keys(HANGOUTS).some(hangoutHurts)) /* somebody who is hurt has the next thing on the list */ r.starts[state.flags.round][c.next] = 1;
+      if (freeTimeOn() && !visitsDone().length && r.starts[state.flags.round]) for (const c of list) if (HANGOUTS[c.next] && !(c.next === "lies_amara" && (bayBare() || state.flags.hydro === "minimal")) /* there's nothing to sing to, or only the one row */ && !Object.keys(HANGOUTS).some(hangoutHurts)) /* somebody who is hurt has the next thing on the list */ r.starts[state.flags.round][c.next] = 1;
       if (HANGOUTS[state.scene]) r.met[state.scene] = 1;
       const hang = freeTimeOn() && list.filter(c => HANGOUTS[c.next] || c.flag?.lives_next && !HANGOUTS[c.next]);
       const c = hang && hang.length && roll() < 0.6 ? hang[Math.floor(roll() * hang.length)] : list[Math.floor(roll() * list.length)];
@@ -324,8 +324,8 @@ if (browser) {
           if (!freeTimeOn()) for (const p of blocks) if (!up.has(p) && !hasReadBefore(p.textContent)) out.bad.push(`${id}: never shown: ${p.textContent.slice(0, 50)}`);
           // No word lost: what the pages say is what the Backlog has.
           const entry = runBacklog.entries[runBacklog.entries.length - 1], bare = part => part.replace(/(^|\n)(?!Survivors|Dead)[A-Z][a-z]+: /g, "$1");
-          // The name stands over the line, so "says Mira" goes. Nothing else does.
-          const kept = words(bare(entry.t.replace(/<[^>]+>/g, " "))), shown = words(blocks.filter(p => !p.classList.contains("choice-reply")).map(text).join("\n"));
+          // The name stands over the line, so "says Mira" goes. Nothing else does. The short story under the ship says the same words again.
+          const kept = words(bare(entry.t.replace(/<[^>]+>/g, " "))), shown = words(blocks.filter(p => !p.matches(".choice-reply, .ship-short")).map(text).join("\n"));
           let i = 0; const lost = kept.filter(word => word === shown[i] ? (i++, false) : !/^(says?|asks?|she|he|you|lena|elias|mira|tomas|amara|jiro|sela|vess|rourke)$/.test(word));
           const stray = blocks.map(p => p.textContent).find(part => /[.!?] "( |$)/.test(part)); if (stray) out.bad.push(`${id}: a space before the closing quote: ${stray.slice(-60)}`);
           if (entry.s === id && !document.querySelector("#asks") && (lost.length || i < shown.length)) out.bad.push(`${id}: not as it was written: ${lost.slice(0, 5).join(" ")} / ${shown.slice(i, i + 5).join(" ")}`);

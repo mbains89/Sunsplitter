@@ -433,6 +433,7 @@ export async function saveTransferChecks(runtime) {
     window.confirm = () => { confirmCalls += 1; return true; };
     input.files = [{ name: "renamed-save-without-extension", size: candidateRaw.length, text: async () => candidateRaw }];
     input.value = "selected";
+    document.getElementById("title-screen").classList.remove("hidden"); // a file is only ever chosen there
     const selectedOk = await handleSaveImportSelection(input);
 
     globalThis.FileReader = class FileReaderProbe {

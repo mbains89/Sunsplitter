@@ -23,9 +23,9 @@ const READS = [
   ["past_leak", "leadership", ["together", "watch"]], ["past_leak", "crisis", RING], ["past_leak", "elias_power", ["high", "limited"]],
   ["transmission", "power", ["burn", "risk"]], ["transmission", "planet", ["committed", "deferred"]],
   ["vault_voice", "vault_priority", GRID], ["arc_fork", "leadership", RULE],
-  ["vault_sacrifice", "crisis", RING], ["vault_sacrifice", "hydro", ["minimal", "rebuild"]], ["vault_sacrifice", "power", POWER],
+  ["vault_sacrifice", "crisis", RING], ["vault_sacrifice", "hydro", ["minimal", "rebuild"], {}, ["elias", "lena"]], /* two people speak here, and Amara only when those two are gone */ ["vault_sacrifice", "power", POWER],
   ["intimacy_window", "vault_sacrifice", GRID],
-  ["act2_tether_sighting", "vault_sacrifice", GRID], ["act2_tether_sighting", "signal", ["chase", "ignore"]], ["act2_tether_sighting", "hydro", ["full", "minimal"]],
+  ["act2_tether_sighting", "vault_sacrifice", GRID], ["act2_tether_sighting", "signal", ["chase", "ignore"]], ["act2_tether_sighting", "hydro", ["full", "minimal"], {}, ["jiro", "lena"]],
   ["act2_tether_manifest", "vault_sacrifice", GRID],
   ["act3_reckoning_pattern", "signal", SIGNAL], ["act3_reckoning_heading", "planet", ["committed", "deferred"]],
   ["act3_reckoning_briefing", "planet", ["committed", "deferred"]], ["act3_vault_face", "vault_sacrifice", GRID], ["hold_bolts", "vault_sacrifice", GRID],
@@ -47,8 +47,8 @@ const read = (scene, flags, dead = []) => {
   assert.ok(out.text.trim() && !/undefined|\[object|\bnull\b/.test(out.text), `${scene} ${JSON.stringify(flags)}: broken text`);
   return out.text;
 };
-for (const [scene, flag, values, also = {}] of READS) {
-  const texts = values.map(value => read(scene, { ...also, [flag]: value }));
+for (const [scene, flag, values, also = {}, dead = []] of READS) {
+  const texts = values.map(value => read(scene, { ...also, [flag]: value }, dead));
   assert.equal(new Set(texts).size, values.length, `${scene}: two values of ${flag} read the same`);
   read(scene, {});
 }

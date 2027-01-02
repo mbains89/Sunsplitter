@@ -5,7 +5,7 @@
 //   takes that one, so nothing is ever out of reach. Two weeks before the crisis and one after it have everybody in them (spineQuiet). After
 //   those, whoever you're with still has a door open, as before, so no romance scene is lost; the weeks go on for those as well.
 // - Somebody who had something for you, and whom you didn't see that week, has waited. The screen says so. If you let the next week go by as
-//   well, they cool toward you: that counts against you in their opinion (WEEK_COLD_BY, src/opinions.js) until you come and see them.
+//   well, one of them cools toward you, whoever minds most (weekDue): that counts against you in their opinion (WEEK_COLD_BY, src/opinions.js) until you come and see them.
 //   An evening with everybody at once is not an evening with any one of them.
 // A run begun before this has no `evenings`, and keeps its one pool of visits.
 // STATE WRITES: flags evenings (how many have gone, counted from the run's first), week_at and week_late (how many had gone when this week, and
@@ -14,7 +14,7 @@
 
 const WEEK_EVENINGS = 3, WEEKS_BEFORE = 2, WEEK_COLD_BY = -8;
 const WEEK_LISTS = ["week_here", "week_seen", "week_wait", "week_cold", "week_new"];
-const WEEK_LONG = /^(bond_\w+|pursuit_\w+|date_\w+|share_\w+|romance_amara_tomas|cards_table|outside_lock|drift_bell|book_slate|radio_desk|cinema_evening)$/;
+const WEEK_LONG = /^(bond_\w+|pursuit_\w+|date_\w+|share_\w+|romance_amara_tomas|vess_offer|cards_table|outside_lock|drift_bell|book_slate|radio_desk|cinema_evening)$/;
 
 function weeksOn() { return typeof state.flags.evenings === "number"; }
 function weekList(key) { return String(state.flags[key] || "").split("-").filter(who => who && isAlive(who)); }
@@ -28,10 +28,18 @@ function weeksOver(late) {
   return late ? f.week_late !== undefined && f.evenings >= f.week_late + WEEK_EVENINGS : f.evenings >= WEEKS_BEFORE * WEEK_EVENINGS;
 }
 
+// SUN-FREE-EVENINGS-01: three evenings can't go round eight people, so one person at most cools in a week, and one evening always prevents it: whoever
+// has waited, is free, and would mind most. Somebody you're with comes first, and then whoever has come to think most of you. The screen names them all week.
+function weekDue() {
+  const here = weekList("week_here"), cold = weekList("week_cold"), mind = who => (state.romance[who] === true ? 1000 : 0) + (state.trust[who] || 0) - START_TRUST[who] + (state.affinity[who] || 0) / 2;
+  return weekList("week_wait").filter(who => here.includes(who) && !cold.includes(who)).sort((a, b) => mind(b) - mind(a))[0] || "";
+}
+// Nobody waits for you, or cools, because you didn't take them up on a night together that you've never had.
+function weekPrivate(c) { return /^(bond|pursuit|date|share)_/.test(c.next) && !freeDoWho(c).some(who => state.romance[who] === true); }
 // What the end of this week leaves behind: the flags for it.
 function weekEnds() {
   const here = weekList("week_here"), seen = weekList("week_seen"), wait = weekList("week_wait"), missed = who => here.includes(who) && !seen.includes(who);
-  const cold = weekList("week_cold").filter(who => !seen.includes(who)), fresh = wait.filter(who => missed(who) && !cold.includes(who));
+  const cold = weekList("week_cold").filter(who => !seen.includes(who)), fresh = [weekDue()].filter(who => who && !seen.includes(who));
   return { week_new: weekJoin(fresh), week_cold: weekJoin([...cold, ...fresh]), week_seen: "",
     week_wait: weekJoin(LIVING_CREW_KEYS.filter(who => isAlive(who) && !seen.includes(who) && !cold.includes(who) && !fresh.includes(who) && (missed(who) || wait.includes(who)))) };
 }
@@ -40,7 +48,7 @@ function weekTurns() {
   const f = state.flags;
   if (!weeksOn()) return;
   const late = state.scene === "spine_late" && f.week_late === undefined, first = f.week_at === undefined;
-  const here = weekJoin(scenes[state.scene].choices.flatMap(freeDoWho));
+  const here = weekJoin(scenes[state.scene].choices.filter(c => !weekPrivate(c)).flatMap(freeDoWho));
   if (!first && !late && weekLeft()) { // whoever has no time for you any more this week isn't kept waiting by you
     f.week_here = weekJoin(weekList("week_here").filter(who => here.split("-").includes(who) || weekSeen().includes(who)));
     return;
@@ -65,7 +73,7 @@ function weekChoices(list) {
 
 const WEEK_TURNS = [
   `A week goes by. Most of it is repairs.`, `That was the week. There's another one on the board, with your watches filled in.`, `The week runs out, the way they do. Somebody wipes the board, and draws the lines again.`,
-  `Another week. It's got the same seven days in it as the last one.`, `The board says that it's a new week. Nobody aboard would have known.`
+  `Another week. It's got the same seven days in it as the last one.`, `The board says that it's a new week. It looks a good deal like the old one.`
 ];
 const WEEK_COLD = {
   lena: `Lena asks how you are, the way that she'd ask a patient.`, elias: `Elias answers what you ask him, and nothing else.`, mira: `Mira walks past you with her eyes on her slate.`, tomas: `Tomas has gone back to calling you Commander.`,
@@ -103,8 +111,8 @@ function weekLineHtml() {
     : fresh ? `After two weeks, ${some(cold, " (blue edge)")} ${have(cold)} cooled toward you.${here.length ? ` An evening with ${here.length > 2 ? "each" : namesOf(here)} mends it.` : ""}` : "";
   return `<p class="week-left">${daysToPlanetWords()}${weekLeftWords()}</p>` + (line ? `<p class="week-wait">${line}</p>` : "");
 }
-// Whoever waited last week, has something for you now, and hasn't been seen yet.
-function weekWaiting() { return weeksOn() ? weekList("week_wait").filter(who => weekList("week_here").includes(who) && !weekList("week_seen").includes(who)) : []; }
+// The one who will cool at the end of this week, until you've been to see them.
+function weekWaiting() { return weeksOn() ? [weekDue()].filter(who => who && !weekList("week_seen").includes(who)) : []; }
 function weekSeen() { return weekList("week_seen"); }
 function weekFace(who) { return !weeksOn() ? "" : weekWaiting().includes(who) ? "waiting" : weekList("week_cold").includes(who) && !weekSeen().includes(who) ? "cooler" : ""; }
 // With one evening left everything takes it, long or not, so nothing says so by itself.

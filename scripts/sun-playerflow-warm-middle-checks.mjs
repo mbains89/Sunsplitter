@@ -31,7 +31,7 @@ const out = run(`
   // 3
   const only = who => { start(0); state.flags.hydro = "minimal"; state.marks = {}; for (const other of EVENING_WHO) if (other !== who) state.marks[other] = "declined"; };
   r.only = EVENING_WHO.map(who => { only(who); const c = act3SpineOffers()[0]; return [c.next, c.text.includes(crew[who].first), c.flag.evening, c.flag.evening_with, c.alive]; });
-  start(0); for (const who of EVENING_WHO) (state.marks = state.marks || {})[who] = "declined"; r.bay = act3SpineOffers()[0].next;
+  start(0); for (const who of [...EVENING_WHO, "vess"]) (state.marks = state.marks || {})[who] = "declined"; r.bay = act3SpineOffers()[0].next;
   only("mira"); state.romance.mira = true; r.again = act3SpineOffers()[0].next;
   start(2, { evening: 1, evening_with: "sela" }); state.marks = { sela: "declined" }; state.scene = "bond_sela"; showScene("intimacy_window"); r.closed = [state.scene, state.flags.evening_with ?? null];
   start(0, { evening: undefined, evening_with: "sela" }); delete state.flags.evening; state.marks = { sela: "declined" }; state.scene = "bond_sela"; showScene("intimacy_window"); r.vaultNight = state.scene;
@@ -52,7 +52,7 @@ assert.equal(out.firstFull, 0);
 const lamps = list => list.map(doors => doors.length > 0); // whose lamps are on is on their own pages (SUN-FREE-TIME-01)
 assert.deepEqual(lamps(out.gap), [false, false, true], "two doors between one evening and the next");
 assert.deepEqual(lamps([out.running, out.second, out.secondAgain, out.secondLater]), [false, true, false, true], "whoever still waits has the second stop");
-assert.deepEqual(out.only, [["bond_mira", true, 1, "mira", "mira"], ["bond_amara", true, 1, "amara", "amara"], ["bond_sela", true, 1, "sela", "sela"], ["bond_lena", true, 1, "lena", "lena"]]);
+assert.deepEqual(out.only, [["date_mira", true, 1, "mira", "mira"], ["date_amara", true, 1, "amara", "amara"], ["date_sela", true, 1, "sela", "sela"], ["date_lena", true, 1, "lena", "lena"]]);
 assert.deepEqual([out.bay, out.again], ["romance_amara_tomas", "pursuit_mira"]);
 assert.deepEqual(out.closed, ["act3_spine_next", null], "a closed door does not end the evening");
 assert.equal(out.vaultNight, "intimacy_window", "the first night still has the rest of its hour");

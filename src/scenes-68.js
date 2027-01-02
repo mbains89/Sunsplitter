@@ -17,10 +17,10 @@
 
 const CUSTOMS_DECLARED = {
   lena: [`Lena puts a bottle of whiskey on it. "I told everybody that was for wounds," she says.`, `DUTY PAID`],
-  elias: [`Elias puts down four knives. The light goes on waiting. He puts down a fifth.`, `THANK YOU`],
+  elias: [`Elias puts down four knives. The light waits. He puts down a fifth.`, `THANK YOU`],
   mira: [`Mira puts down one steel bearing, about as big as a plum. "I took it from work," she says. "It was the best one that they ever made, and they were going to weigh it in for scrap."`, `NO COMMERCIAL VALUE`],
-  amara: [`Amara goes back to the ship, and is gone for a while, and comes back dragging her mattress. It's full of earth. It's eleven kilos of her own front garden. She has been sleeping on it since the pad.`, `PROHIBITED. SOIL MAY NOT LEAVE EARTH`, `"Well," says Amara, "it has." She sits down on it.`],
-  sela: [`Sela puts down one yellow crayon, worn to a stub. "I stole it from a school," she says. "I was seven. I have always meant to say."`, `UNDER THE LIMIT`],
+  amara: [`Amara comes back from the ship dragging her mattress. It's full of earth. It's eleven kilos of her own roof garden.`, `PROHIBITED. SOIL MAY NOT LEAVE EARTH`, `"Well," says Amara, "it has." She sits down on it.`],
+  sela: [`Sela puts down one yellow crayon, worn to a stub. "A school lent it to me," she says. "I was seven. I have always meant to return it."`, `UNDER THE LIMIT`],
   tomas: [`"One bottle of altar wine," says Tomas. There's nothing in his hands. "I drank it. The first night. I'd like it written down somewhere."`, `CONSUMED IN TRANSIT`],
   jiro: [`Jiro puts down a library book. He squares it up to the edge of the table. "It's overdue," he says.`, `PLEASE RETURN PROMPTLY`]
 };
@@ -99,11 +99,9 @@ You could just go round the barrier. There's nothing but space on both sides of 
       let t = `Behind the red door there's a steel table with a light over it, and another sign. ANYTHING TO DECLARE?\n\n`;
       t += here.length > 1 ? `Nobody wants to go first. Then everybody does.` : `The light over the table is very bright.`;
       for (const who of here) t += `\n\n${CUSTOMS_DECLARED[who][0]}\n\n${CUSTOMS_DECLARED[who][1]}, says the sign.${CUSTOMS_DECLARED[who][2] ? `\n\n${CUSTOMS_DECLARED[who][2]}` : ""}`;
-      t += `\n\nThen it's you. You don't have anything. You came aboard in what you were standing up in. You put your empty hands on the table, under the light, and it looks at them for longer than it looked at anything else.
+      t += `\n\nThen it's you. You put your empty hands on the table, under the light, and it looks at them for longer than it looked at anything else.
 
 WELCOME ABOARD, it says.
-
-You've got your coat half on when it lights up again.
 
 AND WHO IS WITH THE CHILDREN?`;
       return t;
@@ -118,22 +116,20 @@ AND WHO IS WITH THE CHILDREN?`;
   customs_minors: {
     image: "images/customs_form.jpg",
     text: () => {
-      let t = `It has read your manifest. It has counted.
+      let t = `140,006 MINORS TRAVELING WITHOUT AN ADULT, says the sign. A drawer opens in the table, with a form in it, and a pen on a chain.
 
-140,006 MINORS TRAVELING WITHOUT AN ADULT, says the sign. A drawer opens in the table. There's a form in it, and a pen on a chain.
-
-It's an old form. It was meant for a child of nine or so, being put on a shuttle to stay with a grandmother. It asks if they've had something to eat. It asks if they are afraid of the dark. It has a box for a favorite toy.
+It was meant for a child of nine or so, going on a shuttle to stay with a grandmother. It asks if they've had something to eat. It asks if they are afraid of the dark.
 
 At the bottom it says: "I am the responsible adult. I will meet the above at the other end, and see them home." There is a line to sign on.`;
-      if (isAlive("lena")) t += `\n\nLena reads it over your shoulder. "They were never on anybody's list as children," she says. "Not even mine. I've had them down as a percentage."`;
-      if (state.flags.vault_sacrifice === "living") t += `\n\nThere are fewer of them now than it says on the manifest. You were the one who decided that. The sign doesn't know, and it isn't asking.`;
-      if (isAlive("mira")) t += `\n\n"There's another box," says Mira. "If they're goods, and not people, nobody has to meet them. It gives back the duty, too." She says it to the table. "I read all of it. I always read all of it."`;
+      if (isAlive("lena")) t += `\n\n"They were never on anybody's list as children," says Lena. "Not even mine. I've had them down as a percentage."`;
+      if (state.flags.vault_sacrifice === "living") t += `\n\nThere are fewer of them now than it says on the manifest. You were the one who decided that. The sign doesn't know.`;
+      if (isAlive("mira")) t += `\n\n"There's another box," says Mira. "If they're goods, and not people, nobody has to meet them. It gives back the duty, too."`;
       else t += `\n\nThere's a smaller box underneath, for goods. Goods don't have to be met by anyone. You'd even get the duty back.`;
       return t;
     },
     choices: [
       { text: "Sign it.", next: "course_back", effects: { cohesion: 4 }, flag: { customs: "signed" }, trust: { elias: 4, lena: 3 }, lean: { future: 2 },
-        reply: [`You fill in all of it. Under "afraid of the dark" you put "not yet known". The table stamps it, and gives you the bottom copy. HAVE A SAFE JOURN Y, it says. THEY WILL BE LOOKING FOR YOU.`] },
+        reply: [`Under "afraid of the dark" you put "not yet known". The table stamps it, and gives you the bottom copy. HAVE A SAFE JOURN Y, it says. THEY WILL BE LOOKING FOR YOU.`] },
       { text: "Pass the pen round. Everybody signs.", next: "course_back", effects: { cohesion: 7, supplies: -3 }, flag: { customs: "all" }, affinity: { amara: 3, sela: 3 }, lean: { future: 1, living: 1 },
         reply: [`There's only the one line, so people write smaller and smaller. It takes up most of the watch, and somebody goes back for food. The table reads every name, and then stamps it once for each of you.`] },
       { text: "Tick the box for goods.", next: "course_back", effects: { supplies: 11, cohesion: -4 }, flag: { customs: "cargo" }, trust: { sela: -4 },
@@ -146,23 +142,19 @@ At the bottom it says: "I am the responsible adult. I will meet the above at the
   stop_knock: {
     image: "images/abandoned_sealed.jpg",
     text: () => {
-      let t = `It's one compartment off some bigger ship. There is no telling which. It's a black box the size of a bus, with one door in it. SECTION 7-4, it says on the hatch, and SEALED.
-
-The door has been welded shut. It was done from the outside, all the way round, by somebody in a hurry who then came back and did it again properly. Across it, in grease pencil, someone has written: NO. WE ASKED IT TWICE.
-
-You've got a glove on the hull, to steady yourself, so you feel it before anyone hears it.
+      let t = `It's one compartment off some bigger ship, a black box the size of a bus. The door has been welded shut from the outside, by somebody in a hurry who then came back and did it again properly. Across it, in grease pencil, someone has written: NO. WE ASKED IT TWICE.
 
 There's a knock. There's another, and another. There's a gap, and then there's one more.`;
-      if (isAlive("mira")) t += `\n\n"Metal does that," says Mira, very quickly. "One side is in the sun. It expands." She looks for the sun. That side has its back to it.`;
-      if (isAlive("elias")) t += `\n\nElias has moved, without seeming to, so that he's between the door and everybody else. "How long's it been out here?" he says. Nobody can tell him less than a year.`;
-      if (isAlive("lena")) t += `\n\n"If there's a person in there, I have to ask you to open it," says Lena. She hasn't come any nearer. "I'm asking. I just want you to notice that I'm not enjoying it."`;
-      t += `\n\nThree, and then one.`;
+      // SUN-LESS-SLOG-01: one of the two
+      t += firstSaid(isAlive("lena") && `\n\n"If there's a person in there, I have to ask you to open it," says Lena. She hasn't come any nearer. "I'm asking. I just want you to notice that I'm not enjoying it."`,
+        isAlive("elias") && `\n\nElias has moved so that he's between the door and everybody else. "How long's it been out here?" he says. Nobody can tell him less than a year.`);
+      if (isAlive("mira")) t += `\n\n"Metal does that," says Mira, very quickly. "One side is in the sun. It expands." That side has its back to the sun.`;
       return t;
     },
     choices: [
       { text: "Knock back.", next: "knock_answer" },
       { text: "Leave it alone. Take what's bolted to the outside, and go.", next: "course_back", effects: { supplies: 4 }, flag: { knock: "left" },
-        reply: [`There are two tanks and a coil of good line on the outside. While you're undoing the last bolt it stops. That's worse. Nobody speaks until the ship's own door is shut.`] }
+        reply: [`While you're undoing the last bolt it stops. That's worse. Nobody speaks until the ship's own door is shut.`] }
     ]
   },
 
