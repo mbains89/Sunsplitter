@@ -144,9 +144,9 @@ A card is propped up on the pillow, in somebody's own writing. "Hello! I'm Jo an
   },
 
   // PRE: the course map | WRITES: sail = "silent", by choice | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_3.jpg (people-free)
+  // IMAGE: images/stop_sail.jpg (people-free)
   stop_sail: {
-    image: "images/observation_bridge_alt_3.jpg",
+    image: "images/stop_sail.jpg",
     text: () => {
       let t = `It's a sail, as thin as the skin on milk and half a mile across. Under it, on four threads, there's a boat about as big as a wardrobe. It has a number on it: 7. It is going the other way, and you'll be close enough to talk for about five minutes.
 

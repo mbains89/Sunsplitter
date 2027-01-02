@@ -34,11 +34,11 @@ function act3SpineHours() {
 // corridor_variant_3 stays out: debt_notice, which leads here, shows it.
 // SUN-NEW-PICTURES-01: four new stretches. The first visit talks about the light at the vault end, so it shows that.
 const SPINE_PLATES = ["images/corridor_vault_ajar.jpg", "images/corridor_growing_light.jpg", "images/corridor_bunks_music.jpg",
-  "images/corridor_variant_2.jpg", "images/observation_reckon_3.jpg", "images/corridor_pressure_3.jpg", "images/corridor_pressure_4.jpg"];
+  "images/corridor_variant_2.jpg", "images/observation_reckon_3.jpg", "images/corridor_pressure_3.jpg", "images/engine_walk.jpg"];
 const SPINE_PLATES_HURT = ["images/corridor_vault_ajar.jpg", "images/corridor_half_dark.jpg", "images/onboarding_background.jpg",
-  "images/corridor_pressure_4.jpg", "images/power_stress_1.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_3.jpg"];
+  "images/engine_walk.jpg", "images/power_stress_1.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_3.jpg"];
 // After the crises: spine_late opens on its own picture, and every return to it shows the next one here.
-const SPINE_PLATES_LATE = ["images/corridor_half_dark.jpg", "images/corridor_vault_ajar.jpg", "images/corridor_variant_2.jpg", "images/corridor_pressure_4.jpg"];
+const SPINE_PLATES_LATE = ["images/corridor_half_dark.jpg", "images/corridor_vault_ajar.jpg", "images/corridor_variant_2.jpg", "images/engine_walk.jpg"];
 function spinePlate() {
   const plates = state.scene === "spine_late" ? SPINE_PLATES_LATE : state.integrity <= 45 ? SPINE_PLATES_HURT : SPINE_PLATES;
   return plates[act3SpineSpent() % plates.length];

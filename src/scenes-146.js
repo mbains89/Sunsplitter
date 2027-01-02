@@ -26,9 +26,9 @@ registerScenes({
 
   // ═══ Tomas ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.confession | WRITES: want_tomas by choice | DEATH: none | IMAGE: REUSE images/prom_make_tomas.jpg
+  // PRE: LIVES_BEATS.confession | WRITES: want_tomas by choice | DEATH: none | IMAGE: images/confession.jpg, or REUSE images/prom_make_tomas.jpg without Lena
   confession: {
-    get image() { return ["mira", "amara", "sela", "elias"].every(isAlive) ? "images/tomas_reads_motion.jpg" : "images/prom_make_tomas.jpg"; },
+    get image() { return isAlive("lena") ? "images/confession.jpg" : ["mira", "amara", "sela", "elias"].every(isAlive) ? "images/tomas_reads_motion.jpg" : "images/prom_make_tomas.jpg"; },
     onEnter: () => ownStart("tomas"),
     get text() {
       return `Tomas has stood up at supper to say that he's a thief.
@@ -153,9 +153,9 @@ You carry it back up at four. He's working, with the lamp on its hook.
 
   // ═══ Vess ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.mugs | WRITES: want_vess by choice | DEATH: none | IMAGE: REUSE images/vess_signal_3.jpg
+  // PRE: LIVES_BEATS.mugs | WRITES: want_vess by choice | DEATH: none | IMAGE: images/mugs.jpg
   mugs: {
-    image: "images/vess_signal_3.jpg",
+    image: "images/mugs.jpg",
     onEnter: () => ownStart("vess"),
     get text() {
       const shouted = whoElse("elias", "mira", "tomas", "jiro", "amara"), kind = whoElse("amara", "tomas", "sela", "mira", "jiro", "elias");

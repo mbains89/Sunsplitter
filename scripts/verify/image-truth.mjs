@@ -162,7 +162,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   const oldStandIn = "images/tether_ride.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
-    "images/act2_tether_hand_elias.jpg": "ff1a382d6cdaf496cc516cf32577cefb86d925c1788e4e057df49ddf808c1513",
+    "images/act2_tether_hand_elias.jpg": "cb1ba3112e2132bb65a416b80b60af0e811250d9153c9776db2d6f518fabe441",
     "images/tether_ride.jpg": "8e404b93340582b0590f12a922331efb6d2e6333d6beb30d366abfb127aeb37c",
     "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
@@ -575,7 +575,7 @@ export function act3SpineImageRepeatChecks(runtime) {
   // SUN-SPINE-PLATES-01: the hub opens on one plate and then goes through its people-free plates.
   // SUN-NEW-PICTURES-01: it opens on the light at the vault end, which its first words are about.
   const expected = "images/corridor_vault_ajar.jpg";
-  const plates = ["corridor_vault_ajar", "corridor_growing_light", "corridor_bunks_music", "corridor_half_dark", "corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4",
+  const plates = ["corridor_vault_ajar", "corridor_growing_light", "corridor_bunks_music", "corridor_half_dark", "corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "engine_walk",
     "onboarding_background", "power_stress_1"].map(name => `images/${name}.jpg`);
   const fixture = runtime.evaluate(`(() => {
     const hub = "act3_spine_next";
@@ -660,7 +660,7 @@ export function act3SpineImageRepeatChecks(runtime) {
     // corridor.jpg shows Vess (SUN-PLATE-FACES-05): warmth scenes keep it only while she is aboard;
     // otherwise the empty berth-row plate (SUN-ART-R2-FALLBACKS-01).
     const image = row.expectedId === "act3_spine_next" ? row.hubImage
-      : (row.status === "living" ? "images/corridor.jpg" : "images/art_r2_empty_berths.jpg");
+      : (row.status === "living" ? (row.expectedId === "warmth_laughter" ? "images/warmth_laughter.jpg" : "images/corridor.jpg") : "images/art_r2_empty_berths.jpg");
     if (!row.saved || !row.loaded || !row.stable || row.id !== row.expectedId || row.image !== image) {
       errors.push(`act3 image-only resume changed state or image: ${JSON.stringify(row)}`);
     }

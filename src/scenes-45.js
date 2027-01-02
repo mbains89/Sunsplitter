@@ -63,7 +63,7 @@ She doesn't look at you for the next bit, and she says it low. "You held a vent 
 
   // PRE: from prom_vent choice 1 | WRITES: onEnter promises.amara="kept" (idempotent) | DEATH: none | IMG: reuse
   prom_vent_keep: {
-    image: "images/corridor_pressure_3.jpg",
+    get image() { return isAlive("amara") ? "images/prom_vent_keep.jpg" : "images/corridor_pressure_3.jpg"; },
     onEnter: () => {
       if (state.promises.amara === "made") state.promises.amara = "kept";
     },

@@ -189,9 +189,9 @@ She'd been going to tell you. She has written your name on the other side, and a
 
   // ═══ Amara ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.jar | WRITES: jar by choice | DEATH: none | IMAGE: REUSE images/amara_berths_list.jpg
+  // PRE: LIVES_BEATS.jar | WRITES: jar by choice | DEATH: none | IMAGE: images/jar.jpg
   jar: {
-    image: "images/amara_berths_list.jpg",
+    image: "images/jar.jpg",
     onEnter: () => herStart("jar"),
     get text() {
       const where = isAlive("elias") ? `"Where's the one place on this ship that Elias won't look?"` : `"Where's the one place on this ship that nobody would look?"`;
@@ -277,9 +277,9 @@ She has poured three.
 
   // ═══ Vess ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.words | WRITES: words by choice | DEATH: none | IMAGE: REUSE images/vess_transmission.jpg
+  // PRE: LIVES_BEATS.words | WRITES: words by choice | DEATH: none | IMAGE: images/words.jpg
   words: {
-    image: "images/vess_transmission.jpg",
+    image: "images/words.jpg",
     onEnter: () => herStart("words"),
     get text() {
       if (toldAgain()) return `"Radio check," says Vess, as you go past the relay bay. She means you.
