@@ -50,6 +50,8 @@ const part = JSON.parse(rt.evaluate(`JSON.stringify((() => {
     while (state.scene !== "ending_check" && guard++ < 50) {
       const id = state.scene, s = scenes[id], text = value(s.text), cs = value(s.choices);
       r.seen[id] = (r.seen[id] || 0) + 1; r.images[id] = resolveSceneImage(id, s);
+      const snap = JSON.parse(JSON.stringify(snapshotState())); for (const w of KEYS) snap.trust[w] = Math.min(100, snap.trust[w]); // start() sets some past the top
+      if (!validImportedSnapshot(snap)) r.errors.push(at + "/" + id + ": a bad save");
       if (n % 5 === 0) { saveGame(); if (!reload() || state.scene !== id || value(s.text) !== text) r.errors.push(at + "/" + id + ": Continue changed it"); }
       const list = value(s.choices), stop = n % 40 === 39 && id === "year_begin", c = id === "year_begin" ? list[stop ? 1 : 0] : pick(list);
       if (!["year_month", "lamps_page", "long_page"].includes(id) && cs.length < 2) r.errors.push(at + "/" + id + ": " + cs.length + " choices");
@@ -109,5 +111,5 @@ assert.ok(out.lost.send > 10 && out.lost.stay > 10 && !out.lost.all, `lost: ${JS
 assert.ok(out.wary > 60, `somebody is wary in ${out.wary}`);
 for (const id of ["year_begin", "year_no", "year_warm", "year_ice", "year_book", "year_doc", "year_house", "year_roll", "year_after", "year_leave", "year_month",
   "lamps_list", "lamps_visit", "lamps_night", "lamps_rule", "lamps_sled", "lamps_pod", "lamps_stones", "lamps_cold", "lamps_share", "lamps_page",
-  "long_cells", "long_row", "long_lamp", "long_wait", "long_stops", "long_half", "long_night", "long_page", "chair_hands", "chair_winter", "chair_toe", "chair_out", "chair_race", "born_glass", "born_home", "born_eve", "born_day", "born_supper"]) assert.ok(out.seen[id] > 30, `${id}: met ${out.seen[id] || 0} times`);
+  "long_cells", "long_row", "long_lamp", "long_wait", "long_stops", "long_half", "long_night", "long_door", "long_page", "chair_hands", "chair_winter", "chair_toe", "chair_out", "chair_race", "born_glass", "born_home", "born_eve", "born_day", "born_supper"]) assert.ok(out.seen[id] > 30, `${id}: met ${out.seen[id] || 0} times`);
 console.log(`PASS: planet year, ${out.runs} landings, ${Object.keys(out.seen).length} scenes, somebody wary in ${out.wary}, the long cold took somebody in ${JSON.stringify(out.lost)}, ${out.born} born in the vault, ${out.child} out of it`);

@@ -30,6 +30,7 @@ const RARE = {
   phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it",
   bearing_left: "Jiro seldom dies once that story has begun: seeds 13 and 15 meet it, 12 and 14 don't in 4,000 runs; sun-playerflow-crew-lives-checks plays it",
   share_vess: "asking Vess again after a no, through Sela: seed 15 meets it within 940 runs, 12, 13 and 14 don't in 4,000; sun-playerflow-several-partners-checks plays it, from the door on",
+  long_door: "needs a landing, the whole year and a crew member who's pregnant: seed 35 misses it in 4,000; sun-playerflow-planet-year-checks plays it some ninety times",
   dry_hull: "needs a player who spends the hull; choosing at random seldom does; sun-playerflow-run-dry-checks plays whole runs that reach it"
 };
 

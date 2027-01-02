@@ -140,7 +140,7 @@ registerScenes({
       const who = bornEve(), love = doorPeople().includes(who), her = state.flags.long_child ? childWho() : "", home = state.flags.long_go === "all" && lampsOnShip();
       return [
         `Day three hundred and ten. It's the middle of the night. The book says two days, and there's only one page after that. ${home ? `You go down to the vault to have a look at her` : `Everybody has been sleeping on the floor outside the vault since the weekend, in heaps, and nobody has said why. You step over them to have a look at her`}, and ${crewFirstName(who)} is there, on the stool, in the dark.`,
-        `${crewFirstName(who)}: ${EVE[who][0]}`,
+        `${crewFirstName(who)}: ${(EVE[who] || [])[0]}`,
         her && her !== who ? `Somewhere behind you ${crewFirstName(her)}'s has started up, for the third time tonight. You both listen to it. It doesn't help.` : love ? `You've known for a week that something was the matter. ${home ? `There's been a cold place in the bed every night, from about two o'clock.` : `${yearHe(who) === "he" ? "He" : "She"}'d told everybody that it was the floor.`}` : `You'd come down for the same reason. You don't say so yet.`,
         `She turns over, behind the glass. What do you do?`
       ].filter(Boolean).join("\n\n");
@@ -149,7 +149,7 @@ registerScenes({
       const who = bornEve(), name = crewFirstName(who), love = doorPeople().includes(who), go = (key, text, reply) => ({ text, next: "born_day", flag: { born_eve: key }, affinity: { [who]: 3 }, reply });
       return [
         go("sit", "Sit down on the floor. Stay there.", [`You don't say anything wise. You haven't got anything wise. You sit with your back against the stool, and after a while there's a hand on your head, as if you were a dog.`, love ? `You wake up in the morning on the floor of the vault, in a heap, with a crick in your neck. Somebody has put a blanket over the pair of you, and gone away again.` : `You wake up in the morning with a crick in your neck. Somebody has put a blanket over the pair of you, and gone away again.`]),
-        go("say", "Tell the truth. You're frightened as well.", [`You say what of. It's quite a long list, and some of it's stupid.`, ...lampsSay(who, EVE[who][1])]),
+        go("say", "Tell the truth. You're frightened as well.", [`You say what of. It's quite a long list, and some of it's stupid.`, ...lampsSay(who, (EVE[who] || [])[1])]),
         go("list", "Get the pencil. Write down what could go wrong.", [`You get to forty-one. Number nine is BITES. Number thirty is SHE DOESN'T LIKE US. You look at that one for some time.`, `Then ${name} takes the pencil, and turns the page over, and writes down what could go right. It's shorter. It only says HER.`])
       ];
     }

@@ -13,6 +13,8 @@
 
 // Who is moving, most certain first. It's worked out from flags and from who is alive, so it's the same on both pages.
 const YEAR_LEAN = { jiro: 6, vess: 5, elias: 4, amara: 3, tomas: 2, mira: 0, sela: -1, lena: -9 };
+// Who moved, as the save holds it: always in the same order.
+const yearWarmKey = warm => Object.keys(YEAR_LEAN).filter(who => warm.includes(who)).join("_");
 function yearLeavers() {
   const f = state.flags, here = Object.keys(YEAR_LEAN).filter(isAlive);
   const walked = who => f.year_walk === who || (f.year_walk === "pair" && (who === "jiro" || who === "vess"));
@@ -124,16 +126,16 @@ registerScenes({
       const wait = at("wait"), kept = going.filter(who => !wait.warm.includes(who)), along = at("along");
       const come = doorPeople().filter(who => along.warm.includes(who)), left = doorPeople().filter(who => along.ship.includes(who));
       return [
-        { text: "Help them load the sled. It's right, and they'd go anyway.", next: "year_month", flag: { year_split: "go", year_warm: at("go").warm.join("_") }, reply: [
+        { text: "Help them load the sled. It's right, and they'd go anyway.", next: "year_month", flag: { year_split: "go", year_warm: yearWarmKey(at("go").warm) }, reply: [
           ...says(YEAR_THANKS, first),
           `It takes all day to load. Then you walk beside the sled as far as the end of the lamps, with a third of the vault under a blanket.`,
           lovedGo.length ? `${yearNames(lovedGo)} ${yearIs(lovedGo)} last through the hatch. "Nine kilometers," you say. It's all that you can think of. You get kissed for it, and then the hatch shuts.`
             : `That night you put out too many bowls. Nobody says anything. Somebody puts ${going.length === 1 ? "one" : "them"} back.` ] },
-        { text: "Ask them to wait. The ship's short of hands till the winter's over.", next: "year_month", flag: { year_split: "wait", year_warm: at("wait").warm.join("_") }, reply: [
+        { text: "Ask them to wait. The ship's short of hands till the winter's over.", next: "year_month", flag: { year_split: "wait", year_warm: yearWarmKey(at("wait").warm) }, reply: [
           ...says(YEAR_STILL, wait.warm[0]), ...says(YEAR_YES, kept[0]),
           kept.length ? `So ${yearNames(wait.warm)} ${wait.warm.length === 1 ? "goes" : "go"}, and ${yearNames(kept)} ${kept.length === 1 ? "stays" : "stay"} till the winter's over. The vault stays whole for now.`
             : `Nobody stays. You did ask, and they did listen. The vault stays whole for now, and they take the sled.` ] },
-        { text: "Say that you're coming too. You want to live on warm ground.", next: "year_month", flag: { year_split: "along", year_warm: at("along").warm.join("_") }, reply: [
+        { text: "Say that you're coming too. You want to live on warm ground.", next: "year_month", flag: { year_split: "along", year_warm: yearWarmKey(at("along").warm) }, reply: [
           `Nobody speaks. Then somebody gets up, and fetches another bag, and puts it down by the door with the rest.`,
           come.length || left.length ? `${come.length ? `${yearNames(come)} ${yearIs(come)} going where you're going.${come.includes(childWho()) ? ` ${crewFirstName(childWho())} rides on the sled, because of the baby.` : ``}` : ""}${come.length && left.length ? " " : ""}${left.length ? `${yearNames(left)} ${yearIs(left)} staying on the ship. You've promised to walk over as soon as you can. It's nine kilometers, and you'll do it.` : ""}`
             : `"Well, I'm not carrying your boots," somebody says. That seems to settle it.`,

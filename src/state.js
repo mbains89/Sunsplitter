@@ -573,6 +573,8 @@ const crewLean = {
 // The first child in the vault, E-6103, from Jakarta. Her name stands here only, in every scene and ending; flags and saves say "noor" whatever she's called.
 const FIRST_CHILD = "Cahya";
 // SUN-PLANET-YEAR-03: the one death that there can be after a landing, and why (long_stops, src/scenes-172.js).
+// Whether it was Sela who read at the vault's list with the Commander: she's alive, or she died on the ground.
+const selaRead = () => isAlive("sela") || Object.values(LONG_CAUSE).includes(state.deathCause.sela);
 const LONG_CAUSE = { sent: "sent out between the houses", held: "held up the lamp" };
 
 const crew = {
@@ -1715,9 +1717,9 @@ function crewEpilogues() {
     else p = `Elias was alive when the run ended, ${toldEnding("remains_elias")}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
     // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
-    // she is not. That holds because Sela's one death (vent, scenes-02) comes before the vault face;
-    // sun-playerflow-flag-payoffs-checks fails if a Sela death site becomes reachable after it.
-    if (f.vault_face_read && dead("sela")) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
+    // she is not. That holds because Sela's one death aboard (vent, scenes-02) comes before the vault face. Dead on the ground, after the
+    // landing (long_stops), she had read there: selaRead() (SUN-PLANET-YEAR-03). sun-playerflow-flag-payoffs-checks fails if another site becomes reachable after it.
+    if (f.vault_face_read && !selaRead()) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
     if (hasMark("elias", "approved_vent")) p += ` He agreed with you about opening the lower ring.`;
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
@@ -1870,7 +1872,7 @@ function crewEpilogues() {
       : gaveOther("labels") ? `; her yellow circles are still up, and each of them says what it feeds`
       : f.sun_doctrine === "silent" ? `; her yellow circles are still up, where you said that they could stay` : ``}.${atYellow ? ` You sat with her once at yellow, when she said the names.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She told you once what her yellow circles were, and you listened.` : ``}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
-    if (f.vault_face_read && !dead("sela")) p += ` You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.`;
+    if (f.vault_face_read && selaRead()) p += ` You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.`;
     if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` You promised her, and nobody else, that neither of you would ever put the other in the vault.` : ` You promised her out loud, so that it's in the log, that neither of you would ever put the other in the vault.`;
     else if (f.sela_vault_vow === "refused") p += ` She asked you to promise that neither of you would ever put the other in the vault, and you said that you couldn't.`;
     if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She had the second key to the vault for as long as there was a vault.` : dead("sela") ? ` She had the second key to the vault.` : ` She has the second key to the vault; nobody can open it alone now${state.romance.sela ? `, not even you` : ``}.`;

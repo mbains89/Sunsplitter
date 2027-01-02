@@ -57,7 +57,7 @@ const OPINION_REASONS = [
   // SUN-PLANET-YEAR-03: whoever it was, everybody knows who gave the order.
   [() => orderedIn("vess", LONG_CAUSE.sent) || orderedIn("sela", LONG_CAUSE.sent) || orderedIn("amara", LONG_CAUSE.sent) || orderedIn("mira", LONG_CAUSE.sent), { elias: -8, tomas: -8, lena: -6, jiro: -6, sela: -6, vess: -6, amara: -6, mira: -6 }, "You sent her out into the snow."],
   [() => orderedIn("elias", LONG_CAUSE.sent) || orderedIn("tomas", LONG_CAUSE.sent) || orderedIn("jiro", LONG_CAUSE.sent), { amara: -8, lena: -8, mira: -6, sela: -6, vess: -6, elias: -6, tomas: -6, jiro: -6 }, "You sent him out into the snow."],
-  [() => YEAR_KEYS.some(who => orderedIn(who, LONG_CAUSE.held)), { vess: -14, elias: -8, sela: -8, amara: -8, tomas: -8, lena: -6, mira: -6, jiro: -6 }, "We saw the light, and you said that nobody goes."],
+  [() => YEAR_KEYS.some(who => orderedIn(who, LONG_CAUSE.held)), { vess: -14, elias: -8, sela: -8, amara: -8, tomas: -8, lena: -6, mira: -6, jiro: -6 }, "You said that nobody goes, with their light still up."],
   [() => leftBehind("tomas"), { amara: -12, lena: -8 }, "You left Tomas on the annex."],
   [() => leftBehind("jiro"), { mira: -12, elias: -6 }, "You left Jiro out in the blister."],
   [() => leftBehind("vess"), { sela: -12, amara: -8 }, "You left Vess on Dawnbreak."],

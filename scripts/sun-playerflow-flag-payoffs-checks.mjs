@@ -128,6 +128,8 @@ for (const v of [V.neither, out.vaultLeft]) assert.ok(!/manifest/.test(v.paragra
 // Commander die later and hand her line to Elias. If you add one, rework the attribution in
 // crewEpilogues (Sela and Elias blocks) before adding it to SELA_DEATH_SITES.
 const SELA_DEATH_SITES = new Set(["vent"]);
+// SUN-PLANET-YEAR-03: long_stops is after the landing. Sela may die there, and keeps her own line: selaRead() in src/state.js.
+const ON_THE_GROUND = new Set(["long_stops"]);
 const DYNAMIC_VICTIMS = { "state.flags.prom_line_other": ["prom_vent", "prom_line"] };
 const sceneIds = JSON.parse(runtime.evaluate("JSON.stringify(Object.keys(scenes))"));
 const chunks = {}, outside = [];
@@ -165,6 +167,7 @@ assert.deepEqual(byHand.deaths, { "engine-save.js": 1, "state.js": 1 }, "guard: 
 const selaSites = [];
 for (const [id, src] of Object.entries(chunks)) {
   for (const m of src.matchAll(/\bkill\(\s*([^,)]+)/g)) {
+    if (ON_THE_GROUND.has(id)) continue;
     const arg = m[1].trim();
     const literal = arg.match(/^["'`]([a-z]+)["'`]$/);
     if (literal) { if (literal[1] === "sela") selaSites.push(id); continue; }
@@ -184,7 +187,7 @@ const play = JSON.parse(runtime.evaluate(`JSON.stringify((() => {
   Math.random = rnd;
   const enabled = c => c && choiceIsOpen(c);
   const realKill = kill; let log = null;
-  kill = function (who, cause) { if (log && who === "sela" && !state.dead.includes("sela")) log.selaDiedAfterRead = !!state.flags.vault_face_read; return realKill(who, cause); };
+  kill = function (who, cause) { if (log && who === "sela" && !state.dead.includes("sela")) log.selaDiedAfterRead = !!state.flags.vault_face_read && state.scene !== "long_stops"; return realKill(who, cause); };
   const rows = [];
   for (let r = 0; r < ${RUNS}; r++) {
     resetRunState(); log = {}; showScene("wake");
