@@ -4,7 +4,7 @@
 registerScenes({
 
   vess_transmission: {
-    image: "images/vess_signal.jpg",
+    get image() { return isAlive("mira") ? "images/vess_and_mira.jpg" : "images/vess_transmission.jpg"; },
     onEnter: () => {
       if (!isAlive("vess")) return "act3_spine_next";
       if (hasMark("vess", "accepted")) state.romance.vess = true;

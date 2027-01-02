@@ -641,7 +641,7 @@ const sceneImages = {
 
   // Private human moments — dedicated quiet plates now wired
   quiet_sela:      "images/quiet_sela.jpg",
-  quiet_mira:      "images/quiet_mira.jpg",
+  quiet_mira:      "images/mira_asleep.jpg",
   quiet_tomas:     "images/quiet_tomas.jpg",
   quiet_amara:     "images/quiet_amara.jpg",
 
@@ -727,7 +727,7 @@ const sceneImages = {
   // SUN-DIET-VESS-MERGE-01: vess_cost retired into vess_signal; images/vess_cost.jpg stays on disk, unmapped.
   vess_boarding:        "images/vess_boarding.jpg",
   vess_offer:           "images/vess_offer.jpg",
-  vess_transmission:    'images/vess_transmission.jpg',
+  vess_transmission:    'images/vess_and_mira.jpg',
   vess_intimate:        "images/vess_intimate.jpg",
   ship_interrupt:   "images/ship_interrupt.jpg",
   ship_interrupt_resolve: "images/ship_interrupt_resolve.jpg",

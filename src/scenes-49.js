@@ -51,9 +51,9 @@ registerScenes({
   // WRITES: entry sets flags.junctionChoice; first-vow acceptance sets prom_tomas.
   // DEATH EXPOSURE: none. DEAD-SPEECH: promise-holder ask uses isAlive in text
   // and choices; Tomas attendance uses the existing Off-Shift eligibility guard.
-  // IMAGE: images/quiet_tomas.jpg, or images/tomas_bare_racks.jpg when the garden has died (SUN-GPT-PICTURES-09)
+  // IMAGE: images/tomas_supper.jpg, or images/tomas_bare_racks.jpg when the garden has died (SUN-GPT-PICTURES-09)
   offshift_tomas: {
-    get image() { return bayBare() ? "images/tomas_bare_racks.jpg" : "images/quiet_tomas.jpg"; },
+    get image() { return bayBare() ? "images/tomas_bare_racks.jpg" : "images/tomas_supper.jpg"; },
     onEnter: () => {
       state.flags.junctionChoice = "tomas";
     },

@@ -84,9 +84,9 @@ It goes over the galley after lights out. It scrapes along for a bit, and bumps,
     }
   },
 
-  // PRE: duct_noise, or itself | WRITES: duct_step, duct_wrong; duct = "stuck", by choice | DEATH: none | IMAGE: REUSE images/corridor_pressure_3.jpg (people-free)
+  // PRE: duct_noise, or itself | WRITES: duct_step, duct_wrong; duct = "stuck", by choice | DEATH: none | IMAGE: images/duct_fork.jpg (people-free)
   duct_fork: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/duct_fork.jpg",
     text: () => DUCT_FORKS[ductStep() - 1].text,
     get choices() {
       const step = ductStep(), lost = state.flags.duct_wrong === "1";
@@ -100,7 +100,7 @@ It goes over the galley after lights out. It scrapes along for a bit, and bumps,
 
   // PRE: three right turns | WRITES: duct = "free", "job" or "parts", by choice; declared supplies, integrity and cohesion | DEATH: none | IMAGE: as above
   duct_found: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/duct_found.jpg",
     text: () => {
       let t = `It's about the size of a loaf of bread. It has six wheels, and one of them doesn't touch the floor. It's got itself into a corner, and it's cleaning the corner. It must have been doing that for some time. You can see your face in it.
 
@@ -127,7 +127,7 @@ You have to push it in front of you all the way home.`;
 
   // PRE: a second wrong turn | WRITES: none | DEATH: none | IMAGE: as above
   duct_stuck: {
-    image: "images/corridor_pressure_3.jpg",
+    image: "images/duct_stuck.jpg",
     text: () => `This one gets narrow quite suddenly, and then you aren't moving any more.
 
 You try going forward, and you try going back. You try breathing out. Your light rolls away from you and goes round a corner.

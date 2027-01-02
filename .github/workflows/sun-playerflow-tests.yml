@@ -1,5 +1,6 @@
 name: Sun Playerflow Tests
 
+# SUN-CHECKS-ONCE-01: a draft gets the quick checks only. Marking it ready starts the full check, which landing needs (AGENTS.md section 4).
 on:
   pull_request:
     branches:
@@ -20,7 +21,7 @@ jobs:
   # SUN-QUICK-CHECKS-01: four machines share the files, so a pull request waits about 4 minutes and not 11.
   part:
     name: playerflow-part
-    if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    if: ${{ !github.event.pull_request.draft && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -59,7 +60,7 @@ jobs:
   playerflow:
     name: sun-playerflow
     needs: part
-    if: ${{ always() && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    if: ${{ always() && !github.event.pull_request.draft && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:

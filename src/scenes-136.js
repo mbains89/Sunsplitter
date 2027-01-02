@@ -106,9 +106,9 @@ registerScenes({
 
   // ═══ Elias ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.coat_measure | WRITES: coat by choice | DEATH: none | IMAGE: REUSE images/elias_waiting_hatch.jpg
+  // PRE: LIVES_BEATS.coat_measure | WRITES: coat by choice | DEATH: none | IMAGE: images/coat_measure.jpg
   coat_measure: {
-    image: "images/elias_waiting_hatch.jpg",
+    image: "images/coat_measure.jpg",
     onEnter: () => hisStart("coat_measure"),
     get text() {
       const rack = state.flags.before === "coat" ? `It was cut for somebody else.` : `It was cut for a rack.`;
@@ -222,9 +222,9 @@ The right pocket has a hole in it. Your hand goes in, and comes out at the linin
 
   // ═══ Tomas ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.pot | WRITES: pot by choice | DEATH: none | IMAGE: REUSE images/offshift_tomas_r.jpg
+  // PRE: LIVES_BEATS.pot | WRITES: pot by choice | DEATH: none | IMAGE: images/pot.jpg
   pot: {
-    image: "images/offshift_tomas_r.jpg",
+    image: "images/pot.jpg",
     onEnter: () => hisStart("pot"),
     get text() {
       if (toldAgain()) return `Tomas has a tin on the table with some dirt in it. He's picking the bits of deck out, one at a time, and he pulls out a stool for you with his foot.
@@ -260,9 +260,9 @@ He holds it out.
     }
   },
 
-  // PRE: LIVES_BEATS.pot_up | WRITES: pot_end by choice | DEATH: none | IMAGE: REUSE images/prom_make_tomas.jpg
+  // PRE: LIVES_BEATS.pot_up | WRITES: pot_end by choice | DEATH: none | IMAGE: images/pot_up.jpg
   pot_up: {
-    image: "images/prom_make_tomas.jpg",
+    image: "images/pot_up.jpg",
     onEnter: () => { if (!livesCast("pot_up")) return "lives_back"; },
     get text() {
       return `Something has come up in the tin.
@@ -314,9 +314,9 @@ He ate thirty-one kinds of seed in that annex, and this was on the floor the who
 
   // ═══ Jiro ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.star, after jiro_gap | WRITES: star by choice | DEATH: none | IMAGE: REUSE images/observation_nightshift.jpg
+  // PRE: LIVES_BEATS.star, after jiro_gap | WRITES: star by choice | DEATH: none | IMAGE: images/star.jpg
   star: {
-    image: "images/observation_nightshift.jpg",
+    image: "images/star.jpg",
     onEnter: () => { if (!livesCast("star")) return "lives_back"; },
     get text() {
       if (toldAgain()) return `There's a slip of paper on your deck, just inside the hatch. IT HAS MOVED, it says. The time on it is ten to two.

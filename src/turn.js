@@ -77,6 +77,14 @@ function turnStill() {
   const img = document.getElementById("scene-image");
   return turnPicture() && turnOn() && !turnPicture().classList.contains("picture-covered") && img.currentSrc ? { src: img.currentSrc, alt: img.alt, source: img.__ssManagedSource } : null;
 }
+function turnStillOf(source) { return { src: new URL(lightPicture(source), document.baseURI).href, alt: imageAlternative(source), source }; }
+// SUN-FOLD-REPORTS-01: an answer that had a screen of its own is read on that screen's picture, unless somebody in it is gone. Only where the order's
+// picture would have been kept.
+function turnHoldOn(source, own) {
+  if (!turnHeld?.source || source !== own) return;
+  turnHeld = turnStillOf(source);
+  shipMemoryNotePlate(document.getElementById("scene-image"), source);
+}
 function turnDropStill() { document.getElementById("turn-still")?.remove?.(); }
 // This screen has no picture to read on, or a map. The answer keeps the old one, and the screen is laid out as its own when it has been read.
 function turnLend(still) {

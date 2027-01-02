@@ -154,9 +154,9 @@ registerScenes({
   },
 
   // PRE: a living companion | WRITES: outside_weld by choice; declared hull and supplies | DEATH: none
-  // IMAGE: REUSE images/ship_exterior_2.jpg (people-free)
+  // IMAGE: images/outside_hull.jpg (people-free)
   outside_hull: {
-    image: "images/ship_exterior_2.jpg",
+    image: "images/outside_hull.jpg",
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();

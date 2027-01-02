@@ -5,6 +5,7 @@ name: Sun Browser Tests
 # SUN-IPHONE-READY-01: and WebKit, the engine every browser on an iPhone uses.
 # A half that still says NOT_AVAILABLE here is a failure, so the job cannot pass by skipping.
 
+# SUN-CHECKS-ONCE-01: a draft gets the quick checks only. Marking it ready starts the full check, which landing needs (AGENTS.md section 4).
 on:
   pull_request:
     branches:
@@ -25,7 +26,7 @@ env:
 jobs:
   part:
     name: browser-part
-    if: ${{ github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    if: ${{ !github.event.pull_request.draft && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -81,7 +82,7 @@ jobs:
   browser:
     name: sun-browser
     needs: part
-    if: ${{ always() && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
+    if: ${{ always() && !github.event.pull_request.draft && github.event.action != 'closed' && startsWith(github.base_ref, 'version/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:

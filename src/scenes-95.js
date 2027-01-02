@@ -22,9 +22,9 @@ const theDeadNamed = () => [...new Set(state.dead)].filter(who => crew[who]).map
 registerScenes({
 
   // PRE: the course map | WRITES: hive = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/abandoned_sealed.jpg (people-free)
+  // IMAGE: images/stop_hive.jpg (people-free)
   stop_hive: {
-    image: "images/abandoned_sealed.jpg",
+    image: "images/stop_hive.jpg",
     text: () => {
       let t = `It's a shed, with a pitched roof. On the door it says POLLINATION, and under that, PLEASE DO NOT SLAM. It has been without power since the first day. The reading from inside is thirty-four degrees.`;
       if (isAlive("mira")) t += `\n\n"There's no heater," says Mira. "Something in there is thirty-four degrees on purpose."`;
