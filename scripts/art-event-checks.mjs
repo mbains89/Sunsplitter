@@ -72,7 +72,13 @@ export function artEventChecks(runtime) {
       [at("sofa_new", [], all, { lives_next: "act2_spine_next" }), "sofa_new"], [at("sofa_new", ["elias"], all, { lives_next: "act2_spine_next" }), "tomas"],
       [at("sofa_new", [], all, { lives_next: "observation_nightshift" }), "jiro"], [at("prom_line", [], all, { prom_line_other: "jiro" }), "prom_line"],
       [at("prom_line", [], all, { prom_line_other: "mira" }), "medbay_dim_empty"], [at("prom_vent_keep", [], all, { prom_line_other: "vess" }), "prom_vent_keep"],
-      [at("hydroponics"), "dark_bay"], [at("warmth_meal", [], all), "hydroponics"], [at("warmth_meal", [], all, { breath_answer: "garden" }), "dark_bay"]
+      [at("hydroponics"), "dark_bay"], [at("warmth_meal", [], all), "hydroponics"], [at("warmth_meal", [], all, { breath_answer: "garden" }), "dark_bay"],
+      [at("arc_future_1"), "arc_future_1"], [at("arc_future_1", ["elias"]), "power_stress_2"],
+      [at("arc_living_3"), "parts_cage"], [at("arc_living_3", [], [], { lena_authority: false }), "corridor_variant_2"],
+      [at("arc_living_3", [], all, { lena_authority: false }), "arc_living_3"], [at("arc_living_3", [], all, { leadership: "hard" }), "arc_living_3"],
+      [at("cards_table", [], all), "cards_table"], [at("cards_table", ["elias"], all), "bond_tomas"],
+      [at("your_voice", [], all), "your_voice"], [at("your_voice", [], all, { trays_dead: true }), "amara"],
+      [at("bond_amara", [], all), "bond_amara"], [at("offshift_amara", [], all), "amara_tea"]
     ];
     const wrong = want.filter(([got, expected]) => got !== expected);
     if (wrong.length) throw new Error(JSON.stringify(wrong));

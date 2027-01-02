@@ -70,6 +70,7 @@ registerScenes({
   },
 
   bond_amara: {
+    get image() { return bayBare() ? "images/amara.jpg" : "images/bond_amara.jpg"; },
     onEnter: () => shipInterrupts("bond_amara"),
     get text() {
       if (!isAlive("amara")) return `The trays are unattended.`;

@@ -128,9 +128,9 @@ registerScenes({
   // PRE: newly committed garden choice with living Amara, or a pre-FH-01B save already parked here
   // WRITES: entry records breath_answer; acknowledgement writes nothing and never charges a parked legacy save
   // DEATH: none | DEAD SPEECH/APPEARANCE: Amara's line is historical to this committed scene
-  // IMAGE: REUSE images/hydroponics_amara.jpg; no new art request
+  // IMAGE: images/breath_garden.jpg; no new art request
   breath_garden: {
-    image: "images/hydroponics_amara.jpg",
+    image: "images/breath_garden.jpg",
     onEnter: () => {
       state.flags.breath_answer = "garden";
     },

@@ -839,15 +839,13 @@ export function remainingArcLivingTruthChecks(runtime) {
     errors.push("arc_living_1 text does not follow Amara living/dead state");
   }
 
-  // HITL stage basename wins (MEASURE_LIVE_VS_HITL_88 + OWNER): arc_living_3.jpg over prior conflict plate.
-  if (fixture.living.arc3Image !== "images/arc_living_3.jpg") {
-    errors.push(`arc_living_3 living roster resolves to ${fixture.living.arc3Image || "no image"} instead of its locked conflict plate`);
+  // SUN-PICKED-PICTURES-03: the quarrel over the parts cage has its own picture, whenever both of them are alive.
+  for (const row of [fixture.living, fixture.unrecoveredTomas, fixture.deadTomas, fixture.deadAmara]) if (row.arc3Image !== "images/parts_cage.jpg") {
+    errors.push(`arc_living_3 living roster resolves to ${row.arc3Image || "no image"} instead of the quarrel over the parts cage`);
   }
   for (const [label, row] of Object.entries({
-    unrecoveredTomas: fixture.unrecoveredTomas,
-    deadTomas: fixture.deadTomas,
-    deadAmara: fixture.deadAmara,
-    deadMira: fixture.deadMira
+    deadMira: fixture.deadMira,
+    deadMiraAndElias: fixture.deadMiraAndElias
   })) {
     if (row.arc3Image !== "images/corridor_variant_2.jpg") {
       errors.push(`arc_living_3 ${label} state resolves to ${row.arc3Image || "no image"} instead of the roster-safe corridor plate`);
