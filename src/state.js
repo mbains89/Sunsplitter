@@ -225,7 +225,7 @@ function drawOwn() {
   for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
   // The alarm goes to somebody who hasn't had theirs lately, and first of all to whoever has nothing else that's new.
   const quiet = who => OWN_STORIES[who].filter(key => key !== OWN_ALARMS[who]), open = four.filter(who => OWN_ALARMS[who] && !was.includes(OWN_ALARMS[who]));
-  const alarm = open.find(who => quiet(who).every(key => was.includes(key))) || open[0];
+  const alarm = open.find(who => quiet(who).every(key => told.includes(key))) || open[0];
   return four.map(who => who === alarm ? OWN_ALARMS[who] : quietStory(who, told)).join("-");
 }
 // The one that they haven't told lately.
@@ -1838,7 +1838,7 @@ function crewEpilogues() {
     if (f.burn_unverified) p += ` You burned once on old numbers of his, and he never got to check them.`;
     if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He used to argue with a dead star catalog, and win.` : ` He still argues with a dead star catalog, and still wins.`;
     if (f.pair_burn === "width") p += ` The long burn is in the log his way: how far, to the meter.`;
-    if (f.pair_fix === "fix") p += ` You fly by his numbers, and not by Vess's.`;
+    if (f.pair_fix === "fix") p += isAlive("jiro") && !landfallGate() ? ` You fly by his numbers, and not by Vess's.` : ` You flew by his numbers, and not by Vess's.`;
     if (f.jiro_gap === "marked") p += ` One position in his log is marked "estimated," in his own writing.`;
     else if (f.jiro_gap === "kept") p += ` He told you about the one position that he made up, and you told nobody.`;
     else if (f.jiro_gap === "watch") p += ` You worked out the four o'clock position for him, badly, so that he could sleep.`;

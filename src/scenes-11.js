@@ -45,7 +45,7 @@ registerScenes({
       if (isAlive("mira")) {
         t += `\n\n"I told everybody else that the collar is safe," says Mira. "It is, for them." She does up a strap on his shoulder that was done up already.`;
       }
-      t += `\n\nElias: ${rushed ? "Got it. It's fast, and it's going to bang." : "Got it. It's slow, and it's swinging."}
+      t += `\n\nElias: ${rushed ? "I'm across. Got it. It's fast, and it's going to bang." : "I'm across. Got it. It's slow, and it's swinging."}
 
 ${TETHER_BOLT}
 
@@ -64,7 +64,7 @@ ${TETHER_ASKS.elias}`;
 
 "I'm the only person who knows where that collar breaks," she says. "So I have to go. I'm also the one who mends the drive, so I shouldn't. Write down that I said both."
 
-${rushed ? `Mira: Fourteen, as I said. I've got hold of it.` : `Mira: It's beautiful, you know. I've got hold of it.`}
+${rushed ? `Mira: I'm across. Fourteen, as I said. I've got hold of it.` : `Mira: I'm across. It's beautiful, you know. I've got hold of it.`}
 
 ${TETHER_BOLT}
 
@@ -80,7 +80,7 @@ ${TETHER_ASKS.mira}`;
 
 "I have caught things before," says Sela. "They were smaller. I believe that it is done in the same way."
 
-Sela: The light is the correct green. I have it.
+Sela: I am across. The light is the correct green. I have it.
 
 ${TETHER_BOLT}
 

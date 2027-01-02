@@ -29,7 +29,7 @@ registerScenes({
       const told = toldOtherwise("act2_tether_sighting"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-04
       if (told) return told;
       const mira = isAlive("mira"), jiro = isAlive("jiro");
-      let t = `The scope has found the agri-annex, four kilometers back, still lit up. Its roster has a single name, Brother Tomas.`;
+      let t = `The scope has found the agri-annex, four kilometers back, still lit up green. Its roster has a single name, Brother Tomas.`;
       const was = `${{
         // SUN-SECOND-RUN-01: the rescue is weighed against the vault order just given. Text only.
         future: `You have ${rescueSettled("jiro") ? "" : "just "}turned the corridors dark for people who haven't been born. The man under that green light has been.`,
@@ -58,7 +58,7 @@ registerScenes({
         jiro && `Jiro: Let me fly it. I'll do it on half.`,
         state.flags.vault_sacrifice && !t.includes(was) && was,
         isAlive("amara") && `Amara: ${{
-          full: "He has the rest of it out there, love.",
+          full: "He has the rest of our garden out there, love.",
           minimal: "You left me a single row. That's a whole garden."
         }[state.flags.hydro] || "Eleven hundred liters is cheap for that, love."}`,
         isAlive("lena") && `Lena: He'll be thin, and half blind from the lamps, and I can fix all of it. ${state.flags.crisis === "vent" ? "I couldn't fix the lower ring. Put that in your sums." : "I can't fix dead. Put that in your sums."}`,

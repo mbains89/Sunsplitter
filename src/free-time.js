@@ -64,7 +64,7 @@ function hangoutsDone() { return flagList("hangouts"); }
 const HANG_ARMS = ["wrestle_elias", "ball_tomas", "race_sela", "trolley_lena"], HANG_HANDS = ["cards_jiro", "noodles_jiro", "kettle_mira", "drop_mira", "darts_lena", "tins_vess"];
 function hangoutHurts(id) {
   const who = HANGOUTS[id].who, f = state.flags, arms = HANG_ARMS.includes(id), worn = f.press === "sent" && f.press_who === who || f.press === "spared" && f.press_for === who;
-  return arms && (worn || pressHandsYou() || postsHurt().some(at => at.who === who)) || HANG_HANDS.includes(id) && pressHands(who) || id === "run_vess" && worn && pressAir();
+  return arms && (worn || pressHandsYou() || postsHurt().some(at => at.who === who)) || HANG_HANDS.includes(id) && (pressHands(who) || pressHandsYou()) || id === "run_vess" && worn && pressAir();
 }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
 // hisHours counts (src/scenes-136.js) have theirs already.

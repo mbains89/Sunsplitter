@@ -537,6 +537,7 @@ function beginFreshCampaign(opts) {
   wakeRemembersArmed = true; // SUN-SHIP-REMEMBERS-01: this wake, and its first look after the intro
   showScreen("game");
   renderStatus();
+  runOpenedAt = Date.now(); // showScene only sees to it while the game is hidden
   showScene("wake");
   if (unsaved) {
     updateMetaSaveHint();
@@ -1550,6 +1551,7 @@ function readOnFromControl(event) {
 
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
+  if (event && event.detail > 0 && orderJustTapped()) return false;
   turnShowWhole();
   const done = finishSceneReveal(revealSourceFromEvent(event));
   turnBar(); // nothing waits any more, so the picture and the questions can be had

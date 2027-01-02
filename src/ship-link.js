@@ -7,6 +7,7 @@
 
 const SHIP_LINK = "#ship=";
 const SHIP_LINK_LONGEST = 2000;
+const SHIP_DRAWS_WITH_CALM = 25; // how many draws the shortest link with "calm" in it has
 const SHIP_LINK_CHIP = "Somebody else gets the same emergencies, places and secrets, and chooses for themselves. The link has nothing about you in it";
 const SHIP_LINK_COPIED = "The link is copied. Paste it into a message.";
 const SHIP_LINK_BY_HAND = "This browser wouldn't copy it. Here's the link, to copy by hand.";
@@ -25,6 +26,8 @@ function shipFromCode(code) {
     const [version, day, again, ...draws] = JSON.parse(atob(code.replace(/-/g, "+").replace(/_/g, "/")));
     if (version !== 1) return null;
     const flags = { again };
+    // "calm" was put in the middle of the list once: a link from before that has five draws after it, and no place for it.
+    if (draws.length < SHIP_DRAWS_WITH_CALM) draws.splice(SHIP_DRAWS.indexOf("calm"), 0, 0);
     SHIP_DRAWS.forEach((key, i) => { if (typeof draws[i] === "string") flags[key] = draws[i]; });
     if (!flags.act1_drawn) return null;
     Object.assign(flags, shipOrders(flags));

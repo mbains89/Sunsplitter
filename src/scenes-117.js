@@ -37,7 +37,7 @@ const FAREWELL_SAYS = {
   lena: `Lena: They'll stay there until the drive is lit. So nobody's to touch it before breakfast.`,
   elias: `Elias: They'll keep pace until we light the drive. I asked.`,
   tomas: `Tomas: So they're coming with us, until the drive's lit. Well, that's something.`,
-  amara: `Amara: They're coming along, would you look. I know, love. Only until the drive's lit. Let me have it till then.`,
+  amara: `Amara: They're coming along, would you look. It's only until the drive's lit, love. Let me have it till then.`,
   sela: `Sela: It is only until the drive is lit. Until then they are coming with us.`
 };
 // SUN-VOTES-FINALE-01: who asks what's to be done, now that the words for it don't fit. Each telling begins with somebody else.
@@ -122,7 +122,7 @@ registerScenes({
         { text: `Give each of them a lamp. ${crowd || name ? `We'll` : `I'll`} want to know where they are.`, next: "lives_back", effects: { supplies: -4, cohesion: 5 }, flag: { farewell: "lamps" }, lean: { living: 1 },
           reply: [`You switch them on yourself, and clip them on, and let go. From the window outside the galley you can see ${numberWord(lamps)} small lights, and they don't get any further away.`, farewellSays()] },
         { text: `Keep the boots and the coats. ${crowd || name ? `There are people here who are cold.` : `It's cold in here.`}`, next: "lives_back", effects: { supplies: 5, cohesion: -4 }, flag: { farewell: "kept" }, lean: { future: 1 },
-          reply: [`It takes a long time, because of the buttons. Then you let go of them, in their shirts.\n\n${crowd ? `The day after, you come round a corner and see Rourke's jacket going away from you, with somebody else in it.` : name ? `The day after, you come round a corner and Rourke's jacket is walking toward you. It's ${name}.` : `The day after, you see Rourke's jacket in a dark window, coming toward you. It's you.`}`] }
+          reply: [`It takes a long time, because of the buttons. Then you let go of the dead, in their shirts.\n\n${crowd ? `The day after, you come round a corner and see Rourke's jacket going away from you, with somebody else in it.` : name ? `The day after, you come round a corner and Rourke's jacket is walking toward you. It's ${name}.` : `The day after, you see Rourke's jacket in a dark window, coming toward you. It's you.`}`] }
       ];
     }
   }

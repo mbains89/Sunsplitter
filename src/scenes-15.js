@@ -28,7 +28,7 @@ registerScenes({
       // SUN-STORY-CALLS-01 (one day count): days run from the breach. The fourteen months was the first
       // sweep's figure at the old thrust, so only a crew that heard it (flags.planet) is told what changed.
       const f = state.flags, late = f.margin_spent_extra;
-      let t = `Jiro stands up to give his report. He has you to inside forty kilometers.${f.planet === "deferred" ? ` Nobody asks where. It's the planet that you told to wait, and nobody has ordered the ship there.` : f.planet !== "committed" ? ` The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Nobody has ordered the ship there.` : ``}
+      let t = `Jiro stands up to give his report. He has you to inside forty kilometers.${f.planet === "deferred" ? ` You can reach a planet. It's the one that you told to wait, and nobody has ordered the ship there.` : f.planet !== "committed" ? ` The charts show one body inside the corridor: a rogue planet, starless, ice over rock. Nobody has ordered the ship there.` : ``}
 
 Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between day one hundred eighty-one and day one hundred eighty-four, counted from the breach. There's one corridor, and one pass.${late ? ` That extra day made it thinner.` : ``}`; // SUN-FINAL-DESTINATION-READ-01: the window names where it opens, and that nobody has ordered the ship through it
       // SUN-NEW-PLAYER-01: what the landing asks for, said while there is still time to keep it. In both tellings.
@@ -60,7 +60,7 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
       const first = firstAttributableDeath();
       if (first && leftBehind(first.who)) t += `\n\nJiro: ${first.name}. Last position logged, four kilometers behind a heading that we don't hold any more. I'm less sure of it every day. I keep it up to date.`; // SUN-LEFT-BEHIND-01
       else if (first) t += `\n\nJiro: ${first.name}. Final position logged. Error, nothing. It's the only one aboard that I can give you to the centimeter.`;
-      t += `\n\n${third ? third[1] : `Jiro: I've found the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. I trained with seven people, and one of the seven did this. I've got a page from each of them in here.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
+      t += `\n\n${third ? third[1] : `Jiro: I've found the sheet for the burn that got us off the pad. It was worked out nine weeks before the cascade. Somebody asked for it in June.\n\nJiro: There's no name on it. I trained with seven people, and one of the seven did this. I've got a page from each of them in my book.\n\nJiro: I liked all seven. Do I look?`}`; // SUN-WEAKEST-TEN-02
       return t;
     },
     choices: [
@@ -72,14 +72,14 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
   observation_nightshift_ask: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `It takes him six minutes. He lays the sheet next to the third page, and then he doesn't get out any of the others.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. I'd have wanted to be told. I don't know what I'd have done.`,
+    text: `It takes him six minutes. He lays the sheet next to the third page in his book, and then he doesn't get out any of the others.\n\nJiro: It's the one who sat on my left. We shared a desk all that summer. I'd have wanted to be told. I don't know what I'd have done.`,
     choices: [ { text: "Sit up with him for a bit.", next: "act3_lethal_lena_clock" } ]
   },
 
   observation_nightshift_leave: {
     image: "images/observation.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_lethal_lena_clock"; },
-    text: `Jiro puts a rubber band round the book, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
+    text: `Jiro puts a rubber band round his book, with the seven pages in it, twice.\n\nJiro: Then it's any of them. One in seven. I can live with one in seven.`,
     choices: [ { text: "Say good night.", next: "act3_lethal_lena_clock" } ]
   },
 
@@ -117,7 +117,7 @@ Jiro: ${f.planet ? `Forget the fourteen months. ` : ``}We could arrive between d
 
 Sela: E-6103. Female. Both donors deceased. Jakarta arcology. The name was filled in when they left her. It is ${FIRST_CHILD}.
 
-Sela: I read one out each day. There are one hundred forty thousand and six, and I will not finish. But each one has been said out loud, once, by somebody who is alive.
+Sela: I read one out each day. There are one hundred forty thousand and six, and I will not finish. But each one that I read has been said out loud, once, by somebody who is alive.
 
 Sela: There is time for one more tonight. Will you read it?`;
       } else if (isAlive("elias")) {

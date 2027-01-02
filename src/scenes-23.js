@@ -169,7 +169,7 @@ act3_lethal_elias_end: {
 
 Elias is dead.
 
-It was his own rule. You stand there for all eleven. ${nearlyAlone() ? `In the habitation ring a tap is dripping, and nobody turns it off.` : `In the habitation ring somebody is asking whose turn it is to wash up.`}`;
+That was his own rule, that nobody goes in before then. You stand there for all eleven. ${nearlyAlone() ? `In the habitation ring a tap is dripping, and nobody turns it off.` : `In the habitation ring somebody is asking whose turn it is to wash up.`}`;
   },
   // SUN-DEATH-REACTIONS-01: one living voice answers the death, once, at the top of the next screen.
   get choices() {

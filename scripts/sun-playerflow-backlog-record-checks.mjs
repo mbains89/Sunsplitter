@@ -527,8 +527,8 @@ ok(`real play (${RUNS} runs)`);
           staging: localStorage.getItem(saveSlotKeys(2).staging), backup: localStorage.getItem(saveSlotKeys(2).backup) });
       }
     }
-    // A failed save writes no backlog, and the backlog was cleared before the save transaction (M1):
-    // the slot keeps its prior save, and Load opens it with the gap.
+    // A failed save writes no backlog. The one that was cleared before the save transaction (M1) is put back
+    // (SUN-OUTSIDE-FINDINGS-02): the slot keeps its prior save, and Load opens it with its own pages.
     localStorage.clear();
     beginFreshCampaign({ persist: true, slot: 1 });
     B.click(B.buttons()[0]);
@@ -540,7 +540,7 @@ ok(`real play (${RUNS} runs)`);
     localStorage.setItem = realSet;
     out.failedStatus = status()[0];
     out.priorSaveKept = readRawSave(1) === pair[0];
-    out.backlogAfterFailedSave = B.raw(1);
+    out.backlogAfterFailedSave = B.raw(1) === pair[1] && pair[1] !== null;
     resetRunState();
     out.priorLoads = resumeGame();
     out.priorMem = B.mem();
@@ -570,9 +570,9 @@ ok(`real play (${RUNS} runs)`);
   assert.equal(r.failedSave, false);
   assert.equal(r.failedStatus, "Autosave failed · prior slot kept");
   assert.equal(r.priorSaveKept, true, "a failed save leaves the prior save");
-  assert.equal(r.backlogAfterFailedSave, null, "the backlog was cleared before the save transaction and not rewritten");
+  assert.equal(r.backlogAfterFailedSave, true, "the backlog of the save that is still there is put back");
   assert.equal(r.priorLoads, true);
-  assert.deepEqual(r.priorMem, { gap: true, entries: [] }, "Load opens the prior save with the gap");
+  assert.equal(r.priorMem.gap, false); assert.ok(r.priorMem.entries.length > 0, "Load opens the prior save with its pages");
   ok("throwing setItem");
 }
 
@@ -680,9 +680,9 @@ ok(`real play (${RUNS} runs)`);
     out.refused = beginFreshCampaign({ persist: true, slot: 2 });
     localStorage.setItem = realSet;
     out.refusedMemKept = JSON.stringify(runBacklog) === memBefore;
-    // The failed save cleared slot 2's backlog first (M1); the run's next autosave writes the pair again.
+    // The failed save put slot 2's backlog back (SUN-OUTSIDE-FINDINGS-02); the run's next autosave writes the pair again.
     out.refusedSaveKept = readRawSave(2) === pair2[0];
-    out.refusedBacklog = B.raw(2);
+    out.refusedBacklog = B.raw(2) === pair2[1] && pair2[1] !== null;
     B.click(B.buttons()[0]);
     out.rewritten = B.stored(2) && B.stored(2).savedAt === B.savedAt(2) && JSON.stringify(B.stored(2).entries) === JSON.stringify(runBacklog.entries);
     // Play Again after an ending: the finished slot keeps its backlog until the first choice.
@@ -733,7 +733,7 @@ ok(`real play (${RUNS} runs)`);
   assert.equal(r.refused, false);
   assert.equal(r.refusedMemKept, true, "a refused new run keeps the current run's backlog");
   assert.equal(r.refusedSaveKept, true, "a refused new run keeps slot 2's save");
-  assert.equal(r.refusedBacklog, null, "its failed save cleared slot 2's backlog before the transaction");
+  assert.equal(r.refusedBacklog, true, "and its pages");
   assert.equal(r.rewritten, true, "the run's next autosave writes the pair again");
   assert.deepEqual(r.playAgainMem.entries.map(e => e.s), ["wake"], "Play Again starts a new backlog");
   assert.equal(r.keptThroughPagehide, true, "Play Again keeps the finished slot's backlog through a lifecycle save");

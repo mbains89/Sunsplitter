@@ -171,7 +171,7 @@ function playNoteMoment() {
   moment.alive = LIVING_CREW_KEYS.filter(isAlive);
   moment.dead = (state.dead || []).slice();
   moment.partners = Object.keys(state.romance || {}).filter(who => state.romance[who]);
-  moment.run = { telling: Number(state.flags.telling) || 1, slot: activeSaveSlot, screens: entries.length };
+  moment.run = { telling: runRound(), slot: activeSaveSlot, screens: entries.length };
   moment.save = snapshotState();
   return moment;
 }

@@ -185,8 +185,8 @@ There's blood on his cuff. He has tried to get it out with cold water.
       const roll = [`You get them all together in the corridor.`];
       for (const who of ["lena", "elias", "mira"]) if (isAlive(who)) roll.push(`${crewFirstName(who)}.`);
       if (isAlive("amara")) roll.push(`Amara Vale, hydroponics.`);
-      if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
       if (!isAlive("rourke")) roll.push(`You'd counted Rourke before you could stop yourself.`);
+      if (isAlive("sela")) roll.push(`Sela, who's twenty, and hasn't got a post, and paints yellow suns on the bulkheads.`);
       t += roll.join(" ");
       if (isAlive("sela")) t += `\n\nSela: They are circles.`; // SUN-GEMINI-FULL-05: her first words
       if (isAlive("mira")) t += `\n\nMira: The main drive's off. Life support is at ${weak ? "forty-six" : "sixty-two"} percent${state.flags.vault_priority === "living" ? ", counting the vault's share" : state.flags.vault_priority === "future" ? ", without the vault's share" : ""}. There's food and water for ${thin ? "three" : "five"} weeks. The hole on Deck 3 is sealed${weak ? ", and it has started to open again at the edges" : ", for now"}. And nobody has said where we're going.`;
