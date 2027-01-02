@@ -20,8 +20,8 @@ They call you Commander. Whatever you do first will be an order. What do you do?
   intro_lena: () => {
     const rourke = state.flags.rourke;
     return `Lena shows you the medicine. It all fits on one shelf. Rourke is behind her, zipped up. ${{
-      stayed: `She has put it on the tag that you stayed.`,
-      stopped: `She has put it on the tag that you told her to stop.`,
+      stayed: `There's a tag on him. She has written on it that you stayed.`,
+      stopped: `There's a tag on him. She has written on it that you told her to stop.`,
       tried: `She has spent the rest of the shelf on him.`,
       ignored: `He died in the middle of your question.`
     }[rourke] || `There's a tag on him.`}
@@ -277,7 +277,7 @@ Lena: ${{
       stayed: `I counted. Twelve minutes, you gave him. `,
       stopped: `I've written down that you told me to stop. It's one line. You can read it. `,
       tried: `There was a lot more on here this morning. I'd do it again. `
-    }[rourke] || ``}That's two people who are properly ill, and the one surgical kit. Another lost seal, and the CO₂ gets ahead of me.
+    }[rourke] || ``}It'd do for two who are properly ill. There's one surgical kit. Another lost seal, and the CO₂ gets ahead of me.
 
 Lena: I'm going to lose some of you, whatever I do. Who picks which? Me, or you?`;
   },
@@ -332,7 +332,7 @@ ${mira ? `Mira: I can make one of them all right, the vault or the bunks.` : `Th
     if (elias) {
       t += `\n\nElias: There's no ship behind us. ${f.elias_power === "high" ? `I've done the roster.` : f.elias_power === "limited" ? opensOtherwise() ? `You've got the roster. I've kept the ruler.` : `Is there a roster?` : `I've looked.`}`;
     }
-    const list = lena && f.lena_authority === true ? `The treatment list's up, with only my name on it. ` : lena && f.lena_authority === false ? `I've brought the treatment list, and a pen for you. ` : ``;
+    const list = lena && f.lena_authority === true ? `The treatment list's up. I'm the only one who signs it. ` : lena && f.lena_authority === false ? `I've brought the treatment list, and a pen for you. ` : ``;
     if (terms && terms.promise) {
       t += `\n\nThey all look the same way. You've known what the first one was since you woke up.\n\nYou: Nobody else dies.`;
       if (elias) t += `\n\nElias: You can't order that.\n\nYou: I just did.`;
@@ -400,7 +400,7 @@ ${mira ? `Mira: I can make one of them all right, the vault or the bunks.` : `Th
 
 Elias: This one says, '${first}' There's more on the back.
 
-Elias: I said that there weren't any sides. They thought that was a joke. So how's this ship going to be run?`;
+Elias: I told them that it wouldn't go on their record. They thought that was a joke. So how's this ship going to be run?`;
   },
 
   // SPARE_PARAGRAPHS (src/engine.js) knows which of these can go when the days run long.

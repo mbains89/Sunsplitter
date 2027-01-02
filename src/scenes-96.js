@@ -161,7 +161,7 @@ It's a mirror, a sheet of foil as big as a field, hung out here to warm the gard
       let t = `You come round until the whole of the ship is in it, from one end to the other.${nearlyAlone() ? `` : ` Then people start to find themselves.`}`;
       const lines = Object.keys(MIRROR_WINDOWS).filter(isAlive).map(who => MIRROR_WINDOWS[who]);
       if (lines.length) t += `\n\n${lines.join("\n\n")}`;
-      t += `\n\nYou find yours. It's the front one. ${onlyOneName() ? `There are two small dark shapes in it.` : nearlyAlone() ? `There's one small dark shape in it.` : `There's a row of small dark shapes in it, close together. One is standing a bit apart from the others.`} You take a step to the left. Four seconds later so does the shape.
+      t += `\n\nYou find yours. It's the front one. ${onlyOneName() ? `There are two small dark shapes in it.` : nearlyAlone() ? `There's one small dark shape in it.` : `There's a row of small dark shapes in it, close together. One is standing a bit apart from the others.`} You take a step to the left. Four seconds later so does ${onlyOneName() ? `one of them` : nearlyAlone() ? `the shape` : `yours`}.
 
 ${onlyOneName() ? `You both wave, and you wait for it. They wave back.` : nearlyAlone() ? `You wave, and you wait for it. It waves back.` : `Somebody waves. You all wait for it, and when it comes everybody laughs. Then everyone does it.`}
 

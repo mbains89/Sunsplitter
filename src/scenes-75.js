@@ -68,7 +68,7 @@ At the far end there is a curtain with a zip in it. The ones who died are behind
       else t += `\n\nThere are twenty-one of them, and then one more in a tunic, in the chair at the end, with their shoes off. That makes one bed you can't account for.`;
       t += `\n\nBy the door there is an empty frame where the lifeboat went. The straps have been let down as far as they'll go. Somebody has scratched the settings on the wall: one push, straight sunward, toward home.
 
-The drug locker is beside it, with a book on a string.`;
+The drug locker is beside it, with its key on a hook and a book on a string.`;
       if (isAlive("sela")) t += `\n\nSela is putting one of the slippers straight. "All that time," she says, "and they were still expecting more."`;
       return t;
     },

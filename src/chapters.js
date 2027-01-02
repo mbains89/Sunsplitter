@@ -38,6 +38,8 @@ function chapterBegins(from, id) {
 function chapterGate(id, opts) {
   if (opts.resume || id === "wake") { chapterClosing = null; chapterFrom = ""; chapterClose(false); } // another run
   if (opts.resume || opts.skipOnEnter) return;
+  // An imported run has none of its earlier screens: what comes now belongs to this chapter from the first.
+  if (state.flags.chapter_from > runBacklog.entries.length) state.flags.chapter_from = 0;
   const was = chapterNow(), next = chapterBegins(chapterFrom, id);
   if (next <= was) return;
   const entries = runBacklog.entries || [], from = Number.isInteger(state.flags.chapter_from) ? state.flags.chapter_from : 0;

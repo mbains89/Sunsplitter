@@ -205,7 +205,7 @@ const CARD_TALK = {
     ],
     question: `"I have had this question for some time," Sela says. "When you pass one of the circles, you do not look at it. You look back at it afterward. Why?"`,
     answers: [
-      { text: "\"I don't want to be caught needing it.\"", trust: 2, reply: `"I have caught most people," Sela says. I will put the next one where you can look at it alone."` },
+      { text: "\"I don't want to be caught needing it.\"", trust: 2, reply: `"I have caught most people," Sela says. "I will put the next one where you can look at it alone."` },
       { text: "\"I'm checking that it's still there.\"", affinity: 3, reply: `"It is still there," Sela says. "I check also. We could take turns."` }
     ]
   },

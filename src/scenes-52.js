@@ -345,7 +345,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
   // ═══════════════════════════════════════════════════════════════
 
   warmth_meal: {
-    get image() { return state.flags.trays_dead ? "images/tomas_bare_racks.jpg" : bayBare() ? "images/dark_bay.jpg" : "images/hydroponics.jpg"; },
+    get image() { return !bayBare() ? "images/hydroponics.jpg" : state.flags.trays_dead ? "images/tomas_bare_racks.jpg" : "images/dark_bay.jpg"; },
     onEnter: () => {
       if (!isAlive("tomas")) return "act3_spine_next";
       state.flags.warmth_meal = true;

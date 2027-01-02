@@ -65,8 +65,8 @@ registerScenes({
     text: () => {
       if (toldThird()) return THIRD_LATE.left_tomas(); // SUN-THIRD-RUN-05
       let t = `You've kept your course. Tomas's green light is still there, aft and a little below. Each time you look it's only slightly smaller.`;
-      if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. "Read that back to me."`;
-      else if (isAlive("jiro")) t += `\n\n"I could have done it on half," says Jiro. He says it to the plot, and not to you.`; // the blister was reached first (SUN-COURSE-MAP-01)
+      if (isAlive("jiro")) t += `\n\n"I could have done it on half," says Jiro. He says it to the plot, and not to you.`; // the blister was reached first (SUN-COURSE-MAP-01)
+      else if (isAlive("mira")) t += `\n\n"Eleven hundred liters, retained," Mira says. "Read that back to me."`;
       t += `
 
 In the seventh hour the lights on the annex start to go out. They go one rack at a time, from the far end to the near one.`;
@@ -93,12 +93,12 @@ In the seventh hour the lights on the annex start to go out. They go one rack at
     },
     text: () => {
       let t = `It starts to tumble in the ninth hour, as it was always going to. The one lamp comes round, and goes away, and comes round. After a time the gaps are longer than the light.`;
-      // SUN-LESS-SLOG-01: two of them.
+      // SUN-LESS-SLOG-01: two of them. In a second run Amara is one, who was the one to speak an hour ago.
+      const amara = isAlive("amara") && `Amara left when the last rack went dark. You can hear her in hydroponics, moving trays about that didn't need to be moved.`;
       t += [
-        isAlive("elias") && `Elias has stood there for the whole nine hours. "Suit prep takes one," he says, to nobody. He has had the suit on since the first.`,
+        toldAgain() && !toldThird() && amara || isAlive("elias") && `Elias has stood there for the whole nine hours. "Suit prep takes one," he says, to nobody. He has had the suit on since the first.`,
         isAlive("sela") && `Sela has drawn a circle on the glass in yellow, around the place where it is. "It is wrong already," she says. "It will be more wrong tomorrow."`,
-        isAlive("lena") && `"I need a time of death," says Lena. "He has air, and he has things to eat. I can give you a week, and I'd be wrong by a week."`,
-        isAlive("amara") && `Amara left when the last rack went dark. You can hear her in hydroponics, moving trays about that didn't need to be moved.`
+        isAlive("lena") && `"I need a time of death," says Lena. "He has air, and he has things to eat. I can give you a week, and I'd be wrong by a week."`
       ].filter(Boolean).slice(0, 2).map(line => `\n\n${line}`).join("");
 
       t += leftWeightLine();
@@ -159,7 +159,7 @@ On the fifth day the ring twitches four times, and pauses. You wait. So does eve
 
 It is a long pause.${mira ? `\n\n"That's the whole fix," Mira says, in the end. "The second four is only the check." She has to write it up twice.` : ``}`;
       if (isAlive("lena")) t += `\n\n"It would have been the air," says Lena. "It's like falling asleep over a chart. If it was bad, I'd tell you."`;
-      if (isAlive("tomas") && !(isAlive("lena") && mira)) t += `\n\nTomas had things to say to Jiro. He says them that night to the locked hatch at the end of the spine, and it takes him a while.`;
+      if (isAlive("tomas") && !(isAlive("lena") && mira && state.flags.left_jiro !== "locked")) t += `\n\nTomas had things to say to Jiro. He says them that night to the locked hatch at the end of the spine, and it takes him a while.`;
       t += leftWeightLine();
       return t;
     },

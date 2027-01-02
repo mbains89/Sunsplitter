@@ -319,14 +319,14 @@ function shipMemoryForget() {
     shipMemoryCurrent();
     if (shipMemoryForeign) return false;
   } catch (e) { /* storage unreadable: forget the session copy below */ }
-  shipMemorySession = shipMemoryEmpty();
-  shipMemoryPending = [];
   try {
     localStorage.removeItem(SHIP_MEMORY_KEY);
   } catch (e) {
     shipMemoryWriteFailed = true;
-    return false;
+    return false; // the session's copy stays too, or the button to try again would be gone
   }
+  shipMemorySession = shipMemoryEmpty();
+  shipMemoryPending = [];
   shipMemoryWriteFailed = false;
   shipMemoryRawSeen = null;
   return true;

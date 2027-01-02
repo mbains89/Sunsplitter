@@ -167,8 +167,8 @@ function journalThreads() {
   }
   for (const who of ROMANCEABLE) if (state.romance[who]) {
     const name = crewFirstName(who), row = f.close === who && f.quarrel && !f.mend && !f.close_end;
-    add(`love_${who}`, who, `You and ${name}`, dead(who) ? `You were together. ${name} died.` : row ? "You're together, and you've quarreled. You haven't made it up yet." : state.promises[who] === "broken" ? "You're together, though you broke your promise to her."
-      : `You're together.${!crewCorridorOver() && arcNext(who) ? " There's more to come. Find her in your free time." : ""}`, dead(who), `date_${who} close_${who} quarrel_${who} mend_${who} press_${who} home_${who}`);
+    add(`love_${who}`, who, `You and ${name}`, dead(who) ? `You were together. ${name} died.` : who === "sela" && selaPaintedOut() ? "You were together. That stopped on the day that you painted over her circles." : row ? "You're together, and you've quarreled. You haven't made it up yet." : state.promises[who] === "broken" ? "You're together, though you broke your promise to her."
+      : `You're together.${!crewCorridorOver() && arcNext(who) ? " There's more to come. Find her in your free time." : ""}`, dead(who) || who === "sela" && selaPaintedOut(), `date_${who} close_${who} quarrel_${who} mend_${who} press_${who} home_${who}`);
   }
   if (state.romance.amara_tomas) add("love_two", "amara tomas", "You, Amara and Tomas", "The three of you had a night together.", true, "romance_amara_tomas");
   if (f.vote || saw("hands_up")) add("vote", "", "The crew voted against you", f.vote_end || done ? "They voted at supper to change an order of yours, and it's been settled." : f.vote_how ? "They voted at supper to change an order of yours. You've answered, and they'll come back to it." : "They've voted at supper to change an order of yours. They want to know if you'll let it stand.", f.vote_end || done, "hands_");

@@ -492,7 +492,7 @@ Vess: I used to do this by myself. It takes half as long with two. No. It takes 
     ].filter(ask => isAlive(ask.who)),
     choices: [
       { text: "\"Carry on. Is there a second brush?\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "helped" }, affinity: { sela: 5, vess: 5 },
-        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go.\n\nSela: It is recognizable.` }] },
+        reply: [{ who: "sela", text: `There is. Sela holds your wrist for the first half of it, and then she lets go. Yours doesn't come out round.\n\nSela: It is recognizable.` }] },
       { text: "\"When you've done hers, do ours.\"", next: "lives_back", effects: { cohesion: 4 }, flag: { names_up: "ours" }, lean: { living: 1 }, trust: { sela: 4, vess: 4 },
         reply: [`They start with Rourke, and nobody has a fact ready. Then somebody comes on the channel from another deck. He whistled, they say. In the docking tube. It drove everyone mad.`, { who: "vess", text: `Vess: Noted.` }] },
       { text: "\"Turn it off. People are asleep. And scrub the wall.\"", next: "lives_back", effects: { integrity: 2, cohesion: -3 }, flag: { names_up: "scrubbed" }, trust: { sela: -6, vess: -6 },

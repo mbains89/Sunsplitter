@@ -287,7 +287,7 @@ const SOUND_TOUCHES = [
   ["The deck lights go yellow", "sunset"],
   ["The deck lights have gone yellow", "sunset"],
   ["They are half a second apart", "clocks"],
-  ["They are half a second apart", "clocks"],
+  ["They're half a second apart", "clocks"],
   ["tapped it on every pipe", "jam"],
   ["drops a spoon outside your door", "spoon"],
   ["Then a hatch bangs", "bang"],
@@ -1825,7 +1825,7 @@ const shipSound = (() => {
 
     // ---------- The mixer ----------
     let bed = null, bedName = "", music = null, musicName = "", musicTint = "", bell = null, wear = null, loss = null, lossEnds = 0, voice = null;
-    let easing = null, easingEnds = 0, hush = false, hands = null, handAt = 0; // easing: an emergency's pulse, slowing down after it
+    let easing = null, easingEnds = 0, hush = false, hands = null, handAt = 0, handEnd = 0; // easing: an emergency's pulse, slowing down after it
     let shot = null, shotEnds = 0, tune = false; // tune: what sounds now has a melody of its own, and the music makes room for it
     const leaving = [];
 
@@ -1902,7 +1902,7 @@ const shipSound = (() => {
         if (wear) wear.fadeTo(plan.failing ? 1.5 : 1, now, 3); // at half of what made it rattle, it does little else
         const wanted = plan.music && CUES[plan.music] ? plan.music : "", tint = wanted && plan.tint || "";
         if (wanted !== musicName || tint !== musicTint) {
-          if (musicName === "strain" && !wanted) {
+          if (musicName === "strain" && !wanted && !loss) { // not over the music for a death
             leave(easing);
             easing = music;
             easing.heat = 0;
@@ -1948,8 +1948,9 @@ const shipSound = (() => {
       // The handle under the thumb (src/hold-it.js): one notch of its way, or the end of it. Made of the ticks and knocks that are in the rooms.
       hand(art, end) {
         const now = ctx.currentTime;
-        if (now < handAt) return false;
+        if (now < (end ? handEnd : handAt)) return false; // the end of its way is never lost to the last click before it
         handAt = now + (end ? 0.16 : 0.07);
+        if (end) handEnd = handAt;
         if (!hands) { hands = part(0.5, master, 0.35); hands.fadeTo(0.5, now, 0.001); }
         const at = now + 0.01;
         if (art === "pipe") puff(hands, at, "bandpass", end ? 620 : between(900, 1400), 1.1, end ? 0.4 : 0.2, 0.02, end ? 0.7 : 0.16, { glide: 0.7 });

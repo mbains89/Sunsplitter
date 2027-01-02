@@ -288,7 +288,7 @@ Outside your door you can see the edge of somebody's shoulder. It has been there
       { text: "\"You don't need me to sign this, Vess.\"", next: "lives_back", effects: { cohesion: 2 }, flag: { request: "waved" }, affinity: { vess: 3, sela: 2 },
         reply: [{ who: "vess", text: `"Say again?" says Vess. You say it again. "Then who do I ask?" You tell her that she already has. She looks down at the attached sheet, and reads it as if it had just come in from a long way off. "Oh," says Vess. "That was the yes."` }] },
       { text: "\"Denied. I need your mind on the board.\"", next: "lives_back", effects: { integrity: 2, cohesion: -4 }, flag: { request: "denied" }, trust: { vess: -6, sela: -6 },
-        reply: [{ who: "vess", text: `"Acknowledged," says Vess. There is nothing else in the folder.` }, { who: "sela", text: `An hour later Sela puts her head round your door. "That was her request, Commander," she says. "I did not make one."` }] }
+        reply: [{ who: "vess", text: `"Acknowledged," says Vess. She holds out her hand for the form, and she takes both sheets of it with her.` }, { who: "sela", text: `An hour later Sela puts her head round your door. "That was her request, Commander," she says. "I did not make one."` }] }
     ]
   },
 

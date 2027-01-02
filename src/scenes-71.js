@@ -269,7 +269,7 @@ Elias: I can make either one stick. I can't pick it. I went through your logs to
       { text: "\"Sit there. We'll pick it together. After this there are two keys.\"", next: "faction_split", effects: { cohesion: 3, integrity: 2 }, flag: { file_end: "shared" }, affinity: { elias: 6 }, trust: { elias: 8 },
         reply: [`It takes until four in the morning, and it is row B. Neither of you enjoys it.`, { who: "elias", text: `"Two keys," says Elias at the hatch. "Who breaks a tie?" You tell him you'll have to talk to each other. He looks at you for a long time. "I'd have preferred a third key," he says.` }] },
       { text: "\"Row B. And give me the page.\" Pin it up by the hatch yourself.", next: "faction_split", effects: { cohesion: 4 }, flag: { file_end: "wall" }, lean: { living: 1 }, trust: { tomas: 5, amara: 5, jiro: 3 },
-        reply: [`You use four pins. The two names are at the top, and ${state.flags.before === "coat" ? "the Commander's" : "yours"} is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }] }
+        get reply() { return [`You use four pins. The two names are at the top, and ${state.flags.before === "coat" ? "the Commander's" : "yours"} is under them.`, { who: "tomas", text: `At supper Tomas reads the two names out before anybody picks up a spoon. Nobody asked him to, and nobody asks him to stop.` }]; } }
     ]
   }
 });

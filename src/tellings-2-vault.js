@@ -623,8 +623,8 @@ Object.assign(THIRD_LATE, {
   // scenes-73.js
   left_tomas: () => {
     let t = `You don't give the order, and that's all there is to it. There's a green light aft, a little below you. Every time you look, you couldn't swear that it's any smaller.`;
-    if (isAlive("mira")) t += `\n\n"We've kept eleven hundred liters," says Mira. She has the board open at that page.`;
-    else if (isAlive("jiro")) t += `\n\nJiro is looking at his plot. "Half would have done it," he says. "I could have done it on half."`;
+    if (isAlive("jiro")) t += `\n\nJiro is looking at his plot. "Half would have done it," he says. "I could have done it on half."`;
+    else if (isAlive("mira")) t += `\n\n"We've kept eleven hundred liters," says Mira. She has the board open at that page.`;
     t += `
 
 In the seventh hour the far end of the annex goes dark. Then the piece next to it does. It's coming this way, a rack at a time.`;

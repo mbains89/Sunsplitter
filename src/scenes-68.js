@@ -148,7 +148,7 @@ There's a knock. There's another, and another. There's a gap, and then there's o
       // SUN-LESS-SLOG-01: one of the two
       t += firstSaid(isAlive("lena") && `\n\n"If there's a person in there, I have to ask you to open it," says Lena. She hasn't come any nearer. "I'm asking. I just want you to notice that I'm not enjoying it."`,
         isAlive("elias") && `\n\nElias has moved so that he's between the door and everybody else. "How long's it been out here?" he says. Nobody can tell him less than a year.`);
-      if (isAlive("mira")) t += `\n\n"Metal does that," says Mira, very quickly. "One side is in the sun. It expands." That side has its back to the sun.`;
+      if (isAlive("mira")) t += `\n\n"Metal does that," says Mira, very quickly. "One side is in the sun. It expands." Then she looks for the sun. The knocking's coming from the side that has its back to it.`;
       return t;
     },
     choices: [

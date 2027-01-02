@@ -158,8 +158,8 @@ registerScenes({
         sela: `"He has his hand on it now," says Sela, on the line. "Please tell him to take it off."`
       }[rider] || `You're on the line, with one glove round it, and he's talking in your ear. He doesn't know how close you are.`}`;
       // SUN-LESS-SLOG-01: one of the two
-      t += firstSaid(isAlive("jiro") && `\n\n${rider ? `Jiro has turned away from the plot.` : `Then it's Jiro, on the same channel.`} He was the one behind a wall not long ago. "Say something to him," he says. "It doesn't matter what it is."`,
-        isAlive("lena") && `\n\n${rider ? `Lena puts her hand over the microphone.` : `Lena has cut across him, on the other channel.`} "Hungry people get very reasonable," she says. "It's a symptom. Don't argue with it."`);
+      t += firstSaid(isAlive("jiro") && `\n\n${rider ? `Jiro has turned away from the plot.` : `Then it's Jiro, on the other channel.`} He was the one behind a wall not long ago. "Say something to him," he says. "It doesn't matter what it is."`,
+        isAlive("lena") && `\n\n${rider ? `Lena puts her hand over the microphone.` : `Lena has cut in, on the other channel.`} "Hungry people get very reasonable," she says. "It's a symptom. Don't argue with it."`);
       return t;
     },
     choices: [
@@ -224,7 +224,7 @@ registerScenes({
       let t = `The blister has one small window on this side, frosted over. As you're lighting the torch, somebody rubs a hole in the frost, and a sheet of paper comes up to it. NOT YET, it says. 40 MINUTES.`;
       if (isAlive("sela")) t += `\n\n"There is a star that he wants," says Sela. "It is about to cross his wire."`;
       if (isAlive("lena")) t += `\n\nLena has got her eye up to the glass. "His lips are blue," she says. "His hands are blue. He's sharpening a pencil."`;
-      if (isAlive("elias") && !["sela", "lena"].some(isAlive)) t += `\n\n"He's been told he's rescued," says Elias. "He's asked us to wait." You think that it may be admiration.`;
+      if (isAlive("elias") && !["sela", "lena"].every(isAlive)) t += `\n\n"He's been told he's rescued," says Elias. "He's asked us to wait." You think that it may be admiration.`;
       if (!["sela", "lena", "elias"].some(isAlive)) t += `\n\nHe's bent over a table with a pencil behind his ear, and he's holding up one finger. Wait.`;
       return t;
     },
