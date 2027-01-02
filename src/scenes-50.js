@@ -45,7 +45,7 @@ registerScenes({
   // opt-in. junctionChoice keeps the pick, a bridge line opens the scene and no closing line prints.
   // Exits: afterHour.
   offshift_amara: {
-    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/amara_tea.jpg"; },
     onEnter: () => {
       if (!lateHour("amara")) state.flags.junctionChoice = "amara";
       const first = firstDeathOnYou();
@@ -114,11 +114,11 @@ registerScenes({
   //   plus affinity/trust; no resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to faction_split when she is dead or
   //   not a partner (onEnter + living-cast contract in scenes-55).
-  // IMAGE: REUSE images/quiet_amara.jpg, the off-shift plate. No new art.
+  // IMAGE: images/amara_page.jpg (SUN-PICKED-PICTURES-03)
   // NOTE: spends CHARACTER_BIBLE's handwritten favor ledger, opened to the Commander's page.
   // ═════════════════════════════════════════════════════════════════
   amara_page: {
-    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/amara_page.jpg"; },
     onEnter: () => {
       if (!isAlive("amara") || !state.romance.amara) return "faction_split";
     },
@@ -159,10 +159,10 @@ registerScenes({
   // SCENE_ID: amara_page_reply           TICKET: SUN-ROMANCE-ARC-04 (L-050, Wave 1)
   // PRE: Amara living; flags.amara_page set by amara_page. Her answer to the answer.
   // WRITES: none. DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects.
-  // IMAGE: REUSE images/quiet_amara.jpg. No new art.
+  // IMAGE: images/amara_page.jpg (SUN-PICKED-PICTURES-03)
   // ═════════════════════════════════════════════════════════════════
   amara_page_reply: {
-    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/amara_page.jpg"; },
     onEnter: () => {
       if (!isAlive("amara")) return "faction_split";
       if (!state.flags.amara_page) return "faction_split";

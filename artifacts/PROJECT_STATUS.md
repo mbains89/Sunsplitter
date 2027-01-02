@@ -34,6 +34,7 @@ Finished work goes into the work branch and waits here for the update after .56.
 | this PR | SUN-FOLD-REPORTS-01 | **No new lock.** On the way to fetch Jiro, "Go now, on the old numbers" and "Hear Tomas out first" no longer open a screen that only reports the burn. The report is the answer to the order, read on that screen's picture (Manraj, board q290). Runs saved before the shorter runs keep both screens. Calls 5020 to 5022 |
 | this PR | SUN-PICKED-PICTURES-01 | **No new lock.** Fifty scenes show a picture of their own that Manraj picked on 2027-01-02, where most borrowed one that didn't fit: Vess and her six mugs, Jiro's noodles, the sofa stuck in the corridor, the lemon tree, Tomas strong again at the garden |
 | this PR | SUN-PICKED-PICTURES-02 | **No new lock.** Thirty-nine more pictures that Manraj picked on 2027-01-02: Vess telling a joke to Jiro, Amara and her jar, the sofa at night, the children's boots, an engine deck without valve wheels and fire |
+| this PR | SUN-PICKED-PICTURES-03 | **No new lock.** Sixteen more pictures that Manraj picked on 2027-01-02, most of Amara: no old metal key on her, and Rourke's kind of key only where the story has it. The quarrel over the parts cage shows Mira and Elias |
 
 ## Where to look
 

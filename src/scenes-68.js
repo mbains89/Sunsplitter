@@ -68,9 +68,9 @@ function morePlacesEndingLine(title) {
 registerScenes({
 
   // PRE: the course map | WRITES: customs = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // IMAGE: images/stop_customs.jpg (people-free)
   stop_customs: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/stop_customs.jpg",
     text: () => {
       let t = `It's a customs post.
 
