@@ -282,9 +282,9 @@ They aren't anyone's enemies, and they aren't on any list. It takes you a day to
   },
 
   // PRE: file_end "post", Elias living, before sun_payoff | WRITES: file_late by choice | DEATH: none
-  // IMAGE: REUSE images/quiet_elias.jpg
+  // IMAGE: images/file_drawer.jpg
   file_drawer: {
-    image: "images/quiet_elias.jpg",
+    image: "images/file_drawer.jpg",
     onEnter: () => { if (!isAlive("elias")) return "later_back"; },
     text: `At 2200 you go up to the rail to ask Elias about a hatch. The drawer is open, and he has the page out.
 

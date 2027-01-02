@@ -66,7 +66,13 @@ export function artEventChecks(runtime) {
       [at("off_duty", [], all), "off_duty"], [at("off_duty", [], all, { packs: "keys" }), "quiet_elias"],
       [at("offshift_tomas", [], all), "tomas_supper"], [at("offshift_tomas", [], all, { trays_dead: true }), "tomas_bare_racks"],
       [at("vess_transmission", [], all), "vess_and_mira"], [at("vess_transmission", ["mira"], all), "vess_transmission"],
-      [at("tug_tree"), "tug_tree"], [at("tug_tree", ["amara"]), "hydroponics"]
+      [at("tug_tree"), "tug_tree"], [at("tug_tree", ["amara"]), "hydroponics"],
+      [at("warmth_laughter", [], all), "warmth_laughter"], [at("warmth_laughter", ["jiro"], all), "corridor"],
+      [at("confession", [], all), "confession"], [at("confession", ["lena"], all), "tomas_reads_motion"], [at("confession", ["lena", "mira"], all), "prom_make_tomas"],
+      [at("sofa_new", [], all, { lives_next: "act2_spine_next" }), "sofa_new"], [at("sofa_new", ["elias"], all, { lives_next: "act2_spine_next" }), "tomas"],
+      [at("sofa_new", [], all, { lives_next: "observation_nightshift" }), "jiro"], [at("prom_line", [], all, { prom_line_other: "jiro" }), "prom_line"],
+      [at("prom_line", [], all, { prom_line_other: "mira" }), "medbay_dim_empty"], [at("prom_vent_keep", [], all, { prom_line_other: "vess" }), "prom_vent_keep"],
+      [at("hydroponics"), "dark_bay"], [at("warmth_meal", [], all), "hydroponics"], [at("warmth_meal", [], all, { breath_answer: "garden" }), "dark_bay"]
     ];
     const wrong = want.filter(([got, expected]) => got !== expected);
     if (wrong.length) throw new Error(JSON.stringify(wrong));

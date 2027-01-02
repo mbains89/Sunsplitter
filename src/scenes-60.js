@@ -156,9 +156,9 @@ registerScenes({
   },
 
   // PRE: book_slate | WRITES: book by choice | DEATH: none
-  // IMAGE: REUSE images/bond_jiro.jpg
+  // IMAGE: images/book_bet.jpg
   book_bet: {
-    image: "images/bond_jiro.jpg",
+    image: "images/book_bet.jpg",
     onEnter: () => { if (!isAlive("jiro")) return "act3_spine_next"; },
     text: () => `Jiro comes in after all. He sits down across from you, and he takes the slate and finds a clean corner of it.\n\n"The house will take a week of washing-up," he says. "One line. You ${bookCommitted() ? "hold for" : "take us to"} the planet, or you don't. I'm obliged to point out that you're the only person aboard who can fix the result."\n\nHe waits, stylus up.${nearlyAlone() ? "" : " Out in the corridor, somebody has stopped talking."}`,
     get choices() { const held = bookCommitted(); return [

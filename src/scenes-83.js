@@ -218,9 +218,9 @@ Lena opens her mouth and shuts it again.`,
     ]
   },
 
-  // PRE: both living, after the first rescue | WRITES: dose_end by choice | DEATH: none | IMAGE: REUSE images/lena.jpg
+  // PRE: both living, after the first rescue | WRITES: dose_end by choice | DEATH: none | IMAGE: images/dose_late.jpg
   dose_late: {
-    image: "images/lena.jpg",
+    image: "images/dose_late.jpg",
     onEnter: () => { if (!livesCast("dose_late")) return "lives_back"; },
     text: () => {
       let t = `The lights are out in medbay. All of them. Lena is standing in the middle of it with a pen torch between her teeth, and she takes it out to talk to you.

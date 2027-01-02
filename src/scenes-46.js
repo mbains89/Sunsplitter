@@ -6,7 +6,8 @@ function notOnTheList() { return ["sela", "vess"].filter(isAlive); }
 registerScenes({
 
   prom_line: {
-    image: "images/medbay_dim.jpg",
+    // SUN-PICKED-PICTURES-02: Jiro and Lena on one machine, only when it is Jiro
+    get image() { return state.flags.prom_line_other === "jiro" ? "images/prom_line.jpg" : "images/medbay_dim_empty.jpg"; },
     onEnter: () => {
       // SUN-PROMISE-FORWARD-01: pre-crisis this runs from act3_lethal_lena_clock and returns there.
       const out = state.crisisPath == null ? "act3_lethal_lena_clock" : "prom_direct";

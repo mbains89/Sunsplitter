@@ -135,10 +135,10 @@ registerScenes({
   // PRE: either accepting bond_jiro choice; isAlive("jiro") checks recovery and death live.
   // WRITES: none beyond normal scene/save navigation; no new marks or rewards.
   // DEATH: none. DEAD SPEECH/APPEARANCE: live text + portrait guards; neutral fallback.
-  // IMAGE: byte-identical jiro.jpg alias; absent fallback onboarding_background.jpg.
+  // IMAGE: byte-identical jiro.jpg alias; absent fallback two_stools.jpg.
   // CHRONOLOGY: VOYAGE_CHRONOLOGY VC-09 + recovery ledger @ fed798c; no new elapsed-time claim.
   bond_jiro_distance: {
-    get image() { return isAlive("jiro") ? "images/jiro.jpg" : "images/onboarding_background.jpg"; },
+    get image() { return isAlive("jiro") ? "images/jiro.jpg" : "images/two_stools.jpg"; },
     text: () => {
       if (!isAlive("jiro")) return "The second stool is empty. The chart stays where it was left. There is no conversation to finish.";
       return `As you get up, you ask Jiro how far it is to the common area.\n\n"Forty seconds," he says. "Fifty if the hatch sticks. Most people ask for meters. Meters don't tell you whether someone will still be there."\n\nYou leave the second stool pulled out. He reaches to put it away, then stops.\n\n"Forty seconds back," he says. "The hatch only sticks on the way out."`;
