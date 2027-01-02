@@ -17,7 +17,7 @@ registerScenes({
         : `${state.dead.length > 1 ? "Everyone who is left has" : "Everybody has"} come down to the vault's hatch. It is the warmest place on the ship, and nobody will stand close to it.\n\n`;
       // SUN-SIX-SCENES-OUT-01: what custody_onset used to say on a screen of its own.
       t += `The pipe that takes the heat away is full. The vault is climbing a degree a shift. The embryos will just stop being any good, one row after another.\n\n`;
-      if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. It's frozen, but there are people asleep at the near end of it` : `, and the ring's where we sleep`}. You'll say it to our faces, Commander.\n\n`;
+      if (isAlive("amara")) t += `Amara: The easy way is through the ring${state.flags.vault_sacrifice === "behind" ? `. It's frozen, but it's still got all our beds in it` : `, and the ring's where we sleep`}. You'll say it to ${alone ? "my face" : "our faces"}, Commander.\n\n`;
       if (isAlive("mira")) t += `Mira: I could cut the junction outside. It's forty minutes, in that cold. The limit for a hand is thirty. I wrote it.\n\n`;
       if (isAlive("sela") && state.promises.sela !== "broken") t += `Sela: The inner racks could give up their cold by hand. It takes two people at the doors, and the doors have one key. I am not making an offer.\n\n`;
       t += crisisWayLines("custody") || (isAlive("elias") ? { // SUN-CRISIS-BRANCHES-01

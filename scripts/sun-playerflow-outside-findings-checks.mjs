@@ -41,6 +41,27 @@ const out = run(`
   // Sela remembers whether you spoke to them before you came in. The torch on their side (lent) was her own, so there she knew.
   const sela = flags => { start({ orders: "big", act1_left: "none", ...flags }); return HANG_NOW.sela.filter(([key, when]) => ["told", "noise"].includes(key) && when()).map(([key]) => key).join(); };
   r.wall = [sela({ crisis: "cut" }), sela({ crisis: "self" }), sela({ crisis: "self", said_wall: "asked" }), sela({ crisis: "lent" }), sela({ crisis: "vent" }), (() => { start({ orders: "big", act1_left: "none", crisis: "cut" }); state.promises.sela = "made"; return HANG_NOW.sela.find(([key]) => key === "noise")[1](); })()];
+  // SUN-OUTSIDE-FINDINGS-04. An answer that asks about the run is read when it's pressed, not when the game loads.
+  const reply = (id, n) => JSON.stringify(scenes[id].choices.at(n).reply);
+  start({ before: "coat", said_relay: "off" }); r.late = [/the Commander's is under them/.test(reply("file_back", -1)), /switched the relay on again/.test(reply("left_fact", -1))];
+  // Lines that could never come up.
+  const aboard = (flags, dead = [], ...back) => { start(flags); for (const who of back) state.recovered[who] = true; for (const who of dead) kill(who, "x"); };
+  r.never = [];
+  for (const [telling, round] of TOLD) { aboard({ telling, round }, [], "jiro"); r.never.push(/on half/.test(say("left_tomas"))); aboard({ telling, round }); r.never.push(/leven hundred liters/.test(say("left_tomas"))); }
+  aboard({ telling: "b", round: "2" }); r.never.push(/trays about/.test(say("left_tomas_dark")));
+  aboard({ left_jiro: "locked" }, [], "tomas"); r.never.push(/Tomas had things to say/.test(say("left_jiro_quiet"))); aboard({}, ["sela"]); r.never.push(/asked us to wait/.test(say("trouble_page")));
+  // Pictures and pages that say what the words say.
+  start({ trays_dead: true, months: "x" }); r.meal = [scenes.warmth_meal.image]; start({ trays_dead: true }); r.meal.push(scenes.warmth_meal.image); start({ breath_answer: "garden" }); r.meal.push(scenes.warmth_meal.image);
+  start({ sun_doctrine: "scrubbed" }); state.romance.sela = true; r.over = journalThreads().find(t => t.id === "love_sela").words;
+  aboard({ press_who: "vess", home_end: "apart" }, [], "vess"); state.trust.vess = 0; for (const who of ["lena", "elias", "mira", "amara", "sela"]) state.trust[who] = 90; r.away = [refusers().includes("vess"), whyNotAsk()];
+  // Free time: the one who was named stays named, a friend's hour isn't a night, and your last visit is what its room shows.
+  aboard({ orders: "big", evenings: 3, week_at: 0, week_here: weekJoin(LIVING_CREW_KEYS), week_seen: "" }, [], "tomas", "jiro", "vess"); state.scene = "act3_spine_next"; weekTurns();
+  const named = weekDue(); for (const who of LIVING_CREW_KEYS) if (who !== named) state.trust[who] = 99; r.named = [!!named, weekDue() === named, state.flags.week_due === named, weekPrivate({ next: "bond_elias", alive: "elias" }), weekPrivate({ next: "bond_mira", alive: "mira" })];
+  start({ hangouts: "swear_sela-wrestle_elias" }); r.trace = [shipFresh(), shipTraces("galley").at(-1)]; state.flags.hangouts = "swear_sela-wrestle_elias-rounds_elias"; r.trace.push(shipTraces("galley").at(-1));
+  aboard({}, [], "tomas"); Object.assign(state, { integrity: 40, supplies: 20 }); const heard = new Set(); for (let n = 0; n < 8; n++) { state.flags.evenings = n; shipHeard().flat().forEach(line => heard.add(line[1])); } r.worn = SHIP_WORN.filter(line => heard.has(line[1])).length;
+  // Forgetting that fails can be tried again, and an imported run's chapter starts from what it has.
+  localStorage.setItem(SHIP_MEMORY_KEY, JSON.stringify({ ...shipMemoryEmpty(), runs: 3 })); shipMemoryRead(); const real = localStorage.removeItem; localStorage.removeItem = () => { throw new Error("no"); }; shipMemoryForget(); localStorage.removeItem = real; r.forget = shipMemoryRead().runs; shipMemoryForget();
+  start({ chapter: 3, chapter_from: 40 }); chapterGate("corridor", {}); r.chapter = state.flags.chapter_from;
   return r;`);
 assert.deepEqual(out.link, [true, true], "an older ship link gives the same ship");
 assert.deepEqual(out.orders, ["aftermath", "rounds", "act3_reckoning_cut", "act2_tether_rush", "breath_hub"].map(id => "order in " + id));
@@ -52,4 +73,8 @@ assert.equal(out.pages, "pages");
 assert.deepEqual(out.course, [[false, false], [false, false], [true, true]]); assert.deepEqual(out.week, [[true, false], [true, false], [true, false]]);
 assert.deepEqual(out.power, [[true, false], [true, false], [true, false]]); assert.deepEqual(out.heat, [[true, true, false], [true, true, false], [true, true, false]]);
 assert.deepEqual(out.wall, ["noise", "noise", "told", "", "", false]);
+assert.deepEqual(out.late, [true, true]); assert.ok(out.never.every(Boolean), "a line that can't come up: " + out.never);
+assert.deepEqual(out.meal, ["images/hydroponics.jpg", "images/tomas_bare_racks.jpg", "images/dark_bay.jpg"]); assert.match(out.over, /That stopped/); assert.deepEqual(out.away, [true, null]);
+assert.deepEqual(out.named, [true, true, true, false, true]); assert.equal(out.trace[0], "galley"); assert.match(out.trace[1], /elbow/); assert.match(out.trace[2], /elbow/); assert.equal(out.worn, 4);
+assert.equal(out.forget, 3); assert.equal(out.chapter, 0);
 console.log("outside findings: ok");

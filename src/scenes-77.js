@@ -355,7 +355,7 @@ On Dawnbreak she put one in every year, and turned down each of them herself, as
 Vess is outside in the corridor, at attention, pretending to read a notice about rinsing your cup.`,
     choices: [
       { text: "\"Granted.\"", next: "later_back", effects: { cohesion: 2 }, flag: { dawn_late: "leave" }, trust: { vess: 7 },
-        reply: [{ who: "vess", text: `Twenty minutes later she's back. "What do people do?" says Vess. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her.` }] },
+        reply: [{ who: "vess", text: `"Acknowledged," says Vess, and she goes. Twenty minutes later she's back. "What do people do?" she asks. You tell her that mostly they lie down. By noon she's asleep under the table in the common area, with her boots on, and people are stepping over her.` }] },
       { text: "\"Granted. I've got one owing too.\" Take it with her.", next: "later_back", effects: { integrity: -1, cohesion: 1 }, flag: { dawn_late: "together" }, affinity: { vess: 8 },
         reply: [{ who: "vess", text: `"1114, nothing," Vess reads out, on her back on the observation deck. "1130, the Commander asked if we should check on anything. Refused. 1132. Still nothing. It's getting quite good."` }] },
       { text: "\"Refused. We're short of crew.\"", next: "later_back", effects: { integrity: 3 }, flag: { dawn_late: "refused" }, trust: { vess: -6 },

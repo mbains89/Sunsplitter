@@ -88,7 +88,7 @@ Tomas: In the annex I did the arithmetic every day, the vault on one side and me
       if (!isAlive("elias")) return `The seal keeps its own watch.`;
       return state.promises.elias === "made"
         ? `"Right," says Elias. He gets as far as the corner, and doesn't turn round. "First," he says. "Not first after the officers."`
-        : `"Understood," says Elias. He turns the lamp on again, and starts to check the seal, from the top, all the way round. He had just finished checking it when you came.`;
+        : `"Understood," says Elias. He turns back to the seal, and starts to check it, from the top, all the way round. He had just finished checking it when you came.`;
     },
     get choices() {
       return [ { text: "Leave him the corridor.", next: state.flags.signal ? "vault_voice" : "transmission" } ];

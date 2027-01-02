@@ -141,7 +141,7 @@ const SMALL_ANSWERS = {
     matter: `"You promised me that the work would matter," says Lena. "This is it. Give me warm beds."`,
     outrank: `"You asked me once whether the vault ought to come ahead of my time," says Lena. "Don't ask me today."`,
     green: `"You asked me what I'd like to see," says Lena. She has turned the intercom down. "It's outside, and it's green. So I'd like there to be an outside. That's all I'll say."`, // green and signs: SUN-TALK-AGAIN-02
-    signs: `Lena holds one hand out flat, where only you can see it. It's steady. "You said that you'd look," she says. "So look, and then do this."`,
+    signs: `"You said that you'd look at my hands," says Lena, over the intercom. "I'm holding one out now. It's freezing in here, and it's steady. So do this."`,
     hand: `"You asked me for an evening," says Lena. "I haven't forgotten. Do this first. Then ask me again."`, // SUN-DATE-FIRST-01
     moved: `"I told you how long I've got, and you had somewhere to be," says Lena. "Look up while you do this one."` } },
   hello: { who: ["jiro"], at: ["act3_reckoning_cut"], place: "last", lines: { // act3_reckoning_pattern

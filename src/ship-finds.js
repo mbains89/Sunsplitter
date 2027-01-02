@@ -141,7 +141,7 @@ const SHIP_FINDS = {
   d_jiro: { at: "bridge", lost: "jiro", see: `There's a second chair pushed in next to Jiro's, with a cushion on it that you haven't seen before. It has a ticket: FOR VISITORS.`, ask: "Ask about the cushion",
     say: { vess: `I sat in it, for the four o'clock fix.\n\nI didn't touch anything. He'd have known.`, mira: `He asked me once which was softer, the gray or the blue. I told him that I was busy.\n\nIt's the blue.`, tomas: `He had me try it out. He asked me to mark it out of ten.\n\nI gave it nine. He wanted to know what was wrong with it.` } },
   d_sela: { at: "berths", lost: "sela", see: `There's a tin of yellow under Sela's bunk, with the lid hammered down tight. She has written on the lid: IT WILL DRY IF YOU KEEP IT. USE IT.`, ask: "Ask about her tin",
-    say: { vess: `I've used some. I did a small one. It isn't round.\n\nShe'd have said so. She'd have been very polite about it.`, elias: `I can't paint.\n\nI did one by the aft lock. Don't tell anybody whose it is.`, amara: `I got the lid off, love. Then I sat and smelled it for a while, and I put the lid back on.` } },
+    say: { vess: `I've used some. I did a small one. It isn't round.\n\nI never met her. They tell me that she'd have said so, and been very polite about it.`, elias: `I can't paint.\n\nI did one by the aft lock. Don't tell anybody whose it is.`, amara: `I got the lid off, love. Then I sat and smelled it for a while, and I put the lid back on.` } },
   d_vess: { at: "berths", lost: "vess", see: `There's a page folded up small behind the pipe over Vess's bunk. THINGS TO ASK WHEN THEY'RE LESS BUSY. There are thirty-one. The first is: WHAT IS A PICNIC?`, ask: "Ask about her questions",
     say: { jiro: `I've been answering them. I'm on number nineteen.\n\nI write small, so that they'll all fit.`, amara: `I'd have told her, love. I wasn't that busy.\n\nNone of us was that busy.`, tomas: `I packed one. I took it up to the window, and I sat there with two plates.` } }
 };
@@ -199,7 +199,7 @@ const SHIP_ASIDES = {
 // When one is right, by the first letter of its id. Everything that isn't "q" is about this run, and comes first.
 const SHIP_ASIDE_WHEN = {
   q: two => shipGreen() || two.join() !== "tomas,amara", g: shipGrieves, f: () => state.supplies <= 25, h: () => state.integrity <= 45, n: () => state.integrity >= 75, c: () => state.crisisPath != null,
-  y: two => CLOSE_PARTNERS.some(who => state.romance[who] === true && isAlive(who) && !two.includes(who)) && !two.some(who => state.romance[who] === true)
+  y: two => CLOSE_PARTNERS.some(who => shipLoves(who)() && isAlive(who) && !two.includes(who)) && !two.some(who => state.romance[who] === true)
 };
 
 // What a torch finds through a door that is shut: a first look, a second and a third. And what the frost has left of it.
@@ -286,7 +286,7 @@ function shipToAsk(who) { const seen = shipLooked(); return [...seen].reverse().
 let shipPeeked = {};
 function shipPeekText(place) {
   const [looks, frost] = SHIP_PEEKS[place];
-  if (shipPlaceState(place) === "gone") return `The glass is white. You hold your hand flat on it until there's a clear place the shape of a hand. ${frost}`;
+  if (shipPlaceState(place) === "gone") return `${place === "archive" ? `There's ice over the slot for letters. You hold your hand on it until there's a gap that you can see through.` : `The glass is white. You hold your hand flat on it until there's a clear place the shape of a hand.`} ${frost}`;
   const key = `${shipRunKey()}/${shipTurn()}/${state.scene}`, seen = shipLooked(), ids = looks.map((_, n) => `p_${place}${n ? n + 1 : ""}`);
   if (shipPeeked.key !== key) shipPeeked = { key };
   const at = shipPeeked[place] ??= Math.min(ids.filter(id => seen.includes(id)).length, looks.length - 1);

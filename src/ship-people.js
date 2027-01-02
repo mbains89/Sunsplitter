@@ -232,15 +232,18 @@ function shipHeard() {
   const turn = shipTurn(), here = list => list.every(([who]) => isAlive(who)), from = (list, at) => list.length ? [...list.slice(at % list.length), ...list.slice(0, at % list.length)] : [];
   const worn = SHIP_WORN.filter(([who, , when]) => isAlive(who) && when()).map(line => [line]), missed = shipLost().length ? LIVING_CREW_KEYS.filter(isAlive).map(who => [[who, SHIP_MISSED[who]]]) : [];
   const ones = from(SHIP_HEARD, turn * 5).filter(([who, , more]) => isAlive(who) && shipCan(who, more)).map(line => [line]), talks = from(SHIP_TALK, turn * 3).filter(here);
-  if (missed.length) return [...from(missed, turn).slice(0, 2), ...worn.slice(turn % 2, turn % 2 + 1), ones[0], talks[0], ones[1]].filter(Boolean);
-  return [ones[0], talks[0], ...worn.slice(turn % 2, turn % 2 + 1), ones[1], talks[1], ones[2]].filter(Boolean);
+  if (missed.length) return [...from(missed, turn).slice(0, 2), ...[worn[turn % Math.max(2, worn.length)]], ones[0], talks[0], ones[1]].filter(Boolean);
+  return [ones[0], talks[0], ...[worn[turn % Math.max(2, worn.length)]], ones[1], talks[1], ones[2]].filter(Boolean);
 }
 // Who was aboard, and has died.
 function shipLost() { return LIVING_CREW_KEYS.filter(who => state.dead.includes(who) && visibleCrewKeys().includes(who)); }
 // What the run has left in a room, newest last.
 function shipTraces(place) {
-  const done = visitsDone(), lines = SHIP_TRACES.filter(([room, when]) => room === place && (typeof when === "string" ? done.includes(when) : when())).map(([, , line]) => line);
-  return [...lines, ...shipLost().filter(who => SHIP_LEFT[who][0] === place).map(who => SHIP_LEFT[who][1])];
+  const done = visitsDone(), rows = SHIP_TRACES.filter(([room, when]) => room === place && (typeof when === "string" ? done.includes(when) : when()));
+  // Your visits in the order that you made them, where the table has its visits. The one that the room is marked for (shipFresh) comes after everything.
+  const visits = rows.filter(([, when]) => typeof when === "string").sort((a, b) => done.indexOf(a[1]) - done.indexOf(b[1])), last = shipFresh() === place ? visits[visits.length - 1][2] : "";
+  const lines = [...rows.map(row => typeof row[1] === "string" ? visits.shift()[2] : row[2]), ...shipLost().filter(who => SHIP_LEFT[who][0] === place).map(who => SHIP_LEFT[who][1])];
+  return last ? [...lines.filter(line => line !== last), last] : lines;
 }
 // The room where you were last, while there's something of it to see.
 function shipFresh() { const last = SHIP_TRACES.find(([, id]) => id === visitsDone().slice(-1)[0]); return last ? last[0] : ""; }

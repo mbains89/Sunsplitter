@@ -110,7 +110,7 @@ async function shipCompose(canvas, where) {
     k.restore(); k.strokeStyle = kind === "shut" ? "#33414a" : "#39434b"; k.lineWidth = 3; k.strokeRect(X, Y, w, h);
   });
   // Sela's circles. There are more of them every time you look, for as long as she's there to paint them.
-  const rnd = shipRandom(77), circles = Math.min(30, 2 + shipTurn() * 2);
+  const rnd = shipRandom(77), circles = isAlive("sela") ? Math.min(30, 2 + shipTurn() * 2) : 4; // she can only have died early, in the lower ring
   if (visibleCrewKeys().includes("sela")) for (let i = 0; i < circles; i++) {
     const at = s.y + s.tall * (0.02 + 0.96 * rnd()), left = rnd() < 0.5, off = shipEdge(at) * W - 27 - rnd() * 12;
     k.beginPath(); k.ellipse(left ? off : W - off, at * H, 5.5, 7, 0, 0, 7); Object.assign(k, { strokeStyle: "#f2c02e", lineWidth: 2.6, globalAlpha: 0.9 }); k.stroke(); k.globalAlpha = 1;

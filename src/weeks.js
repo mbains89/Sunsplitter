@@ -10,10 +10,10 @@
 // A run begun before this has no `evenings`, and keeps its one pool of visits.
 // STATE WRITES: flags evenings (how many have gone, counted from the run's first), week_at and week_late (how many had gone when this week, and
 //   the first one after the crisis, began), and lists of people: week_here (had something for you when the week began), week_seen, week_wait,
-//   week_cold, week_new (cooled at the turn of this week).
+//   week_cold, week_new (cooled at the turn of this week), and week_due (the one whom the screen names all week).
 
 const WEEK_EVENINGS = 3, WEEKS_BEFORE = 2, WEEK_COLD_BY = -8;
-const WEEK_LISTS = ["week_here", "week_seen", "week_wait", "week_cold", "week_new"];
+const WEEK_LISTS = ["week_here", "week_seen", "week_wait", "week_cold", "week_new", "week_due"];
 const WEEK_LONG = /^(bond_\w+|pursuit_\w+|date_\w+|share_\w+|romance_amara_tomas|vess_offer|cards_table|outside_lock|drift_bell|book_slate|radio_desk|cinema_evening)$/;
 
 function weeksOn() { return typeof state.flags.evenings === "number"; }
@@ -32,10 +32,11 @@ function weeksOver(late) {
 // has waited, is free, and would mind most. Somebody you're with comes first, and then whoever has come to think most of you. The screen names them all week.
 function weekDue() {
   const here = weekList("week_here"), cold = weekList("week_cold"), mind = who => (state.romance[who] === true ? 1000 : 0) + (state.trust[who] || 0) - START_TRUST[who] + (state.affinity[who] || 0) / 2;
-  return weekList("week_wait").filter(who => here.includes(who) && !cold.includes(who)).sort((a, b) => mind(b) - mind(a))[0] || "";
+  const wait = weekList("week_wait").filter(who => here.includes(who) && !cold.includes(who)), named = state.flags.week_due;
+  return wait.includes(named) ? named : wait.sort((a, b) => mind(b) - mind(a))[0] || ""; // the one who was named, whatever they've come to think of you since
 }
 // Nobody waits for you, or cools, because you didn't take them up on a night together that you've never had.
-function weekPrivate(c) { return /^(bond|pursuit|date|share)_/.test(c.next) && !freeDoWho(c).some(who => state.romance[who] === true); }
+function weekPrivate(c) { return /^(bond|pursuit|date|share)_/.test(c.next) && !FRIEND_VISITS[c.next] && !freeDoWho(c).some(who => state.romance[who] === true); }
 // What the end of this week leaves behind: the flags for it.
 function weekEnds() {
   const here = weekList("week_here"), seen = weekList("week_seen"), wait = weekList("week_wait"), missed = who => here.includes(who) && !seen.includes(who);
@@ -59,6 +60,8 @@ function weekTurns() {
   f.week_at = f.evenings;
   if (late) f.week_late = f.evenings;
   f.week_here = here;
+  f.week_due = "";
+  f.week_due = weekDue();
 }
 // A stop's buttons, with what each takes of the week. The last one is the way out: once a week has been begun, leaving is the end of it.
 function weekChoices(list) {

@@ -192,7 +192,7 @@ At the bottom somebody has written "Vess". They've left a space after it, and th
       { text: "Write: \"Kept a ship going for six years, by herself.\"", next: "later_back", effects: { cohesion: 2 }, flag: { left_fact: "kept" }, trust: { mira: 3, elias: 3 },
         reply: `After that people look after the relay better. Nobody has asked them to. There's a cloth next to it now, folded in four.` },
       { text: "Write: \"I heard her.\" Sign it.", next: "later_back", effects: { cohesion: 3 }, flag: { left_fact: "me" }, trust: { elias: 5, tomas: 4 },
-        reply: `It's the only line on the wall with two names on it. At 0250 that night somebody ${state.flags.said_relay === "off" ? "has switched the relay on again, and " : ""}is standing there reading the list out loud. They read yours the same as the others.` }
+        get reply() { return `It's the only line on the wall with two names on it. At 0250 that night somebody ${state.flags.said_relay === "off" ? "has switched the relay on again, and " : ""}is standing there reading the list out loud. They read yours the same as the others.`; } }
     ]
   },
 

@@ -117,11 +117,11 @@ const LAST_ORDER_NO = {
 };
 // Elias read your file out, and asked for your keys: he isn't counted as standing by you (SUN-ONE-GAME-01).
 const askedForKeys = who => who === "elias" && !!state.flags.file;
+const lastOrderAway = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
 // Who is with you, before the order is given: one paragraph, and one voice from whoever is furthest from you.
 function whoIsWithYou() {
   if (nearlyAlone() || !opinionCrew().length) return "";
-  const away = who => who === "vess" && state.flags.press_who === "vess" && state.flags.home_end === "apart"; // SUN-GEMINI-FULL-05: she's on the channel, not in the room
-  const no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who) && !askedForKeys(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
+  const away = lastOrderAway, no = refusers().filter(who => !away(who)), sure = opinionCrew().filter(who => trustsYou(who) && !away(who) && !askedForKeys(who)), wait = opinionCrew().filter(who => !away(who) && !no.includes(who) && !sure.includes(who));
   const are = (list, one, more) => list.length > 1 ? more : one;
   if (!no.length) return sure.length < 2 ? `` : wait.length ? `${namesOf(sure)} will do whatever you order. ${namesOf(wait)} ${are(wait, "wants", "want")} to hear it first.` : opinionCrew().some(away) ? `${namesOf(sure)} will do whatever you order.` : `They'll do whatever you order, every one of them. You can see it from here.`;
   const rest = no.slice(1), near = closestLiving(), came = near && !near.away && !homeLastOrderLine(near); // somebody has just come over to you (beforeLastOrderLine)
@@ -129,7 +129,7 @@ function whoIsWithYou() {
     LAST_ORDER_NO[no[0]]].join("\n\n");
 }
 function whyNotAsk() {
-  const [who] = nearlyAlone() ? [] : refusers();
+  const [who] = nearlyAlone() ? [] : refusers().filter(who => !lastOrderAway(who));
   return who ? { who, say: "Why won't you?", answer: whyNot(who) } : null;
 }
 
