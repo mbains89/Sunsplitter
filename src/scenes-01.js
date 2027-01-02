@@ -129,7 +129,7 @@ registerScenes({
       if (isAlive("sela")) trapped.push("Sela");
       const countWord = ["No", "One", "Two", "Three"][trapped.length];
       const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `It isn't a loud alarm. Life support has gone on the lower habitation ring, and the CO₂ is climbing. ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${inWords(trapped)}.${ringBothInside() ? ` Amara was on shift. Sela had only taken her a cup of tea.` : ``}`;
+      let t = `It isn't a loud alarm. Life support has gone on the lower habitation ring, and the CO₂ is climbing. ${countWord} ${trapped.length === 1 ? "person is" : "people are"} shut in behind a bulkhead that has bent: ${inWords(trapped)}. Their bad air is leaking out round it, into the rest of the ship.${ringBothInside() ? ` Amara was on shift. Sela had only taken her a cup of tea.` : ``}`;
       const why = `${{
         loop: ` The loop that got the coolant is holding. Nothing else down there is.`,
         medical: ` The secondary loop went first. The coolant that it needed is in Lena's sterile field.`,
@@ -155,7 +155,7 @@ registerScenes({
       torchInside() ? { text: "Give them our air. Sela can cut her own way out.", next: "other_side", effects: { supplies: -8, cohesion: 8 }, flag: { crisis: "lent" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -4 } }
         : { text: "Cut the door open, and get them out.", next: "cut_out", effects: { integrity: -14, cohesion: 12 }, flag: { crisis: "cut" }, lean: { living: 5 }, affinity: { amara: 10, sela: 10, elias: -6 } },
       { text: "Let the air out. They die, and we can never land.", next: "vent", effects: { integrity: 5, cohesion: -18 }, flag: { crisis: "vent" }, lean: { future: 5 }, affinity: { elias: 10, lena: -15, tomas: -12 } },
-      { text: "Go in yourself, and get them out.", next: "self_risk", effects: { integrity: -7, cohesion: 8, supplies: -4 }, flag: { crisis: "self" }, lean: { living: 3 }, affinity: { mira: 6, lena: 8 } },
+      { text: "Go in yourself, and get them out. There's a service hatch at the back.", next: "self_risk", effects: { integrity: -7, cohesion: 8, supplies: -4 }, flag: { crisis: "self" }, lean: { living: 3 }, affinity: { mira: 6, lena: 8 } },
       ...ringChannelChoice() // SUN-RING-VOICES-01, src/scenes-107.js
     ]; }
   },
@@ -166,7 +166,7 @@ function saysNoLanding(text) {
   const [hers, plain] = inTelling(
     [`Mira: If we vent it, we can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`,
       `If you vent it, you can never land this ship. Landing takes six people who do what you say the second you say it. After that, they won't.`],
-    [`Mira: You should know what else goes. To set her down, I need six of you answering at once. Nobody answers at once to somebody who opened that valve. We'd never land.`,
+    [`Mira: You should know what else goes. To set her down, I need six of us answering at once. Nobody answers at once to somebody who opened that valve. We'd never land.`,
       `Something else goes with them. To set her down takes six people answering at once. Nobody answers at once to somebody who opened that valve. You'd never land.`],
     [`Mira: There's something else. Six people have to jump when you speak, or nobody puts us down on a planet. If you do this, the rest won't jump. So that's no landing, ever.`,
       `And it's the end of any landing. Six people have to jump when you speak, or nobody puts a ship down on a planet. If you do this, the rest won't jump.`]);
