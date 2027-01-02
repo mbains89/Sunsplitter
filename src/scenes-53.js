@@ -7,6 +7,8 @@ function breathLate() {
   const late = state.flags.course === "blister" ? ["jiro", "tomas", "vess"] : ["tomas", "jiro", "vess"];
   return late.filter(who => isAlive(who) && isRecovered(who));
 }
+// SUN-OUTSIDE-FINDINGS-03: the crew were warmed with the vault's power in the first days (vault_reveal), and the fault didn't give it back.
+function vaultGaveBefore() { return state.flags.vault_priority === "living" && state.flags.vault_sacrifice !== "future"; }
 function breathList() { return !nearlyAlone() && ["lena", "elias", "mira", "amara", "sela"].some(isAlive); }
 
 registerScenes({
@@ -25,10 +27,10 @@ registerScenes({
     text: () => {
       const told = toldOtherwise("act3_crisis_declare"); // SUN-SECOND-TELLING-01, SUN-THIRD-RUN-03
       if (told) return told;
-      const sac = state.flags.vault_sacrifice; // which of them you took the power from, at the fault
+      const sac = state.flags.vault_sacrifice, before = vaultGaveBefore(); // which of them you took the power from, at the fault, and whether the vault had given some up before that
       let t = `Two alarms go off inside the same hour. One is the air. ${sac === "future" ? `It has gone short since you gave its power to the vault, and now something` : `Something`} is growing in the pipes, and it's eating the filters.
 
-The other is the vault. ${sac === "living" ? `It has gone short since you gave its power to the corridors, and it` : `It`} can't get rid of its heat.${sac === "behind" ? ` The ring has been frozen since the fault, and you've all been living behind the vault, on that heat. Lately there has been more of it.` : sac === "living" || sac === "future" ? `` : ` They were both hurt in the fault, and neither was ever put right.`}\n\n`;
+The other is the vault. ${sac === "living" ? before ? `You've taken power from it twice, to keep the crew warm, and it` : `It has gone short since you gave its power to the corridors, and it` : before ? `You took some of its power for the crew, in the first days, and it` : `It`} can't get rid of its heat.${sac === "behind" ? ` The ring has been frozen since the fault, and you've all been living behind the vault, on that heat. Lately there has been more of it.` : sac === "living" || sac === "future" ? `` : ` They were both hurt in the fault, and neither was ever put right.`}\n\n`;
       t += isAlive("mira") ? `Mira: I've one spare pump. Whichever one gets this is fixed. I'll sign that. The other one we do by hand, and I won't sign anything.\n\n`
         : `There's one spare pump left. Whichever one gets it is fixed. The other one will have to be done by hand.\n\n`;
       if (isAlive("lena")) t += `Lena: People can't hold their breath while you think.\n\n`;

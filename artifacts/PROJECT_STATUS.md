@@ -37,6 +37,7 @@ Finished work goes into the work branch and waits here for the update after .56.
 | 1180 | SUN-PICKED-PICTURES-02 | **No new lock.** Thirty-nine more pictures that Manraj picked on 2027-01-02: Vess telling a joke to Jiro, Amara and her jar, the sofa at night, the children's boots, an engine deck without valve wheels and fire |
 | 1182 | SUN-PICKED-PICTURES-03 | **No new lock.** Sixteen more pictures that Manraj picked on 2027-01-02, most of Amara: no old metal key on her, and Rourke's kind of key only where the story has it. The quarrel over the parts cage shows Mira and Elias |
 | 1184 | SUN-CAHYA-01 | **No new lock.** The first child in the vault is called Cahya, not Noor (Manraj, the board, q218). Runs that have begun show the new name too |
+| 1186 | SUN-OUTSIDE-FINDINGS-03 | **No new lock.** Small things that the reviews suggested, on top of SUN-OUTSIDE-FINDINGS-02. Four headlines don't give the scene away, or ask what has one button. Elias at the power fault, and the late crisis, know that the vault had given up power before. Sela remembers whether you spoke to them before you came into the ring. Calls 5035 to 5039 |
 
 ## Where to look
 

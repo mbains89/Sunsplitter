@@ -6,7 +6,7 @@ Object.assign(TOLD_AGAIN, {
   act3_crisis_declare: () => {
     let t = `You're halfway through your supper when two lights come on, next to each other on the board. AIR LOOP, says one. VAULT HEAT, says the other.
 
-There's a film growing in the air pipes, and the vault can't get rid of its heat. ${{ living: `You gave the vault's power to the corridors, at the fault.`, future: `You gave the corridors' power to the vault, at the fault.`, behind: `You left the ring to freeze, at the fault, and moved in behind the vault. It's been too hot to sleep in there all week.` }[state.flags.vault_sacrifice] || `Each of them got half of what it needed, at the fault.`}\n\n`;
+There's a film growing in the air pipes, and the vault can't get rid of its heat. ${{ living: vaultGaveBefore() ? `You've given the vault's power to the corridors twice now, in the first days and at the fault.` : `You gave the vault's power to the corridors, at the fault.`, future: `You gave the corridors' power to the vault, at the fault.`, behind: `You left the ring to freeze, at the fault, and moved in behind the vault. It's been too hot to sleep in there all week.` }[state.flags.vault_sacrifice] || `Each of them got half of what it needed, at the fault.${vaultGaveBefore() ? ` The vault had already given some up for the crew, before that.` : ``}`}\n\n`;
     t += isAlive("mira") ? `Mira: I have a pump. One. It fits both. I wish that it didn't. The other one, we'll have to do by hand.\n\n`
       : `There's one spare pump, and it fits both. The other job gets ${nearlyAlone() ? lastOneName() ? `the two of you` : `you` : `all of you`}, with your sleeves rolled up.\n\n`;
     if (isAlive("lena")) t += `Lena: I'd like it noted that I'm breathing.\n\n`;
@@ -174,7 +174,7 @@ Object.assign(TOLD_THIRD, {
   act3_crisis_declare: () => {
     let t = `${nearlyAlone() ? lastOneName() ? `You've both` : `You've` : `Everybody has`} woken up with ${nearlyAlone() && !lastOneName() ? `a` : `the same`} headache. Something is growing in the air pipes, and it has gone through a month of filters.
 
-Then the other alarm goes, up at the bow. The vault can't get rid of its heat. ${{ living: `At the fault you moved its power to the corridors.`, future: `At the fault you moved the corridors' power to it, and not to the air.` }[state.flags.vault_sacrifice] || `They both came out of the fault with less than they'd gone in with.`}\n\n`;
+Then the other alarm goes, up at the bow. The vault can't get rid of its heat. ${{ living: vaultGaveBefore() ? `You've moved its power to the corridors twice now, the last time at the fault.` : `At the fault you moved its power to the corridors.`, future: `At the fault you moved the corridors' power to it, and not to the air.` }[state.flags.vault_sacrifice] || `They both came out of the fault with less than they'd gone in with.${vaultGaveBefore() ? ` The vault had already given some up for the crew, in the first days.` : ``}`}\n\n`;
     t += isAlive("mira") ? `Mira: I've got one of these pumps. It'll cure whichever I put it on. We'll have to do the other one by hand.\n\n`
       : `There's one good pump left. It would cure whichever you put it on. ${nearlyAlone() ? lastOneName() ? `The two of you would` : `You'd` : `You'd all`} have to do the other one by hand.\n\n`;
     if (isAlive("lena")) t += `Lena: One of those is people breathing. Somebody else can be fair.\n\n`;
