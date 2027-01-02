@@ -324,6 +324,7 @@ function applySnapshot(data) {
   if (!validSnapshotShape(data)) return false;
   turnPages = null; // the screen that is still up is another run's: it isn't laid out again for this one (SUN-FEATURE-SEAMS-01, src/turn.js)
   turnLost = 0; // and so is the number that waited for its words
+  journalNow = journalSeen = null; // the journal, too: what was old in that run isn't new in this one (src/journal.js)
   leftInOpening = null;
   const sceneId = data.scene;
   if (typeof data.gameVersion === "string") loadedGameVersion = data.gameVersion;
@@ -615,7 +616,7 @@ function validImportedSnapshot(data) {
     ship_memory: ["open_wound", "jury_rig", "proper_seal"], signal: ["chase", "ignore", "study", "answer", "light"],
     stores: ["seize", "ignore", "vote"], stores_who: ["lena", "mira", "amara", "sela"].flatMap(a => ["lena", "mira", "amara", "sela"].filter(b => b !== a).map(b => `${a}-${b}`)),
     // SUN-WEAK-SCENES-01
-    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], evening_with: ["mira", "amara", "sela", "lena", "amara_tomas"], // SUN-ONE-EVENING-01
+    ring: ["sela", "amara", "both", "named", "fault", "carried", "mask_sela", "mask_amara", "mask_kept", "slept_you", "slept_elias", "slept_none"], elias_list: ["watched", "four"], rules: ["please"], telling: ["a", "b"], round: RUN_ROUNDS, first: ["unsigned", "signed"], night_back: ["open", "done"], evening_with: ["mira", "amara", "sela", "lena", "vess", "amara_tomas"], // SUN-ONE-EVENING-01
     sun_doctrine: ["scrubbed", "doctrine", "silent"],
     tomas: ["future", "living", "hold"], vault_priority: ["future", "living", "both"],
     swap: ["elias", "lena", "none"], vault_sacrifice: ["future", "living", "split", "behind"], behind: ["garden", "curtain", "flat"], vault_voice: ["off", "on", "restricted"]
@@ -629,7 +630,7 @@ function validImportedSnapshot(data) {
     if (key === "arc_last") return typeof value === "string" && /^(lena|mira|amara|sela|vess|all)-\d{1,3}$/.test(value);
     if (key === "call_walk") return Number.isInteger(value) && value >= 0; // SUN-GEMINI-FULL-01
     if (key === "call_back") return value === "out" || Number.isInteger(value) && value >= 0; // SUN-LATE-ALARMS-01
-    if (["evening", "evening_at", "evening_from", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
+    if (["evening", "evening_at", "evening_from", "date_at", "her_at", "his_at", "band_at", "want_at", "alarm_at", "evenings", "week_at", "week_late"].includes(key)) return Number.isInteger(value) && value >= 0; // SUN-ONE-EVENING-01
     if (["night", "night_met", "night_known", "night_found"].includes(key)) return isNightList(value); // SUN-FIRST-NIGHT-01
     if (key === "own") return isOwnDraw(value); // SUN-OWN-STORY-01
     if (key === "own_was") return isOwnList(value);
@@ -791,7 +792,8 @@ function commitImportedSave(raw, slot) {
   const hadOriginal = keys.some(key => originals[key] !== null);
   let priorRaw = null;
   try {
-    priorRaw = readRawSave(slot);
+    // A first save that was cut short is all that the slot has: it's kept as the way back until the import is in.
+    priorRaw = readRawSave(slot) || originals[slotKeys.live];
     putSaveBytes(slotKeys.staging, raw);
     if (localStorage.getItem(slotKeys.staging) !== raw || !validRawSnapshot(raw)) throw new Error("staging verification failed");
     if (validRawSnapshot(priorRaw)) {
@@ -1090,6 +1092,7 @@ function saveSlotTakenElsewhere(slot) {
   const current = readRawSave(slot);
   if (current === seen) return false;
   if (!validRawSnapshot(current)) {
+    if (!hasSave(slot) && slotMidSaveElsewhere(slot)) return true; // the other tab is halfway through its save: it isn't a newer version
     const bytes = unreadableSaveRaw(slot);
     if (!bytes || bytes === seen) return false;
     saveSlotTaken[slot] = "newer";
@@ -1341,6 +1344,7 @@ function persistSave(opts) {
   const retireLegacy = !!opts.retireLegacy && !!slotKeys.legacy;
   const snap = snapshotState();
   let previousRaw = null;
+  let keptBacklog = null;
   let previousValid = false;
   let liveBefore = null;
   let previousLegacyRaw = null;
@@ -1391,6 +1395,7 @@ function persistSave(opts) {
   try {
     // L-062: the slot's backlog never takes the room this transaction needs; it is written again,
     // bound to the new save, once the save has verified.
+    keptBacklog = backlogRaw(slot);
     backlogClear(slot);
     // Stage and verify before touching the live slot. If a prior slot exists,
     // preserve its exact bytes until the replacement has also verified.
@@ -1450,6 +1455,7 @@ function persistSave(opts) {
     // new run keeps what this tab held before: it did not take the slot.
     if (guarded) saveSlotSeen[slot] = saveSlotBytesNow(slot);
     remarkNewRunSlot(slot);
+    if (priorRecoverable) backlogPutBack(slot, keptBacklog); // it belongs to the save that is still there
     reportSaveWriteFailure(silent, priorRecoverable);
     updateMetaSaveHint();
     return false;

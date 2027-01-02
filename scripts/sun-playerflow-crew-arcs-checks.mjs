@@ -63,9 +63,9 @@ for (const a of ["granted", "carried", "captain"]) {
   assert.match(e[a].vess, /gone to berth fourteen/, a); assert.match(e[a].remains, /Berth fourteen has her name on it/, a); assert.match(e[a].vessEnd, /She is in berth fourteen/, a);
 }
 assert.deepEqual(out.dead, [], "somebody dead appears");
-assert.deepEqual(out.plates.friend, "lena.jpg"); assert.equal(out.plates.lena, "offshift_lena.jpg");
+assert.deepEqual(out.plates.friend, "lena_last_hour.jpg"); assert.equal(out.plates.lena, "lena_last_hour.jpg");
 assert.deepEqual(out.plates.sela, ["offshift_sela_lamp.jpg", "offshift_sela_lamp.jpg"]);
-assert.equal(out.plates.amara, "offshift_amara.jpg"); assert.equal(out.plates.bare, "amara.jpg");
+assert.equal(out.plates.amara, "amara_tea.jpg"); assert.equal(out.plates.bare, "amara.jpg");
 assert.ok(out.plates.gone.every(p => /^corridor|^art_r2/.test(p)), `a dead owner's plate is still shown: ${out.plates.gone}`);
 
 // SUN-ONE-STORY-01: Amara's lamp. Only from the briefing, only while she lives, no cost, and heard again.

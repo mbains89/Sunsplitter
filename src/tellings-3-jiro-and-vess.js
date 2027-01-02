@@ -18,7 +18,7 @@ The other mark hasn't gone anywhere. It ${COURSE_PLACES[reach[0]].sight}. Do you
 
   act3_reckoning_heading: () => {
     const f = state.flags, mira = isAlive("mira"), elias = isAlive("elias");
-    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
+    let t = `The blister hangs by a bent piece of the spine. One push swings it back in against the wall, and you can cut him out. It takes the fuel that you've been saving to stop with.${f.planet === "committed" ? ` You told these people that they'd walk on a planet.${f.crisis === "vent" ? ` That was before the lower ring.` : f.vault_sacrifice === "living" ? ` That was before you burned the restart package.` : ``}` : isAlive("tomas") && state.recovered.tomas ? `` : ` After that there's one way ${f.crisis === "vent" || f.vault_sacrifice === "living" ? "to stop at" : "down to"} a planet, and it's about as wide as a door.`}`;
 
     if (elias) t += f.tether_rushed ? `\n\nElias: We went in fast for the last one, and we bent something. I'd still go fast. We can't see his air gauge.`
       : f.water_vented ? `\n\nElias: With Tomas we knew that we had nine hours. With Jiro we don't know. I'd go now.`
@@ -114,7 +114,7 @@ Jiro: ${f.planet ? `It isn't fourteen months anymore. ` : ``}The window opens on
 Lena: That'll be me. ${firstSaid(
       state.romance.lena && `If you do anything, do it because you need a doctor. Don't do it because of the ${state.pursuit.lena ? "nights" : "night"}.`,
       f.lena_authority === true && `You said that you'd never ask me to explain one.`,
-      f.lena_authority === false && `Every major intervention. It's your rule. Sign there, please, and don't read it out.`,
+      f.lena_authority === false && `Every major intervention. It's your rule. Sign the slate, please, and don't read it out.`,
       f.lena_regen && `The last regenerative bought me months. These were the months.`,
       `I set that limit high, so that it'd be a surprise.`)}`; // SUN-FEWER-TAPS-01
     t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `There are enough sterile packs left to build a circuit that'd keep me on my feet. Or there's the vault's power, and the vault drops by ten.`
@@ -123,7 +123,7 @@ Lena: That'll be me. ${firstSaid(
     return t + lenaLastLine(`Lena: Or neither. Then I finish the watch, and that's what I finish. Which is it?`); // SUN-OPINIONS-02
   },
 
-  // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.,
+  // SUN-SECOND-TELLING-02: heard through the door. Cahya, and the count, are the same.,
 
   act3_lethal_lena_sterile: () => `Lena opens the packs herself, because you'd only tear them. The circuit leaks, and she swears at it, quietly, and for some time. The third time, the trace on the wall comes down under the red line.
 
@@ -154,7 +154,7 @@ You add it up. She adds it up. The two numbers are the same, to the ampoule. "Go
 
 "Go on," she says. "They'll want their Commander."`,
 
-  // SUN-SECOND-TELLING-02: heard through the door. Noor, and the count, are the same.
+  // SUN-SECOND-TELLING-02: heard through the door. Cahya, and the count, are the same.
   act3_vault_face: () => {
     let t = `There's a light on in the vault, in the middle of the night. ${{
       living: `Some of the gauges are lower. You know who lowered them.`,
@@ -162,14 +162,14 @@ You add it up. She adds it up. The two numbers are the same, to the ampoule. "Go
     }[state.flags.vault_sacrifice] || `It's very cold.`}`;
     if (isAlive("sela")) return t + ` Sela is on a crate at the manifest terminal, with a blanket round her, reading out loud.
 
-Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor.
+Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, ${FIRST_CHILD}.
 
 Sela: I do one each day. There are one hundred forty thousand and six, and I am going to be very late. I began near her, because she has a name.
 
 Sela: Now there are two of us who know what she is called. Would you like to do one?`;
     if (isAlive("elias")) return t + ` Elias is standing up very straight in front of the manifest terminal, with his hands behind his back.
 
-Elias: E-6103. That one's got a name. Noor. Jakarta. Both parents dead. Present.
+Elias: E-6103. That one's got a name. ${FIRST_CHILD}. Jakarta. Both parents dead. Present.
 
 Elias: You can't have people aboard and not call the roll. I do one a shift. I've done twenty-seven. I went on ahead for her, because she'd got a name.
 
@@ -178,7 +178,7 @@ Elias: It's a hundred and forty thousand and six. Somebody has to have started. 
 
 There isn't anybody in there. The manifest terminal is on. You sit down to turn it off, and you read it instead. There are one hundred forty thousand and six lines, each with a box for a name, and the box is empty.
 
-Then you come to E-6103, female, both donors deceased, Jakarta arcology, and somebody has filled in the box. It says NOOR. You say it, to find out what it sounds like in here.`;
+Then you come to E-6103, female, both donors deceased, Jakarta arcology, and somebody has filled in the box. It says ${FIRST_CHILD.toUpperCase()}. You say it, to find out what it sounds like in here.`;
   },
 
   vess_signal: () => {
@@ -226,7 +226,7 @@ She has got out of the suit, and into a clean underlayer, and her hair is still 
       relieved: ` "I'd three hours with nothing to do," she tells the window. "So there were drafts."`,
       stripped: ` There's a coil of good wire round her wrist, like a bracelet. She doesn't seem to know.`,
       hand: ``
-    }[f.dawn_end] ?? ` You let Dawnbreak go this morning. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
+    }[f.dawn_end] ?? ` You let Dawnbreak go ${courted("vess") ? "on the day that she came" : "this morning"}. She pulled the lever herself, and gave the time, and that was all she said about it.`}${f.dawn_door === "waited" ? ` She has put the gray jumper down next to her, folded very square.` : ``}
 
 "I could've just said it," says Vess. "I practiced. It came out like a docking request. And it's too soon. I know it's too soon. I've had six years of waiting for a better time." She turns round. "I looked up what the manuals say about two people and a long way to go. They're against it. I'd like to try it anyway. You can say no. I'll write down that you said no, and in the morning I'll pass you the salt, and that's all that'll happen."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I've read your traffic," she says. "When it was the vault or the bunks, you picked the vault. I'd have done the same. I'd have been sorry about it all by myself, and I don't recommend that."`;
@@ -329,7 +329,7 @@ It's all paper in there, hung up on a wire, like washing: where he was, every fo
     let t = `Jiro has stood a lamp on the floor, in the dark. That's the ship, to inside forty kilometers. He walks away from it, ${f.planet === "deferred" ? `to the planet that you'd said could wait.` : f.planet !== "committed" ? `to a planet, ice over rock, that doesn't belong to any star.` : `to your planet. It has opening hours now.`}
 
 Jiro: The window opens on day one hundred and eighty-one, and it closes on day one hundred and eighty-four, counting from the breach. ${f.planet ? `Not fourteen months. ` : ``}${f.margin_spent_extra ? `We waited a day, so it's narrower now.` : `There's one go at it.`}`;
-    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, most of a hull, and most of a vault.${f.crisis === "vent" ? `\n\nJiro: The six have to do it the second you say so. Since the lower ring, they don't. So we can't go down.` : f.vault_sacrifice === "living" ? ` We don't have most of a vault.` : ` I'd like somebody else to remember the ten, in case I don't.`}`;
+    t += `\n\nJiro: To go down we'd want ten out of the stores, six people, over a third of a hull, and two thirds of a vault.${f.crisis === "vent" ? `\n\nJiro: The six have to do it the second you say so. Since the lower ring, they don't. So we can't go down.` : f.vault_sacrifice === "living" ? ` And we'd want the restart package, and we burned it.` : ` I'd like somebody else to remember the ten, in case I don't.`}`;
     if (isAlive("lena")) {
       t += `\n\nLena: He's done one for me as well. It's ninety to a hundred and twenty days. I went over it for mistakes.`;
     }
@@ -344,11 +344,11 @@ Jiro: The window opens on day one hundred and eighty-one, and it closes on day o
 Lena: Would you turn that off? It's only me. ${firstSaid(
       state.romance.lena && `And I couldn't stand to be saved on account of the ${state.pursuit.lena ? "nights" : "night"}.`,
       f.lena_authority === true && `Write me down as RED. I needn't ask, you said.`,
-      f.lena_authority === false && `You'd better sign. If I leave you off mine, it'll look like favoritism.`,
+      f.lena_authority === false && `You'd better sign my slate. If I leave you off mine, it'll look like favoritism.`,
       f.lena_regen && `I've had the regenerative. It got me to about here.`,
       `Write me down as RED.`)}`; // SUN-FEWER-TAPS-01
-    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Use up the sterile packs on a sealed circuit, and I'd work. I wouldn't be well. Or run me off the vault's line, and it loses one in ten.`
-      : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses one in ten.`}`;
+    t += `\n\nLena: ${state.supplies >= (bigRun() ? 10 : 8) ? `Use up the sterile packs on a sealed circuit, and I'd work. I wouldn't be well. Or run me off the vault's line, and it loses ten.`
+      : `A sealed circuit would keep me working. It takes more sterile packs than there are. You could run me off the vault's line, and it loses ten.`}`;
     t += (livesBloodLine() + roomsWayLine("lena") || livesClockLine()); // SUN-CREW-LIVES-01 and 05, SUN-REBUILD-SHIP-01
     return t + lenaLastLine(`Lena: Or let me be, and I'd get to the end of the watch. I've put that on your list too. Well?`); // SUN-OPINIONS-02
   },
@@ -361,21 +361,21 @@ Lena: Would you turn that off? It's only me. ${firstSaid(
     }[f.vault_sacrifice] || `There's frost on everything that it shines on.`}`;
     if (isAlive("sela")) return t + ` It's Sela, at the manifest terminal. She holds up one finger, without turning round.
 
-Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, Noor.
+Sela: E-6103. Female. Both donors deceased. Jakarta arcology. Name, ${FIRST_CHILD}.
 
 Sela: I read one out every day. There are one hundred forty thousand and six. Hardly anybody filled in a name. These two had a daughter for the length of one form.
 
 Sela: The next has no name. Will you say it?`;
     if (isAlive("elias")) return t + ` Elias is at attention in front of the manifest terminal.
 
-Elias: Twenty-seven. Present. I call one a shift. There are one hundred forty thousand and six. I went ahead, once, to see if any of them had a name. E-6103. Noor. Jakarta. Her people are dead.
+Elias: Twenty-seven. Present. I call one a shift. There are one hundred forty thousand and six. I went ahead, once, to see if any of them had a name. E-6103. ${FIRST_CHILD}. Jakarta. Her people are dead.
 
 Elias: I've counted everybody that I ever had charge of. Will you call one?`;
     return t + `
 
 There's nobody with it. It's standing next to the manifest terminal, and it's nearly flat.
 
-The list is one hundred forty thousand and six lines long. Every line ends in a box for a name, and every box is empty. Then E-6103 is female, and her donors were in Jakarta, and they're both dead, and the box says NOOR.
+The list is one hundred forty thousand and six lines long. Every line ends in a box for a name, and every box is empty. Then E-6103 is female, and her donors were in Jakarta, and they're both dead, and the box says ${FIRST_CHILD.toUpperCase()}.
 
 You read that one again, out loud. It sounds like somebody being called in for supper.`;
   },
@@ -427,11 +427,11 @@ It goes wrong on "answered." She puts it right, and says it again.`;
     const f = state.flags;
     let t = `"Hold on," says Vess. "I've got it written down." She turns her hand over, and looks at the palm of it, and then she shuts it again. She has washed her hair. It has run.
 
-You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. It's the first time that you've seen where her shoulders are. Everything that she has on is clean, and it's all been folded in the same places for years.${{
+You've come up to the observation blister to look at the stars, and she was here first. She's out of the suit. ${courted("vess") ? `She looks as if she'd put down something heavy.` : `It's the first time that you've seen where her shoulders are.`} Everything that she has on is clean, and it's all been folded in the same places for years.${{
       relieved: ` "Somebody took my watch," she says. "I'd three hours with my hands empty. This is what came of it."`,
       stripped: ` She has hung her coil of good wire on the rail, where other people would put a coat.`,
       hand: ``
-    }[f.dawn_end] ?? ` Dawnbreak went at noon. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
+    }[f.dawn_end] ?? ` Dawnbreak went ${courted("vess") ? "on her first day" : "at noon"}. She'd asked for ten minutes alone with the lever, and she took four.`}${f.dawn_door === "waited" ? ` The gray jumper is over the rail, inside out, to air.` : ``}
 
 "It said, good evening," says Vess. "Then it said that I'd like to be with you, if you'd like that. There was a bit in the middle about the statistics. They're terrible. I read all of the manuals, and there's a table." She rubs her hand on her leg. "I know that it's early. I did six years of not early. If it's no, you say no, and I'll log it, and I'll still save you a seat."`;
     if (f.vault_sacrifice === "future") t += `\n\n"I saw the vault order go by," she says. "You kept them. I'd have kept them. Then I'd have wanted somebody to come and sit with me, so I thought that I'd say."`;
@@ -456,7 +456,7 @@ Object.assign(THIRD_LATE, {
 
 Jiro: I wanted to know how long it took somebody to work out our launch. I'd thought, one very bad night. It was finished nine weeks before the cascade. It was asked for in June.
 
-Jiro: It isn't signed. But that's how my section rules a margin. Seven people taught me that, and one of them did this sum, and came to lunch.
+Jiro: It isn't signed. But that's how my section rules a margin. I trained with seven people who do it like that, and one of them did this sum, and came to lunch.
 
 Jiro: I've kept something that each of them wrote. I could find out tonight. Should I?`
 });

@@ -15,7 +15,7 @@ Mira: I've checked the position, and there's nothing there. ${state.flags.planet
 Somebody has drawn a line down the table.`;
   t += go.length ? ` ${names(go)} ${go.length > 1 ? "have put their spoons" : "has put a spoon"} by the door, to go.` : ` There's no spoon on the side by the door. You know whose would have been there.`;
   if (stay.length) t += ` ${names(stay)} ${stay.length > 1 ? "have theirs" : "has one"} by the kettle, to stay.\n\n${stay[0] === "elias" ? `Elias: No name. That's how I'd set a trap.` : `Lena: I've got enough people to keep alive.`}`;
-  if (go.length) t += `\n\n${go[0] === "amara" ? `Amara: If it was us, love, I'd want somebody to.` : `Sela: It is asking. I do not know what else it could be doing.`}`;
+  if (go.length) t += `\n\n${go[0] === "amara" ? `Amara: If it was us, love, I'd want somebody to come.` : `Sela: It is asking. I do not know what else it could be doing.`}`;
   return `${t}
 
 Mira: Mine's still in my cup. I'm the one who has to fly it. Where are you putting yours?`;
@@ -25,7 +25,7 @@ function signalSpoonsChoices(heardElias) {
   return [
     { text: "Put yours by the door. Go and look.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 },
       reply: [`Nobody argues. Somebody picks up all the spoons and washes them.`, { who: "mira", text: `"Drive's holding," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel."` }] },
-    ...(heardElias ? [] : [{ text: "Before you put it down, hear Elias out on the ground-side file.", next: "history_elias", alive: "elias" }]),
+    ...(heardElias ? [] : [{ text: "Before you put it down, ask Elias about his file on you.", next: "history_elias", alive: "elias" }]),
     { text: "Put yours by the kettle. Hold course.", next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 },
       reply: [`Mira turns the speaker down. ${amara ? `Amara takes her spoon back, and she doesn't say anything.` : `Nobody touches the spoons until morning.`}`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in, so nobody reads it later and thinks we checked."` }] },
     { text: "Keep your spoon. Ask Mira what else is in the voice.", next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira",
@@ -42,7 +42,7 @@ registerScenes({
   romance_lena_sex: {
     get text() {
       // The late way in is bond_lena, in medical. The night itself is always up in the blister.
-      return `${state.past_known ? `"Not in here," says Lena. "I work in here." She has you by the sleeve, and she doesn't let go of it until you're both in the observation blister with the hatch shut.\n\n` : ""}What happens next is not gentle and not slow. She kisses you like somebody who's been told to give it up. She has your shirt open in about four seconds. She's had the practice, she says, though the others were mostly unconscious.
+      return `${state.past_known && !lenaFromBlister() ? `"Not in here," says Lena. "I work in here." She has you by the sleeve, and she doesn't let go of it until you're both in the observation blister with the hatch shut.\n\n` : ""}What happens next is not gentle and not slow. She kisses you like somebody who's been told to give it up. She has your shirt open in about four seconds. She's had the practice, she says, though the others were mostly unconscious.
 
 You put your hand on her ribs, lightly, on the side where it hurts her, and she takes hold of your wrist. "No," says Lena. "Everybody on this ship touches me as if I'd come in a box. Don't you start."
 
@@ -160,7 +160,7 @@ No one living claims the discovery as a conversation. The board simply reports t
       if (signalSpoons()) return signalSpoonsChoices(heardElias);
       return [
         { text: "Go and look for whoever is calling.", next: "tug_lamps", effects: { supplies: -5, cohesion: 3, integrity: -2 }, flag: { signal: "chase" }, requires: { supplies: { min: 12 }, integrity: { min: 30 } }, lean: { living: 2 }, reply: [`The ship leans toward the voice, and the hull complains about it for an hour.`, { who: "mira", text: `"Drive's holding," Mira says. "The frame isn't, and nobody asked the frame. I'll watch the welds. You watch the fuel."` }] },
-        ...(heardElias ? [] : [{ text: "Not yet. Ask Elias whose seat it was. Then decide.", next: "history_elias", alive: "elias" }]),
+        ...(heardElias ? [] : [{ text: "Not yet. Ask Elias about his file on you.", next: "history_elias", alive: "elias" }]),
         { get text() { return state.flags.planet === "committed" ? "Don't go. Stay on course." : "Don't go. Keep the fuel."; }, next: "vault_voice", effects: { cohesion: -2, integrity: 2 }, flag: { signal: "ignore" }, lean: { future: 2 }, reply: [`You don't turn. The voice goes on repeating.`, { who: "mira", text: `"Logged. Cause unknown," Mira says. "I'm putting that in, so nobody reads it later and thinks we checked."` }] },
         { get text() { return state.flags.planet === "committed" ? "Stay on course, and have Mira work out who it is." : "Don't go. Have Mira work out who it is."; }, next: "vault_voice", effects: { supplies: -3, cohesion: 1, integrity: -1 }, flag: { signal: "study" }, requires: { supplies: { min: 8 }, trust: { mira: 35 } }, alive: "mira", reply: [{ who: "mira", text: `Mira gives the string three hours of spare power. "Identification block is forty percent recoverable. That isn't enough to name it, and I won't guess."` }] }
       ];

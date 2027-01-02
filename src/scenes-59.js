@@ -134,9 +134,9 @@ function outsideCompanion() {
 registerScenes({
 
   // PRE: hub offer | WRITES: outside_with by choice | DEATH: none
-  // IMAGE: REUSE images/corridor_variant_3.jpg (people-free)
+  // IMAGE: images/outside_lock.jpg (SUN-PICKED-PICTURES-02), told again images/lock_two_suits.jpg (SUN-GPT-PICTURES-13); people-free
   outside_lock: {
-    image: "images/corridor_variant_3.jpg",
+    get image() { return toldAgain() ? "images/lock_two_suits.jpg" : "images/outside_lock.jpg"; },
     text: () => {
       if (toldAgain()) return TOLD_AGAIN.outside_lock(); // SUN-SECOND-TELLING-05
       let t = `Nine plates on the outside of the ship have worn through. They've been on the work board since the week of the breach, and there was always something more urgent. Every hard hour since then has gone through that piece of the hull.\n\n`;
@@ -154,9 +154,9 @@ registerScenes({
   },
 
   // PRE: a living companion | WRITES: outside_weld by choice; declared hull and supplies | DEATH: none
-  // IMAGE: REUSE images/ship_exterior_2.jpg (people-free)
+  // IMAGE: images/outside_hull.jpg (people-free)
   outside_hull: {
-    image: "images/ship_exterior_2.jpg",
+    image: "images/outside_hull.jpg",
     onEnter: () => { if (!outsideCompanion()) return "act3_spine_next"; },
     text: () => {
       const who = outsideCompanion();

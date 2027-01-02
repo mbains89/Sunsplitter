@@ -138,7 +138,7 @@ assert.deepEqual(out.orders.filter(([, , first]) => first).filter(o => !wire(o))
 const FIGURES = {
   status: [/sixty-two/, /five/i], seal_or_food: [/ten days/, /months/], act2_tether_sighting: [/four kilometers/i, /nine hours/i, /eleven hundred liters/i],
   act2_tether_manifest: [/a third/i, /Hokkaidō/], lamp_on: [/two in the morning|very late/i], act2_tether_dock: [/eight minutes/, /count the trays/i],
-  act3_reckoning_cut: [/six hours/i, /nineteen days/, /every four hours/], act3_vault_face: [/E-6103/, /Noor/i, /one hundred forty thousand and six/i], act3_lethal_lena_clock: [/ten/, /sterile packs/],
+  act3_reckoning_cut: [/six hours/i, /nineteen days/, /every four hours/], act3_vault_face: [/E-6103/, /Cahya/i, /one hundred forty thousand and six/i], act3_lethal_lena_clock: [/ten/, /sterile packs/],
   act3_reckoning_pattern: [/nineteen days/i, /every six hours/i, /four/i], act3_reckoning_heading: [/forty minutes/i], act3_reckoning_briefing: [/one hundred (and )?eighty-one|day 181/i, /one hundred (and )?eighty-four|day 184/i, /forty kilometers/i],
   act3_lethal_elias_order: [/six minutes/i], act3_lethal_mira_board: [/twelve minutes/i], vess_signal: [/eleven months/i], vess_boarding: [/twenty-two/i],
   intro_lena: [/CO₂/, /surgical kit/i], arc_future_3: [/two days/i, /key/], aftermath_seal: [/ninety/i, /four/i], bond_elias: [/Rourke/, /bulb/], prom_make_tomas: [/a third/i, /tin/],

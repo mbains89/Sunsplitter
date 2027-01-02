@@ -19,7 +19,7 @@ const SHIP_SHAPE = { wide: 780, high: 1140, y: 0.172, tall: 0.645, bow: 0.64, dr
 // A room that people live in, and the shut one beside it, from the bow to the drive.
 const SHIP_DECKS = [["bridge", "suits"], ["medbay", "surgery"], ["galley", "kitchen"], ["berths", "cinema"], ["garden", "baths"], ["vault", "archive"], ["engine", "lathe"]];
 const SHIP_ROOMS = { // what it's called, and the picture that you look into
-  bridge: ["Bridge", "observation_bridge"], medbay: ["Medbay", "medbay_dim_empty"], galley: ["Galley", "galley"], berths: ["Berths", "art_r2_empty_berths"], garden: ["Growing bay", "hydroponics"], vault: ["Vault", "vault"], engine: ["Engine room", "corridor_pressure_4"],
+  bridge: ["Bridge", "observation_bridge"], medbay: ["Medbay", "medbay_dim_empty"], galley: ["Galley", "galley"], berths: ["Berths", "art_r2_empty_berths"], garden: ["Growing bay", "hydroponics"], vault: ["Vault", "vault"], engine: ["Engine room", "engine_walk"],
   surgery: ["Operating room", "room_surgery"], kitchen: ["Big kitchen", "room_kitchen"], cinema: ["Cinema", "room_cinema"], baths: ["Baths", "room_baths"], lathe: ["Machine shop", "room_lathe"], suits: ["Suit room", "room_suits"], archive: ["Records", "ship_drawings"]
 };
 // Where an emergency begins: the room, or two. Who adds a scene that is one adds it here.
@@ -275,7 +275,7 @@ function shipShortStory() {
   if (!said || typeof said.querySelectorAll !== "function") return;
   said.querySelector(".ship-short")?.remove(); said.classList.remove("ship-cut");
   if (!freeTimeOn() || sceneReveal || !app.classList.contains("turning") || app.classList.contains("turn-whole") || main.classList.contains("ship-read") || said.querySelector(".free-warns")) return;
-  const all = [...said.querySelectorAll("p")].filter(p => !p.matches(".turn-past, .turn-ahead, .reveal-hidden, .free-past") && p.textContent.trim()), first = all[0];
+  const all = [...said.querySelectorAll("p")].filter(p => !p.closest("#choice-made, .turn-past, .turn-ahead, .reveal-hidden, .free-past") && p.textContent.trim()), first = all[0];
   if (!first || all.length < 2 && first.scrollHeight <= first.clientHeight + 2) return;
   const line = first.cloneNode(true); line.querySelector(".face-crop")?.remove();
   const name = line.querySelector(".speaker")?.textContent || "", parts = (line.querySelector(".line") || line).textContent.trim().match(/[^.?!]+[.?!]+["”]?\s*|[^.?!]+$/g) || [], short = document.createElement("p"), words = document.createElement("span"), more = document.createElement("b");

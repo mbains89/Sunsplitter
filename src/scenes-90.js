@@ -139,9 +139,9 @@ No one says anything for a bit.`;
   },
 
   // PRE: act1 draw | WRITES: cold by choice; declared integrity, supplies, cohesion, embryos | DEATH: none
-  // IMAGE: REUSE images/corridor_half_dark.jpg (people-free)
+  // IMAGE: images/event_cold.jpg (people-free)
   event_cold: {
-    image: "images/corridor_half_dark.jpg",
+    image: "images/event_cold.jpg",
     text: () => {
       // SUN-GRIPPING-ALARMS-01: the cold is somebody's. Sela has stopped shivering, and she thinks that it's good news.
       let t = `The heat goes off at ten at night. By eleven there's frost on the inside of the galley hatch${isAlive("sela") ? `, and you can't hear Sela's teeth any more.\n\nSela: I have stopped being cold.` : `.`}`;
@@ -209,9 +209,9 @@ It says it at breakfast, on every speaker, and it plays four bars of a tune. The
   },
 
   // PRE: act1 draw | WRITES: hum by choice; declared integrity, supplies, cohesion | DEATH: none
-  // IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // IMAGE: images/engine_walk.jpg (people-free)
   event_hum: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/engine_walk.jpg",
     text: () => {
       let t = `The ship has started to sing.
 

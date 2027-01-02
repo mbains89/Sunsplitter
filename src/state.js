@@ -215,7 +215,7 @@ function drawOwn() {
   for (const who of order) if (four.length < OWN_DRAW && four.filter(other => OWN_LATE.includes(other) === OWN_LATE.includes(who)).length < (OWN_LATE.includes(who) ? 2 : 3)) four.push(who);
   // The alarm goes to somebody who hasn't had theirs lately, and first of all to whoever has nothing else that's new.
   const quiet = who => OWN_STORIES[who].filter(key => key !== OWN_ALARMS[who]), open = four.filter(who => OWN_ALARMS[who] && !was.includes(OWN_ALARMS[who]));
-  const alarm = open.find(who => quiet(who).every(key => was.includes(key))) || open[0];
+  const alarm = open.find(who => quiet(who).every(key => told.includes(key))) || open[0];
   return four.map(who => who === alarm ? OWN_ALARMS[who] : quietStory(who, told)).join("-");
 }
 // The one that they haven't told lately.
@@ -275,7 +275,8 @@ function corridorCallDue() {
   if (state.crisisPath != null || f[group.now] || late > 1 || (late ? !Number.isInteger(f.call_back) : f.call_back !== undefined)) return false;
   if (callsMixed() && f.alarm_at === act3SpineSpent()) return false; // SUN-OTHER-FOUR-01: never straight after an alarm of somebody's own
   const there = callsMixed() ? !!callTurn() : isAlive(left[0]) && (left[0] !== "tomas" || isRecovered("tomas"));
-  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
+  // SUN-DATE-FIRST-01: an evening out with her counts as one of the hours before the first call.
+  return (late ? act3SpineSpent() >= f.call_back + CALL_AGAIN + quiet - (arcHours() ? 1 : 0) : act3SpineHours() + (f.date_at > 0 ? 1 : 0) >= CALL_AFTER - (bigRun() ? 1 : 0)) && there && act3SpineOffers().length > 0;
 }
 
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
@@ -564,6 +565,9 @@ const crewLean = {
   rourke: "future"    // died doing the work; docking was for the mission
 };
 
+// The first child in the vault, E-6103, from Jakarta. Her name stands here only, in every scene and ending; flags and saves say "noor" whatever she's called.
+const FIRST_CHILD = "Cahya";
+
 const crew = {
   lena:   { name: "Dr. Lena Voss", first: "Lena", role: "Medical", bio: "Ran a trauma ward in the orbital hospitals, and lost her whole staff on the last night. Attractive, sharp, exhausted. Gives orders to everybody, you too. Won't be fussed over. When she's rude to you, she's frightened, or she's grateful.", bioDead: "Ran a trauma ward, and then the medbay here. She gave orders to everybody, you too. She was rudest to the people she was frightened for." },
   elias:  { name: "Elias Kane", first: "Elias", role: "Security", bio: "Used to be corporate security. Tall, scarred, hard to look away from. Never raises his voice; it only gets shorter. He'll tell you once that you're wrong, and then he'll do exactly what you said. Checks every door. Vain about his sewing.", bioDead: "Security. He told you once when you were wrong, and then he did what you said. There isn't a door aboard that he didn't check." },
@@ -600,8 +604,8 @@ const sceneImages = {
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
   priority_planet: "images/dark_planet.jpg",
-  commit_planet:   "images/rogue_planet.jpg",
-  hydroponics:     "images/hydroponics.jpg",
+  commit_planet:   "images/commit_planet.jpg",
+  hydroponics:     "images/dark_bay.jpg",
   empty_berths:     "images/empty_berths.jpg",
   bond_elias:       "images/bond_elias.jpg",
   bond_tomas:       "images/bond_tomas.jpg",
@@ -614,7 +618,7 @@ const sceneImages = {
   // on fresh-run state and the same plate showed twice in a row (Muse, 66 of 200 runs).
   // SUN-NEW-PICTURES-01: that blister is the fallback now, for a run without Elias (PLATE_FACE_FALLBACK).
   lead_prompt:     "images/elias_asks_ship.jpg",
-  lead_together:   'images/lead_together.jpg',
+  lead_together:   'images/lead_supper.jpg',
   lead_hard:       "images/corridor_pressure_1.jpg",
   lead_watch:      "images/corridor_pressure_2.jpg",
   power_crisis:    'images/power_crisis.jpg',
@@ -630,14 +634,14 @@ const sceneImages = {
 
   // Private human moments — dedicated quiet plates now wired
   quiet_sela:      "images/quiet_sela.jpg",
-  quiet_mira:      "images/quiet_mira.jpg",
+  quiet_mira:      "images/mira_asleep.jpg",
   quiet_tomas:     "images/quiet_tomas.jpg",
   quiet_amara:     "images/quiet_amara.jpg",
 
   // Mid-path exclusive
   // v0.11 exclusive mid-arcs
   arc_fork:         "images/observation_reckon.jpg",
-  arc_future_1:     "images/power_stress_2.jpg",
+  arc_future_1:     "images/arc_future_1.jpg",
   arc_future_2:     'images/arc_future_2.jpg',
   arc_future_3:     "images/arc_future_3.jpg",
   arc_future_4:     "images/power_stress_1.jpg",
@@ -684,7 +688,7 @@ const sceneImages = {
   pursuit_lena_sex: "images/pursuit_lena.jpg",
   coolant_trade:    "images/coolant_trade.jpg",
   seal_or_food:     "images/elias_amara_seal.jpg",
-  history_elias:    "images/bond_elias_close.jpg",
+  history_elias:    "images/history_elias.jpg",
   favor_mira:       "images/mira.jpg",
   debt_notice:      "images/after_supper_cold.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)
@@ -716,7 +720,7 @@ const sceneImages = {
   // SUN-DIET-VESS-MERGE-01: vess_cost retired into vess_signal; images/vess_cost.jpg stays on disk, unmapped.
   vess_boarding:        "images/vess_boarding.jpg",
   vess_offer:           "images/vess_offer.jpg",
-  vess_transmission:    'images/vess_transmission.jpg',
+  vess_transmission:    'images/vess_and_mira.jpg',
   vess_intimate:        "images/vess_intimate.jpg",
   ship_interrupt:   "images/ship_interrupt.jpg",
   ship_interrupt_resolve: "images/ship_interrupt_resolve.jpg",
@@ -1302,7 +1306,7 @@ function lastOneName() { return lastOne() ? crewFirstName(lastOne()) : ""; }
 // SUN-RECAP-HONESTY-01: a private hour was spent this run (a romance, a held hour, or one the
 // ship interrupted). Read from existing romance/marks/flags only.
 function privateHourTaken() {
-  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only")) ||
+  return ROMANCEABLE.some(k => state.romance[k] || hasMark(k, "held_only") || courted(k)) ||
     !!state.romance.amara_tomas ||
     hourInterrupted();
 }
@@ -1820,7 +1824,7 @@ function crewEpilogues() {
     if (f.burn_unverified) p += ` You burned once on old numbers of his, and he never got to check them.`;
     if (hasMark("jiro", "bonded")) p += dead("jiro") ? ` He used to argue with a dead star catalog, and win.` : ` He still argues with a dead star catalog, and still wins.`;
     if (f.pair_burn === "width") p += ` The long burn is in the log his way: how far, to the meter.`;
-    if (f.pair_fix === "fix") p += ` You fly by his numbers, and not by Vess's.`;
+    if (f.pair_fix === "fix") p += isAlive("jiro") && !landfallGate() ? ` You fly by his numbers, and not by Vess's.` : ` You flew by his numbers, and not by Vess's.`;
     if (f.jiro_gap === "marked") p += ` One position in his log is marked "estimated," in his own writing.`;
     else if (f.jiro_gap === "kept") p += ` He told you about the one position that he made up, and you told nobody.`;
     else if (f.jiro_gap === "watch") p += ` You worked out the four o'clock position for him, badly, so that he could sleep.`;
@@ -1927,18 +1931,19 @@ function eveningSpent() { return eveningCounted() && privateHours() > state.flag
 function eveningFirst(who) {
   return romanceOpen(who) && !(who !== "lena" && state.dying[who]) && !(who === "amara" && state.flags.breath_answer === "garden");
 }
-// Who would open it again. Lena's price is the last treatment, and that is settled before the corridor's evenings begin.
+// Who would open it again. Lena's price is the last treatment. In an older save that was settled before the corridor's evenings began.
 function eveningAgain(who) {
   if (!eveningCounted() || !state.romance[who] || state.pursuit[who] || !isAlive(who) || state.dying[who] && who !== "lena") return false;
   if (hasMark(who, "pursuit_declined") || state.promises[who] === "broken") return false;
-  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro"))) return false;
+  if (who === "lena" && (livesLove() && !shareAgreed("lena") || rescueSettled("jiro") && !eventOrderDrawn("act1"))) return false; // SUN-DATE-FIRST-01: her first night comes later now, so her second does too
   if (who === "mira" && livesPaired() && isAlive("jiro") && !shareAgreed("mira")) return false;
   if (who === "sela" && livesSelaVess() && !shareAgreed("sela")) return false;
   return !(who === "amara" && bayBare());
 }
 function eveningWalkIn() {
   // SUN-AMARA-WALKIN-GATE-01: closed by the shared night, by leaving them their privacy, or by asking them to stop.
-  return isAlive("amara") && isAlive("tomas") && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
+  // SUN-DATE-FIRST-01: nor while she's expecting you by herself, after the two of you have been out.
+  return isAlive("amara") && isAlive("tomas") && !(courted("amara") && eveningFirst("amara")) && !state.romance.amara_tomas && !hasMark("amara", "privacy_left") && !hasMark("amara", "interrupted") && state.flags.hydro === "full" && state.flags.breath_answer !== "garden" && !state.dying.amara && !state.dying.tomas;
 }
 
 

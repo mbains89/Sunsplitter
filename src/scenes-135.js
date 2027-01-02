@@ -41,7 +41,7 @@ function monthsWho() {
 // The button, what the two of you did, and how it came out.
 const MONTHS_WITH = {
   lena: ["Lena. She was teaching you to stitch.",
-    `You do forty, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
+    `You do forty, on an old boot, and she unpicks thirty-nine. By the end of the second month she has you doing it in the dark.`,
     `Lena: Good. That's two of us who can.`],
   elias: ["Elias. He was teaching you to fall over.",
     `You fall off a box every evening. Then he pushes you in the queue for supper. You come up again, and you've still got the bowl.`,
@@ -50,13 +50,13 @@ const MONTHS_WITH = {
     `She goes through the whole ship, with the deck plates up. In about the seventh week she starts to say what she's doing.`,
     `Mira: You never asked how long it would take. I'd have had to tell you that I was making it last.`],
   tomas: ["Tomas. You read to him.",
-    `His eyes aren't right for print yet. He wants the manual for the air pumps. By the third month there are people sitting on the floor.`,
+    `His eyes aren't right for print yet. He wants the manual for the air pumps. By the second month there are people sitting on the floor.`,
     `Tomas: You've left out a diagram. Go back.`],
   amara: ["Amara. You did her washing-up.",
     `On the last night she draws a line under your name in her ledger. You ask her what it was that you owed her.`,
     `Amara: Not a thing. I couldn't think how else to get you in out of the corridor.`],
   sela: ["Sela. She wanted to learn to cheat at cards.",
-    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nIn the twelfth week she takes fourteen biscuits off you, and you never see how.`,
+    () => `Sela: ${isAlive("amara") ? `Amara does it, and everybody is fond of her.` : `People are always fond of the one who does it.`} I would like to know how it feels.\n\nIn the eighth week she takes fourteen biscuits off you, and you never see how.`,
     `Sela: It is extremely enjoyable. I do not think that I should do it again.`],
   jiro: ["Jiro. He went for a walk, and you went with him.",
     `He has got a road in his head, all the way to his mother's, and he does a bit of it every night. On the sixtieth he stops outside the laundry.`,
@@ -290,8 +290,8 @@ function monthsRemainsLine(who) {
   if (state.flags.months !== who) return "";
   return {
     lena: ` She taught you to stitch, on a boot. You've kept the boot.`, elias: ` He taught you how to fall over.`,
-    mira: ` You held the torch for her for sixty-one nights, and she made it last.`, tomas: ` You read him the manual for the air pumps, and he worried about the valve.`,
-    amara: ` You did her washing-up for sixty-one nights, and she had you down as straight.`, sela: ` She learned to cheat at cards, and gave back all the biscuits.`,
+    mira: ` You held the torch for her for sixty-one nights, and she made it last.`, tomas: ` You read him the manual for the air pumps, diagrams and all.`,
+    amara: ` You did her washing-up for sixty-one nights, and she had you down as straight.`, sela: ` She learned to cheat at cards, and she took fourteen biscuits off you.`,
     jiro: ` He walked home once, along the spine, and you went with him.`, vess: ` She got very good at the weather.`
   }[who] || "";
 }

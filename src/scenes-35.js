@@ -34,7 +34,7 @@ registerScenes({
       }[f.power] || ``}.` : `There's one tank of coolant left, and two places it could go.`;
       if (mira) t += `\n\nMira: The pump that cools the drive and the lower ring is overheating. This buys it three weeks. Without it I can't promise you tonight.${below.length ? ` ${below.join(" and ")} ${below.length > 1 ? "work" : "works"} down there.` : ``}`;
       else t += `\n\nThe pump that cools the drive and the lower ring is overheating.`;
-      if (lena) t += `\n\nLena: ${{ true: "You gave me medical without question. This is the question. ", false: "You approve the big things, so approve this. " }[f.lena_authority] || ``}I need a cold table${mira ? `, for one patient. Warm, I get four minutes, and she feels all of them.` : `, and then I can still operate.`}`;
+      if (lena) t += `\n\nLena: ${{ true: "You gave me medical without question. This is the question. ", false: "You approve the big things, so approve this. " }[f.lena_authority] || ``}I need a cold table${mira ? `, for an hour, for one patient. Warm, I get four minutes, and she feels all of them.` : `, and then I can still operate.`}`;
       if (mira && lena) t += `\n\nMira pushes up her sleeve. There's wire under the skin, and two of her fingers have stopped working.\n\nMira: It isn't relevant to the pump. Who gets the tank?`;
       return t;
     },

@@ -20,7 +20,7 @@ function awayNote(away) {
   const now = { ...word, answered, crisis: word.late && !answered, here: AWAY_NOTE_BED.test(state.scene) && CLOSE_PARTNERS.includes(who) && !!state.romance[who],
     loss: state.dead.some(name => name !== "rourke") && (WORD_DEATHS.test(state.scene) || wordJust(WORD_DEATHS, 4)) };
   // With one person left, nothing is said about the others.
-  const rows = AWAY_NOTES[who].filter(([when]) => !when || when(now)), fits = nearlyAlone() && rows.find(([, words]) => !/\b(everybody|others|they|them)\b/i.test(words));
+  const rows = AWAY_NOTES[who].filter(([when]) => !when || when(now)), fits = nearlyAlone() && rows.find(([, words]) => !/\b(everybody|others|they|them|all hands|nobody (looked|has moved))\b/i.test(words));
   return { who, text: (fits || rows[0])[1].replace("{away}", away) };
 }
 
@@ -68,7 +68,7 @@ const AWAY_NOTES = {
     [c => c.crisis, "Elapsed: {away}. Nobody has moved. I've been round twice to check. There's a chair for you by the chart."],
     [c => c.loss, "Elapsed: {away}. I didn't know what to write to you, so I've written the time. The rest will keep."],
     [c => c.answered, "Elapsed: {away}. Drift: none. I took the fix three times. I only needed the one."],
-    [null, "Elapsed: {away}. We're where we were. I left the hatch open, so that you'd hear people."]
+    [null, "Elapsed: {away}. We're where we were. I left the hatch open, so that you'd hear the fans."]
   ],
   sela: [
     [c => c.crisis, "You have been gone for {away}. I was not brave for all of it, but nobody looked. We are still waiting for you to say."],

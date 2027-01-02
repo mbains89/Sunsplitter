@@ -90,9 +90,9 @@ It is a pad tug, the short-haul kind that used to push cargo up to the ring and 
   },
 
   // PRE: tug_lamps with a living companion | WRITES: none on entry | DEATH: none
-  // IMAGE: REUSE images/tug_one_lamp.jpg (people-free)
+  // IMAGE: images/tug_cabin.jpg (people-free)
   tug_cabin: {
-    image: "images/tug_one_lamp.jpg",
+    image: "images/tug_cabin.jpg",
     onEnter: () => { if (!tugCompanion()) return "vault_voice"; },
     text: () => {
       const who = tugCompanion();
@@ -150,9 +150,9 @@ The second is a berth. Deck two. Row C. Thirty-one and thirty-two. They were doc
   },
 
   // PRE: tug_berths | WRITES: tug_tree by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/hydroponics.jpg (people-free)
+  // IMAGE: images/tug_tree.jpg (people-free)
   tug_tree: {
-    image: "images/hydroponics.jpg",
+    image: "images/tug_tree.jpg",
     text: () => {
       let t = `The lemon tree came home on your lap, in its boot, under its helmet.
 

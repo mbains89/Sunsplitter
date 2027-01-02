@@ -24,7 +24,7 @@ const FREE_TIME = {
 const FREE_DO = {
   bond_elias: ["Sit with him"], bond_tomas: ["Play cards"], quiet_tomas: ["Sit with him"], bond_jiro: ["Watch the stars"], jiro_gap: ["He's up late"],
   cards_table: ["Join his card game"], radio_desk: ["Share her radio watch"], vess_bunk: ["Find her a bunk"],
-  bond_mira: ["Spend the night"], bond_amara: ["Spend the night"], bond_sela: ["Spend the night"], bond_lena: ["Spend the night"],
+  bond_mira: ["Spend the night"], bond_amara: ["Spend the night"], bond_sela: ["Spend the night"], bond_lena: ["Spend the night"], romance_lena_1: ["Spend the night"], vess_offer: ["Go up to the blister"],
   pursuit_mira: ["Another night"], pursuit_amara: ["Another night"], pursuit_sela: ["Another night"], pursuit_lena: ["Another night"],
   romance_amara_tomas: ["Join them, late", "amara", "tomas"],
   date_lena: ["Let her cut your hair"], date_mira: ["Go on a date"], date_amara: ["Go on a date"], date_sela: ["Let her draw you"], date_vess: ["Go on a date"],
@@ -64,7 +64,7 @@ function hangoutsDone() { return flagList("hangouts"); }
 const HANG_ARMS = ["wrestle_elias", "ball_tomas", "race_sela", "trolley_lena"], HANG_HANDS = ["cards_jiro", "noodles_jiro", "kettle_mira", "drop_mira", "darts_lena", "tins_vess"];
 function hangoutHurts(id) {
   const who = HANGOUTS[id].who, f = state.flags, arms = HANG_ARMS.includes(id), worn = f.press === "sent" && f.press_who === who || f.press === "spared" && f.press_for === who;
-  return arms && (worn || pressHandsYou() || postsHurt().some(at => at.who === who)) || HANG_HANDS.includes(id) && pressHands(who) || id === "run_vess" && worn && pressAir();
+  return arms && (worn || pressHandsYou() || postsHurt().some(at => at.who === who)) || HANG_HANDS.includes(id) && (pressHands(who) || pressHandsYou()) || id === "run_vess" && worn && pressAir();
 }
 // What somebody has of their own for you comes first (ownReady, src/scenes-145.js), and takes an hour like the rest. The four that
 // hisHours counts (src/scenes-136.js) have theirs already.

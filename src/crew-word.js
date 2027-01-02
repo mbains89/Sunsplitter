@@ -477,7 +477,7 @@ const CREW_WORDS = {
       [c => c.torn, `"The hull," said Vess. "I've heard one make that noise before. I learned to sleep through it. I don't think that I should have."`],
       [c => c.hungry, `"I know nine ways to make a ration feel like two," said Vess. "I'm hoping that nobody asks me. I'd have to say how I know."`],
       [c => c.sour, `"You've all got each other, and you're eating in your rooms," said Vess. It came out louder than she'd meant. "Sorry. That's a relay-room voice. I'm used to it having to go a long way."`],
-      [c => c.over, `"It's gone calm, and I keep checking whether it's the other sort of quiet," said Vess. "It isn't. I knocked on the wall, and I got shouted at."`],
+      [c => c.over && !c.few, `"It's gone calm, and I keep checking whether it's the other sort of quiet," said Vess. "It isn't. I knocked on the wall, and I got shouted at."`],
       [c => c.late && !c.few, `"Losing you all," said Vess. "I've started to know people's footsteps. I knew everybody's on Dawnbreak, too."`],
       [null, `"That I'll do it wrong," said Vess. "Living with people. I held a door for somebody yesterday, and I didn't know when to stop."`]
     ],

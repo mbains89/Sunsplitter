@@ -19,6 +19,7 @@ function livingQuarrel() {
     held: [{ who: "lena", text: `Lena writes the deduction in herself, in her best handwriting. "There," she says. "It's come off my shelf, and it's signed. Don't come to me with a headache."` }]
   };
   if (isAlive("mira") && isAlive("elias")) return {
+    cage: true, // images/parts_cage.jpg, SUN-PICKED-PICTURES-03: the picture is of this quarrel, and of no other
     back: "Give way. Mira mends first, and signs afterward.",
     backed: [{ who: "elias", text: `Elias drops the lock into his pocket. "It's a shelf now," he says. "I'll take it off my round."` }, { who: "mira", text: `Mira signs that night, in full, with a drawing.` }],
     hold: "Don't give way. Mira signs first, like anybody.",
@@ -142,15 +143,15 @@ registerScenes({
       }
       const pri = state.flags.vault_priority || "both";
       const mira = isAlive("mira"), elias = isAlive("elias");
-      let t = `The vault and the ring lose power together${mira ? `, and Mira can hold one` : `, and you can hold one`}. The other will be hurt for as long as you live in it.`;
-      if (state.flags.crisis === "vent") t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It was for starting a town with, and we can't land now anyway.` : `\n\nTo save the ring you'd have to burn the restart package. It was for starting a town with, and you can't land now anyway.`; // SUN-SAY-NO-LANDING-01
-      else t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's what a town gets started with. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's what a town gets started with. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+      let t = `The vault and the ring lose power together${mira ? `, and Mira can hold one` : `, and you can hold one`}. The other will be hurt for good.`;
+      if (state.flags.crisis === "vent") t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It was the heat for our first town, and we can't land now anyway.` : `\n\nTo save the ring you'd have to burn the restart package. It was the heat for your first town, and you can't land now anyway.`; // SUN-SAY-NO-LANDING-01
+      else t += mira ? `\n\nMira: To save the ring I'd burn the restart package. It's the heat for our first town, and there's no sun down there. Without it, we never land.` : `\n\nTo save the ring you'd have to burn the restart package. It's the heat for your first town, and there's no sun down there. Without it, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
       // SUN-FLAG-PAYOFFS-01: the lower ceiling accepted at arc_future_2 (embryo_ceiling) is still on the board.
       if (state.flags.embryo_ceiling === "lowered") t += `\n\nThe lower number that you accepted for the vault is still on the board, and whatever it loses now comes off that.`;
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
       // SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
       const asked = smallWaits("months"); // Lena has something of her own to say about it, and she says that instead
-      const voices = [elias && `Elias: They're going amber, along the bottom shelf, one every two seconds.${{ future: " You said that these come first.", living: " You said that the living come first." }[pri] || (state.flags.elias_power === "high" ? " I kept this ship quiet for them." : "")}`,
+      const voices = [elias && `Elias: They're going amber, along the bottom shelf, one every two seconds.${{ future: " You said that these come first.", living: " They've been short since you took their power for the crew." }[pri] || (state.flags.elias_power === "high" ? " I kept this ship quiet for them." : "")}`,
         isAlive("lena") && !asked && `Lena: There's ice on the inside of the door, in the berths. ${{
           vent: "I'm not losing another section to a thermostat.",
           cut: ringBothInside() ? "The two that you got out aren't strong enough for this." : "I'm counting breaths again.",
@@ -168,7 +169,7 @@ registerScenes({
       const tried = { cut: "I've dimmed what we could spare. ", burn: "There are no capacitors to spend. ", risk: behindOpen() ? "" : "There's no third option this time. I looked. " }[state.flags.power] || "";
       // SUN-BEHIND-VAULT-01: every second run has a third way.
       if (behindOpen()) t += `\n\nMira: There's a third way. What keeps them cold puts its heat out at the back, into a gap a meter wide. It's thirty-one degrees in there.`;
-      t += asked || (elias && pri !== "both") ? "" : pri === "future" ? `\n\nYou've already said that the vault comes first.` : pri === "living" ? `\n\nYou've already said that the living come first.` : `\n\nYou've tried to keep both of them going.`;
+      t += asked || (elias && pri !== "both") ? "" : pri === "future" ? `\n\nYou've already said that the vault comes first.` : pri === "living" ? `\n\nYou've taken power from the vault once already, to warm the crew.` : mira && state.flags.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've tried to keep both of them going.`;
       t += mira ? `\n\nMira: ${tried}I need an order. I don't need anybody's feelings about it. ${behindOpen() ? "Vault, ring, or all of us in the gap?" : "Vault or ring?"}` : `\n\nVault or ring?`;
       return t;
     },
@@ -189,9 +190,9 @@ registerScenes({
   },
   // SUN-BEHIND-VAULT-01
   // PRE: the vault order, every second run (behindOpen): the ring is left to freeze, and everybody sleeps in the warm gap behind the vault | WRITES: flags.behind, trust by choice
-  // DEATH: none | DEAD SPEECH/APPEARANCE: each line asks isAlive | IMAGE: REUSE images/corridor_vault_ajar.jpg (nobody in it)
+  // DEATH: none | DEAD SPEECH/APPEARANCE: each line asks isAlive | IMAGE: images/behind_vault.jpg (nobody in it)
   behind_vault: {
-    image: "images/corridor_vault_ajar.jpg",
+    image: "images/behind_vault.jpg",
     get text() {
       let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row. You can still go out into the ring, in a coat, and one heater has been left on, at the near end of the bunks, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;

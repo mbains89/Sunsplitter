@@ -61,7 +61,7 @@ function dryText(id, raw, resumed) {
 // SUN-FAIR-NUMBERS-01: things that only the end of a run used to tell you, said once each while there's time to mend them, and never on a screen
 // that warns of the hull or the food. "crew": under CREW_SPLITS they end as two crews. "land": the vault was kept, and the ship or the crew isn't fit to land.
 const CREW_SPLITS = 30, CREW_SPLITS_TOLD = 25;
-const keptVault = () => ["future", "behind"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6 && state.embryos >= LANDING_VAULT;
+const keptVault = () => ["future", "behind", "split"].includes(state.flags.vault_sacrifice) && state.flags.crisis !== "vent" && state.survivors >= 6 && state.embryos >= LANDING_VAULT;
 // What the ship has to have on the day: what the landing asks for, and what the order itself will take (holdOrder, src/scenes-28.js).
 const landingNeeds = stat => LANDING_TAKES[stat] + holdOrder().cost[stat];
 const AHEAD = {
@@ -73,8 +73,8 @@ const AHEAD = {
     const hullAt = landingNeeds("integrity"), crewAt = landingNeeds("cohesion");
     const hull = state.integrity < hullAt && [`the hull at ${numberWord(hullAt)}`, `it's at ${numberWord(state.integrity)}`], them = state.cohesion < crewAt && [`the crew at ${numberWord(crewAt)}`, `they're at ${numberWord(state.cohesion)}`];
     const needs = [hull, them].filter(Boolean), take = needs.map(n => n[0]).join(" and "), have = needs.length > 1 ? `we've got ${numberWord(state.integrity)} and ${numberWord(state.cohesion)}` : needs[0][1];
-    return isAlive("mira") ? `Mira: We kept the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
-      : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
+    return isAlive("mira") ? `Mira: We kept ${state.flags.vault_sacrifice === "split" ? "enough of " : ""}the vault, so we could still land on that planet. Not like this. I'd need ${take}, and ${have}.`
+      : isAlive("jiro") && isRecovered("jiro") ? `Jiro: We kept ${state.flags.vault_sacrifice === "split" ? "enough of " : ""}the vault, so there's still a landing in this. It needs ${take}, and ${have}.`
         : `Somebody has written on the board, under the planet: TO LAND, HULL ${hullAt}, CREW ${crewAt}. WE HAVE ${state.integrity} AND ${state.cohesion}.`;
   } },
   // The embryos never come back, so it's said while one more order like the last would be too many (call 4172). Not in a run that can't land anyway.
@@ -94,7 +94,7 @@ function aheadText(id, raw) {
 // The same two in the menu of the number (statPanelHtml, src/top-bar.js).
 function aheadRule(stat) {
   if (!bigRun()) return "";
-  return (stat === "cohesion" && state.cohesion < 45 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${landingNeeds(stat)}% or more.${stat === "integrity" && holdOrder().deck4 && state.flags.patch !== "aborted" ? ` Turning for the planet will take ${holdOrder().cost.integrity}% first, because Deck 4 was never mended properly, and the landing needs the other ${LANDING_TAKES.integrity}%.` : ""}` : "");
+  return (stat === "cohesion" && state.cohesion < 45 && visibleLivingCrewCount() > 3 ? ` Under ${CREW_SPLITS}% at the end, they split up.` : "") + (LANDING_TAKES[stat] && keptVault() ? ` To land, it has to be ${landingNeeds(stat)}% or more.${stat === "integrity" && holdOrder().deck4 && state.flags.patch !== "aborted" ? ` Turning for the planet will take ${holdOrder().cost.integrity}% first, because Deck 4 was never mended properly, and the landing needs the other ${LANDING_TAKES.integrity}%.` : ""}` : "");
 }
 // The rule, in the menu of the number itself (statPanelHtml, src/top-bar.js).
 function dryRule(stat) {

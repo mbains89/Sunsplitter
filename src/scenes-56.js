@@ -122,9 +122,9 @@ registerScenes({
   },
 
   // PRE: landfall_window | WRITES: landfall_site | DEATH: none
-  // IMAGE: REUSE images/bridge_in_cloud.jpg (people-free: empty bridge, cloud at the windows)
+  // IMAGE: images/landfall_ground.jpg (people-free: empty bridge, cloud at the windows)
   landfall_ground: {
-    image: "images/bridge_in_cloud.jpg",
+    image: "images/landfall_ground.jpg",
     text: () => {
       const edge = state.flags.landfall_pass === "edge";
       const shelf = `a shelf of old rock, harder than the hull, and colder than the vault would like. Nothing there's going to melt under you. It isn't going to melt for you, either.\n\n`;
@@ -236,7 +236,7 @@ registerScenes({
     get choices() {
       const opts = [];
       if (isAlive("sela")) opts.push({ text: "Let Sela's lamp go first.", next: "winter_first", alive: "sela", flag: { landfall_first: "lamp" }, reply: [`Sela puts it down on the sill, and gives it a push with two fingers. It slides a long way. You can all see it, burning, and then you can all see what it's standing on.`] });
-      opts.push({ text: "One name, off the manifest. Noor.", next: "winter_first", flag: { landfall_first: "noor" }, reply: [`You say it into the dark. "Noor." Nobody here has met her, and she hasn't been started yet. You say it again, a bit louder, so that it gets there. Then you all go down.`] });
+      opts.push({ text: `One name, off the manifest. ${FIRST_CHILD}.`, next: "winter_first", flag: { landfall_first: "noor" }, reply: [`You say it into the dark. "${FIRST_CHILD}." Nobody here has met her, and she hasn't been started yet. You say it again, a bit louder, so that it gets there. Then you all go down.`] });
       if (state.dead.length) opts.push({ text: "The names of the dead, all of them, before anybody's boots.", next: "winter_first", flag: { landfall_first: "dead" }, reply: [`You stand at the edge, and read the dead out to it: ${[...new Set(state.dead)].map(crewFirstName).join(", ")}. You leave a gap after ${new Set(state.dead).size > 1 ? "each one" : "it"}, about as long as it takes somebody to step past you. Then it's your turn.`] });
       opts.push({ text: "Nothing first. Open it, and let them walk.", next: "winter_first", flag: { landfall_first: "walk" }, reply: [`So they walk. Nobody says anything that anybody will want to put on a wall. Somebody says, "Mind, it's slippy."`] });
       return opts;

@@ -59,7 +59,7 @@ registerScenes({
 
   // PRE: the stop is in reach | WRITES: tender, by choice | DEATH: none | IMAGE: REUSE debris_field_3 (people-free)
   stop_tender: {
-    image: "images/debris_field_3.jpg",
+    image: "images/stop_tender.jpg",
     text: () => {
       let t = `It is a fuel tender, the kind that never had a crew. The word NINE is painted down the side. It left the pads on time, because nobody had told it not to, and it has been trying to make its delivery ever since.
 
@@ -125,9 +125,9 @@ When it has kept back just enough for itself, the tender lets go of the line. "R
     }
   },
 
-  // PRE: the stop is in reach | WRITES: relay, by choice | DEATH: none | IMAGE: REUSE observation_bridge_alt_3 (people-free)
+  // PRE: the stop is in reach | WRITES: relay, by choice | DEATH: none | IMAGE: stop_relay (people-free)
   stop_relay: {
-    image: "images/observation_bridge_alt_3.jpg",
+    image: "images/stop_relay.jpg",
     text: () => {
       let t = `It is a mail buoy. When a ship was out of range, its letters used to be left with one of these, and the next ship past would pick them up. It blinks once a minute to say that it is holding something.
 

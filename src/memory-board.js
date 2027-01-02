@@ -374,11 +374,11 @@ function cancelMemoryForget() {
 // Clears the memory key, the kept private hours and the marks of what has been read, then returns to the title, where the board's entry is now hidden.
 function confirmMemoryForget() {
   hideMemoryForgetConfirm(false);
+  // The ship's own memory goes last: the board is opened from it, so it's still there to try again if one of the others couldn't go.
   const forgot = [
-    shipMemoryForget(),
     privateHoursForget(), // SUN-READ-AGAIN-01
     readBeforeForget() // SUN-READ-BEFORE-01
-  ].every(Boolean);
+  ].every(Boolean) && shipMemoryForget();
   memoryBoardOrigin = "title";
   closeMemoryBoard();
   const status = document.getElementById("title-save-status");

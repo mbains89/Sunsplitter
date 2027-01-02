@@ -121,7 +121,7 @@ function crewRomance(who) {
     if (who === "tomas" && eveningWalkIn() && !crewEveningsOver()) return ["", "There may be a night with him and Amara, if you go to the growing bay late.", true];
     return ["", "There's no romance with him, only friendship."];
   }
-  if (romance.sela && who === "sela" && selaPaintedOut() && promises.sela !== "broken") return ["it's over", "You were together. That stopped on the day that you painted over her circles."]; // call 4170
+  if (romance.sela && who === "sela" && selaPaintedOut()) return ["it's over", `You were together. That stopped on the day that you painted over her circles.${promises.sela === "broken" ? " You broke your promise to her, too." : ""}`]; // call 4170
   if (romance[who]) return ["together", promises[who] === "broken" ? "You're together, and you broke your promise to her." : "You're together."];
   if (promises[who] === "broken" && who === "amara" && romance.amara_tomas) return ["let down", "You've had a night with her and Tomas, and you broke your promise to her."];
   if (promises[who] === "broken") return ["let down", "You broke your promise to her. Nothing can begin between you now, in this run."];
@@ -133,9 +133,11 @@ function crewRomance(who) {
   if (who === "amara" && romance.amara_tomas) return ["a night, with Tomas", "You've had a night with her and Tomas."];
   if (who === "lena" && livesLove() && !isAlive("elias") && !romanceOpen(who)) return ["was with Elias", "She was with Elias, and he's dead. She isn't looking for anybody else."]; // call 4171
   if (!romanceOpen(who)) return ["with somebody", `${her} is with somebody else.`];
-  if (who === "vess") return ["romance open", "Romance is open. She'll ask you herself.", true];
-  if (!eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
+  if (who === "vess" && !vessEvening()) return ["romance open", "Romance is open. She'll ask you herself.", true];
+  if (who !== "vess" && !eveningFirst(who)) return ["", "There isn't time left for anything to begin."];
   if (crewEveningsOver()) return ["", "Nothing began between you, and the quiet evenings are over for this run."];
+  if (courted(who)) return ["been out together", `You've been out with ${her} once. Go to her on a quiet evening, when her lamp is on.`, true]; // SUN-DATE-FIRST-01
+  if (dateFirst(who)) return ["romance open", who === "lena" && !state.past_known ? "Romance is open. Ask her for an evening when she tells you how she is, or go to her on a quiet one." : "Romance is open. Go out with her on a quiet evening, when her lamp is on.", true];
   return ["romance open", who === "lena" && !state.past_known ? "Romance is open. Stay with her when she tells you how she is, or go to her on a quiet night." : "Romance is open. Go to her on a quiet night, when her lamp is on.", true];
 }
 // Two of them who have talked about you, or still might.

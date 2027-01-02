@@ -11,7 +11,7 @@
 // CANON: friendship, and nobody is flirting. Elias does his rounds at four. Tomas was a chaplain. Jiro is a bad loser at cards.
 // SHAPE: conversations. A spoken paragraph is `Name: words`, with no quotation marks, and narration has a paragraph of its own (the format of
 //   SUN-CONVERSATION-SCENES-01). An order that's said aloud is a button in quotation marks.
-// IMAGE: REUSE bond_elias.jpg, elias_waiting_hatch.jpg, bond_tomas.jpg, tomas.jpg, jiro.jpg.
+// IMAGE: wrestle_elias.jpg, drink_tomas.jpg and noodles_jiro.jpg (their own); REUSE elias_waiting_hatch.jpg, tomas.jpg, jiro.jpg.
 // ═════════════════════════════════════════════════════════════════
 
 Object.assign(HANGOUTS, {
@@ -24,7 +24,7 @@ Object.assign(HANGOUTS, {
 });
 
 registerScenes({
-  wrestle_elias: hangoutScene("wrestle_elias", "elias", "images/bond_elias.jpg", `Elias moves his cup and puts his elbow on the table.
+  wrestle_elias: hangoutScene("wrestle_elias", "elias", "images/wrestle_elias.jpg", `Elias moves his cup and puts his elbow on the table.
 
 Elias: Rourke tried it every Friday. He never beat me.
 
@@ -46,7 +46,7 @@ Elias: You didn't hear that.`, [
     ["\"Race you to the bow.\"", `Elias: We don't run on rounds.\n\nThen he runs. He's very fast, and he doesn't make a sound. He's leaning on the last hatch when you get there, trying to breathe through his nose.`, 7, 2, "You raced Elias to the bow at four in the morning. He won."],
     ["\"Which door worries you?\"", `Elias: Yours. You leave it open.\n\nHe walks you back to it. He waits outside until he hears the click.`, 4, 6, "Elias walked you back to your cabin, and waited for the click."]
   ], true),
-  drink_tomas: hangoutScene("drink_tomas", "tomas", "images/bond_tomas.jpg", `Tomas has a bottle with no label.
+  drink_tomas: hangoutScene("drink_tomas", "tomas", "images/drink_tomas.jpg", `Tomas has a bottle with no label.
 
 Tomas: I made it myself, out of beans. I've blessed it. I thought that it might need it.
 
@@ -79,7 +79,7 @@ Jiro: You're smiling. Please don't.`, [
     ["Let him win.", `Jiro turns over your ace, and puts all the cards back in the pack.\n\nJiro: Properly, please.`, 4, 6, "You tried to let Jiro win at cards. He wanted it done properly."],
     ["\"Swap hands with me.\"", `He loses with your cards as well. Then he makes a noise like a kettle, and it's Jiro laughing.\n\nJiro: It wasn't the damp.`, 8, 2, "You swapped hands with Jiro, and he lost with yours as well."]
   ]),
-  noodles_jiro: hangoutScene("noodles_jiro", "jiro", "images/jiro.jpg", `Jiro is making noodles. There's flour on both his arms, and on his ruler, and on one of his ears.
+  noodles_jiro: hangoutScene("noodles_jiro", "jiro", "images/noodles_jiro.jpg", `Jiro is making noodles. There's flour on both his arms, and on his ruler, and on one of his ears.
 
 Jiro: They have to be two millimeters.
 

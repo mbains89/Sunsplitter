@@ -119,7 +119,7 @@ registerScenes({
         { text: "Give Amara your mask.", next: "aftermath", flag: { ring: "mask_amara" }, trust: { amara: 8 }, affinity: { amara: 4 },
           reply: [`Amara stops giving instructions. You and Sela take an arm each. After a while you can't feel your hands, and you only know that you're still pulling because Sela says so.`, { who: "sela", text: `Sela: Pull. Pull. Pull.` }] },
         { text: "Keep it on. You need it to carry them out.", next: "aftermath", flag: { ring: "mask_kept" }, trust: { mira: 4, elias: 4 },
-          reply: [`You get Amara over one shoulder, and you take Sela by the hand. You don't look at their faces. They're both looking at the mask. It takes ninety seconds, and all three of you come out of the hatch, and you're the only one who can stand up.`] }
+          reply: [`You drag Amara by the arms, and Sela holds on to your sleeve. You don't look at their faces. They're both looking at the mask. It takes ninety seconds. You push them out through the gap, one at a time, and you're the only one of the three who can stand up.`] }
       ];
     }
   },

@@ -59,7 +59,7 @@ say that they don't.
 | The long middle | Ninety-one days with no alarm, from about day 22 to about day 113, between Jiro's briefing and Lena's alarm. Everybody's hair has grown. The Commander spent the evenings with one person, or alone on the night watch (L-094) | scenes-135 |
 | Lena's clock | 90 to 120 cycles from Jiro's briefing. Treatment can buy months. It does not cure her | scenes-14, 15 |
 | Days 181 to 184 | The one pass at the planet | scenes-14, 28, 56 |
-| Forty days after a landing | The first winter: what gets built, the name, the snow, Noor (L-074). Days are counted from the landing | scenes-109 |
+| Forty days after a landing | The first winter: what gets built, the name, the snow, Cahya (L-074). Days are counted from the landing | scenes-109 |
 | In that winter | Day fourteen: the only door that the ship can't open. Day thirty-one: the sky has come down as snow, so there are stars, the same ones as from Earth (L-086). Day thirty-five, in some runs: a child on the way is said out loud (L-092) | scenes-131, 133 |
 | After the last order, if the ship flies on | Day five: the planet goes by, a round gap in the stars, with ice on it (L-088). Most of a month on: a false alarm. The week after: nothing on the list. Some days after that: a birthday for the Commander, on the wrong day. The real one is never told (L-087). Some weeks more: an evening of stories. Lena's is about a man with a hen, Mira's a pump that went the wrong way, Amara's a goat on a bus, Sela's an old man asleep in a long prayer, Vess's a machine on Dawnbreak that sold chips, Tomas's a cousin's wedding cake (L-088). Some weeks after that, in some runs: a child on the way is said out loud (L-092) | scenes-132, 133 |
 | Fourteen months | The first sweep's guess, at the old thrust. Out of date once Jiro posts his fix | scenes-04, 28 |
@@ -117,8 +117,9 @@ was vented with the lower ring is still in there, unless you went in for them. W
   being put into a line. Four of Elias's own people were on the other side when Tube 3 was shut.
 - **The docking ring** is torn open. Door six is on it, and so is Rourke's lamp.
 - **Two blisters:** the observation blister, aboard, and the navigation blister, which the breach cut off with Jiro in it. That one hangs off the hull on a buckled piece of the spine: one push from the whole ship swings it back in against the wall, where Jiro is cut out. The push takes most of the last fuel.
-- **The lower ring** fails in every run. Whoever is in there when it does is the first great choice.
-- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off; in the first telling it also asks, once an hour, whether we have arrived. E-6103 is Noor, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
+- **The lower ring** fails in every run. Whoever is in there when it does is the first great choice. Their bad air leaks out round the bent door, and that is why it can't be left. There is a service hatch at the back, a foot wide.
+- **The restart package** is the heat for a first town, on a planet with no sun. It can be burned aboard to save the ring. After that nobody can live down there, so nobody lands.
+- **The vault:** 140,006 embryos in cold glass. It has a voice, which talks at night and can be cut off; in the first telling it also asks, once an hour, whether we have arrived. E-6103 is Cahya, Jakarta. E-6104 has no name. It has feed tanks, for the first weeks of whoever is woken, and two jackets of plate round it, unless one was taken for the hull (drawn, `hull_spent`).
 - **The alarm panel:** ten wires. Somebody pulled nine of them on the night of the crisis, so that people could hear each other, and in some runs nobody finds out for two days (drawn, `still_green`).
 - **The first orders, first telling (a player never meets it on a first run):** Lena's drug cabinet has two keys, and the second was for another doctor, who isn't aboard. Elias wrote the first roster: five names, nobody under fourteen hours, Rourke rubbed out. The vault and the berths ran off one fuse, and one good fuse is left; the other circuit goes on an old line at part power. It is eleven degrees in the berths in both tellings.
 - **Two later questions, first telling:** somebody has written WHO SAID YOU COULD on the window of the observation blister, in grease pencil. Nobody learns who. Over the radio, Vess asks what she'd cost before anybody answers her; the spare reaction mass is spent either way, and she has read the tables since.
@@ -257,6 +258,8 @@ with a smiling man on it, and Lena throws old needles at him; she sleeps in two 
 side, because the ship turns. Amara sings to one row of beans and not to the other. A swan bit her on the elbow; at nineteen she ate a beeswax candle for a bet, and won a bicycle; nobody has asked her to be a bridesmaid. The long ladder
 has forty-four rungs, and at the top you weigh as much as a cat. Sela was never taught to swear. Dawnbreak's longest corridor was twenty meters, round the table. Elias learned to arm wrestle from his uncle, the tailor. What somebody says first is
 about this run (`HANG_NOW`, `src/free-time-again.js`).
+**Date first** (every partner, L-127, `src/date-first.js`): nobody spends the night with you before the two of you have been out. Her first evening is her date, and the first night is a later one. Lena gives you her hand when she tells you how long she has, and you ask her for an evening. Vess asks you on a later evening, and not on the day that she comes aboard. So a date's own words never know of a night, and nothing after a date alone may say that you're together (`courted`).
+
 **An hour out** (every partner, L-084, `src/scenes-128.js`): Lena cuts your hair, which you'd been doing with wire cutters. Mira drilled 306 holes in a filter drum: the
 sky over her back step when she was nine, on the eleventh of August, and one hole too many. Amara's brother pushed her on a swing over the water at the bottom of
 their field, and let go; the one in the old cargo well never comes back to where it left, because the ship turns. Sela draws all of you but your face. Dawnbreak had one good film,
@@ -405,7 +408,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 - Whether there is a cat.
 - The name of the man with the cutter, and what became of him. Who took the bread knife to number nine (L-098).
 - What the child will be, what it's called, and how it goes, in a run that has one on the way (L-092). When Amara is with both the Commander and Tomas, whose it is.
-- Whether there is water under the ice where they land, and whether anything lives there. What becomes of Noor after the light changes.
+- Whether there is water under the ice where they land, and whether anything lives there. What becomes of Cahya after the light changes.
 
 ## 9. Rules that keep lines true
 
@@ -420,7 +423,7 @@ gave him the order to seal, until the ship tells him. Then it is anywhere with a
 8. **Count who is left.** A run can lose everybody but one, or everybody. Before "everybody", "they" or "somebody" in a late scene, ask
    `nearlyAlone()` (`src/state.js`).
 9. **No sun.** The planet has none. Nothing rises there, and light is what they brought.
-10. **Numbers that must not drift:** 04:19:07 · Tube 3 · 214 · 341 · 140,006 · E-6103 Noor, Jakarta · nine through the hatch · nineteen
+10. **Numbers that must not drift:** 04:19:07 · Tube 3 · 214 · 341 · 140,006 · E-6103 Cahya, Jakarta (Noor until 2027-01-02; `FIRST_CHILD` in `src/state.js`, and flags still say `noor`) · nine through the hatch · nineteen
    days · 181 to 184 · 90 to 120 cycles · six years · change orders 4417 and 4491 · 61, 19 and 42 systems · 11 strikes and door six.
 11. **Endings cite only this run.** Nothing about what another choice would have done.
 

@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 13; // since the stops on the map are steered to (landings 35 and 37), 12, 13 and 14 pass, 13 soonest (760 runs)
+const SEED = 35; // SUN-FOLD-REPORTS-01: 35 meets every scene, in 2,820 runs; each of 32, 33, 34 and 36 misses one or two rare ones in 4,000, and not the same ones
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
@@ -21,6 +21,7 @@ const NOT_RENDERED = {
   course_back: "redirect-only: onEnter always returns course_open or courseNext() (SUN-COURSE-MAP-01)",
   lives_back: "redirect-only: onEnter always returns the scene a crew moment stood in front of (SUN-CREW-LIVES-01)",
   later_back: "redirect-only: onEnter always returns the scene a branch's later scene stood in front of (SUN-BRANCHES-LATER-01)",
+  date_ask: "only where a romance had begun before her date: a run from before SUN-DATE-FIRST-01; sun-playerflow-several-partners-checks plays it",
   records_changeorders_after: "legacy save compatibility only (scenes-07 header)"
 };
 // Reached, but too seldom to wait for: met in some seeds and not in others. Each is walked directly by the check named here.

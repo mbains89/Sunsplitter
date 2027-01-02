@@ -138,9 +138,9 @@ registerScenes({
   // PRE: newly committed sever choice with living Mira, or a pre-FH-01B save already parked here
   // WRITES: entry records custody_answer/custody_roll; acknowledgement writes nothing and never charges a parked legacy save
   // DEATH: none | DEAD SPEECH/APPEARANCE: Mira's line is historical to this committed scene
-  // IMAGE: REUSE images/mira_thermal_cut.jpg; no new art request
+  // IMAGE: images/mira_cuts_pipe.jpg; no new art request
   custody_severed: {
-    image: "images/mira_thermal_cut.jpg",
+    image: "images/mira_cuts_pipe.jpg",
     onEnter: () => {
       state.flags.custody_answer = "severed";
       state.flags.custody_roll = true;

@@ -61,9 +61,9 @@ registerScenes({
   // ═══ The cat ══════════════════════════════════════════════════════
 
   // PRE: before time_pass, Amara and Elias living | WRITES: cat by choice | DEATH: none
-  // IMAGE: REUSE images/time_pass.jpg (people-free)
+  // IMAGE: images/cat.jpg (people-free)
   cat: {
-    image: "images/time_pass.jpg",
+    image: "images/cat.jpg",
     onEnter: () => { if (!livesCast("cat")) return "lives_back"; },
     text: () => {
       let t = `There isn't a cat on this ship. You would know. It would have been on the manifest, and somebody would have had to make it a suit.
@@ -91,9 +91,9 @@ You look at the saucer. It was full last night. You know that it was, because yo
   },
 
   // PRE: cat, at least three living, late | WRITES: cat_end by choice | DEATH: none
-  // Each of the living comes by once. IMAGE: REUSE images/time_pass.jpg (people-free)
+  // Each of the living comes by once. IMAGE: images/cat.jpg (people-free)
   cat_late: {
-    image: "images/time_pass.jpg",
+    image: "images/cat.jpg",
     onEnter: () => { if (livesOthers("").length < 3) return "lives_back"; },
     text: () => {
       let t = `${{ fed: `You have been filling the saucer for weeks.`, hunted: `The search never found it. The saucer has gone on being empty every morning.`, denied: `You told them that there was no cat. The saucer has gone on being empty every morning.` }[state.flags.cat] || `The saucer has gone on being empty every morning.`} Tonight you turn off your lamp, and sit down behind a crate, and wait to see who comes.\n\n`;

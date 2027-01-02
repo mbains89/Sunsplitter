@@ -57,7 +57,7 @@ function answerFrom(kept) {
     !LIVING_CREW_KEYS.every(who => Number.isFinite(kept.felt?.[who]?.by) && Object.hasOwn(OPINION_WORDS, kept.felt[who].is))) return null;
   const source = /^images\/[\w-]+\.jpg$/.test(kept.still) && !(coverNudityInPictures() && pictureShowsNudity(kept.still)) ? kept.still : "";
   return { scene: kept.s, made: { chosen: kept.chosen, only: kept.only === true, statsBefore: kept.before, statsOrdered: kept.ordered, feltBefore: kept.felt }, lines: last.r || [],
-    still: source ? { src: new URL(lightPicture(source), document.baseURI).href, alt: imageAlternative(source), source } : null };
+    still: source ? turnStillOf(source) : null };
 }
 function resumeScene(opts, answer) {
   answerNow = answer;

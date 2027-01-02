@@ -125,11 +125,11 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
   //   small affinity nudge; no resource change.
   // DEATH: none. DEAD SPEECH/APPEARANCE: entry redirects to act3_reckoning_pattern when either is
   //   dead (onEnter + living-cast contract); Rourke is named as a chart entry, never speaks.
-  // IMAGE: REUSE images/medbay_dim_empty.jpg (people-free), SUN-BETTER-PICTURES-01: they talk
+  // IMAGE: images/triage_chart.jpg (people-free), SUN-BETTER-PICTURES-01: they talk
   //   at her board in medbay, not in a corridor.
   // ═════════════════════════════════════════════════════════════════
   pair_triage_chart: {
-    image: "images/medbay_dim_empty.jpg",
+    image: "images/triage_chart.jpg",
     onEnter: () => {
       if (!isAlive("lena") || !isAlive("tomas")) return "act3_reckoning_pattern";
     },
@@ -140,7 +140,7 @@ His hatch is open when you go by that night. There's a jacket on the table, torn
       t += {
         stopped: `Tomas: Rourke. It says: Treatment stopped, by order. I wasn't here to be asked about that. I keep a list as well, and he goes on it, by name.
 
-Lena: He had a chest full of the docking ring. He'd had the last of the stabilizers already. The order changed when he died. He'd have died all the same.`,
+Lena: He had a chest full of the docking ring. The order changed when he died. He'd have died all the same.`,
         stayed: `Tomas: It says that somebody sat with him. That's the first thing I've seen on this ship that I'd have done myself. I keep a list as well, and he goes on it, by name.
 
 Lena: He had a chest full of the docking ring. He was lost when I first looked at him. Somebody sat down, and I was glad of it, and it isn't medical.`,
@@ -345,7 +345,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
   // ═══════════════════════════════════════════════════════════════
 
   warmth_meal: {
-    get image() { return state.flags.trays_dead ? "images/tomas_bare_racks.jpg" : "images/hydroponics.jpg"; },
+    get image() { return state.flags.trays_dead ? "images/tomas_bare_racks.jpg" : bayBare() ? "images/dark_bay.jpg" : "images/hydroponics.jpg"; },
     onEnter: () => {
       if (!isAlive("tomas")) return "act3_spine_next";
       state.flags.warmth_meal = true;
@@ -389,7 +389,7 @@ Vess: On Dawnbreak, when two logs didn't agree, we went with whichever one still
   },
 
   warmth_laughter: {
-    image: "images/corridor.jpg",
+    get image() { return ["vess", "jiro"].every(isAlive) ? "images/warmth_laughter.jpg" : "images/corridor.jpg"; },
     onEnter: () => {
       state.flags.warmth_laughter = true;
     },

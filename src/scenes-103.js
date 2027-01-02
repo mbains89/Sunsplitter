@@ -96,9 +96,9 @@ function lostEndingLine() {
 
 registerScenes({
 
-  // PRE: asideHandoff, lostOpen | WRITES: lost_gave, or lost_end = "left", by choice; affinity, integrity, supplies, cohesion | DEATH: none | IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // PRE: asideHandoff, lostOpen | WRITES: lost_gave, or lost_end = "left", by choice; affinity, integrity, supplies, cohesion | DEATH: none | IMAGE: images/lost_crate.jpg (people-free)
   lost_crate: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/lost_crate.jpg",
     text: () => `There's a crate behind the laundry with LOST PROPERTY on the lid. Under that, somebody has added a form. It says that any item not collected in THREE DAYS will be DISTRIBUTED AT THE DISCRETION OF THE COMMANDER. The three days were up this morning.
 
 Most of it is single gloves. There are ${numberWord(Math.max(2, lostDrawn().length))} things that somebody must be missing.

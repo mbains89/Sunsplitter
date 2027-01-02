@@ -68,9 +68,9 @@ function morePlacesEndingLine(title) {
 registerScenes({
 
   // PRE: the course map | WRITES: customs = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/observation_bridge_alt_2.jpg (people-free)
+  // IMAGE: images/stop_customs.jpg (people-free)
   stop_customs: {
-    image: "images/observation_bridge_alt_2.jpg",
+    image: "images/stop_customs.jpg",
     text: () => {
       let t = `It's a customs post.
 
@@ -138,9 +138,9 @@ At the bottom it says: "I am the responsible adult. I will meet the above at the
   },
 
   // PRE: the course map | WRITES: knock = "left", by choice | DEATH: none
-  // IMAGE: REUSE images/abandoned_sealed.jpg (people-free)
+  // IMAGE: images/stop_knock.jpg (people-free)
   stop_knock: {
-    image: "images/abandoned_sealed.jpg",
+    image: "images/stop_knock.jpg",
     text: () => {
       let t = `It's one compartment off some bigger ship, a black box the size of a bus. The door has been welded shut from the outside, by somebody in a hurry who then came back and did it again properly. Across it, in grease pencil, someone has written: NO. WE ASKED IT TWICE.
 
@@ -185,9 +185,9 @@ Then it knocks once more.`;
   },
 
   // PRE: knock_answer | WRITES: knock by choice; declared supplies and cohesion | DEATH: none, and nobody is found
-  // IMAGE: REUSE images/art_r2_vault_racks.jpg (people-free)
+  // IMAGE: images/knock_open.jpg (people-free)
   knock_open: {
-    image: "images/art_r2_vault_racks.jpg",
+    image: "images/knock_open.jpg",
     text: () => {
       let t = `It takes an hour to cut. It knocks the whole time, three and then one, quite patiently. As the last inch goes, it stops.
 

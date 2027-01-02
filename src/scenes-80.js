@@ -57,6 +57,7 @@ function livesVaultPlace(id) { return id === (state.flags.vault_sacrifice ? "int
 // Where a hand-off really goes. Called by showScene for every scene that is walked into, never on a resume.
 function livesHandoff(id) {
   if (!eventOrderDrawn("act1") || LIVES_BEATS[id] || !scenes[id]) return id;
+  if (secondEvening(id)) return "intimacy_window"; // SUN-DATE-FIRST-01
   const isDue = key => livesCast(key) && LIVES_BEATS[key].due(id), last = livesLastPlace(id), again = state.scene === "lives_back", owed = hisLate(id) ? livesOwed(id) : [];
   // SUN-LAST-STRETCH-01: at the last place before the supper, whatever the crew still owe you comes ahead of the rest of the evening.
   let beat = last && owed.length || again && hisLate(id) ? livesTurn(owed) : (!again && ownTurn(id)) || Object.keys(LIVES_BEATS).find(isDue); // ownTurn: scenes-145.js
@@ -295,9 +296,9 @@ registerScenes({
 
   // PRE: leaving debt_notice, Lena and Elias living | WRITES: lamp by choice | DEATH: none
   // Two versions: they are together, or the Commander is with her and he has been mending her coat.
-  // IMAGE: images/lena_elias_medbay_lamp.jpg (both of them), or REUSE images/quiet_elias.jpg
+  // IMAGE: images/lena_elias_medbay_lamp.jpg (both of them), or images/lamp_on.jpg (Elias and the coat)
   lamp_on: {
-    get image() { return livesTaken() ? "images/quiet_elias.jpg" : "images/lena_elias_medbay_lamp.jpg"; },
+    get image() { return livesTaken() ? "images/lamp_on.jpg" : "images/lena_elias_medbay_lamp.jpg"; },
     onEnter: () => { if (!livesCast("lamp_on")) return "lives_back"; },
     text: () => {
       const told = toldOtherwise("lamp_on"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
@@ -369,7 +370,7 @@ Lena: It isn't a secret. We hadn't found the form for it. Have you got one?`;
 
 "I was going to put it to you tonight," she says. "There's a procedure." She turns her head. "That was my death, Elias, and I had it in order."
 
-"Eight packs," says Elias. "You put me on the doors, Commander. Stores is a door. I'd sooner you had me up for it than ask you and hear no."`;
+"Eight packs," says Elias. "${state.flags.elias_power === "limited" ? "I'm meant to ask you first, Commander. I didn't." : "You put me on the doors, Commander. Stores is a door."} I'd sooner you had me up for it than ask you and hear no."`;
       if (state.flags.vault_sacrifice === "future") t += `\n\nElias: I've said feed the future. I've said it in front of everybody. I know what I've said.`;
       // SUN-THIRD-READING-01: the second key, in a run that opened with it (src/scenes-39.js).
       if (opensOtherwise() && state.flags.lena_authority === false) t += `\n\nThe key that she gave you is in your pocket. It's for a different cupboard. It was meant to stop the same thing.`;
@@ -411,9 +412,9 @@ Mira goes back to her console, with the yellow circle on it, and stands there wi
 
   // PRE: Jiro died when the Commander moved the shared line to Lena; Tomas and Lena living | WRITES: refusal and
   //   refusal_end by choice | DEATH: none
-  // IMAGE: REUSE images/tomas.jpg
+  // IMAGE: images/refuse_line.jpg
   refuse_line: {
-    image: "images/tomas.jpg",
+    image: "images/refuse_line.jpg",
     onEnter: () => { if (!livesCast("refuse_line")) return "lives_back"; },
     text: () => `Tomas is on the floor of the growing bay, putting drops in his eyes. He misses, and waters his ear.
 
@@ -436,9 +437,9 @@ Mira goes back to her console, with the yellow circle on it, and stands there wi
 
   // PRE: Lena and Elias were together and he died at Station B-four; Lena and Mira living | WRITES: refusal and
   //   refusal_end by choice | DEATH: none
-  // IMAGE: REUSE images/lena.jpg
+  // IMAGE: images/refuse_door.jpg
   refuse_door: {
-    image: "images/lena.jpg",
+    image: "images/refuse_door.jpg",
     onEnter: () => { if (!livesCast("refuse_door")) return "lives_back"; },
     text: `Mira has burned her hand, and Lena is dressing it. She does it properly. She does it without a word.
 
@@ -501,4 +502,4 @@ Vess: I used to do this by myself. It takes half as long with two. No. It takes 
 });
 
 // The Commander is with Lena, or kept her company once: then Elias has only the coat.
-function livesTaken() { return !!state.romance.lena || hasMark("lena", "held_only"); }
+function livesTaken() { return !!state.romance.lena || hasMark("lena", "held_only") || courted("lena"); } // SUN-DATE-FIRST-01

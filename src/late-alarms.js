@@ -22,7 +22,7 @@ function eliasInsideText() {
     open_wound: `There's frost all the way down the seam that didn't get the good stuff.`
   }[f.ship_memory] || (!f.ship_memory ? `There's a hole in the wall next to it, as long as your arm.` : "") || `The patch has gone, and you stepped on two of its bolts on your way here.`} You look round for Elias. He's on the other side.
 
-Elias: The catch is bent, so I'm sitting on it. I had six minutes, and it takes you four to get here.
+Elias: The catch is bent, so I'm holding the bar down with both hands. I had six minutes, and it takes you four to get here.
 
 Elias: It's twenty minutes till the pressure's flat. There are nine in the suit. Nobody opens this before then. I wrote that rule.
 
@@ -76,7 +76,7 @@ You cut him a way out through the compartment behind, with a minute left in the 
 
 // act3_lethal_elias_end, when he was in there already. He is dead by the first line of it, and says nothing.
 function eliasStayedText() {
-  return `He asks for the duty roster, so you read it to him, down to whose turn it is to do the filters. He has one correction. There's a small gauge next to the big one, for his suit. It got there first. You finished the page.
+  return `He asks for the duty roster, so you read it to him, down to whose turn it is to do the filters. He has one correction. There's a big gauge by the door, for the air in there, and a small one for his suit. The small one got there first. You finished the page.
 
 Elias is dead.
 
@@ -190,7 +190,7 @@ function lenaVaultText() {
 
 "I said no," says Lena. "You heard me say it." You tell her that you did.
 
-She writes the ten on her own chart, and hangs it up again. "That's what I cost," she says. "I'd have liked to be asked twice."`;
+She writes the ten on her own chart, and hangs it up. "That's what I cost," she says. "I'd have liked to be asked twice."`;
 }
 function lenaHersText(keptVault) {
   return `You stayed for the whole watch. Lena told you to hold the lamp still. In between ${visibleLivingCrewCount() > 2 ? `a burn and a cough` : `one burn and one cough`} she showed you where things were kept, and made you say it back. You thought that she was making conversation.
@@ -235,7 +235,7 @@ function tomasOrderedText() {
 
 Tomas is dead.
 
-He had known about the nine when he gave you the key. He didn't bring it up. There's a bucket by the hatch, upside down, and you've still got the key.`;
+He had known about the nine when he gave you the key to the suits. He didn't bring it up. There's a bucket by the hatch, upside down, and you've still got the key.`;
 }
 
 // What Remains, by way of livesWayRemains: how they came out of it. Text only.

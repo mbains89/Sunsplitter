@@ -13,7 +13,8 @@
 //   has no other door here. A second partner's story is longer by as much of it as the player opens.
 // WHOSE STORY: flags.close and the flags that go with it are still one partner's. While a scene of somebody else's is on the
 //   screen, arcOpen puts hers in their place and keeps the first one's in arc_<name>, and lives_back puts them back.
-// PRECONDITIONS: a romance recorded this run, its partner living, and no promise broken to her (her last moment comes all the same).
+// PRECONDITIONS: a romance recorded this run, its partner living, and no promise broken to her (her last moment comes all the same). SUN-DATE-FIRST-01:
+//   the date comes before the romance now, as the door of a quiet evening (src/date-first.js).
 // STATE WRITES: flags date_<name> (what the two of you did), date_asked (who has left you a note), arc_<name> ("did/quarrel/mend/end"), arc_last (whose door was opened last, and how late it was), arc_home (whose story it is, while
 //   another's is on the screen), bunks, share_lena, share_mira, share_sela ("yes" | "no"); romance.vess, when the player asks
 //   her again; affinity and trust.
@@ -232,7 +233,7 @@ for (const who of CLOSE_PARTNERS) {
   if (who !== "vess") LIVES_BEATS[`date_${who}`] = { cast: [who], due: id => id === "course_open" && state.crisisPath == null && !!state.romance[who] && closeWho() === who &&
     !closeCold(who) && !(who !== "lena" && state.dying[who]) && !CLOSE_PARTNERS.some(key => state.flags[`date_${key}`]) && !state.flags.date_asked };
 }
-function dateEnter(who) { if (!isAlive(who)) return "lives_back"; }
+function dateEnter(who) { dateFirstBack(); if (!isAlive(who)) return "lives_back"; }
 // SUN-DATE-ASK-01 (Manraj 2027-01-01, on a swing straight after a rescue: "This seems a little too jarring of a change"): a few quiet days go by
 // first, and she asks. Only where the run itself brings the hour; from the corridor you've just picked her door. "Not tonight" costs nothing, and the door stays.
 // Another way of an hour in LOVE_DATES (src/love-again.js) may have a `note` of its own.

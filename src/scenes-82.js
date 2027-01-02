@@ -10,7 +10,7 @@ const CALL_SCENES = Object.values(EVENT_GROUPS.calls.entries);
 Object.assign(LIVES_BEATS, {
   eaten: { cast: ["tomas", "sela"], due: id => ["act3_vault_face", "vess_signal"].includes(id) && livesHas("eaten") && isRecovered("tomas") && !state.flags.eaten },
   eaten_row: { cast: ["tomas", "sela"], due: id => LATE_WATCH.includes(id) && !!state.flags.eaten && !state.flags.eaten_row },
-  half_second: { cast: ["mira", "jiro"], due: id => id === "vess_signal" && livesHas("half") && isRecovered("jiro") && !state.flags.half && !state.romance.mira && !spoonTogether() },
+  half_second: { cast: ["mira", "jiro"], due: id => id === "vess_signal" && livesHas("half") && isRecovered("jiro") && !state.flags.half && !state.romance.mira && !courted("mira") && !spoonTogether() },
   half_after: { cast: ["mira", "jiro"], due: id => LATE_WATCH.includes(id) && !!state.flags.half && !state.flags.half_end && (!state.romance.mira || shareAgreed("mira")) },
   half_left: { cast: [], due: id => LATE_WATCH.includes(id) && ["signed", "told"].includes(state.flags.half) && !state.flags.half_end && !!halfLeft() },
   rounds: { cast: ["elias", "vess"], due: id => CALL_SCENES.includes(id) && livesHas("rounds") && isRecovered("vess") && !state.flags.rounds },
@@ -196,9 +196,9 @@ Her voice goes.
   // ═══ Mira and Jiro ════════════════════════════════════════════════
 
   // PRE: Jiro aboard, Mira living and not with the Commander | WRITES: half by choice | DEATH: none
-  // IMAGE: REUSE images/arc_future_3.jpg (Mira and Jiro at a console)
+  // IMAGE: images/half_second.jpg (Mira and Jiro at a console)
   half_second: {
-    image: "images/arc_future_3.jpg",
+    image: "images/half_second.jpg",
     onEnter: () => { if (!livesCast("half_second")) return "lives_back"; },
     text: () => {
       let t = `There are two clocks on this ship that matter. Mira's runs the drive. Jiro's says where you are. They are half a second apart, and every night since he could sit up the two of them have been on the bench with both logs open, looking for the reason.

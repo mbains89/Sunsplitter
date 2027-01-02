@@ -172,8 +172,8 @@ Change order 4417 brings the launch forward. Change order 4491 brings it forward
     const pri = f.vault_priority || "both", mira = isAlive("mira"), elias = isAlive("elias");
     const tried = { cut: "Everything's turned down already. ", burn: "There are no capacitors left to burn. ", risk: behindOpen() ? "" : "I looked for a third way. " }[f.power] || "";
     let t = `The power has failed in two places: the vault, and the ring where you all live. ${mira ? `Mira has a hand on each breaker.\n\nMira: ${tried}I can bring one back. Save the vault, and we're cold and dark for good. Save the ring, and some of the embryos are gone.` : `You can bring one of them back all the way. The other one will be hurt, and it won't get better.`}`;
-    if (f.crisis === "vent") t += mira ? `\n\nMira: If it's the ring, the restart package goes in the burner. That was going to be a town. We lost the landing at the lower ring, so it's only heat now.` : `\n\nIf it's the ring, the restart package goes in the burner. That was going to be a town. You lost the landing at the lower ring, so it's only heat now.`; // SUN-SAY-NO-LANDING-01
-    else t += mira ? `\n\nMira: If it's the ring, the restart package goes in the burner. That was going to be a town. With it gone, we never land.` : `\n\nIf it's the ring, the restart package goes in the burner. That was going to be a town. With it gone, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+    if (f.crisis === "vent") t += mira ? `\n\nMira: If it's the ring, the restart package goes in the burner. That was going to keep a town warm. We lost the landing at the lower ring, so it's only heat now.` : `\n\nIf it's the ring, the restart package goes in the burner. That was going to keep a town warm. You lost the landing at the lower ring, so it's only heat now.`; // SUN-SAY-NO-LANDING-01
+    else t += mira ? `\n\nMira: If it's the ring, the restart package goes in the burner. That was going to keep a town warm, where there's no sun. With it gone, we never land.` : `\n\nIf it's the ring, the restart package goes in the burner. That was going to keep a town warm, where there's no sun. With it gone, you never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
     if (f.embryo_ceiling === "lowered") t += `\n\nYou signed for a lower number in the vault, a while ago. Whatever goes now comes off that.`;
     // SUN-GRIPPING-ALARMS-01: Elias at the glass, Lena on the intercom from the berths. SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
     const amara = isAlive("amara") && `Amara: ${{
@@ -188,7 +188,7 @@ Change order 4417 brings the launch forward. Change order 4491 brings it forward
         self: ringBothInside() ? "Amara and Sela are sharing one, since you fetched them out. They're breathing slower than I am." : "I can see my breath."
       }[f.crisis] || "I've got people in one of them, under everything I own. They're breathing slower than I am."}`, !told && amara].filter(Boolean).slice(0, 2);
     t += voices.map(line => `\n\n${line}`).join("");
-    t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've always said that the living come first.` : `\n\nYou've kept them both going until now.`;
+    t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've had some of the vault's power once already, to warm the crew.` : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've kept them both going until now.`;
     if (behindOpen()) t += `\n\nMira: Or there's the gap at the back of the vault, where its heat comes out. It's a meter wide, and it's thirty-one degrees. We'd all fit.`; // SUN-BEHIND-VAULT-01
     return `${t}\n\n${mira ? `Mira: ${elias ? "Stop counting, Elias. " : ""}${behindOpen() ? `The vault, the ring, or the gap?` : `The vault, or the ring?`}` : `Which one do you bring back?`}`;
   },
@@ -304,7 +304,7 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
       }
     }
     // SUN-LESS-SLOG-01: one more voice. Jiro's is an order that you can give, so his comes first.
-    t += `\n\n${firstSaid(
+    const more = firstSaid(
       jiro && `Jiro: I can fly it on half. I'd like to.`,
       f.vault_sacrifice && !t.includes(was) && was,
       isAlive("amara") && `Amara: ${{
@@ -312,7 +312,8 @@ ${mira ? "Mira: And something pushes on the ring, every few hours. It's hardly a
         minimal: "You left me one row. He has the rest."
       }[f.hydro] || "That's poor Tomas, love. It's only water."}`,
       isAlive("lena") && f.crisis === "vent" && `Lena: I can treat thin, and I can treat half blind. I couldn't treat the lower ring.`,
-      was)}`;
+      !t.includes(was) && was);
+    if (more) t += `\n\n${more}`;
     if (isAlive("amara") && state.promises.amara === "made" && (act2TetherAllusionsOnEntry.amara || (renderingSavedScene && f.prom_amara_alluded))) {
       t += `\n\n"The beds are holding," says Amara, low, only to you. "I looked you up in the book, love, when the air got thin. I'd still lend to you."`;
     }
@@ -448,8 +449,8 @@ ${mira ? `Mira: ${{
       burn: "There aren't any more capacitors. ",
       risk: "There isn't a clever way round this. "
     }[f.power] || ""}I can save one. If it's the vault, the ring stays cold and dark for good. If it's the ring, some of the embryos are gone.` : `You can save one of them properly. The other one gets burned while you're doing it, and it won't be the same again.`}`;
-    if (f.crisis === "vent") t += mira ? `\n\nMira: I can heat the ring, but only by burning the restart package. It's for starting a town, and we can't land to start one. Not since the lower ring.` : `\n\nYou can heat the ring, but only by burning the restart package. It's for starting a town, and you can't land to start one. Not since the lower ring.`; // SUN-SAY-NO-LANDING-01
-    else t += mira ? `\n\nMira: I can heat the ring, but only by burning the restart package. Nobody starts a town without one, so we'd never land.` : `\n\nYou can heat the ring, but only by burning the restart package. Nobody starts a town without one, so you'd never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
+    if (f.crisis === "vent") t += mira ? `\n\nMira: I can heat the ring, but only by burning the restart package. It's for heating a town, and we can't land to start one. Not since the lower ring.` : `\n\nYou can heat the ring, but only by burning the restart package. It's for heating a town, and you can't land to start one. Not since the lower ring.`; // SUN-SAY-NO-LANDING-01
+    else t += mira ? `\n\nMira: I can heat the ring, but only by burning the restart package. It's for heating a town. Without it we'd freeze down there, so we'd never land.` : `\n\nYou can heat the ring, but only by burning the restart package. It's for heating a town. Without it you'd freeze down there, so you'd never land.`; // SUN-NEW-PLAYERS-01: the price that landfallObstacle() asks
     if (f.embryo_ceiling === "lowered") t += `\n\nYou'd already signed for a lower figure in the vault. Whatever goes today goes from that.`;
     // SUN-GRIPPING-ALARMS-01: Elias in the doorway of the one, and Lena in the other. SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
     const told = smallWaits("months"); // as in the second telling
@@ -468,8 +469,8 @@ ${mira ? `Mira: ${{
       isAlive("sela") && `Sela: I am quite warm enough.\n\nIt takes her three goes to say it.`].filter(Boolean).slice(0, told ? 1 : 2);
     t += voices.map(line => `\n\n${line}`).join("");
     t += told ? "" : pri === "future" ? `\n\nYou've told them that the vault comes first.`
-      : pri === "living" ? `\n\nYou've told them that the people out here come first.`
-        : `\n\nYou've been saying "both" since the first day.`;
+      : pri === "living" ? `\n\nYou took some of the vault's power for the people out here, in the first days.`
+        : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've been saying "both" since the first day.`;
     return `${t}\n\n${mira ? `Mira: I have one hand free. Which one?` : `You have one hand free. Which of them does it go on?`}`;
   },
 
@@ -527,7 +528,7 @@ Next to it, it says RING MOVED AGAIN. There are only ticks under that, and the s
       future: `You've ${lately}let the corridors go cold, for people who'll need somebody to show them how to grow things. There he is.`,
       living: `You've ${lately}spent some of the vault, to keep everybody warm. You'd counted everybody, and you hadn't counted him.`
     }[f.vault_sacrifice] || (jiro ? `You've had Jiro home for days. There were two of them out there, and only one of them had a way to knock.` : `From the window it's about as big as the light over a fire exit.`)}`;
-    if (mira) t += `\n\nMira: After nine hours you can't dock with it. To match it, we throw out eleven hundred liters.`;
+    if (mira) t += `\n\nMira: After nine hours you can't dock with it. To match it, we throw out eleven hundred liters of water.`;
     else t += `\n\nThe board gives it nine hours. After that it starts to roll, and nothing can dock with it. To match it, you'd have to throw eleven hundred liters of the reserve water out of the back of the ship. That's as low as the number goes.`;
     if (isAlive("elias")) {
       const dead = `We went after that tug, and they'd been dead for days. This one's got his lamp on.`;

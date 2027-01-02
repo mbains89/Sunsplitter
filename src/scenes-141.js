@@ -288,7 +288,7 @@ const PRESS_FORTY = {
   vess: () => `"Forty minutes," says Vess. "You've stopped answering in words." She's behind you. "I didn't log it," she says. "Let go when you like. I've got it."`
 };
 const PRESS_SHARED = {
-  lena: () => `She does the last ${state.flags.press_how === "gone" ? `nine` : `twenty`}, and you lie there with your face against her boots. "In shifts," says Lena. "Like people. You'd be amazed how few of you ever think of it."`,
+  lena: () => `She does the last ${state.flags.press_how === "gone" ? `eleven` : `twenty`}, and you lie there with your face against her boots. "In shifts," says Lena. "Like people. You'd be amazed how few of you ever think of it."`,
   mira: () => `"${state.flags.press_how === "gone" ? `Eight` : `Nineteen`} minutes and forty seconds," says Mira, when you're both outside. "And your forty.${state.flags.press_how === "gone" ? ` And the eleven that I'd done already.` : ``} It doesn't add up to sixty, because there was a bit where we'd both got hold of it."`,
   amara: () => `You come out backward, the pair of you, and there isn't a way of doing it that looks well. "Not one word," says Amara, to the whole corridor. Then she sits down on the deck, all at once, and laughs until she coughs.`,
   sela: () => `She says nothing for ${state.flags.press_how === "gone" ? `nine` : `twenty`} minutes, and neither do you. On the way out she stops at the slate. ${state.flags.press_how === "gone" ? `She puts a circle on it` : `She puts the circle back`}, and she writes your name next to it.`,

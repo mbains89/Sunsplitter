@@ -92,9 +92,9 @@ function troubleEndingLine() { return troubleLines().join(" "); }
 registerScenes({
 
   // PRE: troubleHandoff, annex_trouble = "lamps" | WRITES: annex_end by choice; declared integrity and cohesion | DEATH: none
-  // IMAGE: REUSE images/tether_line.jpg (one suited figure, no face)
+  // IMAGE: images/trouble_lamps.jpg (one suited figure, no face)
   trouble_lamps: {
-    image: "images/tether_line.jpg",
+    image: "images/trouble_lamps.jpg",
     text: () => {
       const rider = tetherRider();
       const turned = state.flags.left_tomas === "turned"; // SUN-REVIEW-GPT-STORY-01: the racks went out while you watched, and one lamp stayed on
@@ -122,7 +122,7 @@ registerScenes({
   // PRE: troubleHandoff, annex_trouble = "drums" | WRITES: annex_end by choice; declared supplies, integrity, cohesion | DEATH: none
   // IMAGE: as above
   trouble_drums: {
-    image: "images/tether_line.jpg",
+    image: "images/trouble_drums.jpg",
     text: () => {
       const rider = tetherRider();
       let t = `Something is coming the other way. It has come out of a split in the annex's side, and it's spreading as it comes, small and dark and turning over.`;
@@ -173,9 +173,9 @@ registerScenes({
   },
 
   // PRE: troubleHandoff, blister_trouble = "quiet" | WRITES: blister_end by choice; declared supplies, integrity, cohesion
-  // DEATH: none; he answers whichever is chosen | IMAGE: REUSE images/corridor_pressure_4.jpg (people-free)
+  // DEATH: none; he answers whichever is chosen | IMAGE: images/engine_walk.jpg (people-free)
   trouble_quiet: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/engine_walk.jpg",
     text: () => {
       let t = `You're at the wall with the torch when the hour comes round. You listen for four, and a pause, and four more. It doesn't come.${isAlive("mira") ? ` Mira takes her watch off, and holds it to her ear.` : ``}`;
       if (isAlive("lena")) t += `\n\n"He's asleep," says Lena. "Or he's not." She's already laying things out on a cloth.`;
@@ -197,7 +197,7 @@ registerScenes({
   // PRE: troubleHandoff, blister_trouble = "live" | WRITES: blister_end by choice; declared supplies, cohesion, embryos, integrity
   // DEATH: none | IMAGE: as above
   trouble_live: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/engine_walk.jpg",
     text: () => {
       let t = `There's one place where the wall can be cut, and there's a cable behind it, as thick as your leg, and it's humming. It's the main: the heat, the lights, the pumps and the vault.`;
       if (isAlive("mira")) t += `\n\n"That was me," says Mira. "It was the first night. There was smoke. I ran it past him, and I tied it off, and I wrote him down as lost. Would everybody please stop looking at me."`;

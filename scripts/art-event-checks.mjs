@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 // Pixel-reviewed aliases, not filename-derived expectations. See ART_REQUESTS.
 export const FIXED_EVENT_ART = {
   silence: "images/covered_body.jpg",
-  offshift_lena: "images/prom_make_lena.jpg", // SUN-BETTER-PICTURES-01: her private talk, with no patient in the bed
+  offshift_lena: "images/lena_folders.jpg", // SUN-BETTER-PICTURES-01: her private talk, with no patient in the bed
   breath_blacksleep: "images/medbay_dim.jpg",
   // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff (corridor_pressure_4 alias) is retired; its text is
   // final_choice's first-arrival preamble, under final_choice's own plate (checked below).
@@ -61,7 +61,24 @@ export function artEventChecks(runtime) {
       [at("act2_spine_next"), "art_r2_empty_berths"], [at("almost"), "four_notes_door"], [at("almost", ["amara", "sela"]), "corridor_variant_2"],
       [at("act3_spine_next", [], all), "corridor_vault_ajar"], [at("spine_late", [], all), "spine_late_night"],
       [at("spine_late", [], all, { spine_late: "open" }), "corridor_half_dark"], [at("debt_notice"), "after_supper_cold"],
-      [at("order_out", [], all, { final: "hold" }), "drive_key"], [at("names_up", [], all), "sela_vess_circles"]
+      [at("order_out", [], all, { final: "hold" }), "drive_key"], [at("names_up", [], all), "sela_vess_circles"],
+      [at("six_mugs", [], all), "six_mugs"], [at("six_mugs", [], all, { want_vess: "rota" }), "vess_transmission"],
+      [at("off_duty", [], all), "off_duty"], [at("off_duty", [], all, { packs: "keys" }), "quiet_elias"],
+      [at("offshift_tomas", [], all), "tomas_supper"], [at("offshift_tomas", [], all, { trays_dead: true }), "tomas_bare_racks"],
+      [at("vess_transmission", [], all), "vess_and_mira"], [at("vess_transmission", ["mira"], all), "vess_transmission"],
+      [at("tug_tree"), "tug_tree"], [at("tug_tree", ["amara"]), "hydroponics"],
+      [at("warmth_laughter", [], all), "warmth_laughter"], [at("warmth_laughter", ["jiro"], all), "corridor"],
+      [at("confession", [], all), "confession"], [at("confession", ["lena"], all), "tomas_reads_motion"], [at("confession", ["lena", "mira"], all), "prom_make_tomas"],
+      [at("sofa_new", [], all, { lives_next: "act2_spine_next" }), "sofa_new"], [at("sofa_new", ["elias"], all, { lives_next: "act2_spine_next" }), "tomas"],
+      [at("sofa_new", [], all, { lives_next: "observation_nightshift" }), "jiro"], [at("prom_line", [], all, { prom_line_other: "jiro" }), "prom_line"],
+      [at("prom_line", [], all, { prom_line_other: "mira" }), "medbay_dim_empty"], [at("prom_vent_keep", [], all, { prom_line_other: "vess" }), "prom_vent_keep"],
+      [at("hydroponics"), "dark_bay"], [at("warmth_meal", [], all), "hydroponics"], [at("warmth_meal", [], all, { breath_answer: "garden" }), "dark_bay"],
+      [at("arc_future_1"), "arc_future_1"], [at("arc_future_1", ["elias"]), "power_stress_2"],
+      [at("arc_living_3"), "parts_cage"], [at("arc_living_3", [], [], { lena_authority: false }), "corridor_variant_2"],
+      [at("arc_living_3", [], all, { lena_authority: false }), "arc_living_3"], [at("arc_living_3", [], all, { leadership: "hard" }), "arc_living_3"],
+      [at("cards_table", [], all), "cards_table"], [at("cards_table", ["elias"], all), "bond_tomas"],
+      [at("your_voice", [], all), "your_voice"], [at("your_voice", [], all, { trays_dead: true }), "amara"],
+      [at("bond_amara", [], all), "bond_amara"], [at("offshift_amara", [], all), "amara_tea"]
     ];
     const wrong = want.filter(([got, expected]) => got !== expected);
     if (wrong.length) throw new Error(JSON.stringify(wrong));

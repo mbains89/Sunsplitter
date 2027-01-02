@@ -15,10 +15,8 @@ registerScenes({
       remember("Committed the correction burn on unverified blister telemetry.");
     },
     text: () => {
-      let t = `The numbers are eleven days old, and nobody has checked them. The burn lasts for ninety seconds. The needle for the landing fuel goes down, and you wait, out of habit, for it to come up again.`;
-      if (isAlive("mira")) {
-        t += `\n\nMira does the sums anyway, afterward. She looks at the answer for a moment, and closes the page. She gives you time to ask her. You don't.`;
-      }
+      let t = `The numbers are eleven days old, and nobody has checked them. The needle for the landing fuel goes down, and it stays down.`;
+      if (isAlive("mira")) t += ` Mira does the sums afterward, and closes the page. She gives you time to ask her. You don't.`;
       return t;
     },
     choices: [
@@ -58,7 +56,7 @@ The burn lasts for ninety seconds. The needle for the landing fuel goes down, an
       if (isAlive("amara")) {
         t += `\n\nAmara: He's not wrong, and neither are you, God help us. So it's yours, love, and not a vote.`;
       }
-      t += `\n\nAll the way through it, every six hours, the ring gives its four small pushes. The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the best figures that the boards can make"}, and the needle goes down further than it should have.`;
+      t += `\n\nEvery six hours the ring gives four small pushes, and a pause, and four more. The burn goes off a day late, on ${isAlive("mira") ? "Mira's figures" : "the best figures that the boards can make"}, and the needle goes down further than it should have.`;
       return t;
     },
     choices: [

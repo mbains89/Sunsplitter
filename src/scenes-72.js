@@ -92,9 +92,9 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
   },
 
   // PRE: dawn_hatch or dawn_box | WRITES: dawn_door "left" by choice | DEATH: none
-  // IMAGE: REUSE images/sealed_door.jpg (people-free)
+  // IMAGE: images/dawn_door.jpg (people-free)
   dawn_door: {
-    image: "images/sealed_door.jpg",
+    image: "images/dawn_door.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: `The label on the door says PRESSURE FAULT. DO NOT OPEN. There is a gauge beside it. The gauge is normal.
 
@@ -107,9 +107,9 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
   },
 
   // PRE: dawn_door | WRITES: dawn_door by choice | DEATH: none
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: images/dawn_room.jpg (people-free)
   dawn_room: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/dawn_room.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: `It's a small room. The bunk hasn't been made. There is a gray jumper over the back of the chair, and a cup.
 

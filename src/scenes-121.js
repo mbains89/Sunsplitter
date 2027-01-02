@@ -188,7 +188,7 @@ There's a gray box with two locks on it, full of dates, and lists of who mattere
     },
     get choices() { return [
       { text: "Put it back in the box. Nobody's ready to read that.", next: "records_changeorders", effects: { cohesion: 2, integrity: 2 }, flag: { cascade_truth: "sealed" }, lean: { future: 2 }, affinity: { elias: 5 },
-        reply: [`You put the box back, and you push the cabinet up against it. ${isAlive("elias") ? `Elias helps you to push. He doesn't ask what he's to say if anybody wants to know.` : `It's a good heavy cabinet.`}`] },
+        reply: [`You put the box back, and you push a cabinet up against it. ${isAlive("elias") ? `Elias helps you to push. He doesn't ask what he's to say if anybody wants to know.` : `It's a good heavy cabinet.`}`] },
       { text: "Tell the officers, with the door shut.", next: "records_changeorders", effects: { cohesion: -2 }, flag: { cascade_truth: "senior" }, lean: { living: 1 }, affinity: { lena: 4, jiro: 3 },
         reply: [`You read it out to them.`, { who: "lena", text: `"I signed eighty death certificates in the week before we left," says Lena. "I put 'unforeseen.'" She'd like to see the date again.` }] },
       { text: "Pin it up by the galley door, all of it.", next: "records_changeorders", effects: { cohesion: -7 }, flag: { cascade_truth: "open" }, lean: { living: 3 }, affinity: { tomas: 6, amara: 3, elias: -4 }, trust: { elias: -5, tomas: 6 },

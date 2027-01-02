@@ -159,8 +159,8 @@ whenPageReady(syncShowCostsControls);
 // SUN-NUDITY-FILTER-01 (L-040) — reader setting "Cover nudity in pictures". Default OFF.
 // Presentation only, like the cost and text-pace settings: never serialized into run state,
 // saves or exports, and it changes no text and no choice. While it is on, a picture on
-// NUDITY_PICTURES is shown blurred (css/paced-reveal.css, .nudity-covered). No picture is
-// swapped, so the plate a scene resolves to and the face gate are untouched.
+// NUDITY_PICTURES is shown blurred (css/paced-reveal.css, .nudity-covered), or a
+// scene shows the clothed picture that CLOTHED_INSTEAD names for it, after the face gate.
 //
 // The list is Muse's audit of 2026-11-23, which looked at every file in images/. A file is on
 // it when it shows a bare breast, genitals or bare buttocks, or a person plainly nude with those
@@ -200,6 +200,19 @@ function coverNudityInPictures() {
   } catch (e) {
     return false;
   }
+}
+
+// SUN-CLOTHED-INSTEAD-01: with the setting on, a scene shows this clothed picture of the same moment and not a blur.
+// With it off, nothing changes. A picture on the list that has no row here is still blurred.
+const CLOTHED_INSTEAD = { "images/romance_lena_1.jpg": "images/lena_star_bench.jpg" };
+
+// The setting was switched with the scene's picture on screen: put up the other one of the pair.
+function swapClothedPicture() {
+  const img = document.getElementById("scene-image"), now = img && img.__ssManagedSource;
+  const other = coverNudityInPictures() ? CLOTHED_INSTEAD[now] : Object.keys(CLOTHED_INSTEAD).find(bare => CLOTHED_INSTEAD[bare] === now);
+  if (!other) return;
+  setManagedImageSource(img, other);
+  img.alt = imageAlternative(other);
 }
 
 function pictureShowsNudity(src) {
@@ -262,6 +275,7 @@ function setCoverNudity(on) {
     localStorage.setItem(COVER_NUDITY_KEY, coverNuditySessionValue ? "1" : "0");
   } catch (e) { /* private mode — the setting still holds for this session */ }
   syncCoverNudityControls();
+  swapClothedPicture();
   refreshPictureCovers();
   return coverNuditySessionValue;
 }
@@ -279,7 +293,7 @@ function syncCoverNudityControls() {
   const chip = document.getElementById("cover-nudity-chip");
   if (chip) {
     chip.textContent = on
-      ? "On · pictures with nudity are blurred · the text is unchanged"
+      ? "On · pictures with nudity are blurred or show a clothed one · the text is unchanged"
       : "Off · pictures show as drawn";
   }
 }
@@ -523,6 +537,7 @@ function beginFreshCampaign(opts) {
   wakeRemembersArmed = true; // SUN-SHIP-REMEMBERS-01: this wake, and its first look after the intro
   showScreen("game");
   renderStatus();
+  runOpenedAt = Date.now(); // showScene only sees to it while the game is hidden
   showScene("wake");
   if (unsaved) {
     updateMetaSaveHint();
@@ -1537,6 +1552,7 @@ function readOnFromControl(event) {
 
 // The rest of the text lands where "read on" was, so a tap keeps the reader's place.
 function showAllFromControl(event) {
+  if (event && event.detail > 0 && orderJustTapped()) return false;
   turnShowWhole();
   const done = finishSceneReveal(revealSourceFromEvent(event));
   turnBar(); // nothing waits any more, so the picture and the questions can be had
@@ -1919,7 +1935,7 @@ function isIntimateScene(id, scene) {
 function resolveSceneImage(id, scene) {
   const chosen = resolveSceneImageUngated(id, scene);
   if (chosen && !plateFacesPresent(chosen)) return PLATE_FACE_FALLBACK[chosen] || "images/corridor_variant_3.jpg";
-  return chosen;
+  return (coverNudityInPictures() && CLOTHED_INSTEAD[chosen]) || chosen;
 }
 
 // SUN-FEWER-TAPS-01, SUN-SIX-SCENES-OUT-01: screens whose second one is folded away show its picture on every other run, so that it is still seen.
@@ -1940,7 +1956,7 @@ function resolveSceneImageUngated(id, scene) {
   // still use the existing guards below. No story object or save format changes.
   const eventArt = {
     silence: "images/covered_body.jpg",
-    offshift_lena: "images/prom_make_lena.jpg", // SUN-BETTER-PICTURES-01: no patient at a private talk
+    offshift_lena: "images/lena_folders.jpg", // SUN-PICKED-PICTURES-01
     breath_blacksleep: "images/medbay_dim.jpg",
     // SUN-DIET-MEMORY-FOLD-01: ship_memory_payoff is retired (its text opens final_choice, which keeps
     // images/final_choice.jpg); the corridor_pressure_4 alias went with it.
@@ -2035,6 +2051,7 @@ function resolveSceneImageUngated(id, scene) {
   // Living-arc conflict plate: the bytes show Tomas and Elias (PLATE_FACES); the scene-level guard
   // below keeps its historical Tomas/Mira/Amara roster.
   if (id === "arc_living_3") {
+    if ((livingQuarrel() || {}).cage) return "images/parts_cage.jpg"; // SUN-PICKED-PICTURES-03
     if (!isAlive("tomas") || !isAlive("mira") || !isAlive("amara")) {
       return "images/corridor_variant_2.jpg";
     }
@@ -2171,7 +2188,7 @@ const PLATE_FACES = {
   "images/arc_future_3.jpg": ["mira", "jiro"],
   "images/power_crisis.jpg": ["mira"],
   "images/arc_living_3.jpg": ["tomas", "elias"],
-  "images/lead_together.jpg": ["elias", "amara"],
+  "images/lead_together.jpg": ["elias", "amara"], "images/lead_supper.jpg": ["elias", "amara"],
   "images/vault_sacrifice.jpg": ["mira", "elias"],
   "images/ship_interrupt_resolve.jpg": ["mira"],
   // SUN-PLATE-FACES-AUDIT-01 (Muse audits a-m and n-z): rosters read from the bytes against the
@@ -2253,6 +2270,7 @@ const PLATE_FACES = {
   "images/amara_tomas_intimate.jpg": ["amara", "tomas"],
   "images/amara_tomas_explicit_2.jpg": ["amara", "tomas"],
   // SUN-UNUSED-ART-SCENES-01: ten good pictures that had never been shown, checked against the portraits. Approved by Manraj 2026-12-28.
+  "images/lena_star_bench.jpg": ["lena"],
   "images/lena_star_window.jpg": ["lena"],
   "images/repairs_three.jpg": ["mira", "amara", "elias"],
   "images/mira_arms_folded.jpg": ["mira"],
@@ -2290,6 +2308,31 @@ const PLATE_FACES = {
   // SUN-GPT-PICTURES-09
   "images/slate_found.jpg": ["jiro"], "images/tap_flood.jpg": ["elias", "tomas", "jiro"], "images/tomas_bare_racks.jpg": ["tomas"],
   "images/aftermath_lena.jpg": ["lena"], // SUN-GPT-PICTURES-11
+  "images/lena_clock.jpg": ["lena"], "images/amara_drill.jpg": ["amara"], // SUN-GPT-PICTURES-13
+  // SUN-PICKED-PICTURES-01: each made for its own scene.
+  "images/lander_crowd.jpg": ["jiro"], "images/file_second.jpg": ["elias"], "images/pot_up.jpg": ["tomas"],
+  "images/star.jpg": ["jiro"], "images/noodles_jiro.jpg": ["jiro"], "images/half_second.jpg": ["mira", "jiro"],
+  "images/coat_measure.jpg": ["elias"], "images/tomas_supper.jpg": ["tomas"], "images/vess_and_mira.jpg": ["vess", "mira"],
+  "images/drink_tomas.jpg": ["tomas"], "images/lamp_on.jpg": ["elias"], "images/triage_chart.jpg": ["tomas", "lena"],
+  "images/wrestle_elias.jpg": ["elias"], "images/sofa.jpg": ["elias"], "images/pot.jpg": ["tomas"],
+  "images/off_duty.jpg": ["elias"], "images/good_night_after.jpg": ["vess"], "images/six_mugs.jpg": ["vess"],
+  "images/radio_first.jpg": ["vess"], "images/blue_log.jpg": ["vess"], "images/good_night.jpg": ["vess"],
+  "images/blue.jpg": ["vess"], "images/mira_cuts_pipe.jpg": ["mira"], "images/cold_water.jpg": ["mira"],
+  "images/tune.jpg": ["mira"], "images/mira_asleep.jpg": ["mira"], "images/kettle_mira.jpg": ["mira"],
+  "images/tug_tree.jpg": ["amara"],
+  "images/drift_loose.jpg": ["amara"], "images/lena_folders.jpg": ["lena"], "images/lena_last_hour.jpg": ["lena"],
+  // SUN-PICKED-PICTURES-02: each made for its own scene.
+  "images/words.jpg": ["vess"], "images/sofa_new.jpg": ["tomas", "elias"], "images/jiro_second_chair.jpg": ["jiro"],
+  "images/lander.jpg": ["jiro"], "images/book_bet.jpg": ["jiro"], "images/mugs.jpg": ["vess"],
+  "images/jar.jpg": ["amara"], "images/refuse_line.jpg": ["tomas", "lena"], "images/confession.jpg": ["tomas", "lena"],
+  "images/history_elias.jpg": ["elias"], "images/file_drawer.jpg": ["elias"], "images/refuse_door.jpg": ["lena", "mira"],
+  "images/dose_late.jpg": ["lena", "mira"], "images/warmth_laughter.jpg": ["vess", "jiro"], "images/prom_line.jpg": ["lena", "jiro"],
+  "images/prom_vent_keep.jpg": ["amara"],
+  // SUN-PICKED-PICTURES-03: each made for its own scene.
+  "images/arc_future_1.jpg": ["mira", "elias"], "images/parts_cage.jpg": ["mira", "elias"], "images/bond_amara.jpg": ["amara"],
+  "images/almost_amara.jpg": ["amara"], "images/phrases_late.jpg": ["amara"], "images/amara_page.jpg": ["amara"],
+  "images/amara_tea.jpg": ["amara"], "images/your_voice.jpg": ["amara"], "images/breath_garden.jpg": ["amara"],
+  "images/cards_table.jpg": ["amara", "tomas", "elias"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2354,7 +2397,15 @@ const PLATE_FACE_FALLBACK = {
   "images/book_slate.jpg": "images/observation_bridge_alt_2.jpg",
   "images/act3_reckoning_cut.jpg": "images/corridor_pressure_3.jpg",
   "images/tap_flood.jpg": "images/after_supper_cold.jpg",
-  "images/aftermath_lena.jpg": "images/observation_reckon.jpg" // SUN-GPT-PICTURES-11
+  "images/aftermath_lena.jpg": "images/observation_reckon.jpg", // SUN-GPT-PICTURES-11
+  "images/lena_clock.jpg": "images/medbay_dim_empty.jpg", "images/amara_drill.jpg": "images/corridor_variant_3.jpg", // SUN-GPT-PICTURES-13
+  // SUN-PICKED-PICTURES-01: what the scene showed before, where somebody in the new picture can be missing.
+  "images/tug_tree.jpg": "images/hydroponics.jpg",
+  "images/triage_chart.jpg": "images/medbay_dim_empty.jpg",
+  "images/lena_folders.jpg": "images/medbay_dim_empty.jpg",
+  "images/mira_cuts_pipe.jpg": "images/corridor_pressure_3.jpg",
+  "images/arc_future_1.jpg": "images/power_stress_2.jpg",
+  "images/lead_supper.jpg": "images/art_r2_observation_wreck.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];
@@ -2515,7 +2566,8 @@ function paintCrewPanel(selectedKey) {
 function makeChoice(choice) {
   // Recheck before any writes: resources may have changed since rendering.
   if (!canAffordEffects(choice.effects)) return;
-  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene, still = turnStill();
+  const statusBefore = statusPulseSnapshot(), made = choiceMadeFrom(choice), from = state.scene;
+  let still = turnStill();
   if (choice.effects) updateStats(choice.effects);
   if (choice.flag && typeof choice.flag === "object") {
     Object.assign(state.flags, choice.flag);
@@ -2543,7 +2595,7 @@ function makeChoice(choice) {
   wakeRemembersArmed = false; // SUN-SHIP-REMEMBERS-01: gone after the first order
   turnHeld = still || true;
   chapterFrom = from; // SUN-CHAPTERS-01
-  try { showScene(choice.next); } finally { turnHeld = false; }
+  try { showScene(choice.next); still = turnHeld.source ? turnHeld : still; } finally { turnHeld = false; } // turnHoldOn may have changed it
   backlogRecordMoves("w", afterOrder, state.scene);
   if (made) made.statsOrdered = afterOrder;
   if (commanderSigning && !commanderWaits()) commanderSigning.made = made; // the form is up: it's told on the screen after it

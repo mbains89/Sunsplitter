@@ -54,6 +54,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
     image: "images/vess_offer.jpg",
     onEnter: () => {
       if (!isAlive("vess")) return "act3_spine_next";
+      if (vessEvening() && dateFirst("vess")) return "act3_spine_next"; // SUN-DATE-FIRST-01: she asks on a later evening, and after her date
     },
     text: () => {
       const told = toldOtherwise("vess_offer"); // SUN-SECOND-TELLING-02, SUN-THIRD-RUN-02
@@ -63,7 +64,7 @@ Her voice is flat until the last word, and then it cracks. She has it back at on
         relieved: ` "I've been off watch for three hours," she says. "It's not in the manual, what you do."`,
         stripped: ` There's still a coil of good wire over her shoulder. She has forgotten that it's there.`,
         hand: ``
-      }[state.flags.dawn_end] ?? ` Her ship was cut loose at noon. She worked the lever, and she hasn't mentioned it since.`}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
+      }[state.flags.dawn_end] ?? ` Her ship was cut loose ${courted("vess") ? "on the day that she came" : "at noon"}. She worked the lever, and she hasn't mentioned it since.`}${state.flags.dawn_door === "waited" ? ` The gray jumper is folded over the rail, where she can see it.` : ``}
 
 "It's early," says Vess. "Confirmed, it's early. I waited six years for a good time, and I don't recommend it."
 

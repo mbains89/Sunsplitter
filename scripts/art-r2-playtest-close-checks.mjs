@@ -55,10 +55,10 @@ const LOCKED_HASHES = {
   "images/observation_bridge_alt_2.jpg": "b8bf94152ecc5275d751c2695930a48374d0c96679dd447f876620574531e456",
   "images/hydroponics.jpg": "00ab1cb40167e3b2882e2c1ebe02964898c52e7aa04ab8fb94f8beecb99a8960",
   // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
-  "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
-  "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
+  "images/quiet_mira.jpg": "21ffb93c83f07f8d9c79d84546a068ec6f57ee44d90be4d41a71cbc9eb4adac8",
+  "images/act2_tether_hand_elias.jpg": "cb1ba3112e2132bb65a416b80b60af0e811250d9153c9776db2d6f518fabe441",
   "images/tether_ride.jpg": "8e404b93340582b0590f12a922331efb6d2e6333d6beb30d366abfb127aeb37c",
-  "images/act3_lethal_elias_order.jpg": "801046e8d1604fd2d7a84d48881b03c5d1457191afce47577f9c40a4d1ffaa01",
+  "images/act3_lethal_elias_order.jpg": "55c4bffe9b4f44dd799d5c0a87c1ae9b76513c45ee4fb77318c77cadb6b7da75",
   "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
   "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961",
   "images/shower_lena.jpg": "cd0981c0d0e8b31f589658a77591aa73996547707567016d0f6a2a4f119cd097",

@@ -18,6 +18,9 @@ const out = run(`
   r.turn = [landfallSaid(holdOrder().cost, 10), aheadRule("integrity")]; kill("jiro", "x"); r.turn.push(landfallSaid(holdOrder().cost, 10)); kill("mira", "x"); r.turn.push(landfallSaid(holdOrder().cost, 10));
   start({ ship_memory: "proper_seal", vault_sacrifice: "future", orders: "big" }); r.sealed = aheadRule("integrity");
   r.hatch = scenes.landfall_threshold.choices.map(c => !!c.reply);
+  // SUN-OUTSIDE-FINDINGS-01: in every telling, why the ring can't be left and where else you can get in; what the package is for; and no alarm that is only now over after a day in medbay.
+  r.ring = [["a", "2"], ["b", "1"], ["a", "3"]].map(([telling, round]) => { start({ telling, round, leadership: "watch" }); state.scene = "crisis"; const why = /bad air/.test(words("crisis")), hatch = scenes.crisis.choices.some(c => c.flag?.crisis === "self" && /hatch/.test(c.text));
+    state.scene = "vault_sacrifice"; const heat = /heat for|heating a town|town warm/.test(words("vault_sacrifice")); Object.assign(state.flags, { crisis: "self", ring: "mask_kept" }); state.scene = "aftermath"; return why && hatch && heat && !/The alarm is over/.test(words("aftermath")); });
   return r;`);
 assert.ok(out.vault.every(([said, button]) => said && button), JSON.stringify(out.vault));
 for (const [no, button, said] of out.last) assert.deepEqual([button, said], [no, no]);
@@ -27,4 +30,5 @@ assert.match(out.wait, /Jiro has waited a week, and will cool/);
 for (const said of out.turn) assert.match(said, /(forty-two[^]*(twelve|sixteen)[^]*Deck 4[^]*thirty-five)|(Turning for the planet will take 12% first)/);
 assert.doesNotMatch(out.sealed, /Turning/);
 assert.ok(out.hatch.length > 2 && out.hatch.every(Boolean), "the hatch answers at once");
+assert.deepEqual(out.ring, [true, true, true], "the ring, its hatch, the package and the day in medbay are explained");
 console.log("new players: ok");

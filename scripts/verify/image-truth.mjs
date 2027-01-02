@@ -162,7 +162,7 @@ export function tetherHandEliasImageTruthChecks(runtime) {
   const oldStandIn = "images/tether_ride.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
-    "images/act2_tether_hand_elias.jpg": "2b4337cece6d32307131328d419028e45fc506986e52a9c7dd0b4ac46de290dd",
+    "images/act2_tether_hand_elias.jpg": "cb1ba3112e2132bb65a416b80b60af0e811250d9153c9776db2d6f518fabe441",
     "images/tether_ride.jpg": "8e404b93340582b0590f12a922331efb6d2e6333d6beb30d366abfb127aeb37c",
     "images/self_risk.jpg": "faf824c5cdc4fa2769d2880d08d17bdb70c277efd4803b6830d021dac8a9b1c7",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
@@ -224,7 +224,7 @@ export function lethalEliasOrderImageTruthChecks(runtime) {
   const oldStandIn = "images/work_elias.jpg";
   const deadFallback = "images/corridor_pressure_3.jpg";
   const expectedHashes = {
-    "images/act3_lethal_elias_order.jpg": "801046e8d1604fd2d7a84d48881b03c5d1457191afce47577f9c40a4d1ffaa01",
+    "images/act3_lethal_elias_order.jpg": "55c4bffe9b4f44dd799d5c0a87c1ae9b76513c45ee4fb77318c77cadb6b7da75",
     "images/work_elias.jpg": "9dfa81959aba082c192c1a9d0ea3c24383dc7695da0ccbe74bc1c3025af63ff2",
     "images/bond_elias.jpg": "d86d8fec8335efbb16566e13bcc0e49d1b76936c6174f3343c117e06f56057e3",
     "images/vess.jpg": "c298efe0880e68beded7c42c561046a017eaf55617a7ce7028d38bd17cab8961"
@@ -419,7 +419,7 @@ export function romanceMira1ImageTruthChecks(runtime) {
   const linger = "images/shower_mira.jpg";
   const expectedHashes = {
     // Stage zip intentionally refreshed quiet_mira HITL bytes — pin tip hash, do not revert JPEG.
-    "images/quiet_mira.jpg": "ffb9071c2c545808c95720aaa9f80e6c3ff34b9be782540c2d43348b14536dda",
+    "images/quiet_mira.jpg": "21ffb93c83f07f8d9c79d84546a068ec6f57ee44d90be4d41a71cbc9eb4adac8",
     "images/shower_mira.jpg": "1ddbff58230148475bc2b8e43512e57381e488473e10304eac18ff01f32cccdb", // SUN-HITL-LATE-SIX-01: owner-approved Grok card XCckB (was the as-is plate)
     "images/mira.jpg": "5ae85a49cf099554d41f9b25a1a7b666d9cf106c96a62c56b0f6ed4b0d540b7f",
     "images/bodysuit_mira.jpg": "8ce4d2df5df20ef7c02599e406eb74c76c1284a49d7f9ceda491caa389a8c887",
@@ -575,7 +575,7 @@ export function act3SpineImageRepeatChecks(runtime) {
   // SUN-SPINE-PLATES-01: the hub opens on one plate and then goes through its people-free plates.
   // SUN-NEW-PICTURES-01: it opens on the light at the vault end, which its first words are about.
   const expected = "images/corridor_vault_ajar.jpg";
-  const plates = ["corridor_vault_ajar", "corridor_growing_light", "corridor_bunks_music", "corridor_half_dark", "corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "corridor_pressure_4",
+  const plates = ["corridor_vault_ajar", "corridor_growing_light", "corridor_bunks_music", "corridor_half_dark", "corridor_variant_2", "observation_reckon_3", "corridor_pressure_3", "engine_walk",
     "onboarding_background", "power_stress_1"].map(name => `images/${name}.jpg`);
   const fixture = runtime.evaluate(`(() => {
     const hub = "act3_spine_next";
@@ -660,7 +660,7 @@ export function act3SpineImageRepeatChecks(runtime) {
     // corridor.jpg shows Vess (SUN-PLATE-FACES-05): warmth scenes keep it only while she is aboard;
     // otherwise the empty berth-row plate (SUN-ART-R2-FALLBACKS-01).
     const image = row.expectedId === "act3_spine_next" ? row.hubImage
-      : (row.status === "living" ? "images/corridor.jpg" : "images/art_r2_empty_berths.jpg");
+      : (row.status === "living" ? (row.expectedId === "warmth_laughter" ? "images/warmth_laughter.jpg" : "images/corridor.jpg") : "images/art_r2_empty_berths.jpg");
     if (!row.saved || !row.loaded || !row.stable || row.id !== row.expectedId || row.image !== image) {
       errors.push(`act3 image-only resume changed state or image: ${JSON.stringify(row)}`);
     }
@@ -839,15 +839,13 @@ export function remainingArcLivingTruthChecks(runtime) {
     errors.push("arc_living_1 text does not follow Amara living/dead state");
   }
 
-  // HITL stage basename wins (MEASURE_LIVE_VS_HITL_88 + OWNER): arc_living_3.jpg over prior conflict plate.
-  if (fixture.living.arc3Image !== "images/arc_living_3.jpg") {
-    errors.push(`arc_living_3 living roster resolves to ${fixture.living.arc3Image || "no image"} instead of its locked conflict plate`);
+  // SUN-PICKED-PICTURES-03: the quarrel over the parts cage has its own picture, whenever both of them are alive.
+  for (const row of [fixture.living, fixture.unrecoveredTomas, fixture.deadTomas, fixture.deadAmara]) if (row.arc3Image !== "images/parts_cage.jpg") {
+    errors.push(`arc_living_3 living roster resolves to ${row.arc3Image || "no image"} instead of the quarrel over the parts cage`);
   }
   for (const [label, row] of Object.entries({
-    unrecoveredTomas: fixture.unrecoveredTomas,
-    deadTomas: fixture.deadTomas,
-    deadAmara: fixture.deadAmara,
-    deadMira: fixture.deadMira
+    deadMira: fixture.deadMira,
+    deadMiraAndElias: fixture.deadMiraAndElias
   })) {
     if (row.arc3Image !== "images/corridor_variant_2.jpg") {
       errors.push(`arc_living_3 ${label} state resolves to ${row.arc3Image || "no image"} instead of the roster-safe corridor plate`);
