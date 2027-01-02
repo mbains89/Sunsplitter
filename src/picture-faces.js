@@ -6,10 +6,10 @@
 
 const PICTURE_FACES = {
   // SUN-PICKED-PICTURES-01
-  good_night_after: [16, 39], lander_crowd: [13, 43], mira_cuts_pipe: [17, 42], amara_tea: [6, 27], file_second: [10, 31], six_mugs: [13, 39],
+  good_night_after: [16, 39], lander_crowd: [13, 43], mira_cuts_pipe: [17, 42], file_second: [10, 31], six_mugs: [13, 39],
   cold_water: [6, 27], pot_up: [8, 48], star: [5, 39], tune: [7, 30], noodles_jiro: [5, 39], half_second: [16, 38], coat_measure: [5, 45],
   lena_folders: [13, 30], tomas_supper: [3, 40], mira_asleep: [17, 42], vess_and_mira: [10, 40], radio_first: [8, 38], drink_tomas: [4, 41],
-  lamp_on: [7, 31], triage_chart: [7, 37], wrestle_elias: [12, 41], sofa: [10, 31], pot: [5, 44], your_voice: [6, 31], blue_log: [4, 29],
+  lamp_on: [7, 31], triage_chart: [7, 37], wrestle_elias: [12, 41], sofa: [10, 31], pot: [5, 44], blue_log: [4, 29],
   off_duty: [5, 37], lena_last_hour: [10, 32], tug_tree: [8, 34], drift_loose: [3, 22], good_night: [9, 37], blue: [4, 32], kettle_mira: [2, 38],
   amara_tomas_invitation: [19, 35], amara_growing_bay: [18, 28], mira_baths_slow: [26, 49],
   vess_amara_way_back: [27, 51], afterglow_amara_lamp: [27, 44],

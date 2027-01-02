@@ -2315,7 +2315,7 @@ const PLATE_FACES = {
   "images/radio_first.jpg": ["vess"], "images/blue_log.jpg": ["vess"], "images/good_night.jpg": ["vess"],
   "images/blue.jpg": ["vess"], "images/mira_cuts_pipe.jpg": ["mira"], "images/cold_water.jpg": ["mira"],
   "images/tune.jpg": ["mira"], "images/mira_asleep.jpg": ["mira"], "images/kettle_mira.jpg": ["mira"],
-  "images/amara_tea.jpg": ["amara"], "images/your_voice.jpg": ["amara"], "images/tug_tree.jpg": ["amara"],
+  "images/tug_tree.jpg": ["amara"],
   "images/drift_loose.jpg": ["amara"], "images/lena_folders.jpg": ["lena"], "images/lena_last_hour.jpg": ["lena"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]

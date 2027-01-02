@@ -65,7 +65,6 @@ export function artEventChecks(runtime) {
       [at("six_mugs", [], all), "six_mugs"], [at("six_mugs", [], all, { want_vess: "rota" }), "vess_transmission"],
       [at("off_duty", [], all), "off_duty"], [at("off_duty", [], all, { packs: "keys" }), "quiet_elias"],
       [at("offshift_tomas", [], all), "tomas_supper"], [at("offshift_tomas", [], all, { trays_dead: true }), "tomas_bare_racks"],
-      [at("your_voice", [], all), "your_voice"], [at("your_voice", [], all, { trays_dead: true }), "amara"],
       [at("vess_transmission", [], all), "vess_and_mira"], [at("vess_transmission", ["mira"], all), "vess_transmission"],
       [at("tug_tree"), "tug_tree"], [at("tug_tree", ["amara"]), "hydroponics"]
     ];

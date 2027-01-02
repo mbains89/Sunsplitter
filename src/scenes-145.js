@@ -372,9 +372,9 @@ ${nearlyAlone() ? "She has written you a note" : "She has written a note to ever
 
   // ═══ Amara ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.your_voice | WRITES: want_amara by choice | DEATH: none | IMAGE: images/your_voice.jpg, or her portrait once the racks are bare
+  // PRE: LIVES_BEATS.your_voice | WRITES: want_amara by choice | DEATH: none | IMAGE: REUSE images/hydroponics_amara.jpg
   your_voice: {
-    get image() { return bayBare() ? "images/amara.jpg" : "images/your_voice.jpg"; },
+    image: "images/hydroponics_amara.jpg",
     onEnter: () => ownStart("amara"),
     get text() {
       return `You're brushing your teeth when you hear yourself on the intercom.

@@ -28,7 +28,6 @@ const PICTURE_WORDS = new Map([
   ["act3_reckoning_delay", "Mira, Amara and Tomas sit across a table from you, an empty tray in front of each."],
   ["act3_reckoning_heading", "Mira and Elias at the controls of a dark, battered bridge, Tomas standing behind Mira's seat."],
   ["act3_reckoning_pattern", "Mira points at a lit board on a desk, with Tomas, Lena and Sela standing round her."],
-  ["amara_tea", "Amara sits by the kettle among the plants and holds a tin cup out to you."],
   ["behind_vault", "Bedding lies in one long row in a narrow gap between two walls, warm lamps above it."],
   ["blue", "Vess sits on the deck over a game of blue and gray washers, one blue one in her hand."],
   ["blue_log", "Vess sits by a lamp with a finger on a page of an open log, blue washers beside it."],
@@ -374,5 +373,4 @@ const PICTURE_WORDS = new Map([
   ["work_elias", "Elias bends over an open floor panel, working by one lamp."],
   ["work_jiro_nav", "A man leans over a lit navigation screen."],
   ["wrestle_elias", "Elias has his elbow on the table and his hand up, ready to arm wrestle."],
-  ["your_voice", "Amara grins into a microphone beside the racks of plants."],
 ]);
