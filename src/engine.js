@@ -2048,6 +2048,7 @@ function resolveSceneImageUngated(id, scene) {
   // Living-arc conflict plate: the bytes show Tomas and Elias (PLATE_FACES); the scene-level guard
   // below keeps its historical Tomas/Mira/Amara roster.
   if (id === "arc_living_3") {
+    if ((livingQuarrel() || {}).cage) return "images/parts_cage.jpg"; // SUN-PICKED-PICTURES-03
     if (!isAlive("tomas") || !isAlive("mira") || !isAlive("amara")) {
       return "images/corridor_variant_2.jpg";
     }
@@ -2184,7 +2185,7 @@ const PLATE_FACES = {
   "images/arc_future_3.jpg": ["mira", "jiro"],
   "images/power_crisis.jpg": ["mira"],
   "images/arc_living_3.jpg": ["tomas", "elias"],
-  "images/lead_together.jpg": ["elias", "amara"],
+  "images/lead_together.jpg": ["elias", "amara"], "images/lead_supper.jpg": ["elias", "amara"],
   "images/vault_sacrifice.jpg": ["mira", "elias"],
   "images/ship_interrupt_resolve.jpg": ["mira"],
   // SUN-PLATE-FACES-AUDIT-01 (Muse audits a-m and n-z): rosters read from the bytes against the
@@ -2317,6 +2318,18 @@ const PLATE_FACES = {
   "images/tune.jpg": ["mira"], "images/mira_asleep.jpg": ["mira"], "images/kettle_mira.jpg": ["mira"],
   "images/tug_tree.jpg": ["amara"],
   "images/drift_loose.jpg": ["amara"], "images/lena_folders.jpg": ["lena"], "images/lena_last_hour.jpg": ["lena"],
+  // SUN-PICKED-PICTURES-02: each made for its own scene.
+  "images/words.jpg": ["vess"], "images/sofa_new.jpg": ["tomas", "elias"], "images/jiro_second_chair.jpg": ["jiro"],
+  "images/lander.jpg": ["jiro"], "images/book_bet.jpg": ["jiro"], "images/mugs.jpg": ["vess"],
+  "images/jar.jpg": ["amara"], "images/refuse_line.jpg": ["tomas", "lena"], "images/confession.jpg": ["tomas", "lena"],
+  "images/history_elias.jpg": ["elias"], "images/file_drawer.jpg": ["elias"], "images/refuse_door.jpg": ["lena", "mira"],
+  "images/dose_late.jpg": ["lena", "mira"], "images/warmth_laughter.jpg": ["vess", "jiro"], "images/prom_line.jpg": ["lena", "jiro"],
+  "images/prom_vent_keep.jpg": ["amara"],
+  // SUN-PICKED-PICTURES-03: each made for its own scene.
+  "images/arc_future_1.jpg": ["mira", "elias"], "images/parts_cage.jpg": ["mira", "elias"], "images/bond_amara.jpg": ["amara"],
+  "images/almost_amara.jpg": ["amara"], "images/phrases_late.jpg": ["amara"], "images/amara_page.jpg": ["amara"],
+  "images/amara_tea.jpg": ["amara"], "images/your_voice.jpg": ["amara"], "images/breath_garden.jpg": ["amara"],
+  "images/cards_table.jpg": ["amara", "tomas", "elias"],
   // SUN-VESS-WINDOW-01: Vess and the Commander, whose brow shows over her hair. Manraj took it as it is, this picture only (L-095).
   "images/vess_window_night.jpg": ["vess"]
 };
@@ -2387,7 +2400,9 @@ const PLATE_FACE_FALLBACK = {
   "images/tug_tree.jpg": "images/hydroponics.jpg",
   "images/triage_chart.jpg": "images/medbay_dim_empty.jpg",
   "images/lena_folders.jpg": "images/medbay_dim_empty.jpg",
-  "images/mira_cuts_pipe.jpg": "images/corridor_pressure_3.jpg"
+  "images/mira_cuts_pipe.jpg": "images/corridor_pressure_3.jpg",
+  "images/arc_future_1.jpg": "images/power_stress_2.jpg",
+  "images/lead_supper.jpg": "images/art_r2_observation_wreck.jpg"
 };
 function plateFacesPresent(src) {
   const faces = PLATE_FACES[src];

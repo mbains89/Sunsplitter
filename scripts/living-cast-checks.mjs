@@ -262,6 +262,7 @@ export function livingCastChecks(runtime) {
     const failures = [];
     const service = "images/corridor_pressure_3.jpg";
     const own = { offshift_open: "images/corridor_variant.jpg" };
+    const kept = "images/prom_vent_keep.jpg"; // SUN-PICKED-PICTURES-02: Amara pulls somebody out by the gloves, whoever it is
     // SUN-HITL-SHADOW-02: aftermath_seal* now render their owner-approved Elias plates (the scenes are
     // Elias alone at a seal), checked separately below.
     const guarded = ["offshift_open", "act3_lethal_tomas_end", "act3_lethal_elias_end", "act3_lethal_mira_end",
@@ -285,7 +286,7 @@ export function livingCastChecks(runtime) {
     };
     for (const id of guarded) for (const status of Object.keys(statuses)) {
       // Amara gone from her own promise: the general absent-cast plate, the cabins.
-      const want = own[id] || (status === "amaraDead" && id.startsWith("prom_vent") ? "images/corridor_variant_2.jpg" : service), got = resolve(id, status);
+      const want = own[id] || (status === "amaraDead" && id.startsWith("prom_vent") ? "images/corridor_variant_2.jpg" : id === "prom_vent_keep" ? kept : service), got = resolve(id, status);
       if (got !== want) failures.push(id + " " + status + ": " + got + " (want " + want + ")");
     }
     for (const id of ["aftermath_seal", "aftermath_seal_order", "aftermath_seal_holds"]) {

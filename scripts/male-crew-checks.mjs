@@ -59,7 +59,7 @@ export function maleCrewChecks(runtime) {
       if (JSON.stringify(state) !== before || choices.length !== 1 || !canAffordEffects(choices[0].effects)) return false;
       if (Object.keys(choices[0]).some(k => !["text", "next"].includes(k))) return false;
       if (isAlive(who)) { if (image !== (who === "elias" ? "images/elias_sews_jacket.jpg" : "images/" + who + ".jpg")) return false; }
-      else if (/\\b(Elias|Jiro|he|his|him)\\b/i.test(text) || image !== "images/onboarding_background.jpg") return false;
+      else if (/\\b(Elias|Jiro|he|his|him)\\b/i.test(text) || image !== (who === "elias" ? "images/onboarding_background.jpg" : "images/two_stools.jpg")) return false;
     }
     for (const cause of ["resources diverted to the vault", "vented with the lower ring", "finished the repair", "ordered to stop treatment"]) {
       resetRunState(); state.dead.push("mira"); state.deathCause.mira = cause;

@@ -377,9 +377,9 @@ He's waiting for you round the corner.`;
     ]
   },
 
-  // PRE: LIVES_BEATS.rob_back | WRITES: rob_end by choice | DEATH: none | IMAGE: REUSE images/berth_door_ajar.jpg (people-free)
+  // PRE: LIVES_BEATS.rob_back | WRITES: rob_end by choice | DEATH: none | IMAGE: images/rob_back.jpg (people-free)
   rob_back: {
-    image: "images/berth_door_ajar.jpg",
+    image: "images/rob_back.jpg",
     onEnter: () => { if (!livesCast("rob_back") || !state.flags.rob) return "lives_back"; bandMore(); },
     get text() {
       const mates = bandMen().filter(who => who !== "elias"), jiro = mates.includes("jiro"), tomas = mates.includes("tomas");
@@ -431,9 +431,9 @@ RIGHT BOOT, it says. UNTIL SUNDAY. I WON'T HELP. KANE.`;
 
   // ═══ The landing game ═════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.lander | WRITES: lander_by, band_at; lander by choice | DEATH: none | IMAGE: REUSE images/observation_nightshift_leave.jpg
+  // PRE: LIVES_BEATS.lander | WRITES: lander_by, band_at; lander by choice | DEATH: none | IMAGE: images/lander.jpg
   lander: {
-    image: "images/observation_nightshift_leave.jpg",
+    image: "images/lander.jpg",
     onEnter: () => bandStart("lander"),
     get text() {
       const open = toldAgain() ? `You're going past navigation, late, when you hear it. It goes beep, beep, beep, and then it goes crunch. When you put your head in, Jiro sits on the keyboard. It goes crunch.

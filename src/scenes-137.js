@@ -367,7 +367,7 @@ Sela: Do you like to be given a job? I do not mean what it was. I mean being giv
   // PRE: LIVES_BEATS.list_lines | WRITES: list_read by choice | DEATH: none | IMAGE: images/sela_card.jpg (people-free), or REUSE the corridor or the door; the card (listCardHtml)
   // None of the three is wrong, and only one of them is what the card says.
   list_lines: {
-    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/corridor_half_dark.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : toldAgain() ? "images/corridor_half_dark.jpg" : "images/sela_card.jpg"); },
+    get image() { return !isAlive("sela") ? "images/sela_card.jpg" : inTelling("images/sela_card.jpg", "images/warm_wall.jpg", isAlive("elias") ? "images/berth_door_ajar.jpg" : toldAgain() ? "images/warm_wall.jpg" : "images/sela_card.jpg"); },
     text: () => listLinesText(),
     asks: () => isAlive("sela") ? [
       { who: "sela", say: "What do you think they're for?", answer: "Sela: So that the ship would be blessed. I still think that they look very well." },

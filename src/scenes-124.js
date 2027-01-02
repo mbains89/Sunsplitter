@@ -200,8 +200,8 @@ Four centimeters. Behind her a light on the board goes from green to amber, and 
     ["slow", `Write "Continued" next to number three.`, 4, 4, [{ who: "mira", text: `You have to hold her hand still to do it. Mira reads it while she's opening the panel. She reads it again. For the next three days she washes round it.` }]]
   ]) },
 
-  // PRE: Amara living, almost "amara" | WRITES: almost_did | DEATH: none | IMAGE: REUSE images/hydroponics_amara.jpg
-  almost_amara: { ...almostHour("amara", "images/hydroponics_amara.jpg", `Amara hands you a trowel. She really did want you to dig.
+  // PRE: Amara living, almost "amara" | WRITES: almost_did | DEATH: none | IMAGE: images/almost_amara.jpg
+  almost_amara: { ...almostHour("amara", "images/almost_amara.jpg", `Amara hands you a trowel. She really did want you to dig.
 
 You do a whole bed between you, on your knees, from opposite ends. She tells you about a cow that she knew. She tells you that you hold a trowel like somebody signing a treaty, and that it's no wonder the beans are frightened of you.
 

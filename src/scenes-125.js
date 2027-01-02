@@ -69,7 +69,7 @@ const ORDER_OUT = {
   },
 
   comfort: {
-    image: "images/corridor_pressure_4.jpg",
+    image: "images/engine_walk.jpg",
     text: () => {
       const alone = nearlyAlone();
       let t = `You've given the order, and the fuel is going to keep everybody warm. It has left the drive, and it's going round the ship in the pipes. You can hear it get to each deck, because it knocks.${alone ? "" : ` People have come out of their berths to put their hands on the wall.`}

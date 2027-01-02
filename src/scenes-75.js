@@ -107,9 +107,9 @@ The locker is more than half full.`;
   },
 
   // PRE: the course map | WRITES: barge = "passed", by choice | DEATH: none
-  // IMAGE: REUSE images/debris_field_3.jpg (people-free)
+  // IMAGE: images/stop_barge.jpg (people-free)
   stop_barge: {
-    image: "images/debris_field_3.jpg",
+    image: "images/stop_barge.jpg",
     text: () => {
       let t = `On the scope it looks like a mistake. It has your own hull number on it.
 
@@ -150,9 +150,9 @@ There were two ships. There was one list.`;
   },
 
   // PRE: barge_aisle | WRITES: barge by choice; declared supplies, integrity, embryos and cohesion | DEATH: none
-  // IMAGE: REUSE images/vault_interior_alt.jpg (people-free)
+  // IMAGE: images/barge_lift.jpg (people-free)
   barge_lift: {
-    image: "images/vault_interior_alt.jpg",
+    image: "images/barge_lift.jpg",
     text: () => {
       let t = `It has most of what you were supposed to have. It's all in rows, with the netting still tight.
 

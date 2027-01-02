@@ -613,8 +613,8 @@ const sceneImages = {
   priority_repairs:"images/priority_repairs.jpg",
   priority_ration: "images/priority_ration.jpg",
   priority_planet: "images/dark_planet.jpg",
-  commit_planet:   "images/rogue_planet.jpg",
-  hydroponics:     "images/hydroponics.jpg",
+  commit_planet:   "images/commit_planet.jpg",
+  hydroponics:     "images/dark_bay.jpg",
   empty_berths:     "images/empty_berths.jpg",
   bond_elias:       "images/bond_elias.jpg",
   bond_tomas:       "images/bond_tomas.jpg",
@@ -627,7 +627,7 @@ const sceneImages = {
   // on fresh-run state and the same plate showed twice in a row (Muse, 66 of 200 runs).
   // SUN-NEW-PICTURES-01: that blister is the fallback now, for a run without Elias (PLATE_FACE_FALLBACK).
   lead_prompt:     "images/elias_asks_ship.jpg",
-  lead_together:   'images/lead_together.jpg',
+  lead_together:   'images/lead_supper.jpg',
   lead_hard:       "images/corridor_pressure_1.jpg",
   lead_watch:      "images/corridor_pressure_2.jpg",
   power_crisis:    'images/power_crisis.jpg',
@@ -650,7 +650,7 @@ const sceneImages = {
   // Mid-path exclusive
   // v0.11 exclusive mid-arcs
   arc_fork:         "images/observation_reckon.jpg",
-  arc_future_1:     "images/power_stress_2.jpg",
+  arc_future_1:     "images/arc_future_1.jpg",
   arc_future_2:     'images/arc_future_2.jpg',
   arc_future_3:     "images/arc_future_3.jpg",
   arc_future_4:     "images/power_stress_1.jpg",
@@ -697,7 +697,7 @@ const sceneImages = {
   pursuit_lena_sex: "images/pursuit_lena.jpg",
   coolant_trade:    "images/coolant_trade.jpg",
   seal_or_food:     "images/elias_amara_seal.jpg",
-  history_elias:    "images/bond_elias_close.jpg",
+  history_elias:    "images/history_elias.jpg",
   favor_mira:       "images/mira.jpg",
   debt_notice:      "images/after_supper_cold.jpg",
   // 0.23 recoveries + vault face (reuse closest plates; dedicated art later)

@@ -80,9 +80,9 @@ function chessEndingLine() {
 
 registerScenes({
 
-  // PRE: asideHandoff | WRITES: chess_notes, or chess = "left", by choice | DEATH: none | IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // PRE: asideHandoff | WRITES: chess_notes, or chess = "left", by choice | DEATH: none | IMAGE: images/chess_board.jpg (people-free)
   chess_board: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/chess_board.jpg",
     text: () => `There's a chess set in the empty bunks on Deck 3. It's a small one, for traveling, with magnets in the pieces. Somebody left it on a blanket with the game half played.
 
 The first night, going by on your rounds, you moved a white pawn. It was only to see what it felt like.

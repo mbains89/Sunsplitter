@@ -298,9 +298,9 @@ It doesn't come out. She sits up against you instead, with the blanket over her 
 registerScenes({
 
   // PRE: Tomas and at least two more living crew | WRITES: cards_night on entry | DEATH: none
-  // IMAGE: REUSE images/bond_tomas.jpg (Tomas with the deck; he is required)
+  // IMAGE: images/cards_table.jpg, or REUSE images/bond_tomas.jpg when Amara or Elias isn't there (Tomas with the deck; he is required)
   cards_table: {
-    image: "images/bond_tomas.jpg",
+    get image() { return ["amara", "elias"].every(isAlive) && state.promises.amara !== "broken" ? "images/cards_table.jpg" : "images/bond_tomas.jpg"; },
     onEnter: () => {
       if (!cardNightOpen()) return "act3_spine_next";
       state.flags.cards_night = true;
