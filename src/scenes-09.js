@@ -151,7 +151,7 @@ registerScenes({
       // SUN-GRIPPING-ALARMS-01: Elias is at the glass, and Lena is in the berths with whoever is left. Each says what is happening there.
       // SUN-LESS-SLOG-01: two voices, and the others only for whoever is missing.
       const asked = smallWaits("months"); // Lena has something of her own to say about it, and she says that instead
-      const voices = [elias && `Elias: They're going amber, along the bottom shelf, one every two seconds.${{ future: " You said that these come first.", living: " You said that the living come first." }[pri] || (state.flags.elias_power === "high" ? " I kept this ship quiet for them." : "")}`,
+      const voices = [elias && `Elias: They're going amber, along the bottom shelf, one every two seconds.${{ future: " You said that these come first.", living: " They've been short since you took their power for the crew." }[pri] || (state.flags.elias_power === "high" ? " I kept this ship quiet for them." : "")}`,
         isAlive("lena") && !asked && `Lena: There's ice on the inside of the door, in the berths. ${{
           vent: "I'm not losing another section to a thermostat.",
           cut: ringBothInside() ? "The two that you got out aren't strong enough for this." : "I'm counting breaths again.",
@@ -169,7 +169,7 @@ registerScenes({
       const tried = { cut: "I've dimmed what we could spare. ", burn: "There are no capacitors to spend. ", risk: behindOpen() ? "" : "There's no third option this time. I looked. " }[state.flags.power] || "";
       // SUN-BEHIND-VAULT-01: every second run has a third way.
       if (behindOpen()) t += `\n\nMira: There's a third way. What keeps them cold puts its heat out at the back, into a gap a meter wide. It's thirty-one degrees in there.`;
-      t += asked || (elias && pri !== "both") ? "" : pri === "future" ? `\n\nYou've already said that the vault comes first.` : pri === "living" ? `\n\nYou've already said that the living come first.` : mira && state.flags.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've tried to keep both of them going.`;
+      t += asked || (elias && pri !== "both") ? "" : pri === "future" ? `\n\nYou've already said that the vault comes first.` : pri === "living" ? `\n\nYou've taken power from the vault once already, to warm the crew.` : mira && state.flags.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've tried to keep both of them going.`;
       t += mira ? `\n\nMira: ${tried}I need an order. I don't need anybody's feelings about it. ${behindOpen() ? "Vault, ring, or all of us in the gap?" : "Vault or ring?"}` : `\n\nVault or ring?`;
       return t;
     },

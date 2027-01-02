@@ -188,7 +188,7 @@ Change order 4417 brings the launch forward. Change order 4491 brings it forward
         self: ringBothInside() ? "Amara and Sela are sharing one, since you fetched them out. They're breathing slower than I am." : "I can see my breath."
       }[f.crisis] || "I've got people in one of them, under everything I own. They're breathing slower than I am."}`, !told && amara].filter(Boolean).slice(0, 2);
     t += voices.map(line => `\n\n${line}`).join("");
-    t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've always said that the living come first.` : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've kept them both going until now.`;
+    t += told ? "" : pri === "future" ? `\n\nYou've always said that this was for the vault.` : pri === "living" ? `\n\nYou've had some of the vault's power once already, to warm the crew.` : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've kept them both going until now.`;
     if (behindOpen()) t += `\n\nMira: Or there's the gap at the back of the vault, where its heat comes out. It's a meter wide, and it's thirty-one degrees. We'd all fit.`; // SUN-BEHIND-VAULT-01
     return `${t}\n\n${mira ? `Mira: ${elias ? "Stop counting, Elias. " : ""}${behindOpen() ? `The vault, the ring, or the gap?` : `The vault, or the ring?`}` : `Which one do you bring back?`}`;
   },
@@ -469,7 +469,7 @@ ${mira ? `Mira: ${{
       isAlive("sela") && `Sela: I am quite warm enough.\n\nIt takes her three goes to say it.`].filter(Boolean).slice(0, told ? 1 : 2);
     t += voices.map(line => `\n\n${line}`).join("");
     t += told ? "" : pri === "future" ? `\n\nYou've told them that the vault comes first.`
-      : pri === "living" ? `\n\nYou've told them that the people out here come first.`
+      : pri === "living" ? `\n\nYou took some of the vault's power for the people out here, in the first days.`
         : mira && f.vault_priority === "both" ? `\n\nMira: I said that I'd tell you which week it stops holding. It's this one.` : `\n\nYou've been saying "both" since the first day.`;
     return `${t}\n\n${mira ? `Mira: I have one hand free. Which one?` : `You have one hand free. Which of them does it go on?`}`;
   },
