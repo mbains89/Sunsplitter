@@ -189,9 +189,9 @@ registerScenes({
   },
   // SUN-BEHIND-VAULT-01
   // PRE: the vault order, every second run (behindOpen): the ring is left to freeze, and everybody sleeps in the warm gap behind the vault | WRITES: flags.behind, trust by choice
-  // DEATH: none | DEAD SPEECH/APPEARANCE: each line asks isAlive | IMAGE: REUSE images/corridor_vault_ajar.jpg (nobody in it)
+  // DEATH: none | DEAD SPEECH/APPEARANCE: each line asks isAlive | IMAGE: images/behind_vault.jpg (nobody in it)
   behind_vault: {
-    image: "images/corridor_vault_ajar.jpg",
+    image: "images/behind_vault.jpg",
     get text() {
       let t = `It's a meter wide and forty long, and one of the walls is as warm as a horse. By night you're all in there, in a row. You can still go out into the ring, in a coat, and one heater has been left on, at the near end of the bunks, for anybody who has had enough of elbows.`; // later scenes still find people in the bunks
       if (isAlive("elias")) t += `\n\nElias: On the other side of this it's a hundred and ninety below. On this side I've taken my boots off.`;

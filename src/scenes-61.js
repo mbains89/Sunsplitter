@@ -104,9 +104,9 @@ She brings out a rack of spools, each about as big as a coin. "Dawnbreak's," say
   },
 
   // PRE: radio_desk | WRITES: radio_two by choice | DEATH: none
-  // IMAGE: REUSE images/vess_signal_2.jpg
+  // IMAGE: images/radio_first.jpg
   radio_first: {
-    image: "images/vess_signal_2.jpg",
+    image: "images/radio_first.jpg",
     onEnter: () => { if (!isAlive("vess") || !RADIO_SPOOLS[state.flags.radio_one]) return "act3_spine_next"; },
     text: () => `${(RADIO_SPOOLS[state.flags.radio_one] || RADIO_SPOOLS.tick).text}\n\n"One more," says Vess.`,
     get choices() { return radioSpoolChoices("radio_two", "radio_second"); }

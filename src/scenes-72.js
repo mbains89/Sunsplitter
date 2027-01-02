@@ -107,9 +107,9 @@ Number one hundred and eighteen says: "I would like somebody to tell me off." Th
   },
 
   // PRE: dawn_door | WRITES: dawn_door by choice | DEATH: none
-  // IMAGE: REUSE images/art_r2_empty_berths.jpg (people-free)
+  // IMAGE: images/dawn_room.jpg (people-free)
   dawn_room: {
-    image: "images/art_r2_empty_berths.jpg",
+    image: "images/dawn_room.jpg",
     onEnter: () => { if (!isAlive("vess")) return "act3_spine_next"; },
     text: `It's a small room. The bunk hasn't been made. There is a gray jumper over the back of the chair, and a cup.
 

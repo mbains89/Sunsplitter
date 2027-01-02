@@ -50,9 +50,9 @@ function sofaRemains(who) {
 // The longest is about 80 words before the buttons and 40 in an answer: the measure of the new turn (2026-12-30).
 registerScenes({
 
-  // PRE: LIVES_BEATS.sofa | WRITES: sofa by choice | DEATH: none | IMAGE: REUSE images/elias_waiting_hatch.jpg
+  // PRE: LIVES_BEATS.sofa | WRITES: sofa by choice | DEATH: none | IMAGE: images/sofa.jpg
   sofa: {
-    image: "images/elias_waiting_hatch.jpg",
+    image: "images/sofa.jpg",
     onEnter: () => { if (!isAlive("elias")) return "lives_back"; },
     get text() {
       const n = visibleLivingCrewCount() + 1, word = k => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][k];

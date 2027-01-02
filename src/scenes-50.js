@@ -45,7 +45,7 @@ registerScenes({
   // opt-in. junctionChoice keeps the pick, a bridge line opens the scene and no closing line prints.
   // Exits: afterHour.
   offshift_amara: {
-    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/offshift_amara.jpg"; },
+    get image() { return state.flags.breath_answer === "garden" ? "images/amara.jpg" : "images/amara_tea.jpg"; },
     onEnter: () => {
       if (!lateHour("amara")) state.flags.junctionChoice = "amara";
       const first = firstDeathOnYou();

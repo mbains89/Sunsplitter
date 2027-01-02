@@ -150,9 +150,9 @@ The second is a berth. Deck two. Row C. Thirty-one and thirty-two. They were doc
   },
 
   // PRE: tug_berths | WRITES: tug_tree by choice; declared cohesion | DEATH: none
-  // IMAGE: REUSE images/hydroponics.jpg (people-free)
+  // IMAGE: images/tug_tree.jpg (people-free)
   tug_tree: {
-    image: "images/hydroponics.jpg",
+    image: "images/tug_tree.jpg",
     text: () => {
       let t = `The lemon tree came home on your lap, in its boot, under its helmet.
 

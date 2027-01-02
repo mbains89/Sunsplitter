@@ -31,6 +31,7 @@ Finished work goes into the work branch and waits here for the update after .56.
 |---|---|---|
 | this PR | SUN-SHORT-STATUS-01 | **No new lock.** Nothing the player sees. This page is one short page again, and `verify` says so when it grows past 16,000 characters |
 | this PR | SUN-OUTSIDE-FINDINGS-01 | **No new lock.** Seven unclear places that GPT and Gemini found, mended in a few words in every telling: why the lower ring can't be left and where its back hatch is, the way out through a hatch a foot wide, what the restart package is, the day in medbay before "the alarm is over", Mira's "six of us", and the button that asks Elias about his file. Calls 5000 to 5006 |
+| this PR | SUN-PICKED-PICTURES-01 | **No new lock.** Fifty-two scenes show a picture of their own that Manraj picked on 2027-01-02, where most borrowed one that didn't fit: Vess and her six mugs, Jiro's noodles, the sofa stuck in the corridor, the lemon tree, Tomas strong again at the garden |
 
 ## Where to look
 

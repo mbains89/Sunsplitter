@@ -251,9 +251,9 @@ He sounds very tired.
     ]
   },
 
-  // PRE: LIVES_BEATS.off_duty | WRITES: had_elias by choice | DEATH: none | IMAGE: REUSE images/quiet_elias.jpg
+  // PRE: LIVES_BEATS.off_duty | WRITES: had_elias by choice | DEATH: none | IMAGE: images/off_duty.jpg where he brings all his keys, or REUSE images/quiet_elias.jpg
   off_duty: {
-    image: "images/quiet_elias.jpg",
+    get image() { return ["hour", "off"].includes(state.flags.want_elias) || keysOnHook() || state.flags.packs === "keys" ? "images/quiet_elias.jpg" : "images/off_duty.jpg"; },
     onEnter: () => { if (!livesCast("off_duty")) return "lives_back"; },
     get text() {
       const guard = whoElse("amara", "tomas", "sela", "vess", "mira", "jiro", "lena");
@@ -297,9 +297,9 @@ He hasn't let go of the ring yet. He looks as if he hasn't slept since.`;
 
   // ═══ Mira ═════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.cold_water | WRITES: want_mira by choice | DEATH: none | IMAGE: REUSE images/mira_arms_folded.jpg
+  // PRE: LIVES_BEATS.cold_water | WRITES: want_mira by choice | DEATH: none | IMAGE: images/cold_water.jpg
   cold_water: {
-    image: "images/mira_arms_folded.jpg",
+    image: "images/cold_water.jpg",
     onEnter: () => ownStart("mira"),
     get text() {
       const doubt = whoElse("elias", "lena", "jiro", "tomas", "vess");
@@ -372,9 +372,9 @@ ${nearlyAlone() ? "She has written you a note" : "She has written a note to ever
 
   // ═══ Amara ════════════════════════════════════════════════════════
 
-  // PRE: LIVES_BEATS.your_voice | WRITES: want_amara by choice | DEATH: none | IMAGE: REUSE images/hydroponics_amara.jpg
+  // PRE: LIVES_BEATS.your_voice | WRITES: want_amara by choice | DEATH: none | IMAGE: images/your_voice.jpg, or her portrait once the racks are bare
   your_voice: {
-    image: "images/hydroponics_amara.jpg",
+    get image() { return bayBare() ? "images/amara.jpg" : "images/your_voice.jpg"; },
     onEnter: () => ownStart("amara"),
     get text() {
       return `You're brushing your teeth when you hear yourself on the intercom.

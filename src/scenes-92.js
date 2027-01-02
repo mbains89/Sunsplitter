@@ -63,9 +63,9 @@ function asideEndingLine() { return lockerEndingLine() || shopEndingLine() || du
 
 registerScenes({
 
-  // PRE: shopHandoff | WRITES: shop_round, or shop = "shut", by choice | DEATH: none | IMAGE: REUSE images/corridor_variant_2.jpg (people-free)
+  // PRE: shopHandoff | WRITES: shop_round, or shop = "shut", by choice | DEATH: none | IMAGE: images/shop_open.jpg (people-free)
   shop_open: {
-    image: "images/corridor_variant_2.jpg",
+    image: "images/shop_open.jpg",
     text: () => {
       let t = `At ten o'clock that night a shutter goes up on the habitation deck, all by itself. There's a light on behind it, and a counter, and a small brass bell.
 
