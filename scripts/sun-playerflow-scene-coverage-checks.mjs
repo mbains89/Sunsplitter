@@ -10,7 +10,7 @@ import { ROOT } from "./verify/shared.mjs";
 const MIN_RUNS = 300;
 const MAX_RUNS = 4000; // was 2000 (SUN-CREW-LIVES-02)
 const CHUNK = 20;
-const SEED = 35; // SUN-FOLD-REPORTS-01: 35 meets every scene, in 2,820 runs; each of 32, 33, 34 and 36 misses one or two rare ones in 4,000, and not the same ones
+const SEED = 39; // SUN-PLANET-YEAR-05: with the year on the ground, 39 meets every scene in 2,320 runs; 35 misses share_sela and home_amara in 4,000
 // Scenes a fresh run never renders, with the reason. Anything else unreached is a failure.
 const NOT_RENDERED = {
   stores_bare: "only in a run from before SUN-BIG-ORDERS-01; sun-playerflow-bare-ship-checks plays it. A new run has dry_food",
@@ -30,6 +30,7 @@ const RARE = {
   phrases_left: "the same death, in a run that drew this story; sun-playerflow-crew-lives-checks plays it",
   bearing_left: "Jiro seldom dies once that story has begun: seeds 13 and 15 meet it, 12 and 14 don't in 4,000 runs; sun-playerflow-crew-lives-checks plays it",
   share_vess: "asking Vess again after a no, through Sela: seed 15 meets it within 940 runs, 12, 13 and 14 don't in 4,000; sun-playerflow-several-partners-checks plays it, from the door on",
+  long_door: "needs a landing, the whole year and a crew member who's pregnant: seed 35 misses it in 4,000; sun-playerflow-planet-year-checks plays it some ninety times",
   dry_hull: "needs a player who spends the hull; choosing at random seldom does; sun-playerflow-run-dry-checks plays whole runs that reach it"
 };
 

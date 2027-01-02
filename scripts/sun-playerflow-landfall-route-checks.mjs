@@ -16,7 +16,7 @@ import { loadGame } from "./simulate.mjs";
 import { ROOT } from "./verify/shared.mjs";
 
 const ROUTE = ["landfall_window", "landfall_ground", "landfall_night", "landfall_night_hour", "lead_tonight", "landfall_threshold",
-  "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle"]; // SUN-FIRST-WINTER-01
+  "winter_first", "winter_name", "winter_door", "winter_cold", "winter_out", "winter_cradle", "year_begin"]; // SUN-FIRST-WINTER-01. SUN-PLANET-YEAR-01: this route stops at its first screen; the year has a check of its own
 const PLATES = {
   get lead_tonight() { return this.landfall_night_hour; }, // SUN-WHO-LEADS-01: the hour's own
   landfall_window: "images/dark_planet.jpg",
@@ -29,7 +29,8 @@ const PLATES = {
   winter_door: "images/berth_door_ajar.jpg", // SUN-WINTER-COUPLES-01
   winter_cold: "images/bridge_in_cloud.jpg",
   winter_out: "images/ending_landfall_ice.jpg",
-  winter_cradle: "images/vault.jpg"
+  winter_cradle: "images/vault.jpg",
+  year_begin: "images/ending_landfall_ice.jpg"
 };
 const CAST = ["lena", "mira", "jiro", "elias", "amara", "tomas", "sela", "vess"];
 
@@ -142,7 +143,7 @@ const paths = run((route, plates) => {
     if (![].concat(plates[here]).includes(resolveSceneImage(here, scenes[here]))) errors.push(`${here}: plate changed`);
     absent(html, `${label}/${here}`, gone);
     if (!landfallAhead()) errors.push(`${label}/${here}: no longer landing`);
-    const open = choices.filter(L.open);
+    const open = choices.filter(c => L.open(c) && !(c.flag && c.flag.year === "go"));
     if (!open.length) errors.push(`${label}/${here}: no way on`);
     for (const c of choices) {
       absent(c.text, `${label}/${here} order`, gone);
@@ -226,7 +227,7 @@ assert.equal(partners.stranger, "landfall_threshold");
 const saves = run((route) => {
   const L = globalThis.__lf, out = [];
   for (const stop of route) {
-    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", lead_from: "landfall_night_hour", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday" } });
+    L.start({ stats: { integrity: 60, supplies: 30 }, romance: ["lena"], flags: { landfall_night: "lena", lead_from: "landfall_night_hour", landfall_pass: "edge", landfall_site: "shelf", landfall_first: "noor", winter_built: "hall", winter_name: "wednesday", ...(stop === "year_begin" ? { winter_cradle: "wait" } : {}) } });
     showScene(stop);
     if (!persistSave()) { out.push([stop, "not saved"]); continue; }
     const before = JSON.stringify(state), html = L.text();

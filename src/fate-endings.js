@@ -36,6 +36,8 @@ function lostLine(who) {
     "finished the repair": `You let Mira mend the drive from the inside. It's still a perfect repair.`,
     "would not leave the board": `You let Mira mend the drive from the inside. It's still a perfect repair, and you've still got her key.`,
     "lost the shared medical line to Lena": `There was one medical line for two people. You gave it to Lena, and ${name} died.`,
+    [LONG_CAUSE.sent]: `You sent ${name} out into the long cold, alone, to answer a light. ${["elias", "tomas", "jiro"].includes(who) ? "He" : "She"} answered it.`, // SUN-PLANET-YEAR-03
+    [LONG_CAUSE.held]: `${name} held up a light in the long cold, for six hours. You saw it, and nobody went.`,
     [VENTED_CAUSE]: `You opened a vent with ${name} still breathing behind it.`
   }[cause] || (who === "lena" && f.alarm_lena === "hers" ? `Lena said no to being treated, and you let it be her no. You held the lamp for her until the end of the watch.` : "");
 }

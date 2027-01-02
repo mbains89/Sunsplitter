@@ -23,6 +23,7 @@ const TURN_DIED = {
   rourke_end: /only one who's holding on/, rourke_stop: /one small sound/, rourke_try: /Rourke dies/, silence: /Rourke dies/, intro_lena: /zipped up|body bag|in a bag/,
   vent: /(is|are) dead/, act3_lethal_lena_end: /pulled the sheet up|gone to lie down|coat is on the hook/, act3_lethal_tomas_end: /Tomas is dead/, act3_lethal_elias_end: /Elias is dead/, act3_lethal_mira_end: /Mira is dead/,
   left_tomas_dark: /gaps are longer than the light/, left_jiro_quiet: /It is a long pause/, left_vess_night: /there is only hiss/,
+  long_stops: /(didn't|did not) wake up/, // SUN-PLANET-YEAR-03
   prom_vent_break: /suit tag stops|wait for the next one/, prom_line_break: /other trace|wait for the next one/
 };
 const TURN_BODY = "images/covered_body.jpg";

@@ -49,6 +49,16 @@ const VERSION = "0.36";
 //   are), list_chart ("read": yellow rings on the course map), list_boat ("hers" | "no" | "lied" | "stripped" | "passed"), frame ("mine" | "ship" | "someone").
 //   lives_more is true while one of its moments is playing, and lives_back clears it. circle_rule and circle_table have new values: src/scenes-57.js.
 //   winter_cold ("dig" | "wait" | "built"), winter_cradle ("noor" | "asked" | "wait"). Read by the Landfall ending.
+//   SUN-PLANET-YEAR-01, src/scenes-160.js to 165: year ("go" | "stop"), year_lead ("table" | "you" | "own"), year_walk (who walked with you | "pair" | "wait"), year_ice ("say" | "stand" | "ask"),
+//   year_raise (a crew key | "all" | "later"), year_doc (a crew key | "you"), year_house ("one" | "two" | "give" | "none"), year_roll ("with" | "rope" | "stop"), year_split ("go" | "wait" | "along").
+//   SUN-PLANET-YEAR-02, src/scenes-166.js to 170: lamps_heater ("them" | "us" | "share"), lamps_visit ("wash" | "ask" | "say"), lamps_night ("slow" | "laugh" | "sleep" | "talk" | "listen" | "quiet"),
+//   lamps_rule ("lamp" | "each" | "you"), lamps_sled ("back" | "why" | "stay"), lamps_moved (a crew key: who changed houses), lamps_pod ("eat" | "plant" | "send"), lamps_names ("say" | "ask" | "quiet"),
+//   lamps_cold ("tell" | "check" | "finder"), lamps_share ("ship" | "warm" | "even").
+//   SUN-PLANET-YEAR-03, src/scenes-171.js to 173: year_warm (who moved to the warm rock on day seventy, joined with "_"), long_keep ("save" | "warm" | "dark"), long_row ("joke" | "row" | "dig"), long_go ("send" | "stay" | "all"),
+//   long_who (a crew key: who was sent), long_wait ("lamp" | "talk" | "work"), long_said ("own" | "ask" | "go"), long_half ("rope" | "hut" | "bell"), long_night ("wash" | "her" | "stay" | "towel" | "wear" | "water" | "short" | "talk" | "even"), long_child ("in" | "wait" | "tell").
+//   SUN-PLANET-YEAR-04, src/scenes-174.js and 175: chair_say ("doc" | "two" | "sick"), chair_lead ("table" | "you" | "own"), chair_cut ("now" | "wait" | "hand"), chair_out ("stones" | "rock" | "up"), chair_race ("push" | "cheat" | "lose").
+//   SUN-PLANET-YEAR-05, src/scenes-176.js and 177: born_told ("log" | "song" | "names"), born_begun ("now" | "asked" | "later"), born_with (a crew key | "all"), born_home ("one" | "turns" | "middle"), born_eve ("sit" | "say" | "list"),
+//   born_first ("give" | "name" | "hold"), born_last ("bed" | "pass" | "up").
 //   SUN-ENDINGS-EARNED-01, src/scenes-115.js: last_night (what was decided in the last scene before one of the five endings
 //   that have no route, one of LAST_NIGHTS), read by the ending. last_order (how the last order was carried out, one of LAST_ORDERS, src/scenes-125.js). form ("read" | "aloud"): the form was read at final_choice.
 //   side ("room" | "vault"): which side was picked in front of everybody at faction_split.
@@ -562,6 +572,10 @@ const crewLean = {
 
 // The first child in the vault, E-6103, from Jakarta. Her name stands here only, in every scene and ending; flags and saves say "noor" whatever she's called.
 const FIRST_CHILD = "Cahya";
+// SUN-PLANET-YEAR-03: the one death that there can be after a landing, and why (long_stops, src/scenes-172.js).
+// Whether it was Sela who read at the vault's list with the Commander: she's alive, or she died on the ground.
+const selaRead = () => isAlive("sela") || Object.values(LONG_CAUSE).includes(state.deathCause.sela);
+const LONG_CAUSE = { sent: "sent out between the houses", held: "held up the lamp" };
 
 const crew = {
   lena:   { name: "Dr. Lena Voss", first: "Lena", role: "Medical", bio: "Ran a trauma ward in the orbital hospitals, and lost her whole staff on the last night. Attractive, sharp, exhausted. Gives orders to everybody, you too. Won't be fussed over. When she's rude to you, she's frightened, or she's grateful.", bioDead: "Ran a trauma ward, and then the medbay here. She gave orders to everybody, you too. She was rudest to the people she was frightened for." },
@@ -1416,6 +1430,11 @@ function whatRemainsDeathClause(key, cause) {
     case "left in the blister":
     case "left on Dawnbreak":
       return `${name} was ${cause}`;
+    // SUN-PLANET-YEAR-03: the long cold, after the landing.
+    case LONG_CAUSE.sent:
+      return `${name} died on the planet, after you sent ${key === "elias" || key === "tomas" || key === "jiro" ? "him" : "her"} out between the two houses`;
+    case LONG_CAUSE.held:
+      return `${name} died on the planet, holding up a light that you saw`;
     default:
       return `${name} died`;
   }
@@ -1698,9 +1717,9 @@ function crewEpilogues() {
     else p = `Elias was alive when the run ended, ${toldEnding("remains_elias")}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Elias at act3_vault_face_read. No state records
     // who was at the terminal, so this infers it: Sela reads there when she is alive, Elias only when
-    // she is not. That holds because Sela's one death (vent, scenes-02) comes before the vault face;
-    // sun-playerflow-flag-payoffs-checks fails if a Sela death site becomes reachable after it.
-    if (f.vault_face_read && dead("sela")) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
+    // she is not. That holds because Sela's one death aboard (vent, scenes-02) comes before the vault face. Dead on the ground, after the
+    // landing (long_stops), she had read there: selaRead() (SUN-PLANET-YEAR-03). sun-playerflow-flag-payoffs-checks fails if another site becomes reachable after it.
+    if (f.vault_face_read && !selaRead()) p += dead("elias") ? ` His manifest count had a second column, one entry long, in your name.` : ` His manifest count has a second column, one entry long, in your name.`;
     if (hasMark("elias", "approved_vent")) p += ` He agreed with you about opening the lower ring.`;
     if (f.ship_memory === "proper_seal") p += ` He slept against the Deck 4 door until you had the seal mended properly.`;
     else if (f.ship_memory === "open_wound") p += ` He slept against the Deck 4 door, beside a seal that you had let go so that people could eat.`;
@@ -1853,7 +1872,7 @@ function crewEpilogues() {
       : gaveOther("labels") ? `; her yellow circles are still up, and each of them says what it feeds`
       : f.sun_doctrine === "silent" ? `; her yellow circles are still up, where you said that they could stay` : ``}.${atYellow ? ` You sat with her once at yellow, when she said the names.` : hasMark("sela", "spoken") && f.sela_attention !== "ignored" ? ` She told you once what her yellow circles were, and you listened.` : ``}`;
     // SUN-FLAG-PAYOFFS-01: the manifest line read beside Sela (inferred as in Elias's block above).
-    if (f.vault_face_read && !dead("sela")) p += ` You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.`;
+    if (f.vault_face_read && selaRead()) p += ` You read her one line out of the vault's list, E-6104, with no name on it; she didn't ask for the next one.`;
     if (f.sela_vault_vow === "accepted") p += f.pursuit_sela_cost === "private_vow" ? ` You promised her, and nobody else, that neither of you would ever put the other in the vault.` : ` You promised her out loud, so that it's in the log, that neither of you would ever put the other in the vault.`;
     else if (f.sela_vault_vow === "refused") p += ` She asked you to promise that neither of you would ever put the other in the vault, and you said that you couldn't.`;
     if (f.custody_answer === "shared") p += f.turn_stop === "vault" ? ` She had the second key to the vault for as long as there was a vault.` : dead("sela") ? ` She had the second key to the vault.` : ` She has the second key to the vault; nobody can open it alone now${state.romance.sela ? `, not even you` : ``}.`;
